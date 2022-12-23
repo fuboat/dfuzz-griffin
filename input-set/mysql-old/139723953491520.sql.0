@@ -1,0 +1,4 @@
+SELECT COUNT(*) = 1 from information_schema.processlist
+WHERE state = "User lock" AND
+info = "SELECT COUNT(*), GET_LOCK('blocker', 100) FROM v1"
+;

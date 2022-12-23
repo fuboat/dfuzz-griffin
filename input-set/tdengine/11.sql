@@ -1,0 +1,18 @@
+create table stb (ts timestamp, i int) tags (j int);;
+create table stb using stb tags (1);;
+create table stb (ts timestamp, i int);;
+create table ctb (ts timestamp, i int);;
+create table ctb (ts timestamp, i int) tags (j int);;
+create table ntb (ts timestamp, i int);;
+create table ntb (ts timestamp, i int) tags (j int);;
+drop table ntb;
+create table ntb (ts timestamp, i int) tags (j int);;
+create table t1 (ts timestamp, i int);;
+create table t2 (ts timestamp, i int);;
+create table t3 (ts timestamp, i int);;
+create table t4 (ts timestamp, i int);;
+show tables;
+create table t1 (ts timestamp, i int);;
+create table t2 (ts timestamp, i int);;
+create table t3 (ts timestamp, i int);;
+show tables;

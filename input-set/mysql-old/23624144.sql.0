@@ -1,0 +1,536 @@
+set autocommit=1
+;SET SQL_QUOTE_SHOW_CREATE= 1
+;SHOW WARNINGS
+;SET TIME_ZONE='+00:00'
+;SHOW WARNINGS
+;SELECT @@global.gtid_mode
+;SHOW WARNINGS
+;SELECT @@GLOBAL.GTID_EXECUTED
+;SHOW WARNINGS
+;SHOW DATABASES
+;SHOW WARNINGS
+;SHOW CREATE DATABASE IF NOT EXISTS `B32067013`
+;SHOW WARNINGS
+;/*!80000 SET SESSION information_schema_stats_expiry=0 */
+;SHOW WARNINGS
+;SHOW TABLE STATUS FROM `B32067013`
+;SHOW WARNINGS
+;SHOW COLUMNS IN `t123` FROM `B32067013`
+;SHOW COLUMNS IN `t2` FROM `B32067013`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `B32067013`.`t2`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `B32067013` LIKE 't2'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'B32067013'      AND TABLE_NAME = 't2';
+;SHOW WARNINGS
+;/*!80000 SET SESSION information_schema_stats_expiry=default */
+;SHOW WARNINGS
+;SHOW FUNCTION STATUS WHERE db = 'B32067013'
+;SHOW WARNINGS
+;SHOW PROCEDURE STATUS WHERE db = 'B32067013'
+;SHOW WARNINGS
+;SHOW EVENTS FROM `B32067013`
+;SHOW WARNINGS
+;SHOW CREATE DATABASE IF NOT EXISTS `information_schema`
+;SHOW WARNINGS
+;SHOW CREATE DATABASE IF NOT EXISTS `mtr`
+;SHOW WARNINGS
+;/*!80000 SET SESSION information_schema_stats_expiry=0 */
+;SHOW WARNINGS
+;SHOW TABLE STATUS FROM `mtr`
+;SHOW WARNINGS
+;SHOW COLUMNS IN `asserted_test_suppressions` FROM `mtr`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mtr`.`asserted_test_suppressions`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mtr` LIKE 'asserted_test_suppressions'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mtr'      AND TABLE_NAME = 'asserted_test_suppressions';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `global_suppressions` FROM `mtr`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mtr`.`global_suppressions`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mtr` LIKE 'global_suppressions'
+;SHOW WARNINGS
+;SHOW CREATE TRIGGER `mtr`.`gs_insert`
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mtr'      AND TABLE_NAME = 'global_suppressions';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `test_ignored_global_suppressions` FROM `mtr`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mtr`.`test_ignored_global_suppressions`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mtr` LIKE 'test_ignored_global_suppressions'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mtr'      AND TABLE_NAME = 'test_ignored_global_suppressions';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `test_suppressions` FROM `mtr`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mtr`.`test_suppressions`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mtr` LIKE 'test_suppressions'
+;SHOW WARNINGS
+;SHOW CREATE TRIGGER `mtr`.`ts_insert`
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mtr'      AND TABLE_NAME = 'test_suppressions';
+;SHOW WARNINGS
+;/*!80000 SET SESSION information_schema_stats_expiry=default */
+;SHOW WARNINGS
+;SHOW FUNCTION STATUS WHERE db = 'mtr'
+;SHOW WARNINGS
+;SHOW PROCEDURE STATUS WHERE db = 'mtr'
+;SHOW WARNINGS
+;SHOW CREATE PROCEDURE `mtr`.`add_suppression`
+;SHOW WARNINGS
+;SHOW CREATE PROCEDURE `mtr`.`check_testcase`
+;SHOW WARNINGS
+;SHOW CREATE PROCEDURE `mtr`.`check_testcase_ndb`
+;SHOW WARNINGS
+;SHOW CREATE PROCEDURE `mtr`.`check_testcase_perfschema`
+;SHOW WARNINGS
+;SHOW CREATE PROCEDURE `mtr`.`check_warnings`
+;SHOW WARNINGS
+;SHOW CREATE PROCEDURE `mtr`.`filter_asserted_test_suppressed_warnings`
+;SHOW WARNINGS
+;SHOW CREATE PROCEDURE `mtr`.`filter_global_suppressed_warnings`
+;SHOW WARNINGS
+;SHOW CREATE PROCEDURE `mtr`.`filter_test_suppressed_warnings`
+;SHOW WARNINGS
+;SHOW CREATE PROCEDURE `mtr`.`force_restart`
+;SHOW WARNINGS
+;SHOW EVENTS FROM `mtr`
+;SHOW WARNINGS
+;SHOW CREATE DATABASE IF NOT EXISTS `mysql`
+;SHOW WARNINGS
+;/*!80000 SET SESSION information_schema_stats_expiry=0 */
+;SHOW WARNINGS
+;SHOW TABLE STATUS FROM `mysql`
+;SHOW WARNINGS
+;SHOW COLUMNS IN `columns_priv` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`columns_priv`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'columns_priv'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'columns_priv';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `component` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`component`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'component'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'component';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `db` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`db`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'db'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'db';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `default_roles` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`default_roles`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'default_roles'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'default_roles';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `engine_cost` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`engine_cost`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'engine_cost'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'engine_cost';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `func` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`func`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'func'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'func';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `general_log` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`general_log`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'general_log'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'general_log';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `global_grants` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`global_grants`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'global_grants'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'global_grants';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `help_category` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`help_category`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'help_category'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'help_category';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `help_keyword` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`help_keyword`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'help_keyword'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'help_keyword';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `help_relation` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`help_relation`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'help_relation'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'help_relation';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `help_topic` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`help_topic`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'help_topic'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'help_topic';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `innodb_index_stats` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`innodb_index_stats`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'innodb_index_stats'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'innodb_index_stats';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `innodb_table_stats` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`innodb_table_stats`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'innodb_table_stats'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'innodb_table_stats';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `password_history` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`password_history`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'password_history'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'password_history';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `plugin` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`plugin`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'plugin'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'plugin';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `procs_priv` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`procs_priv`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'procs_priv'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'procs_priv';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `proxies_priv` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`proxies_priv`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'proxies_priv'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'proxies_priv';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `replication_asynchronous_connection_failover` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`replication_asynchronous_connection_failover`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'replication_asynchronous_connection_failover'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'replication_asynchronous_connection_failover';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `replication_asynchronous_connection_failover_managed` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`replication_asynchronous_connection_failover_managed`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'replication_asynchronous_connection_failover_managed'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'replication_asynchronous_connection_failover_managed';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `replication_group_configuration_version` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`replication_group_configuration_version`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'replication_group_configuration_version'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'replication_group_configuration_version';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `replication_group_member_actions` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`replication_group_member_actions`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'replication_group_member_actions'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'replication_group_member_actions';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `role_edges` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`role_edges`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'role_edges'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'role_edges';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `server_cost` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`server_cost`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'server_cost'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'server_cost';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `servers` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`servers`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'servers'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'servers';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `slave_master_info` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`slave_master_info`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'slave_master_info'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'slave_master_info';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `slave_relay_log_info` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`slave_relay_log_info`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'slave_relay_log_info'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'slave_relay_log_info';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `slave_worker_info` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`slave_worker_info`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'slave_worker_info'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'slave_worker_info';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `slow_log` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`slow_log`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'slow_log'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'slow_log';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `tables_priv` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`tables_priv`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'tables_priv'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'tables_priv';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `time_zone` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`time_zone`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'time_zone'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'time_zone';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `time_zone_leap_second` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`time_zone_leap_second`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'time_zone_leap_second'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'time_zone_leap_second';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `time_zone_name` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`time_zone_name`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'time_zone_name'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'time_zone_name';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `time_zone_transition` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`time_zone_transition`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'time_zone_transition'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'time_zone_transition';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `time_zone_transition_type` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`time_zone_transition_type`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'time_zone_transition_type'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'time_zone_transition_type';
+;SHOW WARNINGS
+;SHOW COLUMNS IN `user` FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE TABLE `mysql`.`user`
+;SHOW WARNINGS
+;SHOW TRIGGERS FROM `mysql` LIKE 'user'
+;SHOW WARNINGS
+;SELECT COLUMN_NAME,           JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')    FROM information_schema.column_statistics    WHERE SCHEMA_NAME = 'mysql'      AND TABLE_NAME = 'user';
+;SHOW WARNINGS
+;/*!80000 SET SESSION information_schema_stats_expiry=default */
+;SHOW WARNINGS
+;SHOW FUNCTION STATUS WHERE db = 'mysql'
+;SHOW WARNINGS
+;SHOW PROCEDURE STATUS WHERE db = 'mysql'
+;SHOW WARNINGS
+;SHOW EVENTS FROM `mysql`
+;SHOW WARNINGS
+;SHOW CREATE DATABASE IF NOT EXISTS `performance_schema`
+;SHOW WARNINGS
+;SHOW CREATE DATABASE IF NOT EXISTS `sys`
+;SHOW WARNINGS
+;SHOW CREATE DATABASE IF NOT EXISTS `test`
+;SHOW WARNINGS
+;/*!80000 SET SESSION information_schema_stats_expiry=0 */
+;SHOW WARNINGS
+;SHOW TABLE STATUS FROM `test`
+;SHOW WARNINGS
+;/*!80000 SET SESSION information_schema_stats_expiry=default */
+;SHOW WARNINGS
+;SHOW FUNCTION STATUS WHERE db = 'test'
+;SHOW WARNINGS
+;SHOW PROCEDURE STATUS WHERE db = 'test'
+;SHOW WARNINGS
+;SHOW EVENTS FROM `test`
+;SHOW WARNINGS
+;SELECT CONCAT(QUOTE(user),'@',QUOTE(host)) FROM mysql.user
+;SHOW WARNINGS
+;SHOW CREATE USER 'mysql.infoschema'@'localhost'
+;SHOW WARNINGS
+;SHOW GRANTS FOR 'mysql.infoschema'@'localhost'
+;SHOW WARNINGS
+;SHOW CREATE USER 'mysql.session'@'localhost'
+;SHOW WARNINGS
+;SHOW GRANTS FOR 'mysql.session'@'localhost'
+;SHOW WARNINGS
+;SHOW CREATE USER 'mysql.sys'@'localhost'
+;SHOW WARNINGS
+;SHOW GRANTS FOR 'mysql.sys'@'localhost'
+;SHOW WARNINGS
+;SHOW CREATE USER 'root'@'localhost'
+;SHOW WARNINGS
+;SHOW GRANTS FOR 'root'@'localhost'
+;SHOW WARNINGS
+;SHOW TABLES FROM `B32067013`
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 't123' AND TABLE_SCHEMA= 'B32067013'
+;SHOW WARNINGS
+;LOCK TABLES `B32067013`.`t123` READ
+;SHOW TABLES FROM `mtr`
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'asserted_test_suppressions' AND TABLE_SCHEMA= 'mtr'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'global_suppressions' AND TABLE_SCHEMA= 'mtr'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'test_ignored_global_suppressions' AND TABLE_SCHEMA= 'mtr'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'test_suppressions' AND TABLE_SCHEMA= 'mtr'
+;SHOW WARNINGS
+;SHOW TABLES FROM `mysql`
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'columns_priv' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'component' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'db' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'default_roles' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'engine_cost' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'func' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'general_log' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'global_grants' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'gtid_executed' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'help_category' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'help_keyword' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'help_relation' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'help_topic' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'innodb_index_stats' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'innodb_table_stats' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'password_history' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'plugin' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'procs_priv' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'proxies_priv' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'replication_asynchronous_connection_failover' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'replication_asynchronous_connection_failover_managed' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'replication_group_configuration_version' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'replication_group_member_actions' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'role_edges' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'server_cost' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'servers' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'slave_master_info' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'slave_relay_log_info' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'slave_worker_info' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'slow_log' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'tables_priv' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'time_zone' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'time_zone_leap_second' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'time_zone_name' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'time_zone_transition' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'time_zone_transition_type' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SELECT COUNT(*) FROM `INFORMATION_SCHEMA`.`VIEWS` WHERE TABLE_NAME= 'user' AND TABLE_SCHEMA= 'mysql'
+;SHOW WARNINGS
+;SHOW TABLES FROM `test`
+;SHOW WARNINGS
+;

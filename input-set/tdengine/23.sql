@@ -1,0 +1,11 @@
+create table db.tb (ts timestamp, i int);
+insert into db.tb values(now, 1);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);

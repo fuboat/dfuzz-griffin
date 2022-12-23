@@ -1,0 +1,135 @@
+SELECT "This is mysqltest's connection 'slave'"
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT REPEAT('.', 3 - 1)
+;SELECT SUBSTRING_INDEX('server_1,server_1,default,', ',', 1)
+;SELECT SUBSTRING('server_1,server_1,default,', LENGTH('server_1') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 5411, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:xplugintest.table1, slave:xplugintest.table1') = 0
+;SELECT REPLACE('master:xplugintest.table1, slave:xplugintest.table1', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:xplugintest.table1,slave:xplugintest.table1', ',', 1)
+;SELECT SUBSTRING('master:xplugintest.table1,slave:xplugintest.table1', LENGTH('master:xplugintest.table1') + 2)
+;SELECT LOCATE(':', 'master:xplugintest.table1')
+;SELECT SUBSTRING('master:xplugintest.table1', 1, 7 - 1)
+;SELECT SUBSTRING('master:xplugintest.table1', 7 + 1)
+;SELECT LOCATE('.', 'xplugintest.table1')
+;SELECT SUBSTRING('xplugintest.table1', 1, 12 - 1)
+;SELECT SUBSTRING('xplugintest.table1', 12 + 1)
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'xplugintest' AND
+                  table_name = 'table1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 12 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'xplugintest' AND
+                  table_name = 'table1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:xplugintest.table2, slave:xplugintest.table2') = 0
+;SELECT REPLACE('master:xplugintest.table2, slave:xplugintest.table2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:xplugintest.table2,slave:xplugintest.table2', ',', 1)
+;SELECT SUBSTRING('master:xplugintest.table2,slave:xplugintest.table2', LENGTH('master:xplugintest.table2') + 2)
+;SELECT LOCATE(':', 'master:xplugintest.table2')
+;SELECT SUBSTRING('master:xplugintest.table2', 1, 7 - 1)
+;SELECT SUBSTRING('master:xplugintest.table2', 7 + 1)
+;SELECT LOCATE('.', 'xplugintest.table2')
+;SELECT SUBSTRING('xplugintest.table2', 1, 12 - 1)
+;SELECT SUBSTRING('xplugintest.table2', 12 + 1)
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'xplugintest' AND
+                  table_name = 'table2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 80 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'xplugintest' AND
+                  table_name = 'table2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 5831, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;

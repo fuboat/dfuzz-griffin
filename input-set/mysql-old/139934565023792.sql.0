@@ -1,0 +1,203 @@
+SELECT @@GTID_EXECUTED
+;SELECT @@GTID_OWNED
+;SELECT LOCATE(']', '"[SELECT @@GTID_EXECUTED]" = "a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"')
+;SELECT 25 - LENGTH(SUBSTRING_INDEX(SUBSTR('"[SELECT @@GTID_EXECUTED]" = "a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"', 1, 25), '[', -1))
+;SELECT QUOTE(SUBSTRING('"[SELECT @@GTID_EXECUTED]" = "a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"', 2 + 1, 25 - 2 - 1))
+;SELECT IF('SELECT @@GTID_EXECUTED' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@GTID_EXECUTED'), 0)
+;SELECT 'SELECT @@GTID_EXECUTED'
+;SELECT CONCAT('SELECT @@GTID_EXECUTED', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@GTID_EXECUTED
+;SELECT QUOTE(REPLACE('"[SELECT @@GTID_EXECUTED]" = "a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"', CONCAT('[', 'SELECT @@GTID_EXECUTED', ']'), 'a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1'))
+;SELECT QUOTE(REPLACE('"a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1" = "a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"', '<1>', 'a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1'))
+;SELECT LOCATE(']', '"a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1" = "a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"')
+;SELECT '"a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1" = "a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"'
+;SELECT "a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1" = "a7b70e93-a158-11ec-be28-0242ac110007:1-4,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '"[SELECT @@GTID_OWNED]" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"')
+;SELECT 22 - LENGTH(SUBSTRING_INDEX(SUBSTR('"[SELECT @@GTID_OWNED]" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"', 1, 22), '[', -1))
+;SELECT QUOTE(SUBSTRING('"[SELECT @@GTID_OWNED]" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"', 2 + 1, 22 - 2 - 1))
+;SELECT IF('SELECT @@GTID_OWNED' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@GTID_OWNED'), 0)
+;SELECT 'SELECT @@GTID_OWNED'
+;SELECT CONCAT('SELECT @@GTID_OWNED', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@GTID_OWNED
+;SELECT QUOTE(REPLACE('"[SELECT @@GTID_OWNED]" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"', CONCAT('[', 'SELECT @@GTID_OWNED', ']'), 'aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2'))
+;SELECT QUOTE(REPLACE('"aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"', '<1>', 'aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2'))
+;SELECT LOCATE(']', '"aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"')
+;SELECT '"aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"'
+;SELECT "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '"[SELECT @@GTID_NEXT]" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"')
+;SELECT 21 - LENGTH(SUBSTRING_INDEX(SUBSTR('"[SELECT @@GTID_NEXT]" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"', 1, 21), '[', -1))
+;SELECT QUOTE(SUBSTRING('"[SELECT @@GTID_NEXT]" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"', 2 + 1, 21 - 2 - 1))
+;SELECT IF('SELECT @@GTID_NEXT' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@GTID_NEXT'), 0)
+;SELECT 'SELECT @@GTID_NEXT'
+;SELECT CONCAT('SELECT @@GTID_NEXT', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@GTID_NEXT
+;SELECT QUOTE(REPLACE('"[SELECT @@GTID_NEXT]" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"', CONCAT('[', 'SELECT @@GTID_NEXT', ']'), 'aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2'))
+;SELECT QUOTE(REPLACE('"aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"', '<1>', 'aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2'))
+;SELECT LOCATE(']', '"aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"')
+;SELECT '"aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"'
+;SELECT "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2" = "aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2"
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@GTID_EXECUTED
+;SELECT @@GTID_OWNED
+;SELECT LOCATE(']', '"[SELECT @@GTID_EXECUTED]" = "a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"')
+;SELECT 25 - LENGTH(SUBSTRING_INDEX(SUBSTR('"[SELECT @@GTID_EXECUTED]" = "a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"', 1, 25), '[', -1))
+;SELECT QUOTE(SUBSTRING('"[SELECT @@GTID_EXECUTED]" = "a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"', 2 + 1, 25 - 2 - 1))
+;SELECT IF('SELECT @@GTID_EXECUTED' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@GTID_EXECUTED'), 0)
+;SELECT 'SELECT @@GTID_EXECUTED'
+;SELECT CONCAT('SELECT @@GTID_EXECUTED', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@GTID_EXECUTED
+;SELECT QUOTE(REPLACE('"[SELECT @@GTID_EXECUTED]" = "a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"', CONCAT('[', 'SELECT @@GTID_EXECUTED', ']'), 'a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1'))
+;SELECT QUOTE(REPLACE('"a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1" = "a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"', '<1>', 'a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1'))
+;SELECT LOCATE(']', '"a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1" = "a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"')
+;SELECT '"a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1" = "a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"'
+;SELECT "a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1" = "a7b70e93-a158-11ec-be28-0242ac110007:1-5,
+aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1"
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '"[SELECT @@GTID_OWNED]" = ""')
+;SELECT 22 - LENGTH(SUBSTRING_INDEX(SUBSTR('"[SELECT @@GTID_OWNED]" = ""', 1, 22), '[', -1))
+;SELECT QUOTE(SUBSTRING('"[SELECT @@GTID_OWNED]" = ""', 2 + 1, 22 - 2 - 1))
+;SELECT IF('SELECT @@GTID_OWNED' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@GTID_OWNED'), 0)
+;SELECT 'SELECT @@GTID_OWNED'
+;SELECT CONCAT('SELECT @@GTID_OWNED', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@GTID_OWNED
+;SELECT QUOTE(REPLACE('"[SELECT @@GTID_OWNED]" = ""', CONCAT('[', 'SELECT @@GTID_OWNED', ']'), ''))
+;SELECT QUOTE(REPLACE('"" = ""', '<1>', ''))
+;SELECT LOCATE(']', '"" = ""')
+;SELECT '"" = ""'
+;SELECT "" = ""
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;

@@ -1,0 +1,9 @@
+SELECT COUNT(*) = 1 FROM information_schema.processlist
+WHERE state = "Waiting for table flush" AND info = "FLUSH TABLES"
+;SELECT COUNT(*) = 1 FROM information_schema.processlist
+WHERE state = "Waiting for table flush" AND info = "FLUSH TABLES"
+;SELECT COUNT(*) = 1 FROM information_schema.processlist
+WHERE state = "Waiting for table metadata lock" AND
+info = "DROP TABLE t1, t2"
+;SHOW WARNINGS
+;

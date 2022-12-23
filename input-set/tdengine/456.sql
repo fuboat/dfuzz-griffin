@@ -1,0 +1,17 @@
+show vgroups;
+select count(tbcol) from d_tb1;
+select count(tbcol) from d_tb1;
+select count(tbcol) from d_tb1 where ts <= 1519833840000;
+select count(tbcol) as b from d_tb1;
+select count(tbcol) as b from d_tb1 interval(1m);
+select count(tbcol) as b from d_tb1 interval(1d);
+select count(tbcol) as b from d_tb1 where ts <= 1519833840000 interval(1m);
+select count(*) from d_mt0;
+select count(tbcol) from d_mt0;
+select count(tbcol) as c from d_mt0 where ts <= 1519833840000;
+select count(tbcol) as c from d_mt0 where tgcol < 5;
+select count(tbcol) as c from d_mt0 where tgcol < 5 and ts <= 1519833840000;
+select count(tbcol) as b from d_mt0 interval(1m);
+select count(tbcol) as b from d_mt0 interval(1d);
+select count(tbcol) as b from d_mt0 group by tgcol;
+select count(tbcol) as b from d_mt0  where ts <= 1519833840000 partition by tgcol interval(1m);

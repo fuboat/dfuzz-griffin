@@ -1,0 +1,46 @@
+SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT count(*) = 1 FROM information_schema.processlist
+WHERE state = "User lock" AND info = "SELECT GET_LOCK('Bug44521', 100)"
+;SELECT id FROM information_schema.processlist
+   WHERE state = "User lock" AND info = "SELECT GET_LOCK('Bug44521', 100)"
+;SELECT count(*) = 0 FROM information_schema.processlist
+WHERE id = 132
+;SELECT count(*) = 1 FROM information_schema.processlist
+WHERE state = "User lock" AND info = "SELECT * FROM v1"
+;SELECT count(*) = 1 FROM information_schema.processlist
+WHERE state = "User lock" AND info = "SELECT * FROM v1"
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) >= 3 FROM t2
+;SELECT COUNT(*) > 0 FROM t3
+;SELECT COUNT(*) > 0 FROM t3
+;SELECT COUNT(*) > 0 FROM t3
+;SELECT COUNT(*) > 0 FROM t3
+;SELECT COUNT(*) > 0 FROM t3
+;SELECT COUNT(*) > 0 FROM t3
+;SELECT COUNT(*) > 0 FROM t3
+;SELECT COUNT(*) > 0 FROM t3
+;SELECT COUNT(*) > 0 FROM t3
+;SELECT COUNT(*) > 0 FROM t3
+;SELECT COUNT(*) > 0 FROM t3
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 1 <= 1
+;

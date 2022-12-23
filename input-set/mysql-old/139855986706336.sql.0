@@ -1,0 +1,207 @@
+SELECT "This is mysqltest's connection 'master'"
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT REPEAT('.', 3 - 1)
+;SELECT SUBSTRING_INDEX('server_1,server_1,default,', ',', 1)
+;SELECT SUBSTRING('server_1,server_1,default,', LENGTH('server_1') + 2)
+;SELECT REPEAT('0', 2)
+;SELECT RPAD('2', 1, ' ')
+;SELECT IF(LOCATE('s2 ', 'm1 s2 ') > 0, SUBSTRING('m1 s2 ', LOCATE('s2 ', 'm1 s2 ') - 1 - 1, 1), ' ')
+;SELECT SUBSTRING('00', 2, 1) != 0 OR '1' = ' '
+;SELECT INSERT('00', 2, 1, '1')
+;SELECT IF(LOCATE('s1 ', 'm1 s2 ') > 0, SUBSTRING('m1 s2 ', LOCATE('s1 ', 'm1 s2 ') - 1 - 1, 1), ' ')
+;SELECT SUBSTRING('01', 1, 1) != 0 OR ' ' = ' '
+;SELECT SUBSTRING('01', 1, 1) = 1
+;SELECT LENGTH('1,2,') > 1 + 1
+;SELECT INSERT('01', 1, 1, '1')
+;SELECT REPLACE('11', '1', '2')
+;SELECT IFNULL(NULLIF(2 + 1 - LOCATE('0', REVERSE('22')), 2 + 1), 0)
+;SELECT REPLACE(' 1,2,', ',', '')
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT LOCATE(']', '[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"]=1;')
+;SELECT 134 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"]=1;', 1, 134), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"]=1;', 1 + 1, 134 - 1 - 1))
+;SELECT IF('SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"'), 0)
+;SELECT 'SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"'
+;SELECT CONCAT('SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"
+;SELECT QUOTE(REPLACE('[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"]=1;', CONCAT('[', 'SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1=1;', '<1>', '1'))
+;SELECT LOCATE(']', '1=1;')
+;SELECT '1=1;'
+;SELECT 1=1;
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT CREATED FROM information_schema.triggers WHERE trigger_schema='test' AND EVENT_OBJECT_TABLE='t1' AND trigger_name='t1_a'
+;SELECT LOCATE(']', '[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_a"]=1;')
+;SELECT 134 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_a"]=1;', 1, 134), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_a"]=1;', 1 + 1, 134 - 1 - 1))
+;SELECT IF('SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_a"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_a"'), 0)
+;SELECT 'SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_a"'
+;SELECT CONCAT('SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_a"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_a"
+;SELECT QUOTE(REPLACE('[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_a"]=1;', CONCAT('[', 'SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_a"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1=1;', '<1>', '1'))
+;SELECT LOCATE(']', '1=1;')
+;SELECT '1=1;'
+;SELECT 1=1;
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(']', '[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"]=2;')
+;SELECT 134 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"]=2;', 1, 134), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"]=2;', 1 + 1, 134 - 1 - 1))
+;SELECT IF('SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"'), 0)
+;SELECT 'SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"'
+;SELECT CONCAT('SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"
+;SELECT QUOTE(REPLACE('[SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"]=2;', CONCAT('[', 'SELECT ACTION_ORDER FROM information_schema.triggers WHERE trigger_schema="test" AND EVENT_OBJECT_TABLE="t1" AND trigger_name="t1_b"', ']'), '2'))
+;SELECT QUOTE(REPLACE('2=2;', '<1>', '2'))
+;SELECT LOCATE(']', '2=2;')
+;SELECT '2=2;'
+;SELECT 2=2;
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT LOCATE(',', 'master:t1,slave:t1') = 0
+;SELECT REPLACE('master:t1,slave:t1', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t1,slave:t1', ',', 1)
+;SELECT SUBSTRING('master:t1,slave:t1', LENGTH('master:t1') + 2)
+;SELECT LOCATE(':', 'master:t1')
+;SELECT SUBSTRING('master:t1', 1, 7 - 1)
+;SELECT SUBSTRING('master:t1', 7 + 1)
+;SELECT LOCATE('.', 't1')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 4 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:t1', ',', 1)
+;SELECT SUBSTRING('slave:t1', LENGTH('slave:t1') + 2)
+;SELECT LOCATE(':', 'slave:t1')
+;SELECT SUBSTRING('slave:t1', 1, 6 - 1)
+;SELECT SUBSTRING('slave:t1', 6 + 1)
+;SELECT LOCATE(',', 'master:t2,slave:t2') = 0
+;SELECT REPLACE('master:t2,slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 8 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:t2', ',', 1)
+;SELECT SUBSTRING('slave:t2', LENGTH('slave:t2') + 2)
+;SELECT LOCATE(':', 'slave:t2')
+;SELECT SUBSTRING('slave:t2', 1, 6 - 1)
+;SELECT SUBSTRING('slave:t2', 6 + 1)
+;

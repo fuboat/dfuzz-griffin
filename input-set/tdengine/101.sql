@@ -1,0 +1,15 @@
+select count(*) from sc_stb0 where t1 = 0;
+select count(*) from sc_stb0 where t1 = 1;
+select count(*) from sc_stb0 where t1 = 2;
+select count(*) from sc_stb0 where t1 = 3;
+select count(*) from sc_stb0 where t1 = 4;
+select count(*) from sc_stb0 where t1 = 5;
+select count(*) from sc_stb0 where t1 = 6;
+select count(*) from sc_stb0 where t1 = 7;
+select count(*) from sc_stb0 where t1 = 8;
+select count(*) from sc_stb0 where t1 = 9;
+select count(*) from sc_stb0;
+select count(*) from sc_stb0;
+select count(*) from sc_stb0;
+select count(*) from sc_stb0;
+select count(*) from sc_stb0;

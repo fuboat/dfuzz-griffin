@@ -1,0 +1,6 @@
+  static FILE * out_f = fopen("/dev/shm/mysql-testsuite.sql", "a");
+
+  if ((int) length > 0) {
+    fprintf(out_f, "<<<%ld>>>\n%.*s\n", (long) mysql, (int) length, query);
+    fflush(out_f);
+  }

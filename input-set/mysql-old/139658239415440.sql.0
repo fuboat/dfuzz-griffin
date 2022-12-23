@@ -1,0 +1,5 @@
+select count(*) = 1 from information_schema.processlist
+where state = "User lock" and
+info = "select * from t1 where get_lock('mysqltest_lock', 100)"
+;show status like 'Table_locks_waited'
+;

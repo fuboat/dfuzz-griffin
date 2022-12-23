@@ -1,0 +1,1693 @@
+SELECT "This is mysqltest's connection 'slave'"
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT REPEAT('.', 3 - 1)
+;SELECT SUBSTRING_INDEX('server_1,server_1,default,', ',', 1)
+;SELECT SUBSTRING('server_1,server_1,default,', LENGTH('server_1') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 7102, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t2, slave:t2') = 0
+;SELECT REPLACE('master:t2, slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t4, slave:t4') = 0
+;SELECT REPLACE('master:t4, slave:t4', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t4,slave:t4', ',', 1)
+;SELECT SUBSTRING('master:t4,slave:t4', LENGTH('master:t4') + 2)
+;SELECT LOCATE(':', 'master:t4')
+;SELECT SUBSTRING('master:t4', 1, 7 - 1)
+;SELECT SUBSTRING('master:t4', 7 + 1)
+;SELECT LOCATE('.', 't4')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t6, slave:t6') = 0
+;SELECT REPLACE('master:t6, slave:t6', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t6,slave:t6', ',', 1)
+;SELECT SUBSTRING('master:t6,slave:t6', LENGTH('master:t6') + 2)
+;SELECT LOCATE(':', 'master:t6')
+;SELECT SUBSTRING('master:t6', 1, 7 - 1)
+;SELECT SUBSTRING('master:t6', 7 + 1)
+;SELECT LOCATE('.', 't6')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 8522, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 15469, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t2, slave:t2') = 0
+;SELECT REPLACE('master:t2, slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t4, slave:t4') = 0
+;SELECT REPLACE('master:t4, slave:t4', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t4,slave:t4', ',', 1)
+;SELECT SUBSTRING('master:t4,slave:t4', LENGTH('master:t4') + 2)
+;SELECT LOCATE(':', 'master:t4')
+;SELECT SUBSTRING('master:t4', 1, 7 - 1)
+;SELECT SUBSTRING('master:t4', 7 + 1)
+;SELECT LOCATE('.', 't4')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t6, slave:t6') = 0
+;SELECT REPLACE('master:t6, slave:t6', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t6,slave:t6', ',', 1)
+;SELECT SUBSTRING('master:t6,slave:t6', LENGTH('master:t6') + 2)
+;SELECT LOCATE(':', 'master:t6')
+;SELECT SUBSTRING('master:t6', 1, 7 - 1)
+;SELECT SUBSTRING('master:t6', 7 + 1)
+;SELECT LOCATE('.', 't6')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 16889, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 23861, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t2, slave:t2') = 0
+;SELECT REPLACE('master:t2, slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t4, slave:t4') = 0
+;SELECT REPLACE('master:t4, slave:t4', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t4,slave:t4', ',', 1)
+;SELECT SUBSTRING('master:t4,slave:t4', LENGTH('master:t4') + 2)
+;SELECT LOCATE(':', 'master:t4')
+;SELECT SUBSTRING('master:t4', 1, 7 - 1)
+;SELECT SUBSTRING('master:t4', 7 + 1)
+;SELECT LOCATE('.', 't4')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t6, slave:t6') = 0
+;SELECT REPLACE('master:t6, slave:t6', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t6,slave:t6', ',', 1)
+;SELECT SUBSTRING('master:t6,slave:t6', LENGTH('master:t6') + 2)
+;SELECT LOCATE(':', 'master:t6')
+;SELECT SUBSTRING('master:t6', 1, 7 - 1)
+;SELECT SUBSTRING('master:t6', 7 + 1)
+;SELECT LOCATE('.', 't6')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 25281, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 32255, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t2, slave:t2') = 0
+;SELECT REPLACE('master:t2, slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t4, slave:t4') = 0
+;SELECT REPLACE('master:t4, slave:t4', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t4,slave:t4', ',', 1)
+;SELECT SUBSTRING('master:t4,slave:t4', LENGTH('master:t4') + 2)
+;SELECT LOCATE(':', 'master:t4')
+;SELECT SUBSTRING('master:t4', 1, 7 - 1)
+;SELECT SUBSTRING('master:t4', 7 + 1)
+;SELECT LOCATE('.', 't4')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t6, slave:t6') = 0
+;SELECT REPLACE('master:t6, slave:t6', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t6,slave:t6', ',', 1)
+;SELECT SUBSTRING('master:t6,slave:t6', LENGTH('master:t6') + 2)
+;SELECT LOCATE(':', 'master:t6')
+;SELECT SUBSTRING('master:t6', 1, 7 - 1)
+;SELECT SUBSTRING('master:t6', 7 + 1)
+;SELECT LOCATE('.', 't6')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 33675, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 40659, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t2, slave:t2') = 0
+;SELECT REPLACE('master:t2, slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t4, slave:t4') = 0
+;SELECT REPLACE('master:t4, slave:t4', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t4,slave:t4', ',', 1)
+;SELECT SUBSTRING('master:t4,slave:t4', LENGTH('master:t4') + 2)
+;SELECT LOCATE(':', 'master:t4')
+;SELECT SUBSTRING('master:t4', 1, 7 - 1)
+;SELECT SUBSTRING('master:t4', 7 + 1)
+;SELECT LOCATE('.', 't4')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t6, slave:t6') = 0
+;SELECT REPLACE('master:t6, slave:t6', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t6,slave:t6', ',', 1)
+;SELECT SUBSTRING('master:t6,slave:t6', LENGTH('master:t6') + 2)
+;SELECT LOCATE(':', 'master:t6')
+;SELECT SUBSTRING('master:t6', 1, 7 - 1)
+;SELECT SUBSTRING('master:t6', 7 + 1)
+;SELECT LOCATE('.', 't6')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 42079, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 49065, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t2, slave:t2') = 0
+;SELECT REPLACE('master:t2, slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t4, slave:t4') = 0
+;SELECT REPLACE('master:t4, slave:t4', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t4,slave:t4', ',', 1)
+;SELECT SUBSTRING('master:t4,slave:t4', LENGTH('master:t4') + 2)
+;SELECT LOCATE(':', 'master:t4')
+;SELECT SUBSTRING('master:t4', 1, 7 - 1)
+;SELECT SUBSTRING('master:t4', 7 + 1)
+;SELECT LOCATE('.', 't4')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't4' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t6, slave:t6') = 0
+;SELECT REPLACE('master:t6, slave:t6', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t6,slave:t6', ',', 1)
+;SELECT SUBSTRING('master:t6,slave:t6', LENGTH('master:t6') + 2)
+;SELECT LOCATE(':', 'master:t6')
+;SELECT SUBSTRING('master:t6', 1, 7 - 1)
+;SELECT SUBSTRING('master:t6', 7 + 1)
+;SELECT LOCATE('.', 't6')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't6' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 50485, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 53868, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t2, slave:t2') = 0
+;SELECT REPLACE('master:t2, slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t3, slave:t3') = 0
+;SELECT REPLACE('master:t3, slave:t3', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t3,slave:t3', ',', 1)
+;SELECT SUBSTRING('master:t3,slave:t3', LENGTH('master:t3') + 2)
+;SELECT LOCATE(':', 'master:t3')
+;SELECT SUBSTRING('master:t3', 1, 7 - 1)
+;SELECT SUBSTRING('master:t3', 7 + 1)
+;SELECT LOCATE('.', 't3')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't3' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't3' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 54679, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 58063, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t2, slave:t2') = 0
+;SELECT REPLACE('master:t2, slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t3, slave:t3') = 0
+;SELECT REPLACE('master:t3, slave:t3', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t3,slave:t3', ',', 1)
+;SELECT SUBSTRING('master:t3,slave:t3', LENGTH('master:t3') + 2)
+;SELECT LOCATE(':', 'master:t3')
+;SELECT SUBSTRING('master:t3', 1, 7 - 1)
+;SELECT SUBSTRING('master:t3', 7 + 1)
+;SELECT LOCATE('.', 't3')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't3' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't3' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 58874, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 64592, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t3, slave:t3') = 0
+;SELECT REPLACE('master:t3, slave:t3', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t3,slave:t3', ',', 1)
+;SELECT SUBSTRING('master:t3,slave:t3', LENGTH('master:t3') + 2)
+;SELECT LOCATE(':', 'master:t3')
+;SELECT SUBSTRING('master:t3', 1, 7 - 1)
+;SELECT SUBSTRING('master:t3', 7 + 1)
+;SELECT LOCATE('.', 't3')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't3' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't3' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 65381, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 71101, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t3, slave:t3') = 0
+;SELECT REPLACE('master:t3, slave:t3', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t3,slave:t3', ',', 1)
+;SELECT SUBSTRING('master:t3,slave:t3', LENGTH('master:t3') + 2)
+;SELECT LOCATE(':', 'master:t3')
+;SELECT SUBSTRING('master:t3', 1, 7 - 1)
+;SELECT SUBSTRING('master:t3', 7 + 1)
+;SELECT LOCATE('.', 't3')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't3' AND
+                  column_type != 'JSON'
+                  
+;SELECT 9 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't3' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 71890, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 73755, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 74354, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 77508, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 78107, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 79532, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t1, slave:t1') = 0
+;SELECT REPLACE('master:t1, slave:t1', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t1,slave:t1', ',', 1)
+;SELECT SUBSTRING('master:t1,slave:t1', LENGTH('master:t1') + 2)
+;SELECT LOCATE(':', 'master:t1')
+;SELECT SUBSTRING('master:t1', 1, 7 - 1)
+;SELECT SUBSTRING('master:t1', 7 + 1)
+;SELECT LOCATE('.', 't1')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 13 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t2, slave:t2') = 0
+;SELECT REPLACE('master:t2, slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 13 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 79940, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 83247, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t1, slave:t1') = 0
+;SELECT REPLACE('master:t1, slave:t1', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t1,slave:t1', ',', 1)
+;SELECT SUBSTRING('master:t1,slave:t1', LENGTH('master:t1') + 2)
+;SELECT LOCATE(':', 'master:t1')
+;SELECT SUBSTRING('master:t1', 1, 7 - 1)
+;SELECT SUBSTRING('master:t1', 7 + 1)
+;SELECT LOCATE('.', 't1')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 10 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SELECT LOCATE(',', 'master:t2, slave:t2') = 0
+;SELECT REPLACE('master:t2, slave:t2', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t2,slave:t2', ',', 1)
+;SELECT SUBSTRING('master:t2,slave:t2', LENGTH('master:t2') + 2)
+;SELECT LOCATE(':', 'master:t2')
+;SELECT SUBSTRING('master:t2', 1, 7 - 1)
+;SELECT SUBSTRING('master:t2', 7 + 1)
+;SELECT LOCATE('.', 't2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 10 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW SLAVE STATUS
+;SHOW SLAVE STATUS
+;SELECT SOURCE_POS_WAIT('master-bin.000001', 83832, 300)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('slave,master,', ',', 1)
+;SELECT SUBSTRING('slave,master,', LENGTH('slave') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;

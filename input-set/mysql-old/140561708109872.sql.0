@@ -1,0 +1,7 @@
+SELECT COUNT(*)>=1 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_x_gap' and LOCK_STATUS='WAITING'
+;SELECT COUNT(*)=0 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_x_gap' and LOCK_STATUS='WAITING'
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 1 <= 1
+;

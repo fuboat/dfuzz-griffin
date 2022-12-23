@@ -1,0 +1,225 @@
+SELECT password_last_changed FROM mysql.user WHERE Host='localhost' AND User='mysql.sys'
+;SELECT Timestamp from mysql.tables_priv WHERE Host='localhost' AND Db='sys' AND User='mysql.sys' AND Table_name='sys_config'
+;SELECT count(plugin_status)=0 FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT plugin_status!='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT mysqlx_reset_global_status_variables() = 1
+;SELECT @@datadir
+;SELECT LOCATE(']', '[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;')
+;SELECT 60 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', 1, 60), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', 1 + 1, 60 - 1 - 1))
+;SELECT IF('SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"'), 0)
+;SELECT 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"'
+;SELECT CONCAT('SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"
+;SELECT QUOTE(REPLACE('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', CONCAT('[', 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1;', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1;')
+;SELECT '1 = 1;'
+;SELECT 1 = 1;
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT mysqlx_reset_global_status_variables() = 1
+;SELECT LOCATE(']', '[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;')
+;SELECT 60 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', 1, 60), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', 1 + 1, 60 - 1 - 1))
+;SELECT IF('SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"'), 0)
+;SELECT 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"'
+;SELECT CONCAT('SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"
+;SELECT QUOTE(REPLACE('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', CONCAT('[', 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1;', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1;')
+;SELECT '1 = 1;'
+;SELECT 1 = 1;
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT password_last_changed from mysql.user where user='mysql.session'
+;SELECT timestamp from mysql.tables_priv where user='mysql.session'
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;select @@datadir
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;')
+;SELECT 60 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', 1, 60), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', 1 + 1, 60 - 1 - 1))
+;SELECT IF('SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"'), 0)
+;SELECT 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"'
+;SELECT CONCAT('SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"
+;SELECT QUOTE(REPLACE('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', CONCAT('[', 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1;', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1;')
+;SELECT '1 = 1;'
+;SELECT 1 = 1;
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;')
+;SELECT 60 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', 1, 60), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', 1 + 1, 60 - 1 - 1))
+;SELECT IF('SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"'), 0)
+;SELECT 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"'
+;SELECT CONCAT('SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"
+;SELECT QUOTE(REPLACE('[SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"] = 1;', CONCAT('[', 'SELECT COUNT(*) FROM mysql.user WHERE user="mysql.session"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1;', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1;')
+;SELECT '1 = 1;'
+;SELECT 1 = 1;
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT mysqlx_reset_global_status_variables() = 1
+;SELECT LENGTH("0") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions'", LENGTH("'Mysqlx_sessions'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("0", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("0", LENGTH("0") + 2))
+;SELECT VARIABLE_VALUE = 0
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions'
+;SELECT closed=accepted FROM
+(SELECT VARIABLE_VALUE as closed
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = "Mysqlx_connections_closed") as t1,
+(SELECT VARIABLE_VALUE as accepted
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = "Mysqlx_connections_accepted") as t2
+;

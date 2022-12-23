@@ -1,0 +1,35 @@
+SELECT "This is mysqltest's connection 'master'"
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT REPEAT('.', 3 - 1)
+;SELECT SUBSTRING_INDEX('server_1,server_1,default,', ',', 1)
+;SELECT SUBSTRING('server_1,server_1,default,', LENGTH('server_1') + 2)
+;SELECT @@GLOBAL.GTID_EXECUTED
+;SELECT LOCATE('.', 'db.t1')
+;SELECT SUBSTRING('db.t1', 1, 3 - 1)
+;SELECT SUBSTRING('db.t1', 3 + 1)
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'db' AND
+                  table_name = 't1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 5 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'db' AND
+                  table_name = 't1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:db.t1', ',', 1)
+;SELECT SUBSTRING('slave:db.t1', LENGTH('slave:db.t1') + 2)
+;SELECT LOCATE(':', 'slave:db.t1')
+;SELECT SUBSTRING('slave:db.t1', 1, 6 - 1)
+;SELECT SUBSTRING('slave:db.t1', 6 + 1)
+;

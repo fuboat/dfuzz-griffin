@@ -1,0 +1,11 @@
+SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "alter table t1 add column c4 int"
+;select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "alter table t1 add column c4 int"
+;SHOW WARNINGS
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 1 <= 1
+;

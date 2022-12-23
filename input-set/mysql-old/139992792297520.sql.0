@@ -1,0 +1,1077 @@
+SELECT CONVERT(@@version_compile_os using latin1) IN ("Win32", "Win64", "Windows")
+;SELECT COUNT(*)=0 as `running_threads` from performance_schema.threads ;
+;SELECT count(plugin_status)=0 FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT plugin_status!='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT mysqlx_reset_global_status_variables() = 1
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 127 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 127), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 127 - 1 - 1))
+;SELECT IF('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "localhost,127.0.0.1"] = 1')
+;SELECT 61 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "localhost,127.0.0.1"] = 1', 1, 61), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "localhost,127.0.0.1"] = 1', 1 + 1, 61 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "localhost,127.0.0.1"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "localhost,127.0.0.1"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "localhost,127.0.0.1"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "localhost,127.0.0.1"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "localhost,127.0.0.1"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "localhost,127.0.0.1"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "localhost,127.0.0.1"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE = 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 127 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 127), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 127 - 1 - 1))
+;SELECT IF('SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "localhost,distanthost"] = 1')
+;SELECT 63 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "localhost,distanthost"] = 1', 1, 63), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "localhost,distanthost"] = 1', 1 + 1, 63 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "localhost,distanthost"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "localhost,distanthost"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "localhost,distanthost"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "localhost,distanthost"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "localhost,distanthost"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "localhost,distanthost"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "localhost,distanthost"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE = 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 127 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 127), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 127 - 1 - 1))
+;SELECT IF('SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "UNDEFINED" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "otherhost,anotherhost"] = 1')
+;SELECT 63 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "otherhost,anotherhost"] = 1', 1, 63), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "otherhost,anotherhost"] = 1', 1 + 1, 63 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "otherhost,anotherhost"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "otherhost,anotherhost"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "otherhost,anotherhost"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "otherhost,anotherhost"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "otherhost,anotherhost"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "otherhost,anotherhost"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "otherhost,anotherhost"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 127 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 127), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 127 - 1 - 1))
+;SELECT IF('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "*,localhost"] = 1')
+;SELECT 53 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "*,localhost"] = 1', 1, 53), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "*,localhost"] = 1', 1 + 1, 53 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "*,localhost"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "*,localhost"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "*,localhost"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "*,localhost"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "*,localhost"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "*,localhost"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "*,localhost"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 127 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 127), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 127 - 1 - 1))
+;SELECT IF('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "0.0.0.0,localhost"] = 1')
+;SELECT 59 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "0.0.0.0,localhost"] = 1', 1, 59), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "0.0.0.0,localhost"] = 1', 1 + 1, 59 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "0.0.0.0,localhost"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "0.0.0.0,localhost"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "0.0.0.0,localhost"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "0.0.0.0,localhost"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "0.0.0.0,localhost"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "0.0.0.0,localhost"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "0.0.0.0,localhost"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 127 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 127), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 127 - 1 - 1))
+;SELECT IF('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = ",localhost"] = 1')
+;SELECT 52 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = ",localhost"] = 1', 1, 52), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = ",localhost"] = 1', 1 + 1, 52 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = ",localhost"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = ",localhost"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = ",localhost"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = ",localhost"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = ",localhost"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = ",localhost"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = ",localhost"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 127 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 127), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 127 - 1 - 1))
+;SELECT IF('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "localhost/,localhost"] = 1')
+;SELECT 62 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "localhost/,localhost"] = 1', 1, 62), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "localhost/,localhost"] = 1', 1 + 1, 62 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "localhost/,localhost"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "localhost/,localhost"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "localhost/,localhost"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "localhost/,localhost"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "localhost/,localhost"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "localhost/,localhost"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "localhost/,localhost"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 127 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 127), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 127 - 1 - 1))
+;SELECT IF('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "*/wrong,localhost"] = 1')
+;SELECT 59 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "*/wrong,localhost"] = 1', 1, 59), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "*/wrong,localhost"] = 1', 1 + 1, 59 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "*/wrong,localhost"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "*/wrong,localhost"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "*/wrong,localhost"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "*/wrong,localhost"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "*/wrong,localhost"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "*/wrong,localhost"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "*/wrong,localhost"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 127 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 127), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 127 - 1 - 1))
+;SELECT IF('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "localhost/wrong,localhost"] = 1')
+;SELECT 67 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "localhost/wrong,localhost"] = 1', 1, 67), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "localhost/wrong,localhost"] = 1', 1 + 1, 67 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "localhost/wrong,localhost"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "localhost/wrong,localhost"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "localhost/wrong,localhost"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "localhost/wrong,localhost"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "localhost/wrong,localhost"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "localhost/wrong,localhost"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "localhost/wrong,localhost"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 127 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 127), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 127 - 1 - 1))
+;SELECT IF('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "127.0.0.1" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "distanthost,localhost"] = 1')
+;SELECT 63 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "distanthost,localhost"] = 1', 1, 63), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "distanthost,localhost"] = 1', 1 + 1, 63 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "distanthost,localhost"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "distanthost,localhost"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "distanthost,localhost"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "distanthost,localhost"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "distanthost,localhost"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "distanthost,localhost"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "distanthost,localhost"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT GROUP_CONCAT(ip SEPARATOR ',') FROM test.ip
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT count(*) > 0 AS value FROM test.ip WHERE LOCATE(ip, @MYSQLX_ADDRESSES) > 0] = 1')
+;SELECT 83 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT count(*) > 0 AS value FROM test.ip WHERE LOCATE(ip, @MYSQLX_ADDRESSES) > 0] = 1', 1, 83), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT count(*) > 0 AS value FROM test.ip WHERE LOCATE(ip, @MYSQLX_ADDRESSES) > 0] = 1', 1 + 1, 83 - 1 - 1))
+;SELECT IF('SELECT count(*) > 0 AS value FROM test.ip WHERE LOCATE(ip, @MYSQLX_ADDRESSES) > 0' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT count(*) > 0 AS value FROM test.ip WHERE LOCATE(ip, @MYSQLX_ADDRESSES) > 0'), 0)
+;SELECT 'SELECT count(*) > 0 AS value FROM test.ip WHERE LOCATE(ip, @MYSQLX_ADDRESSES) > 0'
+;SELECT CONCAT('SELECT count(*) > 0 AS value FROM test.ip WHERE LOCATE(ip, @MYSQLX_ADDRESSES) > 0', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT count(*) > 0 AS value FROM test.ip WHERE LOCATE(ip, @MYSQLX_ADDRESSES) > 0
+;SELECT QUOTE(REPLACE('[SELECT count(*) > 0 AS value FROM test.ip WHERE LOCATE(ip, @MYSQLX_ADDRESSES) > 0] = 1', CONCAT('[', 'SELECT count(*) > 0 AS value FROM test.ip WHERE LOCATE(ip, @MYSQLX_ADDRESSES) > 0', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "127.0.0.1"] = 1')
+;SELECT 51 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "127.0.0.1"] = 1', 1, 51), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "127.0.0.1"] = 1', 1 + 1, 51 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "127.0.0.1"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "127.0.0.1"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "127.0.0.1"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "127.0.0.1"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "127.0.0.1"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "127.0.0.1"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "127.0.0.1"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LOCATE(']', '[SELECT variable_value = "::" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1')
+;SELECT 120 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT variable_value = "::" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1, 120), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT variable_value = "::" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', 1 + 1, 120 - 1 - 1))
+;SELECT IF('SELECT variable_value = "::" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT variable_value = "::" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'), 0)
+;SELECT 'SELECT variable_value = "::" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"'
+;SELECT CONCAT('SELECT variable_value = "::" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT variable_value = "::" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"
+;SELECT QUOTE(REPLACE('[SELECT variable_value = "::" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"] = 1', CONCAT('[', 'SELECT variable_value = "::" AS result FROM performance_schema.global_status WHERE variable_name LIKE "Mysqlx_address"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;SELECT LOCATE(']', '[SELECT @@global.Mysqlx_bind_address = "*"] = 1')
+;SELECT 43 - LENGTH(SUBSTRING_INDEX(SUBSTR('[SELECT @@global.Mysqlx_bind_address = "*"] = 1', 1, 43), '[', -1))
+;SELECT QUOTE(SUBSTRING('[SELECT @@global.Mysqlx_bind_address = "*"] = 1', 1 + 1, 43 - 1 - 1))
+;SELECT IF('SELECT @@global.Mysqlx_bind_address = "*"' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT @@global.Mysqlx_bind_address = "*"'), 0)
+;SELECT 'SELECT @@global.Mysqlx_bind_address = "*"'
+;SELECT CONCAT('SELECT @@global.Mysqlx_bind_address = "*"', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT @@global.Mysqlx_bind_address = "*"
+;SELECT QUOTE(REPLACE('[SELECT @@global.Mysqlx_bind_address = "*"] = 1', CONCAT('[', 'SELECT @@global.Mysqlx_bind_address = "*"', ']'), '1'))
+;SELECT QUOTE(REPLACE('1 = 1', '<1>', '1'))
+;SELECT LOCATE(']', '1 = 1')
+;SELECT '1 = 1'
+;SELECT 1 = 1
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('default,default,', ',', 1)
+;SELECT SUBSTRING('default,default,', LENGTH('default') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;

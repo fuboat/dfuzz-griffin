@@ -1,0 +1,4 @@
+SELECT COUNT(*) = 1 FROM information_schema.processlist
+WHERE state = "Waiting for table metadata lock" AND
+info = "ALTER VIEW v1 AS SELECT 2 FROM t2"
+;

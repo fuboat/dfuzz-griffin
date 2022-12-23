@@ -1,0 +1,12 @@
+create table if not exists stb (ts timestamp, k int) tags (a int);
+show stables;
+create table ct1 using stb tags(1000);
+create table ct2 using stb tags(2000);
+create table ct3 using stb tags(3000);
+show tables;
+create stream s1 trigger at_once into outstb as select _wstart, min(k), max(k), sum(k) as sum_alias from ct1 interval(10m);
+show stables;
+insert into ct1 values('2022-05-08 03:42:00.000', 234);
+select `_wstart`,`min(k)`,`max(k)`,sum_alias from outstb;
+insert into ct1 values('2022-05-08 03:57:00.000', -111);
+select `_wstart`,`min(k)`,`max(k)`,sum_alias from outstb;

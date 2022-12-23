@@ -1,0 +1,732 @@
+SELECT count(plugin_status)=0 FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT plugin_status!='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT mysqlx_reset_global_status_variables() = 1
+;SELECT LENGTH("1, 1") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_connections_closed',
+'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_connections_closed',
+'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1, 1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1, 1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT LENGTH("0, 3") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("0, 3", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("0, 3", LENGTH("0") + 2))
+;SELECT VARIABLE_VALUE = 0
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("3", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("3", LENGTH("3") + 2))
+;SELECT VARIABLE_VALUE = 3
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("0, 4") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("0, 4", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("0, 4", LENGTH("0") + 2))
+;SELECT VARIABLE_VALUE = 0
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("4", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("4", LENGTH("4") + 2))
+;SELECT VARIABLE_VALUE = 4
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("0") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions'", LENGTH("'Mysqlx_sessions'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("0", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("0", LENGTH("0") + 2))
+;SELECT VARIABLE_VALUE = 0
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions'
+;SELECT closed=accepted FROM
+(SELECT VARIABLE_VALUE as closed
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = "Mysqlx_connections_closed") as t1,
+(SELECT VARIABLE_VALUE as accepted
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = "Mysqlx_connections_accepted") as t2
+;SELECT LENGTH("2, 4") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_rejected'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2, 4", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2, 4", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_rejected'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("4", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("4", LENGTH("4") + 2))
+;SELECT VARIABLE_VALUE = 4
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LENGTH("1,1") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_connections_closed',
+'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_connections_closed',
+'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1,1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1,1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT LENGTH("1, 2") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_rejected'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1, 2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1, 2", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_rejected'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("2, 3") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_rejected'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2, 3", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2, 3", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_rejected'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("3", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("3", LENGTH("3") + 2))
+;SELECT VARIABLE_VALUE = 3
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("3, 4") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_rejected'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("3, 4", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("3, 4", LENGTH("3") + 2))
+;SELECT VARIABLE_VALUE = 3
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_rejected'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("4", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("4", LENGTH("4") + 2))
+;SELECT VARIABLE_VALUE = 4
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("4, 5") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_rejected'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("4, 5", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("4, 5", LENGTH("4") + 2))
+;SELECT VARIABLE_VALUE = 4
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_rejected'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("5", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("5", LENGTH("5") + 2))
+;SELECT VARIABLE_VALUE = 5
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("5, 6") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_rejected'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("5, 6", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("5, 6", LENGTH("5") + 2))
+;SELECT VARIABLE_VALUE = 5
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_rejected'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("6", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("6", LENGTH("6") + 2))
+;SELECT VARIABLE_VALUE = 6
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("2, 7") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2, 7", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2, 7", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("7", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("7", LENGTH("7") + 2))
+;SELECT VARIABLE_VALUE = 7
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("3, 8") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("3, 8", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("3, 8", LENGTH("3") + 2))
+;SELECT VARIABLE_VALUE = 3
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("8", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("8", LENGTH("8") + 2))
+;SELECT VARIABLE_VALUE = 8
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LENGTH("1, 1") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1, 1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1, 1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("2, 2") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2, 2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2, 2", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LENGTH("1, 1") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1, 1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1, 1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("2, 2") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2, 2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2, 2", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LENGTH("1, 1") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_rejected',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_rejected'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1, 1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1, 1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_rejected'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT LENGTH("1, 2") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1, 2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1, 2", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LENGTH("1, 1") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1, 1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1, 1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LENGTH("1, 1") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed',
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1, 1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1, 1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("
+'Mysqlx_connections_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("
+'Mysqlx_connections_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("1", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("1", LENGTH("1") + 2))
+;SELECT VARIABLE_VALUE = 1
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LENGTH("2, 2, 2") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_connections_closed', 'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_connections_closed', 'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2, 2, 2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2, 2, 2", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_connections_accepted'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2, 2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2, 2", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_accepted'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("2", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("2", LENGTH("2") + 2))
+;SELECT VARIABLE_VALUE = 2
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LENGTH("3, 3, 3") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_connections_closed', 'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_connections_closed', 'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("3, 3, 3", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("3, 3, 3", LENGTH("3") + 2))
+;SELECT VARIABLE_VALUE = 3
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_connections_accepted'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("3, 3", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("3, 3", LENGTH("3") + 2))
+;SELECT VARIABLE_VALUE = 3
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_accepted'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("3", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("3", LENGTH("3") + 2))
+;SELECT VARIABLE_VALUE = 3
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT LENGTH("6, 6, 6") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_connections_closed', 'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_connections_closed', 'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("6, 6, 6", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("6, 6, 6", LENGTH("6") + 2))
+;SELECT VARIABLE_VALUE = 6
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_connections_accepted'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("6, 6", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("6, 6", LENGTH("6") + 2))
+;SELECT VARIABLE_VALUE = 6
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_accepted'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("6", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("6", LENGTH("6") + 2))
+;SELECT VARIABLE_VALUE = 6
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT LENGTH("10, 10, 10") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_connections_closed', 'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_connections_closed', 'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_connections_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("10, 10, 10", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("10, 10, 10", LENGTH("10") + 2))
+;SELECT VARIABLE_VALUE = 10
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_closed'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_connections_accepted', 'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_connections_accepted'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("10, 10", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("10, 10", LENGTH("10") + 2))
+;SELECT VARIABLE_VALUE = 10
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_connections_accepted'
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions_closed'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions_closed'", LENGTH("'Mysqlx_sessions_closed'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("10", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("10", LENGTH("10") + 2))
+;SELECT VARIABLE_VALUE = 10
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions_closed'
+;SELECT LENGTH("0") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions'", LENGTH("'Mysqlx_sessions'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("0", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("0", LENGTH("0") + 2))
+;SELECT VARIABLE_VALUE = 0
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions'
+;SELECT closed=accepted FROM
+(SELECT VARIABLE_VALUE as closed
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = "Mysqlx_connections_closed") as t1,
+(SELECT VARIABLE_VALUE as accepted
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = "Mysqlx_connections_accepted") as t2
+;SELECT LENGTH("0") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions'", LENGTH("'Mysqlx_sessions'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("0", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("0", LENGTH("0") + 2))
+;SELECT VARIABLE_VALUE = 0
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions'
+;SELECT closed=accepted FROM
+(SELECT VARIABLE_VALUE as closed
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = "Mysqlx_connections_closed") as t1,
+(SELECT VARIABLE_VALUE as accepted
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = "Mysqlx_connections_accepted") as t2
+;SELECT @@server_id
+;select convert(@@version_compile_machine using latin1) IN ('sparc')
+;SHOW VARIABLES LIKE 'pid_file'
+;SHOW VARIABLES LIKE 'core_file'
+;SHOW VARIABLES LIKE 'datadir'
+;SELECT plugin_status='ACTIVE' FROM information_schema.plugins WHERE plugin_name LIKE 'mysqlx'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT LENGTH("0") = 0
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("'Mysqlx_sessions'", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("'Mysqlx_sessions'", LENGTH("'Mysqlx_sessions'") + 2))
+;SELECT TRIM(REPLACE(SUBSTRING_INDEX("0", ",", 1),"\n",""))
+;SELECT TRIM(SUBSTRING("0", LENGTH("0") + 2))
+;SELECT VARIABLE_VALUE = 0
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = 'Mysqlx_sessions'
+;SELECT closed=accepted FROM
+(SELECT VARIABLE_VALUE as closed
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = "Mysqlx_connections_closed") as t1,
+(SELECT VARIABLE_VALUE as accepted
+FROM  performance_schema.global_status
+WHERE VARIABLE_NAME = "Mysqlx_connections_accepted") as t2
+;

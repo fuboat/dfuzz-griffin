@@ -1,0 +1,14 @@
+create table d1.t1 (ts timestamp, i int);;
+create table d1.t2 (ts timestamp, i int);;
+create table d1.t3 (ts timestamp, i int);;
+create table d1.t4 (ts timestamp, i int);;
+show d1.tables;
+show d1.vgroups;
+drop table d1.t1;
+show d1.tables;
+show d1.vgroups;
+drop table d1.t2;
+drop table d1.t3;
+drop table d1.t4;
+show d1.tables;
+show d1.vgroups;

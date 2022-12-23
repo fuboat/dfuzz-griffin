@@ -1,0 +1,15 @@
+create table tb (ts timestamp, a int);
+insert into tb values(now-30d, -28);
+insert into tb values(now-27d, -27);
+insert into tb values(now-26d, -26);
+select count(a) from tb;
+alter table tb add column b smallint;
+insert into tb values(now-25d, -25, 0);
+insert into tb values(now-22d, -24, 1);
+insert into tb values(now-20d, -23, 2);
+select count(b) from tb;
+insert into tb values(now-23d, -23, 0);
+insert into tb values(now-21d, -21, 0);
+select count(b) from tb;
+insert into tb values(now-29d, -29, 0);
+select count(b) from tb;

@@ -1,0 +1,133 @@
+SELECT "This is mysqltest's connection 'slave'"
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT REPEAT('.', 3 - 1)
+;SELECT SUBSTRING_INDEX('server_1,server_1,default,', ',', 1)
+;SELECT SUBSTRING('server_1,server_1,default,', LENGTH('server_1') + 2)
+;SHOW WARNINGS
+;select source_pos_wait('master-bin.000001', 57321, 300)
+;select source_pos_wait('master-bin.000001', 57321, 300)
+;SELECT LOCATE(',', 'master:tstmt, master:tproc, master:tfunc, master:ttrig, master:tprep, slave:tstmt, slave:tproc, slave:tfunc, slave:ttrig, slave:tprep') = 0
+;SELECT REPLACE('master:tstmt, master:tproc, master:tfunc, master:ttrig, master:tprep, slave:tstmt, slave:tproc, slave:tfunc, slave:ttrig, slave:tprep', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:tstmt,master:tproc,master:tfunc,master:ttrig,master:tprep,slave:tstmt,slave:tproc,slave:tfunc,slave:ttrig,slave:tprep', ',', 1)
+;SELECT SUBSTRING('master:tstmt,master:tproc,master:tfunc,master:ttrig,master:tprep,slave:tstmt,slave:tproc,slave:tfunc,slave:ttrig,slave:tprep', LENGTH('master:tstmt') + 2)
+;SELECT LOCATE(':', 'master:tstmt')
+;SELECT SUBSTRING('master:tstmt', 1, 7 - 1)
+;SELECT SUBSTRING('master:tstmt', 7 + 1)
+;SELECT LOCATE('.', 'tstmt')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'tstmt' AND
+                  column_type != 'JSON'
+                  
+;SELECT 18 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'tstmt' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:tproc,slave:tfunc,slave:ttrig,slave:tprep', ',', 1)
+;SELECT SUBSTRING('slave:tproc,slave:tfunc,slave:ttrig,slave:tprep', LENGTH('slave:tproc') + 2)
+;SELECT LOCATE(':', 'slave:tproc')
+;SELECT SUBSTRING('slave:tproc', 1, 6 - 1)
+;SELECT SUBSTRING('slave:tproc', 6 + 1)
+;SELECT LOCATE('.', 'tproc')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'tproc' AND
+                  column_type != 'JSON'
+                  
+;SELECT 18 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'tproc' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:tfunc,slave:ttrig,slave:tprep', ',', 1)
+;SELECT SUBSTRING('slave:tfunc,slave:ttrig,slave:tprep', LENGTH('slave:tfunc') + 2)
+;SELECT LOCATE(':', 'slave:tfunc')
+;SELECT SUBSTRING('slave:tfunc', 1, 6 - 1)
+;SELECT SUBSTRING('slave:tfunc', 6 + 1)
+;SELECT LOCATE('.', 'tfunc')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'tfunc' AND
+                  column_type != 'JSON'
+                  
+;SELECT 18 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'tfunc' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:ttrig,slave:tprep', ',', 1)
+;SELECT SUBSTRING('slave:ttrig,slave:tprep', LENGTH('slave:ttrig') + 2)
+;SELECT LOCATE(':', 'slave:ttrig')
+;SELECT SUBSTRING('slave:ttrig', 1, 6 - 1)
+;SELECT SUBSTRING('slave:ttrig', 6 + 1)
+;SELECT LOCATE('.', 'ttrig')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'ttrig' AND
+                  column_type != 'JSON'
+                  
+;SELECT 18 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'ttrig' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:tprep', ',', 1)
+;SELECT SUBSTRING('slave:tprep', LENGTH('slave:tprep') + 2)
+;SELECT LOCATE(':', 'slave:tprep')
+;SELECT SUBSTRING('slave:tprep', 1, 6 - 1)
+;SELECT SUBSTRING('slave:tprep', 6 + 1)
+;SELECT LOCATE('.', 'tprep')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'tprep' AND
+                  column_type != 'JSON'
+                  
+;SELECT 18 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'tprep' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('slave,', ',', 1)
+;SELECT SUBSTRING('slave,', LENGTH('slave') + 2)
+;SHOW WARNINGS
+;select source_pos_wait('master-bin.000001', 59114, 300)
+;

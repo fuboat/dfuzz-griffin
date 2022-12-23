@@ -1,0 +1,286 @@
+SELECT JSON_LENGTH('["Mercury", "Venus", "Earth", "Mars" ]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Mercury", "Venus", "Earth", "Mars" ]', '$[0]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Mercury", "Venus", "Earth", "Mars" ]', '$[1]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Mercury", "Venus", "Earth", "Mars" ]', '$[2]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Mercury", "Venus", "Earth", "Mars" ]', '$[3]'))
+;SELECT JSON_LENGTH('[
+["Afghanistan", "Bangladesh", "Cambodia"],
+["Albania", "Belgium", "Cyprus"],
+["Argentina", "Bolivia", "Colombia"],
+["Angola", "Burundi", "Cameroon"]
+]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+["Afghanistan", "Bangladesh", "Cambodia"],
+["Albania", "Belgium", "Cyprus"],
+["Argentina", "Bolivia", "Colombia"],
+["Angola", "Burundi", "Cameroon"]
+]', '$[0]'))
+;SELECT JSON_LENGTH('["Afghanistan", "Bangladesh", "Cambodia"]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Afghanistan", "Bangladesh", "Cambodia"]', '$[0]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Afghanistan", "Bangladesh", "Cambodia"]', '$[1]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Afghanistan", "Bangladesh", "Cambodia"]', '$[2]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+["Afghanistan", "Bangladesh", "Cambodia"],
+["Albania", "Belgium", "Cyprus"],
+["Argentina", "Bolivia", "Colombia"],
+["Angola", "Burundi", "Cameroon"]
+]', '$[1]'))
+;SELECT JSON_LENGTH('["Albania", "Belgium", "Cyprus"]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Albania", "Belgium", "Cyprus"]', '$[0]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Albania", "Belgium", "Cyprus"]', '$[1]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Albania", "Belgium", "Cyprus"]', '$[2]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+["Afghanistan", "Bangladesh", "Cambodia"],
+["Albania", "Belgium", "Cyprus"],
+["Argentina", "Bolivia", "Colombia"],
+["Angola", "Burundi", "Cameroon"]
+]', '$[2]'))
+;SELECT JSON_LENGTH('["Argentina", "Bolivia", "Colombia"]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Argentina", "Bolivia", "Colombia"]', '$[0]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Argentina", "Bolivia", "Colombia"]', '$[1]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Argentina", "Bolivia", "Colombia"]', '$[2]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+["Afghanistan", "Bangladesh", "Cambodia"],
+["Albania", "Belgium", "Cyprus"],
+["Argentina", "Bolivia", "Colombia"],
+["Angola", "Burundi", "Cameroon"]
+]', '$[3]'))
+;SELECT JSON_LENGTH('["Angola", "Burundi", "Cameroon"]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Angola", "Burundi", "Cameroon"]', '$[0]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Angola", "Burundi", "Cameroon"]', '$[1]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["Angola", "Burundi", "Cameroon"]', '$[2]'))
+;SELECT UUID()
+;SELECT JSON_REMOVE('{ "name": "Madagascar", "capital": "Antananarivo" }', '$."name"', '$."capital"') != CAST('{}' AS JSON)
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{ "name": "Madagascar", "capital": "Antananarivo" }', '$."name"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{ "name": "Madagascar", "capital": "Antananarivo" }', '$."capital"'))
+;SELECT JSON_REMOVE('{ "name": "Iceland", "capital": "Reykjavik" }', '$."name"', '$."capital"') != CAST('{}' AS JSON)
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{ "name": "Iceland", "capital": "Reykjavik" }', '$."name"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{ "name": "Iceland", "capital": "Reykjavik" }', '$."capital"'))
+;SELECT UUID()
+;SELECT JSON_LENGTH('[
+{
+"author": "Kerstin Ekman",
+"title": "Grand final i skojarbranschen"
+  },
+{
+"author": "Bjarne Stroustrup",
+"title": "The C++ Programming Language"
+  },
+{
+"author": "Pelle Holmberg and Hans Marklund",
+"title": "Nya svampboken"
+  }
+]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+{
+"author": "Kerstin Ekman",
+"title": "Grand final i skojarbranschen"
+  },
+{
+"author": "Bjarne Stroustrup",
+"title": "The C++ Programming Language"
+  },
+{
+"author": "Pelle Holmberg and Hans Marklund",
+"title": "Nya svampboken"
+  }
+]', '$[0]'))
+;SELECT JSON_REMOVE('{"title": "Grand final i skojarbranschen", "author": "Kerstin Ekman"}', '$."author"', '$."title"') != CAST('{}' AS JSON)
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"title": "Grand final i skojarbranschen", "author": "Kerstin Ekman"}', '$."author"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"title": "Grand final i skojarbranschen", "author": "Kerstin Ekman"}', '$."title"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+{
+"author": "Kerstin Ekman",
+"title": "Grand final i skojarbranschen"
+  },
+{
+"author": "Bjarne Stroustrup",
+"title": "The C++ Programming Language"
+  },
+{
+"author": "Pelle Holmberg and Hans Marklund",
+"title": "Nya svampboken"
+  }
+]', '$[1]'))
+;SELECT JSON_REMOVE('{"title": "The C++ Programming Language", "author": "Bjarne Stroustrup"}', '$."author"', '$."title"') != CAST('{}' AS JSON)
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"title": "The C++ Programming Language", "author": "Bjarne Stroustrup"}', '$."author"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"title": "The C++ Programming Language", "author": "Bjarne Stroustrup"}', '$."title"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+{
+"author": "Kerstin Ekman",
+"title": "Grand final i skojarbranschen"
+  },
+{
+"author": "Bjarne Stroustrup",
+"title": "The C++ Programming Language"
+  },
+{
+"author": "Pelle Holmberg and Hans Marklund",
+"title": "Nya svampboken"
+  }
+]', '$[2]'))
+;SELECT JSON_REMOVE('{"title": "Nya svampboken", "author": "Pelle Holmberg and Hans Marklund"}', '$."author"', '$."title"') != CAST('{}' AS JSON)
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"title": "Nya svampboken", "author": "Pelle Holmberg and Hans Marklund"}', '$."author"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"title": "Nya svampboken", "author": "Pelle Holmberg and Hans Marklund"}', '$."title"'))
+;SELECT UUID()
+;SELECT JSON_LENGTH('[
+{
+"name": "Apple",
+"fruit_color": "red",
+"flower_color": "white"
+  },
+{
+"name": "Tussilago",
+"flower_color": "yellow"
+  },
+{
+"name": "Chanterelle",
+"fruit_color": "yellow"
+  }
+]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+{
+"name": "Apple",
+"fruit_color": "red",
+"flower_color": "white"
+  },
+{
+"name": "Tussilago",
+"flower_color": "yellow"
+  },
+{
+"name": "Chanterelle",
+"fruit_color": "yellow"
+  }
+]', '$[0]'))
+;SELECT JSON_REMOVE('{"name": "Apple", "fruit_color": "red", "flower_color": "white"}', '$."name"', '$."fruit_color"', '$."flower_color"') != CAST('{}' AS JSON)
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"name": "Apple", "fruit_color": "red", "flower_color": "white"}', '$."name"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"name": "Apple", "fruit_color": "red", "flower_color": "white"}', '$."fruit_color"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"name": "Apple", "fruit_color": "red", "flower_color": "white"}', '$."flower_color"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+{
+"name": "Apple",
+"fruit_color": "red",
+"flower_color": "white"
+  },
+{
+"name": "Tussilago",
+"flower_color": "yellow"
+  },
+{
+"name": "Chanterelle",
+"fruit_color": "yellow"
+  }
+]', '$[1]'))
+;SELECT JSON_REMOVE('{"name": "Tussilago", "flower_color": "yellow"}', '$."name"', '$."fruit_color"', '$."flower_color"') != CAST('{}' AS JSON)
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"name": "Tussilago", "flower_color": "yellow"}', '$."name"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"name": "Tussilago", "flower_color": "yellow"}', '$."fruit_color"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"name": "Tussilago", "flower_color": "yellow"}', '$."flower_color"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+{
+"name": "Apple",
+"fruit_color": "red",
+"flower_color": "white"
+  },
+{
+"name": "Tussilago",
+"flower_color": "yellow"
+  },
+{
+"name": "Chanterelle",
+"fruit_color": "yellow"
+  }
+]', '$[2]'))
+;SELECT JSON_REMOVE('{"name": "Chanterelle", "fruit_color": "yellow"}', '$."name"', '$."fruit_color"', '$."flower_color"') != CAST('{}' AS JSON)
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"name": "Chanterelle", "fruit_color": "yellow"}', '$."name"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"name": "Chanterelle", "fruit_color": "yellow"}', '$."fruit_color"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{"name": "Chanterelle", "fruit_color": "yellow"}', '$."flower_color"'))
+;SELECT UUID()
+;SELECT JSON_LENGTH('[
+{ "species": "ant", "color": "brown", "legs": 6 },
+{ "species": "bear", "color": "black" },
+{ "species": "cat", "color": "orange" }
+]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+{ "species": "ant", "color": "brown", "legs": 6 },
+{ "species": "bear", "color": "black" },
+{ "species": "cat", "color": "orange" }
+]', '$[0]'))
+;SELECT JSON_REMOVE('{"legs": 6, "color": "brown", "species": "ant"}', '$."species"', '$."legs"', '$."color"') != CAST('{}' AS JSON)
+;SELECT IF(JSON_CONTAINS_PATH('{"legs": 6, "color": "brown", "species": "ant"}', 'all', '$."species"'), JSON_UNQUOTE(JSON_EXTRACT('{"legs": 6, "color": "brown", "species": "ant"}', '$."species"')), 'e077159a-a179-11ec-a03a-0242ac110007')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT(IF(JSON_CONTAINS_PATH('{"legs": 6, "color": "brown", "species": "ant"}', 'all', '$."legs"'), '{"legs": 6, "color": "brown", "species": "ant"}', '{"legs": 4}'), '$."legs"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT(IF(JSON_CONTAINS_PATH('{"legs": 6, "color": "brown", "species": "ant"}', 'all', '$."color"'), '{"legs": 6, "color": "brown", "species": "ant"}', '{"legs": 4}'), '$."color"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+{ "species": "ant", "color": "brown", "legs": 6 },
+{ "species": "bear", "color": "black" },
+{ "species": "cat", "color": "orange" }
+]', '$[1]'))
+;SELECT JSON_REMOVE('{"color": "black", "species": "bear"}', '$."species"', '$."legs"', '$."color"') != CAST('{}' AS JSON)
+;SELECT IF(JSON_CONTAINS_PATH('{"color": "black", "species": "bear"}', 'all', '$."species"'), JSON_UNQUOTE(JSON_EXTRACT('{"color": "black", "species": "bear"}', '$."species"')), 'e077159a-a179-11ec-a03a-0242ac110007')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT(IF(JSON_CONTAINS_PATH('{"color": "black", "species": "bear"}', 'all', '$."legs"'), '{"color": "black", "species": "bear"}', '{"legs": 4}'), '$."legs"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT(IF(JSON_CONTAINS_PATH('{"color": "black", "species": "bear"}', 'all', '$."color"'), '{"color": "black", "species": "bear"}', '{"legs": 4}'), '$."color"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('[
+{ "species": "ant", "color": "brown", "legs": 6 },
+{ "species": "bear", "color": "black" },
+{ "species": "cat", "color": "orange" }
+]', '$[2]'))
+;SELECT JSON_REMOVE('{"color": "orange", "species": "cat"}', '$."species"', '$."legs"', '$."color"') != CAST('{}' AS JSON)
+;SELECT IF(JSON_CONTAINS_PATH('{"color": "orange", "species": "cat"}', 'all', '$."species"'), JSON_UNQUOTE(JSON_EXTRACT('{"color": "orange", "species": "cat"}', '$."species"')), 'e077159a-a179-11ec-a03a-0242ac110007')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT(IF(JSON_CONTAINS_PATH('{"color": "orange", "species": "cat"}', 'all', '$."legs"'), '{"color": "orange", "species": "cat"}', '{"legs": 4}'), '$."legs"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT(IF(JSON_CONTAINS_PATH('{"color": "orange", "species": "cat"}', 'all', '$."color"'), '{"color": "orange", "species": "cat"}', '{"legs": 4}'), '$."color"'))
+;SELECT UUID()
+;SELECT JSON_REMOVE('{
+"first": "Ain\'t Talkin\'",
+"second": "Don\'t Think Twice, It\'s All Right",
+"third": "It Ain\'t Me, Babe",
+"fourth": "Rollin\' and Tumblin\'",
+"fifth": "Where are you?"
+}', '$."first"', '$."second"', '$."third"', '$."fourth"', '$."fifth"') != CAST('{}' AS JSON)
+;SELECT JSON_EXTRACT('{
+"first": "Ain\'t Talkin\'",
+"second": "Don\'t Think Twice, It\'s All Right",
+"third": "It Ain\'t Me, Babe",
+"fourth": "Rollin\' and Tumblin\'",
+"fifth": "Where are you?"
+}', '$."first"')
+;SELECT JSON_EXTRACT('{
+"first": "Ain\'t Talkin\'",
+"second": "Don\'t Think Twice, It\'s All Right",
+"third": "It Ain\'t Me, Babe",
+"fourth": "Rollin\' and Tumblin\'",
+"fifth": "Where are you?"
+}', '$."second"')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{
+"first": "Ain\'t Talkin\'",
+"second": "Don\'t Think Twice, It\'s All Right",
+"third": "It Ain\'t Me, Babe",
+"fourth": "Rollin\' and Tumblin\'",
+"fifth": "Where are you?"
+}', '$."third"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{
+"first": "Ain\'t Talkin\'",
+"second": "Don\'t Think Twice, It\'s All Right",
+"third": "It Ain\'t Me, Babe",
+"fourth": "Rollin\' and Tumblin\'",
+"fifth": "Where are you?"
+}', '$."fourth"'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('{
+"first": "Ain\'t Talkin\'",
+"second": "Don\'t Think Twice, It\'s All Right",
+"third": "It Ain\'t Me, Babe",
+"fourth": "Rollin\' and Tumblin\'",
+"fifth": "Where are you?"
+}', '$."fifth"'))
+;SELECT JSON_LENGTH('["artichoke", "broccoli", "cauliflower", "durian"]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["artichoke", "broccoli", "cauliflower", "durian"]', '$[3]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["artichoke", "broccoli", "cauliflower", "durian"]', '$[2]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["artichoke", "broccoli", "cauliflower", "durian"]', '$[1]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["artichoke", "broccoli", "cauliflower", "durian"]', '$[0]'))
+;SELECT JSON_LENGTH('["artichoke", "broccoli", "cauliflower", "durian"]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["artichoke", "broccoli", "cauliflower", "durian"]', '$[0]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["artichoke", "broccoli", "cauliflower", "durian"]', '$[2]'))
+;SELECT JSON_LENGTH('["artichoke", "broccoli", "cauliflower", "durian"]')
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["artichoke", "broccoli", "cauliflower", "durian"]', '$[0]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["artichoke", "broccoli", "cauliflower", "durian"]', '$[1]'))
+;SELECT JSON_UNQUOTE(JSON_EXTRACT('["artichoke", "broccoli", "cauliflower", "durian"]', '$[3]'))
+;

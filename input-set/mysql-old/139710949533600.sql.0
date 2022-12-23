@@ -1,0 +1,99 @@
+SELECT "This is mysqltest's connection 'master'"
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT REPEAT('.', 3 - 1)
+;SELECT SUBSTRING_INDEX('server_1,server_1,default,', ',', 1)
+;SELECT SUBSTRING('server_1,server_1,default,', LENGTH('server_1') + 2)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT LOCATE(',', 'master:t0, slave:t0') = 0
+;SELECT REPLACE('master:t0, slave:t0', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t0,slave:t0', ',', 1)
+;SELECT SUBSTRING('master:t0,slave:t0', LENGTH('master:t0') + 2)
+;SELECT LOCATE(':', 'master:t0')
+;SELECT SUBSTRING('master:t0', 1, 7 - 1)
+;SELECT SUBSTRING('master:t0', 7 + 1)
+;SELECT LOCATE('.', 't0')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't0' AND
+                  column_type != 'JSON'
+                  
+;SELECT 14 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't0' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:t0', ',', 1)
+;SELECT SUBSTRING('slave:t0', LENGTH('slave:t0') + 2)
+;SELECT LOCATE(':', 'slave:t0')
+;SELECT SUBSTRING('slave:t0', 1, 6 - 1)
+;SELECT SUBSTRING('slave:t0', 6 + 1)
+;SELECT LOCATE(',', 'master:t1, slave:t1') = 0
+;SELECT REPLACE('master:t1, slave:t1', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('master:t1,slave:t1', ',', 1)
+;SELECT SUBSTRING('master:t1,slave:t1', LENGTH('master:t1') + 2)
+;SELECT LOCATE(':', 'master:t1')
+;SELECT SUBSTRING('master:t1', 1, 7 - 1)
+;SELECT SUBSTRING('master:t1', 7 + 1)
+;SELECT LOCATE('.', 't1')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 21 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 't1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:t1', ',', 1)
+;SELECT SUBSTRING('slave:t1', LENGTH('slave:t1') + 2)
+;SELECT LOCATE(':', 'slave:t1')
+;SELECT SUBSTRING('slave:t1', 1, 6 - 1)
+;SELECT SUBSTRING('slave:t1', 6 + 1)
+;

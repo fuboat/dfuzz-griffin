@@ -1,0 +1,54 @@
+SELECT @@resultset_metadata
+;SET @@session.resultset_metadata=XXX
+;SET @@global.resultset_metadata=NONE
+;SET @@session.resultset_metadata=NONE
+;SELECT 1, 2, 3
+;SELECT @@resultset_metadata
+;SELECT 1
+;SELECT 1/0
+;DROP TABLE IF EXISTS t
+;CREATE TABLE t(a INT, b varchar(20))
+;INSERT INTO t VALUES (0, '00'), (1, '01'), (100, '0100')
+;SELECT * FROM t
+;SELECT a FROM t
+;SELECT b FROM t
+;SELECT b, a FROM t
+;DROP PROCEDURE IF EXISTS p
+;CREATE PROCEDURE p() BEGIN   SELECT 1;   SELECT 1, 2, 3;   SELECT * FROM t; END
+;CALL p()
+;CALL p()
+;SET @@session.resultset_metadata=FULL
+;SELECT @@resultset_metadata
+;SELECT 1, 2, 3
+;SELECT 1
+;SELECT 1/0
+;SELECT * FROM t
+;SELECT a FROM t
+;SELECT b FROM t
+;SELECT b, a FROM t
+;CALL p()
+;CALL p()
+;DROP TABLE t
+;DROP PROCEDURE p
+;CREATE USER b32391415@localhost
+;GRANT ALL PRIVILEGES ON *.* TO b32391415@localhost
+;SELECT ATTR_NAME, ATTR_VALUE  FROM performance_schema.session_account_connect_attrs WHERE ATTR_NAME IN ('key1') AND  PROCESSLIST_ID = CONNECTION_ID() ORDER BY ATTR_NAME
+;set autocommit=1
+;DROP TABLE IF EXISTS test_table
+;CREATE TABLE test_table(col1 int)
+;INSERT INTO test_table values(10), (20), (30)
+;DROP TABLE IF EXISTS test_table1
+;CREATE TABLE test_table1(col1 int, col2 varchar(2048))
+;set autocommit=1
+;DROP TABLE IF EXISTS test_table
+;CREATE TABLE test_table(col1 int)
+;INSERT INTO test_table values(10), (20), (30)
+;LOCK TABLE test_table WRITE
+;UNLOCK TABLES
+;set autocommit=1
+;SELECT MD5(REPEAT('X',1048576))
+;set autocommit=1
+;SELECT MD5(REPEAT('X',1048576))
+;set autocommit=1
+;SELECT MD5(REPEAT('X',1048576))
+;

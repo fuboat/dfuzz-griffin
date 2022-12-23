@@ -1,0 +1,15 @@
+create table db.stb (ts timestamp, c1 int, c2 binary(4)) tags(t1 int, t2 binary(4)) comment "abd";
+alter table db.stb rename tag c2 c3;
+alter table db.stb rename tag c2 c3;
+alter table db.stb rename tag c1 c3;
+alter table db.stb rename tag ts c3;
+alter table db.stb rename tag t2 t1;
+alter table db.stb rename tag t2 t2;
+alter table db.stb rename tag t1 t2;
+create table db.ctb using db.stb tags(101, "123");
+insert into db.ctb values(now, 1, "1234");
+select * from db.stb;
+alter table db.stb rename tag t1 t3;
+select * from db.stb;
+select * from db.stb;
+describe db.ctb;

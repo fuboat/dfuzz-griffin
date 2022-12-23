@@ -1,0 +1,13 @@
+select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "insert t1 select * from t2"
+;select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "insert t1 select * from t2"
+;SELECT COUNT(*) = 1 FROM information_schema.processlist
+WHERE state = "Waiting for table metadata lock" AND info =
+"SELECT user.Select_priv FROM user, db WHERE user.user = db.user LIMIT 1"
+;select count(*) = 2 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "alter table t1 auto_increment=0"
+;

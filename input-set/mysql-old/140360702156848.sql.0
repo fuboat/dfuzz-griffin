@@ -1,0 +1,11 @@
+SELECT 0 + 0 + 0
+            + 0 > 0
+;select count(*) = 1 from performance_schema.threads
+where `TYPE`='FOREGROUND' and PROCESSLIST_USER like 'user1'
+  and PROCESSLIST_COMMAND = 'Sleep'
+;select count(*) = 1 from performance_schema.threads
+where `TYPE`='FOREGROUND' and PROCESSLIST_USER like 'user2'
+  and PROCESSLIST_STATE = 'Waiting for stored procedure metadata lock'
+;select count(*) = 0 from performance_schema.threads
+where `TYPE`='FOREGROUND' and PROCESSLIST_USER like 'user%'
+;

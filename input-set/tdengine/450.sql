@@ -1,0 +1,15 @@
+describe tb;
+alter table mt drop column b;
+describe tb;
+alter table mt drop column c;
+describe tb;
+alter table mt drop column d;
+describe tb;
+alter table mt drop column e;
+describe tb;
+alter table mt drop column f;
+describe tb;
+alter table mt drop column g;
+describe tb;
+alter table mt drop column h;
+describe tb;

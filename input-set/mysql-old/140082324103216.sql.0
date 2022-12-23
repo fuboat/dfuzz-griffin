@@ -1,0 +1,234 @@
+SHOW GLOBAL VARIABLES LIKE 'log_bin'
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SHOW WARNINGS
+;select count(*) = 0 from information_schema.processlist
+where info = "select * from t1"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "update t2, t1 set j= j - 1 where i = j"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "delete t2 from t1, t2 where i = j"
+;select count(*) = 0 from information_schema.processlist
+where info = "describe t1"
+;select count(*) = 0 from information_schema.processlist
+where info = "describe t1"
+;select count(*) = 0 from information_schema.processlist
+where info = "show create table t1"
+;select count(*) = 0 from information_schema.processlist
+where info = "show keys from t1"
+;select count(*) = 0 from information_schema.processlist
+where info = "show keys from t1"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "call p1((select i + 5 from t1 where i = 1))"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "create table t0 engine=innodb select * from t1"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "create table t0 engine=innodb select * from t1"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "create table t0 engine=innodb select j from t2 where j in (select i from t1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "create table t0 engine=innodb select j from t2 where j in (select i from t1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "delete from t2 where j in (select i from t1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "delete t2 from t3, t2 where k = j and j in (select i from t1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "do (select i from t1 where i = 1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "insert into t2 select i+5 from t1"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "insert into t2 values ((select i+5 from t1 where i = 4))"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "load data infile '../../std_data/rpl_loaddata.dat' into table t2 (@a, @b) set j= @b + (select i from t1 where i = 1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "replace into t2 select i+5 from t1"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "replace into t2 values ((select i+5 from t1 where i = 4))"
+;select count(*) = 0 from information_schema.processlist
+where info = "select * from t2 where j in (select i from t1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "set @a:= (select i from t1 where i = 1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "show tables from test where Tables_in_test = 't2' and (select i from t1 where i = 1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "show tables from test where Tables_in_test = 't2' and (select i from t1 where i = 1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "show columns from t2 where (select i from t1 where i = 1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "show columns from t2 where (select i from t1 where i = 1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "update t2 set j= j-10 where j in (select i from t1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "update t2, t3 set j= j -10 where j=k and j in (select i from t1)"
+;select count(*) = 0 from information_schema.processlist
+where info = "select * from v1"
+;select count(*) = 0 from information_schema.processlist
+where info = "select * from v1"
+;select count(*) = 0 from information_schema.processlist
+where info = "select * from v2"
+;select count(*) = 0 from information_schema.processlist
+where info = "select * from v2"
+;select count(*) = 0 from information_schema.processlist
+where info = "select * from t2 where j in (select i from v1)"
+;select count(*) = 0 from information_schema.processlist
+where info = "select * from t3 where k in (select j from v2)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "update t2 set j= j-10 where j in (select i from v1)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "update t3 set k= k-10 where k in (select j from v2)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "update t2, v1 set j= j-10 where j = i"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "update v2 set j= j-10 where j = 3"
+;select count(*) = 0 from information_schema.processlist
+where info = "select f1()"
+;select count(*) = 0 from information_schema.processlist
+where info = "select f1()"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into j"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into j"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into k"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into k"
+;select count(*) = 0 from information_schema.processlist
+where info = "select f3()"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "set @a:= f3()"
+;select count(*) = 0 from information_schema.processlist
+where info = "select f4()"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "set @a:= f4()"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "insert into t2 values (f3() + 5)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "insert into t2 values (f4() + 6)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "insert into t2 values ((select i from t1 where i = 1) + 5)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "insert into t2 values ((select i from t1 where i = 1) + 5)"
+;select count(*) = 0 from information_schema.processlist
+where info = "select f6()"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from v1 where i = 1 into k"
+;select count(*) = 0 from information_schema.processlist
+where info = "select f7()"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select j from v2 where j = 1 into k"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from v1 where i = 1 into k"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select j from v2 where j = 1 into k"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from v1 where i = 1 into k"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from v1 where i = 1 into k"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "update v2 set j=j+10 where j=1"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "update v2 set j=j+10 where j=1"
+;select count(*) = 0 from information_schema.processlist
+where info = "select f10()"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into j"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into j"
+;select count(*) = 0 from information_schema.processlist
+where info = "select f12((select i+10 from t1 where i=1))"
+;select count(*) = 0 from information_schema.processlist
+where info = "select f12((select i+10 from t1 where i=1))"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "insert into t2 values (f13((select i+10 from t1 where i=1)))"
+;select count(*) = 0 from information_schema.processlist
+where info = "call p2(@a)"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into p"
+;select count(*) = 0 from information_schema.processlist
+where info = "select f15()"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into p"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i=1 into k"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i=1 into k"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "update t4 set l= 2 where l = 1"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "delete from t4 where l = 1"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into j"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into j"
+;select count(*) = 1 from information_schema.processlist
+where state in ("executing","statistics","preparing","System lock") and
+info = "select i from t1 where i = 1 into p"
+;select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "alter table t1 add column j int"
+;select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "alter table t1 add column j int"
+;select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "alter table t1 rebuild partition p0"
+;select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "alter table t1 rebuild partition p0"
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 1 <= 1
+;

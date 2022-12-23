@@ -1,0 +1,5 @@
+SELECT COUNT(*) = 1  FROM performance_schema.data_locks
+where object_name="t1_is" and lock_type = "RECORD"
+  and lock_mode = "X,REC_NOT_GAP" and lock_status = "WAITING"
+;select @health_check != 4
+;

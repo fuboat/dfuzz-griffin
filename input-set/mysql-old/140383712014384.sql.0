@@ -1,0 +1,5 @@
+SELECT SUBSTR(variable_value, 1, 33) = 'Buffer pool(s) dump completed at '
+  FROM performance_schema.global_status
+WHERE LOWER(variable_name) = 'innodb_buffer_pool_dump_status'
+;SELECT CONCAT(@@datadir, @@global.innodb_buffer_pool_filename)
+;

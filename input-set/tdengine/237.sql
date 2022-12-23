@@ -1,0 +1,16 @@
+create dnode localhost port 7200;
+select * from information_schema.ins_dnodes;
+create stable st(ts timestamp,a int,b int,c int) tags(ta int,tb int,tc int);;
+create table ts1 using st tags(1,1,1);;
+create table ts2 using st tags(2,2,2);;
+create stream stream_t1 trigger at_once  into streamtST as select  _wstart, count(*) c1, sum(a) c2 ,  max(b)  c3 from st session(ts, 10s) ;;
+insert into ts1 values(1648791211000,1,1,1) (1648791211005,1,1,1);;
+insert into ts2 values(1648791221004,1,2,3) (1648791221008,2,2,3);;
+insert into ts1 values(1648791211005,1,1,1);;
+insert into ts2 values(1648791221006,5,5,5) (1648791221007,5,5,5);;
+insert into ts2 values(1648791221008,5,5,5) (1648791221008,5,5,5)(1648791221006,5,5,5);;
+insert into ts1 values(1648791231000,1,1,1) (1648791231002,1,1,1) (1648791231006,1,1,1);;
+insert into ts1 values(1648791211000,6,6,6) (1648791231002,2,2,2);;
+insert into ts1 values(1648791211002,7,7,7);;
+insert into ts1 values(1648791211002,7,7,7) ts2 values(1648791221008,5,5,5) ;;
+select * from streamtST;;

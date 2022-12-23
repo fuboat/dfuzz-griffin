@@ -1,0 +1,22 @@
+SELECT count(*) FROM performance_schema.global_variables WHERE
+      VARIABLE_NAME = 'THREAD_HANDLING' AND
+      VARIABLE_VALUE = 'loaded-dynamically'
+;SELECT 1 FROM performance_schema.global_status WHERE
+VARIABLE_NAME like 'Mysqlx_address' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED'
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT 1 FROM performance_schema.global_status WHERE
+(VARIABLE_NAME like 'Mysqlx_socket' AND
+VARIABLE_VALUE != '' AND
+VARIABLE_VALUE != 'UNDEFINED') OR
+CONVERT(@@version_compile_os using latin1) IN ('Win32','Win64','Windows')
+;SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST
+  WHERE USER != 'event_scheduler'
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 1 <= 1
+;

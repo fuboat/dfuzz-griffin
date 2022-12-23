@@ -1,0 +1,40 @@
+select count(*)=1 from information_schema.processlist
+where state='Waiting for stored procedure metadata lock' and
+info='drop procedure p1'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored procedure metadata lock' and
+info='create procedure p1() begin end'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored procedure metadata lock' and
+info='alter procedure p1 contains sql'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='drop function f1'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='create function f1() returns int return 2'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='alter function f1 contains sql'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='drop function f1'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='drop function f1'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored procedure metadata lock' and
+info='drop procedure p1'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='drop function f2'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='drop function f1'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info like 'alter function f1 comment%'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info like 'alter function f1 comment%'
+;

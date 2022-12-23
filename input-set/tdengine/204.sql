@@ -1,0 +1,14 @@
+create table d1.n1 (ts timestamp, i int);
+create table d1.n2 (ts timestamp, i int);
+create table d1.n3 (ts timestamp, i int);
+create table d1.n4 (ts timestamp, i int);
+drop table d1.n1;
+drop table d1.n2;
+show d1.tables;
+show d1.vgroups;
+insert into d1.n1 values(now, 1);
+insert into d1.n2 values(now, 1);
+insert into d1.n3 values(now, 1);
+insert into d1.n3 values(now+1s, 2);
+insert into d1.n3 values(now+2s, 3);
+select * from d1.n3;

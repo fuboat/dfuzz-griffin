@@ -1,0 +1,68 @@
+[err="runtime error: invalid memory address or nil pointer dereference"] 
+
+"github.com/pingcap/tidb/server.(*clientConn).Run.func1
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/server/conn.go:1059
+runtime.gopanic
+	/usr/local/go/src/runtime/panic.go:838
+runtime.panicmem
+	/usr/local/go/src/runtime/panic.go:220
+runtime.sigpanic
+	/usr/local/go/src/runtime/signal_unix.go:818
+github.com/pingcap/tidb/expression.typeInferForNull
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/expression/scalar_function.go:155
+github.com/pingcap/tidb/expression.newFunctionImpl
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/expression/scalar_function.go:220
+github.com/pingcap/tidb/expression.NewFunction
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/expression/scalar_function.go:254
+github.com/pingcap/tidb/expression.NewFunctionInternal
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/expression/scalar_function.go:269
+github.com/pingcap/tidb/expression.evaluateExprWithNull
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/expression/expression.go:809
+github.com/pingcap/tidb/expression.EvaluateExprWithNull
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/expression/expression.go:799
+github.com/pingcap/tidb/planner/core.isNullRejected
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:396
+github.com/pingcap/tidb/planner/core.simplifyOuterJoin
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:373
+github.com/pingcap/tidb/planner/core.simplifyOuterJoin
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:360
+github.com/pingcap/tidb/planner/core.simplifyOuterJoin
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:360
+github.com/pingcap/tidb/planner/core.simplifyOuterJoin
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:357
+github.com/pingcap/tidb/planner/core.(*LogicalJoin).PredicatePushDown
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:153
+github.com/pingcap/tidb/planner/core.(*LogicalSelection).PredicatePushDown
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:108
+github.com/pingcap/tidb/planner/core.(*LogicalSelection).PredicatePushDown
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:108
+github.com/pingcap/tidb/planner/core.(*baseLogicalPlan).PredicatePushDown
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:81
+github.com/pingcap/tidb/planner/core.(*LogicalProjection).PredicatePushDown
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:428
+github.com/pingcap/tidb/planner/core.(*ppdSolver).optimize
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/rule_predicate_push_down.go:46
+github.com/pingcap/tidb/planner/core.logicalOptimize
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/optimizer.go:467
+github.com/pingcap/tidb/planner/core.DoOptimize
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/core/optimizer.go:280
+github.com/pingcap/tidb/planner.optimize
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/optimize.go:397
+github.com/pingcap/tidb/planner.Optimize
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/planner/optimize.go:227
+github.com/pingcap/tidb/executor.(*Compiler).Compile
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/executor/compiler.go:81
+github.com/pingcap/tidb/session.(*session).ExecuteStmt
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/session/session.go:1924
+github.com/pingcap/tidb/server.(*TiDBContext).ExecuteStmt
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/server/driver_tidb.go:230
+github.com/pingcap/tidb/server.(*clientConn).handleStmt
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/server/conn.go:2022
+github.com/pingcap/tidb/server.(*clientConn).handleQuery
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/server/conn.go:1876
+github.com/pingcap/tidb/server.(*clientConn).dispatch
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/server/conn.go:1371
+github.com/pingcap/tidb/server.(*clientConn).Run
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/server/conn.go:1121
+github.com/pingcap/tidb/server.(*Server).onConn
+	/home/jenkins/agent/workspace/build-common/go/src/github.com/pingcap/tidb/server/server.go:559"

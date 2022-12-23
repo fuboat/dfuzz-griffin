@@ -1,0 +1,4 @@
+select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table level lock" and
+info = "select n from t1"
+;

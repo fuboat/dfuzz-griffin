@@ -1,0 +1,18 @@
+#ifndef INI_UTILS_HH
+#define INI_UTILS_HH
+
+#include <string>
+#include <map>
+
+struct IniParser {
+    IniParser(std::string const & ini_content);
+    bool get(std::string const & key, std::string & value) const;
+    void set(std::string const & key, std::string const & value);
+    std::map<std::string, std::string> const & get_map() const;
+    std::map<std::string, std::string> const get_sub_map_by_prefix(std::string const & pre) const;
+
+private:
+    std::map<std::string, std::string> kv_map;
+};
+
+#endif

@@ -1,0 +1,18 @@
+select _wstart, count(*), first(ts), last(ts) from t2 interval(1d);;
+create table ttm1(ts timestamp, k int) tags(a nchar(12));;
+create table ttm1_t1 using ttm1 tags('abcdef');
+insert into ttm1_t1 values(now, 1);
+select * from ttm1 where a=123456789012;
+create table ttm2(ts timestamp, k bool);;
+insert into ttm2 values('2021-1-1 1:1:1', true);
+insert into ttm2 values('2021-1-1 1:1:2', NULL);
+insert into ttm2 values('2021-1-1 1:1:3', false);
+select * from ttm2 where k is not null;
+select * from ttm2 where k is null;
+select * from ttm2 where k=true;
+select * from ttm2 where k=false;
+select * from ttm2 where k<>false;
+select * from ttm2 where k=null;
+select * from ttm2 where k<>null;
+select * from ttm2 where k like null;
+select * from ttm2 where k<null;

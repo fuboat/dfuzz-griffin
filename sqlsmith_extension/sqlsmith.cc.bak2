@@ -1,0 +1,260 @@
+#include <iostream>
+#include <memory>
+#include <sstream>
+#include <fstream>
+
+#include "grammar.hh"
+#include "griffin_interface.hh"
+#include "prod.hh"
+#include "relmodel.hh"
+#include "griffin_tokens/tokens.hh"
+#include "sqlite3.h"
+
+#include "mysql/mysql.h"
+#include "mysql/errmsg.h"
+
+using namespace std;
+
+static int test4() {
+
+    /*
+     *******************************************
+     ** step 0: reset rand seed if necessary. **
+     *******************************************
+     */
+    srand(time(0));
+    smith::rng.seed(rand());
+
+
+    SelectInterfaceV2::GriffinSelectStmtGenerator gen;
+
+    /*
+     *******************************************************
+     ** step 1: feed the schema information to generator. **
+     *******************************************************
+     */
+
+    string stmt_for_init = R"SQL(
+        drop database if exists main;
+        drop database if exists fuck;
+        create database main;
+        create database fuck;
+        create table main.students (student_id INT, student_id2 INT, student_id3 INT);
+        create table fuck.students2(student_id INT, student_id2 INT, student_id3 INT);
+    )SQL";
+
+    gen.add_schema_info("main");
+    gen.add_table_info("students", "main");
+    gen.add_col_info("student_id", "INT", "students", "main");
+    gen.add_col_info("student_id2", "INT", "students", "main");
+    gen.add_col_info("student_id3", "INT", "students", "main");
+
+    gen.add_schema_info("fuck");
+    gen.add_table_info("students2", "fuck");
+    gen.add_col_info("student_id", "INT", "students2", "fuck");
+    gen.add_col_info("student_id2", "INT", "students2", "fuck");
+    gen.add_col_info("student_id3", "INT", "students2", "fuck");
+
+
+    vector<string> stmts;
+    /*
+     ******************************************************************
+     ** step 2: generate special stmts, which are for type checking. **
+     ******************************************************************
+     */
+    gen.generate_select(stmts);
+
+    /*
+     *****************************************************************************
+     ** step 3: execute these special stmts and record a boolean value for each **
+     ** stmt representing whether the stmt is executed successfully.            **
+     *****************************************************************************
+     */
+    int ret;
+    vector<bool> stmt_results;
+    MYSQL * mysql = mysql_init(NULL);
+    mysql_real_connect(mysql, "127.0.0.1", "root", "123456", NULL, 3306,
+                       NULL, CLIENT_MULTI_STATEMENTS);
+    ret = mysql_errno(mysql);
+
+    cerr << "ret = " << ret << " " << mysql_error(mysql);
+
+    assert(ret == 0);
+
+    // init database
+    ret = mysql_real_query(mysql, stmt_for_init.data(), stmt_for_init.length());
+    assert(ret == 0);
+    do {
+        auto q_result = mysql_store_result(mysql);
+        if (q_result) mysql_free_result(q_result);
+    } while (mysql_next_result(mysql) == 0);
+
+    for (const auto & stmt : stmts) {
+        // check connection status
+        ret = mysql_ping(mysql);
+        assert(ret == 0);
+
+        // query SQL statement
+        mysql_real_query(mysql, stmt.c_str(), stmt.length());
+
+        ret = mysql_errno(mysql);
+
+        do {
+            auto q_result = mysql_store_result(mysql);
+            if (q_result) mysql_free_result(q_result);
+        } while (mysql_next_result(mysql) == 0);
+
+        if (ret == 0) {
+            // cout << stmt << endl;
+            stmt_results.push_back(true);
+        } else {
+            stmt_results.push_back(false);
+        }
+    }
+
+#if 0
+    sqlite3 *db;
+    sqlite3_open(":memory:", &db);
+    for (const auto & stmt : stmts) {
+        ret = sqlite3_exec(db, stmt.data(), NULL, NULL, NULL);
+        if (ret == SQLITE_OK) {
+            cout << stmt << endl;
+            stmt_results.push_back(true);
+        } else {
+            stmt_results.push_back(false);
+        }
+    }
+    sqlite3_close(db);
+#endif
+
+    /*
+     *********************************************************
+     ** step 4: feed the execution result to the generator. **
+     *********************************************************
+     */
+    ret = gen.feedback_select_execution_result(stmt_results);    
+    assert(ret == true);
+    
+
+    /*
+     ******************************************
+     ** step 5: generate final select stmts. **
+     ******************************************
+     */
+    stmts.clear();
+    gen.generate_select(100000, { "students", "students2" }, stmts);
+
+    /*
+     ***********************************************
+     ** step 6: execute these final select stmts. **
+     ***********************************************
+    */
+    int n_success = 0, n_fail = 0;
+
+    for (const auto & stmt : stmts) {
+        ret = mysql_ping(mysql);
+        assert(ret == 0);
+
+        ofstream of("/dev/shm/fuck");
+        of << stmt;
+        of.close();
+
+        mysql_real_query(mysql, stmt.c_str(), stmt.length());
+
+        ret = mysql_errno(mysql);
+
+        // if (ret) {
+        //     std::cerr << mysql_error(mysql) << std::endl;
+        // }
+
+        do {
+            auto q_result = mysql_store_result(mysql);
+            if (q_result) mysql_free_result(q_result);
+        } while (mysql_next_result(mysql) == 0);
+
+        if (ret == 0) {
+            std::cerr << ".";
+            ++ n_success;
+        } else {
+            std::cerr << "x";
+            ++ n_fail;
+        }
+    }
+
+    cout << endl << "success ratio: "
+         << (double)n_success / (double)(n_success + n_fail) << endl;
+
+    return 0;
+}
+
+
+#if 0
+int test1() {
+    scope scope;
+
+    SelectInterfaceV2::GriffinSelectStmtGenerator griffin_generator;
+
+    griffin_generator.add_schema_info("main");
+    griffin_generator.add_table_info("students", "main");
+    griffin_generator.add_col_info("student_id", "INT", "students", "main");
+
+    {
+        op o(string("="), sqltype::get("INT"), sqltype::get("INT"),
+             sqltype::get("INT"));
+        griffin_generator.schema.register_operator(o);
+    }
+
+    {
+        routine proc("", "", sqltype::get("INT"), "rand");
+        griffin_generator.schema.register_routine(proc);
+    }
+
+    griffin_generator.schema.booltype = sqltype::get("INT");
+    griffin_generator.schema.inttype = sqltype::get("INT");
+
+    griffin_generator.schema.true_literal = "1";
+    griffin_generator.schema.false_literal = "0";
+
+    griffin_generator.schema.fill_scope(scope);
+    shared_ptr<prod> gen = statement_factory(&scope);
+
+    vector<string> stmts;
+
+    for (int i = 0; i < 100; ++i) {
+        stringstream ss;
+        gen->out(ss);
+        stmts.push_back(ss.str());
+    }
+
+    for (const auto& stmt : stmts) {
+        std::cout << stmt << ";" << endl;
+    }
+
+    return 0;
+}
+
+int test2() {
+    for (const auto & token : GriffinTokens::get_operator_tokens()) {
+        cout << ":" << token << std::endl;
+    }
+
+    for (const auto & token : GriffinTokens::get_function_tokens()) {
+        cout << "+" << token << std::endl;
+    }
+
+    return 0;
+}
+
+int test3() {
+    SelectInterfaceV2::GriffinSelectStmtGenerator gen;
+
+    vector<string> stmts;
+    gen.generate_select(stmts);
+
+    for (const auto & stmt : stmts) {
+        cout << stmt << endl;
+    }
+
+    return 0;
+}
+#endif

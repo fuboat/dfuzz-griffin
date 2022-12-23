@@ -1,0 +1,76 @@
+#include "../include/utils_string.hh"
+
+#include <string>
+
+namespace UtilsString {
+
+using namespace std;
+
+bool contain_low_alpha(string const & token) {
+    for (auto c : token) {
+        if ('a' <= c && c <= 'z') {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool contain_upper_alpha(string const & token) {
+
+    for (auto c : token) {
+        if ('A' <= c && c <= 'Z') {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool contain_alpha(string const & token) {
+
+    for (auto c : token) {
+        if (isalpha(c)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool is_low_token(string const & token) {
+    
+    return contain_low_alpha(token) && !contain_upper_alpha(token);
+}
+
+std::string replace_char(std::string const& target_string,
+                         std::string const& chars_to_replace, char c) {
+    std::string result = target_string;
+
+    for (auto& cc : result) {
+        if (chars_to_replace.find(cc) != string::npos) {
+            // cc is one of the chars to replace
+            cc = c;
+        }
+    }
+
+    return result;
+}
+
+std::string string_to_one_line(std::string const & orig) {
+    string result = replace_char(orig, "\r\n", ' ');
+    return result;
+}
+
+long long hash_str(std::string const & str) {
+    
+    long long hash_v = 0;
+    
+    for (auto c : str) {
+        hash_v = ((hash_v * 255) + (c + 1)) % 1000000007;
+    }
+
+    return hash_v;
+}
+
+}

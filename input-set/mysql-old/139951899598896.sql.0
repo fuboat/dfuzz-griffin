@@ -1,0 +1,25 @@
+SHOW WARNINGS
+;SHOW WARNINGS
+;SHOW WARNINGS
+;SHOW WARNINGS
+;SELECT COUNT(*)>=1 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_min' and LOCK_STATUS='WAITING'
+;SELECT COUNT(*)>=1 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_max' and LOCK_STATUS='WAITING'
+;SELECT COUNT(*)>=2 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_min' and LOCK_STATUS='WAITING'
+;SELECT COUNT(*)>=2 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_min' and LOCK_STATUS='WAITING'
+;SELECT COUNT(*)>=2 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_max' and LOCK_STATUS='WAITING'
+;SELECT COUNT(*)>=2 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_max' and LOCK_STATUS='WAITING'
+;SELECT COUNT(*)>=1 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_part' and LOCK_STATUS='WAITING'
+;SELECT COUNT(*)>=1 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_part' and LOCK_STATUS='WAITING'
+;SELECT COUNT(*)>=1 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_subpart' and LOCK_STATUS='WAITING'
+;SELECT COUNT(*)>=1 FROM performance_schema.data_locks
+where OBJECT_NAME='t1_subpart' and LOCK_STATUS='WAITING'
+;

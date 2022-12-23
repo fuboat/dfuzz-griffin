@@ -1,0 +1,15 @@
+SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 2 * 10
+;SELECT 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+WHERE ID=255 AND STATE='Searching rows for update'
+;SELECT 2 * 10
+;SELECT 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+WHERE ID=255 AND STATE='Searching rows for update'
+;SELECT COUNT(*) = 1 FROM information_schema.innodb_trx
+WHERE trx_query = 'SELECT a FROM t1 WHERE a=1 FOR UPDATE' AND
+trx_operation_state = 'starting index read' AND
+trx_state = 'LOCK WAIT'
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 1 <= 1
+;SHOW WARNINGS
+;

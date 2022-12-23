@@ -1,0 +1,17 @@
+create table db.tb (ts timestamp, i int);
+insert into db.tb values(now, 1);
+create table db2.tb2 (ts timestamp, i int);
+insert into db2.tb2 values(now, 1);
+create table db3.tb3 (ts timestamp, i int);
+insert into db3.tb3 values(now, 1);
+create table db4.tb4 (ts timestamp, i int);
+insert into db4.tb4 values(now, 1);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);
+create table db.tb (ts timestamp, i int);

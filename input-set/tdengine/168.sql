@@ -1,0 +1,17 @@
+CREATE STABLE fi_in_stb0 (TS TIMESTAMP, COL1 INT) TAGS (ID INT);;
+show stables;
+CREATE STABLE fi_in_tb0 using fi_in_stb0 tags (1);;
+create table fi_in_tb0 using fi_in_stb0 tags (2);;
+show tables;
+alter stable fi_in_stb0 add column COL2 DOUBLE;;
+insert into fi_in_tb0 values (now, 1, 2.0);;
+select * from fi_in_tb0 ;;
+alter stable fi_in_stb0 drop column COL2;;
+insert into fi_in_tb0 values (now, 1, 2.0);;
+alter stable fi_in_stb0 add tag tag2 int;;
+alter stable fi_in_stb0 rename tag tag2 tag3;;
+drop stable fi_in_tb0;
+drop table fi_in_tb0 ;;
+show tables;
+DROP STABLE fi_in_stb0;
+show stables;

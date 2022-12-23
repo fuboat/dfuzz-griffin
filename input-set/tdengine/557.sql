@@ -1,0 +1,13 @@
+create table t1 (ts timestamp, i int);
+insert into t1 values(now, 1);;
+select * from t1;;
+select * from t1;;
+select * from t1;;
+select * from t1;;
+select * from t1;;
+select * from t1;;
+select * from t1;;
+select * from t1;;
+select * from t1;;
+select * from t1;;
+select * from t1;;

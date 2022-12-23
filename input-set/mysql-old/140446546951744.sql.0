@@ -1,0 +1,46 @@
+select count(*) = 1
+from performance_schema.metadata_locks
+where
+OBJECT_TYPE='TABLE' and
+OBJECT_SCHEMA='performance_schema' and
+OBJECT_NAME="pfs_example_employee_name" and
+LOCK_TYPE='EXCLUSIVE' and
+LOCK_DURATION='TRANSACTION' and
+LOCK_STATUS='PENDING' and
+OWNER_THREAD_ID=57
+;select count(*) = 1
+from performance_schema.metadata_locks
+where
+OBJECT_TYPE='TABLE' and
+OBJECT_SCHEMA='performance_schema' and
+OBJECT_NAME="pfs_example_employee_name" and
+LOCK_TYPE='SHARED_READ' and
+LOCK_DURATION='TRANSACTION' and
+LOCK_STATUS='PENDING' and
+OWNER_THREAD_ID=58
+;select count(*) = 1
+from performance_schema.metadata_locks
+where
+OBJECT_TYPE='TABLE' and
+OBJECT_SCHEMA='performance_schema' and
+OBJECT_NAME="pfs_example_employee_name" and
+LOCK_TYPE='EXCLUSIVE' and
+LOCK_DURATION='TRANSACTION' and
+LOCK_STATUS='PENDING' and
+OWNER_THREAD_ID=57
+;select count(*) = 1
+from performance_schema.metadata_locks
+where
+OBJECT_TYPE='TABLE' and
+OBJECT_SCHEMA='performance_schema' and
+OBJECT_NAME="pfs_example_employee_name" and
+LOCK_TYPE='SHARED_READ' and
+LOCK_DURATION='TRANSACTION' and
+LOCK_STATUS='PENDING' and
+OWNER_THREAD_ID=58
+;select count(*) = 0
+from performance_schema.threads
+where NAME = "thread/sql/one_connection"
+  and PROCESSLIST_INFO like "UNINSTALL %" and
+THREAD_ID = 57
+;

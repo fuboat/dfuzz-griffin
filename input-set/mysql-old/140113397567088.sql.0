@@ -1,0 +1,299 @@
+SELECT SUBSTRING_INDEX('READ UNCOMMITTED,READ COMMITTED,REPEATABLE READ,SERIALIZABLE', ',', 1)
+;SELECT SUBSTRING('READ UNCOMMITTED,READ COMMITTED,REPEATABLE READ,SERIALIZABLE', LENGTH('READ UNCOMMITTED') + 2)
+;SELECT 'READ UNCOMMITTED'='READ UNCOMMITTED' OR 'READ UNCOMMITTED'='READ COMMITTED'
+;SELECT 'STATEMENT'='STATEMENT' AND '1'=1
+;SELECT SUBSTRING_INDEX('READ COMMITTED,REPEATABLE READ,SERIALIZABLE', ',', 1)
+;SELECT SUBSTRING('READ COMMITTED,REPEATABLE READ,SERIALIZABLE', LENGTH('READ COMMITTED') + 2)
+;SELECT 'READ COMMITTED'='READ UNCOMMITTED' OR 'READ COMMITTED'='READ COMMITTED'
+;SELECT 'STATEMENT'='STATEMENT' AND '1'=1
+;SELECT SUBSTRING_INDEX('REPEATABLE READ,SERIALIZABLE', ',', 1)
+;SELECT SUBSTRING('REPEATABLE READ,SERIALIZABLE', LENGTH('REPEATABLE READ') + 2)
+;SELECT 'REPEATABLE READ'='READ UNCOMMITTED' OR 'REPEATABLE READ'='READ COMMITTED'
+;SELECT 'STATEMENT'='STATEMENT' AND '0'=1
+;SELECT SUBSTRING_INDEX('regular_case,trigger,function', ',', 1)
+;SELECT SUBSTRING('regular_case,trigger,function', LENGTH('regular_case') + 2)
+;SELECT SUBSTRING_INDEX('trigger,function', ',', 1)
+;SELECT SUBSTRING('trigger,function', LENGTH('trigger') + 2)
+;SELECT LOCATE(']', '"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0')
+;SELECT 462 - LENGTH(SUBSTRING_INDEX(SUBSTR('"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0', 1, 462), '[', -1))
+;SELECT QUOTE(SUBSTRING('"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0', 17 + 1, 462 - 17 - 1))
+;SELECT IF('SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL'), 0)
+;SELECT 'SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL'
+;SELECT CONCAT('SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL
+;SELECT QUOTE(REPLACE('"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0', CONCAT('[', 'SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL', ']'), '0'))
+;SELECT QUOTE(REPLACE('"
+              0" = 0', '<1>', '0'))
+;SELECT LOCATE(']', '"
+              0" = 0')
+;SELECT '"
+              0" = 0'
+;SELECT "
+              0" = 0
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('||', 1, LOCATE('|', '||') - 1)
+;SELECT SUBSTRING('||', LOCATE('|', '||') + 1)
+;SELECT SUBSTRING('||', 1, LOCATE('|', '||') - 1)
+;SELECT SUBSTRING('||', LOCATE('|', '||') + 1)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('con2,con2,', ',', 1)
+;SELECT SUBSTRING('con2,con2,', LENGTH('con2') + 2)
+;SELECT SUBSTRING('0', 1, 1)
+;SELECT SUBSTRING('0', 2)
+;SELECT SUBSTRING('|', 1, LOCATE('|', '|') - 1)
+;SELECT SUBSTRING('|', LOCATE('|', '|') + 1)
+;SELECT SUBSTRING('|', 1, LOCATE('|', '|') - 1)
+;SELECT SUBSTRING('|', LOCATE('|', '|') + 1)
+;SELECT SUBSTRING('0', 1, 1)
+;SELECT SUBSTRING('0', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('con2,', ',', 1)
+;SELECT SUBSTRING('con2,', LENGTH('con2') + 2)
+;SELECT SUBSTRING_INDEX('function', ',', 1)
+;SELECT SUBSTRING('function', LENGTH('function') + 2)
+;SELECT SUBSTRING_INDEX('SERIALIZABLE', ',', 1)
+;SELECT SUBSTRING('SERIALIZABLE', LENGTH('SERIALIZABLE') + 2)
+;SELECT 'SERIALIZABLE'='READ UNCOMMITTED' OR 'SERIALIZABLE'='READ COMMITTED'
+;SELECT 'STATEMENT'='STATEMENT' AND '0'=1
+;SELECT SUBSTRING_INDEX('regular_case,trigger,function', ',', 1)
+;SELECT SUBSTRING('regular_case,trigger,function', LENGTH('regular_case') + 2)
+;SELECT SUBSTRING_INDEX('trigger,function', ',', 1)
+;SELECT SUBSTRING('trigger,function', LENGTH('trigger') + 2)
+;SELECT LOCATE(']', '"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0')
+;SELECT 462 - LENGTH(SUBSTRING_INDEX(SUBSTR('"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0', 1, 462), '[', -1))
+;SELECT QUOTE(SUBSTRING('"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0', 17 + 1, 462 - 17 - 1))
+;SELECT IF('SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL'), 0)
+;SELECT 'SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL'
+;SELECT CONCAT('SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL
+;SELECT QUOTE(REPLACE('"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0', CONCAT('[', 'SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_trigger
+                 ON locks_in_trigger.LOCK_MODE = stronger WHERE locks_in_trigger.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL', ']'), '0'))
+;SELECT QUOTE(REPLACE('"
+              0" = 0', '<1>', '0'))
+;SELECT LOCATE(']', '"
+              0" = 0')
+;SELECT '"
+              0" = 0'
+;SELECT "
+              0" = 0
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('||', 1, LOCATE('|', '||') - 1)
+;SELECT SUBSTRING('||', LOCATE('|', '||') + 1)
+;SELECT SUBSTRING('||', 1, LOCATE('|', '||') - 1)
+;SELECT SUBSTRING('||', LOCATE('|', '||') + 1)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('con2,con2,', ',', 1)
+;SELECT SUBSTRING('con2,con2,', LENGTH('con2') + 2)
+;SELECT SUBSTRING('0', 1, 1)
+;SELECT SUBSTRING('0', 2)
+;SELECT SUBSTRING('|', 1, LOCATE('|', '|') - 1)
+;SELECT SUBSTRING('|', LOCATE('|', '|') + 1)
+;SELECT SUBSTRING('|', 1, LOCATE('|', '|') - 1)
+;SELECT SUBSTRING('|', LOCATE('|', '|') + 1)
+;SELECT SUBSTRING('0', 1, 1)
+;SELECT SUBSTRING('0', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('con2,', ',', 1)
+;SELECT SUBSTRING('con2,', LENGTH('con2') + 2)
+;SELECT SUBSTRING_INDEX('function', ',', 1)
+;SELECT SUBSTRING('function', LENGTH('function') + 2)
+;SELECT LOCATE(']', '"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_function
+                 ON locks_in_function.LOCK_MODE = stronger WHERE locks_in_function.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0')
+;SELECT 465 - LENGTH(SUBSTRING_INDEX(SUBSTR('"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_function
+                 ON locks_in_function.LOCK_MODE = stronger WHERE locks_in_function.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0', 1, 465), '[', -1))
+;SELECT QUOTE(SUBSTRING('"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_function
+                 ON locks_in_function.LOCK_MODE = stronger WHERE locks_in_function.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0', 17 + 1, 465 - 17 - 1))
+;SELECT IF('SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_function
+                 ON locks_in_function.LOCK_MODE = stronger WHERE locks_in_function.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL' REGEXP '^[a-zA-Z_][a-zA-Z_0-9]*:', LOCATE(':', 'SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_function
+                 ON locks_in_function.LOCK_MODE = stronger WHERE locks_in_function.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL'), 0)
+;SELECT 'SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_function
+                 ON locks_in_function.LOCK_MODE = stronger WHERE locks_in_function.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL'
+;SELECT CONCAT('SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_function
+                 ON locks_in_function.LOCK_MODE = stronger WHERE locks_in_function.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL', 'ZZENDZZ') REGEXP '[a-zA-Z_][a-zA-Z0-9_]* *, *[0-9][0-9]* *ZZENDZZ'
+;SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_function
+                 ON locks_in_function.LOCK_MODE = stronger WHERE locks_in_function.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL
+;SELECT QUOTE(REPLACE('"
+              [SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_function
+                 ON locks_in_function.LOCK_MODE = stronger WHERE locks_in_function.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL]" = 0', CONCAT('[', 'SELECT count(*) FROM locks_in_regular_case LEFT JOIN
+                (SELECT * FROM stronger_or_equal JOIN locks_in_function
+                 ON locks_in_function.LOCK_MODE = stronger WHERE locks_in_function.LOCK_TYPE="RECORD") `st_or_eq`
+               ON locks_in_regular_case.LOCK_MODE = weaker AND locks_in_regular_case.LOCK_DATA = st_or_eq.LOCK_DATA
+               WHERE locks_in_regular_case.LOCK_TYPE="RECORD" AND st_or_eq.LOCK_MODE IS NULL', ']'), '0'))
+;SELECT QUOTE(REPLACE('"
+              0" = 0', '<1>', '0'))
+;SELECT LOCATE(']', '"
+              0" = 0')
+;SELECT '"
+              0" = 0'
+;SELECT "
+              0" = 0
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('||', 1, LOCATE('|', '||') - 1)
+;SELECT SUBSTRING('||', LOCATE('|', '||') + 1)
+;SELECT SUBSTRING('||', 1, LOCATE('|', '||') - 1)
+;SELECT SUBSTRING('||', LOCATE('|', '||') + 1)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('con2,con2,', ',', 1)
+;SELECT SUBSTRING('con2,con2,', LENGTH('con2') + 2)
+;SELECT SUBSTRING('0', 1, 1)
+;SELECT SUBSTRING('0', 2)
+;SELECT SUBSTRING('|', 1, LOCATE('|', '|') - 1)
+;SELECT SUBSTRING('|', LOCATE('|', '|') + 1)
+;SELECT SUBSTRING('|', 1, LOCATE('|', '|') - 1)
+;SELECT SUBSTRING('|', LOCATE('|', '|') + 1)
+;SELECT SUBSTRING('0', 1, 1)
+;SELECT SUBSTRING('0', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('con2,', ',', 1)
+;SELECT SUBSTRING('con2,', LENGTH('con2') + 2)
+;

@@ -1,0 +1,18 @@
+SELECT `id`, `group`, `a\\b`, `a\\`, `name` FROM `t1` WHERE 1=0
+;INSERT INTO `t1` (`id`, `group`, `a\\b`, `a\\`, `name`)  VALUES  (1, 0, 0, 0, 'foo') 
+;INSERT INTO `t1` (`id`, `group`, `a\\b`, `a\\`, `name`)  VALUES  (2, 0, 0, 0, 'fee') 
+;INSERT INTO `t1` (`id`, `group`, `a\\b`, `a\\`, `name`)  VALUES  (3, 42, 0, 0, '') 
+;INSERT INTO `t1` (`id`, `group`, `a\\b`, `a\\`, `name`)  VALUES  (4, 0, 23, 0, '') 
+;INSERT INTO `t1` (`id`, `group`, `a\\b`, `a\\`, `name`)  VALUES  (5, 0, 0, 1, '') 
+;SHOW TABLE STATUS LIKE 't1'
+;SHOW TABLE STATUS LIKE 't1'
+;SELECT `id`, `group`, `a\\b`, `a\\`, `name` FROM `t1`
+;SHOW TABLE STATUS LIKE 't1'
+;SHOW TABLE STATUS LIKE 't1'
+;SELECT `id`, `group`, `a\\b`, `a\\`, `name` FROM `t1`
+;DELETE FROM `t1` WHERE `id` = 1 AND `group` = 0 AND `a\\b` = 0 AND `a\\` = 0 AND `name` = 'foo' LIMIT 1
+;DELETE FROM `t1` WHERE `id` = 2 AND `group` = 0 AND `a\\b` = 0 AND `a\\` = 0 AND `name` = 'fee' LIMIT 1
+;DELETE FROM `t1` WHERE `id` = 3 AND `group` = 42 AND `a\\b` = 0 AND `a\\` = 0 AND `name` = '' LIMIT 1
+;DELETE FROM `t1` WHERE `id` = 4 AND `group` = 0 AND `a\\b` = 23 AND `a\\` = 0 AND `name` = '' LIMIT 1
+;DELETE FROM `t1` WHERE `id` = 5 AND `group` = 0 AND `a\\b` = 0 AND `a\\` = 1 AND `name` = '' LIMIT 1
+;

@@ -1,0 +1,35 @@
+select convert(@@version_compile_machine using latin1) IN ("sparc")
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='drop function f2'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='select f1() into @var'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='select f1() into @var'
+;select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and
+info='select f1() into @var'
+;SELECT COUNT(*)= 1 FROM information_schema.processlist
+WHERE state= 'Waiting for stored function metadata lock'
+  AND info='DROP DATABASE db1'
+;SELECT COUNT(*)= 1 FROM information_schema.processlist
+WHERE state= 'Waiting for stored function metadata lock'
+  AND info='DROP DATABASE db1'
+;SELECT COUNT(*)= 1 FROM information_schema.processlist
+WHERE state= 'Waiting for stored procedure metadata lock'
+  AND info='DROP DATABASE db1'
+;SELECT COUNT(*)= 1 FROM information_schema.processlist
+WHERE state= 'Waiting for stored procedure metadata lock'
+  AND info='DROP DATABASE db1'
+;SELECT COUNT(*)= 1 FROM information_schema.processlist
+WHERE state= 'Waiting for stored function metadata lock'
+  AND info='DROP DATABASE db1'
+;SELECT COUNT(*)= 1 FROM information_schema.processlist
+WHERE state= 'Waiting for stored function metadata lock'
+  AND info='DROP DATABASE db1'
+;SELECT COUNT(*)= 1 FROM information_schema.processlist
+WHERE state= 'Waiting for schema metadata lock'
+  AND info='ALTER FUNCTION db1.f1 COMMENT "test"'
+;

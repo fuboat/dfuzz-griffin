@@ -1,0 +1,17 @@
+create table mt1 (ts timestamp, c1 int) tags (a int);
+alter table mt1 rename tag a abcd;
+alter table mt1 rename tag abcd a;
+alter table mt1 rename tag a 1;
+create table mtx1 (ts timestamp, c1 int) tags (123 int);
+create table mt2 (ts timestamp, c1 int) tags (abc012345678901234567890123456789012345678901234567890123456789def int);
+create table mt3 (ts timestamp, c1 int) tags (abc012345678901234567890123456789012345678901234567890123456789 int);
+alter table mt3 rename tag abc012345678901234567890123456789012345678901234567890123456789 abcdefg012345678901234567890123456789012345678901234567890123456789;
+alter table mt3 rename tag abc012345678901234567890123456789012345678901234567890123456789 abcdefg0123456789012345678901234567890123456789;
+create table mt4 (ts timestamp, c1 int) tags (name binary(16), len int);
+create table tb1 using mt4 tags ("beijing", 100);
+alter table tb1 set tag name = "shanghai";
+alter table tb1 set tag name = "";
+alter table tb1 set tag name = "shenzhen";
+alter table tb1 set tag len = 379;
+create stable st5520(ts timestamp, f int) tags(t0 bool, t1 nchar(4093), t2 nchar(1));
+alter stable st5520 modify tag t2 nchar(2);;

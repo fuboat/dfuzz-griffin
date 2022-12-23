@@ -1,0 +1,48 @@
+SELECT "This is mysqltest's connection 'master'"
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT REPEAT('.', 3 - 1)
+;SELECT SUBSTRING_INDEX('server_1,server_1,default,', ',', 1)
+;SELECT SUBSTRING('server_1,server_1,default,', LENGTH('server_1') + 2)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT LOCATE('.', 'B37656.T1')
+;SELECT SUBSTRING('B37656.T1', 1, 7 - 1)
+;SELECT SUBSTRING('B37656.T1', 7 + 1)
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'B37656' AND
+                  table_name = 'T1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 4 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'B37656' AND
+                  table_name = 'T1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:bug37656.t1', ',', 1)
+;SELECT SUBSTRING('slave:bug37656.t1', LENGTH('slave:bug37656.t1') + 2)
+;SELECT LOCATE(':', 'slave:bug37656.t1')
+;SELECT SUBSTRING('slave:bug37656.t1', 1, 6 - 1)
+;SELECT SUBSTRING('slave:bug37656.t1', 6 + 1)
+;

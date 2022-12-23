@@ -1,0 +1,15 @@
+create table lm_fl_tb0 (ts timestamp, speed float);
+select * from lm_fl_tb0 order by ts desc;
+insert into lm_fl_tb0 values (now+2a, 2.85);
+select * from lm_fl_tb0 order by ts desc;
+insert into lm_fl_tb0 values (now+3a, 3.4);
+select * from lm_fl_tb0 order by ts desc;
+insert into lm_fl_tb0 values (now+4a, a2);
+insert into lm_fl_tb0 values (now+4a, 0);
+select * from lm_fl_tb0 order by ts desc;
+insert into lm_fl_tb0 values (now+5a, 2a);
+insert into lm_fl_tb0 values (now+5a, 2);
+select * from lm_fl_tb0 order by ts desc;
+insert into lm_fl_tb0 values (now+6a, 2a'1);
+insert into lm_fl_tb0 values (now+6a, 2);
+select * from lm_fl_tb0 order by ts desc;

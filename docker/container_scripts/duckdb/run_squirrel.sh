@@ -1,0 +1,2 @@
+cd /root/squirrel/SQLite/fuzz_root/
+SQLSIM_TIMEOUT_MS=1000 SQLSIM_DISABLE_TIMEOUT=1 SQLSIM_DISABLE_SELF_MUTATE=1 SQLSIM_WHOLE_TESTCASE=1 SQLSIM_LIMIT_MERGE=1 AFL_DISABLE_TRIM=1 LD_PRELOAD=/root/bin_original/usr/local/lib/libduckdb.so AFL_SHUFFLE_QUEUE=1 AFL_NO_AFFINITY=1 AFL_CUSTOM_MUTATOR_ONLY=1 AFL_CUSTOM_MUTATOR_LIBRARY=/root/squirrel.so /root/AFLplusplus/afl-fuzz -i /root/input/ -o /root/out -S squirrel -t 1000 -- /root/autodriver_afl_perf

@@ -1,0 +1,45 @@
+SELECT 0 + 0 + 0
+            + 0 > 0
+;SELECT CONVERT(@@version_compile_os using latin1) IN ("Win32", "Win64", "Windows")
+;select convert(@@version_compile_machine using latin1) IN ("sparc")
+;SELECT SUBSTRING(SQL_TEXT, 1, 7) = 'INSERT ' FROM performance_schema.events_statements_current WHERE THREAD_ID = 89 AND DIGEST IS NOT NULL
+;SELECT DIGEST FROM performance_schema.events_statements_current WHERE THREAD_ID = 89 ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT sys.format_statement(DIGEST_TEXT) FROM performance_schema.events_statements_current WHERE THREAD_ID = 89 ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT SUBSTRING(SQL_TEXT, 1, 7) = 'UPDATE ' FROM performance_schema.events_statements_current WHERE THREAD_ID = 89 AND DIGEST IS NOT NULL
+;SELECT DIGEST FROM performance_schema.events_statements_current WHERE THREAD_ID = 89 ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT sys.format_statement(DIGEST_TEXT) FROM performance_schema.events_statements_current WHERE THREAD_ID = 89 ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT SUBSTRING(SQL_TEXT, 1, 7) = 'SELECT ' FROM performance_schema.events_statements_current WHERE THREAD_ID = 89 AND DIGEST IS NOT NULL
+;SELECT DIGEST FROM performance_schema.events_statements_current WHERE THREAD_ID = 89 ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT sys.format_statement(DIGEST_TEXT) FROM performance_schema.events_statements_current WHERE THREAD_ID = 89 ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT COUNT_STAR = 2 FROM performance_schema.events_statements_summary_by_digest WHERE DIGEST = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33'
+;SELECT total_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = 'fb4f76aa70b3edb26718824cd3f31696f396408c117f386bfc5658fbdb12efbd'
+;SELECT max_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = 'fb4f76aa70b3edb26718824cd3f31696f396408c117f386bfc5658fbdb12efbd'
+;SELECT avg_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = 'fb4f76aa70b3edb26718824cd3f31696f396408c117f386bfc5658fbdb12efbd'
+;SELECT first_seen FROM sys.statement_analysis WHERE db = 'test' AND digest = 'fb4f76aa70b3edb26718824cd3f31696f396408c117f386bfc5658fbdb12efbd'
+;SELECT last_seen FROM sys.statement_analysis WHERE db = 'test' AND digest = 'fb4f76aa70b3edb26718824cd3f31696f396408c117f386bfc5658fbdb12efbd'
+;SELECT total_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33'
+;SELECT max_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33'
+;SELECT avg_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33'
+;SELECT first_seen FROM sys.statement_analysis WHERE db = 'test' AND digest = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33'
+;SELECT last_seen FROM sys.statement_analysis WHERE db = 'test' AND digest = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33'
+;SELECT total_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = 'ad3f683e5cc182711f4a1c9c23c4932bc3efb24698a84843f9db7321baeb24fb'
+;SELECT max_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = 'ad3f683e5cc182711f4a1c9c23c4932bc3efb24698a84843f9db7321baeb24fb'
+;SELECT avg_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = 'ad3f683e5cc182711f4a1c9c23c4932bc3efb24698a84843f9db7321baeb24fb'
+;SELECT first_seen FROM sys.statement_analysis WHERE db = 'test' AND digest = 'ad3f683e5cc182711f4a1c9c23c4932bc3efb24698a84843f9db7321baeb24fb'
+;SELECT last_seen FROM sys.statement_analysis WHERE db = 'test' AND digest = 'ad3f683e5cc182711f4a1c9c23c4932bc3efb24698a84843f9db7321baeb24fb'
+;SELECT lock_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = 'fb4f76aa70b3edb26718824cd3f31696f396408c117f386bfc5658fbdb12efbd'
+;SELECT lock_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33'
+;SELECT lock_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = 'ad3f683e5cc182711f4a1c9c23c4932bc3efb24698a84843f9db7321baeb24fb'
+;SELECT cpu_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = 'fb4f76aa70b3edb26718824cd3f31696f396408c117f386bfc5658fbdb12efbd'
+;SELECT cpu_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33'
+;SELECT cpu_latency FROM sys.statement_analysis WHERE db = 'test' AND digest = 'ad3f683e5cc182711f4a1c9c23c4932bc3efb24698a84843f9db7321baeb24fb'
+;SELECT format_pico_time(TIMER_WAIT) FROM performance_schema.events_statements_history_long WHERE CURRENT_SCHEMA = 'test' AND DIGEST = 'fb4f76aa70b3edb26718824cd3f31696f396408c117f386bfc5658fbdb12efbd' ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT format_pico_time(TIMER_WAIT) FROM performance_schema.events_statements_history_long WHERE CURRENT_SCHEMA = 'test' AND DIGEST = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33' ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT format_pico_time(TIMER_WAIT) FROM performance_schema.events_statements_history_long WHERE CURRENT_SCHEMA = 'test' AND DIGEST = 'ad3f683e5cc182711f4a1c9c23c4932bc3efb24698a84843f9db7321baeb24fb' ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT format_pico_time(LOCK_TIME) FROM performance_schema.events_statements_history_long WHERE CURRENT_SCHEMA = 'test' AND DIGEST = 'fb4f76aa70b3edb26718824cd3f31696f396408c117f386bfc5658fbdb12efbd' ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT format_pico_time(LOCK_TIME) FROM performance_schema.events_statements_history_long WHERE CURRENT_SCHEMA = 'test' AND DIGEST = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33' ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT format_pico_time(LOCK_TIME) FROM performance_schema.events_statements_history_long WHERE CURRENT_SCHEMA = 'test' AND DIGEST = 'ad3f683e5cc182711f4a1c9c23c4932bc3efb24698a84843f9db7321baeb24fb' ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT format_pico_time(CPU_TIME) FROM performance_schema.events_statements_history_long WHERE CURRENT_SCHEMA = 'test' AND DIGEST = 'fb4f76aa70b3edb26718824cd3f31696f396408c117f386bfc5658fbdb12efbd' ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT format_pico_time(CPU_TIME) FROM performance_schema.events_statements_history_long WHERE CURRENT_SCHEMA = 'test' AND DIGEST = '819b969c3c2c52f6e6a2868751afd155a31124286d78bbd1aa4ee5de66693b33' ORDER BY EVENT_ID DESC LIMIT 1
+;SELECT format_pico_time(CPU_TIME) FROM performance_schema.events_statements_history_long WHERE CURRENT_SCHEMA = 'test' AND DIGEST = 'ad3f683e5cc182711f4a1c9c23c4932bc3efb24698a84843f9db7321baeb24fb' ORDER BY EVENT_ID DESC LIMIT 1
+;

@@ -1,0 +1,12 @@
+create table stbx (ts TIMESTAMP, collect_area NCHAR(12), device_id BINARY(16), imsi BINARY(16),  imei BINARY(16),  mdn BINARY(10), net_type BINARY(4), mno NCHAR(4), province NCHAR(10), city NCHAR(16), alarm BINARY(2)) tags(a int, b binary(12));;
+create table tbx (ts TIMESTAMP, collect_area NCHAR(12), device_id BINARY(16), imsi BINARY(16),  imei BINARY(16),  mdn BINARY(10), net_type BINARY(4), mno NCHAR(4), province NCHAR(10), city NCHAR(16), alarm BINARY(2));
+insert into tbx file '/tmp/data.sql';
+import into tbx file '/tmp/data.sql';
+select count(*) from tbx;
+drop table tbx;;
+insert into tbx using stbx tags(1,'abc') file '/tmp/data.sql' ;;
+insert into tbx using stbx tags(1,'abc') file '/tmp/data.sql' ;;
+select count(*) from tbx;
+drop table tbx;;
+insert into tbx using stbx(b) tags('abcf') file '/tmp/data.sql' ;;
+select ts,a,b from tbx;;

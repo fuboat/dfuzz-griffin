@@ -1,0 +1,14 @@
+create dnode localhost port 7200;
+create dnode localhost port 7300;
+create dnode localhost port 7400;
+select * from information_schema.ins_dnodes;
+select * from information_schema.ins_dnodes;
+select * from information_schema.ins_dnodes;
+show db.vgroups;
+create table db.stb (ts timestamp, c1 int, c2 binary(4)) tags(t1 int, t2 binary(16)) comment "abd";
+create table db.ctb using db.stb tags(101, "102");
+insert into db.ctb values(now, 1, "2");
+show db.vgroups;
+select * from db.ctb;
+show db.vgroups;
+select * from db.stb;

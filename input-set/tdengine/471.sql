@@ -1,0 +1,16 @@
+create table if not exists stb (ts timestamp, c1 int, c2 float, c3 double) tags (t1 int unsigned);
+show stables;
+create table ct1 using stb tags(1000);
+show tables;
+insert into ct1 values('2022-10-19 09:55:45.682', 10, 2.0, 3.0);
+insert into ct1 values('2022-10-19 09:55:46.682', 11, 2.1, 3.1)('2022-10-19 09:55:47.682', -12, -2.2, -3.2)('2022-10-19 09:55:48.682', -13, -2.3, -3.3);
+create sma index sma_index_name1 on stb function(max(c1),max(c2),min(c1)) interval(5m,10s) sliding(5m) watermark 1s max_delay 1s;
+insert into ct1 values('2022-10-19 09:55:50.682', 20, 20.0, 30.0);
+show streams;;
+select * from ct1;;
+select _wstart, _wend, min(c1),max(c2),max(c1) from stb interval(5m,10s) sliding(5m);;
+select _wstart, _wend, min(c1),max(c2),max(c1),max(c3) from stb interval(5m,10s) sliding(5m);;
+select * from ct1;;
+select * from ct1;;
+select _wstart, _wend, min(c1),max(c2),max(c1) from stb interval(5m,10s) sliding(5m);;
+select _wstart, _wend, min(c1),max(c2),max(c1),max(c3) from stb interval(5m,10s) sliding(5m);;

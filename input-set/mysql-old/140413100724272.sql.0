@@ -1,0 +1,21 @@
+SELECT count(*) FROM performance_schema.global_variables WHERE
+      VARIABLE_NAME = 'THREAD_HANDLING' AND
+      VARIABLE_VALUE = 'loaded-dynamically'
+;SELECT COUNT(*) = 0 FROM INFORMATION_SCHEMA.ENGINES WHERE engine = 'myisam' AND support IN ('YES', 'DEFAULT', 'ENABLED')
+;SELECT @@global.datadir
+;SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST WHERE USER != 'event_scheduler'
+;select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "alter table t2 add column j int"
+;select count(*) = 1 from information_schema.processlist
+where state = "Waiting for table metadata lock" and
+info = "alter table t2 add column j int"
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 2 <= 1
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 1 <= 1
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 1 <= 1
+;SHOW GLOBAL STATUS LIKE 'Threads_connected'
+;SELECT 1 <= 1
+;

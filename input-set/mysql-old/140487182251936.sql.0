@@ -1,0 +1,3347 @@
+SELECT "This is mysqltest's connection 'master'"
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT REPEAT('.', 3 - 1)
+;SELECT SUBSTRING_INDEX('server_1,server_1,default,', ',', 1)
+;SELECT SUBSTRING('server_1,server_1,default,', LENGTH('server_1') + 2)
+;SELECT HEX('master:FULL:N,slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:FULL:N,slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:FULL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:FULL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:FULL:N', LENGTH('master') + LENGTH('FULL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:FULL:N,slave:FULL:Y', LENGTH('master:FULL:N') + 2     ))
+;SELECT HEX('slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + LENGTH('FULL')+ 3))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("538") = 0
+;SELECT LENGTH("| 1:1 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("819") = 0
+;SELECT LENGTH("1:1 2:NULL 3:'a' | 1:2 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1118") = 0
+;SELECT LENGTH("1:2 2:NULL 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@img_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@img_types, ' ', 1)
+;SELECT HEX('master:MINIMAL:N,slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N,slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + LENGTH('MINIMAL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N,slave:MINIMAL:Y', LENGTH('master:MINIMAL:N') + 2     ))
+;SELECT HEX('slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + LENGTH('MINIMAL')+ 3))
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT REPEAT('0', 2)
+;SELECT RPAD('2', 1, ' ')
+;SELECT IF(LOCATE('s2 ', 'm1 s2 ') > 0, SUBSTRING('m1 s2 ', LOCATE('s2 ', 'm1 s2 ') - 1 - 1, 1), ' ')
+;SELECT SUBSTRING('00', 2, 1) != 0 OR '1' = ' '
+;SELECT INSERT('00', 2, 1, '1')
+;SELECT IF(LOCATE('s1 ', 'm1 s2 ') > 0, SUBSTRING('m1 s2 ', LOCATE('s1 ', 'm1 s2 ') - 1 - 1, 1), ' ')
+;SELECT SUBSTRING('01', 1, 1) != 0 OR ' ' = ' '
+;SELECT SUBSTRING('01', 1, 1) = 1
+;SELECT LENGTH('1,2,') > 1 + 1
+;SELECT INSERT('01', 1, 1, '1')
+;SELECT REPLACE('11', '1', '2')
+;SELECT IFNULL(NULLIF(2 + 1 - LOCATE('0', REVERSE('22')), 2 + 1), 0)
+;SELECT REPLACE(' 1,2,', ',', '')
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('001', 1, 1)
+;SELECT SUBSTRING('001', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT REPEAT('.', 3 - 1)
+;SELECT SUBSTRING_INDEX('master,master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,master,', LENGTH('master') + 2)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('UK-NOT-NULL') = HEX('NONE')
+;SELECT HEX('UK-NOT-NULL') = HEX('K')
+;SELECT HEX('UK-NOT-NULL') = HEX('UK')
+;SELECT HEX('UK-NOT-NULL') = HEX('PK')
+;SELECT HEX('UK-NOT-NULL') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("387") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("672") = 0
+;SELECT LENGTH("| 1:10 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("953") = 0
+;SELECT LENGTH("| 1:1000") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK-NOT-NULL' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1231") = 0
+;SELECT LENGTH("1:1 | 1:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK-NOT-NULL' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1524") = 0
+;SELECT LENGTH("1:2 |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('PK') = HEX('NONE')
+;SELECT HEX('PK') = HEX('K')
+;SELECT HEX('PK') = HEX('UK')
+;SELECT HEX('PK') = HEX('PK')
+;SELECT HEX('PK') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("379") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("664") = 0
+;SELECT LENGTH("| 1:10 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("945") = 0
+;SELECT LENGTH("| 1:1000") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'PK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1223") = 0
+;SELECT LENGTH("1:1 | 1:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'PK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1516") = 0
+;SELECT LENGTH("1:2 |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('UK') = HEX('NONE')
+;SELECT HEX('UK') = HEX('K')
+;SELECT HEX('UK') = HEX('UK')
+;SELECT HEX('UK') = HEX('PK')
+;SELECT HEX('UK') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("378") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("663") = 0
+;SELECT LENGTH("| 1:10 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("944") = 0
+;SELECT LENGTH("| 1:1000") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1222") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1522") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('K') = HEX('NONE')
+;SELECT HEX('K') = HEX('K')
+;SELECT HEX('K') = HEX('UK')
+;SELECT HEX('K') = HEX('PK')
+;SELECT HEX('K') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("371") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("656") = 0
+;SELECT LENGTH("| 1:10 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("937") = 0
+;SELECT LENGTH("| 1:1000") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'K' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1215") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'K' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1515") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('NONE') = HEX('NONE')
+;SELECT HEX('NONE') = HEX('K')
+;SELECT HEX('NONE') = HEX('UK')
+;SELECT HEX('NONE') = HEX('PK')
+;SELECT HEX('NONE') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("362") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("647") = 0
+;SELECT LENGTH("| 1:10 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("928") = 0
+;SELECT LENGTH("| 1:1000") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'NONE' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1206") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'NONE' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1506") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT HEX(@img_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@img_types, ' ', 1)
+;SELECT HEX('master:NOBLOB:N,slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:NOBLOB:N,slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:NOBLOB:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:NOBLOB:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:NOBLOB:N', LENGTH('master') + LENGTH('NOBLOB')+ 3))
+;SELECT LTRIM(SUBSTRING('master:NOBLOB:N,slave:NOBLOB:Y', LENGTH('master:NOBLOB:N') + 2     ))
+;SELECT HEX('slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + LENGTH('NOBLOB')+ 3))
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('UK-NOT-NULL') = HEX('NONE')
+;SELECT HEX('UK-NOT-NULL') = HEX('K')
+;SELECT HEX('UK-NOT-NULL') = HEX('UK')
+;SELECT HEX('UK-NOT-NULL') = HEX('PK')
+;SELECT HEX('UK-NOT-NULL') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("387") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("672") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("953") = 0
+;SELECT LENGTH("| 1:1000 2:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK-NOT-NULL' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1231") = 0
+;SELECT LENGTH("1:1 2:2 | 1:2 2:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK-NOT-NULL' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1532") = 0
+;SELECT LENGTH("1:2 2:2 |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('PK') = HEX('NONE')
+;SELECT HEX('PK') = HEX('K')
+;SELECT HEX('PK') = HEX('UK')
+;SELECT HEX('PK') = HEX('PK')
+;SELECT HEX('PK') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("379") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("664") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("945") = 0
+;SELECT LENGTH("| 1:1000 2:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'PK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1223") = 0
+;SELECT LENGTH("1:1 2:2 | 1:2 2:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'PK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1524") = 0
+;SELECT LENGTH("1:2 2:2 |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('UK') = HEX('NONE')
+;SELECT HEX('UK') = HEX('K')
+;SELECT HEX('UK') = HEX('UK')
+;SELECT HEX('UK') = HEX('PK')
+;SELECT HEX('UK') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("378") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("663") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("944") = 0
+;SELECT LENGTH("| 1:1000 2:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1222") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2 2:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1526") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('K') = HEX('NONE')
+;SELECT HEX('K') = HEX('K')
+;SELECT HEX('K') = HEX('UK')
+;SELECT HEX('K') = HEX('PK')
+;SELECT HEX('K') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("371") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("656") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("937") = 0
+;SELECT LENGTH("| 1:1000 2:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'K' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1215") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2 2:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'K' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1519") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('NONE') = HEX('NONE')
+;SELECT HEX('NONE') = HEX('K')
+;SELECT HEX('NONE') = HEX('UK')
+;SELECT HEX('NONE') = HEX('PK')
+;SELECT HEX('NONE') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("362") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("647") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("928") = 0
+;SELECT LENGTH("| 1:1000 2:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'NONE' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1206") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2 2:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'NONE' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1510") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT HEX(@img_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@img_types, ' ', 1)
+;SELECT HEX('master:FULL:N,slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:FULL:N,slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:FULL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:FULL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:FULL:N', LENGTH('master') + LENGTH('FULL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:FULL:N,slave:FULL:Y', LENGTH('master:FULL:N') + 2     ))
+;SELECT HEX('slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + LENGTH('FULL')+ 3))
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('UK-NOT-NULL') = HEX('NONE')
+;SELECT HEX('UK-NOT-NULL') = HEX('K')
+;SELECT HEX('UK-NOT-NULL') = HEX('UK')
+;SELECT HEX('UK-NOT-NULL') = HEX('PK')
+;SELECT HEX('UK-NOT-NULL') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("387") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("672") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("953") = 0
+;SELECT LENGTH("| 1:1000 2:NULL 3:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK-NOT-NULL' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1231") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK-NOT-NULL' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK-NOT-NULL' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1538") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('PK') = HEX('NONE')
+;SELECT HEX('PK') = HEX('K')
+;SELECT HEX('PK') = HEX('UK')
+;SELECT HEX('PK') = HEX('PK')
+;SELECT HEX('PK') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("379") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("664") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("945") = 0
+;SELECT LENGTH("| 1:1000 2:NULL 3:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'PK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1223") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'PK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'PK' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1530") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('UK') = HEX('NONE')
+;SELECT HEX('UK') = HEX('K')
+;SELECT HEX('UK') = HEX('UK')
+;SELECT HEX('UK') = HEX('PK')
+;SELECT HEX('UK') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("378") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("663") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("944") = 0
+;SELECT LENGTH("| 1:1000 2:NULL 3:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1222") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'UK' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'UK' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1529") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('K') = HEX('NONE')
+;SELECT HEX('K') = HEX('K')
+;SELECT HEX('K') = HEX('UK')
+;SELECT HEX('K') = HEX('PK')
+;SELECT HEX('K') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("371") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("656") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("937") = 0
+;SELECT LENGTH("| 1:1000 2:NULL 3:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'K' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1215") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'K' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'K' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1522") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@index_types, ' ', 1)
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('NONE') = HEX('NONE')
+;SELECT HEX('NONE') = HEX('K')
+;SELECT HEX('NONE') = HEX('UK')
+;SELECT HEX('NONE') = HEX('PK')
+;SELECT HEX('NONE') = HEX('UK-NOT-NULL')
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("362") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("647") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("928") = 0
+;SELECT LENGTH("| 1:1000 2:NULL 3:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'NONE' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "FULL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1206") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT @@binlog_row_image = "FULL" OR (SELECT 'NONE' IN ('NONE', 'K', 'UK'))
+;SELECT @@binlog_row_image = "NOBLOB" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;SELECT @@binlog_row_image = "MINIMAL" AND (SELECT 'NONE' IN ('PK', 'UK-NOT-NULL'))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1513") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@index_types) != HEX('')
+;SELECT HEX(@img_types) != HEX('')
+;SELECT HEX(@img_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@img_types, ' ', 1)
+;SELECT HEX('master:MINIMAL:N,slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N,slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + LENGTH('MINIMAL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N,slave:MINIMAL:Y', LENGTH('master:MINIMAL:N') + 2     ))
+;SELECT HEX('slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + LENGTH('MINIMAL')+ 3))
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('0', 1, 1)
+;SELECT SUBSTRING('0', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT @@binlog_row_image = "NOBLOB" OR (SELECT @@binlog_row_image = "FULL")
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("429") = 0
+;SELECT LENGTH("1:1 | 1:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("157") = 0
+;SELECT LENGTH("| 1:1 2:100 3:1") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("439") = 0
+;SELECT LENGTH("1:1 | 2:100 3:1000") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("732") = 0
+;SELECT LENGTH("1:1 |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1710") = 0
+;SELECT LENGTH("1:30 2:40 | 2:100") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@img_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@img_types, ' ', 1)
+;SELECT HEX('master:NOBLOB:N,slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:NOBLOB:N,slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:NOBLOB:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:NOBLOB:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:NOBLOB:N', LENGTH('master') + LENGTH('NOBLOB')+ 3))
+;SELECT LTRIM(SUBSTRING('master:NOBLOB:N,slave:NOBLOB:Y', LENGTH('master:NOBLOB:N') + 2     ))
+;SELECT HEX('slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + LENGTH('NOBLOB')+ 3))
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('0', 1, 1)
+;SELECT SUBSTRING('0', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT @@binlog_row_image = "NOBLOB" OR (SELECT @@binlog_row_image = "FULL")
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("429") = 0
+;SELECT LENGTH("1:1 | 1:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT @@binlog_row_image = "MINIMAL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("157") = 0
+;SELECT LENGTH("| 1:1 2:'aaa' 3:1000 4:'bbb' 5:1") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("456") = 0
+;SELECT LENGTH("1:1 2:'aaa' 3:1000 5:1 | 1:1 2:'aaa' 3:1000 5:10000") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("778") = 0
+;SELECT LENGTH("1:1 2:'aaa' 3:1000 5:10000 | ") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX(@img_types) != HEX('')
+;SELECT SUBSTRING_INDEX(@img_types, ' ', 1)
+;SELECT HEX('master:FULL:N,slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:FULL:N,slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:FULL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:FULL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:FULL:N', LENGTH('master') + LENGTH('FULL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:FULL:N,slave:FULL:Y', LENGTH('master:FULL:N') + 2     ))
+;SELECT HEX('slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + LENGTH('FULL')+ 3))
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('0', 1, 1)
+;SELECT SUBSTRING('0', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT @@binlog_row_image = "NOBLOB" OR (SELECT @@binlog_row_image = "FULL")
+;SELECT @@binlog_row_image = "MINIMAL"
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("429") = 0
+;SELECT LENGTH("1:1 | 1:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT @@binlog_row_image = "MINIMAL"
+;SELECT @@binlog_row_image = "NOBLOB"
+;SELECT HEX(@img_types) != HEX('')
+;SELECT TRIM(SUBSTR(' 12', 1 + (1 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (2 - 1) * 1, 1))
+;SELECT TRIM(SUBSTR(' 12', 1 + (3 - 1) * 1, 1))
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1, 1)
+;SELECT SUBSTRING('m1 s2 ', 1 + (1 - 1) * 2 * (2 + 1) + 1 + 1 + 2, 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('01', 1, 1)
+;SELECT SUBSTRING('01', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('master,', ',', 1)
+;SELECT SUBSTRING('master,', LENGTH('master') + 2)
+;SELECT HEX('master:NOBLOB:N,slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:NOBLOB:N,slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:NOBLOB:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:NOBLOB:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:NOBLOB:N', LENGTH('master') + LENGTH('NOBLOB')+ 3))
+;SELECT LTRIM(SUBSTRING('master:NOBLOB:N,slave:NOBLOB:Y', LENGTH('master:NOBLOB:N') + 2     ))
+;SELECT HEX('slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + LENGTH('NOBLOB')+ 3))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("546") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("831") = 0
+;SELECT LENGTH("| 1:10 2:NULL 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW WARNINGS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1112") = 0
+;SELECT LENGTH("| 1:1000 2:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1390") = 0
+;SELECT LENGTH("1:1 2:2 3:'a' | 1:2 2:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1694") = 0
+;SELECT LENGTH("1:2 2:2 3:'a' | ") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("382") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW WARNINGS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("667") = 0
+;SELECT LENGTH("| 1:10 2:0 3:'a'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW WARNINGS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("952") = 0
+;SELECT LENGTH("| 1:1000 2:0") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1234") = 0
+;SELECT LENGTH("1:1 2:2 | 1:1 2:2 3:'b'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1538") = 0
+;SELECT LENGTH("1:1 2:2 | ") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX('master:MINIMAL:N,slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N,slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + LENGTH('MINIMAL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N,slave:MINIMAL:Y', LENGTH('master:MINIMAL:N') + 2     ))
+;SELECT HEX('slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + LENGTH('MINIMAL')+ 3))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("565") = 0
+;SELECT LENGTH("| 1:1 2:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX('master:MINIMAL:N,slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N,slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + LENGTH('MINIMAL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N,slave:MINIMAL:Y', LENGTH('master:MINIMAL:N') + 2     ))
+;SELECT HEX('slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + LENGTH('MINIMAL')+ 3))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("316") = 0
+;SELECT LENGTH("| 1:1 2:2 3:'aaaaa'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("605") = 0
+;SELECT LENGTH("1:1 2:2 | 2:3 3:'bbbbb'") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX('master:FULL:N,slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:FULL:N,slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:FULL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:FULL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:FULL:N', LENGTH('master') + LENGTH('FULL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:FULL:N,slave:FULL:Y', LENGTH('master:FULL:N') + 2     ))
+;SELECT HEX('slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + LENGTH('FULL')+ 3))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("316") = 0
+;SELECT LENGTH("| 1:1 2:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("589") = 0
+;SELECT LENGTH("| 1:2 2:NULL") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX('master:MINIMAL:N,slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N,slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + LENGTH('MINIMAL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N,slave:MINIMAL:Y', LENGTH('master:MINIMAL:N') + 2     ))
+;SELECT HEX('slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + LENGTH('MINIMAL')+ 3))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("316") = 0
+;SELECT LENGTH("| 1:1 2:2 3:3") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("598") = 0
+;SELECT LENGTH("1:1 3:3 | 2:4") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX('master:MINIMAL:N,slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N,slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + LENGTH('MINIMAL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N,slave:FULL:Y', LENGTH('master:MINIMAL:N') + 2     ))
+;SELECT HEX('slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + LENGTH('FULL')+ 3))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("316") = 0
+;SELECT LENGTH("| 1:1 2:2 3:3") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("598") = 0
+;SELECT LENGTH("1:1 | 2:4") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("887") = 0
+;SELECT LENGTH("1:1 |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX('master:MINIMAL:N,slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N,slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + LENGTH('MINIMAL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N,slave:NOBLOB:Y', LENGTH('master:MINIMAL:N') + 2     ))
+;SELECT HEX('slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + LENGTH('NOBLOB')+ 3))
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("316") = 0
+;SELECT LENGTH("| 1:1 2:2 3:3") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("598") = 0
+;SELECT LENGTH("1:1 | 2:4") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("887") = 0
+;SELECT LENGTH("1:1 |") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT HEX('master:MINIMAL:N,slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N,slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + LENGTH('MINIMAL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N,slave:NOBLOB:Y', LENGTH('master:MINIMAL:N') + 2     ))
+;SELECT HEX('slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + LENGTH('NOBLOB')+ 3))
+;SELECT HEX('master:FULL:N,slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:FULL:N,slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:FULL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:FULL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:FULL:N', LENGTH('master') + LENGTH('FULL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:FULL:N,slave:FULL:Y', LENGTH('master:FULL:N') + 2     ))
+;SELECT HEX('slave:FULL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:FULL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:FULL:Y', LENGTH('slave') + LENGTH('FULL')+ 3))
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("539") = 0
+;SELECT LENGTH("| 1:1 2:1") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SHOW WARNINGS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("817") = 0
+;SELECT LENGTH("1:1 2:1 | 1:1 2:2") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT HEX('master:NOBLOB:N,slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:NOBLOB:N,slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:NOBLOB:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:NOBLOB:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:NOBLOB:N', LENGTH('master') + LENGTH('NOBLOB')+ 3))
+;SELECT LTRIM(SUBSTRING('master:NOBLOB:N,slave:NOBLOB:Y', LENGTH('master:NOBLOB:N') + 2     ))
+;SELECT HEX('slave:NOBLOB:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:NOBLOB:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:NOBLOB:Y', LENGTH('slave') + LENGTH('NOBLOB')+ 3))
+;SHOW WARNINGS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1273") = 0
+;SELECT LENGTH("1:1 2:2 | 1:1 2:3") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT HEX('master:MINIMAL:N,slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N,slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('master:MINIMAL:N', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N', LENGTH('master') + LENGTH('MINIMAL')+ 3))
+;SELECT LTRIM(SUBSTRING('master:MINIMAL:N,slave:MINIMAL:Y', LENGTH('master:MINIMAL:N') + 2     ))
+;SELECT HEX('slave:MINIMAL:Y') != HEX('')
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ',', 1)
+;SELECT SUBSTRING_INDEX('slave:MINIMAL:Y', ':', 1)
+;SELECT SUBSTRING_INDEX(LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + 2)), ':', 1)
+;SELECT LTRIM(SUBSTRING('slave:MINIMAL:Y', LENGTH('slave') + LENGTH('MINIMAL')+ 3))
+;SHOW WARNINGS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;select count(*) from information_schema.engines  where engine = 'ndbcluster' and        support in ('YES', 'DEFAULT')
+;show master status
+;SELECT LENGTH("1729") = 0
+;SELECT LENGTH("1:1 | 2:4") = 0
+;SELECT UUID()
+;SHOW MASTER STATUS
+;select @@datadir;
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;

@@ -1,0 +1,223 @@
+#include <boost/dynamic_bitset.hpp>
+#include <vector>
+#include <map>
+#include <unordered_map>
+#include <cstdlib>
+#include "../include/sqlsim_utils.hh"
+
+#define rand_ele(vec) vec[rand() % vec.size()]
+
+using boost::dynamic_bitset;
+
+using namespace std;
+
+struct InfoBitset {
+
+  unordered_map<type_t, dynamic_bitset<> > type_to_matched_master_name;
+  unordered_map<pair<name_t, type_t>, vector<name_t> > master_name_sub_type_to_sub_names;
+  unordered_map<name_t, vector<pair<type_t, name_t> > > master_name_to_subs;
+  unordered_map<type_t, vector<name_t> > master_type_to_master_names;
+  unordered_map<name_t, type_t> master_name_to_master_type; 
+  
+  int max_name_v = 0;
+  
+  dynamic_bitset<>::size_type random_select_1_pos(const dynamic_bitset<> & bits) {
+
+    auto npos = dynamic_bitset<>::npos;
+    dynamic_bitset<>::size_type l = 0, r = bits.size(), pl, pr, mid;
+
+    while (l + 1 < r) {
+
+      mid = (l + r) >> 1;
+      pl = bits.find_next(l);
+      pr = npos;
+      
+      if (pl != npos &&  pl <= mid) {
+	pr = bits.find_next(mid);
+      }
+      
+      if (pl == npos) {
+	return npos;
+      }
+      
+      else if (pl != npos && pr == npos) {
+	r = mid;
+      }
+      
+      if (pl != npos && pr != npos) {
+	if (rand() % 2 == 0) {
+	  l = mid;
+	} else {
+	  r = mid;
+	}
+      }
+      
+    }
+
+    return r;
+    
+  }
+  
+  // void add_sub_info(const string & parent, const string & type, const string & name);
+  
+  void add_sub_info(const name_t & parent, const type_t & type, const name_t & name) {
+
+    master_name_sub_type_to_sub_names[make_pair(parent, type)].push_back(name);
+    master_name_to_subs[parent].push_back(make_pair(type, name));
+    type_to_matched_master_name[type].set(name);
+    
+  }
+  
+  // void add_master_info(const string & type, string & name) {
+    
+  // }
+  
+  void add_master_info(const type_t & type, const name_t & name) {
+
+    master_type_to_master_names[type].push_back(name);
+    master_name_to_master_type[name] = type;
+  }
+
+  // void del_sub_info(const string & parent, const string & name);
+  bool del_sub_info(const name_t & parent, const name_t & name) {
+
+    auto subs = master_name_to_subs[parent];
+
+    for (int i = 0; i < (int) subs.size(); ++ i) {
+      if (subs[i].second == name) {
+
+	auto type = subs[i].first;
+	
+	subs.erase(subs.begin() + i);
+	auto typed_subs = master_name_sub_type_to_sub_names[make_pair(parent, type)];
+
+	for (int j = 0; j < (int) typed_subs.size(); ++ j) {
+	  if (typed_subs[j] == name) {
+	    typed_subs.erase(typed_subs.begin() + j);
+
+	    if (typed_subs.size() == 0) {
+	      type_to_matched_master_name[type].set(parent, 0);
+	    }
+	    
+	    return true;
+	  }
+	}
+
+	assert(false);
+      }
+    }
+
+    return false;
+  }
+
+  // void del_master_info(string & name);
+  void del_master_info(name_t & name) {
+
+    type_t type = master_name_to_master_type[name];
+
+    master_name_to_master_type.erase(name);
+    
+  }
+
+  name_t new_name();
+  
+  void rand_add_sub_info(type_t const & parent_t,
+			 vector<type_t> const & sub_t_vec,
+			 name_t & parent,
+			 vector<name_t> & subs) {
+
+    for (const type_t type : sub_t_vec) {
+      auto name = new_name();
+      
+      add_sub_info(parent, type, name);
+      subs.push_back(name);
+    }
+  }
+  
+  bool rand_select_sub_info(type_t const & parent_t,
+			    vector<type_t> const & sub_t_vec,
+			    name_t & parent,
+			    vector<name_t> & subs) {
+
+    dynamic_bitset<> matched_master_names;
+
+    matched_master_names.set();
+    
+    for (const type_t & type : sub_t_vec) {
+
+      matched_master_names &= type_to_matched_master_name[type];
+      
+    }
+
+    auto p = random_select_1_pos(matched_master_names);
+
+    if (p == dynamic_bitset<>::npos) {
+      return false;
+    }
+
+    parent = (name_t) p;
+    
+    for (const type_t & type : sub_t_vec) {
+      subs.push_back(rand_ele(master_name_sub_type_to_sub_names[make_pair(parent, type)]));
+    }
+
+    return true;
+  }
+  
+  bool rand_del_sub_info(type_t const & parent_t,
+			 vector<type_t> const & sub_t_vec,
+			 name_t & parent,
+			 vector<name_t> & subs) {
+
+    auto result = rand_select_sub_info(parent, sub_t_vec, parent, subs);
+
+    if (!result) {
+      return false;
+    } else {
+
+      for (const auto & sub : subs) {
+	del_sub_info(parent, sub);
+      }
+
+      return true;
+    }
+    
+  }
+
+  bool rand_add_master_info(type_t const & type,
+			    name_t & name) {
+    add_master_info(type, new_name());
+
+    // todo
+    
+    return false;
+  }
+
+  bool rand_del_master_info(type_t const &type,
+                            name_t & name) {
+
+    auto result = rand_select_master_info(type, name);
+
+    if (!result) {
+      return false;
+    } else {
+      del_master_info(name);
+      return true;
+    }
+    
+  }
+
+  bool rand_select_master_info(type_t const & type,
+			       name_t & name) {
+    
+    const auto & names = master_type_to_master_names[type];
+
+    if (names.size() == 0) {
+      return false;
+    } else {
+      name = rand_ele(names);
+      return true;
+    }
+  }
+};
+

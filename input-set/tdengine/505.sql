@@ -1,0 +1,11 @@
+create table ca_rm_mt0 (ts timestamp, tbcol int) TAGS(tgcol binary(100));
+create table ca_rm_tb0 using ca_rm_mt0 tags( "1" );
+insert into ca_rm_tb0 values (now, 1);
+select * from ca_rm_tb0;
+select * from ca_rm_mt0;
+reset query cache;
+create table ca_rm_mt0 (ts timestamp, tbcol bool) TAGS(tgcol int);
+create table ca_rm_tb0 using ca_rm_mt0 tags( 3 );
+insert into ca_rm_tb0 values (now, 2);
+select * from ca_rm_tb0;
+select * from ca_rm_mt0;

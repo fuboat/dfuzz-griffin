@@ -1,0 +1,44 @@
+#!/bin/bash
+
+# source fuzz_config_example.sh
+
+# basic settings.
+export CLIENT_PORT=${CLIENT_PORT:=1000}
+export DRIVER_PORT=${DRIVER_PORT:=2000}
+
+# init lib.
+export LD_PRELOAD=${LD_PRELOAD:=/usr/lib/x86_64-linux-gnu/libmysqlclient.so} \
+AFL_PRELOAD=${AFL_PRELOAD:=/root/bin_original/usr/local/mysql/lib/libmysqlclient.so}
+
+# AFL recommanded flag.
+export AFL_DISABLE_TRIM=${AFL_DISABLE_TRIM:=1} \
+AFL_NO_AFFINITY=${AFL_NO_AFFINITY:=1} \
+AFL_FAST_CAL=${AFL_FAST_CAL:=1} \
+AFL_PERSISTENT_RECORD=${AFL_PERSISTENT_RECORD:=100}
+
+# SQLMIX recommanded flag.
+export SQLSIM_DISABLE_STARTUP_RESTART=${SQLSIM_DISABLE_STARTUP_RESTART:=1} \
+SQLSIM_CONN_PORT=${SQLSIM_CONN_PORT:=$CLIENT_PORT} \
+SQLSIM_CONN_IP=${SQLSIM_CONN_IP:=127.0.0.1} \
+SQLSIM_USERNAME=${SQLSIM_USERNAME:=root} \
+SQLSIM_KILL_SERVER=${SQLSIM_KILL_SERVER:="/root/sqlsim_client_kill_mysql.sh $CLIENT_PORT"} \
+SQLSIM_RESTART_SERVER=${SQLSIM_RESTART_SERVER:="/root/sqlsim_client_init_mysql.sh $CLIENT_PORT"}
+
+# SQLMIX fuzz driver recommanded flag.
+export SQLSIM_TARGET_ENV=${SQLSIM_TARGET_ENV:="SQLSIM_DISABLE_STARTUP_RESTART='' \
+SQLSIM_CONN_PORT='$DRIVER_PORT' \
+SQLSIM_CONN_IP='127.0.0.1' \
+SQLSIM_USERNAME='root' \
+SQLSIM_KILL_SERVER='/root/sqlsim_client_kill_mysql.sh $DRIVER_PORT' \
+SQLSIM_RESTART_SERVER='/root/sqlsim_client_init_mysql.sh $DRIVER_PORT /usr/local/mysql/bin/mysqld'"}
+
+# SQLMIX custom flag.
+export SQLSIM_TIMEOUT_MS=${SQLSIM_TIMEOUT_MS:='50'}
+
+# SQLMIX recommanded flag for merge.so.
+export AFL_CUSTOM_MUTATOR_ONLY=${AFL_CUSTOM_MUTATOR_ONLY:=1} \
+AFL_CUSTOM_MUTATOR_LIBRARY=${AFL_CUSTOM_MUTATOR_LIBRARY:=/root/merge.so} \
+SQLSIM_WHOLE_TESTCASE=${SQLSIM_WHOLE_TESTCASE:=1} \
+SQLSIM_LIMIT_MERGE=${SQLSIM_LIMIT_MERGE:=1} \
+SQLSIM_LIMIT_MERGE_SIZE_EXT=${SQLSIM_LIMIT_MERGE_SIZE_EXT:=50} \
+SQLSIM_FUZZ_COUNT=${SQLSIM_FUZZ_COUNT:=50}

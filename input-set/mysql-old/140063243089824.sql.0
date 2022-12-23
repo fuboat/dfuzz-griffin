@@ -1,0 +1,313 @@
+SELECT "This is mysqltest's connection 'master'"
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT SUBSTRING('111', 1, 1)
+;SELECT SUBSTRING('111', 2)
+;SELECT REPEAT('.', 3 - 1)
+;SELECT SUBSTRING_INDEX('server_1,server_1,default,', ',', 1)
+;SELECT SUBSTRING('server_1,server_1,default,', LENGTH('server_1') + 2)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT LOCATE('.', 'st1')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'st1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 10 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'st1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:st1', ',', 1)
+;SELECT SUBSTRING('slave:st1', LENGTH('slave:st1') + 2)
+;SELECT LOCATE(':', 'slave:st1')
+;SELECT SUBSTRING('slave:st1', 1, 6 - 1)
+;SELECT SUBSTRING('slave:st1', 6 + 1)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT LOCATE('.', 'st2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'st2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 10 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'st2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:st2', ',', 1)
+;SELECT SUBSTRING('slave:st2', LENGTH('slave:st2') + 2)
+;SELECT LOCATE(':', 'slave:st2')
+;SELECT SUBSTRING('slave:st2', 1, 6 - 1)
+;SELECT SUBSTRING('slave:st2', 6 + 1)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT LOCATE('.', 'st3')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'st3' AND
+                  column_type != 'JSON'
+                  
+;SELECT 20 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'st3' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:st3', ',', 1)
+;SELECT SUBSTRING('slave:st3', LENGTH('slave:st3') + 2)
+;SELECT LOCATE(':', 'slave:st3')
+;SELECT SUBSTRING('slave:st3', 1, 6 - 1)
+;SELECT SUBSTRING('slave:st3', 6 + 1)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT LOCATE('.', 'st4')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'st4' AND
+                  column_type != 'JSON'
+                  
+;SELECT 10 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'st4' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:st4', ',', 1)
+;SELECT SUBSTRING('slave:st4', LENGTH('slave:st4') + 2)
+;SELECT LOCATE(':', 'slave:st4')
+;SELECT SUBSTRING('slave:st4', 1, 6 - 1)
+;SELECT SUBSTRING('slave:st4', 6 + 1)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT LOCATE('.', 'vt1')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'vt1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 10 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'vt1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:vt1', ',', 1)
+;SELECT SUBSTRING('slave:vt1', LENGTH('slave:vt1') + 2)
+;SELECT LOCATE(':', 'slave:vt1')
+;SELECT SUBSTRING('slave:vt1', 1, 6 - 1)
+;SELECT SUBSTRING('slave:vt1', 6 + 1)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT LOCATE('.', 'vt2')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'vt2' AND
+                  column_type != 'JSON'
+                  
+;SELECT 10 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'vt2' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:vt2', ',', 1)
+;SELECT SUBSTRING('slave:vt2', LENGTH('slave:vt2') + 2)
+;SELECT LOCATE(':', 'slave:vt2')
+;SELECT SUBSTRING('slave:vt2', 1, 6 - 1)
+;SELECT SUBSTRING('slave:vt2', 6 + 1)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('00', 1, 1)
+;SELECT SUBSTRING('00', 2)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', 1, LOCATE('|', '||||||||||||||||||||||||||') - 1)
+;SELECT SUBSTRING('||||||||||||||||||||||||||', LOCATE('|', '||||||||||||||||||||||||||') + 1)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT LOCATE('.', 'vt3')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'vt3' AND
+                  column_type != 'JSON'
+                  
+;SELECT 12 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'vt3' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:vt3', ',', 1)
+;SELECT SUBSTRING('slave:vt3', LENGTH('slave:vt3') + 2)
+;SELECT LOCATE(':', 'slave:vt3')
+;SELECT SUBSTRING('slave:vt3', 1, 6 - 1)
+;SELECT SUBSTRING('slave:vt3', 6 + 1)
+;SELECT 1 FROM information_schema.engines WHERE engine = 'ndbcluster' AND support IN ('YES', 'DEFAULT')
+;SHOW MASTER STATUS
+;SHOW MASTER STATUS
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT SUBSTRING('11', 1, 1)
+;SELECT SUBSTRING('11', 2)
+;SELECT REPEAT('.', 2 - 1)
+;SELECT SUBSTRING_INDEX('master,master,', ',', 1)
+;SELECT SUBSTRING('master,master,', LENGTH('master') + 2)
+;SELECT LOCATE('.', 'gt1')
+;SELECT DATABASE()
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'gt1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 16 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'test' AND
+                  table_name = 'gt1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('slave:gt1', ',', 1)
+;SELECT SUBSTRING('slave:gt1', LENGTH('slave:gt1') + 2)
+;SELECT LOCATE(':', 'slave:gt1')
+;SELECT SUBSTRING('slave:gt1', 1, 6 - 1)
+;SELECT SUBSTRING('slave:gt1', 6 + 1)
+;

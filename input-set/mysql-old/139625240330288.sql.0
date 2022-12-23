@@ -1,0 +1,58 @@
+SHOW GLOBAL VARIABLES LIKE 'log_bin'
+;SELECT @@binlog_format LIKE 'ROW'
+;SELECT UUID()
+;SHOW MASTER STATUS
+;SELECT LOCATE(',', 'db1.t1,db2222222222222222.t1') = 0
+;SELECT REPLACE('db1.t1,db2222222222222222.t1', ' ', '')
+;SELECT REPLACE('', ' ', '')
+;SELECT REPLACE('', ',', '","')
+;SELECT SUBSTRING_INDEX('db1.t1,db2222222222222222.t1', ',', 1)
+;SELECT SUBSTRING('db1.t1,db2222222222222222.t1', LENGTH('db1.t1') + 2)
+;SELECT LOCATE(':', 'db1.t1')
+;SELECT LOCATE('.', 'db1.t1')
+;SELECT SUBSTRING('db1.t1', 1, 4 - 1)
+;SELECT SUBSTRING('db1.t1', 4 + 1)
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'db1' AND
+                  table_name = 't1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 4 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'db1' AND
+                  table_name = 't1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING_INDEX('db2222222222222222.t1', ',', 1)
+;SELECT SUBSTRING('db2222222222222222.t1', LENGTH('db2222222222222222.t1') + 2)
+;SELECT LOCATE(':', 'db2222222222222222.t1')
+;SELECT LOCATE('.', 'db2222222222222222.t1')
+;SELECT SUBSTRING('db2222222222222222.t1', 1, 19 - 1)
+;SELECT SUBSTRING('db2222222222222222.t1', 19 + 1)
+;SELECT SUM(LENGTH(column_name) + 3) FROM information_schema.columns
+            WHERE table_schema = 'db2222222222222222' AND
+                  table_name = 't1' AND
+                  column_type != 'JSON'
+                  
+;SELECT 4 > @@SESSION.group_concat_max_len
+;SELECT GROUP_CONCAT(column_name ORDER BY ORDINAL_POSITION SEPARATOR '`,`')
+            FROM information_schema.columns
+            WHERE table_schema = 'db2222222222222222' AND
+                  table_name = 't1' AND
+                  column_type != 'json'
+                  
+;SELECT @@datadir
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT SUBSTRING('1', 1, 1)
+;SELECT SUBSTRING('1', 2)
+;SELECT REPEAT('.', 1 - 1)
+;SELECT SUBSTRING_INDEX('default,', ',', 1)
+;SELECT SUBSTRING('default,', LENGTH('default') + 2)
+;
