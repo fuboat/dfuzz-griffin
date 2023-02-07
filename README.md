@@ -96,6 +96,8 @@ GRIFFIN 在 `./odbc_drivers` 目录下内置了多个数据库的 ODBC Driver �
 
 `./docker/docker-config-odbc.ini` 中给出了各个 ODBC Driver 的配置示例。
 
+其中可在 ResetScriptLevel1 设置为重启数据库的命令，ResetTimeoutLevel1 设定为 5000，做到在 5 秒内无响应时自动重启数据库。
+
 ## 4. 配置 GRIFFIN 参数
 
 GRIFFIN 的运行需要编写两个重要参数，追加到目标数据库在 `~/.odbc.ini` 的配置当中，一个是数据库清空语句（ResetStmts)，一个是数据库元数据查询语句（MetaQuery）。这些参数会在 GRIFFIN 启动时自动被读取。
@@ -231,4 +233,6 @@ export AFL_FAST_CAL=1
 __AFL_SHM_ID=360464, please set the shm id to this number when start afl-qemu-trace.
 Input [Y/y] to represent you set the shm id successfully, the other chars for failure.
 ```
-根据提示的 __AFL_SHM_ID 值，设置相应的环境变量，在 afl-qemu-trace 的接管下重启数据库。然后再输入y执行回车，就能够开始 GRIFFIN 模糊测试了。GRIFFIN 会捕捉那些使得 client 断开连接的测例。如果数据库崩溃，需要使用者手动重启数据库。可以考虑写成一个 while 脚本来自动化重启的过程。注意，AFL++ 的 crash 目录下并不全是 crash。那些文件名中带有 `sig:00` 的不是 crash，而是超过了 TIMEOUT 的测例 （如 SQLSIM_TIMEOUT_MS=1000 表示超时设置为 1 秒）。
+根据提示的 __AFL_SHM_ID 值，设置相应的环境变量，在 afl-qemu-trace 的接管下重启数据库。或者带着 __AFL_SHM_ID 环境变量启动使用 AFL++ 插桩编译的数据库。
+
+然后再输入y执行回车，就能够开始 GRIFFIN 模糊测试了。GRIFFIN 会捕捉那些使得 client 断开连接的测例。如果数据库崩溃，需要使用者手动重启数据库。可以考虑写成一个 while 脚本来自动化重启的过程。注意，AFL++ 的 crash 目录下并不全是 crash。那些文件名中带有 `sig:00` 的不是 crash，而是超过了 TIMEOUT 的测例 （如 SQLSIM_TIMEOUT_MS=1000 表示超时设置为 1 秒）。
