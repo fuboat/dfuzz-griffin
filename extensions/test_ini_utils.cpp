@@ -18,7 +18,7 @@ int main(int argc, char ** argv) {
 
     string pre(argv[1]);
     string value;
-    IniParser ini(getfilecontent("/root/.odbc.ini"));
+    IniParser ini(getfilecontent(ODBC_INI_PATH));
     cout << get_debug_for_container(ini.get_sub_map_by_prefix(pre)) << endl;
 
     return 0;

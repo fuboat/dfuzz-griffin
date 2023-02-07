@@ -4,6 +4,8 @@
 #include <string>
 #include <map>
 
+#define ODBC_INI_PATH (string(getenv("HOME")) + "/.odbc.ini")
+
 struct IniParser {
     IniParser(std::string const & ini_content);
     bool get(std::string const & key, std::string & value) const;

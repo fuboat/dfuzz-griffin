@@ -56,7 +56,7 @@ struct TestcaseMutatorDynamic {
 
             std::cerr << "dsn args size = " << dsn_args.size() << std::endl;
 
-            auto ini_parser = UtilsIni_v2::IniParser(getfilecontent("/root/.odbc.ini"));
+            auto ini_parser = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH));
 
             for (int i = 1; i <= (int) dsn_args.size(); ++ i) {
                 ini_parser.replace_substr_in_values("$" + std::to_string(i), dsn_args[i - 1]);

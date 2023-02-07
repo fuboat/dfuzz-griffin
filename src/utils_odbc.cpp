@@ -78,7 +78,7 @@ void init_shell_manager(string const &dsn_name,
 
     auto dsn = dsn_name;
 
-    auto config_map = UtilsIni_v2::IniParser(getfilecontent("/root/.odbc.ini"))
+    auto config_map = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH))
                           .get_sub_map_by_prefix(dsn + ".");
 
     init_shell_manager(config_map, shell, interactive_with_stdin);
@@ -89,7 +89,7 @@ void init_shell_manager_with_args(string const &dsn_name,
                                   bool interactive_with_stdin,
                                   vector<string> const &argvs) {
     auto dsn = dsn_name;
-    auto ini_parser = UtilsIni_v2::IniParser(getfilecontent("/root/.odbc.ini"));
+    auto ini_parser = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH));
     for (int i = 1; i <= argvs.size(); ++i) {
         ini_parser.replace_substr_in_values("$" + std::to_string(i),
                                             argvs[i - 1]);
@@ -103,7 +103,7 @@ OdbcInitResult init_shell_manager_v2(string const &dsn_name,
                                      UtilsODBC::ShellManager &shell,
                                      bool interactive_with_stdin) {
     OdbcInitResult result;
-    result.config_map = UtilsIni_v2::IniParser(getfilecontent("/root/.odbc.ini"))
+    result.config_map = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH))
                           .get_sub_map_by_prefix(dsn_name + ".");
     init_shell_manager(result.config_map, shell, interactive_with_stdin);
     return result;
@@ -112,7 +112,7 @@ OdbcInitResult init_shell_manager_v2(string const &dsn_name,
 void init_shell_manager_with_id(string const &dsn_name,
                                 UtilsODBC::ShellManager &shell, int id,
                                 bool interactive_with_stdin) {
-    auto config_map = UtilsIni_v2::IniParser(getfilecontent("/root/.odbc.ini"))
+    auto config_map = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH))
                           .get_sub_map_by_prefix(dsn_name + ".");
     init_shell_manager_with_id(config_map, shell, id, interactive_with_stdin);
 }

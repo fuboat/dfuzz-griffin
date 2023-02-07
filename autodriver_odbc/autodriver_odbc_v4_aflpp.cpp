@@ -110,7 +110,7 @@ int main(int argc, char **argv) {
     auto pool_size = atoi(argv[2]);
 
     UtilsConfigMap::ConfigMap config_map =
-        UtilsIni_v2::IniParser(getfilecontent("/root/.odbc.ini"))
+        UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH))
             .get_sub_map_by_prefix(dsn + ".");
     assert(config_map.count(UtilsConfigMap::SQLSIM_INI_CLIENT_ID_TOKEN));
     assert(config_map.count(UtilsConfigMap::SQLSIM_RESET_BASH_SCRIPT_TOKEN));

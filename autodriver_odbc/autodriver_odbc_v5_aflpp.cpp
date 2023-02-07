@@ -126,7 +126,7 @@ int main(int argc, char **argv, char **envp) {
     static UtilsODBC::ShellManager shell;
     static UtilsConfigMap::ConfigMap odbc_config_map;
 
-    auto ini_parser = UtilsIni_v2::IniParser(getfilecontent("/root/.odbc.ini"));
+    auto ini_parser = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH));
 
     LOG_(1) << "odbc dsn args: ";
 
