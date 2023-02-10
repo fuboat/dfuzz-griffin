@@ -55,12 +55,15 @@ Griffin 的模糊测试效果非常依赖于代码覆盖率信息。当前的版
 首先安装依赖
 
 ```bash
-sudo apt install unixodbc unixodbc-dev odbcinst libboost-serialization-dev libboost-regex-dev libboost-program-options-dev clang-12 llvm-12 libpthread-stubs0-dev
+sudo apt install unixodbc unixodbc-dev odbcinst libboost-serialization-dev libboost-regex-dev libboost-program-options-dev clang-12 llvm-12 lld-12 libpthread-stubs0-dev
 ```
 
 编译本工具
 
 ```bash
+mkdir build
+cd build
+cmake .. -G "Unix Makefiles"
 make -j10
 ```
 
@@ -133,11 +136,11 @@ MetaQuery=SELECT name, type, parentname FROM (SELECT table_name as name, 'TABLE'
 
 ## 5. 检查 GRIFFIN 参数是否被正确配置
 
-GRIFFIN 参数配置的正确与否直接决定 GRIFFIN 能否运行。本工具编译完成后，可执行文件 `./build/autodriver_odbc/autodriver_odbc_v2.cpp.extension.odbc` 可以用来对 GRIFFIN 进行一些初步的调试。该可执行程序的参数为 ODBC DSN 的名称。
+GRIFFIN 参数配置的正确与否直接决定 GRIFFIN 能否运行。本工具编译完成后，可执行文件 `./build/autodriver_odbc_v2` 可以用来对 GRIFFIN 进行一些初步的调试。该可执行程序的参数为 ODBC DSN 的名称。
 
 假设我们现在要调试 MySQL 的配置是否正确，首先我们应当使用 isql 检查好 ODBC，这个在上文提到过。然后再执行下列命令：
 ```bash
-SQLSIM_DEBUG_LEVEL=5 ./build/autodriver_odbc/autodriver_odbc_v2.cpp.extension.odbc mysql
+SQLSIM_DEBUG_LEVEL=5 ./build/autodriver_odbc_v2 mysql
 ```
 
 预期看到的结果应该如下所示：
@@ -195,8 +198,8 @@ time cost = 3.31828 ms
 ## 6. 检查AFL++的运行情况
 模糊测试使用 AFL++ 进行。首先我们测试AFL++能否正常执行。以MySQL为例，首先执行如下命令：
 ```bash
-export AFL_CUSTOM_MUTATOR_LIBRARY=./build/custom_mutator/print_shmid.cpp.so
-./build/afl/AFLplusplus/afl-fuzz -i ./input-set/duckdb/ -o /tmp/out -t 100000 -- ./build/afl/autodriver_odbc_v5_aflpp mysql
+export AFL_CUSTOM_MUTATOR_LIBRARY=./build/custom_mutator/libprint_shmid.so
+./build/aflpp_dependencies/AFLplusplus/bin/afl-fuzz -i ./input-set/duckdb/ -o /tmp/out -t 100000 -- ./build/autodriver_odbc_v5_aflpp mysql
 ```
 
 执行后，AFL++会暂停，并输出类似于下面的内容：
@@ -207,6 +210,8 @@ Input [Y/y] to represent you set the shm id successfully, the other chars for fa
 
 接下来，我们需要重启数据库，注意，重启数据库时需要用 afl-qemu-trace 接管（前文已经提到），并且将环境变量 __AFL_SHM_ID 设置成该值。
 
+或者带着 __AFL_SHM_ID 环境变量启动使用 AFL++ 插桩编译的数据库，并且将环境变量 __AFL_SHM_ID 设置成该值。
+
 docker 环境则更加特殊。我们需要将 docker 容器下的 shared memory 和主机进行共享，因此容器在创建时需要使用 `--ipc=host` 的参数。
 
 当数据库按如上方式启动后，我们再回到 AFL++ 的界面，输入 y 来继续模糊测试。如果各个测例的 map size 是一个大于 100 的值，则 AFL++ 的执行应当就是足够正常的。
@@ -214,10 +219,10 @@ docker 环境则更加特殊。我们需要将 docker 容器下的 shared memory
 ## 7. 执行模糊测试
 AFL++ 如果也能正常运行了，我们就可以开始正式的模糊测试了。
 
-Griffin 的变异器路径在 ./build/custom_mutator/merge_odbc_ver_dynamic.cpp.so ，因此我们进行如下配置：
+Griffin 的变异器路径在 ./build/custom_mutator/libmerge_odbc_ver_dynamic.so ，因此我们进行如下配置：
 
 ```bash
-export AFL_CUSTOM_MUTATOR_LIBRARY=./build/custom_mutator/print_shmid.cpp.so:./build/custom_mutator/merge_odbc_ver_dynamic.cpp.so
+export AFL_CUSTOM_MUTATOR_LIBRARY=./build/custom_mutator/libprint_shmid.so:./build/custom_mutator/libmerge_odbc_ver_dynamic.so
 export AFL_DISABLE_TRIM=1
 export AFL_CUSTOM_MUTATOR_ONLY=1
 export SQLSIM_DSN_NAME=mysql2 # 这个 DSN 需要和 autodriver_odbc_v5_aflpp 的 DSN 相异，避免 client 之间的干扰。例如，使用另一个数据库名称。
@@ -225,7 +230,7 @@ export AFL_CRASH_EXITCODE=88
 export SQLSIM_TIMEOUT_MS=1000 
 export AFL_FAST_CAL=1
 
-./build/afl/AFLplusplus/afl-fuzz -i ./input-set/duckdb/ -o /tmp/out -t 100000 -- ./build/afl/autodriver_odbc_v5_aflpp mysql
+./build/aflpp_dependencies/AFLplusplus/bin/afl-fuzz -i ./input-set/duckdb/ -o /tmp/out -t 100000 -- ./build/autodriver_odbc_v5_aflpp mysql
 ```
 
 然后像步骤6一样，在启动AFL++后，会有如下的提示信息，

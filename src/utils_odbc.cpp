@@ -378,7 +378,7 @@ void OdbcClient::get_metadata_status(Metadata &metadata,
     get_odbc_db_status(hdbc, &metadata, meta_query_str);
 }
 
-OdbcClient::~OdbcClient() throw (SQLMixRuntimeException) {
+OdbcClient::~OdbcClient() {
     LOG_(4) << "[ODBC Client] odbc client dealloc." << endl;
     SQLDisconnect(hdbc);
     TRYODBC(hdbc, SQL_HANDLE_DBC, SQLFreeHandle(SQL_HANDLE_DBC, hdbc));

@@ -79,7 +79,7 @@ struct OdbcClient {
 
     virtual void get_metadata_status(Metadata &metadata,
                              std::string const &meta_query_str);
-    virtual ~OdbcClient() throw (SQLMixRuntimeException);
+    virtual ~OdbcClient();
 };
 
 struct OdbcClientWithTimer : OdbcClient {
