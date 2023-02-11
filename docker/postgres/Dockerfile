@@ -2,11 +2,11 @@
 
 # This docker file is to compile postgres with afl++
 
-FROM ubuntu_with_aflpp AS postgres_src
+FROM griffin_base AS postgres_src
 RUN git clone --depth 1 --branch REL_15_1    \
     https://github.com/postgres/postgres.git                 /root/postgres
 
-FROM ubuntu_with_aflpp AS griffin_postgres_base
+FROM griffin_base AS griffin_postgres_base
 
 COPY --from=postgres_src /root/postgres /root/postgres
 
@@ -78,3 +78,10 @@ RUN locale-gen en_US.UTF-8
 RUN dpkg-reconfigure locales
 RUN chown -R postgres /workspace/
 RUN usermod -g root postgres
+
+COPY binaries       /workspace/binaries
+COPY libraries      /workspace/libraries
+COPY scripts        /workspace/scripts
+COPY configs        /workspace/configs
+
+COPY --from=griffin_base_ex     /workspace      /workspace
