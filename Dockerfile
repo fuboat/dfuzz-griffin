@@ -1,0 +1,22 @@
+# syntax = docker/dockerfile:1.2
+
+# please run ./docker/common/build_base_image.sh at first.
+
+FROM griffin_base AS griffin_build
+
+RUN apt update
+RUN apt -y install unixodbc
+RUN apt -y install unixodbc-dev
+
+COPY ./aflpp_dependencies    /workspace/source/aflpp_dependencies
+COPY ./autodriver_odbc       /workspace/source/autodriver_odbc
+COPY ./custom_mutator        /workspace/source/custom_mutator
+COPY ./include               /workspace/source/include
+COPY ./sqlsim_dependencies   /workspace/source/sqlsim_dependencies
+COPY ./src                   /workspace/source/src
+COPY ./CMakeLists.txt        /workspace/source/CMakeLists.txt
+
+WORKDIR /workspace/bld_griffin
+
+RUN cmake ../source
+RUN make -j10
