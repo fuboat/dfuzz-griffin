@@ -44,21 +44,6 @@ add_library(sqlsim STATIC
     src/utils_shmid.cpp 
     src/utils_string.cpp 
     src/utils_timeout.cpp
-    sqlsmith_extension/dump.cc
-    sqlsmith_extension/expr.cc 
-    sqlsmith_extension/grammar.cc 
-    sqlsmith_extension/impedance.cc
-    sqlsmith_extension/log.cc
-    sqlsmith_extension/prod.cc
-    sqlsmith_extension/random.cc
-    sqlsmith_extension/relmodel.cc
-    sqlsmith_extension/schema.cc
-    sqlsmith_extension/griffin_interface.cc
-    sqlsmith_extension/griffin_tokens/aggregate_tokens.cc
-    sqlsmith_extension/griffin_tokens/const_tokens.cc
-    sqlsmith_extension/griffin_tokens/function_tokens.cc
-    sqlsmith_extension/griffin_tokens/operator_tokens.cc
-    sqlsmith_extension/griffin_tokens/tokens.cc
 )
 
 # build mutators
