@@ -1,2 +1,0 @@
-CREATEDATABASE fi_in_db0;
-CREATE DATABASE fi_in_db0;

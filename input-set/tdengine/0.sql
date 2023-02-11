@@ -1,1 +1,0 @@
-ALTER USER root SYSINFO 0;
