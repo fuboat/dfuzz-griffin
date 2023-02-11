@@ -1,5 +1,40 @@
+#include <iostream>
+#include <iterator>
+#include <boost/program_options.hpp>
+#include <exception>
+#include <string>
+
+struct AutodriverConfig {
+
+    // static const char * argname_SQLSIM_DEBUG;
+
+    AutodriverConfig() {
+        namespace po = boost::program_options;
+        
+        po::options_description desc("Allowed options");
+        desc.add_options()
+        ("help",                        "Print usage.")
+        ("SQLSIM_DEBUG",                "Whether to enable the debug information of SQLSIM.")
+        ("SQLSIM_DEBUG_LEVEL",          "value range: 0-5. ODBC debug info level.")
+        ("SQLSIM_SHMID_OUTPUT_PATH",    "Output subshmid to a certain path. default is /tmp/wait_for_shmid.")
+        ("__AFL_SHM_ID",                "The shmid to use.")
+        ("SQLSIM_TIMEOUT_MS",           "Timeout of each testcase.")
+        ("SQLSIM_TESTCASE_OUTPUT_PATH", "Path of testcase when running. Recommand you to output testcases to the log file of DBMS.")
+        ("SQLSIM_PLUGIN_LIBRARY",       "The plugin of sqlsim to use.");
+    }
+};
+
+// const char * AutodriverConfig::argname_SQLSIM_DEBUG = "SQLSIM_DEBUG";
+
+auto env_SQLSIM_DEBUG_LEVEL =           getenv("SQLSIM_DEBUG_LEVEL");
+auto env_SQLSIM_SHMID_OUTPUT_PATH =     getenv("SQLSIM_SHMID_OUTPUT_PATH");
+auto env___AFL_SHM_ID =                 getenv("__AFL_SHM_ID");
+auto env_SQLSIM_TESTCASE_OUTPUT_PATH =  getenv("SQLSIM_TESTCASE_OUTPUT_PATH");
+auto env_SQLSIM_DEBUG =                 getenv("SQLSIM_DEBUG");
+auto env_SQLSIM_TIMEOUT_MS =            getenv("SQLSIM_TIMEOUT_MS");
+
 #define SQLSIM_TIMEOUT_MS() \
-    (getenv("SQLSIM_TIMEOUT_MS") ? atoi(getenv("SQLSIM_TIMEOUT_MS")) : 1000)
+    (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
 
 #define ODBC_KEY_RESET_SCRIPT(reset_level) \
     ("ResetScriptLevel" + std::to_string(reset_level))
@@ -7,9 +42,13 @@
 #define ODBC_KEY_RESET_TIMEOUT(reset_level) \
     ("ResetTimeoutLevel" + std::to_string(reset_level))
 
-#define SQLSIM_DEBUG getenv("SQLSIM_DEBUG")
+#define SQLSIM_DEBUG env_SQLSIM_DEBUG
 #define SQLSIM_DEBUG_LEVEL() \
-    (getenv("SQLSIM_DEBUG_LEVEL")? atoi(getenv("SQLSIM_DEBUG_LEVEL")) : 0)
+    (env_SQLSIM_DEBUG_LEVEL? atoi(env_SQLSIM_DEBUG_LEVEL) : 0)
+#define SQLSIM_SHMID_OUTPUT_PATH env_SQLSIM_SHMID_OUTPUT_PATH
+#define SHMID_OUTPUT_PATH() (SQLSIM_SHMID_OUTPUT_PATH?  SQLSIM_SHMID_OUTPUT_PATH : "/tmp/wait_for_shmid")
+#define GET_AFL_SHM_ID() (env___AFL_SHM_ID? atoi(env___AFL_SHM_ID) : -1)
+#define SQLSIM_TESTCASE_OUTPUT_PATH env_SQLSIM_TESTCASE_OUTPUT_PATH
 
 #include <arpa/inet.h>
 #include <ctype.h>
@@ -33,6 +72,7 @@
 #include <boost/serialization/vector.hpp>
 #include <boost/serialization/version.hpp>
 #include <boost/xpressive/xpressive.hpp>
+#include <boost/algorithm/string/replace.hpp>
 #include <cassert>
 #include <chrono>
 #include <condition_variable>
@@ -50,7 +90,6 @@
 #include "../include/utils_odbc.hh"
 #include "../include/utils_ini_v2.hh"
 #include "../include/utils_coverage_of_errmsg.hh"
-#include "../include/utils_network.hh"
 #include "../include/colorful_testcase.hh"
 #include "../include/debug_helper.hh"
 #include "../include/utils_coverage_of_errmsg.hh"
@@ -89,9 +128,10 @@ __AFL_FUZZ_INIT();
 
 using namespace std;
 
-std::vector<std::string> split_tecase_into_statement(char const *buf, int len,
+std::vector<std::string> split_testcase_into_statement(char const *buf, int len,
                                                      char splitter = '\0');
 bool check_reset_script_in_config_map(const UtilsConfigMap::ConfigMap & config_map);
+int check_port_free(int port);
 
 int main(int argc, char **argv, char **envp) {
     
@@ -108,16 +148,23 @@ int main(int argc, char **argv, char **envp) {
             std::cerr << thisEnv << std::endl;
         }
     }
-
+ 
     auto dsn = string(argv[1]);
 
-    int shmid = UtilsShmid::create_shm_space(get_afl_map_size());
-    {
-        std::ofstream of("/tmp/wait_for_shmid");
-        assert(of);
+    int shmid = -1;
+
+    if (GET_AFL_SHM_ID() != -1 || SQLSIM_SHMID_OUTPUT_PATH != NULL) {
+        shmid = UtilsShmid::create_shm_space(get_afl_map_size());
+        std::ofstream of(SHMID_OUTPUT_PATH());
         of << shmid;
+    } else {
+        std::cerr << "Neither __AFL_SHM_ID nor SQLSIM_SHMID_OUTPUT_PATH is set. We won't create shared memory." << std::endl;
     }
-    void *sub_shm_ptr = UtilsShmid::get_ptr_by_shmid(shmid);
+    void *sub_shm_ptr = NULL;
+    
+    if (shmid != -1) {
+        sub_shm_ptr = UtilsShmid::get_ptr_by_shmid(shmid);
+    }
 
     __AFL_INIT();
 
@@ -126,7 +173,7 @@ int main(int argc, char **argv, char **envp) {
     static UtilsODBC::ShellManager shell;
     static UtilsConfigMap::ConfigMap odbc_config_map;
 
-    auto ini_parser = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH));
+    auto ini_parser = UtilsIni_v2::IniParser(getfilecontent("/root/.odbc.ini"));
 
     LOG_(1) << "odbc dsn args: ";
 
@@ -205,12 +252,43 @@ int main(int argc, char **argv, char **envp) {
                     throw e;
                 }
 
+#if 0
+                DBMSMsgInst msg_inst(boost::join(stmts, ""), get_afl_map_size());
+                auto area_ptr = get_afl_area_ptr();
+                auto msg_handler = [&](const string &msg) {
+                    if (shell.errmsg_mining_rule.empty()) {
+                        // empty mining rule: use DBMSMsgInst.
+                        auto inst_ids = msg_inst.msg_to_inst_ids(msg);
+                        for (auto inst_id : inst_ids) {
+                            ++*(area_ptr + inst_id);
+                        }
+                    } else {
+                        // existing mining rule: use boost regex.
+                        auto errmsg_after_mining =
+                            boost::xpressive::regex_replace(
+                                msg, shell.errmsg_mining_rule_regex, "");
+                        auto hash_v = UtilsString::hash_str(
+                            UtilsString::string_to_one_line(
+                                errmsg_after_mining));
+                        ++*(area_ptr + (hash_v % get_afl_map_size()));
+                        if (SQLSIM_DEBUG) {
+                            // std::cerr << "\n[errmsg mining] "
+                            //           << UtilsString::string_to_one_line(
+                            //                  errmsg_after_mining)
+                            //           << " [hash v] "
+                            //           << hash_v % get_afl_map_size() << endl;
+                        }
+                    }
+                };
+#endif
+
                 bool is_server_crash = false;
 
                 for (const auto &stmt : stmts) {
                     std::string errmsg;
                     std::vector<std::string> query_result;
                     shell.exe_with_result(stmt, errmsg, query_result);
+                    // msg_handler(errmsg);
                 }
 
                 // is_server_crash |= !check_server_alive(client);
@@ -261,12 +339,33 @@ int main(int argc, char **argv, char **envp) {
         }
     }
 
+    static FILE * f_testcase_output = NULL;
+
+    if (SQLSIM_TESTCASE_OUTPUT_PATH != NULL) {
+        f_testcase_output = fopen(SQLSIM_TESTCASE_OUTPUT_PATH, "a");
+    }
+
     while (__AFL_LOOP(10000)) {
         int len = __AFL_FUZZ_TESTCASE_LEN;
 
         auto testcase_content = string(buf, len);
         
-        auto stmts = split_tecase_into_statement(buf, len);
+        // if (f_testcase_output != NULL) {
+        //     std::string log_str = testcase_content;
+        //     log_str = boost::replace_all_copy(log_str, "\r", "\n[GRIFFIN DEBUG]");
+        //     log_str = boost::replace_all_copy(log_str, "\n", "\n[GRIFFIN DEBUG]");
+        //     fprintf(f_testcase_output, "[GRIFFIN DEBUG][TESTCASE BEGIN]%s\n[GRIFFIN DEBUG][TESTCASE END]\n", log_str.c_str());
+        //     fflush(f_testcase_output);
+        // }
+
+        if (f_testcase_output != NULL) {
+            fprintf(f_testcase_output, "[GRIFFIN DEBUG][TESTCASE BEGIN]\n");
+            fwrite(buf, len, 1, f_testcase_output);
+            fprintf(f_testcase_output, "[GRIFFIN DEBUG][TESTCASE END]\n");
+            fflush(f_testcase_output);
+        }
+
+        auto stmts = split_testcase_into_statement(buf, len);
         if (stmts.size() == 1) {
             stmts.clear();
             split_statements_smart(testcase_content, stmts);
@@ -285,13 +384,17 @@ int main(int argc, char **argv, char **envp) {
         bool is_success;
         std::string reason;
 
-        memset(sub_shm_ptr, 0, get_afl_map_size());
+        if (shmid != -1) {
+            memset(sub_shm_ptr, 0, get_afl_map_size());
+        }
 
         process->start_loop(str.str());
         process->wait_with_timeout(SQLSIM_TIMEOUT_MS(), exe_result, is_success,
                                    reason);
 
-        memcpy(get_afl_area_ptr(), sub_shm_ptr, get_afl_map_size());
+        if (shmid != -1) {
+            memcpy(get_afl_area_ptr(), sub_shm_ptr, get_afl_map_size());
+        }
 
         if (is_success && exe_result == "crash") {
             process->kill();
@@ -332,7 +435,7 @@ int main(int argc, char **argv, char **envp) {
     return 0;
 }
 
-std::vector<std::string> split_tecase_into_statement(char const *buf, int len,
+std::vector<std::string> split_testcase_into_statement(char const *buf, int len,
                                                      char splitter) {
     char *cur_stmt, *next_stmt = (char *)buf;
 
@@ -358,4 +461,42 @@ std::vector<std::string> split_tecase_into_statement(char const *buf, int len,
     }
 
     return stmts;
+}
+
+
+/* return 0 when available */
+int check_port_free(int port) {
+int portno     = port;
+    const char *hostname = "localhost";
+ 
+    int sockfd;
+    struct sockaddr_in serv_addr;
+    struct hostent *server;
+ 
+    sockfd = socket(AF_INET, SOCK_STREAM, 0);
+    if (sockfd < 0) {
+        return -1;
+    }
+    server = gethostbyname(hostname);
+ 
+    if (server == NULL) {
+        fprintf(stderr,"ERROR, no such host\n");
+        exit(0);
+    }
+    memset(&serv_addr, 0, sizeof(serv_addr));
+    // bzero((char *) &serv_addr, sizeof(serv_addr));
+    serv_addr.sin_family = AF_INET;
+    memcpy(&serv_addr.sin_addr.s_addr, server->h_addr, server->h_length);
+    // bcopy((char *)server->h_addr,
+    //      (char *)&serv_addr.sin_addr.s_addr,
+    //      server->h_length);
+
+    serv_addr.sin_port = htons(portno);
+    if (connect(sockfd,(struct sockaddr *) &serv_addr,sizeof(serv_addr)) < 0) {
+      close(sockfd);
+        return 0;
+    } else {
+      close(sockfd);
+        return -1;
+    }
 }
