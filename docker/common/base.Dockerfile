@@ -80,3 +80,4 @@ COPY binaries       /workspace/binaries
 COPY libraries      /workspace/libraries
 COPY scripts        /workspace/scripts
 COPY configs        /workspace/configs
+COPY bld_griffin    /wrokspace/bld_griffin
