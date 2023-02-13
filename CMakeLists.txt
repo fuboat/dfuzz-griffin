@@ -13,7 +13,7 @@ project(griffin)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 # with or without quote, that's a difference
-set(GRIFFIN_LDFLAGS "-lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options")
+set(GRIFFIN_LDFLAGS "-lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq")
 set(AUTODRIVER_LDFLAGS -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options)
 set(CMAKE_EXE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 set(CMAKE_MODULE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
@@ -44,7 +44,11 @@ add_library(sqlsim STATIC
     src/utils_shmid.cpp 
     src/utils_string.cpp 
     src/utils_timeout.cpp
+    src/metadata_persistent_storage.cpp
 )
+
+# build extensions
+add_subdirectory(extensions)
 
 # build mutators
 add_subdirectory(custom_mutator)

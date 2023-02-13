@@ -31,6 +31,8 @@ struct MetadataPersistentStorage {
             const & metadatainfo);
     QueryResult query_testcase_info(std::string const& testcase);
 
+    void unittest();
+
     std::string m_pguri;
     PGconn* conn;
 

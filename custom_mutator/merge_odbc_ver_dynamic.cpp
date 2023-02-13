@@ -19,6 +19,7 @@
 #include "../include/metadata_serialization.hh"
 #include "../include/utils_timeout.hh"
 #include "../include/utils_ini_v2.hh"
+#include "../include/metadata_persistent_storage.hh"
 
 #include <boost/archive/text_oarchive.hpp>
 #include <boost/archive/text_iarchive.hpp>
@@ -27,8 +28,9 @@
 #include <boost/serialization/version.hpp>
 #include <boost/serialization/vector.hpp>
 
-#define SQLSIM_DSN_NAME getenv("SQLSIM_DSN_NAME")
-#define SQLSIM_DSN_ARGS getenv("SQLSIM_DSN_ARGS")
+#define SQLSIM_DSN_NAME     getenv("SQLSIM_DSN_NAME")
+#define SQLSIM_DSN_ARGS     getenv("SQLSIM_DSN_ARGS")
+#define SQLSIM_POSTGRES_URI getenv("SQLSIM_POSTGRES_URI")
 
 using namespace std;
 
@@ -36,6 +38,7 @@ struct TestcaseMutatorDynamic {
     map<string, std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
                            vector<Metadata> > >
         testcase_to_metadatainfo;
+    MetadataPersistentStorage store;
 
     void get_testcase_pruned_and_info(
         const string &testcase, vector<string> &stmt_pruned,

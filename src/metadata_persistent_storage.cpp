@@ -1,13 +1,32 @@
 #include "../include/metadata_persistent_storage.hh"
-#include "metadata_persistent_storage.hh"
 
 
 const std::string MetadataPersistentStorage::g_create_table_stmt = R"SQL(
-    CREATE TABLE testcase(case_id SERIAL PRIMARY KEY, case_content TEXT);
-    CREATE TABLE stmt(stmt_id SERIAL PRIMARY KEY, case_id SERIAL REFERENCES testcase(case_id), order_id INT, stmt_content TEXT);
-    CREATE TABLE mtuple(tuple_id SERIAL  PRIMARY KEY, name VARCHAR(80), type VARCHAR(80), parent_name VARCHAR(80));
-    CREATE TABLE stmt_use_mtuple(stmt_id SERIAL REFERENCES stmt(stmt_id), tuple_id SERIAL REFERENCES mtuple(tuple_id), operation INT);
-    CREATE INDEX ON testcase(case_content);
+    CREATE TABLE IF NOT EXISTS testcase(
+        case_id SERIAL PRIMARY KEY,
+        case_content BYTEA);
+    
+    CREATE TABLE IF NOT EXISTS stmt(
+        stmt_id SERIAL PRIMARY KEY, 
+        case_id SERIAL REFERENCES testcase(case_id), 
+        order_id INT, 
+        stmt_content TEXT);
+    
+    CREATE TABLE IF NOT EXISTS mtuple(
+        tuple_id SERIAL PRIMARY KEY, 
+        name VARCHAR(80), 
+        type VARCHAR(80), 
+        parent_name VARCHAR(80));
+    
+    CREATE TABLE IF NOT EXISTS stmt_use_mtuple(
+        stmt_id SERIAL REFERENCES stmt(stmt_id), 
+        tuple_id SERIAL REFERENCES mtuple(tuple_id), 
+        operation INT);
+    
+    CREATE INDEX IF NOT EXISTS case_content_index ON testcase(case_content);
+    CREATE INDEX IF NOT EXISTS stmt_id_index ON stmt_use_mtuple(stmt_id);
+    CREATE INDEX IF NOT EXISTS tuple_id_index ON stmt_use_mtuple(tuple_id);
+    CREATE INDEX IF NOT EXISTS case_id_index ON stmt(case_id);
 )SQL";
 
 const std::string g_insert_case_stmt = R"SQL(
@@ -15,7 +34,7 @@ const std::string g_insert_case_stmt = R"SQL(
 )SQL";
 
 const std::string g_insert_stmt_stmt = R"SQL(
-    INSERT INTO stmt(case_id, order_id, stmt_content) values ($1, $2, $3) RETURNING stmt_id;
+    INSERT INTO stmt(case_id, order_id, stmt_content) values ($1, $2, $3)  RETURNING stmt_id;
 )SQL";
 
 const std::string g_insert_tuple_stmt = R"SQL(
@@ -23,8 +42,34 @@ const std::string g_insert_tuple_stmt = R"SQL(
 )SQL";
 
 const std::string g_insert_stmt_use_tuple = R"SQL(
-    INSERT INTO stmt_use_tuple(stmt_id, tuple_id, operation) VALUES ($1, $2, $3);
+    INSERT INTO stmt_use_mtuple(stmt_id, tuple_id, operation) VALUES ($1, $2, $3);
 )SQL";
+
+const std::string g_query_testcase_id = R"SQL(
+    SELECT case_id 
+    FROM testcase 
+    WHERE case_content = $1::BYTEA
+    LIMIT 1
+)SQL";
+
+const std::string g_query_testcase_stmts = R"SQL(
+    SELECT order_id, stmt_content 
+    FROM stmt
+    where case_id = $1
+    ORDER BY order_id
+)SQL";
+
+const std::string g_query_testcase_tuples = R"SQL(
+    SELECT order_id, name, type, parent_name, operation 
+    FROM stmt natural join mtuple natural join stmt_use_mtuple 
+    where case_id = $1
+)SQL";
+
+// const std::string g_query_testcase_tuples = R"SQL(
+//     SELECT order_id, operation 
+//     FROM stmt natural join mtuple natural join stmt_use_mtuple 
+//     where case_id = $1
+// )SQL";
 
 PGresult* PQexecParamsCpp(PGconn* conn, std::string const & command,
                        std::vector<std::tuple<Oid, const std::string&, int>> const & params,
@@ -50,6 +95,7 @@ MetadataPersistentStorage::CommonResult MetadataPersistentStorage::init(
     std::string const& pguri) {
     
     std::string msg;
+    PGresult * ret;
     
     m_pguri = pguri;
 
@@ -62,11 +108,33 @@ MetadataPersistentStorage::CommonResult MetadataPersistentStorage::init(
        goto FAILED;
     }
 
+    ret = PQexec(conn, g_create_table_stmt.data());
+
+    if (PQresultStatus(ret) == ExecStatusType::PGRES_COMMAND_OK) {
+        PQclear(ret);
+        goto SUCC;
+    } else {
+        PQclear(ret);
+        msg = PQresultErrorMessage(ret);
+        goto FAILED;
+    }
+
 SUCC:
     return CommonResult { .flag = CommonResultFlag::SUCCESS, .msg = msg };
 FAILED:
     return CommonResult { .flag = CommonResultFlag::FAILED, .msg = msg };
 }
+
+#define CHECK_PQRET_OK()                                                      \
+    {                                                                         \
+        if (PQresultStatus(res) != ExecStatusType::PGRES_COMMAND_OK &&        \
+            PQresultStatus(res) != ExecStatusType::PGRES_TUPLES_OK) {         \
+            msg = PQresultErrorMessage(res);                                  \
+            PQclear(res);                                                     \
+            PQclear(PQexec(conn, "ROLLBACK"));                                \
+            return fail_ret();                                                \
+        }                                                                     \
+    }
 
 MetadataPersistentStorage::CommonResult
 MetadataPersistentStorage::insert_testcase_info(
@@ -83,17 +151,6 @@ MetadataPersistentStorage::insert_testcase_info(
     PGresult* res;
 
     // start transaction.
-
-#define CHECK_PQRET_OK()                                               \
-    {                                                                  \
-        if (PQresultStatus(res) != ExecStatusType::PGRES_COMMAND_OK && \
-            PQresultStatus(res) != ExecStatusType::PGRES_TUPLES_OK) {  \
-            msg = PQresultErrorMessage(res);                           \
-            PQclear(res);                                              \
-            PQclear(PQexec(conn, "ROLLBACK"));                         \
-            return fail_ret();                                         \
-        }                                                              \
-    }
 
     res = PQexec(conn, "BEGIN TRANSACTION");
     CHECK_PQRET_OK();
@@ -158,7 +215,113 @@ MetadataPersistentStorage::insert_testcase_info(
         }
     }
 
-    return succ_ret();
+    res = PQexec(conn, "END");
+    CHECK_PQRET_OK();
+    PQclear(res);
 
-#undef CHECK_PQRET_SUCCESS
+    return succ_ret();
 }
+
+MetadataPersistentStorage::QueryResult
+MetadataPersistentStorage::query_testcase_info(std::string const& testcase) {
+    std::string msg;
+    PGresult * res;
+    std::tuple<std::vector<std::string>, std::vector<Metadata>,
+               std::vector<Metadata>, std::vector<Metadata>>
+        metadatainfo;
+    std::vector<std::string> & stmts = std::get<0>(metadatainfo);
+    std::vector<Metadata> & metadata_adds = std::get<1>(metadatainfo);
+    std::vector<Metadata> & metadata_dels = std::get<2>(metadatainfo);
+    std::vector<Metadata> & metadata_uses = std::get<3>(metadatainfo);
+
+    auto succ_ret = [&]() {
+        QueryResult result = {.flag = SUCCESS, .msg = msg};
+        result.metadatainfo.swap(metadatainfo);
+        return result;
+    };
+    auto fail_ret = [&]() { return QueryResult{.flag = FAILED, .msg = msg}; };
+
+    res = PQexec(conn, "BEGIN TRANSACTION");
+    CHECK_PQRET_OK();
+    PQclear(res);
+
+#define CHECK_PQRET_NONEMPTY()                          \
+    {                                                   \
+        if (PQnfields(res) > 0 && PQntuples(res) > 0) { \
+            /*ok*/                                      \
+        } else {                                        \
+            msg = "Except non-empty result";            \
+            PQclear(res);                               \
+            PQclear(PQexec(conn, "ROLLBACK"));          \
+            return fail_ret();                          \
+        }                                               \
+    }
+
+    res = PQexecParamsCpp(conn, g_query_testcase_id, {{NULL, testcase, 1}}, 0);
+    CHECK_PQRET_OK();
+    CHECK_PQRET_NONEMPTY();
+    int case_id = atoi(PQgetvalue(res, 0, 0));
+    PQclear(res);
+
+    // std::cerr << "case_id = " << case_id << std::endl;
+
+    res = PQexecParamsCpp(conn, g_query_testcase_stmts,
+                          {{NULL, std::to_string(case_id), 0}}, 0);
+    CHECK_PQRET_OK();
+    {
+        assert(PQnfields(res) == 2);
+        for (int i = 0; i < PQntuples(res); ++ i) {
+            int order_id = atoi(PQgetvalue(res, i, 0));
+            std::string stmt = PQgetvalue(res, i, 1);
+
+            stmts.resize(std::max(order_id + 1, (int) stmts.size()));
+            stmts[order_id] = stmt;
+        }
+    }
+    PQclear(res);
+
+
+    res = PQexecParamsCpp(conn, g_query_testcase_tuples,
+                          {{NULL, std::to_string(case_id), 0}}, 0);
+    {
+        // TODO
+        PQclear(res);
+        res = PQexec(conn, "END");
+        CHECK_PQRET_OK();
+        PQclear(res);
+        return succ_ret();
+
+
+        assert(PQnfields(res) == 5);
+        metadata_adds.resize(stmts.size());
+        metadata_dels.resize(stmts.size());
+        metadata_uses.resize(stmts.size());
+        
+        for (int i = 0; i < PQntuples(res); ++ i) {
+            int order_id = atoi(PQgetvalue(res, i, 0));
+            std::string name = PQgetvalue(res, i, 1);
+            std::string type = PQgetvalue(res, i, 2);
+            std::string parent_name = PQgetvalue(res, i, 3);
+            int opt = atoi(PQgetvalue(res, i, 4));
+
+            assert(-1 <= opt && opt <= 1);
+
+            Metadata* metadatasBody[] = {
+                &metadata_dels[order_id], &metadata_uses[order_id], &metadata_adds[order_id]};
+            Metadata** metadatas = metadatasBody + 1;
+
+            metadatas[opt]->addMetadataRow(string_to_name(parent_name),
+                                           string_to_type(type),
+                                           string_to_name(name));
+        }
+    }
+    PQclear(res);
+
+    res = PQexec(conn, "END");
+    CHECK_PQRET_OK();
+    PQclear(res);
+
+    return succ_ret();
+}
+
+#undef CHECK_PQRET_OK

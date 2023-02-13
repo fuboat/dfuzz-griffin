@@ -1,0 +1,6 @@
+function(add_extension extension_name)
+    add_executable(${extension_name} ${extension_name}.cpp)
+    target_link_libraries(${extension_name} sqlsim ${EXTRA_LIBS})
+endfunction()
+
+add_extension(test_persistent_storage)
