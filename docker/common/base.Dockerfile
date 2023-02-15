@@ -29,6 +29,9 @@ RUN apt -y install build-essential
 RUN apt -y install emacs
 RUN apt -y install unixodbc
 RUN apt -y install unixodbc-dev
+RUN apt -y install libpq-dev
+RUN cp /usr/include/postgresql/* /usr/include/ -r
+RUN apt -y install logrotate
 
 WORKDIR /root/
 RUN wget https://apt.llvm.org/llvm.sh
@@ -61,23 +64,20 @@ RUN sed -i "s/++__afl_final_loc/((__afl_final_loc=LEGO_custom_map_size),++__afl_
 WORKDIR /root/AFLplusplus-LEGO
 RUN CC=clang-12 CXX=clang++-12 LLVM_CONFIG=llvm-config-12 LD=lld-12 make -f GNUmakefile.llvm afl-compiler-rt.o
 
-WORKDIR /root
-WORKDIR /workspace/
-
-COPY binaries       /workspace/binaries
-COPY libraries      /workspace/libraries
-COPY scripts        /workspace/scripts
-
-WORKDIR /workspace/binaries/AFLplusplus_modified
-RUN CC=clang-12 CXX=clang++-12 LLVM_CONFIG=llvm-config-12 LD=lld-12 CFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" CXXFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" make
 WORKDIR /root/
-
-ENV GRIFFIN_CONTAINER=1
 
 FROM griffin_base AS griffin_base_ex
 
 COPY binaries       /workspace/binaries
+WORKDIR /workspace/binaries/AFLplusplus_modified
+RUN CC=clang-12 CXX=clang++-12 LLVM_CONFIG=llvm-config-12 LD=lld-12 CFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" CXXFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" make
+WORKDIR /root/
+
 COPY libraries      /workspace/libraries
 COPY scripts        /workspace/scripts
 COPY configs        /workspace/configs
-COPY bld_griffin    /wrokspace/bld_griffin
+COPY bld_griffin    /workspace/bld_griffin
+
+RUN chmod -R 777    /workspace/
+
+ENV GRIFFIN_CONTAINER=1

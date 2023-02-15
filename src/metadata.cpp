@@ -1125,3 +1125,7 @@ std::ostream & operator << (std::ostream & out, const Metadata::MetadataRow & v)
   out << "[" << v.parent_name << "," << v.type << "," << v.name << "]";
   return out;
 }
+
+bool operator == (Metadata const & x, Metadata const & y) {
+  return x.rows == y.rows;
+}

@@ -31,6 +31,7 @@
 #define SQLSIM_DSN_NAME     getenv("SQLSIM_DSN_NAME")
 #define SQLSIM_DSN_ARGS     getenv("SQLSIM_DSN_ARGS")
 #define SQLSIM_POSTGRES_URI getenv("SQLSIM_POSTGRES_URI")
+#define SQLSIM_DEBUG_LEVEL  getenv("SQLSIM_DEBUG_LEVEL")
 
 using namespace std;
 
@@ -40,6 +41,13 @@ struct TestcaseMutatorDynamic {
         testcase_to_metadatainfo;
     MetadataPersistentStorage store;
 
+    TestcaseMutatorDynamic() {
+        auto pg_uri = SQLSIM_POSTGRES_URI;
+        if (pg_uri != NULL) {
+            store.init(pg_uri);
+        }
+    }
+
     void get_testcase_pruned_and_info(
         const string &testcase, vector<string> &stmt_pruned,
         pair<vector<Metadata>, pair<vector<Metadata>, vector<Metadata> > >
@@ -47,8 +55,10 @@ struct TestcaseMutatorDynamic {
         vector<string> stmts;
         split_statements_smart(testcase, stmts);
 
-        if (!testcase_to_metadatainfo.count(testcase)) {
+        auto m = store.query_testcase_info(testcase);
 
+        if (m.flag == MetadataPersistentStorage::CommonResultFlag::FAILED &&
+            !testcase_to_metadatainfo.count(testcase)) {
             // std::cerr << "analysis metadata" << endl;
 
             std::vector<string> dsn_args;
@@ -65,6 +75,7 @@ struct TestcaseMutatorDynamic {
                 ini_parser.replace_substr_in_values("$" + std::to_string(i), dsn_args[i - 1]);
             }
 
+            assert(SQLSIM_DSN_NAME != NULL);
             auto config_map = ini_parser.get_sub_map_by_prefix(string(SQLSIM_DSN_NAME) + ".");
 
             while (true) {
@@ -123,10 +134,15 @@ struct TestcaseMutatorDynamic {
                                                std::get<2>(metadatainfo_tuple),
                                                std::get<3>(metadatainfo_tuple));
 
-                std::cerr << get_debug_for_container(std::get<0>(metadatainfo_tuple)) << endl
-                          << get_debug_for_container(std::get<1>(metadatainfo_tuple)) << endl
-                          << get_debug_for_container(std::get<2>(metadatainfo_tuple)) << endl 
-                          << get_debug_for_container(std::get<3>(metadatainfo_tuple)) << endl;
+                std::cerr
+                    << get_debug_for_container(std::get<0>(metadatainfo_tuple))
+                    << endl
+                    << get_debug_for_container(std::get<1>(metadatainfo_tuple))
+                    << endl
+                    << get_debug_for_container(std::get<2>(metadatainfo_tuple))
+                    << endl
+                    << get_debug_for_container(std::get<3>(metadatainfo_tuple))
+                    << endl;
 
                 std::stringstream ofs;
 
@@ -149,7 +165,9 @@ struct TestcaseMutatorDynamic {
                                                  3000, exe_result, success,
                                                  err_reason);
 
-            auto & metadatainfo_tuple = testcase_to_metadatainfo[testcase];
+            std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
+                           vector<Metadata> > metadatainfo_tuple;
+            // auto & metadatainfo_tuple = testcase_to_metadatainfo[testcase];
 
             if (success) {
                 std::stringstream ifs(exe_result);
@@ -164,29 +182,32 @@ struct TestcaseMutatorDynamic {
                         std::tuple<vector<string>, vector<Metadata>,
                                    vector<Metadata>, vector<Metadata> >();
                 }
-
-                // std::cerr << get_debug_for_container(std::get<0>(metadatainfo_tuple)) << endl
-                //           << get_debug_for_container(std::get<1>(metadatainfo_tuple)) << endl
-                //           << get_debug_for_container(std::get<2>(metadatainfo_tuple)) << endl 
-                //           << get_debug_for_container(std::get<3>(metadatainfo_tuple)) << endl;
-
             }
 
-            // std::cerr << "analysis metadata, success = " << success << endl;
+            auto insert_ret =
+                store.insert_testcase_info(testcase, metadatainfo_tuple);
 
-            // auto &metadatainfo_tuple = testcase_to_metadatainfo[testcase];
-            // UtilsODBC::ShellManager shell;
-            // init_shell_manager(string(SQLSIM_DSN_NAME), shell);
-            // shell.exe_testcase_metadata_v3(testcase,
-            //                                std::get<0>(metadatainfo_tuple),
-            //                                std::get<1>(metadatainfo_tuple),
-            //                                std::get<2>(metadatainfo_tuple),
-            //                                std::get<3>(metadatainfo_tuple));
+            if (insert_ret.flag ==
+                MetadataPersistentStorage::CommonResultFlag::FAILED) {
+                // persistent failed.
+                // store in memory.
+                testcase_to_metadatainfo[testcase].swap(metadatainfo_tuple);
+            }
         }
 
-        std::tie(stmt_pruned, testcase_info.first, testcase_info.second.first,
-                 testcase_info.second.second) =
-            testcase_to_metadatainfo[testcase];
+        const auto & query_ret = store.query_testcase_info(testcase);
+
+        if (query_ret.flag ==
+            MetadataPersistentStorage::CommonResultFlag::SUCCESS) {
+            std::tie(stmt_pruned, testcase_info.first,
+                     testcase_info.second.first, testcase_info.second.second) =
+                query_ret.metadatainfo;
+        } else {
+            assert(testcase_to_metadatainfo.count(testcase));
+            std::tie(stmt_pruned, testcase_info.first,
+                     testcase_info.second.first, testcase_info.second.second) =
+                testcase_to_metadatainfo[testcase];
+        }
     }
 
     void mutate_testcase(const string &testcase1, const string &testcase2,
@@ -221,8 +242,9 @@ extern "C" void *afl_custom_init(void *afl) {
         exit(1);
     }
 
-    if (getenv("SQLSIM_DEBUG_LEVEL") != NULL) {
-        set_debug_verbose_level(atoi(getenv("SQLSIM_DEBUG_LEVEL")));
+    if (SQLSIM_DEBUG_LEVEL != NULL) {
+        assert(SQLSIM_DEBUG_LEVEL != NULL);
+        set_debug_verbose_level(atoi(SQLSIM_DEBUG_LEVEL));
     }
 
     TestcaseMutatorDynamic *mutator = new TestcaseMutatorDynamic;

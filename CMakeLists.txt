@@ -56,21 +56,14 @@ add_subdirectory(custom_mutator)
 include(ExternalProject)
 
 # build afl++ lego
+set(LEGO_MAP_SIZE_DEFAULT_VALUE 263000)
 add_subdirectory(aflpp_dependencies)
 
 # build autodriver v2
 add_executable(autodriver_odbc_v2 autodriver_odbc/autodriver_odbc_v2.cpp)
 target_link_libraries(autodriver_odbc_v2 sqlsim ${EXTRA_LIBS})
 
-# write map size file
-set(LEGO_MAP_SIZE_DEFAULT_VALUE 263000)
-file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/afl-lego.c
-"#include <stdint.h>
-uint32_t LEGO_custom_map_size = ${LEGO_MAP_SIZE_DEFAULT_VALUE};"
-)
-
 add_library(afl_map STATIC
-    ${CMAKE_CURRENT_BINARY_DIR}/afl-lego.c
     autodriver_odbc/afl_map.cpp
 )   
 

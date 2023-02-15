@@ -234,6 +234,7 @@ struct Metadata {
 
 std::ostream & operator << (std::ostream & out, const Metadata & v);
 std::ostream & operator << (std::ostream & out, const Metadata::MetadataRow & v);
+bool operator == (Metadata const & x, Metadata const & y);
 
 /////////////////////////////
 // definition of template  //

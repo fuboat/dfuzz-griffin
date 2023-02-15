@@ -20,7 +20,8 @@ struct AutodriverConfig {
         ("__AFL_SHM_ID",                "The shmid to use.")
         ("SQLSIM_TIMEOUT_MS",           "Timeout of each testcase.")
         ("SQLSIM_TESTCASE_OUTPUT_PATH", "Path of testcase when running. Recommand you to output testcases to the log file of DBMS.")
-        ("SQLSIM_PLUGIN_LIBRARY",       "The plugin of sqlsim to use.");
+        ("SQLSIM_PLUGIN_LIBRARY",       "The plugin of sqlsim to use.")
+        ("SQLSIM_SHMID_VALUE",          "Specify the shmid to use.");
     }
 };
 
@@ -32,6 +33,7 @@ auto env___AFL_SHM_ID =                 getenv("__AFL_SHM_ID");
 auto env_SQLSIM_TESTCASE_OUTPUT_PATH =  getenv("SQLSIM_TESTCASE_OUTPUT_PATH");
 auto env_SQLSIM_DEBUG =                 getenv("SQLSIM_DEBUG");
 auto env_SQLSIM_TIMEOUT_MS =            getenv("SQLSIM_TIMEOUT_MS");
+auto env_SQLSIM_SHMID_VALUE =           getenv("SQLSIM_SHMID_VALUE");
 
 #define SQLSIM_TIMEOUT_MS() \
     (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
@@ -73,6 +75,7 @@ auto env_SQLSIM_TIMEOUT_MS =            getenv("SQLSIM_TIMEOUT_MS");
 #include <boost/serialization/version.hpp>
 #include <boost/xpressive/xpressive.hpp>
 #include <boost/algorithm/string/replace.hpp>
+#include <boost/format.hpp>
 #include <cassert>
 #include <chrono>
 #include <condition_variable>
@@ -152,18 +155,28 @@ int main(int argc, char **argv, char **envp) {
     auto dsn = string(argv[1]);
 
     int shmid = -1;
+    int port_to_check = -1;
 
-    if (GET_AFL_SHM_ID() != -1 || SQLSIM_SHMID_OUTPUT_PATH != NULL) {
+    if (env_SQLSIM_SHMID_VALUE != NULL) {
+        shmid = atoi(env_SQLSIM_SHMID_VALUE);
+        std::cerr << "Use outside shmid value: " << shmid << std::endl;
+    } else if (GET_AFL_SHM_ID() != -1 || SQLSIM_SHMID_OUTPUT_PATH != NULL) {
         shmid = UtilsShmid::create_shm_space(get_afl_map_size());
-        std::ofstream of(SHMID_OUTPUT_PATH());
-        of << shmid;
     } else {
         std::cerr << "Neither __AFL_SHM_ID nor SQLSIM_SHMID_OUTPUT_PATH is set. We won't create shared memory." << std::endl;
+        shmid = -1;
     }
     void *sub_shm_ptr = NULL;
     
     if (shmid != -1) {
         sub_shm_ptr = UtilsShmid::get_ptr_by_shmid(shmid);
+        std::ofstream of(SHMID_OUTPUT_PATH());
+        of << shmid;
+        static std::string shmid_str;
+        shmid_str = std::to_string(shmid);
+        setenv("__AFL_SHM_ID", shmid_str.data(), 1);
+        std::cerr << "Griffin internal shmid: " << shmid << std::endl;
+        std::cerr << "Shmid output path: " << SHMID_OUTPUT_PATH() << std::endl;
     }
 
     __AFL_INIT();
@@ -173,7 +186,7 @@ int main(int argc, char **argv, char **envp) {
     static UtilsODBC::ShellManager shell;
     static UtilsConfigMap::ConfigMap odbc_config_map;
 
-    auto ini_parser = UtilsIni_v2::IniParser(getfilecontent("/root/.odbc.ini"));
+    auto ini_parser = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH));
 
     LOG_(1) << "odbc dsn args: ";
 
@@ -192,7 +205,23 @@ int main(int argc, char **argv, char **envp) {
 
     odbc_config_map = ini_parser.get_sub_map_by_prefix(dsn + ".");
 
+    if (odbc_config_map["PortToCheck"] != "") {
+        port_to_check = std::stoi(odbc_config_map["PortToCheck"]);
+    }
+
     const char *buf = (const char *)__AFL_FUZZ_TESTCASE_BUF;
+
+    // auto save_log = []() {
+    //     if (env_SQLSIM_TESTCASE_OUTPUT_PATH != NULL) {
+    //         // backup the griffin log.
+    //         auto cmd = boost::format(
+    //                        "dir=cp %1%* $(dirname %1%)/$(mktemp -u --suffix "
+    //                        "'.log' 'griffin.XXXXXX'); echo '' > %1%") %
+    //                    env_SQLSIM_TESTCASE_OUTPUT_PATH;
+
+    //         system(cmd.str().data());
+    //     }
+    // };
 
     MultiprocessWithTimeout *process = NULL;
 
@@ -213,13 +242,17 @@ int main(int argc, char **argv, char **envp) {
                 continue;
             }
 
-            auto init_func = [reset_level]() -> std::string {
+            auto init_func = [reset_level, port_to_check]() -> std::string {
 
                 LOG_(1) << "[INFO] Subprocess init. " << endl;
 
                 if (reset_level > 0) {
                     auto reset_script =
                         odbc_config_map[ODBC_KEY_RESET_SCRIPT(reset_level)];
+                    if (port_to_check == -1) {
+                        // If we do not specify the PortToCheck field, we will save the log when reset database.
+                        // save_log();
+                    }
                     my_system(reset_script.c_str());
                 }
                 
@@ -251,36 +284,6 @@ int main(int argc, char **argv, char **envp) {
                     std::cerr << __FILE__ << ", line " << __LINE__ << std::endl;
                     throw e;
                 }
-
-#if 0
-                DBMSMsgInst msg_inst(boost::join(stmts, ""), get_afl_map_size());
-                auto area_ptr = get_afl_area_ptr();
-                auto msg_handler = [&](const string &msg) {
-                    if (shell.errmsg_mining_rule.empty()) {
-                        // empty mining rule: use DBMSMsgInst.
-                        auto inst_ids = msg_inst.msg_to_inst_ids(msg);
-                        for (auto inst_id : inst_ids) {
-                            ++*(area_ptr + inst_id);
-                        }
-                    } else {
-                        // existing mining rule: use boost regex.
-                        auto errmsg_after_mining =
-                            boost::xpressive::regex_replace(
-                                msg, shell.errmsg_mining_rule_regex, "");
-                        auto hash_v = UtilsString::hash_str(
-                            UtilsString::string_to_one_line(
-                                errmsg_after_mining));
-                        ++*(area_ptr + (hash_v % get_afl_map_size()));
-                        if (SQLSIM_DEBUG) {
-                            // std::cerr << "\n[errmsg mining] "
-                            //           << UtilsString::string_to_one_line(
-                            //                  errmsg_after_mining)
-                            //           << " [hash v] "
-                            //           << hash_v % get_afl_map_size() << endl;
-                        }
-                    }
-                };
-#endif
 
                 bool is_server_crash = false;
 
@@ -359,9 +362,9 @@ int main(int argc, char **argv, char **envp) {
         // }
 
         if (f_testcase_output != NULL) {
-            fprintf(f_testcase_output, "[GRIFFIN DEBUG][TESTCASE BEGIN]\n");
+            fprintf(f_testcase_output, "\n[GRIFFIN DEBUG][TESTCASE BEGIN]\n");
             fwrite(buf, len, 1, f_testcase_output);
-            fprintf(f_testcase_output, "[GRIFFIN DEBUG][TESTCASE END]\n");
+            fprintf(f_testcase_output, "\n[GRIFFIN DEBUG][TESTCASE END]\n");
             fflush(f_testcase_output);
         }
 
@@ -396,39 +399,27 @@ int main(int argc, char **argv, char **envp) {
             memcpy(get_afl_area_ptr(), sub_shm_ptr, get_afl_map_size());
         }
 
-        if (is_success && exe_result == "crash") {
-            process->kill();
-            abort();
-        } else if (is_success && exe_result == "success") {
+        if (is_success && exe_result == "success") {
             continue;
-        } else if (is_success && exe_result == "reset_failed") {
-            process->kill();
-            if (odbc_config_map["PortToCheck"] != "") {
-                auto port_number = stoi(odbc_config_map["PortToCheck"]);
-                LOG_(1) << "Check Port: " << port_number << std::endl;
-                if (check_port_free(port_number) == 0) {
-                    ++*(get_afl_area_ptr() + (rand() % get_afl_map_size()));
-                    abort();
+        } else {
+            if (is_success && exe_result == "crash") {
+                process->kill();
+                // save_log();
+                abort();
+            } else if (!is_success ||
+                       (is_success && exe_result == "reset_failed")) {
+                process->kill();
+                if (port_to_check != -1) {
+                    LOG_(1) << "Check Port: " << port_to_check << std::endl;
+                    if (check_port_free(port_to_check) == 0) {
+                        ++*(get_afl_area_ptr() + (rand() % get_afl_map_size())); // force save all crash.
+                        // save_log();
+                        abort();
+                    }
                 }
+                __AFL_COVERAGE_DISCARD();
+                exit(88);
             }
-            __AFL_COVERAGE_DISCARD();
-            exit(88);
-        } else if (!is_success) {
-            // // timeout?
-            process->kill();
-            if (odbc_config_map["PortToCheck"] != "") {
-                auto port_number = stoi(odbc_config_map["PortToCheck"]);
-                LOG_(1) << "Check Port: " << port_number << std::endl;
-                if (check_port_free(port_number) == 0) {
-                    ++*(get_afl_area_ptr() + (rand() % get_afl_map_size()));
-                    abort();
-                }
-            }
-            __AFL_COVERAGE_DISCARD();
-            exit(88);
-
-            // process->kill();
-            // abort();
         }
     }
 

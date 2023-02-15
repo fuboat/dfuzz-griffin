@@ -10,7 +10,7 @@ const std::string MetadataPersistentStorage::g_create_table_stmt = R"SQL(
         stmt_id SERIAL PRIMARY KEY, 
         case_id SERIAL REFERENCES testcase(case_id), 
         order_id INT, 
-        stmt_content TEXT);
+        stmt_content BYTEA);
     
     CREATE TABLE IF NOT EXISTS mtuple(
         tuple_id SERIAL PRIMARY KEY, 
@@ -23,7 +23,7 @@ const std::string MetadataPersistentStorage::g_create_table_stmt = R"SQL(
         tuple_id SERIAL REFERENCES mtuple(tuple_id), 
         operation INT);
     
-    CREATE INDEX IF NOT EXISTS case_content_index ON testcase(case_content);
+    CREATE INDEX IF NOT EXISTS case_content_index ON testcase(md5(case_content));
     CREATE INDEX IF NOT EXISTS stmt_id_index ON stmt_use_mtuple(stmt_id);
     CREATE INDEX IF NOT EXISTS tuple_id_index ON stmt_use_mtuple(tuple_id);
     CREATE INDEX IF NOT EXISTS case_id_index ON stmt(case_id);
@@ -64,12 +64,6 @@ const std::string g_query_testcase_tuples = R"SQL(
     FROM stmt natural join mtuple natural join stmt_use_mtuple 
     where case_id = $1
 )SQL";
-
-// const std::string g_query_testcase_tuples = R"SQL(
-//     SELECT order_id, operation 
-//     FROM stmt natural join mtuple natural join stmt_use_mtuple 
-//     where case_id = $1
-// )SQL";
 
 PGresult* PQexecParamsCpp(PGconn* conn, std::string const & command,
                        std::vector<std::tuple<Oid, const std::string&, int>> const & params,
@@ -125,15 +119,16 @@ FAILED:
     return CommonResult { .flag = CommonResultFlag::FAILED, .msg = msg };
 }
 
-#define CHECK_PQRET_OK()                                                      \
-    {                                                                         \
-        if (PQresultStatus(res) != ExecStatusType::PGRES_COMMAND_OK &&        \
-            PQresultStatus(res) != ExecStatusType::PGRES_TUPLES_OK) {         \
-            msg = PQresultErrorMessage(res);                                  \
-            PQclear(res);                                                     \
-            PQclear(PQexec(conn, "ROLLBACK"));                                \
-            return fail_ret();                                                \
-        }                                                                     \
+#define CHECK_PQRET_OK()                                                     \
+    {                                                                        \
+        if (PQresultStatus(res) != ExecStatusType::PGRES_COMMAND_OK &&       \
+            PQresultStatus(res) != ExecStatusType::PGRES_TUPLES_OK) {        \
+            msg = std::string(__func__) + ", line " +                        \
+                  std::to_string(__LINE__) + ": " + PQresultErrorMessage(res); \
+            PQclear(res);                                                    \
+            PQclear(PQexec(conn, "ROLLBACK"));                               \
+            return fail_ret();                                               \
+        }                                                                    \
     }
 
 MetadataPersistentStorage::CommonResult
@@ -175,7 +170,7 @@ MetadataPersistentStorage::insert_testcase_info(
         res = PQexecParamsCpp(conn, g_insert_stmt_stmt,
                               {{NULL, case_id_str, NULL},
                                {NULL, order_id_str, NULL},
-                               {NULL, stmt, NULL}},
+                               {NULL, stmt, 1}},
                               0);
         CHECK_PQRET_OK();
         int stmt_id = atoi(PQgetvalue(res, 0, 0));
@@ -272,7 +267,9 @@ MetadataPersistentStorage::query_testcase_info(std::string const& testcase) {
         assert(PQnfields(res) == 2);
         for (int i = 0; i < PQntuples(res); ++ i) {
             int order_id = atoi(PQgetvalue(res, i, 0));
-            std::string stmt = PQgetvalue(res, i, 1);
+            size_t len = -1;
+            auto str = PQunescapeBytea((const unsigned char *) PQgetvalue(res, i, 1), &len);
+            std::string stmt((const char *) str, len);
 
             stmts.resize(std::max(order_id + 1, (int) stmts.size()));
             stmts[order_id] = stmt;
@@ -284,14 +281,6 @@ MetadataPersistentStorage::query_testcase_info(std::string const& testcase) {
     res = PQexecParamsCpp(conn, g_query_testcase_tuples,
                           {{NULL, std::to_string(case_id), 0}}, 0);
     {
-        // TODO
-        PQclear(res);
-        res = PQexec(conn, "END");
-        CHECK_PQRET_OK();
-        PQclear(res);
-        return succ_ret();
-
-
         assert(PQnfields(res) == 5);
         metadata_adds.resize(stmts.size());
         metadata_dels.resize(stmts.size());

@@ -76,7 +76,6 @@ RUN chmod 777 /root/out
 
 RUN locale-gen en_US.UTF-8
 RUN dpkg-reconfigure locales
-RUN chown -R postgres /workspace/
 RUN usermod -g root postgres
 
 COPY binaries       /workspace/binaries
@@ -86,3 +85,7 @@ COPY configs        /workspace/configs
 ADD  seeds/seed_REL_15_1.tar.gz /workspace/seeds
 
 COPY --from=griffin_base_ex     /workspace      /workspace
+
+RUN chown -R postgres /workspace/
+
+ENV GRIFFIN_CONTAINER=1

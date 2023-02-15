@@ -10,6 +10,12 @@ set +e
 port_to_use="$1"
 exe_orig="$2"
 
+if [ -z "$port_to_use" ]
+then
+    echo "Please specific the port to use as \$1."
+    exit 1
+fi
+
 if [ -z "$exe_orig" ]
 then
     exe_orig=/root/bin_original/usr/local/pgsql/bin/postgres
@@ -36,7 +42,7 @@ ln -sf "$exe_orig" "$exe_path"
 sed -i 's/#statement_timeout = 0/statement_timeout = 1000/'            "$data_dir"/postgresql.conf
 sed -i 's/#log_error_verbosity = default/log_error_verbosity = terse/' "$data_dir"/postgresql.conf
 echo "create database x;" | sudo -E -u postgres "$exe_path" --single -D "$data_dir"
-sudo -E -u postgres setsid /workspace/binaries/attaching_all_child "$exe_path" -D "$data_dir" -p "$port_to_use" 2>> "$GRIFFIN_LOG_PATH" 1>&2 &
+sudo -E -u postgres setsid /workspace/binaries/attaching_all_child "$exe_path" -D "$data_dir" -p "$port_to_use" > /dev/null &
 
 while ! /root/bin_original/usr/local/pgsql/bin/psql --user=postgres -h localhost -p "$port_to_use" < /dev/null
 do 

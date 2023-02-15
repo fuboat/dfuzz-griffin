@@ -888,7 +888,7 @@ void show_stats(afl_state_t *afl) {
 
   SAYF("  new edges on : " cRST "%-20s" bSTG bV "\n", tmp);
 
-  sprintf(tmp, "see /workspace/log/");
+  sprintf(tmp, "see /workspace/logSaved/");
 
   if (afl->crash_mode) {
 
