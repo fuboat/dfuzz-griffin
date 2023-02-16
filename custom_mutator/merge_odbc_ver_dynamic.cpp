@@ -19,7 +19,7 @@
 #include "../include/metadata_serialization.hh"
 #include "../include/utils_timeout.hh"
 #include "../include/utils_ini_v2.hh"
-#include "../include/metadata_persistent_storage.hh"
+#include "../include/metadata_persistent_storage_fast.hh"
 
 #include <boost/archive/text_oarchive.hpp>
 #include <boost/archive/text_iarchive.hpp>
@@ -39,7 +39,7 @@ struct TestcaseMutatorDynamic {
     map<string, std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
                            vector<Metadata> > >
         testcase_to_metadatainfo;
-    MetadataPersistentStorage store;
+    MetadataPersistentStorageFast store;
 
     TestcaseMutatorDynamic() {
         auto pg_uri = SQLSIM_POSTGRES_URI;
@@ -57,7 +57,7 @@ struct TestcaseMutatorDynamic {
 
         auto m = store.query_testcase_info(testcase);
 
-        if (m.flag == MetadataPersistentStorage::CommonResultFlag::FAILED &&
+        if (m.flag == MetadataPersistentStorageFast::CommonResultFlag::FAILED &&
             !testcase_to_metadatainfo.count(testcase)) {
             // std::cerr << "analysis metadata" << endl;
 
@@ -188,7 +188,7 @@ struct TestcaseMutatorDynamic {
                 store.insert_testcase_info(testcase, metadatainfo_tuple);
 
             if (insert_ret.flag ==
-                MetadataPersistentStorage::CommonResultFlag::FAILED) {
+                MetadataPersistentStorageFast::CommonResultFlag::FAILED) {
                 // persistent failed.
                 // store in memory.
                 testcase_to_metadatainfo[testcase].swap(metadatainfo_tuple);
@@ -198,7 +198,7 @@ struct TestcaseMutatorDynamic {
         const auto & query_ret = store.query_testcase_info(testcase);
 
         if (query_ret.flag ==
-            MetadataPersistentStorage::CommonResultFlag::SUCCESS) {
+            MetadataPersistentStorageFast::CommonResultFlag::SUCCESS) {
             std::tie(stmt_pruned, testcase_info.first,
                      testcase_info.second.first, testcase_info.second.second) =
                 query_ret.metadatainfo;
