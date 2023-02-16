@@ -32,6 +32,7 @@ RUN apt -y install unixodbc-dev
 RUN apt -y install libpq-dev
 RUN cp /usr/include/postgresql/* /usr/include/ -r
 RUN apt -y install logrotate
+RUN apt -y install libssl-dev
 
 WORKDIR /root/
 RUN wget https://apt.llvm.org/llvm.sh

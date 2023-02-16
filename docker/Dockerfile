@@ -8,6 +8,7 @@ RUN apt update
 RUN apt -y install unixodbc
 RUN apt -y install unixodbc-dev
 RUN apt -y install libpq-dev
+RUN apt -y install libssl-dev
 
 RUN cp /usr/include/postgresql/* /usr/include/ -r
 
@@ -22,5 +23,5 @@ COPY ./CMakeLists.txt        /workspace/source/CMakeLists.txt
 
 WORKDIR /workspace/bld_griffin
 
-RUN cmake ../source
+RUN CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source
 RUN make -j10
