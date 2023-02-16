@@ -40,7 +40,7 @@ namespace UtilsODBC {
 
 using namespace std;
 
-static std::vector<string> get_list_result(SQLHDBC hdbc1, string const &stmt);
+static std::vector<string> get_list_result(SQLHDBC hdbc1, string const &stmt, bool ignore_result = false);
 static void get_odbc_db_status(void *client, Metadata *result,
                                string const &meta_query_str);
 static void HandleDiagnosticRecord(SQLHANDLE hHandle, SQLSMALLINT hType,
@@ -51,14 +51,14 @@ static void HandleDiagnosticRecord(SQLHANDLE hHandle, SQLSMALLINT hType,
 static void PrintDiagnosticRecord(SQLHANDLE hHandle, SQLSMALLINT hType,
                                   RETCODE RetCode);
 static std::vector<std::string> get_list_result_with_errmsg(
-    void *client, std::string const &stmt, std::string &errmsg);
+    void *client, std::string const &stmt, std::string &errmsg, bool ignore_result = false);
 static std::vector<std::string> get_list_result_with_errmsg(
     void *client, std::string const &stmt, std::string &errmsg,
-    int &column_count);
+    int &column_count, bool ignore_result = false);
 static std::vector<string> get_list_result_with_listederrmsg(
     void *client, string const &stmt, std::vector<string> & states,
     std::vector<string> & errmsgs, std::vector<int> & ierrors,
-    int &column_count_ref);
+    int &column_count_ref, bool ignore_result = false);
 // static void run_testcase(void *client,
 //                          vector<string> const &testcase_stmts_orig);
 
@@ -317,7 +317,7 @@ void OdbcClient::execute_stmt(string const &stmt_orig, string &errmsg,
 
     int column_count;
     query_result =
-        get_list_result_with_errmsg(hdbc, stmt, errmsg, column_count);
+        get_list_result_with_errmsg(hdbc, stmt, errmsg, column_count, true);
 
     if (!errmsg.empty()) {
         LOG_(4) << SHELL_RED "[ERROR MESSAGE]" SHELL_RESET << " " << errmsg
@@ -1171,15 +1171,17 @@ void HandleDiagnosticRecord(SQLHANDLE hHandle, SQLSMALLINT hType,
 
 std::vector<string> get_list_result_with_errmsg(void *client,
                                                 string const &stmt,
-                                                string &errmsg) {
+                                                string &errmsg, 
+                                                bool ignore_result) {
     int column_count_ref;
-    return get_list_result_with_errmsg(client, stmt, errmsg, column_count_ref);
+    return get_list_result_with_errmsg(client, stmt, errmsg, column_count_ref, ignore_result);
 }
 
 std::vector<string> get_list_result_with_errmsg(void *client,
                                                 string const &stmt,
                                                 string &errmsg,
-                                                int &column_count_ref) {
+                                                int &column_count_ref,
+                                                bool ignore_result) {
     SQLHDBC hdbc1 = client;
     SQLHSTMT hStmt = NULL;
     SQLRETURN rc;
@@ -1267,7 +1269,7 @@ std::vector<string> get_list_result_with_errmsg(void *client,
 
     std::vector<string> result;
 
-    if (column_count == 0) {
+    if (column_count == 0 || ignore_result == 1) {
         TRYODBC(hStmt, SQL_HANDLE_STMT, SQLFreeStmt(hStmt, SQL_CLOSE));
         TRYODBC(hStmt, SQL_HANDLE_STMT, SQLFreeHandle(SQL_HANDLE_STMT, hStmt));
         return std::vector<string>();
@@ -1296,7 +1298,8 @@ std::vector<string> get_list_result_with_listederrmsg(void *client,
                                                 std::vector<string> & states,
                                                 std::vector<string> & errmsgs,
                                                 std::vector<int>  &ierrors,
-                                                int &column_count_ref) {
+                                                int &column_count_ref,
+                                                bool ignore_result) {
     SQLHDBC hdbc1 = client;
     SQLHSTMT hStmt = NULL;
     SQLRETURN rc;
@@ -1388,9 +1391,9 @@ std::vector<string> get_list_result_with_listederrmsg(void *client,
     return result;
 }
 
-std::vector<string> get_list_result(SQLHDBC hdbc1, string const &stmt) {
+std::vector<string> get_list_result(SQLHDBC hdbc1, string const &stmt, bool ignore_result) {
     string errmsg;
-    return get_list_result_with_errmsg(hdbc1, stmt, errmsg);
+    return get_list_result_with_errmsg(hdbc1, stmt, errmsg, ignore_result);
 }
 
 void get_odbc_db_status(void *client, Metadata *result,
