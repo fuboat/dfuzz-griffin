@@ -116,6 +116,11 @@ MetadataPersistentStorageFast::insert_testcase_info(
 
     PGresult* res;
 
+    if (conn == NULL) {
+        msg = "not init or init failed.";
+        return fail_ret();
+    }
+
     // start transaction.
 
     res = PQexec(conn, "BEGIN TRANSACTION");
@@ -157,6 +162,11 @@ MetadataPersistentStorageFast::query_testcase_info(std::string const& testcase) 
         return result;
     };
     auto fail_ret = [&]() { return QueryResult{.flag = FAILED, .msg = msg}; };
+
+    if (conn == NULL) {
+        msg = "not init or init failed.";
+        return fail_ret();
+    }
 
     res = PQexec(conn, "BEGIN TRANSACTION");
     CHECK_PQRET_OK();

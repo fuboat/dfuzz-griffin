@@ -183,7 +183,7 @@ type_t string_to_type(const string & type_str_orig, bool create_when_not_exist) 
   string type_str = all_to_upper(type_str_orig);
 
   for (int i = 0; i < (int) type_str.size(); ++ i) {
-    if (!isalpha(type_str[i])) {
+    if ('0' <= type_str[i] && type_str[i] <= '9') {
       type_str.resize(i);
       break;
     }

@@ -24,4 +24,5 @@ COPY ./CMakeLists.txt        /workspace/source/CMakeLists.txt
 WORKDIR /workspace/bld_griffin
 
 RUN CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source
+# RUN CFLAGS="-O0 -g" CXXFLAGS="-O0 -g" cmake ../source
 RUN make -j10

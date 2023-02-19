@@ -34,7 +34,7 @@ struct MetadataPersistentStorageFast {
     void unittest();
 
     std::string m_pguri;
-    PGconn* conn;
+    PGconn* conn = NULL;
 
     static const std::string g_create_table_stmt;
     static const std::string g_insert_stmt;
