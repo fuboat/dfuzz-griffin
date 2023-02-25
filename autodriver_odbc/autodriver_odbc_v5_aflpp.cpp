@@ -290,7 +290,7 @@ int main(int argc, char **argv, char **envp) {
                 for (const auto &stmt : stmts) {
                     std::string errmsg;
                     std::vector<std::string> query_result;
-                    shell.exe_with_result(stmt, errmsg, query_result);
+                    shell.exe_with_result(stmt, errmsg, query_result, true);
                     // msg_handler(errmsg);
                 }
 
@@ -416,6 +416,9 @@ int main(int argc, char **argv, char **envp) {
                         // save_log();
                         abort();
                     }
+                }
+                if (is_success && exe_result == "reset_failed") {
+                    ++*(get_afl_area_ptr() + (rand() % get_afl_map_size()));
                 }
                 __AFL_COVERAGE_DISCARD();
                 exit(88);

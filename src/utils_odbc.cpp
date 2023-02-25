@@ -285,7 +285,8 @@ OdbcClient::OdbcClient(std::string const &conn) {
 void OdbcClient::execute_stmt(string const &stmt_orig, string &errmsg,
                               vector<string> &query_result,
                               boost::xpressive::sregex *blacklist,
-                              boost::xpressive::sregex *whitelist) {
+                              boost::xpressive::sregex *whitelist,
+                              bool ignore_result) {
 
     string stmt = stmt_orig;
 
@@ -316,8 +317,8 @@ void OdbcClient::execute_stmt(string const &stmt_orig, string &errmsg,
     }
 
     int column_count;
-    query_result =
-        get_list_result_with_errmsg(hdbc, stmt, errmsg, column_count, true);
+    query_result = get_list_result_with_errmsg(hdbc, stmt, errmsg, column_count,
+                                               ignore_result);
 
     if (!errmsg.empty()) {
         LOG_(4) << SHELL_RED "[ERROR MESSAGE]" SHELL_RESET << " " << errmsg
@@ -345,7 +346,8 @@ void OdbcClient::execute_stmt(string const &stmt_orig,
                               std::vector<int> &ierrors,
                               vector<string> &query_result,
                               boost::xpressive::sregex *blacklist,
-                              boost::xpressive::sregex *whitelist) {
+                              boost::xpressive::sregex *whitelist,
+                              bool ignore_result) {
     string stmt = stmt_orig;
 
     errmsgs.clear();
@@ -369,7 +371,7 @@ void OdbcClient::execute_stmt(string const &stmt_orig,
 
     int column_count;
     query_result = get_list_result_with_listederrmsg(
-        hdbc, stmt, states, errmsgs, ierrors, column_count);
+        hdbc, stmt, states, errmsgs, ierrors, column_count, ignore_result);
 }
 
 void OdbcClient::get_metadata_status(Metadata &metadata, 
@@ -394,9 +396,10 @@ OdbcClientWithTimer::OdbcClientWithTimer(std::string const & conn):
 void OdbcClientWithTimer::execute_stmt(std::string const &stmt, std::string &errmsg,
                                        std::vector<std::string> &query_result,
                                        boost::xpressive::sregex *blacklist,
-                                       boost::xpressive::sregex *whitelist) {
+                                       boost::xpressive::sregex *whitelist,
+                                       bool ignore_result) {
     auto start = std::chrono::high_resolution_clock::now();
-    OdbcClient::execute_stmt(stmt, errmsg, query_result, blacklist, whitelist);
+    OdbcClient::execute_stmt(stmt, errmsg, query_result, blacklist, whitelist, ignore_result);
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double, std::micro> tm = end - start;
     double cost_ms = tm.count() / 1000.0;
@@ -427,7 +430,8 @@ const char *SQLMixRuntimeException::what() const throw() {
 
 void ShellManager::exe_with_result(std::string const &line,
                                    std::string & errmsg,
-                                   std::vector<std::string> & query_result) {
+                                   std::vector<std::string> & query_result,
+                                   bool ignore_result) {
     LOG_(2) << SHELL_GREEN "[execute] " SHELL_RESET
             << UtilsString::string_to_one_line(line) << endl;
 
@@ -435,7 +439,7 @@ void ShellManager::exe_with_result(std::string const &line,
         report_client_unavaliable();
     } else {
         client->execute_stmt(line, errmsg, query_result, blacklist_regex.get(),
-                             whitelist_regex.get());
+                             whitelist_regex.get(), ignore_result);
 
         if (errmsg.empty()) {
             LOG_(1) << SHELL_GREEN "[execute SUCCESS]" SHELL_RESET
@@ -624,7 +628,7 @@ void ShellManager::exe_testcase_metadata_v4(
         string errmsg;
         vector<string> query_result;
         metadata_prev.push_back(Metadata());
-        this->exe_with_result(stmt, errmsg, query_result);
+        this->exe_with_result(stmt, errmsg, query_result, false);
         this->client->get_metadata_status(metadata_prev.back(), this->metaquery);
 
         RESET_QUIET_AS();

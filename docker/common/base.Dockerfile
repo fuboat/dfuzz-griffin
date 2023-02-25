@@ -33,6 +33,21 @@ RUN apt -y install libpq-dev
 RUN cp /usr/include/postgresql/* /usr/include/ -r
 RUN apt -y install logrotate
 RUN apt -y install libssl-dev
+RUN apt -y install unixodbc
+RUN apt -y install unixodbc-dev
+RUN apt -y install libpq-dev
+RUN apt -y install libssl-dev
+RUN apt -y install postgresql-client
+RUN apt -y install locales
+RUN apt -y install libz-dev
+RUN apt -y install bison
+RUN apt -y install flex
+RUN apt -y install tmux gdb fish emacs
+RUN apt -y install psmisc
+RUN apt -y install libmysqlclient-dev
+RUN apt -y install libpq-dev
+RUN apt -y install sudo
+RUN apt -y install gcc-9-plugin-dev
 
 WORKDIR /root/
 RUN wget https://apt.llvm.org/llvm.sh
@@ -46,6 +61,7 @@ COPY --from=aflpp_src /root/AFLplusplus /root/AFLplusplus
 ####################################
 WORKDIR /root/AFLplusplus
 RUN CC=clang-12 CXX=clang++-12 LLVM_CONFIG=llvm-config-12 LD=lld-12 CFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" CXXFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" make
+RUN CC=clang-12 CXX=clang++-12 LLVM_CONFIG=llvm-config-12 LD=lld-12 CFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" CXXFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" make gcc_plugin
 
 RUN cp /root/AFLplusplus /root/AFLplusplus-LEGO -r
 

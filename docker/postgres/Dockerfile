@@ -53,10 +53,20 @@ RUN AFL_USE_ASAN=1 \
 RUN AFL_USE_ASAN=1 ASAN_OPTIONS=detect_leaks=0 make -j20
 RUN AFL_USE_ASAN=1 make install DESTDIR=/root/bin_aflpp_asan -j20
 
+FROM griffin_postgres_base AS griffin_postgres_aflppgcc_asan
+WORKDIR /root/bld_aflppgcc_asan
+RUN AFL_USE_ASAN=1 \
+    CC=/root/AFLplusplus/afl-gcc-fast \
+    CXX=/root/AFLplusplus/afl-g++-fast \
+    /root/postgres/configure --without-readline
+RUN AFL_USE_ASAN=1 ASAN_OPTIONS=detect_leaks=0 make -j20
+RUN AFL_USE_ASAN=1 make install DESTDIR=/root/bin_aflppgcc_asan -j20
+
 FROM griffin_postgres_base AS griffin_postgres
 
 COPY --from=griffin_postgres_original_asan /root/bin_original_asan /root/bin_original_asan
 COPY --from=griffin_postgres_aflpp_asan    /root/bin_aflpp_asan    /root/bin_aflpp_asan_full
+COPY --from=griffin_postgres_aflppgcc_asan /root/bin_aflppgcc_asan /root/bin_aflppgcc_asan
 RUN cp /root/bin_original_asan                                /root/bin_aflpp_asan -r
 RUN cp /root/bin_aflpp_asan_full/usr/local/pgsql/bin/postgres /root/bin_aflpp_asan/usr/local/pgsql/bin/postgres
 RUN ln -s /usr/local/pgsql/lib/libpq.so /usr/local/lib/libpq.so

@@ -16,6 +16,9 @@ int create_shm_space(size_t map_size) {
 void* get_ptr_by_shmid(int shmid) {
     return shmat(shmid, NULL, 0);
 }
+int close_shm_by_id(int shmid) {
+    return shmctl(shmid, IPC_RMID, NULL);
+}
 void close_shm_with_current_process_end(int shmid) {
 
     int p[2];

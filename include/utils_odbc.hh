@@ -68,14 +68,16 @@ struct OdbcClient {
     virtual void execute_stmt(std::string const &stmt, std::string &errmsg,
                               std::vector<std::string> &query_result,
                               boost::xpressive::sregex *blacklist = NULL,
-                              boost::xpressive::sregex *whitelist = NULL);
+                              boost::xpressive::sregex *whitelist = NULL,
+                              bool ignore_result = false);
     virtual void execute_stmt(std::string const &stmt,
                               std::vector<string> & errmsgs,
                               std::vector<string> & states,
                               std::vector<int> & ierrors,
                               std::vector<std::string> &query_result,
                               boost::xpressive::sregex *blacklist = NULL,
-                              boost::xpressive::sregex *whitelist = NULL);
+                              boost::xpressive::sregex *whitelist = NULL,
+                              bool ignore_result = false);
 
     virtual void get_metadata_status(Metadata &metadata,
                              std::string const &meta_query_str);
@@ -88,7 +90,8 @@ struct OdbcClientWithTimer : OdbcClient {
     virtual void execute_stmt(std::string const &stmt, std::string &errmsg,
                       std::vector<std::string> &query_result,
                       boost::xpressive::sregex *blacklist = NULL,
-                      boost::xpressive::sregex *whitelist = NULL) override;
+                      boost::xpressive::sregex *whitelist = NULL,
+                      bool ignore_result = false) override;
     virtual void get_metadata_status(Metadata &metadata,
                              std::string const &meta_query_str) override;
     virtual ~OdbcClientWithTimer();
@@ -164,7 +167,8 @@ struct ShellManager {
     void exe(std::string const &line);
     void exe_with_result(std::string const &line,
                          std::string & errmsg, 
-                         std::vector<std::string> & result);
+                         std::vector<std::string> & result,
+                         bool ignore_result = false);
     void exe_testcase_metadata_persistence(std::string const &content);
     void exe_testcase_metadata_persistence_v2(std::string const &content);
     void exe_testcase_metadata_v3(std::string const &content,

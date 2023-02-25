@@ -1462,8 +1462,13 @@ void my_system(const char * command) {
 
   if (pid == 0) {
 
+    bool is_debug = !!getenv("SQLSIM_DEBUG");
     for (int i = 0; i < 4096; ++ i)
-      close(i);
+      if ((i == STDOUT_FILENO || i == STDERR_FILENO) && is_debug) {
+        // 
+      } else {
+        close(i);
+      }
 
     for(int i = 1; i <=31 ; i++) {
       signal(i,foo);
