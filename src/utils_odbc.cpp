@@ -619,6 +619,7 @@ void ShellManager::exe_testcase_metadata_v4(
     vector<bool> is_stmt_succ;
 
     metadata_prev.push_back(Metadata());
+    this->client->get_metadata_status(metadata_prev.back(), this->metaquery);
 
     for (const auto &stmt : stmts) {
         
@@ -726,6 +727,26 @@ void ShellManager::exe_testcase(string const &content,
                 } else {
                     LOG_(3) << SHELL_RED "[execute ERROR]" SHELL_RESET << errmsg
                             << endl;
+                    {
+                        // TODO: remove it.
+                        static FILE * file;
+                        if (file == NULL) {
+                            file = fopen("/dev/shm/sql_errmsgs", "w");
+                        }
+                        fprintf(file, "%s\n",
+                                UtilsString::string_to_one_line(errmsg).data());
+                        fflush(file);
+                    }
+
+                    if (errmsg.find("Syntax error, permission violation, or "
+                                    "other nonspecific error ") !=
+                        string::npos) {
+                        throw SQLMixLogicErrorException(
+                            (string)SHELL_RED
+                            "[SQLMix Logic Error: DBMS Internal "
+                            "Error]" SHELL_RESET " at statement " +
+                            "\"" + stmts[j] + "\"");
+                    }
                 }
             }
         }

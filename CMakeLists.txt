@@ -70,7 +70,7 @@ add_library(afl_map STATIC
 
 # build autodriver v5
 add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp
-    DEPENDS dep_aflpp_lego
+    DEPENDS dep_aflpp_lego sqlsim
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/aflpp_dependencies/AFLplusplus-LEGO/bin/afl-clang-fast++
         -o ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp
         ${CMAKE_CURRENT_SOURCE_DIR}/autodriver_odbc/autodriver_odbc_v5_aflpp.cpp

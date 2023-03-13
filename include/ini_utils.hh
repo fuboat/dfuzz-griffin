@@ -4,7 +4,9 @@
 #include <string>
 #include <map>
 
-#define ODBC_INI_PATH ("/root/.odbc.ini")
+#define ODBC_INI_PATH g_odbc_ini_path
+
+extern const char * g_odbc_ini_path;
 
 struct IniParser {
     IniParser(std::string const & ini_content);

@@ -15,6 +15,10 @@
 using namespace std;
 namespace po = boost::program_options;
 
+const char* g_odbc_ini_path =
+    getenv("ODBCINI") ? getenv("ODBCINI") : "/root/.odbc.ini";
+
+
 IniParser::IniParser(string const& ini_content) {
     stringstream stream(ini_content);
     auto options = po::parse_config_file(stream, po::options_description(), true);
