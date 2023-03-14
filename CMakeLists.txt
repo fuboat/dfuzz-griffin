@@ -14,7 +14,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 # with or without quote, that's a difference
 set(GRIFFIN_LDFLAGS "-lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto")
-set(AUTODRIVER_LDFLAGS -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lssl -lcrypto)
+set(AUTODRIVER_LDFLAGS -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto)
 set(CMAKE_EXE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 set(CMAKE_MODULE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 

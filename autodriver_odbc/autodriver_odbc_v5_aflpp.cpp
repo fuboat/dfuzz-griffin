@@ -21,7 +21,8 @@ struct AutodriverConfig {
         ("SQLSIM_TIMEOUT_MS",           "Timeout of each testcase.")
         ("SQLSIM_TESTCASE_OUTPUT_PATH", "Path of testcase when running. Recommand you to output testcases to the log file of DBMS.")
         ("SQLSIM_PLUGIN_LIBRARY",       "The plugin of sqlsim to use.")
-        ("SQLSIM_SHMID_VALUE",          "Specify the shmid to use.");
+        ("SQLSIM_SHMID_VALUE",          "Specify the shmid to use.")
+        ("SQLSIM_METADATA_ENABLE",      "Whether to insert meta query during running stmts.");
     }
 };
 
@@ -34,6 +35,7 @@ auto env_SQLSIM_TESTCASE_OUTPUT_PATH =  getenv("SQLSIM_TESTCASE_OUTPUT_PATH");
 auto env_SQLSIM_DEBUG =                 getenv("SQLSIM_DEBUG");
 auto env_SQLSIM_TIMEOUT_MS =            getenv("SQLSIM_TIMEOUT_MS");
 auto env_SQLSIM_SHMID_VALUE =           getenv("SQLSIM_SHMID_VALUE");
+auto env_SQLSIM_METADATA_ENABLE =       getenv("SQLSIM_METADATA_ENABLE");
 
 #define SQLSIM_TIMEOUT_MS() \
     (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
@@ -242,6 +244,13 @@ int main(int argc, char **argv, char **envp) {
                 continue;
             }
 
+            LOG_(1) << "[INFO] Reset level = " << reset_level << std::endl;
+            if (reset_level > 0) {
+                LOG_(1) << "[INFO] Reset script = "
+                        << odbc_config_map[ODBC_KEY_RESET_SCRIPT(reset_level)]
+                        << std::endl;
+            }
+
             auto init_func = [reset_level, port_to_check]() -> std::string {
 
                 LOG_(1) << "[INFO] Subprocess init. " << endl;
@@ -292,6 +301,10 @@ int main(int argc, char **argv, char **envp) {
                     std::vector<std::string> query_result;
                     shell.exe_with_result(stmt, errmsg, query_result, true);
                     // msg_handler(errmsg);
+                    if (env_SQLSIM_METADATA_ENABLE) {
+                        Metadata m;
+                        shell.client->get_metadata_status(m, shell.metaquery);
+                    }
                 }
 
                 // is_server_crash |= !check_server_alive(client);

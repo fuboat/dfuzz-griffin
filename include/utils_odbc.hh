@@ -24,6 +24,7 @@
 #include "../include/testcase_renamer.hh"
 #include "../include/utils.hh"
 #include "../include/utils_config_map.hh"
+#include "../include/metadata_persistent_storage.hh"
 
 namespace UtilsODBC {
 
@@ -81,7 +82,7 @@ struct OdbcClient {
 
     virtual void get_metadata_status(Metadata &metadata,
                              std::string const &meta_query_str);
-    virtual ~OdbcClient();
+    virtual ~OdbcClient() throw (SQLMixRuntimeException);
 };
 
 struct OdbcClientWithTimer : OdbcClient {
@@ -112,6 +113,8 @@ struct ShellManager {
     bool m_export_sql_lowtk_uppkw_mode = false;
     std::string m_export_sql_lowtk_uppkw_dir;
     std::string m_odbc_conn_str;
+
+    std::shared_ptr<MetadataPersistentStorage> store;
 
     struct InitConfig {
         // the odbc arg for connection
@@ -171,12 +174,19 @@ struct ShellManager {
                          bool ignore_result = false);
     void exe_testcase_metadata_persistence(std::string const &content);
     void exe_testcase_metadata_persistence_v2(std::string const &content);
+    void exe_testcase_metadata_persistence_v4(std::string const &content);
     void exe_testcase_metadata_v3(std::string const &content,
                                   vector<string> &stmt_lowtk_uppkw_vec,
                                   vector<Metadata> &adds,
                                   vector<Metadata> &dels,
                                   vector<Metadata> &uses);
     void exe_testcase_metadata_v4(std::string const &content,
+                                  vector<string> &stmts,
+                                  vector<Metadata> &adds,
+                                  vector<Metadata> &dels,
+                                  vector<Metadata> &uses);
+    /* This version will remove statements which fail to execute. */
+    void exe_testcase_metadata_v5(std::string const &content,
                                   vector<string> &stmts,
                                   vector<Metadata> &adds,
                                   vector<Metadata> &dels,

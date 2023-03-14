@@ -1,5 +1,6 @@
 #define SQLSIM_EXPORT_STMT      getenv("SQLSIM_EXPORT_STMT")
 #define SQLSIM_DEBUG_LEVEL      getenv("SQLSIM_DEBUG_LEVEL")
+#define SQLSIM_POSTGRES_URI     getenv("SQLSIM_POSTGRES_URI")
 
 #include "../include/utils_odbc.hh"
 
@@ -380,7 +381,7 @@ void OdbcClient::get_metadata_status(Metadata &metadata,
     get_odbc_db_status(hdbc, &metadata, meta_query_str);
 }
 
-OdbcClient::~OdbcClient() {
+OdbcClient::~OdbcClient() throw (SQLMixRuntimeException) {
     LOG_(4) << "[ODBC Client] odbc client dealloc." << endl;
     SQLDisconnect(hdbc);
     TRYODBC(hdbc, SQL_HANDLE_DBC, SQLFreeHandle(SQL_HANDLE_DBC, hdbc));
@@ -636,6 +637,60 @@ void ShellManager::exe_testcase_metadata_v4(
     }
 
     analysis_testcase_used(stmts, metadata_prev, adds, dels, uses);
+}
+
+void ShellManager::exe_testcase_metadata_v5(
+    string const &content, vector<string> &stmts,
+    vector<Metadata> &adds, vector<Metadata> &dels,
+    vector<Metadata> &uses) {
+
+    std::vector<string> stmts_succ_only;
+
+    split_statements_smart(content, stmts);
+
+    INIT_QUIET_AS();
+    QUIET_AS(4);
+
+    reset_db();
+
+    RESET_QUIET_AS();
+
+    for (const auto &stmt : stmts) {
+        
+        INIT_QUIET_AS();
+        QUIET_AS(4);
+
+        string errmsg;
+        vector<string> query_result;
+        this->exe_with_result(stmt, errmsg, query_result, false);
+
+        if (errmsg == "") {
+            stmts_succ_only.push_back(stmt);
+        }
+
+        RESET_QUIET_AS();
+    }
+
+    string content_succ_only = concat_string(stmts_succ_only);
+
+    exe_testcase_metadata_v4(content_succ_only, stmts, adds, dels, uses);
+}
+
+void ShellManager::exe_testcase_metadata_persistence_v4(string const &content) {
+    std::vector<std::string> stmts;
+    std::vector<Metadata> adds, dels, uses;
+    exe_testcase_metadata_v5(content, stmts, adds, dels, uses);
+    
+    if (store.get() == NULL) {
+        store = std::make_shared<MetadataPersistentStorage>();
+        auto pg_uri = SQLSIM_POSTGRES_URI;
+        if (pg_uri != NULL) {
+            store->init(pg_uri);
+        }
+    }
+
+    store->insert_testcase_info(content,
+                                std::make_tuple(stmts, adds, dels, uses));
 }
 
 void ShellManager::exe_testcase_metadata_persistence_v2(string const &content) {
@@ -988,7 +1043,7 @@ void ShellManager::import_sql_dir(string dir_abs_path,
         LOG_(2) << SHELL_GREEN "[FILENAME]" SHELL_RESET " " << filename << endl;
 
         if (with_metadata) {
-            exe_testcase_metadata_persistence_v2(content);
+            exe_testcase_metadata_persistence_v4(content);
         } else {
             exe_testcase(content);
         }
@@ -1078,8 +1133,9 @@ void ShellManager::exec(InitConfig const & config) {
     m_reset_db_fast_mode = config.reset_db_fast_mode;
     m_rename_case_mode = config.rename_case_mode;
 
-    if (SQLSIM_DEBUG_LEVEL != NULL) {
-        set_debug_verbose_level(atoi(SQLSIM_DEBUG_LEVEL));
+    auto sqlsim_debug_level = SQLSIM_DEBUG_LEVEL;
+    if (sqlsim_debug_level != NULL) {
+        set_debug_verbose_level(atoi(sqlsim_debug_level));
     }
 
     if (!config.stmt_execution_blacklist.empty()) {
@@ -1310,6 +1366,8 @@ std::vector<string> get_list_result_with_errmsg(void *client,
         }
     }
 
+    (void) rc;
+
     column_count_ref = column_count;
 
     TRYODBC(hStmt, SQL_HANDLE_STMT, SQLFreeStmt(hStmt, SQL_CLOSE));
@@ -1407,6 +1465,8 @@ std::vector<string> get_list_result_with_listederrmsg(void *client,
             }
         }
     }
+
+    (void) rc;
 
     column_count_ref = column_count;
 
