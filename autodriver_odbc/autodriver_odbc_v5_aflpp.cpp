@@ -22,7 +22,9 @@ struct AutodriverConfig {
         ("SQLSIM_TESTCASE_OUTPUT_PATH", "Path of testcase when running. Recommand you to output testcases to the log file of DBMS.")
         ("SQLSIM_PLUGIN_LIBRARY",       "The plugin of sqlsim to use.")
         ("SQLSIM_SHMID_VALUE",          "Specify the shmid to use.")
-        ("SQLSIM_METADATA_ENABLE",      "Whether to insert meta query during running stmts.");
+        ("SQLSIM_METADATA_ENABLE",      "Whether to insert meta query during running stmts. It could be used to test the speed of meta queries.")
+        ("SQLSIM_METADATA_PERSISTENT",  "Metadata query and persistent it.")
+        ("SQLSIM_POSTGRES_URI",         "the uri to persistent pg library.");
     }
 };
 
@@ -36,6 +38,8 @@ auto env_SQLSIM_DEBUG =                 getenv("SQLSIM_DEBUG");
 auto env_SQLSIM_TIMEOUT_MS =            getenv("SQLSIM_TIMEOUT_MS");
 auto env_SQLSIM_SHMID_VALUE =           getenv("SQLSIM_SHMID_VALUE");
 auto env_SQLSIM_METADATA_ENABLE =       getenv("SQLSIM_METADATA_ENABLE");
+auto env_SQLSIM_METADATA_PERSISTENT =   getenv("SQLSIM_METADATA_PERSISTENT");
+auto env_SQLSIM_POSTGRES_URI =          getenv("SQLSIM_POSTGRES_URI");
 
 #define SQLSIM_TIMEOUT_MS() \
     (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
@@ -296,14 +300,22 @@ int main(int argc, char **argv, char **envp) {
 
                 bool is_server_crash = false;
 
-                for (const auto &stmt : stmts) {
-                    std::string errmsg;
-                    std::vector<std::string> query_result;
-                    shell.exe_with_result(stmt, errmsg, query_result, true);
-                    // msg_handler(errmsg);
-                    if (env_SQLSIM_METADATA_ENABLE) {
-                        Metadata m;
-                        shell.client->get_metadata_status(m, shell.metaquery);
+                // special: SQLSIM_METADATA_PERSISTENT
+
+                if (env_SQLSIM_METADATA_PERSISTENT) {
+                    shell.exe_testcase_metadata_persistence_v4(
+                        concat_string(stmts));
+                } else {
+                    for (const auto &stmt : stmts) {
+                        std::string errmsg;
+                        std::vector<std::string> query_result;
+                        shell.exe_with_result(stmt, errmsg, query_result, true);
+                        // msg_handler(errmsg);
+                        if (env_SQLSIM_METADATA_ENABLE) {
+                            Metadata m;
+                            shell.client->get_metadata_status(m,
+                                                              shell.metaquery);
+                        }
                     }
                 }
 

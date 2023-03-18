@@ -232,6 +232,7 @@ struct Metadata {
   BOOST_SERIALIZATION_SPLIT_MEMBER()
 };
 
+std::ostream & operator << (std::ostream & out, const std::tuple<Metadata, Metadata, Metadata> & v);
 std::ostream & operator << (std::ostream & out, const Metadata & v);
 std::ostream & operator << (std::ostream & out, const Metadata::MetadataRow & v);
 bool operator == (Metadata const & x, Metadata const & y);

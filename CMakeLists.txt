@@ -46,6 +46,7 @@ add_library(sqlsim STATIC
     src/utils_timeout.cpp
     src/metadata_persistent_storage.cpp
     src/metadata_persistent_storage_fast.cpp 
+    src/metadata_isomorphism.cpp
 )
 
 # build extensions

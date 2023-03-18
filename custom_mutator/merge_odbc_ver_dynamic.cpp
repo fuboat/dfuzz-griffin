@@ -1,37 +1,36 @@
 #include <dirent.h>
 
 #include <algorithm>
+#include <boost/archive/text_iarchive.hpp>
+#include <boost/archive/text_oarchive.hpp>
+#include <boost/serialization/list.hpp>
+#include <boost/serialization/string.hpp>
+#include <boost/serialization/vector.hpp>
+#include <boost/serialization/version.hpp>
 #include <cassert>
 #include <cstdlib>
 #include <iostream>
 #include <map>
 #include <set>
+#include <sstream>
 #include <string>
 #include <tuple>
 #include <unordered_map>
 #include <vector>
-#include <sstream>
 
 #include "../include/debug_helper.hh"
+#include "../include/metadata_persistent_storage_fast.hh"
+#include "../include/metadata_serialization.hh"
 #include "../include/sqlsim_utils.hh"
 #include "../include/utils.hh"
-#include "../include/utils_odbc.hh"
-#include "../include/metadata_serialization.hh"
-#include "../include/utils_timeout.hh"
 #include "../include/utils_ini_v2.hh"
-#include "../include/metadata_persistent_storage_fast.hh"
+#include "../include/utils_odbc.hh"
+#include "../include/utils_timeout.hh"
 
-#include <boost/archive/text_oarchive.hpp>
-#include <boost/archive/text_iarchive.hpp>
-#include <boost/serialization/list.hpp>
-#include <boost/serialization/string.hpp>
-#include <boost/serialization/version.hpp>
-#include <boost/serialization/vector.hpp>
-
-#define SQLSIM_DSN_NAME     getenv("SQLSIM_DSN_NAME")
-#define SQLSIM_DSN_ARGS     getenv("SQLSIM_DSN_ARGS")
+#define SQLSIM_DSN_NAME getenv("SQLSIM_DSN_NAME")
+#define SQLSIM_DSN_ARGS getenv("SQLSIM_DSN_ARGS")
 #define SQLSIM_POSTGRES_URI getenv("SQLSIM_POSTGRES_URI")
-#define SQLSIM_DEBUG_LEVEL  getenv("SQLSIM_DEBUG_LEVEL")
+#define SQLSIM_DEBUG_LEVEL getenv("SQLSIM_DEBUG_LEVEL")
 
 using namespace std;
 
@@ -63,63 +62,69 @@ struct TestcaseMutatorDynamic {
 
             std::vector<string> dsn_args;
             if (SQLSIM_DSN_ARGS != NULL) {
-                boost::split(dsn_args, SQLSIM_DSN_ARGS,
-                             boost::is_any_of(" "));
+                boost::split(dsn_args, SQLSIM_DSN_ARGS, boost::is_any_of(" "));
             }
 
             std::cerr << "dsn args size = " << dsn_args.size() << std::endl;
 
-            auto ini_parser = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH));
+            auto ini_parser =
+                UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH));
 
-            for (int i = 1; i <= (int) dsn_args.size(); ++ i) {
-                ini_parser.replace_substr_in_values("$" + std::to_string(i), dsn_args[i - 1]);
+            for (int i = 1; i <= (int)dsn_args.size(); ++i) {
+                ini_parser.replace_substr_in_values("$" + std::to_string(i),
+                                                    dsn_args[i - 1]);
             }
 
             assert(SQLSIM_DSN_NAME != NULL);
-            auto config_map = ini_parser.get_sub_map_by_prefix(string(SQLSIM_DSN_NAME) + ".");
+            auto config_map =
+                ini_parser.get_sub_map_by_prefix(string(SQLSIM_DSN_NAME) + ".");
 
             while (true) {
                 int reset_level;
-            for (reset_level = 0; reset_level <= 4; ++reset_level) {
-                auto reset_try = [reset_level, &config_map]() -> string {
-                    auto script_str = config_map["ResetScriptLevel" + std::to_string(reset_level)];
-                    std::cerr << "script_str = " << script_str << std::endl;
-                    my_system(script_str.data());
-                    std::cerr << "script done..." << std::endl;
-                    UtilsODBC::ShellManager shell;
-                    UtilsODBC::init_shell_manager(config_map, shell, false);
-                    if (shell.reset_db_with_success_check()) {
-                        return "success";
-                    } else {
-                        return "";
+                for (reset_level = 0; reset_level <= 4; ++reset_level) {
+                    auto reset_try = [reset_level, &config_map]() -> string {
+                        auto script_str =
+                            config_map["ResetScriptLevel" +
+                                       std::to_string(reset_level)];
+                        std::cerr << "script_str = " << script_str << std::endl;
+                        my_system(script_str.data());
+                        std::cerr << "script done..." << std::endl;
+                        UtilsODBC::ShellManager shell;
+                        UtilsODBC::init_shell_manager(config_map, shell, false);
+                        if (shell.reset_db_with_success_check()) {
+                            return "success";
+                        } else {
+                            return "";
+                        }
+                    };
+
+                    std::cerr << "resetLevel = " << reset_level << std::endl;
+                    auto timeout_str = config_map["ResetTimeoutLevel" +
+                                                  std::to_string(reset_level)];
+                    int timeout = timeout_str == "" ? 1000 : stoi(timeout_str);
+                    string result;
+                    bool is_success;
+                    string reason;
+                    run_function_in_fork_with_timeout_v2(
+                        reset_try, timeout, result, is_success, reason);
+
+                    if (is_success && result == "success") {
+                        break;
                     }
-                };
+                }
 
-                std::cerr << "resetLevel = " << reset_level << std::endl;
-                auto timeout_str = config_map["ResetTimeoutLevel" +
-                                              std::to_string(reset_level)];
-                int timeout = timeout_str == "" ? 1000 : stoi(timeout_str);
-                string result;
-                bool is_success;
-                string reason;
-                run_function_in_fork_with_timeout_v2(reset_try, timeout, result, is_success, reason);
-
-                if (is_success && result == "success") {
+                if (reset_level == 5) {
+                    std::cerr << "all reset level failed... please check the "
+                                 "script and its timeout..."
+                              << endl;
+                    continue;
+                } else {
                     break;
                 }
             }
 
-            if (reset_level == 5) {
-                std::cerr << "all reset level failed... please check the "
-                             "script and its timeout..."
-                          << endl;
-                continue;
-            } else {
-                break;
-            }
-            }
-
-            auto exe_testcase_metadata_func = [testcase, config_map]()->string {
+            auto exe_testcase_metadata_func = [testcase,
+                                               config_map]() -> string {
                 UtilsODBC::ShellManager shell;
                 UtilsODBC::init_shell_manager(config_map, shell, false);
                 shell.reset_db_with_success_check();
@@ -127,12 +132,12 @@ struct TestcaseMutatorDynamic {
                 std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
                            vector<Metadata> >
                     metadatainfo_tuple;
-                
-                shell.exe_testcase_metadata_v4(testcase,
-                                               std::get<0>(metadatainfo_tuple),
-                                               std::get<1>(metadatainfo_tuple),
-                                               std::get<2>(metadatainfo_tuple),
-                                               std::get<3>(metadatainfo_tuple));
+
+                shell.exe_testcase_metadata_v4_1(
+                    testcase, std::get<0>(metadatainfo_tuple),
+                    std::get<1>(metadatainfo_tuple),
+                    std::get<2>(metadatainfo_tuple),
+                    std::get<3>(metadatainfo_tuple));
 
                 std::cerr
                     << get_debug_for_container(std::get<0>(metadatainfo_tuple))
@@ -166,18 +171,19 @@ struct TestcaseMutatorDynamic {
                                                  err_reason);
 
             std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
-                           vector<Metadata> > metadatainfo_tuple;
+                       vector<Metadata> >
+                metadatainfo_tuple;
             // auto & metadatainfo_tuple = testcase_to_metadatainfo[testcase];
 
             if (success) {
                 std::stringstream ifs(exe_result);
                 try {
                     boost::archive::text_iarchive ia(ifs);
-                    ia >> std::get<0>(metadatainfo_tuple)
-                       >> std::get<1>(metadatainfo_tuple)
-                       >> std::get<2>(metadatainfo_tuple)
-                       >> std::get<3>(metadatainfo_tuple);
-                } catch(...) {
+                    ia >> std::get<0>(metadatainfo_tuple) >>
+                        std::get<1>(metadatainfo_tuple) >>
+                        std::get<2>(metadatainfo_tuple) >>
+                        std::get<3>(metadatainfo_tuple);
+                } catch (...) {
                     metadatainfo_tuple =
                         std::tuple<vector<string>, vector<Metadata>,
                                    vector<Metadata>, vector<Metadata> >();
@@ -195,7 +201,7 @@ struct TestcaseMutatorDynamic {
             }
         }
 
-        const auto & query_ret = store.query_testcase_info(testcase);
+        const auto &query_ret = store.query_testcase_info(testcase);
 
         if (query_ret.flag ==
             MetadataPersistentStorageFast::CommonResultFlag::SUCCESS) {
@@ -212,7 +218,6 @@ struct TestcaseMutatorDynamic {
 
     void mutate_testcase(const string &testcase1, const string &testcase2,
                          vector<string> &stmt_merged) {
-
         // std::cerr << "mutate_testcase" << std::endl;
 
         vector<string> testcase1_pruned, testcase2_pruned;
@@ -224,7 +229,8 @@ struct TestcaseMutatorDynamic {
         get_testcase_pruned_and_info(testcase2, testcase2_pruned,
                                      testcase2_infos);
 
-        // std::cerr << testcase1 << endl << testcase1_pruned << endl << testcase1_infos << endl;
+        // std::cerr << testcase1 << endl << testcase1_pruned << endl <<
+        // testcase1_infos << endl;
 
         ::mutate_testcase_static_new(
             testcase1_pruned, testcase2_pruned, testcase1_infos.first,

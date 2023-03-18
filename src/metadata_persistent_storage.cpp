@@ -1,5 +1,6 @@
 #include "../include/metadata_persistent_storage.hh"
-
+#include "../include/metadata_isomorphism.hh"
+#include "../include/logging_output.hh"
 
 const std::string MetadataPersistentStorage::g_create_table_stmt = R"SQL(
     CREATE TABLE IF NOT EXISTS testcase(
@@ -23,6 +24,12 @@ const std::string MetadataPersistentStorage::g_create_table_stmt = R"SQL(
         tuple_id SERIAL REFERENCES mtuple(tuple_id), 
         operation INT);
     
+    CREATE TABLE IF NOT EXISTS stmt_metadata_isomorphism(
+        stmt_id SERIAL PRIMARY KEY REFERENCES stmt(stmt_id),
+        metadata_isomorphism TEXT
+    );
+
+    CREATE INDEX IF NOT EXISTS metadata_isomorphism_index ON stmt_metadata_isomorphism(metadata_isomorphism);
     CREATE INDEX IF NOT EXISTS case_content_index ON testcase(md5(case_content));
     CREATE INDEX IF NOT EXISTS stmt_id_index ON stmt_use_mtuple(stmt_id);
     CREATE INDEX IF NOT EXISTS tuple_id_index ON stmt_use_mtuple(tuple_id);
@@ -45,6 +52,10 @@ const std::string g_insert_stmt_use_tuple = R"SQL(
     INSERT INTO stmt_use_mtuple(stmt_id, tuple_id, operation) VALUES ($1, $2, $3);
 )SQL";
 
+const std::string g_insert_stmt_metadata_isomorphism = R"SQL(
+    INSERT INTO stmt_metadata_isomorphism(stmt_id, metadata_isomorphism) VALUES ($1, $2);
+)SQL";
+
 const std::string g_query_testcase_id = R"SQL(
     SELECT case_id 
     FROM testcase 
@@ -63,6 +74,27 @@ const std::string g_query_testcase_tuples = R"SQL(
     SELECT order_id, name, type, parent_name, operation 
     FROM stmt natural join mtuple natural join stmt_use_mtuple 
     where case_id = $1
+)SQL";
+
+const std::string g_query_metadata_by_stmt_id = R"SQL(
+    SELECT name, type, parent_name, operation 
+    FROM stmt natural join mtuple natural join stmt_use_mtuple 
+    WHERE stmt_id = $1
+)SQL";
+
+const std::string g_get_all_stmt_id = R"SQL(
+    SELECT stmt_id FROM stmt;
+)SQL";
+
+const std::string g_interactive_query_stmt_isomorphism = R"SQL(
+    SELECT convert_from(stmt_content, 'UTF-8'), metadata_isomorphism
+    FROM stmt NATURAL JOIN stmt_metadata_isomorphism;
+)SQL";
+
+const std::string g_get_all_stmts_by_stmt_isomorphism = R"SQL(
+    SELECT convert_from(stmt_content, 'UTF-8'), stmt_id 
+    FROM stmt NATURAL JOIN stmt_metadata_isomorphism
+    WHERE metadata_isomorphism = $1;
 )SQL";
 
 PGresult* PQexecParamsCpp(PGconn* conn, std::string const & command,
@@ -130,6 +162,10 @@ FAILED:
             return fail_ret();                                               \
         }                                                                    \
     }
+
+#define IS_PG_RET_OK(ret)                                         \
+    (!(PQresultStatus(ret) != ExecStatusType::PGRES_COMMAND_OK && \
+       PQresultStatus(ret) != ExecStatusType::PGRES_TUPLES_OK))
 
 MetadataPersistentStorage::CommonResult
 MetadataPersistentStorage::insert_testcase_info(
@@ -215,6 +251,157 @@ MetadataPersistentStorage::insert_testcase_info(
     PQclear(res);
 
     return succ_ret();
+}
+
+MetadataPersistentStorage::CommonDataResult<
+    MetadataPersistentStorage::metadata_add_del_use_t>
+MetadataPersistentStorage::query_metadata_info_by_stmt_id(int stmt_id) {
+    using data_type = MetadataPersistentStorage::metadata_add_del_use_t;
+    using ret_type = MetadataPersistentStorage::CommonDataResult<data_type>;
+
+#define CHECK_PQRET_OK_v2()                                            \
+    {                                                                  \
+        if (PQresultStatus(res) != ExecStatusType::PGRES_COMMAND_OK && \
+            PQresultStatus(res) != ExecStatusType::PGRES_TUPLES_OK) {  \
+            auto msg = std::string(__func__) + ", line " +             \
+                       std::to_string(__LINE__) + ": " +               \
+                       PQresultErrorMessage(res);                      \
+            PQclear(res);                                              \
+            PQclear(PQexec(conn, "ROLLBACK"));                         \
+            return ret_type::fail_instance(msg);                       \
+        }                                                              \
+    }
+
+    PGresult * res;
+
+    res = PQexecParamsCpp(conn, g_query_metadata_by_stmt_id,
+                          {{NULL, std::to_string(stmt_id), 0}}, 0);
+
+    CHECK_PQRET_OK_v2();
+
+    data_type data;
+
+    for (int i = 0; i < PQntuples(res); ++i) {
+        std::string name = PQgetvalue(res, i, 0);
+        std::string type = PQgetvalue(res, i, 1);
+        std::string parent_name = PQgetvalue(res, i, 2);
+        int opt = atoi(PQgetvalue(res, i, 3));
+
+        Metadata * target = NULL;
+
+        if (opt == -1) {
+            target = &std::get<1>(data);
+        } else if (opt == 0) {
+            target = &std::get<2>(data);
+        } else {
+            assert(opt == +1);
+            target = &std::get<0>(data);
+        }
+
+        target->addMetadataRow(string_to_name(parent_name),
+                               string_to_type(type), string_to_name(name));
+    }
+
+    PQclear(res);
+
+    return ret_type::succ_instance(std::move(data));
+}
+
+MetadataPersistentStorage::QueryResult
+MetadataPersistentStorage::query_testcase_info_by_case_id(int case_id) {
+    std::string msg;
+    PGresult * res;
+    std::tuple<std::vector<std::string>, std::vector<Metadata>,
+               std::vector<Metadata>, std::vector<Metadata>>
+        metadatainfo;
+    std::vector<std::string> & stmts = std::get<0>(metadatainfo);
+    std::vector<Metadata> & metadata_adds = std::get<1>(metadatainfo);
+    std::vector<Metadata> & metadata_dels = std::get<2>(metadatainfo);
+    std::vector<Metadata> & metadata_uses = std::get<3>(metadatainfo);
+
+    auto succ_ret = [&]() {
+        QueryResult result = {.flag = SUCCESS, .msg = msg};
+        result.metadatainfo.swap(metadatainfo);
+        return result;
+    };
+    auto fail_ret = [&]() { return QueryResult{.flag = FAILED, .msg = msg}; };
+
+    res = PQexecParamsCpp(conn, g_query_testcase_stmts,
+                          {{NULL, std::to_string(case_id), 0}}, 0);
+    CHECK_PQRET_OK();
+    {
+        assert(PQnfields(res) == 2);
+        for (int i = 0; i < PQntuples(res); ++ i) {
+            int order_id = atoi(PQgetvalue(res, i, 0));
+            size_t len = -1;
+            auto str = PQunescapeBytea((const unsigned char *) PQgetvalue(res, i, 1), &len);
+            std::string stmt((const char *) str, len);
+
+            stmts.resize(std::max(order_id + 1, (int) stmts.size()));
+            stmts[order_id] = stmt;
+        }
+    }
+    PQclear(res);
+
+
+    res = PQexecParamsCpp(conn, g_query_testcase_tuples,
+                          {{NULL, std::to_string(case_id), 0}}, 0);
+    {
+        assert(PQnfields(res) == 5);
+        metadata_adds.resize(stmts.size());
+        metadata_dels.resize(stmts.size());
+        metadata_uses.resize(stmts.size());
+        
+        for (int i = 0; i < PQntuples(res); ++ i) {
+            int order_id = atoi(PQgetvalue(res, i, 0));
+            std::string name = PQgetvalue(res, i, 1);
+            std::string type = PQgetvalue(res, i, 2);
+            std::string parent_name = PQgetvalue(res, i, 3);
+            int opt = atoi(PQgetvalue(res, i, 4));
+
+            assert(-1 <= opt && opt <= 1);
+
+            Metadata* metadatasBody[] = {
+                &metadata_dels[order_id], &metadata_uses[order_id], &metadata_adds[order_id]};
+            Metadata** metadatas = metadatasBody + 1;
+
+            metadatas[opt]->addMetadataRow(string_to_name(parent_name),
+                                           string_to_type(type),
+                                           string_to_name(name));
+        }
+    }
+    PQclear(res);
+
+    return succ_ret();
+}
+
+MetadataPersistentStorage::CommonDataResult<
+    std::vector<MetadataPersistentStorage::StmtInfo> >
+MetadataPersistentStorage::query_stmts_by_isomorphism(
+    std::string const& metadata_isomorphism) {
+    using data_type = std::vector<MetadataPersistentStorage::StmtInfo>;
+    using ret_type = MetadataPersistentStorage::CommonDataResult<data_type>;
+
+    auto res = PQexecParamsCpp(conn, g_get_all_stmts_by_stmt_isomorphism,
+                               {{NULL, metadata_isomorphism, NULL}}, 0);
+
+    if (IS_PG_RET_OK(res)) {
+        data_type data;
+
+        auto ntuples = PQntuples(res);
+        for (ssize_t i = 0; i < ntuples; ++i) {
+            data.push_back({.stmt = PQgetvalue(res, i, 0),
+                            .stmt_id = atoi(PQgetvalue(res, i, 1))});
+        }
+
+        PQclear(res);
+
+        return ret_type::succ_instance(std::move(data));
+    } else {
+        std::string msg = PQresultErrorMessage(res);
+        PQclear(res);
+        return ret_type::fail_instance(std::move(msg));
+    }
 }
 
 MetadataPersistentStorage::QueryResult
@@ -311,6 +498,43 @@ MetadataPersistentStorage::query_testcase_info(std::string const& testcase) {
     PQclear(res);
 
     return succ_ret();
+}
+
+void MetadataPersistentStorage::generate_metadata_isomorphism() {
+    // TODO
+
+    auto succ_ret = [&]() {};
+    auto fail_ret = [&]() {};
+
+    std::string msg;
+    PGresult* res;
+
+    res = PQexec(conn, g_get_all_stmt_id.data());
+    CHECK_PQRET_OK();
+
+    for (int i = 0; i < PQntuples(res); ++ i) {
+        int stmt_id = atoi(PQgetvalue(res, i, 0));
+        auto q = query_metadata_info_by_stmt_id(stmt_id);
+
+        if (q.is_success()) {
+            auto iso_flag = MetadataIsomorphism::metadata_to_isomorphism_flag(q.data);
+            PGresult * res;
+
+            res = PQexecParamsCpp(conn, g_insert_stmt_metadata_isomorphism,
+                                  {{NULL, std::to_string(stmt_id), NULL},
+                                   {NULL, iso_flag, NULL}},
+                                  0);
+
+            if (PQresultStatus(res) != ExecStatusType::PGRES_COMMAND_OK) {
+                LOG_(5) << PQresultErrorMessage(res) << std::endl;
+            }
+
+            PQclear(res);
+            // TODO.
+        }
+    }
+
+    PQclear(res);
 }
 
 #undef CHECK_PQRET_OK

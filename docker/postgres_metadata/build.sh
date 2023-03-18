@@ -23,10 +23,10 @@ export ODBCINI="$db_dir/configs/odbc.ini"
 
 # echo "CREATE DATABASE x;" |  isql postgres
 
-while ! psql postgres://postgres:mysecretpassword@127.0.0.1:8888/postgres < /dev/null >> /tmp/fuck 2>> /tmp/fuck
+while ! psql postgres://postgres:mysecretpassword@127.0.0.1:8888/postgres < /dev/null
 do
     echo "Testing connection..."
     sleep 1
 done
 
-psql postgres://postgres:mysecretpassword@127.0.0.1:8888/postgres -c "CREATE DATABASE x;" < /dev/null  >> /tmp/fuck 2>> /tmp/fuck
+psql postgres://postgres:mysecretpassword@127.0.0.1:8888/postgres -c "CREATE DATABASE x;" < /dev/null

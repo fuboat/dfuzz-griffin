@@ -186,6 +186,12 @@ struct ShellManager {
                                   vector<Metadata> &dels,
                                   vector<Metadata> &uses);
     /* This version will remove statements which fail to execute. */
+    void exe_testcase_metadata_v4_1(std::string const &content,
+                                  vector<string> &stmts,
+                                  vector<Metadata> &adds,
+                                  vector<Metadata> &dels,
+                                  vector<Metadata> &uses);
+    /* This version will remove statements which fail to execute. */
     void exe_testcase_metadata_v5(std::string const &content,
                                   vector<string> &stmts,
                                   vector<Metadata> &adds,

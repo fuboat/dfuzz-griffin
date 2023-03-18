@@ -1113,6 +1113,15 @@ int Metadata::randint(int begin_v, int end_v) {
 
 }
 
+std::ostream & operator << (std::ostream & out, const std::tuple<Metadata, Metadata, Metadata> & v) {
+  out << "add: " << std::get<0>(v) << std::endl
+      << "del: " << std::get<1>(v) << std::endl
+      << "use: " << std::get<2>(v);
+
+  return out;
+  
+}
+
 std::ostream & operator << (std::ostream & out, const Metadata & v) {
 
   out << v.to_string();

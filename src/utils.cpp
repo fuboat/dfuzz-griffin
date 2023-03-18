@@ -765,8 +765,9 @@ void get_part_normalize_meta_data(const DatabaseInfo & info, DatabaseInfoPartNor
 //   return "(\\W|^)(" + regex_str + ")(?=\\W|$)";
 // }
 
-void mapping_stmt(const string & stmts, const unordered_map<name_t, name_t> & mapping_orig, string & result) {
-    
+void mapping_stmt(const string &stmts,
+                  const unordered_map<name_t, name_t> &mapping_orig,
+                  string &result) {
   unordered_map<name_t, name_t> mapping;
 
   get_uppercase_mapping(mapping_orig, mapping);
@@ -783,8 +784,6 @@ void mapping_stmt(const string & stmts, const unordered_map<name_t, name_t> & ma
   // SQLSIM_DEBUG_VAR(stmts_split);  
   
   result = concat_string(stmts_split);
-
-  
 }
 
 // void mapping_stmt_regex(const string & stmts, const unordered_map<string, string> & mapping_orig, string & result) {
