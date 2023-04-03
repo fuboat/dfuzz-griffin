@@ -1,0 +1,14 @@
+create global temporary table t9 (a other, b other, c other);
+select * from [temp].sqlite_master where (tbl_name = 't9' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't9' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 't9t') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 't9t') order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+drop table t592690916721053953805701627921227776;
+create global temporary table t10 (a other, b other, c other);
+select * from [temp].sqlite_master where (tbl_name = 't10' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't10' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+drop table t592690916721053953805701627921227776;

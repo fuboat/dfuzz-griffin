@@ -1,0 +1,10 @@
+create table t1 (a TEXT not null, b TEXT not null, c TEXT, primary key (a, b));
+insert into t1 values (1, 2, 3), (2, 3, 4);
+select c from t1 where a in (1, 2) order by b;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+create table without (x int not null, without text, primary key (x));
+insert into without values (1, 'xyzzy'), (2, 'fizzle');
+select * from without where without = 'xyzzy';

@@ -1,0 +1,13 @@
+create table t1 (a TEXT, b TEXT);
+create table t2 (a TEXT, b TEXT);
+insert into t1 values ('one', 1);
+insert into t1 values ('two', 5);
+insert into t1 values ('two', 2);
+insert into t1 values ('three', 3);
+insert into t2 select * from t1;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;

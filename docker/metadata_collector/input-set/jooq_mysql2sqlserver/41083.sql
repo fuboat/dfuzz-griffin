@@ -1,0 +1,13 @@
+select case when @@binlog_format like 'ROW' then 1 when not (@@binlog_format like 'ROW') then 0 end;
+select @@GLOBAL.DATADIR;
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select replicate('.', (1 - 1));
+select substring_index('default,', ',', 1);
+select substring('default,', (len('default') + 2), 2147483647);

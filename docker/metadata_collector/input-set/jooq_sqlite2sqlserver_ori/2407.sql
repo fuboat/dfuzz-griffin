@@ -1,0 +1,11 @@
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+begin try create table aux.t1 (a other, b other) end try begin catch if error_number() != 2714 throw; end catch;
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr1') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr1') order by rowid;
+create table temp.t1 (a other, b other);
+select * from [temp].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+drop trigger tr1;

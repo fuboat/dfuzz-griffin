@@ -34,6 +34,7 @@ const std::string MetadataPersistentStorage::g_create_table_stmt = R"SQL(
     CREATE INDEX IF NOT EXISTS stmt_id_index ON stmt_use_mtuple(stmt_id);
     CREATE INDEX IF NOT EXISTS tuple_id_index ON stmt_use_mtuple(tuple_id);
     CREATE INDEX IF NOT EXISTS case_id_index ON stmt(case_id);
+    CREATE INDEX IF NOT EXISTS stmt_content_index ON stmt(md5(stmt_content));
 )SQL";
 
 const std::string g_insert_case_stmt = R"SQL(
@@ -59,7 +60,7 @@ const std::string g_insert_stmt_metadata_isomorphism = R"SQL(
 const std::string g_query_testcase_id = R"SQL(
     SELECT case_id 
     FROM testcase 
-    WHERE case_content = $1::BYTEA
+    WHERE md5(case_content) = md5($1::BYTEA)
     LIMIT 1
 )SQL";
 
@@ -92,7 +93,7 @@ const std::string g_interactive_query_stmt_isomorphism = R"SQL(
 )SQL";
 
 const std::string g_get_all_stmts_by_stmt_isomorphism = R"SQL(
-    SELECT convert_from(stmt_content, 'UTF-8'), stmt_id 
+    SELECT stmt_content, stmt_id 
     FROM stmt NATURAL JOIN stmt_metadata_isomorphism
     WHERE metadata_isomorphism = $1;
 )SQL";
@@ -336,6 +337,7 @@ MetadataPersistentStorage::query_testcase_info_by_case_id(int case_id) {
             size_t len = -1;
             auto str = PQunescapeBytea((const unsigned char *) PQgetvalue(res, i, 1), &len);
             std::string stmt((const char *) str, len);
+            PQfreemem(str);
 
             stmts.resize(std::max(order_id + 1, (int) stmts.size()));
             stmts[order_id] = stmt;
@@ -390,8 +392,11 @@ MetadataPersistentStorage::query_stmts_by_isomorphism(
 
         auto ntuples = PQntuples(res);
         for (ssize_t i = 0; i < ntuples; ++i) {
-            data.push_back({.stmt = PQgetvalue(res, i, 0),
+            size_t len = -1;
+            auto str = PQunescapeBytea((const unsigned char *) PQgetvalue(res, i, 0), &len);
+            data.push_back({.stmt = std::string((const char*) str, len),
                             .stmt_id = atoi(PQgetvalue(res, i, 1))});
+            PQfreemem(str);
         }
 
         PQclear(res);
@@ -457,6 +462,7 @@ MetadataPersistentStorage::query_testcase_info(std::string const& testcase) {
             size_t len = -1;
             auto str = PQunescapeBytea((const unsigned char *) PQgetvalue(res, i, 1), &len);
             std::string stmt((const char *) str, len);
+            PQfreemem(str);
 
             stmts.resize(std::max(order_id + 1, (int) stmts.size()));
             stmts[order_id] = stmt;

@@ -1,0 +1,15 @@
+create table t1 (id bigint identity(1, 1) not null, primary key (id)) engine InnoDB;
+create table t2 (id bigint identity(1, 1) not null, primary key (id)) engine InnoDB;
+create table t3 (id bigint identity(1, 1) not null, primary key (id)) engine InnoDB;
+select * from t2;
+insert into t3 default values;
+insert into t1 default values;
+select * from t3;
+select * from t3;
+select * from t3;
+select (sql_no_cache * from) t3;
+rollback;
+rollback;
+drop table t1;
+drop table t2;
+drop table t3;

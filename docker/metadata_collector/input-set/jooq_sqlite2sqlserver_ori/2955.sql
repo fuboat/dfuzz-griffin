@@ -1,0 +1,14 @@
+create table abc (a int not null, x other, y other, primary key (a));
+create unique index abc1 on abc(x) where y > 0;
+create unique index abc2 on abc(y) where x = (('xyz') collate nocase);
+insert into abc values (1, 'one', 1);
+insert into abc values (2, 'two', 2);
+insert into abc values (3, 'xyz', 3);
+insert into abc values (4, 'XYZ', 4);
+[ The ON DUPLICATE KEY IGNORE/UPDATE clause cannot be emulated when inserting into non-updatable tables : abc ];
+merge into abc using (select 5, 'one', 10) [t] ([unknown field 0], [unknown field 1], [unknown field 2]) on x = ? when not matched then insert values ([t].[unknown field 0], [t].[unknown field 1], [t].[unknown field 2]);;
+select * from abc;
+[ The ON DUPLICATE KEY IGNORE/UPDATE clause cannot be emulated when inserting into non-updatable tables : abc ];
+merge into abc using (select 5, 'xYz', 3) [t] ([unknown field 0], [unknown field 1], [unknown field 2]) on y = ? when not matched then insert values ([t].[unknown field 0], [t].[unknown field 1], [t].[unknown field 2]);;
+create table w1 (a int not null, x other, y other, primary key (a));
+create unique index w1expr on w1(('x' + cast(x as varchar(max))));

@@ -1,0 +1,11 @@
+select @@datadir;
+select @@datadir;
+select @@datadir;
+select (replicate([a+], 255) + cast([a] as varchar(max)));
+select (replicate([a+], 256) + cast([a] as varchar(max)));
+select (replicate([\`å\`+], 255) + cast([\`å\`] as varchar(max)));
+select (replicate([\`å\`+], 256) + cast([\`å\`] as varchar(max)));
+select (replicate([a+], 255) + cast([a] as varchar(max)));
+select (replicate([a+], 256) + cast([a] as varchar(max)));
+select (replicate([\`å\`+], 255) + cast([\`å\`] as varchar(max)));
+select (replicate([\`å\`+], 256) + cast([\`å\`] as varchar(max)));

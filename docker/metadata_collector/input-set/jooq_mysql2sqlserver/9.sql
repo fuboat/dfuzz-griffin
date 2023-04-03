@@ -1,0 +1,14 @@
+select count(*) COLUMN_GRANTS from mysql.columns_priv;
+select count(*) DATABASE_GRANTS from mysql.db;
+select count(*) FUNCTION_GRANTS from mysql.procs_priv where routine_type = 'FUNCTION';
+select count(*) PROCEDURE_GRANTS from mysql.procs_priv where routine_type = 'PROCEDURE';
+select count(*) PROXY_USERS from mysql.proxies_priv;
+select count(*) TABLE_GRANTS from mysql.tables_priv;
+grant insert on mysql.user to u1;
+grant insert on mysql.user to r1;
+select count(*) COLUMN_GRANTS from mysql.columns_priv;
+select count(*) DATABASE_GRANTS from mysql.db;
+select count(*) FUNCTION_GRANTS from mysql.procs_priv where routine_type = 'FUNCTION';
+select count(*) PROCEDURE_GRANTS from mysql.procs_priv where routine_type = 'PROCEDURE';
+select count(*) PROXY_USERS from mysql.proxies_priv;
+select count(*) TABLE_GRANTS from mysql.tables_priv;

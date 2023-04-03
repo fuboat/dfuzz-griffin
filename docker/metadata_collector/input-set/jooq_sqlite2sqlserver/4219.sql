@@ -1,0 +1,13 @@
+create table t3 (x TEXT);
+create table t4 (x TEXT);
+create table t5 (x TEXT);
+create table t6 (x TEXT);
+create table t7 (x TEXT);
+create table t8 (x TEXT);
+create table t9 (x TEXT);
+create table t10 (x TEXT);
+create table t11 (x TEXT);
+create table t12 (x TEXT);
+create table t13 (x TEXT);
+create table t100 (x TEXT);
+drop table t100;

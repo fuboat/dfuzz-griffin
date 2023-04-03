@@ -1,0 +1,18 @@
+select table_name, row_format, data_length, index_length from information_schema.tables where table_schema = 'mysqltest_innodb_zip';
+create table t1 (a int not null, primary key (a)) engine innodb row_format dynamic;
+create table t2 (a int not null, primary key (a)) engine innodb row_format redundant;
+create table t3 (a int not null, primary key (a)) engine innodb row_format compact;
+create table t11 (a int not null, primary key (a)) engine innodb key_block_size 1 row_format compressed;
+create table t12 (a int not null, primary key (a)) engine innodb key_block_size 1;
+create table t13 (a int not null, primary key (a)) engine innodb row_format compressed;
+commit;
+rollback;
+commit;
+drop table t1;
+create table t1 (id int not null, primary key (id)) engine innodb key_block_size 0;
+drop table t1;
+create table t4 (id int not null, primary key (id)) engine innodb key_block_size 2;
+create table t5 (id int not null, primary key (id)) engine innodb key_block_size 4;
+create table t9 (id int not null, primary key (id)) engine innodb row_format dynamic;
+create table t10 (id int not null, primary key (id)) engine innodb row_format compact;
+create table t7 (id int not null, primary key (id)) engine innodb row_format dynamic;

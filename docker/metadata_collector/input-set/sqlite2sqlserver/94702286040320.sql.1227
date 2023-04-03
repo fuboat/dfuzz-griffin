@@ -1,0 +1,5 @@
+CREATE TABLE t1(k int, v text);
+SELECT * FROM t1;
+CREATE TABLE excluded(a INT, b INT, c INT DEFAULT 0);
+CREATE UNIQUE INDEX excludedab ON excluded(a,b);
+SELECT *, 'x' FROM excluded ORDER BY a;

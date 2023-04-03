@@ -1,0 +1,11 @@
+create table t1 (x TEXT);
+insert into t1 values (123);
+select * from t1;
+create table t2 (y TEXT);
+insert into t2 values (456);
+select * from t1, t2;
+create table t3 (z TEXT);
+commit;
+create table t4 (w TEXT);
+commit;
+create table tx (a TEXT);

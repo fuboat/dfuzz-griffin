@@ -1,0 +1,7 @@
+ CREATE TABLE limits(z BIGINT);
+ SELECT z FROM limits;
+ create view limits_nulls as select * from (select 123 as wide) limits where wide in (select 123 );
+ SELECT * FROM limits_nulls;
+ CREATE TABLE many_bounds(hi INTEGER, lo INTEGER)  ;
+ CREATE TABLE many_values(val bigint);
+ SELECT COUNT(*) FROM many_values, many_bounds WHERE val BETWEEN lo AND hi;

@@ -1,0 +1,11 @@
+create table t2 (c1 int);
+create table t1 (c1 int);
+insert into t1 values (1), (2);
+insert into t2 values (1), (2);
+select * from t1;
+select * from t2;
+truncate table t1;
+truncate table t2;
+select * from t2;
+drop table t1;
+drop table t2;

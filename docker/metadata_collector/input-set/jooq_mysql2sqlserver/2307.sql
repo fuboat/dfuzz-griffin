@@ -1,0 +1,12 @@
+select @start_value;
+select @@global.local_infile;
+select case when @@global.local_infile = 1 then 1 when not (@@global.local_infile = 1) then 0 end;
+select @@global.local_infile;
+select @@global.local_infile;
+select @@global.local_infile;
+select @@global.local_infile;
+select @@global.local_infile;
+select @@global.local_infile;
+select case when @@local_infile = @@global.local_infile then 1 when not (@@local_infile = @@global.local_infile) then 0 end;
+select @@local_infile;
+select @@global.local_infile;

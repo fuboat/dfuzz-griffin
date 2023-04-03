@@ -1,0 +1,15 @@
+create database moodle19;
+use moodle19;
+create table [mdl_course_modules] ([id] bigint identity(1, 1) not null, [course] bigint not null default '0', [module] bigint not null default '0', [instance] bigint not null default '0', [section] bigint not null default '0', [idnumber] varchar(100) default null, [added] bigint not null default '0', [delay] varchar(10) not null default '0', [score] smallint not null default '0', [indent] int not null default '0', [visible] tinyint not null default '1', [checkboxesforprereqs] tinyint not null default '0', [stylewhencomplete] varchar(200) default '', [checkboxforcomplete] tinyint not null default '0', [stylewhenlocked] varchar(200) default 'locked', [visiblewhenlocked] tinyint not null default '1', [visibleold] tinyint not null default '1', [groupmode] smallint not null default '0', [groupingid] bigint not null default '0', [groupmembersonly] smallint not null default '0', [completion] tinyint not null default '0', [completiongradeitemnumber] bigint default null, [completionview] tinyint not null default '0', [completionexpected] bigint not null default '0', [availablefrom] bigint not null default '0', [availableuntil] bigint not null default '0', [showavailability] tinyint not null default '0', [showdescription] tinyint not null default '0', primary key ([id])) engine InnoDB auto_increment 447023 default charset utf8; begin try declare @u varchar(max) = schema_name(); exec sp_addextendedproperty 'MS_Description', 'course_modules table retrofitted from MySQL', 'schema', @u, 'table', 'mdl_course_modules', default, default end try begin catch exec sp_updateextendedproperty 'MS_Description', 'course_modules table retrofitted from MySQL', 'schema', @u, 'table', 'mdl_course_modules', default, default end catch; create index [mdl_courmodu_vis_ix] on [mdl_course_modules]([visible]); create index [mdl_courmodu_cou_ix] on [mdl_course_modules]([course]); create index [mdl_courmodu_mod_ix] on [mdl_course_modules]([module]); create index [mdl_courmodu_ins_ix] on [mdl_course_modules]([instance]); create index [mdl_courmodu_idncou_ix] on [mdl_course_modules]([idnumber], [course]); create index [mdl_courmodu_gro_ix] on [mdl_course_modules]([groupingid]);;
+drop database moodle19;
+drop table [w_findispmon05u];
+create table t (a int not null, b int not null, primary key (a)) engine INNODB;
+drop table t;
+create table child (a int not null, b int not null, primary key (a)) engine INNODB;
+drop table ticket;
+insert into t (d, a, b) values ('2017-09-15', (rand() * 10000), (rand() * 10));
+insert into t (d, a, b) values ('2017-09-15', (rand() * 10000), (rand() * 10));
+select count(*) from t where d = '2017-09-15';
+select count(*) from t where d = '2017-09-15';
+select count(*) from t force index ([primary]) where d = '2017-09-15';
+drop table t;

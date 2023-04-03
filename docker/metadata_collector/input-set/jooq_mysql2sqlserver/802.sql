@@ -1,0 +1,1 @@
+select @@SESSION.EXTERNAL_USER;

@@ -1,0 +1,16 @@
+create global temporary table t1 (a other, b other);
+select * from [temp].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+create index i1 on t1(a, b);
+select * from [temp].sqlite_master where (name = 'i1' and type = 'index') order by rowid;
+select * from [temp].sqlite_master where (name = 'i1' and type = 'index') order by rowid;
+select count(*) from t1;
+rollback;
+create global temporary table t2 (a other, b other);
+select * from [temp].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+create index i2 on t2(a, b);
+select * from [temp].sqlite_master where (name = 'i2' and type = 'index') order by rowid;
+select * from [temp].sqlite_master where (name = 'i2' and type = 'index') order by rowid;
+select count(*) from t2;
+select count(*) from t1;

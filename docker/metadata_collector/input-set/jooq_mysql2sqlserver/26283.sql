@@ -1,0 +1,18 @@
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'component') order by ORDINAL_POSITION;
+select [component_id], [component_group_id], [component_urn] from [mysql].[component];
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'func') order by ORDINAL_POSITION;
+select [name], [ret], [dl], [type] from [mysql].[func];
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'help_keyword') order by ORDINAL_POSITION;
+select [help_keyword_id], [name] from [mysql].[help_keyword];
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'help_topic') order by ORDINAL_POSITION;
+select [help_topic_id], [name], [help_category_id], [description], [example], [url] from [mysql].[help_topic];
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'replication_group_member_actions') order by ORDINAL_POSITION;
+select [name], [event], [enabled], [type], [priority], [error_handling] from [mysql].[replication_group_member_actions];
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'servers') order by ORDINAL_POSITION;
+select [Server_name], [Host], [Db], [Username], [Password], [Port], [Socket], [Wrapper], [Owner] from [mysql].[servers];
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'slave_worker_info') order by ORDINAL_POSITION;
+select [Id], [Relay_log_name], [Relay_log_pos], [Master_log_name], [Master_log_pos], [Checkpoint_relay_log_name], [Checkpoint_relay_log_pos], [Checkpoint_master_log_name], [Checkpoint_master_log_pos], [Checkpoint_seqno], [Checkpoint_group_size], [Checkpoint_group_bitmap], [Channel_name] from [mysql].[slave_worker_info];
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'time_zone') order by ORDINAL_POSITION;
+select [Time_zone_id], [Use_leap_seconds] from [mysql].[time_zone];
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'time_zone_transition') order by ORDINAL_POSITION;
+select [Time_zone_id], [Transition_time], [Transition_type_id] from [mysql].[time_zone_transition];

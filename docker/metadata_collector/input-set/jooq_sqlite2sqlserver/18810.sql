@@ -1,0 +1,13 @@
+create table t1 (x TEXT);
+select * from [temp].sqlite_master where (name = 'echo_test1' and sql = 'CREATE VIRTUAL TABLE echo_test1 USING echo(t1)') order by rowid;
+select * from [temp].sqlite_master where (name = 'echo_test1' and sql = 'CREATE VIRTUAL TABLE echo_test1 USING echo(t1)') order by rowid;
+rollback;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+insert into t1 values (2);
+insert into t1 values (3);
+create table t2 (y TEXT);
+insert into t2 values (1);
+insert into t2 values (2);
+select * from t1 where x in (select rowid from t2);
+select * from t1 where x in (select y from t2);

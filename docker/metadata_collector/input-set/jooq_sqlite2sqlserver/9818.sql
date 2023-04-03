@@ -1,0 +1,13 @@
+create table nodes (local_relpath text not null, moved_to text, primary key (local_relpath));
+insert into nodes values ('A', null);
+insert into nodes values ('A/B', null);
+insert into nodes values ('', null);
+insert into nodes values ('A/B/C-move', null);
+insert into nodes values ('A/B/C', 'A/B/C-move');
+insert into nodes values ('A/B-move', null);
+insert into nodes values ('A/B-move/C-move', null);
+insert into nodes values ('A/B-move/C', 'x');
+select local_relpath, moved_to from nodes where ((local_relpath = 'A/B' or (local_relpath > 'A/B/' and local_relpath < 'A/B0')) and moved_to is not null);
+create table t1 (x text, y text, z TEXT, unique (x), unique (y));
+insert into t1 values ('ghi', 'jkl', 'y');
+select * from t1 where ((x = 'ghi' or y = 'jkl') and z is not null);

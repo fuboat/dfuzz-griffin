@@ -1,0 +1,1 @@
+truncate table performance_schema.file_summary_by_event_name;

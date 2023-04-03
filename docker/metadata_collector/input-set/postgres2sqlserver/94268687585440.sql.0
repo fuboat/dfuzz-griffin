@@ -1,0 +1,8 @@
+CREATE TABLE parent ( 	a int );
+CREATE VIEW child AS SELECT * FROM parent;
+CREATE VIEW grandchild AS SELECT * FROM child;
+alter table parent add b int not null;
+ALTER TABLE parent ADD CONSTRAINT a_pos CHECK (a > 0);
+  create table part (a int not null);
+CREATE VIEW part1 AS SELECT * FROM part WITH CHECK OPTION;
+ALTER TABLE part ADD PRIMARY KEY (a);

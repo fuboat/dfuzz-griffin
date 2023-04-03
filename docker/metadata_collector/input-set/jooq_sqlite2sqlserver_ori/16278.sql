@@ -1,0 +1,15 @@
+create table t1 (a other, b other, c other);
+create index t1a on t1(a);
+create index t1b on t1(b);
+create index t1c on t1(c);
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (name = 't1a' and type = 'index') order by rowid;
+select * from [vacuum_db].sqlite_master where (name = 't1a' and type = 'index') order by rowid;
+select * from [vacuum_db].sqlite_master where (name = 't1b' and type = 'index') order by rowid;
+select * from [vacuum_db].sqlite_master where (name = 't1b' and type = 'index') order by rowid;
+select * from [vacuum_db].sqlite_master where (name = 't1c' and type = 'index') order by rowid;
+select * from [vacuum_db].sqlite_master where (name = 't1c' and type = 'index') order by rowid;
+select count(*) from t1 where a is not null;

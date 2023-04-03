@@ -1,0 +1,1 @@
+select @save_replicate_wild_ignore_table;

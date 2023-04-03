@@ -1,0 +1,5 @@
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table main.t1 (a TEXT not null, b TEXT not null, primary key (a, b));
+select * from [aux].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;

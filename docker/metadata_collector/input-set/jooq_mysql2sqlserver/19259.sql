@@ -1,0 +1,13 @@
+select [This is mysqltest's connection 'master'];
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select replicate('.', (3 - 1));
+select substring_index('server_1,server_1,default,', ',', 1);
+select substring('server_1,server_1,default,', (len('server_1') + 2), 2147483647);
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = [Waiting for table metadata lock] and info = [DROP TABLE tt]);

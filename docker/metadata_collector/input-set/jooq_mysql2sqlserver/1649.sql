@@ -1,0 +1,11 @@
+create table Bug_60196_FK2 (Primary_Key int not null, primary key (Primary_Key)) engine InnoDB;
+insert into Bug_60196_FK2 values (1), (2), (3), (4), (5);
+drop table Bug_60196_FK2;
+create table Bug_60309 (ID int not null, FK_ID int, primary key (ID), constraint FK foreign key (FK_ID) references Bug_60309_FK (ID)) engine InnoDB; create index [Bug_60309_FK_ID_idx] on Bug_60309(FK_ID);;
+insert into Bug_60309_FK (ID, ID2) values (1, 1), (2, 2), (3, 3);
+insert into Bug_60309 values (1, 1);
+select * from Bug_60309_FK;
+select * from Bug_60309;
+insert into Bug_60309 values (2, 2);
+insert into Bug_60309 values (3, 3);
+select * from Bug_60309;

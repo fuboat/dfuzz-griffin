@@ -1,0 +1,5 @@
+CREATE TABLE hash_split_heap (keycol INT);
+   CREATE UNIQUE INDEX hash_split_index ON hash_split_heap (keycol);
+DECLARE c CURSOR FOR SELECT * from hash_split_heap WHERE keycol = 1;
+DELETE FROM hash_split_heap WHERE keycol = 1;
+DROP TABLE hash_split_heap;

@@ -1,0 +1,2 @@
+insert into t1 values (1, 'one');
+create table t3 (a TEXT, b TEXT);

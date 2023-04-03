@@ -1,0 +1,10 @@
+create table circle_tbl (f1 circle);
+insert into circle_tbl values ('<(5,1),3>');
+insert into circle_tbl values ('((1,2),100)');
+insert into circle_tbl values (' 1 , 3 , 5 ');
+insert into circle_tbl values (' ( ( 1 , 2 ) , 3 ) ');
+insert into circle_tbl values (' ( 100 , 200 ) , 10 ');
+insert into circle_tbl values (' < ( 100 , 1 ) , 115 > ');
+insert into circle_tbl values ('<(3,5),0>');
+insert into circle_tbl values ('<(3,5),NaN>');
+select * from circle_tbl;

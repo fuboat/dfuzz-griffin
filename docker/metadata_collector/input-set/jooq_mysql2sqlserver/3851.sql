@@ -1,0 +1,13 @@
+select @session_start_value;
+select @@session.sql_log_bin;
+select @@session.sql_log_bin;
+select @@sql_log_bin;
+select @@session.sql_log_bin;
+select @@session.sql_log_bin;
+select @@session.sql_log_bin;
+select @@session.sql_log_bin;
+select @@session.sql_log_bin;
+select @@session.sql_log_bin;
+select @@session.sql_log_bin;
+select @@session.sql_log_bin;
+select @@session.sql_log_bin;

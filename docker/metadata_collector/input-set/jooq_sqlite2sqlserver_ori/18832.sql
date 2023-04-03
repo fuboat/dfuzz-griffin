@@ -1,0 +1,12 @@
+select sql from sqlite_master;
+select name from sqlite_master where type = 'table';
+select rowid, a, b, c from real_abc;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master where (name = 'e2' and sql = 'CREATE VIRTUAL TABLE e2 USING echo(real_abc)') order by rowid;
+select * from [aux].sqlite_master where (name = 'e2' and sql = 'CREATE VIRTUAL TABLE e2 USING echo(real_abc)') order by rowid;
+drop table treal;
+drop table real_abc;
+create table r (a other, b other, c other);
+select name from sqlite_master;
+create table del (d other);

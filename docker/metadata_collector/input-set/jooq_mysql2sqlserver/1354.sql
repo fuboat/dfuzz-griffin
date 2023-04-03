@@ -1,0 +1,10 @@
+select @start_value;
+select case when @@global.general_log = 0 then 1 when not (@@global.general_log = 0) then 0 end;
+select @@global.general_log;
+select @@global.general_log;
+select @@global.general_log;
+select @@global.general_log;
+select @@global.general_log;
+select @@global.general_log;
+select case when @@general_log = @@global.general_log then 1 when not (@@general_log = @@global.general_log) then 0 end;
+select @@global.general_log;

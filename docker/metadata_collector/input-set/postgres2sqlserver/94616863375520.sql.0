@@ -1,0 +1,6 @@
+/*  * 3.0 Test ALTER TABLE DROP COLUMN.  * Any column deletion leads to index deletion.  */ CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 int);
+ALTER TABLE tbl DROP COLUMN c3;
+DROP TABLE tbl;
+/*  * 3.3 Test ALTER TABLE SET STATISTICS  */ CREATE TABLE tbl (c1 int, c2 int);
+create index tbl_idx on tbl (c1, c2);
+DROP TABLE tbl;

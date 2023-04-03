@@ -1,0 +1,18 @@
+create table t1 (a other, b other);
+insert into t1 values (1, 934);
+insert into t1 values (2, 221);
+insert into t1 values (1, 372);
+insert into t1 values (3, 552);
+insert into t1 values (1, 719);
+insert into t1 values (4, 102);
+select * from t1 order by b;
+select a from (select top 2 a from t1 order by b) [alias_40865000] where a = 1;
+select count(*) from (select top 2 a from t1 order by b) [alias_40865000] where a = 1;
+select a from (select top 3 a from t1 order by b) [alias_40865001] where a = 1;
+select count(*) from (select top 3 a from t1 order by b) [alias_40865001] where a = 1;
+select a from (select top 99 a from t1 order by b) [alias_58855722] where a = 1;
+select count(*) from (select top 99 a from t1 order by b) [alias_58855722] where a = 1;
+select a from (select top 9223372036854775807 a from t1 order by b) [alias_39833339] where a = 1;
+select count(*) from (select top 9223372036854775807 a from t1 order by b) [alias_39833339] where a = 1;
+select a from (select a from t1) [alias_75648912] where a = 1;
+select count(*) from (select a from t1) [alias_75648912] where a = 1;

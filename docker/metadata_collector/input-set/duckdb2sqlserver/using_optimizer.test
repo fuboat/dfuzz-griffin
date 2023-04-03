@@ -1,0 +1,7 @@
+ CREATE TABLE a (i INTEGER, j INTEGER)  ;
+ CREATE TABLE b(k INTEGER, i INTEGER)  ;
+ CREATE TABLE c (i INTEGER, l INTEGER);
+ select a.i from a left outer join b on (a.i=b.i) inner join c on (a.i=c.i);
+ select a.i from a left outer join b on (a.i=b.i) left outer join c on (a.i=c.i);
+ select c.i from a left outer join b on (a.i=b.i) right join c on (a.i=c.i);
+ select coalesce(a.i, b.i) from a full outer join b on (a.i=b.i);

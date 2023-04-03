@@ -1,0 +1,18 @@
+create table t1 (x other, y other);
+create trigger r1 on t1 after update of x as begin begin select '___update_t1.x___'; end; end;;
+create trigger r2 on t1 after update of y as begin begin select '___update_t1.y___'; end; end;;
+create table t2 (x other, y other, z other);
+create trigger t2r1 on t2 after insert as begin begin select 1; end; end;;
+create trigger t2r2 on t2 for insert as begin begin select 1; end; end;;
+create trigger t2r3 on t2 after update as begin begin select 1; end; end;;
+create trigger t2r4 on t2 for update as begin begin select 1; end; end;;
+create trigger t2r5 on t2 after delete as begin begin select 1; end; end;;
+create trigger t2r6 on t2 for delete as begin begin select 1; end; end;;
+create trigger t2r7 on t2 after insert as begin begin select 1; end; end;;
+create trigger t2r8 on t2 for insert as begin begin select 1; end; end;;
+create trigger t2r9 on t2 after update as begin begin select 1; end; end;;
+create trigger t2r10 on t2 for update as begin begin select 1; end; end;;
+create trigger t2r11 on t2 after delete as begin begin select 1; end; end;;
+create trigger t2r12 on t2 for delete as begin begin select 1; end; end;;
+drop trigger t2r6;
+update sqlite_master set sql = 'nonsense';

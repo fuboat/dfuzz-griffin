@@ -1,0 +1,14 @@
+create table t3 (c1 varchar(50) null);
+drop table t3;
+create table t3 (c1 binary(50) null);
+drop table t3;
+create table t3 (c1 varbinary(50) null);
+drop table t3;
+create table t3 (c1 char(50) not null);
+drop table t3;
+create table t3 (c1 varchar(50) not null);
+drop table t3;
+create table t3 (c1 binary(50) not null);
+drop table t3;
+create table t3 (c1 varbinary(50) not null);
+drop table t3;

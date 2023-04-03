@@ -1,0 +1,9 @@
+select @start_global_value;
+select @@global.innodb_status_output;
+select @@global.innodb_status_output;
+select @@global.innodb_status_output;
+select @@global.innodb_status_output;
+select @@global.innodb_status_output;
+select @@global.innodb_status_output;
+select @@global.innodb_status_output;
+select @@global.innodb_status_output;

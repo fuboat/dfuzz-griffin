@@ -1,0 +1,9 @@
+select @start_global_value;
+select @@global.innodb_change_buffer_max_size;
+select @@global.innodb_change_buffer_max_size;
+select @@global.innodb_change_buffer_max_size;
+select @@global.innodb_change_buffer_max_size;
+select @@global.innodb_change_buffer_max_size;
+select @@global.innodb_change_buffer_max_size;
+select @@global.innodb_change_buffer_max_size;
+select @@global.innodb_change_buffer_max_size;

@@ -1,0 +1,13 @@
+create table t1 (x other, y other, z other);
+insert into t1 values ('a', 'b', 'c');
+select * from t1;
+create table t2 (a other, b other);
+exec sp_rename t2, t3;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+alter table t3 add d other;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+drop table t3;

@@ -1,0 +1,15 @@
+create table t1 (x TEXT, y TEXT);
+insert into t1 values (1, 3);
+insert into t1 values (2, 2);
+insert into t1 values (3, 1);
+create index i1 on t1(x, y);
+select * from t1 group by x, y order by x, y;
+select * from t1 group by x, y order by x;
+select * from t1 group by y, x order by y, x;
+select * from t1 group by x order by x;
+select * from t1 group by y order by y;
+select * from t1 group by y order by x;
+select * from t1 group by x, y order by x, y desc;
+select * from t1 group by x, y order by x desc, y desc;
+select * from t1 group by x, y order by x asc, y asc;
+select * from t1 group by x, y order by ((x) collate nocase), y;

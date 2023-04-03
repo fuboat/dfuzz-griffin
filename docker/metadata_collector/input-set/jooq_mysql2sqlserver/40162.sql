@@ -1,0 +1,13 @@
+select @@datadir;
+select ('/root/fast_dir/usr/local/mysql/mysql-test/var/tmp/_ag_' + cast(newid() as varchar(max)));
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select replicate('.', (1 - 1));
+select substring_index('default,', ',', 1);
+select substring('default,', (len('default') + 2), 2147483647);

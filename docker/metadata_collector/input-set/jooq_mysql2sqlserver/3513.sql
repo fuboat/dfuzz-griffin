@@ -1,0 +1,12 @@
+truncate table mysql.slow_log;
+create table t1 (a int, b int);
+drop table t1;
+truncate table mysql.slow_log;
+truncate table mysql.slow_log;
+create table t1 (a int, b int);
+select * from mysql.slow_log;
+truncate table mysql.slow_log;
+create index id1 on t1(a);
+select * from mysql.slow_log;
+truncate table mysql.slow_log;
+drop table t1;

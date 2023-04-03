@@ -1,0 +1,9 @@
+ CREATE TABLE test (j INTEGER, i INTEGER)  ;
+ SELECT i, j, (SELECT max(x) FROM (VALUES (i), (j)) AS X(x)) as maxn FROM test;
+ SELECT i, j, (SELECT max(x) FROM (VALUES (i), (j), (3), (NULL), (5)) AS X(x)) as maxn FROM test;
+ CREATE TABLE integers(i INTEGER);
+ INSERT INTO integers VALUES (1), (2), (3), (NULL);
+ SELECT (SELECT max(x) FROM (VALUES ((SELECT i))) tbl(x)) FROM integers ORDER BY i;
+ SELECT (SELECT max(x) FROM (VALUES ((SELECT * FROM (VALUES (i)) tbl3(x)))) tbl(x)) FROM integers ORDER BY i;
+ CREATE TABLE test2(j INTEGER, i INTEGER)  ;
+ CREATE TABLE test3 (j INTEGER, i INTEGER);

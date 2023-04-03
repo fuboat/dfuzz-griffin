@@ -1,0 +1,15 @@
+begin try drop table test_multi_tab end try begin catch if error_number() != 3701 throw; end catch;
+create table test_multi_tab (id int, name char(20));
+insert into test_multi_tab (id) values (10), (20);
+select * from test_multi_tab;
+select * from test_multi_tab;
+delete from test_multi_tab where id = 10;
+select * from test_multi_tab;
+drop table test_multi_tab;
+select 1;
+begin try drop table test_multi_tab end try begin catch if error_number() != 3701 throw; end catch;
+select (1 + 1);
+select (1 + 1);
+select 1;
+select (1 + 1 + 1);
+select 1;

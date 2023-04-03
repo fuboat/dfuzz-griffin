@@ -1,0 +1,11 @@
+begin try drop database bug_fk end try begin catch if error_number() != 2714 throw; end catch;
+create database bug_fk;
+use bug_fk;
+create table b (b bigint not null, d1 datetime2 not null, primary key (b, d1)) engine InnoDB;
+create table c (b bigint not null, d1 datetime2 not null, d2 datetime2 not null, primary key (b, d1), constraint b_fk foreign key (b) references b (b)) engine InnoDB;
+begin try drop table b end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table d end try begin catch if error_number() != 3701 throw; end catch;
+create table d (b numeric not null, d1 date not null, primary key (b, d1), constraint bd_fk foreign key (b) references b (b)) engine InnoDB;
+drop table c;
+drop table d;
+begin try drop database bug_fk end try begin catch if error_number() != 2714 throw; end catch;

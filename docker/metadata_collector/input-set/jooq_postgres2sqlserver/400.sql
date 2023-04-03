@@ -1,0 +1,1 @@
+select case when count(1) = 0 then 1 when not (count(1) = 0) then 0 end from pg_subscription where subtwophasestate not in ('e');

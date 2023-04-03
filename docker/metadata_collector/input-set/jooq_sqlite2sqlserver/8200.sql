@@ -1,0 +1,13 @@
+create table t1 (a TEXT, b TEXT);
+insert into t1 values (null, 1);
+insert into t1 values (null, 2);
+insert into t1 values (null, 3);
+select sum(b) over win from t1 window win as (order by a range between 1 preceding and 1 following);
+select sum(b) over win from t1 window win as (order by iif(a is not null, 0, 1), a range between 1 preceding and 1 following);
+select sum(b) over win from t1 window win as (order by a desc range between 1 preceding and 1 following);
+select sum(b) over win from t1 window win as (order by iif(a is not null, 1, 0), a desc range between 1 preceding and 1 following);
+select sum(b) over win from t1 window win as (order by iif(a is not null, 0, 1), a range between 1 following and 2 following);
+select sum(b) over win from t1 window win as (order by iif(a is not null, 1, 0), a desc range between 1 following and 2 following);
+select sum(b) over win from t1 window win as (order by iif(a is not null, 0, 1), a range between 2 preceding and 1 preceding);
+select sum(b) over win from t1 window win as (order by iif(a is not null, 1, 0), a desc range between 2 preceding and 1 preceding);
+select sum(b) over win from t1 window win as (order by iif(a is not null, 1, 0), a desc range between 1 preceding and 1 following);

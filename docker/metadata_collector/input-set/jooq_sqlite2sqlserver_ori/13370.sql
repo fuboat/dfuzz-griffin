@@ -1,0 +1,11 @@
+create table names (id int, data text, code text);
+insert into names values (1, 'E1', 'AAA');
+insert into names values (2, null, 'BBB');
+create table orig (code text, data text);
+insert into orig values ('AAA', 'E1');
+insert into orig values ('AAA', 'E2');
+insert into orig values ('AAA', 'E3');
+insert into orig values ('AAA', 'E4');
+insert into orig values ('AAA', 'E5');
+select * from names left outer join orig on (names.data = orig.data and names.code = orig.code);
+create index udx_orig_code_data on orig(code, data);

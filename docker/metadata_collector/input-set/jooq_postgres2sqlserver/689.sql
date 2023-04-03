@@ -1,0 +1,16 @@
+create table temp_float (f1 float8);
+select f1 from temp_float order by f1;
+create table temp_int4 (f1 int);
+select f1 from temp_int4 order by f1;
+create table temp_int2 (f1 smallint);
+select f1 from temp_int2 order by f1;
+create table temp_group (f1 int, f2 int, f3 float8);
+select distinct f1 two from temp_group order by 1;
+select f1 two, max(f3) max_float, min(f3) min_float from temp_group group by f1 order by two, max_float, min_float;
+select f1 two, max(f3) max_float, min(f3) min_float from temp_group group by two order by two, max_float, min_float;
+select f1 two, (max(f3) + 1) max_plus_1, (min(f3) - 1) min_minus_1 from temp_group group by f1 order by two, min_minus_1;
+select f1 two, (max(f2) + min(f2)) max_plus_min, (min(f3) - 1) min_minus_1 from temp_group group by f1 order by two, min_minus_1;
+drop table temp_int2;
+drop table temp_int4;
+drop table temp_float;
+drop table temp_group;

@@ -1,0 +1,14 @@
+insert into [my table] (a, b, d) values (1, 2, 'hello');
+insert into [my table] (a, b, d) values (3, 4, 'world');
+select * from [my table];
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+insert into x1 (a, b, c, e) values (1, 2, 3, 4);
+insert into x1 (a, b, c, e) values (5, 6, 7, 8);
+insert into x1 (a, b, c, e) values (9, 10, 11, 12);
+select * from x1;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from x1;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

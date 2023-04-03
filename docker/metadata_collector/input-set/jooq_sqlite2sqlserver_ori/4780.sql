@@ -1,0 +1,10 @@
+create table t1 (a other, b other);
+create index i1 on t1(a);
+create table t2 (a other);
+create index i2 on t2(a);
+create table t3 (a other);
+create index i3 on t2(a);
+create index x on t1(b);
+drop table t3;
+drop table t2;
+drop table t1;

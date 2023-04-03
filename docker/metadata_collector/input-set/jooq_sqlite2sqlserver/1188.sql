@@ -1,0 +1,18 @@
+create table t1 (a int not null, b TEXT, c TEXT, d TEXT, primary key (a));
+insert into t1 values (1, null, null, null);
+insert into t1 values (2, 2, 99, 99);
+insert into t1 values (3, null, 3, 99);
+insert into t1 values (4, null, null, 4);
+insert into t1 values (5, null, null, null);
+insert into t1 values (6, 22, 99, 99);
+insert into t1 values (7, null, 33, 99);
+insert into t1 values (8, null, null, 44);
+select coalesce(b, c, d) from t1 order by a;
+select coalesce((d + c + b), (d + c), d) from t1 order by a;
+select coalesce((d + c + b), coalesce((d + c), d)) from t1 order by a;
+select coalesce(coalesce((d + c + b), (d + c)), d) from t1 order by a;
+select coalesce(coalesce(b, c), d) from t1 order by a;
+select coalesce(b, coalesce(c, d)) from t1 order by a;
+select coalesce(b, case when not (b = 1) then 1 when not (not (b = 1)) then 0 end, -b, abs(b), lower(b), len(b), least(b, 5), (b * 123), c) from t1 order by a;
+select coalesce(nullif(a, 4), 99) from t1 order by a;
+select coalesce(case when b = 2 then 123 end, case when b = 3 then 234 end, case when c = 3 then 345 when c = 33 then 456 end, d) from t1 order by a;

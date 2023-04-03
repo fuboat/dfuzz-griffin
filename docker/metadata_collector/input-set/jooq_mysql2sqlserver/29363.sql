@@ -1,0 +1,12 @@
+select [This is mysqltest's connection 'server_4_1'];
+select substring('11', 1, 1);
+select substring('11', 2, 2147483647);
+select substring('01', 1, 1);
+select substring('01', 2, 2147483647);
+select substring('11', 1, 1);
+select substring('11', 2, 2147483647);
+select substring('11', 1, 1);
+select substring('11', 2, 2147483647);
+select replicate('.', (2 - 1));
+select substring_index('server_5,default,', ',', 1);
+select substring('server_5,default,', (len('server_5') + 2), 2147483647);

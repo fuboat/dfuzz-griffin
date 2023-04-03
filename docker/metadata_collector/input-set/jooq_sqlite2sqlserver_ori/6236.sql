@@ -1,0 +1,10 @@
+create table t1 (a other, b other);
+create table t2 (c other, d other);
+create view v1 as select * from t1, t2;
+create view v2 as select * from t1, t2;
+create view vA as select * from v1, (select * from t1 left outer join t2 on a = c union all select * from v1, v2) [alias_97877492];
+select 1 from vA, vA, vA, vA, vA, vA, vA, vA, vA, vA;
+create table y1 (a int, b other);
+create table y2 (c int, d other);
+create table x3_a (a int not null, b text, primary key (a));
+create table x3_b (c int not null, d text, primary key (c));

@@ -1,0 +1,11 @@
+create table table2 (key text, x text);
+create table list (key text, value text);
+insert into table2 values ([a], [alist]);
+insert into table2 values ([b], [blist]);
+insert into list values ([a], 1);
+insert into list values ([a], 2);
+insert into list values ([a], 3);
+insert into list values ([b], 4);
+insert into list values ([b], 5);
+insert into list values ([b], 6);
+select table2.x, (select string_agg(cast(list.value as varchar(max)), ',') from list where list.key = table2.key) from table2;

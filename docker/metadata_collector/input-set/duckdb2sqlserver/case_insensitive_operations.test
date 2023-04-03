@@ -1,0 +1,15 @@
+ CREATE TABLE INTEGERS(I INTEGER);
+ INSERT INTO integers (i) VALUES (1), (2), (3), (NULL);
+ SELECT integers.i FROM integers ORDER BY i;
+ SELECT integers.i AS i FROM integers GROUP BY I ORDER BY "integers"."I";
+ UPDATE integers SET i=integers.i+1 ;
+ SELECT i FROM integers ORDER BY integers.i;
+ DELETE FROM integers WHERE i IS NULL;
+ SELECT i FROM integers ORDER BY integers.i;
+ ALTER TABLE integers ADD j INTEGER;
+ SELECT i, j FROM integers ORDER BY integers.i;
+ UPDATE integers SET j=integers.i;
+ ALTER TABLE integers DROP COLUMN i;
+ SELECT j FROM integers ORDER BY integers.j;
+ SELECT tbl.k FROM (SELECT j FROM integers) TBL(K) ORDER BY K;
+ DROP TABLE integers;

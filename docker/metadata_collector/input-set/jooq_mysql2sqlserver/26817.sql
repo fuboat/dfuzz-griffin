@@ -1,0 +1,12 @@
+select count(*) from information_schema.plugins where PLUGIN_NAME like 'group_replication';
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select replicate('.', (1 - 1));
+select substring_index('default,', ',', 1);
+select substring('default,', (len('default') + 2), 2147483647);

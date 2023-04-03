@@ -1,0 +1,14 @@
+create schema schema2;
+create table real_table (f1 int) engine InnoDB;
+create global temporary table temp_table (f1 int) engine InnoDB;
+create table myisam_table (f1 int) engine MyISAM;
+use schema2;
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from INFORMATION_SCHEMA.TABLES where (TABLE_NAME = 'myisam_table' and TABLE_SCHEMA = 'schema1');
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.TABLES where (TABLE_NAME = 'temp_table' and TABLE_SCHEMA = 'schema1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from INFORMATION_SCHEMA.TABLES where (TABLE_NAME = 'real_table1' and TABLE_SCHEMA = 'schema2');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from INFORMATION_SCHEMA.TABLES where (TABLE_NAME = 'real_table2' and TABLE_SCHEMA = 'schema2');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from INFORMATION_SCHEMA.TABLES where (TABLE_NAME = 'real_table3' and TABLE_SCHEMA = 'schema2');
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.TABLES where (TABLE_NAME = 'temp_table1' and TABLE_SCHEMA = 'schema2');
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.TABLES where (TABLE_NAME = 'temp_table2' and TABLE_SCHEMA = 'schema2');
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.TABLES where (TABLE_NAME = 'temp_table3' and TABLE_SCHEMA = 'schema2');
+drop schema schema2;

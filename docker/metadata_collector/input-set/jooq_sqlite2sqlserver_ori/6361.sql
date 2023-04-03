@@ -1,0 +1,13 @@
+create table t1 (a other, b other, c other, d other, e other, f other);
+insert into t1 values (1, 2, 3, 4, 5, 6);
+create table t2 (x other, y other, z other);
+select a, b, c from t1 union select d, e, f from t1 order by b, c;
+create trigger r1 on t1 after insert as begin begin insert into t2 select * from (select a, b, c from t1) x union select * from (select d, e, f from t1) x order by b, c; end; end;;
+insert into t1 values (2, 3, 4, 5, 6, 7);
+select * from t2;
+exec sp_rename t1, xyzzy;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master where name = 'r1';
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

@@ -1,0 +1,12 @@
+create table t3 (a int not null, b TEXT, primary key (a));
+create table t4 (a TEXT);
+insert into t3 select null, (cast(b as varchar(max)) + cast(b as varchar(max))) from t3;
+insert into t3 select null, (cast(b as varchar(max)) + cast(b as varchar(max))) from t3;
+insert into t3 select null, (cast(b as varchar(max)) + cast(b as varchar(max))) from t3;
+insert into t3 select null, (cast(b as varchar(max)) + cast(b as varchar(max))) from t3;
+insert into t3 select null, (cast(b as varchar(max)) + cast(b as varchar(max))) from t3;
+insert into t3 select null, (cast(b as varchar(max)) + cast(b as varchar(max))) from t3;
+insert into t3 select null, (cast(b as varchar(max)) + cast(b as varchar(max))) from t3;
+insert into t4 values ('xyz');
+commit;
+select * from t4 where a = 'xyz';

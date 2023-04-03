@@ -1,0 +1,15 @@
+select @session_start_value;
+select @@session.sql_buffer_result;
+select @@session.sql_buffer_result;
+select @@sql_buffer_result;
+select @@session.sql_buffer_result;
+select @@session.sql_buffer_result;
+select @@session.sql_buffer_result;
+select @@global.sql_buffer_result;
+select @@global.sql_buffer_result;
+select @@session.sql_buffer_result;
+select @@session.sql_buffer_result;
+select @@session.sql_buffer_result;
+select @@session.sql_buffer_result;
+select @@session.sql_buffer_result;
+select @@session.sql_buffer_result;

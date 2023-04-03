@@ -1,0 +1,10 @@
+insert into t1 values (1, 2, 3);
+insert into t1 values (4, 5, 6);
+insert into t1 values (7, 8, 9);
+insert into t1a values (1, 1);
+insert into t1a values (2, 4);
+insert into t1a values (3, 7);
+delete from t1 where b = 5;
+select id, x, '|' from t1a order by id;
+begin try drop table t0 end try begin catch if error_number() != 3701 throw; end catch;
+create table t0 (c0 as c1, c1 other);

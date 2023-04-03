@@ -1,0 +1,15 @@
+select @session_start_value;
+select @@session.sql_log_off;
+select @@session.sql_log_off;
+select @@sql_log_off;
+select @@session.sql_log_off;
+select @@session.sql_log_off;
+select @@session.sql_log_off;
+select @@global.sql_log_off;
+select @@global.sql_log_off;
+select @@session.sql_log_off;
+select @@session.sql_log_off;
+select @@session.sql_log_off;
+select @@session.sql_log_off;
+select @@session.sql_log_off;
+select @@session.sql_log_off;

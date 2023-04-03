@@ -1,0 +1,5 @@
+ CREATE TABLE test (id INTEGER, b INTEGER);
+ INSERT INTO test VALUES (1, 22)  ;
+ INSERT INTO test VALUES (1, 21)  ;
+ SELECT * FROM test WHERE b=(SELECT MIN(b) FROM test AS a WHERE a.id=test.id) ;
+ SELECT * FROM test WHERE b=(SELECT MIN(b) FROM test AS a WHERE a.id=test.id AND a.id < test.b) ;

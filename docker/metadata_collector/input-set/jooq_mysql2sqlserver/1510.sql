@@ -1,0 +1,16 @@
+select @global_start_value INIT_VALUE;
+select @@global.init_connect;
+select @@global.init_connect;
+select @@global.init_connect;
+select @@global.init_connect;
+select @@global.init_connect;
+select @@global.init_connect;
+select @@global.init_connect;
+select format(@@global.init_connect, 'X');
+select @@global.init_connect;
+select @@global.init_connect;
+select @@global.init_connect;
+select @@global.init_connect;
+select @@global.init_connect;
+select @@global.init_connect;
+select @@global.init_connect;

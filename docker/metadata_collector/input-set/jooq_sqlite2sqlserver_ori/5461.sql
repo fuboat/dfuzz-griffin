@@ -1,0 +1,18 @@
+select case when 1 <> 0 then 'true' when 0 <> 0 then 'false' else 'else' end;
+select case 0 when 1 then 'true' when 0 then 'false' else 'else' end;
+select case 23 when 1 then 'A' when 23 then 'B' when 23 then 'C' end;
+select case 1 when 1 then 'A' when 23 then 'B' when 23 then 'C' end;
+select case 24 when 1 then 'A' when 23 then 'B' when 23 then 'C' else 'D' end;
+select case 24 when 1 then 'A' when 23 then 'B' when 23 then 'C' end;
+select case 55 when '55' then 'A' else 'B' end;
+select case null when null then 'A' else 'B' end;
+select case null when 'abc' then 'A' when 'def' then 'B' end;
+select case null when 'abc' then 'A' when 'def' then 'B' else 'C' end;
+create table t2 (x other, w1 other, r1 other, w2 other, r2 other, r3 other);
+insert into t2 values (1, 1, 'R1', 2, 'R2', 'R3');
+insert into t2 values (2, 1, 'R1', 2, 'R2', 'R3');
+insert into t2 values (3, 1, 'R1', 2, 'R2', 'R3');
+select case x when w1 then r1 when w2 then r2 else r3 end from t2;
+select case when x = w1 then r1 when x = w2 then r2 else r3 end from t2;
+create table t3 (a text, b real, c int);
+insert into t3 values (0x555655, '1.23abc', 4.5);

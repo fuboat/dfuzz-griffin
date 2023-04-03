@@ -1,0 +1,1 @@
+select case when lower(VARIABLE_VALUE) = 'off' then 1 when not (lower(VARIABLE_VALUE) = 'off') then 0 end from performance_schema.global_status where lower(variable_name) = 'innodb_have_atomic_builtins';

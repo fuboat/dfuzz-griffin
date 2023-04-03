@@ -1,0 +1,14 @@
+create table t1 (f1 int not null, primary key (f1));
+create table t2 (f1 int not null, primary key (f1));
+insert into t2 values (1), (2), (3);
+alter table t2 drop primary key;
+insert into t2 values (1);
+begin transaction;
+select * from t1;
+drop table t2;
+begin transaction;
+select * from t1;
+begin transaction;
+commit;
+select * from t1;
+drop table t1;

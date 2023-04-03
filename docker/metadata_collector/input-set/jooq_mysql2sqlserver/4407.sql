@@ -1,0 +1,10 @@
+select @@innodb_compression_failure_threshold_pct;
+select @@innodb_file_per_table;
+select @@innodb_compression_level;
+select @@innodb_compression_failure_threshold_pct;
+select @@innodb_file_per_table;
+select @@innodb_compression_level;
+create database sb;
+use sb;
+select database_name, table_name, index_name, compress_ops, compress_ops_ok from information_schema.innodb_cmp_per_index where (database_name = 'sb' and table_name = 'tab5') order by index_name, table_name, database_name;
+drop database sb;

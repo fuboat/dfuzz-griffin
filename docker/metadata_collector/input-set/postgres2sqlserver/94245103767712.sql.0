@@ -1,0 +1,7 @@
+CREATE TABLE test_exists (a int, b text);
+CREATE VIEW test_view_exists AS select * from test_exists;
+DROP VIEW IF EXISTS test_view_exists;
+CREATE INDEX test_index_exists on test_exists(a);
+DROP TYPE IF EXISTS test_type_exists;
+DROP TYPE IF EXISTS test_domain_exists;
+DROP TABLE IF EXISTS test_exists;

@@ -138,7 +138,7 @@ void init_shell_manager(UtilsConfigMap::ConfigMap const &config_map,
         "ResetStmtsCheck",    "ResetScriptLevel1",  "ResetScriptLevel2",
         "ResetScriptLevel3",  "ResetScriptLevel4",  "ResetTimeoutLevel1",
         "ResetTimeoutLevel2", "ResetTimeoutLevel3", "ResetTimeoutLevel4",
-        "PortToCheck"};
+        "PortToCheck",        "ResetStmtsCmd"};
 
     for (const auto &p : config_map_low) {
         LOG_(2) << string(p.first) << "=" << p.second << endl;
@@ -169,6 +169,7 @@ void init_shell_manager(UtilsConfigMap::ConfigMap const &config_map,
     bool reconnect_when_reset = (config_map_low["ResetReconnMode"].size() > 0);
 
     string reset_stmts_with_check = config_map_low["ResetStmtsCheck"];
+    string reset_stmts_with_cmd = config_map_low["ResetStmtsCmd"];
     string reset_stmt_spliter_with_check =
         config_map_low["ResetStmtSpliterCheck"];
 
@@ -230,6 +231,7 @@ void init_shell_manager(UtilsConfigMap::ConfigMap const &config_map,
     init_config.reset_stmt_vector = reset_stmt_vector;
     init_config.reset_stmt_with_if_check_enable_vactor =
         reset_stmts_with_if_check;
+    init_config.reset_stmts_with_cmd = reset_stmts_with_cmd;
     init_config.stmt_execution_blacklist = black_list;
     init_config.stmt_execution_whitelist = white_list;
     init_config.reconnect_when_reset = reconnect_when_reset;
@@ -508,6 +510,10 @@ bool ShellManager::reset_db_with_success_check() {
         return true;
     }
 
+    if (reset_stmts_with_cmd != "") {
+        my_system(reset_stmts_with_cmd.c_str());
+    }
+
     if (m_reconnect_when_reset) {
         m_conn(m_odbc_conn_str);
     }
@@ -722,7 +728,7 @@ void ShellManager::exe_testcase_metadata_persistence_v4(string const &content) {
     std::vector<std::string> stmts;
     std::vector<Metadata> adds, dels, uses;
 
-    exe_testcase_metadata_v5(content, stmts, adds, dels, uses);
+    exe_testcase_metadata_v4(content, stmts, adds, dels, uses);
 
     if (store.get() == NULL) {
 
@@ -938,7 +944,7 @@ void ShellManager::trim_sql_file(string file_abs_path) {
     QUIET_AS(4);
 
     try {
-        exe_testcase(concat_string(stmts));
+        exe_testcase(content);
     } catch (const SQLMixLogicErrorException &e) {
         logic_error_detected = true;
     } catch (const SQLMixRuntimeException &e) {
@@ -991,7 +997,12 @@ void ShellManager::trim_sql_file(string file_abs_path) {
             QUIET_AS(4);
 
             try {
-                exe_testcase(concat_string(stmts_to_test));
+                string content_to_test;
+                for (const auto & stmt : stmts_to_test) {
+                    content_to_test += stmt;
+                    content_to_test.push_back('\0');
+                }
+                exe_testcase(content_to_test);
             } catch (const SQLMixLogicErrorException &e) {
                 logic_error_detected_after_remove = true;
             } catch (const SQLMixRuntimeException &e) {
@@ -1022,8 +1033,11 @@ void ShellManager::trim_sql_file(string file_abs_path) {
     }
 
     LOG_(2) << SHELL_GREEN "[SUCCESS]" SHELL_RESET
-            << "Testcase after trim: " << endl
-            << concat_string(stmts) << endl;
+            << "Testcase after trim: " << endl;
+    
+    for (const auto & stmt : stmts) {
+        LOG_(2) << UtilsString::string_to_one_line(stmt) << " -- " << endl;
+    }
 }
 
 void ShellManager::import_sql_file_meta(string file_abs_path) {
@@ -1205,6 +1219,7 @@ void ShellManager::exec(InitConfig const &config) {
     reset_stmt_vector = config.reset_stmt_vector;
     reset_stmt_with_if_check_enable_vector =
         config.reset_stmt_with_if_check_enable_vactor;
+    reset_stmts_with_cmd = config.reset_stmts_with_cmd;
     m_reconnect_when_reset = config.reconnect_when_reset;
     m_odbc_conn_str = config.odbc_conn_str;
 

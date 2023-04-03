@@ -1,0 +1,11 @@
+select @start_global_value;
+select @@session.old_alter_table;
+select @@global.old_alter_table;
+select @@session.old_alter_table;
+select @@global.old_alter_table;
+select @@session.old_alter_table;
+select @@global.old_alter_table;
+select @@session.old_alter_table;
+select @@global.old_alter_table;
+select @@session.old_alter_table;
+select @@global.old_alter_table;

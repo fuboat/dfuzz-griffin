@@ -1,0 +1,12 @@
+create table t1 (x other);
+insert into t1 values ('xxx');
+insert into t1 values ('two');
+update t1 set x = 'one' where rowid = 1;
+select * from t1 order by rowid;
+create table t2 (x other);
+commit;
+create table t3 (x other);
+create table t4 (x other);
+drop table t2;
+drop table t3;
+drop table t4;

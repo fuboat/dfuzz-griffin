@@ -1,0 +1,18 @@
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.ENGINES where (engine = 'myisam' and support in ('YES', 'DEFAULT', 'ENABLED'));
+select case when (0 + 0 + 0 + 0) > 0 then 1 when not ((0 + 0 + 0 + 0) > 0) then 0 end;
+select (10 * 10);
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end from performance_schema.threads where (THREAD_ID = @con1_thread_id and (PROCESSLIST_STATE = 'Sleep' or PROCESSLIST_STATE is null));
+select (10 * 10);
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end from performance_schema.threads where (THREAD_ID = @con1_thread_id and (PROCESSLIST_STATE = 'Sleep' or PROCESSLIST_STATE is null));
+select (10 * 10);
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end from performance_schema.threads where (THREAD_ID = @con1_thread_id and (PROCESSLIST_STATE = 'Sleep' or PROCESSLIST_STATE is null));
+select (10 * 10);
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end from performance_schema.threads where (THREAD_ID = @con1_thread_id and (PROCESSLIST_STATE = 'Sleep' or PROCESSLIST_STATE is null));
+select (10 * 10);
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end from performance_schema.threads where (THREAD_ID = @con1_thread_id and (PROCESSLIST_STATE = 'Sleep' or PROCESSLIST_STATE is null));
+select (10 * 10);
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end from performance_schema.threads where (THREAD_ID = @con1_thread_id and (PROCESSLIST_STATE = 'Sleep' or PROCESSLIST_STATE is null));
+select (10 * 10);
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end from performance_schema.threads where (THREAD_ID = @con1_thread_id and (PROCESSLIST_STATE = 'Sleep' or PROCESSLIST_STATE is null));
+select (10 * 10);
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end from performance_schema.threads where (THREAD_ID = @con1_thread_id and (PROCESSLIST_STATE = 'Sleep' or PROCESSLIST_STATE is null));

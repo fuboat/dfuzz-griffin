@@ -1,0 +1,12 @@
+create table int2_tbl (f1 smallint);
+insert into int2_tbl (f1) values ('0   ');
+insert into int2_tbl (f1) values ('  1234 ');
+insert into int2_tbl (f1) values ('    -1234');
+insert into int2_tbl (f1) values ('32767');
+insert into int2_tbl (f1) values ('-32767');
+select * from int2_tbl;
+select cast((cast(-1 as smallint) * cast(power(2, 15) as smallint)) as text);
+select cast(((cast(-1 as smallint) * cast(power(2, 15) as smallint)) + cast(1 as smallint)) as text);
+select (cast(-32768 as smallint) % cast(-1 as smallint));
+select x, cast(x as smallint) int2_value from (values (cast(-2.5 as float8)), (cast(-1.5 as float8)), (cast(-0.5 as float8)), (cast(0.0 as float8)), (cast(0.5 as float8)), (cast(1.5 as float8)), (cast(2.5 as float8))) t (x);
+select x, cast(x as smallint) int2_value from (values (cast(-2.5 as numeric)), (cast(-1.5 as numeric)), (cast(-0.5 as numeric)), (cast(0.0 as numeric)), (cast(0.5 as numeric)), (cast(1.5 as numeric)), (cast(2.5 as numeric))) t (x);

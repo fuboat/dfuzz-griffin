@@ -1,0 +1,18 @@
+begin try create table t0 (c0 other, c1 other) end try begin catch if error_number() != 2714 throw; end catch;
+insert into t0 (c0, c1) values (null, 'row');
+select * from t0 where t0.c0 is distinct from 1;
+select * from t0 where case c0 when 0 then 0 else 1 end <> 0;
+drop table t0;
+create table t0 (c0 other);
+insert into t0 (c0) values (null);
+select 1 from t0 where case when t0.c0 is not distinct from 0 then 1 else 0 end is not distinct from 0;
+select 1 from t0 where case when t0.c0 is not distinct from 0 then 1 else 0 end between 0 and 1;
+select 1 from t0 where 1 between case when t0.c0 is not distinct from 0 then 1 else 0 end and 1;
+select 1 from t0 where 0 between 0 and case when t0.c0 is not distinct from 0 then 1 else 0 end;
+select 1 from t0 where case when c0 is not distinct from 0 then 1 else 0 end in (0);
+drop table t0;
+create index i0 on t0(0) where c0 >= c1;
+insert into t0 values ('a', 'B');
+select case when c1 <= c0 then 1 when not (c1 <= c0) then 0 end, case when c0 >= c1 then 1 when not (c0 >= c1) then 0 end from t0;
+select 2 from t0 where c0 >= c1;
+select 3 from t0 where c1 <= c0;

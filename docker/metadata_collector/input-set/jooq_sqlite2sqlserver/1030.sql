@@ -1,0 +1,13 @@
+create table t1 (x TEXT, y TEXT, z TEXT);
+insert into t1 values ('a', 'b', 'c');
+select * from t1;
+create table t2 (a TEXT, b TEXT);
+exec sp_rename t2, t3;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+alter table t3 add d TEXT;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+drop table t3;

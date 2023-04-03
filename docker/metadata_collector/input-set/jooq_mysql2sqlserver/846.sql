@@ -1,0 +1,11 @@
+select @start_value;
+select @@global.flush;
+select @@global.flush;
+select @@global.flush;
+select @@global.flush;
+select @@global.flush;
+select @@global.flush;
+select @@global.flush;
+select @@global.flush;
+select case when @@flush = @@global.flush then 1 when not (@@flush = @@global.flush) then 0 end;
+select @@global.flush;

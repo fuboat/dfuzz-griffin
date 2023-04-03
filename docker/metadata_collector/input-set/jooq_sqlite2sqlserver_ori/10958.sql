@@ -1,0 +1,14 @@
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table t1 (a other, b other);
+select * from [aux].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+insert into t1 values (17, 'Lenin');
+insert into t1 values (22, 'Stalin');
+insert into t1 values (53, 'Khrushchev');
+insert into t1 values (64, 'Brezhnev');
+commit;
+insert into t1 values (84, 'Andropov');
+commit;
+insert into t1 values (85, 'Gorbachev');
+commit;

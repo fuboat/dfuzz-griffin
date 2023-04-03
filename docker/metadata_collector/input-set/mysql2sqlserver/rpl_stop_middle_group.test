@@ -1,0 +1,11 @@
+ CREATE TABLE tm(a INT NOT NULL primary KEY);
+ CREATE TABLE ti (a INTEGER primary KEY);
+ select count(*) as one from tm;
+ select count(*) as one from ti;
+  truncate table tm;
+ select count(*) as one  from tm;
+ select count(*) as zero from ti;
+ truncate table tm;
+ select max(a) as two from tm;
+ select max(a) as one from ti;
+ drop table tm, ti;

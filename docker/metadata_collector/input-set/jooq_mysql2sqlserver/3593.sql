@@ -1,0 +1,18 @@
+create table t1 (id int identity(1, 1) not null, a datetime2(4));
+insert into t1 (a) values (current_timestamp);
+insert into t1 (a) values ('2011-01-01 23:59:59.999999');
+create table t2 (id int identity(1, 1) not null, a datetime2(4));
+insert into t2 (a) values (current_timestamp);
+insert into t2 (a) values ('2011-01-01 23:59:59.999999');
+create table t3 (id int identity(1, 1) not null, a time(4));
+insert into t3 (a) values (current_timestamp);
+insert into t3 (a) values ('2011-01-01 23:59:59.999999');
+select * from t1;
+select * from t2;
+select * from t3;
+select * from t1;
+select * from t2;
+select * from t3;
+drop table t1;
+drop table t2;
+drop table t3;

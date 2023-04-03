@@ -1,0 +1,12 @@
+select @@global.gtid_mode;
+select @@GLOBAL.GTID_EXECUTED;
+select count(*) from [INFORMATION_SCHEMA].[VIEWS] where (TABLE_NAME = 'categories' and TABLE_SCHEMA = 'db1');
+select count(*) from [INFORMATION_SCHEMA].[VIEWS] where (TABLE_NAME = 'dt1' and TABLE_SCHEMA = 'db1');
+select count(*) from [INFORMATION_SCHEMA].[VIEWS] where (TABLE_NAME = 'dt2' and TABLE_SCHEMA = 'db1');
+select count(*) from [INFORMATION_SCHEMA].[VIEWS] where (TABLE_NAME = 'dt3' and TABLE_SCHEMA = 'db1');
+select count(*) from [INFORMATION_SCHEMA].[VIEWS] where (TABLE_NAME = 'products' and TABLE_SCHEMA = 'db1');
+select count(*) from [INFORMATION_SCHEMA].[VIEWS] where (TABLE_NAME = 'v1' and TABLE_SCHEMA = 'db1');
+select count(*) from [INFORMATION_SCHEMA].[VIEWS] where (TABLE_NAME = 'v11' and TABLE_SCHEMA = 'db1');
+select count(*) from [INFORMATION_SCHEMA].[VIEWS] where (TABLE_NAME = 'v2' and TABLE_SCHEMA = 'db1');
+select count(*) from [INFORMATION_SCHEMA].[VIEWS] where (TABLE_NAME = 'v3' and TABLE_SCHEMA = 'db1');
+select count(*) from [INFORMATION_SCHEMA].[VIEWS] where (TABLE_NAME = 'vendors' and TABLE_SCHEMA = 'db1');

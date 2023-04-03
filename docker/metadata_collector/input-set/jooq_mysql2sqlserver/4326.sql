@@ -1,0 +1,10 @@
+create table t1 (a int, b as (a + 1));
+drop table t1;
+create table t1 (a int, b as (a + 1));
+drop table t1;
+create table t1 (a int, b as (a + 1));
+drop table t1;
+create table t1 (a int, b as (a + 1));
+drop table t1;
+create table t1 (x int);
+drop table t1;

@@ -1,0 +1,15 @@
+create table t5 (f1 char(255)) engine InnoDB row_format compressed;
+begin transaction;
+begin transaction;
+begin transaction;
+begin transaction;
+begin transaction;
+begin transaction;
+begin transaction;
+select count(*) from t5;
+select * from t5;
+commit;
+select count(*) from t5;
+select * from t5;
+commit;
+commit;

@@ -1,0 +1,11 @@
+create table t1 (a other);
+create index i1 on t1(a);
+insert into t1 values (1), (2), (3), (4), (5), (6), (7), (8), (9);
+select sum(a) from t1;
+select sum(case when a < 5 then a end) from t1;
+select sum(case when a > 9 then a end), sum(case when a > 8 then a end), sum(case when a > 7 then a end), sum(case when a > 6 then a end), sum(case when a > 5 then a end), sum(case when a > 4 then a end), sum(case when a > 3 then a end), sum(case when a > 2 then a end), sum(case when a > 1 then a end), sum(case when a > 0 then a end) from t1;
+select min(case when a > 4 then a end) from t1;
+select count(case when a <> 5 then 1 end) from t1;
+select min(case when a > 3 then a end) from t1 group by (a % 2) order by 1;
+create view vv as select sum(case when a > 9 then a end), sum(case when a > 8 then a end), sum(case when a > 7 then a end), sum(case when a > 6 then a end), sum(case when a > 5 then a end), sum(case when a > 4 then a end), sum(case when a > 3 then a end), sum(case when a > 2 then a end), sum(case when a > 1 then a end), sum(case when a > 0 then a end) from t1;
+select * from vv;

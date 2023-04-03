@@ -1,0 +1,18 @@
+select @start_global_value;
+select @@global.slave_net_timeout;
+select case when @@global.slave_net_timeout = 3600 then 1 when not (@@global.slave_net_timeout = 3600) then 0 end;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select @@global.slave_net_timeout;
+select case when @@slave_net_timeout = @@global.slave_net_timeout then 1 when not (@@slave_net_timeout = @@global.slave_net_timeout) then 0 end;
+select @@slave_net_timeout;
+select @@global.slave_net_timeout;

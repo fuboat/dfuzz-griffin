@@ -1,0 +1,17 @@
+create table t1 (f1 int not null, f2 varbinary(max), primary key (f1)) engine innodb stats_persistent 0;
+begin transaction;
+insert into t1 values (1, replicate('#', 12));
+insert into t1 values (2, replicate('+', 12));
+insert into t1 values (3, replicate('/', 12));
+insert into t1 values (4, replicate('-', 12));
+insert into t1 values (5, replicate('.', 12));
+commit;
+insert into t1 values (6, replicate('%', 12));
+select f1, f2 from t1;
+select f1, f2 from t1;
+select f1, f2 from t1;
+select f1, f2 from t1;
+select f1, f2 from t1;
+select f1, f2 from t1;
+select f1, f2 from t1;
+drop table t1;

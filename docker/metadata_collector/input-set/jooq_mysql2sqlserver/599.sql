@@ -1,0 +1,16 @@
+create table t1 (c1 date not null, primary key (c1));
+select * from t1 order by c1;
+select * from t1 order by c1;
+drop table t1;
+create table t1 (c1 time not null, primary key (c1));
+select * from t1 order by c1;
+select * from t1 order by c1;
+drop table t1;
+create table t1 (c1 datetime2 not null, primary key (c1));
+select * from t1 order by c1;
+select * from t1 order by c1;
+drop table t1;
+create table t1 (c1 datetime2 not null, primary key (c1));
+select * from t1 order by c1;
+select * from t1 order by c1;
+drop table t1;

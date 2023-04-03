@@ -1,0 +1,14 @@
+select 0x01020304;
+select 0xABCDEF;
+select 0x;
+select 0xABCDEF12;
+select 0x0123456789ABCDEFABCDEF;
+create table t1 (a varbinary(max), b varbinary(max));
+insert into t1 values (0x123456, 0x7890AB);
+insert into t1 values (0xCDEF12, 0x345678);
+select * from t1;
+create index i1 on t1(a);
+select * from t1 where a = 0x123456;
+select * from t1 where a = 0xCDEF12;
+select * from t1 where a = 0xCD12;
+select * from t1;

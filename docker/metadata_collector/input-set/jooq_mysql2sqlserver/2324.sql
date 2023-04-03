@@ -1,0 +1,12 @@
+select @start_global_value;
+select @@global.log_bin_trust_function_creators;
+select case when @@global.log_bin_trust_function_creators = 'FALSE' then 1 when not (@@global.log_bin_trust_function_creators = 'FALSE') then 0 end;
+select @@global.log_bin_trust_function_creators;
+select @@global.log_bin_trust_function_creators;
+select @@global.log_bin_trust_function_creators;
+select @@global.log_bin_trust_function_creators;
+select @@global.log_bin_trust_function_creators;
+select @@global.log_bin_trust_function_creators;
+select case when @@log_bin_trust_function_creators = @@global.log_bin_trust_function_creators then 1 when not (@@log_bin_trust_function_creators = @@global.log_bin_trust_function_creators) then 0 end;
+select @@log_bin_trust_function_creators;
+select @@global.log_bin_trust_function_creators;

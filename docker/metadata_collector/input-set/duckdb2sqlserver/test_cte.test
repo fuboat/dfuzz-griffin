@@ -1,0 +1,13 @@
+ create table a(i integer);
+ insert into a values (42);
+ with cte1 as (Select i as j from a) select * from cte1;
+ with cte1(xxx) as (Select i as j from a) select xxx from cte1;
+ with cte1 as (Select i as j from a), cte2 as (select ref.j as k from cte1 as ref), cte3 as (select ref2.j+1 as i from cte1 as ref2) select * from cte2 , cte3;
+ with cte1 as (select i as j from a), cte2 as (select ref.j as k from cte1 as ref), cte3 as (select ref2.j+1 as i from cte1 as ref2) select * from cte2 union all select * FROM cte3;
+ with cte1 as (Select i as j from a) select * from cte1 cte11, cte1 cte12;
+ with cte1 as (Select i as j from a) select * from cte1 where j = (select max(j) from cte1 as cte2);
+ CREATE VIEW va AS SELECT i AS j FROM a WHERE i < 43  ;
+ select * from va ;
+ with cte AS (SELECT * FROM va) SELECT * FROM cte;
+ CREATE VIEW vb AS SELECT i AS k FROM a WHERE i < 43  ;
+ select * from vb ;

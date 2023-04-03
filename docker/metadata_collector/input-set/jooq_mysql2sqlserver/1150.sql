@@ -1,0 +1,11 @@
+begin transaction;
+create table t1 (f1 int not null, primary key (f1)) engine InnoDB;
+insert into t1 values (1);
+insert into t1 values (2);
+insert into t1 values (3);
+insert into t1 values (4);
+insert into t1 values (5);
+rollback;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from t1;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from t1;
+drop table t1;

@@ -1,0 +1,3 @@
+ create table issue1472 (permno real, date date, ret real);
+ select permno,     sum(log(ret+1)) over (PARTITION BY permno ORDER BY date rows between 12 preceding and 2 preceding),     ret from issue1472 ORDER BY permno, date;
+ CREATE TABLE issue1697(a BIGINT, b BIGINT)  ;

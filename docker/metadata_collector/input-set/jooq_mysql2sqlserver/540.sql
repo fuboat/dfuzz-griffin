@@ -1,0 +1,1 @@
+truncate table performance_schema.objects_summary_global_by_type;

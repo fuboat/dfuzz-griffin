@@ -1,0 +1,14 @@
+select 1, 'a', 'b', 'c', 'd', '';
+select 1, 'a', 'b', 'c', 'd', 'a = 1';
+select 1, 'a', 'b', 'c', 'd', 'a = 1 AND b = 4';
+select 1, 'a', 'b', 'c', 'd', 'c > ''hello''';
+select 1, 'a', 'b', 'c', 'd', 'c <= ''hel''''lo''';
+select 1, 'a', 'b', 'c', 'd', 'a = 9 AND b = 10';
+select 1, 'a', 'b', 'c', 'd', 'b = ''b''';
+select 1, 'a', 'b', 'c', 'd', 'a = ''a''';
+select 1, 'a', 'b', 'c', 'd', 'b = ''b''';
+select 1, 'a', 'b', 'c', 'd', 'a = ''a''';
+select 1, 'a', 'b', 'c', 'd', 'a <= ''d''';
+select 1, 'a', 'b', 'c', 'd', 'a <= ''a''';
+select 1, 'a', 'b', 'c', 'd', 'a <= ''a''';
+select 1, 'a', 'b', 'c', 'd', 'a <= ''a''';

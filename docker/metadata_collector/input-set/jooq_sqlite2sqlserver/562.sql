@@ -1,0 +1,15 @@
+create table t1 (a TEXT, b TEXT);
+create table t2 (c TEXT, d TEXT);
+with s(i) as (select [v].[c1] from (values (1)) [v] ([c1]) union all select (i + 1) from s where i < 100) insert into t1 select ((i - 1) / 50), ((i - 1) / 20) from s;
+with s(i) as (select [v].[c1] from (values (1)) [v] ([c1]) union all select (i + 1) from s where i < 100) insert into t2 select ((i - 1) / 20), ((i - 1) / 5) from s;
+begin try drop table temp.t592690916721053953805701627921227776 end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table temp.t592690916721053953805701627921227776 end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table temp.t592690916721053953805701627921227776 end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table temp.t592690916721053953805701627921227776 end try begin catch if error_number() != 3701 throw; end catch;
+create index t1_idx_00000061 on t1(a);
+create index t1_idx_00000062 on t1(b);
+create index t1_idx_000123a7 on t1(a, b);
+create index t2_idx_00000063 on t2(c);
+create index t2_idx_00000064 on t2(d);
+create index t2_idx_0001295b on t2(c, d);
+select * from sqlite_stat1 order by 1, 2;

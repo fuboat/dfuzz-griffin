@@ -1,0 +1,13 @@
+select name, type from sqlite_master where (type in ('table', 'view') and name not like 'sqlite_%') order by 1;
+create table t1 (a other, b other, _x_ other);
+create view s1 as select a, b, _x_ from t1 where _x_ = (('abc') collate xyz);
+select sql from sqlite_master where sql <> '' order by 1;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master order by 1;
+select name, type from sqlite_master where (type in ('table', 'view') and name not like 'sqlite_%') order by 1;
+drop view s1;
+drop table t1;
+create table t1 (a other, b other, _x_ other);
+create view s1 as select a, b, _x_ from t1 where _x_ = (('abc') collate xyz);
+select sql from sqlite_master where sql <> '' order by 1;

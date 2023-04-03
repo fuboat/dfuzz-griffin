@@ -1,0 +1,14 @@
+create table t14 (c1 varchar(10) null default 'x');
+drop table t14;
+create table t14 (c1 binary(10) null default 'x');
+drop table t14;
+create table t14 (c1 varbinary(10) null default 'x');
+drop table t14;
+create table t14 (c1 char(10) not null default 'x');
+drop table t14;
+create table t14 (c1 varchar(10) not null default 'x');
+drop table t14;
+create table t14 (c1 binary(10) not null default 'x');
+drop table t14;
+create table t14 (c1 varbinary(10) not null default 'x');
+drop table t14;

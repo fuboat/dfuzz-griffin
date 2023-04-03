@@ -1,0 +1,3 @@
+create table [C] ([pk] int identity(1, 1) not null, [int_nokey] int not null, [datetime_key] datetime2 not null, [varchar_key] varchar(1) not null, primary key ([pk])) engine MyISAM auto_increment 21 default charset latin1; create index [datetime_key] on [C]([datetime_key]); create index [varchar_key] on [C]([varchar_key]);;
+create table [BB] ([pk] int identity(1, 1) not null, [int_nokey] int not null, [datetime_key] datetime2 not null, [varchar_key] varchar(1) not null, primary key ([pk])) engine MyISAM auto_increment 12 default charset latin1; create index [datetime_key] on [BB]([datetime_key]); create index [varchar_key] on [BB]([varchar_key]);;
+insert into [BB] values (10, 8, '2007-08-19 08:08:38', 'i'), (11, 0, '2000-05-21 03:51:51', '');

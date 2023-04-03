@@ -1,0 +1,14 @@
+create table t1 (a other, b other);
+create index i1 on t1(a);
+select * from t1 order by a, b;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (x int not null, primary key (x));
+insert into t1 values (1), (2);
+begin try drop table t2 end try begin catch if error_number() != 3701 throw; end catch;
+create table t2 (y other);
+insert into t2 values (9), (8), (3), (4);
+select (select top 9223372036854775807 (cast(x as varchar(max)) + cast(y as varchar(max))) from t2, t1 order by x, y);
+create table t10 (a other, b other);
+insert into t10 values (1, 2), (8, 9), (3, 4), (5, 4), (0, 7);
+create index t10b on t10(b);
+select top 4 b, rowid, '^' from t10 order by b, a;

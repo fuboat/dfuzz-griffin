@@ -1,0 +1,15 @@
+create table bug53592 (a int) engine innodb row_format compact;
+alter table bug53592 add b text character set utf8;
+alter table bug53592 add c varbinary(max) not null;
+drop table bug53592;
+create table bug53592 (a int) engine innodb row_format compact;
+alter table bug53592 add b text character set utf8;
+alter table bug53592 add c varbinary(max) not null;
+drop table bug53592;
+create table bug53592_2 (col int not null, primary key (col), foreign key (col) references bug53592_1 (col1) on delete cascade on update cascade) engine InnoDB;
+insert into bug53592_1 values (1, 2);
+insert into bug53592_1 values (3, 4);
+insert into bug53592_2 values (1);
+insert into bug53592_2 values (3);
+drop table bug53592_2;
+drop table bug53592_1;

@@ -1,0 +1,18 @@
+save transaction a;
+rollback transaction a;
+commit;
+create table t (a int, b as a, c int) engine INNODB;
+insert into t (a, c) values (9, 10);
+select * from t;
+insert into t (a, c) values (10, 12);
+select * from t;
+rollback;
+select * from t;
+drop table t;
+insert into t (a, b) values (9, 10);
+select * from t;
+insert into t (a, b) values (10, 12);
+select * from t;
+rollback;
+select * from t;
+drop table t;

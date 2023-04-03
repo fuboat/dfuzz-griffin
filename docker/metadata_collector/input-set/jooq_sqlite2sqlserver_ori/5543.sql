@@ -1,0 +1,16 @@
+create table t1 (x other);
+insert into t1 (x) values (1);
+insert into t1 (x) values (2);
+insert into t1 (x) select (x + 2) from t1;
+insert into t1 (x) select (x + 4) from t1;
+insert into t1 (x) select (x + 8) from t1;
+insert into t1 (x) select (x + 16) from t1;
+insert into t1 (x) select (x + 32) from t1;
+insert into t1 (x) select (x + 64) from t1;
+insert into t1 (x) select (x + 128) from t1;
+insert into t1 (x) select (x + 256) from t1;
+create table t2 (a other, b other);
+insert into t2 select x, (x * x) from t1;
+create index i1 on t1(x);
+create index i2 on t2(b, a);
+drop index i2;

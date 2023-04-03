@@ -1,0 +1,16 @@
+create table truncate_tab (a int);
+drop table truncate_tab;
+create table truncate_tab (a int);
+drop table truncate_tab;
+create table truncate_tab (a int);
+drop table truncate_tab;
+create table truncate_tab (a int);
+drop table truncate_tab;
+create table truncate_tab (a int);
+drop table truncate_tab;
+create table truncate_tab (a int);
+drop table truncate_tab;
+create table truncate_tab (a int);
+drop table truncate_tab;
+create table truncate_tab (a int);
+drop table truncate_tab;

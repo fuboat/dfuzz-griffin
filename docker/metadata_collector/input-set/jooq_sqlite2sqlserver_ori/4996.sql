@@ -1,0 +1,14 @@
+create table t1 (a other, b other);
+create table t2 (c other, d other);
+insert into t1 values ('x', 'y');
+insert into t2 values ('i', 'j');
+select * from t1;
+select * from t1;
+insert into t1 values (1, 2);
+insert into t2 values (1, 2);
+commit;
+select * from t1 union select * from t2;
+insert into t1 values (1, 2);
+insert into t2 values (1, 2);
+commit;
+select * from t1 union select * from t2;

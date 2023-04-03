@@ -1,0 +1,13 @@
+select @start_value;
+select @@global.delay_key_write;
+select @@global.delay_key_write;
+select @@global.delay_key_write;
+select @@global.delay_key_write;
+select @@global.delay_key_write;
+select @@global.delay_key_write;
+select @@global.delay_key_write;
+select @@global.delay_key_write;
+select @@global.delay_key_write;
+select @@delay_key_write;
+select @@global.delay_key_write;
+select @@global.delay_key_write;

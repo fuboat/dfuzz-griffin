@@ -1,0 +1,12 @@
+create table t1 (f1 varchar(10)) engine InnoDB;
+begin transaction;
+insert into t1 values ('%abcdef%');
+insert into t1 values ('%abcdef%');
+insert into t1 values ('%abcdef%');
+insert into t1 values ('%abcdef%');
+save transaction A;
+insert into t1 values ('xyzxyz');
+insert into t1 values ('xyzxyz');
+insert into t1 values ('xyzxyz');
+insert into t1 values ('xyzxyz');
+insert into t1 values ('xyzxyz');

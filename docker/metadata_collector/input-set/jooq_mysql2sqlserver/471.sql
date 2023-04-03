@@ -1,0 +1,17 @@
+create table t3 (c1 datetime2 not null);
+insert into t3 values ('1000-01-01 00:00:00');
+insert into t3 values ('1999-12-31 23:59:59');
+insert into t3 values ('2000-01-01 00:00:00');
+insert into t3 values ('2008-02-29 13:13:13');
+drop table t3;
+create table t3 (c1 datetime2 not null);
+insert into t3 values ('1999-12-31 23:59:59');
+insert into t3 values ('2000-01-01 00:00:00');
+insert into t3 values ('2008-02-29 13:13:13');
+drop table t3;
+create table t3 (c1 time not null);
+insert into t3 values ('1000-01-01 00:00:00');
+insert into t3 values ('1999-12-31 23:59:59');
+insert into t3 values ('2000-01-01 00:00:00');
+insert into t3 values ('2008-02-29 13:13:13');
+drop table t3;

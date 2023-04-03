@@ -1,0 +1,16 @@
+create table point_tbl (f1 point);
+insert into point_tbl (f1) values ('(0.0,0.0)');
+insert into point_tbl (f1) values ('(-10.0,0.0)');
+insert into point_tbl (f1) values ('(-3.0,4.0)');
+insert into point_tbl (f1) values ('(5.1, 34.5)');
+insert into point_tbl (f1) values ('(-5.0,-12.0)');
+insert into point_tbl (f1) values ('(1e-300,-1e-300)');
+insert into point_tbl (f1) values ('(1e+300,Inf)');
+insert into point_tbl (f1) values ('(Inf,1e+300)');
+insert into point_tbl (f1) values (' ( Nan , NaN ) ');
+insert into point_tbl (f1) values ('10.0,10.0');
+select * from point_tbl;
+create global temporary table point_gist_tbl (f1 point);
+with generate_series(generate_series) as (select 0 union all select (generate_series + 1) from generate_series where generate_series < 1000) insert into point_gist_tbl select '(0,0)' from (select generate_series from generate_series) generate_series;
+create index point_gist_tbl_index on point_gist_tbl(f1);
+insert into point_gist_tbl values ('(0.0000009,0.0000009)');

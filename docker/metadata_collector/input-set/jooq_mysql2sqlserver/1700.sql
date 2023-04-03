@@ -1,0 +1,13 @@
+insert into t1 (b) select b from t1;
+insert into t1 (b) select b from t1;
+insert into t1 (b) select b from t1;
+insert into t1 (b) select b from t1;
+insert into t1 (b) select b from t1;
+insert into t1 (b) select b from t1;
+insert into t1 (b) select b from t1;
+insert into t1 (b) select b from t1;
+insert into t1 (b) select b from t1;
+insert into t1 (b) select b from t1;
+insert into t1 (b) select b from t1;
+select case when stat_value > 0 then 1 when not (stat_value > 0) then 0 end from mysql.innodb_index_stats where (table_name like '%t1%' and stat_name = 'n_page_split');
+select case when stat_value > 0 then 1 when not (stat_value > 0) then 0 end from mysql.innodb_index_stats where (table_name like '%t1%' and stat_name = 'n_page_split');

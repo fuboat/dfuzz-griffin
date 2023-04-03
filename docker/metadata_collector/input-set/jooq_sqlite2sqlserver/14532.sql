@@ -1,0 +1,10 @@
+insert into t1 values ('w', 1);
+insert into t1 values ('z', -1);
+create table t2 (m int not null, n TEXT, a TEXT, p TEXT, primary key (m));
+insert into t2 values (25, 13, 'w', 1);
+insert into t2 values (26, 25, 'z', 153);
+insert into t2 values (27, 25, 'z', 68);
+create table t3 (m TEXT);
+insert into t3 values (25);
+select 111, (t1.b * 123) from t3, t2 j0, t2 j1, t1 where (j0.m = t3.m and t1.a = j0.a and j1.n = j0.m);
+select 222, (t1.b * 123) from t3, t2 j0, t2 j1, t1 where (j0.m = t3.m and t1.a = j0.a and j1.n = j0.m) order by t1.b;

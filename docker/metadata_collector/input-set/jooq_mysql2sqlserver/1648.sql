@@ -1,0 +1,13 @@
+create table bug59733 (a int identity(1, 1) not null, b char(1), primary key (a)) engine InnoDB;
+insert into bug59733 select 0, b from bug59733;
+insert into bug59733 select 0, b from bug59733;
+insert into bug59733 select 0, b from bug59733;
+insert into bug59733 select 0, b from bug59733;
+insert into bug59733 select 0, b from bug59733;
+insert into bug59733 select 0, b from bug59733;
+insert into bug59733 select 0, b from bug59733;
+insert into bug59733 select 0, b from bug59733;
+insert into bug59733 select 0, b from bug59733;
+insert into bug59733 select 0, b from bug59733;
+insert into bug59733 select 0, b from bug59733;
+drop table bug59733;

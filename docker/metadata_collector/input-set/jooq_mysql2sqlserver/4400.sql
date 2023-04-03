@@ -1,0 +1,17 @@
+select @@global.wait_timeout;
+select @@session.wait_timeout;
+select case when @@global.wait_timeout = @default_wait_timeout then 1 when not (@@global.wait_timeout = @default_wait_timeout) then 0 end;
+select case when @@session.wait_timeout = @default_wait_timeout then 1 when not (@@session.wait_timeout = @default_wait_timeout) then 0 end;
+select @@global.wait_timeout;
+select @@global.wait_timeout;
+select case when @@global.wait_timeout = @max_wait_timeout then 1 when not (@@global.wait_timeout = @max_wait_timeout) then 0 end;
+select @@session.wait_timeout;
+select @@global.wait_timeout;
+select @@global.wait_timeout;
+select @@session.wait_timeout;
+select @@session.wait_timeout;
+select case when @@session.wait_timeout = @max_wait_timeout then 1 when not (@@session.wait_timeout = @max_wait_timeout) then 0 end;
+select case when @@wait_timeout = @@global.wait_timeout then 1 when not (@@wait_timeout = @@global.wait_timeout) then 0 end;
+select case when @@wait_timeout = @@local.wait_timeout then 1 when not (@@wait_timeout = @@local.wait_timeout) then 0 end;
+select case when @@local.wait_timeout = @@session.wait_timeout then 1 when not (@@local.wait_timeout = @@session.wait_timeout) then 0 end;
+select @@wait_timeout;

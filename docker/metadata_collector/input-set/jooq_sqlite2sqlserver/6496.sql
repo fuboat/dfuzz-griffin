@@ -1,0 +1,16 @@
+create table t1 (a TEXT, b TEXT, c TEXT);
+create view v1 as select * from t2;
+drop view v1;
+create trigger tr on t1 after insert as begin begin insert into t2 values (new.a); end; end;;
+drop trigger tr;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr') order by rowid;
+exec sp_rename main.t1, t3;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_temp_master;
+select sql from sqlite_master where type = 'trigger';

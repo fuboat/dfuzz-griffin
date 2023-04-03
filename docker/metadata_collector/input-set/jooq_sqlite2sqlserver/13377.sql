@@ -1,0 +1,16 @@
+create table Element (Code int not null, Name varchar(60), primary key (Code));
+create table ElemOr (CodeOr int not null, Code int not null, primary key (CodeOr, Code));
+create table ElemAnd (CodeAnd int not null, Code int not null, Attr1 int, Attr2 int, Attr3 int, primary key (CodeAnd, Code));
+insert into Element values (1, 'Elem1');
+insert into Element values (2, 'Elem2');
+insert into Element values (3, 'Elem3');
+insert into Element values (4, 'Elem4');
+insert into Element values (5, 'Elem5');
+insert into ElemOr values (3, 4);
+insert into ElemOr values (3, 5);
+insert into ElemAnd values (1, 3, 'a', 'b', 'c');
+insert into ElemAnd values (1, 2, 'x', 'y', 'z');
+create view ElemView1 as select cast(Element.Code as varchar(50)) ElemId, Element.Code ElemCode, Element.Name ElemName, ElemAnd.Code InnerCode, ElemAnd.Attr1 Attr1, ElemAnd.Attr2 Attr2, ElemAnd.Attr3 Attr3, 0 Level, 0 IsOrElem from Element join ElemAnd on ElemAnd.CodeAnd = Element.Code where ElemAnd.CodeAnd not in (select CodeOr from ElemOr) union all select cast(ElemOr.CodeOr as varchar(50)) ElemId, Element.Code ElemCode, Element.Name ElemName, ElemOr.Code InnerCode, null Attr1, null Attr2, null Attr3, 0 Level, 1 IsOrElem from ElemOr join Element on Element.Code = ElemOr.CodeOr order by ElemId, InnerCode;
+create view ElemView2 as select ElemId, ElemCode, ElemName, InnerCode, Attr1, Attr2, Attr3, level, IsOrElem from ElemView1 union all select ((cast(Element.ElemId as varchar(max)) + '.') + cast(InnerElem.ElemId as varchar(max))) ElemId, InnerElem.ElemCode, InnerElem.ElemName, InnerElem.InnerCode, InnerElem.Attr1, InnerElem.Attr2, InnerElem.Attr3, (InnerElem.Level + 1), InnerElem.IsOrElem from ElemView1 Element join ElemView1 InnerElem on (Element.Level = 0 and Element.InnerCode = InnerElem.ElemCode) order by ElemId, InnerCode;
+select * from ElemView1;
+select * from ElemView2;

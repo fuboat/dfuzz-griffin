@@ -1,0 +1,14 @@
+select sql from sqlite_master;
+select sql from sqlite_master;
+create table treal (a int, b int, c TEXT);
+create index treal_idx on treal(b);
+insert into treal values (1, 2, 3);
+insert into treal values (4, 5, 6);
+drop table treal;
+create table t1 (a TEXT, b TEXT, c TEXT);
+create table t2 (d TEXT, e TEXT, f TEXT);
+insert into t1 values (1, 'red', 'green');
+insert into t1 values (2, 'blue', 'black');
+insert into t2 values (1, 'spades', 'clubs');
+insert into t2 values (2, 'hearts', 'diamonds');
+create index i1 on t2(d);

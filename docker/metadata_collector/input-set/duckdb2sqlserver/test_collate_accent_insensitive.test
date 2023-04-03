@@ -1,0 +1,10 @@
+ CREATE TABLE collate_test (s VARCHAR);
+ SELECT * FROM collate_test WHERE s='Muhleisen' ;
+ SELECT * FROM collate_test WHERE s='mühleisen'  ;
+ SELECT * FROM collate_test WHERE s='Hello' ;
+ CREATE TABLE collate_join_table(s VARCHAR, i INTEGER)  ;
+ SELECT collate_test.s, collate_join_table.s, i FROM collate_test JOIN collate_join_table ON (collate_test.s=collate_join_table.s) ORDER BY 1 ;
+ SELECT * FROM collate_test ORDER BY s ;
+ DROP TABLE collate_test  ;
+ CREATE TABLE collate_test(s VARCHAR)  ;
+ SELECT DISTINCT s FROM collate_test ;

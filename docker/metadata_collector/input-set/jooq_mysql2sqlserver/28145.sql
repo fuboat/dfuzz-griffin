@@ -1,0 +1,1 @@
+select @@GLOBAL.SERVER_ID;

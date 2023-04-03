@@ -1,0 +1,12 @@
+create table t1 (a int not null, primary key (a)) engine InnoDB;
+insert into t1 values (42), (9), (101);
+exec sp_rename t1, t2;
+update t2 set a = 347 where a = 42;
+commit;
+create table u2 (a int not null, primary key (a)) engine InnoDB;
+create table u3 (a int not null, primary key (a)) engine InnoDB;
+create table u4 (a int not null, primary key (a)) engine InnoDB;
+insert into u4 values (1);
+exec sp_rename u4, u5;
+exec sp_rename u5, u6;
+insert into u6 values (2);

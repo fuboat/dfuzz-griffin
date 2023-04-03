@@ -1,0 +1,10 @@
+select @@global.sort_buffer_size;
+select @@global.sort_buffer_size;
+select @@session.sort_buffer_size;
+select @@session.sort_buffer_size;
+select @@global.sort_buffer_size;
+select @@global.sort_buffer_size;
+select @@session.sort_buffer_size;
+select case when @@sort_buffer_size = @@global.sort_buffer_size then 1 when not (@@sort_buffer_size = @@global.sort_buffer_size) then 0 end;
+select case when @@sort_buffer_size = @@local.sort_buffer_size then 1 when not (@@sort_buffer_size = @@local.sort_buffer_size) then 0 end;
+select case when @@local.sort_buffer_size = @@session.sort_buffer_size then 1 when not (@@local.sort_buffer_size = @@session.sort_buffer_size) then 0 end;

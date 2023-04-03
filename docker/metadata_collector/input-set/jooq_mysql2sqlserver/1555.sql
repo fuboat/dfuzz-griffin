@@ -1,0 +1,12 @@
+create table t1 (i1 bigint not null, d1 datetime2 null) engine InnoDB;
+insert into t1 (i1) values (1), (2), (3), (4), (5);
+select * from t1;
+select distinct d1 from t1;
+select distinct d1 from t1;
+select distinct case when (current_timestamp - d1) <= 60 then 1 when not ((current_timestamp - d1) <= 60) then 0 end from t1;
+drop table t1;
+create table t1 ([i1] bigint not null, [d1] datetime2 null default null) engine innodb;
+insert into t1 (i1) values (1), (2), (3), (4), (5);
+drop table t1;
+delete from t1;
+drop table t1;

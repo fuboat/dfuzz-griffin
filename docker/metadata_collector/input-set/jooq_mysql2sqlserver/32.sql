@@ -1,0 +1,14 @@
+create database Bug;
+create table Bug.parent (a int identity(1, 1) not null) engine INNODB;
+create table Bug.child (a int identity(1, 1) not null, constraint f foreign key (a) references Bug.parent (a)) engine INNODB;
+create database bug;
+use bug;
+create table parent (a int identity(1, 1) not null) engine innodb;
+create table child (a int identity(1, 1) not null, constraint fk foreign key (a) references parent (a)) engine innodb;
+insert into parent values (1);
+insert into child values (1);
+drop database Bug;
+select * from child;
+drop table child;
+drop table parent;
+drop database bug;

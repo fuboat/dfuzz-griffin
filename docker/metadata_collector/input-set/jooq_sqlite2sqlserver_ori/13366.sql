@@ -1,0 +1,10 @@
+create table t1 (a other, b other);
+insert into t1 values (2, 'bob');
+insert into t1 values (1, 'alice');
+insert into t1 values (3, 'claire');
+select *, (select y from (select case when x.b = 'alice' then 1 when not (x.b = 'alice') then 0 end y) [alias_11936751]) from (select * from t1) x;
+select b from (select * from t1) x where (select y from (select case when x.b = 'alice' then 1 when not (x.b = 'alice') then 0 end y) [alias_11936751]) = 0;
+select b from (select top 9223372036854775807 * from t1 order by a) x where (select y from (select (cast(a as varchar(max)) + cast(b as varchar(max))) y from t1 where t1.b = x.b) [alias_63156295]) = (cast(x.a as varchar(max)) + cast(x.b as varchar(max)));
+select b from (select top 9223372036854775807 * from t1 order by a) x where (select y from (select (cast(a as varchar(max)) + cast(b as varchar(max))) y from t1 where t1.b = x.b) [alias_63156295]) = ('2' + cast(x.b as varchar(max)));
+create table t2 (a other);
+insert into t2 values (1);

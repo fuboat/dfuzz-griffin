@@ -1,0 +1,10 @@
+create table t1 (a TEXT, b TEXT);
+insert into t1 values (1, 2);
+insert into t1 values (3, 4);
+insert into t1 values (5, 6);
+select count(*) from sqlite_master;
+select * from t1;
+select count(*) from sqlite_master;
+create table t12 (a TEXT, b TEXT);
+insert into t12 values (1, 2);
+create trigger tr12 on t12 after update as begin begin update t12 set a = (new.a + 1), b = (new.b + 1); end; end;;

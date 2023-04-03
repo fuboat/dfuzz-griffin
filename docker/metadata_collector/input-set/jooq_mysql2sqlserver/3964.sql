@@ -1,0 +1,14 @@
+create index idx1 on t1(value);
+truncate table t1;
+drop table t1;
+create index idx1 on t1(value);
+drop index idx1 on t1;
+drop table t1;
+create index idx1 on t1(value);
+drop table t1;
+create index idx1 on t1(value);
+insert into t1 (value) values ('example, a column that uses the latin1 character'), ('collation of latin1_bin to make it case sensitive');
+drop table t1;
+create index idx1 on t1(value);
+insert into t1 (value) values ('example, a column that uses the latin1 character'), ('collation of latin1_bin to make it case sensitive');
+drop table t1;

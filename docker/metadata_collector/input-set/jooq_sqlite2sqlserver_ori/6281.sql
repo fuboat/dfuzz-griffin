@@ -1,0 +1,10 @@
+create table t (a other, b other);
+insert into t values (1, 2);
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't' and type <> 'trigger') order by rowid;

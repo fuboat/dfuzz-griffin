@@ -1,0 +1,13 @@
+create table ta (a TEXT, aa TEXT);
+create table tb (b TEXT, bb TEXT);
+update ta set a = 'A';
+save transaction one;
+update tb set b = 'B';
+rollback transaction one;
+save transaction two;
+update tb set b = upper(b);
+rollback transaction two;
+rollback transaction one;
+rollback;
+select a from ta;
+select b from tb;

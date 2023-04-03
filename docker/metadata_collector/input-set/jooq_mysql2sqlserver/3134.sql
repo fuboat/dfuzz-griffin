@@ -1,0 +1,14 @@
+insert into t1 values (10);
+insert into t1 values (null), (null), (null);
+insert into t2 values (5, 0);
+select * from t1 order by a;
+select * from t2 order by b;
+select * from t1 order by a;
+select * from t2 order by b;
+create table t3 (a int, unique (a));
+create table t1 (b int not null, primary key (b)) engine INNODB;
+create table t2 (a int not null, b int, primary key (a), foreign key (b) references t1 (b)) engine INNODB;
+insert into t1 (b) values (1);
+insert into t2 (a, b) values (1, 1);
+delete from t1;
+select count(*) from t1;

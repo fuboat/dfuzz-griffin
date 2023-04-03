@@ -1,0 +1,17 @@
+create table t1 (a int not null, b varchar(100) not null, primary key (a, b)) engine innodb;
+create table t2 (a int not null, primary key (a)) engine myisam;
+insert into t1 values (2, [first]);
+insert into t2 values (2);
+insert into t1 values (2, [second]);
+commit;
+insert into t2 values (3);
+commit;
+select * from t1 order by a, b;
+select * from t2 order by a;
+commit;
+commit;
+commit;
+select * from t1 order by a, b;
+commit;
+create table t3 (a int not null, b varbinary(8192), primary key (a)) engine MyISAM;
+insert into t3 values (10, '');

@@ -1,0 +1,18 @@
+create table t1 (a TEXT, b TEXT, c TEXT);
+insert into t1 values (1, 2, 3), (100, 50, 75), (-11, 22, -33);
+drop view v1a;
+select * from [temp].sqlite_master where (tbl_name = 'v1a' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'v1a' and type <> 'trigger') order by rowid;
+drop view v1b;
+select * from [temp].sqlite_master where (tbl_name = 'v1b' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'v1b' and type <> 'trigger') order by rowid;
+delete from t1;
+create table t2 (x TEXT);
+select * from t1;
+select * from t2;
+drop trigger r1;
+select * from t1, t2;
+delete from t1;
+delete from t2;
+select * from t1;
+select * from t2;

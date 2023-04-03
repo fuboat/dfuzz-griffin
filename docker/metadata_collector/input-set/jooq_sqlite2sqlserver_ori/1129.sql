@@ -1,0 +1,16 @@
+create table Table1 (col text not null, primary key (col));
+select * from [db2].sqlite_master order by rowid;
+select * from [db2].sqlite_master order by rowid;
+create table db2.Table2 (col1 int, col2 int, col3 int, col4 other);
+select * from [db2].sqlite_master where (tbl_name = 'Table2' and type <> 'trigger') order by rowid;
+select * from [db2].sqlite_master where (tbl_name = 'Table2' and type <> 'trigger') order by rowid;
+create unique index idx_col1_unique on Table2(col1);
+select * from [db2].sqlite_master where (name = 'idx_col1_unique' and type = 'index') order by rowid;
+select * from [db2].sqlite_master where (name = 'idx_col1_unique' and type = 'index') order by rowid;
+create unique index idx_col23_unique on Table2(col2, col3);
+select * from [db2].sqlite_master where (name = 'idx_col23_unique' and type = 'index') order by rowid;
+select * from [db2].sqlite_master where (name = 'idx_col23_unique' and type = 'index') order by rowid;
+create index idx_col2 on Table2(col2);
+select * from [db2].sqlite_master where (name = 'idx_col2' and type = 'index') order by rowid;
+select * from [db2].sqlite_master where (name = 'idx_col2' and type = 'index') order by rowid;
+insert into Table2 values (1, 2, 3, 4);

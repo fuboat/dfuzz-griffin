@@ -1,0 +1,14 @@
+create table t1 (id int, value text);
+create table t2 (ctx int, id int, value text);
+insert into t1 values (1, 'try');
+insert into t2 values (1, 1, 'good');
+insert into t2 values (2, 2, 'evil');
+select * from t2 left outer join t1 on t1.id = t2.ctx where t1.value is null;
+select rowid, * from t2 where 1 <> 0;
+select rowid, * from t1 where (1 <> 0 and id = 1);
+select rowid, * from t1 where (1 <> 0 and id = 2);
+select rowid, * from t2 where 1 <> 0;
+select rowid, * from t1 where (1 <> 0 and id = 1);
+select rowid, * from t1 where (1 <> 0 and id = 2);
+select rowid, * from t1 where (1 <> 0 and id = 1);
+select rowid, * from t1 where (1 <> 0 and id = 2);

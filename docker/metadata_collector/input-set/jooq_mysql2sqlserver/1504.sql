@@ -1,0 +1,17 @@
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_buffer_page;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_buffer_page_lru;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_buffer_pool_stats;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_cmp;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_cmp_per_index;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_cmp_per_index_reset;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_cmp_reset;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_cmpmem;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_cmpmem_reset;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_ft_being_deleted;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_ft_config;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_ft_deleted;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_ft_index_cache;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_ft_index_table;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_metrics;
+select case when count(*) > -1 then 1 when not (count(*) > -1) then 0 end from d_trx;
+create database test;

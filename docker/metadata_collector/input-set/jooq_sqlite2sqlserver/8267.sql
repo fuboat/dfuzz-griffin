@@ -1,0 +1,10 @@
+begin transaction;
+create table t1 (a TEXT, c TEXT);
+insert into t1 values ('aa', 111);
+insert into t1 values ('BB', 660);
+insert into t1 values ('CC', 938);
+insert into t1 values ('dd', 979);
+commit;
+create index i1 on t1(((a) collate nocase));
+create table seps (x TEXT);
+insert into seps (x) values ('1'), ('22'), ('333'), ('4444');

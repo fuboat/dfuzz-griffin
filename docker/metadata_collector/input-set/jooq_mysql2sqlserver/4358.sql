@@ -1,0 +1,13 @@
+insert into t1 (f1) values (1), (1);
+drop table t1;
+insert into t1 (f1) values (1);
+select * from t1;
+rollback;
+drop table t1;
+create table t1 (f1 int, f2 as f1) engine InnoDB;
+insert into t1 (f1) values (1);
+insert into t1 (f1) values (1);
+rollback;
+drop table t1;
+create table t1 (f1 char(100), f2 as f1) engine InnoDB;
+drop table t1;

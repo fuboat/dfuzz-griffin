@@ -1,0 +1,12 @@
+create table t1 (a other, b other, c other, d other);
+create index t1x on t1(a, b);
+insert into t1 (a, b, c, d) values (1, 2, 0, 0), (3, 4, 0, 0), (5, 6, 0, 0);
+create table t2 (w other, x other, y other, z other);
+create index t2x on t2(w, x);
+insert into t2 (w, x, y, z) values (1, 2, 11, 22), (8, 9, 88, 99), (3, 5, 33, 55), (5, 6, 55, 66);
+select *, '|' from t1 order by a;
+update t1 set c = [v0], d = [v1] from (select y, z from t2 where (w = a and x = b)) [t] ([v0], [v1]);
+update t1 set c = [v0], d = [v1] from (select y, z from t2 where w = a) [t] ([v0], [v1]);
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (a other, b other);
+insert into t1 values (1, 2);

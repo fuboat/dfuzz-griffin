@@ -1,0 +1,12 @@
+select [This is mysqltest's connection 'con1'];
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select replicate('.', (1 - 1));
+select substring_index('master,', ',', 1);
+select substring('master,', (len('master') + 2), 2147483647);

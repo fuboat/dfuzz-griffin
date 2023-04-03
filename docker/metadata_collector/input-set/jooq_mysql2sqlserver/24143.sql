@@ -1,0 +1,15 @@
+select [This is mysqltest's connection 'master'];
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select replicate('.', (3 - 1));
+select substring_index('server_1,server_1,default,', ',', 1);
+select substring('server_1,server_1,default,', (len('server_1') + 2), 2147483647);
+select case when @@binlog_format like 'ROW' then 1 when not (@@binlog_format like 'ROW') then 0 end;
+select case when @@GLOBAL.transaction_write_set_extraction = 'OFF' then 1 when not (@@GLOBAL.transaction_write_set_extraction = 'OFF') then 0 end;
+select case when @@GLOBAL.replica_parallel_workers <> 0 then 1 when not (@@GLOBAL.replica_parallel_workers <> 0) then 0 end;

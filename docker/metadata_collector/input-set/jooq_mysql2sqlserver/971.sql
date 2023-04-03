@@ -1,0 +1,14 @@
+create table definer_user (f1 int, trigger_user varchar(100)) engine InnoDB;
+create table definer_current_user (f1 int, trigger_user varchar(100)) engine InnoDB;
+create table definer_default (f1 int, trigger_user varchar(100)) engine InnoDB;
+select case when DEFINER = 'root@localhost' then 1 when not (DEFINER = 'root@localhost') then 0 end from INFORMATION_SCHEMA.TRIGGERS where TRIGGER_NAME = 'definer_root';
+select case when DEFINER = 'user1@%' then 1 when not (DEFINER = 'user1@%') then 0 end from INFORMATION_SCHEMA.TRIGGERS where TRIGGER_NAME = 'definer_user';
+select case when trigger_user = 'user1@%' then 1 when not (trigger_user = 'user1@%') then 0 end from definer_user;
+insert into definer_current_user (f1) values (1);
+select case when DEFINER = 'root@localhost' then 1 when not (DEFINER = 'root@localhost') then 0 end from INFORMATION_SCHEMA.TRIGGERS where TRIGGER_NAME = 'definer_current_user';
+select case when trigger_user = 'root@localhost' then 1 when not (trigger_user = 'root@localhost') then 0 end from definer_current_user;
+insert into definer_default (f1) values (1);
+select case when DEFINER = 'root@localhost' then 1 when not (DEFINER = 'root@localhost') then 0 end from INFORMATION_SCHEMA.TRIGGERS where TRIGGER_NAME = 'definer_default';
+select case when trigger_user = 'root@localhost' then 1 when not (trigger_user = 'root@localhost') then 0 end from definer_default;
+drop table definer_user;
+drop table definer_default;

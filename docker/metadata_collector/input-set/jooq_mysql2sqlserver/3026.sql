@@ -1,0 +1,12 @@
+create table t1 (id int not null, c1 int default 10, c2 varchar(20) default 'holiday', primary key (id)) engine innodb;
+insert into t1 values (1, 12345, 'abcde'), (2, default, default), (3, 23456, 'xyzab');
+alter table t1 add d1 datetime2 not null default current_timestamp;
+select * from t1;
+select * from t1;
+select * from t1;
+drop table t1;
+insert into t4 values (1, 1), (2, 2), (3, 3);
+select * from t4;
+select * from t4;
+select * from t4;
+drop table t4;

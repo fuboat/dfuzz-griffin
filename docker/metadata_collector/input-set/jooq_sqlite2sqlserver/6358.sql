@@ -1,0 +1,6 @@
+create table log_entry (col1 TEXT);
+create view ttt as with xyz(x) as (select col1 from log_entry) select x from xyz;
+select sql from sqlite_master;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master;

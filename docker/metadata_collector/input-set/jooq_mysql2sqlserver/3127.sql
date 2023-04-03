@@ -1,0 +1,14 @@
+create database db2;
+create database db3;
+create table t1 (a int);
+create table t2 (a int);
+create table t3 (a int);
+use db1;
+insert into t1 values (1);
+use db2;
+insert into t2 values (2);
+use db3;
+insert into t3 values (3);
+begin try drop database db1 end try begin catch if error_number() != 2714 throw; end catch;
+begin try drop database db2 end try begin catch if error_number() != 2714 throw; end catch;
+begin try drop database db3 end try begin catch if error_number() != 2714 throw; end catch;

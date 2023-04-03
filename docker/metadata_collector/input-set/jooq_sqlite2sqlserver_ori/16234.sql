@@ -1,0 +1,11 @@
+create table p (id int not null, uid varchar(36), t int, primary key (id));
+create table pa (id int not null, a_uid varchar(36), primary key (id));
+create table a (id int not null, uid varchar(36), t int, primary key (id));
+insert into pa values (1, '1234');
+insert into pa values (2, '2345');
+insert into p values (3, '1234', 97);
+insert into p values (4, '1234', 98);
+insert into a values (5, '1234', 98);
+insert into a values (6, '1234', 99);
+select distinct pa.id, p.id, a.id from pa left outer join p on p.uid = '1234' left outer join a on a.uid = pa.a_uid where a.t = p.t;
+select distinct pa.id, p.id, a.id from pa left outer join p on p.uid = '1234' left outer join a on (a.uid = pa.a_uid and a.t = p.t) order by 1, 2, 3;

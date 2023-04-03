@@ -1,0 +1,12 @@
+select @global_start_value;
+select @@global.slave_compressed_protocol;
+select @@slave_compressed_protocol;
+select @@global.slave_compressed_protocol;
+select @@global.slave_compressed_protocol;
+select @@global.slave_compressed_protocol;
+select @@global.slave_compressed_protocol;
+select @@global.slave_compressed_protocol;
+select @@global.slave_compressed_protocol;
+select @@global.slave_compressed_protocol;
+select @@global.slave_compressed_protocol;
+select @@global.slave_compressed_protocol;

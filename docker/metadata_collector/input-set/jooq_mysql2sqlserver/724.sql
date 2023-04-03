@@ -1,0 +1,14 @@
+truncate table performance_schema.setup_actors;
+select * from performance_schema.setup_actors;
+select * from performance_schema.setup_actors where user = '%';
+insert into performance_schema.setup_actors (user, host) values ('Joe', 'localhost');
+insert into performance_schema.setup_actors (user, host) values ('Joe', '%');
+insert into performance_schema.setup_actors (user, host) values ('%', 'server1');
+insert into performance_schema.setup_actors (user, host) values ('%', '%');
+select * from performance_schema.setup_actors order by USER, HOST;
+select * from performance_schema.setup_actors order by USER, HOST;
+delete from performance_schema.setup_actors where (user = 'Joe' and host = 'localhost');
+select * from performance_schema.setup_actors order by USER, HOST;
+delete from performance_schema.setup_actors;
+select * from performance_schema.setup_actors order by USER, HOST;
+delete from performance_schema.setup_actors where (user = 'user_name_len_22_01234' and host = 'localhost');

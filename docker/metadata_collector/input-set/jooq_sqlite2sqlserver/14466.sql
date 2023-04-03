@@ -1,0 +1,12 @@
+create table t1 (x TEXT);
+insert into t1 values ('Leonard');
+insert into t1 values ('Arthur');
+commit;
+select * from t1;
+select * from t1 order by x;
+insert into t1 values ('Julius Henry');
+select * from t1;
+insert into t1 values ('Karl');
+select * from t1 order by x;
+delete from t1;
+select * from t1;

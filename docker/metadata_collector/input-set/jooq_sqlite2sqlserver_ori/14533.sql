@@ -1,0 +1,14 @@
+create table t1 (a other, b other);
+insert into t1 values (1, 2);
+insert into t1 values (11, 12);
+create table t2 (b other, c other);
+insert into t2 values (2, 3);
+insert into t2 values (22, 23);
+select * from t1 join t2 on t1.b = t2.b;
+select * from t1 join t2 x on t1.b = x.b;
+select * from t1 join (select * from t2) x on t1.b = x.b;
+create table t3 (m other, a other);
+insert into t3 values ('one', 1);
+insert into t3 values ('two', 2);
+select * from t3 join (select * from t1 join t2 on 1 = 1) x on t3.a = x.a;
+select * from t3 join (select * from t1 join t2 on t1.b = t2.b) x on t3.a = x.a;

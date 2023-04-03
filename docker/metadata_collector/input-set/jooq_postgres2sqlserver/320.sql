@@ -1,0 +1,11 @@
+create schema testxmlschema;
+create table testxmlschema.test1 (a int, b text);
+insert into testxmlschema.test1 values (1, 'one'), (2, 'two'), (-1, null);
+create type testxmldomain from varchar(max);
+create table testxmlschema.test2 (z int, y varchar(500), x char(6), w numeric(9, 2), v smallint, u bigint, t real, s time, r datetime2, q date, p xml, o testxmldomain, n bit, m varbinary(max), aaa text);
+alter table testxmlschema.test2 drop column aaa;
+insert into testxmlschema.test2 values (55, 'abc', 'def', 98.6, 2, 999, 0, '21:07', '2009-06-08 21:07:30', '2009-06-08', null, 'ABC', 1, 'XYZ');
+create type testboolxmldomain from bit;
+create type testdatexmldomain from date;
+select 1 c1, cast(1 as testboolxmldomain) c2, cast('2013-02-21' as date) c3, cast('2013-02-21' as testdatexmldomain) c4 into testxmlschema.test3;
+select xmlforest(c1, c2, c3, c4) from testxmlschema.test3;

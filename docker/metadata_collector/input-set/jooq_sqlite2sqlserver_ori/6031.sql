@@ -1,0 +1,13 @@
+create table q (s varchar(max), id varchar(max) not null, constraint pk_q primary key (id));
+select * from q;
+select * from q where id = 'id.1';
+select * from q;
+delete from q where rowid = 1;
+select * from q;
+create table t1 (a other, b other);
+create table t2 (c other, d other);
+insert into t1 values (1, 2);
+insert into t2 values (3, 4);
+insert into t2 values (5, 6);
+select case when c = 5 then b else null end b, c, d from t1, t2;
+delete from t1;

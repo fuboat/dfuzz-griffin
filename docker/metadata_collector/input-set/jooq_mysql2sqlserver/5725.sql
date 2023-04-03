@@ -1,0 +1,7 @@
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = [User lock] and info = [update t1 set n = 2 and get_lock('mysqltest_lock', 100)]);
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = [User lock] and info = [select n from t1 where get_lock('mysqltest_lock', 100)]);
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = [User lock] and info = [select a from t1 where get_lock('mysqltest_lock', 100)]);
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = [User lock] and info = [select c from t2 where get_lock('mysqltest_lock', 100)]);
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = [Waiting for global read lock] and info = [FLUSH TABLES WITH READ LOCK]);
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = [Waiting for global read lock] and info = [FLUSH TABLES WITH READ LOCK]);
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = [User lock] and info = [select * from t1 where get_lock('mysqltest_lock', 100)]);

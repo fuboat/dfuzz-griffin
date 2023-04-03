@@ -1,0 +1,15 @@
+create table hash_split_heap (keycol int);
+with a(a) as (select 1 union all select (a + 1) from a where a < 500) insert into hash_split_heap select 1 from (select a from a) a;
+create index hash_split_index on hash_split_heap(keycol);
+with a(a) as (select 1 union all select (a + 1) from a where a < 5000) insert into hash_split_heap select 1 from (select a from a) a;
+delete from hash_split_heap where keycol = 1;
+with a(a) as (select 1 union all select (a + 1) from a where a < 25000) insert into hash_split_heap select (a / 2) from (select a from a) a;
+drop table hash_split_heap;
+create global temporary table hash_temp_heap (x int, y int);
+insert into hash_temp_heap values (1, 1);
+create index hash_idx on hash_temp_heap(x);
+drop table hash_temp_heap cascade;
+create table hash_heap_float4 (x float4, y int);
+insert into hash_heap_float4 values (1.1, 1);
+create index hash_idx on hash_heap_float4(x);
+drop table hash_heap_float4 cascade;

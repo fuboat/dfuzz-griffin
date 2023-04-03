@@ -1,0 +1,13 @@
+select @start_value;
+select @@big_tables;
+select @@big_tables;
+select @@big_tables;
+select @@global.big_tables;
+select @@big_tables;
+select @@big_tables;
+select @@big_tables;
+select @@big_tables;
+select case when @@big_tables = @@session.big_tables then 1 when not (@@big_tables = @@session.big_tables) then 0 end;
+select case when (@@big_tables = @@local.big_tables and @@local.big_tables = @@session.big_tables) then 1 when not (@@big_tables = @@local.big_tables and @@local.big_tables = @@session.big_tables) then 0 end;
+select @@big_tables;
+select @@big_tables;

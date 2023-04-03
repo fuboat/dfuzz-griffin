@@ -1,0 +1,15 @@
+create table t1 (c1 varchar(10) not null, primary key (c1));
+insert into t1 (c1) values ('abc');
+insert into t1 (c1) values ('def');
+select * from t1;
+drop table t1;
+create table t1 (c1 binary(10) not null, primary key (c1));
+insert into t1 (c1) values ('abc');
+insert into t1 (c1) values ('def');
+select * from t1;
+drop table t1;
+create table t1 (c1 varbinary(10) not null, primary key (c1));
+insert into t1 (c1) values ('abc');
+insert into t1 (c1) values ('def');
+select * from t1;
+drop table t1;

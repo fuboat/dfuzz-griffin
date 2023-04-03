@@ -1,0 +1,13 @@
+select @session_start_value;
+select @@session.foreign_key_checks;
+select @@foreign_key_checks;
+select @@session.foreign_key_checks;
+select @@session.foreign_key_checks;
+select @@session.foreign_key_checks;
+select @@global.foreign_key_checks;
+select @@session.foreign_key_checks;
+select @@session.foreign_key_checks;
+select @@session.foreign_key_checks;
+select @@session.foreign_key_checks;
+select @@session.foreign_key_checks;
+select @@session.foreign_key_checks;

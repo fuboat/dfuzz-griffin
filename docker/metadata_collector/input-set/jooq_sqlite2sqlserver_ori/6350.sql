@@ -1,0 +1,16 @@
+create table c2 (x other, foreign key (x) references p1);
+create table c3 (x other, foreign key (x) references p1 (a));
+exec sp_rename p1, p2;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master where name like 'c%';
+exec sp_rename p2, p3;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+exec sp_rename p3, p2;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+exec sp_rename p2, p3;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master where name like 'c%';

@@ -1,0 +1,11 @@
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+create table t1 (a TEXT, b TEXT);
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+create table t1b (x text not null, y TEXT, primary key (x));
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1b' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1b' and type <> 'trigger') order by rowid;
+create table t2 (a TEXT, b TEXT);
+insert into t2 values (1, 2);
+select * from t2;

@@ -1,0 +1,10 @@
+create table path_tbl (f1 path);
+insert into path_tbl values ('[(1,2),(3,4)]');
+insert into path_tbl values (' ( ( 1 , 2 ) , ( 3 , 4 ) ) ');
+insert into path_tbl values ('[ (0,0),(3,0),(4,5),(1,6) ]');
+insert into path_tbl values ('((1,2) ,(3,4 ))');
+insert into path_tbl values ('1,2 ,3,4 ');
+insert into path_tbl values (' [1,2,3, 4] ');
+insert into path_tbl values ('((10,20))');
+insert into path_tbl values ('[ 11,12,13,14 ]');
+insert into path_tbl values ('( 11,12,13,14) ');

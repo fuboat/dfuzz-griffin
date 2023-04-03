@@ -1,0 +1,18 @@
+commit;
+begin transaction;
+commit;
+create table t2 (f1 int);
+drop table t2;
+begin transaction;
+commit;
+create table t1 (f1 int not null, primary key (f1));
+insert into t1 values (1);
+begin transaction;
+insert into t1 values (2);
+commit;
+drop table t1;
+create table t1 (f1 int not null, primary key (f1));
+insert into t1 values (1);
+begin transaction;
+insert into t1 values (2);
+commit;

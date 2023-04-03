@@ -1,0 +1,11 @@
+create table t (f int) engine INNODB;
+insert into t values (10);
+drop table t;
+select @a;
+create table t (f int) engine INNODB;
+insert into t values (10);
+insert into t values (20);
+select * from t;
+delete from t where f = 20;
+select * from t;
+select * from t;

@@ -1,0 +1,10 @@
+ create table test(a integer);
+ insert into test values (42);
+ SELECT (a*2)+(a*2) FROM test ;
+ SELECT (a*2)+(a*2)+(a*2)+(a*2)+(a*2) FROM test ;
+ SELECT (a*2)+(a*2)+(a*2)+(a*2)+(a*2), a FROM test ;
+ SELECT SUM((a*2)+(a*2)+(a*2)+(a*2)+(a*2)) FROM test ;
+ SELECT a, SUM((a*2)+(a*2)+(a*2)+(a*2)+(a*2)) FROM test GROUP BY a ;
+ SELECT * FROM test WHERE ((a*2)+(a*2))>100 ;
+ SELECT * FROM test WHERE ((a*2)+(a*2)+(a*2)+(a*2)+(a*2))>400 ;
+ create table test2(a VARCHAR);

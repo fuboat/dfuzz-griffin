@@ -1,0 +1,14 @@
+create table t2 (a int, b varchar(10));
+select * from t2;
+drop table t2;
+create table t2 (a int, b varchar(10));
+select * from t2;
+drop table t2;
+create table t1 (a int);
+drop table t1;
+create table t1 (a int, b varchar(10));
+insert into t1 values (10, 'Tbl-t1.b0');
+drop table t1;
+create table t1 (a int, b varchar(10));
+insert into t1 values (10, 'Tbl-t1.b0');
+drop table t1;

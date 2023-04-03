@@ -1,0 +1,14 @@
+create table t1 (a TEXT, b TEXT, c TEXT);
+create table t2 (a TEXT, b TEXT, c TEXT);
+insert into t1 values (1, 2, 3);
+insert into t1 select (cast(a as varchar(max)) + cast(a as varchar(max))), (cast(b as varchar(max)) + cast(b as varchar(max))), (cast(c as varchar(max)) + cast(c as varchar(max))) from t1;
+update t1 set a = a, b = b, c = c;
+drop table t2;
+rollback;
+update t1 set a = a, b = b, c = c;
+drop table t2;
+rollback;
+drop table t1;
+drop table t2;
+create table t1 (x TEXT);
+drop table t1;

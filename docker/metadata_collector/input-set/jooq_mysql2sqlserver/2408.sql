@@ -1,0 +1,17 @@
+select case when @@global.max_binlog_stmt_cache_size = 4294967295 then 1 when not (@@global.max_binlog_stmt_cache_size = 4294967295) then 0 end;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select @@global.max_binlog_stmt_cache_size;
+select case when @@max_binlog_stmt_cache_size = @@global.max_binlog_stmt_cache_size then 1 when not (@@max_binlog_stmt_cache_size = @@global.max_binlog_stmt_cache_size) then 0 end;
+select @@max_binlog_stmt_cache_size;

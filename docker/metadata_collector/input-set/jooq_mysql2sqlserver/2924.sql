@@ -1,0 +1,12 @@
+create table t1 (id int identity(1, 1) not null, val text, primary key (id));
+insert into t1 values (null, 'a');
+insert into t1 values (null, 'b');
+insert into t1 values (null, 'c');
+insert into t1 values (null, 'd');
+select * from t1 order by val;
+select @@SESSION.query_prealloc_size;
+select @@SESSION.query_prealloc_size;
+select @@SESSION.query_prealloc_size;
+select @@SESSION.query_prealloc_size;
+select @@GLOBAL.query_prealloc_size;
+drop table t1;

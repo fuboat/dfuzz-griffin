@@ -1,0 +1,14 @@
+ create table students (course VARCHAR, type VARCHAR);
+ select 1 from students group by ();
+ select count(*) from students group by ();
+ select course, type, count(*) from students group by course, type order by 1, 2, 3;
+ select course, count(*) from students group by (), course, () ORDER BY 1;
+ select count(*), course, type 	from students 	group by grouping sets ((course), (type)) 	order by 1, 2, 3;
+ select count(*), course, type 	from students 	group by grouping sets (course), grouping sets(type) 	order by 1, 2, 3;
+ select count(*), course, type 	from students 	group by course, grouping sets(type) 	order by 1, 2, 3;
+ select count(*), course, type 	from students 	group by course, grouping sets(type, ()) 	order by 1, 2, 3;
+ select count(*), course, type 	from students 	group by grouping sets((course, type), (course)) 	order by 1, 2, 3;
+ select count(*), course, type         from students         group by grouping sets ((course), (), (type))         order by 1, 2, 3;
+ select count(*), course, type         from students         group by grouping sets(course, ()), grouping sets(type)         order by 1, 2, 3;
+ select count(*), course, type         from students         group by grouping sets(course, ()), type         order by 1, 2, 3;
+ select count(*), course, type         from students         group by grouping sets((course, type), (type))         order by 1, 2, 3;

@@ -1,0 +1,3 @@
+select case when upper(@@default_storage_engine) = 'INNODB' then 1 when not (upper(@@default_storage_engine) = 'INNODB') then 0 end;
+select case when charindex('materialization', @@optimizer_switch) > 0 then 1 when not (charindex('materialization', @@optimizer_switch) > 0) then 0 end;
+select case when charindex('materialization', @@optimizer_switch) > 0 then 1 when not (charindex('materialization', @@optimizer_switch) > 0) then 0 end;

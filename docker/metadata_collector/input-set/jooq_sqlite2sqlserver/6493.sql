@@ -1,0 +1,12 @@
+create table t1 (x TEXT, y TEXT);
+create table t2 (a TEXT, b TEXT);
+create trigger tr1 on t1 after insert as begin begin select t1.x, * from t1, t2; insert into t2 values (new.x, new.y); end; end;;
+insert into t1 values (1, 1);
+exec sp_rename t1, t11;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+insert into t11 values (2, 2);
+exec sp_rename t2, t22;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+insert into t11 values (3, 3);

@@ -1,0 +1,14 @@
+select case when 'abcxyz' like 'ABC%' then 1 when not ('abcxyz' like 'ABC%') then 0 end;
+select case when 'abc%xyz' like 'ABC\%x%' escape '\' then 1 when not ('abc%xyz' like 'ABC\%x%' escape '\') then 0 end;
+select case when 'abc%xyz' like 'ABC\%X%' escape '\' then 1 when not ('abc%xyz' like 'ABC\%X%' escape '\') then 0 end;
+select case when 'ABCxyz' like 'ABC%' then 1 when not ('ABCxyz' like 'ABC%') then 0 end;
+select case when 'ABC%xyz' like 'ABC\%x%' escape '\' then 1 when not ('ABC%xyz' like 'ABC\%x%' escape '\') then 0 end;
+select case when 'abcxyz' like 'ABC%' then 1 when not ('abcxyz' like 'ABC%') then 0 end;
+select case when 'abc%xyz' like 'ABC\%X%' escape '\' then 1 when not ('abc%xyz' like 'ABC\%X%' escape '\') then 0 end;
+select case when 'ABCxyz' like 'ABC%' then 1 when not ('ABCxyz' like 'ABC%') then 0 end;
+select case when 'ABC%xyz' like 'ABC\%X%' escape '\' then 1 when not ('ABC%xyz' like 'ABC\%X%' escape '\') then 0 end;
+select case when 'abcxyz' not like 'ABC%' then 1 when not ('abcxyz' not like 'ABC%') then 0 end;
+select case when 'abcxyz' not like 'abc%' then 1 when not ('abcxyz' not like 'abc%') then 0 end;
+select case when 'abdxyz' not like 'abc%' then 1 when not ('abdxyz' not like 'abc%') then 0 end;
+select case when 'abcxyz' not like null then 1 when not ('abcxyz' not like null) then 0 end;
+select case when null not like 'ABC%' then 1 when not (null not like 'ABC%') then 0 end;

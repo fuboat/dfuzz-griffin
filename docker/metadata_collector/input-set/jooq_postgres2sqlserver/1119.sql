@@ -1,0 +1,2 @@
+create table foo (a text);
+insert into foo values ('hello');

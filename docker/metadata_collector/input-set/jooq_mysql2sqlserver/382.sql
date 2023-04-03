@@ -1,0 +1,14 @@
+select @@global.collation_server;
+select @@session.collation_server;
+select @@collation_server, @@character_set_server;
+use db1;
+create table t1 (a char(20));
+create table t2 (a char(10));
+select * from t1 order by a;
+select * from t1 order by a;
+alter table t1 add primary key (a);
+select * from t1 order by a;
+alter table t1 drop primary key;
+alter table t1 add primary key (a);
+select * from t1 order by a;
+drop database db1;

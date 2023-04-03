@@ -1,0 +1,2 @@
+create table t1 (x TEXT);
+insert into t1 (x) values ('varint32-01234567890123456789012345678901234567890123456789');

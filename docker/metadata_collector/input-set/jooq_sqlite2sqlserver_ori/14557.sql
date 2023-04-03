@@ -1,0 +1,10 @@
+create table t1 (x other);
+insert into t1 select x from t1;
+delete from t1 where rowid > 202;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+delete from t1 where rowid in (10, 11, 12);
+select count(*) from t1;
+rollback;

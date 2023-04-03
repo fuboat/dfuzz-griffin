@@ -1,0 +1,2 @@
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.innodb_trx where (trx_query = 'INSERT INTO t1 VALUES (1)' and trx_operation_state = 'inserting' and trx_state = 'LOCK WAIT');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (info = [DROP TABLE t1] and state = [Waiting for table metadata lock]);

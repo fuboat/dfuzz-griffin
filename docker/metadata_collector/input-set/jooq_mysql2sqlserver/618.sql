@@ -1,0 +1,17 @@
+select @start_value;
+select @@global.delayed_insert_timeout;
+select case when @@global.delayed_insert_timeout = 300 then 1 when not (@@global.delayed_insert_timeout = 300) then 0 end;
+select @@global.delayed_insert_timeout;
+select @@global.delayed_insert_timeout;
+select @@global.delayed_insert_timeout;
+select @@global.delayed_insert_timeout;
+select @@global.delayed_insert_timeout;
+select @@global.delayed_insert_timeout;
+select @@global.delayed_insert_timeout;
+select @@global.delayed_insert_timeout;
+select @@global.delayed_insert_timeout;
+select @@global.delayed_insert_timeout;
+select case when @@delayed_insert_timeout = @@global.delayed_insert_timeout then 1 when not (@@delayed_insert_timeout = @@global.delayed_insert_timeout) then 0 end;
+select @@delayed_insert_timeout;
+select @@global.delayed_insert_timeout;
+select @@global.delayed_insert_timeout;

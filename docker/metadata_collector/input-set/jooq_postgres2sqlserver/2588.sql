@@ -1,0 +1,15 @@
+create table customer (cid int not null, name text not null, tel text, passwd text, primary key (cid));
+create table credit_card (cid int, cnum text, climit int, foreign key (cid) references customer (cid));
+create table credit_usage (cid int, ymd date, usage int, foreign key (cid) references customer (cid));
+insert into customer values (101, 'regress_alice', '+81-12-3456-7890', 'passwd123'), (102, 'regress_bob', '+01-234-567-8901', 'beafsteak'), (103, 'regress_eve', '+49-8765-43210', 'hamburger');
+insert into credit_card values (101, '1111-2222-3333-4444', 4000), (102, '5555-6666-7777-8888', 3000), (103, '9801-2345-6789-0123', 2000);
+insert into credit_usage values (101, '2011-09-15', 120), (101, '2011-10-05', 90), (101, '2011-10-18', 110), (101, '2011-10-21', 200), (101, '2011-11-10', 80), (102, '2011-09-22', 300), (102, '2011-10-12', 120), (102, '2011-10-28', 200), (103, '2011-10-15', 480);
+create view my_property_normal as select * from customer where name = current_user;
+create view my_credit_card_normal as select * from customer l join credit_card r on 1 = 1 where l.name = current_user;
+create view my_credit_card_usage_normal as select * from my_credit_card_secure l join credit_usage r on 1 = 1;
+grant select on my_property_normal to public;
+grant select on my_property_secure to public;
+grant select on my_credit_card_normal to public;
+grant select on my_credit_card_secure to public;
+grant select on my_credit_card_usage_normal to public;
+grant select on my_credit_card_usage_secure to public;

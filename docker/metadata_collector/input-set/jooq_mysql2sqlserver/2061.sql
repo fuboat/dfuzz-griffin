@@ -1,0 +1,17 @@
+create database foo;
+alter table t0 add constraint CHK_t0_t check (t < 100);
+alter table t0 drop constraint CHK_t0_t;
+alter table t0 add check (t < 50);
+alter table t1 drop constraint CHK_tt;
+alter table t1 add constraint CHK_new_ check (t > tt);
+drop table t0;
+drop table t1;
+drop table t2;
+drop table t3;
+drop database foo;
+create database db;
+use db;
+create table t1 (a int, b int, check (b > 0));
+insert into t1 values (1, 2), (2, 3);
+select a from t1;
+drop database db;

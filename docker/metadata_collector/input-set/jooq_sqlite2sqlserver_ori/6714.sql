@@ -1,0 +1,16 @@
+create table t1 (a other not null, b other not null, primary key (a, b));
+insert into t1 values (1, 1), (1, 2);
+create table t2 (x other not null, y other not null, primary key (x, y));
+insert into t2 values (3, 3), (4, 4);
+select a, x from t1, t2 order by 1, 2;
+select a, x from t1 cross join t2 order by 1, 2;
+select a, x from t2 cross join t1 order by 1, 2;
+create table t3 (a other);
+insert into t3 values (1), (1);
+create index t3a on t3(a);
+create table t4 (x other);
+insert into t4 values (3), (4);
+create index t4x on t4(x);
+select a, x from t3, t4 order by 1, 2;
+select a, x from t3 cross join t4 order by 1, 2;
+select a, x from t4 cross join t3 order by 1, 2;

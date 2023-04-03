@@ -1,0 +1,1 @@
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from information_schema.processlist where (state = [Waiting for table metadata lock] and info = [select event_object_table, trigger_name from information_schema.triggers where event_object_schema='mysqltest']);

@@ -1,0 +1,12 @@
+create table t1 (i int identity(1, 1) not null, j other, primary key (i));
+create table t2 (i int identity(1, 1) not null, j other, primary key (i));
+create table t3 (i int identity(1, 1) not null, j other, primary key (i));
+insert into t1 values (null, 1);
+insert into t2 values (null, 2);
+insert into t3 values (null, 3);
+select name from sqlite_sequence;
+update sqlite_sequence set name = null where name = 't2';
+insert into t3 values (null, 4);
+delete from t3;
+insert into t3 values (null, 5);
+select * from t3;

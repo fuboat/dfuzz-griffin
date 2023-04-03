@@ -1,0 +1,11 @@
+create table t2 (a int) engine myisam;
+commit;
+insert into t2 values (1);
+commit;
+insert into t2 values (1);
+commit;
+rollback;
+insert into t2 values (1);
+rollback;
+insert into t2 values (1);
+rollback;

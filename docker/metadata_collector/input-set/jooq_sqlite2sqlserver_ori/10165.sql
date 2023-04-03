@@ -1,0 +1,10 @@
+create table abc (a other, b other, c other);
+rollback;
+select * from sqlite_master;
+create global temporary table abc (a other, b other, c other);
+select * from [temp].sqlite_master where (tbl_name = 'abc' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'abc' and type <> 'trigger') order by rowid;
+rollback;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from sqlite_temp_master;

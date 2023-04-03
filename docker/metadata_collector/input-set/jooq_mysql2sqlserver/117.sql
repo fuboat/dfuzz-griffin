@@ -1,0 +1,13 @@
+create table mdev6076b (b int) engine InnoDB;
+insert into mdev6076b values (2), (1);
+insert into mdev6076b (b) values (null);
+select * from mdev6076b;
+create table t31 (a int) engine InnoDB;
+insert into t31 values (1), (2);
+select * from t31;
+begin transaction;
+rollback;
+begin transaction;
+commit;
+select * from t31;
+drop table t31;

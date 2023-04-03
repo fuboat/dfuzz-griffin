@@ -1,0 +1,8 @@
+create table txn0 (id int primary key, val text);
+CREATE TABLE txn1 (id int primary key, val text) ;
+   DROP TABLE txn0;
+   DROP TABLE txn1;
+/* fails */ CREATE TABLE txn0 (val text DEFAULT 'text', id int UNIQUE);
+   CREATE TABLE txn1 ( 	id	int		PRIMARY KEY, 	val			text	NOT NULL   );
+   DROP TABLE txn0;
+   DROP TABLE txn1;

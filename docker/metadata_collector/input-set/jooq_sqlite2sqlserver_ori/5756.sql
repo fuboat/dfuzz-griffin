@@ -1,0 +1,12 @@
+create table t1 (a int not null, b int not null, primary key (a));
+insert into t1 values (1, 1);
+insert into t1 select (a + 1), (b + 1) from t1;
+commit;
+insert into t1 select (a + 2), (b + 2) from t1;
+insert into t1 select (a + 4), (b + 4) from t1;
+commit;
+insert into t1 values (9, 9);
+rollback;
+insert into t1 select 10, 10;
+create index i1 on t1(b);
+rollback;

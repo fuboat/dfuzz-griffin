@@ -1,0 +1,18 @@
+create table t2 (c1 varbinary(max), c2 varbinary(max), c3 text);
+update t2 set c3 = 'Not NULL' where c3 = null;
+insert into t3 values ('AS', 'Axel Soa'), ('AK', 'Axle Kora'), ('HH', 'Hulk Hogan');
+create table t4 (c1 char(10), c2 char(100));
+insert into t4 values ('AS', '#100, Avenue, UK'), ('AK', '#101, Avenue, US'), ('HH', '#103, Avenu MT');
+update t4 set c2 = '#102, Avennue MT' where c1 = 'HH';
+delete from t3 from t3, t4 where (t3.c1 = 'AS' and t3.c1 = t4.c1);
+create table t3 (id int not null default '0', name varchar(10) default null, primary key (id));
+insert into t3 values (1, 'aaa'), (2, 'aaa'), (3, 'aaa');
+create table t4 (id int not null default '0', name varchar(10) default null, primary key (id));
+insert into t4 values (2, 'bbb'), (3, 'bbb'), (4, 'bbb');
+create table t5 (id int not null default '0', mydate datetime2 default null, primary key (id));
+insert into t5 values (1, '2002-02-04 00:00:00'), (3, '2002-05-12 00:00:00'), (5, '2002-05-12 00:00:00'), (6, '2002-06-22 00:00:00'), (7, '2002-07-22 00:00:00');
+select * from t5;
+create table t6 (a char(2) not null, b varchar(20) not null, primary key (a)); create index [t6_b_idx] on t6(b);;
+create table t7 (a char(2) not null, b varchar(20) not null, primary key (a)); create index [t7_b_idx] on t7(b);;
+insert into t6 values ('AB', 'MySQLAB'), ('JA', 'Sun Microsystems'), ('MS', 'Microsoft'), ('IB', 'IBM- Inc.'), ('GO', 'Google Inc.');
+delete from t12 where C1 like [%update%];

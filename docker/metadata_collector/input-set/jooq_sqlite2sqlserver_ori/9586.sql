@@ -1,0 +1,13 @@
+create table t1 (c1 other);
+insert into t1 values (12), (123), (1234), (null), ('abc');
+create table t2 (c2 other);
+insert into t2 values (44), (55), (123);
+create table t3 (c3 other, c4 other);
+insert into t3 values (66, 1), (123, 2), (77, 3);
+create view t4 as select c3 from t3;
+create view t5 as select c3 from t3 order by c4;
+select * from t1, t2 where (c1 = (select 123 intersect select c2 from t4) and c1 = 123);
+select * from t1, t2 where (c1 = (select 123 intersect select c2 from t5) and c1 = 123);
+create table a (b other);
+create view c(d) as select b from a order by b;
+select sum(d) over (partition by (select 0 from c join a on 1 = 1 where (b = (select b intersect select d from c) and b = 123))) from c;

@@ -1,0 +1,14 @@
+insert into t1 values (1, 1), (2, 2), (3, 3), (4, 4), (5, 5);
+drop table t1;
+insert into bug13861218 values (8, 0), (4, 0), (0, 0);
+drop table bug13861218;
+create table bug13861218 (c1 int not null, c2 int, unique (c2)) engine InnoDB;
+insert into bug13861218 values (8, null), (4, null), (0, null);
+drop table bug13861218;
+drop table t1;
+create table t1 (k1 int identity(1, 1) not null, k2 char(200), k3 char(200), primary key (k1)) engine innodb;
+insert into t1 values (null, 'a', 'b'), (null, 'aa', 'bb');
+drop table t1;
+insert into t1 values (1, [test], [test]);
+select count(k1), k2, k3 from t1 group by k2, k3;
+drop table t1;

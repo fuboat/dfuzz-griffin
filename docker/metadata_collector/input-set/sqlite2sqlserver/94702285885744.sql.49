@@ -1,0 +1,11 @@
+CREATE TABLE t1(x TEXT);
+SELECT count(*) FROM t1;
+CREATE TABLE t3(x TEXT);
+INSERT INTO t3 VALUES('ZZ-upper-upper');
+INSERT INTO t3 VALUES('zZ-lower-upper');
+INSERT INTO t3 VALUES('Zz-upper-lower');
+INSERT INTO t3 VALUES('zz-lower-lower');
+SELECT x FROM t3 WHERE x LIKE 'zz%';
+SELECT x FROM t3 WHERE x LIKE 'zZ%';
+SELECT x FROM t3 WHERE x LIKE 'Zz%';
+SELECT x FROM t3 WHERE x LIKE 'ZZ%';

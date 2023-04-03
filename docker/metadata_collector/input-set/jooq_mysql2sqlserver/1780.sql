@@ -1,0 +1,17 @@
+insert into t1 (a, b) values ('MySQL from Tutorial', 'DBMS stands for DataBase ...'), ('when To Use MySQL Well', 'After that you went through a ...'), ('where will Optimizing MySQL', 'what In this tutorial we will show ...');
+insert into t1 (a, b) values ('MySQL Tutorial', 'request docteam@oraclehelp.com ...'), ('Trial version', 'query performace @1255 minute on 2.1Hz Memory 2GB...'), ('when To Use MySQL Well', 'for free faq  mail@xyz.com ...');
+insert into t1 (a, b) values ('XYZ, long blob', replicate([a], 9000));
+drop table t1;
+insert into t1 (a, b, c) values (replicate([b], 19000), 'XYZ, long text', 'very long blob');
+insert into t1 (a, b, c) values (replicate([b], 19000), 'XYZ, very little long blob very much blob', 'very long blob');
+insert into t1 (a, b, c) values (replicate([x], 19000), 'new, long text', 'very new blob');
+insert into t1 (a, b, c) values ('interesting, long text', replicate([x], 19000), 'very very good new blob');
+drop table t1;
+create table t1 (id bigint identity(1, 1) not null, a varchar(200), b text, primary key (id)) character set UTF8 engine InnoDB;
+drop table t1;
+insert into t1 (a, b, c) values (replicate([b], 19000), 'XYZ, long text', 'very long blob');
+insert into t1 (a, b, c) values ('XYZ, 租车 very little long blob very much blob', replicate([b], 19000), 'very long but smaller blob');
+delete from t1;
+insert into t1 (a, b, c) values (replicate([b], 19000), 'XYZ, long text', 'very long blob');
+insert into t1 (a, b, c) values ('XYZ, 租车 very little long blob is a very much longer blob', replicate([b], 19000), 'this is very long but smaller blob');
+drop table t1;

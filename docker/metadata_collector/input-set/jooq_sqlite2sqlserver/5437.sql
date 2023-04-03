@@ -1,0 +1,15 @@
+create table t1 (a TEXT, b TEXT);
+create index t1_b on t1(b);
+create table t2 (x TEXT not null, y TEXT not null, primary key (x, y));
+create index t2_y on t2(y);
+insert into t1 values (1, 2);
+insert into t1 values (3, 4);
+update t1 set a = (a + 1);
+delete from t1;
+delete from t1;
+with data(a, b) as (select 0, 0 union all select (a + 1), (b + 1) from data where a < 99) insert into t1 select * from data;
+insert into t2 select * from t1 where a < 50;
+update t2 set y = (y + 1);
+delete from t2 where y <= 25;
+delete from t1;
+delete from t2;

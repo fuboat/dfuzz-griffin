@@ -1,0 +1,10 @@
+create table t1 (x other);
+create table t2 (y other);
+create table t3 (z other);
+create index i1 on t1(x);
+create index i2 on t2(y);
+insert into t1 values (1);
+insert into t2 values (1);
+select * from t1 where x = 1;
+select * from t2 where y = 1;
+with s(i) as (select 1 union all select (i + 1) from s where i < 1000) insert into t1 select i from s;

@@ -1,0 +1,11 @@
+create table innodb_bug52663 (what varchar(5) not null, id int not null, count int, primary key (what, id)) engine innodb;
+insert into innodb_bug52663 values ('total', 0, 0);
+update innodb_bug52663 set count = (count + 1) where (what = 'total' and id = 0);
+select * from innodb_bug52663;
+select * from innodb_bug52663;
+commit;
+update innodb_bug52663 set count = (count + 1) where (what = 'total' and id = 0);
+commit;
+select * from innodb_bug52663;
+select * from innodb_bug52663;
+drop table innodb_bug52663;

@@ -1,0 +1,10 @@
+create table t1 (k int, v text);
+create unique index x1 on t1(k, v);
+merge into t1 using (select 0, 'abcdefghij') [t] ([unknown field 0], [unknown field 1]) on (k = ? and v = ?) when not matched then insert values ([t].[unknown field 0], [t].[unknown field 1]);;
+select * from t1;
+merge into t1 using (select 0, 'abcdefghij') [t] ([unknown field 0], [unknown field 1]) on (v = ? and k = ?) when not matched then insert values ([t].[unknown field 0], [t].[unknown field 1]);;
+create table excluded (a int, b int, c int default 0);
+create unique index excludedab on excluded(a, b);
+merge into excluded using (select 1, 2 union all select 1, 2 union all select 3, 4 union all select 1, 2 union all select 5, 6 union all select 3, 4) [t] ([a], [b]) on (b = [t].[b] and a = [t].[a]) when matched then update set c = ([t].c + 1) when not matched then insert (a, b) values ([t].[a], [t].[b]);;
+select *, 'x' from excluded order by a;
+with base as (select * from excluded) merge into excluded base using (select 1, 2, 8 union all select 1, 2, 3) [t] ([a], [b], [c]) on (b = [t].[b] and a = [t].[a]) when matched and base.c < excluded.c then update set c = ([t].c + 1) when not matched then insert (a, b, c) values ([t].[a], [t].[b], [t].[c]);;

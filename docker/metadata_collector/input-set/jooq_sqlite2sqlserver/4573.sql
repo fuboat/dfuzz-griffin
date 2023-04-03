@@ -1,0 +1,15 @@
+create table t1 (a TEXT, b TEXT);
+select * from [aux1].sqlite_master order by rowid;
+select * from [aux1].sqlite_master order by rowid;
+create table aux1.t2 (a TEXT, b TEXT, c TEXT);
+select * from [aux1].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [aux1].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+insert into t2 values (11, 12, 13);
+create table aux1.x3 (x TEXT, y TEXT, z TEXT);
+select * from [aux1].sqlite_master where (tbl_name = 'x3' and type <> 'trigger') order by rowid;
+select * from [aux1].sqlite_master where (tbl_name = 'x3' and type <> 'trigger') order by rowid;
+insert into x3 (x, y, z) values (1, 'main', 1), (2, 'aux1', 1);
+create global temporary table saved_content (x TEXT);
+select * from [temp].sqlite_master where (tbl_name = 'saved_content' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'saved_content' and type <> 'trigger') order by rowid;
+delete from saved_content;

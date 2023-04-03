@@ -1,0 +1,14 @@
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table tbl (a TEXT, b TEXT, c TEXT);
+create table aux.tbl (a TEXT, b TEXT, c TEXT);
+select * from [aux].sqlite_master where (tbl_name = 'tbl' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'tbl' and type <> 'trigger') order by rowid;
+commit;
+drop table aux.tbl;
+drop table tbl;
+rollback;
+select * from [aux2].sqlite_master order by rowid;
+select * from [aux2].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;

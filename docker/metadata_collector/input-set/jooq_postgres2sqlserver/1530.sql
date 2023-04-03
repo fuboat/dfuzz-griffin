@@ -1,0 +1,10 @@
+rollback;
+rollback;
+create schema newschema1;
+create schema newschema3;
+create schema newschema4;
+select n.nspname, r.rolname from pg_namespace n join pg_roles r on r.oid = n.nspowner where n.nspname like 'newschema_' order by 1;
+begin try  exec ('create schema newschema1') end try begin catch if error_number() != 2714 and error_number() != 2759 throw; end catch;
+begin try  exec ('create schema newschema3') end try begin catch if error_number() != 2714 and error_number() != 2759 throw; end catch;
+begin try  exec ('create schema newschema4') end try begin catch if error_number() != 2714 and error_number() != 2759 throw; end catch;
+select n.nspname, r.rolname from pg_namespace n join pg_roles r on r.oid = n.nspowner where n.nspname like 'newschema_' order by 1;

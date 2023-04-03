@@ -1,0 +1,11 @@
+create table t1 (a bigint not null, b varchar(4096), primary key (a)) engine InnoDB;
+insert into t1 values (0, replicate('a', 4096));
+insert into t1 values (1000, replicate('a', 4096));
+insert into t1 values (1001, replicate('a', 4096));
+insert into t1 values (1002, replicate('a', 4096));
+insert into t1 values (1, replicate('a', 4096));
+insert into t1 values (2, replicate('a', 4096));
+insert into t1 values (999, replicate('a', 4096));
+insert into t1 values (998, replicate('a', 4096));
+insert into t1 values (997, replicate('a', 4096));
+drop table t1;

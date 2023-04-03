@@ -1,0 +1,16 @@
+select @start_value;
+select @@global.delayed_insert_limit;
+select case when @@global.delayed_insert_limit = 100 then 1 when not (@@global.delayed_insert_limit = 100) then 0 end;
+select @@global.delayed_insert_limit;
+select @@global.delayed_insert_limit;
+select @@global.delayed_insert_limit;
+select @@global.delayed_insert_limit;
+select @@global.delayed_insert_limit;
+select @@global.delayed_insert_limit;
+select @@global.delayed_insert_limit;
+select @@global.delayed_insert_limit;
+select @@global.delayed_insert_limit;
+select @@global.delayed_insert_limit;
+select case when @@delayed_insert_limit = @@global.delayed_insert_limit then 1 when not (@@delayed_insert_limit = @@global.delayed_insert_limit) then 0 end;
+select @@delayed_insert_limit;
+select @@global.delayed_insert_limit;

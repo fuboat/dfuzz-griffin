@@ -1,0 +1,18 @@
+begin try drop table test.index_tab end try begin catch if error_number() != 3701 throw; end catch;
+truncate table performance_schema.events_waits_history_long;
+update performance_schema.setup_consumers set enabled = 'YES';
+update performance_schema.setup_consumers set enabled = 'YES';
+update performance_schema.setup_consumers set enabled = 'NO';
+truncate table performance_schema.events_waits_history_long;
+update performance_schema.setup_consumers set enabled = 'YES';
+update performance_schema.setup_consumers set enabled = 'NO';
+update performance_schema.setup_consumers set enabled = 'YES';
+update performance_schema.setup_consumers set enabled = 'NO';
+truncate table performance_schema.events_waits_history_long;
+update performance_schema.setup_consumers set enabled = 'YES';
+update performance_schema.setup_consumers set enabled = 'NO';
+update performance_schema.setup_consumers set enabled = 'YES';
+update performance_schema.setup_consumers set enabled = 'NO';
+truncate table performance_schema.events_waits_history_long;
+update performance_schema.setup_consumers set enabled = 'YES';
+update performance_schema.setup_consumers set enabled = 'NO';

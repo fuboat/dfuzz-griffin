@@ -1,0 +1,14 @@
+create table bug49164 (a int not null, b bigint not null, c tinyint, primary key (a, b)) engine InnoDB;
+insert into bug49164 values (1, 1, 1), (2, 2, 2), (3, 3, 3);
+update bug49164 set c = 7;
+select * from bug49164;
+rollback;
+select * from bug49164;
+update bug49164 set c = 7;
+select * from bug49164;
+commit;
+rollback;
+select * from bug49164;
+commit;
+select * from bug49164;
+drop table bug49164;

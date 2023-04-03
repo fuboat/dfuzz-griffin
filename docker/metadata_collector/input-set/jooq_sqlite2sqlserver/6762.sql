@@ -1,0 +1,10 @@
+create table t1 (x TEXT, y TEXT);
+select sum(x), sum(len(y)) from t1;
+create table t2 (a TEXT, b TEXT);
+select name from sqlite_master where type = 'table' order by 1;
+drop table t2;
+select name from sqlite_master where type = 'table' order by 1;
+select x from t1 where x between 10 and 15;
+create table t3 (a TEXT, b TEXT, c TEXT);
+select name from sqlite_master where type = 'table' order by 1;
+select x from t1 where x between 10 and 15;

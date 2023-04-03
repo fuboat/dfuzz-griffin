@@ -1,0 +1,15 @@
+create table t1 (f1 int identity(1, 1) not null, f2 varbinary(max), primary key (f1)) engine InnoDB;
+create table ten (f1 int) engine InnoDB;
+insert into ten values (1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+insert into t1 (f1) values (default);
+insert into t1 (f1) values (default);
+insert into t1 (f1) values (default);
+insert into t1 (f1) values (default);
+insert into t1 (f1) values (default);
+insert into t1 (f1) values (default);
+insert into t1 (f1) values (default);
+insert into t1 (f1) values (default);
+insert into t1 (f1) values (default);
+insert into t1 (f1) values (default);
+commit;
+drop table ten;

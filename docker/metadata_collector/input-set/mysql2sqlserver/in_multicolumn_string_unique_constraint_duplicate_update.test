@@ -1,0 +1,13 @@
+ CREATE TABLE t1(c1 VARCHAR(10) NULL, c2 VARCHAR(10) NULL, c3 VARCHAR(10) NULL, UNIQUE(c1,c2,c3));
+ INSERT INTO t1 (c1,c2,c3) VALUES('abc','abc','abc');
+ INSERT INTO t1 (c1,c2,c3) VALUES('abc','abc','def');
+ INSERT INTO t1 (c1,c2,c3) VALUES('abc','def','abc');
+ INSERT INTO t1 (c1,c2,c3) VALUES('def','abc','abc');
+ INSERT INTO t1 (c1,c2,c3) VALUES('def','def','abc');
+ INSERT INTO t1 (c1,c2,c3) VALUES('def','abc','def');
+ INSERT INTO t1 (c1,c2,c3) VALUES('abc','def','def');
+ DROP TABLE t1;
+ CREATE TABLE t1(c1 BINARY(10) NULL, c2 BINARY(10) NULL, c3 BINARY(10) NULL, UNIQUE(c1,c2,c3));
+ DROP TABLE t1;
+ CREATE TABLE t1(c1 VARBINARY(10) NULL, c2 VARBINARY(10) NULL, c3 VARBINARY(10) NULL, UNIQUE(c1,c2,c3));
+ DROP TABLE t1;

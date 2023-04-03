@@ -1,0 +1,10 @@
+ CREATE TABLE integers(i BIGINT, j INTEGER);
+ CREATE TABLE integers2(k BIGINT, l INTEGER);
+ SELECT COUNT(*) FROM integers FULL OUTER JOIN integers2 ON integers.i=integers2.k ;
+ SELECT i, j, k, l FROM integers FULL OUTER JOIN integers2 ON integers.i=integers2.k ORDER BY 1, 2, 3, 4 ;
+ SELECT COUNT(*) FROM integers FULL OUTER JOIN integers2 ON integers.j>integers2.l ;
+ SELECT i, j, k, l FROM integers FULL OUTER JOIN integers2 ON integers.j>integers2.l ORDER BY 1, 2, 3, 4 ;
+ SELECT COUNT(*) FROM integers FULL OUTER JOIN integers2 ON integers.j+1<>integers2.l;
+ SELECT i, j, k, l FROM integers FULL OUTER JOIN integers2 ON integers.j+1<>integers2.l ORDER BY 1, 2, 3, 4 ;
+ SELECT COUNT(*) FROM integers FULL OUTER JOIN integers2 ON integers.j+integers2.l<>3;
+ SELECT i, j, k, l FROM integers FULL OUTER JOIN integers2 ON integers.j+integers2.l<>3 ORDER BY 1, 2, 3, 4 ;

@@ -1,0 +1,16 @@
+select @start_global_value;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;
+select @@global.innodb_spin_wait_delay;

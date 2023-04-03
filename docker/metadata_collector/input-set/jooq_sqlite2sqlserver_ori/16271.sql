@@ -1,0 +1,14 @@
+insert into t1 values (2);
+insert into t1 values (1);
+insert into t1 values (3);
+select * from t1;
+create table t2 (a other, b other);
+create trigger t2_t on t2 after update as begin begin delete from t2 where a = (new.a + 1); end; end;;
+insert into t2 values (1, 2);
+insert into t2 values (2, 3);
+update t2 set b = 5;
+create table t3 (a other, b other);
+create trigger t3_t on t3 after delete as begin begin delete from t3 where a = (old.a + 1); end; end;;
+insert into t3 values (1, 2);
+insert into t3 values (2, 3);
+delete from t3 where 1 <> 0;

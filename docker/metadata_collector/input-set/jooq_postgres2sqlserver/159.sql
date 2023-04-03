@@ -1,0 +1,15 @@
+create schema test_ns_schema_1;
+create unique index abc_a_idx on abc(a);
+create view abc_view as select (a + 1) a, (b + 1) b from abc;
+create table abc (a int identity(1, 1) not null, b int, unique (b));
+select count(*) from pg_class where relnamespace = (select oid from pg_namespace where nspname = 'test_ns_schema_1');
+insert into test_ns_schema_1.abc default values;
+insert into test_ns_schema_1.abc default values;
+insert into test_ns_schema_1.abc default values;
+select * from test_ns_schema_1.abc;
+select * from test_ns_schema_1.abc_view;
+alter schema test_ns_schema_1 rename to test_ns_schema_renamed;
+select count(*) from pg_class where relnamespace = (select oid from pg_namespace where nspname = 'test_ns_schema_1');
+begin try  exec ('create schema test_ns_schema_renamed') end try begin catch if error_number() != 2714 and error_number() != 2759 throw; end catch;
+drop schema test_ns_schema_renamed cascade;
+select count(*) from pg_class where relnamespace = (select oid from pg_namespace where nspname = 'test_ns_schema_renamed');

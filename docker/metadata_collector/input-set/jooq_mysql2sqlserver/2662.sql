@@ -1,0 +1,11 @@
+select @global_start_value;
+select @session_start_value;
+select @@character_set_server, @@character_set_client, @@character_set_results, @@character_set_connection, @@character_set_filesystem, @@character_set_database, @@collation_connection, @@collation_server, @@collation_database;
+select @@character_set_server, @@character_set_client, @@character_set_results, @@character_set_connection, @@character_set_filesystem, @@character_set_database, @@collation_connection, @@collation_server, @@collation_database;
+create database db1;
+drop table tb1;
+drop database db1;
+select @@character_set_server, @@character_set_client, @@character_set_results, @@character_set_connection, @@character_set_filesystem, @@character_set_database, @@collation_connection, @@collation_server, @@collation_database;
+create database db1;
+drop table tb1;
+drop database db1;

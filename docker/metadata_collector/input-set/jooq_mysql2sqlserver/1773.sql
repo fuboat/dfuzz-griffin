@@ -1,0 +1,16 @@
+drop table articles;
+create unique index FTS_DOC_ID_INDEX on articles(FTS_DOC_ID);
+drop table articles;
+drop table articles;
+create table articles (FTS_DOC_ID numeric not null, title varchar(200), body text) engine InnoDB;
+create index idx on articles(title);
+insert into articles values (9, 'MySQL Tutorial', 'DBMS stands for DataBase ...');
+drop table articles;
+create table [articles] ([a] varchar(2) not null) engine innodb;
+create unique index [a] on [articles]([a]);
+drop table articles;
+insert into wp (FTS_DOC_ID, title, text) values (1, 'MySQL Tutorial', 'DBMS stands for DataBase ...'), (2, 'How To Use MySQL Well', 'After you went through a ...');
+drop table wp;
+create table wp (FTS_DOC_ID numeric not null, title varchar(255) not null default '', text text not null, primary key (FTS_DOC_ID)) engine InnoDB;
+insert into wp (FTS_DOC_ID, title, text) values (1, 'MySQL Tutorial', 'DBMS stands for DataBase ...'), (2, 'How To Use MySQL Well', 'After you went through a ...');
+drop table wp;

@@ -1,0 +1,7 @@
+ create table students (course VARCHAR, type VARCHAR, highest_grade INTEGER);
+ select course, count(*) from students group by cube (course) order by 1, 2;
+ select course, type, count(*) from students group by cube (course, type) order by 1, 2, 3;
+ select course, type, count(*) from students group by cube ((course, type)) order by 1, 2, 3;
+ select course, type, count(*) from students group by cube (course, type, course) order by 1, 2, 3;
+ select course, type, highest_grade, count(*) from students group by cube (course, type, highest_grade) order by 1, 2, 3, 4;
+ select course, type, count(*) from students group by cube (course), cube (type) order by 1, 2, 3;

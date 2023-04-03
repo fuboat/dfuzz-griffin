@@ -1,0 +1,15 @@
+create table T2 (b int);
+create table t3 (c int);
+create table T4 (d int);
+insert into T2 values (2);
+insert into t3 values (3);
+insert into T4 values (4);
+create global temporary table tmp1 (a int);
+create global temporary table tmp2 (b int);
+create global temporary table tmp3 (c int);
+create global temporary table tmp4 (d int);
+insert into tmp1 values (11);
+insert into tmp2 values (22);
+insert into tmp3 values (33);
+insert into tmp4 values (44);
+drop database test2;

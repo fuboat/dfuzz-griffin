@@ -1,0 +1,12 @@
+create table t1 (f1 int not null, f2 int not null) engine InnoDB;
+alter table t1 add primary key (f2, f1);
+drop table t1;
+create table t2 (f1 int not null, f2 int not null) engine InnoDB;
+alter table t2 add primary key (f2, f1);
+drop table t2;
+create table t1 (f1 int not null, f2 char(100), f3 char(100), f4 char(100)) engine InnoDB;
+insert into t1 values (1, [This is column2], [This is column3], [This is column4]);
+insert into t1 (f1, f2) values (2, [This is column2 value]);
+rollback;
+select count(*) from t1;
+drop table t1;

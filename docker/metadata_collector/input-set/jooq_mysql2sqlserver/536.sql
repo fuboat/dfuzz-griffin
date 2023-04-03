@@ -1,0 +1,1 @@
+truncate table performance_schema.memory_summary_global_by_event_name;

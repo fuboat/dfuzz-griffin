@@ -1,0 +1,10 @@
+create table t2244 (a other, b other);
+insert into t2244 values ('AA', 'BB');
+insert into t2244 values ('CC', 'DD');
+create table t2250 (a other, b other);
+insert into t2250 values (10, 20);
+select max(rowid) from t2250;
+create table t2260a_real (a other, b other);
+create table t2260b_real (a other, b other);
+create index i2260 on t2260a_real(a);
+create index i2260x on t2260b_real(a);

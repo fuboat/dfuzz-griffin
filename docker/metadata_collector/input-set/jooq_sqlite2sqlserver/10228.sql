@@ -1,0 +1,14 @@
+create table t3 (a int not null, b TEXT, primary key (a));
+insert into t3 values (1, 2);
+create view blobs_view as select k, v, i from blobs;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table aux.files (name TEXT, text TEXT);
+select * from [aux].sqlite_master where (tbl_name = 'files' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'files' and type <> 'trigger') order by rowid;
+select text from aux.files;
+create table t1 (a TEXT, b TEXT, c TEXT, d varbinary(max));
+insert into t1 (a, b, c, d) values (1, 2, 3, 4);
+commit;
+update t1 set d = 15;
+select d from t1;

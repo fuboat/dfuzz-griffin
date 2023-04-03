@@ -1,0 +1,1 @@
+create table tab_no_replidentity_index (c1 int);

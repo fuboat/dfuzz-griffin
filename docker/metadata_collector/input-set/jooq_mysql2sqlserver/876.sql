@@ -1,0 +1,10 @@
+select @global_start_value;
+select @@global.ft_boolean_syntax;
+select @@global.ft_boolean_syntax;
+select @@global.ft_boolean_syntax;
+select @@global.ft_boolean_syntax;
+select @@global.ft_boolean_syntax;
+select @@global.ft_boolean_syntax;
+select @@global.ft_boolean_syntax;
+select @@global.ft_boolean_syntax;
+select @@global.ft_boolean_syntax;

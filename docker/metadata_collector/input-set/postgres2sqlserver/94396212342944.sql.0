@@ -1,0 +1,17 @@
+  CREATE TABLE tableam_tbl_heap2 (f1 int);
+INSERT INTO tableam_tbl_heap2 VALUES(1);
+SELECT f1 FROM tableam_tbl_heap2 ORDER BY f1;
+CREATE VIEW tableam_tblas_heap2 AS SELECT * FROM tableam_tbl_heap2;
+SELECT f1 FROM tableam_tbl_heap2 ORDER BY f1;
+CREATE TABLE tableam_parted_heap2 (b int, a text);
+CREATE VIEW tableam_parted_c_heap2 AS SELECT * FROM tableam_parted_heap2;
+CREATE VIEW tableam_parted_d_heap2 AS SELECT * FROM tableam_parted_heap2;
+/* LIKE with other relation kinds */ CREATE TABLE heaptable (a int, repeat text);
+DROP TABLE heaptable;
+create table am_partitioned (x int, y int);
+DROP TABLE am_partitioned;
+CREATE TABLE tableam_tbl_heapx(f1 int);
+CREATE VIEW tableam_tblas_heapx AS SELECT * FROM tableam_tbl_heapx;
+/* LIKE with other relation kinds */ CREATE TABLE tableam_parted_heapx (b int, a text);
+CREATE VIEW tableam_parted_2_heapx AS SELECT * FROM tableam_parted_heapx;
+CREATE VIEW tableam_view_heapx AS SELECT * FROM tableam_tbl_heapx;

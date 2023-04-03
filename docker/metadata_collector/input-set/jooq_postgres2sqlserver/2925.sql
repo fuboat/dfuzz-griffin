@@ -1,0 +1,18 @@
+create table brinopers (colname name, typ text, op text array, value text array, matches int array, check (cardinality(op) = cardinality(value)), check (cardinality(op) = cardinality(matches)));
+create table brintest_2 (n numrange);
+create index brinidx_2 on brintest_2(n);
+insert into brintest_2 values ('empty');
+insert into brintest_2 values ('(-1, 0)');
+drop table brintest_2;
+create table brin_test (a int, b int);
+with x(x) as (select 1 union all select (x + 1) from x where x < 10000) insert into brin_test select (x / 100), (x % 100) from (select x from x) x (x);
+create table brintest_3 (a text, b text, c text, d text);
+create index brin_test_toast_idx on brintest_3(b, c);
+drop index brin_test_temp_idx;
+select * from brintest_3 where b < '0';
+drop table brintest_3;
+create table brin_hot_2 (a int, b int);
+insert into brin_hot_2 values (1, 100);
+create index [brin_hot_2_b_idx] on brin_hot_2(b) where a = 2;
+select count(*) from brin_hot_2 where (a = 2 and b = 100);
+select count(*) from brin_hot_2 where (a = 2 and b = 100);

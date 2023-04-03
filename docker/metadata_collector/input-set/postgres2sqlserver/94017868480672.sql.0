@@ -1,0 +1,17 @@
+  create table trunc_stats_test (id int not null);
+CREATE TABLE trunc_stats_test1 (id int, stuff text);
+  create table trunc_stats_test2 (id int not null);
+/* LIKE with other relation kinds */ CREATE TABLE trunc_stats_test3 (id int, stuff text);
+  create table trunc_stats_test4 (id int not null);
+INSERT INTO trunc_stats_test1 DEFAULT VALUES;
+INSERT INTO trunc_stats_test1 DEFAULT VALUES;
+INSERT INTO trunc_stats_test1 DEFAULT VALUES;
+UPDATE trunc_stats_test1 SET id = id + 10 WHERE id IN (1, 2);
+DELETE FROM trunc_stats_test1 WHERE id = 3;
+UPDATE trunc_stats_test1 SET id = id + 100;
+INSERT INTO trunc_stats_test1 DEFAULT VALUES;
+INSERT INTO trunc_stats_test3 DEFAULT VALUES;
+INSERT INTO trunc_stats_test3 DEFAULT VALUES;
+INSERT INTO trunc_stats_test3 DEFAULT VALUES;
+INSERT INTO trunc_stats_test3 DEFAULT VALUES;
+INSERT INTO trunc_stats_test3 DEFAULT VALUES;

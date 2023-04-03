@@ -1,0 +1,10 @@
+select @start_global_value;
+select @@global.innodb_old_blocks_pct;
+select @@global.innodb_old_blocks_pct;
+select @@global.innodb_old_blocks_pct;
+select @@global.innodb_old_blocks_pct;
+select @@global.innodb_old_blocks_pct;
+select @@global.innodb_old_blocks_pct;
+select @@global.innodb_old_blocks_pct;
+select @@global.innodb_old_blocks_pct;
+select @@global.innodb_old_blocks_pct;

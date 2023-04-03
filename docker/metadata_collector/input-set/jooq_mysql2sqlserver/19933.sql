@@ -1,0 +1,10 @@
+select case when @@have_dynamic_loading <> 'YES' then 1 when not (@@have_dynamic_loading <> 'YES') then 0 end;
+select case when ('--plugin-dir=' + replace(@@plugin_dir, '\\', '/')) <> '--plugin-dir=/root/fast_dir/usr/local/mysql/lib/plugin/' then 1 when not (('--plugin-dir=' + replace(@@plugin_dir, '\\', '/')) <> '--plugin-dir=/root/fast_dir/usr/local/mysql/lib/plugin/') then 0 end;
+select case when @@have_dynamic_loading <> 'YES' then 1 when not (@@have_dynamic_loading <> 'YES') then 0 end;
+select substring('--plugin-dir=/root/fast_dir/usr/local/mysql/lib/plugin/auth_test_plugin.so', 14, 2147483647);
+select substring('--plugin-dir=/root/fast_dir/usr/local/mysql/lib/plugin/auth_test_plugin.so', 14, 2147483647);
+select trim(trailing '/debug' from '--plugin-dir=/root/fast_dir/usr/local/mysql/lib/plugin');
+select trim(trailing '/debug' from '--plugin-dir=/root/fast_dir/usr/local/mysql/lib/plugin');
+select substring('--plugin-dir=/root/fast_dir/usr/local/mysql/lib/plugin/auth_test_plugin.so', 14, 2147483647);
+select substring('--plugin-dir=/root/fast_dir/usr/local/mysql/lib/plugin/auth_test_plugin.so', 14, 2147483647);
+select case when 1 <= 1 then 1 when not (1 <= 1) then 0 end;

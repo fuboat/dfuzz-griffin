@@ -1,0 +1,14 @@
+insert into t2 values (10);
+insert into t2 values (11);
+commit;
+insert into t2 values (20);
+insert into t2 values (21);
+insert into t2 values (22);
+insert into t2 values (23);
+insert into t2 values (24);
+insert into t2 values (25);
+insert into t2 values (26);
+insert into t2 values (27);
+insert into t2 values (28);
+insert into t2 values (29);
+commit;

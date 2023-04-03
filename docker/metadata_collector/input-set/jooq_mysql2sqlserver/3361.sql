@@ -1,0 +1,10 @@
+create database mysqltest1;
+create table t1 (a char(3));
+create table t2 (a char(3));
+insert into t1 values ([ANN]);
+insert into t1 values ([GUI]);
+insert into t2 values ([LIL]);
+insert into t2 values ([ABE]);
+insert into t2 values ([ANG]);
+use mysqltest1;
+drop database mysqltest1;

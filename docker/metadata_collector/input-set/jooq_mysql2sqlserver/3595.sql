@@ -1,0 +1,11 @@
+create table t1 (a int not null, b int, primary key (a)) engine innodb;
+insert into t1 values (1, 1), (2, 2), (3, 3), (4, 4);
+update t1 set a = 5, b = 47 where a = 1;
+select * from t1 order by a;
+update t1 set a = 5, b = 5 where a = 1;
+select * from t1 order by a;
+select * from t1 order by a;
+insert into t1 (a, b) values (6, 7);
+insert into t1 (a, b) values (99, 99);
+rollback;
+drop table t1;

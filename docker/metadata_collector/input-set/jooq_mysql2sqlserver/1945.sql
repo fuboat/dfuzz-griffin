@@ -1,0 +1,12 @@
+select @@innodb_lock_wait_timeout;
+select @@innodb_lock_wait_timeout;
+select @@innodb_lock_wait_timeout;
+select @@innodb_lock_wait_timeout;
+select @@innodb_lock_wait_timeout;
+select @@innodb_lock_wait_timeout;
+create table t1 (a int not null, primary key (a)) engine innodb;
+insert into t1 values (1), (2), (3);
+insert into t1 values (4);
+drop table t1;
+commit;
+commit;

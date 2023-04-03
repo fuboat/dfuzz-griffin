@@ -1,0 +1,1 @@
+select @start_innodb_defragment_frequency;

@@ -1,0 +1,17 @@
+create table t1 (t1_id int not null, t1_title text, primary key (t1_id));
+create table t2 (t2_id int not null, t2_title text, primary key (t2_id));
+create table t3 (t3_id int not null, t3_title text, primary key (t3_id));
+insert into t1 (t1_id, t1_title) values (888, 'ABCDEF');
+insert into t2 (t2_id, t2_title) values (999, 'ABCDEF');
+insert into t3 (t3_id, t3_title) values (999, 'ABCDEF');
+create table [Beginnings] ([Id] int identity(1, 1) not null, [Title] text, [EndingId] int, primary key ([Id]));
+create table [Endings] (Id int, Title text, EndingId int);
+insert into Beginnings (Id, Title, EndingId) values (1, 'FACTOR', 18);
+insert into Beginnings (Id, Title, EndingId) values (2, 'SWIMM', 18);
+insert into Endings (Id, Title, EndingId) values (1, 'ING', 18);
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (i int not null, a TEXT, b TEXT, primary key (i));
+insert into t1 values (null, 'one', 'i');
+create index i1a on t1(a);
+create index i1b on t1(b);
+select (select 1 from (select 1 from t1 where (a = 1 or b = 'i')) [alias_60843586] where (a = 'o' or b in (select case when a = case when 'b' in (select 'a') then 1 when not ('b' in (select 'a')) then 0 end then 1 when not (a = case when 'b' in (select 'a') then 1 when not ('b' in (select 'a')) then 0 end) then 0 end))) from t1;

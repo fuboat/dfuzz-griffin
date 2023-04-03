@@ -1,0 +1,10 @@
+commit;
+create table t6 (a TEXT, b TEXT);
+create table t7 (a TEXT, b TEXT);
+create table t5 (a TEXT, b TEXT);
+drop table t6;
+drop table t7;
+create table t6 (a TEXT, b TEXT);
+insert into t5 values (1, 2);
+commit;
+select * from t5;

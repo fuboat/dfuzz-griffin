@@ -1,0 +1,12 @@
+select case when ('--plugin-dir=' + replace(@@plugin_dir, '\\', '/')) <> '--plugin-dir=/root/fast_dir/usr/local/mysql/lib/plugin/' then 1 when not (('--plugin-dir=' + replace(@@plugin_dir, '\\', '/')) <> '--plugin-dir=/root/fast_dir/usr/local/mysql/lib/plugin/') then 0 end;
+select @@datadir;
+select @@basedir;
+select @@socket;
+select @@pid_file;
+select @@port;
+select @@lc_messages_dir;
+select @@basedir;
+select @@server_id;
+select @@datadir;
+select @@server_id;
+select case when plugin_status = 'ACTIVE' then 1 when not (plugin_status = 'ACTIVE') then 0 end from information_schema.plugins where plugin_name like 'mysqlx';

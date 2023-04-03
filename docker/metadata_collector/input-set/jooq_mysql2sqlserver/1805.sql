@@ -1,0 +1,11 @@
+select @start_innodb_max_capacity;
+select @start_innodb_capacity;
+select @@global.innodb_io_capacity_max;
+select @@global.innodb_io_capacity_max;
+select @@global.innodb_io_capacity_max;
+select @@global.innodb_io_capacity;
+select @@global.innodb_io_capacity_max;
+select @@global.innodb_io_capacity;
+select @@global.innodb_io_capacity_max;
+select @@global.innodb_io_capacity_max;
+select @@global.innodb_io_capacity;

@@ -1,0 +1,13 @@
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table t1 (x TEXT, y TEXT);
+create global temporary table t1 (x TEXT, y TEXT);
+select * from [temp].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+create table aux.t1 (x TEXT, y TEXT);
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+drop table t1;
+select * from main.t1;
+select * from aux.t1;
+select * from aux.t1;

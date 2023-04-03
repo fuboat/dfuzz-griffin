@@ -1,0 +1,15 @@
+create table [v] ([id] bigint identity(1, 1) not null, primary key ([id])) engine InnoDB auto_increment 1 default charset utf8;
+insert into v values (1);
+create table [vp] ([id] bigint identity(1, 1) not null, [v_id] bigint not null, [p_id] bigint not null, [ppp] varchar(255) not null, primary key ([id]), constraint [IDX_vp_uniq] unique ([v_id], [p_id]), constraint [FK_vp_v] foreign key ([v_id]) references [v] ([id]) on delete cascade on update cascade) engine InnoDB auto_increment 1 default charset utf8; create index [FK_vp_v] on [vp]([v_id]);;
+insert into vp values (12, 1, 100, 'text12');
+select * from vp;
+create table t1 (i int not null, primary key (i)) engine InnoDB;
+insert into t1 values (1);
+create table t2 (i int not null, vi int not null, m int, primary key (i), unique (vi), constraint [cc] foreign key (vi) references t1 (i) on delete cascade on update cascade) engine InnoDB;
+insert into t2 values (1, 1, 100);
+select * from t2;
+create table t1 (i int not null, primary key (i)) engine InnoDB;
+insert into t1 values (1);
+create table t2 (i int not null, vi int not null, m int, primary key (i), constraint [cc] foreign key (vi) references t1 (i) on delete cascade on update cascade) engine InnoDB; create index [t2_vi_idx] on t2(vi);;
+insert into t2 values (1, 1, 100);
+select * from t2;

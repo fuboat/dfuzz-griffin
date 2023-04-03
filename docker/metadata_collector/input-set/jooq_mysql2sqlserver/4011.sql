@@ -1,0 +1,15 @@
+create table tr (a int not null, primary key (a)) engine InnoDB row_format redundant;
+create table tc (a int not null, primary key (a)) engine InnoDB row_format compact;
+create table td (a int not null, primary key (a)) engine InnoDB row_format dynamic;
+create table tz (a int not null, primary key (a)) engine InnoDB row_format compressed key_block_size 1;
+select * from td;
+insert into tz values (42);
+rollback;
+select * from tz;
+insert into tr values (1);
+insert into tc values (1);
+insert into td values (1);
+rollback;
+select * from tr;
+select * from tc;
+select * from td;

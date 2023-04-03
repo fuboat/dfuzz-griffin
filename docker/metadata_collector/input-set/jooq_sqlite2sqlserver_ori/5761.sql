@@ -1,0 +1,13 @@
+create table t1 (a other, b other, c other);
+insert into t1 values (1, 2, 3);
+insert into t1 values (4, 5, 6);
+save transaction one;
+insert into t1 values (7, 8, 9);
+rollback transaction one;
+select * from t1;
+commit;
+create table t2 (a varbinary(max));
+create index i2 on t2(a);
+save transaction two;
+rollback transaction two;
+commit;

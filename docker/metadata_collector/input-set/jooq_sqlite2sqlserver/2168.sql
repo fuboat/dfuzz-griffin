@@ -1,0 +1,12 @@
+create table t1_a (a int not null, b text, primary key (a));
+insert into t1_a values (123, 't1_a');
+create table t1_b (c int not null, d text, primary key (c));
+create view t1 as select a, b from t1_a union all select c, d from t1_b;
+create table t3_a (k int not null, v text, primary key (k));
+insert into t3_a values (456, 't3_a');
+create table t3_b (k int not null, v text, primary key (k));
+create view t3 as select * from t3_a union all select * from t3_b;
+select * from t1, t3 order by k;
+select * from (select * from t1, t3) [alias_111028364] order by k;
+select * from (select * from t1, t3) [alias_111028364], (select max(a) over () from t1 union all select min(a) over () from t1) [alias_39871106] order by k;
+select * from (select * from t1, t3) o, (select * from t1 left outer join t3 on a = k) [alias_52979274];

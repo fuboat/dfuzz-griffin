@@ -1,0 +1,1 @@
+select case when @@version_compile_machine in ('x86_64', 'amd64', 'sparc', 'sparc64', 'arm64', 'aarch64', 'ppc64', 'ppc64le', 's390x') then 1 when not (@@version_compile_machine in ('x86_64', 'amd64', 'sparc', 'sparc64', 'arm64', 'aarch64', 'ppc64', 'ppc64le', 's390x')) then 0 end;

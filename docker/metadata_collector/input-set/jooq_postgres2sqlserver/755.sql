@@ -1,0 +1,15 @@
+create or alter function ctoast_large_val() returns text as begin  return (select cast(array_agg(lower(convert(varchar(32), hashbytes('MD5', cast(cast(g as text) as varchar(max))), 2))) as text) from (with g(g) as (select 1 union all select (g + 1) from g where g < 256) select g from g) g); end;;
+create table upserttest (key text, data text);
+drop table upserttest;
+create or alter function ctoast_large_val() returns text as begin  return (select cast(array_agg(lower(convert(varchar(32), hashbytes('MD5', cast(cast(g as text) as varchar(max))), 2))) as text) from (with g(g) as (select 1 union all select (g + 1) from g where g < 256) select g from g) g); end;;
+create table upserttest (key text, data text);
+drop table upserttest;
+create or alter function ctoast_large_val() returns text as begin  return (select cast(array_agg(lower(convert(varchar(32), hashbytes('MD5', cast(cast(g as text) as varchar(max))), 2))) as text) from (with g(g) as (select 1 union all select (g + 1) from g where g < 256) select g from g) g); end;;
+create table upserttest (key text, data text);
+drop table upserttest;
+create or alter function ctoast_large_val() returns text as begin  return (select cast(array_agg(lower(convert(varchar(32), hashbytes('MD5', cast(cast(g as text) as varchar(max))), 2))) as text) from (with g(g) as (select 1 union all select (g + 1) from g where g < 256) select g from g) g); end;;
+create table upserttest (key text, data text);
+drop table upserttest;
+create or alter function ctoast_large_val() returns text as begin  return (select cast(array_agg(lower(convert(varchar(32), hashbytes('MD5', cast(cast(g as text) as varchar(max))), 2))) as text) from (with g(g) as (select 1 union all select (g + 1) from g where g < 256) select g from g) g); end;;
+create table upserttest (key text, data text);
+drop table upserttest;

@@ -1,0 +1,11 @@
+select @start_value;
+select @@global.automatic_sp_privileges;
+select case when @@global.automatic_sp_privileges = 1 then 1 when not (@@global.automatic_sp_privileges = 1) then 0 end;
+select @@global.automatic_sp_privileges;
+select @@global.automatic_sp_privileges;
+select @@global.automatic_sp_privileges;
+select @@global.automatic_sp_privileges;
+select @@global.automatic_sp_privileges;
+select @@global.automatic_sp_privileges;
+select case when @@automatic_sp_privileges = @@global.automatic_sp_privileges then 1 when not (@@automatic_sp_privileges = @@global.automatic_sp_privileges) then 0 end;
+select @@global.automatic_sp_privileges;

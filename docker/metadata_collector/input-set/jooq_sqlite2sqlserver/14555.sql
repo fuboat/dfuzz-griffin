@@ -1,0 +1,14 @@
+create table t1 (x TEXT);
+insert into t1 values (1);
+insert into t1 values (2);
+insert into t1 values (3);
+select * from t1;
+insert into t1 values (4);
+select top 1 * from t1;
+commit;
+select * from t1;
+create table xyzzy (abc TEXT);
+insert into t1 values (5);
+select * from t1;
+rollback;
+select * from t1;

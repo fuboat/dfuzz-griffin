@@ -1,0 +1,15 @@
+create table spgist_point_tbl (id int, p point);
+delete from spgist_point_tbl where id < 5;
+delete from spgist_point_tbl where (id % 2) = 1;
+delete from spgist_point_tbl where id < 10000;
+create table spgist_box_tbl (id int identity(1, 1) not null, b box);
+create index spgist_box_idx on spgist_box_tbl(b);
+create table spgist_text_tbl (id int, t text);
+create index spgist_text_idx on spgist_text_tbl(t);
+with g(g) as (select 1 union all select (g + 1) from g where g < 10000), g(g) as (select 1 union all select (g + 1) from g where g < 1000) insert into spgist_text_tbl (id, t) select g, (('f' + replicate('o', 100)) + cast(g as varchar(max))) from (select g from g) g union all select g, ('baaaaaaaaaaaaaar' + cast(g as varchar(max))) from (select g from g) g;
+with g(g) as (select 1 union all select (g + 1) from g where g < 100) insert into spgist_text_tbl (id, t) select -g, (('f' + replicate('o', (100 - g))) + 'surprise') from (select g from g) g;
+create type spgist_text from varchar(max);
+create table spgist_domain_tbl (f1 spgist_text);
+create index spgist_domain_idx on spgist_domain_tbl(f1);
+insert into spgist_domain_tbl values ('fee'), ('fi'), ('fo'), ('fum');
+select * from spgist_domain_tbl where f1 = 'fo';

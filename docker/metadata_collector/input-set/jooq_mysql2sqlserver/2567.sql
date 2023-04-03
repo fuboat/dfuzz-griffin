@@ -1,0 +1,12 @@
+create table c (f1 int not null, p_id int, primary key (f1), constraint fk_1 foreign key (p_id) references p (f2));
+insert into p values (1, 0);
+select * from c;
+drop table c;
+drop table p;
+create table c (f1 int not null, p_id int, f2 int, primary key (f1), constraint fk_1 foreign key (p_id) references p (f1) on delete cascade);
+insert into p values (1, 0);
+insert into p values (2, 0);
+insert into c values (1, 1, 0);
+select * from c;
+drop table c;
+drop table p;

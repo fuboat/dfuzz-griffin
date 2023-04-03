@@ -1,0 +1,14 @@
+create table t1 (f1 int not null, f2 int not null, primary key (f1, f2), constraint uidx2 unique (f1, f2), constraint uidx1 unique (f2)) engine InnoDB;
+insert into t1 values (2, 2);
+alter table t1 drop primary key;
+drop table t1;
+create table t1 (a int, unique (a)) engine InnoDB;
+insert into t1 values (1);
+insert into t1 (a) values (null);
+rollback;
+drop table t1;
+create table t1 (f1 int not null, f2 int not null, primary key (f1, f2), unique (f2)) engine InnoDB;
+alter table t1 drop primary key;
+drop table t1;
+create table t1 (f1 int not null, f2 int not null, unique (f2), unique (f2)) engine InnoDB;
+drop table t1;

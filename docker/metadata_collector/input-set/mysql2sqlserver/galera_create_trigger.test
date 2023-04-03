@@ -1,0 +1,10 @@
+ CREATE TABLE definer_user (f1 INT, trigger_user VARCHAR(10));
+ CREATE TABLE definer_current_user (f1 INT, trigger_user VARCHAR(32));
+  CREATE TABLE definer_default (f1 INT, trigger_user VARCHAR(10));
+ SELECT trigger_user = 'user1@%' FROM definer_user;
+  INSERT INTO definer_current_user (f1) VALUES (1);
+ SELECT trigger_user = 'root@localhost' FROM definer_current_user;
+  INSERT INTO definer_default (f1) VALUES (1);
+ SELECT trigger_user = 'root@localhost' FROM definer_default;
+ DROP TABLE definer_user;
+ DROP TABLE definer_default;

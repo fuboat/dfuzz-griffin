@@ -1,0 +1,11 @@
+create table t1 (x other, a other, b other, c other);
+insert into t1 values (1, 'ab', 'cd', 1);
+insert into t1 values (2, 'gh', 'ef', 5);
+insert into t1 values (3, 'pqr', 'fuzzy', 99);
+insert into t1 values (4, 'abcdefg', 'xy', 22);
+insert into t1 values (5, 'shoe', 'mayer', 2953);
+select x from t1 where (c = charindex(b, 'abcdefg') or a = 'abcdefg') order by x;
+select x from t1 where (a = 'abcdefg' or c = charindex(b, 'abcdefg')) order by x;
+create table t2 (x other, y other);
+insert into t2 values (1, 2), (3, 4), (5, 6), (7, 8);
+select x, y from t2 where (x + 5) = (5 + x) order by x;

@@ -1,0 +1,11 @@
+select @@global.innodb_max_dirty_pages_pct;
+select @@global.innodb_max_dirty_pages_pct_lwm;
+select @@global.innodb_max_dirty_pages_pct;
+drop procedure if exists add_until;
+drop procedure if exists check_pct;
+drop function if exists dirty_pct;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+commit;
+select @@global.innodb_max_dirty_pages_pct_lwm;
+select @@global.innodb_max_dirty_pages_pct_lwm;
+select @@global.innodb_max_dirty_pages_pct;

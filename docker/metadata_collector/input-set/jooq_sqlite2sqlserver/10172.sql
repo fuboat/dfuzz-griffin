@@ -1,0 +1,12 @@
+create table t1 (x TEXT);
+insert into t1 values (1);
+insert into t1 values (2);
+insert into t1 select (x + 2) from t1;
+insert into t1 select (x + 4) from t1;
+insert into t1 select (x + 8) from t1;
+insert into t1 select (x + 16) from t1;
+select count(*), sum(x) from t1;
+delete from t1 where x > 0;
+select count(*), sum(x) from t1;
+update t1 set x = (x + 1);
+insert into t1 select (x + 32) from t1;

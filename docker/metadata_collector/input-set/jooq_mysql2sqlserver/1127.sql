@@ -1,0 +1,17 @@
+create table t1 (f1 int) engine InnoDB;
+begin transaction;
+insert into t1 values (1);
+insert into t1 values (2);
+insert into t1 values (3);
+insert into t1 values (4);
+insert into t1 values (5);
+insert into t1 values (7);
+insert into t1 values (8);
+insert into t1 values (9);
+insert into t1 values (10);
+insert into t1 values (12);
+insert into t1 values (13);
+insert into t1 values (14);
+insert into t1 values (16);
+commit;
+drop table t1;

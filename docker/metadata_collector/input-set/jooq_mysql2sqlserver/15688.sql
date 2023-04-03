@@ -1,0 +1,10 @@
+select case when count(*) >= 1 then 1 when not (count(*) >= 1) then 0 end from performance_schema.data_locks where (OBJECT_NAME = 't1_min' and LOCK_STATUS = 'WAITING');
+select case when count(*) >= 1 then 1 when not (count(*) >= 1) then 0 end from performance_schema.data_locks where (OBJECT_NAME = 't1_max' and LOCK_STATUS = 'WAITING');
+select case when count(*) >= 2 then 1 when not (count(*) >= 2) then 0 end from performance_schema.data_locks where (OBJECT_NAME = 't1_min' and LOCK_STATUS = 'WAITING');
+select case when count(*) >= 2 then 1 when not (count(*) >= 2) then 0 end from performance_schema.data_locks where (OBJECT_NAME = 't1_min' and LOCK_STATUS = 'WAITING');
+select case when count(*) >= 2 then 1 when not (count(*) >= 2) then 0 end from performance_schema.data_locks where (OBJECT_NAME = 't1_max' and LOCK_STATUS = 'WAITING');
+select case when count(*) >= 2 then 1 when not (count(*) >= 2) then 0 end from performance_schema.data_locks where (OBJECT_NAME = 't1_max' and LOCK_STATUS = 'WAITING');
+select case when count(*) >= 1 then 1 when not (count(*) >= 1) then 0 end from performance_schema.data_locks where (OBJECT_NAME = 't1_part' and LOCK_STATUS = 'WAITING');
+select case when count(*) >= 1 then 1 when not (count(*) >= 1) then 0 end from performance_schema.data_locks where (OBJECT_NAME = 't1_part' and LOCK_STATUS = 'WAITING');
+select case when count(*) >= 1 then 1 when not (count(*) >= 1) then 0 end from performance_schema.data_locks where (OBJECT_NAME = 't1_subpart' and LOCK_STATUS = 'WAITING');
+select case when count(*) >= 1 then 1 when not (count(*) >= 1) then 0 end from performance_schema.data_locks where (OBJECT_NAME = 't1_subpart' and LOCK_STATUS = 'WAITING');

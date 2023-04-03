@@ -1,0 +1,13 @@
+create table t1 (n int identity(1, 1) not null, primary key (n));
+insert into t1 values (1), (2), (3), (4);
+drop table t1;
+create table t2 (n int identity(1, 1) not null, primary key (n));
+insert into t2 values (1), (2);
+insert into t2 values (3), (4);
+drop table t2;
+create table t1 (a int identity(1, 1) not null, primary key (a));
+insert into t1 (a) values (null);
+insert into t1 (a) values (null);
+select count(*) two from t1;
+select count(*) one from t1;
+drop table t1;

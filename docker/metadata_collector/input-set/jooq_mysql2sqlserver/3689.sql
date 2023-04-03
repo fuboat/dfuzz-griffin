@@ -1,0 +1,15 @@
+create table t1 (c1 smallint not null, primary key (c1));
+insert into t1 values (1), (2), (3), (5), (10), (9), (8), (7), (4), (-1), (-10);
+drop table t1;
+create table t1 (c1 int not null, primary key (c1));
+insert into t1 values (1), (2), (3), (5), (10), (9), (8), (7), (4), (-1), (-10);
+drop table t1;
+create table t1 (c1 int not null, primary key (c1));
+insert into t1 values (1), (2), (3), (5), (10), (9), (8), (7), (4), (-1), (-10);
+drop table t1;
+create table t1 (c1 int not null, primary key (c1));
+insert into t1 values (1), (2), (3), (5), (10), (9), (8), (7), (4), (-1), (-10);
+drop table t1;
+create table t1 (c1 bigint not null, primary key (c1));
+insert into t1 values (1), (2), (3), (5), (10), (9), (8), (7), (4), (-1), (-10);
+drop table t1;

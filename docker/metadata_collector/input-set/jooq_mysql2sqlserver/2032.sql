@@ -1,0 +1,13 @@
+select distinct index_name from mysql.innodb_index_stats where table_name = 't';
+select distinct index_name from mysql.innodb_index_stats where table_name = 't';
+create table errors (a int, b int, constraint a_key unique (a)) engine innodb;
+drop table errors;
+create table t (a int, constraint a_key unique (a)) engine innodb stats_persistent 1;
+drop table t;
+create table rename_column_and_index (a int, constraint a_key unique (a)) engine innodb;
+insert into rename_column_and_index values (1), (3);
+drop table rename_column_and_index;
+select table_name, index_name, stat_name from mysql.innodb_index_stats;
+select table_name, index_name, stat_name from mysql.innodb_index_stats;
+select table_name, index_name, stat_name from mysql.innodb_index_stats;
+select table_name, index_name, stat_name from mysql.innodb_index_stats;

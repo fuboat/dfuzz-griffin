@@ -103,6 +103,7 @@ struct ShellManager {
     std::string metaquery;
     std::vector<std::string> reset_stmt_vector;
     std::vector<std::tuple<std::string, bool> > reset_stmt_with_if_check_enable_vector;
+    std::string reset_stmts_with_cmd;
     std::shared_ptr<boost::xpressive::sregex> blacklist_regex, whitelist_regex;
     boost::xpressive::sregex errmsg_mining_rule_regex;
     string errmsg_mining_rule;
@@ -129,6 +130,9 @@ struct ShellManager {
         // the sql stmts to reset database; if the second value of the tuple is 'true', then
         // the stmt must succeed.
         std::vector<std::tuple<std::string, bool> > reset_stmt_with_if_check_enable_vactor;
+
+        // the shell command to reset database
+        std::string reset_stmts_with_cmd;
         
         // the blacklist of stmt execution (format: perl regex).
         std::string stmt_execution_blacklist;

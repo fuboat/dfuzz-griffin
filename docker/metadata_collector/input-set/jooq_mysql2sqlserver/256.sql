@@ -1,0 +1,10 @@
+create table t1 (id int);
+create procedure testProc as begin  select * from t1; end;;
+create view testView as select * from t1;
+create trigger testTrig on t1 for insert as for each row begin begin update t1 set id = (id + 1); end; end;;
+drop trigger testTrig;
+drop view testView;
+drop table t1;
+begin try drop table test_table end try begin catch if error_number() != 3701 throw; end catch;
+create table test_table (c1 char(50));
+select * from test_table;

@@ -1,0 +1,17 @@
+create table t2 (c1 varchar(200) not null);
+alter table t2 alter column c1 varchar(200) null;
+drop table t2;
+create table t2 (c1 binary(200) not null);
+alter table t2 alter column c1 binary(200) null;
+drop table t2;
+create table t2 (c1 varbinary(200) not null);
+alter table t2 alter column c1 varbinary(200) null;
+drop table t2;
+create table t2 (c1 char(200) not null);
+drop table t2;
+create table t2 (c1 varchar(200) not null);
+drop table t2;
+create table t2 (c1 binary(200) not null);
+drop table t2;
+create table t2 (c1 varbinary(200) not null);
+drop table t2;

@@ -1,0 +1,16 @@
+select * from INFORMATION_SCHEMA.SCHEMATA order by SCHEMA_NAME;
+create database d13;
+select * from INFORMATION_SCHEMA.SCHEMATA order by SCHEMA_NAME;
+drop database d13;
+create database d13;
+select * from INFORMATION_SCHEMA.SCHEMATA order by SCHEMA_NAME;
+drop database d13;
+create schema d13;
+select * from INFORMATION_SCHEMA.SCHEMATA order by SCHEMA_NAME;
+drop schema d13;
+create schema d13;
+select * from INFORMATION_SCHEMA.SCHEMATA order by SCHEMA_NAME;
+drop schema d13;
+create schema d13;
+select * from INFORMATION_SCHEMA.SCHEMATA order by SCHEMA_NAME;
+drop schema d13;

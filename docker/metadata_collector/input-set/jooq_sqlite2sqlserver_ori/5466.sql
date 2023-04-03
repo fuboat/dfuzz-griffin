@@ -1,0 +1,12 @@
+save transaction _tcl_transaction;
+save transaction _tcl_transaction;
+insert into t2 select * from t1;
+commit;
+delete from t1;
+delete from t2;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;

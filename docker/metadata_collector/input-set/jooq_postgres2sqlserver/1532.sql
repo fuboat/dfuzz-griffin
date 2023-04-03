@@ -1,0 +1,11 @@
+select p.proname, r.rolname from pg_proc p join pg_roles r on r.oid = p.proowner where proname like 'testagg_' order by 1;
+create schema test_roles_schema;
+update pg_proc set proacl = null where proname like 'testagg_';
+select proname, proacl from pg_proc where proname like 'testagg_';
+select proname, proacl from pg_proc where proname like 'testagg_';
+select proname, proacl from pg_proc where proname like 'testagg_';
+select proname, proacl from pg_proc where proname like 'testagg_';
+select proname, proacl from pg_proc where proname like 'testagg_';
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end haspriv from pg_stat_activity where query = '<insufficient privilege>';
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end haspriv from pg_stat_activity where query = '<insufficient privilege>';
+rollback;

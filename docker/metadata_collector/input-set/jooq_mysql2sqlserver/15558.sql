@@ -1,0 +1,11 @@
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'drop function f2');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'select f1() into @var');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'select f1() into @var');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'select f1() into @var');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'DROP DATABASE db1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'DROP DATABASE db1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored procedure metadata lock' and info = 'DROP DATABASE db1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored procedure metadata lock' and info = 'DROP DATABASE db1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'DROP DATABASE db1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'DROP DATABASE db1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for schema metadata lock' and info = 'ALTER FUNCTION db1.f1 COMMENT "test"');

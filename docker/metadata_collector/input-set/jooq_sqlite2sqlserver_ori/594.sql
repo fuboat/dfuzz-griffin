@@ -1,0 +1,16 @@
+create table t1 (a other, b other);
+insert into t1 values (1, 10), (2, 20), (3, 30), (2, 22), (3, 33);
+insert into t1 select * from t1;
+alter table t1 add c other;
+update t1 set c = ((a * rowid) + 10000);
+create index t1ab on t1(a, b);
+create table t2 (x other, y other);
+insert into t2 values (4, 44), (5, 55), (6, 66), (7, 77);
+insert into t2 select (x + 4), ((x + 4) * 11) from t2;
+insert into t2 select (x + 8), ((x + 8) * 11) from t2;
+insert into t2 select (x + 16), ((x + 16) * 11) from t2;
+insert into t2 select (x + 32), ((x + 32) * 11) from t2;
+insert into t2 select (x + 64), ((x + 32) * 11) from t2;
+alter table t2 add z other;
+update t2 set z = 2;
+create unique index t2zx on t2(z, x);

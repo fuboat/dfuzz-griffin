@@ -1,0 +1,6 @@
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1_basic' and TABLE_NAME = 't10') order by ORDINAL_POSITION;
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1_basic' and TABLE_NAME = 't12') order by ORDINAL_POSITION;
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1_basic' and TABLE_NAME = 't2') order by ORDINAL_POSITION;
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1_basic' and TABLE_NAME = 't4') order by ORDINAL_POSITION;
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1_basic' and TABLE_NAME = 't5') order by ORDINAL_POSITION;
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1_basic' and TABLE_NAME = 't6') order by ORDINAL_POSITION;

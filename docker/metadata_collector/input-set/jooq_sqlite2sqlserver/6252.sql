@@ -1,0 +1,13 @@
+create table p1 (a int not null, b TEXT, primary key (a));
+insert into p1 values (1, 'one');
+insert into p1 values (11, 'eleven');
+insert into p1 values (111, 'eleventyone');
+insert into c1 values ('a', 1);
+insert into c1 values ('b', 11);
+insert into c1 values ('c', 111);
+create table map (f TEXT, t TEXT);
+insert into map values ('a', 111);
+insert into map values ('c', 112);
+insert into map values ('eleven', 12);
+insert into map values ('eleventyone', 112);
+select * from c1;

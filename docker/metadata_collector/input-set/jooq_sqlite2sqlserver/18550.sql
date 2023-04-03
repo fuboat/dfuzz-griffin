@@ -1,0 +1,10 @@
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+create global temporary table t1 (a TEXT, b TEXT);
+select * from [temp].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+insert into t1 values (1, 2);
+commit;
+select * from t1;
+insert into t1 values (3, 4);
+select * from t1;

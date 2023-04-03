@@ -38,6 +38,10 @@ void split_statements_smart(std::string const &stmts,
                             std::vector<std::string> &result,
                             int max_semicolon_count = 10);
 
+void split_statements_smart_v0(std::string const &stmts,
+                               std::vector<std::string> &result,
+                               int max_semicolon_count = 10);
+
 std::string remove_char_all(const std::string & stmts, char char_to_remove = '\0');
 int count_sub_str(const std::string & S, const std::string & T);
 

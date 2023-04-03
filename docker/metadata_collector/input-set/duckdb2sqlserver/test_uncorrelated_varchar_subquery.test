@@ -1,0 +1,6 @@
+ CREATE TABLE integers(i INTEGER)  ;
+ CREATE TABLE strings(v VARCHAR)  ;
+ SELECT * FROM strings WHERE EXISTS(SELECT NULL) ;
+ SELECT * FROM strings WHERE EXISTS(SELECT v FROM strings WHERE v='bla') ;
+ SELECT (SELECT v FROM strings WHERE v='hello') FROM strings ;
+ SELECT (SELECT v FROM strings WHERE v='bla') FROM strings ;

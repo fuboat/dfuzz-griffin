@@ -1,0 +1,15 @@
+create table t1 (x text);
+create index i1 on t1(((x) collate nocase));
+insert into t1 values ('');
+select count(*) from t1 where x like '!' escape '!';
+begin try create table [sample] ([id] int not null, [counter] int not null, [value] real not null, primary key ([id])) end try begin catch if error_number() != 2714 throw; end catch;
+insert into [sample] (counter, value) values (1, cast(10 as numeric)), (1, cast(20 as numeric)), (2, cast(1 as numeric)), (2, cast(3 as numeric)), (3, cast(100 as numeric));
+select [counter], [value], rank() over w [rank] from [sample] window w as (partition by [counter] order by [value] desc) order by [counter], rank() over w;
+select [counter], [value], sum([value]) over (order by [id] rows 2 preceding) from [sample] order by [id];
+select sum([value]) over (order by [id] rows between 2 preceding and current row) from [sample] order by [id];
+with t1(a, b) as (select [v].[c1], [v].[c2] from (values (1, 2), (2, 3), (3, 4)) [v] ([c1], [c2])) select nth_value(b, 1) over (order by a) from t1;
+with t1(a, b) as (select [v].[c1], [v].[c2] from (values (1, 2), (2, 3), (3, 4)) [v] ([c1], [c2])) select nth_value(b, 2) over (order by a) from t1;
+with t1(a, b) as (select [v].[c1], [v].[c2] from (values (1, 2), (2, 3), (3, 4)) [v] ([c1], [c2])) select nth_value(b, '2') over (order by a) from t1;
+with t1(a, b) as (select [v].[c1], [v].[c2] from (values (1, 2), (2, 3), (3, 4)) [v] ([c1], [c2])) select nth_value(b, 2.0) over (order by a) from t1;
+with t1(a, b) as (select [v].[c1], [v].[c2] from (values (1, 2), (2, 3), (3, 4)) [v] ([c1], [c2])) select nth_value(b, '2.0') over (order by a) from t1;
+with t1(a, b) as (select [v].[c1], [v].[c2] from (values (1, 2), (2, 3), (3, 4)) [v] ([c1], [c2])) select nth_value(b, 10000000) over (order by a) from t1;

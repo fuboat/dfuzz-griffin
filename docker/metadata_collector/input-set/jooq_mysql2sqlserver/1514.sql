@@ -1,0 +1,14 @@
+select @global_start_value INIT_VALUE;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;
+select @@global.init_slave;

@@ -1,0 +1,14 @@
+create table t1 (a TEXT, c TEXT);
+create index i1 on t1(a);
+insert into t1 values (0, 421);
+insert into t1 values (1, 844);
+insert into t1 values (2, 1001);
+select a, sum(c) over (order by a range between current row and 3 preceding) from t1;
+insert into t1 values (null, 123);
+insert into t1 values (null, 111);
+insert into t1 values ('xyz', 222);
+insert into t1 values ('xyz', 333);
+select a, sum(c) over (order by a range between current row and 3 preceding) from t1;
+select a, sum(c) over (order by a range between 2 following and current row) from t1;
+select a, sum(c) over (order by a range between current row and 3 preceding exclude no TEXTs) from t1;
+select a, sum(c) over (order by a range between 2 following and current row exclude no TEXTs) from t1;

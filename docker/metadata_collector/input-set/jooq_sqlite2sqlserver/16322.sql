@@ -1,0 +1,13 @@
+create table t1 (a int not null, b TEXT, c TEXT, d TEXT, primary key (a));
+create index i1 on t1(b, c);
+create index i2 on t1(c, d);
+create index i2x on t1(((d) collate nocase), c desc);
+create index i3 on t1(d, (b + c), c);
+create table t2 (x int, foreign key (x) references t1);
+drop index i2;
+create index i2 on t1(c, d, b);
+begin try drop index i3 end try begin catch if error_number() != 3701 throw; end catch;
+create index i3 on t1(d, b, c);
+alter table t1 add e TEXT;
+drop table t2;
+create table t2 (x TEXT, y int, foreign key (y) references t1);

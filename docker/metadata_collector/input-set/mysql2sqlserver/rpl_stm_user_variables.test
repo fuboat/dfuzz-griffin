@@ -1,0 +1,6 @@
+  -- disable_warnings  -- echo ### insert max unsigned -- echo ### a) declarative -- eval INSERT IGNORE INTO t1 VALUES ($max_unsigned_long, $max_unsigned_long, $max_unsigned_long, $max_unsigned_long, $max_unsigned_long, $max_unsigned_long, $max_unsigned_long,$max_unsigned_long, $max_unsigned_long, $max_unsigned_long, $max_unsigned_long, $max_unsigned_long, $max_unsigned_long, $max_unsigned_long);
+   -- echo ### insert min signed -- echo ### a) declarative -- eval INSERT IGNORE INTO t1 VALUES ($min_signed_long, $min_signed_long, $min_signed_long, $min_signed_long, $min_signed_long, $min_signed_long, $min_signed_long,$min_signed_long, $min_signed_long, $min_signed_long, $min_signed_long, $min_signed_long, $min_signed_long, $min_signed_long);
+ CREATE TABLE t1(c INT NOT NULL primary KEY);
+ DROP TABLE t1;
+  CREATE TABLE t1 (a INT, b INT);
+   UPDATE t1 SET b = 2 WHERE a = 0;

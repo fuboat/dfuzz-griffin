@@ -1,0 +1,13 @@
+select @@global.character_set_server;
+select @@session.character_set_server;
+create database db1;
+use db1;
+drop database db1;
+select @@character_set_database;
+create database db1;
+use db1;
+drop database db1;
+select @@character_set_database;
+select @@session.character_set_server;
+select @@character_set_database;
+select @@character_set_database;

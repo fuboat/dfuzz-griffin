@@ -1,0 +1,13 @@
+select case when @@global.table_open_cache > 0 then 1 when not (@@global.table_open_cache > 0) then 0 end;
+select @@global.table_open_cache;
+select @@global.table_open_cache;
+select @@global.table_open_cache;
+select @@global.table_open_cache;
+select @@global.table_open_cache;
+select @@global.table_open_cache;
+select @@global.table_open_cache;
+select @@global.table_open_cache;
+select @@global.table_open_cache;
+select @@global.table_open_cache;
+select @@global.table_open_cache;
+select case when @@table_open_cache = @@global.table_open_cache then 1 when not (@@table_open_cache = @@global.table_open_cache) then 0 end;

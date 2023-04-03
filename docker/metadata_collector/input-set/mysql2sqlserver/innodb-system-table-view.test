@@ -1,0 +1,9 @@
+ CREATE TABLE t_redundant (a INTEGER NOT NULL primary KEY, b TEXT);
+   CREATE TABLE t_compact (a INT, b TEXT);
+  CREATE TABLE t_compressed (a INT, b TEXT);
+  CREATE TABLE t_dynamic (a INT, b TEXT);
+  CREATE TABLE parent(id INT primary KEY);
+  DROP TABLE parent;
+ CREATE TABLE parent(id INTEGER NOT NULL primary KEY, newid INTEGER);
+  INSERT INTO parent VALUES(1, 9);
+  DROP TABLE parent;

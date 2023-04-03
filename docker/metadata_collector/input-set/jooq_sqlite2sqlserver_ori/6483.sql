@@ -1,0 +1,16 @@
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+create table main.t1 (a other, b other, c other);
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr') order by rowid;
+insert into main.t1 values (1, 2, 3);
+select name, tbl_name from sqlite_temp_master;
+exec sp_rename main.t1, t2;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

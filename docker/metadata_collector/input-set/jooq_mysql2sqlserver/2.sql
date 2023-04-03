@@ -1,0 +1,10 @@
+create table tr (a int) engine InnoDB row_format redundant;
+create table tc (a int) engine InnoDB row_format compact;
+create table td (a int) engine InnoDB row_format dynamic;
+create table tz (a int) engine InnoDB row_format compressed key_block_size 1;
+create table ti (a int) engine InnoDB;
+insert into tr values (1);
+insert into tc values (1);
+insert into td values (1);
+insert into tz values (1);
+insert into ti values (1);

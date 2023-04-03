@@ -1,0 +1,9 @@
+ create table test (consumption decimal(14,5));
+ insert into test values(17953.2)  ;
+ select * from test where cast(consumption as int) = 17953 ;
+ select * from test where cast(consumption as int) = 17953.0 ;
+ drop table test  ;
+ create table test (consumption decimal(14,0));
+ insert into test values(17953)  ;
+ select * from test where cast(consumption as int) = 17953 ;
+ select * from test where cast(consumption as int) = 17953.0 ;

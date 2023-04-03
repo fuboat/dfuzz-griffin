@@ -1,0 +1,2 @@
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end from information_schema.processlist where (state = 'Waiting for table metadata lock' and info like 'UPDATE t1 SET a = CONCAT(a,"-updated")');
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end from information_schema.processlist where (state = 'Waiting for table metadata lock' and info like 'UPDATE t1 SET a = CONCAT(a,"-updated")');

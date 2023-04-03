@@ -1,0 +1,17 @@
+select [This is mysqltest's connection 'master'];
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select replicate('.', (3 - 1));
+select substring_index('server_1,server_1,default,', ',', 1);
+select substring('server_1,server_1,default,', (len('server_1') + 2), 2147483647);
+select @@GLOBAL.SERVER_UUID;
+select @@datadir;
+select count(*) from information_schema.engines where (engine = 'ndbcluster' and support in ('YES', 'DEFAULT'));
+select count(*) from information_schema.engines where (engine = 'ndbcluster' and support in ('YES', 'DEFAULT'));
+select count(*) from information_schema.engines where (engine = 'ndbcluster' and support in ('YES', 'DEFAULT'));

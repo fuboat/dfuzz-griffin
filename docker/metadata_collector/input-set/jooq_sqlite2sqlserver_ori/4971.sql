@@ -1,0 +1,15 @@
+create table t1 (w int, x int, y int, z int);
+create unique index i1w on t1(w);
+create index i1xy on t1(x, y);
+create index i1zyx on t1(z, y, x);
+commit;
+select * from t1 where w between 5 and 6 order by w;
+select * from t1 where w between 5 and 6 order by w;
+select * from t1 where w between 5 and (65 - y) order by w;
+select * from t1 where w between 5 and (65 - y) order by w;
+select * from t1 where w between (41 - y) and 6 order by w;
+select * from t1 where w between (41 - y) and 6 order by w;
+select * from t1 where w between (41 - y) and (65 - y) order by w;
+select * from t1 where 26 between y and z order by w;
+select * from t1 where 26 between y and z order by w;
+select * from t1 where 26 between y and z order by w;

@@ -1,0 +1,12 @@
+create table t1 (window TEXT, y int);
+insert into t1 values (1, 'a');
+insert into t1 values (2, 'b');
+insert into t1 values (3, 'c');
+insert into t1 values (4, 'd');
+insert into t1 values (5, 'e');
+select sum(window) over w from t1 window w as (order by y);
+select sum(alias.window) over w from t1 alias window w as (order by y);
+select sum(window) alias from t1;
+create table x1 (x TEXT);
+insert into x1 values ('bob'), ('alice'), ('cate');
+create table t4 (x TEXT, y TEXT);

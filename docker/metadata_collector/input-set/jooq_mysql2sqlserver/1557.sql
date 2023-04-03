@@ -1,0 +1,14 @@
+select @@global.innodb_autoextend_increment;
+select @@innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;
+select @@global.innodb_autoextend_increment;

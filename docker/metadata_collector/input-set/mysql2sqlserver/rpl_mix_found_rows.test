@@ -1,0 +1,18 @@
+ CREATE TABLE t1 (a INT);
+ CREATE TABLE logtbl (sect INT, test INT, count INT);
+  INSERT INTO t1 VALUES (1),(2),(3);
+ INSERT INTO t1 SELECT 2*a+3 FROM t1;
+ INSERT INTO t1 SELECT 2*a+3 FROM t1;
+ INSERT INTO t1 SELECT 2*a+3 FROM t1;
+ INSERT INTO t1 SELECT 2*a+3 FROM t1;
+ INSERT INTO t1 SELECT 2*a+3 FROM t1;
+ INSERT INTO t1 SELECT 2*a+3 FROM t1;
+ SELECT * FROM logtbl WHERE sect = 1 ORDER BY sect,test;
+ SELECT * FROM logtbl WHERE sect = 1 ORDER BY sect,test;
+  CREATE TABLE t2 (a INT, b INT);
+ INSERT INTO t2 VALUES (2,3), (2,4);
+ INSERT INTO t2 VALUES (2,5), (2,6);
+ INSERT INTO t2 VALUES (2,5), (2,6);
+  SELECT * FROM logtbl WHERE sect = 2 ORDER BY sect,test;
+ SELECT * FROM logtbl WHERE sect = 2 ORDER BY sect,test;
+ DROP TABLE t1, t2, logtbl;

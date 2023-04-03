@@ -1,0 +1,10 @@
+select @@GLOBAL.log_error;
+select @@basedir;
+select @@datadir;
+select @@basedir;
+select @@socket;
+select @@time_zone;
+select @@pid_file;
+select @@port;
+select @@lc_messages_dir;
+select @@server_id;

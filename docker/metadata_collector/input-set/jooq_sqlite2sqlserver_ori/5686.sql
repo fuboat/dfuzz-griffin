@@ -1,0 +1,13 @@
+create table t1 (a other, b varchar(max), c int);
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+drop table t1;
+create table t1_base (a other, b other, c other);
+insert into t1_base values (1, 2, 3);
+exec sp_rename t1_base, x_base;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from x_base;
+create table y_base (a other, b other, c other);

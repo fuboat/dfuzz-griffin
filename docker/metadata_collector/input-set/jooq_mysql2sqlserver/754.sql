@@ -1,0 +1,13 @@
+create database [drop-temp+table-test];
+use [drop-temp+table-test];
+create global temporary table shortn1 (a int);
+create global temporary table [table:name] (a int);
+create global temporary table shortn2 (a int);
+create global temporary table tmp1 (c1 int);
+create global temporary table tmp2 (c1 int);
+create global temporary table tmp3 (c1 int);
+create table t (c1 int);
+begin try drop table tmp end try begin catch if error_number() != 3701 throw; end catch;
+drop table tmp3;
+drop database [drop-temp+table-test];
+select @@session.binlog_format;

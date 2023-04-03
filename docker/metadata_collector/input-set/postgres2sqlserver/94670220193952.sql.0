@@ -1,0 +1,6 @@
+CREATE TABLE current_check (currentid int, payload text);
+CREATE VIEW current_check_1 AS SELECT * FROM current_check;
+CREATE VIEW current_check_2 AS SELECT * FROM current_check;
+DECLARE c1 SCROLL CURSOR FOR SELECT * FROM current_check;
+SELECT * FROM current_check;
+ ;

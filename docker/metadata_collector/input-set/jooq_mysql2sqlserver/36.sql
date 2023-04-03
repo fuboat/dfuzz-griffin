@@ -1,0 +1,10 @@
+create table bug16720368_1 (a int not null, primary key (a)) engine InnoDB;
+create table bug16720368 (a int not null, b int, primary key (a)) engine InnoDB;
+insert into bug16720368 (a) values (1), (2), (3), (4), (5), (6), (7), (8);
+insert into bug16720368_1 values (1);
+select count(*) from bug16720368;
+create global temporary table t1 (a int not null, primary key (a)) engine InnoDB;
+insert into t1 values (42);
+create table bug16735660 (a int not null, primary key (a)) engine InnoDB;
+select * from bug16735660;
+drop table bug16735660;

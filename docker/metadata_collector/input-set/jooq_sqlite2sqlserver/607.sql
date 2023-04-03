@@ -1,0 +1,13 @@
+create table t1 (a TEXT, b TEXT, c TEXT);
+create view v1 as select max(a), min(b) from t1 group by c;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create view aux.v3 as select [v].[c1] from (values (1)) [v] ([c1]);
+select * from [aux].sqlite_master where (tbl_name = 'v3' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'v3' and type <> 'trigger') order by rowid;
+create view main.v3 as select [v].[c1] from (values (3)) [v] ([c1]);
+create view aux.v2 as select * from v3;
+select * from [aux].sqlite_master where (tbl_name = 'v2' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'v2' and type <> 'trigger') order by rowid;
+create view main.v2 as select * from v3;
+select * from main.v2 a, aux.v2 b, aux.v2 c, main.v2 d;

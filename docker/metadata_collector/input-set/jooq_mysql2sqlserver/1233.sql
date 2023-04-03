@@ -1,0 +1,10 @@
+select case when @@auto_increment_offset = 1 then 1 when not (@@auto_increment_offset = 1) then 0 end;
+create table t1 (f1 int identity(1, 1) not null, node varchar(10), primary key (f1)) engine InnoDB;
+select case when @@auto_increment_offset = 1 then 1 when not (@@auto_increment_offset = 1) then 0 end;
+begin transaction;
+insert into t1 (node) values ('node1');
+select f1 from t1;
+select case when @@auto_increment_offset = 1 then 1 when not (@@auto_increment_offset = 1) then 0 end;
+begin transaction;
+insert into t1 (node) values ('node2');
+select f1 from t1;

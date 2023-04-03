@@ -1,0 +1,13 @@
+select [This is mysqltest's connection 'slave'];
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select replicate('.', (3 - 1));
+select substring_index('server_1,server_1,default,', ',', 1);
+select substring('server_1,server_1,default,', (len('server_1') + 2), 2147483647);
+select @@global.relay_log_index;

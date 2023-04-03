@@ -1,0 +1,16 @@
+select @@session.default_week_format;
+select extract(week from '2008-01-20');
+select @@session.default_week_format;
+select extract(week from '2008-01-20');
+select @@session.default_week_format;
+select extract(week from '2008-01-20');
+select @@session.default_week_format;
+select extract(week from '2008-01-20');
+select @@session.default_week_format;
+select extract(week from '2008-01-20');
+select @@session.default_week_format;
+select extract(week from '2008-01-20');
+select @@session.default_week_format;
+select extract(week from '2008-01-20');
+select @@session.default_week_format;
+select extract(week from '2008-01-20');

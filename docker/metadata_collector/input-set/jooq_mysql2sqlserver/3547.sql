@@ -1,0 +1,13 @@
+create table t2 (id int identity(1, 1) not null, primary key (id));
+delete from t2 where id = 1;
+delete from t2 where id = 2;
+delete from t2 where id = 3;
+delete from t2 where id = 4;
+select * from t2;
+select * from t2;
+select * from t2;
+select * from t2;
+drop procedure if exists p1;
+drop procedure if exists p2;
+drop function if exists f1;
+drop trigger if exists tr1;

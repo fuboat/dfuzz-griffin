@@ -1,0 +1,10 @@
+insert into t1 values (null, 'new');
+insert into t1 values (null, 'new');
+select * from t1 order by n;
+delete from t1 where n = 2;
+drop table t2;
+insert into t1 values (null, 'new');
+insert into t1 values (null, 'new');
+delete from t1 where n = 4;
+select * from t1 order by n;
+drop table t1;

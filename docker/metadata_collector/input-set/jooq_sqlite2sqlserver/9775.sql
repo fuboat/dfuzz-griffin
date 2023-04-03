@@ -1,0 +1,10 @@
+create table t1 (x TEXT);
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr1') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr1') order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select type, name, tbl_name, sql from aux.sqlite_master;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

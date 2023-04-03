@@ -1,0 +1,8 @@
+ CREATE TABLE foo(a INT);
+ CREATE TABLE bar(a INTEGER, b INTEGER)  ;
+ ALTER TABLE foo ADD b INTEGER;
+ UPDATE foo SET b = "bar"."b" FROM "bar" WHERE bar.a = foo.a;
+ drop table foo  ;
+ CREATE TABLE foo(a BIGINT);
+ ALTER TABLE foo ADD b INTEGER;
+ UPDATE foo SET b = "bar"."b" FROM "bar" WHERE bar.a = foo.a;

@@ -1,0 +1,12 @@
+select @@global.binlog_stmt_cache_size;
+select @@global.binlog_stmt_cache_size;
+select case when @@global.binlog_stmt_cache_size = 32768 then 1 when not (@@global.binlog_stmt_cache_size = 32768) then 0 end;
+select @@global.binlog_stmt_cache_size;
+select @@global.binlog_stmt_cache_size;
+select @@global.binlog_stmt_cache_size;
+select @@global.binlog_stmt_cache_size;
+select @@global.binlog_stmt_cache_size;
+select @@global.binlog_stmt_cache_size;
+select @@global.binlog_stmt_cache_size;
+select @@global.binlog_stmt_cache_size;
+select case when @@binlog_stmt_cache_size = @@global.binlog_stmt_cache_size then 1 when not (@@binlog_stmt_cache_size = @@global.binlog_stmt_cache_size) then 0 end;

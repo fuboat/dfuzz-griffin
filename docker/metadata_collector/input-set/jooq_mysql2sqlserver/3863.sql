@@ -1,0 +1,15 @@
+select @session_start_value;
+select @@session.sql_safe_updates;
+select @@session.sql_safe_updates;
+select @@sql_safe_updates;
+select @@session.sql_safe_updates;
+select @@session.sql_safe_updates;
+select @@session.sql_safe_updates;
+select @@global.sql_safe_updates;
+select @@global.sql_safe_updates;
+select @@session.sql_safe_updates;
+select @@session.sql_safe_updates;
+select @@session.sql_safe_updates;
+select @@session.sql_safe_updates;
+select @@session.sql_safe_updates;
+select @@session.sql_safe_updates;

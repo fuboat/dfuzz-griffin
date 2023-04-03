@@ -1,0 +1,12 @@
+select trim(substring(' 123', (1 + ((1 - 1) * 1)), 1));
+select trim(substring(' 123', (1 + ((2 - 1) * 1)), 1));
+select trim(substring(' 123', (1 + ((3 - 1) * 1)), 1));
+select case when charindex(',', 'server_1:v_user, server_2:v_user, server_3:v_user') = 0 then 1 when not (charindex(',', 'server_1:v_user, server_2:v_user, server_3:v_user') = 0) then 0 end;
+select replace('server_1:v_user, server_2:v_user, server_3:v_user', ' ', '');
+select replace('', ' ', '');
+select replace('', ',', '","');
+select substring_index('server_1:v_user,server_2:v_user,server_3:v_user', ',', 1);
+select substring('server_1:v_user,server_2:v_user,server_3:v_user', (len('server_1:v_user') + 2), 2147483647);
+select charindex(':', 'server_1:v_user');
+select substring('server_1:v_user', 1, (9 - 1));
+select substring('server_1:v_user', (9 + 1), 2147483647);

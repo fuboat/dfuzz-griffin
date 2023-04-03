@@ -1,0 +1,14 @@
+create table c1 (a TEXT, b TEXT, foreign key (a) references p1 on delete set null);
+create table c2 (a TEXT, b TEXT, foreign key (a) references p1 on delete cascade);
+create table c3 (a TEXT, b TEXT, foreign key (a) references p1 on delete set default);
+insert into p1 values (1, 'one');
+insert into p1 values (2, 'two');
+insert into p1 values (3, 'three');
+insert into p1 values (4, 'four');
+insert into c1 values (1, 'i');
+insert into c2 values (2, 'ii');
+insert into c3 values (3, 'iii');
+delete from p1 where c = 1;
+delete from p1 where c = 2;
+delete from p1 where c = 3;
+delete from p1 where c = 4;

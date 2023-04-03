@@ -1,0 +1,12 @@
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table aux.t1 (a int not null, b text, primary key (a), foreign key (b) references t2);
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+create table main.t2 (x text not null, y int, primary key (x));
+insert into main.t2 values ('abc', 11), ('def', 22), ('xyz', 99);
+insert into aux.t1 values (5, 'abc'), (7, 'xyz'), (9, 'oops');
+create table aux.t2 (x text not null, y int, primary key (x));
+select * from [aux].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+insert into aux.t2 values ('abc', 11), ('def', 22), ('xyz', 99);

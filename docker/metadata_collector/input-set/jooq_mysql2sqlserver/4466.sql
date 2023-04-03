@@ -1,0 +1,18 @@
+create table t2 (a int) engine InnoDB;
+insert into t2 values (4), (5), (6);
+insert into p values (1), (101), (201), (301);
+create table isam_t1 (a int) engine MyISAM;
+insert into isam_t1 values (1), (2), (3);
+create table isam_t2 (a int) engine MyISAM;
+insert into isam_t2 values (4), (5), (6);
+drop table t2;
+create table t2 (a int) engine InnoDB;
+insert into t2 values (40), (50), (60);
+insert into p values (401), (501);
+drop table isam_t1;
+drop table isam_t2;
+create table isam_t2 (a int) engine MyISAM;
+insert into isam_t2 values (40), (50), (60);
+drop table isam_t2;
+drop table p;
+drop table t2;

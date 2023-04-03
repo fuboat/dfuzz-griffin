@@ -1,0 +1,11 @@
+create table t1 (a other, b other, c other);
+insert into t1 values (null, null, null);
+select sum(a), min(b) over (), count(c) over (order by b) from t1;
+create table v0 (v1 int not null, primary key (v1));
+insert into v0 values (10);
+select distinct v1, lead(v1) over (order by (select 1)) from v0 group by v1 order by 2;
+drop table t1;
+create table t1 (a other);
+insert into t1 (a) values (22);
+create table t3 (y other);
+insert into t3 (y) values (5), (11), (-9);

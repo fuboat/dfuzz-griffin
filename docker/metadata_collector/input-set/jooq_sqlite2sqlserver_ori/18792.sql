@@ -1,0 +1,11 @@
+create table t0 (c0 text, c1 other);
+insert into t0 (c0, c1) values (-1, 0);
+create view v0(c0, c1) as select t0.c0, avg(t0.c1) from t0;
+select case when c0 < c1 then 1 when not (c0 < c1) then 0 end from v0;
+select case when c1 < c0 then 1 when not (c1 < c0) then 0 end from v0;
+select 1 from v0 where c1 < c0;
+select 1 from v0 where c0 < c1;
+select case when c0 < c1 then 1 when not (c0 < c1) then 0 end from (select t0.c0 c0, avg(t0.c1) c1 from t0) [alias_16031355];
+select case when c1 < c0 then 1 when not (c1 < c0) then 0 end from (select t0.c0 c0, avg(t0.c1) c1 from t0) [alias_16031355];
+select 1 from (select t0.c0 c0, avg(t0.c1) c1 from t0) [alias_16031355] where c1 < c0;
+select 1 from (select t0.c0 c0, avg(t0.c1) c1 from t0) [alias_16031355] where c0 < c1;

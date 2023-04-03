@@ -1,0 +1,13 @@
+create table t0 (a0 int, b1 int);
+create index t0b1 on t0(b1);
+create table t1 (w other, x other, y other, z3 int);
+insert into t0 (a0, b1) values (0, 1);
+insert into t1 (w, x, y, z3) values (7, 8, 9, 1);
+select * from t0, t1 where (b1 = z3 and a0 = z3);
+drop table t0;
+drop table t1;
+create table t0 (c0 int, c1 int, unique (c1));
+create table t1 (c0 int);
+insert into t0 (c0, c1) values (0, 1);
+insert into t1 (c0) values (1);
+select * from t1 join t0 on 1 = 1 where t1.c0 = t0.c1;

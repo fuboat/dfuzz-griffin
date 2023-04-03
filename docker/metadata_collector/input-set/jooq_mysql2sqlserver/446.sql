@@ -1,0 +1,17 @@
+create table t3 (a int) engine myisam;
+select table_catalog, table_schema, table_name, table_type from information_schema.tables where table_catalog = [test];
+create table t1 (a int);
+create table t2 (a int);
+create table t1 (a int);
+create table t2 (a int);
+create table t1 (a int);
+create table t2 (a int);
+create global temporary table t1 (a int);
+create table t2 (a int);
+drop table t1;
+create view v1 as select 1;
+drop view v1;
+create global temporary table s (i int);
+drop table s;
+create global temporary table s (i int);
+drop table s;

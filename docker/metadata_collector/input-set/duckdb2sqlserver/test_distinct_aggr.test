@@ -1,0 +1,4 @@
+ CREATE TABLE distinctagg(i INTEGER, j INTEGER);
+ INSERT INTO distinctagg VALUES (1,1),(1,1),(2,2), (1,2)  ;
+ SELECT COUNT(i), COUNT(DISTINCT i), SUM(i), SUM(DISTINCT i) FROM distinctagg ;
+ SELECT COUNT(i), COUNT(DISTINCT i), SUM(i), SUM(DISTINCT i) FROM distinctagg GROUP BY j ORDER BY j ;

@@ -1,0 +1,6 @@
+ CREATE TABLE test3(r BIGINT);
+ CREATE TABLE test4(r BIGINT);
+ INSERT INTO test4 SELECT * FROM test3;
+ select test3.r, test4.r from test3,test4 where test3.r=test4.r order by test3.r, test4.r;
+ INSERT INTO test4 SELECT * FROM test3;
+ select test3.r, test4.r from test3,test4 where test3.r=test4.r order by test3.r, test4.r;

@@ -1,0 +1,14 @@
+insert into t1 values (1), (2);
+delete from t1 where a = 1;
+drop table t1;
+update t1 set c = v, t = v;
+select top 10 sql_big_result t, count(t) from t1 group by t;
+drop table t1;
+begin transaction;
+commit;
+begin transaction;
+commit;
+begin transaction;
+save transaction foo;
+rollback transaction foo;
+commit;

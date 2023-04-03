@@ -1,0 +1,5 @@
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1_1gb' and TABLE_NAME = 'customer') order by ORDINAL_POSITION;
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1_1gb' and TABLE_NAME = 'orders') order by ORDINAL_POSITION;
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1_1gb' and TABLE_NAME = 'partsupp') order by ORDINAL_POSITION;
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db2' and TABLE_NAME = 'd2t1') order by ORDINAL_POSITION;
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db2' and TABLE_NAME = 'd2t2') order by ORDINAL_POSITION;

@@ -1,0 +1,10 @@
+create table t1 (i int) engine INNODB;
+create table t2 (i int) engine INNODB;
+create table t3 (i int) engine INNODB;
+create table t4 (i int) engine INNODB;
+create table t5 (i int) engine INNODB;
+drop table t1;
+drop table t2;
+drop table t3;
+drop table t4;
+drop table t5;

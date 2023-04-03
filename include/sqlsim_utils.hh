@@ -202,6 +202,18 @@ void mutate_testcase_static_new(
     vector<string> & result,
 	SQLSIM_MERGE::MergeConfig merge_config = SQLSIM_MERGE::MergeConfig());
 
+void mutate_testcase_static_v4(
+    vector<string> const &testcase1_pruned,
+    vector<string> const &testcase2_pruned,
+    vector<Metadata> const &metadata_add1,
+    vector<Metadata> const &metadata_add2,
+    vector<Metadata> const &metadata_del1,
+    vector<Metadata> const &metadata_del2,
+    vector<Metadata> const &metadata_use1,
+    vector<Metadata> const &metadata_use2,
+    vector<string> & result,
+    SQLSIM_MERGE::MergeConfig merge_config = SQLSIM_MERGE::MergeConfig());
+
 void mutate_testcase_static_new_with_display(
     vector<string> const &testcase1_pruned,
     vector<string> const &testcase2_pruned,

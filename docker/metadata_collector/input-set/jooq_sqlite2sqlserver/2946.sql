@@ -1,0 +1,10 @@
+create table t1 (a int not null, b TEXT, c UNIQUE, primary key (a));
+insert into t1 values (1, null, 'one');
+insert into t1 values (2, null, 'two');
+insert into t1 values (3, null, 'three');
+[ The ON DUPLICATE KEY IGNORE/UPDATE clause cannot be emulated when inserting into non-updatable tables : t1 ];
+select * from t1;
+[ The ON DUPLICATE KEY IGNORE/UPDATE clause cannot be emulated when inserting into non-updatable tables : t1 ];
+merge into t1 using (select 4, null, 'two') [t] ([unknown field 0], [unknown field 1], [unknown field 2]) on c = ? when matched then update set b = 1 when not matched then insert values ([t].[unknown field 0], [t].[unknown field 1], [t].[unknown field 2]);;
+merge into t1 using (select 2, null, 'zero') [t] ([unknown field 0], [unknown field 1], [unknown field 2]) on a = ? when matched then update set b = 2 when not matched then insert values ([t].[unknown field 0], [t].[unknown field 1], [t].[unknown field 2]);;
+select * from t1 order by 1;

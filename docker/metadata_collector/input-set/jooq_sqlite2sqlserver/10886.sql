@@ -1,0 +1,15 @@
+create index i1 on t1(b);
+insert into t1 values (1, 'one');
+insert into t1 values (2, 'two');
+insert into t1 values (3, 'three');
+select * from t1;
+commit;
+update t1 set a = (a + 10);
+update t1 set a = (a + 10);
+select * from t1;
+commit;
+select * from t1;
+update t1 set a = (a + 10);
+select * from t1;
+insert into t1 values ('x', 'y');
+commit;

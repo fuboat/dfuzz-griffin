@@ -1,0 +1,12 @@
+create table line_tbl (s line);
+insert into line_tbl values ('{0,-1,5}');
+insert into line_tbl values ('{1,0,5}');
+insert into line_tbl values ('{0,3,0}');
+insert into line_tbl values (' (0,0), (6,6)');
+insert into line_tbl values ('10,-10 ,-5,-4');
+insert into line_tbl values ('[-1e6,2e2,3e5, -4e1]');
+insert into line_tbl values ('{3,NaN,5}');
+insert into line_tbl values ('{NaN,NaN,NaN}');
+insert into line_tbl values ('[(1,3),(2,3)]');
+select * from line_tbl;
+select case when cast('{nan, 1, nan}' as line) = cast('{nan, 1, nan}' as line) then 1 when not (cast('{nan, 1, nan}' as line) = cast('{nan, 1, nan}' as line)) then 0 end true, case when cast('{nan, 1, nan}' as line) = cast('{nan, 2, nan}' as line) then 1 when not (cast('{nan, 1, nan}' as line) = cast('{nan, 2, nan}' as line)) then 0 end false;

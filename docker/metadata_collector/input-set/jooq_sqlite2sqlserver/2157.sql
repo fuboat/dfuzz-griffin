@@ -1,0 +1,17 @@
+create table mmm (x TEXT, y TEXT);
+insert into mmm values (1, 'one');
+insert into mmm values (2, 'two');
+insert into mmm values (3, 'three');
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+create table aux.mmm (x TEXT, y TEXT);
+select * from [aux].sqlite_master where (tbl_name = 'mmm' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'mmm' and type <> 'trigger') order by rowid;
+insert into aux.mmm values (1, 'ONE');
+insert into aux.mmm values (2, 'TWO');
+insert into aux.mmm values (3, 'THREE');
+select * from [aux].sqlite_master where (type = 'trigger' and name = 'ttt') order by rowid;
+select * from [aux].sqlite_master where (type = 'trigger' and name = 'ttt') order by rowid;
+select * from t1;

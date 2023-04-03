@@ -1,0 +1,18 @@
+create table box_tbl (f1 box);
+insert into box_tbl (f1) values ('(2.0,2.0,0.0,0.0)');
+insert into box_tbl (f1) values ('(1.0,1.0,3.0,3.0)');
+insert into box_tbl (f1) values ('((-8, 2), (-2, -10))');
+insert into box_tbl (f1) values ('(2.5, 2.5, 2.5,3.5)');
+insert into box_tbl (f1) values ('(3.0, 3.0,3.0,3.0)');
+select * from box_tbl;
+create global temporary table box_temp (f1 box);
+create index box_spgist on box_temp(f1);
+insert into box_temp values (null), ('(0,0)(0,100)'), ('(-3,4.3333333333)(40,1)'), ('(0,100)(0,infinity)'), ('(-infinity,0)(0,infinity)'), ('(-infinity,-infinity)(infinity,infinity)');
+select * from box_temp where f1 like (('%' + replace(replace(replace('(10,11),(15,16)', '!', '!!'), '%', '!%'), '_', '!_')) + '%') escape '!';
+drop index box_spgist;
+create table quad_box_tbl (id int, b box);
+with i(i) as (select 10001 union all select (i + 1) from i where i < 11000) insert into quad_box_tbl select i, '((200, 300),(210, 310))' from (select i from i) i;
+insert into quad_box_tbl values (11001, null), (11002, null), (11003, '((-infinity,-infinity),(infinity,infinity))'), (11004, '((-infinity,100),(-infinity,500))'), (11005, '((-infinity,-infinity),(700,infinity))');
+create index quad_box_tbl_idx on quad_box_tbl(b);
+select * from quad_box_tbl_ord_seq1 seq full outer join quad_box_tbl_ord_idx1 idx on (seq.n = idx.n and seq.id = idx.id and (seq.dist = idx.dist or (seq.dist is null and idx.dist is null))) where (seq.id is null or idx.id is null);
+select * from quad_box_tbl_ord_seq2 seq full outer join quad_box_tbl_ord_idx2 idx on (seq.n = idx.n and seq.id = idx.id and (seq.dist = idx.dist or (seq.dist is null and idx.dist is null))) where (seq.id is null or idx.id is null);

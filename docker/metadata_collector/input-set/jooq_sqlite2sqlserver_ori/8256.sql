@@ -1,0 +1,15 @@
+create table t1 (a other, c other);
+create index i1 on t1(a);
+insert into t1 values (null, 46);
+insert into t1 values (null, 45);
+insert into t1 values (7, 997);
+insert into t1 values (7, 1000);
+insert into t1 values (8, 997);
+insert into t1 values (8, 1000);
+insert into t1 values ('abc', 1001);
+insert into t1 values ('abc', 1004);
+insert into t1 values ('xyz', 3333);
+select a, max(c) over (order by a range between 2 following and current row) from t1;
+select a, min(c) over (order by a range between 2 following and current row) from t1;
+select a, max(c) over (order by a range between current row and 2 preceding) from t1;
+select a, min(c) over (order by a range between current row and 2 preceding) from t1;

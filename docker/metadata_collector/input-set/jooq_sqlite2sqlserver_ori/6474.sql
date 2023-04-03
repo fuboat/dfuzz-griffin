@@ -1,0 +1,14 @@
+create table t1 (a other, b other, check (a <> b));
+create table t2 (a other, b other);
+create index t2expr on t2(a) where b > 0;
+select sql from sqlite_master;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+create table t3 (c other, d other);
+exec sp_rename t3, t3new;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+drop table t3new;
+select sql from sqlite_master;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

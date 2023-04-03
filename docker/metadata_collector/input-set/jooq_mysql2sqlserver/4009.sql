@@ -1,0 +1,12 @@
+select case when @@global.table_definition_cache > 0 then 1 when not (@@global.table_definition_cache > 0) then 0 end;
+select @@global.table_definition_cache;
+select @@global.table_definition_cache;
+select @@global.table_definition_cache;
+select @@global.table_definition_cache;
+select @@global.table_definition_cache;
+select @@global.table_definition_cache;
+select @@global.table_definition_cache;
+select @@global.table_definition_cache;
+select @@global.table_definition_cache;
+select @@global.table_definition_cache;
+select case when @@table_definition_cache = @@global.table_definition_cache then 1 when not (@@table_definition_cache = @@global.table_definition_cache) then 0 end;

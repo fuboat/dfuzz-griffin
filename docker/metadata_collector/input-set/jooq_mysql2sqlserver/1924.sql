@@ -1,0 +1,15 @@
+select @start_global_value;
+select @@global.innodb_strict_mode;
+select case when @@session.innodb_strict_mode in (0, 1) then 1 when not (@@session.innodb_strict_mode in (0, 1)) then 0 end;
+select @@session.innodb_strict_mode;
+select @@global.innodb_strict_mode;
+select @@session.innodb_strict_mode;
+select @@global.innodb_strict_mode;
+select @@session.innodb_strict_mode;
+select @@global.innodb_strict_mode;
+select @@session.innodb_strict_mode;
+select @@global.innodb_strict_mode;
+select @@session.innodb_strict_mode;
+select @@global.innodb_strict_mode;
+select @@session.innodb_strict_mode;
+select @@global.innodb_strict_mode;

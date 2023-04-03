@@ -1,0 +1,13 @@
+ CREATE TABLE test (a INTEGER, b INTEGER);
+ INSERT INTO test VALUES (11, 22)  ;
+ INSERT INTO test VALUES (12, 21)  ;
+ SELECT a*(SELECT 42) FROM test ;
+ CREATE TABLE t1(a INTEGER, b INTEGER, c INTEGER, d INTEGER, e INTEGER)  ;
+ INSERT INTO t1(e,c,b,d,a) VALUES(103,102,100,101,104)  ;
+ INSERT INTO t1(a,c,d,e,b) VALUES(107,106,108,109,105)  ;
+ SELECT c-(SELECT sum(c) FROM t1) FROM t1 ;
+ SELECT CASE WHEN c>(SELECT sum(c)/count(*) FROM t1) THEN a*2 ELSE b*10 END FROM t1 ;
+ SELECT a, (SELECT SUM(b) FROM test tsub WHERE test.a=tsub.a) FROM test ;
+ SELECT a, (SELECT CASE WHEN test.a=11 THEN 22 ELSE NULL END) FROM test ORDER BY a ;
+ SELECT * from test where a=(SELECT MIN(a) FROM test t WHERE t.b=test.b) ;
+ SELECT * FROM test WHERE EXISTS (SELECT a FROM test ts WHERE ts.a = test.a AND b>21) ;

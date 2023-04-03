@@ -1,0 +1,10 @@
+begin transaction;
+begin transaction;
+commit;
+commit;
+insert into tab (c1, c2, c3, c4, c5) values (1, geometry::STGeomFromText('POINT(10 10)', 0), geometry::STGeomFromText('LINESTRING(5 5,20 20,30 30)', 0), geometry::STGeomFromText('POLYGON((30 30,40 40,50 50,30 50,30 40,30 30))', 0), geometry::STGeomFromText('POLYGON((30 30,40 40,50 50,30 50,30 40,30 30))', 0));
+begin transaction;
+insert into tab (c1, c2, c3, c4, c5) values (2, geometry::STGeomFromText('POINT(20 20)', 0), geometry::STGeomFromText('LINESTRING(20 20,30 30,40 40)', 0), geometry::STGeomFromText('POLYGON((40 50,40 70,50 100,70 100,80 80,70 50,40 50))', 0), geometry::STGeomFromText('POLYGON((40 50,40 70,50 100,70 100,80 80,70 50,40 50))', 0));
+begin transaction;
+commit;
+commit;

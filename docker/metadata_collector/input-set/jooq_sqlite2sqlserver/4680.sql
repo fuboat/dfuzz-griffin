@@ -1,0 +1,11 @@
+create table t1 (a TEXT, b TEXT);
+create index t1a on t1(a);
+create index t1b on t1(b);
+with ii(i) as (select [v].[c1] from (values (1)) [v] ([c1]) union all select (i + 1) from ii where i < 1000) insert into t1 select i, i from ii;
+select count(*) from t1;
+create global temporary table z1 (a TEXT, b TEXT);
+select * from [temp].sqlite_master where (tbl_name = 'z1' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'z1' and type <> 'trigger') order by rowid;
+insert into z1 select * from t1;
+select * from z1;
+select count(*) from t1 union all select count(*) from z1;

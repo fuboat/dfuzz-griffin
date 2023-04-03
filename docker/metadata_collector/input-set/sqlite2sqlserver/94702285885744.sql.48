@@ -1,0 +1,17 @@
+create table t0 (x integer primary key);
+insert into t0 values (1);
+insert into t0 values (2);
+update t0 set x=3 where x=1;
+update t0 set x=4 where x=3;
+update t0 set x=4 where x=3;
+update t0 set x=3 where x=4 ;
+update t0 set x=77 where x=88;
+delete from t0 where x=2;
+create table t1 (k integer primary key);
+insert into t1 values (77);
+DROP TRIGGER IF EXISTS r1;
+update t1 set k=k;
+DROP TRIGGER IF EXISTS r1;
+delete from t1;
+drop table t0;
+drop table t1;

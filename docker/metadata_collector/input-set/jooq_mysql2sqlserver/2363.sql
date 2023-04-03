@@ -1,0 +1,12 @@
+begin try drop table foo end try begin catch if error_number() != 3701 throw; end catch;
+create table variable (name varchar(128) not null default '', value varbinary(max) not null, primary key (name)) engine InnoDB default charset utf8; begin try declare @u varchar(max) = schema_name(); exec sp_addextendedproperty 'MS_Description', 'Named variable/value pairs created by Drupal core or any...', 'schema', @u, 'table', 'variable', default, default end try begin catch exec sp_updateextendedproperty 'MS_Description', 'Named variable/value pairs created by Drupal core or any...', 'schema', @u, 'table', 'variable', default, default end catch; begin try declare @u varchar(max) = schema_name(); exec sp_addextendedproperty 'MS_Description', 'The name of the variable.', 'schema', @u, 'table', 'variable', 'column', 'name' end try begin catch exec sp_updateextendedproperty 'MS_Description', 'The name of the variable.', 'schema', @u, 'table', 'variable', 'column', 'name' end catch;begin try declare @u varchar(max) = schema_name(); exec sp_addextendedproperty 'MS_Description', 'The value of the variable.', 'schema', @u, 'table', 'variable', 'column', 'value' end try begin catch exec sp_updateextendedproperty 'MS_Description', 'The value of the variable.', 'schema', @u, 'table', 'variable', 'column', 'value' end catch;;
+create table foo (a int);
+insert into variable (name, value) values ('menu_expanded', 'a:0:{}');
+begin transaction;
+select 1 expression from variable variable where name = 'menu_expanded';
+update variable set value = 'a:0:{}' where name = 'menu_expanded';
+commit;
+insert into foo values (1);
+update foo set a = 2 where a = 1;
+drop table foo;
+drop table variable;

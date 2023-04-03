@@ -1,0 +1,13 @@
+create table t1 (a int not null, b int, c text, primary key (a), foreign key (b) references t1 on delete cascade, foreign key (b) references t2, foreign key (b, c) references t2 (x, y) on update cascade);
+create table t2 (x int not null, y text, primary key (x));
+create table t3 (a int, b int, foreign key (a) references t2, foreign key (b) references t1, foreign key (a, b) references t2 (x, y));
+create table t4 (a int not null, primary key (a));
+drop table t7;
+drop table t9;
+drop table t5;
+drop table t8;
+drop table t6;
+drop table t10;
+create table t7 (d other, e other, f other, foreign key (d, e) references t5 (a, b));
+create table t8 (d other, e other, f other, foreign key (d, e) references t5 on delete cascade on update set null);
+create table t9 (d other, e other, f other, foreign key (d, e) references t5 on delete cascade on update set default);

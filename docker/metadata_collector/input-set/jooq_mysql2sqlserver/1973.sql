@@ -1,0 +1,13 @@
+select * from t1 with (rowlock, updlock) where y between 2012 and 2016;
+insert into t1 (i) values (1), (2);
+select * from t1 with (rowlock, updlock) where y between 2012 and 2016;
+drop table t1;
+select * from t1 with (rowlock, updlock) where y between 2012 and 2016;
+insert into t1 (i) values (1), (2);
+select * from t1 with (rowlock, updlock) where y between 2012 and 2016;
+drop table t1;
+create table t1 (a int, b int, g as b) engine InnoDB;
+insert into t1 values (1, 1, default);
+alter table t1 add c int, primary key (c);
+select g from t1 force index ([g]);
+drop table t1;

@@ -1,0 +1,3 @@
+CREATE TABLE labels (ROWID INTEGER PRIMARY KEY, message_id INTEGER NOT NULL, mailbox_id INTEGER NOT NULL, UNIQUE(message_id, mailbox_id));
+CREATE INDEX labels_message_id_mailbox_id_index ON labels(message_id, mailbox_id);
+CREATE INDEX labels_mailbox_id_index ON labels(mailbox_id);

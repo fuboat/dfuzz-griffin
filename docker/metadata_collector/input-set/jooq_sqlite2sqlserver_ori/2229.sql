@@ -1,0 +1,17 @@
+select * from [aux1].sqlite_master order by rowid;
+select * from [aux1].sqlite_master order by rowid;
+select * from [aux2].sqlite_master order by rowid;
+select * from [aux2].sqlite_master order by rowid;
+select * from [aux3].sqlite_master order by rowid;
+select * from [aux3].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table abc (a other, b other, c other);
+create table aux.def (d other, e other, f other);
+select * from [aux].sqlite_master where (tbl_name = 'def' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'def' and type <> 'trigger') order by rowid;
+insert into abc values (1, 2, 3);
+insert into def values (4, 5, 6);
+commit;
+select * from abc;
+select * from def;

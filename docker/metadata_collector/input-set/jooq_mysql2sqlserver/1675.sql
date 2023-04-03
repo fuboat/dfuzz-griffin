@@ -1,0 +1,17 @@
+select @global_start_value;
+select @@global.innodb_compression_pad_pct_max;
+select @@innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;
+select @@global.innodb_compression_pad_pct_max;

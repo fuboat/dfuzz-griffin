@@ -1,0 +1,1 @@
+truncate table performance_schema.status_by_user;

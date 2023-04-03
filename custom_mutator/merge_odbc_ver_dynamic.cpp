@@ -31,6 +31,7 @@
 #define SQLSIM_DSN_ARGS getenv("SQLSIM_DSN_ARGS")
 #define SQLSIM_POSTGRES_URI getenv("SQLSIM_POSTGRES_URI")
 #define SQLSIM_DEBUG_LEVEL getenv("SQLSIM_DEBUG_LEVEL")
+#define SQLSIM_CLEAN_ENV getenv("SQLSIM_CLEAN_ENV")
 
 using namespace std;
 
@@ -133,7 +134,7 @@ struct TestcaseMutatorDynamic {
                            vector<Metadata> >
                     metadatainfo_tuple;
 
-                shell.exe_testcase_metadata_v4_1(
+                shell.exe_testcase_metadata_v4(
                     testcase, std::get<0>(metadatainfo_tuple),
                     std::get<1>(metadatainfo_tuple),
                     std::get<2>(metadatainfo_tuple),
@@ -232,7 +233,7 @@ struct TestcaseMutatorDynamic {
         // std::cerr << testcase1 << endl << testcase1_pruned << endl <<
         // testcase1_infos << endl;
 
-        ::mutate_testcase_static_new(
+        ::mutate_testcase_static_v4(
             testcase1_pruned, testcase2_pruned, testcase1_infos.first,
             testcase2_infos.first, testcase1_infos.second.first,
             testcase2_infos.second.first, testcase1_infos.second.second,
@@ -285,6 +286,7 @@ extern "C" size_t afl_custom_fuzz(TestcaseMutatorDynamic *data, uint8_t *buf,
 
     for (const auto &stmt : stmt_merged) {
         data->cur_testcase += stmt;
+        data->cur_testcase.push_back('\0');
     }
 
     *out_buf = (uint8_t *)data->cur_testcase.data();

@@ -1,0 +1,15 @@
+select @session_start_value;
+select @@session.sql_warnings;
+select @@session.sql_warnings;
+select @@sql_warnings;
+select @@session.sql_warnings;
+select @@session.sql_warnings;
+select @@session.sql_warnings;
+select @@global.sql_warnings;
+select @@global.sql_warnings;
+select @@session.sql_warnings;
+select @@session.sql_warnings;
+select @@session.sql_warnings;
+select @@session.sql_warnings;
+select @@session.sql_warnings;
+select @@session.sql_warnings;

@@ -1,0 +1,10 @@
+truncate table performance_schema.setup_actors;
+insert into performance_schema.setup_actors values ('hosta', 'user1', '%', 'YES', 'YES');
+insert into performance_schema.setup_actors values ('%', 'user2', '%', 'YES', 'YES');
+insert into performance_schema.setup_actors values ('localhost', 'user3', '%', 'YES', 'YES');
+insert into performance_schema.setup_actors values ('hostb', '%', '%', 'YES', 'YES');
+select * from performance_schema.setup_actors order by USER, HOST, ROLE;
+select * from performance_schema.setup_actors order by USER, HOST, ROLE;
+truncate table performance_schema.setup_actors;
+insert into performance_schema.setup_actors values ('%', '%', '%', 'YES', 'YES');
+select * from performance_schema.setup_actors;

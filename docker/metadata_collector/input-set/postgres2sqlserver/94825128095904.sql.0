@@ -1,0 +1,12 @@
+  CREATE TABLE brin_summarize (value int);
+create index brin_summarize_idx on brin_summarize (value);
+CREATE TABLE brin_test (a INT, b INT);
+CREATE INDEX brin_test_a_idx ON brin_test (a);
+ 	create unique index brin_test_b_idx on brin_test (b);
+CREATE TABLE brintest_3 (a text, b text, c text, d text);
+DROP TABLE brintest_3;
+CREATE TABLE brin_hot_2 (a int, b int);
+INSERT INTO brin_hot_2 VALUES (1, 100);
+  create index brin_hot_2_b_idx on brin_hot_2(b) where a = 1;
+SELECT COUNT(*) FROM brin_hot_2 WHERE a = 2 AND b = 100;
+SELECT COUNT(*) FROM brin_hot_2 WHERE a = 2 AND b = 100;

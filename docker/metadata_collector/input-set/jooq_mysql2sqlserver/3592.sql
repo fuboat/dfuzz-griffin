@@ -1,0 +1,10 @@
+create table mysql050614_temporal0 (a time, b datetime2, c datetime2) engine myisam;
+create table mysql050614_temporal1 (a time(1), b datetime2(1), c datetime2(1)) engine myisam;
+insert into mysql050614_temporal0 values ('00:00:02', '2001-01-01 00:00:02', '2001-01-01 00:00:02');
+insert into mysql050614_temporal1 values ('00:00:02.1', '2001-01-01 00:00:02.2', '2001-01-01 00:00:02.3');
+select TABLE_NAME, TABLE_ROWS, AVG_ROW_LENGTH, DATA_LENGTH from INFORMATION_SCHEMA.TABLES where TABLE_NAME like 'mysql050614_temporal%' order by TABLE_NAME;
+select * from mysql050614_temporal0;
+select * from mysql050614_temporal1;
+select TABLE_NAME, TABLE_ROWS, AVG_ROW_LENGTH, DATA_LENGTH from INFORMATION_SCHEMA.TABLES where TABLE_NAME like 'mysql050614_temporal%' order by TABLE_NAME;
+drop table mysql050614_temporal0;
+drop table mysql050614_temporal1;

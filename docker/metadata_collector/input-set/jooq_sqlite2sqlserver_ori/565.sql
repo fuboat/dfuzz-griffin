@@ -1,0 +1,12 @@
+create table t1 (a other);
+insert into t1 values (1);
+insert into t1 values (2);
+insert into t1 select (a + 2) from t1;
+insert into t1 select (a + 4) from t1;
+insert into t1 select (a + 8) from t1;
+insert into t1 select (a + 16) from t1;
+insert into t1 select top 7 (a + 32) from t1 order by a;
+insert into t1 values (40);
+update t1 set a = 41 where a = 40;
+insert into t1 values (40);
+insert into t1 values (42);

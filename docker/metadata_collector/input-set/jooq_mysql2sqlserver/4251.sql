@@ -1,0 +1,1 @@
+drop table varchar2;

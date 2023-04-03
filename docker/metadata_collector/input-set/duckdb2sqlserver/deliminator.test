@@ -1,0 +1,9 @@
+ CREATE TABLE integers(i INTEGER, j integer)  ;
+ INSERT INTO integers VALUES  (NULL,1)  ;
+ SELECT i, (select CONCAT(SUM(i), 'hello') from integers where j = i1.j) FROM integers i1 ORDER BY 1;
+ INSERT INTO integers VALUES  (1,2)  ;
+ SELECT i, (select sum(i) from integers where j is null and j = i1.j) FROM integers i1 ORDER BY 1;
+ DROP TABLE integers;
+ CREATE TABLE integers(i INTEGER);
+ INSERT INTO integers VALUES (1), (2), (3), (NULL);
+ SELECT i, (SELECT COUNT(sum) FROM (SELECT SUM(i) sum FROM integers i2 WHERE i2.i>i1.i) t2) t1 FROM integers i1 ORDER BY i;

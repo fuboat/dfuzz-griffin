@@ -1,0 +1,15 @@
+create table t2 (id int identity(1, 1) not null, i int, primary key (id)) engine INNODB;
+insert into t2 (i) values (1);
+rollback;
+insert into t1 (i) values (3);
+commit;
+insert into t2 (i) values (1);
+rollback;
+insert into t2 (i) select i from t1;
+commit;
+insert into t1 (i) values (2);
+commit;
+commit;
+begin transaction;
+select i from t1 with (rowlock, updlock) where i = 3;
+select * from t2 order by i;

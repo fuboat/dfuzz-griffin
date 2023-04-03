@@ -1,0 +1,3 @@
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from performance_schema.global_status where (lower(variable_name) = 'innodb_page_size' and variable_value = 16384);
+select ((((cast([8019] as varchar(max)) + cast([_] as varchar(max))) + cast([win] as varchar(max))) + cast([_lctn_] as varchar(max))) + cast([1] as varchar(max)));
+select @@datadir;

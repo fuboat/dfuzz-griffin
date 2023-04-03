@@ -1,0 +1,1 @@
+select @@SERVER_UUID;

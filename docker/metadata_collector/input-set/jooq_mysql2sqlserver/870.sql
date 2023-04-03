@@ -1,0 +1,12 @@
+select @@session.foreign_key_checks;
+select @@session.foreign_key_checks;
+create table t2 (a int not null, b int, primary key (a)) engine INNODB;
+insert into t2 values (10, 1);
+truncate table t2;
+insert into t2 values (10, 1);
+insert into t2 values (20, 4);
+update t2 set b = 4 where a = 20;
+truncate table t2;
+insert into t2 values (10, 1), (20, 4);
+select * from t2;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;

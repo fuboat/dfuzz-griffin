@@ -1,0 +1,14 @@
+insert into mysql.innodb_table_stats select database_name, 'stats_rename2' table_name, last_update, 123 n_rows, clustered_index_size, sum_of_other_index_sizes from mysql.innodb_table_stats where table_name = 'stats_rename1';
+insert into mysql.innodb_index_stats select database_name, 'stats_rename2' table_name, index_name, last_update, stat_name, 567 stat_value, sample_size, stat_description from mysql.innodb_index_stats where table_name = 'stats_rename1';
+commit;
+select table_name, n_rows from mysql.innodb_table_stats where table_name in ('stats_rename1', 'stats_rename2');
+select table_name, index_name, stat_name, stat_value from mysql.innodb_index_stats where table_name in ('stats_rename1', 'stats_rename2');
+delete from mysql.innodb_table_stats where table_name = 'stats_rename2';
+delete from mysql.innodb_index_stats where table_name = 'stats_rename2';
+commit;
+exec sp_rename stats_rename1, stats_rename2;
+update mysql.innodb_index_stats set index_name = 'c' where (table_name = 'stats_rename2' and index_name = 'PRIMARY');
+update mysql.innodb_index_stats set index_name = 'PRIMARY' where (table_name = 'stats_rename2' and index_name = 'c');
+select table_name, n_rows from mysql.innodb_table_stats where table_name in ('stats_rename1', 'stats_rename2');
+select table_name, index_name, stat_name, stat_value from mysql.innodb_index_stats where table_name in ('stats_rename1', 'stats_rename2');
+drop table stats_rename2;

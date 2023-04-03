@@ -1,0 +1,12 @@
+create database testing_1;
+use testing_1;
+create table t1 (a int);
+create trigger tr1 on t1 for insert as for each row begin  insert into t2 values ((2 * new.a)); end;;
+create procedure sp1 @a int as begin  insert into t1 values (a); end;;
+drop database testing_1;
+begin try drop database mysqltest1 end try begin catch if error_number() != 2714 throw; end catch;
+create database testing_1;
+use testing_1;
+create table t1 (c1 int);
+create table t2 (c1 int);
+begin try drop table t3 end try begin catch if error_number() != 3701 throw; end catch;

@@ -1,0 +1,13 @@
+create table x1 (i int, t text, unique (t));
+create trigger tr1 on x1 after insert as begin begin select * from nosuchtable; end; end;;
+drop trigger tr1;
+create index x1i on x1(i);
+select sql from sqlite_master where name = 'x1i';
+update sqlite_master set sql = 'CREATE INDEX x1i ON x1(j)' where name = 'x1i';
+update sqlite_master set sql = '' where name = 'x1i';
+delete from sqlite_master where name = 'x1i';
+create table data (x UNIQUE, y TEXT, z TEXT);
+drop trigger if exists tr1;
+create trigger tr1 on x1 after insert as begin begin update data set x = (x + 1) where zzz = new.i; end; end;;
+create table ddd (sql TEXT, type TEXT, object TEXT, db TEXT, tbl TEXT, icol TEXT, znew TEXT, bquote TEXT);
+insert into ddd values ('CREATE TABLE x1(i INTEGER, t TEXT)', 'table', 'x1', 'main', 'x1', -1, 'zzz', 0), ('CREATE TABLE x1(i INTEGER, t TEXT)', 'table', 'x1', 'main', 'x1', 2, 'zzz', 0), ('CREATE TABLE x1(i INTEGER, t TEXT)', 'table', 'x1', 'main', 'notable', 0, 'zzz', 0), ('CREATE TABLE x1(i INTEGER, t TEXT)', 'table', 'x1', 'main', 'ddd', -1, 'zzz', 0);

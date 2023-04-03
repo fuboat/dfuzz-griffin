@@ -1,0 +1,14 @@
+begin try drop table t2 end try begin catch if error_number() != 3701 throw; end catch;
+create table t2 (test_name text);
+insert into t2 select (('ddl_' + cast(table_name as varchar(max))) + '.test') from information_schema.tables where table_schema = 'performance_schema';
+insert into t2 select (('dml_' + cast(table_name as varchar(max))) + '.test') from information_schema.tables where table_schema = 'performance_schema';
+update t2 set test_name = replace(test_name, [events_stages_summary_], [esgs_]);
+update t2 set test_name = replace(test_name, [events_statements_summary_], [esms_]);
+update t2 set test_name = replace(test_name, [events_transactions_summary_], [ets_]);
+update t2 set test_name = replace(test_name, [file_summary_], [fs_]);
+update t2 set test_name = replace(test_name, [objects_summary_], [os_]);
+update t2 set test_name = replace(test_name, [table_io_waits_summary_], [tiws_]);
+update t2 set test_name = replace(test_name, [table_lock_waits_summary_], [tlws_]);
+update t2 set test_name = replace(test_name, [memory_summary_], [mems_]);
+update t2 set test_name = replace(test_name, [user_variables_], [uvar_]);
+drop table t2;

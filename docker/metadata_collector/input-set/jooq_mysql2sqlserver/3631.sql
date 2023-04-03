@@ -1,0 +1,11 @@
+create view v_processlist as select * from performance_schema.threads where type = 'FOREGROUND';
+create database d1;
+create database d2;
+create table d1.t (a int) engine innodb;
+create table d2.t (a int) engine innodb;
+insert into d1.t values (1);
+insert into d1.t values (3);
+delete from d2.t;
+drop database d1;
+drop database d2;
+drop view v_processlist;

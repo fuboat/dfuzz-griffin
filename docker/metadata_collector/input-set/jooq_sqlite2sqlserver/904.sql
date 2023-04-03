@@ -1,0 +1,14 @@
+select * from [aux2].sqlite_master order by rowid;
+select * from [aux2].sqlite_master order by rowid;
+select * from [aux3].sqlite_master order by rowid;
+select * from [aux3].sqlite_master order by rowid;
+create table main.t1 (x TEXT, y TEXT);
+create table aux2.t2 (x TEXT, y TEXT);
+select * from [aux2].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [aux2].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+create table aux3.t3 (x TEXT, y TEXT);
+select * from [aux3].sqlite_master where (tbl_name = 't3' and type <> 'trigger') order by rowid;
+select * from [aux3].sqlite_master where (tbl_name = 't3' and type <> 'trigger') order by rowid;
+insert into t1 values ('a', 'b');
+insert into t2 values ('a', 'b');
+insert into t3 values ('a', 'b');

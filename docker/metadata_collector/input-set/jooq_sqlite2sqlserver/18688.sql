@@ -1,0 +1,12 @@
+create table t0 (c0 int not null, c1 text, primary key (c0));
+insert into t0 (c0, c1) values (1, 'a');
+create table t1 (c0 int not null, c1 text, primary key (c0));
+insert into t1 (c0, c1) values (1, 'a');
+select * from t0 where '-1' between 0 and t0.c0;
+select * from t1 where '-1' between 0 and t1.c0;
+select * from t0 where ('-1' >= 0 and '-1' <= t0.c0);
+select * from t1 where ('-1' >= 0 and '-1' <= t1.c0);
+select case when '-1' between 0 and t0.c0 then 1 when not ('-1' between 0 and t0.c0) then 0 end from t0;
+select case when '-1' between 0 and t1.c0 then 1 when not ('-1' between 0 and t1.c0) then 0 end from t1;
+select case when ('-1' >= 0 and '-1' <= t0.c0) then 1 when not ('-1' >= 0 and '-1' <= t0.c0) then 0 end from t0;
+select case when ('-1' >= 0 and '-1' <= t1.c0) then 1 when not ('-1' >= 0 and '-1' <= t1.c0) then 0 end from t1;

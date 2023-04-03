@@ -1,0 +1,14 @@
+create view v1(a, b) as select [v].[c1], [v].[c2] from (values (1, 2), (3, 4)) [v] ([c1], [c2]);
+select * from v1;
+create view v2(x) as select value from (select * from generate_series(1, 5)) generate_series (generate_series);
+create table t0 (x other);
+insert into t0 (x) values (123), (456), (789);
+select * from t0 order by x;
+create table t1 (x other);
+insert into t1 (x) values (2), (3);
+select * from [aux1].sqlite_master order by rowid;
+select * from [aux1].sqlite_master order by rowid;
+create table aux1.t1 (a other, b other, c other);
+select * from [aux1].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [aux1].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+create table t600 (a int not null, b text, primary key (a));

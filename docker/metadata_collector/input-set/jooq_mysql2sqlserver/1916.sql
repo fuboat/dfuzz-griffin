@@ -1,0 +1,9 @@
+select @start_global_value;
+select @@global.innodb_status_output_locks;
+select @@global.innodb_status_output_locks;
+select @@global.innodb_status_output_locks;
+select @@global.innodb_status_output_locks;
+select @@global.innodb_status_output_locks;
+select @@global.innodb_status_output_locks;
+select @@global.innodb_status_output_locks;
+select @@global.innodb_status_output_locks;

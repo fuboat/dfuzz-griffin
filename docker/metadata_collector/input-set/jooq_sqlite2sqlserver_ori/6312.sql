@@ -1,0 +1,11 @@
+create table t1 (a other);
+insert into t1 values (1);
+insert into t1 values (2);
+insert into t1 values (3);
+insert into t1 values (4);
+select * from t1;
+insert into t3 select a from t1;
+insert into t1 select * from t1;
+select a from t1;
+insert into t3 values ('hello world');
+commit;

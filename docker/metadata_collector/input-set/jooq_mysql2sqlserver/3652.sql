@@ -1,0 +1,10 @@
+create table t1 (c1 int, c2 geometry not null) engine innodb row_format compressed; create index [t1_c2_idx] on t1(c2);;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+begin transaction;
+select count(*) from t1;
+rollback;
+select count(*) from t1;

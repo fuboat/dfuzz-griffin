@@ -1,0 +1,10 @@
+insert into t1 values ('aa', 'bb');
+insert into t1 values ('aa', 'bb');
+insert into t1 values ('aa', 'bb');
+insert into t1 values ('aa', 'bb');
+insert into t1 values ('aa', 'bb');
+select @@SESSION.sql_buffer_result;
+select @@SESSION.sql_buffer_result;
+select @@SESSION.sql_buffer_result;
+select @@SESSION.sql_buffer_result;
+drop table t1;

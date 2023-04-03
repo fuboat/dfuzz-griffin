@@ -1,0 +1,12 @@
+begin try drop database [日本語] end try begin catch if error_number() != 2714 throw; end catch;
+begin try drop database [龔龖龗] end try begin catch if error_number() != 2714 throw; end catch;
+create database [ﾆﾎﾝｺﾞ];
+create database [日本語];
+create database [龔龖龗];
+select schema_name from information_schema.schemata where schema_name <> 'mtr' order by schema_name;
+use [ﾆﾎﾝｺﾞ];
+use [日本語];
+use [龔龖龗];
+drop database [ﾆﾎﾝｺﾞ];
+drop database [日本語];
+drop database [龔龖龗];

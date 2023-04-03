@@ -1,0 +1,14 @@
+create table t1 (a other, b other);
+create index i1 on t1(a, b);
+create table t2 (a other, b other);
+create table t3 (a other, b other);
+create table t4 (a other, b other);
+create table t5 (a other, b other);
+create table t6 (a other, b other);
+create table t7 (a other, b other);
+create table t8 (a other, b other);
+create table t9 (a other, b other);
+create table t10 (a other, b other);
+delete from t1;
+select count(*) from t1;
+commit;

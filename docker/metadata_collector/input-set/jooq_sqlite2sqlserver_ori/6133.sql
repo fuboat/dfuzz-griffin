@@ -1,0 +1,11 @@
+create table t1 (a other, b other, c other);
+insert into t1 values (1, 2, 3);
+insert into t1 values (1, 3, 4);
+insert into t1 values (1, 3, 5);
+select count(distinct a), count(distinct b), count(distinct c), count(a) from t1;
+select b, count(distinct c) from t1 group by b;
+insert into t1 select (a + 1), (b + 3), (c + 5) from t1;
+insert into t1 select (a + 2), (b + 6), (c + 10) from t1;
+insert into t1 select (a + 4), (b + 12), (c + 20) from t1;
+select count(*), count(distinct a), count(distinct b) from t1;
+select a, count(distinct c) from t1 group by a order by a;

@@ -1,0 +1,10 @@
+select [Con1 is alive];
+select current_user;
+select [Con2 is alive];
+select current_user;
+select [Con3 is alive];
+select current_user;
+select [Con4 is alive];
+select current_user;
+select [Con5 is alive];
+select current_user;

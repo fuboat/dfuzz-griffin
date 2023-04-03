@@ -1,0 +1,17 @@
+create table oid_tbl (f1 oid);
+insert into oid_tbl (f1) values ('1234');
+insert into oid_tbl (f1) values ('1235');
+insert into oid_tbl (f1) values ('987');
+insert into oid_tbl (f1) values ('-1040');
+insert into oid_tbl (f1) values ('99999999');
+insert into oid_tbl (f1) values ('5     ');
+insert into oid_tbl (f1) values ('   10  ');
+insert into oid_tbl (f1) values ('	  15 	  ');
+select * from oid_tbl;
+select o.* from oid_tbl o where o.f1 = 1234;
+select o.* from oid_tbl o where o.f1 <> '1234';
+select o.* from oid_tbl o where o.f1 <= '1234';
+select o.* from oid_tbl o where o.f1 < '1234';
+select o.* from oid_tbl o where o.f1 >= '1234';
+select o.* from oid_tbl o where o.f1 > '1234';
+drop table oid_tbl;

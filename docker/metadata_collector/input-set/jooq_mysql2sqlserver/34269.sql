@@ -1,0 +1,16 @@
+select (5 * 10);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from information_schema.processlist where user = 'event_scheduler';
+select case when @@global.event_scheduler <> 'ON' then 1 when not (@@global.event_scheduler <> 'ON') then 0 end;
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (user = 'event_scheduler' and command = 'Daemon');
+select case when count(*) = 2 then 1 when not (count(*) = 2) then 0 end from information_schema.processlist where ((state like 'User lock%' and info like 'select get_lock%') or (command = 'Daemon' and user = 'event_scheduler' and state = 'Waiting for next activation'));
+select case when count(*) = 2 then 1 when not (count(*) = 2) then 0 end from information_schema.processlist where ((state like 'User lock%' and info like 'select get_lock%') or (command = 'Daemon' and user = 'event_scheduler' and state = 'Waiting for next activation'));
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from information_schema.processlist where (state like 'User lock%' and info like 'select get_lock%');
+select case when count(*) = 2 then 1 when not (count(*) = 2) then 0 end from information_schema.processlist where ((state like 'User lock%' and info like 'select get_lock%') or (command = 'Daemon' and user = 'event_scheduler' and state = 'Waiting for next activation'));
+select case when count(*) = 2 then 1 when not (count(*) = 2) then 0 end from information_schema.processlist where ((state like 'User lock%' and info like 'select get_lock%') or (command = 'Daemon' and user = 'event_scheduler' and state = 'Waiting for next activation'));
+select (5 * 10);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from information_schema.processlist where user = 'event_scheduler';
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (info like [select get_lock%] or user = 'event_scheduler');
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from information_schema.processlist where (db = 'events_test' and command = 'Connect' and user = current_user);
+select case when @@global.event_scheduler <> 'ON' then 1 when not (@@global.event_scheduler <> 'ON') then 0 end;
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (user = 'event_scheduler' and command = 'Daemon');
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from information_schema.processlist where (db = 'events_test' and command = 'Connect' and user = current_user);

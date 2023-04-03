@@ -1,0 +1,1 @@
+select @save_replicate_events_marked_for_skip;

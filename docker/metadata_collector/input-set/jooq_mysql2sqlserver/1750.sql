@@ -1,0 +1,11 @@
+create table t1 (a int) engine innodb;
+drop table t1;
+create table t1 (a int not null, unique (a)) engine innodb;
+drop table t1;
+create table t1 (a int) engine innodb;
+insert into t1 values (1), (2), (3);
+select * from t1;
+create table t2 (a int) engine innodb;
+drop table t1;
+create table t1 (i int not null, unique (i)) engine innodb;
+drop table t1;

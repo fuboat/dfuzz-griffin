@@ -1,0 +1,1 @@
+select @@SESSION.PROXY_USER;

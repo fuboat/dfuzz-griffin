@@ -1,0 +1,12 @@
+select @start_session_value;
+select @@session.unique_checks;
+select @@session.unique_checks;
+select @@session.unique_checks;
+select @@session.unique_checks;
+select @@session.unique_checks;
+select @@session.unique_checks;
+select @@session.unique_checks;
+select case when @@unique_checks = @@local.unique_checks then 1 when not (@@unique_checks = @@local.unique_checks) then 0 end;
+select case when @@local.unique_checks = @@session.unique_checks then 1 when not (@@local.unique_checks = @@session.unique_checks) then 0 end;
+select @@unique_checks;
+select @@session.unique_checks;

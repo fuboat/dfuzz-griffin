@@ -1,0 +1,17 @@
+select case when cast(cast(current_timestamp as date) as text) = cast(convert(date, current_timestamp) as text) then 1 when not (cast(cast(current_timestamp as date) as text) = cast(convert(date, current_timestamp) as text)) then 0 end;
+select case when cast(cast(current_timestamp as time with time zone) as text) = cast(convert(time, current_timestamp) as text) then 1 when not (cast(cast(current_timestamp as time with time zone) as text) = cast(convert(time, current_timestamp) as text)) then 0 end;
+select case when cast(cast(current_timestamp as time) as text) = cast(localtime as text) then 1 when not (cast(cast(current_timestamp as time) as text) = cast(localtime as text)) then 0 end;
+select case when current_timestamp = current_timestamp then 1 when not (current_timestamp = current_timestamp) then 0 end;
+select case when len(cast(current_timestamp as text)) >= len(cast(current_timestamp as text)) then 1 when not (len(cast(current_timestamp as text)) >= len(cast(current_timestamp as text))) then 0 end;
+select case when cast(cast(current_timestamp as datetime2) as text) = cast(localtimestamp as text) then 1 when not (cast(cast(current_timestamp as datetime2) as text) = cast(localtimestamp as text)) then 0 end;
+select case when current_catalog = db_name() then 1 when not (current_catalog = db_name()) then 0 end;
+select schema_name();
+select schema_name();
+select schema_name();
+create table numeric_tbl (f1 numeric(18, 3), f2 numeric);
+create view numeric_view as select f1, cast(f1 as numeric(16, 4)) f1164, cast(f1 as numeric) f1n, f2, cast(f2 as numeric(16, 4)) f2164, cast(f2 as numeric) f2n from numeric_tbl;
+create table bpchar_tbl (f1 char(16), f2 bpchar, unique (f1));
+create view bpchar_view as select f1, cast(f1 as char(14)) f114, cast(f1 as bpchar) f1n, f2, cast(f2 as char(14)) f214, cast(f2 as bpchar) f2n from bpchar_tbl;
+rollback;
+rollback;
+rollback;

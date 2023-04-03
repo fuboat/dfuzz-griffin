@@ -1,0 +1,17 @@
+create table t1 (a other, b other);
+insert into t1 values (1, 'one');
+insert into t1 values (2, 'two');
+select * from t1 order by rowid;
+insert into t1 values (3, 'three');
+begin try drop table t2 end try begin catch if error_number() != 3701 throw; end catch;
+create table t2 (x other, y other);
+insert into t2 values (1, 2);
+insert into t2 values (3, 4);
+delete from t2 where 1 <> 0;
+commit;
+begin try drop table t2 end try begin catch if error_number() != 3701 throw; end catch;
+create table t2 (x other, y other);
+insert into t2 values (1, 2);
+insert into t2 values (3, 4);
+delete from t2;
+commit;

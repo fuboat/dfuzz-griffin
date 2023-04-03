@@ -1,0 +1,14 @@
+select @start_value;
+select @@global.concurrent_insert;
+select case when @@global.concurrent_insert = 1 then 1 when not (@@global.concurrent_insert = 1) then 0 end;
+select @@global.concurrent_insert;
+select @@global.concurrent_insert;
+select @@global.concurrent_insert;
+select @@global.concurrent_insert;
+select @@global.concurrent_insert;
+select @@global.concurrent_insert;
+select @@global.concurrent_insert;
+select @@global.concurrent_insert;
+select case when @@concurrent_insert = @@global.concurrent_insert then 1 when not (@@concurrent_insert = @@global.concurrent_insert) then 0 end;
+select @@concurrent_insert;
+select @@global.concurrent_insert;

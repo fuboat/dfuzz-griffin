@@ -1,0 +1,10 @@
+create table t1 (x other, y other);
+insert into t1 values (1, 2);
+select * from t1;
+insert into t1 values (3, 4);
+select * from t1;
+create table t2 (x other, y other);
+insert into t2 values ('a', 'b');
+insert into t2 values ('c', 'd');
+insert into t2 values ('e', 'f');
+insert into t2 values ('g', 'h');

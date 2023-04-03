@@ -1,0 +1,2 @@
+select case when COUNT_STAR = 768 then 1 when not (COUNT_STAR = 768) then 0 end from performance_schema.table_io_waits_summary_by_index_usage where (object_schema = 'test' and object_name = 't' and index_name is null);
+select case when COUNT_STAR = 1536 then 1 when not (COUNT_STAR = 1536) then 0 end from performance_schema.table_io_waits_summary_by_index_usage where (object_schema = 'test' and object_name = 't' and index_name is null);

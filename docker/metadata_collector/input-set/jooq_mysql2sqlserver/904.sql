@@ -1,0 +1,14 @@
+create table t1 (SQLCODE int, SQLERRM varchar(10));
+insert into t1 values (10, 'test');
+select SQLCODE, SQLERRM from t1;
+drop table t1;
+create table t1 (a int);
+drop table t1;
+select @a;
+create table t1 (a int);
+select @a;
+drop table t1;
+create table t1 (a int);
+drop table t1;
+create table t1 (a int);
+drop table t1;

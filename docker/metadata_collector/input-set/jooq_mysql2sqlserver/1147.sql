@@ -1,0 +1,16 @@
+create table t1 (f1 int) engine InnoDB;
+begin transaction;
+insert into t1 values (1);
+insert into t1 values (2);
+insert into t1 values (3);
+insert into t1 values (4);
+insert into t1 values (5);
+begin transaction;
+insert into t1 values (1);
+insert into t1 values (2);
+insert into t1 values (3);
+insert into t1 values (4);
+insert into t1 values (5);
+commit;
+select case when count(*) = 5 then 1 when not (count(*) = 5) then 0 end from t1;
+drop table t1;

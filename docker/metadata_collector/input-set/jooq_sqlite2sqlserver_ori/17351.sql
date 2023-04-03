@@ -1,0 +1,10 @@
+select 'subdir' d into d;
+select 1 x into x;
+begin try drop table t0 end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t0 (a other, b other, c other, d other, e other, f other, g other);
+create table t1 (x char);
+insert into t1 (x) values ('1');
+select count(*) from t1;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t2 end try begin catch if error_number() != 3701 throw; end catch;

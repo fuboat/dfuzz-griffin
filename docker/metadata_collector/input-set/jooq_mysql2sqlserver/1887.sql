@@ -1,0 +1,18 @@
+create table t1 (a int not null) engine innodb default charset latin1;
+insert into t1 values (1), (2), (3), (4), (5), (6), (7);
+update t1 set a = 10 where a = 5;
+commit;
+commit;
+update t1 set a = 10 where a = 5;
+select * from t1 with (rowlock, updlock) where a = 2;
+update t1 set a = 12 where a = 2;
+update t1 set a = 13 where a = 1;
+commit;
+update t1 set a = 14 where a = 1;
+commit;
+select * from t1;
+drop table t1;
+create table t2 (c int, d int) engine innodb; create index [t2_c_idx] on t2(c);;
+insert into t1 values (1, 1);
+insert into t2 values (1, 2);
+delete from t1 from t1 join t2 on t1.a = t2.c where t2.d in (1);

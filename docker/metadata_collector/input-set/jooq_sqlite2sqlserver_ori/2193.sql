@@ -1,0 +1,12 @@
+create table t1 (a other, b other, c other);
+create index t1b on t1(b);
+insert into t1 values ('one', 1, 1);
+insert into t1 values ('two', 1, 2);
+insert into t1 values ('three', 1, 3);
+insert into t1 values ('four', 2, 1);
+insert into t1 values ('five', 2, 2);
+insert into t1 values ('six', 2, 3);
+insert into t1 values ('seven', 3, 1);
+insert into t1 values ('eight', 3, 2);
+insert into t1 values ('nine', 3, 3);
+with s(i) as (select 1 union all select (i + 1) from s where i < 10000) insert into t1 select null, null, null from s;

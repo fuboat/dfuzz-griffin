@@ -1,0 +1,13 @@
+create table collate2t3 (b text);
+insert into collate2t2 values ('aa');
+insert into collate2t3 values ('aa');
+drop table collate2t3;
+create table t1 (x other);
+insert into t1 values ('b');
+insert into t1 values ('B');
+select * from t1 where ((x) collate nocase) between 'a' and 'c';
+select * from t1 where x between (('a') collate nocase) and (('c') collate nocase);
+select * from t1 where ((x) collate nocase) between (('a') collate nocase) and (('c') collate nocase);
+select * from t1 where ((x) collate nocase) between 'a' and 'c';
+select * from t1 where x between (('a') collate nocase) and (('c') collate nocase);
+select * from t1 where ((x) collate nocase) between (('a') collate nocase) and (('c') collate nocase);

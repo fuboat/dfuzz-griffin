@@ -1,0 +1,10 @@
+select 1 f1 into t1;
+truncate table t1;
+drop table t1;
+begin try select 1 f1 into t1 end try begin catch if error_number() != 2714 throw; end catch;
+alter table t1 add b int;
+create index b on t1(b);
+drop index b on t1;
+truncate table t1;
+drop table t1;
+create global temporary table t1 (a int, b int); create index i on t1(a);;

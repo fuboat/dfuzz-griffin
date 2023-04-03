@@ -1,0 +1,12 @@
+create table t1 (t datetime2(4), d datetime2, v as '2001-01-01 10:20:30.1234'); create index [t1_v_d_idx] on t1(v, d);;
+drop table t1;
+create table t1 (t datetime2(4), d datetime2, v as '2001-01-01 10:20:30.1234');
+drop table t1;
+create table t1 (t datetime2(4), d datetime2, v as round(t, 3)); create index [t1_v_d_idx] on t1(v, d);;
+select * from t1;
+with t1 as (select * from IGNORE) update t1 set d = current_timestamp;
+drop table t1;
+create table t1 (t datetime2(4), d datetime2, v as round(t, 3, 1)); create index [t1_v_d_idx] on t1(v, d);;
+select * from t1;
+with t1 as (select * from IGNORE) update t1 set d = current_timestamp;
+drop table t1;

@@ -1,0 +1,10 @@
+create table t1 (a other, b other);
+create index i1 on t1(a);
+create index i2 on t1(b);
+insert into t1 values (10, 110);
+insert into t1 values (11, 111);
+insert into t1 select (a + 2), (b + 2) from t1;
+insert into t1 select null, (b + 4) from t1;
+insert into t1 select null, (b + 8) from t1;
+insert into t1 select null, (b + 16) from t1;
+select b from t1 where a is not null;

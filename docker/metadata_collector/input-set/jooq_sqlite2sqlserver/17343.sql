@@ -1,0 +1,11 @@
+create table t1 (a TEXT, b TEXT, c TEXT, d TEXT);
+select len(d) from t1;
+select len(c), len(d) from t1;
+select len(b), len(d) from t1 where a = 5;
+create index i1_1 on t1(b);
+select case when 0x0000 in (0x000000) then 1 when not (0x0000 in (0x000000)) then 0 end;
+select case when 0x0000 in (0x0000) then 1 when not (0x0000 in (0x0000)) then 0 end;
+create table t10 (a TEXT, b TEXT, c TEXT);
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (a TEXT, b TEXT, c TEXT);
+create index t1bbc on t1(b, (b + c));

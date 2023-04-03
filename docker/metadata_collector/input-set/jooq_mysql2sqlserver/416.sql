@@ -1,0 +1,13 @@
+select @start_value;
+select @@global.connect_timeout;
+select case when @@global.connect_timeout = 5 then 1 when not (@@global.connect_timeout = 5) then 0 end;
+select @@global.connect_timeout;
+select @@global.connect_timeout;
+select @@global.connect_timeout;
+select @@global.connect_timeout;
+select @@global.connect_timeout;
+select @@global.connect_timeout;
+select @@global.connect_timeout;
+select @@global.connect_timeout;
+select case when @@connect_timeout = @@global.connect_timeout then 1 when not (@@connect_timeout = @@global.connect_timeout) then 0 end;
+select @@global.connect_timeout;

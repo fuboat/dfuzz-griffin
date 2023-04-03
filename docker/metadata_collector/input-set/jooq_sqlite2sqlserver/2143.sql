@@ -1,0 +1,11 @@
+create table t1 (a TEXT, b TEXT, c TEXT);
+insert into t1 values (null, 1, 'x');
+create index i1 on t1(a);
+select min(a), b, c from t1 where c = 'x';
+insert into t1 values (1, 2, 'y');
+create table t0 (c0 UNIQUE, c1 TEXT);
+insert into t0 (c1) values (0);
+insert into t0 (c0) values (0);
+create view v0(c0, c1) as select t0.c1, t0.c0 from t0 where cast(t0.rowid as int) = 1;
+select c0, c1 from v0;
+select v0.c0, min(v0.c1) from v0;

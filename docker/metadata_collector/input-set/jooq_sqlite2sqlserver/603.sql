@@ -1,0 +1,15 @@
+create table t1 (x TEXT, y TEXT);
+insert into t1 values (1, 2);
+insert into t1 values (3, 4);
+insert into t1 values (5, 6);
+insert into t1 values (7, 8);
+insert into t1 values (9, 10);
+select lead(y) over win, lead(y, 2) over win, lead(y, 3, 'default') over win from t1 window win as (order by x);
+select row_number() over (order by x) from t1;
+select row_number() over win, lead(x) over win from t1 window win as (order by x rows between unbounded preceding and current row);
+create table t3 (a TEXT, b TEXT, c TEXT);
+with s(i) as (select [v].[c1] from (values (1)) [v] ([c1]) union all select (i + 1) from s where i < 6) insert into t3 select i, i, i from s;
+create view v1 as select sum(b) over (order by c), min(b) over (order by c), max(b) over (order by c) from t3;
+create view v2 as select sum(b) over win, min(b) over win, max(b) over win from t3 window win as (order by c);
+select * from v1;
+select * from v2;

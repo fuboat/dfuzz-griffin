@@ -1,0 +1,11 @@
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (x other, y other);
+insert into t1 values (10, 1);
+insert into t1 values (20, 2);
+insert into t1 values (3, 3);
+insert into t1 values (2, 4);
+insert into t1 values (1, 5);
+select avg(x) over (order by y) z from t1 order by z;
+select avg(x) over (order by y) z from t1 order by case when z is not distinct from y then 1 else 0 end;
+select avg(x) over (order by y) z from t1 order by case when y is not distinct from z then 1 else 0 end;
+select avg(x) over (order by y) z from t1 order by (z + 0.0);

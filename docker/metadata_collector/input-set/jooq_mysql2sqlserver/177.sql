@@ -1,0 +1,10 @@
+select @@expire_logs_days [Expected_0.000347222];
+select @@binlog_expire_logs_seconds Expected_30;
+select @@expire_logs_days [Expected_0.5];
+select @@binlog_expire_logs_seconds Expected_43200;
+select @@expire_logs_days Expected_1;
+select @@binlog_expire_logs_seconds Expected_86400;
+select @@expire_logs_days;
+select @@binlog_expire_logs_seconds Expected_1;
+select @@expire_logs_days;
+select @@binlog_expire_logs_seconds Expected_8553600;

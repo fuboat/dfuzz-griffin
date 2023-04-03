@@ -31,7 +31,7 @@ export AFL_NO_AFFINITY=1
 export SQLSIM_POSTGRES_URI=postgres://postgres:mysecretpassword@172.17.0.1:5432/postgres
 export LEGO_MAP_SIZE_DEFAULT_VALUE=1200000
 
-/root/jingzhou_workspace/dfuzz-griffin/docker/common/binaries/AFLplusplus_modified/afl-fuzz \
+gdb -ex "r" --args /root/jingzhou_workspace/dfuzz-griffin/docker/common/binaries/AFLplusplus_modified/afl-fuzz \
     -i "$input_dir" \
     -o "$output_dir" \
     -t 100000 \

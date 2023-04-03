@@ -1,0 +1,2 @@
+ -- let $MYSQLD_DATADIR= `select @@datadir`  CREATE TABLE t1 (a int);
+  -- echo ### assertion: original binlog content still exists, despite we -- echo ###            renamed and changed the index file  -- source include/show_binlog_events.inc  -- echo ### assertion: user changed binlog index shows correct entries -- source include/show_binary_logs.inc  DROP TABLE t1;

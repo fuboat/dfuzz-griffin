@@ -1,0 +1,10 @@
+create table t (a bigint not null, primary key (a)) engine INNODB;
+insert into t values (0);
+commit;
+begin transaction;
+delete from t where t.%%physloc%% in (select top 1 t.%%physloc%% from t);
+rollback;
+select count(*) from t;
+select count(*) from t;
+select count(*) from t;
+drop table t;

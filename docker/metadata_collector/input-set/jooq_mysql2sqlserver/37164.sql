@@ -1,0 +1,5 @@
+select case when charindex('materialization', @@optimizer_switch) > 0 then 1 when not (charindex('materialization', @@optimizer_switch) > 0) then 0 end;
+select case when charindex('firstmatch', @@optimizer_switch) > 0 then 1 when not (charindex('firstmatch', @@optimizer_switch) > 0) then 0 end;
+select case when charindex('duplicateweedout', @@optimizer_switch) > 0 then 1 when not (charindex('duplicateweedout', @@optimizer_switch) > 0) then 0 end;
+select case when charindex('index_condition_pushdown', @@optimizer_switch) > 0 then 1 when not (charindex('index_condition_pushdown', @@optimizer_switch) > 0) then 0 end;
+select case when charindex('mrr', @@optimizer_switch) > 0 then 1 when not (charindex('mrr', @@optimizer_switch) > 0) then 0 end;

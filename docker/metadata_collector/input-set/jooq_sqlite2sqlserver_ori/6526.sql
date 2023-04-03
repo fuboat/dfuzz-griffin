@@ -1,0 +1,12 @@
+create table t1 (a other, b other, c other);
+create view v1 as select * from t1;
+create trigger tr1 on t1 after insert as begin begin delete from t1 where a < new.a; end; end;;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr2') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr2') order by rowid;
+exec sp_rename t1, t2;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

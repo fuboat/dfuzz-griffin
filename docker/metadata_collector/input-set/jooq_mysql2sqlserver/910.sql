@@ -1,0 +1,16 @@
+create table t_to_char2 (c1 datetime2);
+insert into t_to_char2 values ('1980-01-11 04:50:39');
+insert into t_to_char2 values ('2000-11-11 12:50:00');
+insert into t_to_char2 values ('2030-11-11 18:20:10');
+create table t_f (c1 varchar(150));
+insert into t_f values ('YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY-DD');
+drop table t_f;
+create table t_a (c1 int, c2 float, c3 decimal, c4 char(20), c5 varchar(20), c6 nchar(20), c7 nvarchar(20));
+insert into t_a values (1, 3.2, 2002.02, '2000-11-11', '2000-11-11', '2000-11-11', '2000-11-11');
+drop table t_a;
+create table t_b (c0 int, c1 char(20), c2 varchar(20), c3 nchar(20), c4 nvarchar(20));
+insert into t_b values (1111, 'YYYY-MM-DD', 'YYYY-MM-DD', 'YYYY-MM-DD', 'YYYY-MM-DD');
+drop table t_b;
+drop table t_to_char2;
+create table t2 (a varchar(30)) engine myisam;
+select * from t2;

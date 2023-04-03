@@ -1,0 +1,11 @@
+create table t1 (x TEXT);
+create table t2 (c TEXT);
+select (select row_number() over (order by (select 1)) from (select c from t1) [alias_84618642]) from t2;
+insert into t1 values (1), (2), (3), (4);
+insert into t2 values (2), (6), (8), (4);
+select c, case when c in (select row_number() over (order by (select 1)) from (select c from t1) [alias_84618642]) then 1 when not (c in (select row_number() over (order by (select 1)) from (select c from t1) [alias_84618642])) then 0 end from t2;
+delete from t1;
+delete from t2;
+insert into t2 values (1), (2), (3), (4);
+insert into t1 values (1), (1), (2), (3), (3), (3), (3), (4), (4);
+select c, case when c in (select row_number() over (order by (select 1)) from (select 1 from t1 where x = c) [alias_88333407]) then 1 when not (c in (select row_number() over (order by (select 1)) from (select 1 from t1 where x = c) [alias_88333407])) then 0 end from t2;

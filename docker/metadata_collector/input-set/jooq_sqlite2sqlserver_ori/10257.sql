@@ -1,0 +1,16 @@
+select * from Table0;
+insert into Table1 default values;
+select * from Table1;
+select * from Table2a;
+create table Table2b (Col0 NOT null default case when convert(time, current_timestamp) is distinct from 0 then 1 else 0 end);
+select * from Table2b;
+insert into Table3 default values;
+select * from Table3;
+insert into Table4 default values;
+select * from Table4;
+insert into Table5 default values;
+select * from Table5;
+select * from [temp].sqlite_master where (tbl_name = 'Table6' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'Table6' and type <> 'trigger') order by rowid;
+insert into temp.Table6 default values;
+select * from Table6;

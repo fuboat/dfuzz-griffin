@@ -1,0 +1,10 @@
+CREATE TABLE Element (      Code INTEGER PRIMARY KEY,      Name VARCHAR(60)     );
+CREATE TABLE ElemOr (      CodeOr INTEGER NOT NULL,      Code INTEGER NOT NULL,      PRIMARY KEY(CodeOr,Code)     );
+CREATE TABLE ElemAnd (      CodeAnd INTEGER,      Code INTEGER,      Attr1 INTEGER,      Attr2 INTEGER,      Attr3 INTEGER,      PRIMARY KEY(CodeAnd,Code)     );
+INSERT INTO Element VALUES(1,'Elem1');
+INSERT INTO Element VALUES(2,'Elem2');
+INSERT INTO Element VALUES(3,'Elem3');
+INSERT INTO Element VALUES(4,'Elem4');
+INSERT INTO Element VALUES(5,'Elem5');
+INSERT INTO ElemOr Values(3,4);
+INSERT INTO ElemOr Values(3,5);

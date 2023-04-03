@@ -1,0 +1,11 @@
+select @start_global_value;
+select @@global.innodb_read_ahead_threshold;
+select @@global.innodb_read_ahead_threshold;
+select @@global.innodb_read_ahead_threshold;
+select @@global.innodb_read_ahead_threshold;
+select @@global.innodb_read_ahead_threshold;
+select @@global.innodb_read_ahead_threshold;
+select @@global.innodb_read_ahead_threshold;
+select @@global.innodb_read_ahead_threshold;
+select @@global.innodb_read_ahead_threshold;
+select @@global.innodb_read_ahead_threshold;

@@ -1,0 +1,12 @@
+create table t1 (a other, b other, c other);
+create view v1 as select * from t1;
+create table t2 (x int not null, y other, z UNIQUE, primary key (x));
+create index t2y on t2(y);
+create table t3 (q other, r other, s other);
+create index t3rs on t3((r + s));
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

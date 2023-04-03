@@ -1,0 +1,11 @@
+create table t2 (x other, y other);
+insert into t2 values (1, 'x');
+insert into t2 values (2, 'y');
+select * from t2;
+create table tx (x1 other, x2 other, y1 other, y2 other);
+create trigger r1 on t2 after update as for each row begin begin insert into tx (x1, x2, y1, y2) values (OLD.x, NEW.x, OLD.y, NEW.y); end; end;;
+select * from tx;
+update t2 set x = (x + 10);
+create index i2 on t2(x);
+select * from t2 where x > 5;
+select type, name, tbl_name from sqlite_master;

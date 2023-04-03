@@ -1,0 +1,11 @@
+create table t1 (x float);
+update t1 set x = (x - x);
+delete from T1;
+update t1 set x = (x - x);
+delete from T1;
+delete from t1;
+insert into t1 values (0.5);
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;

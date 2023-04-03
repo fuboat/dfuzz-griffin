@@ -1,0 +1,10 @@
+create sequence seq1 start with 1;
+drop sequence seq1;
+create sequence seq1 start with 1;
+drop sequence seq1;
+create sequence seq1 start with 1;
+drop sequence seq1;
+create sequence seq1 start with 1;
+drop sequence seq1;
+create sequence seq1 start with 1;
+drop sequence seq1;

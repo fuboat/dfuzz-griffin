@@ -1,0 +1,10 @@
+select count(*) from performance_schema.global_variables where (VARIABLE_NAME = 'THREAD_HANDLING' and VARIABLE_VALUE = 'loaded-dynamically');
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.ENGINES where (engine = 'myisam' and support in ('YES', 'DEFAULT', 'ENABLED'));
+select @@global.datadir;
+select count(USER) from INFORMATION_SCHEMA.PROCESSLIST where USER <> 'event_scheduler';
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = [Waiting for table metadata lock] and info = [alter table t2 add column j int]);
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = [Waiting for table metadata lock] and info = [alter table t2 add column j int]);
+select case when 2 <= 1 then 1 when not (2 <= 1) then 0 end;
+select case when 1 <= 1 then 1 when not (1 <= 1) then 0 end;
+select case when 1 <= 1 then 1 when not (1 <= 1) then 0 end;
+select case when 1 <= 1 then 1 when not (1 <= 1) then 0 end;

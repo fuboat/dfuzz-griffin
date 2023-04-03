@@ -1,0 +1,11 @@
+select 1 from sqlite_master;
+create table t1 (a other, b other);
+create table t2 (x other, y other);
+insert into t2 select * from t1;
+insert into t1 select (x + 2), y from t2;
+insert into t2 select (a + 10), b from t1;
+insert into t1 select (x + 10), y from t2;
+insert into t2 select (a + 100), b from t1;
+insert into t1 select (x + 100), y from t2;
+insert into t2 select (a + 1000), b from t1;
+insert into t1 select (x + 1000), y from t2;

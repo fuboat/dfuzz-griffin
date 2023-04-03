@@ -1,0 +1,16 @@
+begin transaction;
+save transaction sp1;
+rollback transaction sp1;
+commit;
+begin transaction;
+save transaction sp1;
+save transaction sp2;
+rollback transaction sp2;
+rollback transaction sp1;
+commit;
+begin transaction;
+save transaction sp1;
+save transaction sp2;
+rollback transaction sp2;
+rollback transaction sp1;
+commit;

@@ -1,0 +1,13 @@
+create table t3 (id int not null, b NOT null, primary key (id));
+create table t4 (c TEXT, d TEXT, e TEXT);
+create unique index i3 on t3(b);
+create unique index i4 on t4(c, d);
+create table t1 (a TEXT, b TEXT);
+create index i1 on t1(a);
+create table t5 (a int not null, b TEXT, c TEXT, d TEXT, e TEXT, f TEXT, g TEXT, primary key (a));
+create index t5b on t5(b);
+create index t5c on t5(c);
+create index t5d on t5(d);
+create index t5e on t5(e);
+create index t5f on t5(f);
+create index t5g on t5(g);

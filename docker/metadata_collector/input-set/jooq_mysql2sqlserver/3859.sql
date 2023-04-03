@@ -1,0 +1,15 @@
+select @session_start_value;
+select @@session.sql_notes;
+select @@session.sql_notes;
+select @@sql_notes;
+select @@session.sql_notes;
+select @@session.sql_notes;
+select @@session.sql_notes;
+select @@global.sql_notes;
+select @@global.sql_notes;
+select @@session.sql_notes;
+select @@session.sql_notes;
+select @@session.sql_notes;
+select @@session.sql_notes;
+select @@session.sql_notes;
+select @@session.sql_notes;

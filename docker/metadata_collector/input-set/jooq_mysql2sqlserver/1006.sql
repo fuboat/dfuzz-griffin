@@ -1,0 +1,16 @@
+create table t1 (f1 int);
+create table t2 (f1 int identity(1, 1) not null, f2 int, primary key (f1));
+create table x1 (f1 int) engine MyISAM;
+create table x2 (f1 int identity(1, 1) not null, f2 int, primary key (f1)) engine MyISAM;
+insert into t1 values (1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+insert into x1 values (1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+insert into x2 (f2) values (1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+select count(*) EXPECT_10 from x1;
+select count(*) EXPECT_10000 from t2;
+select count(*) EXPECT_10 from x2;
+insert into t1 values (1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+insert into x1 values (1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+insert into x2 (f2) values (1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+select count(*) EXPECT_10 from x1;
+select count(*) EXPECT_10000 from t2;
+select count(*) EXPECT_10 from x2;

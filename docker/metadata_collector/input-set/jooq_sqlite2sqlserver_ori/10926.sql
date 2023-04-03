@@ -1,0 +1,16 @@
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table a (x other);
+select * from [aux].sqlite_master where (tbl_name = 'b' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'b' and type <> 'trigger') order by rowid;
+insert into a values ('double-you');
+insert into a values ('why');
+insert into a values ('zed');
+insert into b values ('won');
+insert into b values ('too');
+insert into b values ('free');
+insert into a select * from b where rowid <= 3;
+insert into b select * from a where rowid <= 3;
+commit;
+select * from a;
+select * from b;

@@ -1,0 +1,11 @@
+create table t1 (a int not null, b int, primary key (a)) engine InnoDB;
+insert into t1 values (1, 0);
+select iif(@b < 20, [Ok], ((cast([Error: too much time elapsed: ] as varchar(max)) + cast(@b as varchar(max))) + cast([ seconds >= 20] as varchar(max))));
+select iif(@b < 20, [Ok], ((cast([Error: too much time elapsed: ] as varchar(max)) + cast(@b as varchar(max))) + cast([ seconds >= 20] as varchar(max))));
+update t1 set b = (b + 1) where a = 1;
+update t1 set b = (b + 1) where a = 3;
+commit;
+select iif(@b < 20, [Ok], ((cast([Error: too much time elapsed: ] as varchar(max)) + cast(@b as varchar(max))) + cast([ seconds >= 20] as varchar(max))));
+select iif(@b < 20, [Ok], ((cast([Error: too much time elapsed: ] as varchar(max)) + cast(@b as varchar(max))) + cast([ seconds >= 20] as varchar(max))));
+insert into t1 values (9, 0);
+select iif(@b < 4, ((cast([Error: too little time elapsed: ] as varchar(max)) + cast(@b as varchar(max))) + cast([ seconds < 4] as varchar(max))), iif(@b < 20, [Ok], ((cast([Error: too much time elapsed: ] as varchar(max)) + cast(@b as varchar(max))) + cast([ seconds >= 20] as varchar(max)))));

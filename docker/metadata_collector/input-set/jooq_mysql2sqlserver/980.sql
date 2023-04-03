@@ -1,0 +1,14 @@
+create table tab1 (a int not null, primary key (a)) engine MyISAM;
+create table tab3 (a int not null, primary key (a)) engine MEMORY;
+insert into tab1 values (2);
+insert into tab1 values (3);
+insert into tab3 values (3);
+insert into tab1 values (5);
+insert into tab3 values (5);
+insert into tab1 values (6);
+insert into tab3 values (6);
+select * from tab1;
+select * from tab3;
+select * from tab3;
+drop table tab1;
+drop table tab3;

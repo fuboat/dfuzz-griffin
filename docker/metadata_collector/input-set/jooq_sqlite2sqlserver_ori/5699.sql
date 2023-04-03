@@ -1,0 +1,14 @@
+create global temporary table t2 (a other, b other);
+select * from [temp].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+insert into t2 values (1, 2);
+insert into t2 values (3, 4);
+select * from t2;
+rollback;
+create global temporary table t3 (x UNIQUE);
+select * from [temp].sqlite_master where (tbl_name = 't3' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't3' and type <> 'trigger') order by rowid;
+insert into t2 values (3, 4);
+insert into t3 values ('abc');
+commit;
+select * from t2;

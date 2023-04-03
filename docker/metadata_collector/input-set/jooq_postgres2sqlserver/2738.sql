@@ -1,0 +1,1 @@
+select case when ('0/151DF58' <= replay_lsn and state = 'streaming') then 1 when not ('0/151DF58' <= replay_lsn and state = 'streaming') then 0 end from pg_catalog.pg_stat_replication where application_name = 'tap_sub';

@@ -1,0 +1,10 @@
+create table t1 (a other);
+insert into t1 values (0);
+create table t2 (b other, c other, d other);
+insert into t2 (b, c, d) values (4, 5, 3), (4, 5, 4), (4, 5, 8);
+create index t2bcd on t2(b, c, d);
+select * from t1 left outer join t2 on (b = null and c = 5 and d in (2, 3, 4));
+create table v0 (v1 other);
+create table v3 (v5 other, v4 other);
+insert into v0 values (0);
+create index v9 on v3(v4, v4, v5);

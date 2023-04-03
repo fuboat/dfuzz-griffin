@@ -1,0 +1,13 @@
+create table t0 (c0 other not null, c1 other not null, c2 other, primary key (c0, c1));
+create table t1 (c2 other);
+insert into t0 (c2) values (0), (1), (3), (4), (5), (6), (7), (8), (9), (10), (11);
+insert into t0 (c1) values ('a');
+insert into t1 (c2) values (0);
+select distinct t0.c0, t1._rowid_, t0.c1 from t1 cross join t0 order by t0.c0;
+create table t2 (a other, b other, c other);
+create index t2ab on t2(a, b);
+with c(i) as (select 1 union all select (i + 1) from c where i < 64) insert into t2 select 'one', (i % 2), 'one' from c;
+with c(i) as (select 1 union all select (i + 1) from c where i < 64) insert into t2 select 'two', (i % 2), 'two' from c;
+create table t3 (x int not null, primary key (x));
+insert into t3 values (1);
+select distinct a, b, x from t3 cross join t2 order by a, b;

@@ -1,0 +1,10 @@
+create table tA (a TEXT, b TEXT, c TEXT, d TEXT, e TEXT, f TEXT, g TEXT, h TEXT, i TEXT, j TEXT, k TEXT, l TEXT, m TEXT, n TEXT, o TEXT, p TEXT);
+select * from tA where (a = 1 and b = 2 and c = 3 and d = 4 and e = 5 and f = 6 and g = 7 and h = 8 and i = 1 and j = 2 and k = 3 and l = 4 and m = 5 and n = 6 and o = 7 and (p = 1 or p = 2 or p = 3));
+select * from tA where (a = 1 and b = 2 and c = 3 and d = 4 and e = 5 and f = 6 and g = 7 and h = 8 and i = 1 and j = 2 and k = 3 and l = 4 and m = 5 and (p = 1 or p = 2 or p = 3) and n = 6 and o = 7);
+insert into tA values (1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8);
+create unique index tAI on tA(p);
+create table tB (x TEXT);
+insert into tB values ('x');
+select a, x from tA left outer join tB on (a = 1 and b = 2 and c = 3 and d = 4 and e = 5 and f = 6 and g = 7 and h = 8 and i = 1 and j = 2 and k = 3 and l = 4 and m = 5 and n = 6 and o = 7 and (p = 1 or p = 2 or p = 3));
+create index t600b on t600(b);
+insert into t600 values ('state', 'screen'), ('exact', 'dolphin'), ('green', 'mercury');

@@ -1,0 +1,15 @@
+ CREATE TABLE test(b BIGINT, a BIGINT)  ;
+ SELECT COUNT(*), SUM(a), SUM(b), MIN(a), MAX(a), MIN(b), MAX(b) FROM test WHERE a>0 ;
+ SELECT COUNT(*) FROM test WHERE a>0 ;
+ SELECT COUNT(*) FROM test WHERE a>0 AND a<>b ;
+ UPDATE test SET b=NULL WHERE a>0 AND a%2=0 ;
+ SELECT * FROM test WHERE a>0 ORDER BY 1,2 ;
+ SELECT COUNT(*) FROM test WHERE a>0 ;
+ SELECT COUNT(*) FROM test WHERE a>0 AND b IS NULL ;
+ SELECT * FROM test WHERE a>0 ORDER BY 1,2 ;
+ SELECT COUNT(*), SUM(a), SUM(b), MIN(a), MAX(a), MIN(b), MAX(b), COUNT(b) FROM test WHERE a>0 ;
+ SELECT COUNT(*) FROM test WHERE a>0 AND a%2=0 ;
+ SELECT COUNT(*) FROM test WHERE a IS NULL OR b IS NULL ;
+ SELECT * FROM test WHERE a>0 ORDER BY 1,2 ;
+ SELECT COUNT(*), SUM(a), SUM(b), MIN(a), MAX(a), MIN(b), MAX(b), COUNT(b) FROM test WHERE a>0 ;
+ SELECT COUNT(*), SUM(a), SUM(b), MIN(a), MAX(a), MIN(b), MAX(b), COUNT(b) FROM test WHERE a>0 ;

@@ -1,0 +1,12 @@
+create table t1 (x TEXT);
+insert into t1 values (1);
+create table t2 (y int not null, a TEXT, b TEXT, primary key (y));
+insert into t2 values (1, 2, 3);
+create index t2a on t2(a);
+create index t2b on t2(b);
+select * from t1 left outer join t2 on (a = 2 or b = 3) where y is null;
+create table t3 (x TEXT);
+insert into t3 values (1);
+create table t4 (y TEXT, z TEXT);
+select coalesce(z, '!!!') from t3 left outer join t4 on x = y;
+create index t4i on t4(y, coalesce(z, '!!!'));

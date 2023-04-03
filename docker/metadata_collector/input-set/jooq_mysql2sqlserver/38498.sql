@@ -1,0 +1,5 @@
+select case when ('Dumping of buffer pool not started' like_regex '^[\+\-]*[0-9]+(\.[0-9]+)*$') then 1 when not (('Dumping of buffer pool not started' like_regex '^[\+\-]*[0-9]+(\.[0-9]+)*$')) then 0 end;
+select case when not ('Dumping of buffer pool not started' = 'Dumping of buffer pool not started') then 1 when not (not ('Dumping of buffer pool not started' = 'Dumping of buffer pool not started')) then 0 end;
+select (cast(@@datadir as varchar(max)) + cast(@@global.innodb_buffer_pool_filename as varchar(max)));
+select case when substring(variable_value, 1, 33) = 'Buffer pool(s) dump completed at ' then 1 when not (substring(variable_value, 1, 33) = 'Buffer pool(s) dump completed at ') then 0 end from performance_schema.global_status where lower(variable_name) = 'innodb_buffer_pool_dump_status';
+select case when substring(variable_value, 1, 33) = 'Buffer pool(s) dump completed at ' then 1 when not (substring(variable_value, 1, 33) = 'Buffer pool(s) dump completed at ') then 0 end from performance_schema.global_status where lower(variable_name) = 'innodb_buffer_pool_dump_status';

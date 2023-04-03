@@ -1,0 +1,16 @@
+create table t1 (a TEXT, b TEXT, check (a <> b));
+create table t2 (a TEXT, b TEXT);
+create index t2expr on t2(a) where b > 0;
+select sql from sqlite_master;
+exec sp_rename t1, t1new;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+create table t3 (c TEXT, d TEXT);
+exec sp_rename t3, t3new;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+drop table t3new;
+select sql from sqlite_master;
+exec sp_rename t2, t2new;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

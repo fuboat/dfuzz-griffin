@@ -1,0 +1,10 @@
+create table t3 (x TEXT, y TEXT);
+create unique index t3i1 on t3(x);
+insert into t3 values (1, 2);
+select * from t3;
+create table t4 (x TEXT);
+create trigger t3r3 on t3 after insert as begin begin insert into t4 values (('db2.' + cast(NEW.x as varchar(max)))); end; end;;
+insert into t3 values (6, 7);
+select * from t4;
+create view v3 as select ((x * 100) + y) from t3;
+select * from v3;

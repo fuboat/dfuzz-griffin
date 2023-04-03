@@ -1,0 +1,8 @@
+ CREATE TABLE innodb_bug52663(id INTEGER NOT NULL primary KEY, count INT NOT NULL, what VARCHAR(10) NOT NULL);
+ update innodb_bug52663 set count = count + 1 where what = 'total' and id = 0;
+ select * from innodb_bug52663;
+ select * from innodb_bug52663;
+ update innodb_bug52663 set count = count + 1 where what = 'total' and id = 0;
+ select * from innodb_bug52663;
+ select * from innodb_bug52663;
+ drop table innodb_bug52663;

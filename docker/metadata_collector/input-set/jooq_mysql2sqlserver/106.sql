@@ -1,0 +1,15 @@
+select 1;
+create procedure au1 @x char(16) as begin  select (cast([test1] as varchar(max)) + cast(x as varchar(max))); end;;
+exec au1 [-12];
+create table t1 (a int);
+insert into t1 values (1), (2);
+select * from t1;
+exec sp_rename t1, t2;
+alter table t2 add b int;
+select * from v1;
+drop view v1;
+insert into t2 values ('2020-10-09');
+select * from t2;
+alter table t2 add b int;
+select distinct * from t2;
+drop table t2;

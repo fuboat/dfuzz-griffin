@@ -1,0 +1,9 @@
+select @start_global_value;
+select @@global.innodb_flush_neighbors;
+select @@global.innodb_flush_neighbors;
+select @@global.innodb_flush_neighbors;
+select @@global.innodb_flush_neighbors;
+select @@global.innodb_flush_neighbors;
+select @@global.innodb_flush_neighbors;
+select @@global.innodb_flush_neighbors;
+select @@global.innodb_flush_neighbors;

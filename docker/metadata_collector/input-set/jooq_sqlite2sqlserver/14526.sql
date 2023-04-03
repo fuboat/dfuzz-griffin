@@ -1,0 +1,10 @@
+create trigger tr1 on t1 after insert as begin begin insert into t1 values ((cast(new.a as varchar(max)) + '+'), (cast(new.b as varchar(max)) + '+')); end; end;;
+insert into t1 values ('a', 'b');
+insert into t1 values ('c', 'd');
+select * from t1;
+delete from t1;
+create table t2 (a TEXT, b TEXT);
+insert into t2 values ('e', 'f');
+insert into t2 values ('g', 'h');
+insert into t1 select * from t2;
+select * from t1;

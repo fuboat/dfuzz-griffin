@@ -1,0 +1,12 @@
+create table t20_1 (x other);
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table aux.t20_2 (y other);
+select * from [aux].sqlite_master where (tbl_name = 't20_2' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't20_2' and type <> 'trigger') order by rowid;
+create table aux.t20_3 (z other);
+select * from [aux].sqlite_master where (tbl_name = 't20_3' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't20_3' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'r20_3') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'r20_3') order by rowid;
+drop trigger r20_3;

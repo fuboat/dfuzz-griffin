@@ -1,0 +1,8 @@
+ CREATE TABLE t (str VARCHAR);
+ SELECT COUNT(*) FROM t WHERE str LIKE '%o%';
+ SELECT COUNT(*) FROM t WHERE str LIKE '%rld%';
+ SELECT COUNT(*) FROM t WHERE str LIKE '%o%' OR (str LIKE '%o%' AND str LIKE '%rld%');
+ SELECT COUNT(*) FROM t WHERE (str LIKE '%o%' AND str LIKE '%rld%')     OR str LIKE '%o%';
+ SELECT COUNT(*) FROM t WHERE (str LIKE '%o%' AND str LIKE '%rld%')    OR (str LIKE '%o%')    OR (str LIKE '%o%');
+ SELECT COUNT(*) FROM t WHERE (str LIKE '%o%' AND str LIKE '%rld%')    OR (str LIKE '%o%')    OR (str LIKE '%o%' AND str LIKE 'blabla%');
+ SELECT COUNT(*) FROM t WHERE (str LIKE '%o%' AND str LIKE '%1%')    OR (str LIKE '%o%' AND str LIKE '%1%' AND str LIKE 'blabla%')    OR (str LIKE '%o%' AND str LIKE '%1%' AND str LIKE 'blabla2%') ;

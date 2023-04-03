@@ -1,0 +1,13 @@
+delete from t1 where (c1 = '08/01/17' and c2 is null);
+[ The ON DUPLICATE KEY IGNORE/UPDATE clause cannot be emulated when inserting into non-updatable tables : t1 ];
+select * from t1 where c1 = '20070527';
+[ The ON DUPLICATE KEY IGNORE/UPDATE clause cannot be emulated when inserting into non-updatable tables : t1 ];
+select * from t1 where (c1 = 19830909 and c2 = 830910);
+select * from t1 where (c1 = '1999-01-01' and c2 = '1999-01-01');
+select * from t1 where c1 is null;
+select * from t1 where c1 = current_timestamp;
+select * from t1 where c2 in ('1971-01-01 00:00:01', '2038-01-09 03:14:07') order by c2;
+select top 2 * from t1 where c2 in ('1971-01-01 00:00:01', '2038-01-09 03:14:07') order by c2;
+select * from t1 where c2 in ('1971-01-01 00:00:01', '2038-01-09 03:14:07') order by c2 desc;
+select top 2 * from t1 where c2 in ('1971-01-01 00:00:01', '2038-01-09 03:14:07') order by c2 desc;
+drop table t1;

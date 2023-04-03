@@ -1,0 +1,1 @@
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'tde_db' and TABLE_NAME = 't1') order by ORDINAL_POSITION;

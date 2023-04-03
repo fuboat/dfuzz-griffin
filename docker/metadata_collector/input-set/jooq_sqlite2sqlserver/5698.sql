@@ -1,0 +1,14 @@
+create table t2 (a TEXT, b TEXT);
+save transaction tr;
+select count(*) from t2;
+rollback transaction tr;
+begin if 1 = 0 select 1; end;;
+commit;
+select count(*) from t2;
+delete from t2;
+insert into t2 values ('w', 'x');
+save transaction save;
+insert into t2 values ('y', 'z');
+rollback transaction save;
+commit;
+select * from t2;

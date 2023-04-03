@@ -1,0 +1,2 @@
+select @@basedir;
+select @@datadir;

@@ -1,0 +1,14 @@
+create table t1 (x other);
+insert into t1 (x) values (99);
+select * from t1;
+select * from [aux1].sqlite_master order by rowid;
+select * from [aux1].sqlite_master order by rowid;
+create table aux1.t2 (y other);
+select * from [aux1].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [aux1].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+create global temporary table t3 (z other);
+select * from [temp].sqlite_master where (tbl_name = 't3' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't3' and type <> 'trigger') order by rowid;
+update t1 set x = (x + 1);
+update t2 set y = (y + 1);
+select * from t1;

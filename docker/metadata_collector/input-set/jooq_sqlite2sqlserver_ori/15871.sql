@@ -1,0 +1,11 @@
+create table DemoTable (x int, TextKey text, DKey real);
+create index DemoTableIdx on DemoTable(TextKey);
+insert into DemoTable values (9, 8, 7);
+insert into DemoTable values (1, 2, 3);
+create view DemoView as select * from DemoTable order by TextKey;
+select * from DemoTable union all select * from DemoView order by 1;
+select * from DemoTable union all select * from DemoView;
+drop view DemoView;
+create view DemoView as select * from DemoTable;
+select * from DemoTable union all select * from DemoView order by 1;
+select * from DemoTable union all select * from DemoView;

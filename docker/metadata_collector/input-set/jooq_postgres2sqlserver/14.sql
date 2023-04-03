@@ -1,0 +1,13 @@
+select proname, oid from pg_catalog.pg_proc where (proname in ('lo_open', 'lo_close', 'lo_creat', 'lo_create', 'lo_unlink', 'lo_lseek', 'lo_lseek64', 'lo_tell', 'lo_tell64', 'lo_truncate', 'lo_truncate64', 'loread', 'lowrite') and pronamespace = (select oid from pg_catalog.pg_namespace where nspname = 'pg_catalog'));
+commit;
+create table lotest_stash_values (loid oid, fd int);
+truncate table lotest_stash_values;
+commit;
+commit;
+select pageno, data from pg_largeobject where loid = (select loid from lotest_stash_values) except select pageno, data from pg_largeobject where loid = 32501;
+truncate table lotest_stash_values;
+commit;
+commit;
+commit;
+commit;
+drop table lotest_stash_values;

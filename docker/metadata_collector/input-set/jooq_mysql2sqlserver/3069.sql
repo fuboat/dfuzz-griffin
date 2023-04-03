@@ -1,0 +1,10 @@
+create table t (i int not null, f char(8), primary key (i)) engine Innodb;
+create table n (d datetime2, f char(32)) engine MyIsam;
+insert into n values (current_timestamp, [brown]);
+commit;
+rollback;
+insert into n values (current_timestamp, [brown]);
+commit;
+commit;
+drop table t;
+drop table n;

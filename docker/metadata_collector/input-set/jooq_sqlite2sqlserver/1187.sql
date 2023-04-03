@@ -1,0 +1,16 @@
+create table t1 (x int not null, y int, primary key (x));
+with cnt(i) as (select [v].[c1] from (values (1)) [v] ([c1]) union all select (i + 1) from cnt offset 0 rows fetch next 131072 rows only) insert into t1 (x, y) select i, (nullif(i, 1) / 2) from cnt;
+create index t1y on t1(y);
+commit;
+with below(id, depth) as (select [v].[c1], [v].[c2] from (values (1, 0)) [v] ([c1], [c2]) union all select t1.x, (below.depth + 1) from t1 join below on t1.y = below.id) select count(*), depth from below group by depth order by 1;
+with below(id, depth) as (select [v].[c1], [v].[c2] from (values (32768, 0)) [v] ([c1], [c2]) union all select t1.x, (below.depth + 1) from t1 join below on t1.y = below.id where below.depth < 2) select id, depth from below order by id;
+with below(id, depth) as (select [v].[c1], [v].[c2] from (values (16384, 0)) [v] ([c1], [c2]) union all select t1.x, (below.depth + 1) from t1 join below on t1.y = below.id where below.depth < 2) select id, depth from below order by id;
+with above(id, depth) as (select [v].[c1], [v].[c2] from (values (16384, 0)) [v] ([c1], [c2]) union all select t1.y, (above.depth + 1) from t1 join above on t1.x = above.id where above.depth < 3) select id from above where depth = 3;
+with below(id, depth) as (select [v].[c1], [v].[c2] from (values (1, 0)) [v] ([c1], [c2]) union all select t1.x, (below.depth + 1) from t1 join below on t1.y = below.id where below.depth < 4) select count(*), depth from below group by depth order by 1;
+with below(id, depth) as (select [v].[c1], [v].[c2] from (values (1, 0)) [v] ([c1], [c2]) union all select t1.x, (below.depth + 1) from t1 join below on t1.y = below.id where below.depth < 5) select count(*), min(id), max(id) from below where depth = 5;
+create table t2 (x int not null, y int, primary key (x));
+insert into t2 select x, y from t1 where x < 32;
+create index t2y on t2(y);
+select * from [temp].sqlite_master where (name = 'closure' and sql = 'CREATE VIRTUAL TABLE closure USING transitive_closure') order by rowid;
+select * from [temp].sqlite_master where (name = 'closure' and sql = 'CREATE VIRTUAL TABLE closure USING transitive_closure') order by rowid;
+create table t4 (id int not null, name text not null, parent_id int, primary key (id));

@@ -1,0 +1,16 @@
+create table t (a varchar(300));
+insert into t values ('z');
+select a, len(a) from t where a = 'z';
+select a, len(a) from t where a = 'z';
+alter table t add b int first;
+alter table t drop column b;
+alter table t alter column a char(255);
+select a, len(a) from t where a = 'z';
+select * from t;
+insert into t values (null);
+insert into t values ('z');
+select len(a) from t where left(a, 1) = 'z';
+alter table t alter column a binary(255);
+select a, len(a) from t where a = 'z';
+select * from t;
+insert into t values (127);

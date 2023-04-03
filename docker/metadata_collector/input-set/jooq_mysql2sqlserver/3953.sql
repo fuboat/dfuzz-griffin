@@ -1,0 +1,11 @@
+create table t (a int) engine innodb;
+alter table t add primary key (a);
+create table s (a as 0, b as 0 persisted, c int) engine innodb;
+alter table s add constraint c foreign key (c) references t (a) on update set null;
+create table s (a int, b as 0 persisted) engine innodb;
+create table t (a int not null, primary key (a)) engine innodb;
+alter table s add constraint c foreign key (a) references t (a) on update set null;
+create table s (a int, b int) engine innodb;
+create table t (a int) engine innodb;
+alter table t add primary key (a);
+alter table s add constraint c foreign key (a) references t (a) on update set null;

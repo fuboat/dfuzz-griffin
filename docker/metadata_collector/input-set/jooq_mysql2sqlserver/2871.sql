@@ -1,0 +1,13 @@
+create database db;
+use db;
+create table t (a int, b char(10), name char(10));
+insert into t values (1, [kuchipudi], [Vempati]);
+insert into t values (2, [odissi], [Mohapatra]);
+insert into t values (3, [kathak], [Maharaj]);
+insert into t values (4, [mohiyattam], [Kalyanikutty]);
+insert into t values (5, [manipuri], [Guru]);
+insert into t values (6, [kathakali], [Manavedan]);
+select @a;
+truncate table performance_schema.events_statements_history_long;
+drop table t;
+drop database db;

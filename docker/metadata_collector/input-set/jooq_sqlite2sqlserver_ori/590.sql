@@ -1,0 +1,12 @@
+create table t1 (a int);
+create index t1a on t1(a);
+insert into t1 (a) values (null), (null), (42), (null), (null);
+create table t2 (dummy int);
+select count(*) from t1 left outer join t2 on a is not null;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t2 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (a int not null, primary key (a));
+insert into t1 (a) values (1), (2), (3);
+create table t2 (x int not null, y int, primary key (x));
+insert into t2 (y) values (2), (3);
+select * from t1, t2 where (a = y and y = 3);

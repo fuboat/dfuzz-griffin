@@ -1,0 +1,11 @@
+create table x1 (i int not null, x other, primary key (i));
+delete from x1;
+delete from x1;
+delete from x1;
+delete from x1;
+delete from x1;
+delete from x1;
+delete from x1;
+delete from x1;
+delete from x1;
+delete from x1;

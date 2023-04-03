@@ -1,0 +1,11 @@
+create table c1 (u other, v other, w other);
+create view v1 as select * from c1 where w is not null;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+insert into yyy values (1, 1, 1, 1), (2, 2, 2, 2);
+create table zzz (q other, w other, e other, r other, check (e > 0));
+insert into zzz values (1, 1, 1, 1), (2, 2, 2, 2);
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

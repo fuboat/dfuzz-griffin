@@ -1,0 +1,11 @@
+create table fruits (name text collate NOCASE, color text collate NOCASE);
+insert into fruits (name, color) values ('apple', 'RED');
+insert into fruits (name, color) values ('APPLE', 'yellow');
+insert into fruits (name, color) values ('pear', 'YELLOW');
+insert into fruits (name, color) values ('PEAR', 'green');
+select name, color, dense_rank() over (order by name) from fruits;
+select name, color, dense_rank() over (partition by name order by color) from fruits;
+select name, color, dense_rank() over (order by name), dense_rank() over (partition by name order by color) from fruits;
+select name, color, dense_rank() over (order by name), dense_rank() over (partition by name order by color) from fruits order by color;
+insert into t1 values (1, 2, 'abc');
+insert into t1 values (3, 4, 'ABC');

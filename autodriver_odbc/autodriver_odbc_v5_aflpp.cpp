@@ -24,7 +24,8 @@ struct AutodriverConfig {
         ("SQLSIM_SHMID_VALUE",          "Specify the shmid to use.")
         ("SQLSIM_METADATA_ENABLE",      "Whether to insert meta query during running stmts. It could be used to test the speed of meta queries.")
         ("SQLSIM_METADATA_PERSISTENT",  "Metadata query and persistent it.")
-        ("SQLSIM_POSTGRES_URI",         "the uri to persistent pg library.");
+        ("SQLSIM_POSTGRES_URI",         "the uri to persistent pg library.")
+        ("SQLSIM_CLEAN_ENV",            "the env variables to clean. For example, export SQLSIM_CLEAN_ENV='LD_PRELOAD LD_LIBRARY_PATH'.");
     }
 };
 
@@ -40,6 +41,7 @@ auto env_SQLSIM_SHMID_VALUE =           getenv("SQLSIM_SHMID_VALUE");
 auto env_SQLSIM_METADATA_ENABLE =       getenv("SQLSIM_METADATA_ENABLE");
 auto env_SQLSIM_METADATA_PERSISTENT =   getenv("SQLSIM_METADATA_PERSISTENT");
 auto env_SQLSIM_POSTGRES_URI =          getenv("SQLSIM_POSTGRES_URI");
+auto env_SQLSIM_CLEAN_ENV =             getenv("SQLSIM_CLEAN_ENV");
 
 #define SQLSIM_TIMEOUT_MS() \
     (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
@@ -303,6 +305,12 @@ int main(int argc, char **argv, char **envp) {
                 // special: SQLSIM_METADATA_PERSISTENT
 
                 if (env_SQLSIM_METADATA_PERSISTENT) {
+                    std::string testcase;
+
+                    for (const auto & stmt : stmts) {
+                        testcase += stmt;
+                        testcase.push_back('\0');
+                    }
                     shell.exe_testcase_metadata_persistence_v4(
                         concat_string(stmts));
                 } else {
@@ -471,12 +479,13 @@ std::vector<std::string> split_testcase_into_statement(char const *buf, int len,
         for (; next_stmt < (char *)buf + len && *next_stmt != splitter;
              ++next_stmt)
             ;
-        if (next_stmt < (char *)buf + len) {
-            ++next_stmt;
-        }
 
         // __AFL_COVERAGE_ON();
         stmts.push_back(std::string(cur_stmt, next_stmt));
+
+        if (next_stmt < (char *)buf + len) {
+            ++next_stmt;
+        }
     }
 
     return stmts;

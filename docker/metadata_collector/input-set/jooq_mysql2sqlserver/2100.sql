@@ -1,0 +1,12 @@
+begin try drop database db_datadict_2 end try begin catch if error_number() != 2714 throw; end catch;
+create database db_datadict_2;
+drop database db_datadict_2;
+begin try drop database db_datadict end try begin catch if error_number() != 2714 throw; end catch;
+select * from information_schema.statistics where table_name like 't1_%' order by table_schema, table_name, index_name, seq_in_index, column_name;
+select table_name from information_schema.statistics where table_name like 't1_%';
+select * from information_schema.statistics where table_name like 't1_%';
+select distinct table_name from information_schema.statistics where table_name = 't1_1x';
+select distinct table_schema, table_name from information_schema.statistics where table_name like 't1_1%';
+select distinct table_name from information_schema.statistics where table_name = 't1_1x';
+select table_name from information_schema.statistics where table_name = 't1_1x';
+select table_name from information_schema.statistics where table_name = 't1_1x';

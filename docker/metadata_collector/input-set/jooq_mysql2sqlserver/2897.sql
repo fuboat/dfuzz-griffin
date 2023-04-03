@@ -1,0 +1,12 @@
+begin try drop table tmp_digests_ini end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop view view_digests end try begin catch if error_number() != 3701 throw; end catch;
+exec sys.ps_setup_enable_consumer 'events_statements_history_long';
+exec sys.ps_truncate_all_tables 0;
+exec sys.statement_performance_analyzer 'snapshot', null, null;
+delete from sys.sys_config where variable = 'statement_performance_analyzer.view';
+exec sys.statement_performance_analyzer 'overall', null, 'custom';
+exec sys.statement_performance_analyzer 'overall', null, 'custom';
+select @exists;
+exec sys.table_exists 'sys', 'tmp_digests_delta', @exists;
+select @exists;
+exec sys.statement_performance_analyzer 'cleanup', null, null;

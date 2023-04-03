@@ -1,0 +1,10 @@
+create table t1 (f1 int not null, primary key (f1)) engine InnoDB;
+alter table t1 drop primary key;
+select max(f1) expect_299999 from t1;
+select max(f1) expect_299999 from t1;
+insert into t1 (f1) values (10);
+select count(*) expect_2 from t1 where f1 = 10;
+insert into t1 (f1) values (100);
+insert into t1 (f1) values (1000);
+select count(*) expect_2 from t1 where f1 = 1000;
+drop table t1;

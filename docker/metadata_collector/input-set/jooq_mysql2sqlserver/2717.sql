@@ -1,0 +1,10 @@
+select DATA_LENGTH, INDEX_LENGTH from information_schema.TABLES where (TABLE_SCHEMA = 'test' and TABLE_NAME = 't1');
+select DATA_LENGTH, INDEX_LENGTH from information_schema.TABLES where (TABLE_SCHEMA = 'test' and TABLE_NAME = 't1');
+create table t1 (f1 date not null) engine ARCHIVE;
+insert into t1 values (convert(date, current_timestamp));
+select DATA_LENGTH, INDEX_LENGTH from information_schema.TABLES where (TABLE_SCHEMA = 'test' and TABLE_NAME = 't1');
+select DATA_LENGTH, INDEX_LENGTH from information_schema.TABLES where (TABLE_SCHEMA = 'test' and TABLE_NAME = 't1');
+drop table t1;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create database mysqltest1;
+drop database mysqltest1;

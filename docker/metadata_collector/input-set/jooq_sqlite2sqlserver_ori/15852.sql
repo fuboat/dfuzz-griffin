@@ -1,0 +1,11 @@
+create table t (x other, y other);
+insert into t values ('1', '1');
+update t set x = '1xyzzy';
+update t set x = '1.0';
+select (1 + 1);
+select ('1.23e64' / '1.0000e+62');
+select ('100x' + '-2y');
+select ('100x' + '4.5y');
+select ('-9223372036854775807x' - '1x');
+select ('9223372036854775806x' + '1x');
+select ('1234x' / '10y'), ('1234x' / '10.y'), ('1234x' / '1e1y');

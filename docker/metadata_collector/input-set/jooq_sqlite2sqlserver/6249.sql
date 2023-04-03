@@ -1,0 +1,12 @@
+create table g1 (a TEXT not null, b TEXT not null, c TEXT, primary key (a, b));
+insert into g1 values (1, 1, 1);
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table aux.g1 (a TEXT not null, b TEXT not null, c TEXT, primary key (a, b));
+select * from [aux].sqlite_master where (tbl_name = 'g1' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'g1' and type <> 'trigger') order by rowid;
+insert into aux.g1 values (10, 1, 10);
+insert into aux.g1 values (20, 2, 20);
+insert into aux.g1 values (30, 3, 30);
+select * from aux.g1;
+select * from g1;

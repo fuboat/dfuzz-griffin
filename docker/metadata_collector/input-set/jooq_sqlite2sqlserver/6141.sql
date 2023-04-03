@@ -1,0 +1,15 @@
+create table t1 (a int not null, t text, primary key (a));
+select t from t1 where a = -1;
+select t from t1 where a = -2;
+select t from t1 where a = -3;
+select t from t1 where a = -4;
+select t from t1 where a = -5;
+select t from t1 where a = -6;
+create table t2 (a text, b int not null, primary key (b));
+delete from t2 where b = 43;
+select 1, 2, 3;
+create table t3 (i int not null, j text, k text, primary key (i));
+select * from t3 where i = 1;
+update t3 set k = 'xyz' where i = 1;
+update t3 set j = 'xyz' where i = 2;
+select * from t3 where i = 2;

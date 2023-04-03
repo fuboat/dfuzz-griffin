@@ -1,0 +1,12 @@
+create table t1 (x other);
+select count(*) from sqlite_master;
+select name from sqlite_master;
+create table m (a other);
+create trigger rins on m after insert as begin begin insert into vt1 values ((NEW.a + 1)); end; end;;
+select count(*) from sqlite_master;
+select * from m;
+select * from t1;
+create trigger rins2 on m for insert as begin begin insert into vt1 values ((NEW.a + (1 * 100))); insert into vt1 values ((NEW.a + (1 * 10000))); end; end;;
+select count(*) from sqlite_master;
+select * from m;
+select * from t1;

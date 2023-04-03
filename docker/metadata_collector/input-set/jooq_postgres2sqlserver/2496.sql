@@ -1,0 +1,10 @@
+insert into d_lp_fk values (1), (2);
+create table d_lp_fk_r (a int, foreign key (a) references d_lp_fk);
+insert into d_lp_fk values (1), (2);
+create table d_lp_fk_r (a int, foreign key (a) references d_lp_fk);
+insert into d_lp_fk values (1), (2);
+create table d_lp_fk_r (a int, foreign key (a) references d_lp_fk);
+insert into d_lp_fk values (1), (2);
+create table d_lp_fk_r (a int, foreign key (a) references d_lp_fk);
+insert into d_lp_fk values (1), (2);
+create table d_lp_fk_r (a int, foreign key (a) references d_lp_fk);

@@ -1,0 +1,17 @@
+create table t1 (f1 int identity(1, 1) not null, f2 int default 1, primary key (f1)) engine InnoDB;
+insert into t1 (f1) values (null);
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+insert into t1 (f1) select null from t1;
+select count(1) from t1;

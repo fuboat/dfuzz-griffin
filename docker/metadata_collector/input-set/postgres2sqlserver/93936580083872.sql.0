@@ -1,0 +1,6 @@
+CREATE TABLE test_tablesample(id int, name text);
+SELECT count(*) FROM test_tablesample TABLESAMPLE SYSTEM (100);
+SELECT count(*) FROM test_tablesample TABLESAMPLE SYSTEM (100) REPEATABLE (1+2);
+  CREATE TABLE parted_sample (a int);
+CREATE VIEW parted_sample_1 AS SELECT * FROM parted_sample WITH CHECK OPTION;
+CREATE VIEW parted_sample_2 AS SELECT * FROM parted_sample;

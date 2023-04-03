@@ -1,0 +1,11 @@
+create table t1 (a other);
+create table t2 (b other, c other);
+create table t4 (b other, c other);
+insert into t2 values (1, 2), (1, 3), (2, 5);
+insert into t4 values (1, 2), (1, 3), (2, 5);
+create view v3 as with t3(x, y, z) as (select b, c, null from t4 union select x, y, null from t3, t2) select * from t3 xyz;
+select * from v3;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

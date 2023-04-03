@@ -1,0 +1,16 @@
+create table t1 (x TEXT);
+insert into t1 values (123);
+select * from t1;
+create table t2 (y TEXT);
+create table t3 (z TEXT);
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'r1') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'r1') order by rowid;
+select * from t3;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select name from temp.sqlite_master order by name;
+drop trigger r1;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+drop table t1;
+select name from sqlite_temp_master;

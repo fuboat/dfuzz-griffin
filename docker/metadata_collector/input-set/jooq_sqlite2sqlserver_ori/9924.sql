@@ -1,0 +1,11 @@
+with x1 as (select 12), x2 as (select 13), x1 as (select 10), x2 as (select 11), x3 as (select * from x1 union all select * from x2), x4 as (select * from x3) select * from x4;
+create table t1 (x other);
+with x2(y) as (select * from x1), x1(a) as (select [v].[c1] from (values (100)) [v] ([c1])) insert into t1 (x) select * from (select (y + a) from x1, x2) [alias_109355431];
+select * from t1;
+create table y1 (a other, b other);
+create index y1a on y1(a);
+with cnt(i) as (select 1 union all select (i + 1) from cnt offset 0 rows fetch next 1000 rows only) insert into y1 select (i % 10), i from cnt;
+create table w1 (pk int not null, x int, primary key (pk));
+create table w2 (pk int not null, primary key (pk));
+with t1 as (select 1 c1 group by 1), t2 as (select a.c1 from t1 a, t1 b where anoncol1 = 1), t3(t3col1) as (select (select 1 from t2) from t2), t5(t5col1) as (select (select t3col1 from t3 where t3col1 = 1) from (select 1 anoncol1) [alias_53485616]) select t5col1, t5col1 from t5;
+with c(x) as (select [v].[c1] from (values (0)) [v] ([c1]) union all select (x + 1) from c where x < 1) select (((cast(x1.x as varchar(max)) + cast(x2.x as varchar(max))) + cast(x3.x as varchar(max))) + cast(x4.x as varchar(max))) from c x1, c x2, c x3, c x4 order by 1;

@@ -1,0 +1,12 @@
+create table t2 (c other);
+create table t3 (f other);
+insert into t2 values (1), (2);
+insert into t3 values (3);
+select c from t2 union all select f from t3 order by (select 0) offset 1 rows fetch next 1 rows only;
+select count(*) from (select c from t2 union all select f from t3 order by (select 0) offset 1 rows fetch next 1 rows only) [alias_10366084];
+select count(*) from (select c from t2 union all select f from t3) [alias_120266388];
+create table t1 (x other);
+insert into t1 values (1), (99), ('abc');
+create view v1(x, y) as select x, 1 from t1 union all select x, 2 from t1;
+select count(*) from v1 where x <> 1;
+select count(*) from v1 group by y;

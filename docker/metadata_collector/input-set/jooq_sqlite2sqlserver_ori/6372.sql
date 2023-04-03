@@ -1,0 +1,11 @@
+create table t0 (c0 other);
+create index i0 on t0(case when 1 = 0 then 1 when not (1 = 0) then 0 end);
+exec sp_rename t0, t1;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master;
+create table t2 (c0 other);
+exec sp_rename 't2.c0', c1, 'COLUMN';
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master where tbl_name = 't2';

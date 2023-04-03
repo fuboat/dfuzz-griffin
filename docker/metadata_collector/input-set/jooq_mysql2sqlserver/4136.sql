@@ -1,0 +1,10 @@
+create table t1 (a int, b int, c int);
+create table t2 (a int, b int, c int);
+insert into t2 select a, b, row_number() over (partition by b order by (select 1)) from t1;
+select count(*), max(c) from t2;
+create table t3 (a int, b int, c int);
+insert into t3 select a, b, sum(a) over () from t1;
+select count(*), max(c) from t3;
+create table t1 (a decimal(12) default null, b varchar(20) default null, c decimal(12) default null) engine INNODB;
+select count(*) from (select a, b, c, row_number() over (partition by a order by (select 1)) from t1) q;
+drop table t1;

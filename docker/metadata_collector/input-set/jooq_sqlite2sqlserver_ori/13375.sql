@@ -1,0 +1,1 @@
+create table modificationsTmp (SUBSTRATE_HPRD_ID varchar(80), SUBSTRATE_GENE_SYMBOL varchar(80), SUBSTRATE_ISOFORM_ID varchar(80), SUBSTRATE_REFSEQ_ID varchar(80), SITE int, RESIDUE varchar(80), ENZYME_NAME varchar(80), ENZYME_HPRD_ID varchar(80), MODIFICATION_TYPE varchar(80), EXPERIMENT_TYPE varchar(80), REFERENCE_ID varchar(80));

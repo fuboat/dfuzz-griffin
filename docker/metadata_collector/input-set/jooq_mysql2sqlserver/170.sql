@@ -1,0 +1,18 @@
+drop function if exists db_bug_13684.f;
+begin try drop view db_bug_13684.v end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table db_bug_13684.t end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop database db_bug_13684 end try begin catch if error_number() != 2714 throw; end catch;
+drop function if exists db_bug_13684.f;
+begin try drop view db_bug_13684.v end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table db_bug_13684.t end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop database db_bug_13684 end try begin catch if error_number() != 2714 throw; end catch;
+create table t1 (id int);
+drop table t1;
+create table t1 (id int);
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (id int);
+drop table t1;
+create table t1 (id int);
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (a int) engine InnoDB; create index [t1_a_idx] on t1(a);;
+create table t2 (b int, foreign key (b) references t1 (a)) engine InnoDB;

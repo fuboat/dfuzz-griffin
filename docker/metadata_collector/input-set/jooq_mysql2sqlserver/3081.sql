@@ -1,0 +1,15 @@
+create database db1;
+use db1;
+create table t1 (val int);
+create trigger val_sum on t1 for insert as for each row begin  set @sum = ((@sum + NEW.val) + 1); end;;
+insert into t1 values (10), (20), (30);
+select ACTION_STATEMENT ACTION_STATEMENT_Master from INFORMATION_SCHEMA.TRIGGERS where TRIGGER_NAME = 'val_sum';
+select ACTION_STATEMENT ACTION_STATEMENT_Slave from INFORMATION_SCHEMA.TRIGGERS where TRIGGER_NAME = 'val_sum';
+select ACTION_STATEMENT ACTION_STATEMENT_Master from INFORMATION_SCHEMA.TRIGGERS where TRIGGER_NAME = 'val_sum';
+select ACTION_STATEMENT ACTION_STATEMENT_Slave from INFORMATION_SCHEMA.TRIGGERS where TRIGGER_NAME = 'val_sum';
+select ACTION_STATEMENT ACTION_STATEMENT_Master from INFORMATION_SCHEMA.TRIGGERS where TRIGGER_NAME = 'val_sum';
+select ACTION_STATEMENT ACTION_STATEMENT_Slave from INFORMATION_SCHEMA.TRIGGERS where TRIGGER_NAME = 'val_sum';
+drop trigger val_sum;
+drop table t1;
+drop trigger if exists val_sum;
+drop database db1;

@@ -1,0 +1,12 @@
+insert into parameters1 (mountcnt, version) values (1, 1.0);
+insert into parameters2 (mountcnt, version) values (1, 1.0);
+update parameters1 set mountcnt = (mountcnt + 1);
+select * from parameters1;
+update parameters2 set mountcnt = (mountcnt + 1);
+select * from parameters2;
+create table t1 (a TEXT, b TEXT);
+insert into t1 values (1, 2);
+select * from t1;
+update t1 set a = 'one';
+create table t2 (a real, b real, c real);
+insert into t2 values (1, 2, 3);

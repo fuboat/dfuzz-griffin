@@ -1,0 +1,13 @@
+create table t1 (c1 int not null, primary key (c1)) engine INNODB;
+insert into t1 values (1);
+insert into t1 values (2);
+create table t2 (c1 int not null, primary key (c1)) engine INNODB;
+insert into t2 values (1);
+insert into t2 values (2);
+select * into t4 from t2;
+select * from t1;
+select * from t2;
+select * from t4;
+select * from t1;
+select * from t2;
+select * from t4;

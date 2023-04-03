@@ -1,0 +1,13 @@
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored procedure metadata lock' and info = 'drop procedure p1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored procedure metadata lock' and info = 'create procedure p1() begin end');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored procedure metadata lock' and info = 'alter procedure p1 contains sql');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'drop function f1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'create function f1() returns int return 2');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'alter function f1 contains sql');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'drop function f1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'drop function f1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored procedure metadata lock' and info = 'drop procedure p1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'drop function f2');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info = 'drop function f1');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info like 'alter function f1 comment%');
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from information_schema.processlist where (state = 'Waiting for stored function metadata lock' and info like 'alter function f1 comment%');

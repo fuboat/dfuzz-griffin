@@ -1,0 +1,13 @@
+create table t1 (a text, b TEXT);
+insert into t1 values ('hello', 0);
+insert into t1 values ('world', 0);
+create table t2 (x text);
+insert into t2 values ('hello');
+insert into t2 values ('world');
+create table t3 (y TEXT);
+insert into t3 values (1000);
+select case when 1000 = y then 1 when not (1000 = y) then 0 end from t3;
+select case when 1000 in (select x from t2) then 1 when not (1000 in (select x from t2)) then 0 end, case when 1000 = y then 1 when not (1000 = y) then 0 end from t3;
+select case when 0 in (select a) then 1 when not (0 in (select a)) then 0 end, (select top 0 a) from t1;
+create table v0 (v1 VARCHAR0);
+insert into v0 values (2), (3);

@@ -1,0 +1,13 @@
+create table test_ps_fetch (a int not null, b int not null, c int, d int, primary key (a, b)) engine INNODB stats_persistent 1; create index idx on test_ps_fetch(c, d);;
+select n_rows, clustered_index_size, sum_of_other_index_sizes from mysql.innodb_table_stats where table_name = 'test_ps_fetch';
+select index_name, stat_name, stat_value, sample_size, stat_description from mysql.innodb_index_stats where table_name = 'test_ps_fetch' order by index_name, stat_name;
+select index_name, seq_in_index, column_name, cardinality from information_schema.statistics where table_name = 'test_ps_fetch' order by index_name, seq_in_index;
+select table_rows, avg_row_length, max_data_length, index_length from information_schema.tables where table_name = 'test_ps_fetch';
+update mysql.innodb_table_stats set n_rows = 1000, clustered_index_size = 5 where table_name = 'test_ps_fetch';
+update mysql.innodb_index_stats set stat_value = 20 where (table_name = 'test_ps_fetch' and index_name = 'PRIMARY' and stat_name = 'n_diff_pfx01');
+update mysql.innodb_index_stats set stat_value = 90 where (table_name = 'test_ps_fetch' and index_name = 'PRIMARY' and stat_name = 'n_diff_pfx02');
+update mysql.innodb_index_stats set stat_value = 3 where (table_name = 'test_ps_fetch' and index_name = 'idx' and stat_name = 'n_diff_pfx01');
+update mysql.innodb_index_stats set stat_value = 11 where (table_name = 'test_ps_fetch' and index_name = 'idx' and stat_name = 'n_diff_pfx02');
+select seq_in_index, column_name, cardinality from information_schema.statistics where table_name = 'test_ps_fetch' order by index_name, seq_in_index;
+select table_rows, avg_row_length, max_data_length, index_length from information_schema.tables where table_name = 'test_ps_fetch';
+drop table test_ps_fetch;

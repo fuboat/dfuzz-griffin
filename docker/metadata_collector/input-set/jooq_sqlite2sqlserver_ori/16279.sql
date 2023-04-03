@@ -1,0 +1,16 @@
+create table t1 (a other, b other, c other);
+insert into t1 values (1, 2, 3);
+insert into t1 values (4, 5, 6);
+insert into t1 values (7, 8, 9);
+select * from t1;
+begin try exec sp_executesql N' create view v1 as select a, b from t1 '; end try begin catch if error_number() != 2714 throw; end catch;
+select * from v1 order by a;
+select * from [temp].sqlite_master where (tbl_name = 'v1temp' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'v1temp' and type <> 'trigger') order by rowid;
+select * from v1temp order by a;
+select * from v1 order by a;
+rollback;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+create view v1 as select a, b from t1;
+select * from v1 order by a;

@@ -1,0 +1,14 @@
+create table t3 (id int not null, a other, b other, primary key (id));
+insert into t3 values (1, 2, 3);
+insert into t3 values (4, 5, 6);
+insert into t3 values (7, 8, 9);
+create trigger t3t on t3 for delete as begin begin delete from t3 where id = (old.id + 3); end; end;;
+delete from t3 where a in (2, 5, 8);
+select * from t3;
+drop trigger t3t;
+insert into t3 values (1, 2, 3);
+insert into t3 values (4, 5, 6);
+insert into t3 values (7, 8, 9);
+create trigger t3t on t3 for delete as begin begin delete from t3 where id = old.id; end; end;;
+delete from t3 where a in (2, 5, 8);
+select * from t3;

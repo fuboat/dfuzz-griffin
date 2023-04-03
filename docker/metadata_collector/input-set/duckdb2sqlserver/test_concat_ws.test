@@ -1,0 +1,13 @@
+ CREATE TABLE strings(b VARCHAR, a VARCHAR)  ;
+ select CONCAT_WS(',',a, 'SUFFIX') FROM strings ;
+ select CONCAT_WS('@','PREFIX', b) FROM strings ;
+ select CONCAT_WS('$',a, b) FROM strings ;
+ select CONCAT_WS(a, b, 'SUFFIX') FROM strings ;
+ select CONCAT_WS(a, b, b) FROM strings ;
+ select CONCAT_WS(b, '[', ']') FROM strings ORDER BY a ;
+ select CONCAT_WS(',', a, 'SUFFIX') FROM strings WHERE a != 'Hello' ;
+ select CONCAT_WS(NULL, b, 'SUFFIX') FROM strings ;
+ select CONCAT_WS(',', NULL, 'SUFFIX') FROM strings ;
+ select CONCAT_WS(a, '', NULL, '') FROM strings ORDER BY a ;
+ select CONCAT_WS(a, NULL, '', '') FROM strings ORDER BY a;
+ select CONCAT_WS(a, NULL, b, '') FROM strings ORDER BY a ;

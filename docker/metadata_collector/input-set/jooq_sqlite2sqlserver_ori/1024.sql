@@ -1,0 +1,16 @@
+create table t1 (a int not null, primary key (a));
+create table t3 (x2 int);
+select * from t3, t2, t1 where (x2 = b and x1 = a and a = 1);
+insert into t1 (a) values (1), (2), (3);
+insert into t2 (b, x1) values (11, 1), (22, 2), (33, 3);
+insert into t3 (x2) values (11), (22), (33);
+select *, '|' from t3, t2, t1 where (x2 = b and x1 = a and a = 1);
+select *, '|' from t3, t1, t2 where (x2 = b and x1 = a and a = 1);
+select *, '|' from t2, t3, t1 where (x2 = b and x1 = a and a = 1);
+select *, '|' from t2, t1, t3 where (x2 = b and x1 = a and a = 1);
+select *, '|' from t1, t2, t3 where (x2 = b and x1 = a and a = 1);
+select *, '|' from t3, t2, t1 where (b = x2 and a = x1 and 1 = a);
+select *, '|' from t3, t1, t2 where (b = x2 and a = x1 and 1 = a);
+select *, '|' from t2, t3, t1 where (b = x2 and a = x1 and 1 = a);
+select *, '|' from t2, t1, t3 where (b = x2 and a = x1 and 1 = a);
+select *, '|' from t1, t2, t3 where (b = x2 and a = x1 and 1 = a);

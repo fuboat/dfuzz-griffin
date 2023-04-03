@@ -1,0 +1,16 @@
+create table gis_point (fid int not null, g POINT, primary key (fid));
+create table gis_linestring (fid int not null, g LINESTRING, primary key (fid));
+create table gis_polygon (fid int not null, g POLYGON, primary key (fid));
+create table gis_multi_point (fid int not null, g MULTIPOINT, primary key (fid));
+create table gis_multi_linestring (fid int not null, g MULTILINESTRING, primary key (fid));
+create table gis_multi_polygon (fid int not null, g MULTIPOLYGON, primary key (fid));
+create table gis_geometrycollection (fid int not null, g GEOMETRYCOLLECTION, primary key (fid));
+insert into gis_multi_point values (404, geometry::STGeomFromText('MULTIPOINT(0 0,100 100)', 0)), (405, geometry::STGeomFromText('MULTIPOINT(0 0,1e308 1e308)', 0)), (406, geometry::STGeomFromText('MULTIPOINT(1e308 1e308,1e308 -1e308,-1e308 1e308,-1e308 -1e308)', 0));
+insert into gis_multi_linestring values (504, geometry::STGeomFromText('MULTILINESTRING((0 0,100 100,-100 -100))', 0)), (505, geometry::STGeomFromText('MULTILINESTRING((1e308 1e308,-1e308 -1e308))', 0)), (506, geometry::STGeomFromText('MULTILINESTRING((1e308 1e308,-1e308 -1e308),(1e308 -1e308,-1e308 1e308))', 0));
+insert into gis_multi_polygon values (604, geometry::STGeomFromText('MULTIPOLYGON(((0 0,0 5,5 5,0 0)))', 0)), (605, geometry::STGeomFromText('MULTIPOLYGON(((0 0,0 10,10 10,10 0,0 0,0 0,0 0),(4 4,4 6,6 6,6 4,4 4)),((0 0,0 -2,-2 -2,0 0)))', 0)), (606, geometry::STGeomFromText('MULTIPOLYGON(((0 0,5 5,-5 5,0 0)),((0 0,-5 -5,5 -5,0 0)))', 0));
+drop table gis_linestring;
+drop table gis_polygon;
+drop table gis_multi_point;
+drop table gis_multi_linestring;
+drop table gis_multi_polygon;
+drop table gis_geometrycollection;

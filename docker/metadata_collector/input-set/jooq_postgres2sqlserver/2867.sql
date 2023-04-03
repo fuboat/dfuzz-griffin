@@ -1,0 +1,15 @@
+drop type shell;
+create table default_test (f1 text_w_default, f2 int42);
+insert into default_test default values;
+select * from default_test;
+drop type bogus_type;
+begin try declare @u varchar(max) = schema_name(); exec sp_addextendedproperty 'MS_Description', 'good comment', 'schema', @u, 'table', 'default_test_row', 'column', 'f1' end try begin catch exec sp_updateextendedproperty 'MS_Description', 'good comment', 'schema', @u, 'table', 'default_test_row', 'column', 'f1' end catch;
+drop type default_test_row cascade;
+drop table default_test;
+drop type base_type cascade;
+create type myvarchardom from myvarchar;
+select typinput, typoutput, typreceive, typsend, typmodin, typmodout, typanalyze, typsubscript, typstorage from pg_type where typname = 'myvarchar';
+select typinput, typoutput, typreceive, typsend, typmodin, typmodout, typanalyze, typsubscript, typstorage from pg_type where typname = '_myvarchar';
+select typinput, typoutput, typreceive, typsend, typmodin, typmodout, typanalyze, typsubscript, typstorage from pg_type where typname = 'myvarchardom';
+select typinput, typoutput, typreceive, typsend, typmodin, typmodout, typanalyze, typsubscript, typstorage from pg_type where typname = '_myvarchardom';
+drop type myvarchar cascade;

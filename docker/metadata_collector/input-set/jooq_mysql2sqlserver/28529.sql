@@ -1,0 +1,13 @@
+select @@server_id;
+select @@server_id;
+select @@datadir;
+select @@basedir;
+select @@lc_messages_dir;
+select @@pid_file;
+select @@socket;
+select @@mysqlx_socket;
+select @@port;
+select @@mysqlx_port;
+select @@plugin_dir;
+select @@innodb_page_size;
+select @@log_error_verbosity;

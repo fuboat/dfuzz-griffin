@@ -1,0 +1,10 @@
+create table abc (a TEXT, b TEXT);
+insert into abc values ('hello', 'world');
+insert into abc select * from abc;
+commit;
+delete from abc;
+insert into abc values ('a', 'b');
+insert into abc values ('c', 'd');
+commit;
+insert into abc select * from abc;
+update abc set a = 'x';

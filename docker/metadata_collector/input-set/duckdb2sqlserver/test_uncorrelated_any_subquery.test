@@ -1,0 +1,4 @@
+ CREATE TABLE integers(i INTEGER)  ;
+ SELECT i FROM integers WHERE i <= ANY(SELECT i FROM integers) ;
+ SELECT i FROM integers WHERE i > ANY(SELECT i FROM integers) ORDER BY 1 ;
+ SELECT i FROM integers WHERE i = ANY(SELECT i FROM integers) ;

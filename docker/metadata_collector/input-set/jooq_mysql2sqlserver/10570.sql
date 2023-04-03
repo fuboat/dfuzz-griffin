@@ -1,0 +1,15 @@
+select substring('0', 1, 1);
+select substring('0', 2, 2147483647);
+select substring('|', 1, (charindex('|', '|') - 1));
+select substring('|', (charindex('|', '|') + 1), 2147483647);
+select substring('ER_BAD_TABLE_ERROR|', 1, (charindex('|', 'ER_BAD_TABLE_ERROR|') - 1));
+select substring('ER_BAD_TABLE_ERROR|', (charindex('|', 'ER_BAD_TABLE_ERROR|') + 1), 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select replicate('.', (1 - 1));
+select substring_index('default,', ',', 1);
+select substring('default,', (len('default') + 2), 2147483647);

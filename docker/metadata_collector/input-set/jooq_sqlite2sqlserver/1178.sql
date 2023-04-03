@@ -1,0 +1,17 @@
+create table t1 (a text, check (a = a));
+insert into t1 (a) values (null), ('xyz'), (5), (0x303132), (cast(4.75 as numeric));
+drop table t1;
+create table t1 (a text, check (a <> a));
+insert into t1 (a) values (null);
+drop table t1;
+create table t1 (a text, check (a between 0 and a));
+insert into t1 (a) values (null), ('xyz'), (5), (0x303132), (cast(4.75 as numeric));
+drop table t1;
+create table t1 (a text, check (a not between 0 and a));
+insert into t1 (a) values (null);
+drop table t1;
+create table t1 (a text, check (a between a and 999999));
+insert into t1 (a) values (null), (5);
+drop table t1;
+create table t1 (a text, check (a not between a and 999999));
+insert into t1 (a) values (null);

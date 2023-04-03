@@ -1,0 +1,11 @@
+create table x (n int);
+select * from [a].sqlite_master order by rowid;
+select * from [a].sqlite_master order by rowid;
+create table a.x (n int);
+select * from [a].sqlite_master where (tbl_name = 'x' and type <> 'trigger') order by rowid;
+select * from [a].sqlite_master where (tbl_name = 'x' and type <> 'trigger') order by rowid;
+insert into a.x values (1);
+insert into a.x values (2);
+insert into a.x values (3);
+insert into a.x values (4);
+commit;

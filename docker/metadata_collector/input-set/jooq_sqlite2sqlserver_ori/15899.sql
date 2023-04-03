@@ -1,0 +1,13 @@
+create table t1 (x other, y other);
+create table log (a other, b other, c other);
+create trigger r1 on t1 for insert as begin begin insert into log values (1, new.x, new.y); end; end;;
+create trigger r2 on t1 for update as begin begin insert into log values (2, new.x, new.y); end; end;;
+select * from t1;
+select * from log;
+delete from t1;
+delete from log;
+select * from t1;
+select * from log;
+delete from log;
+select * from t1;
+select * from log;

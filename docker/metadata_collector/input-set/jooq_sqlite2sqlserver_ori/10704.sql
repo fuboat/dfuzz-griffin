@@ -1,0 +1,2 @@
+create table abc (a other, b other, c other);
+insert into abc values (1, 2, 3);

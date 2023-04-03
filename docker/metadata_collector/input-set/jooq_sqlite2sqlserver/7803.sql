@@ -1,0 +1,10 @@
+create table t1 (x UNIQUE);
+update sqlite_master set sql = 'CREATE table y(a TEXT, a TEXT)';
+create table t2 (y TEXT);
+rollback;
+begin try drop table t end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table abc end try begin catch if error_number() != 3701 throw; end catch;
+create table abc (a TEXT, b TEXT, c TEXT);
+create table dup1 (a TEXT, b TEXT, c TEXT);
+insert into dup1 (a, b, c) values (4, 5, 6);
+select a, b, c from dup1;

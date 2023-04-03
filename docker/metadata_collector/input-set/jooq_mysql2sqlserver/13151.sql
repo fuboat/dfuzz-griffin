@@ -1,0 +1,12 @@
+select replicate('A', 550);
+select case when charindex(',', 'default:t1, default:t2') = 0 then 1 when not (charindex(',', 'default:t1, default:t2') = 0) then 0 end;
+select replace('default:t1, default:t2', ' ', '');
+select replace('col2', ' ', '');
+select replace('col2', ',', '","');
+select substring_index('default:t1,default:t2', ',', 1);
+select substring('default:t1,default:t2', (len('default:t1') + 2), 2147483647);
+select charindex(':', 'default:t1');
+select substring('default:t1', 1, (8 - 1));
+select substring('default:t1', (8 + 1), 2147483647);
+select replicate('a', 600);
+select 1;

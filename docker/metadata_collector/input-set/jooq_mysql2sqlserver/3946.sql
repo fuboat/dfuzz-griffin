@@ -1,0 +1,11 @@
+truncate table performance_schema.events_statements_history_long;
+select EVENT_NAME, SQL_TEXT, schema_name(), OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME, NESTING_EVENT_TYPE, NESTING_EVENT_LEVEL from performance_schema.events_statements_history_long where (schema_name() = 'stored_programs' and (SQL_TEXT not like '%count(*) = %' or SQL_TEXT is null)) order by OBJECT_NAME, NESTING_EVENT_LEVEL, SQL_TEXT;
+truncate table performance_schema.events_statements_history_long;
+truncate table performance_schema.events_statements_summary_by_program;
+truncate table performance_schema.events_statements_history_long;
+truncate table performance_schema.events_statements_summary_by_program;
+truncate table performance_schema.events_statements_history_long;
+create table t1 (a int, b int);
+create trigger trg on t1 after insert as for each row begin  set @neg = -1; end;;
+drop trigger trg;
+drop table t1;

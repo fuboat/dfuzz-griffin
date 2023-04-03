@@ -1,0 +1,10 @@
+create table t1 (a other, b other);
+create index i1 on t1(a);
+insert into t1 values (1, 'xxx');
+insert into t1 select (a + 1), b from t1;
+insert into t1 select (a + 2), b from t1;
+insert into t1 select (a + 4), b from t1;
+insert into t1 select (a + 8), b from t1;
+insert into t1 select (a + 16), b from t1;
+insert into t1 select (a + 32), b from t1;
+insert into t1 select (a + 64), b from t1;

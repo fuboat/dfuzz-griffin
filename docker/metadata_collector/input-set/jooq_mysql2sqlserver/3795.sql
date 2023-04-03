@@ -1,0 +1,10 @@
+select @start_value;
+select case when @@global.slow_query_log = 0 then 1 when not (@@global.slow_query_log = 0) then 0 end;
+select @@global.slow_query_log;
+select @@global.slow_query_log;
+select @@global.slow_query_log;
+select @@global.slow_query_log;
+select @@global.slow_query_log;
+select @@global.slow_query_log;
+select case when @@slow_query_log = @@global.slow_query_log then 1 when not (@@slow_query_log = @@global.slow_query_log) then 0 end;
+select @@global.slow_query_log;

@@ -1,0 +1,18 @@
+create table t1 (aaa TEXT, b TEXT, c TEXT, unique (aaA), primary key (aAa), unique (aAA));
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master where name = 't1';
+drop table t1;
+create table t1 (aaa TEXT, b TEXT, c TEXT, unique (aaA), primary key (aAa), unique (aAA));
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master where name = 't1';
+drop table t1;
+create table t1 (aa UNIQUE, bb UNIQUE, cc UNIQUE, unique (aA), primary key (bB), unique (cC));
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master where name = 't1';

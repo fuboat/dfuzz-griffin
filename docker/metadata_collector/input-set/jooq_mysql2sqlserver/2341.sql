@@ -1,0 +1,13 @@
+select @@global.log_queries_not_using_indexes;
+select @@global.log_queries_not_using_indexes;
+select @@global.log_queries_not_using_indexes;
+select @@global.log_queries_not_using_indexes;
+select @@global.log_queries_not_using_indexes;
+select @@global.log_queries_not_using_indexes;
+select @@global.log_queries_not_using_indexes;
+select @@global.log_queries_not_using_indexes;
+select @@global.log_queries_not_using_indexes;
+select @@global.log_queries_not_using_indexes;
+select @@global.log_queries_not_using_indexes;
+select @@GLOBAL.log_queries_not_using_indexes;
+select @@GLOBAL.log_queries_not_using_indexes;

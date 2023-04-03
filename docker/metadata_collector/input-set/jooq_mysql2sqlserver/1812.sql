@@ -1,0 +1,15 @@
+create table t2 (b int not null, a int, primary key (b)) engine InnoDB;
+insert into t2 (b, a) values (7, 1070109);
+select b from t2 with (rowlock, updlock) where b = 7;
+commit;
+create table t1 (id int not null, v int, primary key (id)) engine innodb;
+insert into t1 values (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7);
+update t1 set v = (id * 2) where id = 1;
+update t1 set v = (id * 2) where id = 2;
+rollback;
+commit;
+rollback;
+commit;
+commit;
+rollback;
+commit;

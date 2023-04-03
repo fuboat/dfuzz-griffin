@@ -1,0 +1,7 @@
+ CREATE TABLE t(a INT);
+ select * from (select 123 as a) t where a in (select 123 );
+ select * from t where a in (select 123 );
+ create view t0 as select * from t where a in (select 123 );
+ select * from t0  ;
+ create view t1 as select * from (select 123 as a) t where a in (select 123 );
+ select * from t1 

@@ -1,0 +1,11 @@
+create table t1 (x other);
+insert into t1 values (123);
+select * from t1;
+create table t2 (y other);
+insert into t2 values (456);
+select * from t1, t2;
+create table t3 (z other);
+commit;
+create table t4 (w other);
+commit;
+create table tx (a other);

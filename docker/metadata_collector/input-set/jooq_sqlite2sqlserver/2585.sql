@@ -1,0 +1,14 @@
+select name, rootpage from sqlite_master;
+create table t2 (a TEXT, b TEXT, c TEXT);
+create index t2a on t2(a);
+create index t2b on t2(b);
+create index t2c on t2(c);
+select name, rootpage from sqlite_master;
+create table x1 (a int not null, b TEXT, c TEXT, d TEXT, primary key (a));
+create table x2 (a int not null, b TEXT, c TEXT, d TEXT, primary key (a));
+select rootpage from sqlite_master where name = 'x1';
+commit;
+select * from x1;
+select rootpage from sqlite_master where name = 'x2';
+commit;
+select * from x2;

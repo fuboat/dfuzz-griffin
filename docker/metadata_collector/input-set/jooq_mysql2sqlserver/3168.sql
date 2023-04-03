@@ -1,0 +1,10 @@
+create table t2 (a int);
+insert into t2 values (3);
+insert into t2 values (4);
+insert into t2 values (5);
+insert into t2 values (6);
+select * from t2 order by a;
+select * from t2 order by a;
+select * from t2 order by a;
+select * from t2 order by a;
+drop table t2;

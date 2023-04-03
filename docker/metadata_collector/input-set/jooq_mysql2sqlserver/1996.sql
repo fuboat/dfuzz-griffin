@@ -1,0 +1,15 @@
+insert into t5 (c1) values (0);
+select count(c1) total_rows from t5;
+select count(c1) null_rows from t5 where c1 is null;
+select count(c1) not_null_rows from t5 where c1 is not null;
+drop table t5;
+insert into t5 (c1) values (0);
+select count(c1) total_rows from t5;
+select count(c1) null_rows from t5 where c1 is null;
+select count(c1) not_null_rows from t5 where c1 is not null;
+drop table t5;
+insert into t5 (c1) values (0);
+select count(c1) total_rows from t5;
+select count(c1) null_rows from t5 where c1 is null;
+select count(c1) not_null_rows from t5 where c1 is not null;
+drop table t5;

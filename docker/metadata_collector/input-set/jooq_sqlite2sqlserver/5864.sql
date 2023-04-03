@@ -1,0 +1,14 @@
+create table t1 (x int not null, y TEXT, primary key (x));
+select count(*) from t1;
+select x from t1;
+create table t2 (a TEXT, b TEXT);
+insert into t2 values (1, 2);
+select * from t2;
+create table t3 (a TEXT, b TEXT);
+insert into t3 values (4, 5);
+select * from t3;
+create table t4 (a TEXT, b TEXT);
+insert into t4 values ('abc', 'xyz');
+select * from t4;
+select name from sqlite_master where type = 'table' order by 1;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;

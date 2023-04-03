@@ -1,0 +1,15 @@
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';
+select comment, index_comment, len(index_comment) from information_schema.statistics where table_name = 't1';
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';
+select comment, index_comment, len(index_comment) from information_schema.statistics where table_name = 't1';
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';
+select comment, index_comment, len(index_comment) from information_schema.statistics where table_name = 't1';
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';
+select comment, index_comment, len(index_comment) from information_schema.statistics where table_name = 't1';
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';
+select comment, index_comment, len(index_comment) from information_schema.statistics where table_name = 't1';

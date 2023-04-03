@@ -1,0 +1,12 @@
+create table t1_a (a int not null, b text, primary key (a));
+create table t1_b (c int not null, d text, primary key (c));
+create table t1_c (e int not null, f text, primary key (e));
+insert into t1_a values (1, 'one'), (4, 'four');
+insert into t1_b values (2, 'two'), (5, 'five');
+insert into t1_c values (3, 'three'), (6, 'six');
+create view t1 as select a, b from t1_a union all select c, d from t1_b union all select e, f from t1_c;
+create table i1 (x TEXT);
+insert into i1 values (2), (5), (6), (1);
+select a, b from (select a, b from t1_a union all select c, d from t1_b union all select e, f from t1_c) [alias_125233717] order by a;
+select a, b from t1 order by a;
+select a, b from i1, t1 where a = x order by a;

@@ -1,0 +1,10 @@
+create table t0 (c0 int);
+create view v0(c0) as select cast(t0.c0 as int) from t0;
+insert into t0 (c0) values (0);
+select * from t0, v0 where v0.c0 >= '0';
+select * from t0 left outer join v0 on v0.c0 >= '0';
+select * from t0 left outer join v0 on v0.c0 >= '0' where 1 = 1 union select 0, 0 where 0 <> 0;
+create table t1 (aaa other);
+insert into t1 values (23456);
+create table t2 (bbb other);
+create view v2(ccc) as select case when bbb is not distinct from 1234 then 1 else 0 end from t2;

@@ -1,0 +1,10 @@
+create table t1 (x other);
+insert into t1 values (1);
+create table t2 (x other, y other, z other);
+create index t2xy on t2(x, y);
+with s(i) as (select 1 union all select (i + 1) from s where i < 50000) insert into t2 select (i / 10), i, null from s;
+create table t3 (x other);
+create table t4 (x other, y other, z other);
+create index t4xy on t4(x, y);
+create index t4xz on t4(x, z);
+with s(i) as (select 1 union all select (i + 1) from s where i < 50000) insert into t4 select (i / 10), i, i from s;

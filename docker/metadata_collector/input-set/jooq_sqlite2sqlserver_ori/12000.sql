@@ -1,0 +1,12 @@
+create table t1 (a other, b other, c other);
+insert into t1 values (1, 'b1', 'c1');
+insert into t1 values (2, 'b2', 'c2');
+insert into t1 values (3, 'b3', 'c3');
+insert into t1 values (4, 'b4', 'c4');
+create index i1 on t1(a, c);
+drop index i1;
+create index i1 on t1(a, b);
+create table u1 (a other, b other, c other);
+create table u2 (x other, y other, z other);
+insert into u1 values ('a1', 'b1', 'c1');
+insert into u2 values ('a1', 'b1', 'c1');

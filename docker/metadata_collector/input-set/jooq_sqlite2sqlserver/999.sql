@@ -1,0 +1,10 @@
+create table c (x TEXT);
+insert into c values (0);
+create table t6 ([col a] TEXT, [col b] TEXT, [col c] TEXT);
+create trigger zzz on t6 after update of [col a], [col c] as begin begin update c set x = (x + 1); end; end;;
+insert into t6 values (0, 0, 0);
+update t6 set [col c] = 1;
+select * from c;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+update t6 set [col 3] = 0;

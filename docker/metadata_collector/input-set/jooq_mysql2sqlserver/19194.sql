@@ -1,0 +1,13 @@
+select @@session.sql_mode;
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('0', 1, 1);
+select substring('0', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select replicate('.', (1 - 1));
+select substring_index('default,', ',', 1);
+select substring('default,', (len('default') + 2), 2147483647);
+select case when @result = 0 then 1 when not (@result = 0) then 0 end;

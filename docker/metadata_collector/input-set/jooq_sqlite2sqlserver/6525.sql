@@ -1,0 +1,10 @@
+create table t1 (a TEXT, b TEXT, c TEXT);
+exec sp_rename t1, t2;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+alter table t2 add d TEXT;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+exec sp_rename t2, t3;

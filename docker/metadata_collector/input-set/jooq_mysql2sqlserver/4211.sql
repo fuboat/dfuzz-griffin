@@ -1,0 +1,12 @@
+commit;
+begin transaction;
+begin transaction;
+begin transaction;
+commit;
+commit;
+select case when @trx_id1 < @trx_id2 then 1 when not (@trx_id1 < @trx_id2) then 0 end, case when @trx_id2 < @trx_id3 then 1 when not (@trx_id2 < @trx_id3) then 0 end;
+select case when @ts1 < @ts2 then 1 when not (@ts1 < @ts2) then 0 end, case when @ts2 < @ts3 then 1 when not (@ts2 < @ts3) then 0 end;
+commit;
+commit;
+commit;
+begin transaction;

@@ -1,0 +1,12 @@
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'x1') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'x1') order by rowid;
+create global temporary table x1 (x TEXT);
+select * from [temp].sqlite_master where (tbl_name = 'x1' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'x1' and type <> 'trigger') order by rowid;
+insert into x1 values (123);
+select sql from temp.sqlite_master where type = 'table';
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_temp_master where type = 'table';
+insert into x1 values (456);
+select * from x1;

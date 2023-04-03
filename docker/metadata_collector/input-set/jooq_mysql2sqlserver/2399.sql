@@ -1,0 +1,1 @@
+select * from INFORMATION_SCHEMA.ENGINES where ENGINE = [ARIA];

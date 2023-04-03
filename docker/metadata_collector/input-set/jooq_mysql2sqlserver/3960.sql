@@ -1,0 +1,11 @@
+update performance_schema.setup_instruments set enabled = 'YES' where name like 'wait/synch/sxlock/%';
+update performance_schema.setup_instruments set enabled = 'YES' where name like 'wait/synch/rwlock/innodb/%';
+select distinct name from performance_schema.setup_instruments where (name like 'wait/synch/rwlock/innodb/%' and name <> 'wait/synch/rwlock/innodb/btr_search_latch') order by name;
+truncate table performance_schema.events_waits_history_long;
+truncate table performance_schema.events_waits_history;
+truncate table performance_schema.events_waits_current;
+insert into t1 values (1), (2), (3);
+insert into t1 values (1), (2), (3);
+insert into t1 values (1), (2), (3);
+commit;
+drop table t1;

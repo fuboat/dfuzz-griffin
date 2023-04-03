@@ -1,0 +1,10 @@
+create table text_tbl (f1 text);
+insert into text_tbl values ('doh!');
+insert into text_tbl values ('hi de ho neighbor');
+select * from text_tbl;
+select (cast('four: ' as text) + cast((2 + 2) as varchar(max)));
+select ('four: ' + cast((2 + 2) as varchar(max)));
+select 'one';
+select ((((((cast(1 as varchar(max)) + cast(2 as varchar(max))) + cast(3 as varchar(max))) + 'hello') + cast(1 as varchar(max))) + cast(0 as varchar(max))) + cast(convert(date, '20100309', 112) as varchar(max)));
+select reverse('abcde');
+with t(t) as (select -5 union all select (t + 1) from t where t < 5) select i, left('ahoj', i), right('ahoj', i) from (select t from t) t (i) order by i;

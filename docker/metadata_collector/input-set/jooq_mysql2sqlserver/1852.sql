@@ -1,0 +1,10 @@
+create table innodb_normal (c1 bigint not null, b char(200)) engine innodb;
+create table innodb_redundant (c1 bigint not null, b char(200)) engine innodb row_format redundant;
+drop table innodb_redundant;
+rollback;
+commit;
+drop table innodb_normal;
+create table no_compression (id int not null, name varchar(200)) engine InnoDB;
+create table default_compression (id int not null, name varchar(200)) engine InnoDB;
+drop table no_compression;
+drop table default_compression;

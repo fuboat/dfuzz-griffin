@@ -1,0 +1,13 @@
+create table t1 (x other);
+delete from t1;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+insert into t1 select * from t2;
+delete from t2;
+delete from t1;
+create table abc (a other);
+commit;
+delete from abc;
+commit;

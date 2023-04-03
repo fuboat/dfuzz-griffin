@@ -1,0 +1,15 @@
+insert into t1 values (1, 2);
+commit;
+insert into t1 values (3, 4);
+insert into t1 select (a + 4), (b + 4) from t1;
+commit;
+insert into t1 values (9, 10);
+save transaction s1;
+insert into t1 values (11, 12);
+commit;
+insert into t1 values (13, 14);
+save transaction s1;
+insert into t1 values (15, 16);
+rollback transaction s1;
+rollback;
+select * from t1;

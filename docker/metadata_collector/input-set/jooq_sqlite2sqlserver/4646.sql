@@ -1,0 +1,15 @@
+create table t1 (a TEXT);
+insert into t1 values (1);
+select * from t1;
+create unique index i1 on t1(a);
+commit;
+drop table t1;
+create index t1c on t1('c');
+create index t1d on t1((('d') collate binary) asc);
+select a from t1 where b = (('ab005xy') collate nocase);
+select name from sqlite_master where tbl_name = 't1' order by name;
+create table t2a (a int not null, b TEXT, primary key (a));
+create table t2b ([a] int not null, b TEXT, primary key ([a]));
+create table t2c ([a] int not null, b TEXT, primary key ([a]));
+select name from sqlite_master where tbl_name like 't2_' order by name;
+update sqlite_master set sql = 'nonsense' where name = 't1d';

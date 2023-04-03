@@ -1,0 +1,15 @@
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'p1' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'p1' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'c1' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'c1' and type <> 'trigger') order by rowid;
+insert into aux.c1 values (null, 2);
+select * from [aux].sqlite_master where (tbl_name = 'c2' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'c2' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+insert into aux.c1 values (null, 1);
+select sql from aux.sqlite_master where name = 'c1';

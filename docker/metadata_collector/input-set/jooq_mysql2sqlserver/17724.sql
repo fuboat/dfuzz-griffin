@@ -1,0 +1,1 @@
+select @@innodb_stats_transient_sample_pages;

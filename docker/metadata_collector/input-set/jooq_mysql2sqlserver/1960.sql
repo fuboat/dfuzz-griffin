@@ -1,0 +1,13 @@
+create table t2 (a int);
+insert into t2 values (1);
+insert into t3 select * from t3;
+insert into t3 select * from t3;
+insert into t3 select * from t3;
+insert into t3 select * from t3;
+insert into t3 select * from t3;
+insert into t3 select * from t3;
+insert into t3 select * from t3;
+insert into t3 select * from t3;
+insert into t3 select * from t3;
+insert into t3 select * from t3;
+insert into t3 select * from t3;

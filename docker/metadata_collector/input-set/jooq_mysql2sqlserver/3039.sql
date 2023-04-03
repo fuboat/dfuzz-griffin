@@ -1,0 +1,18 @@
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (pr_id bigint identity(1, 1) not null, pr_page int not null, pr_type varbinary(60) not null, test int, primary key (pr_id), constraint pr_pagetype unique (pr_page, pr_type)) engine myisam auto_increment 136;
+insert into t1 (pr_page, pr_type, test) values (1, [one], 0), (2, [two], 0);
+update t1 set test = (test + 1) where pr_page > 1;
+delete from t1 where test = 1;
+select * from t1;
+select * from t1;
+insert into t1 (pr_page, pr_type, test) values (3, [three], 0), (4, [four], 4), (5, [five], 0);
+update t1 set test = (test + 1) where pr_page > 3;
+delete from t1 where test = 1;
+select * from t1;
+select * from t1;
+insert into t1 (pr_page, pr_type, test) values (6, [six], 0), (7, [seven], 7), (8, [eight], 0);
+update t1 set test = (test + 1) where pr_page > 6;
+delete from t1 where test = 1;
+select * from t1;
+select * from t1;
+drop table t1;

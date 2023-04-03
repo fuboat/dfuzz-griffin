@@ -1,0 +1,17 @@
+ CREATE TABLE test (a INTEGER, b INTEGER);
+ INSERT INTO test (b) VALUES (3);
+ INSERT INTO test VALUES (DEFAULT, DEFAULT);
+ SELECT * FROM test ;
+ INSERT INTO test (b) VALUES (3);
+ INSERT INTO test (b) VALUES (3);
+ SELECT * FROM test ;
+ INSERT INTO test (b) VALUES (3);
+ SELECT * FROM test ;
+ INSERT INTO test (b) SELECT 3  ;
+ SELECT * FROM test ;
+ INSERT INTO test (b) VALUES (2), (4), (6), (2), (4);
+ SELECT * FROM test ORDER BY 1 ;
+ INSERT INTO test (b) VALUES (1);
+ UPDATE test SET a=DEFAULT  ;
+ SELECT * FROM test ORDER BY 1 ;
+ DROP TABLE test  ;

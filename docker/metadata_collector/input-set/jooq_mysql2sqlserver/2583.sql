@@ -1,0 +1,16 @@
+select case when @@global.myisam_max_sort_file_size = 2147483648 then 1 when not (@@global.myisam_max_sort_file_size = 2147483648) then 0 end;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select @@global.myisam_max_sort_file_size;
+select case when @@myisam_max_sort_file_size = @@global.myisam_max_sort_file_size then 1 when not (@@myisam_max_sort_file_size = @@global.myisam_max_sort_file_size) then 0 end;
+select @@myisam_max_sort_file_size;

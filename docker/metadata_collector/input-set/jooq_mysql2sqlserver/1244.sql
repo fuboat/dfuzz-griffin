@@ -1,0 +1,16 @@
+create table t1 (f1 int);
+create schema s1;
+create index idx1 on t1(f1);
+drop table t1;
+create index idx1 on t1(f1);
+drop table t1;
+alter table t1 add f2 int;
+drop table t1;
+commit;
+begin transaction;
+commit;
+create table t2 (f1 int not null, primary key (f1)) engine InnoDB;
+insert into t2 values (1), (2), (3);
+delete from t2 where f1 = 2;
+create table t1 (f1 int);
+drop table t1;

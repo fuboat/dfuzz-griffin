@@ -1,0 +1,15 @@
+create table t1 (x other, y other);
+create index t1x on t1(x) where y = 45;
+select name from sqlite_master where rootpage in (2, 3) order by 1;
+select name from sqlite_master where rootpage in (2) order by 1;
+create index t1x2 on t1(x) where y = -20111000111;
+select name from sqlite_master where rootpage in (4, 2) order by 1;
+create index t1x3 on t1(x) where y = 9223372036854775807;
+select name from sqlite_master where rootpage in (5, 2) order by 1;
+select name from sqlite_master where rootpage in (2) order by 1;
+select name from sqlite_master where rootpage in (2) order by 1;
+create index t1x4 on t1(x) where y = -9223372036854775808;
+select name from sqlite_master where rootpage in (6, 2) order by 1;
+select name from sqlite_master where rootpage in (2) order by 1;
+select name from sqlite_master where rootpage in (6, 2) order by 1;
+select name from sqlite_master where rootpage in (2) order by 1;

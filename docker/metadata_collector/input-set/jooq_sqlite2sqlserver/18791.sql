@@ -1,0 +1,13 @@
+select * from x1;
+select * from x1;
+create table t25 (x TEXT);
+insert into t25 (x) values (1);
+drop view x1;
+drop table t25;
+create table t16 (a TEXT, b TEXT, c UNIQUE);
+insert into t16 values (1, 1, 1);
+insert into t16 values (2, 2, 2);
+insert into t16 values (3, 3, 3);
+create view v16 as select max(a) mx, min(b) mn from t16 group by c;
+select * from v16 one, v16 two where one.mx = 1;
+with v17(x, y) as (select max(a), min(b) from t16 group by c) select * from v17 one, v17 two where one.x = 1;

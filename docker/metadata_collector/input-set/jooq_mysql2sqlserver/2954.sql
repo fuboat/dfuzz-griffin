@@ -1,0 +1,11 @@
+select @start_value;
+select @@global.relay_log_purge;
+select case when @@global.relay_log_purge = 1 then 1 when not (@@global.relay_log_purge = 1) then 0 end;
+select @@global.relay_log_purge;
+select @@global.relay_log_purge;
+select @@global.relay_log_purge;
+select @@global.relay_log_purge;
+select @@global.relay_log_purge;
+select @@global.relay_log_purge;
+select case when @@relay_log_purge = @@global.relay_log_purge then 1 when not (@@relay_log_purge = @@global.relay_log_purge) then 0 end;
+select @@global.relay_log_purge;

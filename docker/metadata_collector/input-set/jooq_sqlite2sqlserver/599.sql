@@ -1,0 +1,10 @@
+create table t1 (x text);
+create table t2 (y text);
+insert into t1 values ('good'), ('bad');
+insert into t2 values ('good'), ('bad');
+select * from t1 join t2 on x = y where (x = 'good' and y = 'good');
+create table tableA (ID int, RunYearMonth int);
+insert into tableA values (1, 202003), (2, 202003), (3, 202003), (4, 202004), (5, 202004), (6, 202004), (7, 202004), (8, 202004);
+create table tableB (ID int, RunYearMonth int);
+insert into tableB values (1, 202004), (2, 202004), (3, 202004), (4, 202004), (5, 202004);
+select * from (select * from tableA where RunYearMonth = 202004) A join (select * from tableB where RunYearMonth = 202004) B on (A.ID = B.ID and A.RunYearMonth = B.RunYearMonth);

@@ -1,0 +1,7 @@
+  CREATE TABLE test_replica_identity_othertable (id int PRIMARY KEY);
+CREATE TABLE test_replica_identity2 (id int UNIQUE NOT NULL);
+CREATE TABLE test_replica_identity3 (id int NOT NULL);
+CREATE UNIQUE INDEX test_replica_identity3_id_key ON test_replica_identity3 (id);
+DROP TABLE test_replica_identity2;
+DROP TABLE test_replica_identity3;
+DROP TABLE test_replica_identity_othertable;

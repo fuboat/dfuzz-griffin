@@ -1,0 +1,12 @@
+create table t1 (c1 text, c2 varbinary(max)) engine InnoDB row_format dynamic;
+drop table t1;
+create table t1 (c1 text, c2 varbinary(max)) engine InnoDB row_format compact;
+drop table t1;
+create table t1 (c1 text, c2 varbinary(max)) engine InnoDB row_format redundant;
+drop table t1;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (c1 int) engine InnoDB;
+truncate table t1;
+drop table t1;
+begin try drop table t end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t end try begin catch if error_number() != 3701 throw; end catch;

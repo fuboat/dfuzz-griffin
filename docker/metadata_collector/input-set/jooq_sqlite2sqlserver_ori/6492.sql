@@ -1,0 +1,16 @@
+create table txx (a other, b other, c other);
+insert into txx values (1, 2, 3);
+create view vvv as select main.txx.a, txx.b, c from txx;
+create view uuu as select main.one.a, one.b, c from txx one;
+create view temp.ttt as select main.txx.a, txx.b, one.b, main.one.a from txx one, txx;
+select * from [temp].sqlite_master where (tbl_name = 'ttt' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'ttt' and type <> 'trigger') order by rowid;
+select * from vvv;
+exec sp_rename txx, [t xx];
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master where name = 'vvv';
+select * from uuu;
+select sql from sqlite_master where name = 'uuu';
+select * from ttt;
+select sql from sqlite_temp_master where name = 'ttt';

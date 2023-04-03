@@ -1,0 +1,13 @@
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master order by 1;
+select name, type from sqlite_master where (type in ('table', 'view') and name not like 'sqlite_%') order by 1;
+create table t1 (a TEXT, b TEXT, _x_ TEXT);
+select sql from sqlite_master where sql <> '' order by 1;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master order by 1;
+select name, type from sqlite_master where (type in ('table', 'view') and name not like 'sqlite_%') order by 1;
+drop table t1;
+create table t1 (a TEXT, b TEXT, _x_ TEXT);
+select sql from sqlite_master where sql <> '' order by 1;

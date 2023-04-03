@@ -1,0 +1,15 @@
+create table tm (a int identity(1, 1) not null, primary key (a)) engine myisam;
+create table ti (a int identity(1, 1) not null, primary key (a)) engine innodb;
+insert into ti (a) values (null);
+insert into tm (a) values (null);
+select count(*) one from tm;
+select count(*) one from ti;
+truncate table tm;
+insert into ti (a) values (null);
+insert into tm (a) values (null);
+commit;
+select count(*) one from tm;
+select count(*) zero from ti;
+truncate table tm;
+select max(a) two from tm;
+select max(a) one from ti;

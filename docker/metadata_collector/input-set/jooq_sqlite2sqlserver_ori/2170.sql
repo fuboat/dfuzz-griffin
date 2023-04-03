@@ -1,0 +1,13 @@
+create table t1 (x other);
+select * from [db2].sqlite_master order by rowid;
+select * from [db2].sqlite_master order by rowid;
+create table db2.t2 (y other);
+select * from [db2].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [db2].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+create table db2.log (z other);
+select * from [db2].sqlite_master where (tbl_name = 'log' and type <> 'trigger') order by rowid;
+select * from [db2].sqlite_master where (tbl_name = 'log' and type <> 'trigger') order by rowid;
+select * from [db2].sqlite_master where (type = 'trigger' and name = 'trig') order by rowid;
+select * from [db2].sqlite_master where (type = 'trigger' and name = 'trig') order by rowid;
+insert into t2 values (123);
+select * from log;

@@ -1,0 +1,14 @@
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+create view v1 as select d, e from p1;
+drop view v1;
+create view v1 as select x, y from c1;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+create trigger tr on c1 after insert as begin begin insert into p1 values (new.y, new.xyz); end; end;;
+drop trigger tr;
+create trigger tr on c1 after insert as begin begin insert into p1 values (new.y, new.z); end; end;;

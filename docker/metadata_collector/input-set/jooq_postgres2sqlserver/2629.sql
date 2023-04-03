@@ -1,0 +1,18 @@
+create table test (i int not null, t text, primary key (i));
+insert into test values (5, 'apple'), (7, 'pear'), (11, 'banana');
+drop table test;
+create table test (i int not null, t text, primary key (i));
+insert into test values (5, 'apple'), (7, 'pear'), (11, 'banana');
+drop table test;
+create table test (i int not null, t text, primary key (i));
+insert into test values (5, 'apple'), (7, 'pear'), (11, 'banana');
+drop table test;
+create table test (i int not null, t text, primary key (i));
+insert into test values (5, 'apple'), (7, 'pear'), (11, 'banana');
+drop table test;
+create table test (i int not null, t text, primary key (i));
+insert into test values (5, 'apple'), (7, 'pear'), (11, 'banana');
+drop table test;
+create table test (i int not null, t text, primary key (i));
+insert into test values (5, 'apple'), (7, 'pear'), (11, 'banana');
+drop table test;

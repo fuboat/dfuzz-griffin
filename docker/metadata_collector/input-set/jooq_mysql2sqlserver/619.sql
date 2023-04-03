@@ -1,0 +1,16 @@
+select @start_value;
+select @@global.delayed_queue_size;
+select case when @@global.delayed_queue_size = 1000 then 1 when not (@@global.delayed_queue_size = 1000) then 0 end;
+select @@global.delayed_queue_size;
+select @@global.delayed_queue_size;
+select @@global.delayed_queue_size;
+select @@global.delayed_queue_size;
+select @@global.delayed_queue_size;
+select @@global.delayed_queue_size;
+select @@global.delayed_queue_size;
+select @@delayed_queue_size;
+select @@global.delayed_queue_size;
+select @@global.delayed_queue_size;
+select case when @@delayed_queue_size = @@global.delayed_queue_size then 1 when not (@@delayed_queue_size = @@global.delayed_queue_size) then 0 end;
+select @@delayed_queue_size;
+select @@global.delayed_queue_size;

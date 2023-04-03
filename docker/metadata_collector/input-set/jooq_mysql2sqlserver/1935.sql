@@ -1,0 +1,14 @@
+create table user_stopword_1 (value varchar(30)) engine innodb;
+create table user_stopword_2 (value varchar(30)) engine innodb;
+select @@innodb_ft_server_stopword_table;
+select @@innodb_ft_server_stopword_table;
+select @@innodb_ft_server_stopword_table;
+select @@innodb_ft_server_stopword_table;
+select @@innodb_buffer_pool_filename;
+select @@innodb_buffer_pool_filename;
+select @@innodb_buffer_pool_filename;
+select @@innodb_buffer_pool_filename;
+select @@innodb_ft_aux_table;
+select @@innodb_ft_aux_table;
+select @@innodb_ft_aux_table;
+select @@innodb_ft_aux_table;

@@ -1,0 +1,14 @@
+update performance_schema.setup_instruments set enabled = 'YES', timed = 'YES' where name in ('wait/io/table/sql/handler', 'wait/lock/table/sql/handler');
+truncate table performance_schema.table_lock_waits_summary_by_table;
+truncate table performance_schema.setup_objects;
+select * from performance_schema.setup_objects;
+insert into performance_schema.setup_objects values ('TABLE', 'db1', 't1', 'YES', 'YES');
+insert into performance_schema.setup_objects values ('TABLE', 'db1', 't2', 'YES', 'YES');
+select * from performance_schema.setup_objects order by OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME;
+select OBJECT_SCHEMA, OBJECT_NAME, COUNT_STAR, COUNT_READ, COUNT_WRITE from performance_schema.table_io_waits_summary_by_table where OBJECT_SCHEMA = 'db1';
+select OBJECT_SCHEMA, OBJECT_NAME, COUNT_STAR, COUNT_READ, COUNT_WRITE from performance_schema.table_io_waits_summary_by_table where OBJECT_SCHEMA = 'db1';
+select OBJECT_SCHEMA, OBJECT_NAME, COUNT_STAR, COUNT_READ, COUNT_WRITE from performance_schema.table_io_waits_summary_by_table where OBJECT_SCHEMA = 'db1';
+select OBJECT_SCHEMA, OBJECT_NAME, COUNT_STAR, COUNT_READ, COUNT_WRITE from performance_schema.table_io_waits_summary_by_table where OBJECT_SCHEMA = 'db1';
+truncate table performance_schema.setup_objects;
+select count(*) from performance_schema.setup_objects;
+update performance_schema.setup_instruments set enabled = 'YES', timed = 'YES';

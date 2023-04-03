@@ -1,0 +1,13 @@
+select @session_start_value;
+select @@session.sql_big_selects;
+select @@sql_big_selects;
+select @@session.sql_big_selects;
+select @@session.sql_big_selects;
+select @@session.sql_big_selects;
+select @@global.sql_big_selects;
+select @@session.sql_big_selects;
+select @@session.sql_big_selects;
+select @@session.sql_big_selects;
+select @@session.sql_big_selects;
+select @@session.sql_big_selects;
+select @@session.sql_big_selects;

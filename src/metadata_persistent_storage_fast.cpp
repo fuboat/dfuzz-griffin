@@ -102,6 +102,7 @@ FAILED:
         }                                                                    \
     }
 
+
 MetadataPersistentStorageFast::CommonResult
 MetadataPersistentStorageFast::insert_testcase_info(
     std::string const& testcase,
@@ -184,7 +185,7 @@ MetadataPersistentStorageFast::query_testcase_info(std::string const& testcase) 
         }                                               \
     }
 
-    PQexecParamsCpp(conn, g_query_testcase, {{NULL, do_md5(testcase), 0}}, 1);
+    res = PQexecParamsCpp(conn, g_query_testcase, {{NULL, do_md5(testcase), 0}}, 1);
     CHECK_PQRET_OK();
     CHECK_PQRET_NONEMPTY();
     std::stringstream ifs(std::string(PQgetvalue(res, 0, 0), PQgetlength(res, 0, 0)));

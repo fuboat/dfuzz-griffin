@@ -1,0 +1,17 @@
+create table tidscan (id int);
+insert into tidscan values (1), (2), (3);
+select ctid, * from tidscan;
+select ctid, * from tidscan where ctid = '(0,1)';
+select ctid, * from tidscan where '(0,1)' = ctid;
+select ctid, * from tidscan where (ctid = '(0,2)' or '(0,1)' = ctid);
+select ctid, * from tidscan where ctid = cast(array['(0,1)', '(0,2)'] as tid array);
+select ctid, * from tidscan where ctid <> cast(array['(0,1)', '(0,2)'] as tid array);
+select ctid, * from tidscan where ((id = 3 and ctid in ('(0,2)', '(0,3)')) or (ctid = '(0,1)' and id = 1));
+select t1.ctid, t1.*, t2.ctid, t2.* from tidscan t1 join tidscan t2 on t1.ctid = t2.ctid where t1.id = 1;
+select t1.ctid, t1.*, t2.ctid, t2.* from tidscan t1 left outer join tidscan t2 on t1.ctid = t2.ctid where t1.id = 1;
+rollback;
+select * from tidscan;
+rollback;
+select * from tidscan where ctid = '(0,1)';
+rollback;
+drop table tidscan;

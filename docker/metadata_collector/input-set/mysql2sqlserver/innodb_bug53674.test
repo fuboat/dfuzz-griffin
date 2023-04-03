@@ -1,0 +1,4 @@
+ CREATE TABLE bug53674 (a INT);
+ insert into bug53674 values (1),(2);
+ select * from bug53674 where a=(select a from bug53674 where a > 1);
+ drop table bug53674;

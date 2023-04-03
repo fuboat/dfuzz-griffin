@@ -1,0 +1,12 @@
+insert into t (c1, c2) values (1, 2);
+drop table t;
+insert into t (c1) values (1);
+alter table t add primary key (c1);
+exec sp_rename 'i1', x, 'INDEX';
+drop table t;
+insert into t (a) values (null);
+exec sp_rename 't.iiiii', i, 'INDEX';
+exec sp_rename 't.i', iiiii, 'INDEX';
+exec sp_rename 't.iiiii', i, 'INDEX';
+exec sp_rename 't.i', iiiii, 'INDEX';
+drop table t;

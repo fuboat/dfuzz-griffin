@@ -1,0 +1,8 @@
+ CREATE TABLE employee(id INTEGER PRIMARY KEY, managerid INTEGER, name VARCHAR, FOREIGN KEY(managerid) REFERENCES employee(id));
+ DELETE FROM employee WHERE id=4;
+ UPDATE employee SET name='Juliet' WHERE id=3;
+ UPDATE employee SET id=4 WHERE id=3;
+ SELECT * FROM employee;
+ UPDATE employee SET id=5, managerid=2 WHERE id=4;
+ SELECT * FROM employee WHERE managerid=2;
+ DROP TABLE employee;

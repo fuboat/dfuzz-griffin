@@ -1,0 +1,15 @@
+create table public.tst_one_array (a int not null, b int array, primary key (a));
+create table public.tst_arrays (a int array not null, b text array, c float array, d interval array, primary key (a));
+create type public.tst_enum_t as enum ('a', 'b', 'c', 'd', 'e');
+create table public.tst_one_enum (a int not null, b public.tst_enum_t, primary key (a));
+create table public.tst_enums (a public.tst_enum_t not null, b public.tst_enum_t array, primary key (a));
+create table public.tst_one_comp (a int not null, b public.tst_comp_basic_t, primary key (a));
+create table public.tst_comps (a public.tst_comp_basic_t not null, b public.tst_comp_basic_t array, primary key (a));
+create table public.tst_comp_enum (a int not null, b public.tst_comp_enum_t, primary key (a));
+create table public.tst_comp_enum_array (a public.tst_comp_enum_t not null, b public.tst_comp_enum_t array, primary key (a));
+create table public.tst_comp_one_enum_array (a int not null, b public.tst_comp_enum_array_t, primary key (a));
+create table public.tst_comp_enum_what (a public.tst_comp_enum_array_t not null, b public.tst_comp_enum_array_t array, primary key (a));
+create table public.tst_comp_mix_array (a public.tst_comp_mix_t not null, b public.tst_comp_mix_t array, primary key (a));
+create table public.tst_range (a int not null, b int4range, primary key (a));
+create table public.tst_range_array (a int not null, b tstzrange, c int8range array, primary key (a));
+create table public.tst_hstore (a int not null, b public.hstore, primary key (a));

@@ -1,0 +1,14 @@
+create global temporary table temp1 (a other, b other, c other);
+select * from [temp].sqlite_master where (tbl_name = 'temp1' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'temp1' and type <> 'trigger') order by rowid;
+create table main1 (a other, b other, c other);
+select * into temp2 from main1;
+select * from [temp].sqlite_master where (tbl_name = 'temp2' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 'temp2' and type <> 'trigger') order by rowid;
+alter table temp2 add d other;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+exec sp_rename temp2, temp2rn;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select name from temp.sqlite_master where name like 'temp2%';

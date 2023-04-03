@@ -1,0 +1,15 @@
+begin try drop database db end try begin catch if error_number() != 2714 throw; end catch;
+update performance_schema.setup_instruments set enabled = 'YES' where (name like 'statement/%' or name = 'transaction');
+commit;
+commit;
+commit;
+create procedure tp_commit as begin  exec COMMIT ; end;;
+exec tp_commit ;
+commit;
+commit;
+commit;
+begin transaction;
+rollback;
+begin transaction;
+commit;
+update performance_schema.setup_instruments set enabled = 'YES', timed = 'YES';

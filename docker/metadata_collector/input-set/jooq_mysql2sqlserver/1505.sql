@@ -1,0 +1,10 @@
+select *, '--------' from INFORMATION_SCHEMA.PARAMETERS where SPECIFIC_NAME = 'p1';
+select *, '--------' from INFORMATION_SCHEMA.PARAMETERS where SPECIFIC_NAME = 'p1';
+select *, '--------' from INFORMATION_SCHEMA.PARAMETERS where SPECIFIC_NAME = 'f1';
+select *, '--------' from INFORMATION_SCHEMA.PARAMETERS where SPECIFIC_NAME = 'f1';
+select *, '--------' from INFORMATION_SCHEMA.PARAMETERS where SPECIFIC_NAME = 'p1';
+select *, '--------' from INFORMATION_SCHEMA.PARAMETERS where SPECIFIC_NAME = 'p1';
+select *, '--------' from INFORMATION_SCHEMA.PARAMETERS where SPECIFIC_NAME = 'f1';
+select *, '--------' from INFORMATION_SCHEMA.PARAMETERS where SPECIFIC_NAME = 'f1';
+create database db1_mdev18092;
+use db1_mdev18092;

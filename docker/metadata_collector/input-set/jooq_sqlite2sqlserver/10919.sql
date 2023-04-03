@@ -1,0 +1,18 @@
+create table z (x int not null, y TEXT, primary key (x));
+commit;
+save transaction one;
+update z set y = null where x > 256;
+select count(*) from z where x < 100;
+rollback transaction one;
+commit;
+save transaction one;
+update z set y = (cast(y as varchar(max)) + cast(x as varchar(max)));
+rollback transaction one;
+commit;
+select count(*) from z;
+save transaction one;
+update z set y = (cast(y as varchar(max)) + cast(x as varchar(max)));
+rollback transaction one;
+select count(*) from z;
+begin if 1 = 0 select 1; end;;
+save transaction one;

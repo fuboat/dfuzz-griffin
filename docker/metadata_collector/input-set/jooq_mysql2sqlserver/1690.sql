@@ -1,0 +1,13 @@
+create global temporary table tt (a int) engine InnoDB row_format redundant; create index [tt_a_idx] on tt(a);;
+select count(*) from t1 force index ([second]);
+select count(*) from t1 force index ([third]);
+select count(*) from t1 force index ([second]);
+select count(*) from t1 force index ([third]);
+select case when count(stat_value) > 0 then 1 when not (count(stat_value) > 0) then 0 end from mysql.innodb_index_stats where (table_name like '%t1%' and stat_name in ('n_page_split'));
+select case when count(stat_value) > 0 then 1 when not (count(stat_value) > 0) then 0 end from mysql.innodb_index_stats where (table_name like '%t1%' and stat_name in ('n_leaf_pages_defrag'));
+select count(*) from t1;
+select count(*) from t1 force index ([second]);
+select count(*) from t1 force index ([third]);
+select case when count(stat_value) > 0 then 1 when not (count(stat_value) > 0) then 0 end from mysql.innodb_index_stats where (table_name like '%t1%' and stat_name in ('n_page_split'));
+select case when count(stat_value) > 0 then 1 when not (count(stat_value) > 0) then 0 end from mysql.innodb_index_stats where (table_name like '%t1%' and stat_name in ('n_leaf_pages_defrag'));
+drop table t1;

@@ -1,0 +1,10 @@
+create table t2 (x bigint) engine innodb;
+begin transaction;
+commit;
+begin transaction;
+insert into t2 (x) values (1);
+save transaction a;
+rollback transaction a;
+commit;
+insert into t2 (x) values (1);
+drop table t2;

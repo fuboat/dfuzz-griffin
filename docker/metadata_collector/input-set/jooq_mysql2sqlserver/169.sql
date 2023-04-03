@@ -1,0 +1,14 @@
+create global temporary table t1 (a int) engine INNODB;
+insert into t1 values (10);
+commit;
+insert into t1 values (20);
+update t1 set a = 30 where a = 10;
+commit;
+update t1 set a = 40 where a = 20;
+insert into t1 values (50);
+select @@GLOBAL.READ_ONLY;
+commit;
+update t1 set a = 60 where a = 50;
+select @@GLOBAL.READ_ONLY;
+commit;
+select * from t1;

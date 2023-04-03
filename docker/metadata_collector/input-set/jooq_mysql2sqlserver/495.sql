@@ -1,0 +1,1 @@
+truncate table performance_schema.events_statements_summary_by_host_by_event_name;

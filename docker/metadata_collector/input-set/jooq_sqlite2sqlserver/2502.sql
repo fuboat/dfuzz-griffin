@@ -1,0 +1,11 @@
+create table t1 (x TEXT, y TEXT);
+insert into t1 values ('abc''123', 5);
+select * from t1;
+delete from t1;
+insert into t1 values (0x616263646566, null);
+select * from t1;
+create table t2 (a TEXT);
+insert into t2 values (0x61006200630064006500);
+select cast(a as text) from t2 where cast(a as text) like 'abc%';
+select cast(0x61006200630064006500 as text);
+select rowid from t2 where cast(a as text) like cast(0x610062002500 as text);

@@ -1,0 +1,13 @@
+insert into ten values (1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+drop table ten;
+update fts_t1 set f2 = 'abcd';
+update fts_t2 set f2 = 'efjh';
+select count(*) EXPECT_1000 from fts_t1;
+select count(*) EXPECT_1000 from fts_t2;
+select count(*) EXPECT_1000 from fts_t1 where f2 = 'abcd';
+select count(*) EXPECT_1000 from fts_t2 where f2 = 'efjh';
+select count(*) EXPECT_1000 from fts_t2;
+select count(*) EXPECT_1000 from fts_t1 where f2 = 'abcd';
+select count(*) EXPECT_1000 from fts_t2 where f2 = 'efjh';
+drop table fts_t1;
+drop table fts_t2;

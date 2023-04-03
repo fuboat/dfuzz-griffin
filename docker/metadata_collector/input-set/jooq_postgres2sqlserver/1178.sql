@@ -1,0 +1,3 @@
+select provider, label from pg_catalog.pg_shseclabel where (classoid = cast('pg_catalog.pg_authid' as pg_catalog.regclass) and objoid = '10');
+select ur.rolname roleid, um.rolname member, a.admin_option, ug.rolname grantor from pg_auth_members a left outer join pg_authid ur on ur.oid = a.roleid left outer join pg_authid um on um.oid = a.member left outer join pg_authid ug on ug.oid = a.grantor where not ((ur.rolname like_regex '^pg_') and (um.rolname like_regex '^pg_')) order by 1, 2, 3;
+select datname from pg_database d where datallowconn = 1 order by case when datname <> 'template1' then 1 when not (datname <> 'template1') then 0 end, datname;

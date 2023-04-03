@@ -1,0 +1,14 @@
+create table t2 (a other, b other);
+create table t3 (a other, b other);
+create table t4 (a other, b other);
+create table t5 (a other, b other);
+create table t6 (a other, b other);
+create table t7 (a other, b other);
+create table t8 (a other, b other);
+create table t9 (a other, b other);
+create table t10 (a other, b other);
+create table t11 (a other, b other);
+insert into t11 values (1, 2);
+insert into t11 values (3, 4);
+commit;
+select * from t11;

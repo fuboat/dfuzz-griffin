@@ -1,0 +1,12 @@
+select top 1 1 from sqlite_master;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+create table abc3 (a TEXT, b TEXT, c TEXT);
+select * from [vacuum_db].sqlite_master where (tbl_name = 'abc3' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 'abc3' and type <> 'trigger') order by rowid;
+create table blog (o TEXT, n TEXT);
+select * from [vacuum_db].sqlite_master where (tbl_name = 'blog' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 'blog' and type <> 'trigger') order by rowid;
+create table clog (o TEXT, n TEXT);
+select * from [vacuum_db].sqlite_master where (tbl_name = 'clog' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 'clog' and type <> 'trigger') order by rowid;

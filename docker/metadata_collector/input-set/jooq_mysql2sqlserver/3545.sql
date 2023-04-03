@@ -1,0 +1,10 @@
+create database marker2_db;
+create table marker2_db.table1 (s1 int) engine innodb;
+create table marker2_db.table2 (s1 int) engine innodb;
+insert into marker2_db.table1 values (1), (2), (3);
+commit;
+commit;
+rollback;
+drop table marker2_db.table1;
+drop database marker2_db;
+select * from performance_schema.setup_instruments where name like '%statement/abstract/relay_log%';

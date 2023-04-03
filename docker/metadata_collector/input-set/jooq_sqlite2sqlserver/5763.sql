@@ -1,0 +1,14 @@
+create table t1 (a TEXT, b TEXT);
+create index i1 on t1(a, b);
+create table t2 (a TEXT, b TEXT);
+create table t3 (a TEXT, b TEXT);
+create table t4 (a TEXT, b TEXT);
+create table t5 (a TEXT, b TEXT);
+create table t6 (a TEXT, b TEXT);
+create table t7 (a TEXT, b TEXT);
+create table t8 (a TEXT, b TEXT);
+create table t9 (a TEXT, b TEXT);
+create table t10 (a TEXT, b TEXT);
+delete from t1;
+select count(*) from t1;
+commit;

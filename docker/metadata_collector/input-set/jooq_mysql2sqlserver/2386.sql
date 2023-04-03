@@ -1,0 +1,10 @@
+begin try drop view v1 end try begin catch if error_number() != 3701 throw; end catch;
+insert into t1 values (1);
+drop table t1;
+create table t2 (a varbinary(max));
+insert into t2 values ('foo'), ('bar');
+select * from t2 left outer join t1 on t2.a = t1.a where t2.a = 'bbb';
+insert into t1 values (1);
+select * from t2 left outer join t1 on t2.a = t1.a where t2.a = 'bbb';
+insert into t1 values (2);
+select * from t2 left outer join t1 on t2.a = t1.a where t2.a = 'bbb';

@@ -1,0 +1,12 @@
+select @v1a, @v2a, @v3a, @v4a, @v_unknown;
+select VARIABLE_NAME, VARIABLE_VALUE from performance_schema.user_variables_by_thread order by VARIABLE_NAME;
+select @v1b, @v2b, @v3b, @v4b, @v_unknown;
+select VARIABLE_NAME, VARIABLE_VALUE from performance_schema.user_variables_by_thread order by VARIABLE_NAME;
+select len(@blob_under_16_bits);
+select len(@blob_under_24_bits);
+select variable_name, len(variable_value) from performance_schema.user_variables_by_thread where VARIABLE_NAME like [blob%] order by VARIABLE_NAME;
+select VARIABLE_NAME, VARIABLE_VALUE from performance_schema.user_variables_by_thread where variable_name in ('a', 'total') order by VARIABLE_NAME;
+select VARIABLE_NAME, VARIABLE_VALUE from performance_schema.user_variables_by_thread where variable_name = 'a' order by VARIABLE_NAME;
+insert into t1 values (1);
+select VARIABLE_NAME, VARIABLE_VALUE from performance_schema.user_variables_by_thread where variable_name = 'a' order by VARIABLE_NAME;
+drop table t1;

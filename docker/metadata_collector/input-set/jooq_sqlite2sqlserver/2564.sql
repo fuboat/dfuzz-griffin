@@ -1,0 +1,17 @@
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (a int not null, b int, primary key (a));
+insert into t1 values (1, 7), (2, 3), (3, 5), (4, 30), (5, 26), (6, 23), (7, 27), (8, 3), (9, 17), (10, 26), (11, 33), (12, 25), (13, null), (14, 47), (15, 36), (16, 13), (17, 45), (18, 31), (19, 11), (20, 36), (21, 37), (22, 21), (23, 22), (24, 14), (25, 16), (26, 3), (27, 7), (28, 29), (29, 50), (30, 38), (31, 3), (32, 36), (33, 12), (34, 4), (35, 46), (36, 3), (37, 48), (38, 23), (39, null), (40, 24), (41, 5), (42, 46), (43, 11), (44, null), (45, 18), (46, 25), (47, 15), (48, 18), (49, 23);
+select sum(b) from t1;
+select sum(case when a < 10 then b end) from t1;
+select count(distinct b) from t1;
+select count(distinct case when a <> 19 then b end) from t1;
+select min(case when a > 19 then b end), min(case when a > 0 then b end), max(case when a > 19 then (a + b) end), max(case when a between 10 and 40 then (b + a) end) from t1;
+select min(b), min(b), max((a + b)), max((b + a)) from t1 group by (a % 10) order by 1, 2, 3, 4;
+select min(case when a > 19 then b end), min(case when a > 0 then b end), max(case when a > 19 then (a + b) end), max(case when a between 10 and 40 then (b + a) end) from t1 group by (a % 10) order by 1, 2, 3, 4;
+select sum(case when a = null then (a + b) end) from t1;
+select (a % 5) from t1 group by (a % 5) having sum(case when b < 20 then b end) > 34 order by 1;
+select (a % 5), sum(case when b < 20 then b end) bbb from t1 group by (a % 5) having sum(case when b < 20 then b end) > 34 order by 1;
+select (a % 5), sum(case when b < 20 then b end) bbb from t1 group by (a % 5) having sum(case when b < 20 then b end) > 34 order by 2;
+select (a % 5), sum(case when b < 20 then b end) bbb, count(distinct case when (b < 20 or a = 13) then b end) ccc from t1 group by (a % 5) order by 2;
+select avg(case when b > a then b end), avg(case when b < a then b end) from t1 group by (a % 2) order by 1, 2;
+select (a / 5), sum(case when (a % 5) = 0 then b end), sum(case when (a % 5) = 1 then b end), sum(case when (a % 5) = 2 then b end), sum(case when (a % 5) = 3 then b end), sum(case when (a % 5) = 4 then b end) from t1 group by (a / 5) order by 1;

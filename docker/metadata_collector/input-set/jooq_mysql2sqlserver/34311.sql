@@ -1,0 +1,17 @@
+select len('1');
+select replicate(' ', 1);
+select ' ';
+select @@GLOBAL.GTID_MODE;
+select @@GLOBAL.BINLOG_FORMAT;
+select newid();
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select replicate('.', (1 - 1));
+select substring_index('server_1,', ',', 1);
+select substring('server_1,', (len('server_1') + 2), 2147483647);

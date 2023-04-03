@@ -1,0 +1,14 @@
+truncate table performance_schema.setup_objects;
+select * from performance_schema.setup_objects order by object_type, object_schema, object_name;
+select * from performance_schema.setup_objects where object_type = 'TABLE' order by object_type, object_schema, object_name;
+select * from performance_schema.setup_objects order by object_type, object_schema, object_name;
+insert into performance_schema.setup_objects (object_type, object_schema, object_name, enabled, timed) values ('TABLE', 'FOO', 'BAR', 'YES', 'YES');
+delete from performance_schema.setup_objects where (object_type = 'TABLE' and object_schema = 'FOO');
+select * from performance_schema.setup_objects order by object_type, object_schema, object_name;
+insert into performance_schema.setup_objects (object_type, object_schema, object_name, enabled, timed) values ('TABLE', 'FOO', 'BAR', 'NO', 'YES');
+select * from performance_schema.setup_objects order by object_type, object_schema, object_name;
+update performance_schema.setup_objects set enabled = 'NO', timed = 'NO';
+select * from performance_schema.setup_objects order by object_type, object_schema, object_name;
+update performance_schema.setup_objects set enabled = 'YES', timed = 'YES';
+delete from performance_schema.setup_objects where object_type = 'TABLE';
+delete from performance_schema.setup_objects;

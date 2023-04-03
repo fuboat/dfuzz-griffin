@@ -1,0 +1,15 @@
+begin try drop database test2 end try begin catch if error_number() != 2714 throw; end catch;
+begin try drop database test3 end try begin catch if error_number() != 2714 throw; end catch;
+create database test2;
+create database test3;
+create table t1 (a int, b int);
+insert into t1 values (1, 1), (2, 2);
+use test2;
+create table t2 (a int);
+insert into t2 values (1), (2);
+use test3;
+create table t3 (a int);
+insert into t3 values (1), (2);
+delete from test3.t3 where a = 1;
+drop database test2;
+drop database test3;

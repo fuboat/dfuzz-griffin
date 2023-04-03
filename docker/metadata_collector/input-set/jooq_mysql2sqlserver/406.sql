@@ -1,0 +1,1 @@
+select @@concurrent_insert;

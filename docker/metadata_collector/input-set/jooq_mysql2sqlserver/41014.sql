@@ -1,0 +1,12 @@
+select 1 from information_schema.engines where (engine = 'ndbcluster' and support in ('YES', 'DEFAULT'));
+select substring('11', 1, 1);
+select substring('11', 2, 2147483647);
+select substring('11', 1, 1);
+select substring('11', 2, 2147483647);
+select substring('11', 1, 1);
+select substring('11', 2, 2147483647);
+select substring('11', 1, 1);
+select substring('11', 2, 2147483647);
+select replicate('.', (2 - 1));
+select substring_index('con2,con2,', ',', 1);
+select substring('con2,con2,', (len('con2') + 2), 2147483647);

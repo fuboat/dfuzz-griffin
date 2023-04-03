@@ -1,0 +1,7 @@
+truncate table performance_schema.events_statements_history_long;
+select OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME, COUNT_STAR, COUNT_STATEMENTS from performance_schema.events_statements_summary_by_program where OBJECT_SCHEMA = 'nested_sp' order by OBJECT_NAME;
+truncate table performance_schema.events_statements_history_long;
+truncate table performance_schema.events_statements_summary_by_program;
+truncate table performance_schema.events_statements_history_long;
+truncate table performance_schema.events_statements_summary_by_program;
+truncate table performance_schema.events_statements_history_long;

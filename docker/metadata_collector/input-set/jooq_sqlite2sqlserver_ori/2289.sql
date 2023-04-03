@@ -1,0 +1,11 @@
+select 0x4869;
+select cast(3.14E4 as int);
+select cast(3.14E4 as int);
+select cast(3.14E4 as int);
+select cast(3.14E4 as int);
+select cast(3.14E4 as int);
+select cast(3.14E4 as int);
+select cast((3.14E-4 * 1E8) as int);
+select cast((3.14E-4 * 1E8) as int);
+select (123 * 2);
+select 123;

@@ -1,0 +1,15 @@
+select @res;
+select @res;
+select @res;
+create table t1 (a int);
+insert into t1 values (10), (20);
+drop table t1;
+create table t1 (a int);
+insert into t1 values (10), (20);
+drop table t1;
+create table t1 (a int);
+insert into t1 values (10), (20);
+drop table t1;
+create table t1 (a int);
+insert into t1 values (10), (20);
+drop table t1;

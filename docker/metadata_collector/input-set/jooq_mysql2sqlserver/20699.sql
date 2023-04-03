@@ -1,0 +1,2 @@
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1' and TABLE_NAME = 'dt1') order by ORDINAL_POSITION;
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'db1' and TABLE_NAME = 'vendors') order by ORDINAL_POSITION;

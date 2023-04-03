@@ -1,0 +1,4 @@
+ create table t2 (test_name text);
+  insert into t2 select concat('ddl_', table_name, '.test') from information_schema.tables   where table_schema='performance_schema';
+ insert into t2 select concat('dml_', table_name, '.test') from information_schema.tables   where table_schema='performance_schema';
+ drop table t2;

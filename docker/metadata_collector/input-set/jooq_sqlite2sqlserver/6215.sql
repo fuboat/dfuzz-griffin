@@ -1,0 +1,11 @@
+create table t1 (a TEXT, b TEXT);
+insert into t1 values (1, 2);
+create table t2 (a TEXT, b TEXT);
+insert into t2 values (3, 4);
+create table t3 (a TEXT, b TEXT);
+insert into t3 values (5, 6);
+create table t4 (a TEXT, b TEXT);
+insert into t4 values (7, 8);
+create table t5 (a TEXT, b TEXT);
+insert into t5 values (9, 10);
+with x(c) as (select 1000 from t1 union all select 800 from t2), y(d) as (select 100 from t3 union all select 400 from t4) select * from t5, x, y;

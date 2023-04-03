@@ -1,0 +1,12 @@
+create table t7 (c1 varchar(1) null, constraint [t7_c1_chk] check (c1 in ('a', 'b', 'c')));
+select * from t7;
+select * from t7;
+select * from t7;
+select * from t7;
+drop table t7;
+create table t7 (c1 varchar(1) null, constraint [t7_c1_chk] check (c1 in ('a', 'b', 'c')));
+select * from t7;
+select * from t7;
+select * from t7;
+select * from t7;
+drop table t7;

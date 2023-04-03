@@ -1,0 +1,17 @@
+create table t1 (k TEXT, a TEXT, b TEXT);
+insert into t1 values ('a', 1, 'one');
+insert into t1 values ('b', 2, 'two');
+insert into t1 values ('c', 3, 'three');
+insert into t1 values ('d', 4, 'four');
+create table log (x TEXT);
+create view v1 as select k, a, b __hidden__b from t1;
+create trigger tr1 on v1 instead of update as begin begin insert into log values ((((((((('(' + cast(old.a as varchar(max))) + ',') + cast(old.__hidden__b as varchar(max))) + ')->(') + cast(new.a as varchar(max))) + ',') + cast(new.__hidden__b as varchar(max))) + ')')); end; end;;
+select * from v1;
+update v1 set a = 'xyz' where k in ('a', 'c');
+select * from log;
+delete from log;
+create table map (k TEXT, v TEXT);
+insert into map values ('b', 'twelve');
+insert into map values ('d', 'fourteen');
+select * from log;
+delete from log;

@@ -1,0 +1,17 @@
+begin try drop table t1e end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t1e end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (a hidden, b integerhidden, c hidden1);
+begin try drop table t1e end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (a HiDden, b HIDDEN, c hidden);
+begin try drop table t1e end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t2 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (a other, b other);
+insert into t1 values (1, 2);
+create table t2 (x other, y other);
+insert into t2 values (3, 4);
+select * from t2;

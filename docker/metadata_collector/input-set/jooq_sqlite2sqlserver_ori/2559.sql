@@ -1,0 +1,16 @@
+create table t1 (a other, b other);
+insert into t1 values (1, 1);
+select b, max(case when b = 'x' then a end) from t1;
+create table t2 (a other, b other, c other);
+insert into t2 values (1, 2, 3);
+insert into t2 values (1, 3, 4);
+insert into t2 values (2, 5, 6);
+insert into t2 values (2, 7, 8);
+select a, c, max(case when c = 'x' then b end) from t2 group by a;
+delete from t2;
+insert into t2 values (1, 5, 'x');
+insert into t2 values (1, 2, 3);
+insert into t2 values (1, 4, 'x');
+insert into t2 values (2, 5, 6);
+insert into t2 values (2, 7, 8);
+select a, c, max(case when c = 'x' then b end) from t2 group by a;

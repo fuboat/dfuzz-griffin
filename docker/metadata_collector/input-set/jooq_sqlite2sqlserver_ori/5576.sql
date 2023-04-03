@@ -1,0 +1,10 @@
+create table t1 (a other, b other, c other);
+insert into t1 values (5, 4, 3), (4, 8, 2), (3, 2, 1);
+create index t1ab on t1(a, b);
+create index t1b on t1(b);
+select a from t1;
+select a, c from t1;
+select b from t1;
+select a from t1;
+select a, c from t1;
+select b from t1;

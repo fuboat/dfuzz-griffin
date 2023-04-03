@@ -1,0 +1,2 @@
+ CREATE TABLE empsalary (depname varchar, empno bigint, salary int, enroll_date date);
+ CREATE VIEW empno_nulls AS SELECT depname, case empno % 2 when 1 then empno else NULL end as empno, salary, enroll_date FROM empsalary  ;

@@ -1,0 +1,11 @@
+create table t29b (a other, b other, c other, d other, e other, f other, g other, h other, i other);
+select len(f), len(g), len(h), len(i) from t29b;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (a other, b other, c other, e other, f other);
+insert into t1 values (1, 2.5, 'xyz', 0xE0C1B2A3, null);
+create table t33a (a other, b other);
+create table t33b (x other, y other);
+exec sp_rename 't33a.a', aaa, 'COLUMN';
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master where name = 'r1';

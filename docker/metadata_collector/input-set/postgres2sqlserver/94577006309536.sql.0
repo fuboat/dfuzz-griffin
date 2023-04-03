@@ -1,0 +1,12 @@
+CREATE TABLE tid_tab (a int);
+INSERT INTO tid_tab VALUES (1), (2);
+INSERT INTO tid_tab VALUES (1);
+CREATE INDEX tid_ind ON tid_tab(a);
+   CREATE TABLE tid_part ( 	a int   );
+DROP TABLE tid_part;
+CREATE VIEW tid_view_no_ctid AS SELECT a FROM tid_tab;
+DROP VIEW tid_view_no_ctid;
+INSERT INTO tid_tab VALUES (1);
+CREATE VIEW tid_view_fake_ctid AS SELECT 1 AS ctid, 2 AS a;
+DROP VIEW tid_view_fake_ctid;
+ 	DROP TABLE tid_tab;

@@ -1,0 +1,10 @@
+create table t1 (a other, b other);
+create table log (x other);
+insert into t1 values (1, 2);
+insert into t1 values (3, 4);
+create view v1 as select a, b from t1;
+create trigger tr1 on v1 instead of delete as begin begin insert into log values ('delete'); end; end;;
+create trigger tr2 on v1 instead of update as begin begin insert into log values ('update'); end; end;;
+create trigger tr3 on v1 instead of insert as begin begin insert into log values ('insert'); end; end;;
+delete from v1 where rowid = 1;
+update v1 set a = b where rowid = 2;

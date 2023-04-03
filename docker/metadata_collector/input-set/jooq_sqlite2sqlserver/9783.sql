@@ -1,0 +1,15 @@
+create table t8 (b text, c text);
+insert into t8 values ('a', 'one');
+insert into t8 values ('b', 'two');
+insert into t8 values (null, 'three');
+insert into t8 values (null, 'four');
+select ((cast(coalesce(b, 'null') as varchar(max)) + '/') + cast(c as varchar(max))) from t8 x order by x.b, x.c;
+create unique index i1 on t8(b);
+drop index i1;
+create unique index i1 on t8(b, c);
+create table t2 (a TEXT, b NOT null, c TEXT);
+create unique index t2ab on t2(a, b);
+create unique index t2ba on t2(b, a);
+select * from t2 where a = 10 order by a, b, c;
+select * from t2 where b = 10 order by a, b, c;
+select * from t2 where a is null order by a, b, c;

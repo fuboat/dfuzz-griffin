@@ -1,0 +1,16 @@
+select [This is mysqltest's connection 'master'];
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select replicate('.', (3 - 1));
+select substring_index('server_1,server_1,default,', ',', 1);
+select substring('server_1,server_1,default,', (len('server_1') + 2), 2147483647);
+select case when @@binlog_format like 'STATEMENT' then 1 when not (@@binlog_format like 'STATEMENT') then 0 end;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.ENGINES where (engine = 'myisam' and support in ('YES', 'DEFAULT', 'ENABLED'));
+select count(*) from information_schema.engines where (engine = 'ndbcluster' and support in ('YES', 'DEFAULT'));
+select count(*) from information_schema.engines where (engine = 'ndbcluster' and support in ('YES', 'DEFAULT'));

@@ -1,0 +1,11 @@
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (dummy int not null, a int, b int, primary key (dummy), unique (a)) engine innodb;
+insert into t1 values (1, 1, 1), (3, 3, 3), (5, 5, 5);
+commit;
+begin transaction;
+select * from t1 with (rowlock, updlock) where a > 2;
+begin transaction;
+select 1;
+rollback;
+rollback;
+drop table t1;

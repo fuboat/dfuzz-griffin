@@ -1,0 +1,10 @@
+drop table t1;
+create table t1 (col1 int not null, primary key (col1)) engine INNODB;
+create table t2 (col1 int not null, col2 int not null, primary key (col1), foreign key (col2) references t1 (col1)) engine INNODB;
+insert into t1 values (1), (3), (4);
+begin transaction;
+insert into t2 values (1, 3);
+begin transaction;
+insert into t1 values (2);
+drop table t2;
+drop table t1;

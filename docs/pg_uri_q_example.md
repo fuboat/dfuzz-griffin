@@ -4,6 +4,10 @@ from (select distinct metadata_isomorphism from stmt_metadata_isomorphism order 
 ```
 
 ```sql
+
+
+
+
 select iso.metadata_isomorphism, convert_from((select stmt_content from postgres.stmt natural join postgres.stmt_metadata_isomorphism where metadata_isomorphism = iso.metadata_isomorphism limit 1), 'UTF-8'), convert_from((select stmt_content from stmt natural join stmt_metadata_isomorphism where metadata_isomorphism = iso.metadata_isomorphism limit 1), 'UTF-8') 
 from (select distinct metadata_isomorphism from postgres.stmt_metadata_isomorphism natural join stmt_metadata_isomorphism order by metadata_isomorphism) as iso;
 ```

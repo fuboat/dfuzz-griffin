@@ -1,0 +1,13 @@
+create table abc (a UNIQUE, b UNIQUE, c UNIQUE);
+insert into abc values (1, 2, 3);
+insert into abc select (a + 1), (b + 1), (c + 1) from abc;
+commit;
+insert into abc values (5, 6, 7);
+insert into abc select (a + 10), (b + 10), (c + 10) from abc;
+commit;
+select * from abc;
+create table t4 (a TEXT, b TEXT);
+insert into t4 values ('Eden', 1955);
+insert into t4 values ('Macmillan', 1957);
+insert into t4 values ('Douglas-Home', 1963);
+insert into t4 values ('Wilson', 1964);

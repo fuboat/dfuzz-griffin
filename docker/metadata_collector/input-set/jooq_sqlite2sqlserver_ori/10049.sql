@@ -1,0 +1,14 @@
+create table t1 (a other, b other, c other);
+insert into t1 values (1, 2, 3);
+insert into t1 values (4, 5, 6);
+insert into t1 values (7, 8, 9, 'text');
+select * from t1 order by b;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (a other, b other);
+create table t2 (c other not null, d other, primary key (c));
+insert into t1 values (1, 2);
+insert into t1 values (2, 3);
+insert into t1 values (3, 4);
+insert into t2 values (1, 'one');
+insert into t2 values (3, 'three');
+select * from t1 left outer join t2 on a = c order by b;

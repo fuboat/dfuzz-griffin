@@ -1,0 +1,17 @@
+create table mysqltest1.t1 (a int, b int);
+create table mysqltest1.t2 (a int, b int);
+insert into mysqltest1.t1 values (1, 2), (3, 4);
+insert into mysqltest1.t2 values (5, 6), (7, 8);
+create procedure mysqltest1.pr1 as begin  select [pr1]; end;;
+grant select on mysqltest1.t1 to role2;
+select * from mysqltest1.t1;
+select a from mysqltest1.t2;
+exec mysqltest1.pr1 ;
+select * from information_schema.enabled_roles;
+grant select on mysqltest1.t1 to role1;
+select * from mysqltest1.t1;
+select a from mysqltest1.t2;
+exec mysqltest1.pr1 ;
+select * from information_schema.enabled_roles;
+select * from information_schema.enabled_roles;
+drop database mysqltest1;

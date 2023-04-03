@@ -1,0 +1,10 @@
+use d1;
+create table t (s1 int) engine innodb;
+begin transaction;
+insert into t values (1);
+grant select on t to x@y;
+begin transaction;
+insert into t values (2);
+revoke select on t from x@y;
+select * from t;
+drop database d1;

@@ -1,0 +1,10 @@
+create table t1 (a int);
+insert into t1 values (1);
+insert into t1 values (2);
+insert into t1 values (9);
+insert into t1 values (3);
+alter table t1 add b real default 4.0;
+create index t1i1 on t1(a, b);
+create table t2 (x other, y other);
+insert into t2 select * from t1;
+select * into t3 from t1;

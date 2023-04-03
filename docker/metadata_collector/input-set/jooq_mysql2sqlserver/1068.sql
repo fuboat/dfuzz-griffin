@@ -1,0 +1,14 @@
+commit;
+insert into t1 values (1, 'a');
+insert into t1 values (2, 'b');
+commit;
+drop table t1;
+select count(*) expect_0 from t1;
+drop table t1;
+create table c (id int not null, fk1 int, primary key (id)) engine InnoDB;
+begin transaction;
+insert into c values (3, 1);
+commit;
+select * from c;
+select * from c;
+drop table c;

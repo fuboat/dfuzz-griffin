@@ -1,0 +1,16 @@
+create table t1 (a TEXT, b TEXT, c TEXT);
+create table t2 (a TEXT, b TEXT, c TEXT);
+create table t3 (d TEXT, e TEXT, f TEXT);
+create view v1 as select * from t1;
+create trigger tr on t3 after insert as begin begin update t2 set a = new.d; select a, b, c from v1; end; end;;
+insert into t3 values (1, 2, 3);
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+insert into t3 values (4, 5, 6);
+create table t4 (a TEXT, b TEXT);
+create view v4 as select * from t4 where ((a = 1 and 0 <> 0) or b = 2);
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+select sql from sqlite_master where name = 'v4';

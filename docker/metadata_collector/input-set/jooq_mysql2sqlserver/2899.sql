@@ -1,0 +1,13 @@
+select @session_start_value;
+select @@session.pseudo_slave_mode;
+select @@session.pseudo_slave_mode;
+select @@pseudo_slave_mode;
+select @@session.pseudo_slave_mode;
+select @@session.pseudo_slave_mode;
+select @@session.pseudo_slave_mode;
+select @@session.pseudo_slave_mode;
+select @@session.pseudo_slave_mode;
+select @@session.pseudo_slave_mode;
+select @@session.pseudo_slave_mode;
+select @@session.pseudo_slave_mode;
+select @@session.pseudo_slave_mode;

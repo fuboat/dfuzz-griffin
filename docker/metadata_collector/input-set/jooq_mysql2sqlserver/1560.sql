@@ -1,0 +1,10 @@
+begin try drop table t2_56228 end try begin catch if error_number() != 3701 throw; end catch;
+drop function if exists bug56228;
+create global temporary table t1_56228 (c1 int identity(1, 1) not null, primary key (c1)) engine InnoDB;
+create global temporary table t2_56228 (c1 int identity(1, 1) not null, primary key (c1)) engine InnoDB;
+insert into t2_56228 values (null);
+insert into t1_56228 values (null);
+insert into t2_56228 values (null);
+drop table t1_56228;
+drop table t2_56228;
+begin try drop table t1_56228 end try begin catch if error_number() != 3701 throw; end catch;

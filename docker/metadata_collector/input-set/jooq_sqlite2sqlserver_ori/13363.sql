@@ -1,0 +1,16 @@
+create table t1 (a int not null, b int, primary key (a));
+insert into t1 values (0, 1);
+insert into t1 values (1, 1);
+insert into t1 values (2, 1);
+create index i1 on t1(b);
+select * from t1 where b >= 1;
+insert into t1 values (3, 0);
+insert into t1 values (4, 2);
+create table t2 (a int not null, b other, c other, d other, primary key (a));
+insert into t2 values (0, 1, 'hello', 0x012345);
+insert into t2 values (1, 1, 'hello', 0x012345);
+insert into t2 values (2, 1, 'hello', 0x012345);
+create index i2 on t2(b, c, d);
+select a from t2 where (b = 1 and c = 'hello' and d >= 0x012345);
+insert into t2 values (3, 1, 'hello', 0x012344);
+insert into t2 values (4, 1, 'hello', 0x012346);

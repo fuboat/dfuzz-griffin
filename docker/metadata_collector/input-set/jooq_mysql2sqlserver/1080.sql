@@ -1,0 +1,10 @@
+create table t2 (id int) engine InnoDB;
+insert into t2 values (1);
+insert into t2 values (1);
+insert into t2 values (1);
+insert into t2 values (1);
+insert into t2 values (1);
+insert into t2 select * from t2;
+insert into t2 select * from t2;
+select count(*) expect_20 from t2;
+drop table t2;

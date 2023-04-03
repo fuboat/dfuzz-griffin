@@ -1,0 +1,5 @@
+ CREATE TABLE t(a INT NULL, c INT NULL, b INT NULL, UNIQUE(a,c,b));
+  -- connection master  INSERT INTO t VALUES (1,2,4);
+ INSERT INTO t VALUES (4,3,4);
+ DELETE FROM t;
+  -- sync_slave_with_master  -- connection master DROP TABLE t;

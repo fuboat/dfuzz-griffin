@@ -1,0 +1,12 @@
+select cast('"\uaBcD"' as jsonpath);
+select cast('"\ud83d\ude04\ud83d\udc36"' as jsonpath) correct_in_utf8;
+select cast('"the Copyright \u00a9 sign"' as jsonpath) correct_in_utf8;
+select cast('"dollar \u0024 character"' as jsonpath) correct_everywhere;
+select cast('"dollar \\u0024 character"' as jsonpath) not_an_escape;
+select cast('"null \\u0000 escape"' as jsonpath) not_an_escape;
+select cast('$."\uaBcD"' as jsonpath);
+select cast('$."\ud83d\ude04\ud83d\udc36"' as jsonpath) correct_in_utf8;
+select cast('$."the Copyright \u00a9 sign"' as jsonpath) correct_in_utf8;
+select cast('$."dollar \u0024 character"' as jsonpath) correct_everywhere;
+select cast('$."dollar \\u0024 character"' as jsonpath) not_an_escape;
+select cast('$."null \\u0000 escape"' as jsonpath) not_an_escape;

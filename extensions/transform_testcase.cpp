@@ -78,6 +78,12 @@ int main(int argc, char** argv) {
         const auto & m_del = std::get<2>(tcase_info.metadatainfo)[i];
         const auto & m_use = std::get<3>(tcase_info.metadatainfo)[i];
 
+        if (m_add.rows.empty() && m_del.rows.empty() && m_use.rows.empty()) {
+            // empty?
+            // try sqlglot?
+            continue;
+        }
+
         std::string errmsg;
         std::vector<std::string> query_result;
         shell.exe_with_result(stmt, errmsg, query_result);
@@ -114,6 +120,11 @@ int main(int argc, char** argv) {
                 //           [](const auto& x, const auto& y) {
                 //               return x.stmt < y.stmt;
                 //           });
+                stmts.resize(std::unique(stmts.begin(), stmts.end(),
+                                         [](const auto& x, const auto& y) {
+                                             return x.stmt == y.stmt;
+                                         }) -
+                             stmts.begin());
                 std::random_shuffle(stmts.begin(), stmts.end());
 
                 std::cerr << "Possible stmt to replace?" << std::endl;
@@ -179,15 +190,18 @@ int main(int argc, char** argv) {
 
     std::cerr << "The testcase after translate: " << std::endl;
 
-    std::ofstream of(output_case_path);
+    if (testcase_translate.size()) {
+        std::ofstream of(output_case_path);
 
-    for (const auto& stmt : testcase_translate) {
-        const auto& stmt_after_format = UtilsString::string_to_one_line(stmt);
-        std::cerr << stmt_after_format << std::endl;
-        of << stmt_after_format << std::endl;
+        for (const auto& stmt : testcase_translate) {
+            const auto& stmt_after_format =
+                UtilsString::string_to_one_line(stmt);
+            std::cerr << stmt_after_format << std::endl;
+            of << stmt_after_format << std::endl;
+        }
+
+        of.close();
     }
-
-    of.close();
 
     return 0;
 }

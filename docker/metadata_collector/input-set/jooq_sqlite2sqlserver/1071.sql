@@ -1,0 +1,18 @@
+create table t0 (c0 UNIQUE, c1 UNIQUE);
+create trigger tr0 on t0 after delete as begin begin delete from t0; end; end;;
+insert into t0 values (1, null);
+insert into t0 values (0, null);
+select * from t0;
+create trigger tr3 on t2 after delete as begin begin delete from t2; end; end;;
+insert into t2 values (1, 1, 1);
+insert into t2 values (2, 2, 2);
+select * from t2;
+create table t1 (a TEXT, b TEXT);
+create table log (x TEXT);
+create index i1 on t1(a);
+insert into t1 values (1, 2);
+create trigger tb on t1 for update as begin begin delete from t1; end; end;;
+create trigger ta on t1 after update as begin begin insert into log values ('fired!'); end; end;;
+update t1 set b = 3;
+select * from t1;
+select * from log;

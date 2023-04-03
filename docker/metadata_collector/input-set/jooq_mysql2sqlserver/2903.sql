@@ -1,0 +1,10 @@
+create table t6 (c1 int null);
+drop table t6;
+create table t6 (c1 bigint null);
+drop table t6;
+create table t6 (c1 bigint null);
+drop table t6;
+create table t6 (c1 bigint null);
+drop table t6;
+create table t6 (c1 numeric null);
+drop table t6;

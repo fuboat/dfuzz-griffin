@@ -1,0 +1,13 @@
+rollback;
+insert into t1 values (347), (33101), (123), (45), (6);
+alter table t1 add primary key (a);
+select * from t1;
+insert into t1 values (7, 0);
+select * from t1;
+rollback;
+select * from t1;
+insert into t1 (a) values (123);
+insert into t1 values (-123, -45);
+insert into t1 (a) values (123);
+select * from t1;
+drop table t1;

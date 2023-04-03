@@ -1,0 +1,17 @@
+create table t1 (a other, b other);
+create view v1 as select * from tbl;
+select name, type from main.sqlite_master where (type in ('table', 'view') and name not like 'sqliteX_%' escape 'X');
+drop table [t1];
+drop view [v1];
+create table log (x other, a other, b other);
+create table tbl (a other, b other);
+create table t1 (a other, b other);
+create index i1 on t1(a, b);
+create trigger t1 on tbl after insert as begin begin insert into log values ('after insert', new.a, new.b); end; end;;
+create trigger i1 on tbl after delete as begin begin insert into log values ('after delete', old.a, old.b); end; end;;
+exec sp_rename t1, t2;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+insert into tbl values ('a', 'b');
+delete from tbl;
+select * from log;

@@ -1,0 +1,12 @@
+create table t1 (x other, y other);
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+insert into t1 values (1, 2);
+insert into t1 values (3, 4);
+select top 1 * from t2;
+select top 1 * from t1;
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+select * from t2;

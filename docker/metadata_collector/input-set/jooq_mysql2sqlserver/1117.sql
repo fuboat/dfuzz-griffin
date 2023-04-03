@@ -1,0 +1,10 @@
+create database db2;
+create table db2.t2A (f1 int) engine InnoDB;
+create table db2.t2B (f1 int) engine InnoDB;
+insert into db2.t2A values (2);
+insert into db2.t2B values (3);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from db2.t2A;
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from db2.t2B;
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from db2.t2A;
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from db2.t2B;
+drop schema db2;

@@ -1,0 +1,14 @@
+create table t2 (f1 int) engine MyISAM;
+create table t3 (f1 int) engine MyISAM;
+begin transaction;
+insert into t2 values (1);
+commit;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from t2;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from t2;
+insert into t2 values (1);
+rollback;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from t2;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from t2;
+insert into t1 values (4);
+commit;
+drop table t1;

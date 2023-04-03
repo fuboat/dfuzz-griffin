@@ -1,0 +1,10 @@
+create table t1 (a int not null, b int, primary key (a));
+insert into t1 (a, b) values (1, 10);
+insert into t1 (a, b) values (2, 15);
+insert into t1 (a, b) values (3, -5);
+insert into t1 (a, b) values (4, -5);
+insert into t1 (a, b) values (5, 20);
+insert into t1 (a, b) values (6, -11);
+select a, sum(b) over (order by a) abc from t1 order by 2;
+select a, sum(b) over (order by a) abc from t1 order by abc;
+select a, sum(b) over (order by a) abc from t1 order by (abc + 5);

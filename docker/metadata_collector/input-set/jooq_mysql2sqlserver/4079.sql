@@ -1,0 +1,10 @@
+create table t8 (c1 smallint identity(1, 1) not null, primary key (c1));
+drop table t8;
+create table t8 (c1 int identity(1, 1) not null, primary key (c1));
+drop table t8;
+create table t8 (c1 int identity(1, 1) not null, primary key (c1));
+drop table t8;
+create table t8 (c1 int identity(1, 1) not null, primary key (c1));
+drop table t8;
+create table t8 (c1 bigint identity(1, 1) not null, primary key (c1));
+drop table t8;

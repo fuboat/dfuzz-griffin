@@ -1,0 +1,12 @@
+create table t2 (a real);
+insert into t2 values (836627109860825358);
+select substring(a, 1, 4) from t2 where a = cast(836627109860825358 as real);
+create index i2 on t2(a);
+create table t0 (c0 other);
+create table t1 (c1 real);
+insert into t1 (c1) values (8366271098608253588);
+insert into t0 (c0) values ('a');
+select c1 from t1;
+select * from t1 where t1.c1 = cast(8366271098608253588 as real);
+select * from t0, t1 where t1.c1 = cast(8366271098608253588 as real);
+select * from t0, t1 where (t1.c1 >= cast(8366271098608253588 as real) and t1.c1 <= cast(8366271098608253588 as real));

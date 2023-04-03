@@ -1,0 +1,12 @@
+create table gist_point_tbl (id int, p point);
+create index gist_pointidx on gist_point_tbl(p);
+delete from gist_point_tbl where (id % 2) = 1;
+delete from gist_point_tbl where id > 5000;
+create table gist_tbl (b box, p point, c circle);
+create index gist_tbl_point_index on gist_tbl(p);
+drop index gist_tbl_point_index;
+create index gist_tbl_box_index on gist_tbl(b);
+drop index gist_tbl_box_index;
+create index gist_tbl_multi_index on gist_tbl(p, c);
+drop index gist_tbl_multi_index;
+drop table gist_tbl;

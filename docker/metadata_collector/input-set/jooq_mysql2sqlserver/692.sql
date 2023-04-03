@@ -1,0 +1,14 @@
+select * from performance_schema.file_instances where file_name = 'FOO';
+select FILE_NAME from performance_schema.file_instances where FILE_NAME like [%t_db_26152751%] order by FILE_NAME;
+create table t_db_26152751 (a int) engine MYISAM;
+exec sp_rename t_db_26152751, t_db_26152751_new;
+exec sp_rename t_db_26152751_new, t_db_26152751;
+alter table t_db_26152751 add b int;
+drop table t_db_26152751;
+select FILE_NAME from performance_schema.file_instances where FILE_NAME like [%t_db_26152751%] order by FILE_NAME;
+create table t_db_26152751 (a int) engine INNODB;
+exec sp_rename t_db_26152751, t_db_26152751_new;
+exec sp_rename t_db_26152751_new, t_db_26152751;
+alter table t_db_26152751 add b int;
+drop table t_db_26152751;
+select FILE_NAME from performance_schema.file_instances where FILE_NAME like [%t_db_26152751%] order by FILE_NAME;

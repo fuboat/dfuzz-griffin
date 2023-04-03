@@ -1,0 +1,10 @@
+insert into t3 (f1, f2, f3) values (6, replicate('/', 40000), replicate('<', 40000));
+select f1, len(f2), len(f3) from t3;
+select f1, right(f2, 30), right(f3, 20) from t3;
+insert into t3 values (2, replicate('!', 30), replicate('+', 30));
+update t3 set f2 = replicate('>', 40000) where f1 = 2;
+select f1, len(f2), len(f3) from t3;
+select f1, right(f2, 30), right(f3, 20) from t3;
+insert into t3 values (3, replicate('%', 40000), replicate('~', 40000));
+update t3 set f2 = (cast(f2 as varchar(max)) + replicate(',', 10)) where f1 = 3;
+select f1, right(f2, 30), right(f3, 20) from t3;

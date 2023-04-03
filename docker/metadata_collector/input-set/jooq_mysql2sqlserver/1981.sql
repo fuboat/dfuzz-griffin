@@ -1,0 +1,12 @@
+select * from t0;
+create table t2 (a varbinary(max), b varbinary(max), c as (cast(a as varchar(max)) + cast(b as varchar(max))), h varchar(10) default null) engine InnoDB;
+insert into t2 values (replicate('g', 16000), replicate('x', 16000), default, 'kk');
+insert into t2 values (replicate('a', 16000), replicate('b', 16000), default, 'mm');
+select * from t0;
+alter table t2 drop column c;
+update t2 set a = replicate('s', 6000) where a like 'aaa%';
+update t2 set a = replicate('m', 16000) where a like 'sss%';
+update t2 set a = replicate('x', 1000) where a like 'mmm%';
+create table t1 (a varchar(30), b int, a2 as a);
+drop table t1;
+truncate table t2;

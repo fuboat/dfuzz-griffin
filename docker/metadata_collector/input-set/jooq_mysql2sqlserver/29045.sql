@@ -1,0 +1,1 @@
+select [COLUMN_NAME], [EXTRA] from [INFORMATION_SCHEMA].[COLUMNS] where (TABLE_SCHEMA = 'bug22726732' and TABLE_NAME = 'part2_hash') order by ORDINAL_POSITION;

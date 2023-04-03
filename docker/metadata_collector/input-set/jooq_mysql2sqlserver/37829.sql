@@ -1,0 +1,14 @@
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end from INFORMATION_SCHEMA.PROCESSLIST where (STATE = [User lock] and INFO = [SELECT GET_LOCK('dangling', 3600)]);
+select case when 1 <= 1 then 1 when not (1 <= 1) then 0 end;

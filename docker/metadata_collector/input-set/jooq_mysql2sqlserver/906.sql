@@ -1,0 +1,11 @@
+select ('a' + replicate('.', (0 - len('a')))), ('abc' + replicate('.', (1 - len('abc')))), ('abc' + replicate('.', (2 - len('abc'))));
+select (replicate('.', (0 - len('a'))) + 'a'), (replicate('.', (1 - len('abc'))) + 'abc'), (replicate('.', (2 - len('abc'))) + 'abc');
+create table t1 (c1 varchar(10), c2 int, c3 varchar(10), ord int);
+insert into t1 values ('a', 1, null, 1);
+insert into t1 values ('a', null, '.', 2);
+insert into t1 values (null, 1, '.', 3);
+insert into t1 values ('a', -1, '.', 4);
+insert into t1 values ('a', 0, '.', 5);
+insert into t1 values ('a', 1, '.', 6);
+insert into t1 values ('a', 2, '.', 7);
+drop table t1;

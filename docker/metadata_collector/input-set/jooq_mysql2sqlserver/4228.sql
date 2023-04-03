@@ -1,0 +1,12 @@
+create table t1 (a date);
+drop table t1;
+create table t1 (a date);
+insert into t1 values ('2001-01-01');
+select * from t1;
+alter table t1 alter column a date;
+select * from t1;
+select * from t1;
+select * from t1;
+select * from t1;
+select * from t1;
+drop table t1;

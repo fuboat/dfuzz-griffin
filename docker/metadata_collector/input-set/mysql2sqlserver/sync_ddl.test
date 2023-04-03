@@ -1,0 +1,16 @@
+  CREATE TABLE t1 (         id int primary key,         value varchar(50)         );
+ CREATE UNIQUE INDEX idx1 ON t1(value);
+  TRUNCATE TABLE t1;
+  DROP TABLE t1;
+ CREATE VIEW t1 AS SELECT CONCAT('foo',NULL,'bar') AS value;
+  drop view t1;
+ CREATE TABLE t1(value VARCHAR(10) NOT NULL);
+  ALTER TABLE t1 ADD CONSTRAINT idx1 UNIQUE     (value);
+  DROP TABLE t1;
+ CREATE TABLE t1(value VARCHAR(10) NOT NULL);
+  CREATE INDEX idx1 ON t1(value);
+  drop index idx1 on t1;
+  DROP TABLE t1;
+ create table t1 (id1 int not null primary key, value varchar(100));
+  CREATE INDEX idx1 ON t1 (value);
+  DROP TABLE t1;

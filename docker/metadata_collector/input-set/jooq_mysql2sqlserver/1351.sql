@@ -1,0 +1,12 @@
+update t1 set f1 = 5 where f1 = 1;
+delete from t1 where f1 = 5;
+commit;
+drop table t1;
+update t1 set f1 = 5 where f1 = 1;
+delete from t1 where f1 = 5;
+commit;
+drop table t1;
+update t1 set f1 = 5 where f1 = 1;
+delete from t1 where f1 = 5;
+commit;
+drop table t1;

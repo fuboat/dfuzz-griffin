@@ -1,0 +1,10 @@
+select @@global.innodb_default_row_format;
+select @@global.innodb_default_row_format;
+select @@global.innodb_default_row_format;
+select @@global.innodb_default_row_format;
+select @@global.innodb_default_row_format;
+select @@global.innodb_default_row_format;
+select @@global.innodb_default_row_format;
+select @@global.innodb_default_row_format;
+select @@global.innodb_default_row_format;
+select @@global.innodb_default_row_format;

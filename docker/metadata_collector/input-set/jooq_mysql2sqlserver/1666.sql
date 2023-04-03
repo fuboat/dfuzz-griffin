@@ -1,0 +1,14 @@
+select @@global.innodb_cmp_per_index_enabled;
+select @@global.innodb_cmp_per_index_enabled;
+select @@global.innodb_cmp_per_index_enabled;
+select @@global.innodb_cmp_per_index_enabled;
+create table t (a int) engine INNODB key_block_size 8;
+insert into t values (1);
+select * from information_schema.innodb_cmp_per_index;
+select * from information_schema.innodb_cmp_per_index;
+drop table t;
+create table t (a int) engine INNODB key_block_size 8;
+insert into t values (1);
+select * from information_schema.innodb_cmp_per_index;
+select * from information_schema.innodb_cmp_per_index;
+drop table t;

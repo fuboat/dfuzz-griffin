@@ -1,0 +1,16 @@
+create table t1 (id int identity(1, 1) not null, val bigint not null) engine INNODB stats_persistent 1 stats_auto_recalc 1; create index [t1_val_idx] on t1(val);;
+begin transaction;
+delete from t1;
+rollback;
+select count(*) from t1;
+delete from t1;
+commit;
+select count(*) from t1;
+select count(*) from t2;
+select count(*) from t2;
+rollback;
+commit;
+delete from t1;
+select count(*) from t1;
+rollback;
+select count(*) from t1;

@@ -1,0 +1,13 @@
+select @@datadir;
+select @@basedir;
+select @@plugin_dir;
+select @@socket;
+select @@time_zone;
+select @@pid_file;
+select @@port;
+select @@lc_messages_dir;
+select @@mysqlx_port;
+select @@mysqlx_socket;
+select @@innodb_page_size;
+select (cast(16 as varchar(max)) + 'k');
+select @@server_id;

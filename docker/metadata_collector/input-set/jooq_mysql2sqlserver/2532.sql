@@ -1,0 +1,16 @@
+create table tx1 (c1 int, c2 varchar(30));
+create table tx2 (c1 int, c2 varchar(30));
+create table tx3 (c1 int, c2 varchar(30));
+insert into tx1 values (1, 'jim');
+insert into tx1 values (2, 'menny');
+insert into tx1 values (3, 'linda');
+insert into tx2 values (1, 'jim');
+insert into tx2 values (2, 'kris');
+insert into tx2 values (3, 'shory');
+insert into tx3 values (1, 'jim');
+insert into tx3 values (2, 'kris');
+insert into tx3 values (3, 'linda');
+drop table MINUS;
+drop table tx1;
+drop table tx2;
+drop table tx3;

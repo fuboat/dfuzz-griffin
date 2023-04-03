@@ -1,0 +1,1 @@
+truncate table performance_schema.events_transactions_history_long;

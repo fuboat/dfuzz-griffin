@@ -1,0 +1,18 @@
+commit;
+rollback;
+rollback;
+rollback;
+rollback;
+rollback;
+select ((@merge_encrypt_1 - @merge_encrypt_0) - (@merge_decrypt_1 - @merge_decrypt_0)) sort_balance, case when @merge_encrypt_1 > @merge_encrypt_0 then 1 when not (@merge_encrypt_1 > @merge_encrypt_0) then 0 end, case when @merge_decrypt_1 > @merge_decrypt_0 then 1 when not (@merge_decrypt_1 > @merge_decrypt_0) then 0 end, case when @rowlog_encrypt_1 > @rowlog_encrypt_0 then 1 when not (@rowlog_encrypt_1 > @rowlog_encrypt_0) then 0 end;
+rollback;
+rollback;
+select ((@merge_encrypt_2 - @merge_encrypt_1) - (@merge_decrypt_2 - @merge_decrypt_1)) sort_balance, ((@rowlog_encrypt_2 - @rowlog_encrypt_1) - (@rowlog_decrypt_2 - @rowlog_decrypt_1)) log_balance;
+select case when (@merge_encrypt_2 - @merge_encrypt_1) > 0 then 1 when not ((@merge_encrypt_2 - @merge_encrypt_1) > 0) then 0 end sort_encrypted, case when (@merge_decrypt_2 - @merge_decrypt_1) > 0 then 1 when not ((@merge_decrypt_2 - @merge_decrypt_1) > 0) then 0 end sort_decrypted, case when (@rowlog_encrypt_2 - @rowlog_encrypt_1) > 0 then 1 when not ((@rowlog_encrypt_2 - @rowlog_encrypt_1) > 0) then 0 end log_encrypted, case when (@rowlog_decrypt_2 - @rowlog_decrypt_1) > 0 then 1 when not ((@rowlog_decrypt_2 - @rowlog_decrypt_1) > 0) then 0 end log_decrypted;
+rollback;
+create table t1 (a int not null, b varbinary(max), primary key (a)) engine InnoDB;
+insert into t1 values (0, null);
+insert into t1 values (1, replicate('a', 10000));
+rollback;
+select * from t1;
+drop table t1;

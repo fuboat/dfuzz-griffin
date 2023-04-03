@@ -1,0 +1,12 @@
+insert into test_tab (b_str_26, a_str_13, a_str_18) values ('a', replicate('f', 4031), replicate('g', 4031));
+select 'Reducing length to 4030';
+rollback;
+select count(*) from test_tab;
+drop table test_tab;
+create global temporary table t2 (i int) engine InnoDB;
+create table t1 (i text not null) engine INNODB;
+insert into t1 (i) values (replicate('1234567890', 840));
+update t1 set i = '';
+insert into t2 values (2);
+rollback;
+drop table t2;

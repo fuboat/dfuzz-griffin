@@ -1,0 +1,10 @@
+create table t1 (x other);
+drop table t1;
+select name from sqlite_master where type = 'table';
+create table t2 (x other);
+drop table t2;
+select name from sqlite_master where type = 'index';
+create view v1 as select * from t1;
+drop view v1;
+select name from sqlite_master where type = 'view';
+select name from sqlite_master where type = 'trigger';

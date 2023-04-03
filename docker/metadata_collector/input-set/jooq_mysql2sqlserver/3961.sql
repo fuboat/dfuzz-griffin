@@ -1,0 +1,15 @@
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@global.sync_binlog;
+select @@sync_binlog;
+select @@sync_binlog;

@@ -1,0 +1,12 @@
+CREATE TABLE temp_float(f1 float);
+SELECT f1 FROM TEMP_FLOAT   ORDER BY f1;
+  CREATE TABLE temp_int4 (f1 int);
+SELECT f1 FROM TEMP_INT4   ORDER BY f1;
+CREATE TABLE temp_group (   f1 integer,   f2 integer,   f3 float );
+SELECT DISTINCT f1 AS two FROM TEMP_GROUP ORDER BY 1;
+SELECT f1 AS two, max(f3) AS max_float, min(f3) as min_float   FROM TEMP_GROUP   GROUP BY f1   ORDER BY two, max_float, min_float;
+SELECT f1 AS two, (max(f3) + 1) AS max_plus_1, (min(f3) - 1) AS min_minus_1   FROM TEMP_GROUP   GROUP BY f1   ORDER BY two, min_minus_1;
+SELECT f1 AS two,        max(f2) + min(f2) AS max_plus_min,        min(f3) - 1 AS min_minus_1   FROM TEMP_GROUP   GROUP BY f1   ORDER BY two, min_minus_1;
+DROP TABLE TEMP_INT4;
+DROP TABLE TEMP_FLOAT;
+DROP TABLE TEMP_GROUP;

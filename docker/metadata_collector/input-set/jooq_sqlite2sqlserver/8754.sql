@@ -1,0 +1,16 @@
+create table t1 (a TEXT);
+insert into t1 values ('abc'), ('def'), ('ghi');
+create table t2 (a TEXT);
+insert into t2 values ('DEF'), ('abc');
+create table t3 (a TEXT);
+insert into t3 values ('def'), ('jkl');
+select a from t1 except select a from t2 order by ((a) collate nocase);
+select a from t2 except select a from t3 order by ((a) collate nocase);
+select a from t2 except select a from t3 order by ((a) collate binary);
+select a from t2 except select a from t3 order by a;
+delete from t2;
+delete from t3;
+insert into t2 values ('ABC'), ('def'), ('GHI'), ('jkl');
+insert into t3 select lower(a) from t2;
+select ((a) collate nocase) from t2 except select a from t3 order by 1;
+select ((a) collate nocase) from t2 except select a from t3 order by ((1) collate binary);

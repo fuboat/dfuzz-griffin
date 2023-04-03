@@ -1,0 +1,13 @@
+select * from [test2].sqlite_master order by rowid;
+select * from [test2].sqlite_master order by rowid;
+create table abc (a TEXT, b TEXT, c TEXT);
+create table def (d TEXT, e TEXT, f TEXT);
+insert into abc values ('i', 'ii', 'iii');
+insert into def values ('I', 'II', 'III');
+insert into abc values ('iv', 'v', 'vi');
+create table ghi (g TEXT, h TEXT, i TEXT);
+insert into def values ('IV', 'V', 'VI');
+select * from [test2].sqlite_master where (tbl_name = 'ghi' and type <> 'trigger') order by rowid;
+select * from [test2].sqlite_master where (tbl_name = 'ghi' and type <> 'trigger') order by rowid;
+select ('test.db:' + cast(name as varchar(max))) from sqlite_master union all select ('test2.db:' + cast(name as varchar(max))) from test2.sqlite_master;
+create table jkl (j TEXT, k TEXT, l TEXT);

@@ -1,0 +1,11 @@
+select @start_value;
+select @@global.event_scheduler;
+select @@global.event_scheduler;
+select @@global.event_scheduler;
+select @@global.event_scheduler;
+select @@global.event_scheduler;
+select @@global.event_scheduler;
+select @@global.event_scheduler;
+select @@global.event_scheduler;
+select case when @@event_scheduler = @@global.event_scheduler then 1 when not (@@event_scheduler = @@global.event_scheduler) then 0 end;
+select @@global.event_scheduler;

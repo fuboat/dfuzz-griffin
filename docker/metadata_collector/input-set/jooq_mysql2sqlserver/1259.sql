@@ -1,0 +1,13 @@
+create table t2 (f1 int) engine InnoDB;
+begin transaction;
+insert into t2 values (1);
+commit;
+select count(*) EXPECT_1 from t2;
+insert into t2 values (2);
+rollback;
+select count(*) EXPECT_1 from t2;
+drop table t2;
+create table t2 (f2 int not null, primary key (f2)) engine InnoDB;
+begin transaction;
+insert into t2 values (1);
+commit;

@@ -1,0 +1,17 @@
+create table t1 (i1 int identity(1, 1) not null, c1 int, primary key (i1)) engine innodb;
+create table t2 (i1 int identity(1, 1) not null, c2 int, primary key (i1)) engine innodb;
+create table t3 (i1 int identity(1, 1) not null, a int, primary key (i1)) engine innodb;
+insert into t1 (c1) values (11), (12);
+insert into t2 (c2) values (13), (14);
+create view v16 as select c1, c2 from t1, t2;
+insert into v16 (c1) values (15), (16);
+insert into v16 (c2) values (17), (18);
+insert into v16 (c1) values (19), (20);
+insert into v16 (c2) values (21), (22);
+insert into v16 (c1) values (23), (24);
+insert into v16 (c1) values (25), (26);
+commit;
+drop table t1;
+drop table t2;
+drop table t3;
+drop view v16;

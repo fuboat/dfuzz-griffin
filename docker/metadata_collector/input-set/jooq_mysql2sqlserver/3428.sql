@@ -1,0 +1,10 @@
+create table t1 (a int identity(1, 1) not null, b int, primary key (a)); create index [t1_b_idx] on t1(b);;
+insert into t1 (a) values (1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+insert into t1 (a) select null from t1;
+insert into t1 (a) select null from t1;
+insert into t1 (a) select null from t1;
+insert into t1 (a) select null from t1;
+insert into t1 (a) select null from t1;
+insert into t1 (a) select null from t1;
+insert into t1 (a) select null from t1;
+insert into t1 (a) select null from t1;

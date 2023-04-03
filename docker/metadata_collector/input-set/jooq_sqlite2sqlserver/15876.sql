@@ -1,0 +1,14 @@
+create table t1 (a int);
+insert into t1 values (0), (3);
+create table t2 (b int, c int, unique (b));
+insert into t2 values (1, 4), (0, 5);
+select * from t1 where exists (select 1 from t2 where (c = a and b is not distinct from a));
+select * from t1 where exists (select 1 from t2 where (a = c and a is not distinct from b));
+select * from t1 where exists (select 1 from t2 where (a = c and b is not distinct from a));
+select * from t1 where exists (select 1 from t2 where (c = a and a is not distinct from b));
+create table t3 (a int not null, b TEXT, primary key (a));
+insert into t3 (a, b) values (1, 2), (5, 5), (7, 11);
+select * from t3 where (a = b and a = '5');
+select * from t3 where (a = b and a = '4');
+select * from t3 where (a = b and a = '7');
+select * from t3 where (a = b and a = '5x');

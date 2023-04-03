@@ -1,0 +1,5 @@
+CREATE TABLE node(node_id INTEGER PRIMARY KEY);
+CREATE TABLE edge(node_from INT, node_to INT);
+CREATE TABLE sub_nodes(node_id INTEGER PRIMARY KEY);
+CREATE INDEX edge_from_to ON edge(node_from,node_to);
+CREATE INDEX edge_to_from ON edge(node_to,node_from);

@@ -1,0 +1,10 @@
+begin try drop table parttab end try begin catch if error_number() != 3701 throw; end catch;
+create table parttab1 (key int not null, col1 text, col2 text, primary key (key));
+create table parttab2 (key int not null, col1 text, col2 text, primary key (key));
+insert into parttab (key, col1, col2) values (1, 'a', 'b');
+drop table parttab;
+begin try drop table parttab end try begin catch if error_number() != 3701 throw; end catch;
+create table parttab1 (key int not null, col1 text, col2 text, primary key (key));
+create table parttab2 (key int not null, col1 text, col2 text, primary key (key));
+insert into parttab (key, col1, col2) values (1, 'a', 'b');
+drop table parttab;

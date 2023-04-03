@@ -1,0 +1,10 @@
+create table t1 (c1 TEXT);
+create table t0 (c0 TEXT);
+insert into t0 (c0) values (0);
+create index t1x on t1(0) where null in (c1);
+drop table t0;
+drop table t1;
+create table t0 (aa TEXT);
+create table t1 (bb TEXT);
+insert into t0 (aa) values (1);
+insert into t1 (bb) values (1);

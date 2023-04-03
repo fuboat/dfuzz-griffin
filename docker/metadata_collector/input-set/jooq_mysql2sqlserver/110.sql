@@ -1,0 +1,16 @@
+select @start_value;
+select @@autocommit;
+select case when @@autocommit = 1 then 1 when not (@@autocommit = 1) then 0 end;
+select @@autocommit;
+select @@autocommit;
+select @@global.autocommit;
+select @@autocommit;
+select @@autocommit;
+select @@autocommit;
+select @@autocommit;
+select case when @@autocommit = @@local.autocommit then 1 when not (@@autocommit = @@local.autocommit) then 0 end;
+select case when @@local.autocommit = @@session.autocommit then 1 when not (@@local.autocommit = @@session.autocommit) then 0 end;
+select case when @@autocommit = @@local.autocommit then 1 when not (@@autocommit = @@local.autocommit) then 0 end;
+select case when @@session.autocommit = @@autocommit then 1 when not (@@session.autocommit = @@autocommit) then 0 end;
+select @@autocommit;
+select @@global.autocommit;

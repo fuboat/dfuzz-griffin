@@ -1,0 +1,11 @@
+create table t1 (a other, b other, c other);
+insert into t1 values (673, 'stone', 'philips');
+select * from t1;
+update t1 set a = 537;
+update t1 set a = 948;
+update t1 set a = 537;
+update t1 set a = 107;
+update t1 set b = 'magpie';
+update t1 set c = 'jaguar';
+update t1 set c = 'jaguar';
+update t1 set c = 'jaguar';

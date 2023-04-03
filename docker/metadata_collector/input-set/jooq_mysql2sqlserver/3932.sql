@@ -1,0 +1,11 @@
+select * from performance_schema.setup_actors;
+select * from performance_schema.setup_objects;
+update performance_schema.setup_objects set OBJECT_NAME = 'myobject';
+delete from performance_schema.setup_objects;
+select * from performance_schema.setup_actors;
+delete from performance_schema.setup_actors;
+truncate table performance_schema.events_stages_history_long;
+truncate table performance_schema.events_statements_history_long;
+truncate table performance_schema.events_waits_history_long;
+truncate table performance_schema.setup_objects;
+truncate table performance_schema.setup_actors;

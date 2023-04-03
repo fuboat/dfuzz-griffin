@@ -1,0 +1,15 @@
+select @start_global_value;
+select @@global.innodb_ft_enable_stopword;
+select case when @@session.innodb_ft_enable_stopword in (0, 1) then 1 when not (@@session.innodb_ft_enable_stopword in (0, 1)) then 0 end;
+select @@session.innodb_ft_enable_stopword;
+select @@global.innodb_ft_enable_stopword;
+select @@session.innodb_ft_enable_stopword;
+select @@global.innodb_ft_enable_stopword;
+select @@session.innodb_ft_enable_stopword;
+select @@global.innodb_ft_enable_stopword;
+select @@session.innodb_ft_enable_stopword;
+select @@global.innodb_ft_enable_stopword;
+select @@session.innodb_ft_enable_stopword;
+select @@global.innodb_ft_enable_stopword;
+select @@session.innodb_ft_enable_stopword;
+select @@global.innodb_ft_enable_stopword;

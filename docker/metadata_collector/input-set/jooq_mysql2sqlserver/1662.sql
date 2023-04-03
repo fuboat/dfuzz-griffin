@@ -1,0 +1,9 @@
+select @orig;
+select @@global.innodb_checksum_algorithm;
+select @@global.innodb_checksum_algorithm;
+select @@global.innodb_checksum_algorithm;
+select @@global.innodb_checksum_algorithm;
+select @@global.innodb_checksum_algorithm;
+select @@global.innodb_checksum_algorithm;
+select @@global.innodb_checksum_algorithm;
+select @@global.innodb_checksum_algorithm;

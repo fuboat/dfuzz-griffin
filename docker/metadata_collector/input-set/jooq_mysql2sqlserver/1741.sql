@@ -1,0 +1,12 @@
+drop table t1;
+create table t1 (a int, b int, unique (a)) engine innodb;
+drop table t1;
+create table t1 (a int not null, b int, primary key (a)) engine innodb;
+create table t2 (a int, b int, constraint a foreign key (a) references t1 (a)) engine innodb;
+drop table t1;
+drop table t1;
+drop table t1;
+create table t1 (a int not null, b int, primary key (a)) engine innodb; create index [t1_b_idx] on t1(b);;
+drop table t1;
+drop table t1;
+drop table t1;

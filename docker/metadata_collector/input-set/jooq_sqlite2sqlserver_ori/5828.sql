@@ -1,0 +1,14 @@
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+create table t1 (x other);
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+create table t2 (a other, b other);
+select * from [vacuum_db].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+create index t1i1 on t1(x);
+select * from [vacuum_db].sqlite_master where (name = 't1i1' and type = 'index') order by rowid;
+select * from [vacuum_db].sqlite_master where (name = 't1i1' and type = 'index') order by rowid;
+create index t2i1 on t2(b);
+select * from [vacuum_db].sqlite_master where (name = 't2i1' and type = 'index') order by rowid;
+select * from [vacuum_db].sqlite_master where (name = 't2i1' and type = 'index') order by rowid;

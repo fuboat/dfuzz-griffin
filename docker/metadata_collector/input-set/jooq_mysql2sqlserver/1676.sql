@@ -1,0 +1,13 @@
+create table t1 (a int not null) engine innodb default charset latin1;
+insert into t2 values (1), (2), (3), (4), (5), (6), (7);
+commit;
+delete from t2;
+commit;
+commit;
+commit;
+delete from t2;
+commit;
+commit;
+select * from t1;
+drop table t1;
+drop table t2;

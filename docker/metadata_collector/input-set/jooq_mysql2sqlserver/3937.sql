@@ -1,0 +1,2 @@
+truncate table performance_schema.events_statements_summary_by_digest;
+select digest, digest_text from performance_schema.events_statements_current;

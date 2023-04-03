@@ -1,0 +1,13 @@
+select @@global.character_set_database;
+select @@session.character_set_database;
+select @@session.character_set_database;
+select @@session.character_set_database;
+create database db1;
+use db1;
+create table t1 (a int, b varchar(40));
+drop table t1;
+drop database db1;
+create database csdb;
+use csdb;
+drop database csdb;
+select @@character_set_database;

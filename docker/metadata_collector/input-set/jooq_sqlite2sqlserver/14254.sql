@@ -1,0 +1,16 @@
+create table t1 (a TEXT, b TEXT, c TEXT);
+insert into t1 values (1, 1, 1);
+insert into t1 values (2, 2, 2);
+select * from t1 where exists (select [alias_1].[v0], [alias_1].[v1] from (select count(*) [v0], 0 [v1] from t1) [alias_1] where (0 = [alias_1].[v0] and 0 = [alias_1].[v1]));
+select * from t1 where exists (select [alias_1].[v0], [alias_1].[v1] from (select count(*) [v0], 0 [v1] from t1) [alias_1] where (2 = [alias_1].[v0] and 0 = [alias_1].[v1]));
+select count(*), max(a) over () from t1 group by c;
+select sum(a), max(b) over () from t1;
+create table t2 (a TEXT, b TEXT);
+insert into t2 values ('a', 1);
+insert into t2 values ('a', 2);
+insert into t2 values ('a', 3);
+insert into t2 values ('b', 4);
+insert into t2 values ('b', 5);
+insert into t2 values ('b', 6);
+select a, sum(b), sum(sum(b)) over (order by a) from t2 group by a;
+select sum(b), sum(sum(b)) over (order by a) from t2;

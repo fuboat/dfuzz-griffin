@@ -1,0 +1,10 @@
+create table t1 (x TEXT);
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [vacuum_db].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+delete from t1;
+commit;
+create table t2 (x TEXT);
+delete from t1;
+commit;

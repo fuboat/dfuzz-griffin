@@ -1,0 +1,12 @@
+create global temporary table t2 (x other, y other);
+select * from [temp].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'r1') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'r1') order by rowid;
+select * from t2;
+delete from t2;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'r1') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'r1') order by rowid;
+select * from t2;
+drop table t2;
+create table t2 (x other, y other);

@@ -1,0 +1,11 @@
+create table comment (comment int);
+select comment from comment;
+select comment comment from comment comment;
+drop table comment;
+create table password (password int);
+select password from password password;
+drop table password;
+create table role (role int);
+select role from role role;
+drop table role;
+create table t2 (id2 int not null, data2 int, primary key (id2));

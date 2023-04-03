@@ -1,0 +1,18 @@
+create table t1 (a other, b other);
+insert into t1 values (1, null);
+insert into t1 values (2, -1);
+insert into t1 values (3, 0);
+insert into t1 values (4, 1);
+insert into t1 values (5, -2147483648);
+insert into t1 values (6, 2147483647);
+insert into t1 values (7, -9223372036854775808);
+insert into t1 values (8, 9223372036854775807);
+insert into t1 values (9, -1.0);
+insert into t1 values (10, 0.0);
+insert into t1 values (11, 1.0);
+insert into t1 values (12, '');
+insert into t1 values (13, '1');
+insert into t1 values (14, 'one');
+insert into t1 values (15, 0xABCD0123);
+insert into t1 values (16, 0x4567CDEF);
+select a, b from t1 order by a;

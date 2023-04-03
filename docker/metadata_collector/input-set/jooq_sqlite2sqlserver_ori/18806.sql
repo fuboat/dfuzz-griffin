@@ -1,0 +1,16 @@
+create table abc (a other, b other, c other);
+create table log (msg other);
+insert into log values ('xSync');
+select * from log;
+create table newtab (d other, e other, f other);
+select name from sqlite_master order by name;
+drop table newtab;
+select * from [db2].sqlite_master order by rowid;
+select * from [db2].sqlite_master order by rowid;
+create table db2.stuff (description other, shape other, color other);
+select * from [db2].sqlite_master where (tbl_name = 'stuff' and type <> 'trigger') order by rowid;
+select * from [db2].sqlite_master where (tbl_name = 'stuff' and type <> 'trigger') order by rowid;
+insert into db2.stuff values ('abc', 'square', 'green');
+select * from stuff;
+create table def (d other, e other, f other);
+select name from sqlite_master order by name;

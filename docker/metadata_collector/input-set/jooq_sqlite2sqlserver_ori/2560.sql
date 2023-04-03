@@ -1,0 +1,13 @@
+create table t1 (a other, b other, c other);
+insert into t1 values ('a', 0, 5);
+insert into t1 values ('a', 1, 10);
+insert into t1 values ('a', 0, 15);
+insert into t1 values ('b', 0, 5);
+insert into t1 values ('b', 1, 1000);
+insert into t1 values ('c', 0, 1);
+insert into t1 values ('c', 1, 2);
+insert into t1 values ('c', 0, 3);
+select avg(case when b <> 1 then c end) h from t1 group by a order by h;
+select avg(case when b <> 1 then c end) h from t1 group by a order by (h + 1.0);
+select a, avg(case when b <> 1 then c end) h from t1 group by a order by avg(c);
+select a, avg(case when b <> 1 then c end) from t1 group by a order by 2;

@@ -1,0 +1,12 @@
+create table t1 (id int);
+select @cnt;
+insert into t1 values (1), (2), (3);
+select @cnt;
+select @cnt;
+select @cnt;
+select @cnt;
+select @cnt;
+select @cnt;
+select @cnt;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+drop procedure if exists proc2;

@@ -1,0 +1,15 @@
+create table unlocked.t1 (a int not null, primary key (a)) engine INNODB stats_persistent 0;
+create database locked;
+create table locked.t1 (a int not null, primary key (a)) engine INNODB stats_persistent 1;
+create table innodb_stats_drop_locked (c int) engine INNODB stats_persistent 1; create index c_key on innodb_stats_drop_locked(c);;
+select table_name from mysql.innodb_table_stats with (rowlock, updlock) where table_name = 'innodb_stats_drop_locked';
+select table_name from mysql.innodb_index_stats with (rowlock, updlock) where table_name = 'innodb_stats_drop_locked';
+drop database unlocked;
+commit;
+drop database locked;
+select table_name from mysql.innodb_index_stats where table_name = 'innodb_stats_drop_locked';
+drop index c_key on innodb_stats_drop_locked;
+select table_name from mysql.innodb_index_stats where table_name = 'innodb_stats_drop_locked';
+drop table innodb_stats_drop_locked;
+select table_name from mysql.innodb_table_stats where table_name = 'innodb_stats_drop_locked';
+select table_name from mysql.innodb_index_stats where table_name = 'innodb_stats_drop_locked';

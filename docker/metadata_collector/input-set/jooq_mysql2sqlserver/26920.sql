@@ -1,0 +1,18 @@
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.ENGINES where (engine = 'myisam' and support in ('YES', 'DEFAULT', 'ENABLED'));
+select len('1');
+select replicate(' ', 1);
+select ' ';
+select @@GLOBAL.GTID_MODE;
+select @@GLOBAL.BINLOG_FORMAT;
+select newid();
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select substring('1', 1, 1);
+select substring('1', 2, 2147483647);
+select replicate('.', (1 - 1));
+select substring_index('master,', ',', 1);
+select substring('master,', (len('master') + 2), 2147483647);

@@ -1,0 +1,2 @@
+truncate table performance_schema.events_statements_summary_by_digest;
+truncate table performance_schema.events_statements_summary_by_digest;

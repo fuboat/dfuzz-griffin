@@ -1,0 +1,10 @@
+create table t2 (B varbinary(max));
+select rowid from t2;
+drop table t2;
+commit;
+create table t3 (a int, b text, unique (a));
+insert into t3 values (1, 'aaaaaaaaaaaaaaaaaaaa');
+insert into t3 values (2, 'bbbbbbbbbbbbbbbbbbbb');
+insert into t3 values (3, 'cccccccccccccccccccc');
+insert into t3 values (4, 'dddddddddddddddddddd');
+insert into t3 values (5, 'eeeeeeeeeeeeeeeeeeee');

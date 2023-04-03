@@ -1,0 +1,10 @@
+create table t1 (a TEXT, b TEXT);
+create table t2 (c TEXT, d NOT null);
+with x(i) as (select 1 union all select (i + 1) from x where i < 1000) insert into t1 select i, i from x;
+insert into t2 select * from t1;
+select * from (select * from t2) [alias_30307930] where d is null;
+select * from (select * from t2) [alias_30307930] where c is null;
+select * from t2 where d is null;
+select * from t2 where c is null;
+select count(*) from t2 where exists (select case when t2.d is null then 1 else 0 end from t1 where t1.a = 450);
+select count(*) from t2 where exists (select case when t2.c is null then 1 else 0 end from t1 where t1.a = 450);

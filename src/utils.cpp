@@ -1318,7 +1318,7 @@ int count_sub_str(const std::string & S, const std::string & T) {
   return ret;
 }
 
-void split_statements_smart(string const & stmts, vector<string> & result, int max_semicolon_count) {
+void split_statements_smart_v0(string const & stmts, vector<string> & result, int max_semicolon_count) {
 
   // first step: split by ';'
 
@@ -1352,6 +1352,31 @@ void split_statements_smart(string const & stmts, vector<string> & result, int m
     result.push_back(stmt_to_insert);
   }
 
+}
+
+
+void split_statements_smart(string const & stmts, vector<string> & result, int max_semicolon_count) {
+
+  // zero step: split by '\0'?
+
+  vector<std::string> stmts_by_zero;
+
+  split_statements_simple(stmts, stmts_by_zero, '\0');
+
+  if (stmts_by_zero.size() > 1) {
+    result.clear();
+
+    for (auto & stmt : stmts_by_zero) {
+      if (stmt.size() > 0 && stmt.back() == '\0') {
+        result.push_back(std::move(stmt));
+        result.back().pop_back();
+      }
+    }
+  } else {
+    // otherwise: split by ';'.
+
+    split_statements_smart_v0(stmts, result, max_semicolon_count);
+  }
 }
 
 void split_statements_simple(const char * begin, const char * end, vector<string> & result, char split_char) {

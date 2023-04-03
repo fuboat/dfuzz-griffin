@@ -1,0 +1,10 @@
+select count(@@GLOBAL.binlog_row_metadata);
+select @@GLOBAL.binlog_row_metadata;
+select @@GLOBAL.binlog_row_metadata;
+select @@GLOBAL.binlog_row_metadata;
+select @@GLOBAL.binlog_row_metadata;
+select @@GLOBAL.binlog_row_metadata;
+select @@GLOBAL.binlog_row_metadata;
+select @@GLOBAL.binlog_row_metadata;
+select @@GLOBAL.binlog_row_metadata;
+select @@GLOBAL.binlog_row_metadata;

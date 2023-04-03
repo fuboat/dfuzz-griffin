@@ -1,0 +1,15 @@
+create table t2 (f1 int) engine InnoDB;
+create table t3 (f1 int) engine InnoDB;
+create table t4 (f1 int) engine InnoDB;
+begin transaction;
+insert into t1 values (1);
+begin transaction;
+insert into t2 values (1);
+begin transaction;
+insert into t3 values (1);
+begin transaction;
+insert into t4 values (1);
+commit;
+commit;
+commit;
+commit;

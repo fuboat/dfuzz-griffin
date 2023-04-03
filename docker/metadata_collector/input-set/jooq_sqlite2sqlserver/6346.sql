@@ -1,0 +1,10 @@
+select * from t1;
+create table t2 (x TEXT, y TEXT, z TEXT);
+insert into t2 values (11, 12, 13), (21, 'b', 'c'), (31, 'b-value', cast(4.75 as numeric));
+select *, '|' from t1;
+create table t4 (a int, b int default 1234, c int default -16);
+create unique index t4a on t4(a);
+insert into t4 (a, b, c) values (1, 2, 3);
+select * from t4;
+delete from t4;
+insert into t4 values (1, 2, 3), (4, 5, 6), (7, 8, 9);

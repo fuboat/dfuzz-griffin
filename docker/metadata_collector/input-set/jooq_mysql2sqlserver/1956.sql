@@ -1,0 +1,17 @@
+create table t1 (pk int not null, fk int, primary key (pk), foreign key (fk) references t1 (pk)) engine INNODB;
+drop table t1;
+create table t1 (pk int not null, primary key (pk)) engine INNODB;
+create table t2 (fk int not null, foreign key (fk) references t1 (pk)) engine INNODB;
+create table t3 (pk int not null, fk int, primary key (pk), foreign key (fk) references t1 (pk)) engine INNODB;
+truncate table t1;
+truncate table t2;
+truncate table t3;
+truncate table t2;
+truncate table t3;
+truncate table t1;
+select AUTO_INCREMENT from INFORMATION_SCHEMA.TABLES where table_name = 't1';
+select AUTO_INCREMENT from INFORMATION_SCHEMA.TABLES where table_name = 't1';
+create table t1 (f2 int, f4 int, foreign key (f4) references t3 (f4)) engine InnoDB; create index [t1_f2_idx] on t1(f2);;
+create table t2 (f2 int, foreign key (f2) references t1 (f2)) engine InnoDB;
+create table t2 (id int not null, primary key (id)) engine InnoDB;
+truncate table t2;

@@ -1,0 +1,16 @@
+create table t1 (x TEXT);
+insert into t1 (x) values ('X');
+create table t2 (c TEXT, d TEXT);
+create index t2dc on t2(d, c);
+select c from t1 left outer join t2 on d = null order by d, iif(c is not null, 0, 1), c;
+insert into t2 (c, d) values (5, 'X'), (6, 'Y'), (7, 'Z'), (3, 'A'), (4, 'B');
+select c from t1 left outer join t2 on d = x order by d, iif(c is not null, 0, 1), c;
+update t2 set d = 'X';
+update t2 set c = null where c = 6;
+select c from t1 left outer join t2 on d = x order by iif(d is not null, 1, 0), d, iif(c is not null, 1, 0), c;
+select c from t1 left outer join t2 on d = x order by iif(d is not null, 0, 1), d, iif(c is not null, 0, 1), c;
+select c from t1 left outer join t2 on d = x order by iif(c is not null, 0, 1), c;
+select c from t1 left outer join t2 on d = x order by iif(d is not null, 0, 1), d, iif(c is not null, 0, 1), c;
+insert into t1 (x) values (null), ('Y');
+select x, c, d, '|' from t1 left outer join t2 on d = x order by iif(d is not null, 0, 1), d, iif(c is not null, 0, 1), c;
+select x, c, d, '|' from t1 left outer join t2 on d = x order by iif(d is not null, 0, 1), d, iif(c is not null, 0, 1), c;

@@ -1,0 +1,11 @@
+create table t1 (x int not null, y TEXT, primary key (x));
+insert into t1 values (1, 0);
+insert into t1 values (2, 1);
+insert into t1 values (3, 0);
+insert into t1 values (4, 1);
+insert into t1 values (5, 0);
+insert into t1 values (6, 1);
+insert into t1 values (7, 0);
+insert into t1 values (8, 1);
+delete from t1 where y = 1;
+select x from t1;

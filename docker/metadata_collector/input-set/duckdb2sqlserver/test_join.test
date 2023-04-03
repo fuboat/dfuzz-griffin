@@ -1,0 +1,12 @@
+ CREATE TABLE test (a INTEGER, b INTEGER);
+ INSERT INTO test VALUES (11, 1), (12, 2), (13, 3)  ;
+ CREATE TABLE test2 (b INTEGER, c INTEGER);
+ SELECT a, test.b, c FROM test, test2 WHERE test.b = test2.b ORDER BY c;
+ SELECT a, test.b, c FROM test, test2 WHERE test.b=test2.b AND test.a-1=test2.c ;
+ SELECT a, (SELECT test.a), c FROM test, test2 WHERE test.b = test2.b ORDER BY c;
+ SELECT a, test.b, c FROM test INNER JOIN test2 ON test.b = test2.b ORDER BY c;
+ SELECT a, test.b, c FROM test INNER JOIN test2 ON test2.b = test.b ORDER BY c;
+ SELECT a, test.b, c FROM test INNER JOIN test2 ON test2.b = test.b and test.b = 2;
+ SELECT a, test.b, c FROM test INNER JOIN test2 ON test2.b = test.b and 2 = 2 ORDER BY c;
+ SELECT a, test.b, c FROM test INNER JOIN test2 ON test.b = 2 ORDER BY c;
+ SELECT a, test.b, c FROM test INNER JOIN test2 ON NULL = 2;

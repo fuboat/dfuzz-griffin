@@ -1,0 +1,15 @@
+ create table t1 (i int);
+ create table t2 (i int);
+ insert into t1 values(1);
+ truncate table t1;
+ select count(*) from t1;
+ insert into t1 values(2);
+ select count(*) from t1;
+ truncate table t1;
+ select count(*) from t1;
+ insert into t1 values(3);
+ select count(*) from t1;
+ insert into t1 values(4);
+ select * from t1;
+ select count(*) from t1;
+ drop table t1,t2;

@@ -1,0 +1,11 @@
+create table t1 (a other, b other);
+select * from [db2].sqlite_master order by rowid;
+select * from [db2].sqlite_master order by rowid;
+select * from [db2].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [db2].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+insert into t1 values (1, 2);
+commit;
+insert into t1 values (3, 4);
+commit;
+insert into t1 values (5, 6);
+commit;

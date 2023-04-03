@@ -1,0 +1,16 @@
+create table t1 (x other);
+insert into t1 values (1), (4), (6), (7), (8), (9), (11), (11), (11);
+insert into t1 values (null), (null);
+create table t2 (x other);
+insert into t2 select (x + 0.0) from t1 order by rand();
+update t1 set x = '50' where x is null;
+rollback;
+update t1 set x = 0x3530 where x is null;
+update t1 set x = null;
+update t1 set x = 12345 where rowid = 5;
+delete from t1;
+insert into t1 select (x + 0.0) from t2;
+update t1 set x = (1E300 * 1E300) where rowid = 5;
+update t1 set x = (-1E300 * 1E300) where rowid = 5;
+create table t3 (x other);
+select count(*) from t3;

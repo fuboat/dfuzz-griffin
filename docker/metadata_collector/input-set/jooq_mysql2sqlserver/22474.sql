@@ -1,0 +1,16 @@
+select [This is mysqltest's connection 'server_1_1'];
+select substring('000', 1, 1);
+select substring('000', 2, 2147483647);
+select substring('|||', 1, (charindex('|', '|||') - 1));
+select substring('|||', (charindex('|', '|||') + 1), 2147483647);
+select substring('|||', 1, (charindex('|', '|||') - 1));
+select substring('|||', (charindex('|', '|||') + 1), 2147483647);
+select substring('011', 1, 1);
+select substring('011', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select replicate('.', (3 - 1));
+select substring_index('server_2,default,default,', ',', 1);
+select substring('server_2,default,default,', (len('server_2') + 2), 2147483647);

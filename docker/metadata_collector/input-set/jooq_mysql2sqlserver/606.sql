@@ -1,0 +1,11 @@
+select @@global.default_storage_engine;
+select @@global.default_storage_engine;
+select @@global.default_storage_engine;
+select @@global.default_storage_engine;
+select @@session.default_storage_engine;
+select @@session.default_storage_engine;
+select @@session.default_storage_engine;
+select @@session.default_storage_engine;
+select case when @@default_storage_engine = @@local.default_storage_engine then 1 when not (@@default_storage_engine = @@local.default_storage_engine) then 0 end;
+select case when @@local.default_storage_engine = @@session.default_storage_engine then 1 when not (@@local.default_storage_engine = @@session.default_storage_engine) then 0 end;
+select @@default_storage_engine;

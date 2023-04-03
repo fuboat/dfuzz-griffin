@@ -1,0 +1,11 @@
+create index i1 on t1(a);
+insert into t1 values (' 1x');
+insert into t1 values (' 1-');
+select * from t1 where a like ' 1%';
+select * from t1 where a like ' 1-';
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;
+create table t1 (id int not null, x text, primary key (id));
+insert into t1 values (1, 'abcde'), (2, 'abc_'), (3, 'abc__'), (4, 'abc%'), (5, 'abc%%');
+select id from t1 where x like 'abc%%' escape '%';
+select id from t1 where x like 'abc__' escape '_';
+select case when 'x' like '%' escape '_' then 1 when not ('x' like '%' escape '_') then 0 end;

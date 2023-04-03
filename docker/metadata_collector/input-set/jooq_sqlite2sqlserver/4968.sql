@@ -1,0 +1,18 @@
+create table t1 (PrimaryKey TEXT, flagA TEXT, columnA TEXT);
+insert into t1 values (1, 0, 'ValueA');
+insert into t1 values (2, 0, 'ValueA');
+insert into t1 values (3, 0, 'ValueB');
+insert into t1 values (4, 0, 'ValueB');
+select rowid, * from t1;
+select rowid, * from t1 where (columnA = 'ValueA' and flagA = 0);
+select rowid, * from t1 where PrimaryKey = 1;
+select rowid, * from t1 where PrimaryKey = 2;
+select rowid, * from t1 where (columnA = 'ValueB' and flagA = 0);
+select rowid, * from t1 where PrimaryKey = 3;
+select rowid, * from t1 where PrimaryKey = 4;
+select rowid, * from t1 where (flagA = 0 and columnA = 'ValueA');
+select rowid, * from t1 where PrimaryKey = 1;
+select rowid, * from t1 where PrimaryKey = 2;
+select rowid, * from t1 where (flagA = 0 and columnA = 'ValueB');
+select rowid, * from t1 where PrimaryKey = 3;
+select rowid, * from t1 where PrimaryKey = 4;

@@ -1,0 +1,11 @@
+create table songs (songid TEXT, artist TEXT, timesplayed TEXT);
+insert into songs values (1, 'one', 1);
+insert into songs values (2, 'one', 2);
+insert into songs values (3, 'two', 3);
+insert into songs values (4, 'three', 5);
+insert into songs values (5, 'one', 7);
+insert into songs values (6, 'two', 11);
+select distinct artist, sum(timesplayed) total from songs group by lower(artist);
+select distinct artist, sum(timesplayed) total from songs group by lower(artist) order by (select 0) offset 1 rows fetch next 1 rows only;
+select distinct artist, sum(timesplayed) total from songs group by lower(artist) order by (select 0) offset 1 rows fetch next 2 rows only;
+select distinct artist, sum(timesplayed) total from songs group by lower(artist) order by (select 0) offset 2 rows fetch next -1 rows only;

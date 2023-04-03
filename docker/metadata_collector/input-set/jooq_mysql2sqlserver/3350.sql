@@ -1,0 +1,16 @@
+begin try drop table t11 end try begin catch if error_number() != 3701 throw; end catch;
+create table t2 (s char(20));
+insert into t2 values ('five');
+create table t1 (m int);
+insert into t1 values (15), (16), (17);
+update t1 set m = 20 where m = 16;
+delete from t1 where m = 17;
+select * into t11 from t1;
+select * from t1 order by m;
+select * from t2;
+create table t1 (a int, b int);
+create table t2 (a int, b int);
+drop trigger trg1;
+drop trigger trg2;
+drop table t1;
+drop table t2;

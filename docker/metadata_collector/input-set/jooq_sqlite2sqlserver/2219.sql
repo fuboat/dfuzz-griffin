@@ -1,0 +1,12 @@
+create table foo (x TEXT);
+insert into foo values (1);
+insert into foo values (2);
+save transaction one;
+begin if 1 = 0 select 1; end;;
+save transaction one;
+insert into foo values (1);
+rollback transaction one;
+insert into foo values (3);
+insert into foo values (4);
+insert into foo values (5);
+begin if 1 = 0 select 1; end;;

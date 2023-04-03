@@ -1,0 +1,13 @@
+create table ti (a int identity(1, 1) not null, primary key (a)) engine innodb;
+create table tm (a int identity(1, 1) not null, primary key (a)) engine myisam;
+insert into ti (a) values (null);
+insert into tm (a) values (null);
+select * from tm;
+insert into ti (a) values (null);
+insert into tm (a) values (null);
+commit;
+insert into ti (a) values (null);
+insert into tm (a) values (null);
+select * from ti;
+select * from tm;
+drop table tm;

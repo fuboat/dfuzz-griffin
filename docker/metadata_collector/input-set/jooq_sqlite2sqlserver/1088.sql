@@ -1,0 +1,12 @@
+select * from [aux].sqlite_master order by rowid;
+select * from [aux].sqlite_master order by rowid;
+create table t1 (a TEXT);
+create table aux.log (v TEXT);
+select * from [aux].sqlite_master where (tbl_name = 'log' and type <> 'trigger') order by rowid;
+select * from [aux].sqlite_master where (tbl_name = 'log' and type <> 'trigger') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr1') order by rowid;
+select * from [temp].sqlite_master where (type = 'trigger' and name = 'tr1') order by rowid;
+insert into t1 values (111);
+select v from log;
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;

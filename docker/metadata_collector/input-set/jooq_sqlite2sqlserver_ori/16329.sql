@@ -1,0 +1,13 @@
+select * from [temp].sqlite_temp_master order by rowid;
+select * from [temp].sqlite_temp_master order by rowid;
+create table t1 (a other);
+insert into t1 values (100), (200), (300);
+commit;
+select * from t1;
+insert into t1 values (400), (500);
+commit;
+select * from t1;
+update t1 set a = 555 where a = 501;
+select * from t1 order by a;
+commit;
+select * from t1;

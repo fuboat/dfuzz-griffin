@@ -1,0 +1,12 @@
+create table t2 (id varchar(255) not null, author varchar(255) not null) engine InnoDB;
+insert into t2 values ('123', 'moi');
+insert into t2 values ('123', 'lui');
+insert into t2 values ('456', 'lui');
+insert into t1 (venue_id, venue_text, dt) values (1, 'a1', '2003-05-23 19:30:00'), (null, 'a2', '2003-05-23 19:30:00');
+insert into t1 values (1, 'aword', null), (2, 'aword', 'bword'), (3, 'bword', null), (4, 'bword', 'aword'), (5, 'aword and bword', null);
+insert into t2 values (1, 'bword'), (3, 'aword'), (5, '');
+insert into t1 values (1, 1, 'string');
+insert into t1 values (2, 0, 'string');
+insert into t2 values (1, 'string');
+insert into t1 values (1);
+insert into t2 (b, c) values (2, 'castle'), (3, 'castle');

@@ -1,0 +1,11 @@
+insert into t1 values ('aa1', 'bb');
+insert into t1 values ('aa2', 'bb');
+insert into t1 values ('aa3', 'bb');
+insert into t1 values ('aa4', 'bb');
+insert into t1 values ('aa5', 'bb');
+update t1 set a = 'aa1-updated' where a = 'aa1';
+select @@SESSION.sql_log_off;
+select @@SESSION.sql_log_off;
+select @@SESSION.sql_log_off;
+select @@SESSION.sql_log_off;
+drop table t1;

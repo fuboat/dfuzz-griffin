@@ -1,0 +1,14 @@
+update performance_schema.setup_instruments set enabled = 'YES' where name in ('wait/io/table/sql/handler', 'wait/lock/table/sql/handler', 'wait/lock/metadata/sql/mdl');
+insert into performance_schema.setup_objects (object_type, object_schema, object_name, enabled, timed) values ('TABLE', 'mtr', '%', 'NO', 'NO');
+truncate table performance_schema.events_waits_history_long;
+truncate table performance_schema.events_waits_history;
+truncate table performance_schema.events_waits_current;
+truncate table performance_schema.events_waits_history;
+truncate table performance_schema.events_waits_current;
+create table t1 (a int);
+truncate table performance_schema.events_waits_history;
+truncate table performance_schema.events_waits_current;
+truncate table performance_schema.events_waits_history;
+truncate table performance_schema.events_waits_current;
+update performance_schema.setup_instruments set enabled = 'YES', timed = 'YES';
+delete from performance_schema.setup_objects where object_schema = 'mtr';

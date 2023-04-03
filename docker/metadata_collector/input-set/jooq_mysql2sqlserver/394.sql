@@ -1,0 +1,16 @@
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';
+drop table t1;
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';
+drop table t1;
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';
+drop table t1;
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';
+drop table t1;
+select table_comment, len(table_comment) from information_schema.tables where table_name = 't1';
+select column_comment, len(column_comment) from information_schema.columns where table_name = 't1';

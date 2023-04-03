@@ -1,0 +1,1 @@
+truncate table performance_schema.memory_summary_by_thread_by_event_name;

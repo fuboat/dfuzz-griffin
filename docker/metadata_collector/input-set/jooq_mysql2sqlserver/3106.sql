@@ -1,0 +1,10 @@
+begin try create database db1 end try begin catch if error_number() != 1801 throw; end catch;
+begin try create database db2 end try begin catch if error_number() != 1801 throw; end catch;
+use db1;
+create table a (id int);
+create view v as select * from a;
+create table table_father (id int identity(1, 1) not null, name varchar(20), primary key (id)) engine INNODB;
+use db2;
+create table table_child (id int not null, info varchar(20), father_id int, primary key (id)) engine INNODB;
+alter table table_child add constraint aaa foreign key (father_id) references db1.table_father (id);
+drop database db2;

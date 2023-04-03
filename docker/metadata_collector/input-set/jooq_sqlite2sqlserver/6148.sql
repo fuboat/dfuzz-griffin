@@ -1,0 +1,13 @@
+create table log (log TEXT);
+create table t1 (x TEXT, y TEXT);
+insert into t1 values (1, 2);
+insert into t1 values (3, 4);
+insert into t1 values (5, 6);
+create view v1 as select * from t1;
+create trigger v1_i on v1 instead of insert as begin begin insert into log values ('insert'); end; end;;
+create trigger v1_u on v1 instead of update as begin begin insert into log values ('update'), ('update'); end; end;;
+create trigger v1_d on v1 instead of delete as begin begin insert into log values ('delete'), ('delete'), ('delete'); end; end;;
+insert into t1 select * from t1;
+insert into v1 values (1, 2);
+update v1 set y = 'xyz' where x = 1;
+delete from v1 where x = 5;

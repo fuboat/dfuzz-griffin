@@ -1,0 +1,15 @@
+select @session_start_value;
+select @@session.sql_quote_show_create;
+select @@session.sql_quote_show_create;
+select @@sql_quote_show_create;
+select @@session.sql_quote_show_create;
+select @@session.sql_quote_show_create;
+select @@session.sql_quote_show_create;
+select @@global.sql_quote_show_create;
+select @@global.sql_quote_show_create;
+select @@session.sql_quote_show_create;
+select @@session.sql_quote_show_create;
+select @@session.sql_quote_show_create;
+select @@session.sql_quote_show_create;
+select @@session.sql_quote_show_create;
+select @@session.sql_quote_show_create;

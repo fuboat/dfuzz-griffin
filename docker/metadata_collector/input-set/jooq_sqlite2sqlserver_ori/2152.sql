@@ -1,0 +1,15 @@
+create table t1 (a other, b other, c other);
+create index i1 on t1(a, c);
+create index i2 on t1(b, c);
+insert into t1 values (1, 2, 3);
+create table t2 (e other, f other);
+create index i3 on t2(e);
+insert into t2 values (1234567, 3);
+create table empty (x other);
+create table not_empty (x other);
+insert into not_empty values (2);
+create table t4 (x other);
+create table t5 (g other, h other, i other);
+create trigger trig on t4 for insert as begin begin insert into t5 select * from t1 where ((a in (select x from empty) or b in (select x from not_empty)) and c in (select f from t2 where e = 1234567)); end; end;;
+insert into t4 values (0);
+select * from t5;

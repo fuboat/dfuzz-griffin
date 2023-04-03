@@ -1,0 +1,12 @@
+begin try drop database [���ܸ�] end try begin catch if error_number() != 2714 throw; end catch;
+begin try drop database [��܏�ݏ��] end try begin catch if error_number() != 2714 throw; end catch;
+create database [�ƎΎݎ���];
+create database [���ܸ�];
+create database [��܏�ݏ��];
+select schema_name from information_schema.schemata where schema_name <> 'mtr' order by schema_name;
+use [�ƎΎݎ���];
+use [���ܸ�];
+use [��܏�ݏ��];
+drop database [�ƎΎݎ���];
+drop database [���ܸ�];
+drop database [��܏�ݏ��];

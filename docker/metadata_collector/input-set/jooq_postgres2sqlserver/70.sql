@@ -1,0 +1,18 @@
+create table inh_parent (a int);
+drop table inh_parent;
+create table inh_parent (a int);
+drop table inh_parent;
+create table inh_parent (a int);
+drop table inh_parent;
+create table inh_parent (a int);
+drop table inh_parent;
+create table inh_parent (a int);
+drop table inh_parent;
+create table inh_parent (a int);
+drop table inh_parent;
+create table inh_parent (a int);
+drop table inh_parent;
+create table inh_parent (a int);
+drop table inh_parent;
+create table inh_parent (a int);
+drop table inh_parent;

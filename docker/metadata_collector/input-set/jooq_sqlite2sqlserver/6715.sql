@@ -1,0 +1,18 @@
+create table t1 (a TEXT, b TEXT, c TEXT);
+create index t1bc on t1(b, c);
+create table t2 (a TEXT, b TEXT, c TEXT);
+create index t2bc on t2(b, c);
+insert into sqlite_stat1 values ('t1', 't1bc', '1000000 10 9');
+insert into sqlite_stat1 values ('t2', 't2bc', '100 10 5');
+create table t3 (a int not null, b TEXT, c TEXT, d TEXT, e TEXT, f TEXT, primary key (a));
+create index t3bcde on t3(b, c, d, e);
+drop table t3;
+create table t3 (a int not null, b TEXT, c TEXT, d TEXT, e TEXT, f TEXT, primary key (a));
+create index t3bcde on t3(b, c, d, e);
+insert into t4 values ('abc');
+insert into t4 values ('ABC');
+insert into t4 values ('aBC');
+select * from t4 order by ((b) collate binary);
+select * from t4 where b = 'abc' order by ((b) collate binary);
+create table Records (typeID int, key text collate nocase, value text);
+create index RecordsIndex on Records(typeID, key, value);

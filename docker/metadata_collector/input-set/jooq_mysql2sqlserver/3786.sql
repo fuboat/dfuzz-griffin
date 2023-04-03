@@ -1,0 +1,18 @@
+select @start_global_value;
+select @@global.slave_transaction_retries;
+select case when @@global.slave_transaction_retries = 10 then 1 when not (@@global.slave_transaction_retries = 10) then 0 end;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select @@global.slave_transaction_retries;
+select case when @@slave_transaction_retries = @@global.slave_transaction_retries then 1 when not (@@slave_transaction_retries = @@global.slave_transaction_retries) then 0 end;
+select @@slave_transaction_retries;
+select @@global.slave_transaction_retries;

@@ -1,0 +1,13 @@
+select * from [fred].sqlite_master order by rowid;
+select * from [fred].sqlite_master order by rowid;
+select * from [fred].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [fred].sqlite_master where (tbl_name = 't1' and type <> 'trigger') order by rowid;
+select * from [fred].sqlite_master where (tbl_name = 'v1' and type <> 'trigger') order by rowid;
+select * from [fred].sqlite_master where (tbl_name = 'v1' and type <> 'trigger') order by rowid;
+select * from [fred].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [fred].sqlite_master where (tbl_name = 't2' and type <> 'trigger') order by rowid;
+select * from [fred].sqlite_master where (tbl_name = 't3' and type <> 'trigger') order by rowid;
+select * from [fred].sqlite_master where (tbl_name = 't3' and type <> 'trigger') order by rowid;
+select * from [fred].sqlite_master where (type = 'trigger' and name = 'trig') order by rowid;
+select * from [fred].sqlite_master where (type = 'trigger' and name = 'trig') order by rowid;
+select * from t3;

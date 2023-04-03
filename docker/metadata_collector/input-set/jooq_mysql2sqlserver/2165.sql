@@ -1,0 +1,9 @@
+begin try drop table [�s�Q] end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table [�s�R] end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table [�s�S] end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table [�s�T] end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table [�s�U] end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table [�s�V] end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table [�s�W] end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table [�s�X] end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop table t1 end try begin catch if error_number() != 3701 throw; end catch;

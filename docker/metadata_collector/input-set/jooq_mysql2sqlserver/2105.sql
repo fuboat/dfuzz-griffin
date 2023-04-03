@@ -1,0 +1,11 @@
+begin try drop view test.t1_view end try begin catch if error_number() != 3701 throw; end catch;
+begin try drop database db_datadict end try begin catch if error_number() != 2714 throw; end catch;
+create view test.t1_view as select 1;
+select * from information_schema.table_privileges where table_name like 't1_%' order by grantee, table_schema, table_name, privilege_type;
+select distinct grantee, table_name from information_schema.table_privileges where table_name like 't1_%' order by grantee, table_name;
+select distinct table_schema, table_name from information_schema.table_privileges where table_name like 't1_%' order by table_schema, table_name;
+drop view test.t1_view;
+select distinct table_name from information_schema.table_privileges where table_name like 't1_%' order by table_name;
+select distinct table_name from information_schema.table_privileges where table_name like 't1_%' order by table_name;
+select distinct table_name from information_schema.table_privileges where table_name like 't1_%' order by table_name;
+select distinct table_name from information_schema.table_privileges where table_name like 't1_%' order by table_name;

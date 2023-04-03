@@ -497,6 +497,66 @@ void mutate_testcase_static_new(
 
 }
 
+void mutate_testcase_static_v4(
+    vector<string> const &testcase1_pruned,
+    vector<string> const &testcase2_pruned,
+    vector<Metadata> const &metadata_add1,
+    vector<Metadata> const &metadata_add2,
+    vector<Metadata> const &metadata_del1,
+    vector<Metadata> const &metadata_del2,
+    vector<Metadata> const &metadata_use1,
+    vector<Metadata> const &metadata_use2,
+    vector<string> & result,
+    SQLSIM_MERGE::MergeConfig merge_config) {
+
+  Metadata info_cur;
+
+  vector<int> reshuffle_choices(testcase1_pruned.size() + testcase2_pruned.size());
+
+  std::fill_n(reshuffle_choices.begin(), testcase1_pruned.size(), 1);
+  std::fill_n(reshuffle_choices.begin() + testcase1_pruned.size(),
+              testcase2_pruned.size(), 2);
+  std::random_shuffle(reshuffle_choices.begin(), reshuffle_choices.end());
+
+  int i1 = 0, i2 = 0;
+
+  for (auto choice : reshuffle_choices) {
+    Metadata old_add, old_del, old_use;
+    string stmt_orig;
+
+    if (choice == 1) {
+      old_add = metadata_add1[i1];
+      old_del = metadata_del1[i1];
+      old_use = metadata_use1[i1];
+      stmt_orig = testcase1_pruned[i1];
+      ++ i1;
+    } else {
+      old_add = metadata_add2[i2];
+      old_del = metadata_del2[i2];
+      old_use = metadata_use2[i2];
+      stmt_orig = testcase2_pruned[i2];
+      ++ i2;
+    }
+
+    string stmt_to_push;
+
+    SQLSIM_DEBUG_VAR(stmt_orig);
+    SQLSIM_DEBUG_VAR(old_add);
+    SQLSIM_DEBUG_VAR(old_del);
+    SQLSIM_DEBUG_VAR(old_use);
+    SQLSIM_DEBUG_VAR(info_cur);
+
+    if (push_back_stmt(stmt_orig, old_add, old_del, old_use, info_cur,
+                       stmt_to_push, merge_config)) {
+        result.push_back(stmt_to_push);
+
+        SQLSIM_DEBUG_VAR(("success push", stmt_to_push));
+    }
+
+    SQLSIM_DEBUG_VAR(stmt_to_push);
+  }
+}
+
 void mutate_testcase_static_new_with_display(
     vector<string> const &testcase1_pruned,
     vector<string> const &testcase2_pruned,

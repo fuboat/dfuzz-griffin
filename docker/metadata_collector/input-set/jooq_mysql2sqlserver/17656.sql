@@ -1,0 +1,18 @@
+select [This is mysqltest's connection 'slave'];
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select substring('111', 1, 1);
+select substring('111', 2, 2147483647);
+select replicate('.', (3 - 1));
+select substring_index('server_1,server_1,default,', ',', 1);
+select substring('server_1,server_1,default,', (len('server_1') + 2), 2147483647);
+select @@datadir;
+select case when @@session.binlog_format <> 'STATEMENT' then 1 when not (@@session.binlog_format <> 'STATEMENT') then 0 end;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end from INFORMATION_SCHEMA.ENGINES where (engine = 'myisam' and support in ('YES', 'DEFAULT', 'ENABLED'));
+select case when format(@commands, 'X') = format('configure', 'X') then 1 when not (format(@commands, 'X') = format('configure', 'X')) then 0 end;
+select case when format(@commands, 'X') = format('clean', 'X') then 1 when not (format(@commands, 'X') = format('clean', 'X')) then 0 end;
+select case when format(@commands, 'X') <> format('', 'X') then 1 when not (format(@commands, 'X') <> format('', 'X')) then 0 end;

@@ -1,0 +1,18 @@
+select case when count(*) >= 0 then 1 when not (count(*) >= 0) then 0 end ok from pg_available_extension_versions;
+select case when count(*) >= 0 then 1 when not (count(*) >= 0) then 0 end ok from pg_available_extensions;
+select name, ident, parent, level, case when total_bytes >= free_bytes then 1 when not (total_bytes >= free_bytes) then 0 end from pg_backend_memory_contexts where level = 0;
+select case when count(*) > 20 then 1 when not (count(*) > 20) then 0 end ok from pg_config;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end ok from pg_cursors;
+select case when count(*) >= 0 then 1 when not (count(*) >= 0) then 0 end ok from pg_file_settings;
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end ok from pg_hba_file_rules;
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end ok from pg_locks;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end ok from pg_prepared_statements;
+select case when count(*) >= 0 then 1 when not (count(*) >= 0) then 0 end ok from pg_prepared_xacts;
+select case when count(*) > 0 then 1 when not (count(*) > 0) then 0 end ok from pg_stat_slru;
+select case when count(*) = 1 then 1 when not (count(*) = 1) then 0 end ok from pg_stat_wal;
+select case when count(*) = 0 then 1 when not (count(*) = 0) then 0 end ok from pg_stat_wal_receiver;
+select name, setting from pg_settings where name like 'enable%';
+select case when count(distinct utc_offset) >= 24 then 1 when not (count(distinct utc_offset) >= 24) then 0 end ok from pg_timezone_names;
+select case when count(distinct utc_offset) >= 24 then 1 when not (count(distinct utc_offset) >= 24) then 0 end ok from pg_timezone_abbrevs;
+select case when count(distinct utc_offset) >= 24 then 1 when not (count(distinct utc_offset) >= 24) then 0 end ok from pg_timezone_abbrevs;
+select case when count(distinct utc_offset) >= 24 then 1 when not (count(distinct utc_offset) >= 24) then 0 end ok from pg_timezone_abbrevs;
