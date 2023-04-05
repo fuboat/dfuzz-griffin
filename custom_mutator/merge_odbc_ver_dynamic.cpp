@@ -26,12 +26,13 @@
 #include "../include/utils_ini_v2.hh"
 #include "../include/utils_odbc.hh"
 #include "../include/utils_timeout.hh"
+#include "../include/utils_linux.hh"
 
 #define SQLSIM_DSN_NAME getenv("SQLSIM_DSN_NAME")
 #define SQLSIM_DSN_ARGS getenv("SQLSIM_DSN_ARGS")
 #define SQLSIM_POSTGRES_URI getenv("SQLSIM_POSTGRES_URI")
 #define SQLSIM_DEBUG_LEVEL getenv("SQLSIM_DEBUG_LEVEL")
-#define SQLSIM_CLEAN_ENV getenv("SQLSIM_CLEAN_ENV")
+#define SQLSIM_CLEAN_ENV_MUTATOR getenv("SQLSIM_CLEAN_ENV_MUTATOR")
 
 using namespace std;
 
@@ -259,11 +260,26 @@ extern "C" void *afl_custom_init(void *afl) {
     return (void *)mutator;
 }
 
+void check_clean_env() {
+    static bool already_check_clean_env = false;
+
+    if (!already_check_clean_env) {
+        already_check_clean_env = true;
+
+        if (SQLSIM_CLEAN_ENV_MUTATOR != NULL) {
+            UtilsLinux::clean_envs(SQLSIM_CLEAN_ENV_MUTATOR);
+        }
+    }
+}
+
 extern "C" size_t afl_custom_fuzz(TestcaseMutatorDynamic *data, uint8_t *buf,
                                   size_t buf_size, uint8_t **out_buf,
                                   uint8_t *add_buf,
                                   size_t add_buf_size,  // add_buf can be NULL
                                   size_t max_size) {
+
+    check_clean_env();
+
     string testcase1((char *)buf, buf_size);
     string testcase2;
 

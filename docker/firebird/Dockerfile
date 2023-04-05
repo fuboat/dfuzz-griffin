@@ -32,6 +32,8 @@ WORKDIR /root/firebird_aflpp
 RUN echo -e '__sanitizer_cov_trace_pc_guard_init\n__afl_area_ptr' >> builds/posix/empty.vers
 RUN CC=/root/AFLplusplus/afl-clang-fast CXX=/root/AFLplusplus/afl-clang-fast++ ./autogen.sh
 RUN ASAN_OPTIONS="detect_leaks=0" make -j10 || test -e ./gen/Release/firebird/bin/isql
+WORKDIR /root/firebird_aflpp/gen/Release/firebird/lib
+WORKDIR ln -f libfbclient.so libgds.so
 
 FROM griffin_firebird_base AS griffin_firebird
 COPY --from=griffin_firebird_original /root/firebird_original /root/firebird_original
@@ -39,11 +41,18 @@ COPY --from=griffin_firebird_aflpp    /root/firebird_aflpp    /root/firebird_afl
 
 WORKDIR /root/firebird_original 
 RUN make install -j10 
-RUN cp /root/firebird_aflpp/gen/Release/firebird/bin/firebird /usr/local/firebird/bin/
 
 COPY libraries      /workspace/libraries
 COPY configs        /workspace/configs
 
 COPY --from=griffin_base_ex     /workspace      /workspace
+
+# RUN /workspace/bld_griffin/aflpp_dependencies/AFLplusplus-LEGO/bin/afl-clang-fast++ \
+# -o ./autodriver_odbc_v5_aflpp \
+# /workspace/bld_griffin/autodriver_odbc_v5_aflpp.o \
+# /workspace/bld_griffin/libafl_map.a \
+# /workspace/bld_griffin/libsqlsim.a \
+# -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto \
+# -L/workspace/libraries/ -lOdbcFb
 
 ENV GRIFFIN_CONTAINER=1

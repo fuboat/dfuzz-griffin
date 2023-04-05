@@ -21,3 +21,5 @@ WORKDIR /workspace/bld_griffin
 RUN CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source
 # RUN CFLAGS="-O0 -g" CXXFLAGS="-O0 -g" cmake ../source
 RUN make -j10
+
+RUN cp /workspace/source/autodriver_

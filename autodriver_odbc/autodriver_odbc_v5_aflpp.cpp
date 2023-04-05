@@ -25,7 +25,8 @@ struct AutodriverConfig {
         ("SQLSIM_METADATA_ENABLE",      "Whether to insert meta query during running stmts. It could be used to test the speed of meta queries.")
         ("SQLSIM_METADATA_PERSISTENT",  "Metadata query and persistent it.")
         ("SQLSIM_POSTGRES_URI",         "the uri to persistent pg library.")
-        ("SQLSIM_CLEAN_ENV",            "the env variables to clean. For example, export SQLSIM_CLEAN_ENV='LD_PRELOAD LD_LIBRARY_PATH'.");
+        ("SQLSIM_CLEAN_ENV_DRIVER",     "the env variables to clean. For example, export SQLSIM_CLEAN_ENV='LD_PRELOAD LD_LIBRARY_PATH'.")
+        ("SQLSIM_DISABLE_INTERNAL_SHM", "disable the internal shm?");
     }
 };
 
@@ -41,7 +42,8 @@ auto env_SQLSIM_SHMID_VALUE =           getenv("SQLSIM_SHMID_VALUE");
 auto env_SQLSIM_METADATA_ENABLE =       getenv("SQLSIM_METADATA_ENABLE");
 auto env_SQLSIM_METADATA_PERSISTENT =   getenv("SQLSIM_METADATA_PERSISTENT");
 auto env_SQLSIM_POSTGRES_URI =          getenv("SQLSIM_POSTGRES_URI");
-auto env_SQLSIM_CLEAN_ENV =             getenv("SQLSIM_CLEAN_ENV");
+auto env_SQLSIM_CLEAN_ENV_DRIVER =      getenv("SQLSIM_CLEAN_ENV_DRIVER");
+auto env_SQLSIM_DISABLE_INTERNAL_SHM =  getenv("SQLSIM_DISABLE_INTERNAL_SHM");
 
 #define SQLSIM_TIMEOUT_MS() \
     (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
@@ -101,6 +103,7 @@ auto env_SQLSIM_CLEAN_ENV =             getenv("SQLSIM_CLEAN_ENV");
 #include "../include/utils_odbc.hh"
 #include "../include/utils_ini_v2.hh"
 #include "../include/utils_coverage_of_errmsg.hh"
+#include "../include/utils_linux.hh"
 #include "../include/colorful_testcase.hh"
 #include "../include/debug_helper.hh"
 #include "../include/utils_coverage_of_errmsg.hh"
@@ -151,6 +154,15 @@ int main(int argc, char **argv, char **envp) {
         exit(1);
     }
 
+    if (env_SQLSIM_CLEAN_ENV_DRIVER != NULL) {
+        UtilsLinux::clean_envs(env_SQLSIM_CLEAN_ENV_DRIVER);
+    }
+
+    std::cerr << "LD_PRELOAD=";
+    std::cerr << (getenv("LD_PRELOAD") == NULL
+        ? "(null)"
+        : getenv("LD_PRELOAD")) << std::endl;
+
     set_debug_verbose_level(SQLSIM_DEBUG_LEVEL());
 
     if (SQLSIM_DEBUG) {
@@ -165,13 +177,13 @@ int main(int argc, char **argv, char **envp) {
     int shmid = -1;
     int port_to_check = -1;
 
-    if (env_SQLSIM_SHMID_VALUE != NULL) {
+    if (env_SQLSIM_DISABLE_INTERNAL_SHM == NULL && env_SQLSIM_SHMID_VALUE != NULL) {
         shmid = atoi(env_SQLSIM_SHMID_VALUE);
         std::cerr << "Use outside shmid value: " << shmid << std::endl;
-    } else if (GET_AFL_SHM_ID() != -1 || SQLSIM_SHMID_OUTPUT_PATH != NULL) {
+    } else if (env_SQLSIM_DISABLE_INTERNAL_SHM == NULL && GET_AFL_SHM_ID() != -1 || SQLSIM_SHMID_OUTPUT_PATH != NULL) {
         shmid = UtilsShmid::create_shm_space(get_afl_map_size());
     } else {
-        std::cerr << "Neither __AFL_SHM_ID nor SQLSIM_SHMID_OUTPUT_PATH is set. We won't create shared memory." << std::endl;
+        std::cerr << "We won't create shared memory. REASON: Neither __AFL_SHM_ID nor SQLSIM_SHMID_OUTPUT_PATH is set; or, SQLSIM_DISABLE_INTERNAL_SHM is set. " << std::endl;
         shmid = -1;
     }
     void *sub_shm_ptr = NULL;
@@ -451,8 +463,20 @@ int main(int argc, char **argv, char **envp) {
                     }
                 }
                 if (is_success && exe_result == "reset_failed") {
-                    ++*(get_afl_area_ptr() + (rand() % get_afl_map_size()));
+                    // ++*(get_afl_area_ptr() + (rand() % get_afl_map_size()));
+                    __AFL_COVERAGE_DISCARD();
+                    exit(88);
                 }
+                if (!is_success && reason != "timeout") {
+                    ++*(get_afl_area_ptr() + (rand() % get_afl_map_size()));
+                    exit(88);
+                }
+                // TODO
+                if (!is_success && reason == "timeout") {
+                    __AFL_COVERAGE_DISCARD();
+                    exit(88);
+                }
+
                 __AFL_COVERAGE_DISCARD();
                 exit(88);
             }

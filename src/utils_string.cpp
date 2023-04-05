@@ -1,5 +1,7 @@
 #include "../include/utils_string.hh"
 
+#include <vector>
+#include <boost/algorithm/string.hpp>
 #include <string>
 
 namespace UtilsString {
@@ -73,4 +75,10 @@ long long hash_str(std::string const & str) {
     return hash_v;
 }
 
+std::vector<std::string> split_string(const std::string& input,
+                                      const std::string& delimiter) {
+    std::vector<std::string> tokens;
+    boost::algorithm::split(tokens, input, boost::is_any_of(delimiter));
+    return tokens;
+}
 }

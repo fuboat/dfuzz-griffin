@@ -37,7 +37,8 @@ add_library(sqlsim STATIC
     src/utils.cpp 
     src/utils_config_map.cpp 
     src/utils_coverage_of_errmsg.cpp 
-    src/utils_ini_v2.cpp 
+    src/utils_ini_v2.cpp
+    src/utils_linux.cpp 
     src/utils_metadata_version.cpp 
     src/utils_network.cpp 
     src/utils_odbc.cpp 
@@ -72,12 +73,17 @@ add_library(afl_map STATIC
 # build autodriver v5
 add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp
     DEPENDS dep_aflpp_lego sqlsim
+    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/aflpp_dependencies/AFLplusplus-LEGO/bin/afl-clang-fast++ -c
+        ${CMAKE_CURRENT_SOURCE_DIR}/autodriver_odbc/autodriver_odbc_v5_aflpp.cpp
+        -o ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp.o
+    
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/aflpp_dependencies/AFLplusplus-LEGO/bin/afl-clang-fast++
         -o ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/autodriver_odbc/autodriver_odbc_v5_aflpp.cpp
+        ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp.o
         ${CMAKE_CURRENT_BINARY_DIR}/libafl_map.a
         ${CMAKE_CURRENT_BINARY_DIR}/libsqlsim.a
         ${AUTODRIVER_LDFLAGS}
+    
     COMMENT "Building afl-clang-fast++ executable autodriver_odbc_v5_aflpp"
 )
 

@@ -133,6 +133,12 @@ struct ShellManager {
 
         // the shell command to reset database
         std::string reset_stmts_with_cmd;
+
+        // the DSO plugin for resetting.
+        std::string reset_plugin_DSO;
+
+        // reset when create?
+        bool reset_when_create = false;
         
         // the blacklist of stmt execution (format: perl regex).
         std::string stmt_execution_blacklist;
@@ -147,7 +153,20 @@ struct ShellManager {
         bool reset_db_fast_mode = false;
         // rename test case ?
         bool rename_case_mode = false;
+
+        // config map.
+        UtilsConfigMap::ConfigMap config_map;
     };
+
+    struct ResetPluginDSO {
+        typedef BOOL (*func_type)(ShellManager *);        
+        func_type reset_dbms;
+
+        ResetPluginDSO() : reset_dbms(NULL) {}
+    };
+
+    InitConfig init_config;
+    ResetPluginDSO reset_plugin_DSO;
 
     void m_conn(std::string line);
 

@@ -267,6 +267,10 @@ void MultiprocessWithTimeout::wait_with_timeout(int timeout_ms, std::string & ex
     exe_ret.clear();
     success = sqlsim_read_buffer_from_fd(pipe_read, exe_ret);
 
+    if (child_timeout) {
+        reason = "timeout";
+    }
+
     // // old version
     // while ((bytes = read(pipe_read, buf, sizeof(buf))) > 0) {
     //     exe_ret.append(buf, bytes);

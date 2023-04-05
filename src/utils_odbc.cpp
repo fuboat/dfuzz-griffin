@@ -22,6 +22,7 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <dlfcn.h>
 
 #include "../include/debug_helper.hh"
 #include "../include/file_utils.hh"
@@ -138,7 +139,8 @@ void init_shell_manager(UtilsConfigMap::ConfigMap const &config_map,
         "ResetStmtsCheck",    "ResetScriptLevel1",  "ResetScriptLevel2",
         "ResetScriptLevel3",  "ResetScriptLevel4",  "ResetTimeoutLevel1",
         "ResetTimeoutLevel2", "ResetTimeoutLevel3", "ResetTimeoutLevel4",
-        "PortToCheck",        "ResetStmtsCmd"};
+        "PortToCheck",        "ResetStmtsCmd",      "ResetPluginDSO",
+        "ResetWhenCreate"};
 
     for (const auto &p : config_map_low) {
         LOG_(2) << string(p.first) << "=" << p.second << endl;
@@ -172,6 +174,8 @@ void init_shell_manager(UtilsConfigMap::ConfigMap const &config_map,
     string reset_stmts_with_cmd = config_map_low["ResetStmtsCmd"];
     string reset_stmt_spliter_with_check =
         config_map_low["ResetStmtSpliterCheck"];
+    string reset_plugin_DSO = config_map_low["ResetPluginDSO"];
+    bool reset_when_create = config_map_low["ResetWhenCreate"].size() > 0;
 
     boost::xpressive::sregex errmsg_mining_rule_regex =
         boost::xpressive::sregex(
@@ -232,12 +236,15 @@ void init_shell_manager(UtilsConfigMap::ConfigMap const &config_map,
     init_config.reset_stmt_with_if_check_enable_vactor =
         reset_stmts_with_if_check;
     init_config.reset_stmts_with_cmd = reset_stmts_with_cmd;
+    init_config.reset_plugin_DSO = reset_plugin_DSO;
     init_config.stmt_execution_blacklist = black_list;
     init_config.stmt_execution_whitelist = white_list;
     init_config.reconnect_when_reset = reconnect_when_reset;
     init_config.interactive_with_stdin = interactive_with_stdin;
     init_config.reset_db_fast_mode = false;
     init_config.rename_case_mode = false;
+    init_config.reset_when_create = reset_when_create;
+    init_config.config_map = config_map;
 
     shell.exec(init_config);
 }
@@ -379,6 +386,7 @@ void OdbcClient::get_metadata_status(Metadata &metadata,
                                      string const &meta_query_str) {
     metadata.clear();
     get_odbc_db_status(hdbc, &metadata, meta_query_str);
+    LOG_(6) << metadata << std::endl;
 }
 
 OdbcClient::~OdbcClient() throw(SQLMixRuntimeException) {
@@ -412,6 +420,7 @@ void OdbcClientWithTimer::execute_stmt(std::string const &stmt,
 void OdbcClientWithTimer::get_metadata_status(
     Metadata &metadata, std::string const &meta_query_str) {
     OdbcClient::get_metadata_status(metadata, meta_query_str);
+    LOG_(6) << metadata << std::endl;
 }
 
 OdbcClientWithTimer::~OdbcClientWithTimer() {}
@@ -492,6 +501,7 @@ void ShellManager::cmd_meta() {
     } else {
         Metadata cur;
         client->get_metadata_status(cur, metaquery);
+        LOG_(6) << cur << std::endl;
         LOG_(0) << cur.to_string() << endl;
     }
 }
@@ -503,6 +513,10 @@ void ShellManager::cmd_trim() {
 }
 
 bool ShellManager::reset_db_with_success_check() {
+
+    if (reset_plugin_DSO.reset_dbms != NULL) {
+        return reset_plugin_DSO.reset_dbms(this);
+    }
     if (proxy_client.get() != NULL) {
         this->client = NULL;
         proxy_client->reset_db();
@@ -511,11 +525,23 @@ bool ShellManager::reset_db_with_success_check() {
     }
 
     if (reset_stmts_with_cmd != "") {
+        LOG_(1) << SHELL_GREEN "[SCRIPT cmd] reset stmts with cmd: " SHELL_RESET
+                << reset_stmts_with_cmd << std::endl;
+        auto start = std::chrono::high_resolution_clock::now();
         my_system(reset_stmts_with_cmd.c_str());
+        auto end = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<double, std::micro> tm = end - start;
+        double cost_ms = tm.count() / 1000.0;
+        LOG_(5) << "time cost = " << cost_ms << " ms" << endl;
     }
 
     if (m_reconnect_when_reset) {
+        auto start = std::chrono::high_resolution_clock::now();
         m_conn(m_odbc_conn_str);
+        auto end = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<double, std::micro> tm = end - start;
+        double cost_ms = tm.count() / 1000.0;
+        LOG_(5) << "time cost = " << cost_ms << " ms" << endl;
     }
 
     if (m_reset_db_fast_mode) {
@@ -1187,6 +1213,9 @@ void ShellManager::exec(string const &odbc_conn_str,
 }
 
 void ShellManager::exec(InitConfig const &config) {
+
+    init_config = config;
+
     m_reset_db_fast_mode = config.reset_db_fast_mode;
     m_rename_case_mode = config.rename_case_mode;
 
@@ -1223,7 +1252,27 @@ void ShellManager::exec(InitConfig const &config) {
     m_reconnect_when_reset = config.reconnect_when_reset;
     m_odbc_conn_str = config.odbc_conn_str;
 
-    m_conn(config.odbc_conn_str);
+    if (!config.reset_plugin_DSO.empty()) {
+        void * handle = dlopen(config.reset_plugin_DSO.data(), RTLD_LAZY);
+
+        if (handle) {
+            reset_plugin_DSO.reset_dbms = (ResetPluginDSO::func_type) dlsym(handle, "reset_dbms");
+            if (!reset_plugin_DSO.reset_dbms) {
+                fprintf(stderr, "[ERROR] load reset_plugin_DSO error: %s\n",
+                        dlerror());
+                exit(1);
+            }
+        } else {
+            fprintf(stderr, "[ERROR] load reset_plugin_DSO error: %s\n", dlerror());
+            exit(1);
+        }
+    }
+
+    if (config.reset_when_create) {
+        reset_db_with_success_check();
+    } else {
+        m_conn(config.odbc_conn_str);
+    }
 
     if (!config.interactive_with_stdin) {
         return;
@@ -1557,7 +1606,13 @@ void get_odbc_db_status(void *client, Metadata *result,
         result->addMetadataRow(string_to_name(string_vec[i + 2]),
                                string_to_type(string_vec[i + 1]),
                                string_to_name(string_vec[i]));
+        LOG_(6) << "[" + std::to_string(string_vec[i].length()) + "][" + std::to_string(string_to_name(string_vec[i])) + "]: " << string_vec[i] << std::endl;
+        LOG_(6) << "[" + std::to_string(string_vec[i+1].length()) + "][" + std::to_string(string_to_name(string_vec[i + 1])) + "]: " << string_vec[i+1] << std::endl;
+        LOG_(6) << "[" + std::to_string(string_vec[i+2].length()) + "][" + std::to_string(string_to_name(string_vec[i + 2])) + "]: " << string_vec[i+2] << std::endl;
+
     }
+
+    LOG_(6) << result->to_string() << std::endl;
 }
 
 // void run_testcase(void *client, vector<string> const &testcase_stmts_orig) {

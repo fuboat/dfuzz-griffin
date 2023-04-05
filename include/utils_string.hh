@@ -2,6 +2,7 @@
 #define UTILS_STRING_HH
 
 #include <string>
+#include <vector>
 
 namespace UtilsString {
 
@@ -13,6 +14,8 @@ std::string replace_char(std::string const& target_string,
                          std::string const& chars_to_replace, char c);
 std::string string_to_one_line(std::string const & orig);
 long long hash_str(std::string const & str);
+std::vector<std::string> split_string(const std::string& input,
+                                      const std::string& delimiter);
 }  // namespace UtilsString
 
 #endif
