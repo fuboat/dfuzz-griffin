@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
+option(BUILD_SHARED_LIBS "Build dynamic libraries" OFF)
+
 # force compiler
 set(GRIFFIN_C_COMPILER clang-12)
 set(GRIFFIN_CXX_COMPILER clang++-12)
@@ -13,15 +15,26 @@ project(griffin)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 # with or without quote, that's a difference
-set(GRIFFIN_LDFLAGS "-lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto")
-set(AUTODRIVER_LDFLAGS -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto)
+set(GRIFFIN_LDFLAGS "-lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto -g")
+set(AUTODRIVER_LDFLAGS -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto -g)
 set(CMAKE_EXE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 set(CMAKE_MODULE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
+
+include_directories(${CMAKE_SOURCE_DIR}/include/)
 
 # don't be lazy, add source files one by one please
 # you can do it with `cat **/*.{cc,cpp}<TAB>`
 # libsqlsim.a
-add_library(sqlsim STATIC
+
+if(BUILD_SHARED_LIBS)
+    # Build a dynamic library
+    set(GRIFFIN_LIBRARY_TYPE "SHARED")
+else()
+    # Build a static library
+    set(GRIFFIN_LIBRARY_TYPE "STATIC")
+endif()
+
+add_library(sqlsim ${GRIFFIN_LIBRARY_TYPE}
     src/colorful_testcase.cpp
     src/config_reader.cpp 
     src/file_utils.cpp 
@@ -72,7 +85,7 @@ add_library(afl_map STATIC
 
 # build autodriver v5
 add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp
-    DEPENDS dep_aflpp_lego sqlsim
+    DEPENDS dep_aflpp_lego sqlsim ${CMAKE_CURRENT_SOURCE_DIR}/autodriver_odbc/autodriver_odbc_v5_aflpp.cpp
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/aflpp_dependencies/AFLplusplus-LEGO/bin/afl-clang-fast++ -c
         ${CMAKE_CURRENT_SOURCE_DIR}/autodriver_odbc/autodriver_odbc_v5_aflpp.cpp
         -o ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp.o
@@ -80,10 +93,11 @@ add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/aflpp_dependencies/AFLplusplus-LEGO/bin/afl-clang-fast++
         -o ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp
         ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp.o
-        ${CMAKE_CURRENT_BINARY_DIR}/libafl_map.a
-        ${CMAKE_CURRENT_BINARY_DIR}/libsqlsim.a
         ${AUTODRIVER_LDFLAGS}
-    
+        -L${CMAKE_CURRENT_BINARY_DIR} 
+        -lafl_map
+        -lsqlsim
+     
     COMMENT "Building afl-clang-fast++ executable autodriver_odbc_v5_aflpp"
 )
 

@@ -26,7 +26,8 @@ struct AutodriverConfig {
         ("SQLSIM_METADATA_PERSISTENT",  "Metadata query and persistent it.")
         ("SQLSIM_POSTGRES_URI",         "the uri to persistent pg library.")
         ("SQLSIM_CLEAN_ENV_DRIVER",     "the env variables to clean. For example, export SQLSIM_CLEAN_ENV='LD_PRELOAD LD_LIBRARY_PATH'.")
-        ("SQLSIM_DISABLE_INTERNAL_SHM", "disable the internal shm?");
+        ("SQLSIM_DISABLE_INTERNAL_SHM", "disable the internal shm?")
+        ("SQLSIM_RUN_CASES_IN_DIR",     "Run testcases in directories one by one; the order is the sort of their name.");
     }
 };
 
@@ -44,6 +45,7 @@ auto env_SQLSIM_METADATA_PERSISTENT =   getenv("SQLSIM_METADATA_PERSISTENT");
 auto env_SQLSIM_POSTGRES_URI =          getenv("SQLSIM_POSTGRES_URI");
 auto env_SQLSIM_CLEAN_ENV_DRIVER =      getenv("SQLSIM_CLEAN_ENV_DRIVER");
 auto env_SQLSIM_DISABLE_INTERNAL_SHM =  getenv("SQLSIM_DISABLE_INTERNAL_SHM");
+auto env_SQLSIM_RUN_CASES_IN_DIR =      getenv("SQLSIM_RUN_CASES_IN_DIR");
 
 #define SQLSIM_TIMEOUT_MS() \
     (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
@@ -333,8 +335,7 @@ int main(int argc, char **argv, char **envp) {
                         // msg_handler(errmsg);
                         if (env_SQLSIM_METADATA_ENABLE) {
                             Metadata m;
-                            shell.client->get_metadata_status(m,
-                                                              shell.metaquery);
+                            shell.get_metadata(m);
                         }
                     }
                 }
@@ -393,8 +394,38 @@ int main(int argc, char **argv, char **envp) {
         f_testcase_output = fopen(SQLSIM_TESTCASE_OUTPUT_PATH, "a");
     }
 
-    while (__AFL_LOOP(10000)) {
-        int len = __AFL_FUZZ_TESTCASE_LEN;
+    std::vector<string> testsuite;
+    std::vector<string> filenames;
+
+    if (env_SQLSIM_RUN_CASES_IN_DIR) {
+        std::cerr << "Run case in dir mode." << std::endl;
+        FileUtils::get_testsuite(env_SQLSIM_RUN_CASES_IN_DIR, testsuite,
+                                 filenames);
+    }
+
+    int index = 0;
+    int case_len = 0;
+
+    auto loop_condition = [&index, &testsuite, &filenames, &buf, &case_len]() -> bool {
+        if (env_SQLSIM_RUN_CASES_IN_DIR) {
+            if (index < testsuite.size()) {
+                LOG_(0) << "[Run case in dir] current filename: "
+                        << filenames[index] << std::endl;
+                buf = testsuite[index].data();
+                case_len = testsuite[index].length();
+                ++ index;
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return __AFL_LOOP(10000);
+        }
+    };
+
+    while (loop_condition()) {
+        int len =
+            env_SQLSIM_RUN_CASES_IN_DIR ? case_len : __AFL_FUZZ_TESTCASE_LEN;
 
         auto testcase_content = string(buf, len);
         

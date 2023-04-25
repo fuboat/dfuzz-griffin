@@ -12,6 +12,8 @@ export GRIFFIN_OUTPUT_PATH=/workspace/fuzzing/fuzz_out_dir/
 export SQLSIM_TESTCASE_OUTPUT_PATH=$GRIFFIN_LOG_PATH
 export SCRIPT_AFTER_FORCE_EXIT=/workspace/scripts/script_after_force_exit.sh
 export OUTPUT_PATH_OF_FORCE_EXIT=$GRIFFIN_LOG_PATH
+export AFL_MAP_SIZE=8388608
+mkdir -m 777 -p /workspace/
 mkdir -m 777 -p "$(dirname "$GRIFFIN_LOG_PATH")"
 mkdir -m 777 -p "$(dirname "$GRIFFIN_OUTPUT_PATH")"
 ln -sf /workspace/configs/odbc.ini /root/.odbc.ini

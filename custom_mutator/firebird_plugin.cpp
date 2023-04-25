@@ -6,12 +6,14 @@
 
 static int dbid = 0;
 
+// extern "C" void test();
+
 __attribute__((constructor))
 void on_load() {
-    auto sqlsim_debug_level = SQLSIM_DEBUG_LEVEL;
-    if (sqlsim_debug_level != NULL) {
-        set_debug_verbose_level(atoi(sqlsim_debug_level));
-    }
+    // auto sqlsim_debug_level = SQLSIM_DEBUG_LEVEL;
+    // if (sqlsim_debug_level != NULL) {
+    //     set_debug_verbose_level(atoi(sqlsim_debug_level));
+    // }
 }
 
 extern "C" BOOL reset_dbms(UtilsODBC::ShellManager * shell) {

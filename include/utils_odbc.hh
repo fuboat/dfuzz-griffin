@@ -159,10 +159,13 @@ struct ShellManager {
     };
 
     struct ResetPluginDSO {
-        typedef BOOL (*func_type)(ShellManager *);        
-        func_type reset_dbms;
+        typedef BOOL (*reset_dbms_func_type)(ShellManager *);
+        typedef void (*get_metadata_func_type)(ShellManager *, Metadata &);
+        
+        reset_dbms_func_type reset_dbms;
+        get_metadata_func_type get_metadata;
 
-        ResetPluginDSO() : reset_dbms(NULL) {}
+        ResetPluginDSO() : reset_dbms(NULL), get_metadata(NULL) {}
     };
 
     InitConfig init_config;
@@ -189,6 +192,9 @@ struct ShellManager {
     void reset_db();
     void reset_slow();
     void reset_fast();
+
+    // get metadata
+    void get_metadata(Metadata &);
 
     void exe(std::string const &line);
     void exe_with_result(std::string const &line,

@@ -500,7 +500,7 @@ void ShellManager::cmd_meta() {
         report_client_unavaliable();
     } else {
         Metadata cur;
-        client->get_metadata_status(cur, metaquery);
+        get_metadata(cur);
         LOG_(6) << cur << std::endl;
         LOG_(0) << cur.to_string() << endl;
     }
@@ -596,6 +596,14 @@ void ShellManager::reset_db() { reset_db_with_success_check(); }
 //     }
 // }
 
+void ShellManager::get_metadata(Metadata & cur) {
+    if (reset_plugin_DSO.get_metadata != NULL) {
+        reset_plugin_DSO.get_metadata(this, cur);
+    } else {
+        this->client->get_metadata_status(cur, metaquery);
+    }
+}
+
 static bool find_metadata_row_by_name(Metadata const &m, string const &name,
                                       Metadata::MetadataRow &result) {
     auto lft =
@@ -644,7 +652,7 @@ void ShellManager::exe_testcase_metadata_v4(string const &content,
     vector<bool> is_stmt_succ;
 
     metadata_prev.push_back(Metadata());
-    this->client->get_metadata_status(metadata_prev.back(), this->metaquery);
+    get_metadata(metadata_prev.back());
 
     for (const auto &stmt : stmts) {
         INIT_QUIET_AS();
@@ -654,8 +662,7 @@ void ShellManager::exe_testcase_metadata_v4(string const &content,
         vector<string> query_result;
         metadata_prev.push_back(Metadata());
         this->exe_with_result(stmt, errmsg, query_result, false);
-        this->client->get_metadata_status(metadata_prev.back(),
-                                          this->metaquery);
+        get_metadata(metadata_prev.back());
 
         RESET_QUIET_AS();
     }
@@ -686,7 +693,7 @@ void ShellManager::exe_testcase_metadata_v4_1(string const &content,
     vector<string> stmts_succ;
 
     metadata_prev.push_back(Metadata());
-    this->client->get_metadata_status(metadata_prev.back(), this->metaquery);
+    get_metadata(metadata_prev.back());
 
     for (const auto &stmt : stmts) {
         INIT_QUIET_AS();
@@ -699,8 +706,7 @@ void ShellManager::exe_testcase_metadata_v4_1(string const &content,
         if (errmsg == "") {
             stmts_succ.push_back(stmt);
             metadata_prev.push_back(Metadata());
-            this->client->get_metadata_status(metadata_prev.back(),
-                                              this->metaquery);
+            get_metadata(metadata_prev.back());
         }
 
         RESET_QUIET_AS();
@@ -1177,7 +1183,7 @@ void ShellManager::cmd_clean() {
     Metadata cur;
     vector<string> drop_stmts;
 
-    client->get_metadata_status(cur, metaquery);
+    get_metadata(cur);
     drop_stmt_generator(cur, drop_stmts);
 
     for (auto const &drop_stmt : drop_stmts) {
@@ -1253,17 +1259,26 @@ void ShellManager::exec(InitConfig const &config) {
     m_odbc_conn_str = config.odbc_conn_str;
 
     if (!config.reset_plugin_DSO.empty()) {
-        void * handle = dlopen(config.reset_plugin_DSO.data(), RTLD_LAZY);
+        void *handle = dlopen(config.reset_plugin_DSO.data(), RTLD_LAZY);
 
         if (handle) {
-            reset_plugin_DSO.reset_dbms = (ResetPluginDSO::func_type) dlsym(handle, "reset_dbms");
-            if (!reset_plugin_DSO.reset_dbms) {
-                fprintf(stderr, "[ERROR] load reset_plugin_DSO error: %s\n",
-                        dlerror());
-                exit(1);
-            }
+#define LOAD_PLUGIN_FUNC(NAME)                                              \
+    reset_plugin_DSO.NAME =                                                 \
+        (ResetPluginDSO::NAME##_func_type)dlsym(handle, #NAME);             \
+    if (!reset_plugin_DSO.NAME) {                                           \
+        fprintf(stderr,                                                     \
+                "[WARN] load " #NAME " from reset_plugin_DSO failed: %s\n", \
+                dlerror());                                                 \
+    } else {                                                                \
+        fprintf(stderr, "[INFO] load " #NAME                                \
+                        " from reset_plugin_DSO successfully\n.");          \
+    }
+
+            LOAD_PLUGIN_FUNC(reset_dbms);
+            LOAD_PLUGIN_FUNC(get_metadata);
         } else {
-            fprintf(stderr, "[ERROR] load reset_plugin_DSO error: %s\n", dlerror());
+            fprintf(stderr, "[ERROR] load reset_plugin_DSO error: %s\n",
+                    dlerror());
             exit(1);
         }
     }

@@ -14,6 +14,12 @@
 
 using namespace std;
 
+Metadata::name_token_t const Metadata::npos = -1;
+Metadata::name_token_t const Metadata::name_token_min = -0x3f3f3f3f;
+Metadata::name_token_t const Metadata::name_token_max = 0x3f3f3f3f;
+Metadata::type_token_t const Metadata::type_token_min = -0x3f3f3f3f;
+Metadata::type_token_t const Metadata::type_token_max = 0x3f3f3f3f;
+
 Metadata::MetadataRow::MetadataRow(name_token_t _parent_name,
 		type_token_t _type,
 		name_token_t _name)

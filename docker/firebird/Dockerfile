@@ -56,3 +56,5 @@ COPY --from=griffin_base_ex     /workspace      /workspace
 # -L/workspace/libraries/ -lOdbcFb
 
 ENV GRIFFIN_CONTAINER=1
+
+#https://jaist.dl.sourceforge.net/project/statifier/statifier/1.7.4/statifier-1.7.4.tar.gz

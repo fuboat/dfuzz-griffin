@@ -31,11 +31,11 @@ struct Metadata {
   using type_token_t = int;
   using name_token_t = int;
 
-  static name_token_t const npos = -1;
-  static name_token_t const name_token_min = -0x3f3f3f3f;
-  static name_token_t const name_token_max = 0x3f3f3f3f;
-  static type_token_t const type_token_min = -0x3f3f3f3f;
-  static type_token_t const type_token_max = 0x3f3f3f3f;
+  static name_token_t const npos;
+  static name_token_t const name_token_min;
+  static name_token_t const name_token_max;
+  static type_token_t const type_token_min;
+  static type_token_t const type_token_max;
   
   struct MetadataRow {
 

@@ -48,6 +48,7 @@ RUN apt -y install libmysqlclient-dev
 RUN apt -y install libpq-dev
 RUN apt -y install sudo
 RUN apt -y install gcc-9-plugin-dev
+RUN apt -y install python3
 
 WORKDIR /root/
 RUN wget https://apt.llvm.org/llvm.sh
@@ -90,10 +91,11 @@ WORKDIR /workspace/binaries/AFLplusplus_modified
 RUN CC=clang-12 CXX=clang++-12 LLVM_CONFIG=llvm-config-12 LD=lld-12 CFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" CXXFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" make
 WORKDIR /root/
 
-COPY libraries      /workspace/libraries
-COPY scripts        /workspace/scripts
-COPY configs        /workspace/configs
-COPY bld_griffin    /workspace/bld_griffin
+COPY libraries              /workspace/libraries
+COPY scripts                /workspace/scripts
+COPY configs                /workspace/configs
+COPY bld_griffin            /workspace/bld_griffin
+COPY bld_griffin_dynamic    /workspace/bld_griffin_dynamic
 
 RUN chmod -R 777    /workspace/
 

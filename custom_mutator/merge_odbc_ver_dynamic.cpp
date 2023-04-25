@@ -33,6 +33,7 @@
 #define SQLSIM_POSTGRES_URI getenv("SQLSIM_POSTGRES_URI")
 #define SQLSIM_DEBUG_LEVEL getenv("SQLSIM_DEBUG_LEVEL")
 #define SQLSIM_CLEAN_ENV_MUTATOR getenv("SQLSIM_CLEAN_ENV_MUTATOR")
+#define SQLSIM_TESTCASE_OUTPUT_PATH getenv("SQLSIM_TESTCASE_OUTPUT_PATH")
 
 using namespace std;
 
@@ -41,6 +42,7 @@ struct TestcaseMutatorDynamic {
                            vector<Metadata> > >
         testcase_to_metadatainfo;
     MetadataPersistentStorageFast store;
+    FILE * log_output_path = NULL;
 
     TestcaseMutatorDynamic() {
         auto pg_uri = SQLSIM_POSTGRES_URI;
@@ -126,7 +128,7 @@ struct TestcaseMutatorDynamic {
             }
 
             auto exe_testcase_metadata_func = [testcase,
-                                               config_map]() -> string {
+                                               config_map, this]() -> string {
                 UtilsODBC::ShellManager shell;
                 UtilsODBC::init_shell_manager(config_map, shell, false);
                 shell.reset_db_with_success_check();
@@ -134,6 +136,16 @@ struct TestcaseMutatorDynamic {
                 std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
                            vector<Metadata> >
                     metadatainfo_tuple;
+
+                if (this->log_output_path != NULL) {
+                    fprintf(this->log_output_path,
+                            "\n[GRIFFIN DEBUG][META TESTCASE BEGIN]\n");
+                    fwrite(testcase.data(), testcase.size(), 1,
+                           this->log_output_path);
+                    fprintf(this->log_output_path,
+                            "\n[GRIFFIN DEBUG][META TESTCASE END]\n");
+                    fflush(this->log_output_path);
+                }
 
                 shell.exe_testcase_metadata_v4(
                     testcase, std::get<0>(metadatainfo_tuple),
@@ -256,6 +268,10 @@ extern "C" void *afl_custom_init(void *afl) {
     }
 
     TestcaseMutatorDynamic *mutator = new TestcaseMutatorDynamic;
+
+    if (SQLSIM_TESTCASE_OUTPUT_PATH != NULL) {
+        mutator->log_output_path = fopen(SQLSIM_TESTCASE_OUTPUT_PATH, "a");
+    }
 
     return (void *)mutator;
 }

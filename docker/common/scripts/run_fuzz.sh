@@ -20,4 +20,5 @@ $GRIFFIN_AFLPP_PATH/afl-fuzz \
 -i $GRIFFIN_INPUT_PATH \
 -o $GRIFFIN_OUTPUT_PATH \
 -t 100000 \
+-M default \
 -- /workspace/bld_griffin/autodriver_odbc_v5_aflpp dsnForFuzzer
