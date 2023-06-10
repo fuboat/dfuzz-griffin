@@ -27,7 +27,8 @@ struct AutodriverConfig {
         ("SQLSIM_POSTGRES_URI",         "the uri to persistent pg library.")
         ("SQLSIM_CLEAN_ENV_DRIVER",     "the env variables to clean. For example, export SQLSIM_CLEAN_ENV='LD_PRELOAD LD_LIBRARY_PATH'.")
         ("SQLSIM_DISABLE_INTERNAL_SHM", "disable the internal shm?")
-        ("SQLSIM_RUN_CASES_IN_DIR",     "Run testcases in directories one by one; the order is the sort of their name.");
+        ("SQLSIM_RUN_CASES_IN_DIR",     "Run testcases in directories one by one; the order is the sort of their name.")
+        ("SQLSIM_AFL_LOOP_COUNT",       "The afl loop count value to use. It controls that how many test cases to run with a shellManager.");
     }
 };
 
@@ -46,6 +47,7 @@ auto env_SQLSIM_POSTGRES_URI =          getenv("SQLSIM_POSTGRES_URI");
 auto env_SQLSIM_CLEAN_ENV_DRIVER =      getenv("SQLSIM_CLEAN_ENV_DRIVER");
 auto env_SQLSIM_DISABLE_INTERNAL_SHM =  getenv("SQLSIM_DISABLE_INTERNAL_SHM");
 auto env_SQLSIM_RUN_CASES_IN_DIR =      getenv("SQLSIM_RUN_CASES_IN_DIR");
+auto env_SQLSIM_AFL_LOOP_COUNT =        getenv("SQLSIM_AFL_LOOP_COUNT");
 
 #define SQLSIM_TIMEOUT_MS() \
     (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
@@ -418,6 +420,9 @@ int main(int argc, char **argv, char **envp) {
             } else {
                 return false;
             }
+        } else if (env_SQLSIM_AFL_LOOP_COUNT) {
+            int afl_loop_count = atoi(env_SQLSIM_AFL_LOOP_COUNT);
+            return __AFL_LOOP(afl_loop_count);
         } else {
             return __AFL_LOOP(10000);
         }
@@ -500,7 +505,8 @@ int main(int argc, char **argv, char **envp) {
                 }
                 if (!is_success && reason != "timeout") {
                     ++*(get_afl_area_ptr() + (rand() % get_afl_map_size()));
-                    exit(88);
+                    // exit(88);
+                    abort();
                 }
                 // TODO
                 if (!is_success && reason == "timeout") {

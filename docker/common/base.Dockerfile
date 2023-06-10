@@ -49,6 +49,9 @@ RUN apt -y install libpq-dev
 RUN apt -y install sudo
 RUN apt -y install gcc-9-plugin-dev
 RUN apt -y install python3
+RUN apt -y install openjdk-8-jre openjdk-8-jdk
+RUN apt -y install maven
+RUN apt -y install vim
 
 WORKDIR /root/
 RUN wget https://apt.llvm.org/llvm.sh

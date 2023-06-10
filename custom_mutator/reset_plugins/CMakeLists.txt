@@ -3,3 +3,4 @@ function(add_plugin plugin_name)
 endfunction()
 
 add_plugin(virtuoso_plugin)
+add_plugin(duckdb_plugin)

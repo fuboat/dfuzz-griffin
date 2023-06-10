@@ -19,7 +19,7 @@
 /* return 0 when available */
 int check_port_free(int port) {
 int portno     = port;
-    char *hostname = "localhost";
+    const char *hostname = "localhost";
  
     int sockfd;
     struct sockaddr_in serv_addr;

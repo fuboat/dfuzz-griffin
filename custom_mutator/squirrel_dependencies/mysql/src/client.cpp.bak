@@ -1,0 +1,335 @@
+#include "../include/client.h"
+#include <stdio.h>
+#include <iostream>
+#include <string.h>
+#include <deque>
+#include <unistd.h>
+#include <algorithm>
+#include "../AFL/config.h"
+#include "mysql.h"
+
+using namespace std;
+
+
+#define MAX_DB_SIZE 512
+#define CLIENT_LOG_FILE        "/tmp/client_log.txt"
+#define NORMAL_CLIENT_LOG_FILE "/tmp/normal_client_log.txt"
+
+// extern int crash_fd;
+
+// FILE * client_log_f        = fopen(CLIENT_LOG_FILE,        "w");
+// FILE * normal_client_log_f = fopen(NORMAL_CLIENT_LOG_FILE, "w");
+
+bool MysqlClient::connect(){
+    string dbname;
+    /////////add
+    char *ip = getenv("IP");
+    if(ip)host_= ip;
+    char *sport = getenv("PORT");
+    if(sport)port = atoi(sport);
+    char *suser_name = getenv("USERNAME");
+    if(suser_name)user_name_ = suser_name;
+    char *spass = getenv("PASSWD");
+    if(spass)passwd_ = spass;
+
+    if (m_ != NULL) {
+      mysql_close(m_);
+      m_ = NULL;
+    }
+
+    if (m_ == NULL) {
+      m_ = mysql_init(NULL);
+    }
+    
+    dbname = "test" + std::to_string((unsigned long) this) + std::to_string(database_id);
+    if(mysql_real_connect(m_, host_, user_name_, passwd_, dbname.c_str(), port, NULL, CLIENT_MULTI_STATEMENTS)== NULL){
+        fprintf(stderr, "Connection error 1 %d %s\n", mysql_errno(m_), mysql_error(m_));
+        // cerr << ip << ":" << sport<< " --> "<< dbname <<endl;
+        disconnect();
+        counter_++;
+        return false;
+    }
+
+    // fprintf(stderr, "try connect...\n");
+
+    string cmd = "DROP DATABASE IF EXISTS test" + std::to_string((unsigned long) this) + std::to_string(database_id - 1) + ";";
+    mysql_real_query(m_, cmd.c_str(), cmd.size());
+	
+    cmd = "CREATE DATABASE IF NOT EXISTS test" + std::to_string((unsigned long) this) + std::to_string(database_id + 1) + ";";
+    mysql_real_query(m_, cmd.c_str(), cmd.size());
+
+    return true;
+}
+
+void MysqlClient::disconnect(){
+  if (m_) {
+    mysql_close(m_);
+    m_ = NULL;
+  }
+}
+
+bool MysqlClient::fix_database(){
+  if (m_ != NULL) {
+    mysql_close(m_);
+    m_ = NULL;
+  }
+
+  if (m_ == NULL) {
+    m_ = mysql_init(NULL);
+  }
+  
+  MYSQL & tmp_m = * m_;
+  char *ip = getenv("IP");
+  if(ip)host_ = ip;
+  char *sport = getenv("PORT");
+  if(sport)port = atoi(sport);
+  char *suser_name = getenv("USERNAME");
+  if(suser_name)user_name_ = suser_name;
+  char *spass = getenv("PASSWD");
+  if(spass)passwd_ = spass;
+        
+  // database_id = database_id%MAX_DB_SIZE;
+    
+  if(mysql_real_connect(&tmp_m, host_, user_name_, passwd_, "fuck", port, NULL, CLIENT_MULTI_STATEMENTS)== NULL){
+    fprintf(stderr, "Connection error3 %d %s\n", mysql_errno(&tmp_m), mysql_error(&tmp_m));
+    mysql_close(&tmp_m);
+    return false;
+  }
+
+  // database_id += 1;
+  cerr<<"fix db"<<database_id<<endl;
+
+  string cmd = "CREATE DATABASE IF NOT EXISTS test" + std::to_string((unsigned long) this) + std::to_string(database_id) + ";";
+  mysql_real_query(&tmp_m, cmd.c_str(), cmd.size());
+  cmd = "CREATE DATABASE IF NOT EXISTS test" + std::to_string((unsigned long) this) + std::to_string(database_id + 1) + ";";
+  mysql_real_query(&tmp_m, cmd.c_str(), cmd.size());
+  sleep(2);
+
+  // fprintf(stderr, "fix database success.\n");
+    
+  return true;
+}
+
+SQLSTATUS MysqlClient::clean_up_connection(MYSQL &mm){
+    int res = -1;
+    do{
+        auto q_result = mysql_store_result(&mm);
+        if(q_result)
+            mysql_free_result(q_result);
+    }while((res = mysql_next_result(&mm))==0);
+
+    if(res != -1){
+
+        printf("find error:%d, %s\n",res,mysql_error(&mm));
+
+        if(mysql_errno(&mm) == 1064){
+            return kSyntaxError;
+        }else{
+            return kSemanticError;
+        }
+    }
+    return kNormal;
+}
+
+SQLSTATUS MysqlClient::execute(char * cmd){
+    // fprintf(client_log_f, "%s;\n", cmd);
+    // fflush(client_log_f);
+  
+    auto conn = connect();
+
+    if(!conn){
+        string previous_inputs = "";
+    }
+
+    int retry_time = 0;
+    while(!conn){
+        cout << "reconnecting..." << endl;
+        sleep(5);
+        conn = connect();
+        if(!conn)
+        fix_database();
+    }
+
+
+    int server_response = mysql_real_query(m_, cmd, strlen(cmd));
+
+
+    auto correctness = clean_up_connection(*m_);
+
+    if(server_response == CR_SERVER_LOST || server_response == CR_SERVER_GONE_ERROR){
+        disconnect();
+        return kServerCrash;
+    }
+
+    auto res = kNormal;
+#ifdef COUNT_ERROR
+    res = correctness;  
+#endif
+    auto check_res = check_server_alive();
+    if(check_res == false){
+        disconnect();
+        sleep(2); // waiting for server to be up again
+        return kServerCrash;
+    }
+
+    disconnect();
+    
+    conn = connect();
+
+    while(!conn){
+        //cout << "reconnecting..." << endl;
+        sleep(5);
+        conn = connect();
+        if(!conn)
+        fix_database();
+    }
+    
+    reset_database(cmd);
+    
+    counter_++;
+    disconnect();
+    return res;
+}
+
+bool MysqlClient::check_server_alive(){
+    MYSQL tmp_m;
+    char *ip = getenv("IP");
+    if(ip)host_ = ip;
+    char *sport = getenv("PORT");
+    if(sport)port = atoi(sport);
+    char *suser_name = getenv("USERNAME");
+    if(suser_name)user_name_ = suser_name;
+    char *spass = getenv("PASSWD");
+    if(spass)passwd_ = spass;
+
+    if(mysql_init(&tmp_m) == NULL) {mysql_close(&tmp_m); return false;}
+    if(mysql_real_connect(&tmp_m, host_, user_name_, passwd_, "fuck", port, NULL, CLIENT_MULTI_STATEMENTS)== NULL){
+        fprintf(stderr, "Connection error2 %d %s\n", mysql_errno(&tmp_m), mysql_error(&tmp_m));
+        //cerr << host_ << ":" << user_name_ << " --> "<< passwd_ << mysql_errno(&tmp_m) << endl;
+        mysql_close(&tmp_m);
+        return false;
+    }
+    mysql_close(&tmp_m);
+    return true;
+}
+
+int MysqlClient::reset_database(char *s){
+  if (m_ == NULL) {
+    m_ = mysql_init(NULL);
+  }
+  
+    // int server_response;
+
+    // string cmd = s;
+    // transform(cmd.begin(),cmd.end(),cmd.begin(),(int (*)(int))toupper);
+
+    // // if(cmd.find("CREATE")!=cmd.npos || cmd.find("INSERT")!=cmd.npos || cmd.find("DROP")!=cmd.npos || cmd.find("UPDATE")!=cmd.npos){
+    //     // cout<<"find.."<<endl;
+    // string reset_query = "DROP DATABASE IF EXISTS test" + std::to_string(database_id) + ";";
+    // reset_query += "CREATE DATABASE IF NOT EXISTS test" + std::to_string((database_id+1)%MAX_DB_SIZE) + ";";
+
+    // auto tmp_res = mysql_real_query(&m_, reset_query.c_str(), reset_query.size()); 
+    // database_id++;
+    // database_id = database_id%MAX_DB_SIZE; 
+
+    //     // return -1;
+    // // }
+    // // do not reset
+
+    int server_response;
+
+    string reset_query = "DROP DATABASE IF EXISTS test" + std::to_string((unsigned long) this) + std::to_string(database_id) + ";";
+    reset_query += "CREATE DATABASE IF NOT EXISTS test" + std::to_string((unsigned long) this) + std::to_string(database_id+1) + ";";
+    reset_query += "CREATE DATABASE IF NOT EXISTS test" + std::to_string((unsigned long) this) + std::to_string(database_id+2) + ";";
+
+    auto tmp_res = mysql_real_query(m_, reset_query.c_str(), reset_query.size()); 
+    database_id++;
+    // fprintf(stderr, "reset_database, current database_id = %d\n", database_id);
+  
+
+    return server_response;
+}
+
+char * MysqlClient::get_next_database_name(){
+    if(counter_ % 2 == 0) return "test2";
+    
+    return "test";
+}
+
+SQLSTATUS MysqlClient::__start_a_connect() {
+  // TODO  
+  // fclose(client_log_f);
+  // fclose(normal_client_log_f);
+  
+  // client_log_f        = fopen(CLIENT_LOG_FILE,        "a");
+  // normal_client_log_f = fopen(NORMAL_CLIENT_LOG_FILE, "a");
+  
+    auto conn = connect();
+
+    // fprintf(stderr, "__start_a_connect, current database_id = %d\n", database_id);
+    
+    if(!conn){
+        string previous_inputs = "";
+    }
+
+    int retry_time = 0;
+    while(!conn){
+        //cout << "reconnecting..." << endl;
+        sleep(5);
+        conn = connect();
+        if(!conn) {
+            fix_database();
+	}
+    }
+
+    // fprintf(stderr, "__start_a_connect finished\n");
+
+    return kNormal;
+}
+
+SQLSTATUS MysqlClient::__end_a_connect() {
+    // fprintf(stderr, "__end_a_connect, current database_id = %d\n", database_id);
+
+    auto res = kNormal;
+    // auto check_res = check_server_alive();
+    // if(check_res == false){
+    //     disconnect();
+    // 	++ database_id;
+    //     return kServerCrash;
+    // }
+
+    // reset_database("");
+    ++ database_id;
+
+    counter_++;
+    disconnect();
+    return res;
+}
+
+SQLSTATUS MysqlClient::__execute_one_statement(const char *cmd) {
+    int server_response = mysql_real_query(m_, cmd, strlen(cmd));
+    
+    if(server_response == CR_SERVER_LOST || server_response == CR_SERVER_GONE_ERROR){
+        disconnect();
+        return kServerCrash;
+    }
+
+    if (server_response != 0) {
+        return kSemanticError;
+    }
+
+    auto clean_up_result = clean_up_connection(*m_);
+    
+    return clean_up_result;
+}
+
+SQLSTATUS MysqlClient::__execute_one_statement_with_check(const char *cmd) {
+  auto result = __execute_one_statement(cmd);
+  auto check_res = check_server_alive();
+
+  if (check_res == false) {
+    return kServerCrash;
+  } else {
+    return result;
+  }
+}

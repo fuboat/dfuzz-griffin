@@ -33,28 +33,61 @@ RUN CC=clang-12 \
 RUN make install DESTDIR=/root/bin_original -j20
 RUN make install
 
-FROM lego_mysql_baby AS lego_mysql_original_asan
-WORKDIR /root/bld_original_asan
-RUN CC=clang-12 \
-    CXX=clang++-12 \
-    cmake ../mysql-server -DWITH_BOOST=../boost -DWITH_ASAN=ON
-RUN make install DESTDIR=/root/bin_original_asan -j20
+##########################
+# # original with asan
+##########################
+# FROM lego_mysql_baby AS lego_mysql_original_asan
+# WORKDIR /root/bld_original_asan
+# RUN CC=clang-12 \
+#     CXX=clang++-12 \
+#     cmake ../mysql-server -DWITH_BOOST=../boost -DWITH_ASAN=ON
+# RUN make install DESTDIR=/root/bin_original_asan -j20
 
-FROM lego_mysql_baby AS lego_mysql_aflpp_asan
-WORKDIR /root/bld_aflpp_asan
-RUN CC=/root/AFLplusplus/afl-clang-fast CXX=/root/AFLplusplus/afl-clang-fast++ \
+##########################
+# # aflpp with asan
+##########################
+# FROM lego_mysql_baby AS lego_mysql_aflpp_asan
+# WORKDIR /root/bld_aflpp_asan
+# RUN CC=/root/AFLplusplus/afl-clang-fast CXX=/root/AFLplusplus/afl-clang-fast++ \
+#     CPPFLAGS="-Wno-error=inconsistent-missing-override" \
+#     cmake ../mysql-server -DWITH_BOOST=../boost -DWITH_ASAN=ON
+# RUN make install DESTDIR=/root/bin_aflpp_asan -j20
+
+##########################
+# # aflpp no asan
+##########################
+
+FROM lego_mysql_baby AS lego_mysql_aflpp
+WORKDIR /root/bld_aflpp
+# RUN CC=/root/AFLplusplus/afl-clang-fast CXX=/root/AFLplusplus/afl-clang-fast++ \
+#     CPPFLAGS="-Wno-error=inconsistent-missing-override" \
+#     cmake ../mysql-server -DWITH_BOOST=../boost
+# RUN make install DESTDIR=/root/bin_aflpp -j20
+RUN { echo '#!/bin/bash'; echo 'clang++-12 "$@"'; } > /MY_CXX.sh
+RUN { echo '#!/bin/bash'; echo 'clang-12   "$@"'; } > /MY_CC.sh
+RUN chmod u+x /MY_CXX.sh /MY_CC.sh
+RUN CC=/MY_CC.sh CXX=/MY_CXX.sh \
     CPPFLAGS="-Wno-error=inconsistent-missing-override" \
-    cmake ../mysql-server -DWITH_BOOST=../boost -DWITH_ASAN=ON
-RUN make install DESTDIR=/root/bin_aflpp_asan -j20
+    cmake /root/mysql-server/ -DWITH_BOOST=../boost
+RUN make GenDigestServerSource -j10
+RUN { echo '#!/bin/bash'; echo '/root/AFLplusplus/afl-clang-fast++ "$@"'; } > /MY_CXX.sh
+RUN { echo '#!/bin/bash'; echo '/root/AFLplusplus/afl-clang-fast   "$@"'; } > /MY_CC.sh
+RUN make install DESTDIR=/root/bin_aflpp -j20
 
 FROM lego_mysql_baby AS griffin_mysql
-COPY --from=lego_mysql_original_asan /root/bin_original_asan /root/bin_original_asan
-COPY --from=lego_mysql_aflpp_asan    /root/bin_aflpp_asan    /root/bin_aflpp_asan
+# COPY --from=lego_mysql_original_asan /root/bin_original_asan /root/bin_original_asan
+# COPY --from=lego_mysql_aflpp_asan    /root/bin_aflpp_asan    /root/bin_aflpp_asan
+COPY --from=lego_mysql_aflpp    /root/bin_aflpp    /root/bin_aflpp
 
 RUN cp -r /root/bin_original/usr/local/mysql        /usr/local/mysql
-RUN cp    /root/bin_aflpp_asan/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld
+# RUN cp    /root/bin_aflpp_asan/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld
+RUN cp    /root/bin_aflpp/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld
 
 WORKDIR /root/
+
+COPY configs                    /workspace/configs
+COPY libraries                  /workspace/libraries
+COPY scripts                    /workspace/scripts
 
 COPY --from=griffin_base_ex     /workspace      /workspace
 

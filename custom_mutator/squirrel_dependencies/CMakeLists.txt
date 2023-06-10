@@ -1,0 +1,56 @@
+function(add_lego_implementation dbms)
+    set(POSSIBLE_CPP_FILES 
+    "${dbms}/include/mutator.h"
+    "${dbms}/include/mutate.h"
+    "${dbms}/include/ast.h"
+    "${dbms}/include/utils.h"
+    "${dbms}/include/define.h"
+    "${dbms}/src/mutate.cpp"
+    "${dbms}/src/mutator.cpp"
+    "${dbms}/custom_mutator/mutator_utils.cpp"
+    "${dbms}/src/ast.cpp"
+    "${dbms}/src/utils.cpp"
+    "${dbms}/parser/bison_parser.cpp"
+    "${dbms}/parser/flex_lexer.cpp")
+
+    set(CPP_FILES "")
+    foreach(source ${POSSIBLE_CPP_FILES})
+        if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${source})
+            list(APPEND CPP_FILES ${source})
+        endif()
+    endforeach()
+    message(STATUS "cpp files of ${dbms}: ${CPP_FILES}")
+
+    add_library(lego_${dbms} MODULE ${CPP_FILES} custom_mutator/lego.cpp)
+    set_target_properties(lego_${dbms} PROPERTIES LINK_FLAGS "-Wl,--as-needed")
+    target_compile_options(lego_${dbms} PRIVATE -std=c++20)
+    target_link_options(lego_${dbms} PRIVATE -ldl -lstdc++ -lgcc_s)
+    string(TOUPPER "${dbms}" dbms_UPPER)
+    target_compile_definitions(lego_${dbms} PRIVATE SQUIRREL_${dbms_UPPER})
+
+    add_library(lego_${dbms}_shared SHARED ${CPP_FILES} custom_mutator/lego.cpp)
+    set_target_properties(lego_${dbms}_shared PROPERTIES LINK_FLAGS "-Wl,--as-needed")
+    target_compile_options(lego_${dbms}_shared PRIVATE -std=c++20)
+    target_link_options(lego_${dbms}_shared PRIVATE -ldl -lstdc++ -lgcc_s)
+    string(TOUPPER "${dbms}" dbms_UPPER)
+    target_compile_definitions(lego_${dbms}_shared PRIVATE SQUIRREL_${dbms_UPPER})
+
+endfunction()
+
+add_lego_implementation(sqlite)
+add_lego_implementation(postgres)
+add_lego_implementation(mysql)
+
+function(add_lego_tester_binary dbms)
+    # file(GLOB CPP_FILES "${dbms}/src/{mutate,mutator,ast,utils}.cpp" "${dbms}/parser/{bison_parser,flex_lexer}.cpp")
+    add_executable(tester_${dbms} ${CPP_FILES} custom_mutator/lego.cpp tester/test.cpp)
+    target_compile_options(lego_${dbms} PRIVATE -std=c++20)
+    target_link_libraries(tester_${dbms} lego_${dbms}_shared)
+    target_link_libraries(tester_${dbms} sqlsim)
+    string(TOUPPER "${dbms}" dbms_UPPER)
+    target_compile_definitions(tester_${dbms} PRIVATE SQUIRREL_${dbms_UPPER})
+endfunction()
+
+add_lego_tester_binary(sqlite)
+add_lego_tester_binary(postgres)
+add_lego_tester_binary(mysql)

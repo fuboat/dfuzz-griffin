@@ -241,6 +241,10 @@ void MultiprocessWithTimeout::start_loop(const std::string & exe_arg) {
     sqlsim_write_buffer_to_fd(pipe_write, exe_arg);
 }
 
+void MultiprocessWithTimeout::wait(std::string & exe_ret, bool & success, std::string & reason) {
+    wait_with_timeout(2147483647, exe_ret, success, reason);
+}
+
 void MultiprocessWithTimeout::wait_with_timeout(int timeout_ms, std::string & exe_ret, bool & success, std::string & reason) {
 
     exe_ret = "";

@@ -4,7 +4,7 @@
 #include <string>
 #include <map>
 
-#define ODBC_INI_PATH g_odbc_ini_path
+#define ODBC_INI_PATH (getenv("ODBCINI") ? getenv("ODBCINI") : "/root/.odbc.ini")
 
 extern const char * g_odbc_ini_path;
 

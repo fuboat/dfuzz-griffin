@@ -389,7 +389,7 @@ void OdbcClient::get_metadata_status(Metadata &metadata,
     LOG_(6) << metadata << std::endl;
 }
 
-OdbcClient::~OdbcClient() throw(SQLMixRuntimeException) {
+OdbcClient::~OdbcClient() noexcept(false) {
     LOG_(4) << "[ODBC Client] odbc client dealloc." << endl;
     SQLDisconnect(hdbc);
     TRYODBC(hdbc, SQL_HANDLE_DBC, SQLFreeHandle(SQL_HANDLE_DBC, hdbc));
@@ -1259,9 +1259,6 @@ void ShellManager::exec(InitConfig const &config) {
     m_odbc_conn_str = config.odbc_conn_str;
 
     if (!config.reset_plugin_DSO.empty()) {
-        void *handle = dlopen(config.reset_plugin_DSO.data(), RTLD_LAZY);
-
-        if (handle) {
 #define LOAD_PLUGIN_FUNC(NAME)                                              \
     reset_plugin_DSO.NAME =                                                 \
         (ResetPluginDSO::NAME##_func_type)dlsym(handle, #NAME);             \
@@ -1274,12 +1271,21 @@ void ShellManager::exec(InitConfig const &config) {
                         " from reset_plugin_DSO successfully\n.");          \
     }
 
-            LOAD_PLUGIN_FUNC(reset_dbms);
-            LOAD_PLUGIN_FUNC(get_metadata);
-        } else {
-            fprintf(stderr, "[ERROR] load reset_plugin_DSO error: %s\n",
-                    dlerror());
-            exit(1);
+        std::vector<std::string> dsofilepath_list;
+        boost::split(dsofilepath_list, config.reset_plugin_DSO.data(),
+                     boost::is_any_of(":"));
+
+        for (const auto &dsofilepath : dsofilepath_list) {
+            void *handle = dlopen(dsofilepath.data(), RTLD_LAZY);
+
+            if (handle) {
+                LOAD_PLUGIN_FUNC(reset_dbms);
+                LOAD_PLUGIN_FUNC(get_metadata);
+            } else {
+                fprintf(stderr, "[ERROR] load reset_plugin_DSO error: %s\n",
+                        dlerror());
+                exit(1);
+            }
         }
     }
 

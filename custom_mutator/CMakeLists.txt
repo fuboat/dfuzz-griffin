@@ -1,4 +1,5 @@
 add_subdirectory(reset_plugins)
+add_subdirectory(squirrel_dependencies)
 
 function(add_custom_mutator mutator_name)
     add_library(${mutator_name} MODULE ${mutator_name}.cpp)

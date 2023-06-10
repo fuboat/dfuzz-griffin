@@ -27,6 +27,7 @@
 #include "../include/utils_odbc.hh"
 #include "../include/utils_timeout.hh"
 #include "../include/utils_linux.hh"
+#include "../include/uni_clientsProcessor.hh"
 
 #define SQLSIM_DSN_NAME getenv("SQLSIM_DSN_NAME")
 #define SQLSIM_DSN_ARGS getenv("SQLSIM_DSN_ARGS")
@@ -42,7 +43,9 @@ struct TestcaseMutatorDynamic {
                            vector<Metadata> > >
         testcase_to_metadatainfo;
     MetadataPersistentStorageFast store;
-    FILE * log_output_path = NULL;
+    UniClientsProcessor uni_clients_processor;
+
+    // FILE * log_output_path = NULL;
 
     TestcaseMutatorDynamic() {
         auto pg_uri = SQLSIM_POSTGRES_URI;
@@ -62,148 +65,8 @@ struct TestcaseMutatorDynamic {
 
         if (m.flag == MetadataPersistentStorageFast::CommonResultFlag::FAILED &&
             !testcase_to_metadatainfo.count(testcase)) {
-            // std::cerr << "analysis metadata" << endl;
 
-            std::vector<string> dsn_args;
-            if (SQLSIM_DSN_ARGS != NULL) {
-                boost::split(dsn_args, SQLSIM_DSN_ARGS, boost::is_any_of(" "));
-            }
-
-            std::cerr << "dsn args size = " << dsn_args.size() << std::endl;
-
-            auto ini_parser =
-                UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH));
-
-            for (int i = 1; i <= (int)dsn_args.size(); ++i) {
-                ini_parser.replace_substr_in_values("$" + std::to_string(i),
-                                                    dsn_args[i - 1]);
-            }
-
-            assert(SQLSIM_DSN_NAME != NULL);
-            auto config_map =
-                ini_parser.get_sub_map_by_prefix(string(SQLSIM_DSN_NAME) + ".");
-
-            while (true) {
-                int reset_level;
-                for (reset_level = 0; reset_level <= 4; ++reset_level) {
-                    auto reset_try = [reset_level, &config_map]() -> string {
-                        auto script_str =
-                            config_map["ResetScriptLevel" +
-                                       std::to_string(reset_level)];
-                        std::cerr << "script_str = " << script_str << std::endl;
-                        my_system(script_str.data());
-                        std::cerr << "script done..." << std::endl;
-                        UtilsODBC::ShellManager shell;
-                        UtilsODBC::init_shell_manager(config_map, shell, false);
-                        if (shell.reset_db_with_success_check()) {
-                            return "success";
-                        } else {
-                            return "";
-                        }
-                    };
-
-                    std::cerr << "resetLevel = " << reset_level << std::endl;
-                    auto timeout_str = config_map["ResetTimeoutLevel" +
-                                                  std::to_string(reset_level)];
-                    int timeout = timeout_str == "" ? 1000 : stoi(timeout_str);
-                    string result;
-                    bool is_success;
-                    string reason;
-                    run_function_in_fork_with_timeout_v2(
-                        reset_try, timeout, result, is_success, reason);
-
-                    if (is_success && result == "success") {
-                        break;
-                    }
-                }
-
-                if (reset_level == 5) {
-                    std::cerr << "all reset level failed... please check the "
-                                 "script and its timeout..."
-                              << endl;
-                    continue;
-                } else {
-                    break;
-                }
-            }
-
-            auto exe_testcase_metadata_func = [testcase,
-                                               config_map, this]() -> string {
-                UtilsODBC::ShellManager shell;
-                UtilsODBC::init_shell_manager(config_map, shell, false);
-                shell.reset_db_with_success_check();
-
-                std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
-                           vector<Metadata> >
-                    metadatainfo_tuple;
-
-                if (this->log_output_path != NULL) {
-                    fprintf(this->log_output_path,
-                            "\n[GRIFFIN DEBUG][META TESTCASE BEGIN]\n");
-                    fwrite(testcase.data(), testcase.size(), 1,
-                           this->log_output_path);
-                    fprintf(this->log_output_path,
-                            "\n[GRIFFIN DEBUG][META TESTCASE END]\n");
-                    fflush(this->log_output_path);
-                }
-
-                shell.exe_testcase_metadata_v4(
-                    testcase, std::get<0>(metadatainfo_tuple),
-                    std::get<1>(metadatainfo_tuple),
-                    std::get<2>(metadatainfo_tuple),
-                    std::get<3>(metadatainfo_tuple));
-
-                std::cerr
-                    << get_debug_for_container(std::get<0>(metadatainfo_tuple))
-                    << endl
-                    << get_debug_for_container(std::get<1>(metadatainfo_tuple))
-                    << endl
-                    << get_debug_for_container(std::get<2>(metadatainfo_tuple))
-                    << endl
-                    << get_debug_for_container(std::get<3>(metadatainfo_tuple))
-                    << endl;
-
-                std::stringstream ofs;
-
-                do {
-                    boost::archive::text_oarchive oa(ofs);
-                    oa << std::get<0>(metadatainfo_tuple)
-                       << std::get<1>(metadatainfo_tuple)
-                       << std::get<2>(metadatainfo_tuple)
-                       << std::get<3>(metadatainfo_tuple);
-                } while (0);
-
-                return ofs.str();
-            };
-
-            string exe_result;
-            bool success;
-            string err_reason;
-
-            run_function_in_fork_with_timeout_v2(exe_testcase_metadata_func,
-                                                 3000, exe_result, success,
-                                                 err_reason);
-
-            std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
-                       vector<Metadata> >
-                metadatainfo_tuple;
-            // auto & metadatainfo_tuple = testcase_to_metadatainfo[testcase];
-
-            if (success) {
-                std::stringstream ifs(exe_result);
-                try {
-                    boost::archive::text_iarchive ia(ifs);
-                    ia >> std::get<0>(metadatainfo_tuple) >>
-                        std::get<1>(metadatainfo_tuple) >>
-                        std::get<2>(metadatainfo_tuple) >>
-                        std::get<3>(metadatainfo_tuple);
-                } catch (...) {
-                    metadatainfo_tuple =
-                        std::tuple<vector<string>, vector<Metadata>,
-                                   vector<Metadata>, vector<Metadata> >();
-                }
-            }
-
+            auto metadatainfo_tuple = uni_clients_processor.run_testcase_meta(testcase);
             auto insert_ret =
                 store.insert_testcase_info(testcase, metadatainfo_tuple);
 
@@ -243,8 +106,9 @@ struct TestcaseMutatorDynamic {
         get_testcase_pruned_and_info(testcase2, testcase2_pruned,
                                      testcase2_infos);
 
-        // std::cerr << testcase1 << endl << testcase1_pruned << endl <<
-        // testcase1_infos << endl;
+        LOG_(3) << testcase1 << endl
+                << testcase1_pruned << endl
+                << testcase1_infos << endl;
 
         ::mutate_testcase_static_v4(
             testcase1_pruned, testcase2_pruned, testcase1_infos.first,
@@ -269,9 +133,9 @@ extern "C" void *afl_custom_init(void *afl) {
 
     TestcaseMutatorDynamic *mutator = new TestcaseMutatorDynamic;
 
-    if (SQLSIM_TESTCASE_OUTPUT_PATH != NULL) {
-        mutator->log_output_path = fopen(SQLSIM_TESTCASE_OUTPUT_PATH, "a");
-    }
+    // if (SQLSIM_TESTCASE_OUTPUT_PATH != NULL) {
+    //     mutator->log_output_path = fopen(SQLSIM_TESTCASE_OUTPUT_PATH, "a");
+    // }
 
     return (void *)mutator;
 }

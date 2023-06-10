@@ -13,6 +13,7 @@ project(griffin)
 
 # set all code as PIC
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(CMAKE_BUILD_RPATH /workspace/bld_griffin_dynamic)
 
 # with or without quote, that's a difference
 set(GRIFFIN_LDFLAGS "-lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto -g")
@@ -61,7 +62,11 @@ add_library(sqlsim ${GRIFFIN_LIBRARY_TYPE}
     src/metadata_persistent_storage.cpp
     src/metadata_persistent_storage_fast.cpp 
     src/metadata_isomorphism.cpp
+    src/odbcclient_wrapper.cpp
+    src/uni_clientsProcessor.cpp
 )
+
+target_link_libraries(sqlsim ${EXTRA_LIBS})
 
 # build extensions
 add_subdirectory(extensions)

@@ -61,7 +61,28 @@ struct SQLMixRuntimeException : public std::exception {
     const std::string m_msg;
 };
 
-struct OdbcClient {
+struct Client {
+    Client() = default;
+    virtual void execute_stmt(std::string const &stmt, std::string &errmsg,
+                              std::vector<std::string> &query_result,
+                              boost::xpressive::sregex *blacklist = NULL,
+                              boost::xpressive::sregex *whitelist = NULL,
+                              bool ignore_result = false) = 0;
+    virtual void execute_stmt(std::string const &stmt,
+                              std::vector<string> & errmsgs,
+                              std::vector<string> & states,
+                              std::vector<int> & ierrors,
+                              std::vector<std::string> &query_result,
+                              boost::xpressive::sregex *blacklist = NULL,
+                              boost::xpressive::sregex *whitelist = NULL,
+                              bool ignore_result = false) = 0;
+
+    virtual void get_metadata_status(Metadata &metadata,
+                             std::string const &meta_query_str) = 0;
+    virtual ~Client() noexcept(false) = default;
+};
+
+struct OdbcClient : Client {
     SQLHENV henv;
     SQLHDBC hdbc;
 
@@ -82,7 +103,7 @@ struct OdbcClient {
 
     virtual void get_metadata_status(Metadata &metadata,
                              std::string const &meta_query_str);
-    virtual ~OdbcClient() throw (SQLMixRuntimeException);
+    virtual ~OdbcClient() noexcept(false);
 };
 
 struct OdbcClientWithTimer : OdbcClient {
@@ -99,7 +120,7 @@ struct OdbcClientWithTimer : OdbcClient {
 };
 
 struct ShellManager {
-    std::shared_ptr<OdbcClient> client;
+    std::shared_ptr<Client> client;
     std::string metaquery;
     std::vector<std::string> reset_stmt_vector;
     std::vector<std::tuple<std::string, bool> > reset_stmt_with_if_check_enable_vector;

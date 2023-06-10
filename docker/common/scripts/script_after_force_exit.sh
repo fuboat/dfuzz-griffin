@@ -2,6 +2,9 @@
 
 [[ -n $GRIFFIN_CONTAINER ]] || { echo "the script should run in griffin docker container."; exit 1; }
 
+unset LD_PRELOAD
+unset LD_LIBRARY_PATH
+
 log_dir_parent=/workspace/logSaved/
 
 mkdir -m 777 -p ${log_dir_parent}

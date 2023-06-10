@@ -427,7 +427,7 @@ void mutate_testcase_static_new(
                        stmt_to_push, merge_config)) {
         result.push_back(stmt_to_push);
 
-        SQLSIM_DEBUG_VAR(("success push", stmt_to_push));
+        // SQLSIM_DEBUG_VAR(("success push", stmt_to_push));
     }
 
     SQLSIM_DEBUG_VAR(stmt_to_push);
@@ -550,7 +550,7 @@ void mutate_testcase_static_v4(
                        stmt_to_push, merge_config)) {
         result.push_back(stmt_to_push);
 
-        SQLSIM_DEBUG_VAR(("success push", stmt_to_push));
+        // SQLSIM_DEBUG_VAR(("success push", stmt_to_push));
     }
 
     SQLSIM_DEBUG_VAR(stmt_to_push);
@@ -675,7 +675,7 @@ void mutate_testcase_static_new_with_display(
             metadata_use_after_mutation.push_back(new_use);
             start_strs_after_mutation.push_back(cur_start_str);
 
-            SQLSIM_DEBUG_VAR(("success push", stmt_to_push));
+            // SQLSIM_DEBUG_VAR(("success push", stmt_to_push));
         }
 
         SQLSIM_DEBUG_VAR(stmt_to_push);
