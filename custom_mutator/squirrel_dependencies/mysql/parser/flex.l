@@ -122,7 +122,7 @@ rowidPattern  (WITH{whitespace}ROWID)
 
               /* add by fuboat */
 <<EOF>> 		{
-  end_token_record(); 
+  end_token_record();
   return 0; 
 }
 
@@ -1021,8 +1021,6 @@ Timestamp{whitespace}?\"[^\"]*\" {
 . {
     TOKEN_VIRTUAL(others);
     /*fprintf(stdout, "[SQL-Lexer-Error] Unknown Character: %c\n", yytext[0]); */
-
-    return 0;
 }
             
 %%

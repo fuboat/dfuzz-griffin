@@ -362,7 +362,7 @@ x?\'                        { TOKEN_VIRTUAL(single_quote_string_literal); BEGIN 
 . {
     TOKEN_VIRTUAL(others);
     /*fprintf(stdout, "[SQL-Lexer-Error] Unknown Character: %c\n", yytext[0]); */
-    return 0;
+    // return 0;
 }
 
 

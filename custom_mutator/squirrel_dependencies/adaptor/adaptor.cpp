@@ -26,6 +26,8 @@ using SqlStmt = Program;
 #include "adaptor.hh"
 #include "debug_helper.hh"
 
+#include <fstream>
+
 namespace SquirrelAdaptor {
 
 #define WHITESPACE_TOKEN_NAME "whitespace"
@@ -104,10 +106,18 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
                                tokenname_content_list_t const &mutated);
 
 tokenname_content_list_t lex_string(std::string const &content) {
+
+    tokenname_content_list.clear();
+    tokenname_content_list_inner.clear();
+
     yyscan_t scanner;
     YY_BUFFER_STATE buffer;
-    YYSTYPE yylval;
-    YYLTYPE yylloc;
+
+    static YYSTYPE yylval_init_v;
+    static YYLTYPE yylloc_init_v;
+    YYSTYPE yylval = yylval_init_v;
+    YYLTYPE yylloc = yylloc_init_v;
+
     ff_lex_init(&scanner);
     buffer = ff__scan_string(content.c_str(), scanner);
     while (ff_lex(&yylval, &yylloc, scanner) != 0)
@@ -122,6 +132,14 @@ tokenname_content_list_t lex_string(std::string const &content) {
     for (const auto & tokenname_content_p : tokenname_content_list) {
         tot_len += tokenname_content_p.second.length();
     }
+
+    if (tot_len != content.size()) {
+        std::cout << "[[ ! tot_len != content.size() ]]" << std::endl;
+        std::cout << content << std::endl;
+        std::cout << tokenname_content_list << std::endl;
+        std::cout << concat_string(tokennameContentList2contentList(tokenname_content_list), "") << std::endl;
+    }
+
     assert(tot_len == content.size());
 
     return tokenname_content_list;
@@ -340,9 +358,9 @@ std::string diff3Merge(std::string const &originCase,
     auto parsableList = remove_whitespace_token(lex_string(parsableCase));
     auto mutatedList = remove_whitespace_token(lex_string(mutatedCase));
 
-    std::cout << "[originList]: " << originList << std::endl;
-    std::cout << "[parsableList]: " << parsableList << std::endl;
-    std::cout << "[mutatedList]: " << mutatedList << std::endl;
+    // std::cout << "[originList]: " << originList << std::endl;
+    // std::cout << "[parsableList]: " << parsableList << std::endl;
+    // std::cout << "[mutatedList]: " << mutatedList << std::endl;
 
     auto mergedList = diff3(originList, parsableList, mutatedList);
 
@@ -359,9 +377,9 @@ std::string diff3MergeWithZeroReturn(std::string const &originCase,
     auto parsableList = remove_whitespace_token(lex_string(parsableCase));
     auto mutatedList = remove_noNewlineWhitespace_token(lex_string(mutatedCase));
 
-    std::cout << "[originList]: " << originList << std::endl;
-    std::cout << "[parsableList]: " << parsableList << std::endl;
-    std::cout << "[mutatedList]: " << mutatedList << std::endl;
+    // std::cout << "[originList]: " << originList << std::endl;
+    // std::cout << "[parsableList]: " << parsableList << std::endl;
+    // std::cout << "[mutatedList]: " << mutatedList << std::endl;
 
     auto mergedList = diff3(originList, parsableList, mutatedList);
 

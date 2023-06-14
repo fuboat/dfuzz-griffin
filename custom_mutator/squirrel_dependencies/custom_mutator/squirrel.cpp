@@ -10,7 +10,7 @@
 
 #define SQUIRREL_DISABLE_INIT_LIB   getenv("SQUIRREL_DISABLE_INIT_LIB")
 #define SQUIRREL_DISABLE_MERGE      getenv("SQUIRREL_DISABLE_MERGE")
-#define SQUIRREL_MUTATE_CORE_LIMIT  3000
+#define SQUIRREL_MUTATE_CORE_LIMIT  1000
 
 #if !(defined(SQUIRREL_MYSQL) || defined(SQUIRREL_SQLITE) || defined(SQUIRREL_POSTGRES))
 #define SQUIRREL_SQLITE
@@ -252,6 +252,9 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
 }
 
 vector<string> mutate_testcase_universe(MutatorPlusPlus * mutator, const string & testcase) {
+  
+  std::cout << "[" << __func__ << "]: testcase.size() = " << testcase.size() << std::endl;
+
   vector<string> testcase_splitted =
       SquirrelAdaptor::split_string_by_char(testcase, '\0');
   vector<string> result_testcases;
@@ -291,7 +294,7 @@ void mutate_testcase(MutatorPlusPlus * mutator,
 }
 
 extern "C" unsigned int afl_custom_fuzz_count(MutatorPlusPlus *data, const unsigned char *buf, size_t buf_size) {
-  string testcase(string((char*) buf, buf_size).c_str());
+  string testcase((char*) buf, buf_size);
 
   if (data->orig_testcase != testcase) {
     // has mutated.
@@ -314,7 +317,7 @@ extern "C" size_t afl_custom_fuzz(MutatorPlusPlus *data, uint8_t *buf, size_t bu
 				  size_t add_buf_size,  // add_buf can be NULL
 				  size_t max_size) {
 
-  string testcase(string((char*) buf, buf_size).c_str());
+  string testcase((char*) buf, buf_size);
   string new_testcase;
   
   if (data->orig_testcase != testcase) {

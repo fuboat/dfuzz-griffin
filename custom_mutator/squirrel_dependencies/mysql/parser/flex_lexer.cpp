@@ -8838,7 +8838,7 @@ case YY_STATE_EOF(dq):
 case YY_STATE_EOF(bt):
 #line 124 "flex.l"
 {
-  end_token_record(); 
+  end_token_record();
   return 0; 
 }
 	YY_BREAK
@@ -12807,16 +12807,14 @@ YY_RULE_SETUP
 {
     TOKEN_VIRTUAL(others);
     /*fprintf(stdout, "[SQL-Lexer-Error] Unknown Character: %c\n", yytext[0]); */
-
-    return 0;
 }
 	YY_BREAK
 case 780:
 YY_RULE_SETUP
-#line 1028 "flex.l"
+#line 1026 "flex.l"
 ECHO;
 	YY_BREAK
-#line 12820 "flex_lexer.cpp"
+#line 12818 "flex_lexer.cpp"
 
 	case YY_END_OF_BUFFER:
 		{
@@ -13970,7 +13968,7 @@ void yyfree (void * ptr , yyscan_t yyscanner)
 
 #define YYTABLES_NAME "yytables"
 
-#line 1028 "flex.l"
+#line 1026 "flex.l"
 
 
 void end_token_record() {

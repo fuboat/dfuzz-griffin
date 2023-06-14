@@ -18,20 +18,20 @@ do
 "$start_script" \
     --dbms mysql \
     --input "$seeds_parent_dir"/input-set_with_zero/mysql/ \
-    --rndname squirrel_origin \
+    --rndname squirrel_origin_"$rndname" \
     --docker_params "-e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so \
 -e SQUIRREL_DISABLE_MERGE=1"
 
 "$start_script" \
     --dbms mysql \
     --input "$seeds_parent_dir"/input-set_with_zero/mysql/ \
-    --rndname squirrel_merge \
+    --rndname squirrel_merge_"$rndname" \
     --docker_params "-e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so"
 
 "$start_script" \
     --dbms mysql \
     --input "$seeds_parent_dir"/input-set_with_zero/mysql/ \
-    --rndname squirrel_merge_noinitlib \
+    --rndname squirrel_merge_noinitlib_"$rndname" \
     --docker_params "-e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so \
 -e SQUIRREL_DISABLE_INIT_LIB=1"
 
