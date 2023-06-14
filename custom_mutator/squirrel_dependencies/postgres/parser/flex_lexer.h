@@ -458,18 +458,19 @@ void yyfree ( void * , yyscan_t yyscanner );
 #ifdef YY_HEADER_EXPORT_START_CONDITIONS
 #define INITIAL 0
 #define COMMENT 1
-#define singlequotedstring 2
-#define xb 3
-#define xc 4
-#define xd 5
-#define xh 6
-#define xq 7
-#define xqs 8
-#define xe 9
-#define xdolq 10
-#define xui 11
-#define xus 12
-#define xeu 13
+#define C_COMMENT 2
+#define singlequotedstring 3
+#define xb 4
+#define xc 5
+#define xd 6
+#define xh 7
+#define xq 8
+#define xqs 9
+#define xe 10
+#define xdolq 11
+#define xui 12
+#define xus 13
+#define xeu 14
 
 #endif
 
@@ -741,9 +742,9 @@ extern int yylex \
 #undef yyTABLES_NAME
 #endif
 
-#line 720 "flex.l"
+#line 779 "flex.l"
 
 
-#line 748 "flex_lexer.h"
+#line 749 "flex_lexer.h"
 #undef ff_IN_HEADER
 #endif /* ff_HEADER_H */

@@ -594,25 +594,36 @@ vector<string> splitTestcase(const string & testcase) {
   
 }
 
+void do_libary_initialize(Mutator & mutator){
+
+  static bool mutator_initialized = false;
+  static Mutator g_mutator;
+
+  if (!mutator_initialized) {
+
+    mutator_initialized = true;
+
 #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+    g_mutator.init(INIT_LIB_PATH);  
+    g_mutator.init_data_library(GLOBAL_TYPE_PATH);
+    g_mutator.init_safe_generate_type(SAFE_GENERATE_PATH);
 
-void do_libary_initialize(Mutator & g_mutator){
-  g_mutator.init(INIT_LIB_PATH);  
-  g_mutator.init_data_library(GLOBAL_TYPE_PATH);
-  g_mutator.init_safe_generate_type(SAFE_GENERATE_PATH);
-  
-  cout << "init_lib done" << endl;
-}
-
+    unlink(INIT_LIB_PATH.data());
+    unlink(GLOBAL_TYPE_PATH.data());
+    unlink(SAFE_GENERATE_PATH.data());
 #elif defined(SQUIRREL_SQLITE)
+    g_mutator.init(INIT_LIB_PATH);  
 
-static void do_libary_initialize(Mutator & g_mutator){
-  g_mutator.init(INIT_LIB_PATH);
+    unlink(INIT_LIB_PATH.data());
+    unlink(PRAGMA_PATH.data());
+#endif
+  }
+
+  mutator = g_mutator;
   
   cout << "init_lib done" << endl;
 }
 
-#endif
 extern "C" void *afl_custom_init(void *afl) {
   static MutatorPlusPlus mutator;
   

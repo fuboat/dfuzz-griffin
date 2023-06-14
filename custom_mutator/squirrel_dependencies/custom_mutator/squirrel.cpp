@@ -8,6 +8,10 @@
 #include <iostream>
 #include <algorithm>
 
+#define SQUIRREL_DISABLE_INIT_LIB   getenv("SQUIRREL_DISABLE_INIT_LIB")
+#define SQUIRREL_DISABLE_MERGE      getenv("SQUIRREL_DISABLE_MERGE")
+#define SQUIRREL_MUTATE_CORE_LIMIT  3000
+
 #if !(defined(SQUIRREL_MYSQL) || defined(SQUIRREL_SQLITE) || defined(SQUIRREL_POSTGRES))
 #define SQUIRREL_SQLITE
 #endif
@@ -64,6 +68,8 @@ const string PRAGMA_PATH = writeStringToTempFile(PRAGMA_CONTENT);
 using SqlStmt = Program;
 
 #endif
+
+#include "../adaptor/adaptor.hh"
 
 /* Header that must be present at the beginning of every test case: */
 
@@ -123,25 +129,40 @@ vector<string> splitTestcase(const string & testcase) {
   return stmts;
 }
 
+void do_libary_initialize(Mutator & mutator){
+
+  static bool mutator_initialized = false;
+  static Mutator g_mutator;
+
+  if (!mutator_initialized) {
+
+    mutator_initialized = true;
+
 #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+    if (!SQUIRREL_DISABLE_INIT_LIB) {
+      g_mutator.init(INIT_LIB_PATH);
+    }
+    g_mutator.init_data_library(GLOBAL_TYPE_PATH);
+    g_mutator.init_safe_generate_type(SAFE_GENERATE_PATH);
 
-static void do_libary_initialize(Mutator & g_mutator){
-  g_mutator.init(INIT_LIB_PATH);  
-  g_mutator.init_data_library(GLOBAL_TYPE_PATH);
-  g_mutator.init_safe_generate_type(SAFE_GENERATE_PATH);
-  
-  cout << "init_lib done" << endl;
-}
-
+    unlink(INIT_LIB_PATH.data());
+    unlink(GLOBAL_TYPE_PATH.data());
+    unlink(SAFE_GENERATE_PATH.data());
 #elif defined(SQUIRREL_SQLITE)
+    if (!SQUIRREL_DISABLE_INIT_LIB) {
+      g_mutator.init(INIT_LIB_PATH);
+    }
 
-static void do_libary_initialize(Mutator & g_mutator){
-  g_mutator.init(INIT_LIB_PATH);
+    unlink(INIT_LIB_PATH.data());
+    unlink(PRAGMA_PATH.data());
+#endif
+  }
+
+  mutator = g_mutator;
   
   cout << "init_lib done" << endl;
 }
 
-#endif 
 
 extern "C" void *afl_custom_init(void *afl) {
   MutatorPlusPlus * mutator = new MutatorPlusPlus;
@@ -151,7 +172,206 @@ extern "C" void *afl_custom_init(void *afl) {
   return (void *) mutator;
 }
 
-string get_parsable_part(const string & testcase) {
+vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) {
+
+  vector<string> result;
+
+  if (testcase.size() > SQUIRREL_MUTATE_CORE_LIMIT) {
+    return result;
+  }
+
+  std::cout << "[Original]: " << testcase << std::endl;
+  auto parsable = SquirrelAdaptor::getSquirrelParsable(testcase);
+  std::cout << "[Parsable]: " << parsable << std::endl;
+  SqlStmt* program = parser(parsable);
+  vector<IR*> ir_set;
+  vector<IR*> mutated_tree;
+  
+  if(program == NULL) {
+    return result;
+  }
+  
+  try{
+    program->translate(ir_set);
+  }catch(...){
+    for(auto ir: ir_set){ //add
+      delete ir;          //
+    }                     // 
+    program->deep_delete();
+    return result;
+  }
+
+  program->deep_delete();
+
+  auto ir = ir_set.back();
+#if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+  mutator->add_ir_to_library(ir);
+#elif defined(SQUIRREL_SQLITE)
+  mutator->add_to_library(ir);
+#endif
+  mutated_tree = mutator->mutate_all(ir_set);
+
+  deep_delete(ir);
+  
+  for (auto & ir : mutated_tree) {
+    std::string new_case;
+#if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)    
+    if (mutator->validate(ir)) {
+      new_case = ir->to_string();
+    }
+#elif defined(SQUIRREL_SQLITE)
+    new_case = mutator->validate(ir);
+#endif
+
+    if (new_case != "") {
+      auto all_to_oneline = [](string str) {
+          std::replace(str.begin(), str.end(), '\n', ' ');
+          return str;
+      };
+
+    if (!SQUIRREL_DISABLE_MERGE) {
+      result.push_back(
+          SquirrelAdaptor::diff3MergeWithZeroReturn(testcase, parsable, new_case));
+    } else {
+      result.push_back(new_case);
+    }
+
+      // std::cout << "[ORIGIN]:   " << all_to_oneline(testcase) << std::endl;
+      // std::cout << "[PARSABLE]: " << all_to_oneline(parsable) << std::endl;
+      // std::cout << "[MUTATED]:  " << all_to_oneline(new_case) << std::endl;
+      // std::cout << "[MERGED]: " << all_to_oneline(result.back())
+      //           << std::endl;
+
+      // std::cout << std::endl;
+    }
+
+    deep_delete(ir);
+  }
+
+  return result;
+}
+
+vector<string> mutate_testcase_universe(MutatorPlusPlus * mutator, const string & testcase) {
+  vector<string> testcase_splitted =
+      SquirrelAdaptor::split_string_by_char(testcase, '\0');
+  vector<string> result_testcases;
+
+  string current_testcase;
+
+  for (const auto & stmt : testcase_splitted) {
+
+    if (stmt.size() > SQUIRREL_MUTATE_CORE_LIMIT) {
+      // ignore `stmt` when it is too large.
+      continue;
+    }
+
+    if (current_testcase.size() + stmt.size() > SQUIRREL_MUTATE_CORE_LIMIT) {
+      auto cur_testcases = mutate_testcase_core(mutator, current_testcase);
+      result_testcases.insert(result_testcases.end(), cur_testcases.begin(),
+                              cur_testcases.end());
+      current_testcase = stmt;
+    } else {
+      current_testcase.push_back('\0');
+      current_testcase += stmt;
+    }
+  }
+
+  auto cur_testcases = mutate_testcase_core(mutator, current_testcase);
+  result_testcases.insert(result_testcases.end(), cur_testcases.begin(),
+                          cur_testcases.end());
+
+  return result_testcases;
+
+}
+
+void mutate_testcase(MutatorPlusPlus * mutator,
+		     const string & testcase,
+		     size_t max_size) {
+  mutator->mutate_result_split = mutate_testcase_universe(mutator, testcase);
+}
+
+extern "C" unsigned int afl_custom_fuzz_count(MutatorPlusPlus *data, const unsigned char *buf, size_t buf_size) {
+  string testcase(string((char*) buf, buf_size).c_str());
+
+  if (data->orig_testcase != testcase) {
+    // has mutated.
+    // use the previous result.
+
+    data->add_testcase(testcase);
+    data->orig_testcase = testcase;
+    
+    data->mutate_result.clear();
+    data->mutate_result_split.clear();
+    
+    mutate_testcase(data, testcase, 0);
+  }
+
+  return data->mutate_result_split.size();
+}
+
+extern "C" size_t afl_custom_fuzz(MutatorPlusPlus *data, uint8_t *buf, size_t buf_size,
+				  uint8_t **out_buf, uint8_t *add_buf,
+				  size_t add_buf_size,  // add_buf can be NULL
+				  size_t max_size) {
+
+  string testcase(string((char*) buf, buf_size).c_str());
+  string new_testcase;
+  
+  if (data->orig_testcase != testcase) {
+    // has mutated.
+    // use the previous result.
+
+    data->add_testcase(testcase);
+    data->orig_testcase = testcase;
+    
+    data->mutate_result.clear();
+    data->mutate_result_split.clear();
+    
+    mutate_testcase(data, testcase, max_size);
+  }
+
+  if (data->mutate_result_split.empty()) {
+    new_testcase = " ";
+  } else {
+    new_testcase = data->mutate_result_split.back();
+    data->mutate_result_split.pop_back();
+  }
+  
+  data->cur_testcase = std::move(new_testcase);
+  fill_testcase(data->cur_testcase);
+  * out_buf = (uint8_t *) data->cur_testcase.data();
+    
+  return data->cur_testcase.size();
+}
+
+/* Gets called afterwards */
+extern "C" void afl_custom_deinit(MutatorPlusPlus * data) {
+  delete data;
+}
+
+std::string writeStringToTempFile(const std::string& str) {
+    char filename[] = "/tmp/tempfileXXXXXX";  // Template for the temporary filename
+    int fd = mkstemp(filename);  // Create the temporary file
+    if (fd == -1) {
+        std::cerr << "Failed to create a temporary file." << std::endl;
+        exit(1);
+    }
+
+    std::ofstream file(filename);  // Open the file for writing
+    if (!file.is_open()) {
+        std::cerr << "Failed to open the temporary file." << std::endl;
+        close(fd);
+        exit(1);
+    }
+
+    file << str;  // Write the string to the file
+    file.close();
+
+    return std::string(filename);
+}
+
+#if 0
+string get_parsable_part_deprecated(const string & testcase) {
   // ??? a extra situation:
   // the testcase cannot pass the parser.
 
@@ -209,206 +429,4 @@ string get_parsable_part(const string & testcase) {
 
   return testcase_fix;
 }
-
-void mutate_testcase(MutatorPlusPlus * mutator,
-		     const string & testcase,
-		     size_t max_size) {
-  SqlStmt* program = parser(get_parsable_part(testcase));
-  vector<IR*> ir_set;
-  vector<IR*> mutated_tree;
-  
-  if(program == NULL) {
-    return ;
-  }
-  
-  try{
-    program->translate(ir_set);
-  }catch(...){
-    for(auto ir: ir_set){ //add
-      delete ir;          //
-    }                     // 
-    program->deep_delete();
-    return ;
-  }
-
-  program->deep_delete();
-
-  auto ir = ir_set.back();
-
-  mutated_tree = mutator->mutate_all(ir_set);
-
-  deep_delete(ir);
-
-  mutator->mutate_result.clear();
-  
-  for (auto & ir : mutated_tree) {
-
-#if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)    
-    if (mutator->validate(ir)) {
-      auto new_case = ir->to_string();
-      mutator->mutate_result.push_back(new_case);
-    }
-#elif defined(SQUIRREL_SQLITE)
-    auto new_case = mutator->validate(ir);
-    if (new_case != "") {
-      mutator->mutate_result.push_back(new_case);
-    }
 #endif
-
-    deep_delete(ir);
-  }
-
-  mutator->mutate_result_split.clear();
-
-  for (const auto & stmts : mutator->mutate_result) {
-    auto testcase_split = splitTestcase(stmts);
-    mutator->mutate_result_split.insert(mutator->mutate_result_split.end(),
-					testcase_split.begin(),
-					testcase_split.end());
-  }
-
-  sort(mutator->mutate_result_split.begin(),
-       mutator->mutate_result_split.end(),
-       [](const string & x, const string & y) {
-	 return x.size() < y.size();
-       });
-}
-
-extern "C" unsigned int afl_custom_fuzz_count(MutatorPlusPlus *data, const unsigned char *buf, size_t buf_size) {
-  string testcase(string((char*) buf, buf_size).c_str());
-
-  if (data->orig_testcase != testcase) {
-    // has mutated.
-    // use the previous result.
-
-    data->add_testcase(testcase);
-    data->orig_testcase = testcase;
-    
-    data->mutate_result.clear();
-    data->mutate_result_split.clear();
-    
-    mutate_testcase(data, testcase, 0);
-  }
-
-  return data->mutate_result_split.size();
-}
-
-extern "C" size_t afl_custom_fuzz(MutatorPlusPlus *data, uint8_t *buf, size_t buf_size,
-				  uint8_t **out_buf, uint8_t *add_buf,
-				  size_t add_buf_size,  // add_buf can be NULL
-				  size_t max_size) {
-
-  string testcase(string((char*) buf, buf_size).c_str());
-  string new_testcase;
-  
-  if (data->orig_testcase != testcase) {
-    // has mutated.
-    // use the previous result.
-
-    data->add_testcase(testcase);
-    data->orig_testcase = testcase;
-    
-    data->mutate_result.clear();
-    data->mutate_result_split.clear();
-    
-    mutate_testcase(data, testcase, max_size);
-  }
-
-  if (data->mutate_result_split.empty()) {
-    new_testcase = "";
-  } else {
-    new_testcase = data->mutate_result_split.back();
-    data->mutate_result_split.pop_back();
-  }
-  
-  data->cur_testcase = std::move(new_testcase);
-  fill_testcase(data->cur_testcase);
-  * out_buf = (uint8_t *) data->cur_testcase.data();
-    
-  return data->cur_testcase.size();
-}
-
-/* Gets called afterwards */
-extern "C" void afl_custom_deinit(MutatorPlusPlus * data) {
-  delete data;
-}
-
-std::string writeStringToTempFile(const std::string& str) {
-    char filename[] = "/tmp/tempfileXXXXXX";  // Template for the temporary filename
-    int fd = mkstemp(filename);  // Create the temporary file
-    if (fd == -1) {
-        std::cerr << "Failed to create a temporary file." << std::endl;
-        exit(1);
-    }
-
-    std::ofstream file(filename);  // Open the file for writing
-    if (!file.is_open()) {
-        std::cerr << "Failed to open the temporary file." << std::endl;
-        close(fd);
-        exit(1);
-    }
-
-    file << str;  // Write the string to the file
-    file.close();
-
-    return std::string(filename);
-}
-
-string get_parsable_part(const string & testcase) {
-  // ??? a extra situation:
-  // the testcase cannot pass the parser.
-
-  // how to handle?
-
-  // the following is my answer.
-
-  vector<string> stmts = splitlines(testcase);
-
-  static const int LIMIT = 10;
-
-  // If the testcase is too long
-  // squirrel cannot mutate it.
-  // what to do?
-
-  if (stmts.size() > LIMIT) {
-    // Here, we ignore SET, SELECT statement.
-
-    vector<string> stmts_trim;
-    
-    for (const auto &stmt : stmts) {
-      if (stmt.find("SET") != string::npos ||
-	  stmt.find("set") != string::npos ||
-	  stmt.find("SELECT") != string::npos ||
-	  stmt.find("select") != string::npos ||
-	  stmts_trim.size() > LIMIT) {
-	// stmt too long, or keyword exists:
-	// just skip it.
-	continue;
-      } else {
-	stmts_trim.push_back(stmt);
-      }
-    }
-
-    stmts_trim.push_back(stmts.back());
-
-    stmts = stmts_trim;
-  }
-
-  string testcase_fix;
-  
-  for (const auto & stmt : stmts) {
-    Program * program = parser(testcase_fix + "\n" + stmt);
-
-    if (program != NULL) {
-      // syntax correct: keep 'stmt'.
-
-      if (!testcase_fix.empty())
-	testcase_fix += "\n";
-      
-      testcase_fix += stmt;
-      program->deep_delete();
-    }
-  }
-
-  return testcase_fix;
-}

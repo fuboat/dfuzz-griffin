@@ -5,7 +5,7 @@ source /workspace/scripts/env.sh
 
 # AFL_AUTORESUME=1 SQLSIM_POSTGRES_URI=postgres://postgres:mysecretpassword@172.17.0.1:5432/postgres
 
-export AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin/custom_mutator/libmerge_odbc_ver_dynamic.so
+export AFL_CUSTOM_MUTATOR_LIBRARY=${AFL_CUSTOM_MUTATOR_LIBRARY:-/workspace/bld_griffin/custom_mutator/libmerge_odbc_ver_dynamic.so}
 export AFL_DISABLE_TRIM=1
 export AFL_CUSTOM_MUTATOR_ONLY=1
 export SQLSIM_DSN_NAME=dsnForMutator

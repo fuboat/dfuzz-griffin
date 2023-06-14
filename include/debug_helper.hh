@@ -24,6 +24,9 @@ get_debug_for_container(const T & container) {
 
 }
 
+template <typename T1, typename T2>
+std::ostream & operator<<(std::ostream & out, const std::pair<T1, T2> & v);
+
 template <typename T>
 std::ostream & operator<<(std::ostream & out, const std::vector<T> & v) {
 

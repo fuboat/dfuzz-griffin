@@ -16,6 +16,7 @@
 #include <vector>
 #include <sstream>
 
+/* add by fuboat */
 #define TOKEN(name) { \
   tokenname_content_list_inner.push_back(tokenname_content_p(#name, yytext)); \
   return SQL_##name; }
@@ -24,15 +25,25 @@
   tokenname_content_list_inner.push_back(tokenname_content_p(#name, yytext)); \
 }
 
+#define TOKEN_VIRTUAL_STR(name_str) {  \
+  tokenname_content_list_inner.push_back(tokenname_content_p(name_str, yytext)); \
+}
+
 #define TOKEN_CONTINUE_LAST() {\
   tokenname_content_list_inner.back().second += yytext; \
 }
 
-static thread_local std::stringstream strbuf;
-char* substr(const char* source, int from, int to);
+#define TOKEN_REPLACE_CONTENT_TO_EMPTY() { \
+  tokenname_content_list_inner.back().second = std::string(tokenname_content_list_inner.back().second.size(), ' '); \
+}
+
 std::vector<tokenname_content_p> tokenname_content_list;
 std::vector<tokenname_content_p> tokenname_content_list_inner;
 void end_token_record();
+/* end by fuboat */
+
+static thread_local std::stringstream strbuf;
+char* substr(const char* source, int from, int to);
 %}
 %x singlequotedstring
 
@@ -62,7 +73,7 @@ void end_token_record();
 /* %option nodefault */
 
 
-%s COMMENT
+%x COMMENT
 %x C_COMMENT
 
 /***************************
@@ -72,7 +83,7 @@ void end_token_record();
 
 --				      { TOKEN_VIRTUAL(line_comment); BEGIN(COMMENT); }
 <COMMENT>[^\n]*	{ TOKEN_CONTINUE_LAST(); } /* skipping comment content until a end of line is read */
-<COMMENT>\n 	  { TOKEN_CONTINUE_LAST(); BEGIN(INITIAL); }
+<COMMENT>\n 	  { TOKEN_CONTINUE_LAST(); TOKEN_REPLACE_CONTENT_TO_EMPTY(); BEGIN(INITIAL); }
 
               /* add by fuboat */
 <<EOF>> 		{
@@ -289,13 +300,13 @@ ROWID       TOKEN(ROWID)
 REAL        TOKEN(REAL)
 
 TRUE		{
-  TOKEN_VIRTUAL(intval);
+  TOKEN_VIRTUAL(val);
 	yylval->ival = 1;
 	return SQL_INTVAL;
 }
 FALSE		{
 	yylval->ival = 0;
-  TOKEN_VIRTUAL(intval);
+  TOKEN_VIRTUAL(val);
 	return SQL_INTVAL;
 }
                 /* Allow =/== see https://sqlite.org/lang_expr.html#collateop */
@@ -308,31 +319,31 @@ FALSE		{
 
 "."0E00  TOKEN(SPEXPRESSION)
 
-[-+*/(){},.;<>=^%:?[\]|]	{ TOKEN_VIRTUAL(char_literal); return yytext[0]; }
+[-+*/(){},.;<>=^%:?[\]|]	{ TOKEN_VIRTUAL_STR(std::string("'") + std::string(yytext) + "'"); return yytext[0]; }
 
 -?[0-9]+"."[0-9]* |
 "."[0-9]*	{
 	yylval->fval = atof(yytext);
-  TOKEN_VIRTUAL(floatval);
+  TOKEN_VIRTUAL(val);
 	return SQL_FLOATVAL;
 }
 
 -?[0-9]+	{
 	yylval->ival = atol(yytext);
-  TOKEN_VIRTUAL(intval);
+  TOKEN_VIRTUAL(val);
 	return SQL_INTVAL;
 }
 
 0x[0-9]+    {
     yylval->ival = strtol(yytext + 2, NULL, 16);
-    TOKEN_VIRTUAL(intval);
+    TOKEN_VIRTUAL(val);
     return SQL_INTVAL;
 }
 
 \"[^\"\n]+\" {
 	// Crop the leading and trailing quote char
 	yylval->sval = substr(yytext, 1, strlen(yytext)-1);
-  TOKEN_VIRTUAL(double_quote_string_literal);
+  TOKEN_VIRTUAL(identifier);
 	return SQL_IDENTIFIER;
 }
 

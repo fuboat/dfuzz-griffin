@@ -1932,6 +1932,7 @@ AND_AND LE NE GE SHIFT_LEFT SHIFT_RIGHT EQUAL OP_COLON OP_SEMI
 
 %%
 sql_stmt:
+    error sql_stmt { $$ = $2; } |
 start_entry {
     $$ = result;
     $$->case_idx_ = CASE0;
@@ -1941,6 +1942,7 @@ start_entry {
  ;
 
 start_entry:
+    error start_entry { $$ = $2; } |
 sql_statement {
     $$ = new StartEntry();
     $$->case_idx_ = CASE0;
@@ -1970,6 +1972,7 @@ sql_statement {
  ;
 
 sql_statement:
+    error sql_statement { $$ = $2; } |
 END_OF_INPUT {
     $$ = new SqlStatement();
     $$->case_idx_ = CASE0;
@@ -1994,6 +1997,7 @@ END_OF_INPUT {
  ;
 
 opt_end_of_input:
+    error opt_end_of_input { $$ = $2; } |
  {
     $$ = new OptEndOfInput();
     $$->case_idx_ = CASE0;
@@ -2005,6 +2009,7 @@ opt_end_of_input:
  ;
 
 simple_statement_or_begin:
+    error simple_statement_or_begin { $$ = $2; } |
 simple_statement {
     $$ = new SimpleStatementOrBegin();
     $$->case_idx_ = CASE0;
@@ -2018,6 +2023,7 @@ simple_statement {
  ;
 
 simple_statement:
+    error simple_statement { $$ = $2; } |
 alter_database_stmt {
     $$ = new SimpleStatement();
     $$->case_idx_ = CASE0;
@@ -2476,6 +2482,7 @@ alter_database_stmt {
  ;
 
 deallocate:
+    error deallocate { $$ = $2; } |
 deallocate_or_drop PREPARE ident {
     $$ = new Deallocate();
     $$->case_idx_ = CASE0;
@@ -2485,6 +2492,7 @@ deallocate_or_drop PREPARE ident {
  ;
 
 deallocate_or_drop:
+    error deallocate_or_drop { $$ = $2; } |
 DEALLOCATE {
     $$ = new DeallocateOrDrop();
     $$->case_idx_ = CASE0;
@@ -2496,6 +2504,7 @@ DEALLOCATE {
  ;
 
 prepare:
+    error prepare { $$ = $2; } |
 PREPARE ident FROM prepare_src {
     $$ = new Prepare();
     $$->case_idx_ = CASE0;
@@ -2505,6 +2514,7 @@ PREPARE ident FROM prepare_src {
  ;
 
 prepare_src:
+    error prepare_src { $$ = $2; } |
 text_string_sys {
     $$ = new PrepareSrc();
     $$->case_idx_ = CASE0;
@@ -2518,6 +2528,7 @@ text_string_sys {
  ;
 
 execute:
+    error execute { $$ = $2; } |
 EXECUTE ident  execute_using {
     $$ = new Execute();
     $$->case_idx_ = CASE0;
@@ -2527,6 +2538,7 @@ EXECUTE ident  execute_using {
  ;
 
 execute_using:
+    error execute_using { $$ = $2; } |
  {
     $$ = new ExecuteUsing();
     $$->case_idx_ = CASE0;
@@ -2539,6 +2551,7 @@ execute_using:
  ;
 
 execute_var_list:
+    error execute_var_list { $$ = $2; } |
 execute_var_list  ','  execute_var_ident {
     $$ = new ExecuteVarList();
     $$->case_idx_ = CASE0;
@@ -2553,6 +2566,7 @@ execute_var_list  ','  execute_var_ident {
  ;
 
 execute_var_ident:
+    error execute_var_ident { $$ = $2; } |
 '@'  ident_or_text {
     $$ = new ExecuteVarIdent();
     $$->case_idx_ = CASE0;
@@ -2561,6 +2575,7 @@ execute_var_ident:
  ;
 
 help:
+    error help { $$ = $2; } |
 HELP  ident_or_text {
     $$ = new Help();
     $$->case_idx_ = CASE0;
@@ -2569,6 +2584,7 @@ HELP  ident_or_text {
  ;
 
 change:
+    error change { $$ = $2; } |
 CHANGE MASTER TO  master_defs opt_channel {
     $$ = new Change();
     $$->case_idx_ = CASE0;
@@ -2584,6 +2600,7 @@ CHANGE MASTER TO  master_defs opt_channel {
  ;
 
 filter_defs:
+    error filter_defs { $$ = $2; } |
 filter_def {
     $$ = new FilterDefs();
     $$->case_idx_ = CASE0;
@@ -2598,6 +2615,7 @@ filter_def {
  ;
 
 filter_def:
+    error filter_def { $$ = $2; } |
 REPLICATE_DO_DB EQ opt_filter_db_list {
     $$ = new FilterDef();
     $$->case_idx_ = CASE0;
@@ -2636,6 +2654,7 @@ REPLICATE_DO_DB EQ opt_filter_db_list {
  ;
 
 opt_filter_db_list:
+    error opt_filter_db_list { $$ = $2; } |
 '('   ')' {
     $$ = new OptFilterDbList();
     $$->case_idx_ = CASE0;
@@ -2648,6 +2667,7 @@ opt_filter_db_list:
  ;
 
 filter_db_list:
+    error filter_db_list { $$ = $2; } |
 filter_db_ident {
     $$ = new FilterDbList();
     $$->case_idx_ = CASE0;
@@ -2662,6 +2682,7 @@ filter_db_ident {
  ;
 
 filter_db_ident:
+    error filter_db_ident { $$ = $2; } |
 ident {
     $$ = new FilterDbIdent();
     $$->case_idx_ = CASE0;
@@ -2670,6 +2691,7 @@ ident {
  ;
 
 opt_filter_db_pair_list:
+    error opt_filter_db_pair_list { $$ = $2; } |
 '('   ')' {
     $$ = new OptFilterDbPairList();
     $$->case_idx_ = CASE0;
@@ -2682,6 +2704,7 @@ opt_filter_db_pair_list:
  ;
 
 filter_db_pair_list:
+    error filter_db_pair_list { $$ = $2; } |
 '('  filter_db_ident  ','  filter_db_ident  ')' {
     $$ = new FilterDbPairList();
     $$->case_idx_ = CASE0;
@@ -2698,6 +2721,7 @@ filter_db_pair_list:
  ;
 
 opt_filter_table_list:
+    error opt_filter_table_list { $$ = $2; } |
 '('   ')' {
     $$ = new OptFilterTableList();
     $$->case_idx_ = CASE0;
@@ -2710,6 +2734,7 @@ opt_filter_table_list:
  ;
 
 filter_table_list:
+    error filter_table_list { $$ = $2; } |
 filter_table_ident {
     $$ = new FilterTableList();
     $$->case_idx_ = CASE0;
@@ -2724,6 +2749,7 @@ filter_table_ident {
  ;
 
 filter_table_ident:
+    error filter_table_ident { $$ = $2; } |
 schema  '.'  ident {
     $$ = new FilterTableIdent();
     $$->case_idx_ = CASE0;
@@ -2733,6 +2759,7 @@ schema  '.'  ident {
  ;
 
 opt_filter_string_list:
+    error opt_filter_string_list { $$ = $2; } |
 '('   ')' {
     $$ = new OptFilterStringList();
     $$->case_idx_ = CASE0;
@@ -2745,6 +2772,7 @@ opt_filter_string_list:
  ;
 
 filter_string_list:
+    error filter_string_list { $$ = $2; } |
 filter_string {
     $$ = new FilterStringList();
     $$->case_idx_ = CASE0;
@@ -2759,6 +2787,7 @@ filter_string {
  ;
 
 filter_string:
+    error filter_string { $$ = $2; } |
 filter_wild_db_table_string {
     $$ = new FilterString();
     $$->case_idx_ = CASE0;
@@ -2767,6 +2796,7 @@ filter_wild_db_table_string {
  ;
 
 master_defs:
+    error master_defs { $$ = $2; } |
 master_def {
     $$ = new MasterDefs();
     $$->case_idx_ = CASE0;
@@ -2781,6 +2811,7 @@ master_def {
  ;
 
 master_def:
+    error master_def { $$ = $2; } |
 MASTER_HOST EQ text_string_sys_nonewline {
     $$ = new MasterDef();
     $$->case_idx_ = CASE0;
@@ -2924,6 +2955,7 @@ MASTER_HOST EQ text_string_sys_nonewline {
  ;
 
 ignore_server_id_list:
+    error ignore_server_id_list { $$ = $2; } |
  {
     $$ = new IgnoreServerIdList();
     $$->case_idx_ = CASE0;
@@ -2942,6 +2974,7 @@ ignore_server_id_list:
  ;
 
 ignore_server_id:
+    error ignore_server_id { $$ = $2; } |
 ulong_num {
     $$ = new IgnoreServerId();
     $$->case_idx_ = CASE0;
@@ -2950,6 +2983,7 @@ ulong_num {
  ;
 
 privilege_check_def:
+    error privilege_check_def { $$ = $2; } |
 user_ident_or_text {
     $$ = new PrivilegeCheckDef();
     $$->case_idx_ = CASE0;
@@ -2962,6 +2996,7 @@ user_ident_or_text {
  ;
 
 master_file_def:
+    error master_file_def { $$ = $2; } |
 MASTER_LOG_FILE EQ text_string_sys_nonewline {
     $$ = new MasterFileDef();
     $$->case_idx_ = CASE0;
@@ -2985,6 +3020,7 @@ MASTER_LOG_FILE EQ text_string_sys_nonewline {
  ;
 
 opt_channel:
+    error opt_channel { $$ = $2; } |
  {
     $$ = new OptChannel();
     $$->case_idx_ = CASE0;
@@ -2997,6 +3033,7 @@ opt_channel:
  ;
 
 create_table_stmt:
+    error create_table_stmt { $$ = $2; } |
 CREATE opt_temporary TABLE opt_if_not_exists table_ident  '('  table_element_list  ')'  opt_create_table_options_etc {
     $$ = new CreateTableStmt();
     $$->case_idx_ = CASE0;
@@ -3125,6 +3162,7 @@ if($$){
  ;
 
 create_role_stmt:
+    error create_role_stmt { $$ = $2; } |
 CREATE ROLE opt_if_not_exists role_list {
     $$ = new CreateRoleStmt();
     $$->case_idx_ = CASE0;
@@ -3134,6 +3172,7 @@ CREATE ROLE opt_if_not_exists role_list {
  ;
 
 create_resource_group_stmt:
+    error create_resource_group_stmt { $$ = $2; } |
 CREATE RESOURCE GROUP ident TYPE opt_equal resource_group_types opt_resource_group_vcpu_list opt_resource_group_priority opt_resource_group_enable_disable {
     $$ = new CreateResourceGroupStmt();
     $$->case_idx_ = CASE0;
@@ -3160,6 +3199,7 @@ CREATE RESOURCE GROUP ident TYPE opt_equal resource_group_types opt_resource_gro
  ;
 
 create:
+    error create { $$ = $2; } |
 //CREATE DATABASE opt_if_not_exists ident  opt_create_database_options {
 //    $$ = new Create();
 //    $$->case_idx_ = CASE0;
@@ -3304,6 +3344,7 @@ create:
  ;
 
 create_srs_stmt:
+    error create_srs_stmt { $$ = $2; } |
 CREATE OR REPLACE SPATIAL REFERENCE SYSTEM real_ulonglong_num srs_attributes {
     $$ = new CreateSrsStmt();
     $$->case_idx_ = CASE0;
@@ -3320,6 +3361,7 @@ CREATE OR REPLACE SPATIAL REFERENCE SYSTEM real_ulonglong_num srs_attributes {
  ;
 
 srs_attributes:
+    error srs_attributes { $$ = $2; } |
  {
     $$ = new SrsAttributes();
     $$->case_idx_ = CASE0;
@@ -3352,6 +3394,7 @@ srs_attributes:
  ;
 
 default_role_clause:
+    error default_role_clause { $$ = $2; } |
  {
     $$ = new DefaultRoleClause();
     $$->case_idx_ = CASE0;
@@ -3364,6 +3407,7 @@ default_role_clause:
  ;
 
 create_index_stmt:
+    error create_index_stmt { $$ = $2; } |
 CREATE opt_unique INDEX ident opt_index_type_clause ON table_ident  '('  key_list_with_expression  ')'  opt_index_options opt_index_lock_and_algorithm {
     $$ = new CreateIndexStmt();
     $$->case_idx_ = CASE0;
@@ -3435,6 +3479,7 @@ CREATE opt_unique INDEX ident opt_index_type_clause ON table_ident  '('  key_lis
  ;
 
 server_options_list:
+    error server_options_list { $$ = $2; } |
 server_option {
     $$ = new ServerOptionsList();
     $$->case_idx_ = CASE0;
@@ -3449,6 +3494,7 @@ server_option {
  ;
 
 server_option:
+    error server_option { $$ = $2; } |
 USER text_string_sys {
     $$ = new ServerOption();
     $$->case_idx_ = CASE0;
@@ -3487,6 +3533,7 @@ USER text_string_sys {
  ;
 
 event_tail:
+    error event_tail { $$ = $2; } |
 EVENT opt_if_not_exists sp_name  ON SCHEDULE ev_schedule_time opt_ev_on_completion opt_ev_status opt_ev_comment DO ev_sql_stmt {
     $$ = new EventTail();
     $$->case_idx_ = CASE0;
@@ -3501,6 +3548,7 @@ EVENT opt_if_not_exists sp_name  ON SCHEDULE ev_schedule_time opt_ev_on_completi
  ;
 
 ev_schedule_time:
+    error ev_schedule_time { $$ = $2; } |
 EVERY expr interval  ev_starts ev_ends {
     $$ = new EvScheduleTime();
     $$->case_idx_ = CASE0;
@@ -3517,6 +3565,7 @@ EVERY expr interval  ev_starts ev_ends {
  ;
 
 opt_ev_status:
+    error opt_ev_status { $$ = $2; } |
  {
     $$ = new OptEvStatus();
     $$->case_idx_ = CASE0;
@@ -3536,6 +3585,7 @@ opt_ev_status:
  ;
 
 ev_starts:
+    error ev_starts { $$ = $2; } |
  {
     $$ = new EvStarts();
     $$->case_idx_ = CASE0;
@@ -3548,6 +3598,7 @@ ev_starts:
  ;
 
 ev_ends:
+    error ev_ends { $$ = $2; } |
  {
     $$ = new EvEnds();
     $$->case_idx_ = CASE0;
@@ -3560,6 +3611,7 @@ ev_ends:
  ;
 
 opt_ev_on_completion:
+    error opt_ev_on_completion { $$ = $2; } |
  {
     $$ = new OptEvOnCompletion();
     $$->case_idx_ = CASE0;
@@ -3572,6 +3624,7 @@ opt_ev_on_completion:
  ;
 
 ev_on_completion:
+    error ev_on_completion { $$ = $2; } |
 ON COMPLETION PRESERVE {
     $$ = new EvOnCompletion();
     $$->case_idx_ = CASE0;
@@ -3583,6 +3636,7 @@ ON COMPLETION PRESERVE {
  ;
 
 opt_ev_comment:
+    error opt_ev_comment { $$ = $2; } |
  {
     $$ = new OptEvComment();
     $$->case_idx_ = CASE0;
@@ -3595,6 +3649,7 @@ opt_ev_comment:
  ;
 
 ev_sql_stmt:
+    error ev_sql_stmt { $$ = $2; } |
 ev_sql_stmt_inner {
     $$ = new EvSqlStmt();
     $$->case_idx_ = CASE0;
@@ -3603,6 +3658,7 @@ ev_sql_stmt_inner {
  ;
 
 ev_sql_stmt_inner:
+    error ev_sql_stmt_inner { $$ = $2; } |
 sp_proc_stmt_statement {
     $$ = new EvSqlStmtInner();
     $$->case_idx_ = CASE0;
@@ -3671,6 +3727,7 @@ sp_proc_stmt_statement {
  ;
 
 sp_name:
+    error sp_name { $$ = $2; } |
 ident  '.'  ident {
     $$ = new SpName();
     $$->case_idx_ = CASE0;
@@ -3698,6 +3755,7 @@ ident  '.'  ident {
  ;
 
 sp_a_chistics:
+    error sp_a_chistics { $$ = $2; } |
  {
     $$ = new SpAChistics();
     $$->case_idx_ = CASE0;
@@ -3711,6 +3769,7 @@ sp_a_chistics:
  ;
 
 sp_c_chistics:
+    error sp_c_chistics { $$ = $2; } |
  {
     $$ = new SpCChistics();
     $$->case_idx_ = CASE0;
@@ -3724,6 +3783,7 @@ sp_c_chistics:
  ;
 
 sp_chistic:
+    error sp_chistic { $$ = $2; } |
 COMMENT text_string_sys {
     $$ = new SpChistic();
     $$->case_idx_ = CASE0;
@@ -3757,6 +3817,7 @@ COMMENT text_string_sys {
  ;
 
 sp_c_chistic:
+    error sp_c_chistic { $$ = $2; } |
 sp_chistic {
     $$ = new SpCChistic();
     $$->case_idx_ = CASE0;
@@ -3774,6 +3835,7 @@ sp_chistic {
  ;
 
 sp_suid:
+    error sp_suid { $$ = $2; } |
 SQL SECURITY DEFINER {
     $$ = new SpSuid();
     $$->case_idx_ = CASE0;
@@ -3785,6 +3847,7 @@ SQL SECURITY DEFINER {
  ;
 
 call_stmt:
+    error call_stmt { $$ = $2; } |
 CALL sp_name opt_paren_expr_list {
     $$ = new CallStmt();
     $$->case_idx_ = CASE0;
@@ -3794,6 +3857,7 @@ CALL sp_name opt_paren_expr_list {
  ;
 
 opt_paren_expr_list:
+    error opt_paren_expr_list { $$ = $2; } |
  {
     $$ = new OptParenExprList();
     $$->case_idx_ = CASE0;
@@ -3806,6 +3870,7 @@ opt_paren_expr_list:
  ;
 
 sp_fdparam_list:
+    error sp_fdparam_list { $$ = $2; } |
  {
     $$ = new SpFdparamList();
     $$->case_idx_ = CASE0;
@@ -3818,6 +3883,7 @@ sp_fdparam_list:
  ;
 
 sp_fdparams:
+    error sp_fdparams { $$ = $2; } |
 sp_fdparams  ','  sp_fdparam {
     $$ = new SpFdparams();
     $$->case_idx_ = CASE0;
@@ -3832,6 +3898,7 @@ sp_fdparams  ','  sp_fdparam {
  ;
 
 sp_fdparam:
+    error sp_fdparam { $$ = $2; } |
 ident type opt_collate {
     $$ = new SpFdparam();
     $$->case_idx_ = CASE0;
@@ -3842,6 +3909,7 @@ ident type opt_collate {
  ;
 
 sp_pdparam_list:
+    error sp_pdparam_list { $$ = $2; } |
  {
     $$ = new SpPdparamList();
     $$->case_idx_ = CASE0;
@@ -3854,6 +3922,7 @@ sp_pdparam_list:
  ;
 
 sp_pdparams:
+    error sp_pdparams { $$ = $2; } |
 sp_pdparams  ','  sp_pdparam {
     $$ = new SpPdparams();
     $$->case_idx_ = CASE0;
@@ -3868,6 +3937,7 @@ sp_pdparams  ','  sp_pdparam {
  ;
 
 sp_pdparam:
+    error sp_pdparam { $$ = $2; } |
 sp_opt_inout ident type opt_collate {
     $$ = new SpPdparam();
     $$->case_idx_ = CASE0;
@@ -3879,6 +3949,7 @@ sp_opt_inout ident type opt_collate {
  ;
 
 sp_opt_inout:
+    error sp_opt_inout { $$ = $2; } |
  {
     $$ = new SpOptInout();
     $$->case_idx_ = CASE0;
@@ -3898,6 +3969,7 @@ sp_opt_inout:
  ;
 
 sp_proc_stmts:
+    error sp_proc_stmts { $$ = $2; } |
  {
     $$ = new SpProcStmts();
     $$->case_idx_ = CASE0;
@@ -3925,6 +3997,7 @@ sp_proc_stmt OP_SEMI {
  ;
 
 sp_decls:
+    error sp_decls { $$ = $2; } |
  {
     $$ = new SpDecls();
     $$->case_idx_ = CASE0;
@@ -3938,6 +4011,7 @@ sp_decls:
  ;
 
 sp_decl:
+    error sp_decl { $$ = $2; } |
 DECLARE sp_decl_idents type opt_collate sp_opt_default {
     $$ = new SpDecl();
     $$->case_idx_ = CASE0;
@@ -3968,6 +4042,7 @@ DECLARE sp_decl_idents type opt_collate sp_opt_default {
  ;
 
 sp_handler_type:
+    error sp_handler_type { $$ = $2; } |
 EXIT {
     $$ = new SpHandlerType();
     $$->case_idx_ = CASE0;
@@ -3979,6 +4054,7 @@ EXIT {
  ;
 
 sp_hcond_list:
+    error sp_hcond_list { $$ = $2; } |
 sp_hcond_element {
     $$ = new SpHcondList();
     $$->case_idx_ = CASE0;
@@ -3993,6 +4069,7 @@ sp_hcond_element {
  ;
 
 sp_hcond_element:
+    error sp_hcond_element { $$ = $2; } |
 sp_hcond {
     $$ = new SpHcondElement();
     $$->case_idx_ = CASE0;
@@ -4001,6 +4078,7 @@ sp_hcond {
  ;
 
 sp_cond:
+    error sp_cond { $$ = $2; } |
 ulong_num {
     $$ = new SpCond();
     $$->case_idx_ = CASE0;
@@ -4014,6 +4092,7 @@ ulong_num {
  ;
 
 sqlstate:
+    error sqlstate { $$ = $2; } |
 SQLSTATE opt_value text_string_literal {
     $$ = new Sqlstate();
     $$->case_idx_ = CASE0;
@@ -4023,6 +4102,7 @@ SQLSTATE opt_value text_string_literal {
  ;
 
 opt_value:
+    error opt_value { $$ = $2; } |
  {
     $$ = new OptValue();
     $$->case_idx_ = CASE0;
@@ -4034,6 +4114,7 @@ opt_value:
  ;
 
 sp_hcond:
+    error sp_hcond { $$ = $2; } |
 sp_cond {
     $$ = new SpHcond();
     $$->case_idx_ = CASE0;
@@ -4060,6 +4141,7 @@ sp_cond {
  ;
 
 signal_stmt:
+    error signal_stmt { $$ = $2; } |
 SIGNAL signal_value opt_set_signal_information {
     $$ = new SignalStmt();
     $$->case_idx_ = CASE0;
@@ -4069,6 +4151,7 @@ SIGNAL signal_value opt_set_signal_information {
  ;
 
 signal_value:
+    error signal_value { $$ = $2; } |
 ident {
     $$ = new SignalValue();
     $$->case_idx_ = CASE0;
@@ -4082,6 +4165,7 @@ ident {
  ;
 
 opt_signal_value:
+    error opt_signal_value { $$ = $2; } |
  {
     $$ = new OptSignalValue();
     $$->case_idx_ = CASE0;
@@ -4094,6 +4178,7 @@ opt_signal_value:
  ;
 
 opt_set_signal_information:
+    error opt_set_signal_information { $$ = $2; } |
  {
     $$ = new OptSetSignalInformation();
     $$->case_idx_ = CASE0;
@@ -4106,6 +4191,7 @@ opt_set_signal_information:
  ;
 
 signal_information_item_list:
+    error signal_information_item_list { $$ = $2; } |
 signal_condition_information_item_name EQ signal_allowed_expr {
     $$ = new SignalInformationItemList();
     $$->case_idx_ = CASE0;
@@ -4122,6 +4208,7 @@ signal_condition_information_item_name EQ signal_allowed_expr {
  ;
 
 signal_allowed_expr:
+    error signal_allowed_expr { $$ = $2; } |
 literal {
     $$ = new SignalAllowedExpr();
     $$->case_idx_ = CASE0;
@@ -4140,6 +4227,7 @@ literal {
  ;
 
 signal_condition_information_item_name:
+    error signal_condition_information_item_name { $$ = $2; } |
 CLASS_ORIGIN {
     $$ = new SignalConditionInformationItemName();
     $$->case_idx_ = CASE0;
@@ -4191,6 +4279,7 @@ CLASS_ORIGIN {
  ;
 
 resignal_stmt:
+    error resignal_stmt { $$ = $2; } |
 RESIGNAL opt_signal_value opt_set_signal_information {
     $$ = new ResignalStmt();
     $$->case_idx_ = CASE0;
@@ -4200,6 +4289,7 @@ RESIGNAL opt_signal_value opt_set_signal_information {
  ;
 
 get_diagnostics:
+    error get_diagnostics { $$ = $2; } |
 GET which_area DIAGNOSTICS diagnostics_information {
     $$ = new GetDiagnostics();
     $$->case_idx_ = CASE0;
@@ -4209,6 +4299,7 @@ GET which_area DIAGNOSTICS diagnostics_information {
  ;
 
 which_area:
+    error which_area { $$ = $2; } |
  {
     $$ = new WhichArea();
     $$->case_idx_ = CASE0;
@@ -4224,6 +4315,7 @@ which_area:
  ;
 
 diagnostics_information:
+    error diagnostics_information { $$ = $2; } |
 statement_information {
     $$ = new DiagnosticsInformation();
     $$->case_idx_ = CASE0;
@@ -4238,6 +4330,7 @@ statement_information {
  ;
 
 statement_information:
+    error statement_information { $$ = $2; } |
 statement_information_item {
     $$ = new StatementInformation();
     $$->case_idx_ = CASE0;
@@ -4252,6 +4345,7 @@ statement_information_item {
  ;
 
 statement_information_item:
+    error statement_information_item { $$ = $2; } |
 simple_target_specification EQ statement_information_item_name {
     $$ = new StatementInformationItem();
     $$->case_idx_ = CASE0;
@@ -4261,6 +4355,7 @@ simple_target_specification EQ statement_information_item_name {
  ;
 
 simple_target_specification:
+    error simple_target_specification { $$ = $2; } |
 ident {
     $$ = new SimpleTargetSpecification();
     $$->case_idx_ = CASE0;
@@ -4274,6 +4369,7 @@ ident {
  ;
 
 statement_information_item_name:
+    error statement_information_item_name { $$ = $2; } |
 NUMBER {
     $$ = new StatementInformationItemName();
     $$->case_idx_ = CASE0;
@@ -4285,6 +4381,7 @@ NUMBER {
  ;
 
 condition_number:
+    error condition_number { $$ = $2; } |
 signal_allowed_expr {
     $$ = new ConditionNumber();
     $$->case_idx_ = CASE0;
@@ -4293,6 +4390,7 @@ signal_allowed_expr {
  ;
 
 condition_information:
+    error condition_information { $$ = $2; } |
 condition_information_item {
     $$ = new ConditionInformation();
     $$->case_idx_ = CASE0;
@@ -4307,6 +4405,7 @@ condition_information_item {
  ;
 
 condition_information_item:
+    error condition_information_item { $$ = $2; } |
 simple_target_specification EQ condition_information_item_name {
     $$ = new ConditionInformationItem();
     $$->case_idx_ = CASE0;
@@ -4316,6 +4415,7 @@ simple_target_specification EQ condition_information_item_name {
  ;
 
 condition_information_item_name:
+    error condition_information_item_name { $$ = $2; } |
 CLASS_ORIGIN {
     $$ = new ConditionInformationItemName();
     $$->case_idx_ = CASE0;
@@ -4371,6 +4471,7 @@ CLASS_ORIGIN {
  ;
 
 sp_decl_idents:
+    error sp_decl_idents { $$ = $2; } |
 ident {
     $$ = new SpDeclIdents();
     $$->case_idx_ = CASE0;
@@ -4385,6 +4486,7 @@ ident {
  ;
 
 sp_opt_default:
+    error sp_opt_default { $$ = $2; } |
  {
     $$ = new SpOptDefault();
     $$->case_idx_ = CASE0;
@@ -4397,6 +4499,7 @@ sp_opt_default:
  ;
 
 sp_proc_stmt:
+    error sp_proc_stmt { $$ = $2; } |
 sp_proc_stmt_statement {
     $$ = new SpProcStmt();
     $$->case_idx_ = CASE0;
@@ -4465,6 +4568,7 @@ sp_proc_stmt_statement {
  ;
 
 sp_proc_stmt_if:
+    error sp_proc_stmt_if { $$ = $2; } |
 IF  sp_if END IF {
     $$ = new SpProcStmtIf();
     $$->case_idx_ = CASE0;
@@ -4473,6 +4577,7 @@ IF  sp_if END IF {
  ;
 
 sp_proc_stmt_statement:
+    error sp_proc_stmt_statement { $$ = $2; } |
 simple_statement {
     $$ = new SpProcStmtStatement();
     $$->case_idx_ = CASE0;
@@ -4481,6 +4586,7 @@ simple_statement {
  ;
 
 sp_proc_stmt_return:
+    error sp_proc_stmt_return { $$ = $2; } |
 RETURN  expr {
     $$ = new SpProcStmtReturn();
     $$->case_idx_ = CASE0;
@@ -4489,6 +4595,7 @@ RETURN  expr {
  ;
 
 sp_proc_stmt_unlabeled:
+    error sp_proc_stmt_unlabeled { $$ = $2; } |
 sp_unlabeled_control {
     $$ = new SpProcStmtUnlabeled();
     $$->case_idx_ = CASE0;
@@ -4497,6 +4604,7 @@ sp_unlabeled_control {
  ;
 
 sp_proc_stmt_leave:
+    error sp_proc_stmt_leave { $$ = $2; } |
 LEAVE label_ident {
     $$ = new SpProcStmtLeave();
     $$->case_idx_ = CASE0;
@@ -4505,6 +4613,7 @@ LEAVE label_ident {
  ;
 
 sp_proc_stmt_iterate:
+    error sp_proc_stmt_iterate { $$ = $2; } |
 ITERATE label_ident {
     $$ = new SpProcStmtIterate();
     $$->case_idx_ = CASE0;
@@ -4513,6 +4622,7 @@ ITERATE label_ident {
  ;
 
 sp_proc_stmt_open:
+    error sp_proc_stmt_open { $$ = $2; } |
 OPEN ident {
     $$ = new SpProcStmtOpen();
     $$->case_idx_ = CASE0;
@@ -4521,6 +4631,7 @@ OPEN ident {
  ;
 
 sp_proc_stmt_fetch:
+    error sp_proc_stmt_fetch { $$ = $2; } |
 FETCH sp_opt_fetch_noise ident INTO  sp_fetch_list {
     $$ = new SpProcStmtFetch();
     $$->case_idx_ = CASE0;
@@ -4531,6 +4642,7 @@ FETCH sp_opt_fetch_noise ident INTO  sp_fetch_list {
  ;
 
 sp_proc_stmt_close:
+    error sp_proc_stmt_close { $$ = $2; } |
 CLOSE ident {
     $$ = new SpProcStmtClose();
     $$->case_idx_ = CASE0;
@@ -4539,6 +4651,7 @@ CLOSE ident {
  ;
 
 sp_opt_fetch_noise:
+    error sp_opt_fetch_noise { $$ = $2; } |
  {
     $$ = new SpOptFetchNoise();
     $$->case_idx_ = CASE0;
@@ -4554,6 +4667,7 @@ sp_opt_fetch_noise:
  ;
 
 sp_fetch_list:
+    error sp_fetch_list { $$ = $2; } |
 ident {
     $$ = new SpFetchList();
     $$->case_idx_ = CASE0;
@@ -4568,6 +4682,7 @@ ident {
  ;
 
 sp_if:
+    error sp_if { $$ = $2; } |
 expr  THEN sp_proc_stmts1  sp_elseifs {
     $$ = new SpIf();
     $$->case_idx_ = CASE0;
@@ -4578,6 +4693,7 @@ expr  THEN sp_proc_stmts1  sp_elseifs {
  ;
 
 sp_elseifs:
+    error sp_elseifs { $$ = $2; } |
  {
     $$ = new SpElseifs();
     $$->case_idx_ = CASE0;
@@ -4595,6 +4711,7 @@ sp_elseifs:
  ;
 
 case_stmt_specification:
+    error case_stmt_specification { $$ = $2; } |
 simple_case_stmt {
     $$ = new CaseStmtSpecification();
     $$->case_idx_ = CASE0;
@@ -4608,6 +4725,7 @@ simple_case_stmt {
  ;
 
 simple_case_stmt:
+    error simple_case_stmt { $$ = $2; } |
 CASE  expr  simple_when_clause_list else_clause_opt END CASE {
     $$ = new SimpleCaseStmt();
     $$->case_idx_ = CASE0;
@@ -4618,6 +4736,7 @@ CASE  expr  simple_when_clause_list else_clause_opt END CASE {
  ;
 
 searched_case_stmt:
+    error searched_case_stmt { $$ = $2; } |
 CASE  searched_when_clause_list else_clause_opt END CASE {
     $$ = new SearchedCaseStmt();
     $$->case_idx_ = CASE0;
@@ -4627,6 +4746,7 @@ CASE  searched_when_clause_list else_clause_opt END CASE {
  ;
 
 simple_when_clause_list:
+    error simple_when_clause_list { $$ = $2; } |
 simple_when_clause {
     $$ = new SimpleWhenClauseList();
     $$->case_idx_ = CASE0;
@@ -4641,6 +4761,7 @@ simple_when_clause {
  ;
 
 searched_when_clause_list:
+    error searched_when_clause_list { $$ = $2; } |
 searched_when_clause {
     $$ = new SearchedWhenClauseList();
     $$->case_idx_ = CASE0;
@@ -4655,6 +4776,7 @@ searched_when_clause {
  ;
 
 simple_when_clause:
+    error simple_when_clause { $$ = $2; } |
 WHEN  expr  THEN sp_proc_stmts1 {
     $$ = new SimpleWhenClause();
     $$->case_idx_ = CASE0;
@@ -4664,6 +4786,7 @@ WHEN  expr  THEN sp_proc_stmts1 {
  ;
 
 searched_when_clause:
+    error searched_when_clause { $$ = $2; } |
 WHEN  expr  THEN sp_proc_stmts1 {
     $$ = new SearchedWhenClause();
     $$->case_idx_ = CASE0;
@@ -4673,6 +4796,7 @@ WHEN  expr  THEN sp_proc_stmts1 {
  ;
 
 else_clause_opt:
+    error else_clause_opt { $$ = $2; } |
  {
     $$ = new ElseClauseOpt();
     $$->case_idx_ = CASE0;
@@ -4685,6 +4809,7 @@ else_clause_opt:
  ;
 
 sp_labeled_control:
+    error sp_labeled_control { $$ = $2; } |
 label_ident OP_COLON  sp_unlabeled_control sp_opt_label {
     $$ = new SpLabeledControl();
     $$->case_idx_ = CASE0;
@@ -4695,6 +4820,7 @@ label_ident OP_COLON  sp_unlabeled_control sp_opt_label {
  ;
 
 sp_opt_label:
+    error sp_opt_label { $$ = $2; } |
  {
     $$ = new SpOptLabel();
     $$->case_idx_ = CASE0;
@@ -4707,6 +4833,7 @@ sp_opt_label:
  ;
 
 sp_labeled_block:
+    error sp_labeled_block { $$ = $2; } |
 label_ident OP_COLON  sp_block_content sp_opt_label {
     $$ = new SpLabeledBlock();
     $$->case_idx_ = CASE0;
@@ -4717,6 +4844,7 @@ label_ident OP_COLON  sp_block_content sp_opt_label {
  ;
 
 sp_unlabeled_block:
+    error sp_unlabeled_block { $$ = $2; } |
 sp_block_content {
     $$ = new SpUnlabeledBlock();
     $$->case_idx_ = CASE0;
@@ -4725,6 +4853,7 @@ sp_block_content {
  ;
 
 sp_block_content:
+    error sp_block_content { $$ = $2; } |
 BEGIN  sp_decls sp_proc_stmts END {
     $$ = new SpBlockContent();
     $$->case_idx_ = CASE0;
@@ -4734,6 +4863,7 @@ BEGIN  sp_decls sp_proc_stmts END {
  ;
 
 sp_unlabeled_control:
+    error sp_unlabeled_control { $$ = $2; } |
 LOOP sp_proc_stmts1 END LOOP {
     $$ = new SpUnlabeledControl();
     $$->case_idx_ = CASE0;
@@ -4754,6 +4884,7 @@ LOOP sp_proc_stmts1 END LOOP {
  ;
 
 trg_action_time:
+    error trg_action_time { $$ = $2; } |
 BEFORE {
     $$ = new TrgActionTime();
     $$->case_idx_ = CASE0;
@@ -4765,6 +4896,7 @@ BEFORE {
  ;
 
 trg_event:
+    error trg_event { $$ = $2; } |
 INSERT {
     $$ = new TrgEvent();
     $$->case_idx_ = CASE0;
@@ -4780,6 +4912,7 @@ INSERT {
  ;
 
 opt_ts_datafile_name:
+    error opt_ts_datafile_name { $$ = $2; } |
  {
     $$ = new OptTsDatafileName();
     $$->case_idx_ = CASE0;
@@ -4792,6 +4925,7 @@ opt_ts_datafile_name:
  ;
 
 opt_logfile_group_name:
+    error opt_logfile_group_name { $$ = $2; } |
  {
     $$ = new OptLogfileGroupName();
     $$->case_idx_ = CASE0;
@@ -4804,6 +4938,7 @@ opt_logfile_group_name:
  ;
 
 opt_tablespace_options:
+    error opt_tablespace_options { $$ = $2; } |
  {
     $$ = new OptTablespaceOptions();
     $$->case_idx_ = CASE0;
@@ -4816,6 +4951,7 @@ opt_tablespace_options:
  ;
 
 tablespace_option_list:
+    error tablespace_option_list { $$ = $2; } |
 tablespace_option {
     $$ = new TablespaceOptionList();
     $$->case_idx_ = CASE0;
@@ -4831,6 +4967,7 @@ tablespace_option {
  ;
 
 tablespace_option:
+    error tablespace_option { $$ = $2; } |
 ts_option_initial_size {
     $$ = new TablespaceOption();
     $$->case_idx_ = CASE0;
@@ -4884,6 +5021,7 @@ ts_option_initial_size {
  ;
 
 opt_alter_tablespace_options:
+    error opt_alter_tablespace_options { $$ = $2; } |
  {
     $$ = new OptAlterTablespaceOptions();
     $$->case_idx_ = CASE0;
@@ -4896,6 +5034,7 @@ opt_alter_tablespace_options:
  ;
 
 alter_tablespace_option_list:
+    error alter_tablespace_option_list { $$ = $2; } |
 alter_tablespace_option {
     $$ = new AlterTablespaceOptionList();
     $$->case_idx_ = CASE0;
@@ -4911,6 +5050,7 @@ alter_tablespace_option {
  ;
 
 alter_tablespace_option:
+    error alter_tablespace_option { $$ = $2; } |
 ts_option_initial_size {
     $$ = new AlterTablespaceOption();
     $$->case_idx_ = CASE0;
@@ -4944,6 +5084,7 @@ ts_option_initial_size {
  ;
 
 opt_undo_tablespace_options:
+    error opt_undo_tablespace_options { $$ = $2; } |
  {
     $$ = new OptUndoTablespaceOptions();
     $$->case_idx_ = CASE0;
@@ -4956,6 +5097,7 @@ opt_undo_tablespace_options:
  ;
 
 undo_tablespace_option_list:
+    error undo_tablespace_option_list { $$ = $2; } |
 undo_tablespace_option {
     $$ = new UndoTablespaceOptionList();
     $$->case_idx_ = CASE0;
@@ -4971,6 +5113,7 @@ undo_tablespace_option {
  ;
 
 undo_tablespace_option:
+    error undo_tablespace_option { $$ = $2; } |
 ts_option_engine {
     $$ = new UndoTablespaceOption();
     $$->case_idx_ = CASE0;
@@ -4979,6 +5122,7 @@ ts_option_engine {
  ;
 
 opt_logfile_group_options:
+    error opt_logfile_group_options { $$ = $2; } |
  {
     $$ = new OptLogfileGroupOptions();
     $$->case_idx_ = CASE0;
@@ -4991,6 +5135,7 @@ opt_logfile_group_options:
  ;
 
 logfile_group_option_list:
+    error logfile_group_option_list { $$ = $2; } |
 logfile_group_option {
     $$ = new LogfileGroupOptionList();
     $$->case_idx_ = CASE0;
@@ -5006,6 +5151,7 @@ logfile_group_option {
  ;
 
 logfile_group_option:
+    error logfile_group_option { $$ = $2; } |
 ts_option_initial_size {
     $$ = new LogfileGroupOption();
     $$->case_idx_ = CASE0;
@@ -5044,6 +5190,7 @@ ts_option_initial_size {
  ;
 
 opt_alter_logfile_group_options:
+    error opt_alter_logfile_group_options { $$ = $2; } |
  {
     $$ = new OptAlterLogfileGroupOptions();
     $$->case_idx_ = CASE0;
@@ -5056,6 +5203,7 @@ opt_alter_logfile_group_options:
  ;
 
 alter_logfile_group_option_list:
+    error alter_logfile_group_option_list { $$ = $2; } |
 alter_logfile_group_option {
     $$ = new AlterLogfileGroupOptionList();
     $$->case_idx_ = CASE0;
@@ -5071,6 +5219,7 @@ alter_logfile_group_option {
  ;
 
 alter_logfile_group_option:
+    error alter_logfile_group_option { $$ = $2; } |
 ts_option_initial_size {
     $$ = new AlterLogfileGroupOption();
     $$->case_idx_ = CASE0;
@@ -5089,6 +5238,7 @@ ts_option_initial_size {
  ;
 
 ts_datafile:
+    error ts_datafile { $$ = $2; } |
 DATAFILE text_string_sys {
     $$ = new TsDatafile();
     $$->case_idx_ = CASE0;
@@ -5097,6 +5247,7 @@ DATAFILE text_string_sys {
  ;
 
 undo_tablespace_state:
+    error undo_tablespace_state { $$ = $2; } |
 ACTIVE {
     $$ = new UndoTablespaceState();
     $$->case_idx_ = CASE0;
@@ -5108,6 +5259,7 @@ ACTIVE {
  ;
 
 lg_undofile:
+    error lg_undofile { $$ = $2; } |
 UNDOFILE text_string_sys {
     $$ = new LgUndofile();
     $$->case_idx_ = CASE0;
@@ -5116,6 +5268,7 @@ UNDOFILE text_string_sys {
  ;
 
 ts_option_initial_size:
+    error ts_option_initial_size { $$ = $2; } |
 INITIAL_SIZE opt_equal size_number {
     $$ = new TsOptionInitialSize();
     $$->case_idx_ = CASE0;
@@ -5125,6 +5278,7 @@ INITIAL_SIZE opt_equal size_number {
  ;
 
 ts_option_autoextend_size:
+    error ts_option_autoextend_size { $$ = $2; } |
 AUTOEXTEND_SIZE opt_equal size_number {
     $$ = new TsOptionAutoextendSize();
     $$->case_idx_ = CASE0;
@@ -5134,6 +5288,7 @@ AUTOEXTEND_SIZE opt_equal size_number {
  ;
 
 ts_option_max_size:
+    error ts_option_max_size { $$ = $2; } |
 MAX_SIZE opt_equal size_number {
     $$ = new TsOptionMaxSize();
     $$->case_idx_ = CASE0;
@@ -5143,6 +5298,7 @@ MAX_SIZE opt_equal size_number {
  ;
 
 ts_option_extent_size:
+    error ts_option_extent_size { $$ = $2; } |
 EXTENT_SIZE opt_equal size_number {
     $$ = new TsOptionExtentSize();
     $$->case_idx_ = CASE0;
@@ -5152,6 +5308,7 @@ EXTENT_SIZE opt_equal size_number {
  ;
 
 ts_option_undo_buffer_size:
+    error ts_option_undo_buffer_size { $$ = $2; } |
 UNDO_BUFFER_SIZE opt_equal size_number {
     $$ = new TsOptionUndoBufferSize();
     $$->case_idx_ = CASE0;
@@ -5161,6 +5318,7 @@ UNDO_BUFFER_SIZE opt_equal size_number {
  ;
 
 ts_option_redo_buffer_size:
+    error ts_option_redo_buffer_size { $$ = $2; } |
 REDO_BUFFER_SIZE opt_equal size_number {
     $$ = new TsOptionRedoBufferSize();
     $$->case_idx_ = CASE0;
@@ -5170,6 +5328,7 @@ REDO_BUFFER_SIZE opt_equal size_number {
  ;
 
 ts_option_nodegroup:
+    error ts_option_nodegroup { $$ = $2; } |
 NODEGROUP opt_equal real_ulong_num {
     $$ = new TsOptionNodegroup();
     $$->case_idx_ = CASE0;
@@ -5179,6 +5338,7 @@ NODEGROUP opt_equal real_ulong_num {
  ;
 
 ts_option_comment:
+    error ts_option_comment { $$ = $2; } |
 COMMENT opt_equal text_string_sys {
     $$ = new TsOptionComment();
     $$->case_idx_ = CASE0;
@@ -5188,6 +5348,7 @@ COMMENT opt_equal text_string_sys {
  ;
 
 ts_option_engine:
+    error ts_option_engine { $$ = $2; } |
 opt_storage ENGINE opt_equal ident_or_text {
     $$ = new TsOptionEngine();
     $$->case_idx_ = CASE0;
@@ -5198,6 +5359,7 @@ opt_storage ENGINE opt_equal ident_or_text {
  ;
 
 ts_option_file_block_size:
+    error ts_option_file_block_size { $$ = $2; } |
 FILE_BLOCK_SIZE opt_equal size_number {
     $$ = new TsOptionFileBlockSize();
     $$->case_idx_ = CASE0;
@@ -5207,6 +5369,7 @@ FILE_BLOCK_SIZE opt_equal size_number {
  ;
 
 ts_option_wait:
+    error ts_option_wait { $$ = $2; } |
 WAIT {
     $$ = new TsOptionWait();
     $$->case_idx_ = CASE0;
@@ -5218,6 +5381,7 @@ WAIT {
  ;
 
 ts_option_encryption:
+    error ts_option_encryption { $$ = $2; } |
 ENCRYPTION opt_equal text_string_sys {
     $$ = new TsOptionEncryption();
     $$->case_idx_ = CASE0;
@@ -5227,6 +5391,7 @@ ENCRYPTION opt_equal text_string_sys {
  ;
 
 size_number:
+    error size_number { $$ = $2; } |
 real_ulonglong_num {
     $$ = new SizeNumber();
     $$->case_idx_ = CASE0;
@@ -5240,6 +5405,7 @@ real_ulonglong_num {
  ;
 
 opt_create_table_options_etc:
+    error opt_create_table_options_etc { $$ = $2; } |
 create_table_options opt_create_partitioning_etc {
     $$ = new OptCreateTableOptionsEtc();
     $$->case_idx_ = CASE0;
@@ -5254,6 +5420,7 @@ create_table_options opt_create_partitioning_etc {
  ;
 
 opt_create_partitioning_etc:
+    error opt_create_partitioning_etc { $$ = $2; } |
 partition_clause opt_duplicate_as_qe {
     $$ = new OptCreatePartitioningEtc();
     $$->case_idx_ = CASE0;
@@ -5268,6 +5435,7 @@ partition_clause opt_duplicate_as_qe {
  ;
 
 opt_duplicate_as_qe:
+    error opt_duplicate_as_qe { $$ = $2; } |
  {
     $$ = new OptDuplicateAsQe();
     $$->case_idx_ = CASE0;
@@ -5286,6 +5454,7 @@ opt_duplicate_as_qe:
  ;
 
 as_create_query_expression:
+    error as_create_query_expression { $$ = $2; } |
 AS query_expression_or_parens {
     $$ = new AsCreateQueryExpression();
     $$->case_idx_ = CASE0;
@@ -5299,6 +5468,7 @@ AS query_expression_or_parens {
  ;
 
 partition_clause:
+    error partition_clause { $$ = $2; } |
 PARTITION BY part_type_def opt_num_parts opt_sub_part opt_part_defs {
     $$ = new PartitionClause();
     $$->case_idx_ = CASE0;
@@ -5310,6 +5480,7 @@ PARTITION BY part_type_def opt_num_parts opt_sub_part opt_part_defs {
  ;
 
 part_type_def:
+    error part_type_def { $$ = $2; } |
 opt_linear KEY opt_key_algo  '('  opt_name_list  ')' {
     $$ = new PartTypeDef();
     $$->case_idx_ = CASE0;
@@ -5346,6 +5517,7 @@ opt_linear KEY opt_key_algo  '('  opt_name_list  ')' {
  ;
 
 opt_linear:
+    error opt_linear { $$ = $2; } |
  {
     $$ = new OptLinear();
     $$->case_idx_ = CASE0;
@@ -5357,6 +5529,7 @@ opt_linear:
  ;
 
 opt_key_algo:
+    error opt_key_algo { $$ = $2; } |
  {
     $$ = new OptKeyAlgo();
     $$->case_idx_ = CASE0;
@@ -5369,6 +5542,7 @@ opt_key_algo:
  ;
 
 opt_num_parts:
+    error opt_num_parts { $$ = $2; } |
  {
     $$ = new OptNumParts();
     $$->case_idx_ = CASE0;
@@ -5381,6 +5555,7 @@ opt_num_parts:
  ;
 
 opt_sub_part:
+    error opt_sub_part { $$ = $2; } |
  {
     $$ = new OptSubPart();
     $$->case_idx_ = CASE0;
@@ -5403,6 +5578,7 @@ opt_sub_part:
  ;
 
 opt_name_list:
+    error opt_name_list { $$ = $2; } |
  {
     $$ = new OptNameList();
     $$->case_idx_ = CASE0;
@@ -5415,6 +5591,7 @@ opt_name_list:
  ;
 
 name_list:
+    error name_list { $$ = $2; } |
 ident {
     $$ = new NameList();
     $$->case_idx_ = CASE0;
@@ -5429,6 +5606,7 @@ ident {
  ;
 
 opt_num_subparts:
+    error opt_num_subparts { $$ = $2; } |
  {
     $$ = new OptNumSubparts();
     $$->case_idx_ = CASE0;
@@ -5441,6 +5619,7 @@ opt_num_subparts:
  ;
 
 opt_part_defs:
+    error opt_part_defs { $$ = $2; } |
  {
     $$ = new OptPartDefs();
     $$->case_idx_ = CASE0;
@@ -5453,6 +5632,7 @@ opt_part_defs:
  ;
 
 part_def_list:
+    error part_def_list { $$ = $2; } |
 part_definition {
     $$ = new PartDefList();
     $$->case_idx_ = CASE0;
@@ -5467,6 +5647,7 @@ part_definition {
  ;
 
 part_definition:
+    error part_definition { $$ = $2; } |
 PARTITION ident opt_part_values opt_part_options opt_sub_partition {
     $$ = new PartDefinition();
     $$->case_idx_ = CASE0;
@@ -5478,6 +5659,7 @@ PARTITION ident opt_part_values opt_part_options opt_sub_partition {
  ;
 
 opt_part_values:
+    error opt_part_values { $$ = $2; } |
  {
     $$ = new OptPartValues();
     $$->case_idx_ = CASE0;
@@ -5495,6 +5677,7 @@ opt_part_values:
  ;
 
 part_func_max:
+    error part_func_max { $$ = $2; } |
 MAX_VALUE {
     $$ = new PartFuncMax();
     $$->case_idx_ = CASE0;
@@ -5507,6 +5690,7 @@ MAX_VALUE {
  ;
 
 part_values_in:
+    error part_values_in { $$ = $2; } |
 part_value_item_list_paren {
     $$ = new PartValuesIn();
     $$->case_idx_ = CASE0;
@@ -5520,6 +5704,7 @@ part_value_item_list_paren {
  ;
 
 part_value_list:
+    error part_value_list { $$ = $2; } |
 part_value_item_list_paren {
     $$ = new PartValueList();
     $$->case_idx_ = CASE0;
@@ -5534,6 +5719,7 @@ part_value_item_list_paren {
  ;
 
 part_value_item_list_paren:
+    error part_value_item_list_paren { $$ = $2; } |
 '('   part_value_item_list  ')' {
     $$ = new PartValueItemListParen();
     $$->case_idx_ = CASE0;
@@ -5542,6 +5728,7 @@ part_value_item_list_paren:
  ;
 
 part_value_item_list:
+    error part_value_item_list { $$ = $2; } |
 part_value_item {
     $$ = new PartValueItemList();
     $$->case_idx_ = CASE0;
@@ -5556,6 +5743,7 @@ part_value_item {
  ;
 
 part_value_item:
+    error part_value_item { $$ = $2; } |
 MAX_VALUE {
     $$ = new PartValueItem();
     $$->case_idx_ = CASE0;
@@ -5568,6 +5756,7 @@ MAX_VALUE {
  ;
 
 opt_sub_partition:
+    error opt_sub_partition { $$ = $2; } |
  {
     $$ = new OptSubPartition();
     $$->case_idx_ = CASE0;
@@ -5580,6 +5769,7 @@ opt_sub_partition:
  ;
 
 sub_part_list:
+    error sub_part_list { $$ = $2; } |
 sub_part_definition {
     $$ = new SubPartList();
     $$->case_idx_ = CASE0;
@@ -5594,6 +5784,7 @@ sub_part_definition {
  ;
 
 sub_part_definition:
+    error sub_part_definition { $$ = $2; } |
 SUBPARTITION ident_or_text opt_part_options {
     $$ = new SubPartDefinition();
     $$->case_idx_ = CASE0;
@@ -5603,6 +5794,7 @@ SUBPARTITION ident_or_text opt_part_options {
  ;
 
 opt_part_options:
+    error opt_part_options { $$ = $2; } |
  {
     $$ = new OptPartOptions();
     $$->case_idx_ = CASE0;
@@ -5615,6 +5807,7 @@ opt_part_options:
  ;
 
 part_option_list:
+    error part_option_list { $$ = $2; } |
 part_option_list part_option {
     $$ = new PartOptionList();
     $$->case_idx_ = CASE0;
@@ -5629,6 +5822,7 @@ part_option_list part_option {
  ;
 
 part_option:
+    error part_option { $$ = $2; } |
 TABLESPACE opt_equal ident {
     $$ = new PartOption();
     $$->case_idx_ = CASE0;
@@ -5681,6 +5875,7 @@ TABLESPACE opt_equal ident {
  ;
 
 opt_create_database_options:
+    error opt_create_database_options { $$ = $2; } |
  {
     $$ = new OptCreateDatabaseOptions();
     $$->case_idx_ = CASE0;
@@ -5693,6 +5888,7 @@ opt_create_database_options:
  ;
 
 create_database_options:
+    error create_database_options { $$ = $2; } |
 create_database_option {
     $$ = new CreateDatabaseOptions();
     $$->case_idx_ = CASE0;
@@ -5707,6 +5903,7 @@ create_database_option {
  ;
 
 create_database_option:
+    error create_database_option { $$ = $2; } |
 default_collation {
     $$ = new CreateDatabaseOption();
     $$->case_idx_ = CASE0;
@@ -5725,6 +5922,7 @@ default_collation {
  ;
 
 opt_if_not_exists:
+    error opt_if_not_exists { $$ = $2; } |
  {
     $$ = new OptIfNotExists();
     $$->case_idx_ = CASE0;
@@ -5737,6 +5935,7 @@ opt_if_not_exists:
  ;
 
 create_table_options_space_separated:
+    error create_table_options_space_separated { $$ = $2; } |
 create_table_option {
     $$ = new CreateTableOptionsSpaceSeparated();
     $$->case_idx_ = CASE0;
@@ -5751,6 +5950,7 @@ create_table_option {
  ;
 
 create_table_options:
+    error create_table_options { $$ = $2; } |
 create_table_option {
     $$ = new CreateTableOptions();
     $$->case_idx_ = CASE0;
@@ -5766,6 +5966,7 @@ create_table_option {
  ;
 
 opt_comma:
+    error opt_comma { $$ = $2; } |
  {
     $$ = new OptComma();
     $$->case_idx_ = CASE0;
@@ -5777,6 +5978,7 @@ opt_comma:
  ;
 
 create_table_option:
+    error create_table_option { $$ = $2; } |
 ENGINE opt_equal ident_or_text {
     $$ = new CreateTableOption();
     $$->case_idx_ = CASE0;
@@ -5958,6 +6160,7 @@ ENGINE opt_equal ident_or_text {
  ;
 
 ternary_option:
+    error ternary_option { $$ = $2; } |
 ulong_num {
     $$ = new TernaryOption();
     $$->case_idx_ = CASE0;
@@ -5970,6 +6173,7 @@ ulong_num {
  ;
 
 default_charset:
+    error default_charset { $$ = $2; } |
 opt_default character_set opt_equal charset_name {
     $$ = new DefaultCharset();
     $$->case_idx_ = CASE0;
@@ -5981,6 +6185,7 @@ opt_default character_set opt_equal charset_name {
  ;
 
 default_collation:
+    error default_collation { $$ = $2; } |
 opt_default COLLATE opt_equal collation_name {
     $$ = new DefaultCollation();
     $$->case_idx_ = CASE0;
@@ -5991,6 +6196,7 @@ opt_default COLLATE opt_equal collation_name {
  ;
 
 default_encryption:
+    error default_encryption { $$ = $2; } |
 opt_default ENCRYPTION opt_equal text_string_sys {
     $$ = new DefaultEncryption();
     $$->case_idx_ = CASE0;
@@ -6001,6 +6207,7 @@ opt_default ENCRYPTION opt_equal text_string_sys {
  ;
 
 row_types:
+    error row_types { $$ = $2; } |
 DEFAULT {
     $$ = new RowTypes();
     $$->case_idx_ = CASE0;
@@ -6028,6 +6235,7 @@ DEFAULT {
  ;
 
 merge_insert_types:
+    error merge_insert_types { $$ = $2; } |
 NO {
     $$ = new MergeInsertTypes();
     $$->case_idx_ = CASE0;
@@ -6043,6 +6251,7 @@ NO {
  ;
 
 udf_type:
+    error udf_type { $$ = $2; } |
 STRING {
     $$ = new UdfType();
     $$->case_idx_ = CASE0;
@@ -6062,6 +6271,7 @@ STRING {
  ;
 
 table_element_list:
+    error table_element_list { $$ = $2; } |
 table_element {
     $$ = new TableElementList();
     $$->case_idx_ = CASE0;
@@ -6076,6 +6286,7 @@ table_element {
  ;
 
 table_element:
+    error table_element { $$ = $2; } |
 column_def {
     $$ = new TableElement();
     $$->case_idx_ = CASE0;
@@ -6089,6 +6300,7 @@ column_def {
  ;
 
 column_def:
+    error column_def { $$ = $2; } |
 ident field_def opt_references {
     $$ = new ColumnDef();
     $$->case_idx_ = CASE0;
@@ -6112,6 +6324,7 @@ ident field_def opt_references {
  ;
 
 opt_references:
+    error opt_references { $$ = $2; } |
  {
     $$ = new OptReferences();
     $$->case_idx_ = CASE0;
@@ -6124,6 +6337,7 @@ opt_references:
  ;
 
 table_constraint_def:
+    error table_constraint_def { $$ = $2; } |
 key_or_index opt_index_name_and_type  '('  key_list_with_expression  ')'  opt_index_options {
     $$ = new TableConstraintDef();
     $$->case_idx_ = CASE0;
@@ -6175,6 +6389,7 @@ key_or_index opt_index_name_and_type  '('  key_list_with_expression  ')'  opt_in
  ;
 
 check_constraint:
+    error check_constraint { $$ = $2; } |
 CHECK  '('  expr  ')' {
     $$ = new CheckConstraint();
     $$->case_idx_ = CASE0;
@@ -6183,6 +6398,7 @@ CHECK  '('  expr  ')' {
  ;
 
 opt_constraint_name:
+    error opt_constraint_name { $$ = $2; } |
  {
     $$ = new OptConstraintName();
     $$->case_idx_ = CASE0;
@@ -6195,6 +6411,7 @@ opt_constraint_name:
  ;
 
 opt_not:
+    error opt_not { $$ = $2; } |
  {
     $$ = new OptNot();
     $$->case_idx_ = CASE0;
@@ -6206,6 +6423,7 @@ opt_not:
  ;
 
 opt_constraint_enforcement:
+    error opt_constraint_enforcement { $$ = $2; } |
  {
     $$ = new OptConstraintEnforcement();
     $$->case_idx_ = CASE0;
@@ -6218,6 +6436,7 @@ opt_constraint_enforcement:
  ;
 
 constraint_enforcement:
+    error constraint_enforcement { $$ = $2; } |
 opt_not ENFORCED {
     $$ = new ConstraintEnforcement();
     $$->case_idx_ = CASE0;
@@ -6226,6 +6445,7 @@ opt_not ENFORCED {
  ;
 
 field_def:
+    error field_def { $$ = $2; } |
 type opt_column_attribute_list {
     $$ = new FieldDef();
     $$->case_idx_ = CASE0;
@@ -6245,6 +6465,7 @@ type opt_column_attribute_list {
  ;
 
 opt_generated_always:
+    error opt_generated_always { $$ = $2; } |
  {
     $$ = new OptGeneratedAlways();
     $$->case_idx_ = CASE0;
@@ -6256,6 +6477,7 @@ opt_generated_always:
  ;
 
 opt_stored_attribute:
+    error opt_stored_attribute { $$ = $2; } |
  {
     $$ = new OptStoredAttribute();
     $$->case_idx_ = CASE0;
@@ -6271,6 +6493,7 @@ opt_stored_attribute:
  ;
 
 type:
+    error type { $$ = $2; } |
 int_type opt_field_length field_options {
     $$ = new Type();
     $$->case_idx_ = CASE0;
@@ -6467,6 +6690,7 @@ int_type opt_field_length field_options {
  ;
 
 spatial_type:
+    error spatial_type { $$ = $2; } |
 GEOMETRY {
     $$ = new SpatialType();
     $$->case_idx_ = CASE0;
@@ -6502,6 +6726,7 @@ GEOMETRY {
  ;
 
 nchar:
+    error nchar { $$ = $2; } |
 NCHAR {
     $$ = new Nchar();
     $$->case_idx_ = CASE0;
@@ -6513,6 +6738,7 @@ NCHAR {
  ;
 
 varchar:
+    error varchar { $$ = $2; } |
 CHAR VARYING {
     $$ = new Varchar();
     $$->case_idx_ = CASE0;
@@ -6524,6 +6750,7 @@ CHAR VARYING {
  ;
 
 nvarchar:
+    error nvarchar { $$ = $2; } |
 NATIONAL VARCHAR {
     $$ = new Nvarchar();
     $$->case_idx_ = CASE0;
@@ -6547,6 +6774,7 @@ NATIONAL VARCHAR {
  ;
 
 int_type:
+    error int_type { $$ = $2; } |
 INT {
     $$ = new IntType();
     $$->case_idx_ = CASE0;
@@ -6570,6 +6798,7 @@ INT {
  ;
 
 real_type:
+    error real_type { $$ = $2; } |
 REAL {
     $$ = new RealType();
     $$->case_idx_ = CASE0;
@@ -6582,6 +6811,7 @@ REAL {
  ;
 
 opt_precision_x:
+    error opt_precision_x { $$ = $2; } |
  {
     $$ = new OptPrecisionX();
     $$->case_idx_ = CASE0;
@@ -6593,6 +6823,7 @@ opt_precision_x:
  ;
 
 numeric_type:
+    error numeric_type { $$ = $2; } |
 FLOAT {
     $$ = new NumericType();
     $$->case_idx_ = CASE0;
@@ -6612,6 +6843,7 @@ FLOAT {
  ;
 
 standard_float_options:
+    error standard_float_options { $$ = $2; } |
  {
     $$ = new StandardFloatOptions();
     $$->case_idx_ = CASE0;
@@ -6624,6 +6856,7 @@ standard_float_options:
  ;
 
 float_options:
+    error float_options { $$ = $2; } |
  {
     $$ = new FloatOptions();
     $$->case_idx_ = CASE0;
@@ -6641,6 +6874,7 @@ float_options:
  ;
 
 precision:
+    error precision { $$ = $2; } |
 '('  intnum  ','  intnum  ')' {
     $$ = new Precision();
     $$->case_idx_ = CASE0;
@@ -6650,6 +6884,7 @@ precision:
  ;
 
 type_datetime_precision:
+    error type_datetime_precision { $$ = $2; } |
  {
     $$ = new TypeDatetimePrecision();
     $$->case_idx_ = CASE0;
@@ -6662,6 +6897,7 @@ type_datetime_precision:
  ;
 
 func_datetime_precision:
+    error func_datetime_precision { $$ = $2; } |
  {
     $$ = new FuncDatetimePrecision();
     $$->case_idx_ = CASE0;
@@ -6678,6 +6914,7 @@ func_datetime_precision:
  ;
 
 field_options:
+    error field_options { $$ = $2; } |
  {
     $$ = new FieldOptions();
     $$->case_idx_ = CASE0;
@@ -6690,6 +6927,7 @@ field_options:
  ;
 
 field_opt_list:
+    error field_opt_list { $$ = $2; } |
 field_opt_list field_option {
     $$ = new FieldOptList();
     $$->case_idx_ = CASE0;
@@ -6704,6 +6942,7 @@ field_opt_list field_option {
  ;
 
 field_option:
+    error field_option { $$ = $2; } |
 ZEROFILL {
     $$ = new FieldOption();
     $$->case_idx_ = CASE0;
@@ -6711,6 +6950,7 @@ ZEROFILL {
  ;
 
 field_length:
+    error field_length { $$ = $2; } |
 '('  intnum  ')' {
     $$ = new FieldLength();
     $$->case_idx_ = CASE0;
@@ -6724,6 +6964,7 @@ field_length:
  ;
 
 opt_field_length:
+    error opt_field_length { $$ = $2; } |
  {
     $$ = new OptFieldLength();
     $$->case_idx_ = CASE0;
@@ -6736,6 +6977,7 @@ opt_field_length:
  ;
 
 opt_precision:
+    error opt_precision { $$ = $2; } |
  {
     $$ = new OptPrecision();
     $$->case_idx_ = CASE0;
@@ -6748,6 +6990,7 @@ opt_precision:
  ;
 
 opt_column_attribute_list:
+    error opt_column_attribute_list { $$ = $2; } |
  {
     $$ = new OptColumnAttributeList();
     $$->case_idx_ = CASE0;
@@ -6760,6 +7003,7 @@ opt_column_attribute_list:
  ;
 
 column_attribute_list:
+    error column_attribute_list { $$ = $2; } |
 column_attribute_list column_attribute {
     $$ = new ColumnAttributeList();
     $$->case_idx_ = CASE0;
@@ -6774,6 +7018,7 @@ column_attribute_list column_attribute {
  ;
 
 column_attribute:
+    error column_attribute { $$ = $2; } |
 NULL {
     $$ = new ColumnAttribute();
     $$->case_idx_ = CASE0;
@@ -6863,6 +7108,7 @@ NULL {
  ;
 
 column_format:
+    error column_format { $$ = $2; } |
 DEFAULT {
     $$ = new ColumnFormat();
     $$->case_idx_ = CASE0;
@@ -6878,6 +7124,7 @@ DEFAULT {
  ;
 
 storage_media:
+    error storage_media { $$ = $2; } |
 DEFAULT {
     $$ = new StorageMedia();
     $$->case_idx_ = CASE0;
@@ -6893,6 +7140,7 @@ DEFAULT {
  ;
 
 now:
+    error now { $$ = $2; } |
 NOW func_datetime_precision {
     $$ = new Now();
     $$->case_idx_ = CASE0;
@@ -6901,6 +7149,7 @@ NOW func_datetime_precision {
  ;
 
 now_or_signed_literal:
+    error now_or_signed_literal { $$ = $2; } |
 now {
     $$ = new NowOrSignedLiteral();
     $$->case_idx_ = CASE0;
@@ -6914,6 +7163,7 @@ now {
  ;
 
 character_set:
+    error character_set { $$ = $2; } |
 CHAR SET {
     $$ = new CharacterSet();
     $$->case_idx_ = CASE0;
@@ -6925,6 +7175,7 @@ CHAR SET {
  ;
 
 charset_name:
+    error charset_name { $$ = $2; } |
 ident_or_text {
     $$ = new CharsetName();
     $$->case_idx_ = CASE0;
@@ -6937,6 +7188,7 @@ ident_or_text {
  ;
 
 opt_load_data_charset:
+    error opt_load_data_charset { $$ = $2; } |
  {
     $$ = new OptLoadDataCharset();
     $$->case_idx_ = CASE0;
@@ -6950,6 +7202,7 @@ opt_load_data_charset:
  ;
 
 old_or_new_charset_name:
+    error old_or_new_charset_name { $$ = $2; } |
 ident_or_text {
     $$ = new OldOrNewCharsetName();
     $$->case_idx_ = CASE0;
@@ -6962,6 +7215,7 @@ ident_or_text {
  ;
 
 old_or_new_charset_name_or_default:
+    error old_or_new_charset_name_or_default { $$ = $2; } |
 old_or_new_charset_name {
     $$ = new OldOrNewCharsetNameOrDefault();
     $$->case_idx_ = CASE0;
@@ -6974,6 +7228,7 @@ old_or_new_charset_name {
  ;
 
 collation_name:
+    error collation_name { $$ = $2; } |
 ident_or_text {
     $$ = new CollationName();
     $$->case_idx_ = CASE0;
@@ -6986,6 +7241,7 @@ ident_or_text {
  ;
 
 opt_collate:
+    error opt_collate { $$ = $2; } |
  {
     $$ = new OptCollate();
     $$->case_idx_ = CASE0;
@@ -6998,6 +7254,7 @@ opt_collate:
  ;
 
 opt_default:
+    error opt_default { $$ = $2; } |
  {
     $$ = new OptDefault();
     $$->case_idx_ = CASE0;
@@ -7009,6 +7266,7 @@ opt_default:
  ;
 
 ascii:
+    error ascii { $$ = $2; } |
 ASCII {
     $$ = new Ascii();
     $$->case_idx_ = CASE0;
@@ -7024,6 +7282,7 @@ ASCII {
  ;
 
 unicode:
+    error unicode { $$ = $2; } |
 UNICODE {
     $$ = new Unicode();
     $$->case_idx_ = CASE0;
@@ -7039,6 +7298,7 @@ UNICODE {
  ;
 
 opt_charset_with_opt_binary:
+    error opt_charset_with_opt_binary { $$ = $2; } |
  {
     $$ = new OptCharsetWithOptBinary();
     $$->case_idx_ = CASE0;
@@ -7077,6 +7337,7 @@ opt_charset_with_opt_binary:
  ;
 
 opt_bin_mod:
+    error opt_bin_mod { $$ = $2; } |
  {
     $$ = new OptBinMod();
     $$->case_idx_ = CASE0;
@@ -7088,6 +7349,7 @@ opt_bin_mod:
  ;
 
 ws_num_codepoints:
+    error ws_num_codepoints { $$ = $2; } |
 '('  real_ulong_num   ')' {
     $$ = new WsNumCodepoints();
     $$->case_idx_ = CASE0;
@@ -7096,6 +7358,7 @@ ws_num_codepoints:
  ;
 
 opt_primary:
+    error opt_primary { $$ = $2; } |
  {
     $$ = new OptPrimary();
     $$->case_idx_ = CASE0;
@@ -7107,6 +7370,7 @@ opt_primary:
  ;
 
 references:
+    error references { $$ = $2; } |
 REFERENCES table_ident opt_ref_list opt_match_clause opt_on_update_delete {
     $$ = new References();
     $$->case_idx_ = CASE0;
@@ -7118,6 +7382,7 @@ REFERENCES table_ident opt_ref_list opt_match_clause opt_on_update_delete {
  ;
 
 opt_ref_list:
+    error opt_ref_list { $$ = $2; } |
  {
     $$ = new OptRefList();
     $$->case_idx_ = CASE0;
@@ -7130,6 +7395,7 @@ opt_ref_list:
  ;
 
 reference_list:
+    error reference_list { $$ = $2; } |
 reference_list  ','  ident {
     $$ = new ReferenceList();
     $$->case_idx_ = CASE0;
@@ -7144,6 +7410,7 @@ reference_list  ','  ident {
  ;
 
 opt_match_clause:
+    error opt_match_clause { $$ = $2; } |
  {
     $$ = new OptMatchClause();
     $$->case_idx_ = CASE0;
@@ -7163,6 +7430,7 @@ opt_match_clause:
  ;
 
 opt_on_update_delete:
+    error opt_on_update_delete { $$ = $2; } |
  {
     $$ = new OptOnUpdateDelete();
     $$->case_idx_ = CASE0;
@@ -7192,6 +7460,7 @@ opt_on_update_delete:
  ;
 
 delete_option:
+    error delete_option { $$ = $2; } |
 RESTRICT {
     $$ = new DeleteOption();
     $$->case_idx_ = CASE0;
@@ -7215,6 +7484,7 @@ RESTRICT {
  ;
 
 constraint_key_type:
+    error constraint_key_type { $$ = $2; } |
 PRIMARY KEY {
     $$ = new ConstraintKeyType();
     $$->case_idx_ = CASE0;
@@ -7227,6 +7497,7 @@ PRIMARY KEY {
  ;
 
 key_or_index:
+    error key_or_index { $$ = $2; } |
 KEY {
     $$ = new KeyOrIndex();
     $$->case_idx_ = CASE0;
@@ -7238,6 +7509,7 @@ KEY {
  ;
 
 opt_key_or_index:
+    error opt_key_or_index { $$ = $2; } |
  {
     $$ = new OptKeyOrIndex();
     $$->case_idx_ = CASE0;
@@ -7250,6 +7522,7 @@ opt_key_or_index:
  ;
 
 keys_or_index:
+    error keys_or_index { $$ = $2; } |
 KEYS {
     $$ = new KeysOrIndex();
     $$->case_idx_ = CASE0;
@@ -7265,6 +7538,7 @@ KEYS {
  ;
 
 opt_unique:
+    error opt_unique { $$ = $2; } |
  {
     $$ = new OptUnique();
     $$->case_idx_ = CASE0;
@@ -7276,6 +7550,7 @@ opt_unique:
  ;
 
 opt_fulltext_index_options:
+    error opt_fulltext_index_options { $$ = $2; } |
  {
     $$ = new OptFulltextIndexOptions();
     $$->case_idx_ = CASE0;
@@ -7288,6 +7563,7 @@ opt_fulltext_index_options:
  ;
 
 fulltext_index_options:
+    error fulltext_index_options { $$ = $2; } |
 fulltext_index_option {
     $$ = new FulltextIndexOptions();
     $$->case_idx_ = CASE0;
@@ -7302,6 +7578,7 @@ fulltext_index_option {
  ;
 
 fulltext_index_option:
+    error fulltext_index_option { $$ = $2; } |
 common_index_option {
     $$ = new FulltextIndexOption();
     $$->case_idx_ = CASE0;
@@ -7315,6 +7592,7 @@ common_index_option {
  ;
 
 opt_spatial_index_options:
+    error opt_spatial_index_options { $$ = $2; } |
  {
     $$ = new OptSpatialIndexOptions();
     $$->case_idx_ = CASE0;
@@ -7327,6 +7605,7 @@ opt_spatial_index_options:
  ;
 
 spatial_index_options:
+    error spatial_index_options { $$ = $2; } |
 spatial_index_option {
     $$ = new SpatialIndexOptions();
     $$->case_idx_ = CASE0;
@@ -7341,6 +7620,7 @@ spatial_index_option {
  ;
 
 spatial_index_option:
+    error spatial_index_option { $$ = $2; } |
 common_index_option {
     $$ = new SpatialIndexOption();
     $$->case_idx_ = CASE0;
@@ -7349,6 +7629,7 @@ common_index_option {
  ;
 
 opt_index_options:
+    error opt_index_options { $$ = $2; } |
  {
     $$ = new OptIndexOptions();
     $$->case_idx_ = CASE0;
@@ -7361,6 +7642,7 @@ opt_index_options:
  ;
 
 index_options:
+    error index_options { $$ = $2; } |
 index_option {
     $$ = new IndexOptions();
     $$->case_idx_ = CASE0;
@@ -7375,6 +7657,7 @@ index_option {
  ;
 
 index_option:
+    error index_option { $$ = $2; } |
 common_index_option {
     $$ = new IndexOption();
     $$->case_idx_ = CASE0;
@@ -7388,6 +7671,7 @@ common_index_option {
  ;
 
 common_index_option:
+    error common_index_option { $$ = $2; } |
 KEY_BLOCK_SIZE opt_equal ulong_num {
     $$ = new CommonIndexOption();
     $$->case_idx_ = CASE0;
@@ -7407,6 +7691,7 @@ KEY_BLOCK_SIZE opt_equal ulong_num {
  ;
 
 opt_index_name_and_type:
+    error opt_index_name_and_type { $$ = $2; } |
 opt_ident {
     $$ = new OptIndexNameAndType();
     $$->case_idx_ = CASE0;
@@ -7427,6 +7712,7 @@ opt_ident {
  ;
 
 opt_index_type_clause:
+    error opt_index_type_clause { $$ = $2; } |
  {
     $$ = new OptIndexTypeClause();
     $$->case_idx_ = CASE0;
@@ -7439,6 +7725,7 @@ opt_index_type_clause:
  ;
 
 index_type_clause:
+    error index_type_clause { $$ = $2; } |
 USING index_type {
     $$ = new IndexTypeClause();
     $$->case_idx_ = CASE0;
@@ -7452,6 +7739,7 @@ USING index_type {
  ;
 
 visibility:
+    error visibility { $$ = $2; } |
 VISIBLE {
     $$ = new Visibility();
     $$->case_idx_ = CASE0;
@@ -7463,6 +7751,7 @@ VISIBLE {
  ;
 
 index_type:
+    error index_type { $$ = $2; } |
 BTREE {
     $$ = new IndexType();
     $$->case_idx_ = CASE0;
@@ -7478,6 +7767,7 @@ BTREE {
  ;
 
 key_list:
+    error key_list { $$ = $2; } |
 key_list  ','  key_part {
     $$ = new KeyList();
     $$->case_idx_ = CASE0;
@@ -7492,6 +7782,7 @@ key_list  ','  key_part {
  ;
 
 key_part:
+    error key_part { $$ = $2; } |
 ident opt_ordering_direction {
     $$ = new KeyPart();
     $$->case_idx_ = CASE0;
@@ -7508,6 +7799,7 @@ ident opt_ordering_direction {
  ;
 
 key_list_with_expression:
+    error key_list_with_expression { $$ = $2; } |
 key_list_with_expression  ','  key_part_with_expression {
     $$ = new KeyListWithExpression();
     $$->case_idx_ = CASE0;
@@ -7522,6 +7814,7 @@ key_list_with_expression  ','  key_part_with_expression {
  ;
 
 key_part_with_expression:
+    error key_part_with_expression { $$ = $2; } |
 key_part {
     $$ = new KeyPartWithExpression();
     $$->case_idx_ = CASE0;
@@ -7536,6 +7829,7 @@ key_part {
  ;
 
 opt_ident:
+    error opt_ident { $$ = $2; } |
  {
     $$ = new OptIdent();
     $$->case_idx_ = CASE0;
@@ -7548,6 +7842,7 @@ opt_ident:
  ;
 
 opt_component:
+    error opt_component { $$ = $2; } |
  {
     $$ = new OptComponent();
     $$->case_idx_ = CASE0;
@@ -7560,6 +7855,7 @@ opt_component:
  ;
 
 string_list:
+    error string_list { $$ = $2; } |
 text_string {
     $$ = new StringList();
     $$->case_idx_ = CASE0;
@@ -7574,6 +7870,7 @@ text_string {
  ;
 
 alter_table_stmt:
+    error alter_table_stmt { $$ = $2; } |
 ALTER TABLE table_ident opt_alter_table_actions {
     $$ = new AlterTableStmt();
     $$->case_idx_ = CASE0;
@@ -7589,6 +7886,7 @@ ALTER TABLE table_ident opt_alter_table_actions {
  ;
 
 alter_database_stmt:
+    error alter_database_stmt { $$ = $2; } |
 ALTER DATABASE ident_or_empty  create_database_options {
     $$ = new AlterDatabaseStmt();
     $$->case_idx_ = CASE0;
@@ -7598,6 +7896,7 @@ ALTER DATABASE ident_or_empty  create_database_options {
  ;
 
 alter_procedure_stmt:
+    error alter_procedure_stmt { $$ = $2; } |
 ALTER PROCEDURE sp_name  sp_a_chistics {
     $$ = new AlterProcedureStmt();
     $$->case_idx_ = CASE0;
@@ -7607,6 +7906,7 @@ ALTER PROCEDURE sp_name  sp_a_chistics {
  ;
 
 alter_function_stmt:
+    error alter_function_stmt { $$ = $2; } |
 ALTER FUNCTION sp_name  sp_a_chistics {
     $$ = new AlterFunctionStmt();
     $$->case_idx_ = CASE0;
@@ -7616,6 +7916,7 @@ ALTER FUNCTION sp_name  sp_a_chistics {
  ;
 
 alter_view_stmt:
+    error alter_view_stmt { $$ = $2; } |
 ALTER view_algorithm definer_opt  view_tail {
     $$ = new AlterViewStmt();
     $$->case_idx_ = CASE0;
@@ -7632,6 +7933,7 @@ ALTER view_algorithm definer_opt  view_tail {
  ;
 
 alter_event_stmt:
+    error alter_event_stmt { $$ = $2; } |
 ALTER definer_opt EVENT sp_name  ev_alter_on_schedule_completion opt_ev_rename_to opt_ev_status opt_ev_comment opt_ev_sql_stmt {
     $$ = new AlterEventStmt();
     $$->case_idx_ = CASE0;
@@ -7646,6 +7948,7 @@ ALTER definer_opt EVENT sp_name  ev_alter_on_schedule_completion opt_ev_rename_t
  ;
 
 alter_logfile_stmt:
+    error alter_logfile_stmt { $$ = $2; } |
 ALTER LOGFILE GROUP ident ADD lg_undofile opt_alter_logfile_group_options {
     $$ = new AlterLogfileStmt();
     $$->case_idx_ = CASE0;
@@ -7656,6 +7959,7 @@ ALTER LOGFILE GROUP ident ADD lg_undofile opt_alter_logfile_group_options {
  ;
 
 alter_tablespace_stmt:
+    error alter_tablespace_stmt { $$ = $2; } |
 ALTER TABLESPACE ident ADD ts_datafile opt_alter_tablespace_options {
     $$ = new AlterTablespaceStmt();
     $$->case_idx_ = CASE0;
@@ -7685,6 +7989,7 @@ ALTER TABLESPACE ident ADD ts_datafile opt_alter_tablespace_options {
  ;
 
 alter_undo_tablespace_stmt:
+    error alter_undo_tablespace_stmt { $$ = $2; } |
 ALTER UNDO TABLESPACE ident SET undo_tablespace_state opt_undo_tablespace_options {
     $$ = new AlterUndoTablespaceStmt();
     $$->case_idx_ = CASE0;
@@ -7695,6 +8000,7 @@ ALTER UNDO TABLESPACE ident SET undo_tablespace_state opt_undo_tablespace_option
  ;
 
 alter_server_stmt:
+    error alter_server_stmt { $$ = $2; } |
 ALTER SERVER ident_or_text OPTIONS  '('  server_options_list  ')' {
     $$ = new AlterServerStmt();
     $$->case_idx_ = CASE0;
@@ -7704,6 +8010,7 @@ ALTER SERVER ident_or_text OPTIONS  '('  server_options_list  ')' {
  ;
 
 alter_user_stmt:
+    error alter_user_stmt { $$ = $2; } |
 alter_user_command alter_user_list require_clause connect_options opt_account_lock_password_expire_options {
     $$ = new AlterUserStmt();
     $$->case_idx_ = CASE0;
@@ -7758,6 +8065,7 @@ alter_user_command alter_user_list require_clause connect_options opt_account_lo
  ;
 
 opt_replace_password:
+    error opt_replace_password { $$ = $2; } |
  {
     $$ = new OptReplacePassword();
     $$->case_idx_ = CASE0;
@@ -7770,6 +8078,7 @@ opt_replace_password:
  ;
 
 alter_resource_group_stmt:
+    error alter_resource_group_stmt { $$ = $2; } |
 ALTER RESOURCE GROUP ident opt_resource_group_vcpu_list opt_resource_group_priority opt_resource_group_enable_disable opt_force {
     $$ = new AlterResourceGroupStmt();
     $$->case_idx_ = CASE0;
@@ -7782,6 +8091,7 @@ ALTER RESOURCE GROUP ident opt_resource_group_vcpu_list opt_resource_group_prior
  ;
 
 alter_user_command:
+    error alter_user_command { $$ = $2; } |
 ALTER USER if_exists {
     $$ = new AlterUserCommand();
     $$->case_idx_ = CASE0;
@@ -7790,6 +8100,7 @@ ALTER USER if_exists {
  ;
 
 opt_account_lock_password_expire_options:
+    error opt_account_lock_password_expire_options { $$ = $2; } |
  {
     $$ = new OptAccountLockPasswordExpireOptions();
     $$->case_idx_ = CASE0;
@@ -7802,6 +8113,7 @@ opt_account_lock_password_expire_options:
  ;
 
 opt_account_lock_password_expire_option_list:
+    error opt_account_lock_password_expire_option_list { $$ = $2; } |
 opt_account_lock_password_expire_option {
     $$ = new OptAccountLockPasswordExpireOptionList();
     $$->case_idx_ = CASE0;
@@ -7816,6 +8128,7 @@ opt_account_lock_password_expire_option {
  ;
 
 opt_account_lock_password_expire_option:
+    error opt_account_lock_password_expire_option { $$ = $2; } |
 ACCOUNT UNLOCK {
     $$ = new OptAccountLockPasswordExpireOption();
     $$->case_idx_ = CASE0;
@@ -7874,6 +8187,7 @@ ACCOUNT UNLOCK {
  ;
 
 connect_options:
+    error connect_options { $$ = $2; } |
  {
     $$ = new ConnectOptions();
     $$->case_idx_ = CASE0;
@@ -7886,6 +8200,7 @@ connect_options:
  ;
 
 connect_option_list:
+    error connect_option_list { $$ = $2; } |
 connect_option_list connect_option {
     $$ = new ConnectOptionList();
     $$->case_idx_ = CASE0;
@@ -7900,6 +8215,7 @@ connect_option_list connect_option {
  ;
 
 connect_option:
+    error connect_option { $$ = $2; } |
 MAX_QUERIES_PER_HOUR ulong_num {
     $$ = new ConnectOption();
     $$->case_idx_ = CASE0;
@@ -7923,6 +8239,7 @@ MAX_QUERIES_PER_HOUR ulong_num {
  ;
 
 user_func:
+    error user_func { $$ = $2; } |
 USER  '('   ')' {
     $$ = new UserFunc();
     $$->case_idx_ = CASE0;
@@ -7930,6 +8247,7 @@ USER  '('   ')' {
  ;
 
 ev_alter_on_schedule_completion:
+    error ev_alter_on_schedule_completion { $$ = $2; } |
  {
     $$ = new EvAlterOnScheduleCompletion();
     $$->case_idx_ = CASE0;
@@ -7953,6 +8271,7 @@ ev_alter_on_schedule_completion:
  ;
 
 opt_ev_rename_to:
+    error opt_ev_rename_to { $$ = $2; } |
  {
     $$ = new OptEvRenameTo();
     $$->case_idx_ = CASE0;
@@ -7965,6 +8284,7 @@ opt_ev_rename_to:
  ;
 
 opt_ev_sql_stmt:
+    error opt_ev_sql_stmt { $$ = $2; } |
  {
     $$ = new OptEvSqlStmt();
     $$->case_idx_ = CASE0;
@@ -7977,6 +8297,7 @@ opt_ev_sql_stmt:
  ;
 
 ident_or_empty:
+    error ident_or_empty { $$ = $2; } |
  {
     $$ = new IdentOrEmpty();
     $$->case_idx_ = CASE0;
@@ -7989,6 +8310,7 @@ ident_or_empty:
  ;
 
 opt_alter_table_actions:
+    error opt_alter_table_actions { $$ = $2; } |
 opt_alter_command_list {
     $$ = new OptAlterTableActions();
     $$->case_idx_ = CASE0;
@@ -8003,6 +8325,7 @@ opt_alter_command_list {
  ;
 
 standalone_alter_table_action:
+    error standalone_alter_table_action { $$ = $2; } |
 standalone_alter_commands {
     $$ = new StandaloneAlterTableAction();
     $$->case_idx_ = CASE0;
@@ -8017,6 +8340,7 @@ standalone_alter_commands {
  ;
 
 alter_table_partition_options:
+    error alter_table_partition_options { $$ = $2; } |
 partition_clause {
     $$ = new AlterTablePartitionOptions();
     $$->case_idx_ = CASE0;
@@ -8029,6 +8353,7 @@ partition_clause {
  ;
 
 opt_alter_command_list:
+    error opt_alter_command_list { $$ = $2; } |
  {
     $$ = new OptAlterCommandList();
     $$->case_idx_ = CASE0;
@@ -8052,6 +8377,7 @@ opt_alter_command_list:
  ;
 
 standalone_alter_commands:
+    error standalone_alter_commands { $$ = $2; } |
 DISCARD TABLESPACE {
     $$ = new StandaloneAlterCommands();
     $$->case_idx_ = CASE0;
@@ -8164,6 +8490,7 @@ DISCARD TABLESPACE {
  ;
 
 opt_with_validation:
+    error opt_with_validation { $$ = $2; } |
  {
     $$ = new OptWithValidation();
     $$->case_idx_ = CASE0;
@@ -8176,6 +8503,7 @@ opt_with_validation:
  ;
 
 with_validation:
+    error with_validation { $$ = $2; } |
 WITH VALIDATION {
     $$ = new WithValidation();
     $$->case_idx_ = CASE0;
@@ -8187,6 +8515,7 @@ WITH VALIDATION {
  ;
 
 all_or_alt_part_name_list:
+    error all_or_alt_part_name_list { $$ = $2; } |
 ALL {
     $$ = new AllOrAltPartNameList();
     $$->case_idx_ = CASE0;
@@ -8199,6 +8528,7 @@ ALL {
  ;
 
 alter_list:
+    error alter_list { $$ = $2; } |
 alter_list_item {
     $$ = new AlterList();
     $$->case_idx_ = CASE0;
@@ -8230,6 +8560,7 @@ alter_list_item {
  ;
 
 alter_commands_modifier_list:
+    error alter_commands_modifier_list { $$ = $2; } |
 alter_commands_modifier {
     $$ = new AlterCommandsModifierList();
     $$->case_idx_ = CASE0;
@@ -8244,6 +8575,7 @@ alter_commands_modifier {
  ;
 
 alter_list_item:
+    error alter_list_item { $$ = $2; } |
 ADD opt_column ident field_def opt_references opt_place {
     $$ = new AlterListItem();
     $$->case_idx_ = CASE0;
@@ -8392,6 +8724,7 @@ ADD opt_column ident field_def opt_references opt_place {
  ;
 
 alter_commands_modifier:
+    error alter_commands_modifier { $$ = $2; } |
 alter_algorithm_option {
     $$ = new AlterCommandsModifier();
     $$->case_idx_ = CASE0;
@@ -8410,6 +8743,7 @@ alter_algorithm_option {
  ;
 
 opt_index_lock_and_algorithm:
+    error opt_index_lock_and_algorithm { $$ = $2; } |
  {
     $$ = new OptIndexLockAndAlgorithm();
     $$->case_idx_ = CASE0;
@@ -8439,6 +8773,7 @@ opt_index_lock_and_algorithm:
  ;
 
 alter_algorithm_option:
+    error alter_algorithm_option { $$ = $2; } |
 ALGORITHM opt_equal alter_algorithm_option_value {
     $$ = new AlterAlgorithmOption();
     $$->case_idx_ = CASE0;
@@ -8448,6 +8783,7 @@ ALGORITHM opt_equal alter_algorithm_option_value {
  ;
 
 alter_algorithm_option_value:
+    error alter_algorithm_option_value { $$ = $2; } |
 DEFAULT {
     $$ = new AlterAlgorithmOptionValue();
     $$->case_idx_ = CASE0;
@@ -8460,6 +8796,7 @@ DEFAULT {
  ;
 
 alter_lock_option:
+    error alter_lock_option { $$ = $2; } |
 LOCK opt_equal alter_lock_option_value {
     $$ = new AlterLockOption();
     $$->case_idx_ = CASE0;
@@ -8469,6 +8806,7 @@ LOCK opt_equal alter_lock_option_value {
  ;
 
 alter_lock_option_value:
+    error alter_lock_option_value { $$ = $2; } |
 DEFAULT {
     $$ = new AlterLockOptionValue();
     $$->case_idx_ = CASE0;
@@ -8481,6 +8819,7 @@ DEFAULT {
  ;
 
 opt_column:
+    error opt_column { $$ = $2; } |
  {
     $$ = new OptColumn();
     $$->case_idx_ = CASE0;
@@ -8492,6 +8831,7 @@ opt_column:
  ;
 
 opt_ignore:
+    error opt_ignore { $$ = $2; } |
  {
     $$ = new OptIgnore();
     $$->case_idx_ = CASE0;
@@ -8503,6 +8843,7 @@ opt_ignore:
  ;
 
 opt_restrict:
+    error opt_restrict { $$ = $2; } |
  {
     $$ = new OptRestrict();
     $$->case_idx_ = CASE0;
@@ -8518,6 +8859,7 @@ opt_restrict:
  ;
 
 opt_place:
+    error opt_place { $$ = $2; } |
  {
     $$ = new OptPlace();
     $$->case_idx_ = CASE0;
@@ -8534,6 +8876,7 @@ opt_place:
  ;
 
 opt_to:
+    error opt_to { $$ = $2; } |
  {
     $$ = new OptTo();
     $$->case_idx_ = CASE0;
@@ -8553,6 +8896,7 @@ opt_to:
  ;
 
 group_replication:
+    error group_replication { $$ = $2; } |
 START GROUP_REPLICATION {
     $$ = new GroupReplication();
     $$->case_idx_ = CASE0;
@@ -8564,6 +8908,7 @@ START GROUP_REPLICATION {
  ;
 
 slave:
+    error slave { $$ = $2; } |
 slave_start start_slave_opts {
     $$ = new Slave();
     $$->case_idx_ = CASE0;
@@ -8579,6 +8924,7 @@ slave_start start_slave_opts {
  ;
 
 slave_start:
+    error slave_start { $$ = $2; } |
 START SLAVE opt_slave_thread_option_list {
     $$ = new SlaveStart();
     $$->case_idx_ = CASE0;
@@ -8587,6 +8933,7 @@ START SLAVE opt_slave_thread_option_list {
  ;
 
 start_slave_opts:
+    error start_slave_opts { $$ = $2; } |
 slave_until slave_connection_opts  opt_channel {
     $$ = new StartSlaveOpts();
     $$->case_idx_ = CASE0;
@@ -8597,6 +8944,7 @@ slave_until slave_connection_opts  opt_channel {
  ;
 
 start:
+    error start { $$ = $2; } |
 START TRANSACTION opt_start_transaction_option_list {
     $$ = new Start();
     $$->case_idx_ = CASE0;
@@ -8605,6 +8953,7 @@ START TRANSACTION opt_start_transaction_option_list {
  ;
 
 opt_start_transaction_option_list:
+    error opt_start_transaction_option_list { $$ = $2; } |
  {
     $$ = new OptStartTransactionOptionList();
     $$->case_idx_ = CASE0;
@@ -8617,6 +8966,7 @@ opt_start_transaction_option_list:
  ;
 
 start_transaction_option_list:
+    error start_transaction_option_list { $$ = $2; } |
 start_transaction_option {
     $$ = new StartTransactionOptionList();
     $$->case_idx_ = CASE0;
@@ -8631,6 +8981,7 @@ start_transaction_option {
  ;
 
 start_transaction_option:
+    error start_transaction_option { $$ = $2; } |
 WITH CONSISTENT SNAPSHOT {
     $$ = new StartTransactionOption();
     $$->case_idx_ = CASE0;
@@ -8646,6 +8997,7 @@ WITH CONSISTENT SNAPSHOT {
  ;
 
 slave_connection_opts:
+    error slave_connection_opts { $$ = $2; } |
 slave_user_name_opt slave_user_pass_opt slave_plugin_auth_opt slave_plugin_dir_opt {
     $$ = new SlaveConnectionOpts();
     $$->case_idx_ = CASE0;
@@ -8657,6 +9009,7 @@ slave_user_name_opt slave_user_pass_opt slave_plugin_auth_opt slave_plugin_dir_o
  ;
 
 slave_user_name_opt:
+    error slave_user_name_opt { $$ = $2; } |
  {
     $$ = new SlaveUserNameOpt();
     $$->case_idx_ = CASE0;
@@ -8669,6 +9022,7 @@ slave_user_name_opt:
  ;
 
 slave_user_pass_opt:
+    error slave_user_pass_opt { $$ = $2; } |
  {
     $$ = new SlaveUserPassOpt();
     $$->case_idx_ = CASE0;
@@ -8681,6 +9035,7 @@ slave_user_pass_opt:
  ;
 
 slave_plugin_auth_opt:
+    error slave_plugin_auth_opt { $$ = $2; } |
  {
     $$ = new SlavePluginAuthOpt();
     $$->case_idx_ = CASE0;
@@ -8693,6 +9048,7 @@ slave_plugin_auth_opt:
  ;
 
 slave_plugin_dir_opt:
+    error slave_plugin_dir_opt { $$ = $2; } |
  {
     $$ = new SlavePluginDirOpt();
     $$->case_idx_ = CASE0;
@@ -8705,6 +9061,7 @@ slave_plugin_dir_opt:
  ;
 
 opt_slave_thread_option_list:
+    error opt_slave_thread_option_list { $$ = $2; } |
  {
     $$ = new OptSlaveThreadOptionList();
     $$->case_idx_ = CASE0;
@@ -8717,6 +9074,7 @@ opt_slave_thread_option_list:
  ;
 
 slave_thread_option_list:
+    error slave_thread_option_list { $$ = $2; } |
 slave_thread_option {
     $$ = new SlaveThreadOptionList();
     $$->case_idx_ = CASE0;
@@ -8731,6 +9089,7 @@ slave_thread_option {
  ;
 
 slave_thread_option:
+    error slave_thread_option { $$ = $2; } |
 SQL_THREAD {
     $$ = new SlaveThreadOption();
     $$->case_idx_ = CASE0;
@@ -8742,6 +9101,7 @@ SQL_THREAD {
  ;
 
 slave_until:
+    error slave_until { $$ = $2; } |
  {
     $$ = new SlaveUntil();
     $$->case_idx_ = CASE0;
@@ -8754,6 +9114,7 @@ slave_until:
  ;
 
 slave_until_opts:
+    error slave_until_opts { $$ = $2; } |
 master_file_def {
     $$ = new SlaveUntilOpts();
     $$->case_idx_ = CASE0;
@@ -8782,6 +9143,7 @@ master_file_def {
  ;
 
 checksum:
+    error checksum { $$ = $2; } |
 CHECKSUM table_or_tables table_list opt_checksum_type {
     $$ = new Checksum();
     $$->case_idx_ = CASE0;
@@ -8792,6 +9154,7 @@ CHECKSUM table_or_tables table_list opt_checksum_type {
  ;
 
 opt_checksum_type:
+    error opt_checksum_type { $$ = $2; } |
  {
     $$ = new OptChecksumType();
     $$->case_idx_ = CASE0;
@@ -8807,6 +9170,7 @@ opt_checksum_type:
  ;
 
 repair_table_stmt:
+    error repair_table_stmt { $$ = $2; } |
 REPAIR opt_no_write_to_binlog table_or_tables table_list opt_mi_repair_types {
     $$ = new RepairTableStmt();
     $$->case_idx_ = CASE0;
@@ -8818,6 +9182,7 @@ REPAIR opt_no_write_to_binlog table_or_tables table_list opt_mi_repair_types {
  ;
 
 opt_mi_repair_types:
+    error opt_mi_repair_types { $$ = $2; } |
  {
     $$ = new OptMiRepairTypes();
     $$->case_idx_ = CASE0;
@@ -8830,6 +9195,7 @@ opt_mi_repair_types:
  ;
 
 mi_repair_types:
+    error mi_repair_types { $$ = $2; } |
 mi_repair_type {
     $$ = new MiRepairTypes();
     $$->case_idx_ = CASE0;
@@ -8844,6 +9210,7 @@ mi_repair_type {
  ;
 
 mi_repair_type:
+    error mi_repair_type { $$ = $2; } |
 QUICK {
     $$ = new MiRepairType();
     $$->case_idx_ = CASE0;
@@ -8859,6 +9226,7 @@ QUICK {
  ;
 
 analyze_table_stmt:
+    error analyze_table_stmt { $$ = $2; } |
 ANALYZE opt_no_write_to_binlog table_or_tables table_list opt_histogram {
     $$ = new AnalyzeTableStmt();
     $$->case_idx_ = CASE0;
@@ -8870,6 +9238,7 @@ ANALYZE opt_no_write_to_binlog table_or_tables table_list opt_histogram {
  ;
 
 opt_num_buckets:
+    error opt_num_buckets { $$ = $2; } |
  {
     $$ = new OptNumBuckets();
     $$->case_idx_ = CASE0;
@@ -8882,6 +9251,7 @@ opt_num_buckets:
  ;
 
 opt_histogram:
+    error opt_histogram { $$ = $2; } |
  {
     $$ = new OptHistogram();
     $$->case_idx_ = CASE0;
@@ -8908,6 +9278,7 @@ BINLOG text_string_sys {
  ;
 
 check_table_stmt:
+    error check_table_stmt { $$ = $2; } |
 CHECK table_or_tables table_list opt_mi_check_types {
     $$ = new CheckTableStmt();
     $$->case_idx_ = CASE0;
@@ -8918,6 +9289,7 @@ CHECK table_or_tables table_list opt_mi_check_types {
  ;
 
 opt_mi_check_types:
+    error opt_mi_check_types { $$ = $2; } |
  {
     $$ = new OptMiCheckTypes();
     $$->case_idx_ = CASE0;
@@ -8930,6 +9302,7 @@ opt_mi_check_types:
  ;
 
 mi_check_types:
+    error mi_check_types { $$ = $2; } |
 mi_check_type {
     $$ = new MiCheckTypes();
     $$->case_idx_ = CASE0;
@@ -8944,6 +9317,7 @@ mi_check_type {
  ;
 
 mi_check_type:
+    error mi_check_type { $$ = $2; } |
 QUICK {
     $$ = new MiCheckType();
     $$->case_idx_ = CASE0;
@@ -8971,6 +9345,7 @@ QUICK {
  ;
 
 optimize_table_stmt:
+    error optimize_table_stmt { $$ = $2; } |
 OPTIMIZE opt_no_write_to_binlog table_or_tables table_list {
     $$ = new OptimizeTableStmt();
     $$->case_idx_ = CASE0;
@@ -8981,6 +9356,7 @@ OPTIMIZE opt_no_write_to_binlog table_or_tables table_list {
  ;
 
 opt_no_write_to_binlog:
+    error opt_no_write_to_binlog { $$ = $2; } |
  {
     $$ = new OptNoWriteToBinlog();
     $$->case_idx_ = CASE0;
@@ -8996,6 +9372,7 @@ opt_no_write_to_binlog:
  ;
 
 rename:
+    error rename { $$ = $2; } |
 RENAME table_or_tables  table_to_table_list {
     $$ = new Rename();
     $$->case_idx_ = CASE0;
@@ -9010,6 +9387,7 @@ RENAME table_or_tables  table_to_table_list {
  ;
 
 rename_list:
+    error rename_list { $$ = $2; } |
 user TO user {
     $$ = new RenameList();
     $$->case_idx_ = CASE0;
@@ -9026,6 +9404,7 @@ user TO user {
  ;
 
 table_to_table_list:
+    error table_to_table_list { $$ = $2; } |
 table_to_table {
     $$ = new TableToTableList();
     $$->case_idx_ = CASE0;
@@ -9040,6 +9419,7 @@ table_to_table {
  ;
 
 table_to_table:
+    error table_to_table { $$ = $2; } |
 table_ident TO table_ident {
     $$ = new TableToTable();
     $$->case_idx_ = CASE0;
@@ -9049,6 +9429,7 @@ table_ident TO table_ident {
  ;
 
 keycache_stmt:
+    error keycache_stmt { $$ = $2; } |
 CACHE INDEX keycache_list IN key_cache_name {
     $$ = new KeycacheStmt();
     $$->case_idx_ = CASE0;
@@ -9066,6 +9447,7 @@ CACHE INDEX keycache_list IN key_cache_name {
  ;
 
 keycache_list:
+    error keycache_list { $$ = $2; } |
 assign_to_keycache {
     $$ = new KeycacheList();
     $$->case_idx_ = CASE0;
@@ -9080,6 +9462,7 @@ assign_to_keycache {
  ;
 
 assign_to_keycache:
+    error assign_to_keycache { $$ = $2; } |
 table_ident opt_cache_key_list {
     $$ = new AssignToKeycache();
     $$->case_idx_ = CASE0;
@@ -9089,6 +9472,7 @@ table_ident opt_cache_key_list {
  ;
 
 key_cache_name:
+    error key_cache_name { $$ = $2; } |
 ident {
     $$ = new KeyCacheName();
     $$->case_idx_ = CASE0;
@@ -9101,6 +9485,7 @@ ident {
  ;
 
 preload_stmt:
+    error preload_stmt { $$ = $2; } |
 LOAD INDEX INTO CACHE table_ident adm_partition opt_cache_key_list opt_ignore_leaves {
     $$ = new PreloadStmt();
     $$->case_idx_ = CASE0;
@@ -9117,6 +9502,7 @@ LOAD INDEX INTO CACHE table_ident adm_partition opt_cache_key_list opt_ignore_le
  ;
 
 preload_list:
+    error preload_list { $$ = $2; } |
 preload_keys {
     $$ = new PreloadList();
     $$->case_idx_ = CASE0;
@@ -9131,6 +9517,7 @@ preload_keys {
  ;
 
 preload_keys:
+    error preload_keys { $$ = $2; } |
 table_ident opt_cache_key_list opt_ignore_leaves {
     $$ = new PreloadKeys();
     $$->case_idx_ = CASE0;
@@ -9141,6 +9528,7 @@ table_ident opt_cache_key_list opt_ignore_leaves {
  ;
 
 adm_partition:
+    error adm_partition { $$ = $2; } |
 PARTITION  '('  all_or_alt_part_name_list  ')' {
     $$ = new AdmPartition();
     $$->case_idx_ = CASE0;
@@ -9149,6 +9537,7 @@ PARTITION  '('  all_or_alt_part_name_list  ')' {
  ;
 
 opt_cache_key_list:
+    error opt_cache_key_list { $$ = $2; } |
  {
     $$ = new OptCacheKeyList();
     $$->case_idx_ = CASE0;
@@ -9162,6 +9551,7 @@ opt_cache_key_list:
  ;
 
 opt_ignore_leaves:
+    error opt_ignore_leaves { $$ = $2; } |
  {
     $$ = new OptIgnoreLeaves();
     $$->case_idx_ = CASE0;
@@ -9173,6 +9563,7 @@ opt_ignore_leaves:
  ;
 
 select_stmt:
+    error select_stmt { $$ = $2; } |
 query_expression {
     $$ = new SelectStmt();
     $$->case_idx_ = CASE0;
@@ -9191,6 +9582,7 @@ query_expression {
  ;
 
 select_stmt_with_into:
+    error select_stmt_with_into { $$ = $2; } |
 '('  select_stmt_with_into  ')' {
     $$ = new SelectStmtWithInto();
     $$->case_idx_ = CASE0;
@@ -9205,6 +9597,7 @@ select_stmt_with_into:
  ;
 
 query_expression:
+    error query_expression { $$ = $2; } |
 query_expression_body opt_order_clause opt_limit_clause opt_locking_clause_list {
     $$ = new QueryExpression();
     $$->case_idx_ = CASE0;
@@ -9264,6 +9657,7 @@ query_expression_body opt_order_clause opt_limit_clause opt_locking_clause_list 
  ;
 
 query_expression_body:
+    error query_expression_body { $$ = $2; } |
 query_primary {
     $$ = new QueryExpressionBody();
     $$->case_idx_ = CASE0;
@@ -9300,6 +9694,7 @@ query_primary {
  ;
 
 query_expression_parens:
+    error query_expression_parens { $$ = $2; } |
 '('  query_expression_parens  ')' {
     $$ = new QueryExpressionParens();
     $$->case_idx_ = CASE0;
@@ -9313,6 +9708,7 @@ query_expression_parens:
  ;
 
 query_primary:
+    error query_primary { $$ = $2; } |
 query_specification {
     $$ = new QueryPrimary();
     $$->case_idx_ = CASE0;
@@ -9321,6 +9717,7 @@ query_specification {
  ;
 
 query_specification:
+    error query_specification { $$ = $2; } |
 SELECT select_options select_item_list into_clause opt_from_clause opt_where_clause opt_group_clause opt_having_clause opt_window_clause {
     $$ = new QuerySpecification();
     $$->case_idx_ = CASE0;
@@ -9347,6 +9744,7 @@ SELECT select_options select_item_list into_clause opt_from_clause opt_where_cla
  ;
 
 opt_from_clause:
+    error opt_from_clause { $$ = $2; } |
 %prec EMPTY_FROM_CLAUSE {
     $$ = new OptFromClause();
     $$->case_idx_ = CASE0;
@@ -9359,6 +9757,7 @@ opt_from_clause:
  ;
 
 from_clause:
+    error from_clause { $$ = $2; } |
 FROM from_tables {
     $$ = new FromClause();
     $$->case_idx_ = CASE0;
@@ -9367,6 +9766,7 @@ FROM from_tables {
  ;
 
 from_tables:
+    error from_tables { $$ = $2; } |
 DUAL {
     $$ = new FromTables();
     $$->case_idx_ = CASE0;
@@ -9379,6 +9779,7 @@ DUAL {
  ;
 
 table_reference_list:
+    error table_reference_list { $$ = $2; } |
 table_reference {
     $$ = new TableReferenceList();
     $$->case_idx_ = CASE0;
@@ -9393,6 +9794,7 @@ table_reference {
  ;
 
 select_options:
+    error select_options { $$ = $2; } |
  {
     $$ = new SelectOptions();
     $$->case_idx_ = CASE0;
@@ -9405,6 +9807,7 @@ select_options:
  ;
 
 select_option_list:
+    error select_option_list { $$ = $2; } |
 select_option_list select_option {
     $$ = new SelectOptionList();
     $$->case_idx_ = CASE0;
@@ -9419,6 +9822,7 @@ select_option_list select_option {
  ;
 
 select_option:
+    error select_option { $$ = $2; } |
 query_spec_option {
     $$ = new SelectOption();
     $$->case_idx_ = CASE0;
@@ -9431,6 +9835,7 @@ query_spec_option {
  ;
 
 opt_locking_clause_list:
+    error opt_locking_clause_list { $$ = $2; } |
  {
     $$ = new OptLockingClauseList();
     $$->case_idx_ = CASE0;
@@ -9443,6 +9848,7 @@ opt_locking_clause_list:
  ;
 
 locking_clause_list:
+    error locking_clause_list { $$ = $2; } |
 locking_clause_list locking_clause {
     $$ = new LockingClauseList();
     $$->case_idx_ = CASE0;
@@ -9457,6 +9863,7 @@ locking_clause_list locking_clause {
  ;
 
 locking_clause:
+    error locking_clause { $$ = $2; } |
 FOR lock_strength opt_locked_row_action {
     $$ = new LockingClause();
     $$->case_idx_ = CASE0;
@@ -9477,6 +9884,7 @@ FOR lock_strength opt_locked_row_action {
  ;
 
 lock_strength:
+    error lock_strength { $$ = $2; } |
 UPDATE {
     $$ = new LockStrength();
     $$->case_idx_ = CASE0;
@@ -9488,6 +9896,7 @@ UPDATE {
  ;
 
 table_locking_list:
+    error table_locking_list { $$ = $2; } |
 OF table_alias_ref_list {
     $$ = new TableLockingList();
     $$->case_idx_ = CASE0;
@@ -9496,6 +9905,7 @@ OF table_alias_ref_list {
  ;
 
 opt_locked_row_action:
+    error opt_locked_row_action { $$ = $2; } |
  {
     $$ = new OptLockedRowAction();
     $$->case_idx_ = CASE0;
@@ -9508,6 +9918,7 @@ opt_locked_row_action:
  ;
 
 locked_row_action:
+    error locked_row_action { $$ = $2; } |
 SKIP LOCKED {
     $$ = new LockedRowAction();
     $$->case_idx_ = CASE0;
@@ -9519,6 +9930,7 @@ SKIP LOCKED {
  ;
 
 select_item_list:
+    error select_item_list { $$ = $2; } |
 select_item_list  ','  select_item {
     $$ = new SelectItemList();
     $$->case_idx_ = CASE0;
@@ -9537,6 +9949,7 @@ select_item_list  ','  select_item {
  ;
 
 select_item:
+    error select_item { $$ = $2; } |
 table_wild {
     $$ = new SelectItem();
     $$->case_idx_ = CASE0;
@@ -9551,6 +9964,7 @@ table_wild {
  ;
 
 select_alias:
+    error select_alias { $$ = $2; } |
  {
     $$ = new SelectAlias();
     $$->case_idx_ = CASE0;
@@ -9604,6 +10018,7 @@ select_alias:
  ;
 
 optional_braces:
+    error optional_braces { $$ = $2; } |
  {
     $$ = new OptionalBraces();
     $$->case_idx_ = CASE0;
@@ -9615,6 +10030,7 @@ optional_braces:
  ;
 
 expr:
+    error expr { $$ = $2; } |
 expr or expr %prec OR {
     $$ = new Expr();
     $$->case_idx_ = CASE0;
@@ -9681,6 +10097,7 @@ expr or expr %prec OR {
  ;
 
 bool_pri:
+    error bool_pri { $$ = $2; } |
 bool_pri IS NULL %prec IS {
     $$ = new BoolPri();
     $$->case_idx_ = CASE0;
@@ -9715,6 +10132,7 @@ bool_pri IS NULL %prec IS {
  ;
 
 predicate:
+    error predicate { $$ = $2; } |
 bit_expr IN table_subquery {
     $$ = new Predicate();
     $$->case_idx_ = CASE0;
@@ -9833,6 +10251,7 @@ bit_expr IN table_subquery {
  ;
 
 opt_of:
+    error opt_of { $$ = $2; } |
 OF {
     $$ = new OptOf();
     $$->case_idx_ = CASE0;
@@ -9844,6 +10263,7 @@ OF {
  ;
 
 bit_expr:
+    error bit_expr { $$ = $2; } |
 bit_expr  '|'  bit_expr %prec  '|' {
     $$ = new BitExpr();
     $$->case_idx_ = CASE0;
@@ -9938,6 +10358,7 @@ bit_expr  '|'  bit_expr %prec  '|' {
  ;
 
 or:
+    error or { $$ = $2; } |
 OR {
     $$ = new Or();
     $$->case_idx_ = CASE0;
@@ -9949,6 +10370,7 @@ OR {
  ;
 
 and:
+    error and { $$ = $2; } |
 AND {
     $$ = new And();
     $$->case_idx_ = CASE0;
@@ -9960,6 +10382,7 @@ AND {
  ;
 
 not:
+    error not { $$ = $2; } |
 NOT {
     $$ = new Not();
     $$->case_idx_ = CASE0;
@@ -9982,6 +10405,7 @@ not2:
  ;
 
 comp_op:
+    error comp_op { $$ = $2; } |
 EQ {
     $$ = new CompOp();
     $$->case_idx_ = CASE0;
@@ -10013,6 +10437,7 @@ EQ {
  ;
 
 all_or_any:
+    error all_or_any { $$ = $2; } |
 ALL {
     $$ = new AllOrAny();
     $$->case_idx_ = CASE0;
@@ -10024,6 +10449,7 @@ ALL {
  ;
 
 simple_expr:
+    error simple_expr { $$ = $2; } |
 simple_ident {
     $$ = new SimpleExpr();
     $$->case_idx_ = CASE0;
@@ -10208,6 +10634,7 @@ simple_ident {
  ;
 
 opt_array_cast:
+    error opt_array_cast { $$ = $2; } |
  {
     $$ = new OptArrayCast();
     $$->case_idx_ = CASE0;
@@ -10219,6 +10646,7 @@ opt_array_cast:
  ;
 
 function_call_keyword:
+    error function_call_keyword { $$ = $2; } |
 CHAR  '('  expr_list  ')' {
     $$ = new FunctionCallKeyword();
     $$->case_idx_ = CASE0;
@@ -10370,6 +10798,7 @@ CHAR  '('  expr_list  ')' {
  ;
 
 function_call_nonkeyword:
+    error function_call_nonkeyword { $$ = $2; } |
 ADDDATE  '('  expr  ','  expr  ')' {
     $$ = new FunctionCallNonkeyword();
     $$->case_idx_ = CASE0;
@@ -10506,6 +10935,7 @@ ADDDATE  '('  expr  ','  expr  ')' {
  ;
 
 function_call_conflict:
+    error function_call_conflict { $$ = $2; } |
 ASCII  '('  expr  ')' {
     $$ = new FunctionCallConflict();
     $$->case_idx_ = CASE0;
@@ -10638,6 +11068,7 @@ ASCII  '('  expr  ')' {
  ;
 
 geometry_function:
+    error geometry_function { $$ = $2; } |
 GEOMETRYCOLLECTION  '('  opt_expr_list  ')' {
     $$ = new GeometryFunction();
     $$->case_idx_ = CASE0;
@@ -10677,6 +11108,7 @@ GEOMETRYCOLLECTION  '('  opt_expr_list  ')' {
  ;
 
 function_call_generic:
+    error function_call_generic { $$ = $2; } |
 ident_sys  '('  opt_udf_expr_list  ')' {
     $$ = new FunctionCallGeneric();
     $$->case_idx_ = CASE0;
@@ -10693,6 +11125,7 @@ ident_sys  '('  opt_udf_expr_list  ')' {
  ;
 
 fulltext_options:
+    error fulltext_options { $$ = $2; } |
 opt_natural_language_mode opt_query_expansion {
     $$ = new FulltextOptions();
     $$->case_idx_ = CASE0;
@@ -10706,6 +11139,7 @@ opt_natural_language_mode opt_query_expansion {
  ;
 
 opt_natural_language_mode:
+    error opt_natural_language_mode { $$ = $2; } |
  {
     $$ = new OptNaturalLanguageMode();
     $$->case_idx_ = CASE0;
@@ -10717,6 +11151,7 @@ opt_natural_language_mode:
  ;
 
 opt_query_expansion:
+    error opt_query_expansion { $$ = $2; } |
  {
     $$ = new OptQueryExpansion();
     $$->case_idx_ = CASE0;
@@ -10728,6 +11163,7 @@ opt_query_expansion:
  ;
 
 opt_udf_expr_list:
+    error opt_udf_expr_list { $$ = $2; } |
  {
     $$ = new OptUdfExprList();
     $$->case_idx_ = CASE0;
@@ -10740,6 +11176,7 @@ opt_udf_expr_list:
  ;
 
 udf_expr_list:
+    error udf_expr_list { $$ = $2; } |
 udf_expr {
     $$ = new UdfExprList();
     $$->case_idx_ = CASE0;
@@ -10754,6 +11191,7 @@ udf_expr {
  ;
 
 udf_expr:
+    error udf_expr { $$ = $2; } |
 expr select_alias {
     $$ = new UdfExpr();
     $$->case_idx_ = CASE0;
@@ -10763,6 +11201,7 @@ expr select_alias {
  ;
 
 set_function_specification:
+    error set_function_specification { $$ = $2; } |
 sum_expr {
     $$ = new SetFunctionSpecification();
     $$->case_idx_ = CASE0;
@@ -10776,6 +11215,7 @@ sum_expr {
  ;
 
 sum_expr:
+    error sum_expr { $$ = $2; } |
 AVG  '('  in_sum_expr  ')'  opt_windowing_clause {
     $$ = new SumExpr();
     $$->case_idx_ = CASE0;
@@ -10909,6 +11349,7 @@ AVG  '('  in_sum_expr  ')'  opt_windowing_clause {
  ;
 
 window_func_call:
+    error window_func_call { $$ = $2; } |
 ROW_NUMBER  '('   ')'  windowing_clause {
     $$ = new WindowFuncCall();
     $$->case_idx_ = CASE0;
@@ -10982,6 +11423,7 @@ ROW_NUMBER  '('   ')'  windowing_clause {
  ;
 
 opt_lead_lag_info:
+    error opt_lead_lag_info { $$ = $2; } |
  {
     $$ = new OptLeadLagInfo();
     $$->case_idx_ = CASE0;
@@ -11001,6 +11443,7 @@ opt_lead_lag_info:
  ;
 
 opt_ll_default:
+    error opt_ll_default { $$ = $2; } |
  {
     $$ = new OptLlDefault();
     $$->case_idx_ = CASE0;
@@ -11013,6 +11456,7 @@ opt_ll_default:
  ;
 
 opt_null_treatment:
+    error opt_null_treatment { $$ = $2; } |
  {
     $$ = new OptNullTreatment();
     $$->case_idx_ = CASE0;
@@ -11028,6 +11472,7 @@ opt_null_treatment:
  ;
 
 opt_from_first_last:
+    error opt_from_first_last { $$ = $2; } |
  {
     $$ = new OptFromFirstLast();
     $$->case_idx_ = CASE0;
@@ -11043,6 +11488,7 @@ opt_from_first_last:
  ;
 
 opt_windowing_clause:
+    error opt_windowing_clause { $$ = $2; } |
  {
     $$ = new OptWindowingClause();
     $$->case_idx_ = CASE0;
@@ -11055,6 +11501,7 @@ opt_windowing_clause:
  ;
 
 windowing_clause:
+    error windowing_clause { $$ = $2; } |
 OVER window_name_or_spec {
     $$ = new WindowingClause();
     $$->case_idx_ = CASE0;
@@ -11063,6 +11510,7 @@ OVER window_name_or_spec {
  ;
 
 window_name_or_spec:
+    error window_name_or_spec { $$ = $2; } |
 window_name {
     $$ = new WindowNameOrSpec();
     $$->case_idx_ = CASE0;
@@ -11076,6 +11524,7 @@ window_name {
  ;
 
 window_name:
+    error window_name { $$ = $2; } |
 ident {
     $$ = new WindowName();
     $$->case_idx_ = CASE0;
@@ -11084,6 +11533,7 @@ ident {
  ;
 
 window_spec:
+    error window_spec { $$ = $2; } |
 '('  window_spec_details  ')' {
     $$ = new WindowSpec();
     $$->case_idx_ = CASE0;
@@ -11092,6 +11542,7 @@ window_spec:
  ;
 
 window_spec_details:
+    error window_spec_details { $$ = $2; } |
 opt_existing_window_name opt_partition_clause opt_window_order_by_clause opt_window_frame_clause {
     $$ = new WindowSpecDetails();
     $$->case_idx_ = CASE0;
@@ -11103,6 +11554,7 @@ opt_existing_window_name opt_partition_clause opt_window_order_by_clause opt_win
  ;
 
 opt_existing_window_name:
+    error opt_existing_window_name { $$ = $2; } |
  {
     $$ = new OptExistingWindowName();
     $$->case_idx_ = CASE0;
@@ -11115,6 +11567,7 @@ opt_existing_window_name:
  ;
 
 opt_partition_clause:
+    error opt_partition_clause { $$ = $2; } |
  {
     $$ = new OptPartitionClause();
     $$->case_idx_ = CASE0;
@@ -11127,6 +11580,7 @@ opt_partition_clause:
  ;
 
 opt_window_order_by_clause:
+    error opt_window_order_by_clause { $$ = $2; } |
  {
     $$ = new OptWindowOrderByClause();
     $$->case_idx_ = CASE0;
@@ -11139,6 +11593,7 @@ opt_window_order_by_clause:
  ;
 
 opt_window_frame_clause:
+    error opt_window_frame_clause { $$ = $2; } |
  {
     $$ = new OptWindowFrameClause();
     $$->case_idx_ = CASE0;
@@ -11153,6 +11608,7 @@ opt_window_frame_clause:
  ;
 
 window_frame_extent:
+    error window_frame_extent { $$ = $2; } |
 window_frame_start {
     $$ = new WindowFrameExtent();
     $$->case_idx_ = CASE0;
@@ -11166,6 +11622,7 @@ window_frame_start {
  ;
 
 window_frame_start:
+    error window_frame_start { $$ = $2; } |
 UNBOUNDED PRECEDING {
     $$ = new WindowFrameStart();
     $$->case_idx_ = CASE0;
@@ -11193,6 +11650,7 @@ UNBOUNDED PRECEDING {
  ;
 
 window_frame_between:
+    error window_frame_between { $$ = $2; } |
 BETWEEN window_frame_bound AND window_frame_bound {
     $$ = new WindowFrameBetween();
     $$->case_idx_ = CASE0;
@@ -11202,6 +11660,7 @@ BETWEEN window_frame_bound AND window_frame_bound {
  ;
 
 window_frame_bound:
+    error window_frame_bound { $$ = $2; } |
 window_frame_start {
     $$ = new WindowFrameBound();
     $$->case_idx_ = CASE0;
@@ -11230,6 +11689,7 @@ window_frame_start {
  ;
 
 opt_window_frame_exclusion:
+    error opt_window_frame_exclusion { $$ = $2; } |
  {
     $$ = new OptWindowFrameExclusion();
     $$->case_idx_ = CASE0;
@@ -11253,6 +11713,7 @@ opt_window_frame_exclusion:
  ;
 
 window_frame_units:
+    error window_frame_units { $$ = $2; } |
 ROWS {
     $$ = new WindowFrameUnits();
     $$->case_idx_ = CASE0;
@@ -11268,6 +11729,7 @@ ROWS {
  ;
 
 grouping_operation:
+    error grouping_operation { $$ = $2; } |
 GROUPING  '('  expr_list  ')' {
     $$ = new GroupingOperation();
     $$->case_idx_ = CASE0;
@@ -11276,6 +11738,7 @@ GROUPING  '('  expr_list  ')' {
  ;
 
 variable:
+    error variable { $$ = $2; } |
 '@'  variable_aux {
     $$ = new Variable();
     $$->case_idx_ = CASE0;
@@ -11284,6 +11747,7 @@ variable:
  ;
 
 variable_aux:
+    error variable_aux { $$ = $2; } |
 ident_or_text SET_VAR expr {
     $$ = new VariableAux();
     $$->case_idx_ = CASE0;
@@ -11305,6 +11769,7 @@ ident_or_text SET_VAR expr {
  ;
 
 opt_distinct:
+    error opt_distinct { $$ = $2; } |
  {
     $$ = new OptDistinct();
     $$->case_idx_ = CASE0;
@@ -11316,6 +11781,7 @@ opt_distinct:
  ;
 
 opt_gconcat_separator:
+    error opt_gconcat_separator { $$ = $2; } |
  {
     $$ = new OptGconcatSeparator();
     $$->case_idx_ = CASE0;
@@ -11328,6 +11794,7 @@ opt_gconcat_separator:
  ;
 
 opt_gorder_clause:
+    error opt_gorder_clause { $$ = $2; } |
  {
     $$ = new OptGorderClause();
     $$->case_idx_ = CASE0;
@@ -11340,6 +11807,7 @@ opt_gorder_clause:
  ;
 
 gorder_list:
+    error gorder_list { $$ = $2; } |
 gorder_list  ','  order_expr {
     $$ = new GorderList();
     $$->case_idx_ = CASE0;
@@ -11354,6 +11822,7 @@ gorder_list  ','  order_expr {
  ;
 
 in_sum_expr:
+    error in_sum_expr { $$ = $2; } |
 opt_all expr {
     $$ = new InSumExpr();
     $$->case_idx_ = CASE0;
@@ -11363,6 +11832,7 @@ opt_all expr {
  ;
 
 cast_type:
+    error cast_type { $$ = $2; } |
 BINARY opt_field_length {
     $$ = new CastType();
     $$->case_idx_ = CASE0;
@@ -11421,6 +11891,7 @@ BINARY opt_field_length {
  ;
 
 opt_expr_list:
+    error opt_expr_list { $$ = $2; } |
  {
     $$ = new OptExprList();
     $$->case_idx_ = CASE0;
@@ -11433,6 +11904,7 @@ opt_expr_list:
  ;
 
 expr_list:
+    error expr_list { $$ = $2; } |
 expr {
     $$ = new ExprList();
     $$->case_idx_ = CASE0;
@@ -11447,6 +11919,7 @@ expr {
  ;
 
 ident_list_arg:
+    error ident_list_arg { $$ = $2; } |
 ident_list {
     $$ = new IdentListArg();
     $$->case_idx_ = CASE0;
@@ -11460,6 +11933,7 @@ ident_list {
  ;
 
 ident_list:
+    error ident_list { $$ = $2; } |
 simple_ident {
     $$ = new IdentList();
     $$->case_idx_ = CASE0;
@@ -11474,6 +11948,7 @@ simple_ident {
  ;
 
 opt_expr:
+    error opt_expr { $$ = $2; } |
  {
     $$ = new OptExpr();
     $$->case_idx_ = CASE0;
@@ -11486,6 +11961,7 @@ opt_expr:
  ;
 
 opt_else:
+    error opt_else { $$ = $2; } |
  {
     $$ = new OptElse();
     $$->case_idx_ = CASE0;
@@ -11498,6 +11974,7 @@ opt_else:
  ;
 
 when_list:
+    error when_list { $$ = $2; } |
 WHEN expr THEN expr {
     $$ = new WhenList();
     $$->case_idx_ = CASE0;
@@ -11514,6 +11991,7 @@ WHEN expr THEN expr {
  ;
 
 table_reference:
+    error table_reference { $$ = $2; } |
 table_factor {
     $$ = new TableReference();
     $$->case_idx_ = CASE0;
@@ -11531,6 +12009,7 @@ table_factor {
  ;
 
 esc_table_reference:
+    error esc_table_reference { $$ = $2; } |
 table_factor {
     $$ = new EscTableReference();
     $$->case_idx_ = CASE0;
@@ -11544,6 +12023,7 @@ table_factor {
  ;
 
 joined_table:
+    error joined_table { $$ = $2; } |
 table_reference inner_join_type table_reference ON expr {
     $$ = new JoinedTable();
     $$->case_idx_ = CASE0;
@@ -11593,6 +12073,7 @@ table_reference inner_join_type table_reference ON expr {
  ;
 
 natural_join_type:
+    error natural_join_type { $$ = $2; } |
 NATURAL opt_inner JOIN {
     $$ = new NaturalJoinType();
     $$->case_idx_ = CASE0;
@@ -11611,6 +12092,7 @@ NATURAL opt_inner JOIN {
  ;
 
 inner_join_type:
+    error inner_join_type { $$ = $2; } |
 JOIN {
     $$ = new InnerJoinType();
     $$->case_idx_ = CASE0;
@@ -11630,6 +12112,7 @@ JOIN {
  ;
 
 outer_join_type:
+    error outer_join_type { $$ = $2; } |
 LEFT opt_outer JOIN {
     $$ = new OuterJoinType();
     $$->case_idx_ = CASE0;
@@ -11643,6 +12126,7 @@ LEFT opt_outer JOIN {
  ;
 
 opt_inner:
+    error opt_inner { $$ = $2; } |
  {
     $$ = new OptInner();
     $$->case_idx_ = CASE0;
@@ -11654,6 +12138,7 @@ opt_inner:
  ;
 
 opt_outer:
+    error opt_outer { $$ = $2; } |
  {
     $$ = new OptOuter();
     $$->case_idx_ = CASE0;
@@ -11665,6 +12150,7 @@ opt_outer:
  ;
 
 opt_use_partition:
+    error opt_use_partition { $$ = $2; } |
  {
     $$ = new OptUsePartition();
     $$->case_idx_ = CASE0;
@@ -11677,6 +12163,7 @@ opt_use_partition:
  ;
 
 use_partition:
+    error use_partition { $$ = $2; } |
 PARTITION  '('  using_list  ')' {
     $$ = new UsePartition();
     $$->case_idx_ = CASE0;
@@ -11685,6 +12172,7 @@ PARTITION  '('  using_list  ')' {
  ;
 
 table_factor:
+    error table_factor { $$ = $2; } |
 single_table {
     $$ = new TableFactor();
     $$->case_idx_ = CASE0;
@@ -11718,6 +12206,7 @@ single_table {
  ;
 
 table_reference_list_parens:
+    error table_reference_list_parens { $$ = $2; } |
 '('  table_reference_list_parens  ')' {
     $$ = new TableReferenceListParens();
     $$->case_idx_ = CASE0;
@@ -11732,6 +12221,7 @@ table_reference_list_parens:
  ;
 
 single_table_parens:
+    error single_table_parens { $$ = $2; } |
 '('  single_table_parens  ')' {
     $$ = new SingleTableParens();
     $$->case_idx_ = CASE0;
@@ -11745,6 +12235,7 @@ single_table_parens:
  ;
 
 single_table:
+    error single_table { $$ = $2; } |
 table_ident opt_use_partition opt_table_alias opt_key_definition {
     $$ = new SingleTable();
     $$->case_idx_ = CASE0;
@@ -11772,6 +12263,7 @@ table_ident opt_use_partition opt_table_alias opt_key_definition {
  ;
 
 joined_table_parens:
+    error joined_table_parens { $$ = $2; } |
 '('  joined_table_parens  ')' {
     $$ = new JoinedTableParens();
     $$->case_idx_ = CASE0;
@@ -11785,6 +12277,7 @@ joined_table_parens:
  ;
 
 derived_table:
+    error derived_table { $$ = $2; } |
 table_subquery opt_table_alias opt_derived_column_list {
     $$ = new DerivedTable();
     $$->case_idx_ = CASE0;
@@ -11802,6 +12295,7 @@ table_subquery opt_table_alias opt_derived_column_list {
  ;
 
 table_function:
+    error table_function { $$ = $2; } |
 JSON_TABLE  '('  expr  ','  text_string_sys columns_clause  ')'  opt_table_alias {
     $$ = new TableFunction();
     $$->case_idx_ = CASE0;
@@ -11813,6 +12307,7 @@ JSON_TABLE  '('  expr  ','  text_string_sys columns_clause  ')'  opt_table_alias
  ;
 
 columns_clause:
+    error columns_clause { $$ = $2; } |
 COLUMNS  '('  columns_list  ')' {
     $$ = new ColumnsClause();
     $$->case_idx_ = CASE0;
@@ -11821,6 +12316,7 @@ COLUMNS  '('  columns_list  ')' {
  ;
 
 columns_list:
+    error columns_list { $$ = $2; } |
 jt_column {
     $$ = new ColumnsList();
     $$->case_idx_ = CASE0;
@@ -11835,6 +12331,7 @@ jt_column {
  ;
 
 jt_column:
+    error jt_column { $$ = $2; } |
 ident FOR ORDINALITY {
     $$ = new JtColumn();
     $$->case_idx_ = CASE0;
@@ -11885,6 +12382,7 @@ ident FOR ORDINALITY {
  ;
 
 jt_column_type:
+    error jt_column_type { $$ = $2; } |
  {
     $$ = new JtColumnType();
     $$->case_idx_ = CASE0;
@@ -11896,6 +12394,7 @@ jt_column_type:
  ;
 
 opt_on_empty_or_error:
+    error opt_on_empty_or_error { $$ = $2; } |
  {
     $$ = new OptOnEmptyOrError();
     $$->case_idx_ = CASE0;
@@ -11925,6 +12424,7 @@ opt_on_empty_or_error:
  ;
 
 opt_on_empty:
+    error opt_on_empty { $$ = $2; } |
 jt_on_response ON EMPTY {
     $$ = new OptOnEmpty();
     $$->case_idx_ = CASE0;
@@ -11933,6 +12433,7 @@ jt_on_response ON EMPTY {
  ;
 
 opt_on_error:
+    error opt_on_error { $$ = $2; } |
 jt_on_response ON ERROR {
     $$ = new OptOnError();
     $$->case_idx_ = CASE0;
@@ -11941,6 +12442,7 @@ jt_on_response ON ERROR {
  ;
 
 jt_on_response:
+    error jt_on_response { $$ = $2; } |
 ERROR {
     $$ = new JtOnResponse();
     $$->case_idx_ = CASE0;
@@ -11957,6 +12459,7 @@ ERROR {
  ;
 
 index_hint_clause:
+    error index_hint_clause { $$ = $2; } |
  {
     $$ = new IndexHintClause();
     $$->case_idx_ = CASE0;
@@ -11976,6 +12479,7 @@ index_hint_clause:
  ;
 
 index_hint_type:
+    error index_hint_type { $$ = $2; } |
 FORCE {
     $$ = new IndexHintType();
     $$->case_idx_ = CASE0;
@@ -11987,6 +12491,7 @@ FORCE {
  ;
 
 index_hint_definition:
+    error index_hint_definition { $$ = $2; } |
 index_hint_type key_or_index index_hint_clause  '('  key_usage_list  ')' {
     $$ = new IndexHintDefinition();
     $$->case_idx_ = CASE0;
@@ -12005,6 +12510,7 @@ index_hint_type key_or_index index_hint_clause  '('  key_usage_list  ')' {
  ;
 
 index_hints_list:
+    error index_hints_list { $$ = $2; } |
 index_hint_definition {
     $$ = new IndexHintsList();
     $$->case_idx_ = CASE0;
@@ -12019,6 +12525,7 @@ index_hint_definition {
  ;
 
 opt_index_hints_list:
+    error opt_index_hints_list { $$ = $2; } |
  {
     $$ = new OptIndexHintsList();
     $$->case_idx_ = CASE0;
@@ -12031,6 +12538,7 @@ opt_index_hints_list:
  ;
 
 opt_key_definition:
+    error opt_key_definition { $$ = $2; } |
 opt_index_hints_list {
     $$ = new OptKeyDefinition();
     $$->case_idx_ = CASE0;
@@ -12039,6 +12547,7 @@ opt_index_hints_list {
  ;
 
 opt_key_usage_list:
+    error opt_key_usage_list { $$ = $2; } |
  {
     $$ = new OptKeyUsageList();
     $$->case_idx_ = CASE0;
@@ -12051,6 +12560,7 @@ opt_key_usage_list:
  ;
 
 key_usage_element:
+    error key_usage_element { $$ = $2; } |
 ident {
     $$ = new KeyUsageElement();
     $$->case_idx_ = CASE0;
@@ -12063,6 +12573,7 @@ ident {
  ;
 
 key_usage_list:
+    error key_usage_list { $$ = $2; } |
 key_usage_element {
     $$ = new KeyUsageList();
     $$->case_idx_ = CASE0;
@@ -12077,6 +12588,7 @@ key_usage_element {
  ;
 
 using_list:
+    error using_list { $$ = $2; } |
 ident_string_list {
     $$ = new UsingList();
     $$->case_idx_ = CASE0;
@@ -12085,6 +12597,7 @@ ident_string_list {
  ;
 
 ident_string_list:
+    error ident_string_list { $$ = $2; } |
 ident {
     $$ = new IdentStringList();
     $$->case_idx_ = CASE0;
@@ -12099,6 +12612,7 @@ ident {
  ;
 
 interval:
+    error interval { $$ = $2; } |
 interval_time_stamp {
     $$ = new Interval();
     $$->case_idx_ = CASE0;
@@ -12151,6 +12665,7 @@ interval_time_stamp {
  ;
 
 interval_time_stamp:
+    error interval_time_stamp { $$ = $2; } |
 DAY {
     $$ = new IntervalTimeStamp();
     $$->case_idx_ = CASE0;
@@ -12190,6 +12705,7 @@ DAY {
  ;
 
 date_time_type:
+    error date_time_type { $$ = $2; } |
 DATE {
     $$ = new DateTimeType();
     $$->case_idx_ = CASE0;
@@ -12209,6 +12725,7 @@ DATE {
  ;
 
 opt_as:
+    error opt_as { $$ = $2; } |
  {
     $$ = new OptAs();
     $$->case_idx_ = CASE0;
@@ -12220,6 +12737,7 @@ opt_as:
  ;
 
 opt_table_alias:
+    error opt_table_alias { $$ = $2; } |
  {
     $$ = new OptTableAlias();
     $$->case_idx_ = CASE0;
@@ -12233,6 +12751,7 @@ opt_table_alias:
  ;
 
 opt_all:
+    error opt_all { $$ = $2; } |
  {
     $$ = new OptAll();
     $$->case_idx_ = CASE0;
@@ -12244,6 +12763,7 @@ opt_all:
  ;
 
 opt_where_clause:
+    error opt_where_clause { $$ = $2; } |
  {
     $$ = new OptWhereClause();
     $$->case_idx_ = CASE0;
@@ -12256,6 +12776,7 @@ opt_where_clause:
  ;
 
 where_clause:
+    error where_clause { $$ = $2; } |
 WHERE expr {
     $$ = new WhereClause();
     $$->case_idx_ = CASE0;
@@ -12264,6 +12785,7 @@ WHERE expr {
  ;
 
 opt_having_clause:
+    error opt_having_clause { $$ = $2; } |
  {
     $$ = new OptHavingClause();
     $$->case_idx_ = CASE0;
@@ -12276,6 +12798,7 @@ opt_having_clause:
  ;
 
 with_clause:
+    error with_clause { $$ = $2; } |
 WITH with_list {
     $$ = new WithClause();
     $$->case_idx_ = CASE0;
@@ -12289,6 +12812,7 @@ WITH with_list {
  ;
 
 with_list:
+    error with_list { $$ = $2; } |
 with_list  ','  common_table_expr {
     $$ = new WithList();
     $$->case_idx_ = CASE0;
@@ -12303,6 +12827,7 @@ with_list  ','  common_table_expr {
  ;
 
 common_table_expr:
+    error common_table_expr { $$ = $2; } |
 ident opt_derived_column_list AS table_subquery {
     $$ = new CommonTableExpr();
     $$->case_idx_ = CASE0;
@@ -12313,6 +12838,7 @@ ident opt_derived_column_list AS table_subquery {
  ;
 
 opt_derived_column_list:
+    error opt_derived_column_list { $$ = $2; } |
  {
     $$ = new OptDerivedColumnList();
     $$->case_idx_ = CASE0;
@@ -12325,6 +12851,7 @@ opt_derived_column_list:
  ;
 
 simple_ident_list:
+    error simple_ident_list { $$ = $2; } |
 ident {
     $$ = new SimpleIdentList();
     $$->case_idx_ = CASE0;
@@ -12339,6 +12866,7 @@ ident {
  ;
 
 opt_window_clause:
+    error opt_window_clause { $$ = $2; } |
  {
     $$ = new OptWindowClause();
     $$->case_idx_ = CASE0;
@@ -12351,6 +12879,7 @@ opt_window_clause:
  ;
 
 window_definition_list:
+    error window_definition_list { $$ = $2; } |
 window_definition {
     $$ = new WindowDefinitionList();
     $$->case_idx_ = CASE0;
@@ -12365,6 +12894,7 @@ window_definition {
  ;
 
 window_definition:
+    error window_definition { $$ = $2; } |
 window_name AS window_spec {
     $$ = new WindowDefinition();
     $$->case_idx_ = CASE0;
@@ -12374,6 +12904,7 @@ window_name AS window_spec {
  ;
 
 opt_group_clause:
+    error opt_group_clause { $$ = $2; } |
  {
     $$ = new OptGroupClause();
     $$->case_idx_ = CASE0;
@@ -12387,6 +12918,7 @@ opt_group_clause:
  ;
 
 group_list:
+    error group_list { $$ = $2; } |
 group_list  ','  grouping_expr {
     $$ = new GroupList();
     $$->case_idx_ = CASE0;
@@ -12401,6 +12933,7 @@ group_list  ','  grouping_expr {
  ;
 
 olap_opt:
+    error olap_opt { $$ = $2; } |
  {
     $$ = new OlapOpt();
     $$->case_idx_ = CASE0;
@@ -12412,6 +12945,7 @@ olap_opt:
  ;
 
 alter_order_list:
+    error alter_order_list { $$ = $2; } |
 alter_order_list  ','  alter_order_item {
     $$ = new AlterOrderList();
     $$->case_idx_ = CASE0;
@@ -12426,6 +12960,7 @@ alter_order_list  ','  alter_order_item {
  ;
 
 alter_order_item:
+    error alter_order_item { $$ = $2; } |
 simple_ident_nospvar opt_ordering_direction {
     $$ = new AlterOrderItem();
     $$->case_idx_ = CASE0;
@@ -12435,6 +12970,7 @@ simple_ident_nospvar opt_ordering_direction {
  ;
 
 opt_order_clause:
+    error opt_order_clause { $$ = $2; } |
  {
     $$ = new OptOrderClause();
     $$->case_idx_ = CASE0;
@@ -12447,6 +12983,7 @@ opt_order_clause:
  ;
 
 order_clause:
+    error order_clause { $$ = $2; } |
 ORDER BY order_list {
     $$ = new OrderClause();
     $$->case_idx_ = CASE0;
@@ -12455,6 +12992,7 @@ ORDER BY order_list {
  ;
 
 order_list:
+    error order_list { $$ = $2; } |
 order_list  ','  order_expr {
     $$ = new OrderList();
     $$->case_idx_ = CASE0;
@@ -12469,6 +13007,7 @@ order_list  ','  order_expr {
  ;
 
 opt_ordering_direction:
+    error opt_ordering_direction { $$ = $2; } |
  {
     $$ = new OptOrderingDirection();
     $$->case_idx_ = CASE0;
@@ -12481,6 +13020,7 @@ opt_ordering_direction:
  ;
 
 ordering_direction:
+    error ordering_direction { $$ = $2; } |
 ASC {
     $$ = new OrderingDirection();
     $$->case_idx_ = CASE0;
@@ -12492,6 +13032,7 @@ ASC {
  ;
 
 opt_limit_clause:
+    error opt_limit_clause { $$ = $2; } |
  {
     $$ = new OptLimitClause();
     $$->case_idx_ = CASE0;
@@ -12504,6 +13045,7 @@ opt_limit_clause:
  ;
 
 limit_clause:
+    error limit_clause { $$ = $2; } |
 LIMIT limit_options {
     $$ = new LimitClause();
     $$->case_idx_ = CASE0;
@@ -12512,6 +13054,7 @@ LIMIT limit_options {
  ;
 
 limit_options:
+    error limit_options { $$ = $2; } |
 limit_option {
     $$ = new LimitOptions();
     $$->case_idx_ = CASE0;
@@ -12532,6 +13075,7 @@ limit_option {
  ;
 
 limit_option:
+    error limit_option { $$ = $2; } |
 ident {
     $$ = new LimitOption();
     $$->case_idx_ = CASE0;
@@ -12550,6 +13094,7 @@ ident {
  ;
 
 opt_simple_limit:
+    error opt_simple_limit { $$ = $2; } |
  {
     $$ = new OptSimpleLimit();
     $$->case_idx_ = CASE0;
@@ -12562,6 +13107,7 @@ opt_simple_limit:
  ;
 
 ulong_num:
+    error ulong_num { $$ = $2; } |
 hex_string_value {
     $$ = new UlongNum();
     $$->case_idx_ = CASE0;
@@ -12580,6 +13126,7 @@ hex_string_value {
  ;
 
 real_ulong_num:
+    error real_ulong_num { $$ = $2; } |
 hex_string_value {
     $$ = new RealUlongNum();
     $$->case_idx_ = CASE0;
@@ -12598,6 +13145,7 @@ hex_string_value {
  ;
 
 ulonglong_num:
+    error ulonglong_num { $$ = $2; } |
 intnum {
     $$ = new UlonglongNum();
     $$->case_idx_ = CASE0;
@@ -12611,6 +13159,7 @@ intnum {
  ;
 
 real_ulonglong_num:
+    error real_ulonglong_num { $$ = $2; } |
 hex_string_value {
     $$ = new RealUlonglongNum();
     $$->case_idx_ = CASE0;
@@ -12629,6 +13178,7 @@ hex_string_value {
  ;
 
 dec_num_error:
+    error dec_num_error { $$ = $2; } |
 dec_num {
     $$ = new DecNumError();
     $$->case_idx_ = CASE0;
@@ -12637,6 +13187,7 @@ dec_num {
  ;
 
 dec_num:
+    error dec_num { $$ = $2; } |
 decimal_val {
     $$ = new DecNum();
     $$->case_idx_ = CASE0;
@@ -12645,6 +13196,7 @@ decimal_val {
  ;
 
 select_var_list:
+    error select_var_list { $$ = $2; } |
 select_var_list  ','  select_var_ident {
     $$ = new SelectVarList();
     $$->case_idx_ = CASE0;
@@ -12659,6 +13211,7 @@ select_var_list  ','  select_var_ident {
  ;
 
 select_var_ident:
+    error select_var_ident { $$ = $2; } |
 '@'  ident_or_text {
     $$ = new SelectVarIdent();
     $$->case_idx_ = CASE0;
@@ -12672,6 +13225,7 @@ select_var_ident:
  ;
 
 into_clause:
+    error into_clause { $$ = $2; } |
 INTO into_destination {
     $$ = new IntoClause();
     $$->case_idx_ = CASE0;
@@ -12680,6 +13234,7 @@ INTO into_destination {
  ;
 
 into_destination:
+    error into_destination { $$ = $2; } |
 OUTFILE text_string_filesystem opt_load_data_charset opt_field_term opt_line_term {
     $$ = new IntoDestination();
     $$->case_idx_ = CASE0;
@@ -12701,6 +13256,7 @@ OUTFILE text_string_filesystem opt_load_data_charset opt_field_term opt_line_ter
  ;
 
 do_stmt:
+    error do_stmt { $$ = $2; } |
 DO empty_select_options select_item_list {
     $$ = new DoStmt();
     $$->case_idx_ = CASE0;
@@ -12710,6 +13266,7 @@ DO empty_select_options select_item_list {
  ;
 
 empty_select_options:
+    error empty_select_options { $$ = $2; } |
  {
     $$ = new EmptySelectOptions();
     $$->case_idx_ = CASE0;
@@ -12717,6 +13274,7 @@ empty_select_options:
  ;
 
 drop_table_stmt:
+    error drop_table_stmt { $$ = $2; } |
 DROP opt_temporary table_or_tables if_exists table_list opt_restrict {
     $$ = new DropTableStmt();
     $$->case_idx_ = CASE0;
@@ -12729,6 +13287,7 @@ DROP opt_temporary table_or_tables if_exists table_list opt_restrict {
  ;
 
 drop_index_stmt:
+    error drop_index_stmt { $$ = $2; } |
 DROP INDEX ident ON table_ident opt_index_lock_and_algorithm {
     $$ = new DropIndexStmt();
     $$->case_idx_ = CASE0;
@@ -12752,6 +13311,7 @@ DROP INDEX ident ON table_ident opt_index_lock_and_algorithm {
  ;
 
 drop_database_stmt:
+    error drop_database_stmt { $$ = $2; } |
 DROP DATABASE if_exists ident {
     $$ = new DropDatabaseStmt();
     $$->case_idx_ = CASE0;
@@ -12774,6 +13334,7 @@ DROP DATABASE if_exists ident {
  ;
 
 drop_function_stmt:
+    error drop_function_stmt { $$ = $2; } |
 DROP FUNCTION if_exists ident  '.'  ident {
     $$ = new DropFunctionStmt();
     $$->case_idx_ = CASE0;
@@ -12827,6 +13388,7 @@ if($$){
  ;
 
 drop_resource_group_stmt:
+    error drop_resource_group_stmt { $$ = $2; } |
 DROP RESOURCE GROUP ident opt_force {
     $$ = new DropResourceGroupStmt();
     $$->case_idx_ = CASE0;
@@ -12849,6 +13411,7 @@ DROP RESOURCE GROUP ident opt_force {
  ;
 
 drop_procedure_stmt:
+    error drop_procedure_stmt { $$ = $2; } |
 DROP PROCEDURE if_exists sp_name {
     $$ = new DropProcedureStmt();
     $$->case_idx_ = CASE0;
@@ -12858,6 +13421,7 @@ DROP PROCEDURE if_exists sp_name {
  ;
 
 drop_user_stmt:
+    error drop_user_stmt { $$ = $2; } |
 DROP USER if_exists user_list {
     $$ = new DropUserStmt();
     $$->case_idx_ = CASE0;
@@ -12867,6 +13431,7 @@ DROP USER if_exists user_list {
  ;
 
 drop_view_stmt:
+    error drop_view_stmt { $$ = $2; } |
 DROP VIEW if_exists table_list opt_restrict {
     $$ = new DropViewStmt();
     $$->case_idx_ = CASE0;
@@ -12877,6 +13442,7 @@ DROP VIEW if_exists table_list opt_restrict {
  ;
 
 drop_event_stmt:
+    error drop_event_stmt { $$ = $2; } |
 DROP EVENT if_exists sp_name {
     $$ = new DropEventStmt();
     $$->case_idx_ = CASE0;
@@ -12886,6 +13452,7 @@ DROP EVENT if_exists sp_name {
  ;
 
 drop_trigger_stmt:
+    error drop_trigger_stmt { $$ = $2; } |
 DROP TRIGGER if_exists sp_name {
     $$ = new DropTriggerStmt();
     $$->case_idx_ = CASE0;
@@ -12895,6 +13462,7 @@ DROP TRIGGER if_exists sp_name {
  ;
 
 drop_tablespace_stmt:
+    error drop_tablespace_stmt { $$ = $2; } |
 DROP TABLESPACE ident opt_drop_ts_options {
     $$ = new DropTablespaceStmt();
     $$->case_idx_ = CASE0;
@@ -12904,6 +13472,7 @@ DROP TABLESPACE ident opt_drop_ts_options {
  ;
 
 drop_undo_tablespace_stmt:
+    error drop_undo_tablespace_stmt { $$ = $2; } |
 DROP UNDO TABLESPACE ident opt_undo_tablespace_options {
     $$ = new DropUndoTablespaceStmt();
     $$->case_idx_ = CASE0;
@@ -12913,6 +13482,7 @@ DROP UNDO TABLESPACE ident opt_undo_tablespace_options {
  ;
 
 drop_logfile_stmt:
+    error drop_logfile_stmt { $$ = $2; } |
 DROP LOGFILE GROUP ident opt_drop_ts_options {
     $$ = new DropLogfileStmt();
     $$->case_idx_ = CASE0;
@@ -12922,6 +13492,7 @@ DROP LOGFILE GROUP ident opt_drop_ts_options {
  ;
 
 drop_server_stmt:
+    error drop_server_stmt { $$ = $2; } |
 DROP SERVER if_exists ident_or_text {
     $$ = new DropServerStmt();
     $$->case_idx_ = CASE0;
@@ -12931,6 +13502,7 @@ DROP SERVER if_exists ident_or_text {
  ;
 
 drop_srs_stmt:
+    error drop_srs_stmt { $$ = $2; } |
 DROP SPATIAL REFERENCE SYSTEM if_exists real_ulonglong_num {
     $$ = new DropSrsStmt();
     $$->case_idx_ = CASE0;
@@ -12940,6 +13512,7 @@ DROP SPATIAL REFERENCE SYSTEM if_exists real_ulonglong_num {
  ;
 
 drop_role_stmt:
+    error drop_role_stmt { $$ = $2; } |
 DROP ROLE if_exists role_list {
     $$ = new DropRoleStmt();
     $$->case_idx_ = CASE0;
@@ -12949,6 +13522,7 @@ DROP ROLE if_exists role_list {
  ;
 
 table_list:
+    error table_list { $$ = $2; } |
 table_ident {
     $$ = new TableList();
     $$->case_idx_ = CASE0;
@@ -12963,6 +13537,7 @@ table_ident {
  ;
 
 table_alias_ref_list:
+    error table_alias_ref_list { $$ = $2; } |
 table_ident_opt_wild {
     $$ = new TableAliasRefList();
     $$->case_idx_ = CASE0;
@@ -12977,6 +13552,7 @@ table_ident_opt_wild {
  ;
 
 if_exists:
+    error if_exists { $$ = $2; } |
  {
     $$ = new IfExists();
     $$->case_idx_ = CASE0;
@@ -12988,6 +13564,7 @@ if_exists:
  ;
 
 opt_temporary:
+    error opt_temporary { $$ = $2; } |
  {
     $$ = new OptTemporary();
     $$->case_idx_ = CASE0;
@@ -12999,6 +13576,7 @@ opt_temporary:
  ;
 
 opt_drop_ts_options:
+    error opt_drop_ts_options { $$ = $2; } |
  {
     $$ = new OptDropTsOptions();
     $$->case_idx_ = CASE0;
@@ -13011,6 +13589,7 @@ opt_drop_ts_options:
  ;
 
 drop_ts_option_list:
+    error drop_ts_option_list { $$ = $2; } |
 drop_ts_option {
     $$ = new DropTsOptionList();
     $$->case_idx_ = CASE0;
@@ -13026,6 +13605,7 @@ drop_ts_option {
  ;
 
 drop_ts_option:
+    error drop_ts_option { $$ = $2; } |
 ts_option_engine {
     $$ = new DropTsOption();
     $$->case_idx_ = CASE0;
@@ -13039,6 +13619,7 @@ ts_option_engine {
  ;
 
 insert_stmt:
+    error insert_stmt { $$ = $2; } |
 INSERT insert_lock_option opt_ignore opt_into table_ident opt_use_partition insert_from_constructor opt_insert_update_list {
     $$ = new InsertStmt();
     $$->case_idx_ = CASE0;
@@ -13075,6 +13656,7 @@ INSERT insert_lock_option opt_ignore opt_into table_ident opt_use_partition inse
  ;
 
 replace_stmt:
+    error replace_stmt { $$ = $2; } |
 REPLACE replace_lock_option opt_into table_ident opt_use_partition insert_from_constructor {
     $$ = new ReplaceStmt();
     $$->case_idx_ = CASE0;
@@ -13105,6 +13687,7 @@ REPLACE replace_lock_option opt_into table_ident opt_use_partition insert_from_c
  ;
 
 insert_lock_option:
+    error insert_lock_option { $$ = $2; } |
  {
     $$ = new InsertLockOption();
     $$->case_idx_ = CASE0;
@@ -13124,6 +13707,7 @@ insert_lock_option:
  ;
 
 replace_lock_option:
+    error replace_lock_option { $$ = $2; } |
 opt_low_priority {
     $$ = new ReplaceLockOption();
     $$->case_idx_ = CASE0;
@@ -13136,6 +13720,7 @@ opt_low_priority {
  ;
 
 opt_into:
+    error opt_into { $$ = $2; } |
  {
     $$ = new OptInto();
     $$->case_idx_ = CASE0;
@@ -13147,6 +13732,7 @@ opt_into:
  ;
 
 insert_from_constructor:
+    error insert_from_constructor { $$ = $2; } |
 insert_values {
     $$ = new InsertFromConstructor();
     $$->case_idx_ = CASE0;
@@ -13166,6 +13752,7 @@ insert_values {
  ;
 
 insert_query_expression:
+    error insert_query_expression { $$ = $2; } |
 query_expression_or_parens {
     $$ = new InsertQueryExpression();
     $$->case_idx_ = CASE0;
@@ -13185,6 +13772,7 @@ query_expression_or_parens {
  ;
 
 fields:
+    error fields { $$ = $2; } |
 fields  ','  insert_ident {
     $$ = new Fields();
     $$->case_idx_ = CASE0;
@@ -13199,6 +13787,7 @@ fields  ','  insert_ident {
  ;
 
 insert_values:
+    error insert_values { $$ = $2; } |
 value_or_values values_list {
     $$ = new InsertValues();
     $$->case_idx_ = CASE0;
@@ -13208,6 +13797,7 @@ value_or_values values_list {
  ;
 
 query_expression_or_parens:
+    error query_expression_or_parens { $$ = $2; } |
 query_expression {
     $$ = new QueryExpressionOrParens();
     $$->case_idx_ = CASE0;
@@ -13221,6 +13811,7 @@ query_expression {
  ;
 
 value_or_values:
+    error value_or_values { $$ = $2; } |
 VALUE {
     $$ = new ValueOrValues();
     $$->case_idx_ = CASE0;
@@ -13232,6 +13823,7 @@ VALUE {
  ;
 
 values_list:
+    error values_list { $$ = $2; } |
 values_list  ','   row_value {
     $$ = new ValuesList();
     $$->case_idx_ = CASE0;
@@ -13246,6 +13838,7 @@ values_list  ','   row_value {
  ;
 
 equal:
+    error equal { $$ = $2; } |
 EQ {
     $$ = new Equal();
     $$->case_idx_ = CASE0;
@@ -13257,6 +13850,7 @@ EQ {
  ;
 
 opt_equal:
+    error opt_equal { $$ = $2; } |
  {
     $$ = new OptEqual();
     $$->case_idx_ = CASE0;
@@ -13269,6 +13863,7 @@ opt_equal:
  ;
 
 row_value:
+    error row_value { $$ = $2; } |
 '('  opt_values  ')' {
     $$ = new RowValue();
     $$->case_idx_ = CASE0;
@@ -13277,6 +13872,7 @@ row_value:
  ;
 
 opt_values:
+    error opt_values { $$ = $2; } |
  {
     $$ = new OptValues();
     $$->case_idx_ = CASE0;
@@ -13289,6 +13885,7 @@ opt_values:
  ;
 
 values:
+    error values { $$ = $2; } |
 values  ','   expr_or_default {
     $$ = new Values();
     $$->case_idx_ = CASE0;
@@ -13303,6 +13900,7 @@ values  ','   expr_or_default {
  ;
 
 expr_or_default:
+    error expr_or_default { $$ = $2; } |
 expr {
     $$ = new ExprOrDefault();
     $$->case_idx_ = CASE0;
@@ -13315,6 +13913,7 @@ expr {
  ;
 
 opt_insert_update_list:
+    error opt_insert_update_list { $$ = $2; } |
  {
     $$ = new OptInsertUpdateList();
     $$->case_idx_ = CASE0;
@@ -13327,6 +13926,7 @@ opt_insert_update_list:
  ;
 
 update_stmt:
+    error update_stmt { $$ = $2; } |
 opt_with_clause UPDATE opt_low_priority opt_ignore table_reference_list SET update_list opt_where_clause opt_order_clause opt_simple_limit {
     $$ = new UpdateStmt();
     $$->case_idx_ = CASE0;
@@ -13342,6 +13942,7 @@ opt_with_clause UPDATE opt_low_priority opt_ignore table_reference_list SET upda
  ;
 
 opt_with_clause:
+    error opt_with_clause { $$ = $2; } |
  {
     $$ = new OptWithClause();
     $$->case_idx_ = CASE0;
@@ -13354,6 +13955,7 @@ opt_with_clause:
  ;
 
 update_list:
+    error update_list { $$ = $2; } |
 update_list  ','  update_elem {
     $$ = new UpdateList();
     $$->case_idx_ = CASE0;
@@ -13368,6 +13970,7 @@ update_list  ','  update_elem {
  ;
 
 update_elem:
+    error update_elem { $$ = $2; } |
 simple_ident_nospvar equal expr_or_default {
     $$ = new UpdateElem();
     $$->case_idx_ = CASE0;
@@ -13378,6 +13981,7 @@ simple_ident_nospvar equal expr_or_default {
  ;
 
 opt_low_priority:
+    error opt_low_priority { $$ = $2; } |
  {
     $$ = new OptLowPriority();
     $$->case_idx_ = CASE0;
@@ -13389,6 +13993,7 @@ opt_low_priority:
  ;
 
 delete_stmt:
+    error delete_stmt { $$ = $2; } |
 opt_with_clause DELETE opt_delete_options FROM table_ident opt_table_alias opt_use_partition opt_where_clause opt_order_clause opt_simple_limit {
     $$ = new DeleteStmt();
     $$->case_idx_ = CASE0;
@@ -13422,6 +14027,7 @@ opt_with_clause DELETE opt_delete_options FROM table_ident opt_table_alias opt_u
  ;
 
 opt_wild:
+    error opt_wild { $$ = $2; } |
  {
     $$ = new OptWild();
     $$->case_idx_ = CASE0;
@@ -13433,6 +14039,7 @@ opt_wild:
  ;
 
 opt_delete_options:
+    error opt_delete_options { $$ = $2; } |
  {
     $$ = new OptDeleteOptions();
     $$->case_idx_ = CASE0;
@@ -13446,6 +14053,7 @@ opt_delete_options:
  ;
 
 opt_delete_option:
+    error opt_delete_option { $$ = $2; } |
 QUICK {
     $$ = new OptDeleteOption();
     $$->case_idx_ = CASE0;
@@ -13461,6 +14069,7 @@ QUICK {
  ;
 
 truncate_stmt:
+    error truncate_stmt { $$ = $2; } |
 TRUNCATE opt_table table_ident {
     $$ = new TruncateStmt();
     $$->case_idx_ = CASE0;
@@ -13470,6 +14079,7 @@ TRUNCATE opt_table table_ident {
  ;
 
 opt_table:
+    error opt_table { $$ = $2; } |
  {
     $$ = new OptTable();
     $$->case_idx_ = CASE0;
@@ -13481,6 +14091,7 @@ opt_table:
  ;
 
 opt_profile_defs:
+    error opt_profile_defs { $$ = $2; } |
  {
     $$ = new OptProfileDefs();
     $$->case_idx_ = CASE0;
@@ -13493,6 +14104,7 @@ opt_profile_defs:
  ;
 
 profile_defs:
+    error profile_defs { $$ = $2; } |
 profile_def {
     $$ = new ProfileDefs();
     $$->case_idx_ = CASE0;
@@ -13507,6 +14119,7 @@ profile_def {
  ;
 
 profile_def:
+    error profile_def { $$ = $2; } |
 CPU {
     $$ = new ProfileDef();
     $$->case_idx_ = CASE0;
@@ -13546,6 +14159,7 @@ CPU {
  ;
 
 opt_profile_args:
+    error opt_profile_args { $$ = $2; } |
  {
     $$ = new OptProfileArgs();
     $$->case_idx_ = CASE0;
@@ -13557,6 +14171,7 @@ opt_profile_args:
  ;
 
 show:
+    error show { $$ = $2; } |
 SHOW  show_param {
     $$ = new Show();
     $$->case_idx_ = CASE0;
@@ -13565,6 +14180,7 @@ SHOW  show_param {
  ;
 
 show_param:
+    error show_param { $$ = $2; } |
 DATABASES opt_wild_or_where {
     $$ = new ShowParam();
     $$->case_idx_ = CASE0;
@@ -13814,6 +14430,7 @@ DATABASES opt_wild_or_where {
  ;
 
 show_engine_param:
+    error show_engine_param { $$ = $2; } |
 STATUS {
     $$ = new ShowEngineParam();
     $$->case_idx_ = CASE0;
@@ -13829,6 +14446,7 @@ STATUS {
  ;
 
 master_or_binary:
+    error master_or_binary { $$ = $2; } |
 MASTER {
     $$ = new MasterOrBinary();
     $$->case_idx_ = CASE0;
@@ -13840,6 +14458,7 @@ MASTER {
  ;
 
 opt_storage:
+    error opt_storage { $$ = $2; } |
  {
     $$ = new OptStorage();
     $$->case_idx_ = CASE0;
@@ -13851,6 +14470,7 @@ opt_storage:
  ;
 
 opt_db:
+    error opt_db { $$ = $2; } |
  {
     $$ = new OptDb();
     $$->case_idx_ = CASE0;
@@ -13864,6 +14484,7 @@ opt_db:
  ;
 
 opt_full:
+    error opt_full { $$ = $2; } |
  {
     $$ = new OptFull();
     $$->case_idx_ = CASE0;
@@ -13875,6 +14496,7 @@ opt_full:
  ;
 
 opt_extended:
+    error opt_extended { $$ = $2; } |
  {
     $$ = new OptExtended();
     $$->case_idx_ = CASE0;
@@ -13886,6 +14508,7 @@ opt_extended:
  ;
 
 opt_show_cmd_type:
+    error opt_show_cmd_type { $$ = $2; } |
  {
     $$ = new OptShowCmdType();
     $$->case_idx_ = CASE0;
@@ -13905,6 +14528,7 @@ opt_show_cmd_type:
  ;
 
 from_or_in:
+    error from_or_in { $$ = $2; } |
 FROM {
     $$ = new FromOrIn();
     $$->case_idx_ = CASE0;
@@ -13916,6 +14540,7 @@ FROM {
  ;
 
 binlog_in:
+    error binlog_in { $$ = $2; } |
  {
     $$ = new BinlogIn();
     $$->case_idx_ = CASE0;
@@ -13928,6 +14553,7 @@ binlog_in:
  ;
 
 binlog_from:
+    error binlog_from { $$ = $2; } |
  {
     $$ = new BinlogFrom();
     $$->case_idx_ = CASE0;
@@ -13940,6 +14566,7 @@ binlog_from:
  ;
 
 opt_wild_or_where:
+    error opt_wild_or_where { $$ = $2; } |
  {
     $$ = new OptWildOrWhere();
     $$->case_idx_ = CASE0;
@@ -13957,6 +14584,7 @@ opt_wild_or_where:
  ;
 
 describe_stmt:
+    error describe_stmt { $$ = $2; } |
 describe_command table_ident opt_describe_column {
     $$ = new DescribeStmt();
     $$->case_idx_ = CASE0;
@@ -13967,6 +14595,7 @@ describe_command table_ident opt_describe_column {
  ;
 
 explain_stmt:
+    error explain_stmt { $$ = $2; } |
 describe_command opt_explain_format_type explainable_stmt {
     $$ = new ExplainStmt();
     $$->case_idx_ = CASE0;
@@ -13977,6 +14606,7 @@ describe_command opt_explain_format_type explainable_stmt {
  ;
 
 explainable_stmt:
+    error explainable_stmt { $$ = $2; } |
 select_stmt {
     $$ = new ExplainableStmt();
     $$->case_idx_ = CASE0;
@@ -14010,6 +14640,7 @@ select_stmt {
  ;
 
 describe_command:
+    error describe_command { $$ = $2; } |
 DESC {
     $$ = new DescribeCommand();
     $$->case_idx_ = CASE0;
@@ -14021,6 +14652,7 @@ DESC {
  ;
 
 opt_explain_format_type:
+    error opt_explain_format_type { $$ = $2; } |
  {
     $$ = new OptExplainFormatType();
     $$->case_idx_ = CASE0;
@@ -14037,6 +14669,7 @@ opt_explain_format_type:
  ;
 
 opt_describe_column:
+    error opt_describe_column { $$ = $2; } |
  {
     $$ = new OptDescribeColumn();
     $$->case_idx_ = CASE0;
@@ -14054,6 +14687,7 @@ opt_describe_column:
  ;
 
 flush:
+    error flush { $$ = $2; } |
 FLUSH opt_no_write_to_binlog  flush_options {
     $$ = new Flush();
     $$->case_idx_ = CASE0;
@@ -14063,6 +14697,7 @@ FLUSH opt_no_write_to_binlog  flush_options {
  ;
 
 flush_options:
+    error flush_options { $$ = $2; } |
 table_or_tables opt_table_list  opt_flush_lock {
     $$ = new FlushOptions();
     $$->case_idx_ = CASE0;
@@ -14078,6 +14713,7 @@ table_or_tables opt_table_list  opt_flush_lock {
  ;
 
 opt_flush_lock:
+    error opt_flush_lock { $$ = $2; } |
  {
     $$ = new OptFlushLock();
     $$->case_idx_ = CASE0;
@@ -14093,6 +14729,7 @@ opt_flush_lock:
  ;
 
 flush_options_list:
+    error flush_options_list { $$ = $2; } |
 flush_options_list  ','  flush_option {
     $$ = new FlushOptionsList();
     $$->case_idx_ = CASE0;
@@ -14107,6 +14744,7 @@ flush_options_list  ','  flush_option {
  ;
 
 flush_option:
+    error flush_option { $$ = $2; } |
 ERROR LOGS {
     $$ = new FlushOption();
     $$->case_idx_ = CASE0;
@@ -14159,6 +14797,7 @@ ERROR LOGS {
  ;
 
 opt_table_list:
+    error opt_table_list { $$ = $2; } |
  {
     $$ = new OptTableList();
     $$->case_idx_ = CASE0;
@@ -14171,6 +14810,7 @@ opt_table_list:
  ;
 
 reset:
+    error reset { $$ = $2; } |
 RESET  reset_options {
     $$ = new Reset();
     $$->case_idx_ = CASE0;
@@ -14184,6 +14824,7 @@ RESET  reset_options {
  ;
 
 reset_options:
+    error reset_options { $$ = $2; } |
 reset_options  ','  reset_option {
     $$ = new ResetOptions();
     $$->case_idx_ = CASE0;
@@ -14198,6 +14839,7 @@ reset_options  ','  reset_option {
  ;
 
 opt_if_exists_ident:
+    error opt_if_exists_ident { $$ = $2; } |
  {
     $$ = new OptIfExistsIdent();
     $$->case_idx_ = CASE0;
@@ -14211,6 +14853,7 @@ opt_if_exists_ident:
  ;
 
 reset_option:
+    error reset_option { $$ = $2; } |
 SLAVE                slave_reset_options opt_channel {
     $$ = new ResetOption();
     $$->case_idx_ = CASE0;
@@ -14225,6 +14868,7 @@ SLAVE                slave_reset_options opt_channel {
  ;
 
 slave_reset_options:
+    error slave_reset_options { $$ = $2; } |
  {
     $$ = new SlaveResetOptions();
     $$->case_idx_ = CASE0;
@@ -14236,6 +14880,7 @@ slave_reset_options:
  ;
 
 master_reset_options:
+    error master_reset_options { $$ = $2; } |
  {
     $$ = new MasterResetOptions();
     $$->case_idx_ = CASE0;
@@ -14248,6 +14893,7 @@ master_reset_options:
  ;
 
 purge:
+    error purge { $$ = $2; } |
 PURGE  purge_options {
     $$ = new Purge();
     $$->case_idx_ = CASE0;
@@ -14256,6 +14902,7 @@ PURGE  purge_options {
  ;
 
 purge_options:
+    error purge_options { $$ = $2; } |
 master_or_binary LOGS purge_option {
     $$ = new PurgeOptions();
     $$->case_idx_ = CASE0;
@@ -14265,6 +14912,7 @@ master_or_binary LOGS purge_option {
  ;
 
 purge_option:
+    error purge_option { $$ = $2; } |
 TO text_string_sys {
     $$ = new PurgeOption();
     $$->case_idx_ = CASE0;
@@ -14278,6 +14926,7 @@ TO text_string_sys {
  ;
 
 kill:
+    error kill { $$ = $2; } |
 KILL kill_option expr {
     $$ = new Kill();
     $$->case_idx_ = CASE0;
@@ -14287,6 +14936,7 @@ KILL kill_option expr {
  ;
 
 kill_option:
+    error kill_option { $$ = $2; } |
  {
     $$ = new KillOption();
     $$->case_idx_ = CASE0;
@@ -14302,6 +14952,7 @@ kill_option:
  ;
 
 use_type:
+    error use_type { $$ = $2; } |
 USE ident {
     $$ = new UseType();
     $$->case_idx_ = CASE0;
@@ -14310,6 +14961,7 @@ USE ident {
  ;
 
 load_stmt:
+    error load_stmt { $$ = $2; } |
 LOAD data_or_xml load_data_lock opt_local INFILE text_string_filesystem opt_duplicate INTO TABLE table_ident opt_use_partition opt_load_data_charset opt_xml_rows_identified_by opt_field_term opt_line_term opt_ignore_lines opt_field_or_var_spec opt_load_data_set_spec {
     $$ = new LoadStmt();
     $$->case_idx_ = CASE0;
@@ -14331,6 +14983,7 @@ LOAD data_or_xml load_data_lock opt_local INFILE text_string_filesystem opt_dupl
  ;
 
 data_or_xml:
+    error data_or_xml { $$ = $2; } |
 DATA_SYM {
     $$ = new DataOrXml();
     $$->case_idx_ = CASE0;
@@ -14342,6 +14995,7 @@ DATA_SYM {
  ;
 
 opt_local:
+    error opt_local { $$ = $2; } |
  {
     $$ = new OptLocal();
     $$->case_idx_ = CASE0;
@@ -14353,6 +15007,7 @@ opt_local:
  ;
 
 load_data_lock:
+    error load_data_lock { $$ = $2; } |
  {
     $$ = new LoadDataLock();
     $$->case_idx_ = CASE0;
@@ -14368,6 +15023,7 @@ load_data_lock:
  ;
 
 opt_duplicate:
+    error opt_duplicate { $$ = $2; } |
  {
     $$ = new OptDuplicate();
     $$->case_idx_ = CASE0;
@@ -14380,6 +15036,7 @@ opt_duplicate:
  ;
 
 duplicate:
+    error duplicate { $$ = $2; } |
 REPLACE {
     $$ = new Duplicate();
     $$->case_idx_ = CASE0;
@@ -14391,6 +15048,7 @@ REPLACE {
  ;
 
 opt_field_term:
+    error opt_field_term { $$ = $2; } |
  {
     $$ = new OptFieldTerm();
     $$->case_idx_ = CASE0;
@@ -14403,6 +15061,7 @@ opt_field_term:
  ;
 
 field_term_list:
+    error field_term_list { $$ = $2; } |
 field_term_list field_term {
     $$ = new FieldTermList();
     $$->case_idx_ = CASE0;
@@ -14417,6 +15076,7 @@ field_term_list field_term {
  ;
 
 field_term:
+    error field_term { $$ = $2; } |
 TERMINATED BY text_string {
     $$ = new FieldTerm();
     $$->case_idx_ = CASE0;
@@ -14440,6 +15100,7 @@ TERMINATED BY text_string {
  ;
 
 opt_line_term:
+    error opt_line_term { $$ = $2; } |
  {
     $$ = new OptLineTerm();
     $$->case_idx_ = CASE0;
@@ -14452,6 +15113,7 @@ opt_line_term:
  ;
 
 line_term_list:
+    error line_term_list { $$ = $2; } |
 line_term_list line_term {
     $$ = new LineTermList();
     $$->case_idx_ = CASE0;
@@ -14466,6 +15128,7 @@ line_term_list line_term {
  ;
 
 line_term:
+    error line_term { $$ = $2; } |
 TERMINATED BY text_string {
     $$ = new LineTerm();
     $$->case_idx_ = CASE0;
@@ -14479,6 +15142,7 @@ TERMINATED BY text_string {
  ;
 
 opt_xml_rows_identified_by:
+    error opt_xml_rows_identified_by { $$ = $2; } |
  {
     $$ = new OptXmlRowsIdentifiedBy();
     $$->case_idx_ = CASE0;
@@ -14491,6 +15155,7 @@ opt_xml_rows_identified_by:
  ;
 
 opt_ignore_lines:
+    error opt_ignore_lines { $$ = $2; } |
  {
     $$ = new OptIgnoreLines();
     $$->case_idx_ = CASE0;
@@ -14504,6 +15169,7 @@ opt_ignore_lines:
  ;
 
 lines_or_rows:
+    error lines_or_rows { $$ = $2; } |
 LINES {
     $$ = new LinesOrRows();
     $$->case_idx_ = CASE0;
@@ -14515,6 +15181,7 @@ LINES {
  ;
 
 opt_field_or_var_spec:
+    error opt_field_or_var_spec { $$ = $2; } |
  {
     $$ = new OptFieldOrVarSpec();
     $$->case_idx_ = CASE0;
@@ -14531,6 +15198,7 @@ opt_field_or_var_spec:
  ;
 
 fields_or_vars:
+    error fields_or_vars { $$ = $2; } |
 fields_or_vars  ','  field_or_var {
     $$ = new FieldsOrVars();
     $$->case_idx_ = CASE0;
@@ -14545,6 +15213,7 @@ fields_or_vars  ','  field_or_var {
  ;
 
 field_or_var:
+    error field_or_var { $$ = $2; } |
 simple_ident_nospvar {
     $$ = new FieldOrVar();
     $$->case_idx_ = CASE0;
@@ -14558,6 +15227,7 @@ simple_ident_nospvar {
  ;
 
 opt_load_data_set_spec:
+    error opt_load_data_set_spec { $$ = $2; } |
  {
     $$ = new OptLoadDataSetSpec();
     $$->case_idx_ = CASE0;
@@ -14570,6 +15240,7 @@ opt_load_data_set_spec:
  ;
 
 load_data_set_list:
+    error load_data_set_list { $$ = $2; } |
 load_data_set_list  ','  load_data_set_elem {
     $$ = new LoadDataSetList();
     $$->case_idx_ = CASE0;
@@ -14584,6 +15255,7 @@ load_data_set_list  ','  load_data_set_elem {
  ;
 
 load_data_set_elem:
+    error load_data_set_elem { $$ = $2; } |
 simple_ident_nospvar equal expr_or_default {
     $$ = new LoadDataSetElem();
     $$->case_idx_ = CASE0;
@@ -14594,6 +15266,7 @@ simple_ident_nospvar equal expr_or_default {
  ;
 
 text_literal:
+    error text_literal { $$ = $2; } |
 string_value {
     $$ = new TextLiteral();
     $$->case_idx_ = CASE0;
@@ -14613,6 +15286,7 @@ string_value {
  ;
 
 text_string:
+    error text_string { $$ = $2; } |
 text_string_literal {
     $$ = new TextString();
     $$->case_idx_ = CASE0;
@@ -14626,6 +15300,7 @@ text_string_literal {
  ;
 
 param_marker:
+    error param_marker { $$ = $2; } |
 PARAM_MARKER {
     $$ = new ParamMarker();
     $$->case_idx_ = CASE0;
@@ -14633,6 +15308,7 @@ PARAM_MARKER {
  ;
 
 signed_literal:
+    error signed_literal { $$ = $2; } |
 literal {
     $$ = new SignedLiteral();
     $$->case_idx_ = CASE0;
@@ -14651,6 +15327,7 @@ literal {
  ;
 
 literal:
+    error literal { $$ = $2; } |
 text_literal {
     $$ = new Literal();
     $$->case_idx_ = CASE0;
@@ -14691,6 +15368,7 @@ text_literal {
  ;
 
 num_literal:
+    error num_literal { $$ = $2; } |
 intnum {
     $$ = new NumLiteral();
     $$->case_idx_ = CASE0;
@@ -14704,6 +15382,7 @@ intnum {
  ;
 
 temporal_literal:
+    error temporal_literal { $$ = $2; } |
 DATE string_value {
     $$ = new TemporalLiteral();
     $$->case_idx_ = CASE0;
@@ -14722,6 +15401,7 @@ DATE string_value {
  ;
 
 insert_ident:
+    error insert_ident { $$ = $2; } |
 simple_ident_nospvar {
     $$ = new InsertIdent();
     $$->case_idx_ = CASE0;
@@ -14735,6 +15415,7 @@ simple_ident_nospvar {
  ;
 
 table_wild:
+    error table_wild { $$ = $2; } |
 ident  '.'   '*' {
     $$ = new TableWild();
     $$->case_idx_ = CASE0;
@@ -14762,6 +15443,7 @@ ident  '.'   '*' {
  ;
 
 order_expr:
+    error order_expr { $$ = $2; } |
 expr opt_ordering_direction {
     $$ = new OrderExpr();
     $$->case_idx_ = CASE0;
@@ -14771,6 +15453,7 @@ expr opt_ordering_direction {
  ;
 
 grouping_expr:
+    error grouping_expr { $$ = $2; } |
 expr {
     $$ = new GroupingExpr();
     $$->case_idx_ = CASE0;
@@ -14779,6 +15462,7 @@ expr {
  ;
 
 simple_ident:
+    error simple_ident { $$ = $2; } |
 ident {
     $$ = new SimpleIdent();
     $$->case_idx_ = CASE0;
@@ -14805,6 +15489,7 @@ ident {
  ;
 
 simple_ident_nospvar:
+    error simple_ident_nospvar { $$ = $2; } |
 ident {
     $$ = new SimpleIdentNospvar();
     $$->case_idx_ = CASE0;
@@ -14831,6 +15516,7 @@ ident {
  ;
 
 simple_ident_q:
+    error simple_ident_q { $$ = $2; } |
 ident  '.'  ident {
     $$ = new SimpleIdentQ();
     $$->case_idx_ = CASE0;
@@ -14871,6 +15557,7 @@ if($$){
  ;
 
 table_ident:
+    error table_ident { $$ = $2; } |
 ident {
     $$ = new TableIdent();
     $$->case_idx_ = CASE0;
@@ -14922,6 +15609,7 @@ if($$){
  ;
 
 table_ident_opt_wild:
+    error table_ident_opt_wild { $$ = $2; } |
 ident opt_wild {
     $$ = new TableIdentOptWild();
     $$->case_idx_ = CASE0;
@@ -14938,6 +15626,7 @@ ident opt_wild {
  ;
 
 ident_sys:
+    error ident_sys { $$ = $2; } |
 IDENT{
  $$ = new IdentSys();
  $$->string_val_ = $1;
@@ -14946,6 +15635,7 @@ IDENT{
  ;
 
 text_string_sys_nonewline:
+    error text_string_sys_nonewline { $$ = $2; } |
 text_string_sys {
     $$ = new TextStringSysNonewline();
     $$->case_idx_ = CASE0;
@@ -14954,6 +15644,7 @@ text_string_sys {
  ;
 
 filter_wild_db_table_string:
+    error filter_wild_db_table_string { $$ = $2; } |
 text_string_sys_nonewline {
     $$ = new FilterWildDbTableString();
     $$->case_idx_ = CASE0;
@@ -14962,6 +15653,7 @@ text_string_sys_nonewline {
  ;
 
 text_string_sys:
+    error text_string_sys { $$ = $2; } |
 string_value {
     $$ = new TextStringSys();
     $$->case_idx_ = CASE0;
@@ -14970,6 +15662,7 @@ string_value {
  ;
 
 text_string_literal:
+    error text_string_literal { $$ = $2; } |
 string_value {
     $$ = new TextStringLiteral();
     $$->case_idx_ = CASE0;
@@ -14978,6 +15671,7 @@ string_value {
  ;
 
 text_string_filesystem:
+    error text_string_filesystem { $$ = $2; } |
 string_value {
     $$ = new TextStringFilesystem();
     $$->case_idx_ = CASE0;
@@ -14986,6 +15680,7 @@ string_value {
  ;
 
 text_string_password:
+    error text_string_password { $$ = $2; } |
 string_value {
     $$ = new TextStringPassword();
     $$->case_idx_ = CASE0;
@@ -14994,6 +15689,7 @@ string_value {
  ;
 
 text_string_hash:
+    error text_string_hash { $$ = $2; } |
 text_string_sys {
     $$ = new TextStringHash();
     $$->case_idx_ = CASE0;
@@ -15007,6 +15703,7 @@ text_string_sys {
  ;
 
 text_string_validated:
+    error text_string_validated { $$ = $2; } |
 string_value {
     $$ = new TextStringValidated();
     $$->case_idx_ = CASE0;
@@ -15015,6 +15712,7 @@ string_value {
  ;
 
 ident:
+    error ident { $$ = $2; } |
 ident_sys {
     $$ = new Ident();
     $$->case_idx_ = CASE0;
@@ -15038,6 +15736,7 @@ ident_sys {
  ;
 
 role_ident:
+    error role_ident { $$ = $2; } |
 ident_sys {
     $$ = new RoleIdent();
     $$->case_idx_ = CASE0;
@@ -15061,6 +15760,7 @@ ident_sys {
  ;
 
 label_ident:
+    error label_ident { $$ = $2; } |
 ident_sys {
     $$ = new LabelIdent();
     $$->case_idx_ = CASE0;
@@ -15084,6 +15784,7 @@ ident_sys {
  ;
 
 lvalue_ident:
+    error lvalue_ident { $$ = $2; } |
 ident_sys {
     $$ = new LvalueIdent();
     $$->case_idx_ = CASE0;
@@ -15107,6 +15808,7 @@ ident_sys {
  ;
 
 ident_or_text:
+    error ident_or_text { $$ = $2; } |
 ident {
     $$ = new IdentOrText();
     $$->case_idx_ = CASE0;
@@ -15137,6 +15839,7 @@ ident {
  ;
 
 role_ident_or_text:
+    error role_ident_or_text { $$ = $2; } |
 role_ident {
     $$ = new RoleIdentOrText();
     $$->case_idx_ = CASE0;
@@ -15154,6 +15857,7 @@ role_ident {
  ;
 
 user_ident_or_text:
+    error user_ident_or_text { $$ = $2; } |
 ident_or_text {
     $$ = new UserIdentOrText();
     $$->case_idx_ = CASE0;
@@ -15168,6 +15872,7 @@ ident_or_text {
  ;
 
 user:
+    error user { $$ = $2; } |
 user_ident_or_text {
     $$ = new User();
     $$->case_idx_ = CASE0;
@@ -15181,6 +15886,7 @@ user_ident_or_text {
  ;
 
 role:
+    error role { $$ = $2; } |
 role_ident_or_text {
     $$ = new Role();
     $$->case_idx_ = CASE0;
@@ -15195,6 +15901,7 @@ role_ident_or_text {
  ;
 
 schema:
+    error schema { $$ = $2; } |
 ident {
     $$ = new Schema();
     $$->case_idx_ = CASE0;
@@ -15216,6 +15923,7 @@ ident {
  ;
 
 ident_keyword:
+    error ident_keyword { $$ = $2; } |
 ident_keywords_unambiguous {
     $$ = new IdentKeyword();
     $$->case_idx_ = CASE0;
@@ -15402,6 +16110,7 @@ ASCII {
  ;
 
 label_keyword:
+    error label_keyword { $$ = $2; } |
 ident_keywords_unambiguous {
     $$ = new LabelKeyword();
     $$->case_idx_ = CASE0;
@@ -15459,6 +16168,7 @@ EVENT {
  ;
 
 ident_keywords_unambiguous:
+    error ident_keywords_unambiguous { $$ = $2; } |
 ACTION {
     $$ = new IdentKeywordsUnambiguous();
     $$->case_idx_ = CASE0;
@@ -16930,6 +17640,7 @@ ACTION {
  ;
 
 role_keyword:
+    error role_keyword { $$ = $2; } |
 ident_keywords_unambiguous {
     $$ = new RoleKeyword();
     $$->case_idx_ = CASE0;
@@ -16948,6 +17659,7 @@ ident_keywords_unambiguous {
  ;
 
 lvalue_keyword:
+    error lvalue_keyword { $$ = $2; } |
 ident_keywords_unambiguous {
     $$ = new LvalueKeyword();
     $$->case_idx_ = CASE0;
@@ -16994,6 +17706,7 @@ GLOBAL {
  ;
 
 set:
+    error set { $$ = $2; } |
 SET start_option_value_list {
     $$ = new Set();
     $$->case_idx_ = CASE0;
@@ -17002,6 +17715,7 @@ SET start_option_value_list {
  ;
 
 start_option_value_list:
+    error start_option_value_list { $$ = $2; } |
 option_value_no_option_type option_value_list_continued {
     $$ = new StartOptionValueList();
     $$->case_idx_ = CASE0;
@@ -17052,6 +17766,7 @@ option_value_no_option_type option_value_list_continued {
  ;
 
 set_role_stmt:
+    error set_role_stmt { $$ = $2; } |
 SET ROLE role_list {
     $$ = new SetRoleStmt();
     $$->case_idx_ = CASE0;
@@ -17089,6 +17804,7 @@ SET ROLE role_list {
  ;
 
 opt_except_role_list:
+    error opt_except_role_list { $$ = $2; } |
  {
     $$ = new OptExceptRoleList();
     $$->case_idx_ = CASE0;
@@ -17101,6 +17817,7 @@ opt_except_role_list:
  ;
 
 set_resource_group_stmt:
+    error set_resource_group_stmt { $$ = $2; } |
 SET RESOURCE GROUP ident {
     $$ = new SetResourceGroupStmt();
     $$->case_idx_ = CASE0;
@@ -17115,6 +17832,7 @@ SET RESOURCE GROUP ident {
  ;
 
 thread_id_list:
+    error thread_id_list { $$ = $2; } |
 real_ulong_num {
     $$ = new ThreadIdList();
     $$->case_idx_ = CASE0;
@@ -17130,6 +17848,7 @@ real_ulong_num {
  ;
 
 thread_id_list_options:
+    error thread_id_list_options { $$ = $2; } |
 thread_id_list {
     $$ = new ThreadIdListOptions();
     $$->case_idx_ = CASE0;
@@ -17138,6 +17857,7 @@ thread_id_list {
  ;
 
 start_option_value_list_following_option_type:
+    error start_option_value_list_following_option_type { $$ = $2; } |
 option_value_following_option_type option_value_list_continued {
     $$ = new StartOptionValueListFollowingOptionType();
     $$->case_idx_ = CASE0;
@@ -17152,6 +17872,7 @@ option_value_following_option_type option_value_list_continued {
  ;
 
 option_value_list_continued:
+    error option_value_list_continued { $$ = $2; } |
  {
     $$ = new OptionValueListContinued();
     $$->case_idx_ = CASE0;
@@ -17164,6 +17885,7 @@ option_value_list_continued:
  ;
 
 option_value_list:
+    error option_value_list { $$ = $2; } |
 option_value {
     $$ = new OptionValueList();
     $$->case_idx_ = CASE0;
@@ -17178,6 +17900,7 @@ option_value {
  ;
 
 option_value:
+    error option_value { $$ = $2; } |
 option_type option_value_following_option_type {
     $$ = new OptionValue();
     $$->case_idx_ = CASE0;
@@ -17192,6 +17915,7 @@ option_type option_value_following_option_type {
  ;
 
 option_type:
+    error option_type { $$ = $2; } |
 GLOBAL {
     $$ = new OptionType();
     $$->case_idx_ = CASE0;
@@ -17215,6 +17939,7 @@ GLOBAL {
  ;
 
 opt_var_type:
+    error opt_var_type { $$ = $2; } |
  {
     $$ = new OptVarType();
     $$->case_idx_ = CASE0;
@@ -17234,6 +17959,7 @@ opt_var_type:
  ;
 
 opt_var_ident_type:
+    error opt_var_ident_type { $$ = $2; } |
  {
     $$ = new OptVarIdentType();
     $$->case_idx_ = CASE0;
@@ -17253,6 +17979,7 @@ opt_var_ident_type:
  ;
 
 opt_set_var_ident_type:
+    error opt_set_var_ident_type { $$ = $2; } |
  {
     $$ = new OptSetVarIdentType();
     $$->case_idx_ = CASE0;
@@ -17280,6 +18007,7 @@ opt_set_var_ident_type:
  ;
 
 option_value_following_option_type:
+    error option_value_following_option_type { $$ = $2; } |
 internal_variable_name equal set_expr_or_default {
     $$ = new OptionValueFollowingOptionType();
     $$->case_idx_ = CASE0;
@@ -17290,6 +18018,7 @@ internal_variable_name equal set_expr_or_default {
  ;
 
 option_value_no_option_type:
+    error option_value_no_option_type { $$ = $2; } |
 internal_variable_name equal set_expr_or_default {
     $$ = new OptionValueNoOptionType();
     $$->case_idx_ = CASE0;
@@ -17337,6 +18066,7 @@ internal_variable_name equal set_expr_or_default {
  ;
 
 internal_variable_name:
+    error internal_variable_name { $$ = $2; } |
 lvalue_ident {
     $$ = new InternalVariableName();
     $$->case_idx_ = CASE0;
@@ -17356,6 +18086,7 @@ lvalue_ident {
  ;
 
 transaction_characteristics:
+    error transaction_characteristics { $$ = $2; } |
 transaction_access_mode opt_isolation_level {
     $$ = new TransactionCharacteristics();
     $$->case_idx_ = CASE0;
@@ -17371,6 +18102,7 @@ transaction_access_mode opt_isolation_level {
  ;
 
 transaction_access_mode:
+    error transaction_access_mode { $$ = $2; } |
 transaction_access_mode_types {
     $$ = new TransactionAccessMode();
     $$->case_idx_ = CASE0;
@@ -17379,6 +18111,7 @@ transaction_access_mode_types {
  ;
 
 opt_transaction_access_mode:
+    error opt_transaction_access_mode { $$ = $2; } |
  {
     $$ = new OptTransactionAccessMode();
     $$->case_idx_ = CASE0;
@@ -17391,6 +18124,7 @@ opt_transaction_access_mode:
  ;
 
 isolation_level:
+    error isolation_level { $$ = $2; } |
 ISOLATION LEVEL isolation_types {
     $$ = new IsolationLevel();
     $$->case_idx_ = CASE0;
@@ -17399,6 +18133,7 @@ ISOLATION LEVEL isolation_types {
  ;
 
 opt_isolation_level:
+    error opt_isolation_level { $$ = $2; } |
  {
     $$ = new OptIsolationLevel();
     $$->case_idx_ = CASE0;
@@ -17411,6 +18146,7 @@ opt_isolation_level:
  ;
 
 transaction_access_mode_types:
+    error transaction_access_mode_types { $$ = $2; } |
 READ ONLY {
     $$ = new TransactionAccessModeTypes();
     $$->case_idx_ = CASE0;
@@ -17422,6 +18158,7 @@ READ ONLY {
  ;
 
 isolation_types:
+    error isolation_types { $$ = $2; } |
 READ UNCOMMITTED {
     $$ = new IsolationTypes();
     $$->case_idx_ = CASE0;
@@ -17441,6 +18178,7 @@ READ UNCOMMITTED {
  ;
 
 set_expr_or_default:
+    error set_expr_or_default { $$ = $2; } |
 expr {
     $$ = new SetExprOrDefault();
     $$->case_idx_ = CASE0;
@@ -17473,6 +18211,7 @@ expr {
  ;
 
 lock:
+    error lock { $$ = $2; } |
 LOCK table_or_tables  table_lock_list {
     $$ = new Lock();
     $$->case_idx_ = CASE0;
@@ -17486,6 +18225,7 @@ LOCK table_or_tables  table_lock_list {
  ;
 
 table_or_tables:
+    error table_or_tables { $$ = $2; } |
 TABLE {
     $$ = new TableOrTables();
     $$->case_idx_ = CASE0;
@@ -17497,6 +18237,7 @@ TABLE {
  ;
 
 table_lock_list:
+    error table_lock_list { $$ = $2; } |
 table_lock {
     $$ = new TableLockList();
     $$->case_idx_ = CASE0;
@@ -17511,6 +18252,7 @@ table_lock {
  ;
 
 table_lock:
+    error table_lock { $$ = $2; } |
 table_ident opt_table_alias lock_option {
     $$ = new TableLock();
     $$->case_idx_ = CASE0;
@@ -17521,6 +18263,7 @@ table_ident opt_table_alias lock_option {
  ;
 
 lock_option:
+    error lock_option { $$ = $2; } |
 READ {
     $$ = new LockOption();
     $$->case_idx_ = CASE0;
@@ -17540,6 +18283,7 @@ READ {
  ;
 
 unlock:
+    error unlock { $$ = $2; } |
 UNLOCK  table_or_tables {
     $$ = new Unlock();
     $$->case_idx_ = CASE0;
@@ -17552,6 +18296,7 @@ UNLOCK  table_or_tables {
  ;
 
 shutdown_stmt:
+    error shutdown_stmt { $$ = $2; } |
 SHUTDOWN {
     $$ = new ShutdownStmt();
     $$->case_idx_ = CASE0;
@@ -17559,6 +18304,7 @@ SHUTDOWN {
  ;
 
 restart_server_stmt:
+    error restart_server_stmt { $$ = $2; } |
 RESTART {
     $$ = new RestartServerStmt();
     $$->case_idx_ = CASE0;
@@ -17566,6 +18312,7 @@ RESTART {
  ;
 
 alter_instance_stmt:
+    error alter_instance_stmt { $$ = $2; } |
 ALTER INSTANCE alter_instance_action {
     $$ = new AlterInstanceStmt();
     $$->case_idx_ = CASE0;
@@ -17574,6 +18321,7 @@ ALTER INSTANCE alter_instance_action {
  ;
 
 alter_instance_action:
+    error alter_instance_action { $$ = $2; } |
 ROTATE ident_or_text MASTER KEY {
     $$ = new AlterInstanceAction();
     $$->case_idx_ = CASE0;
@@ -17592,6 +18340,7 @@ ROTATE ident_or_text MASTER KEY {
  ;
 
 handler_stmt:
+    error handler_stmt { $$ = $2; } |
 HANDLER table_ident OPEN opt_table_alias {
     $$ = new HandlerStmt();
     $$->case_idx_ = CASE0;
@@ -17633,6 +18382,7 @@ HANDLER table_ident OPEN opt_table_alias {
  ;
 
 handler_scan_function:
+    error handler_scan_function { $$ = $2; } |
 FIRST {
     $$ = new HandlerScanFunction();
     $$->case_idx_ = CASE0;
@@ -17644,6 +18394,7 @@ FIRST {
  ;
 
 handler_rkey_function:
+    error handler_rkey_function { $$ = $2; } |
 FIRST {
     $$ = new HandlerRkeyFunction();
     $$->case_idx_ = CASE0;
@@ -17663,6 +18414,7 @@ FIRST {
  ;
 
 handler_rkey_mode:
+    error handler_rkey_mode { $$ = $2; } |
 EQ {
     $$ = new HandlerRkeyMode();
     $$->case_idx_ = CASE0;
@@ -17686,6 +18438,7 @@ EQ {
  ;
 
 revoke:
+    error revoke { $$ = $2; } |
 REVOKE role_or_privilege_list FROM user_list {
     $$ = new Revoke();
     $$->case_idx_ = CASE0;
@@ -17723,6 +18476,7 @@ REVOKE role_or_privilege_list FROM user_list {
  ;
 
 grant:
+    error grant { $$ = $2; } |
 GRANT role_or_privilege_list TO user_list opt_with_admin_option {
     $$ = new Grant();
     $$->case_idx_ = CASE0;
@@ -17760,6 +18514,7 @@ GRANT role_or_privilege_list TO user_list opt_with_admin_option {
  ;
 
 opt_acl_type:
+    error opt_acl_type { $$ = $2; } |
  {
     $$ = new OptAclType();
     $$->case_idx_ = CASE0;
@@ -17779,6 +18534,7 @@ opt_acl_type:
  ;
 
 opt_privileges:
+    error opt_privileges { $$ = $2; } |
  {
     $$ = new OptPrivileges();
     $$->case_idx_ = CASE0;
@@ -17790,6 +18546,7 @@ opt_privileges:
  ;
 
 role_or_privilege_list:
+    error role_or_privilege_list { $$ = $2; } |
 role_or_privilege {
     $$ = new RoleOrPrivilegeList();
     $$->case_idx_ = CASE0;
@@ -17804,6 +18561,7 @@ role_or_privilege {
  ;
 
 role_or_privilege:
+    error role_or_privilege { $$ = $2; } |
 role_ident_or_text opt_column_list {
     $$ = new RoleOrPrivilege();
     $$->case_idx_ = CASE0;
@@ -17951,6 +18709,7 @@ role_ident_or_text opt_column_list {
  ;
 
 opt_with_admin_option:
+    error opt_with_admin_option { $$ = $2; } |
  {
     $$ = new OptWithAdminOption();
     $$->case_idx_ = CASE0;
@@ -17962,6 +18721,7 @@ opt_with_admin_option:
  ;
 
 opt_and:
+    error opt_and { $$ = $2; } |
  {
     $$ = new OptAnd();
     $$->case_idx_ = CASE0;
@@ -17973,6 +18733,7 @@ opt_and:
  ;
 
 require_list:
+    error require_list { $$ = $2; } |
 require_list_element opt_and require_list {
     $$ = new RequireList();
     $$->case_idx_ = CASE0;
@@ -17988,6 +18749,7 @@ require_list_element opt_and require_list {
  ;
 
 require_list_element:
+    error require_list_element { $$ = $2; } |
 SUBJECT string_value {
     $$ = new RequireListElement();
     $$->case_idx_ = CASE0;
@@ -18006,6 +18768,7 @@ SUBJECT string_value {
  ;
 
 grant_ident:
+    error grant_ident { $$ = $2; } |
 '*' {
     $$ = new GrantIdent();
     $$->case_idx_ = CASE0;
@@ -18033,6 +18796,7 @@ grant_ident:
  ;
 
 user_list:
+    error user_list { $$ = $2; } |
 user {
     $$ = new UserList();
     $$->case_idx_ = CASE0;
@@ -18047,6 +18811,7 @@ user {
  ;
 
 role_list:
+    error role_list { $$ = $2; } |
 role {
     $$ = new RoleList();
     $$->case_idx_ = CASE0;
@@ -18061,6 +18826,7 @@ role {
  ;
 
 opt_retain_current_password:
+    error opt_retain_current_password { $$ = $2; } |
  {
     $$ = new OptRetainCurrentPassword();
     $$->case_idx_ = CASE0;
@@ -18072,6 +18838,7 @@ opt_retain_current_password:
  ;
 
 opt_discard_old_password:
+    error opt_discard_old_password { $$ = $2; } |
  {
     $$ = new OptDiscardOldPassword();
     $$->case_idx_ = CASE0;
@@ -18083,6 +18850,7 @@ opt_discard_old_password:
  ;
 
 create_user:
+    error create_user { $$ = $2; } |
 user IDENTIFIED BY text_string_password {
     $$ = new CreateUser();
     $$->case_idx_ = CASE0;
@@ -18128,6 +18896,7 @@ user IDENTIFIED BY text_string_password {
  ;
 
 alter_user:
+    error alter_user { $$ = $2; } |
 user IDENTIFIED BY string_value REPLACE text_string_password opt_retain_current_password {
     $$ = new AlterUser();
     $$->case_idx_ = CASE0;
@@ -18203,6 +18972,7 @@ user IDENTIFIED BY string_value REPLACE text_string_password opt_retain_current_
  ;
 
 create_user_list:
+    error create_user_list { $$ = $2; } |
 create_user {
     $$ = new CreateUserList();
     $$->case_idx_ = CASE0;
@@ -18217,6 +18987,7 @@ create_user {
  ;
 
 alter_user_list:
+    error alter_user_list { $$ = $2; } |
 alter_user {
     $$ = new AlterUserList();
     $$->case_idx_ = CASE0;
@@ -18231,6 +19002,7 @@ alter_user {
  ;
 
 opt_column_list:
+    error opt_column_list { $$ = $2; } |
  {
     $$ = new OptColumnList();
     $$->case_idx_ = CASE0;
@@ -18243,6 +19015,7 @@ opt_column_list:
  ;
 
 column_list:
+    error column_list { $$ = $2; } |
 ident {
     $$ = new ColumnList();
     $$->case_idx_ = CASE0;
@@ -18270,6 +19043,7 @@ ident {
  ;
 
 require_clause:
+    error require_clause { $$ = $2; } |
  {
     $$ = new RequireClause();
     $$->case_idx_ = CASE0;
@@ -18294,6 +19068,7 @@ require_clause:
  ;
 
 grant_options:
+    error grant_options { $$ = $2; } |
  {
     $$ = new GrantOptions();
     $$->case_idx_ = CASE0;
@@ -18305,6 +19080,7 @@ grant_options:
  ;
 
 opt_grant_option:
+    error opt_grant_option { $$ = $2; } |
  {
     $$ = new OptGrantOption();
     $$->case_idx_ = CASE0;
@@ -18316,6 +19092,7 @@ opt_grant_option:
  ;
 
 opt_with_roles:
+    error opt_with_roles { $$ = $2; } |
  {
     $$ = new OptWithRoles();
     $$->case_idx_ = CASE0;
@@ -18341,6 +19118,7 @@ opt_with_roles:
  ;
 
 opt_grant_as:
+    error opt_grant_as { $$ = $2; } |
  {
     $$ = new OptGrantAs();
     $$->case_idx_ = CASE0;
@@ -18354,6 +19132,7 @@ opt_grant_as:
  ;
 
 begin_stmt:
+    error begin_stmt { $$ = $2; } |
 BEGIN  opt_work {
     $$ = new BeginStmt();
     $$->case_idx_ = CASE0;
@@ -18362,6 +19141,7 @@ BEGIN  opt_work {
  ;
 
 opt_work:
+    error opt_work { $$ = $2; } |
  {
     $$ = new OptWork();
     $$->case_idx_ = CASE0;
@@ -18373,6 +19153,7 @@ opt_work:
  ;
 
 opt_chain:
+    error opt_chain { $$ = $2; } |
  {
     $$ = new OptChain();
     $$->case_idx_ = CASE0;
@@ -18388,6 +19169,7 @@ opt_chain:
  ;
 
 opt_release:
+    error opt_release { $$ = $2; } |
  {
     $$ = new OptRelease();
     $$->case_idx_ = CASE0;
@@ -18403,6 +19185,7 @@ opt_release:
  ;
 
 opt_savepoint:
+    error opt_savepoint { $$ = $2; } |
  {
     $$ = new OptSavepoint();
     $$->case_idx_ = CASE0;
@@ -18414,6 +19197,7 @@ opt_savepoint:
  ;
 
 commit:
+    error commit { $$ = $2; } |
 COMMIT opt_work opt_chain opt_release {
     $$ = new Commit();
     $$->case_idx_ = CASE0;
@@ -18424,6 +19208,7 @@ COMMIT opt_work opt_chain opt_release {
  ;
 
 rollback:
+    error rollback { $$ = $2; } |
 ROLLBACK opt_work opt_chain opt_release {
     $$ = new Rollback();
     $$->case_idx_ = CASE0;
@@ -18441,6 +19226,7 @@ ROLLBACK opt_work opt_chain opt_release {
  ;
 
 savepoint:
+    error savepoint { $$ = $2; } |
 SAVEPOINT ident {
     $$ = new Savepoint();
     $$->case_idx_ = CASE0;
@@ -18449,6 +19235,7 @@ SAVEPOINT ident {
  ;
 
 release:
+    error release { $$ = $2; } |
 RELEASE SAVEPOINT ident {
     $$ = new Release();
     $$->case_idx_ = CASE0;
@@ -18457,6 +19244,7 @@ RELEASE SAVEPOINT ident {
  ;
 
 union_option:
+    error union_option { $$ = $2; } |
  {
     $$ = new UnionOption();
     $$->case_idx_ = CASE0;
@@ -18472,6 +19260,7 @@ union_option:
  ;
 
 row_subquery:
+    error row_subquery { $$ = $2; } |
 subquery {
     $$ = new RowSubquery();
     $$->case_idx_ = CASE0;
@@ -18480,6 +19269,7 @@ subquery {
  ;
 
 table_subquery:
+    error table_subquery { $$ = $2; } |
 subquery {
     $$ = new TableSubquery();
     $$->case_idx_ = CASE0;
@@ -18488,6 +19278,7 @@ subquery {
  ;
 
 subquery:
+    error subquery { $$ = $2; } |
 query_expression_parens %prec SUBQUERY_AS_EXPR {
     $$ = new Subquery();
     $$->case_idx_ = CASE0;
@@ -18496,6 +19287,7 @@ query_expression_parens %prec SUBQUERY_AS_EXPR {
  ;
 
 query_spec_option:
+    error query_spec_option { $$ = $2; } |
 STRAIGHT_JOIN {
     $$ = new QuerySpecOption();
     $$->case_idx_ = CASE0;
@@ -18531,6 +19323,7 @@ STRAIGHT_JOIN {
  ;
 
 init_lex_create_info:
+    error init_lex_create_info { $$ = $2; } |
  {
     $$ = new InitLexCreateInfo();
     $$->case_idx_ = CASE0;
@@ -18538,6 +19331,7 @@ init_lex_create_info:
  ;
 
 view_or_trigger_or_sp_or_event:
+    error view_or_trigger_or_sp_or_event { $$ = $2; } |
 definer init_lex_create_info definer_tail {
     $$ = new ViewOrTriggerOrSpOrEvent();
     $$->case_idx_ = CASE0;
@@ -18563,6 +19357,7 @@ definer init_lex_create_info definer_tail {
  ;
 
 definer_tail:
+    error definer_tail { $$ = $2; } |
 view_tail {
     $$ = new DefinerTail();
     $$->case_idx_ = CASE0;
@@ -18591,6 +19386,7 @@ view_tail {
  ;
 
 no_definer_tail:
+    error no_definer_tail { $$ = $2; } |
 view_tail {
     $$ = new NoDefinerTail();
     $$->case_idx_ = CASE0;
@@ -18624,6 +19420,7 @@ view_tail {
  ;
 
 definer_opt:
+    error definer_opt { $$ = $2; } |
 no_definer {
     $$ = new DefinerOpt();
     $$->case_idx_ = CASE0;
@@ -18637,6 +19434,7 @@ no_definer {
  ;
 
 no_definer:
+    error no_definer { $$ = $2; } |
  {
     $$ = new NoDefiner();
     $$->case_idx_ = CASE0;
@@ -18644,6 +19442,7 @@ no_definer:
  ;
 
 definer:
+    error definer { $$ = $2; } |
 DEFINER EQ user {
     $$ = new Definer();
     $$->case_idx_ = CASE0;
@@ -18652,6 +19451,7 @@ DEFINER EQ user {
  ;
 
 view_replace_or_algorithm:
+    error view_replace_or_algorithm { $$ = $2; } |
 view_replace {
     $$ = new ViewReplaceOrAlgorithm();
     $$->case_idx_ = CASE0;
@@ -18671,6 +19471,7 @@ view_replace {
  ;
 
 view_replace:
+    error view_replace { $$ = $2; } |
 OR REPLACE {
     $$ = new ViewReplace();
     $$->case_idx_ = CASE0;
@@ -18678,6 +19479,7 @@ OR REPLACE {
  ;
 
 view_algorithm:
+    error view_algorithm { $$ = $2; } |
 ALGORITHM EQ UNDEFINED {
     $$ = new ViewAlgorithm();
     $$->case_idx_ = CASE0;
@@ -18693,6 +19495,7 @@ ALGORITHM EQ UNDEFINED {
  ;
 
 view_suid:
+    error view_suid { $$ = $2; } |
  {
     $$ = new ViewSuid();
     $$->case_idx_ = CASE0;
@@ -18708,6 +19511,7 @@ view_suid:
  ;
 
 view_tail:
+    error view_tail { $$ = $2; } |
 view_suid VIEW table_ident opt_derived_column_list  AS view_select {
     $$ = new ViewTail();
     $$->case_idx_ = CASE0;
@@ -18719,6 +19523,7 @@ view_suid VIEW table_ident opt_derived_column_list  AS view_select {
  ;
 
 view_select:
+    error view_select { $$ = $2; } |
 query_expression_or_parens view_check_option {
     $$ = new ViewSelect();
     $$->case_idx_ = CASE0;
@@ -18728,6 +19533,7 @@ query_expression_or_parens view_check_option {
  ;
 
 view_check_option:
+    error view_check_option { $$ = $2; } |
  {
     $$ = new ViewCheckOption();
     $$->case_idx_ = CASE0;
@@ -18747,6 +19553,7 @@ view_check_option:
  ;
 
 trigger_action_order:
+    error trigger_action_order { $$ = $2; } |
 FOLLOWS {
     $$ = new TriggerActionOrder();
     $$->case_idx_ = CASE0;
@@ -18758,6 +19565,7 @@ FOLLOWS {
  ;
 
 trigger_follows_precedes_clause:
+    error trigger_follows_precedes_clause { $$ = $2; } |
  {
     $$ = new TriggerFollowsPrecedesClause();
     $$->case_idx_ = CASE0;
@@ -18771,6 +19579,7 @@ trigger_follows_precedes_clause:
  ;
 
 trigger_tail:
+    error trigger_tail { $$ = $2; } |
 TRIGGER sp_name trg_action_time trg_event ON table_ident FOR EACH ROW trigger_follows_precedes_clause  sp_proc_stmt {
     $$ = new TriggerTail();
     $$->case_idx_ = CASE0;
@@ -18784,6 +19593,7 @@ TRIGGER sp_name trg_action_time trg_event ON table_ident FOR EACH ROW trigger_fo
  ;
 
 udf_tail:
+    error udf_tail { $$ = $2; } |
 AGGREGATE FUNCTION ident RETURNS udf_type SONAME text_string_sys {
     $$ = new UdfTail();
     $$->case_idx_ = CASE0;
@@ -18801,6 +19611,7 @@ AGGREGATE FUNCTION ident RETURNS udf_type SONAME text_string_sys {
  ;
 
 sf_tail:
+    error sf_tail { $$ = $2; } |
 FUNCTION sp_name  '('   sp_fdparam_list  ')'   RETURNS type opt_collate  sp_c_chistics  sp_proc_stmt {
     $$ = new SfTail();
     $$->case_idx_ = CASE0;
@@ -18814,6 +19625,7 @@ FUNCTION sp_name  '('   sp_fdparam_list  ')'   RETURNS type opt_collate  sp_c_ch
  ;
 
 sp_tail:
+    error sp_tail { $$ = $2; } |
 PROCEDURE sp_name   '('   sp_pdparam_list  ')'   sp_c_chistics  sp_proc_stmt {
     $$ = new SpTail();
     $$->case_idx_ = CASE0;
@@ -18825,6 +19637,7 @@ PROCEDURE sp_name   '('   sp_pdparam_list  ')'   sp_c_chistics  sp_proc_stmt {
  ;
 
 xa:
+    error xa { $$ = $2; } |
 XA begin_or_start xid opt_join_or_resume {
     $$ = new Xa();
     $$->case_idx_ = CASE0;
@@ -18862,6 +19675,7 @@ XA begin_or_start xid opt_join_or_resume {
  ;
 
 opt_convert_xid:
+    error opt_convert_xid { $$ = $2; } |
  {
     $$ = new OptConvertXid();
     $$->case_idx_ = CASE0;
@@ -18873,6 +19687,7 @@ opt_convert_xid:
  ;
 
 xid:
+    error xid { $$ = $2; } |
 text_string {
     $$ = new Xid();
     $$->case_idx_ = CASE0;
@@ -18894,6 +19709,7 @@ text_string {
  ;
 
 begin_or_start:
+    error begin_or_start { $$ = $2; } |
 BEGIN {
     $$ = new BeginOrStart();
     $$->case_idx_ = CASE0;
@@ -18905,6 +19721,7 @@ BEGIN {
  ;
 
 opt_join_or_resume:
+    error opt_join_or_resume { $$ = $2; } |
  {
     $$ = new OptJoinOrResume();
     $$->case_idx_ = CASE0;
@@ -18920,6 +19737,7 @@ opt_join_or_resume:
  ;
 
 opt_one_phase:
+    error opt_one_phase { $$ = $2; } |
  {
     $$ = new OptOnePhase();
     $$->case_idx_ = CASE0;
@@ -18931,6 +19749,7 @@ opt_one_phase:
  ;
 
 opt_suspend:
+    error opt_suspend { $$ = $2; } |
  {
     $$ = new OptSuspend();
     $$->case_idx_ = CASE0;
@@ -18946,6 +19765,7 @@ opt_suspend:
  ;
 
 install:
+    error install { $$ = $2; } |
 INSTALL PLUGIN ident SONAME text_string_sys {
     $$ = new Install();
     $$->case_idx_ = CASE0;
@@ -18960,6 +19780,7 @@ INSTALL PLUGIN ident SONAME text_string_sys {
  ;
 
 uninstall:
+    error uninstall { $$ = $2; } |
 UNINSTALL PLUGIN ident {
     $$ = new Uninstall();
     $$->case_idx_ = CASE0;
@@ -18973,6 +19794,7 @@ UNINSTALL PLUGIN ident {
  ;
 
 text_string_sys_list:
+    error text_string_sys_list { $$ = $2; } |
 text_string_sys {
     $$ = new TextStringSysList();
     $$->case_idx_ = CASE0;
@@ -18987,6 +19809,7 @@ text_string_sys {
  ;
 
 import_stmt:
+    error import_stmt { $$ = $2; } |
 IMPORT TABLE FROM text_string_sys_list {
     $$ = new ImportStmt();
     $$->case_idx_ = CASE0;
@@ -18995,6 +19818,7 @@ IMPORT TABLE FROM text_string_sys_list {
  ;
 
 clone_stmt:
+    error clone_stmt { $$ = $2; } |
 CLONE LOCAL DATA DIRECTORY opt_equal text_string_filesystem {
     $$ = new CloneStmt();
     $$->case_idx_ = CASE0;
@@ -19012,6 +19836,7 @@ CLONE LOCAL DATA DIRECTORY opt_equal text_string_filesystem {
  ;
 
 opt_datadir_ssl:
+    error opt_datadir_ssl { $$ = $2; } |
 opt_ssl {
     $$ = new OptDatadirSsl();
     $$->case_idx_ = CASE0;
@@ -19027,6 +19852,7 @@ opt_ssl {
  ;
 
 opt_ssl:
+    error opt_ssl { $$ = $2; } |
  {
     $$ = new OptSsl();
     $$->case_idx_ = CASE0;
@@ -19042,6 +19868,7 @@ opt_ssl:
  ;
 
 resource_group_types:
+    error resource_group_types { $$ = $2; } |
 USER {
     $$ = new ResourceGroupTypes();
     $$->case_idx_ = CASE0;
@@ -19053,6 +19880,7 @@ USER {
  ;
 
 opt_resource_group_vcpu_list:
+    error opt_resource_group_vcpu_list { $$ = $2; } |
  {
     $$ = new OptResourceGroupVcpuList();
     $$->case_idx_ = CASE0;
@@ -19066,6 +19894,7 @@ opt_resource_group_vcpu_list:
  ;
 
 vcpu_range_spec_list:
+    error vcpu_range_spec_list { $$ = $2; } |
 vcpu_num_or_range {
     $$ = new VcpuRangeSpecList();
     $$->case_idx_ = CASE0;
@@ -19081,6 +19910,7 @@ vcpu_num_or_range {
  ;
 
 vcpu_num_or_range:
+    error vcpu_num_or_range { $$ = $2; } |
 NUM {
     $$ = new VcpuNumOrRange();
     $$->case_idx_ = CASE0;
@@ -19093,6 +19923,7 @@ NUM {
  ;
 
 signed_num:
+    error signed_num { $$ = $2; } |
 intnum {
     $$ = new SignedNum();
     $$->case_idx_ = CASE0;
@@ -19106,6 +19937,7 @@ intnum {
  ;
 
 opt_resource_group_priority:
+    error opt_resource_group_priority { $$ = $2; } |
  {
     $$ = new OptResourceGroupPriority();
     $$->case_idx_ = CASE0;
@@ -19119,6 +19951,7 @@ opt_resource_group_priority:
  ;
 
 opt_resource_group_enable_disable:
+    error opt_resource_group_enable_disable { $$ = $2; } |
  {
     $$ = new OptResourceGroupEnableDisable();
     $$->case_idx_ = CASE0;
@@ -19134,6 +19967,7 @@ opt_resource_group_enable_disable:
  ;
 
 opt_force:
+    error opt_force { $$ = $2; } |
  {
     $$ = new OptForce();
     $$->case_idx_ = CASE0;
@@ -19145,6 +19979,7 @@ opt_force:
  ;
 
 intnum:
+    error intnum { $$ = $2; } |
 INTNUM{
 $$ = new Intnum();
  $$->int_val_ = $1;
@@ -19152,6 +19987,7 @@ $$ = new Intnum();
  ;
 
 decimal_val:
+    error decimal_val { $$ = $2; } |
 DECIMAL_VAL{
  $$ = new DecimalVal();
  $$->float_val_ = $1;
@@ -19159,6 +19995,7 @@ DECIMAL_VAL{
  ;
 
 name_ob:
+    error name_ob { $$ = $2; } |
 NAME_OB{
  $$ = new NameOb();
  $$->string_val_ = $1;
@@ -19167,6 +20004,7 @@ NAME_OB{
  ;
 
 data_value:
+    error data_value { $$ = $2; } |
 DATE_VALUE{
  $$ = new DataValue();
  $$->string_val_ = $1;
@@ -19175,6 +20013,7 @@ DATE_VALUE{
  ;
 
 timestamp_value:
+    error timestamp_value { $$ = $2; } |
 TIMESTAMP_VALUE{
  $$ = new TimestampValue();
  $$->string_val_ = $1;
@@ -19183,6 +20022,7 @@ TIMESTAMP_VALUE{
  ;
 
 system_variable:
+    error system_variable { $$ = $2; } |
 SYSTEM_VARIABLE{
  $$ = new SystemVariable();
  $$->string_val_ = $1;
@@ -19191,6 +20031,7 @@ SYSTEM_VARIABLE{
  ;
 
 user_variable:
+    error user_variable { $$ = $2; } |
 USER_VARIABLE{
  $$ = new UserVariable();
  $$->string_val_ = $1;
@@ -19199,6 +20040,7 @@ USER_VARIABLE{
  ;
 
 hex_string_value:
+    error hex_string_value { $$ = $2; } |
 HEX_STRING_VALUE{
  $$ = new HexStringValue();
  $$->string_val_ = $1;
@@ -19207,6 +20049,7 @@ HEX_STRING_VALUE{
  ;
 
 bool_value:
+    error bool_value { $$ = $2; } |
 BOOL_VALUE{
  $$ = new BoolValue();
  $$->string_val_ = $1;
@@ -19215,6 +20058,7 @@ BOOL_VALUE{
  ;
 
 string_value:
+    error string_value { $$ = $2; } |
 STRING_VALUE{
  $$ = new StringValue();
  $$->string_val_ = $1;
@@ -19223,6 +20067,7 @@ STRING_VALUE{
  ;
 
 identifier:
+    error identifier { $$ = $2; } |
 IDENTIFIER{
  $$ = new Identifier();
  $$->string_val_ = $1;

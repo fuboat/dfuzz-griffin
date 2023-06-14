@@ -5,7 +5,35 @@
 #include <sstream>
 #include <string>
 #include <cstring>
-#define TOKEN(name) { return SQL_##name; }
+
+/* add by fuboat */
+#define TOKEN(name) { \
+  tokenname_content_list_inner.push_back(tokenname_content_p(#name, yytext)); \
+  return SQL_##name; }
+
+#define TOKEN_VIRTUAL(name) {  \
+  tokenname_content_list_inner.push_back(tokenname_content_p(#name, yytext)); \
+}
+
+#define TOKEN_VIRTUAL_STR(name_str) {  \
+  tokenname_content_list_inner.push_back(tokenname_content_p(name_str, yytext)); \
+}
+
+#define TOKEN_CONTINUE_LAST() {\
+  tokenname_content_list_inner.back().second += yytext; \
+}
+
+#define TOKEN_REPLACE_CONTENT_TO_EMPTY() { \
+  tokenname_content_list_inner.back().second = std::string(tokenname_content_list_inner.back().second.size(), ' '); \
+}
+
+std::vector<tokenname_content_p> tokenname_content_list;
+std::vector<tokenname_content_p> tokenname_content_list_inner;
+void end_token_record();
+
+/* end by fuboat */
+
+// #define TOKEN(name) { return SQL_##name; }
 static thread_local std::stringstream strbuf;
 %}
 %option reentrant
@@ -20,9 +48,9 @@ static thread_local std::stringstream strbuf;
 %option header-file="flex_lexer.h"
 %option outfile="flex_lexer.cpp"
 %option prefix="ff_"
-%s COMMENT
+%x COMMENT
 %x singlequotedstring
-            
+%x C_COMMENT
 
 %x hint
 %x in_c_comment
@@ -87,6 +115,26 @@ rowidPattern  (WITH{whitespace}ROWID)
 
 
 %%
+
+--				      { TOKEN_VIRTUAL(line_comment); BEGIN(COMMENT); }
+<COMMENT>[^\n]*	{ TOKEN_CONTINUE_LAST(); } /* skipping comment content until a end of line is read */
+<COMMENT>\n 	  { TOKEN_CONTINUE_LAST(); TOKEN_REPLACE_CONTENT_TO_EMPTY(); BEGIN(INITIAL); }
+
+              /* add by fuboat */
+<<EOF>> 		{
+  end_token_record(); 
+  return 0; 
+}
+
+"/*"            { TOKEN_VIRTUAL(c_comment); BEGIN(C_COMMENT); }
+<C_COMMENT>{
+  "*/"          { TOKEN_CONTINUE_LAST(); BEGIN(INITIAL); }
+  [^*\n]*       { TOKEN_CONTINUE_LAST(); };
+  "*"+[^*/\n]*  { TOKEN_CONTINUE_LAST(); };
+  .|\n          { TOKEN_CONTINUE_LAST(); };
+}
+			  /* end by fuboat */
+
 ACCESSIBLE     TOKEN(ACCESSIBLE) 
 ACCOUNT         TOKEN(ACCOUNT) 
 ACTION         TOKEN(ACTION) 
@@ -842,12 +890,14 @@ VAR_SAMP         TOKEN(VAR_SAMP)
 
 -?[0-9]+    {
     yylval->ival = atol(yytext);
+    TOKEN_VIRTUAL(val);
      return SQL_INTNUM;
 }
 
 \"[^\"\n]+\" {
     std::string s(yytext);
 	yylval->sval = strdup(s.substr(1, s.size()-1).c_str());
+    TOKEN_VIRTUAL(double_quote_string_literal);
     return SQL_STRING_VALUE;
 }
 
@@ -856,52 +906,62 @@ VAR_SAMP         TOKEN(VAR_SAMP)
 [0-9]+"."[0-9]*E[-+]?[0-9]+ |
 "."[0-9]+E[-+]?[0-9]+ {
  yylval->fval = atof(yytext);
+ TOKEN_VIRTUAL(val);
  return SQL_DECIMAL_VAL;
 }
 
 [0-9]+"."[0-9]* |
 "."[0-9]+ {
  yylval->fval = atof(yytext);
+ TOKEN_VIRTUAL(val);
  return SQL_DECIMAL_VAL;
 }
 
 X'([0-9A-F])*'|0X([0-9A-F])+ {
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(double_quote_string_literal);
  return SQL_HEX_STRING_VALUE;
 }
 
 
 Date{whitespace}?'[^']*' {
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(date_value);
  return SQL_DATE_VALUE;
 }
 
 Time{whitespace}?'[^']*' {
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(date_value);
  return SQL_DATE_VALUE;
 }
 
 Timestamp{whitespace}?'[^']*' {
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(date_value);
  return SQL_DATE_VALUE;
 }
 
 Date{whitespace}?\"[^\"]*\" {
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(date_value);
  return SQL_DATE_VALUE;
 }
 
 Time{whitespace}?\"[^\"]*\" {
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(date_value);
  return SQL_DATE_VALUE;
 }
 
 Timestamp{whitespace}?\"[^\"]*\" {
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(date_value);
  return SQL_DATE_VALUE;
 }
 
 [-+&~|^/%*(),.:!] {
+ TOKEN_VIRTUAL_STR(std::string("'") + std::string(yytext) + "'");
  return yytext[0];
 }
 
@@ -909,51 +969,65 @@ Timestamp{whitespace}?\"[^\"]*\" {
 
 {system_variable} {
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(system_variable);
  return SQL_SYSTEM_VARIABLE;
 }
 
 {user_variable} {
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(user_variable);
  return SQL_USER_VARIABLE;
 }
 
 {identifier} {
  std::string s(yytext);
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(identifier);
  return SQL_IDENT;
 }
 
 
 \' {
+    TOKEN_VIRTUAL(single_quote_string_literal);
     BEGIN singlequotedstring; strbuf = std::stringstream{}; strbuf << '\'';
     }
 
 <singlequotedstring>\'\' {
+    TOKEN_CONTINUE_LAST();
     strbuf << '\'';
     }
 
 <singlequotedstring>[^']* {
+    TOKEN_CONTINUE_LAST();
     strbuf << yytext;
     }
 
 <singlequotedstring>\' {
+    TOKEN_CONTINUE_LAST();
     BEGIN 0; 
     strbuf << '\'';
     yylval->sval = strdup(strbuf.str().c_str());
     return SQL_STRING_VALUE;
     }
 
-<singlequotedstring><<EOF>> {
-    return 0;
-    }
+        /* <singlequotedstring><<EOF>> {
+            return 0;
+            } */
 
 [ \t\n]+ {
+    TOKEN_VIRTUAL(whitespace);
     }
 
 . {
+    TOKEN_VIRTUAL(others);
     /*fprintf(stdout, "[SQL-Lexer-Error] Unknown Character: %c\n", yytext[0]); */
 
     return 0;
 }
             
 %%
+
+void end_token_record() {
+	tokenname_content_list = tokenname_content_list_inner;
+	tokenname_content_list_inner.clear();
+}

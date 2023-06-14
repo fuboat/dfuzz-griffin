@@ -7,6 +7,7 @@ dbms=""
 rndname=""
 cmin=""
 container=""
+docker_params=""
 
 abexit() {
     rm -rf "$tempseedsdir"
@@ -14,12 +15,12 @@ abexit() {
 }
 
 usage() {
-    echo "Usage: $(basename "$0") --dbms mysql|postgres|... --rndname x --input dir1 [--input dir2 ...] [--cmin]"
+    echo "Usage: $(basename "$0") --dbms mysql|postgres|... --rndname x --input dir1 [--input dir2 ...] [--docker_params '...'] [--cmin]"
 }
 
 # SCRIPT_DIR=$(dirname -- "$(readlink -f -- "$0")")
 
-options=$(getopt -o "" --long dbms:,rndname:,input:,cmin -- "$@")
+options=$(getopt -o "" --long docker_params:,dbms:,rndname:,input:,cmin -- "$@")
 eval set -- "$options"
 
 while true; do
@@ -27,6 +28,10 @@ while true; do
     --dbms)
         dbms="$2"
         image="griffin_$dbms"
+        shift 2
+        ;;
+    --docker_params)
+        docker_params="$2"
         shift 2
         ;;
     --rndname)
@@ -65,6 +70,7 @@ echo "seeds     =    $(ls "$tempseedsdir")"
 echo "tmpdir    =    $tempseedsdir"
 echo "image     =    $image"
 echo "container =    $container"
+echo "params    =    $docker_params"
 
 if [[ -n "$cmin" ]]
 then
@@ -75,7 +81,7 @@ fi
 echo "Press any key to continue."
 read -r
 
-docker run --privileged -itd -m 30G --cpus=10 --shm-size=5G --name "$container" "$image" || { echo "container $container already exists! Stopped."; abexit; }
+docker run --privileged -itd -m 30G --cpus=10 --shm-size=5G $docker_params --name "$container" "$image" || { echo "container $container already exists! Stopped."; abexit; }
 docker exec "$container" rm -rf /workspace/seeds
 
 if [[ -n "$cmin" ]]

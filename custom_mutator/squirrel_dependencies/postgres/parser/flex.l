@@ -5,7 +5,32 @@
 #include <sstream>
 #include <string>
 #include <cstring>
-#define TOKEN(name) { return SQL_##name; }
+/* add by fuboat */
+#define TOKEN(name) { \
+  tokenname_content_list_inner.push_back(tokenname_content_p(#name, yytext)); \
+  return SQL_##name; }
+
+#define TOKEN_VIRTUAL(name) {  \
+  tokenname_content_list_inner.push_back(tokenname_content_p(#name, yytext)); \
+}
+
+#define TOKEN_VIRTUAL_STR(name_str) {  \
+  tokenname_content_list_inner.push_back(tokenname_content_p(name_str, yytext)); \
+}
+
+#define TOKEN_CONTINUE_LAST() {\
+  tokenname_content_list_inner.back().second += yytext; \
+}
+
+#define TOKEN_REPLACE_CONTENT_TO_EMPTY() { \
+  tokenname_content_list_inner.back().second = std::string(tokenname_content_list_inner.back().second.size(), ' '); \
+}
+
+std::vector<tokenname_content_p> tokenname_content_list;
+std::vector<tokenname_content_p> tokenname_content_list_inner;
+void end_token_record();
+
+/* end by fuboat */
 static thread_local std::stringstream strbuf;
 %}
 %option reentrant
@@ -20,7 +45,8 @@ static thread_local std::stringstream strbuf;
 %option header-file="flex_lexer.h"
 %option outfile="flex_lexer.cpp"
 %option prefix="ff_"
-%s COMMENT
+%x COMMENT
+%x C_COMMENT
 %x singlequotedstring
             
 
@@ -160,6 +186,25 @@ other			.
 
 
 %%
+
+--				      { TOKEN_VIRTUAL(line_comment); BEGIN(COMMENT); }
+<COMMENT>[^\n]*	{ TOKEN_CONTINUE_LAST(); } /* skipping comment content until a end of line is read */
+<COMMENT>\n 	  { TOKEN_CONTINUE_LAST(); TOKEN_REPLACE_CONTENT_TO_EMPTY(); BEGIN(INITIAL); }
+
+              /* add by fuboat */
+<<EOF>> 		{
+  end_token_record(); 
+  return 0; 
+}
+
+"/*"            { TOKEN_VIRTUAL(c_comment); BEGIN(C_COMMENT); }
+<C_COMMENT>{
+  "*/"          { TOKEN_CONTINUE_LAST(); BEGIN(INITIAL); }
+  [^*\n]*       { TOKEN_CONTINUE_LAST(); };
+  "*"+[^*/\n]*  { TOKEN_CONTINUE_LAST(); };
+  .|\n          { TOKEN_CONTINUE_LAST(); };
+}
+			  /* end by fuboat */
 
 SECURITY TOKEN(SECURITY)
 SIMILAR TOKEN(SIMILAR)
@@ -659,6 +704,7 @@ SUBSTRING TOKEN(SUBSTRING)
 {xufailed} {
     std::string s(yytext);
     yylval->sval = strdup(yytext);
+	TOKEN_VIRTUAL(ident);
     return SQL_IDENT;
 }
 "::" TOKEN(TYPECAST)
@@ -667,54 +713,72 @@ SUBSTRING TOKEN(SUBSTRING)
 
 {param} {
  yylval->ival = atol(yytext + 1);
+ TOKEN_VIRTUAL(param);
  return SQL_PARAM;
 }
 
 {integer} {
  yylval->ival = atol(yytext);
+ TOKEN_VIRTUAL(val);
  return SQL_ICONST;
 }
 
 {decimal} {
  yylval->fval = atof(yytext);
+ TOKEN_VIRTUAL(val);
  return SQL_FCONST;
  }
 
 {real} {
  yylval->fval = atof(yytext);
+ TOKEN_VIRTUAL(val);
  return SQL_FCONST;
  }
 
 {identifier} {
  std::string s(yytext);
  yylval->sval = strdup(yytext);
+ TOKEN_VIRTUAL(identifier);
  return SQL_IDENT;
 }
 
 \' {
+	TOKEN_VIRTUAL(single_quote_string_literal);
 	BEGIN singlequotedstring; strbuf = std::stringstream{}; strbuf << '\'';
 	}
 
 <singlequotedstring>\'\' {
+	TOKEN_CONTINUE_LAST();
 	strbuf << '\'';
 	}
 
 <singlequotedstring>[^']* {
+	TOKEN_CONTINUE_LAST();
 	strbuf << yytext;
 	}
 
 <singlequotedstring>\' {
+	TOKEN_CONTINUE_LAST();
 	BEGIN 0; 
 	strbuf << '\'';
 	yylval->sval = strdup(strbuf.str().c_str());
 	return SQL_STRING_VALUE;
 	}
 
-<singlequotedstring><<EOF>> {
-	return 0;
+[ \t\n]+ {
+	TOKEN_VIRTUAL(whitespace);
 	}
 
-[ \t\n]+ {
-	}
-            
+. {
+    TOKEN_VIRTUAL(others);
+    /*fprintf(stdout, "[SQL-Lexer-Error] Unknown Character: %c\n", yytext[0]); */
+
+    return 0;
+}
+
 %%
+
+void end_token_record() {
+	tokenname_content_list = tokenname_content_list_inner;
+	tokenname_content_list_inner.clear();
+}

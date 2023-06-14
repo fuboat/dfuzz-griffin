@@ -2,7 +2,7 @@
 #define __PARSER_TYPEDEF_H__
 
 #include <vector>
-
+#include <string>
 
 #ifndef YYtypeDEF_YY_SCANNER_T
 #define YYtypeDEF_YY_SCANNER_T
@@ -47,5 +47,10 @@ struct FF_CUST_LTYPE {
                         yylloc->last_column++; \
                 } \
         }
+
+/* add by fuboat */
+using tokenname_content_p = std::pair<std::string, std::string>;
+extern std::vector<tokenname_content_p> tokenname_content_list, tokenname_content_list_inner;
+/* end by fuboat */
 
 #endif

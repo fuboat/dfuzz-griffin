@@ -1534,6 +1534,7 @@ DISABLE CALL WRAPPER SUBSTRING
 
 %%
 sql_stmt:
+    error sql_stmt { $$ = $2; } |
 parse_toplevel {
     $$ = result;
     $$->case_idx_ = CASE0;
@@ -1543,6 +1544,7 @@ parse_toplevel {
  ;
 
 parse_toplevel:
+    error parse_toplevel { $$ = $2; } |
 stmtmulti {
     $$ = new ParseToplevel();
     $$->case_idx_ = CASE0;
@@ -1576,6 +1578,7 @@ stmtmulti {
  ;
 
 stmtmulti:
+    error stmtmulti { $$ = $2; } |
 stmtmulti OP_SEMI toplevel_stmt {
     $$ = new Stmtmulti();
     $$->case_idx_ = CASE0;
@@ -1590,6 +1593,7 @@ stmtmulti OP_SEMI toplevel_stmt {
  ;
 
 toplevel_stmt:
+    error toplevel_stmt { $$ = $2; } |
 stmt {
     $$ = new ToplevelStmt();
     $$->case_idx_ = CASE0;
@@ -1603,6 +1607,7 @@ stmt {
  ;
 
 stmt:
+    error stmt { $$ = $2; } |
 altereventtrigstmt {
     $$ = new Stmt();
     $$->case_idx_ = CASE0;
@@ -2225,6 +2230,7 @@ altereventtrigstmt {
  ;
 
 callstmt:
+    error callstmt { $$ = $2; } |
 CALL func_application {
     $$ = new Callstmt();
     $$->case_idx_ = CASE0;
@@ -2233,6 +2239,7 @@ CALL func_application {
  ;
 
 createrolestmt:
+    error createrolestmt { $$ = $2; } |
 CREATE ROLE roleid opt_with optrolelist {
     $$ = new Createrolestmt();
     $$->case_idx_ = CASE0;
@@ -2243,6 +2250,7 @@ CREATE ROLE roleid opt_with optrolelist {
  ;
 
 opt_with:
+    error opt_with { $$ = $2; } |
 WITH {
     $$ = new OptWith();
     $$->case_idx_ = CASE0;
@@ -2258,6 +2266,7 @@ WITH {
  ;
 
 optrolelist:
+    error optrolelist { $$ = $2; } |
 optrolelist createoptroleelem {
     $$ = new Optrolelist();
     $$->case_idx_ = CASE0;
@@ -2271,6 +2280,7 @@ optrolelist createoptroleelem {
  ;
 
 alteroptrolelist:
+    error alteroptrolelist { $$ = $2; } |
 alteroptrolelist alteroptroleelem {
     $$ = new Alteroptrolelist();
     $$->case_idx_ = CASE0;
@@ -2284,6 +2294,7 @@ alteroptrolelist alteroptroleelem {
  ;
 
 alteroptroleelem:
+    error alteroptroleelem { $$ = $2; } |
 PASSWORD sconst {
     $$ = new Alteroptroleelem();
     $$->case_idx_ = CASE0;
@@ -2330,6 +2341,7 @@ PASSWORD sconst {
  ;
 
 createoptroleelem:
+    error createoptroleelem { $$ = $2; } |
 alteroptroleelem {
     $$ = new Createoptroleelem();
     $$->case_idx_ = CASE0;
@@ -2363,6 +2375,7 @@ alteroptroleelem {
  ;
 
 createuserstmt:
+    error createuserstmt { $$ = $2; } |
 CREATE USER roleid opt_with optrolelist {
     $$ = new Createuserstmt();
     $$->case_idx_ = CASE0;
@@ -2373,6 +2386,7 @@ CREATE USER roleid opt_with optrolelist {
  ;
 
 alterrolestmt:
+    error alterrolestmt { $$ = $2; } |
 ALTER ROLE rolespec opt_with alteroptrolelist {
     $$ = new Alterrolestmt();
     $$->case_idx_ = CASE0;
@@ -2390,6 +2404,7 @@ ALTER ROLE rolespec opt_with alteroptrolelist {
  ;
 
 opt_in_database:
+    error opt_in_database { $$ = $2; } |
  {
     $$ = new OptInDatabase();
     $$->case_idx_ = CASE0;
@@ -2402,6 +2417,7 @@ opt_in_database:
  ;
 
 alterrolesetstmt:
+    error alterrolesetstmt { $$ = $2; } |
 ALTER ROLE rolespec opt_in_database setresetclause {
     $$ = new Alterrolesetstmt();
     $$->case_idx_ = CASE0;
@@ -2431,6 +2447,7 @@ ALTER ROLE rolespec opt_in_database setresetclause {
  ;
 
 droprolestmt:
+    error droprolestmt { $$ = $2; } |
 DROP ROLE role_list {
     $$ = new Droprolestmt();
     $$->case_idx_ = CASE0;
@@ -2464,6 +2481,7 @@ DROP ROLE role_list {
  ;
 
 creategroupstmt:
+    error creategroupstmt { $$ = $2; } |
 CREATE GROUP roleid opt_with optrolelist {
     $$ = new Creategroupstmt();
     $$->case_idx_ = CASE0;
@@ -2474,6 +2492,7 @@ CREATE GROUP roleid opt_with optrolelist {
  ;
 
 altergroupstmt:
+    error altergroupstmt { $$ = $2; } |
 ALTER GROUP rolespec add_drop USER role_list {
     $$ = new Altergroupstmt();
     $$->case_idx_ = CASE0;
@@ -2484,6 +2503,7 @@ ALTER GROUP rolespec add_drop USER role_list {
  ;
 
 add_drop:
+    error add_drop { $$ = $2; } |
 ADD {
     $$ = new AddDrop();
     $$->case_idx_ = CASE0;
@@ -2495,6 +2515,7 @@ ADD {
  ;
 
 createschemastmt:
+    error createschemastmt { $$ = $2; } |
 CREATE SCHEMA optschemaname AUTHORIZATION rolespec optschemaeltlist {
     $$ = new Createschemastmt();
     $$->case_idx_ = CASE0;
@@ -2524,6 +2545,7 @@ CREATE SCHEMA optschemaname AUTHORIZATION rolespec optschemaeltlist {
  ;
 
 optschemaname:
+    error optschemaname { $$ = $2; } |
 colid {
     $$ = new Optschemaname();
     $$->case_idx_ = CASE0;
@@ -2536,6 +2558,7 @@ colid {
  ;
 
 optschemaeltlist:
+    error optschemaeltlist { $$ = $2; } |
 optschemaeltlist schema_stmt {
     $$ = new Optschemaeltlist();
     $$->case_idx_ = CASE0;
@@ -2549,6 +2572,7 @@ optschemaeltlist schema_stmt {
  ;
 
 schema_stmt:
+    error schema_stmt { $$ = $2; } |
 createstmt {
     $$ = new SchemaStmt();
     $$->case_idx_ = CASE0;
@@ -2582,6 +2606,7 @@ createstmt {
  ;
 
 variablesetstmt:
+    error variablesetstmt { $$ = $2; } |
 SET set_rest {
     $$ = new Variablesetstmt();
     $$->case_idx_ = CASE0;
@@ -2600,6 +2625,7 @@ SET set_rest {
  ;
 
 set_rest:
+    error set_rest { $$ = $2; } |
 TRANSACTION transaction_mode_list {
     $$ = new SetRest();
     $$->case_idx_ = CASE0;
@@ -2618,6 +2644,7 @@ TRANSACTION transaction_mode_list {
  ;
 
 generic_set:
+    error generic_set { $$ = $2; } |
 var_name TO var_list {
     $$ = new GenericSet();
     $$->case_idx_ = CASE0;
@@ -2643,6 +2670,7 @@ var_name TO var_list {
  ;
 
 set_rest_more:
+    error set_rest_more { $$ = $2; } |
 generic_set {
     $$ = new SetRestMore();
     $$->case_idx_ = CASE0;
@@ -2700,6 +2728,7 @@ generic_set {
  ;
 
 var_name:
+    error var_name { $$ = $2; } |
 colid {
     $$ = new VarName();
     $$->case_idx_ = CASE0;
@@ -2714,6 +2743,7 @@ colid {
  ;
 
 var_list:
+    error var_list { $$ = $2; } |
 var_value {
     $$ = new VarList();
     $$->case_idx_ = CASE0;
@@ -2728,6 +2758,7 @@ var_value {
  ;
 
 var_value:
+    error var_value { $$ = $2; } |
 opt_boolean_or_string {
     $$ = new VarValue();
     $$->case_idx_ = CASE0;
@@ -2741,6 +2772,7 @@ opt_boolean_or_string {
  ;
 
 iso_level:
+    error iso_level { $$ = $2; } |
 READ UNCOMMITTED {
     $$ = new IsoLevel();
     $$->case_idx_ = CASE0;
@@ -2760,6 +2792,7 @@ READ UNCOMMITTED {
  ;
 
 opt_boolean_or_string:
+    error opt_boolean_or_string { $$ = $2; } |
 TRUE {
     $$ = new OptBooleanOrString();
     $$->case_idx_ = CASE0;
@@ -2780,6 +2813,7 @@ TRUE {
  ;
 
 zone_value:
+    error zone_value { $$ = $2; } |
 sconst {
     $$ = new ZoneValue();
     $$->case_idx_ = CASE0;
@@ -2820,6 +2854,7 @@ sconst {
  ;
 
 opt_encoding:
+    error opt_encoding { $$ = $2; } |
 sconst {
     $$ = new OptEncoding();
     $$->case_idx_ = CASE0;
@@ -2836,6 +2871,7 @@ sconst {
  ;
 
 nonreservedword_or_sconst:
+    error nonreservedword_or_sconst { $$ = $2; } |
 nonreservedword {
     $$ = new NonreservedwordOrSconst();
     $$->case_idx_ = CASE0;
@@ -2849,6 +2885,7 @@ nonreservedword {
  ;
 
 variableresetstmt:
+    error variableresetstmt { $$ = $2; } |
 RESET reset_rest {
     $$ = new Variableresetstmt();
     $$->case_idx_ = CASE0;
@@ -2857,6 +2894,7 @@ RESET reset_rest {
  ;
 
 reset_rest:
+    error reset_rest { $$ = $2; } |
 generic_reset {
     $$ = new ResetRest();
     $$->case_idx_ = CASE0;
@@ -2877,6 +2915,7 @@ generic_reset {
  ;
 
 generic_reset:
+    error generic_reset { $$ = $2; } |
 var_name {
     $$ = new GenericReset();
     $$->case_idx_ = CASE0;
@@ -2889,6 +2928,7 @@ var_name {
  ;
 
 setresetclause:
+    error setresetclause { $$ = $2; } |
 SET set_rest {
     $$ = new Setresetclause();
     $$->case_idx_ = CASE0;
@@ -2902,6 +2942,7 @@ SET set_rest {
  ;
 
 functionsetresetclause:
+    error functionsetresetclause { $$ = $2; } |
 SET set_rest_more {
     $$ = new Functionsetresetclause();
     $$->case_idx_ = CASE0;
@@ -2915,6 +2956,7 @@ SET set_rest_more {
  ;
 
 variableshowstmt:
+    error variableshowstmt { $$ = $2; } |
 SHOW var_name {
     $$ = new Variableshowstmt();
     $$->case_idx_ = CASE0;
@@ -2939,6 +2981,7 @@ SHOW var_name {
  ;
 
 constraintssetstmt:
+    error constraintssetstmt { $$ = $2; } |
 SET CONSTRAINTS constraints_set_list constraints_set_mode {
     $$ = new Constraintssetstmt();
     $$->case_idx_ = CASE0;
@@ -2948,6 +2991,7 @@ SET CONSTRAINTS constraints_set_list constraints_set_mode {
  ;
 
 constraints_set_list:
+    error constraints_set_list { $$ = $2; } |
 ALL {
     $$ = new ConstraintsSetList();
     $$->case_idx_ = CASE0;
@@ -2960,6 +3004,7 @@ ALL {
  ;
 
 constraints_set_mode:
+    error constraints_set_mode { $$ = $2; } |
 DEFERRED {
     $$ = new ConstraintsSetMode();
     $$->case_idx_ = CASE0;
@@ -2971,6 +3016,7 @@ DEFERRED {
  ;
 
 checkpointstmt:
+    error checkpointstmt { $$ = $2; } |
 CHECKPOINT {
     $$ = new Checkpointstmt();
     $$->case_idx_ = CASE0;
@@ -2978,6 +3024,7 @@ CHECKPOINT {
  ;
 
 discardstmt:
+    error discardstmt { $$ = $2; } |
 DISCARD ALL {
     $$ = new Discardstmt();
     $$->case_idx_ = CASE0;
@@ -3001,6 +3048,7 @@ DISCARD ALL {
  ;
 
 altertablestmt:
+    error altertablestmt { $$ = $2; } |
 ALTER TABLE relation_expr alter_table_cmds {
     $$ = new Altertablestmt();
     $$->case_idx_ = CASE0;
@@ -3139,6 +3187,7 @@ ALTER TABLE relation_expr alter_table_cmds {
  ;
 
 alter_table_cmds:
+    error alter_table_cmds { $$ = $2; } |
 alter_table_cmd {
     $$ = new AlterTableCmds();
     $$->case_idx_ = CASE0;
@@ -3153,6 +3202,7 @@ alter_table_cmd {
  ;
 
 partition_cmd:
+    error partition_cmd { $$ = $2; } |
 ATTACH PARTITION qualified_name partitionboundspec {
     $$ = new PartitionCmd();
     $$->case_idx_ = CASE0;
@@ -3173,6 +3223,7 @@ ATTACH PARTITION qualified_name partitionboundspec {
  ;
 
 index_partition_cmd:
+    error index_partition_cmd { $$ = $2; } |
 ATTACH PARTITION qualified_name {
     $$ = new IndexPartitionCmd();
     $$->case_idx_ = CASE0;
@@ -3181,6 +3232,7 @@ ATTACH PARTITION qualified_name {
  ;
 
 alter_table_cmd:
+    error alter_table_cmd { $$ = $2; } |
 ADD columndef {
     $$ = new AlterTableCmd();
     $$->case_idx_ = CASE0;
@@ -3505,6 +3557,7 @@ ADD columndef {
  ;
 
 alter_column_default:
+    error alter_column_default { $$ = $2; } |
 SET DEFAULT a_expr {
     $$ = new AlterColumnDefault();
     $$->case_idx_ = CASE0;
@@ -3517,6 +3570,7 @@ SET DEFAULT a_expr {
  ;
 
 opt_drop_behavior:
+    error opt_drop_behavior { $$ = $2; } |
 CASCADE {
     $$ = new OptDropBehavior();
     $$->case_idx_ = CASE0;
@@ -3532,6 +3586,7 @@ CASCADE {
  ;
 
 opt_collate_clause:
+    error opt_collate_clause { $$ = $2; } |
 COLLATE any_name {
     $$ = new OptCollateClause();
     $$->case_idx_ = CASE0;
@@ -3544,6 +3599,7 @@ COLLATE any_name {
  ;
 
 alter_using:
+    error alter_using { $$ = $2; } |
 USING a_expr {
     $$ = new AlterUsing();
     $$->case_idx_ = CASE0;
@@ -3556,6 +3612,7 @@ USING a_expr {
  ;
 
 replica_identity:
+    error replica_identity { $$ = $2; } |
 NOTHING {
     $$ = new ReplicaIdentity();
     $$->case_idx_ = CASE0;
@@ -3576,6 +3633,7 @@ NOTHING {
  ;
 
 reloptions:
+    error reloptions { $$ = $2; } |
 OP_LP reloption_list OP_RP {
     $$ = new Reloptions();
     $$->case_idx_ = CASE0;
@@ -3584,6 +3642,7 @@ OP_LP reloption_list OP_RP {
  ;
 
 opt_reloptions:
+    error opt_reloptions { $$ = $2; } |
 WITH reloptions {
     $$ = new OptReloptions();
     $$->case_idx_ = CASE0;
@@ -3596,6 +3655,7 @@ WITH reloptions {
  ;
 
 reloption_list:
+    error reloption_list { $$ = $2; } |
 reloption_elem {
     $$ = new ReloptionList();
     $$->case_idx_ = CASE0;
@@ -3610,6 +3670,7 @@ reloption_elem {
  ;
 
 reloption_elem:
+    error reloption_elem { $$ = $2; } |
 collabel OP_EQUAL def_arg {
     $$ = new ReloptionElem();
     $$->case_idx_ = CASE0;
@@ -3637,6 +3698,7 @@ collabel OP_EQUAL def_arg {
  ;
 
 alter_identity_column_option_list:
+    error alter_identity_column_option_list { $$ = $2; } |
 alter_identity_column_option {
     $$ = new AlterIdentityColumnOptionList();
     $$->case_idx_ = CASE0;
@@ -3651,6 +3713,7 @@ alter_identity_column_option {
  ;
 
 alter_identity_column_option:
+    error alter_identity_column_option { $$ = $2; } |
 RESTART {
     $$ = new AlterIdentityColumnOption();
     $$->case_idx_ = CASE0;
@@ -3674,6 +3737,7 @@ RESTART {
  ;
 
 partitionboundspec:
+    error partitionboundspec { $$ = $2; } |
 FOR VALUES WITH OP_LP hash_partbound OP_RP {
     $$ = new Partitionboundspec();
     $$->case_idx_ = CASE0;
@@ -3697,6 +3761,7 @@ FOR VALUES WITH OP_LP hash_partbound OP_RP {
  ;
 
 hash_partbound_elem:
+    error hash_partbound_elem { $$ = $2; } |
 nonreservedword iconst {
     $$ = new HashPartboundElem();
     $$->case_idx_ = CASE0;
@@ -3706,6 +3771,7 @@ nonreservedword iconst {
  ;
 
 hash_partbound:
+    error hash_partbound { $$ = $2; } |
 hash_partbound_elem {
     $$ = new HashPartbound();
     $$->case_idx_ = CASE0;
@@ -3720,6 +3786,7 @@ hash_partbound_elem {
  ;
 
 altercompositetypestmt:
+    error altercompositetypestmt { $$ = $2; } |
 ALTER TYPE any_name alter_type_cmds {
     $$ = new Altercompositetypestmt();
     $$->case_idx_ = CASE0;
@@ -3729,6 +3796,7 @@ ALTER TYPE any_name alter_type_cmds {
  ;
 
 alter_type_cmds:
+    error alter_type_cmds { $$ = $2; } |
 alter_type_cmd {
     $$ = new AlterTypeCmds();
     $$->case_idx_ = CASE0;
@@ -3743,6 +3811,7 @@ alter_type_cmd {
  ;
 
 alter_type_cmd:
+    error alter_type_cmd { $$ = $2; } |
 ADD ATTRIBUTE tablefuncelement opt_drop_behavior {
     $$ = new AlterTypeCmd();
     $$->case_idx_ = CASE0;
@@ -3773,6 +3842,7 @@ ADD ATTRIBUTE tablefuncelement opt_drop_behavior {
  ;
 
 closeportalstmt:
+    error closeportalstmt { $$ = $2; } |
 CLOSE cursor_name {
     $$ = new Closeportalstmt();
     $$->case_idx_ = CASE0;
@@ -3785,6 +3855,7 @@ CLOSE cursor_name {
  ;
 
 copystmt:
+    error copystmt { $$ = $2; } |
 COPY opt_binary qualified_name opt_column_list copy_from opt_program copy_file_name copy_delimiter opt_with copy_options where_clause {
     $$ = new Copystmt();
     $$->case_idx_ = CASE0;
@@ -3811,6 +3882,7 @@ COPY opt_binary qualified_name opt_column_list copy_from opt_program copy_file_n
  ;
 
 copy_from:
+    error copy_from { $$ = $2; } |
 FROM {
     $$ = new CopyFrom();
     $$->case_idx_ = CASE0;
@@ -3822,6 +3894,7 @@ FROM {
  ;
 
 opt_program:
+    error opt_program { $$ = $2; } |
 PROGRAM {
     $$ = new OptProgram();
     $$->case_idx_ = CASE0;
@@ -3833,6 +3906,7 @@ PROGRAM {
  ;
 
 copy_file_name:
+    error copy_file_name { $$ = $2; } |
 sconst {
     $$ = new CopyFileName();
     $$->case_idx_ = CASE0;
@@ -3849,6 +3923,7 @@ sconst {
  ;
 
 copy_options:
+    error copy_options { $$ = $2; } |
 copy_opt_list {
     $$ = new CopyOptions();
     $$->case_idx_ = CASE0;
@@ -3862,6 +3937,7 @@ copy_opt_list {
  ;
 
 copy_opt_list:
+    error copy_opt_list { $$ = $2; } |
 copy_opt_list copy_opt_item {
     $$ = new CopyOptList();
     $$->case_idx_ = CASE0;
@@ -3875,6 +3951,7 @@ copy_opt_list copy_opt_item {
  ;
 
 copy_opt_item:
+    error copy_opt_item { $$ = $2; } |
 BINARY {
     $$ = new CopyOptItem();
     $$->case_idx_ = CASE0;
@@ -3942,6 +4019,7 @@ BINARY {
  ;
 
 opt_binary:
+    error opt_binary { $$ = $2; } |
 BINARY {
     $$ = new OptBinary();
     $$->case_idx_ = CASE0;
@@ -3953,6 +4031,7 @@ BINARY {
  ;
 
 copy_delimiter:
+    error copy_delimiter { $$ = $2; } |
 opt_using DELIMITERS sconst {
     $$ = new CopyDelimiter();
     $$->case_idx_ = CASE0;
@@ -3966,6 +4045,7 @@ opt_using DELIMITERS sconst {
  ;
 
 opt_using:
+    error opt_using { $$ = $2; } |
 USING {
     $$ = new OptUsing();
     $$->case_idx_ = CASE0;
@@ -3977,6 +4057,7 @@ USING {
  ;
 
 copy_generic_opt_list:
+    error copy_generic_opt_list { $$ = $2; } |
 copy_generic_opt_elem {
     $$ = new CopyGenericOptList();
     $$->case_idx_ = CASE0;
@@ -3991,6 +4072,7 @@ copy_generic_opt_elem {
  ;
 
 copy_generic_opt_elem:
+    error copy_generic_opt_elem { $$ = $2; } |
 collabel copy_generic_opt_arg {
     $$ = new CopyGenericOptElem();
     $$->case_idx_ = CASE0;
@@ -4000,6 +4082,7 @@ collabel copy_generic_opt_arg {
  ;
 
 copy_generic_opt_arg:
+    error copy_generic_opt_arg { $$ = $2; } |
 opt_boolean_or_string {
     $$ = new CopyGenericOptArg();
     $$->case_idx_ = CASE0;
@@ -4026,6 +4109,7 @@ opt_boolean_or_string {
  ;
 
 copy_generic_opt_arg_list:
+    error copy_generic_opt_arg_list { $$ = $2; } |
 copy_generic_opt_arg_list_item {
     $$ = new CopyGenericOptArgList();
     $$->case_idx_ = CASE0;
@@ -4040,6 +4124,7 @@ copy_generic_opt_arg_list_item {
  ;
 
 copy_generic_opt_arg_list_item:
+    error copy_generic_opt_arg_list_item { $$ = $2; } |
 opt_boolean_or_string {
     $$ = new CopyGenericOptArgListItem();
     $$->case_idx_ = CASE0;
@@ -4048,6 +4133,7 @@ opt_boolean_or_string {
  ;
 
 createstmt:
+    error createstmt { $$ = $2; } |
 CREATE opttemp TABLE qualified_name OP_LP opttableelementlist OP_RP optinherit optpartitionspec table_access_method_clause optwith2 oncommitoption opttablespace {
     $$ = new Createstmt();
     $$->case_idx_ = CASE0;
@@ -4365,6 +4451,7 @@ if($$){
  ;
 
 opttemp:
+    error opttemp { $$ = $2; } |
 TEMPORARY {
     $$ = new Opttemp();
     $$->case_idx_ = CASE0;
@@ -4400,6 +4487,7 @@ TEMPORARY {
  ;
 
 opttableelementlist:
+    error opttableelementlist { $$ = $2; } |
 tableelementlist {
     $$ = new Opttableelementlist();
     $$->case_idx_ = CASE0;
@@ -4412,6 +4500,7 @@ tableelementlist {
  ;
 
 opttypedtableelementlist:
+    error opttypedtableelementlist { $$ = $2; } |
 OP_LP typedtableelementlist OP_RP {
     $$ = new Opttypedtableelementlist();
     $$->case_idx_ = CASE0;
@@ -4424,6 +4513,7 @@ OP_LP typedtableelementlist OP_RP {
  ;
 
 tableelementlist:
+    error tableelementlist { $$ = $2; } |
 tableelement {
     $$ = new Tableelementlist();
     $$->case_idx_ = CASE0;
@@ -4438,6 +4528,7 @@ tableelement {
  ;
 
 typedtableelementlist:
+    error typedtableelementlist { $$ = $2; } |
 typedtableelement {
     $$ = new Typedtableelementlist();
     $$->case_idx_ = CASE0;
@@ -4452,6 +4543,7 @@ typedtableelement {
  ;
 
 tableelement:
+    error tableelement { $$ = $2; } |
 columndef {
     $$ = new Tableelement();
     $$->case_idx_ = CASE0;
@@ -4470,6 +4562,7 @@ columndef {
  ;
 
 typedtableelement:
+    error typedtableelement { $$ = $2; } |
 columnoptions {
     $$ = new Typedtableelement();
     $$->case_idx_ = CASE0;
@@ -4483,6 +4576,7 @@ columnoptions {
  ;
 
 columndef:
+    error columndef { $$ = $2; } |
 colid typename optcolumncompression create_generic_options colquallist {
     $$ = new Columndef();
     $$->case_idx_ = CASE0;
@@ -4508,6 +4602,7 @@ colid typename optcolumncompression create_generic_options colquallist {
  ;
 
 columnoptions:
+    error columnoptions { $$ = $2; } |
 colid colquallist {
     $$ = new Columnoptions();
     $$->case_idx_ = CASE0;
@@ -4523,6 +4618,7 @@ colid colquallist {
  ;
 
 optcolumncompression:
+    error optcolumncompression { $$ = $2; } |
 COMPRESSION name {
     $$ = new Optcolumncompression();
     $$->case_idx_ = CASE0;
@@ -4535,6 +4631,7 @@ COMPRESSION name {
  ;
 
 colquallist:
+    error colquallist { $$ = $2; } |
 colquallist colconstraint {
     $$ = new Colquallist();
     $$->case_idx_ = CASE0;
@@ -4548,6 +4645,7 @@ colquallist colconstraint {
  ;
 
 colconstraint:
+    error colconstraint { $$ = $2; } |
 CONSTRAINT name colconstraintelem {
     $$ = new Colconstraint();
     $$->case_idx_ = CASE0;
@@ -4572,6 +4670,7 @@ CONSTRAINT name colconstraintelem {
  ;
 
 colconstraintelem:
+    error colconstraintelem { $$ = $2; } |
 NOT NULL {
     $$ = new Colconstraintelem();
     $$->case_idx_ = CASE0;
@@ -4626,6 +4725,7 @@ NOT NULL {
  ;
 
 generated_when:
+    error generated_when { $$ = $2; } |
 ALWAYS {
     $$ = new GeneratedWhen();
     $$->case_idx_ = CASE0;
@@ -4637,6 +4737,7 @@ ALWAYS {
  ;
 
 constraintattr:
+    error constraintattr { $$ = $2; } |
 DEFERRABLE {
     $$ = new Constraintattr();
     $$->case_idx_ = CASE0;
@@ -4656,6 +4757,7 @@ DEFERRABLE {
  ;
 
 tablelikeclause:
+    error tablelikeclause { $$ = $2; } |
 LIKE qualified_name tablelikeoptionlist {
     $$ = new Tablelikeclause();
     $$->case_idx_ = CASE0;
@@ -4665,6 +4767,7 @@ LIKE qualified_name tablelikeoptionlist {
  ;
 
 tablelikeoptionlist:
+    error tablelikeoptionlist { $$ = $2; } |
 tablelikeoptionlist INCLUDING tablelikeoption {
     $$ = new Tablelikeoptionlist();
     $$->case_idx_ = CASE0;
@@ -4684,6 +4787,7 @@ tablelikeoptionlist INCLUDING tablelikeoption {
  ;
 
 tablelikeoption:
+    error tablelikeoption { $$ = $2; } |
 COMMENTS {
     $$ = new Tablelikeoption();
     $$->case_idx_ = CASE0;
@@ -4727,6 +4831,7 @@ COMMENTS {
  ;
 
 tableconstraint:
+    error tableconstraint { $$ = $2; } |
 CONSTRAINT name constraintelem {
     $$ = new Tableconstraint();
     $$->case_idx_ = CASE0;
@@ -4741,6 +4846,7 @@ CONSTRAINT name constraintelem {
  ;
 
 constraintelem:
+    error constraintelem { $$ = $2; } |
 CHECK OP_LP a_expr OP_RP constraintattributespec {
     $$ = new Constraintelem();
     $$->case_idx_ = CASE0;
@@ -4801,6 +4907,7 @@ CHECK OP_LP a_expr OP_RP constraintattributespec {
  ;
 
 opt_no_inherit:
+    error opt_no_inherit { $$ = $2; } |
 NO INHERIT {
     $$ = new OptNoInherit();
     $$->case_idx_ = CASE0;
@@ -4812,6 +4919,7 @@ NO INHERIT {
  ;
 
 opt_column_list:
+    error opt_column_list { $$ = $2; } |
 OP_LP columnlist OP_RP {
     $$ = new OptColumnList();
     $$->case_idx_ = CASE0;
@@ -4824,6 +4932,7 @@ OP_LP columnlist OP_RP {
  ;
 
 columnlist:
+    error columnlist { $$ = $2; } |
 columnelem {
     $$ = new Columnlist();
     $$->case_idx_ = CASE0;
@@ -4838,6 +4947,7 @@ columnelem {
  ;
 
 columnelem:
+    error columnelem { $$ = $2; } |
 colid {
     $$ = new Columnelem();
     $$->case_idx_ = CASE0;
@@ -4846,6 +4956,7 @@ colid {
  ;
 
 opt_c_include:
+    error opt_c_include { $$ = $2; } |
 INCLUDE OP_LP columnlist OP_RP {
     $$ = new OptCInclude();
     $$->case_idx_ = CASE0;
@@ -4858,6 +4969,7 @@ INCLUDE OP_LP columnlist OP_RP {
  ;
 
 key_match:
+    error key_match { $$ = $2; } |
 MATCH FULL {
     $$ = new KeyMatch();
     $$->case_idx_ = CASE0;
@@ -4877,6 +4989,7 @@ MATCH FULL {
  ;
 
 exclusionconstraintlist:
+    error exclusionconstraintlist { $$ = $2; } |
 exclusionconstraintelem {
     $$ = new Exclusionconstraintlist();
     $$->case_idx_ = CASE0;
@@ -4891,6 +5004,7 @@ exclusionconstraintelem {
  ;
 
 exclusionconstraintelem:
+    error exclusionconstraintelem { $$ = $2; } |
 index_elem WITH any_operator {
     $$ = new Exclusionconstraintelem();
     $$->case_idx_ = CASE0;
@@ -4906,6 +5020,7 @@ index_elem WITH any_operator {
  ;
 
 optwhereclause:
+    error optwhereclause { $$ = $2; } |
 WHERE OP_LP a_expr OP_RP {
     $$ = new Optwhereclause();
     $$->case_idx_ = CASE0;
@@ -4918,6 +5033,7 @@ WHERE OP_LP a_expr OP_RP {
  ;
 
 key_actions:
+    error key_actions { $$ = $2; } |
 key_update {
     $$ = new KeyActions();
     $$->case_idx_ = CASE0;
@@ -4947,6 +5063,7 @@ key_update {
  ;
 
 key_update:
+    error key_update { $$ = $2; } |
 ON UPDATE key_action {
     $$ = new KeyUpdate();
     $$->case_idx_ = CASE0;
@@ -4955,6 +5072,7 @@ ON UPDATE key_action {
  ;
 
 key_delete:
+    error key_delete { $$ = $2; } |
 ON DELETE key_action {
     $$ = new KeyDelete();
     $$->case_idx_ = CASE0;
@@ -4963,6 +5081,7 @@ ON DELETE key_action {
  ;
 
 key_action:
+    error key_action { $$ = $2; } |
 NO ACTION {
     $$ = new KeyAction();
     $$->case_idx_ = CASE0;
@@ -4986,6 +5105,7 @@ NO ACTION {
  ;
 
 optinherit:
+    error optinherit { $$ = $2; } |
 INHERITS OP_LP qualified_name_list OP_RP {
     $$ = new Optinherit();
     $$->case_idx_ = CASE0;
@@ -4998,6 +5118,7 @@ INHERITS OP_LP qualified_name_list OP_RP {
  ;
 
 optpartitionspec:
+    error optpartitionspec { $$ = $2; } |
 partitionspec {
     $$ = new Optpartitionspec();
     $$->case_idx_ = CASE0;
@@ -5010,6 +5131,7 @@ partitionspec {
  ;
 
 partitionspec:
+    error partitionspec { $$ = $2; } |
 PARTITION BY colid OP_LP part_params OP_RP {
     $$ = new Partitionspec();
     $$->case_idx_ = CASE0;
@@ -5019,6 +5141,7 @@ PARTITION BY colid OP_LP part_params OP_RP {
  ;
 
 part_params:
+    error part_params { $$ = $2; } |
 part_elem {
     $$ = new PartParams();
     $$->case_idx_ = CASE0;
@@ -5033,6 +5156,7 @@ part_elem {
  ;
 
 part_elem:
+    error part_elem { $$ = $2; } |
 colid opt_collate opt_class {
     $$ = new PartElem();
     $$->case_idx_ = CASE0;
@@ -5057,6 +5181,7 @@ colid opt_collate opt_class {
  ;
 
 table_access_method_clause:
+    error table_access_method_clause { $$ = $2; } |
 USING name {
     $$ = new TableAccessMethodClause();
     $$->case_idx_ = CASE0;
@@ -5085,6 +5210,7 @@ WITH reloptions {
  ;
 
 oncommitoption:
+    error oncommitoption { $$ = $2; } |
 ON COMMIT DROP {
     $$ = new Oncommitoption();
     $$->case_idx_ = CASE0;
@@ -5104,6 +5230,7 @@ ON COMMIT DROP {
  ;
 
 opttablespace:
+    error opttablespace { $$ = $2; } |
 TABLESPACE name {
     $$ = new Opttablespace();
     $$->case_idx_ = CASE0;
@@ -5116,6 +5243,7 @@ TABLESPACE name {
  ;
 
 optconstablespace:
+    error optconstablespace { $$ = $2; } |
 USING INDEX TABLESPACE name {
     $$ = new Optconstablespace();
     $$->case_idx_ = CASE0;
@@ -5128,6 +5256,7 @@ USING INDEX TABLESPACE name {
  ;
 
 existingindex:
+    error existingindex { $$ = $2; } |
 USING INDEX name {
     $$ = new Existingindex();
     $$->case_idx_ = CASE0;
@@ -5136,6 +5265,7 @@ USING INDEX name {
  ;
 
 createstatsstmt:
+    error createstatsstmt { $$ = $2; } |
 CREATE STATISTICS any_name opt_name_list ON stats_params FROM from_list {
     $$ = new Createstatsstmt();
     $$->case_idx_ = CASE0;
@@ -5155,6 +5285,7 @@ CREATE STATISTICS any_name opt_name_list ON stats_params FROM from_list {
  ;
 
 stats_params:
+    error stats_params { $$ = $2; } |
 stats_param {
     $$ = new StatsParams();
     $$->case_idx_ = CASE0;
@@ -5169,6 +5300,7 @@ stats_param {
  ;
 
 stats_param:
+    error stats_param { $$ = $2; } |
 colid {
     $$ = new StatsParam();
     $$->case_idx_ = CASE0;
@@ -5187,6 +5319,7 @@ colid {
  ;
 
 alterstatsstmt:
+    error alterstatsstmt { $$ = $2; } |
 ALTER STATISTICS any_name SET STATISTICS signediconst {
     $$ = new Alterstatsstmt();
     $$->case_idx_ = CASE0;
@@ -5202,6 +5335,7 @@ ALTER STATISTICS any_name SET STATISTICS signediconst {
  ;
 
 createasstmt:
+    error createasstmt { $$ = $2; } |
 CREATE opttemp TABLE create_as_target AS selectstmt opt_with_data {
     $$ = new Createasstmt();
     $$->case_idx_ = CASE0;
@@ -5305,6 +5439,7 @@ if($$){
  ;
 
 create_as_target:
+    error create_as_target { $$ = $2; } |
 qualified_name opt_column_list table_access_method_clause optwith2 oncommitoption opttablespace {
     $$ = new CreateAsTarget();
     $$->case_idx_ = CASE0;
@@ -5318,6 +5453,7 @@ qualified_name opt_column_list table_access_method_clause optwith2 oncommitoptio
  ;
 
 opt_with_data:
+    error opt_with_data { $$ = $2; } |
 WITH DATA {
     $$ = new OptWithData();
     $$->case_idx_ = CASE0;
@@ -5333,6 +5469,7 @@ WITH DATA {
  ;
 
 creatematviewstmt:
+    error creatematviewstmt { $$ = $2; } |
 CREATE optnolog MATERIALIZED VIEW create_mv_target AS selectstmt opt_with_data {
     $$ = new Creatematviewstmt();
     $$->case_idx_ = CASE0;
@@ -5352,6 +5489,7 @@ CREATE optnolog MATERIALIZED VIEW create_mv_target AS selectstmt opt_with_data {
  ;
 
 create_mv_target:
+    error create_mv_target { $$ = $2; } |
 qualified_name opt_column_list table_access_method_clause opt_reloptions opttablespace {
     $$ = new CreateMvTarget();
     $$->case_idx_ = CASE0;
@@ -5380,6 +5518,7 @@ qualified_name opt_column_list table_access_method_clause opt_reloptions opttabl
  ;
 
 optnolog:
+    error optnolog { $$ = $2; } |
 UNLOGGED {
     $$ = new Optnolog();
     $$->case_idx_ = CASE0;
@@ -5391,6 +5530,7 @@ UNLOGGED {
  ;
 
 refreshmatviewstmt:
+    error refreshmatviewstmt { $$ = $2; } |
 REFRESH MATERIALIZED VIEW opt_concurrently qualified_name opt_with_data {
     $$ = new Refreshmatviewstmt();
     $$->case_idx_ = CASE0;
@@ -5401,6 +5541,7 @@ REFRESH MATERIALIZED VIEW opt_concurrently qualified_name opt_with_data {
  ;
 
 createseqstmt:
+    error createseqstmt { $$ = $2; } |
 CREATE opttemp SEQUENCE qualified_name optseqoptlist {
     $$ = new Createseqstmt();
     $$->case_idx_ = CASE0;
@@ -5450,6 +5591,7 @@ CREATE opttemp SEQUENCE qualified_name optseqoptlist {
  ;
 
 alterseqstmt:
+    error alterseqstmt { $$ = $2; } |
 ALTER SEQUENCE qualified_name seqoptlist {
     $$ = new Alterseqstmt();
     $$->case_idx_ = CASE0;
@@ -5465,6 +5607,7 @@ ALTER SEQUENCE qualified_name seqoptlist {
  ;
 
 optseqoptlist:
+    error optseqoptlist { $$ = $2; } |
 seqoptlist {
     $$ = new Optseqoptlist();
     $$->case_idx_ = CASE0;
@@ -5477,6 +5620,7 @@ seqoptlist {
  ;
 
 optparenthesizedseqoptlist:
+    error optparenthesizedseqoptlist { $$ = $2; } |
 OP_LP seqoptlist OP_RP {
     $$ = new Optparenthesizedseqoptlist();
     $$->case_idx_ = CASE0;
@@ -5489,6 +5633,7 @@ OP_LP seqoptlist OP_RP {
  ;
 
 seqoptlist:
+    error seqoptlist { $$ = $2; } |
 seqoptelem {
     $$ = new Seqoptlist();
     $$->case_idx_ = CASE0;
@@ -5503,6 +5648,7 @@ seqoptelem {
  ;
 
 seqoptelem:
+    error seqoptelem { $$ = $2; } |
 AS simpletypename {
     $$ = new Seqoptelem();
     $$->case_idx_ = CASE0;
@@ -5574,6 +5720,7 @@ AS simpletypename {
  ;
 
 opt_by:
+    error opt_by { $$ = $2; } |
 BY {
     $$ = new OptBy();
     $$->case_idx_ = CASE0;
@@ -5585,6 +5732,7 @@ BY {
  ;
 
 numericonly:
+    error numericonly { $$ = $2; } |
 fconst {
     $$ = new Numericonly();
     $$->case_idx_ = CASE0;
@@ -5608,6 +5756,7 @@ fconst {
  ;
 
 numericonly_list:
+    error numericonly_list { $$ = $2; } |
 numericonly {
     $$ = new NumericonlyList();
     $$->case_idx_ = CASE0;
@@ -5622,6 +5771,7 @@ numericonly {
  ;
 
 createplangstmt:
+    error createplangstmt { $$ = $2; } |
 CREATE opt_or_replace opt_trusted opt_procedural LANGUAGE name {
     $$ = new Createplangstmt();
     $$->case_idx_ = CASE0;
@@ -5644,6 +5794,7 @@ CREATE opt_or_replace opt_trusted opt_procedural LANGUAGE name {
  ;
 
 opt_trusted:
+    error opt_trusted { $$ = $2; } |
 TRUSTED {
     $$ = new OptTrusted();
     $$->case_idx_ = CASE0;
@@ -5655,6 +5806,7 @@ TRUSTED {
  ;
 
 handler_name:
+    error handler_name { $$ = $2; } |
 name {
     $$ = new HandlerName();
     $$->case_idx_ = CASE0;
@@ -5669,6 +5821,7 @@ name {
  ;
 
 opt_inline_handler:
+    error opt_inline_handler { $$ = $2; } |
 INLINE handler_name {
     $$ = new OptInlineHandler();
     $$->case_idx_ = CASE0;
@@ -5681,6 +5834,7 @@ INLINE handler_name {
  ;
 
 validator_clause:
+    error validator_clause { $$ = $2; } |
 VALIDATOR handler_name {
     $$ = new ValidatorClause();
     $$->case_idx_ = CASE0;
@@ -5693,6 +5847,7 @@ VALIDATOR handler_name {
  ;
 
 opt_validator:
+    error opt_validator { $$ = $2; } |
 validator_clause {
     $$ = new OptValidator();
     $$->case_idx_ = CASE0;
@@ -5705,6 +5860,7 @@ validator_clause {
  ;
 
 opt_procedural:
+    error opt_procedural { $$ = $2; } |
 PROCEDURAL {
     $$ = new OptProcedural();
     $$->case_idx_ = CASE0;
@@ -5716,6 +5872,7 @@ PROCEDURAL {
  ;
 
 createtablespacestmt:
+    error createtablespacestmt { $$ = $2; } |
 CREATE TABLESPACE name opttablespaceowner LOCATION sconst opt_reloptions {
     $$ = new Createtablespacestmt();
     $$->case_idx_ = CASE0;
@@ -5743,6 +5900,7 @@ CREATE TABLESPACE name opttablespaceowner LOCATION sconst opt_reloptions {
  ;
 
 opttablespaceowner:
+    error opttablespaceowner { $$ = $2; } |
 OWNER rolespec {
     $$ = new Opttablespaceowner();
     $$->case_idx_ = CASE0;
@@ -5755,6 +5913,7 @@ OWNER rolespec {
  ;
 
 droptablespacestmt:
+    error droptablespacestmt { $$ = $2; } |
 DROP TABLESPACE name {
     $$ = new Droptablespacestmt();
     $$->case_idx_ = CASE0;
@@ -5768,6 +5927,7 @@ DROP TABLESPACE name {
  ;
 
 createextensionstmt:
+    error createextensionstmt { $$ = $2; } |
 CREATE EXTENSION name opt_with create_extension_opt_list {
     $$ = new Createextensionstmt();
     $$->case_idx_ = CASE0;
@@ -5817,6 +5977,7 @@ CREATE EXTENSION name opt_with create_extension_opt_list {
  ;
 
 create_extension_opt_list:
+    error create_extension_opt_list { $$ = $2; } |
 create_extension_opt_list create_extension_opt_item {
     $$ = new CreateExtensionOptList();
     $$->case_idx_ = CASE0;
@@ -5830,6 +5991,7 @@ create_extension_opt_list create_extension_opt_item {
  ;
 
 create_extension_opt_item:
+    error create_extension_opt_item { $$ = $2; } |
 SCHEMA name {
     $$ = new CreateExtensionOptItem();
     $$->case_idx_ = CASE0;
@@ -5852,6 +6014,7 @@ SCHEMA name {
  ;
 
 alterextensionstmt:
+    error alterextensionstmt { $$ = $2; } |
 ALTER EXTENSION name UPDATE alter_extension_opt_list {
     $$ = new Alterextensionstmt();
     $$->case_idx_ = CASE0;
@@ -5861,6 +6024,7 @@ ALTER EXTENSION name UPDATE alter_extension_opt_list {
  ;
 
 alter_extension_opt_list:
+    error alter_extension_opt_list { $$ = $2; } |
 alter_extension_opt_list alter_extension_opt_item {
     $$ = new AlterExtensionOptList();
     $$->case_idx_ = CASE0;
@@ -5874,6 +6038,7 @@ alter_extension_opt_list alter_extension_opt_item {
  ;
 
 alter_extension_opt_item:
+    error alter_extension_opt_item { $$ = $2; } |
 TO nonreservedword_or_sconst {
     $$ = new AlterExtensionOptItem();
     $$->case_idx_ = CASE0;
@@ -5882,6 +6047,7 @@ TO nonreservedword_or_sconst {
  ;
 
 alterextensioncontentsstmt:
+    error alterextensioncontentsstmt { $$ = $2; } |
 ALTER EXTENSION name add_drop object_type_name name {
     $$ = new Alterextensioncontentsstmt();
     $$->case_idx_ = CASE0;
@@ -5982,6 +6148,7 @@ ALTER EXTENSION name add_drop object_type_name name {
  ;
 
 createfdwstmt:
+    error createfdwstmt { $$ = $2; } |
 CREATE FOREIGN DATA WRAPPER name opt_fdw_options create_generic_options {
     $$ = new Createfdwstmt();
     $$->case_idx_ = CASE0;
@@ -6008,6 +6175,7 @@ CREATE FOREIGN DATA WRAPPER name opt_fdw_options create_generic_options {
  ;
 
 fdw_option:
+    error fdw_option { $$ = $2; } |
 HANDLER handler_name {
     $$ = new FdwOption();
     $$->case_idx_ = CASE0;
@@ -6029,6 +6197,7 @@ HANDLER handler_name {
  ;
 
 fdw_options:
+    error fdw_options { $$ = $2; } |
 fdw_option {
     $$ = new FdwOptions();
     $$->case_idx_ = CASE0;
@@ -6043,6 +6212,7 @@ fdw_option {
  ;
 
 opt_fdw_options:
+    error opt_fdw_options { $$ = $2; } |
 fdw_options {
     $$ = new OptFdwOptions();
     $$->case_idx_ = CASE0;
@@ -6055,6 +6225,7 @@ fdw_options {
  ;
 
 alterfdwstmt:
+    error alterfdwstmt { $$ = $2; } |
 ALTER FOREIGN DATA WRAPPER name opt_fdw_options alter_generic_options {
     $$ = new Alterfdwstmt();
     $$->case_idx_ = CASE0;
@@ -6071,6 +6242,7 @@ ALTER FOREIGN DATA WRAPPER name opt_fdw_options alter_generic_options {
  ;
 
 create_generic_options:
+    error create_generic_options { $$ = $2; } |
 OPTIONS OP_LP generic_option_list OP_RP {
     $$ = new CreateGenericOptions();
     $$->case_idx_ = CASE0;
@@ -6083,6 +6255,7 @@ OPTIONS OP_LP generic_option_list OP_RP {
  ;
 
 generic_option_list:
+    error generic_option_list { $$ = $2; } |
 generic_option_elem {
     $$ = new GenericOptionList();
     $$->case_idx_ = CASE0;
@@ -6097,6 +6270,7 @@ generic_option_elem {
  ;
 
 alter_generic_options:
+    error alter_generic_options { $$ = $2; } |
 OPTIONS    OP_LP alter_generic_option_list OP_RP {
     $$ = new AlterGenericOptions();
     $$->case_idx_ = CASE0;
@@ -6105,6 +6279,7 @@ OPTIONS    OP_LP alter_generic_option_list OP_RP {
  ;
 
 alter_generic_option_list:
+    error alter_generic_option_list { $$ = $2; } |
 alter_generic_option_elem {
     $$ = new AlterGenericOptionList();
     $$->case_idx_ = CASE0;
@@ -6119,6 +6294,7 @@ alter_generic_option_elem {
  ;
 
 alter_generic_option_elem:
+    error alter_generic_option_elem { $$ = $2; } |
 generic_option_elem {
     $$ = new AlterGenericOptionElem();
     $$->case_idx_ = CASE0;
@@ -6142,6 +6318,7 @@ generic_option_elem {
  ;
 
 generic_option_elem:
+    error generic_option_elem { $$ = $2; } |
 generic_option_name generic_option_arg {
     $$ = new GenericOptionElem();
     $$->case_idx_ = CASE0;
@@ -6151,6 +6328,7 @@ generic_option_name generic_option_arg {
  ;
 
 generic_option_name:
+    error generic_option_name { $$ = $2; } |
 collabel {
     $$ = new GenericOptionName();
     $$->case_idx_ = CASE0;
@@ -6159,6 +6337,7 @@ collabel {
  ;
 
 generic_option_arg:
+    error generic_option_arg { $$ = $2; } |
 sconst {
     $$ = new GenericOptionArg();
     $$->case_idx_ = CASE0;
@@ -6167,6 +6346,7 @@ sconst {
  ;
 
 createforeignserverstmt:
+    error createforeignserverstmt { $$ = $2; } |
 CREATE SERVER name opt_type opt_foreign_server_version FOREIGN DATA WRAPPER name create_generic_options {
     $$ = new Createforeignserverstmt();
     $$->case_idx_ = CASE0;
@@ -6220,6 +6400,7 @@ CREATE SERVER name opt_type opt_foreign_server_version FOREIGN DATA WRAPPER name
  ;
 
 opt_type:
+    error opt_type { $$ = $2; } |
 TYPE sconst {
     $$ = new OptType();
     $$->case_idx_ = CASE0;
@@ -6232,6 +6413,7 @@ TYPE sconst {
  ;
 
 foreign_server_version:
+    error foreign_server_version { $$ = $2; } |
 VERSION sconst {
     $$ = new ForeignServerVersion();
     $$->case_idx_ = CASE0;
@@ -6244,6 +6426,7 @@ VERSION sconst {
  ;
 
 opt_foreign_server_version:
+    error opt_foreign_server_version { $$ = $2; } |
 foreign_server_version {
     $$ = new OptForeignServerVersion();
     $$->case_idx_ = CASE0;
@@ -6256,6 +6439,7 @@ foreign_server_version {
  ;
 
 alterforeignserverstmt:
+    error alterforeignserverstmt { $$ = $2; } |
 ALTER SERVER name foreign_server_version alter_generic_options {
     $$ = new Alterforeignserverstmt();
     $$->case_idx_ = CASE0;
@@ -6278,6 +6462,7 @@ ALTER SERVER name foreign_server_version alter_generic_options {
  ;
 
 createforeigntablestmt:
+    error createforeigntablestmt { $$ = $2; } |
 CREATE FOREIGN TABLE qualified_name OP_LP opttableelementlist OP_RP optinherit SERVER name create_generic_options {
     $$ = new Createforeigntablestmt();
     $$->case_idx_ = CASE0;
@@ -6383,6 +6568,7 @@ CREATE FOREIGN TABLE qualified_name OP_LP opttableelementlist OP_RP optinherit S
  ;
 
 importforeignschemastmt:
+    error importforeignschemastmt { $$ = $2; } |
 IMPORT FOREIGN SCHEMA name import_qualification FROM SERVER name INTO name create_generic_options {
     $$ = new Importforeignschemastmt();
     $$->case_idx_ = CASE0;
@@ -6395,6 +6581,7 @@ IMPORT FOREIGN SCHEMA name import_qualification FROM SERVER name INTO name creat
  ;
 
 import_qualification_type:
+    error import_qualification_type { $$ = $2; } |
 LIMIT TO {
     $$ = new ImportQualificationType();
     $$->case_idx_ = CASE0;
@@ -6406,6 +6593,7 @@ LIMIT TO {
  ;
 
 import_qualification:
+    error import_qualification { $$ = $2; } |
 import_qualification_type OP_LP relation_expr_list OP_RP {
     $$ = new ImportQualification();
     $$->case_idx_ = CASE0;
@@ -6419,6 +6607,7 @@ import_qualification_type OP_LP relation_expr_list OP_RP {
  ;
 
 createusermappingstmt:
+    error createusermappingstmt { $$ = $2; } |
 CREATE USER MAPPING FOR auth_ident SERVER name create_generic_options {
     $$ = new Createusermappingstmt();
     $$->case_idx_ = CASE0;
@@ -6468,6 +6657,7 @@ CREATE USER MAPPING FOR auth_ident SERVER name create_generic_options {
  ;
 
 auth_ident:
+    error auth_ident { $$ = $2; } |
 rolespec {
     $$ = new AuthIdent();
     $$->case_idx_ = CASE0;
@@ -6480,6 +6670,7 @@ rolespec {
  ;
 
 dropusermappingstmt:
+    error dropusermappingstmt { $$ = $2; } |
 DROP USER MAPPING FOR auth_ident SERVER name {
     $$ = new Dropusermappingstmt();
     $$->case_idx_ = CASE0;
@@ -6495,6 +6686,7 @@ DROP USER MAPPING FOR auth_ident SERVER name {
  ;
 
 alterusermappingstmt:
+    error alterusermappingstmt { $$ = $2; } |
 ALTER USER MAPPING FOR auth_ident SERVER name alter_generic_options {
     $$ = new Alterusermappingstmt();
     $$->case_idx_ = CASE0;
@@ -6505,6 +6697,7 @@ ALTER USER MAPPING FOR auth_ident SERVER name alter_generic_options {
  ;
 
 createpolicystmt:
+    error createpolicystmt { $$ = $2; } |
 CREATE POLICY name ON qualified_name rowsecuritydefaultpermissive rowsecuritydefaultforcmd rowsecuritydefaulttorole rowsecurityoptionalexpr rowsecurityoptionalwithcheck {
     $$ = new Createpolicystmt();
     $$->case_idx_ = CASE0;
@@ -6535,6 +6728,7 @@ CREATE POLICY name ON qualified_name rowsecuritydefaultpermissive rowsecuritydef
  ;
 
 alterpolicystmt:
+    error alterpolicystmt { $$ = $2; } |
 ALTER POLICY name ON qualified_name rowsecurityoptionaltorole rowsecurityoptionalexpr rowsecurityoptionalwithcheck {
     $$ = new Alterpolicystmt();
     $$->case_idx_ = CASE0;
@@ -6547,6 +6741,7 @@ ALTER POLICY name ON qualified_name rowsecurityoptionaltorole rowsecurityoptiona
  ;
 
 rowsecurityoptionalexpr:
+    error rowsecurityoptionalexpr { $$ = $2; } |
 USING OP_LP a_expr OP_RP {
     $$ = new Rowsecurityoptionalexpr();
     $$->case_idx_ = CASE0;
@@ -6559,6 +6754,7 @@ USING OP_LP a_expr OP_RP {
  ;
 
 rowsecurityoptionalwithcheck:
+    error rowsecurityoptionalwithcheck { $$ = $2; } |
 WITH CHECK OP_LP a_expr OP_RP {
     $$ = new Rowsecurityoptionalwithcheck();
     $$->case_idx_ = CASE0;
@@ -6571,6 +6767,7 @@ WITH CHECK OP_LP a_expr OP_RP {
  ;
 
 rowsecuritydefaulttorole:
+    error rowsecuritydefaulttorole { $$ = $2; } |
 TO role_list {
     $$ = new Rowsecuritydefaulttorole();
     $$->case_idx_ = CASE0;
@@ -6583,6 +6780,7 @@ TO role_list {
  ;
 
 rowsecurityoptionaltorole:
+    error rowsecurityoptionaltorole { $$ = $2; } |
 TO role_list {
     $$ = new Rowsecurityoptionaltorole();
     $$->case_idx_ = CASE0;
@@ -6595,6 +6793,7 @@ TO role_list {
  ;
 
 rowsecuritydefaultpermissive:
+    error rowsecuritydefaultpermissive { $$ = $2; } |
 AS ident {
     $$ = new Rowsecuritydefaultpermissive();
     $$->case_idx_ = CASE0;
@@ -6607,6 +6806,7 @@ AS ident {
  ;
 
 rowsecuritydefaultforcmd:
+    error rowsecuritydefaultforcmd { $$ = $2; } |
 FOR row_security_cmd {
     $$ = new Rowsecuritydefaultforcmd();
     $$->case_idx_ = CASE0;
@@ -6619,6 +6819,7 @@ FOR row_security_cmd {
  ;
 
 row_security_cmd:
+    error row_security_cmd { $$ = $2; } |
 ALL {
     $$ = new RowSecurityCmd();
     $$->case_idx_ = CASE0;
@@ -6642,6 +6843,7 @@ ALL {
  ;
 
 createamstmt:
+    error createamstmt { $$ = $2; } |
 CREATE ACCESS METHOD name TYPE am_type HANDLER handler_name {
     $$ = new Createamstmt();
     $$->case_idx_ = CASE0;
@@ -6652,6 +6854,7 @@ CREATE ACCESS METHOD name TYPE am_type HANDLER handler_name {
  ;
 
 am_type:
+    error am_type { $$ = $2; } |
 INDEX {
     $$ = new AmType();
     $$->case_idx_ = CASE0;
@@ -6663,6 +6866,7 @@ INDEX {
  ;
 
 createtrigstmt:
+    error createtrigstmt { $$ = $2; } |
 CREATE opt_or_replace TRIGGER name triggeractiontime triggerevents ON qualified_name triggerreferencing triggerforspec triggerwhen EXECUTE function_or_procedure func_name OP_LP triggerfuncargs OP_RP {
     $$ = new Createtrigstmt();
     $$->case_idx_ = CASE0;
@@ -6727,6 +6931,7 @@ CREATE opt_or_replace TRIGGER name triggeractiontime triggerevents ON qualified_
  ;
 
 triggeractiontime:
+    error triggeractiontime { $$ = $2; } |
 BEFORE {
     $$ = new Triggeractiontime();
     $$->case_idx_ = CASE0;
@@ -6742,6 +6947,7 @@ BEFORE {
  ;
 
 triggerevents:
+    error triggerevents { $$ = $2; } |
 triggeroneevent {
     $$ = new Triggerevents();
     $$->case_idx_ = CASE0;
@@ -6756,6 +6962,7 @@ triggeroneevent {
  ;
 
 triggeroneevent:
+    error triggeroneevent { $$ = $2; } |
 INSERT {
     $$ = new Triggeroneevent();
     $$->case_idx_ = CASE0;
@@ -6780,6 +6987,7 @@ INSERT {
  ;
 
 triggerreferencing:
+    error triggerreferencing { $$ = $2; } |
 REFERENCING triggertransitions {
     $$ = new Triggerreferencing();
     $$->case_idx_ = CASE0;
@@ -6792,6 +7000,7 @@ REFERENCING triggertransitions {
  ;
 
 triggertransitions:
+    error triggertransitions { $$ = $2; } |
 triggertransition {
     $$ = new Triggertransitions();
     $$->case_idx_ = CASE0;
@@ -6806,6 +7015,7 @@ triggertransition {
  ;
 
 triggertransition:
+    error triggertransition { $$ = $2; } |
 transitionoldornew transitionrowortable opt_as transitionrelname {
     $$ = new Triggertransition();
     $$->case_idx_ = CASE0;
@@ -6817,6 +7027,7 @@ transitionoldornew transitionrowortable opt_as transitionrelname {
  ;
 
 transitionoldornew:
+    error transitionoldornew { $$ = $2; } |
 NEW {
     $$ = new Transitionoldornew();
     $$->case_idx_ = CASE0;
@@ -6828,6 +7039,7 @@ NEW {
  ;
 
 transitionrowortable:
+    error transitionrowortable { $$ = $2; } |
 TABLE {
     $$ = new Transitionrowortable();
     $$->case_idx_ = CASE0;
@@ -6839,6 +7051,7 @@ TABLE {
  ;
 
 transitionrelname:
+    error transitionrelname { $$ = $2; } |
 colid {
     $$ = new Transitionrelname();
     $$->case_idx_ = CASE0;
@@ -6847,6 +7060,7 @@ colid {
  ;
 
 triggerforspec:
+    error triggerforspec { $$ = $2; } |
 FOR triggerforopteach triggerforyype {
     $$ = new Triggerforspec();
     $$->case_idx_ = CASE0;
@@ -6860,6 +7074,7 @@ FOR triggerforopteach triggerforyype {
  ;
 
 triggerforopteach:
+    error triggerforopteach { $$ = $2; } |
 EACH {
     $$ = new Triggerforopteach();
     $$->case_idx_ = CASE0;
@@ -6871,6 +7086,7 @@ EACH {
  ;
 
 triggerforyype:
+    error triggerforyype { $$ = $2; } |
 ROW {
     $$ = new Triggerforyype();
     $$->case_idx_ = CASE0;
@@ -6882,6 +7098,7 @@ ROW {
  ;
 
 triggerwhen:
+    error triggerwhen { $$ = $2; } |
 WHEN OP_LP a_expr OP_RP {
     $$ = new Triggerwhen();
     $$->case_idx_ = CASE0;
@@ -6894,6 +7111,7 @@ WHEN OP_LP a_expr OP_RP {
  ;
 
 function_or_procedure:
+    error function_or_procedure { $$ = $2; } |
 FUNCTION {
     $$ = new FunctionOrProcedure();
     $$->case_idx_ = CASE0;
@@ -6905,6 +7123,7 @@ FUNCTION {
  ;
 
 triggerfuncargs:
+    error triggerfuncargs { $$ = $2; } |
 triggerfuncarg {
     $$ = new Triggerfuncargs();
     $$->case_idx_ = CASE0;
@@ -6923,6 +7142,7 @@ triggerfuncarg {
  ;
 
 triggerfuncarg:
+    error triggerfuncarg { $$ = $2; } |
 iconst {
     $$ = new Triggerfuncarg();
     $$->case_idx_ = CASE0;
@@ -6946,6 +7166,7 @@ iconst {
  ;
 
 optconstrfromtable:
+    error optconstrfromtable { $$ = $2; } |
 FROM qualified_name {
     $$ = new Optconstrfromtable();
     $$->case_idx_ = CASE0;
@@ -6958,6 +7179,7 @@ FROM qualified_name {
  ;
 
 constraintattributespec:
+    error constraintattributespec { $$ = $2; } |
  {
     $$ = new Constraintattributespec();
     $$->case_idx_ = CASE0;
@@ -6971,6 +7193,7 @@ constraintattributespec:
  ;
 
 constraintattributeelem:
+    error constraintattributeelem { $$ = $2; } |
 NOT DEFERRABLE {
     $$ = new Constraintattributeelem();
     $$->case_idx_ = CASE0;
@@ -6998,6 +7221,7 @@ NOT DEFERRABLE {
  ;
 
 createeventtrigstmt:
+    error createeventtrigstmt { $$ = $2; } |
 CREATE EVENT TRIGGER name ON collabel EXECUTE function_or_procedure func_name OP_LP OP_RP {
     $$ = new Createeventtrigstmt();
     $$->case_idx_ = CASE0;
@@ -7050,6 +7274,7 @@ CREATE EVENT TRIGGER name ON collabel EXECUTE function_or_procedure func_name OP
  ;
 
 event_trigger_when_list:
+    error event_trigger_when_list { $$ = $2; } |
 event_trigger_when_item {
     $$ = new EventTriggerWhenList();
     $$->case_idx_ = CASE0;
@@ -7064,6 +7289,7 @@ event_trigger_when_item {
  ;
 
 event_trigger_when_item:
+    error event_trigger_when_item { $$ = $2; } |
 colid IN OP_LP event_trigger_value_list OP_RP {
     $$ = new EventTriggerWhenItem();
     $$->case_idx_ = CASE0;
@@ -7073,6 +7299,7 @@ colid IN OP_LP event_trigger_value_list OP_RP {
  ;
 
 event_trigger_value_list:
+    error event_trigger_value_list { $$ = $2; } |
 sconst {
     $$ = new EventTriggerValueList();
     $$->case_idx_ = CASE0;
@@ -7087,6 +7314,7 @@ sconst {
  ;
 
 altereventtrigstmt:
+    error altereventtrigstmt { $$ = $2; } |
 ALTER EVENT TRIGGER name enable_trigger {
     $$ = new Altereventtrigstmt();
     $$->case_idx_ = CASE0;
@@ -7096,6 +7324,7 @@ ALTER EVENT TRIGGER name enable_trigger {
  ;
 
 enable_trigger:
+    error enable_trigger { $$ = $2; } |
 ENABLE {
     $$ = new EnableTrigger();
     $$->case_idx_ = CASE0;
@@ -7115,6 +7344,7 @@ ENABLE {
  ;
 
 createassertionstmt:
+    error createassertionstmt { $$ = $2; } |
 CREATE ASSERTION any_name CHECK OP_LP a_expr OP_RP constraintattributespec {
     $$ = new Createassertionstmt();
     $$->case_idx_ = CASE0;
@@ -7141,6 +7371,7 @@ CREATE ASSERTION any_name CHECK OP_LP a_expr OP_RP constraintattributespec {
  ;
 
 definestmt:
+    error definestmt { $$ = $2; } |
 CREATE opt_or_replace AGGREGATE func_name aggr_args definition {
     $$ = new Definestmt();
     $$->case_idx_ = CASE0;
@@ -7242,6 +7473,7 @@ CREATE opt_or_replace AGGREGATE func_name aggr_args definition {
  ;
 
 definition:
+    error definition { $$ = $2; } |
 OP_LP def_list OP_RP {
     $$ = new Definition();
     $$->case_idx_ = CASE0;
@@ -7250,6 +7482,7 @@ OP_LP def_list OP_RP {
  ;
 
 def_list:
+    error def_list { $$ = $2; } |
 def_elem {
     $$ = new DefList();
     $$->case_idx_ = CASE0;
@@ -7264,6 +7497,7 @@ def_elem {
  ;
 
 def_elem:
+    error def_elem { $$ = $2; } |
 collabel OP_EQUAL def_arg {
     $$ = new DefElem();
     $$->case_idx_ = CASE0;
@@ -7278,6 +7512,7 @@ collabel OP_EQUAL def_arg {
  ;
 
 def_arg:
+    error def_arg { $$ = $2; } |
 func_type {
     $$ = new DefArg();
     $$->case_idx_ = CASE0;
@@ -7310,6 +7545,7 @@ func_type {
  ;
 
 old_aggr_definition:
+    error old_aggr_definition { $$ = $2; } |
 OP_LP old_aggr_list OP_RP {
     $$ = new OldAggrDefinition();
     $$->case_idx_ = CASE0;
@@ -7318,6 +7554,7 @@ OP_LP old_aggr_list OP_RP {
  ;
 
 old_aggr_list:
+    error old_aggr_list { $$ = $2; } |
 old_aggr_elem {
     $$ = new OldAggrList();
     $$->case_idx_ = CASE0;
@@ -7332,6 +7569,7 @@ old_aggr_elem {
  ;
 
 old_aggr_elem:
+    error old_aggr_elem { $$ = $2; } |
 ident OP_EQUAL def_arg {
     $$ = new OldAggrElem();
     $$->case_idx_ = CASE0;
@@ -7341,6 +7579,7 @@ ident OP_EQUAL def_arg {
  ;
 
 opt_enum_val_list:
+    error opt_enum_val_list { $$ = $2; } |
 enum_val_list {
     $$ = new OptEnumValList();
     $$->case_idx_ = CASE0;
@@ -7353,6 +7592,7 @@ enum_val_list {
  ;
 
 enum_val_list:
+    error enum_val_list { $$ = $2; } |
 sconst {
     $$ = new EnumValList();
     $$->case_idx_ = CASE0;
@@ -7367,6 +7607,7 @@ sconst {
  ;
 
 alterenumstmt:
+    error alterenumstmt { $$ = $2; } |
 ALTER TYPE any_name ADD VALUE opt_if_not_exists sconst {
     $$ = new Alterenumstmt();
     $$->case_idx_ = CASE0;
@@ -7400,6 +7641,7 @@ ALTER TYPE any_name ADD VALUE opt_if_not_exists sconst {
  ;
 
 opt_if_not_exists:
+    error opt_if_not_exists { $$ = $2; } |
 IF NOT EXISTS {
     $$ = new OptIfNotExists();
     $$->case_idx_ = CASE0;
@@ -7411,6 +7653,7 @@ IF NOT EXISTS {
  ;
 
 createopclassstmt:
+    error createopclassstmt { $$ = $2; } |
 CREATE OPERATOR CLASS any_name opt_default FOR TYPE typename USING name opt_opfamily AS opclass_item_list {
     $$ = new Createopclassstmt();
     $$->case_idx_ = CASE0;
@@ -7424,6 +7667,7 @@ CREATE OPERATOR CLASS any_name opt_default FOR TYPE typename USING name opt_opfa
  ;
 
 opclass_item_list:
+    error opclass_item_list { $$ = $2; } |
 opclass_item {
     $$ = new OpclassItemList();
     $$->case_idx_ = CASE0;
@@ -7438,6 +7682,7 @@ opclass_item {
  ;
 
 opclass_item:
+    error opclass_item { $$ = $2; } |
 OPERATOR iconst any_operator opclass_purpose opt_recheck {
     $$ = new OpclassItem();
     $$->case_idx_ = CASE0;
@@ -7475,6 +7720,7 @@ OPERATOR iconst any_operator opclass_purpose opt_recheck {
  ;
 
 opt_default:
+    error opt_default { $$ = $2; } |
 DEFAULT {
     $$ = new OptDefault();
     $$->case_idx_ = CASE0;
@@ -7486,6 +7732,7 @@ DEFAULT {
  ;
 
 opt_opfamily:
+    error opt_opfamily { $$ = $2; } |
 FAMILY any_name {
     $$ = new OptOpfamily();
     $$->case_idx_ = CASE0;
@@ -7498,6 +7745,7 @@ FAMILY any_name {
  ;
 
 opclass_purpose:
+    error opclass_purpose { $$ = $2; } |
 FOR SEARCH {
     $$ = new OpclassPurpose();
     $$->case_idx_ = CASE0;
@@ -7514,6 +7762,7 @@ FOR SEARCH {
  ;
 
 opt_recheck:
+    error opt_recheck { $$ = $2; } |
 RECHECK {
     $$ = new OptRecheck();
     $$->case_idx_ = CASE0;
@@ -7525,6 +7774,7 @@ RECHECK {
  ;
 
 createopfamilystmt:
+    error createopfamilystmt { $$ = $2; } |
 CREATE OPERATOR FAMILY any_name USING name {
     $$ = new Createopfamilystmt();
     $$->case_idx_ = CASE0;
@@ -7534,6 +7784,7 @@ CREATE OPERATOR FAMILY any_name USING name {
  ;
 
 alteropfamilystmt:
+    error alteropfamilystmt { $$ = $2; } |
 ALTER OPERATOR FAMILY any_name USING name ADD opclass_item_list {
     $$ = new Alteropfamilystmt();
     $$->case_idx_ = CASE0;
@@ -7551,6 +7802,7 @@ ALTER OPERATOR FAMILY any_name USING name ADD opclass_item_list {
  ;
 
 opclass_drop_list:
+    error opclass_drop_list { $$ = $2; } |
 opclass_drop {
     $$ = new OpclassDropList();
     $$->case_idx_ = CASE0;
@@ -7565,6 +7817,7 @@ opclass_drop {
  ;
 
 opclass_drop:
+    error opclass_drop { $$ = $2; } |
 OPERATOR iconst OP_LP type_list OP_RP {
     $$ = new OpclassDrop();
     $$->case_idx_ = CASE0;
@@ -7580,6 +7833,7 @@ OPERATOR iconst OP_LP type_list OP_RP {
  ;
 
 dropopclassstmt:
+    error dropopclassstmt { $$ = $2; } |
 DROP OPERATOR CLASS any_name USING name opt_drop_behavior {
     $$ = new Dropopclassstmt();
     $$->case_idx_ = CASE0;
@@ -7597,6 +7851,7 @@ DROP OPERATOR CLASS any_name USING name opt_drop_behavior {
  ;
 
 dropopfamilystmt:
+    error dropopfamilystmt { $$ = $2; } |
 DROP OPERATOR FAMILY any_name USING name opt_drop_behavior {
     $$ = new Dropopfamilystmt();
     $$->case_idx_ = CASE0;
@@ -7614,6 +7869,7 @@ DROP OPERATOR FAMILY any_name USING name opt_drop_behavior {
  ;
 
 dropownedstmt:
+    error dropownedstmt { $$ = $2; } |
 DROP OWNED BY role_list opt_drop_behavior {
     $$ = new Dropownedstmt();
     $$->case_idx_ = CASE0;
@@ -7623,6 +7879,7 @@ DROP OWNED BY role_list opt_drop_behavior {
  ;
 
 reassignownedstmt:
+    error reassignownedstmt { $$ = $2; } |
 REASSIGN OWNED BY role_list TO rolespec {
     $$ = new Reassignownedstmt();
     $$->case_idx_ = CASE0;
@@ -7632,6 +7889,7 @@ REASSIGN OWNED BY role_list TO rolespec {
  ;
 
 dropstmt:
+    error dropstmt { $$ = $2; } |
 DROP object_type_any_name IF EXISTS any_name_list opt_drop_behavior {
     $$ = new Dropstmt();
     $$->case_idx_ = CASE0;
@@ -7715,6 +7973,7 @@ DROP object_type_any_name IF EXISTS any_name_list opt_drop_behavior {
  ;
 
 object_type_any_name:
+    error object_type_any_name { $$ = $2; } |
 TABLE {
     $$ = new ObjectTypeAnyName();
     $$->case_idx_ = CASE0;
@@ -7770,6 +8029,7 @@ TABLE {
  ;
 
 object_type_name:
+    error object_type_name { $$ = $2; } |
 drop_type_name {
     $$ = new ObjectTypeName();
     $$->case_idx_ = CASE0;
@@ -7794,6 +8054,7 @@ drop_type_name {
  ;
 
 drop_type_name:
+    error drop_type_name { $$ = $2; } |
 ACCESS METHOD {
     $$ = new DropTypeName();
     $$->case_idx_ = CASE0;
@@ -7830,6 +8091,7 @@ ACCESS METHOD {
  ;
 
 object_type_name_on_any_name:
+    error object_type_name_on_any_name { $$ = $2; } |
 POLICY {
     $$ = new ObjectTypeNameOnAnyName();
     $$->case_idx_ = CASE0;
@@ -7845,6 +8107,7 @@ POLICY {
  ;
 
 any_name_list:
+    error any_name_list { $$ = $2; } |
 any_name {
     $$ = new AnyNameList();
     $$->case_idx_ = CASE0;
@@ -7859,6 +8122,7 @@ any_name {
  ;
 
 any_name:
+    error any_name { $$ = $2; } |
 colid {
     $$ = new AnyName();
     $$->case_idx_ = CASE0;
@@ -7886,6 +8150,7 @@ colid {
  ;
 
 attrs:
+    error attrs { $$ = $2; } |
 OP_DOT attr_name {
     $$ = new Attrs();
     $$->case_idx_ = CASE0;
@@ -7900,6 +8165,7 @@ OP_DOT attr_name {
  ;
 
 type_name_list:
+    error type_name_list { $$ = $2; } |
 typename {
     $$ = new TypeNameList();
     $$->case_idx_ = CASE0;
@@ -7914,6 +8180,7 @@ typename {
  ;
 
 truncatestmt:
+    error truncatestmt { $$ = $2; } |
 TRUNCATE opt_table relation_expr_list opt_restart_seqs opt_drop_behavior {
     $$ = new Truncatestmt();
     $$->case_idx_ = CASE0;
@@ -7925,6 +8192,7 @@ TRUNCATE opt_table relation_expr_list opt_restart_seqs opt_drop_behavior {
  ;
 
 opt_restart_seqs:
+    error opt_restart_seqs { $$ = $2; } |
 CONTINUE IDENTITY {
     $$ = new OptRestartSeqs();
     $$->case_idx_ = CASE0;
@@ -7940,6 +8208,7 @@ CONTINUE IDENTITY {
  ;
 
 commentstmt:
+    error commentstmt { $$ = $2; } |
 COMMENT ON object_type_any_name any_name IS comment_text {
     $$ = new Commentstmt();
     $$->case_idx_ = CASE0;
@@ -8061,6 +8330,7 @@ COMMENT ON object_type_any_name any_name IS comment_text {
  ;
 
 comment_text:
+    error comment_text { $$ = $2; } |
 sconst {
     $$ = new CommentText();
     $$->case_idx_ = CASE0;
@@ -8073,6 +8343,7 @@ sconst {
  ;
 
 seclabelstmt:
+    error seclabelstmt { $$ = $2; } |
 SECURITY LABEL opt_provider ON object_type_any_name any_name IS security_label {
     $$ = new Seclabelstmt();
     $$->case_idx_ = CASE0;
@@ -8148,6 +8419,7 @@ SECURITY LABEL opt_provider ON object_type_any_name any_name IS security_label {
  ;
 
 opt_provider:
+    error opt_provider { $$ = $2; } |
 FOR nonreservedword_or_sconst {
     $$ = new OptProvider();
     $$->case_idx_ = CASE0;
@@ -8160,6 +8432,7 @@ FOR nonreservedword_or_sconst {
  ;
 
 security_label:
+    error security_label { $$ = $2; } |
 sconst {
     $$ = new SecurityLabel();
     $$->case_idx_ = CASE0;
@@ -8172,6 +8445,7 @@ sconst {
  ;
 
 fetchstmt:
+    error fetchstmt { $$ = $2; } |
 FETCH fetch_args {
     $$ = new Fetchstmt();
     $$->case_idx_ = CASE0;
@@ -8185,6 +8459,7 @@ FETCH fetch_args {
  ;
 
 fetch_args:
+    error fetch_args { $$ = $2; } |
 cursor_name {
     $$ = new FetchArgs();
     $$->case_idx_ = CASE0;
@@ -8288,6 +8563,7 @@ cursor_name {
  ;
 
 from_in:
+    error from_in { $$ = $2; } |
 FROM {
     $$ = new FromIn();
     $$->case_idx_ = CASE0;
@@ -8299,6 +8575,7 @@ FROM {
  ;
 
 opt_from_in:
+    error opt_from_in { $$ = $2; } |
 from_in {
     $$ = new OptFromIn();
     $$->case_idx_ = CASE0;
@@ -8311,6 +8588,7 @@ from_in {
  ;
 
 grantstmt:
+    error grantstmt { $$ = $2; } |
 GRANT privileges ON privilege_target TO grantee_list opt_grant_grant_option opt_granted_by {
     $$ = new Grantstmt();
     $$->case_idx_ = CASE0;
@@ -8323,6 +8601,7 @@ GRANT privileges ON privilege_target TO grantee_list opt_grant_grant_option opt_
  ;
 
 revokestmt:
+    error revokestmt { $$ = $2; } |
 REVOKE privileges ON privilege_target FROM grantee_list opt_granted_by opt_drop_behavior {
     $$ = new Revokestmt();
     $$->case_idx_ = CASE0;
@@ -8344,6 +8623,7 @@ REVOKE privileges ON privilege_target FROM grantee_list opt_granted_by opt_drop_
  ;
 
 privileges:
+    error privileges { $$ = $2; } |
 privilege_list {
     $$ = new Privileges();
     $$->case_idx_ = CASE0;
@@ -8370,6 +8650,7 @@ privilege_list {
  ;
 
 privilege_list:
+    error privilege_list { $$ = $2; } |
 privilege {
     $$ = new PrivilegeList();
     $$->case_idx_ = CASE0;
@@ -8384,6 +8665,7 @@ privilege {
  ;
 
 privilege:
+    error privilege { $$ = $2; } |
 SELECT opt_column_list {
     $$ = new Privilege();
     $$->case_idx_ = CASE0;
@@ -8408,6 +8690,7 @@ SELECT opt_column_list {
  ;
 
 privilege_target:
+    error privilege_target { $$ = $2; } |
 qualified_name_list {
     $$ = new PrivilegeTarget();
     $$->case_idx_ = CASE0;
@@ -8511,6 +8794,7 @@ qualified_name_list {
  ;
 
 grantee_list:
+    error grantee_list { $$ = $2; } |
 grantee {
     $$ = new GranteeList();
     $$->case_idx_ = CASE0;
@@ -8525,6 +8809,7 @@ grantee {
  ;
 
 grantee:
+    error grantee { $$ = $2; } |
 rolespec {
     $$ = new Grantee();
     $$->case_idx_ = CASE0;
@@ -8538,6 +8823,7 @@ rolespec {
  ;
 
 opt_grant_grant_option:
+    error opt_grant_grant_option { $$ = $2; } |
 WITH GRANT OPTION {
     $$ = new OptGrantGrantOption();
     $$->case_idx_ = CASE0;
@@ -8549,6 +8835,7 @@ WITH GRANT OPTION {
  ;
 
 grantrolestmt:
+    error grantrolestmt { $$ = $2; } |
 GRANT privilege_list TO role_list opt_grant_admin_option opt_granted_by {
     $$ = new Grantrolestmt();
     $$->case_idx_ = CASE0;
@@ -8560,6 +8847,7 @@ GRANT privilege_list TO role_list opt_grant_admin_option opt_granted_by {
  ;
 
 revokerolestmt:
+    error revokerolestmt { $$ = $2; } |
 REVOKE privilege_list FROM role_list opt_granted_by opt_drop_behavior {
     $$ = new Revokerolestmt();
     $$->case_idx_ = CASE0;
@@ -8579,6 +8867,7 @@ REVOKE privilege_list FROM role_list opt_granted_by opt_drop_behavior {
  ;
 
 opt_grant_admin_option:
+    error opt_grant_admin_option { $$ = $2; } |
 WITH ADMIN OPTION {
     $$ = new OptGrantAdminOption();
     $$->case_idx_ = CASE0;
@@ -8590,6 +8879,7 @@ WITH ADMIN OPTION {
  ;
 
 opt_granted_by:
+    error opt_granted_by { $$ = $2; } |
 GRANTED BY rolespec {
     $$ = new OptGrantedBy();
     $$->case_idx_ = CASE0;
@@ -8602,6 +8892,7 @@ GRANTED BY rolespec {
  ;
 
 alterdefaultprivilegesstmt:
+    error alterdefaultprivilegesstmt { $$ = $2; } |
 ALTER DEFAULT PRIVILEGES defacloptionlist defaclaction {
     $$ = new Alterdefaultprivilegesstmt();
     $$->case_idx_ = CASE0;
@@ -8611,6 +8902,7 @@ ALTER DEFAULT PRIVILEGES defacloptionlist defaclaction {
  ;
 
 defacloptionlist:
+    error defacloptionlist { $$ = $2; } |
 defacloptionlist defacloption {
     $$ = new Defacloptionlist();
     $$->case_idx_ = CASE0;
@@ -8624,6 +8916,7 @@ defacloptionlist defacloption {
  ;
 
 defacloption:
+    error defacloption { $$ = $2; } |
 IN SCHEMA name_list {
     $$ = new Defacloption();
     $$->case_idx_ = CASE0;
@@ -8642,6 +8935,7 @@ IN SCHEMA name_list {
  ;
 
 defaclaction:
+    error defaclaction { $$ = $2; } |
 GRANT privileges ON defacl_privilege_target TO grantee_list opt_grant_grant_option {
     $$ = new Defaclaction();
     $$->case_idx_ = CASE0;
@@ -8669,6 +8963,7 @@ GRANT privileges ON defacl_privilege_target TO grantee_list opt_grant_grant_opti
  ;
 
 defacl_privilege_target:
+    error defacl_privilege_target { $$ = $2; } |
 TABLES {
     $$ = new DefaclPrivilegeTarget();
     $$->case_idx_ = CASE0;
@@ -8696,6 +8991,7 @@ TABLES {
  ;
 
 indexstmt:
+    error indexstmt { $$ = $2; } |
 CREATE opt_unique INDEX opt_concurrently opt_index_name ON relation_expr access_method_clause OP_LP index_params OP_RP opt_include opt_reloptions opttablespace where_clause {
     $$ = new Indexstmt();
     $$->case_idx_ = CASE0;
@@ -8762,6 +9058,7 @@ CREATE opt_unique INDEX opt_concurrently opt_index_name ON relation_expr access_
  ;
 
 opt_unique:
+    error opt_unique { $$ = $2; } |
 UNIQUE {
     $$ = new OptUnique();
     $$->case_idx_ = CASE0;
@@ -8773,6 +9070,7 @@ UNIQUE {
  ;
 
 opt_concurrently:
+    error opt_concurrently { $$ = $2; } |
 CONCURRENTLY {
     $$ = new OptConcurrently();
     $$->case_idx_ = CASE0;
@@ -8784,6 +9082,7 @@ CONCURRENTLY {
  ;
 
 opt_index_name:
+    error opt_index_name { $$ = $2; } |
 name {
     $$ = new OptIndexName();
     $$->case_idx_ = CASE0;
@@ -8796,6 +9095,7 @@ name {
  ;
 
 access_method_clause:
+    error access_method_clause { $$ = $2; } |
 USING name {
     $$ = new AccessMethodClause();
     $$->case_idx_ = CASE0;
@@ -8808,6 +9108,7 @@ USING name {
  ;
 
 index_params:
+    error index_params { $$ = $2; } |
 index_elem {
     $$ = new IndexParams();
     $$->case_idx_ = CASE0;
@@ -8822,6 +9123,7 @@ index_elem {
  ;
 
 index_elem_options:
+    error index_elem_options { $$ = $2; } |
 opt_collate opt_class opt_asc_desc opt_nulls_order {
     $$ = new IndexElemOptions();
     $$->case_idx_ = CASE0;
@@ -8842,6 +9144,7 @@ opt_collate opt_class opt_asc_desc opt_nulls_order {
  ;
 
 index_elem:
+    error index_elem { $$ = $2; } |
 colid index_elem_options {
     $$ = new IndexElem();
     $$->case_idx_ = CASE0;
@@ -8863,6 +9166,7 @@ colid index_elem_options {
  ;
 
 opt_include:
+    error opt_include { $$ = $2; } |
 INCLUDE OP_LP index_including_params OP_RP {
     $$ = new OptInclude();
     $$->case_idx_ = CASE0;
@@ -8875,6 +9179,7 @@ INCLUDE OP_LP index_including_params OP_RP {
  ;
 
 index_including_params:
+    error index_including_params { $$ = $2; } |
 index_elem {
     $$ = new IndexIncludingParams();
     $$->case_idx_ = CASE0;
@@ -8889,6 +9194,7 @@ index_elem {
  ;
 
 opt_collate:
+    error opt_collate { $$ = $2; } |
 COLLATE any_name {
     $$ = new OptCollate();
     $$->case_idx_ = CASE0;
@@ -8901,6 +9207,7 @@ COLLATE any_name {
  ;
 
 opt_class:
+    error opt_class { $$ = $2; } |
 any_name {
     $$ = new OptClass();
     $$->case_idx_ = CASE0;
@@ -8913,6 +9220,7 @@ any_name {
  ;
 
 opt_asc_desc:
+    error opt_asc_desc { $$ = $2; } |
 ASC {
     $$ = new OptAscDesc();
     $$->case_idx_ = CASE0;
@@ -8928,6 +9236,7 @@ ASC {
  ;
 
 opt_nulls_order:
+    error opt_nulls_order { $$ = $2; } |
 NULLS_LA FIRST {
     $$ = new OptNullsOrder();
     $$->case_idx_ = CASE0;
@@ -8943,6 +9252,7 @@ NULLS_LA FIRST {
  ;
 
 createfunctionstmt:
+    error createfunctionstmt { $$ = $2; } |
 CREATE opt_or_replace FUNCTION func_name func_args_with_defaults RETURNS func_return opt_createfunc_opt_list opt_routine_body {
     $$ = new Createfunctionstmt();
     $$->case_idx_ = CASE0;
@@ -9048,6 +9358,7 @@ CREATE opt_or_replace FUNCTION func_name func_args_with_defaults RETURNS func_re
  ;
 
 opt_or_replace:
+    error opt_or_replace { $$ = $2; } |
 OR REPLACE {
     $$ = new OptOrReplace();
     $$->case_idx_ = CASE0;
@@ -9059,6 +9370,7 @@ OR REPLACE {
  ;
 
 func_args:
+    error func_args { $$ = $2; } |
 OP_LP func_args_list OP_RP {
     $$ = new FuncArgs();
     $$->case_idx_ = CASE0;
@@ -9071,6 +9383,7 @@ OP_LP func_args_list OP_RP {
  ;
 
 func_args_list:
+    error func_args_list { $$ = $2; } |
 func_arg {
     $$ = new FuncArgsList();
     $$->case_idx_ = CASE0;
@@ -9085,6 +9398,7 @@ func_arg {
  ;
 
 function_with_argtypes_list:
+    error function_with_argtypes_list { $$ = $2; } |
 function_with_argtypes {
     $$ = new FunctionWithArgtypesList();
     $$->case_idx_ = CASE0;
@@ -9099,6 +9413,7 @@ function_with_argtypes {
  ;
 
 procedure_with_argtypes_list:
+    error procedure_with_argtypes_list { $$ = $2; } |
 procedure_with_argtypes {
     $$ = new ProcedureWithArgtypesList();
     $$->case_idx_ = CASE0;
@@ -9113,6 +9428,7 @@ procedure_with_argtypes {
  ;
 
 function_with_argtypes:
+    error function_with_argtypes { $$ = $2; } |
 func_name func_args {
     $$ = new FunctionWithArgtypes();
     $$->case_idx_ = CASE0;
@@ -9127,6 +9443,7 @@ func_name func_args {
  ;
 
 function_with_argtypes_common:
+    error function_with_argtypes_common { $$ = $2; } |
 type_func_name_keyword {
     $$ = new FunctionWithArgtypesCommon();
     $$->case_idx_ = CASE0;
@@ -9146,6 +9463,7 @@ type_func_name_keyword {
  ;
 
 procedure_with_argtypes:
+    error procedure_with_argtypes { $$ = $2; } |
 func_name func_args {
     $$ = new ProcedureWithArgtypes();
     $$->case_idx_ = CASE0;
@@ -9160,6 +9478,7 @@ func_name func_args {
  ;
 
 func_args_with_defaults:
+    error func_args_with_defaults { $$ = $2; } |
 OP_LP func_args_with_defaults_list OP_RP {
     $$ = new FuncArgsWithDefaults();
     $$->case_idx_ = CASE0;
@@ -9172,6 +9491,7 @@ OP_LP func_args_with_defaults_list OP_RP {
  ;
 
 func_args_with_defaults_list:
+    error func_args_with_defaults_list { $$ = $2; } |
 func_arg_with_default {
     $$ = new FuncArgsWithDefaultsList();
     $$->case_idx_ = CASE0;
@@ -9186,6 +9506,7 @@ func_arg_with_default {
  ;
 
 func_arg:
+    error func_arg { $$ = $2; } |
 arg_class param_name func_type {
     $$ = new FuncArg();
     $$->case_idx_ = CASE0;
@@ -9220,6 +9541,7 @@ arg_class param_name func_type {
  ;
 
 arg_class:
+    error arg_class { $$ = $2; } |
 IN {
     $$ = new ArgClass();
     $$->case_idx_ = CASE0;
@@ -9243,6 +9565,7 @@ IN {
  ;
 
 param_name:
+    error param_name { $$ = $2; } |
 type_function_name {
     $$ = new ParamName();
     $$->case_idx_ = CASE0;
@@ -9251,6 +9574,7 @@ type_function_name {
  ;
 
 func_return:
+    error func_return { $$ = $2; } |
 func_type {
     $$ = new FuncReturn();
     $$->case_idx_ = CASE0;
@@ -9259,6 +9583,7 @@ func_type {
  ;
 
 func_type:
+    error func_type { $$ = $2; } |
 typename {
     $$ = new FuncType();
     $$->case_idx_ = CASE0;
@@ -9279,6 +9604,7 @@ typename {
  ;
 
 func_arg_with_default:
+    error func_arg_with_default { $$ = $2; } |
 func_arg {
     $$ = new FuncArgWithDefault();
     $$->case_idx_ = CASE0;
@@ -9299,6 +9625,7 @@ func_arg {
  ;
 
 aggr_arg:
+    error aggr_arg { $$ = $2; } |
 func_arg {
     $$ = new AggrArg();
     $$->case_idx_ = CASE0;
@@ -9307,6 +9634,7 @@ func_arg {
  ;
 
 aggr_args:
+    error aggr_args { $$ = $2; } |
 OP_LP OP_MUL OP_RP {
     $$ = new AggrArgs();
     $$->case_idx_ = CASE0;
@@ -9330,6 +9658,7 @@ OP_LP OP_MUL OP_RP {
  ;
 
 aggr_args_list:
+    error aggr_args_list { $$ = $2; } |
 aggr_arg {
     $$ = new AggrArgsList();
     $$->case_idx_ = CASE0;
@@ -9344,6 +9673,7 @@ aggr_arg {
  ;
 
 aggregate_with_argtypes:
+    error aggregate_with_argtypes { $$ = $2; } |
 func_name aggr_args {
     $$ = new AggregateWithArgtypes();
     $$->case_idx_ = CASE0;
@@ -9353,6 +9683,7 @@ func_name aggr_args {
  ;
 
 aggregate_with_argtypes_list:
+    error aggregate_with_argtypes_list { $$ = $2; } |
 aggregate_with_argtypes {
     $$ = new AggregateWithArgtypesList();
     $$->case_idx_ = CASE0;
@@ -9367,6 +9698,7 @@ aggregate_with_argtypes {
  ;
 
 opt_createfunc_opt_list:
+    error opt_createfunc_opt_list { $$ = $2; } |
 createfunc_opt_list {
     $$ = new OptCreatefuncOptList();
     $$->case_idx_ = CASE0;
@@ -9379,6 +9711,7 @@ createfunc_opt_list {
  ;
 
 createfunc_opt_list:
+    error createfunc_opt_list { $$ = $2; } |
 createfunc_opt_item {
     $$ = new CreatefuncOptList();
     $$->case_idx_ = CASE0;
@@ -9393,6 +9726,7 @@ createfunc_opt_item {
  ;
 
 common_func_opt_item:
+    error common_func_opt_item { $$ = $2; } |
 CALLED ON NULL INPUT {
     $$ = new CommonFuncOptItem();
     $$->case_idx_ = CASE0;
@@ -9469,6 +9803,7 @@ CALLED ON NULL INPUT {
  ;
 
 createfunc_opt_item:
+    error createfunc_opt_item { $$ = $2; } |
 AS func_as {
     $$ = new CreatefuncOptItem();
     $$->case_idx_ = CASE0;
@@ -9496,6 +9831,7 @@ AS func_as {
  ;
 
 func_as:
+    error func_as { $$ = $2; } |
 sconst {
     $$ = new FuncAs();
     $$->case_idx_ = CASE0;
@@ -9510,6 +9846,7 @@ sconst {
  ;
 
 returnstmt:
+    error returnstmt { $$ = $2; } |
 RETURN a_expr {
     $$ = new Returnstmt();
     $$->case_idx_ = CASE0;
@@ -9518,6 +9855,7 @@ RETURN a_expr {
  ;
 
 opt_routine_body:
+    error opt_routine_body { $$ = $2; } |
 returnstmt {
     $$ = new OptRoutineBody();
     $$->case_idx_ = CASE0;
@@ -9535,6 +9873,7 @@ returnstmt {
  ;
 
 routine_body_stmt_list:
+    error routine_body_stmt_list { $$ = $2; } |
 routine_body_stmt_list routine_body_stmt OP_SEMI {
     $$ = new RoutineBodyStmtList();
     $$->case_idx_ = CASE0;
@@ -9548,6 +9887,7 @@ routine_body_stmt_list routine_body_stmt OP_SEMI {
  ;
 
 routine_body_stmt:
+    error routine_body_stmt { $$ = $2; } |
 stmt {
     $$ = new RoutineBodyStmt();
     $$->case_idx_ = CASE0;
@@ -9561,6 +9901,7 @@ stmt {
  ;
 
 transform_type_list:
+    error transform_type_list { $$ = $2; } |
 FOR TYPE typename {
     $$ = new TransformTypeList();
     $$->case_idx_ = CASE0;
@@ -9575,6 +9916,7 @@ FOR TYPE typename {
  ;
 
 opt_definition:
+    error opt_definition { $$ = $2; } |
 WITH definition {
     $$ = new OptDefinition();
     $$->case_idx_ = CASE0;
@@ -9587,6 +9929,7 @@ WITH definition {
  ;
 
 table_func_column:
+    error table_func_column { $$ = $2; } |
 param_name func_type {
     $$ = new TableFuncColumn();
     $$->case_idx_ = CASE0;
@@ -9596,6 +9939,7 @@ param_name func_type {
  ;
 
 table_func_column_list:
+    error table_func_column_list { $$ = $2; } |
 table_func_column {
     $$ = new TableFuncColumnList();
     $$->case_idx_ = CASE0;
@@ -9610,6 +9954,7 @@ table_func_column {
  ;
 
 alterfunctionstmt:
+    error alterfunctionstmt { $$ = $2; } |
 ALTER FUNCTION function_with_argtypes alterfunc_opt_list opt_restrict {
     $$ = new Alterfunctionstmt();
     $$->case_idx_ = CASE0;
@@ -9634,6 +9979,7 @@ ALTER FUNCTION function_with_argtypes alterfunc_opt_list opt_restrict {
  ;
 
 alterfunc_opt_list:
+    error alterfunc_opt_list { $$ = $2; } |
 common_func_opt_item {
     $$ = new AlterfuncOptList();
     $$->case_idx_ = CASE0;
@@ -9648,6 +9994,7 @@ common_func_opt_item {
  ;
 
 opt_restrict:
+    error opt_restrict { $$ = $2; } |
 RESTRICT {
     $$ = new OptRestrict();
     $$->case_idx_ = CASE0;
@@ -9659,6 +10006,7 @@ RESTRICT {
  ;
 
 removefuncstmt:
+    error removefuncstmt { $$ = $2; } |
 DROP FUNCTION function_with_argtypes_list opt_drop_behavior {
     $$ = new Removefuncstmt();
     $$->case_idx_ = CASE0;
@@ -9698,6 +10046,7 @@ DROP FUNCTION function_with_argtypes_list opt_drop_behavior {
  ;
 
 removeaggrstmt:
+    error removeaggrstmt { $$ = $2; } |
 DROP AGGREGATE aggregate_with_argtypes_list opt_drop_behavior {
     $$ = new Removeaggrstmt();
     $$->case_idx_ = CASE0;
@@ -9713,6 +10062,7 @@ DROP AGGREGATE aggregate_with_argtypes_list opt_drop_behavior {
  ;
 
 removeoperstmt:
+    error removeoperstmt { $$ = $2; } |
 DROP OPERATOR operator_with_argtypes_list opt_drop_behavior {
     $$ = new Removeoperstmt();
     $$->case_idx_ = CASE0;
@@ -9728,6 +10078,7 @@ DROP OPERATOR operator_with_argtypes_list opt_drop_behavior {
  ;
 
 oper_argtypes:
+    error oper_argtypes { $$ = $2; } |
 OP_LP typename OP_RP {
     $$ = new OperArgtypes();
     $$->case_idx_ = CASE0;
@@ -9752,6 +10103,7 @@ OP_LP typename OP_RP {
  ;
 
 any_operator:
+    error any_operator { $$ = $2; } |
 all_op {
     $$ = new AnyOperator();
     $$->case_idx_ = CASE0;
@@ -9766,6 +10118,7 @@ all_op {
  ;
 
 operator_with_argtypes_list:
+    error operator_with_argtypes_list { $$ = $2; } |
 operator_with_argtypes {
     $$ = new OperatorWithArgtypesList();
     $$->case_idx_ = CASE0;
@@ -9780,6 +10133,7 @@ operator_with_argtypes {
  ;
 
 operator_with_argtypes:
+    error operator_with_argtypes { $$ = $2; } |
 any_operator oper_argtypes {
     $$ = new OperatorWithArgtypes();
     $$->case_idx_ = CASE0;
@@ -9789,6 +10143,7 @@ any_operator oper_argtypes {
  ;
 
 dostmt:
+    error dostmt { $$ = $2; } |
 DO dostmt_opt_list {
     $$ = new Dostmt();
     $$->case_idx_ = CASE0;
@@ -9797,6 +10152,7 @@ DO dostmt_opt_list {
  ;
 
 dostmt_opt_list:
+    error dostmt_opt_list { $$ = $2; } |
 dostmt_opt_item {
     $$ = new DostmtOptList();
     $$->case_idx_ = CASE0;
@@ -9811,6 +10167,7 @@ dostmt_opt_item {
  ;
 
 dostmt_opt_item:
+    error dostmt_opt_item { $$ = $2; } |
 sconst {
     $$ = new DostmtOptItem();
     $$->case_idx_ = CASE0;
@@ -9824,6 +10181,7 @@ sconst {
  ;
 
 createcaststmt:
+    error createcaststmt { $$ = $2; } |
 CREATE CAST OP_LP typename AS typename OP_RP WITH FUNCTION function_with_argtypes cast_context {
     $$ = new Createcaststmt();
     $$->case_idx_ = CASE0;
@@ -9849,6 +10207,7 @@ CREATE CAST OP_LP typename AS typename OP_RP WITH FUNCTION function_with_argtype
  ;
 
 cast_context:
+    error cast_context { $$ = $2; } |
 AS IMPLICIT {
     $$ = new CastContext();
     $$->case_idx_ = CASE0;
@@ -9864,6 +10223,7 @@ AS IMPLICIT {
  ;
 
 dropcaststmt:
+    error dropcaststmt { $$ = $2; } |
 DROP CAST opt_if_exists OP_LP typename AS typename OP_RP opt_drop_behavior {
     $$ = new Dropcaststmt();
     $$->case_idx_ = CASE0;
@@ -9875,6 +10235,7 @@ DROP CAST opt_if_exists OP_LP typename AS typename OP_RP opt_drop_behavior {
  ;
 
 opt_if_exists:
+    error opt_if_exists { $$ = $2; } |
 IF EXISTS {
     $$ = new OptIfExists();
     $$->case_idx_ = CASE0;
@@ -9886,6 +10247,7 @@ IF EXISTS {
  ;
 
 createtransformstmt:
+    error createtransformstmt { $$ = $2; } |
 CREATE opt_or_replace TRANSFORM FOR typename LANGUAGE name OP_LP transform_element_list OP_RP {
     $$ = new Createtransformstmt();
     $$->case_idx_ = CASE0;
@@ -9897,6 +10259,7 @@ CREATE opt_or_replace TRANSFORM FOR typename LANGUAGE name OP_LP transform_eleme
  ;
 
 transform_element_list:
+    error transform_element_list { $$ = $2; } |
 FROM SQL WITH FUNCTION function_with_argtypes OP_COMMA TO SQL WITH FUNCTION function_with_argtypes {
     $$ = new TransformElementList();
     $$->case_idx_ = CASE0;
@@ -9922,6 +10285,7 @@ FROM SQL WITH FUNCTION function_with_argtypes OP_COMMA TO SQL WITH FUNCTION func
  ;
 
 droptransformstmt:
+    error droptransformstmt { $$ = $2; } |
 DROP TRANSFORM opt_if_exists FOR typename LANGUAGE name opt_drop_behavior {
     $$ = new Droptransformstmt();
     $$->case_idx_ = CASE0;
@@ -9933,6 +10297,7 @@ DROP TRANSFORM opt_if_exists FOR typename LANGUAGE name opt_drop_behavior {
  ;
 
 reindexstmt:
+    error reindexstmt { $$ = $2; } |
 REINDEX reindex_target_type opt_concurrently qualified_name {
     $$ = new Reindexstmt();
     $$->case_idx_ = CASE0;
@@ -9966,6 +10331,7 @@ REINDEX reindex_target_type opt_concurrently qualified_name {
  ;
 
 reindex_target_type:
+    error reindex_target_type { $$ = $2; } |
 INDEX {
     $$ = new ReindexTargetType();
     $$->case_idx_ = CASE0;
@@ -9977,6 +10343,7 @@ INDEX {
  ;
 
 reindex_target_multitable:
+    error reindex_target_multitable { $$ = $2; } |
 SCHEMA {
     $$ = new ReindexTargetMultitable();
     $$->case_idx_ = CASE0;
@@ -9992,6 +10359,7 @@ SCHEMA {
  ;
 
 altertblspcstmt:
+    error altertblspcstmt { $$ = $2; } |
 ALTER TABLESPACE name SET reloptions {
     $$ = new Altertblspcstmt();
     $$->case_idx_ = CASE0;
@@ -10007,6 +10375,7 @@ ALTER TABLESPACE name SET reloptions {
  ;
 
 renamestmt:
+    error renamestmt { $$ = $2; } |
 ALTER AGGREGATE aggregate_with_argtypes RENAME TO name {
     $$ = new Renamestmt();
     $$->case_idx_ = CASE0;
@@ -10368,6 +10737,7 @@ ALTER AGGREGATE aggregate_with_argtypes RENAME TO name {
  ;
 
 opt_column:
+    error opt_column { $$ = $2; } |
 COLUMN {
     $$ = new OptColumn();
     $$->case_idx_ = CASE0;
@@ -10379,6 +10749,7 @@ COLUMN {
  ;
 
 opt_set_data:
+    error opt_set_data { $$ = $2; } |
 SET DATA {
     $$ = new OptSetData();
     $$->case_idx_ = CASE0;
@@ -10390,6 +10761,7 @@ SET DATA {
  ;
 
 alterobjectdependsstmt:
+    error alterobjectdependsstmt { $$ = $2; } |
 ALTER FUNCTION function_with_argtypes opt_no DEPENDS ON EXTENSION name {
     $$ = new Alterobjectdependsstmt();
     $$->case_idx_ = CASE0;
@@ -10436,6 +10808,7 @@ ALTER FUNCTION function_with_argtypes opt_no DEPENDS ON EXTENSION name {
  ;
 
 opt_no:
+    error opt_no { $$ = $2; } |
 NO {
     $$ = new OptNo();
     $$->case_idx_ = CASE0;
@@ -10447,6 +10820,7 @@ NO {
  ;
 
 alterobjectschemastmt:
+    error alterobjectschemastmt { $$ = $2; } |
 ALTER AGGREGATE aggregate_with_argtypes SET SCHEMA name {
     $$ = new Alterobjectschemastmt();
     $$->case_idx_ = CASE0;
@@ -10614,6 +10988,7 @@ ALTER AGGREGATE aggregate_with_argtypes SET SCHEMA name {
  ;
 
 alteroperatorstmt:
+    error alteroperatorstmt { $$ = $2; } |
 ALTER OPERATOR operator_with_argtypes SET OP_LP operator_def_list OP_RP {
     $$ = new Alteroperatorstmt();
     $$->case_idx_ = CASE0;
@@ -10623,6 +10998,7 @@ ALTER OPERATOR operator_with_argtypes SET OP_LP operator_def_list OP_RP {
  ;
 
 operator_def_list:
+    error operator_def_list { $$ = $2; } |
 operator_def_elem {
     $$ = new OperatorDefList();
     $$->case_idx_ = CASE0;
@@ -10637,6 +11013,7 @@ operator_def_elem {
  ;
 
 operator_def_elem:
+    error operator_def_elem { $$ = $2; } |
 collabel OP_EQUAL NONE {
     $$ = new OperatorDefElem();
     $$->case_idx_ = CASE0;
@@ -10651,6 +11028,7 @@ collabel OP_EQUAL NONE {
  ;
 
 operator_def_arg:
+    error operator_def_arg { $$ = $2; } |
 func_type {
     $$ = new OperatorDefArg();
     $$->case_idx_ = CASE0;
@@ -10679,6 +11057,7 @@ func_type {
  ;
 
 altertypestmt:
+    error altertypestmt { $$ = $2; } |
 ALTER TYPE any_name SET OP_LP operator_def_list OP_RP {
     $$ = new Altertypestmt();
     $$->case_idx_ = CASE0;
@@ -10688,6 +11067,7 @@ ALTER TYPE any_name SET OP_LP operator_def_list OP_RP {
  ;
 
 alterownerstmt:
+    error alterownerstmt { $$ = $2; } |
 ALTER AGGREGATE aggregate_with_argtypes OWNER TO rolespec {
     $$ = new Alterownerstmt();
     $$->case_idx_ = CASE0;
@@ -10838,6 +11218,7 @@ ALTER AGGREGATE aggregate_with_argtypes OWNER TO rolespec {
  ;
 
 createpublicationstmt:
+    error createpublicationstmt { $$ = $2; } |
 CREATE PUBLICATION name opt_publication_for_tables opt_definition {
     $$ = new Createpublicationstmt();
     $$->case_idx_ = CASE0;
@@ -10848,6 +11229,7 @@ CREATE PUBLICATION name opt_publication_for_tables opt_definition {
  ;
 
 opt_publication_for_tables:
+    error opt_publication_for_tables { $$ = $2; } |
 publication_for_tables {
     $$ = new OptPublicationForTables();
     $$->case_idx_ = CASE0;
@@ -10860,6 +11242,7 @@ publication_for_tables {
  ;
 
 publication_for_tables:
+    error publication_for_tables { $$ = $2; } |
 FOR TABLE relation_expr_list {
     $$ = new PublicationForTables();
     $$->case_idx_ = CASE0;
@@ -10872,6 +11255,7 @@ FOR TABLE relation_expr_list {
  ;
 
 alterpublicationstmt:
+    error alterpublicationstmt { $$ = $2; } |
 ALTER PUBLICATION name SET definition {
     $$ = new Alterpublicationstmt();
     $$->case_idx_ = CASE0;
@@ -10899,6 +11283,7 @@ ALTER PUBLICATION name SET definition {
  ;
 
 createsubscriptionstmt:
+    error createsubscriptionstmt { $$ = $2; } |
 CREATE SUBSCRIPTION name CONNECTION sconst PUBLICATION name_list opt_definition {
     $$ = new Createsubscriptionstmt();
     $$->case_idx_ = CASE0;
@@ -10910,6 +11295,7 @@ CREATE SUBSCRIPTION name CONNECTION sconst PUBLICATION name_list opt_definition 
  ;
 
 altersubscriptionstmt:
+    error altersubscriptionstmt { $$ = $2; } |
 ALTER SUBSCRIPTION name SET definition {
     $$ = new Altersubscriptionstmt();
     $$->case_idx_ = CASE0;
@@ -10962,6 +11348,7 @@ ALTER SUBSCRIPTION name SET definition {
  ;
 
 dropsubscriptionstmt:
+    error dropsubscriptionstmt { $$ = $2; } |
 DROP SUBSCRIPTION name opt_drop_behavior {
     $$ = new Dropsubscriptionstmt();
     $$->case_idx_ = CASE0;
@@ -10977,6 +11364,7 @@ DROP SUBSCRIPTION name opt_drop_behavior {
  ;
 
 rulestmt:
+    error rulestmt { $$ = $2; } |
 CREATE opt_or_replace RULE name AS ON event TO qualified_name where_clause DO opt_instead ruleactionlist {
     $$ = new Rulestmt();
     $$->case_idx_ = CASE0;
@@ -10991,6 +11379,7 @@ CREATE opt_or_replace RULE name AS ON event TO qualified_name where_clause DO op
  ;
 
 ruleactionlist:
+    error ruleactionlist { $$ = $2; } |
 NOTHING {
     $$ = new Ruleactionlist();
     $$->case_idx_ = CASE0;
@@ -11008,6 +11397,7 @@ NOTHING {
  ;
 
 ruleactionmulti:
+    error ruleactionmulti { $$ = $2; } |
 ruleactionmulti OP_SEMI ruleactionstmtorempty {
     $$ = new Ruleactionmulti();
     $$->case_idx_ = CASE0;
@@ -11022,6 +11412,7 @@ ruleactionmulti OP_SEMI ruleactionstmtorempty {
  ;
 
 ruleactionstmt:
+    error ruleactionstmt { $$ = $2; } |
 selectstmt {
     $$ = new Ruleactionstmt();
     $$->case_idx_ = CASE0;
@@ -11050,6 +11441,7 @@ selectstmt {
  ;
 
 ruleactionstmtorempty:
+    error ruleactionstmtorempty { $$ = $2; } |
 ruleactionstmt {
     $$ = new Ruleactionstmtorempty();
     $$->case_idx_ = CASE0;
@@ -11062,6 +11454,7 @@ ruleactionstmt {
  ;
 
 event:
+    error event { $$ = $2; } |
 SELECT {
     $$ = new Event();
     $$->case_idx_ = CASE0;
@@ -11081,6 +11474,7 @@ SELECT {
  ;
 
 opt_instead:
+    error opt_instead { $$ = $2; } |
 INSTEAD {
     $$ = new OptInstead();
     $$->case_idx_ = CASE0;
@@ -11096,6 +11490,7 @@ INSTEAD {
  ;
 
 notifystmt:
+    error notifystmt { $$ = $2; } |
 NOTIFY colid notify_payload {
     $$ = new Notifystmt();
     $$->case_idx_ = CASE0;
@@ -11105,6 +11500,7 @@ NOTIFY colid notify_payload {
  ;
 
 notify_payload:
+    error notify_payload { $$ = $2; } |
 OP_COMMA sconst {
     $$ = new NotifyPayload();
     $$->case_idx_ = CASE0;
@@ -11117,6 +11513,7 @@ OP_COMMA sconst {
  ;
 
 listenstmt:
+    error listenstmt { $$ = $2; } |
 LISTEN colid {
     $$ = new Listenstmt();
     $$->case_idx_ = CASE0;
@@ -11125,6 +11522,7 @@ LISTEN colid {
  ;
 
 unlistenstmt:
+    error unlistenstmt { $$ = $2; } |
 UNLISTEN colid {
     $$ = new Unlistenstmt();
     $$->case_idx_ = CASE0;
@@ -11137,6 +11535,7 @@ UNLISTEN colid {
  ;
 
 transactionstmt:
+    error transactionstmt { $$ = $2; } |
 ABORT opt_transaction opt_transaction_chain {
     $$ = new Transactionstmt();
     $$->case_idx_ = CASE0;
@@ -11205,6 +11604,7 @@ ABORT opt_transaction opt_transaction_chain {
  ;
 
 transactionstmtlegacy:
+    error transactionstmtlegacy { $$ = $2; } |
 BEGIN opt_transaction transaction_mode_list_or_empty {
     $$ = new Transactionstmtlegacy();
     $$->case_idx_ = CASE0;
@@ -11220,6 +11620,7 @@ BEGIN opt_transaction transaction_mode_list_or_empty {
  ;
 
 opt_transaction:
+    error opt_transaction { $$ = $2; } |
 WORK {
     $$ = new OptTransaction();
     $$->case_idx_ = CASE0;
@@ -11235,6 +11636,7 @@ WORK {
  ;
 
 transaction_mode_item:
+    error transaction_mode_item { $$ = $2; } |
 ISOLATION LEVEL iso_level {
     $$ = new TransactionModeItem();
     $$->case_idx_ = CASE0;
@@ -11259,6 +11661,7 @@ ISOLATION LEVEL iso_level {
  ;
 
 transaction_mode_list:
+    error transaction_mode_list { $$ = $2; } |
 transaction_mode_item {
     $$ = new TransactionModeList();
     $$->case_idx_ = CASE0;
@@ -11279,6 +11682,7 @@ transaction_mode_item {
  ;
 
 transaction_mode_list_or_empty:
+    error transaction_mode_list_or_empty { $$ = $2; } |
 transaction_mode_list {
     $$ = new TransactionModeListOrEmpty();
     $$->case_idx_ = CASE0;
@@ -11291,6 +11695,7 @@ transaction_mode_list {
  ;
 
 opt_transaction_chain:
+    error opt_transaction_chain { $$ = $2; } |
 AND CHAIN {
     $$ = new OptTransactionChain();
     $$->case_idx_ = CASE0;
@@ -11306,6 +11711,7 @@ AND CHAIN {
  ;
 
 viewstmt:
+    error viewstmt { $$ = $2; } |
 CREATE opttemp VIEW qualified_name opt_column_list opt_reloptions AS selectstmt opt_check_option {
     $$ = new Viewstmt();
     $$->case_idx_ = CASE0;
@@ -11413,6 +11819,7 @@ CREATE opttemp VIEW qualified_name opt_column_list opt_reloptions AS selectstmt 
  ;
 
 opt_check_option:
+    error opt_check_option { $$ = $2; } |
 WITH CHECK OPTION {
     $$ = new OptCheckOption();
     $$->case_idx_ = CASE0;
@@ -11432,6 +11839,7 @@ WITH CHECK OPTION {
  ;
 
 loadstmt:
+    error loadstmt { $$ = $2; } |
 LOAD file_name {
     $$ = new Loadstmt();
     $$->case_idx_ = CASE0;
@@ -11440,6 +11848,7 @@ LOAD file_name {
  ;
 
 createdbstmt:
+    error createdbstmt { $$ = $2; } |
 CREATE DATABASE name opt_with createdb_opt_list {
     $$ = new Createdbstmt();
     $$->case_idx_ = CASE0;
@@ -11450,6 +11859,7 @@ CREATE DATABASE name opt_with createdb_opt_list {
  ;
 
 createdb_opt_list:
+    error createdb_opt_list { $$ = $2; } |
 createdb_opt_items {
     $$ = new CreatedbOptList();
     $$->case_idx_ = CASE0;
@@ -11462,6 +11872,7 @@ createdb_opt_items {
  ;
 
 createdb_opt_items:
+    error createdb_opt_items { $$ = $2; } |
 createdb_opt_item {
     $$ = new CreatedbOptItems();
     $$->case_idx_ = CASE0;
@@ -11476,6 +11887,7 @@ createdb_opt_item {
  ;
 
 createdb_opt_item:
+    error createdb_opt_item { $$ = $2; } |
 createdb_opt_name opt_equal signediconst {
     $$ = new CreatedbOptItem();
     $$->case_idx_ = CASE0;
@@ -11499,6 +11911,7 @@ createdb_opt_name opt_equal signediconst {
  ;
 
 createdb_opt_name:
+    error createdb_opt_name { $$ = $2; } |
 ident {
     $$ = new CreatedbOptName();
     $$->case_idx_ = CASE0;
@@ -11531,6 +11944,7 @@ ident {
  ;
 
 opt_equal:
+    error opt_equal { $$ = $2; } |
 OP_EQUAL {
     $$ = new OptEqual();
     $$->case_idx_ = CASE0;
@@ -11542,6 +11956,7 @@ OP_EQUAL {
  ;
 
 alterdatabasestmt:
+    error alterdatabasestmt { $$ = $2; } |
 ALTER DATABASE name WITH createdb_opt_list {
     $$ = new Alterdatabasestmt();
     $$->case_idx_ = CASE0;
@@ -11563,6 +11978,7 @@ ALTER DATABASE name WITH createdb_opt_list {
  ;
 
 alterdatabasesetstmt:
+    error alterdatabasesetstmt { $$ = $2; } |
 ALTER DATABASE name setresetclause {
     $$ = new Alterdatabasesetstmt();
     $$->case_idx_ = CASE0;
@@ -11572,6 +11988,7 @@ ALTER DATABASE name setresetclause {
  ;
 
 dropdbstmt:
+    error dropdbstmt { $$ = $2; } |
 DROP DATABASE name {
     $$ = new Dropdbstmt();
     $$->case_idx_ = CASE0;
@@ -11599,6 +12016,7 @@ DROP DATABASE name {
  ;
 
 drop_option_list:
+    error drop_option_list { $$ = $2; } |
 drop_option {
     $$ = new DropOptionList();
     $$->case_idx_ = CASE0;
@@ -11613,6 +12031,7 @@ drop_option {
  ;
 
 drop_option:
+    error drop_option { $$ = $2; } |
 FORCE {
     $$ = new DropOption();
     $$->case_idx_ = CASE0;
@@ -11620,6 +12039,7 @@ FORCE {
  ;
 
 altercollationstmt:
+    error altercollationstmt { $$ = $2; } |
 ALTER COLLATION any_name REFRESH VERSION {
     $$ = new Altercollationstmt();
     $$->case_idx_ = CASE0;
@@ -11628,6 +12048,7 @@ ALTER COLLATION any_name REFRESH VERSION {
  ;
 
 altersystemstmt:
+    error altersystemstmt { $$ = $2; } |
 ALTER SYSTEM SET generic_set {
     $$ = new Altersystemstmt();
     $$->case_idx_ = CASE0;
@@ -11641,6 +12062,7 @@ ALTER SYSTEM SET generic_set {
  ;
 
 createdomainstmt:
+    error createdomainstmt { $$ = $2; } |
 CREATE DOMAIN any_name opt_as typename colquallist {
     $$ = new Createdomainstmt();
     $$->case_idx_ = CASE0;
@@ -11668,6 +12090,7 @@ CREATE DOMAIN any_name opt_as typename colquallist {
  ;
 
 alterdomainstmt:
+    error alterdomainstmt { $$ = $2; } |
 ALTER DOMAIN any_name alter_column_default {
     $$ = new Alterdomainstmt();
     $$->case_idx_ = CASE0;
@@ -11713,6 +12136,7 @@ ALTER DOMAIN any_name alter_column_default {
  ;
 
 opt_as:
+    error opt_as { $$ = $2; } |
 AS {
     $$ = new OptAs();
     $$->case_idx_ = CASE0;
@@ -11724,6 +12148,7 @@ AS {
  ;
 
 altertsdictionarystmt:
+    error altertsdictionarystmt { $$ = $2; } |
 ALTER TEXT SEARCH DICTIONARY any_name definition {
     $$ = new Altertsdictionarystmt();
     $$->case_idx_ = CASE0;
@@ -11733,6 +12158,7 @@ ALTER TEXT SEARCH DICTIONARY any_name definition {
  ;
 
 altertsconfigurationstmt:
+    error altertsconfigurationstmt { $$ = $2; } |
 ALTER TEXT SEARCH CONFIGURATION any_name ADD MAPPING FOR name_list any_with any_name_list {
     $$ = new Altertsconfigurationstmt();
     $$->case_idx_ = CASE0;
@@ -11781,6 +12207,7 @@ ALTER TEXT SEARCH CONFIGURATION any_name ADD MAPPING FOR name_list any_with any_
  ;
 
 any_with:
+    error any_with { $$ = $2; } |
 WITH {
     $$ = new AnyWith();
     $$->case_idx_ = CASE0;
@@ -11792,6 +12219,7 @@ WITH {
  ;
 
 createconversionstmt:
+    error createconversionstmt { $$ = $2; } |
 CREATE opt_default CONVERSION any_name FOR sconst TO sconst FROM any_name {
     $$ = new Createconversionstmt();
     $$->case_idx_ = CASE0;
@@ -11804,6 +12232,7 @@ CREATE opt_default CONVERSION any_name FOR sconst TO sconst FROM any_name {
  ;
 
 clusterstmt:
+    error clusterstmt { $$ = $2; } |
 CLUSTER opt_verbose qualified_name cluster_index_specification {
     $$ = new Clusterstmt();
     $$->case_idx_ = CASE0;
@@ -11833,6 +12262,7 @@ CLUSTER opt_verbose qualified_name cluster_index_specification {
  ;
 
 cluster_index_specification:
+    error cluster_index_specification { $$ = $2; } |
 USING name {
     $$ = new ClusterIndexSpecification();
     $$->case_idx_ = CASE0;
@@ -11845,6 +12275,7 @@ USING name {
  ;
 
 vacuumstmt:
+    error vacuumstmt { $$ = $2; } |
 VACUUM opt_full opt_freeze opt_verbose opt_analyze opt_vacuum_relation_list {
     $$ = new Vacuumstmt();
     $$->case_idx_ = CASE0;
@@ -11863,6 +12294,7 @@ VACUUM opt_full opt_freeze opt_verbose opt_analyze opt_vacuum_relation_list {
  ;
 
 analyzestmt:
+    error analyzestmt { $$ = $2; } |
 analyze_keyword opt_verbose opt_vacuum_relation_list {
     $$ = new Analyzestmt();
     $$->case_idx_ = CASE0;
@@ -11880,6 +12312,7 @@ analyze_keyword opt_verbose opt_vacuum_relation_list {
  ;
 
 utility_option_list:
+    error utility_option_list { $$ = $2; } |
 utility_option_elem {
     $$ = new UtilityOptionList();
     $$->case_idx_ = CASE0;
@@ -11894,6 +12327,7 @@ utility_option_elem {
  ;
 
 analyze_keyword:
+    error analyze_keyword { $$ = $2; } |
 ANALYZE {
     $$ = new AnalyzeKeyword();
     $$->case_idx_ = CASE0;
@@ -11905,6 +12339,7 @@ ANALYZE {
  ;
 
 utility_option_elem:
+    error utility_option_elem { $$ = $2; } |
 utility_option_name utility_option_arg {
     $$ = new UtilityOptionElem();
     $$->case_idx_ = CASE0;
@@ -11914,6 +12349,7 @@ utility_option_name utility_option_arg {
  ;
 
 utility_option_name:
+    error utility_option_name { $$ = $2; } |
 nonreservedword {
     $$ = new UtilityOptionName();
     $$->case_idx_ = CASE0;
@@ -11927,6 +12363,7 @@ nonreservedword {
  ;
 
 utility_option_arg:
+    error utility_option_arg { $$ = $2; } |
 opt_boolean_or_string {
     $$ = new UtilityOptionArg();
     $$->case_idx_ = CASE0;
@@ -11944,6 +12381,7 @@ opt_boolean_or_string {
  ;
 
 opt_analyze:
+    error opt_analyze { $$ = $2; } |
 analyze_keyword {
     $$ = new OptAnalyze();
     $$->case_idx_ = CASE0;
@@ -11956,6 +12394,7 @@ analyze_keyword {
  ;
 
 opt_verbose:
+    error opt_verbose { $$ = $2; } |
 VERBOSE {
     $$ = new OptVerbose();
     $$->case_idx_ = CASE0;
@@ -11967,6 +12406,7 @@ VERBOSE {
  ;
 
 opt_full:
+    error opt_full { $$ = $2; } |
 FULL {
     $$ = new OptFull();
     $$->case_idx_ = CASE0;
@@ -11978,6 +12418,7 @@ FULL {
  ;
 
 opt_freeze:
+    error opt_freeze { $$ = $2; } |
 FREEZE {
     $$ = new OptFreeze();
     $$->case_idx_ = CASE0;
@@ -11989,6 +12430,7 @@ FREEZE {
  ;
 
 opt_name_list:
+    error opt_name_list { $$ = $2; } |
 OP_LP name_list OP_RP {
     $$ = new OptNameList();
     $$->case_idx_ = CASE0;
@@ -12001,6 +12443,7 @@ OP_LP name_list OP_RP {
  ;
 
 vacuum_relation:
+    error vacuum_relation { $$ = $2; } |
 qualified_name opt_name_list {
     $$ = new VacuumRelation();
     $$->case_idx_ = CASE0;
@@ -12010,6 +12453,7 @@ qualified_name opt_name_list {
  ;
 
 vacuum_relation_list:
+    error vacuum_relation_list { $$ = $2; } |
 vacuum_relation {
     $$ = new VacuumRelationList();
     $$->case_idx_ = CASE0;
@@ -12024,6 +12468,7 @@ vacuum_relation {
  ;
 
 opt_vacuum_relation_list:
+    error opt_vacuum_relation_list { $$ = $2; } |
 vacuum_relation_list {
     $$ = new OptVacuumRelationList();
     $$->case_idx_ = CASE0;
@@ -12036,6 +12481,7 @@ vacuum_relation_list {
  ;
 
 explainstmt:
+    error explainstmt { $$ = $2; } |
 EXPLAIN explainablestmt {
     $$ = new Explainstmt();
     $$->case_idx_ = CASE0;
@@ -12062,6 +12508,7 @@ EXPLAIN explainablestmt {
  ;
 
 explainablestmt:
+    error explainablestmt { $$ = $2; } |
 selectstmt {
     $$ = new Explainablestmt();
     $$->case_idx_ = CASE0;
@@ -12110,6 +12557,7 @@ selectstmt {
  ;
 
 preparestmt:
+    error preparestmt { $$ = $2; } |
 PREPARE name prep_type_clause AS preparablestmt {
     $$ = new Preparestmt();
     $$->case_idx_ = CASE0;
@@ -12120,6 +12568,7 @@ PREPARE name prep_type_clause AS preparablestmt {
  ;
 
 prep_type_clause:
+    error prep_type_clause { $$ = $2; } |
 OP_LP type_list OP_RP {
     $$ = new PrepTypeClause();
     $$->case_idx_ = CASE0;
@@ -12132,6 +12581,7 @@ OP_LP type_list OP_RP {
  ;
 
 preparablestmt:
+    error preparablestmt { $$ = $2; } |
 selectstmt {
     $$ = new Preparablestmt();
     $$->case_idx_ = CASE0;
@@ -12155,6 +12605,7 @@ selectstmt {
  ;
 
 executestmt:
+    error executestmt { $$ = $2; } |
 EXECUTE name execute_param_clause {
     $$ = new Executestmt();
     $$->case_idx_ = CASE0;
@@ -12182,6 +12633,7 @@ EXECUTE name execute_param_clause {
  ;
 
 execute_param_clause:
+    error execute_param_clause { $$ = $2; } |
 OP_LP expr_list OP_RP {
     $$ = new ExecuteParamClause();
     $$->case_idx_ = CASE0;
@@ -12194,6 +12646,7 @@ OP_LP expr_list OP_RP {
  ;
 
 deallocatestmt:
+    error deallocatestmt { $$ = $2; } |
 DEALLOCATE name {
     $$ = new Deallocatestmt();
     $$->case_idx_ = CASE0;
@@ -12215,6 +12668,7 @@ DEALLOCATE name {
  ;
 
 insertstmt:
+    error insertstmt { $$ = $2; } |
 opt_with_clause INSERT INTO insert_target insert_rest opt_on_conflict returning_clause {
     $$ = new Insertstmt();
     $$->case_idx_ = CASE0;
@@ -12227,6 +12681,7 @@ opt_with_clause INSERT INTO insert_target insert_rest opt_on_conflict returning_
  ;
 
 insert_target:
+    error insert_target { $$ = $2; } |
 qualified_name {
     $$ = new InsertTarget();
     $$->case_idx_ = CASE0;
@@ -12241,6 +12696,7 @@ qualified_name {
  ;
 
 insert_rest:
+    error insert_rest { $$ = $2; } |
 selectstmt {
     $$ = new InsertRest();
     $$->case_idx_ = CASE0;
@@ -12272,6 +12728,7 @@ selectstmt {
  ;
 
 override_kind:
+    error override_kind { $$ = $2; } |
 USER {
     $$ = new OverrideKind();
     $$->case_idx_ = CASE0;
@@ -12283,6 +12740,7 @@ USER {
  ;
 
 insert_column_list:
+    error insert_column_list { $$ = $2; } |
 insert_column_item {
     $$ = new InsertColumnList();
     $$->case_idx_ = CASE0;
@@ -12297,6 +12755,7 @@ insert_column_item {
  ;
 
 insert_column_item:
+    error insert_column_item { $$ = $2; } |
 colid opt_indirection {
     $$ = new InsertColumnItem();
     $$->case_idx_ = CASE0;
@@ -12306,6 +12765,7 @@ colid opt_indirection {
  ;
 
 opt_on_conflict:
+    error opt_on_conflict { $$ = $2; } |
 ON CONFLICT opt_conf_expr DO UPDATE SET set_clause_list where_clause {
     $$ = new OptOnConflict();
     $$->case_idx_ = CASE0;
@@ -12325,6 +12785,7 @@ ON CONFLICT opt_conf_expr DO UPDATE SET set_clause_list where_clause {
  ;
 
 opt_conf_expr:
+    error opt_conf_expr { $$ = $2; } |
 OP_LP index_params OP_RP where_clause {
     $$ = new OptConfExpr();
     $$->case_idx_ = CASE0;
@@ -12343,6 +12804,7 @@ OP_LP index_params OP_RP where_clause {
  ;
 
 returning_clause:
+    error returning_clause { $$ = $2; } |
 RETURNING target_list {
     $$ = new ReturningClause();
     $$->case_idx_ = CASE0;
@@ -12355,6 +12817,7 @@ RETURNING target_list {
  ;
 
 deletestmt:
+    error deletestmt { $$ = $2; } |
 opt_with_clause DELETE FROM relation_expr_opt_alias using_clause where_or_current_clause returning_clause {
     $$ = new Deletestmt();
     $$->case_idx_ = CASE0;
@@ -12367,6 +12830,7 @@ opt_with_clause DELETE FROM relation_expr_opt_alias using_clause where_or_curren
  ;
 
 using_clause:
+    error using_clause { $$ = $2; } |
 USING from_list {
     $$ = new UsingClause();
     $$->case_idx_ = CASE0;
@@ -12379,6 +12843,7 @@ USING from_list {
  ;
 
 lockstmt:
+    error lockstmt { $$ = $2; } |
 LOCK opt_table relation_expr_list opt_lock opt_nowait {
     $$ = new Lockstmt();
     $$->case_idx_ = CASE0;
@@ -12390,6 +12855,7 @@ LOCK opt_table relation_expr_list opt_lock opt_nowait {
  ;
 
 opt_lock:
+    error opt_lock { $$ = $2; } |
 IN lock_type MODE {
     $$ = new OptLock();
     $$->case_idx_ = CASE0;
@@ -12402,6 +12868,7 @@ IN lock_type MODE {
  ;
 
 lock_type:
+    error lock_type { $$ = $2; } |
 ACCESS SHARE {
     $$ = new LockType();
     $$->case_idx_ = CASE0;
@@ -12437,6 +12904,7 @@ ACCESS SHARE {
  ;
 
 opt_nowait:
+    error opt_nowait { $$ = $2; } |
 NOWAIT {
     $$ = new OptNowait();
     $$->case_idx_ = CASE0;
@@ -12448,6 +12916,7 @@ NOWAIT {
  ;
 
 opt_nowait_or_skip:
+    error opt_nowait_or_skip { $$ = $2; } |
 NOWAIT {
     $$ = new OptNowaitOrSkip();
     $$->case_idx_ = CASE0;
@@ -12463,6 +12932,7 @@ NOWAIT {
  ;
 
 updatestmt:
+    error updatestmt { $$ = $2; } |
 opt_with_clause UPDATE relation_expr_opt_alias SET set_clause_list from_clause where_or_current_clause returning_clause {
     $$ = new Updatestmt();
     $$->case_idx_ = CASE0;
@@ -12476,6 +12946,7 @@ opt_with_clause UPDATE relation_expr_opt_alias SET set_clause_list from_clause w
  ;
 
 set_clause_list:
+    error set_clause_list { $$ = $2; } |
 set_clause {
     $$ = new SetClauseList();
     $$->case_idx_ = CASE0;
@@ -12490,6 +12961,7 @@ set_clause {
  ;
 
 set_clause:
+    error set_clause { $$ = $2; } |
 set_target OP_EQUAL a_expr {
     $$ = new SetClause();
     $$->case_idx_ = CASE0;
@@ -12505,6 +12977,7 @@ set_target OP_EQUAL a_expr {
  ;
 
 set_target:
+    error set_target { $$ = $2; } |
 colid opt_indirection {
     $$ = new SetTarget();
     $$->case_idx_ = CASE0;
@@ -12514,6 +12987,7 @@ colid opt_indirection {
  ;
 
 set_target_list:
+    error set_target_list { $$ = $2; } |
 set_target {
     $$ = new SetTargetList();
     $$->case_idx_ = CASE0;
@@ -12528,6 +13002,7 @@ set_target {
  ;
 
 declarecursorstmt:
+    error declarecursorstmt { $$ = $2; } |
 DECLARE cursor_name cursor_options CURSOR opt_hold FOR selectstmt {
     $$ = new Declarecursorstmt();
     $$->case_idx_ = CASE0;
@@ -12539,6 +13014,7 @@ DECLARE cursor_name cursor_options CURSOR opt_hold FOR selectstmt {
  ;
 
 cursor_name:
+    error cursor_name { $$ = $2; } |
 name {
     $$ = new CursorName();
     $$->case_idx_ = CASE0;
@@ -12547,6 +13023,7 @@ name {
  ;
 
 cursor_options:
+    error cursor_options { $$ = $2; } |
  {
     $$ = new CursorOptions();
     $$->case_idx_ = CASE0;
@@ -12579,6 +13056,7 @@ cursor_options:
  ;
 
 opt_hold:
+    error opt_hold { $$ = $2; } |
  {
     $$ = new OptHold();
     $$->case_idx_ = CASE0;
@@ -12594,6 +13072,7 @@ opt_hold:
  ;
 
 selectstmt:
+    error selectstmt { $$ = $2; } |
 select_no_parens %prec UMINUS {
     $$ = new Selectstmt();
     $$->case_idx_ = CASE0;
@@ -12607,6 +13086,7 @@ select_no_parens %prec UMINUS {
  ;
 
 select_with_parens:
+    error select_with_parens { $$ = $2; } |
 OP_LP select_no_parens OP_RP {
     $$ = new SelectWithParens();
     $$->case_idx_ = CASE0;
@@ -12620,6 +13100,7 @@ OP_LP select_no_parens OP_RP {
  ;
 
 select_no_parens:
+    error select_no_parens { $$ = $2; } |
 simple_select {
     $$ = new SelectNoParens();
     $$->case_idx_ = CASE0;
@@ -12681,6 +13162,7 @@ simple_select {
  ;
 
 select_clause:
+    error select_clause { $$ = $2; } |
 simple_select {
     $$ = new SelectClause();
     $$->case_idx_ = CASE0;
@@ -12694,6 +13176,7 @@ simple_select {
  ;
 
 simple_select:
+    error simple_select { $$ = $2; } |
 SELECT opt_all_clause opt_target_list into_clause from_clause where_clause group_clause having_clause window_clause {
     $$ = new SimpleSelect();
     $$->case_idx_ = CASE0;
@@ -12752,6 +13235,7 @@ SELECT opt_all_clause opt_target_list into_clause from_clause where_clause group
  ;
 
 with_clause:
+    error with_clause { $$ = $2; } |
 WITH cte_list {
     $$ = new WithClause();
     $$->case_idx_ = CASE0;
@@ -12770,6 +13254,7 @@ WITH cte_list {
  ;
 
 cte_list:
+    error cte_list { $$ = $2; } |
 common_table_expr {
     $$ = new CteList();
     $$->case_idx_ = CASE0;
@@ -12784,6 +13269,7 @@ common_table_expr {
  ;
 
 common_table_expr:
+    error common_table_expr { $$ = $2; } |
 name opt_name_list AS opt_materialized OP_LP preparablestmt OP_RP opt_search_clause opt_cycle_clause {
     $$ = new CommonTableExpr();
     $$->case_idx_ = CASE0;
@@ -12797,6 +13283,7 @@ name opt_name_list AS opt_materialized OP_LP preparablestmt OP_RP opt_search_cla
  ;
 
 opt_materialized:
+    error opt_materialized { $$ = $2; } |
 MATERIALIZED {
     $$ = new OptMaterialized();
     $$->case_idx_ = CASE0;
@@ -12812,6 +13299,7 @@ MATERIALIZED {
  ;
 
 opt_search_clause:
+    error opt_search_clause { $$ = $2; } |
 SEARCH DEPTH FIRST BY columnlist SET colid {
     $$ = new OptSearchClause();
     $$->case_idx_ = CASE0;
@@ -12831,6 +13319,7 @@ SEARCH DEPTH FIRST BY columnlist SET colid {
  ;
 
 opt_cycle_clause:
+    error opt_cycle_clause { $$ = $2; } |
 CYCLE columnlist SET colid TO aexprconst DEFAULT aexprconst USING colid {
     $$ = new OptCycleClause();
     $$->case_idx_ = CASE0;
@@ -12854,6 +13343,7 @@ CYCLE columnlist SET colid TO aexprconst DEFAULT aexprconst USING colid {
  ;
 
 opt_with_clause:
+    error opt_with_clause { $$ = $2; } |
 with_clause {
     $$ = new OptWithClause();
     $$->case_idx_ = CASE0;
@@ -12866,6 +13356,7 @@ with_clause {
  ;
 
 into_clause:
+    error into_clause { $$ = $2; } |
 INTO opttemptablename {
     $$ = new IntoClause();
     $$->case_idx_ = CASE0;
@@ -12878,6 +13369,7 @@ INTO opttemptablename {
  ;
 
 opttemptablename:
+    error opttemptablename { $$ = $2; } |
 TEMPORARY opt_table qualified_name {
     $$ = new Opttemptablename();
     $$->case_idx_ = CASE0;
@@ -12933,6 +13425,7 @@ TEMPORARY opt_table qualified_name {
  ;
 
 opt_table:
+    error opt_table { $$ = $2; } |
 TABLE {
     $$ = new OptTable();
     $$->case_idx_ = CASE0;
@@ -12944,6 +13437,7 @@ TABLE {
  ;
 
 set_quantifier:
+    error set_quantifier { $$ = $2; } |
 ALL {
     $$ = new SetQuantifier();
     $$->case_idx_ = CASE0;
@@ -12959,6 +13453,7 @@ ALL {
  ;
 
 distinct_clause:
+    error distinct_clause { $$ = $2; } |
 DISTINCT {
     $$ = new DistinctClause();
     $$->case_idx_ = CASE0;
@@ -12971,6 +13466,7 @@ DISTINCT {
  ;
 
 opt_all_clause:
+    error opt_all_clause { $$ = $2; } |
 ALL {
     $$ = new OptAllClause();
     $$->case_idx_ = CASE0;
@@ -12982,6 +13478,7 @@ ALL {
  ;
 
 opt_distinct_clause:
+    error opt_distinct_clause { $$ = $2; } |
 distinct_clause {
     $$ = new OptDistinctClause();
     $$->case_idx_ = CASE0;
@@ -12995,6 +13492,7 @@ distinct_clause {
  ;
 
 opt_sort_clause:
+    error opt_sort_clause { $$ = $2; } |
 sort_clause {
     $$ = new OptSortClause();
     $$->case_idx_ = CASE0;
@@ -13007,6 +13505,7 @@ sort_clause {
  ;
 
 sort_clause:
+    error sort_clause { $$ = $2; } |
 ORDER BY sortby_list {
     $$ = new SortClause();
     $$->case_idx_ = CASE0;
@@ -13015,6 +13514,7 @@ ORDER BY sortby_list {
  ;
 
 sortby_list:
+    error sortby_list { $$ = $2; } |
 sortby {
     $$ = new SortbyList();
     $$->case_idx_ = CASE0;
@@ -13029,6 +13529,7 @@ sortby {
  ;
 
 sortby:
+    error sortby { $$ = $2; } |
 a_expr USING qual_all_op opt_nulls_order {
     $$ = new Sortby();
     $$->case_idx_ = CASE0;
@@ -13046,6 +13547,7 @@ a_expr USING qual_all_op opt_nulls_order {
  ;
 
 select_limit:
+    error select_limit { $$ = $2; } |
 limit_clause offset_clause {
     $$ = new SelectLimit();
     $$->case_idx_ = CASE0;
@@ -13071,6 +13573,7 @@ limit_clause offset_clause {
  ;
 
 opt_select_limit:
+    error opt_select_limit { $$ = $2; } |
 select_limit {
     $$ = new OptSelectLimit();
     $$->case_idx_ = CASE0;
@@ -13083,6 +13586,7 @@ select_limit {
  ;
 
 limit_clause:
+    error limit_clause { $$ = $2; } |
 LIMIT select_limit_value {
     $$ = new LimitClause();
     $$->case_idx_ = CASE0;
@@ -13123,6 +13627,7 @@ LIMIT select_limit_value {
  ;
 
 offset_clause:
+    error offset_clause { $$ = $2; } |
 OFFSET select_offset_value {
     $$ = new OffsetClause();
     $$->case_idx_ = CASE0;
@@ -13137,6 +13642,7 @@ OFFSET select_offset_value {
  ;
 
 select_limit_value:
+    error select_limit_value { $$ = $2; } |
 a_expr {
     $$ = new SelectLimitValue();
     $$->case_idx_ = CASE0;
@@ -13149,6 +13655,7 @@ a_expr {
  ;
 
 select_offset_value:
+    error select_offset_value { $$ = $2; } |
 a_expr {
     $$ = new SelectOffsetValue();
     $$->case_idx_ = CASE0;
@@ -13157,6 +13664,7 @@ a_expr {
  ;
 
 select_fetch_first_value:
+    error select_fetch_first_value { $$ = $2; } |
 c_expr {
     $$ = new SelectFetchFirstValue();
     $$->case_idx_ = CASE0;
@@ -13175,6 +13683,7 @@ c_expr {
  ;
 
 i_or_f_const:
+    error i_or_f_const { $$ = $2; } |
 iconst {
     $$ = new IOrFConst();
     $$->case_idx_ = CASE0;
@@ -13188,6 +13697,7 @@ iconst {
  ;
 
 row_or_rows:
+    error row_or_rows { $$ = $2; } |
 ROW {
     $$ = new RowOrRows();
     $$->case_idx_ = CASE0;
@@ -13199,6 +13709,7 @@ ROW {
  ;
 
 first_or_next:
+    error first_or_next { $$ = $2; } |
 FIRST {
     $$ = new FirstOrNext();
     $$->case_idx_ = CASE0;
@@ -13210,6 +13721,7 @@ FIRST {
  ;
 
 group_clause:
+    error group_clause { $$ = $2; } |
 GROUP BY set_quantifier group_by_list {
     $$ = new GroupClause();
     $$->case_idx_ = CASE0;
@@ -13223,6 +13735,7 @@ GROUP BY set_quantifier group_by_list {
  ;
 
 group_by_list:
+    error group_by_list { $$ = $2; } |
 group_by_item {
     $$ = new GroupByList();
     $$->case_idx_ = CASE0;
@@ -13237,6 +13750,7 @@ group_by_item {
  ;
 
 group_by_item:
+    error group_by_item { $$ = $2; } |
 a_expr {
     $$ = new GroupByItem();
     $$->case_idx_ = CASE0;
@@ -13265,6 +13779,7 @@ a_expr {
  ;
 
 empty_grouping_set:
+    error empty_grouping_set { $$ = $2; } |
 OP_LP OP_RP {
     $$ = new EmptyGroupingSet();
     $$->case_idx_ = CASE0;
@@ -13272,6 +13787,7 @@ OP_LP OP_RP {
  ;
 
 rollup_clause:
+    error rollup_clause { $$ = $2; } |
 ROLLUP OP_LP expr_list OP_RP {
     $$ = new RollupClause();
     $$->case_idx_ = CASE0;
@@ -13280,6 +13796,7 @@ ROLLUP OP_LP expr_list OP_RP {
  ;
 
 cube_clause:
+    error cube_clause { $$ = $2; } |
 CUBE OP_LP expr_list OP_RP {
     $$ = new CubeClause();
     $$->case_idx_ = CASE0;
@@ -13288,6 +13805,7 @@ CUBE OP_LP expr_list OP_RP {
  ;
 
 grouping_sets_clause:
+    error grouping_sets_clause { $$ = $2; } |
 GROUPING SETS OP_LP group_by_list OP_RP {
     $$ = new GroupingSetsClause();
     $$->case_idx_ = CASE0;
@@ -13296,6 +13814,7 @@ GROUPING SETS OP_LP group_by_list OP_RP {
  ;
 
 having_clause:
+    error having_clause { $$ = $2; } |
 HAVING a_expr {
     $$ = new HavingClause();
     $$->case_idx_ = CASE0;
@@ -13308,6 +13827,7 @@ HAVING a_expr {
  ;
 
 for_locking_clause:
+    error for_locking_clause { $$ = $2; } |
 for_locking_items {
     $$ = new ForLockingClause();
     $$->case_idx_ = CASE0;
@@ -13320,6 +13840,7 @@ for_locking_items {
  ;
 
 opt_for_locking_clause:
+    error opt_for_locking_clause { $$ = $2; } |
 for_locking_clause {
     $$ = new OptForLockingClause();
     $$->case_idx_ = CASE0;
@@ -13332,6 +13853,7 @@ for_locking_clause {
  ;
 
 for_locking_items:
+    error for_locking_items { $$ = $2; } |
 for_locking_item {
     $$ = new ForLockingItems();
     $$->case_idx_ = CASE0;
@@ -13346,6 +13868,7 @@ for_locking_item {
  ;
 
 for_locking_item:
+    error for_locking_item { $$ = $2; } |
 for_locking_strength locked_rels_list opt_nowait_or_skip {
     $$ = new ForLockingItem();
     $$->case_idx_ = CASE0;
@@ -13356,6 +13879,7 @@ for_locking_strength locked_rels_list opt_nowait_or_skip {
  ;
 
 for_locking_strength:
+    error for_locking_strength { $$ = $2; } |
 FOR UPDATE {
     $$ = new ForLockingStrength();
     $$->case_idx_ = CASE0;
@@ -13375,6 +13899,7 @@ FOR UPDATE {
  ;
 
 locked_rels_list:
+    error locked_rels_list { $$ = $2; } |
 OF qualified_name_list {
     $$ = new LockedRelsList();
     $$->case_idx_ = CASE0;
@@ -13387,6 +13912,7 @@ OF qualified_name_list {
  ;
 
 values_clause:
+    error values_clause { $$ = $2; } |
 VALUES OP_LP expr_list OP_RP {
     $$ = new ValuesClause();
     $$->case_idx_ = CASE0;
@@ -13401,6 +13927,7 @@ VALUES OP_LP expr_list OP_RP {
  ;
 
 from_clause:
+    error from_clause { $$ = $2; } |
 FROM from_list {
     $$ = new FromClause();
     $$->case_idx_ = CASE0;
@@ -13413,6 +13940,7 @@ FROM from_list {
  ;
 
 from_list:
+    error from_list { $$ = $2; } |
 table_ref {
     $$ = new FromList();
     $$->case_idx_ = CASE0;
@@ -13427,6 +13955,7 @@ table_ref {
  ;
 
 table_ref:
+    error table_ref { $$ = $2; } |
 relation_expr opt_alias_clause {
     $$ = new TableRef();
     $$->case_idx_ = CASE0;
@@ -13490,6 +14019,7 @@ relation_expr opt_alias_clause {
  ;
 
 joined_table:
+    error joined_table { $$ = $2; } |
 OP_LP joined_table OP_RP {
     $$ = new JoinedTable();
     $$->case_idx_ = CASE0;
@@ -13532,6 +14062,7 @@ OP_LP joined_table OP_RP {
  ;
 
 alias_clause:
+    error alias_clause { $$ = $2; } |
 AS colid OP_LP name_list OP_RP {
     $$ = new AliasClause();
     $$->case_idx_ = CASE0;
@@ -13557,6 +14088,7 @@ AS colid OP_LP name_list OP_RP {
  ;
 
 opt_alias_clause:
+    error opt_alias_clause { $$ = $2; } |
 alias_clause {
     $$ = new OptAliasClause();
     $$->case_idx_ = CASE0;
@@ -13569,6 +14101,7 @@ alias_clause {
  ;
 
 opt_alias_clause_for_join_using:
+    error opt_alias_clause_for_join_using { $$ = $2; } |
 AS colid {
     $$ = new OptAliasClauseForJoinUsing();
     $$->case_idx_ = CASE0;
@@ -13581,6 +14114,7 @@ AS colid {
  ;
 
 func_alias_clause:
+    error func_alias_clause { $$ = $2; } |
 alias_clause {
     $$ = new FuncAliasClause();
     $$->case_idx_ = CASE0;
@@ -13610,6 +14144,7 @@ alias_clause {
  ;
 
 join_type:
+    error join_type { $$ = $2; } |
 FULL opt_outer {
     $$ = new JoinType();
     $$->case_idx_ = CASE0;
@@ -13632,6 +14167,7 @@ FULL opt_outer {
  ;
 
 opt_outer:
+    error opt_outer { $$ = $2; } |
 OUTER {
     $$ = new OptOuter();
     $$->case_idx_ = CASE0;
@@ -13643,6 +14179,7 @@ OUTER {
  ;
 
 join_qual:
+    error join_qual { $$ = $2; } |
 USING OP_LP name_list OP_RP opt_alias_clause_for_join_using {
     $$ = new JoinQual();
     $$->case_idx_ = CASE0;
@@ -13657,6 +14194,7 @@ USING OP_LP name_list OP_RP opt_alias_clause_for_join_using {
  ;
 
 relation_expr:
+    error relation_expr { $$ = $2; } |
 qualified_name {
     $$ = new RelationExpr();
     $$->case_idx_ = CASE0;
@@ -13680,6 +14218,7 @@ qualified_name {
  ;
 
 relation_expr_list:
+    error relation_expr_list { $$ = $2; } |
 relation_expr {
     $$ = new RelationExprList();
     $$->case_idx_ = CASE0;
@@ -13694,6 +14233,7 @@ relation_expr {
  ;
 
 relation_expr_opt_alias:
+    error relation_expr_opt_alias { $$ = $2; } |
 relation_expr %prec UMINUS {
     $$ = new RelationExprOptAlias();
     $$->case_idx_ = CASE0;
@@ -13714,6 +14254,7 @@ relation_expr %prec UMINUS {
  ;
 
 tablesample_clause:
+    error tablesample_clause { $$ = $2; } |
 TABLESAMPLE func_name OP_LP expr_list OP_RP opt_repeatable_clause {
     $$ = new TablesampleClause();
     $$->case_idx_ = CASE0;
@@ -13724,6 +14265,7 @@ TABLESAMPLE func_name OP_LP expr_list OP_RP opt_repeatable_clause {
  ;
 
 opt_repeatable_clause:
+    error opt_repeatable_clause { $$ = $2; } |
 REPEATABLE OP_LP a_expr OP_RP {
     $$ = new OptRepeatableClause();
     $$->case_idx_ = CASE0;
@@ -13736,6 +14278,7 @@ REPEATABLE OP_LP a_expr OP_RP {
  ;
 
 func_table:
+    error func_table { $$ = $2; } |
 func_expr_windowless opt_ordinality {
     $$ = new FuncTable();
     $$->case_idx_ = CASE0;
@@ -13751,6 +14294,7 @@ func_expr_windowless opt_ordinality {
  ;
 
 rowsfrom_item:
+    error rowsfrom_item { $$ = $2; } |
 func_expr_windowless opt_col_def_list {
     $$ = new RowsfromItem();
     $$->case_idx_ = CASE0;
@@ -13760,6 +14304,7 @@ func_expr_windowless opt_col_def_list {
  ;
 
 rowsfrom_list:
+    error rowsfrom_list { $$ = $2; } |
 rowsfrom_item {
     $$ = new RowsfromList();
     $$->case_idx_ = CASE0;
@@ -13774,6 +14319,7 @@ rowsfrom_item {
  ;
 
 opt_col_def_list:
+    error opt_col_def_list { $$ = $2; } |
 AS OP_LP tablefuncelementlist OP_RP {
     $$ = new OptColDefList();
     $$->case_idx_ = CASE0;
@@ -13786,6 +14332,7 @@ AS OP_LP tablefuncelementlist OP_RP {
  ;
 
 opt_ordinality:
+    error opt_ordinality { $$ = $2; } |
 WITH_LA ORDINALITY {
     $$ = new OptOrdinality();
     $$->case_idx_ = CASE0;
@@ -13797,6 +14344,7 @@ WITH_LA ORDINALITY {
  ;
 
 where_clause:
+    error where_clause { $$ = $2; } |
 WHERE a_expr {
     $$ = new WhereClause();
     $$->case_idx_ = CASE0;
@@ -13809,6 +14357,7 @@ WHERE a_expr {
  ;
 
 where_or_current_clause:
+    error where_or_current_clause { $$ = $2; } |
 WHERE a_expr {
     $$ = new WhereOrCurrentClause();
     $$->case_idx_ = CASE0;
@@ -13826,6 +14375,7 @@ WHERE a_expr {
  ;
 
 opttablefuncelementlist:
+    error opttablefuncelementlist { $$ = $2; } |
 tablefuncelementlist {
     $$ = new Opttablefuncelementlist();
     $$->case_idx_ = CASE0;
@@ -13838,6 +14388,7 @@ tablefuncelementlist {
  ;
 
 tablefuncelementlist:
+    error tablefuncelementlist { $$ = $2; } |
 tablefuncelement {
     $$ = new Tablefuncelementlist();
     $$->case_idx_ = CASE0;
@@ -13852,6 +14403,7 @@ tablefuncelement {
  ;
 
 tablefuncelement:
+    error tablefuncelement { $$ = $2; } |
 colid typename opt_collate_clause {
     $$ = new Tablefuncelement();
     $$->case_idx_ = CASE0;
@@ -13862,6 +14414,7 @@ colid typename opt_collate_clause {
  ;
 
 xmltable:
+    error xmltable { $$ = $2; } |
 XMLTABLE OP_LP c_expr xmlexists_argument COLUMNS xmltable_column_list OP_RP {
     $$ = new Xmltable();
     $$->case_idx_ = CASE0;
@@ -13880,6 +14433,7 @@ XMLTABLE OP_LP c_expr xmlexists_argument COLUMNS xmltable_column_list OP_RP {
  ;
 
 xmltable_column_list:
+    error xmltable_column_list { $$ = $2; } |
 xmltable_column_el {
     $$ = new XmltableColumnList();
     $$->case_idx_ = CASE0;
@@ -13894,6 +14448,7 @@ xmltable_column_el {
  ;
 
 xmltable_column_el:
+    error xmltable_column_el { $$ = $2; } |
 colid typename {
     $$ = new XmltableColumnEl();
     $$->case_idx_ = CASE0;
@@ -13915,6 +14470,7 @@ colid typename {
  ;
 
 xmltable_column_option_list:
+    error xmltable_column_option_list { $$ = $2; } |
 xmltable_column_option_el {
     $$ = new XmltableColumnOptionList();
     $$->case_idx_ = CASE0;
@@ -13929,6 +14485,7 @@ xmltable_column_option_el {
  ;
 
 xmltable_column_option_el:
+    error xmltable_column_option_el { $$ = $2; } |
 ident b_expr {
     $$ = new XmltableColumnOptionEl();
     $$->case_idx_ = CASE0;
@@ -13951,6 +14508,7 @@ ident b_expr {
  ;
 
 xml_namespace_list:
+    error xml_namespace_list { $$ = $2; } |
 xml_namespace_el {
     $$ = new XmlNamespaceList();
     $$->case_idx_ = CASE0;
@@ -13965,6 +14523,7 @@ xml_namespace_el {
  ;
 
 xml_namespace_el:
+    error xml_namespace_el { $$ = $2; } |
 b_expr AS collabel {
     $$ = new XmlNamespaceEl();
     $$->case_idx_ = CASE0;
@@ -13979,6 +14538,7 @@ b_expr AS collabel {
  ;
 
 typename:
+    error typename { $$ = $2; } |
 simpletypename opt_array_bounds {
     $$ = new Typename();
     $$->case_idx_ = CASE0;
@@ -14016,6 +14576,7 @@ simpletypename opt_array_bounds {
  ;
 
 opt_array_bounds:
+    error opt_array_bounds { $$ = $2; } |
 opt_array_bounds OP_LBRACKET OP_RBRACKET {
     $$ = new OptArrayBounds();
     $$->case_idx_ = CASE0;
@@ -14034,6 +14595,7 @@ opt_array_bounds OP_LBRACKET OP_RBRACKET {
  ;
 
 simpletypename:
+    error simpletypename { $$ = $2; } |
 generictype {
     $$ = new Simpletypename();
     $$->case_idx_ = CASE0;
@@ -14074,6 +14636,7 @@ generictype {
  ;
 
 consttypename:
+    error consttypename { $$ = $2; } |
 numeric {
     $$ = new Consttypename();
     $$->case_idx_ = CASE0;
@@ -14097,6 +14660,7 @@ numeric {
  ;
 
 generictype:
+    error generictype { $$ = $2; } |
 type_function_name opt_type_modifiers {
     $$ = new Generictype();
     $$->case_idx_ = CASE0;
@@ -14113,6 +14677,7 @@ type_function_name opt_type_modifiers {
  ;
 
 opt_type_modifiers:
+    error opt_type_modifiers { $$ = $2; } |
 OP_LP expr_list OP_RP {
     $$ = new OptTypeModifiers();
     $$->case_idx_ = CASE0;
@@ -14125,6 +14690,7 @@ OP_LP expr_list OP_RP {
  ;
 
 numeric:
+    error numeric { $$ = $2; } |
 INT {
     $$ = new Numeric();
     $$->case_idx_ = CASE0;
@@ -14176,6 +14742,7 @@ INT {
  ;
 
 opt_float:
+    error opt_float { $$ = $2; } |
 OP_LP iconst OP_RP {
     $$ = new OptFloat();
     $$->case_idx_ = CASE0;
@@ -14188,6 +14755,7 @@ OP_LP iconst OP_RP {
  ;
 
 bit:
+    error bit { $$ = $2; } |
 bitwithlength {
     $$ = new Bit();
     $$->case_idx_ = CASE0;
@@ -14201,6 +14769,7 @@ bitwithlength {
  ;
 
 constbit:
+    error constbit { $$ = $2; } |
 bitwithlength {
     $$ = new Constbit();
     $$->case_idx_ = CASE0;
@@ -14214,6 +14783,7 @@ bitwithlength {
  ;
 
 bitwithlength:
+    error bitwithlength { $$ = $2; } |
 BIT opt_varying OP_LP expr_list OP_RP {
     $$ = new Bitwithlength();
     $$->case_idx_ = CASE0;
@@ -14223,6 +14793,7 @@ BIT opt_varying OP_LP expr_list OP_RP {
  ;
 
 bitwithoutlength:
+    error bitwithoutlength { $$ = $2; } |
 BIT opt_varying {
     $$ = new Bitwithoutlength();
     $$->case_idx_ = CASE0;
@@ -14231,6 +14802,7 @@ BIT opt_varying {
  ;
 
 character:
+    error character { $$ = $2; } |
 characterwithlength {
     $$ = new Character();
     $$->case_idx_ = CASE0;
@@ -14244,6 +14816,7 @@ characterwithlength {
  ;
 
 constcharacter:
+    error constcharacter { $$ = $2; } |
 characterwithlength {
     $$ = new Constcharacter();
     $$->case_idx_ = CASE0;
@@ -14257,6 +14830,7 @@ characterwithlength {
  ;
 
 characterwithlength:
+    error characterwithlength { $$ = $2; } |
 character2 OP_LP iconst OP_RP {
     $$ = new Characterwithlength();
     $$->case_idx_ = CASE0;
@@ -14266,6 +14840,7 @@ character2 OP_LP iconst OP_RP {
  ;
 
 characterwithoutlength:
+    error characterwithoutlength { $$ = $2; } |
 character2 {
     $$ = new Characterwithoutlength();
     $$->case_idx_ = CASE0;
@@ -14306,6 +14881,7 @@ CHARACTER opt_varying {
  ;
 
 opt_varying:
+    error opt_varying { $$ = $2; } |
 VARYING {
     $$ = new OptVarying();
     $$->case_idx_ = CASE0;
@@ -14317,6 +14893,7 @@ VARYING {
  ;
 
 constdatetime:
+    error constdatetime { $$ = $2; } |
 TIMESTAMP OP_LP iconst OP_RP opt_timezone {
     $$ = new Constdatetime();
     $$->case_idx_ = CASE0;
@@ -14342,6 +14919,7 @@ TIMESTAMP OP_LP iconst OP_RP opt_timezone {
  ;
 
 constinterval:
+    error constinterval { $$ = $2; } |
 INTERVAL {
     $$ = new Constinterval();
     $$->case_idx_ = CASE0;
@@ -14349,6 +14927,7 @@ INTERVAL {
  ;
 
 opt_timezone:
+    error opt_timezone { $$ = $2; } |
 WITH_LA TIME ZONE {
     $$ = new OptTimezone();
     $$->case_idx_ = CASE0;
@@ -14364,6 +14943,7 @@ WITH_LA TIME ZONE {
  ;
 
 opt_interval:
+    error opt_interval { $$ = $2; } |
 YEAR {
     $$ = new OptInterval();
     $$->case_idx_ = CASE0;
@@ -14427,6 +15007,7 @@ YEAR {
  ;
 
 interval_second:
+    error interval_second { $$ = $2; } |
 SECOND {
     $$ = new IntervalSecond();
     $$->case_idx_ = CASE0;
@@ -14439,6 +15020,7 @@ SECOND {
  ;
 
 a_expr:
+    error a_expr { $$ = $2; } |
 c_expr {
     $$ = new AExpr();
     $$->case_idx_ = CASE0;
@@ -14827,6 +15409,7 @@ c_expr {
  ;
 
 b_expr:
+    error b_expr { $$ = $2; } |
 c_expr {
     $$ = new BExpr();
     $$->case_idx_ = CASE0;
@@ -14958,6 +15541,7 @@ c_expr {
  ;
 
 c_expr:
+    error c_expr { $$ = $2; } |
 columnref {
     $$ = new CExpr();
     $$->case_idx_ = CASE0;
@@ -15034,6 +15618,7 @@ columnref {
  ;
 
 func_application:
+    error func_application { $$ = $2; } |
 func_name OP_LP OP_RP {
     $$ = new FuncApplication();
     $$->case_idx_ = CASE0;
@@ -15083,6 +15668,7 @@ func_name OP_LP OP_RP {
  ;
 
 func_expr:
+    error func_expr { $$ = $2; } |
 func_application within_group_clause filter_clause over_clause {
     $$ = new FuncExpr();
     $$->case_idx_ = CASE0;
@@ -15099,6 +15685,7 @@ func_application within_group_clause filter_clause over_clause {
  ;
 
 func_expr_windowless:
+    error func_expr_windowless { $$ = $2; } |
 func_application {
     $$ = new FuncExprWindowless();
     $$->case_idx_ = CASE0;
@@ -15112,6 +15699,7 @@ func_application {
  ;
 
 func_expr_common_subexpr:
+    error func_expr_common_subexpr { $$ = $2; } |
 COLLATION FOR OP_LP a_expr OP_RP {
     $$ = new FuncExprCommonSubexpr();
     $$->case_idx_ = CASE0;
@@ -15350,6 +15938,7 @@ COLLATION FOR OP_LP a_expr OP_RP {
  ;
 
 xml_root_version:
+    error xml_root_version { $$ = $2; } |
 VERSION a_expr {
     $$ = new XmlRootVersion();
     $$->case_idx_ = CASE0;
@@ -15362,6 +15951,7 @@ VERSION a_expr {
  ;
 
 opt_xml_root_standalone:
+    error opt_xml_root_standalone { $$ = $2; } |
 OP_COMMA STANDALONE YES {
     $$ = new OptXmlRootStandalone();
     $$->case_idx_ = CASE0;
@@ -15381,6 +15971,7 @@ OP_COMMA STANDALONE YES {
  ;
 
 xml_attributes:
+    error xml_attributes { $$ = $2; } |
 XMLATTRIBUTES OP_LP xml_attribute_list OP_RP {
     $$ = new XmlAttributes();
     $$->case_idx_ = CASE0;
@@ -15389,6 +15980,7 @@ XMLATTRIBUTES OP_LP xml_attribute_list OP_RP {
  ;
 
 xml_attribute_list:
+    error xml_attribute_list { $$ = $2; } |
 xml_attribute_el {
     $$ = new XmlAttributeList();
     $$->case_idx_ = CASE0;
@@ -15403,6 +15995,7 @@ xml_attribute_el {
  ;
 
 xml_attribute_el:
+    error xml_attribute_el { $$ = $2; } |
 a_expr AS collabel {
     $$ = new XmlAttributeEl();
     $$->case_idx_ = CASE0;
@@ -15417,6 +16010,7 @@ a_expr AS collabel {
  ;
 
 document_or_content:
+    error document_or_content { $$ = $2; } |
 DOCUMENT {
     $$ = new DocumentOrContent();
     $$->case_idx_ = CASE0;
@@ -15428,6 +16022,7 @@ DOCUMENT {
  ;
 
 xml_whitespace_option:
+    error xml_whitespace_option { $$ = $2; } |
 PRESERVE WHITESPACE {
     $$ = new XmlWhitespaceOption();
     $$->case_idx_ = CASE0;
@@ -15443,6 +16038,7 @@ PRESERVE WHITESPACE {
  ;
 
 xmlexists_argument:
+    error xmlexists_argument { $$ = $2; } |
 PASSING c_expr {
     $$ = new XmlexistsArgument();
     $$->case_idx_ = CASE0;
@@ -15470,6 +16066,7 @@ PASSING c_expr {
  ;
 
 xml_passing_mech:
+    error xml_passing_mech { $$ = $2; } |
 BY REF {
     $$ = new XmlPassingMech();
     $$->case_idx_ = CASE0;
@@ -15481,6 +16078,7 @@ BY REF {
  ;
 
 within_group_clause:
+    error within_group_clause { $$ = $2; } |
 WITHIN GROUP OP_LP sort_clause OP_RP {
     $$ = new WithinGroupClause();
     $$->case_idx_ = CASE0;
@@ -15493,6 +16091,7 @@ WITHIN GROUP OP_LP sort_clause OP_RP {
  ;
 
 filter_clause:
+    error filter_clause { $$ = $2; } |
 FILTER OP_LP WHERE a_expr OP_RP {
     $$ = new FilterClause();
     $$->case_idx_ = CASE0;
@@ -15505,6 +16104,7 @@ FILTER OP_LP WHERE a_expr OP_RP {
  ;
 
 window_clause:
+    error window_clause { $$ = $2; } |
 WINDOW window_definition_list {
     $$ = new WindowClause();
     $$->case_idx_ = CASE0;
@@ -15517,6 +16117,7 @@ WINDOW window_definition_list {
  ;
 
 window_definition_list:
+    error window_definition_list { $$ = $2; } |
 window_definition {
     $$ = new WindowDefinitionList();
     $$->case_idx_ = CASE0;
@@ -15531,6 +16132,7 @@ window_definition {
  ;
 
 window_definition:
+    error window_definition { $$ = $2; } |
 colid AS window_specification {
     $$ = new WindowDefinition();
     $$->case_idx_ = CASE0;
@@ -15540,6 +16142,7 @@ colid AS window_specification {
  ;
 
 over_clause:
+    error over_clause { $$ = $2; } |
 OVER window_specification {
     $$ = new OverClause();
     $$->case_idx_ = CASE0;
@@ -15557,6 +16160,7 @@ OVER window_specification {
  ;
 
 window_specification:
+    error window_specification { $$ = $2; } |
 OP_LP opt_existing_window_name opt_partition_clause opt_sort_clause opt_frame_clause OP_RP {
     $$ = new WindowSpecification();
     $$->case_idx_ = CASE0;
@@ -15568,6 +16172,7 @@ OP_LP opt_existing_window_name opt_partition_clause opt_sort_clause opt_frame_cl
  ;
 
 opt_existing_window_name:
+    error opt_existing_window_name { $$ = $2; } |
 colid {
     $$ = new OptExistingWindowName();
     $$->case_idx_ = CASE0;
@@ -15580,6 +16185,7 @@ colid {
  ;
 
 opt_partition_clause:
+    error opt_partition_clause { $$ = $2; } |
 PARTITION BY expr_list {
     $$ = new OptPartitionClause();
     $$->case_idx_ = CASE0;
@@ -15592,6 +16198,7 @@ PARTITION BY expr_list {
  ;
 
 opt_frame_clause:
+    error opt_frame_clause { $$ = $2; } |
 RANGE frame_extent opt_window_exclusion_clause {
     $$ = new OptFrameClause();
     $$->case_idx_ = CASE0;
@@ -15617,6 +16224,7 @@ RANGE frame_extent opt_window_exclusion_clause {
  ;
 
 frame_extent:
+    error frame_extent { $$ = $2; } |
 frame_bound {
     $$ = new FrameExtent();
     $$->case_idx_ = CASE0;
@@ -15631,6 +16239,7 @@ frame_bound {
  ;
 
 frame_bound:
+    error frame_bound { $$ = $2; } |
 UNBOUNDED PRECEDING {
     $$ = new FrameBound();
     $$->case_idx_ = CASE0;
@@ -15656,6 +16265,7 @@ UNBOUNDED PRECEDING {
  ;
 
 opt_window_exclusion_clause:
+    error opt_window_exclusion_clause { $$ = $2; } |
 EXCLUDE CURRENT ROW {
     $$ = new OptWindowExclusionClause();
     $$->case_idx_ = CASE0;
@@ -15679,6 +16289,7 @@ EXCLUDE CURRENT ROW {
  ;
 
 row:
+    error row { $$ = $2; } |
 ROW OP_LP expr_list OP_RP {
     $$ = new Row();
     $$->case_idx_ = CASE0;
@@ -15697,6 +16308,7 @@ ROW OP_LP expr_list OP_RP {
  ;
 
 explicit_row:
+    error explicit_row { $$ = $2; } |
 ROW OP_LP expr_list OP_RP {
     $$ = new ExplicitRow();
     $$->case_idx_ = CASE0;
@@ -15709,6 +16321,7 @@ ROW OP_LP expr_list OP_RP {
  ;
 
 implicit_row:
+    error implicit_row { $$ = $2; } |
 OP_LP expr_list OP_COMMA a_expr OP_RP {
     $$ = new ImplicitRow();
     $$->case_idx_ = CASE0;
@@ -15718,6 +16331,7 @@ OP_LP expr_list OP_COMMA a_expr OP_RP {
  ;
 
 sub_type:
+    error sub_type { $$ = $2; } |
 ANY {
     $$ = new SubType();
     $$->case_idx_ = CASE0;
@@ -15733,6 +16347,7 @@ ANY {
  ;
 
 all_op:
+    error all_op { $$ = $2; } |
 Op {
     $$ = new AllOp();
     $$->case_idx_ = CASE0;
@@ -15745,6 +16360,7 @@ Op {
  ;
 
 mathop:
+    error mathop { $$ = $2; } |
 OP_ADD {
     $$ = new Mathop();
     $$->case_idx_ = CASE0;
@@ -15796,6 +16412,7 @@ OP_ADD {
  ;
 
 qual_op:
+    error qual_op { $$ = $2; } |
 Op {
     $$ = new QualOp();
     $$->case_idx_ = CASE0;
@@ -15808,6 +16425,7 @@ Op {
  ;
 
 qual_all_op:
+    error qual_all_op { $$ = $2; } |
 all_op {
     $$ = new QualAllOp();
     $$->case_idx_ = CASE0;
@@ -15821,6 +16439,7 @@ all_op {
  ;
 
 subquery_op:
+    error subquery_op { $$ = $2; } |
 all_op {
     $$ = new SubqueryOp();
     $$->case_idx_ = CASE0;
@@ -15850,6 +16469,7 @@ all_op {
  ;
 
 expr_list:
+    error expr_list { $$ = $2; } |
 a_expr {
     $$ = new ExprList();
     $$->case_idx_ = CASE0;
@@ -15864,6 +16484,7 @@ a_expr {
  ;
 
 func_arg_list:
+    error func_arg_list { $$ = $2; } |
 func_arg_expr {
     $$ = new FuncArgList();
     $$->case_idx_ = CASE0;
@@ -15878,6 +16499,7 @@ func_arg_expr {
  ;
 
 func_arg_expr:
+    error func_arg_expr { $$ = $2; } |
 a_expr {
     $$ = new FuncArgExpr();
     $$->case_idx_ = CASE0;
@@ -15898,6 +16520,7 @@ a_expr {
  ;
 
 func_arg_list_opt:
+    error func_arg_list_opt { $$ = $2; } |
 func_arg_list {
     $$ = new FuncArgListOpt();
     $$->case_idx_ = CASE0;
@@ -15910,6 +16533,7 @@ func_arg_list {
  ;
 
 type_list:
+    error type_list { $$ = $2; } |
 typename {
     $$ = new TypeList();
     $$->case_idx_ = CASE0;
@@ -15924,6 +16548,7 @@ typename {
  ;
 
 array_expr:
+    error array_expr { $$ = $2; } |
 OP_LBRACKET expr_list OP_RBRACKET {
     $$ = new ArrayExpr();
     $$->case_idx_ = CASE0;
@@ -15941,6 +16566,7 @@ OP_LBRACKET expr_list OP_RBRACKET {
  ;
 
 array_expr_list:
+    error array_expr_list { $$ = $2; } |
 array_expr {
     $$ = new ArrayExprList();
     $$->case_idx_ = CASE0;
@@ -15955,6 +16581,7 @@ array_expr {
  ;
 
 extract_list:
+    error extract_list { $$ = $2; } |
 extract_arg FROM a_expr {
     $$ = new ExtractList();
     $$->case_idx_ = CASE0;
@@ -15964,6 +16591,7 @@ extract_arg FROM a_expr {
  ;
 
 extract_arg:
+    error extract_arg { $$ = $2; } |
 ident {
     $$ = new ExtractArg();
     $$->case_idx_ = CASE0;
@@ -16001,6 +16629,7 @@ ident {
  ;
 
 unicode_normal_form:
+    error unicode_normal_form { $$ = $2; } |
 NFC {
     $$ = new UnicodeNormalForm();
     $$->case_idx_ = CASE0;
@@ -16020,6 +16649,7 @@ NFC {
  ;
 
 overlay_list:
+    error overlay_list { $$ = $2; } |
 a_expr PLACING a_expr FROM a_expr FOR a_expr {
     $$ = new OverlayList();
     $$->case_idx_ = CASE0;
@@ -16038,6 +16668,7 @@ a_expr PLACING a_expr FROM a_expr FOR a_expr {
  ;
 
 position_list:
+    error position_list { $$ = $2; } |
 b_expr IN b_expr {
     $$ = new PositionList();
     $$->case_idx_ = CASE0;
@@ -16047,6 +16678,7 @@ b_expr IN b_expr {
  ;
 
 substr_list:
+    error substr_list { $$ = $2; } |
 a_expr FROM a_expr FOR a_expr {
     $$ = new SubstrList();
     $$->case_idx_ = CASE0;
@@ -16083,6 +16715,7 @@ a_expr FROM a_expr FOR a_expr {
  ;
 
 trim_list:
+    error trim_list { $$ = $2; } |
 a_expr FROM expr_list {
     $$ = new TrimList();
     $$->case_idx_ = CASE0;
@@ -16102,6 +16735,7 @@ a_expr FROM expr_list {
  ;
 
 in_expr:
+    error in_expr { $$ = $2; } |
 select_with_parens {
     $$ = new InExpr();
     $$->case_idx_ = CASE0;
@@ -16115,6 +16749,7 @@ select_with_parens {
  ;
 
 case_expr:
+    error case_expr { $$ = $2; } |
 CASE case_arg when_clause_list case_default END {
     $$ = new CaseExpr();
     $$->case_idx_ = CASE0;
@@ -16125,6 +16760,7 @@ CASE case_arg when_clause_list case_default END {
  ;
 
 when_clause_list:
+    error when_clause_list { $$ = $2; } |
 when_clause {
     $$ = new WhenClauseList();
     $$->case_idx_ = CASE0;
@@ -16139,6 +16775,7 @@ when_clause {
  ;
 
 when_clause:
+    error when_clause { $$ = $2; } |
 WHEN a_expr THEN a_expr {
     $$ = new WhenClause();
     $$->case_idx_ = CASE0;
@@ -16148,6 +16785,7 @@ WHEN a_expr THEN a_expr {
  ;
 
 case_default:
+    error case_default { $$ = $2; } |
 ELSE a_expr {
     $$ = new CaseDefault();
     $$->case_idx_ = CASE0;
@@ -16160,6 +16798,7 @@ ELSE a_expr {
  ;
 
 case_arg:
+    error case_arg { $$ = $2; } |
 a_expr {
     $$ = new CaseArg();
     $$->case_idx_ = CASE0;
@@ -16172,6 +16811,7 @@ a_expr {
  ;
 
 columnref:
+    error columnref { $$ = $2; } |
 colid {
     $$ = new Columnref();
     $$->case_idx_ = CASE0;
@@ -16199,6 +16839,7 @@ colid {
  ;
 
 indirection_el:
+    error indirection_el { $$ = $2; } |
 OP_DOT attr_name {
     $$ = new IndirectionEl();
     $$->case_idx_ = CASE0;
@@ -16222,6 +16863,7 @@ OP_DOT attr_name {
  ;
 
 opt_slice_bound:
+    error opt_slice_bound { $$ = $2; } |
 a_expr {
     $$ = new OptSliceBound();
     $$->case_idx_ = CASE0;
@@ -16234,6 +16876,7 @@ a_expr {
  ;
 
 indirection:
+    error indirection { $$ = $2; } |
 indirection_el {
     $$ = new Indirection();
     $$->case_idx_ = CASE0;
@@ -16248,6 +16891,7 @@ indirection_el {
  ;
 
 opt_indirection:
+    error opt_indirection { $$ = $2; } |
  {
     $$ = new OptIndirection();
     $$->case_idx_ = CASE0;
@@ -16261,6 +16905,7 @@ opt_indirection:
  ;
 
 opt_asymmetric:
+    error opt_asymmetric { $$ = $2; } |
 ASYMMETRIC {
     $$ = new OptAsymmetric();
     $$->case_idx_ = CASE0;
@@ -16272,6 +16917,7 @@ ASYMMETRIC {
  ;
 
 opt_target_list:
+    error opt_target_list { $$ = $2; } |
 target_list {
     $$ = new OptTargetList();
     $$->case_idx_ = CASE0;
@@ -16284,6 +16930,7 @@ target_list {
  ;
 
 target_list:
+    error target_list { $$ = $2; } |
 target_el {
     $$ = new TargetList();
     $$->case_idx_ = CASE0;
@@ -16298,6 +16945,7 @@ target_el {
  ;
 
 target_el:
+    error target_el { $$ = $2; } |
 a_expr AS collabel {
     $$ = new TargetEl();
     $$->case_idx_ = CASE0;
@@ -16322,6 +16970,7 @@ a_expr AS collabel {
  ;
 
 qualified_name_list:
+    error qualified_name_list { $$ = $2; } |
 qualified_name {
     $$ = new QualifiedNameList();
     $$->case_idx_ = CASE0;
@@ -16336,6 +16985,7 @@ qualified_name {
  ;
 
 qualified_name:
+    error qualified_name { $$ = $2; } |
 colid {
     $$ = new QualifiedName();
     $$->case_idx_ = CASE0;
@@ -16376,6 +17026,7 @@ colid {
  ;
 
 name_list:
+    error name_list { $$ = $2; } |
 name {
     $$ = new NameList();
     $$->case_idx_ = CASE0;
@@ -16390,6 +17041,7 @@ name {
  ;
 
 name:
+    error name { $$ = $2; } |
 colid {
     $$ = new Name();
     $$->case_idx_ = CASE0;
@@ -16411,6 +17063,7 @@ colid {
  ;
 
 attr_name:
+    error attr_name { $$ = $2; } |
 collabel {
     $$ = new AttrName();
     $$->case_idx_ = CASE0;
@@ -16419,6 +17072,7 @@ collabel {
  ;
 
 file_name:
+    error file_name { $$ = $2; } |
 sconst {
     $$ = new FileName();
     $$->case_idx_ = CASE0;
@@ -16427,6 +17081,7 @@ sconst {
  ;
 
 func_name:
+    error func_name { $$ = $2; } |
 type_function_name {
     $$ = new FuncName();
     $$->case_idx_ = CASE0;
@@ -16454,6 +17109,7 @@ type_function_name {
  ;
 
 aexprconst:
+    error aexprconst { $$ = $2; } |
 iconst {
     $$ = new Aexprconst();
     $$->case_idx_ = CASE0;
@@ -16526,6 +17182,7 @@ iconst {
  ;
 
 param:
+    error param { $$ = $2; } |
 PARAM{
  $$ = new Param();
  $$->int_val_ = $1;
@@ -16533,6 +17190,7 @@ PARAM{
  ;
 
 ident:
+    error ident { $$ = $2; } |
 IDENT{
  $$ = new Ident();
  $$->string_val_ = $1;
@@ -16541,6 +17199,7 @@ IDENT{
  ;
 
 fconst:
+    error fconst { $$ = $2; } |
 FCONST{
  $$ = new Fconst();
  $$->float_val_ = $1;
@@ -16548,6 +17207,7 @@ FCONST{
  ;
 
 iconst:
+    error iconst { $$ = $2; } |
 ICONST{
  $$ = new Iconst();
  $$->int_val_ = $1;
@@ -16555,6 +17215,7 @@ ICONST{
  ;
 
 sconst:
+    error sconst { $$ = $2; } |
 SCONST{
  $$ = new Sconst();
  $$->string_val_ = $1;
@@ -16563,6 +17224,7 @@ SCONST{
  ;
 
 signediconst:
+    error signediconst { $$ = $2; } |
 iconst {
     $$ = new Signediconst();
     $$->case_idx_ = CASE0;
@@ -16581,6 +17243,7 @@ iconst {
  ;
 
 roleid:
+    error roleid { $$ = $2; } |
 rolespec {
     $$ = new Roleid();
     $$->case_idx_ = CASE0;
@@ -16589,6 +17252,7 @@ rolespec {
  ;
 
 rolespec:
+    error rolespec { $$ = $2; } |
 nonreservedword {
     $$ = new Rolespec();
     $$->case_idx_ = CASE0;
@@ -16609,6 +17273,7 @@ nonreservedword {
  ;
 
 role_list:
+    error role_list { $$ = $2; } |
 rolespec {
     $$ = new RoleList();
     $$->case_idx_ = CASE0;
@@ -16623,6 +17288,7 @@ rolespec {
  ;
 
 plpgsql_expr:
+    error plpgsql_expr { $$ = $2; } |
 opt_distinct_clause opt_target_list from_clause where_clause group_clause having_clause window_clause opt_sort_clause opt_select_limit opt_for_locking_clause {
     $$ = new PlpgsqlExpr();
     $$->case_idx_ = CASE0;
@@ -16640,6 +17306,7 @@ opt_distinct_clause opt_target_list from_clause where_clause group_clause having
  ;
 
 plassignstmt:
+    error plassignstmt { $$ = $2; } |
 plassign_target opt_indirection plassign_equals plpgsql_expr {
     $$ = new Plassignstmt();
     $$->case_idx_ = CASE0;
@@ -16651,6 +17318,7 @@ plassign_target opt_indirection plassign_equals plpgsql_expr {
  ;
 
 plassign_target:
+    error plassign_target { $$ = $2; } |
 colid {
     $$ = new PlassignTarget();
     $$->case_idx_ = CASE0;
@@ -16664,6 +17332,7 @@ colid {
  ;
 
 plassign_equals:
+    error plassign_equals { $$ = $2; } |
 COLON_EQUALS {
     $$ = new PlassignEquals();
     $$->case_idx_ = CASE0;
@@ -16675,6 +17344,7 @@ COLON_EQUALS {
  ;
 
 colid:
+    error colid { $$ = $2; } |
 ident {
     $$ = new Colid();
     $$->case_idx_ = CASE0;
@@ -16703,6 +17373,7 @@ ident {
  ;
 
 type_function_name:
+    error type_function_name { $$ = $2; } |
 ident {
     $$ = new TypeFunctionName();
     $$->case_idx_ = CASE0;
@@ -16721,6 +17392,7 @@ ident {
  ;
 
 nonreservedword:
+    error nonreservedword { $$ = $2; } |
 ident {
     $$ = new Nonreservedword();
     $$->case_idx_ = CASE0;
@@ -16744,6 +17416,7 @@ ident {
  ;
 
 collabel:
+    error collabel { $$ = $2; } |
 ident {
     $$ = new Collabel();
     $$->case_idx_ = CASE0;
@@ -16772,6 +17445,7 @@ ident {
  ;
 
 barecollabel:
+    error barecollabel { $$ = $2; } |
 ident {
     $$ = new Barecollabel();
     $$->case_idx_ = CASE0;
@@ -16785,6 +17459,7 @@ ident {
  ;
 
 unreserved_keyword:
+    error unreserved_keyword { $$ = $2; } |
 ABORT {
     $$ = new UnreservedKeyword();
     $$->case_idx_ = CASE0;
@@ -18012,6 +18687,7 @@ ABORT {
  ;
 
 col_name_keyword:
+    error col_name_keyword { $$ = $2; } |
 BETWEEN {
     $$ = new ColNameKeyword();
     $$->case_idx_ = CASE0;
@@ -18219,6 +18895,7 @@ BETWEEN {
  ;
 
 type_func_name_keyword:
+    error type_func_name_keyword { $$ = $2; } |
 AUTHORIZATION {
     $$ = new TypeFuncNameKeyword();
     $$->case_idx_ = CASE0;
@@ -18314,6 +18991,7 @@ AUTHORIZATION {
  ;
 
 reserved_keyword:
+    error reserved_keyword { $$ = $2; } |
 ALL {
     $$ = new ReservedKeyword();
     $$->case_idx_ = CASE0;
@@ -18625,6 +19303,7 @@ ALL {
  ;
 
 bare_label_keyword:
+    error bare_label_keyword { $$ = $2; } |
 ABORT {
     $$ = new BareLabelKeyword();
     $$->case_idx_ = CASE0;
@@ -20300,6 +20979,7 @@ ABORT {
  ;
 
 intnum:
+    error intnum { $$ = $2; } |
 INTNUM{
 $$ = new Intnum();
  $$->int_val_ = $1;
@@ -20307,6 +20987,7 @@ $$ = new Intnum();
  ;
 
 decimal_val:
+    error decimal_val { $$ = $2; } |
 DECIMAL_VAL{
  $$ = new DecimalVal();
  $$->float_val_ = $1;
@@ -20314,6 +20995,7 @@ DECIMAL_VAL{
  ;
 
 name_ob:
+    error name_ob { $$ = $2; } |
 NAME_OB{
  $$ = new NameOb();
  $$->string_val_ = $1;
@@ -20322,6 +21004,7 @@ NAME_OB{
  ;
 
 data_value:
+    error data_value { $$ = $2; } |
 DATE_VALUE{
  $$ = new DataValue();
  $$->string_val_ = $1;
@@ -20330,6 +21013,7 @@ DATE_VALUE{
  ;
 
 timestamp_value:
+    error timestamp_value { $$ = $2; } |
 TIMESTAMP_VALUE{
  $$ = new TimestampValue();
  $$->string_val_ = $1;
@@ -20338,6 +21022,7 @@ TIMESTAMP_VALUE{
  ;
 
 system_variable:
+    error system_variable { $$ = $2; } |
 SYSTEM_VARIABLE{
  $$ = new SystemVariable();
  $$->string_val_ = $1;
@@ -20346,6 +21031,7 @@ SYSTEM_VARIABLE{
  ;
 
 user_variable:
+    error user_variable { $$ = $2; } |
 USER_VARIABLE{
  $$ = new UserVariable();
  $$->string_val_ = $1;
@@ -20354,6 +21040,7 @@ USER_VARIABLE{
  ;
 
 hex_string_value:
+    error hex_string_value { $$ = $2; } |
 HEX_STRING_VALUE{
  $$ = new HexStringValue();
  $$->string_val_ = $1;
@@ -20362,6 +21049,7 @@ HEX_STRING_VALUE{
  ;
 
 bool_value:
+    error bool_value { $$ = $2; } |
 BOOL_VALUE{
  $$ = new BoolValue();
  $$->string_val_ = $1;
@@ -20370,6 +21058,7 @@ BOOL_VALUE{
  ;
 
 string_value:
+    error string_value { $$ = $2; } |
 STRING_VALUE{
  $$ = new StringValue();
  $$->string_val_ = $1;
@@ -20378,6 +21067,7 @@ STRING_VALUE{
  ;
 
 identifier:
+    error identifier { $$ = $2; } |
 IDENTIFIER{
  $$ = new Identifier();
  $$->string_val_ = $1;
@@ -20386,6 +21076,7 @@ IDENTIFIER{
  ;
 
 floatval:
+    error floatval { $$ = $2; } |
 FLOATVAL{
  $$ = new Floatval();
  $$->float_val_ = $1;
@@ -20393,6 +21084,7 @@ FLOATVAL{
  ;
 
 intval:
+    error intval { $$ = $2; } |
 INTVAL{
 $$ = new Intval();
  $$->int_val_ = $1;
@@ -20400,6 +21092,7 @@ $$ = new Intval();
  ;
 
 string:
+    error string { $$ = $2; } |
 STRING{
  $$ = new String();
  $$->string_val_ = $1;
