@@ -310,6 +310,6 @@ MultiprocessWithTimeout::~MultiprocessWithTimeout() {
 
         int state;
         // wait child process end or timeout
-        waitpid(m_pid, &state, 0);
+        while(waitpid(m_pid, &state, 0) != -1);
     }
 }

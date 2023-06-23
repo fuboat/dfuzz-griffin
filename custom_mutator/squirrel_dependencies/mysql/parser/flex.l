@@ -117,6 +117,7 @@ rowidPattern  (WITH{whitespace}ROWID)
 %%
 
 --				      { TOKEN_VIRTUAL(line_comment); BEGIN(COMMENT); }
+#               { TOKEN_VIRTUAL(line_comment); BEGIN(COMMENT); }
 <COMMENT>[^\n]*	{ TOKEN_CONTINUE_LAST(); } /* skipping comment content until a end of line is read */
 <COMMENT>\n 	  { TOKEN_CONTINUE_LAST(); TOKEN_REPLACE_CONTENT_TO_EMPTY(); BEGIN(INITIAL); }
 

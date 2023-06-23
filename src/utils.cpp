@@ -1367,10 +1367,12 @@ void split_statements_smart(string const & stmts, vector<string> & result, int m
     result.clear();
 
     for (auto & stmt : stmts_by_zero) {
-      if (stmt.size() > 0 && stmt.back() == '\0') {
-        result.push_back(std::move(stmt));
-        result.back().pop_back();
-      }
+
+      if (stmt.size() == 0) continue;
+      if (stmt.size() == 1 && stmt.back() == '\0') continue;
+
+      result.push_back(std::move(stmt));
+      result.back().pop_back();
     }
   } else {
     // otherwise: split by ';'.

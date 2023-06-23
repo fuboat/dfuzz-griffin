@@ -248,6 +248,10 @@ int main(int argc, char **argv, char **envp) {
     // };
 
     MultiprocessWithTimeout *process = NULL;
+    static FILE * f_testcase_output = NULL;
+    if (SQLSIM_TESTCASE_OUTPUT_PATH != NULL) {
+        f_testcase_output = fopen(SQLSIM_TESTCASE_OUTPUT_PATH, "a");
+    }
 
     while (true) {
         for (int reset_level = 0; reset_level <= 4; ++reset_level) {
@@ -330,9 +334,15 @@ int main(int argc, char **argv, char **envp) {
                     shell.exe_testcase_metadata_persistence_v4(
                         concat_string(stmts));
                 } else {
+
                     for (const auto &stmt : stmts) {
                         std::string errmsg;
                         std::vector<std::string> query_result;
+
+                        // log the stmt
+                        fwrite(stmt.data(), stmt.size() + 1, 1, f_testcase_output);
+                        fflush(f_testcase_output);
+                        
                         shell.exe_with_result(stmt, errmsg, query_result, true);
                         // msg_handler(errmsg);
                         if (env_SQLSIM_METADATA_ENABLE) {
@@ -388,12 +398,6 @@ int main(int argc, char **argv, char **envp) {
         } else {
             break;
         }
-    }
-
-    static FILE * f_testcase_output = NULL;
-
-    if (SQLSIM_TESTCASE_OUTPUT_PATH != NULL) {
-        f_testcase_output = fopen(SQLSIM_TESTCASE_OUTPUT_PATH, "a");
     }
 
     std::vector<string> testsuite;
@@ -472,9 +476,13 @@ int main(int argc, char **argv, char **envp) {
             memset(sub_shm_ptr, 0, get_afl_map_size());
         }
 
+        fprintf(f_testcase_output, "\n[GRIFFIN DEBUG][TESTCASE ONEONE BEGIN]\n");
+        fflush(f_testcase_output);
         process->start_loop(str.str());
         process->wait_with_timeout(SQLSIM_TIMEOUT_MS(), exe_result, is_success,
                                    reason);
+        fprintf(f_testcase_output, "\n[GRIFFIN DEBUG][TESTCASE ONEONE END]\n");
+        fflush(f_testcase_output);
 
         if (shmid != -1) {
             memcpy(get_afl_area_ptr(), sub_shm_ptr, get_afl_map_size());

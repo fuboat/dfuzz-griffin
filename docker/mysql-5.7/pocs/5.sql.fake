@@ -1,0 +1,42 @@
+CREATE SCHEMA s1;
+CREATE TABLESPACE ts2 ADD DATAFILE 'ts2.ibd';
+CREATE TABLE s1.t2 (pk INTEGER PRIMARY KEY) TABLESPACE ts2;
+CREATE TABLE t1 (id VARCHAR(16)) ENGINE=INNODB ROW_FORMAT=COMPACT;
+ALTER TABLE t1 DISCARD TABLESPACE;
+ALTER TABLE t1 TABLESPACE ts2;
+RENAME TABLE mysql.innodb_index_stats TO mysql.innodb_index_stats_;
+SELECT PARTITION_NAME, TABLE_ROWS FROM INFORMATION_SCHEMA.PARTITIONS WHERE TABLE_NAME = 't2';
+
+/*
+#0 0x7f3bcb88500b (gsignal+0xcb)
+#1 0x7f3bcb864859 (abort+0x12b)
+#2 0x19156f7 (_Z23ut_dbg_assertion_failedPKcS0_m+0xe7)
+#3 0x191b8de (_ZN2ib5fatalD1Ev+0x14e)
+#4 0x197a6c3 (_Z16buf_page_get_genRK9page_id_tRK11page_size_tmP11buf_block_tmPKcmP5mtr_tb+0xe33)
+#5 0x1924ba7 (_Z18btr_root_block_getPK12dict_index_tmP5mtr_t+0x137)
+#6 0x1925aa1 (_Z12btr_get_sizeP12dict_index_tmP5mtr_t+0x81)
+#7 0x1a0015e (_ZL37dict_stats_update_transient_for_indexP12dict_index_t+0x34e)
+#8 0x19ff78f (_Z27dict_stats_update_transientP12dict_table_t+0x2df)
+#9 0x1a05bd1 (_Z17dict_stats_updateP12dict_table_t23dict_stats_upd_option_t+0xb61)
+#10 0x16baef9 (_ZN11ha_innobase4openEPKcij+0xc09)
+#11 0x8231dc (_ZN7handler7ha_openEP5TABLEPKcii+0x4c)
+#12 0x13971f1 (_Z21open_table_from_shareP3THDP11TABLE_SHAREPKcjjjP5TABLEb+0x16a1)
+#13 0x11dd93e (_Z10open_tableP3THDP10TABLE_LISTP18Open_table_context+0x184e)
+#14 0x11e3bce (_Z11open_tablesP3THDPP10TABLE_LISTPjjP19Prelocking_strategy+0xf9e)
+#15 0x11e6cc8 (_Z21open_tables_for_queryP3THDP10TABLE_LISTj+0x68)
+#16 0x1312528 (_ZL25fill_schema_table_by_openP3THDP11st_mem_rootbP5TABLEP15st_schema_tableP19st_mysql_lex_stringS8_P18Open_tables_backupb+0x358)
+#17 0x1311d0a (_Z14get_all_tablesP3THDP10TABLE_LISTP4Item+0x1e5a)
+#18 0x131e17e (_Z24get_schema_tables_resultP4JOIN23enum_schema_table_state+0x31e)
+#19 0x12effa1 (_ZN4JOIN14prepare_resultEv+0x151)
+#20 0x12239e6 (_ZN4JOIN4execEv+0x2d6)
+#21 0x12ef4a1 (_Z12handle_queryP3THDP3LEXP12Query_resultyy+0x411)
+#22 0x128aba8 (_ZL21execute_sqlcom_selectP3THDP10TABLE_LIST+0x628)
+#23 0x1282ccc (_Z21mysql_execute_commandP3THDb+0x44cc)
+#24 0x127d67b (_Z11mysql_parseP3THDP12Parser_state+0x70b)
+#25 0x127b02c (_Z16dispatch_commandP3THDPK8COM_DATA19enum_server_command+0x1fdc)
+#26 0x127c79b (_Z10do_commandP3THD+0x3eb)
+#27 0x13e27c4 (handle_connection+0x2c4)
+#28 0x1b77cc0 (pfs_spawn_thread+0x180)
+#29 0x7f3bcc148609 (start_thread+0xd9)
+#30 0x7f3bcb961133 (clone+0x43)
+*/

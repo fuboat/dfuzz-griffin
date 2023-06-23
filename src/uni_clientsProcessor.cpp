@@ -136,7 +136,7 @@ UniClientsProcessor::run_testcase_meta(const std::string & testcase) {
         subprocess->wait(exe_ret, success, reason);
 
         if (!success) {
-            subprocess->kill();
+            delete subprocess;
             subprocess = NULL;
             return run_testcase_meta(testcase);
         }
@@ -150,11 +150,11 @@ UniClientsProcessor::run_testcase_meta(const std::string & testcase) {
     subprocess->wait(exe_result, is_success, reason);
 
     if (!is_success || exe_result == "timeout") {
-        subprocess->kill();
+        delete subprocess;
         subprocess = NULL;
         return ret_type();
     } else if (exe_result == "reset_failed") {
-        subprocess->kill();
+        delete subprocess;
         subprocess = NULL;
         // TODO: other choice?
         return ret_type();
@@ -242,7 +242,7 @@ std::string UniClientsProcessor::subprocessController_init_func() {
             if (is_success && exe_result == "success") {
                 break;
             } else {
-                delete process;
+                process->kill();
                 process = NULL;
             }
         }

@@ -13,5 +13,6 @@ add_extension(pguri_install_metadata_isomorphism)
 # add_extension(test_clean_env)
 add_extension(test_dlopen)
 add_extension(test_custom_mutator_multiple_files)
+add_extension(split_case_into_squirrel_style)
 
 add_subdirectory(cjdbc)
