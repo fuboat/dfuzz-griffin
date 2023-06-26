@@ -182,7 +182,7 @@ void Mutator::init(string f_testcase, string f_common_string, string pragma){
     string_libary.push_back("v0");
     string_libary.push_back("v1");
     
-    ifstream input_pragma("./pragma");
+    ifstream input_pragma(pragma);
     string s;
     cout << "[fuck]start init pragma" << endl;
     while(getline(input_pragma, s)){

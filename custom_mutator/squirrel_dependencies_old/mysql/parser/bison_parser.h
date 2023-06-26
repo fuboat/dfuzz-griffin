@@ -1,0 +1,1785 @@
+/* A Bison parser, made by GNU Bison 3.5.1.  */
+
+/* Bison interface for Yacc-like parsers in C
+
+   Copyright (C) 1984, 1989-1990, 2000-2015, 2018-2020 Free Software Foundation,
+   Inc.
+
+   This program is free software: you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+
+   This program is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with this program.  If not, see <http://www.gnu.org/licenses/>.  */
+
+/* As a special exception, you may create a larger work that contains
+   part or all of the Bison parser skeleton and distribute that work
+   under terms of your choice, so long as that work isn't itself a
+   parser generator using the skeleton or a modified version thereof
+   as a parser skeleton.  Alternatively, if you modify or redistribute
+   the parser skeleton itself, you may (at your option) remove this
+   special exception, which will cause the skeleton and the resulting
+   Bison output files to be licensed under the GNU General Public
+   License without this special exception.
+
+   This special exception was added by the Free Software Foundation in
+   version 2.2 of Bison.  */
+
+/* Undocumented macros, especially those whose name start with YY_,
+   are private implementation details.  Do not rely on them.  */
+
+#ifndef YY_FF_BISON_PARSER_H_INCLUDED
+# define YY_FF_BISON_PARSER_H_INCLUDED
+/* Debug traces.  */
+#ifndef FF_DEBUG
+# if defined YYDEBUG
+#if YYDEBUG
+#   define FF_DEBUG 1
+#  else
+#   define FF_DEBUG 0
+#  endif
+# else /* ! defined YYDEBUG */
+#  define FF_DEBUG 0
+# endif /* ! defined YYDEBUG */
+#endif  /* ! defined FF_DEBUG */
+#if FF_DEBUG
+extern int ff_debug;
+#endif
+/* "%code requires" blocks.  */
+#line 9 "bison.y"
+
+#include "../include/ast.h"
+#include "parser_typedef.h"
+
+#line 61 "bison_parser.h"
+
+/* Token type.  */
+#ifndef FF_TOKENTYPE
+# define FF_TOKENTYPE
+  enum ff_tokentype
+  {
+    SQL_RETURNS = 258,
+    SQL_MASTER_PUBLIC_KEY_PATH = 259,
+    SQL_ROW = 260,
+    SQL_PERCENT_RANK = 261,
+    SQL_LEFT = 262,
+    SQL_CONTAINS = 263,
+    SQL_EXCEPT = 264,
+    SQL_TRAILING = 265,
+    SQL_ENDS = 266,
+    SQL_PRECISION = 267,
+    SQL_IS = 268,
+    SQL_NETWORK_NAMESPACE = 269,
+    SQL_REPLICATE_DO_TABLE = 270,
+    SQL_DELAY_KEY_WRITE = 271,
+    SQL_MAX_SIZE = 272,
+    SQL_DESCRIBE = 273,
+    SQL_CASE = 274,
+    SQL_JSON = 275,
+    SQL_SWAPS = 276,
+    SQL_STORED = 277,
+    SQL_CURRENT_USER = 278,
+    SQL_ASC = 279,
+    SQL_CONDITIONLESS_JOIN = 280,
+    SQL_PORT = 281,
+    SQL_KILL = 282,
+    SQL_AFTER = 283,
+    SQL_VARCHAR = 284,
+    SQL_STARTING = 285,
+    SQL_X509 = 286,
+    SQL_SQLEXCEPTION = 287,
+    SQL_ENUM = 288,
+    SQL_EXTRACT = 289,
+    SQL_LOCKS = 290,
+    SQL_LT = 291,
+    SQL_MODE = 292,
+    SQL_FORMAT = 293,
+    SQL_BIT_OR = 294,
+    SQL_ROWS = 295,
+    SQL_THREAD_PRIORITY = 296,
+    SQL_CURRENT = 297,
+    SQL_IGNORE = 298,
+    SQL_LOAD = 299,
+    SQL_EQ = 300,
+    SQL_BINARY = 301,
+    SQL_STORAGE = 302,
+    SQL_IPC = 303,
+    SQL_REPLICATE_REWRITE_DB = 304,
+    SQL_GRAMMAR_SELECTOR_EXPR = 305,
+    SQL_PRECEDING = 306,
+    SQL_DUPLICATE = 307,
+    SQL_CROSS = 308,
+    SQL_PASSWORD = 309,
+    SQL_PARTIAL = 310,
+    SQL_USE_FRM = 311,
+    SQL_VAR_SAMP = 312,
+    SQL_AT = 313,
+    SQL_CODE = 314,
+    SQL_LESS = 315,
+    SQL_DECIMAL = 316,
+    SQL_CHANGED = 317,
+    SQL_RETAIN = 318,
+    SQL_RECOVER = 319,
+    SQL_SQL_SMALL_RESULT = 320,
+    SQL_TO = 321,
+    SQL_GROUP_CONCAT = 322,
+    SQL_WITHOUT = 323,
+    SQL_WEIGHT_STRING = 324,
+    SQL_TABLE_NAME = 325,
+    SQL_FETCH = 326,
+    SQL_ENABLE = 327,
+    SQL_DECLARE = 328,
+    SQL_ESCAPE = 329,
+    SQL_COMPACT = 330,
+    SQL_NTH_VALUE = 331,
+    SQL_DEFAULT = 332,
+    SQL_MASTER_LOG_FILE = 333,
+    SQL_SECURITY = 334,
+    SQL_MAX_UPDATES_PER_HOUR = 335,
+    SQL_BLOCK = 336,
+    SQL_GENERATED = 337,
+    SQL_ANALYZE = 338,
+    SQL_UNION = 339,
+    SQL_LOGS = 340,
+    SQL_GLOBAL = 341,
+    SQL_REVERSE = 342,
+    SQL_OTHERS = 343,
+    SQL_ENGINES = 344,
+    SQL_ENCLOSED = 345,
+    SQL_IN = 346,
+    SQL_OP_SEMI = 347,
+    SQL_GROUPS = 348,
+    SQL_CHAIN = 349,
+    SQL_REPEATABLE = 350,
+    SQL_PROCESSLIST = 351,
+    SQL_GE = 352,
+    SQL_FIXED = 353,
+    SQL_NOT2 = 354,
+    SQL_PACK_KEYS = 355,
+    SQL_NUMERIC = 356,
+    SQL_SYSTEM = 357,
+    SQL_DESCRIPTION = 358,
+    SQL_MAX = 359,
+    SQL_SHIFT_LEFT = 360,
+    SQL_SHUTDOWN = 361,
+    SQL_EXCHANGE = 362,
+    SQL_OR_OR = 363,
+    SQL_PRIMARY = 364,
+    SQL_CASCADE = 365,
+    SQL_RESIGNAL = 366,
+    SQL_PLUGINS = 367,
+    SQL_SSL = 368,
+    SQL_OPTIONS = 369,
+    SQL_WHERE = 370,
+    SQL_LOOP = 371,
+    SQL_INITIAL_SIZE = 372,
+    SQL_GRAMMAR_SELECTOR_CTE = 373,
+    SQL_SQL_AFTER_MTS_GAPS = 374,
+    SQL_LINES = 375,
+    SQL_CLOSE = 376,
+    SQL_ON = 377,
+    SQL_PHASE = 378,
+    SQL_MASTER_TLS_VERSION = 379,
+    SQL_KEYS = 380,
+    SQL_EXTENDED = 381,
+    SQL_BOOL = 382,
+    SQL_PARAM_MARKER = 383,
+    SQL_REBUILD = 384,
+    SQL_DUMPFILE = 385,
+    SQL_NO = 386,
+    SQL_NO_WRITE_TO_BINLOG = 387,
+    SQL_ERROR = 388,
+    SQL_COMMITTED = 389,
+    SQL_SECOND_MICROSECOND = 390,
+    SQL_STATUS = 391,
+    SQL_DEFAULT_AUTH = 392,
+    SQL_MIN = 393,
+    SQL_PARSER = 394,
+    SQL_UTC_DATE = 395,
+    SQL_YEAR_MONTH = 396,
+    SQL_SUBCLASS_ORIGIN = 397,
+    SQL_MULTILINESTRING = 398,
+    SQL_RELAY_THREAD = 399,
+    SQL_COALESCE = 400,
+    SQL_FAST = 401,
+    SQL_BIT_AND = 402,
+    SQL_READS = 403,
+    SQL_MEMORY = 404,
+    SQL_MASTER_SSL_KEY = 405,
+    SQL_EVERY = 406,
+    SQL_JSON_TABLE = 407,
+    SQL_WHILE = 408,
+    SQL_ENGINE = 409,
+    SQL_MODIFIES = 410,
+    SQL_SUBPARTITIONS = 411,
+    SQL_SUBDATE = 412,
+    SQL_FOLLOWING = 413,
+    SQL_INTERVAL = 414,
+    SQL_SQL_BIG_RESULT = 415,
+    SQL_MEDIUM = 416,
+    SQL_FAULTS = 417,
+    SQL_COLUMN_NAME = 418,
+    SQL_XID = 419,
+    SQL_LAST = 420,
+    SQL_VIRTUAL = 421,
+    SQL_PARTITIONING = 422,
+    SQL_LEAVES = 423,
+    SQL_SET_VAR = 424,
+    SQL_ROTATE = 425,
+    SQL_RELAY_LOG_POS = 426,
+    SQL_DISTINCT = 427,
+    SQL_AND_AND = 428,
+    SQL_POINT = 429,
+    SQL_FALSE = 430,
+    SQL_PROFILES = 431,
+    SQL_LOCAL = 432,
+    SQL_MULTIPOLYGON = 433,
+    SQL_SET = 434,
+    SQL_REPLICATE_WILD_IGNORE_TABLE = 435,
+    SQL_STACKED = 436,
+    SQL_SECOND = 437,
+    SQL_ISSUER = 438,
+    SQL_CURSOR = 439,
+    SQL_SAVEPOINT = 440,
+    SQL_REMOVE = 441,
+    SQL_FULL = 442,
+    SQL_EQUAL = 443,
+    SQL_BEFORE = 444,
+    SQL_PERSIST_ONLY = 445,
+    SQL_DELETE = 446,
+    SQL_LE = 447,
+    SQL_TEMPTABLE = 448,
+    SQL_EMPTY_FROM_CLAUSE = 449,
+    SQL_CONSTRAINT_CATALOG = 450,
+    SQL_EMPTY = 451,
+    SQL_GRAMMAR_SELECTOR_GCOL = 452,
+    SQL_STARTS = 453,
+    SQL_BYTE = 454,
+    SQL_REPAIR = 455,
+    SQL_DATE_SUB_INTERVAL = 456,
+    SQL_ACTIVE = 457,
+    SQL_SUBPARTITION = 458,
+    SQL_COMPRESSED = 459,
+    SQL_DATA = 460,
+    SQL_ROW_COUNT = 461,
+    SQL_CREATE = 462,
+    SQL_SQLWARNING = 463,
+    SQL_MYSQL_ERRNO = 464,
+    SQL_SERIALIZABLE = 465,
+    SQL_COMPLETION = 466,
+    SQL_CONCURRENT = 467,
+    SQL_EACH = 468,
+    SQL_DISCARD = 469,
+    SQL_REPLICATE_DO_DB = 470,
+    SQL_GRAMMAR_SELECTOR_PART = 471,
+    SQL_ROUTINE = 472,
+    SQL_POLYGON = 473,
+    SQL_REPLICATE_WILD_DO_TABLE = 474,
+    SQL_CASCADED = 475,
+    SQL_CONSISTENT = 476,
+    SQL_CLIENT = 477,
+    SQL_VARIABLES = 478,
+    SQL_REPLICATION = 479,
+    SQL_BUCKETS = 480,
+    SQL_SHARE = 481,
+    SQL_IO = 482,
+    SQL_MAX_VALUE = 483,
+    SQL_SUBSTRING = 484,
+    SQL_IF = 485,
+    SQL_TIMESTAMP = 486,
+    SQL_CHECKSUM = 487,
+    SQL_VARYING = 488,
+    SQL_MASTER_ZSTD_COMPRESSION_LEVEL = 489,
+    SQL_DAY_MINUTE = 490,
+    SQL_MASTER_HOST = 491,
+    SQL_LONGTEXT = 492,
+    SQL_REFERENCES = 493,
+    SQL_INVISIBLE = 494,
+    SQL_PLUGIN_DIR = 495,
+    SQL_FUNCTION = 496,
+    SQL_ANY = 497,
+    SQL_IGNORE_SERVER_IDS = 498,
+    SQL_UNDERSCORE_CHARSET = 499,
+    SQL_REPLACE = 500,
+    SQL_WITH_ROLLUP = 501,
+    SQL_MEDIUMINT = 502,
+    SQL_ITERATE = 503,
+    SQL_TERMINATED = 504,
+    SQL_INACTIVE = 505,
+    SQL_NUM = 506,
+    SQL_KEY_BLOCK_SIZE = 507,
+    SQL_INTO = 508,
+    SQL_RESET = 509,
+    SQL_HISTORY = 510,
+    SQL_WHEN = 511,
+    SQL_INDEXES = 512,
+    SQL_VALIDATION = 513,
+    SQL_COMPRESSION = 514,
+    SQL_CONDITION = 515,
+    SQL_UNTIL = 516,
+    SQL_SQL_BEFORE_GTIDS = 517,
+    SQL_MICROSECOND = 518,
+    SQL_LONGBLOB = 519,
+    SQL_PRIVILEGE_CHECKS_USER = 520,
+    SQL_OPTIONALLY = 521,
+    SQL_DAY = 522,
+    SQL_PURGE = 523,
+    SQL_SCHEDULE = 524,
+    SQL_COMMIT = 525,
+    SQL_REORGANIZE = 526,
+    SQL_HANDLER = 527,
+    SQL_MASTER_COMPRESSION_ALGORITHM = 528,
+    SQL_TIME = 529,
+    SQL_KEY = 530,
+    SQL_REPLICATE_IGNORE_DB = 531,
+    SQL_MASTER_PORT = 532,
+    SQL_XA = 533,
+    SQL_DEFINER = 534,
+    SQL_RETURNED_SQLSTATE = 535,
+    SQL_START = 536,
+    SQL_EVENTS = 537,
+    SQL_LINEAR = 538,
+    SQL_SYSDATE = 539,
+    SQL_CHANGE = 540,
+    SQL_SLOW = 541,
+    SQL_ROLLUP = 542,
+    SQL_REAL = 543,
+    SQL_JSON_OBJECTAGG = 544,
+    SQL_NATURAL = 545,
+    SQL_SQL_BUFFER_RESULT = 546,
+    SQL_LEX_HOSTNAME = 547,
+    SQL_MIN_ROWS = 548,
+    SQL_SUPER = 549,
+    SQL_RELEASE = 550,
+    SQL_MINUTE_SECOND = 551,
+    SQL_NONE = 552,
+    SQL_NOT = 553,
+    SQL_NULLS = 554,
+    SQL_NODEGROUP = 555,
+    SQL_MASTER_SSL_CAPATH = 556,
+    SQL_OLD = 557,
+    SQL_PAGE = 558,
+    SQL_MASTER_SSL_CIPHER = 559,
+    SQL_EXTENT_SIZE = 560,
+    SQL_NVARCHAR = 561,
+    SQL_WRITE = 562,
+    SQL_WARNINGS = 563,
+    SQL_EVENT = 564,
+    SQL_AUTO_INC = 565,
+    SQL_OWNER = 566,
+    SQL_NO_WAIT = 567,
+    SQL_BOOLEAN = 568,
+    SQL_CHANNEL = 569,
+    SQL_ROLE = 570,
+    SQL_CAST = 571,
+    SQL_PRESERVE = 572,
+    SQL_GRANT = 573,
+    SQL_BLOB = 574,
+    SQL_SEPARATOR = 575,
+    SQL_PARTITION = 576,
+    SQL_SESSION = 577,
+    SQL_INNER = 578,
+    SQL_MASTER_HEARTBEAT_PERIOD = 579,
+    SQL_SQL_THREAD = 580,
+    SQL_TIMESTAMP_ADD = 581,
+    SQL_SHOW = 582,
+    SQL_RESTORE = 583,
+    SQL_SERVER = 584,
+    SQL_JSON_SEPARATOR = 585,
+    SQL_SELECT = 586,
+    SQL_ENCRYPTION = 587,
+    SQL_RESOURCE = 588,
+    SQL_DETERMINISTIC = 589,
+    SQL_MAX_ROWS = 590,
+    SQL_SKIP = 591,
+    SQL_BOTH = 592,
+    SQL_XML = 593,
+    SQL_INT = 594,
+    SQL_ORDER = 595,
+    SQL_DELAYED = 596,
+    SQL_USE = 597,
+    SQL_UNBOUNDED = 598,
+    SQL_UNICODE = 599,
+    SQL_VARBINARY = 600,
+    SQL_NE = 601,
+    SQL_LIMIT = 602,
+    SQL_GRANTS = 603,
+    SQL_SUBQUERY_AS_EXPR = 604,
+    SQL_SOURCE = 605,
+    SQL_CHECK = 606,
+    SQL_CONNECTION = 607,
+    SQL_MESSAGE_TEXT = 608,
+    SQL_DATE = 609,
+    SQL_BY = 610,
+    SQL_XOR = 611,
+    SQL_INSTALL = 612,
+    SQL_CONSTRAINT_NAME = 613,
+    SQL_GEOMETRYCOLLECTION = 614,
+    SQL_BETWEEN = 615,
+    SQL_WRAPPER = 616,
+    SQL_CIPHER = 617,
+    SQL_DROP = 618,
+    SQL_TRIGGER = 619,
+    SQL_OVER = 620,
+    SQL_STDDEV_SAMP = 621,
+    SQL_PRECEDES = 622,
+    SQL_SQL_NO_CACHE = 623,
+    SQL_USAGE = 624,
+    SQL_ALWAYS = 625,
+    SQL_MEDIUMBLOB = 626,
+    SQL_LOCKED = 627,
+    SQL_NEW = 628,
+    SQL_EXISTS = 629,
+    SQL_SLAVE = 630,
+    SQL_PARTITIONS = 631,
+    SQL_ACCOUNT = 632,
+    SQL_FIRST_VALUE = 633,
+    SQL_OPTIMIZER_COSTS = 634,
+    SQL_ZEROFILL = 635,
+    SQL_FORCE = 636,
+    SQL_LOGFILE = 637,
+    SQL_AGAINST = 638,
+    SQL_STRAIGHT_JOIN = 639,
+    SQL_CATALOG_NAME = 640,
+    SQL_DEFINITION = 641,
+    SQL_DOUBLE = 642,
+    SQL_STD = 643,
+    SQL_SUSPEND = 644,
+    SQL_UNKNOWN = 645,
+    SQL_SONAME = 646,
+    SQL_IMPORT = 647,
+    SQL_REPEAT = 648,
+    SQL_CONTEXT = 649,
+    SQL_FOLLOWS = 650,
+    SQL_UPDATE = 651,
+    SQL_BIT_XOR = 652,
+    SQL_CACHE = 653,
+    SQL_RANK = 654,
+    SQL_ACTION = 655,
+    SQL_LIST = 656,
+    SQL_NATIONAL = 657,
+    SQL_SUBJECT = 658,
+    SQL_ADMIN = 659,
+    SQL_NESTED = 660,
+    SQL_DATAFILE = 661,
+    SQL_HOUR_MICROSECOND = 662,
+    SQL_SHIFT_RIGHT = 663,
+    SQL_FOR = 664,
+    SQL_BEGIN = 665,
+    SQL_INSERT = 666,
+    SQL_DAY_SECOND = 667,
+    SQL_FILTER = 668,
+    SQL_UNDOFILE = 669,
+    SQL_PROCEDURE = 670,
+    SQL_INFILE = 671,
+    SQL_ELSE = 672,
+    SQL_MASTER_SSL_CRL = 673,
+    SQL_VISIBLE = 674,
+    SQL_QUICK = 675,
+    SQL_USER = 676,
+    SQL_GROUPING = 677,
+    SQL_FILE = 678,
+    SQL_MASTER_SSL = 679,
+    SQL_MASTER_SSL_CA = 680,
+    SQL_ADD = 681,
+    SQL_ALGORITHM = 682,
+    SQL_ONLY = 683,
+    SQL_NOW = 684,
+    SQL_FOUND = 685,
+    SQL_DAY_HOUR = 686,
+    SQL_WINDOW = 687,
+    SQL_DATABASE = 688,
+    SQL_GET_FORMAT = 689,
+    SQL_DAY_MICROSECOND = 690,
+    SQL_UPGRADE = 691,
+    SQL_MONTH = 692,
+    SQL_DATE_ADD_INTERVAL = 693,
+    SQL_CURDATE = 694,
+    SQL_JSON_ARRAYAGG = 695,
+    SQL_RECURSIVE = 696,
+    SQL_TABLES = 697,
+    SQL_MASTER_BIND = 698,
+    SQL_MASTER_SERVER_ID = 699,
+    SQL_BIGINT = 700,
+    SQL_FROM = 701,
+    SQL_AND = 702,
+    SQL_VARIANCE = 703,
+    SQL_SQL_CALC_FOUND_ROWS = 704,
+    SQL_INVOKER = 705,
+    SQL_POSITION = 706,
+    SQL_LEAVE = 707,
+    SQL_PLUGIN = 708,
+    SQL_CHAR = 709,
+    SQL_RTREE = 710,
+    SQL_SIGNAL = 711,
+    SQL_MASTER_SSL_CRLPATH = 712,
+    SQL_FLUSH = 713,
+    SQL_NAMES = 714,
+    SQL_UTC_TIME = 715,
+    SQL_SIMPLE = 716,
+    SQL_COLUMN_FORMAT = 717,
+    SQL_BIT = 718,
+    SQL_DATABASES = 719,
+    SQL_AUTOEXTEND_SIZE = 720,
+    SQL_MASTER_AUTO_POSITION = 721,
+    SQL_MAX_QUERIES_PER_HOUR = 722,
+    SQL_HAVING = 723,
+    SQL_NUMBER = 724,
+    SQL_MASTER = 725,
+    SQL_DESC = 726,
+    SQL_PREV = 727,
+    SQL_RESPECT = 728,
+    SQL_LANGUAGE = 729,
+    SQL_ALTER = 730,
+    SQL_READ = 731,
+    SQL_LINESTRING = 732,
+    SQL_REDUNDANT = 733,
+    SQL_MASTER_CONNECT_RETRY = 734,
+    SQL_AS = 735,
+    SQL_PROFILE = 736,
+    SQL_MASTER_RETRY_COUNT = 737,
+    SQL_LATERAL = 738,
+    SQL_SUM = 739,
+    SQL_UNCOMMITTED = 740,
+    SQL_TINYTEXT_SYN = 741,
+    SQL_RELAYLOG = 742,
+    SQL_RIGHT = 743,
+    SQL_MULTIPOINT = 744,
+    SQL_PREPARE = 745,
+    SQL_REFERENCE = 746,
+    SQL_CONSTRAINT_SCHEMA = 747,
+    SQL_WAIT = 748,
+    SQL_SRID = 749,
+    SQL_EXPIRE = 750,
+    SQL_GET_MASTER_PUBLIC_KEY = 751,
+    SQL_OPTIMIZE = 752,
+    SQL_DENSE_RANK = 753,
+    SQL_COLUMNS = 754,
+    SQL_DIV = 755,
+    SQL_INDEX = 756,
+    SQL_STATS_PERSISTENT = 757,
+    SQL_ASCII = 758,
+    SQL_NEVER = 759,
+    SQL_CURTIME = 760,
+    SQL_MASTER_USER = 761,
+    SQL_CPU = 762,
+    SQL_TYPE = 763,
+    SQL_NULL = 764,
+    SQL_TABLESPACE = 765,
+    SQL_LAST_VALUE = 766,
+    SQL_MAX_USER_CONNECTIONS = 767,
+    SQL_PROXY = 768,
+    SQL_UNLOCK = 769,
+    SQL_DUAL = 770,
+    SQL_UNIQUE = 771,
+    SQL_GROUP_REPLICATION = 772,
+    SQL_VIEW = 773,
+    SQL_HASH = 774,
+    SQL_THEN = 775,
+    SQL_REDO_BUFFER_SIZE = 776,
+    SQL_COLLATION = 777,
+    SQL_TIES = 778,
+    SQL_ORGANIZATION = 779,
+    SQL_MUTEX = 780,
+    SQL_TRUE = 781,
+    SQL_CLONE = 782,
+    SQL_SECONDARY = 783,
+    SQL_OF = 784,
+    SQL_TINYINT = 785,
+    SQL_PROCESS = 786,
+    SQL_MATCH = 787,
+    SQL_ALL = 788,
+    SQL_MODIFY = 789,
+    SQL_GENERAL = 790,
+    SQL_TRIM = 791,
+    SQL_AVG = 792,
+    SQL_SQL_AFTER_GTIDS = 793,
+    SQL_OUTER = 794,
+    SQL_MASTER_LOG_POS = 795,
+    SQL_TABLE_CHECKSUM = 796,
+    SQL_ROW_NUMBER = 797,
+    SQL_AVG_ROW_LENGTH = 798,
+    SQL_SCHEMA_NAME = 799,
+    SQL_REGEXP = 800,
+    SQL_ISOLATION = 801,
+    SQL_RESTART = 802,
+    SQL_MINUTE = 803,
+    SQL_MASTER_PASSWORD = 804,
+    SQL_THAN = 805,
+    SQL_OUTFILE = 806,
+    SQL_DYNAMIC = 807,
+    SQL_HISTOGRAM = 808,
+    SQL_ARRAY = 809,
+    SQL_ERRORS = 810,
+    SQL_SECONDARY_LOAD = 811,
+    SQL_QUERY = 812,
+    SQL_RENAME = 813,
+    SQL_UTC_TIMESTAMP = 814,
+    SQL_TRANSACTION = 815,
+    SQL_OPTIONAL = 816,
+    SQL_SMALLINT = 817,
+    SQL_SECONDARY_UNLOAD = 818,
+    SQL_WITH = 819,
+    SQL_DATETIME = 820,
+    SQL_CURSOR_NAME = 821,
+    SQL_TYPES = 822,
+    SQL_TEXT = 823,
+    SQL_STATS_AUTO_RECALC = 824,
+    SQL_ESCAPED = 825,
+    SQL_MERGE = 826,
+    SQL_ONE = 827,
+    SQL_CUME_DIST = 828,
+    SQL_RANGE = 829,
+    SQL_UNINSTALL = 830,
+    SQL_MINUTE_MICROSECOND = 831,
+    SQL_EXIT = 832,
+    SQL_CLASS_ORIGIN = 833,
+    SQL_LAG = 834,
+    SQL_TRIGGERS = 835,
+    SQL_STOP = 836,
+    SQL_VALUE = 837,
+    SQL_NEXT = 838,
+    SQL_HIGH_PRIORITY = 839,
+    SQL_FULLTEXT = 840,
+    SQL_SOUNDS = 841,
+    SQL_COMMENT = 842,
+    SQL_PERSIST = 843,
+    SQL_ROLLBACK = 844,
+    SQL_GEOMETRY = 845,
+    SQL_LEADING = 846,
+    SQL_DO = 847,
+    SQL_EXCLUDE = 848,
+    SQL_ELSEIF = 849,
+    SQL_AGGREGATE = 850,
+    SQL_INSTANCE = 851,
+    SQL_RESTRICT = 852,
+    SQL_VALUES = 853,
+    SQL_GET = 854,
+    SQL_COLLATE = 855,
+    SQL_RELAY = 856,
+    SQL_TIMESTAMP_DIFF = 857,
+    SQL_MIGRATE = 858,
+    SQL_STRING = 859,
+    SQL_YEAR = 860,
+    SQL_MASTER_SSL_VERIFY_SERVER_CERT = 861,
+    SQL_FOREIGN = 862,
+    SQL_LOCK = 863,
+    SQL_CHARSET = 864,
+    SQL_NAME = 865,
+    SQL_SERIAL = 866,
+    SQL_EXPANSION = 867,
+    SQL_LEAD = 868,
+    SQL_GROUP = 869,
+    SQL_WORK = 870,
+    SQL_OR2 = 871,
+    SQL_OP_COLON = 872,
+    SQL_IDENTIFIED = 873,
+    SQL_SWITCHES = 874,
+    SQL_UNDO = 875,
+    SQL_NDBCLUSTER = 876,
+    SQL_UNDEFINED = 877,
+    SQL_END_OF_INPUT = 878,
+    SQL_OPEN = 879,
+    SQL_UNDO_BUFFER_SIZE = 880,
+    SQL_HELP = 881,
+    SQL_SQL = 882,
+    SQL_FILE_BLOCK_SIZE = 883,
+    SQL_TABLE = 884,
+    SQL_HOUR_SECOND = 885,
+    SQL_MEDIUMTEXT = 886,
+    SQL_RELAY_LOG_FILE = 887,
+    SQL_BACKUP = 888,
+    SQL_ROW_FORMAT = 889,
+    SQL_COMPONENT = 890,
+    SQL_PRIVILEGES = 891,
+    SQL_FLOAT = 892,
+    SQL_MASTER_DELAY = 893,
+    SQL_DIAGNOSTICS = 894,
+    SQL_SECONDARY_ENGINE = 895,
+    SQL_LIKE = 896,
+    SQL_SIGNED = 897,
+    SQL_RELOAD = 898,
+    SQL_RESUME = 899,
+    SQL_MAX_CONNECTIONS_PER_HOUR = 900,
+    SQL_REQUIRE = 901,
+    SQL_DISABLE = 902,
+    SQL_LOW_PRIORITY = 903,
+    SQL_OR = 904,
+    SQL_CONTINUE = 905,
+    SQL_EXECUTE = 906,
+    SQL_OPTION = 907,
+    SQL_MASTER_SSL_CERT = 908,
+    SQL_NOWAIT = 909,
+    SQL_SNAPSHOT = 910,
+    SQL_OUT = 911,
+    SQL_LONG = 912,
+    SQL_JSON_UNQUOTED_SEPARATOR = 913,
+    SQL_TEMPORARY = 914,
+    SQL_INOUT = 915,
+    SQL_COLUMN = 916,
+    SQL_NTILE = 917,
+    SQL_ORDINALITY = 918,
+    SQL_TRUNCATE = 919,
+    SQL_WEEK = 920,
+    SQL_LEVEL = 921,
+    SQL_ENFORCED = 922,
+    SQL_CONVERT = 923,
+    SQL_READ_ONLY = 924,
+    SQL_DIRECTORY = 925,
+    SQL_INSERT_METHOD = 926,
+    SQL_HOUR = 927,
+    SQL_OFFSET = 928,
+    SQL_FIRST = 929,
+    SQL_BINLOG = 930,
+    SQL_STATS_SAMPLE_PAGES = 931,
+    SQL_MOD = 932,
+    SQL_BTREE = 933,
+    SQL_RESOURCES = 934,
+    SQL_RANDOM = 935,
+    SQL_EXPORT = 936,
+    SQL_GT = 937,
+    SQL_OJ = 938,
+    SQL_DISK = 939,
+    SQL_PATH = 940,
+    SQL_DATA_SYM = 941,
+    SQL_END = 942,
+    SQL_REUSE = 943,
+    SQL_TINYBLOB = 944,
+    SQL_CONSTRAINT = 945,
+    SQL_HOST = 946,
+    SQL_COUNT = 947,
+    SQL_MEMBER = 948,
+    SQL_VCPU = 949,
+    SQL_CALL = 950,
+    SQL_NCHAR = 951,
+    SQL_SQLSTATE = 952,
+    SQL_JOIN = 953,
+    SQL_REVOKE = 954,
+    SQL_RETURN = 955,
+    SQL_HOUR_MINUTE = 956,
+    SQL_DEALLOCATE = 957,
+    SQL_USING = 958,
+    SQL_REPLICATE_IGNORE_TABLE = 959,
+    SQL_SPATIAL = 960,
+    SQL_SOCKET = 961,
+    SQL_ADDDATE = 962,
+    SQL_QUARTER = 963,
+    SQL_HOSTS = 964,
+    SQL_NEG = 965,
+    SQL_ACCESSIBLE = 966,
+    SQL_ASENSITIVE = 967,
+    SQL_ATOMIC = 968,
+    SQL_AUTHORS = 969,
+    SQL_AUTO = 970,
+    SQL_BEGIN_MARIADB = 971,
+    SQL_BLOB_MARIADB = 972,
+    SQL_BODY_MARIADB = 973,
+    SQL_CHECKPOINT = 974,
+    SQL_CLOB_MARIADB = 975,
+    SQL_COLUMN_ADD = 976,
+    SQL_COLUMN_CHECK = 977,
+    SQL_COLUMN_CREATE = 978,
+    SQL_COLUMN_DELETE = 979,
+    SQL_COLUMN_GET = 980,
+    SQL_CONTINUE_MARIADB = 981,
+    SQL_CONTRIBUTORS = 982,
+    SQL_CUBE = 983,
+    SQL_CURRENT_POS = 984,
+    SQL_CURRENT_ROLE = 985,
+    SQL_CYCLE = 986,
+    SQL_DECLARE_MARIADB = 987,
+    SQL_DELETE_DOMAIN_ID = 988,
+    SQL_DES_KEY_FILE = 989,
+    SQL_DO_DOMAIN_IDS = 990,
+    SQL_ELSEIF_MARIADB = 991,
+    SQL_ELSIF_MARIADB = 992,
+    SQL_EXAMINED = 993,
+    SQL_EXCEPTION_MARIADB = 994,
+    SQL_EXIT_MARIADB = 995,
+    SQL_FEDERATED = 996,
+    SQL_GOTO_MARIADB = 997,
+    SQL_HARD = 998,
+    SQL_ID = 999,
+    SQL_IGNORED = 1000,
+    SQL_IGNORE_DOMAIN_IDS = 1001,
+    SQL_IMMEDIATE = 1002,
+    SQL_INTERSECT = 1003,
+    SQL_INCREMENT = 1004,
+    SQL_INSENSITIVE = 1005,
+    SQL_ISOPEN = 1006,
+    SQL_LASTVAL = 1007,
+    SQL_MASTER_GTID_POS = 1008,
+    SQL_MASTER_USE_GTID = 1009,
+    SQL_MAX_STATEMENT_TIME = 1010,
+    SQL_MAXVALUE = 1011,
+    SQL_MINUS_ORACLE = 1012,
+    SQL_MINVALUE = 1013,
+    SQL_MONITOR = 1014,
+    SQL_MYSQL = 1015,
+    SQL_NEXTVAL = 1016,
+    SQL_NOMAXVALUE = 1017,
+    SQL_NOMINVALUE = 1018,
+    SQL_NOCACHE = 1019,
+    SQL_NOCYCLE = 1020,
+    SQL_NOTFOUND = 1021,
+    SQL_NUMBER_MARIADB = 1022,
+    SQL_OLD_PASSWORD = 1023,
+    SQL_ONLINE = 1024,
+    SQL_OTHERS_MARIADB = 1025,
+    SQL_OVERLAPS = 1026,
+    SQL_PACKAGE_MARIADB = 1027,
+    SQL_PAGE_CHECKSUM = 1028,
+    SQL_PARSE_VCOL_EXPR = 1029,
+    SQL_PERIOD = 1030,
+    SQL_PERSISTENT = 1031,
+    SQL_PORTION = 1032,
+    SQL_PREVIOUS = 1033,
+    SQL_RAISE_MARIADB = 1034,
+    SQL_RAW_MARIADB = 1035,
+    SQL_READ_WRITE = 1036,
+    SQL_REDOFILE = 1037,
+    SQL_REPLAY = 1038,
+    SQL_SLAVES = 1039,
+    SQL_SLAVE_POS = 1040,
+    SQL_RETURN_MARIADB = 1041,
+    SQL_RETURNING = 1042,
+    SQL_ROWCOUNT = 1043,
+    SQL_ROWNUM = 1044,
+    SQL_ROWTYPE_MARIADB = 1045,
+    SQL_SENSITIVE = 1046,
+    SQL_SEQUENCE = 1047,
+    SQL_SETVAL = 1048,
+    SQL_SOFT = 1049,
+    SQL_STAGE = 1050,
+    SQL_SPECIFIC = 1051,
+    SQL_REF_SYSTEM_ID = 1052,
+    SQL_SQL_CACHE = 1053,
+    SQL_STATEMENT = 1054,
+    SQL_SYSTEM_TIME = 1055,
+    SQL_TINYTEXT = 1056,
+    SQL_TRANSACTIONAL = 1057,
+    SQL_THREADS = 1058,
+    SQL_UNSIGNED = 1059,
+    SQL_VARCHAR2_MARIADB = 1060,
+    SQL_VIA = 1061,
+    SQL_VERSIONING = 1062,
+    SQL_WITHIN = 1063,
+    SQL_ADD_MONTHS = 1064,
+    SQL_DATE_FORMAT = 1065,
+    SQL_DECODE_MARIADB = 1066,
+    SQL_MEDIAN = 1067,
+    SQL_PERCENTILE_CONT = 1068,
+    SQL_PERCENTILE_DISC = 1069,
+    SQL_TRIM_ORACLE = 1070,
+    SQL_IDENT = 1071,
+    SQL_INTNUM = 1072,
+    SQL_NAME_OB = 1073,
+    SQL_DATE_VALUE = 1074,
+    SQL_TIMESTAMP_VALUE = 1075,
+    SQL_DECIMAL_VAL = 1076,
+    SQL_SYSTEM_VARIABLE = 1077,
+    SQL_USER_VARIABLE = 1078,
+    SQL_HEX_STRING_VALUE = 1079,
+    SQL_BOOL_VALUE = 1080,
+    SQL_STRING_VALUE = 1081,
+    SQL_IDENTIFIER = 1082
+  };
+#endif
+
+/* Value type.  */
+#if ! defined FF_STYPE && ! defined FF_STYPE_IS_DECLARED
+#line 31 "bison.y"
+union FF_STYPE
+{
+#line 31 "bison.y"
+
+long ival;
+char* sval;
+double fval;
+SpUnlabeledControl * sp_unlabeled_control_t;
+AlterUndoTablespaceStmt * alter_undo_tablespace_stmt_t;
+Lock * lock_t;
+OptLlDefault * opt_ll_default_t;
+OptNumSubparts * opt_num_subparts_t;
+Predicate * predicate_t;
+OptNaturalLanguageMode * opt_natural_language_mode_t;
+OptAnd * opt_and_t;
+AlterAlgorithmOptionValue * alter_algorithm_option_value_t;
+OptTableAlias * opt_table_alias_t;
+UpdateList * update_list_t;
+Ascii * ascii_t;
+OptWindowOrderByClause * opt_window_order_by_clause_t;
+SpatialType * spatial_type_t;
+DeleteStmt * delete_stmt_t;
+Expr * expr_t;
+DropProcedureStmt * drop_procedure_stmt_t;
+IdentStringList * ident_string_list_t;
+SimpleTargetSpecification * simple_target_specification_t;
+ViewOrTriggerOrSpOrEvent * view_or_trigger_or_sp_or_event_t;
+TsOptionWait * ts_option_wait_t;
+IgnoreServerId * ignore_server_id_t;
+OptNullTreatment * opt_null_treatment_t;
+ResignalStmt * resignal_stmt_t;
+SpOptFetchNoise * sp_opt_fetch_noise_t;
+PrivilegeCheckDef * privilege_check_def_t;
+OptAlterTableActions * opt_alter_table_actions_t;
+QueryExpression * query_expression_t;
+OptWithRoles * opt_with_roles_t;
+CompOp * comp_op_t;
+TrgEvent * trg_event_t;
+SpDecls * sp_decls_t;
+UdfExprList * udf_expr_list_t;
+IdentList * ident_list_t;
+SetRoleStmt * set_role_stmt_t;
+SpElseifs * sp_elseifs_t;
+ViewCheckOption * view_check_option_t;
+LogfileGroupOption * logfile_group_option_t;
+OptRefList * opt_ref_list_t;
+AllOrAny * all_or_any_t;
+WindowFrameBetween * window_frame_between_t;
+IndexHintDefinition * index_hint_definition_t;
+TriggerActionOrder * trigger_action_order_t;
+And * and_t;
+KeyPartWithExpression * key_part_with_expression_t;
+Unlock * unlock_t;
+NowOrSignedLiteral * now_or_signed_literal_t;
+LvalueIdent * lvalue_ident_t;
+UpdateStmt * update_stmt_t;
+UdfTail * udf_tail_t;
+BoolValue * bool_value_t;
+FieldDef * field_def_t;
+OptOnEmpty * opt_on_empty_t;
+TableReferenceList * table_reference_list_t;
+TsDatafile * ts_datafile_t;
+Literal * literal_t;
+TsOptionNodegroup * ts_option_nodegroup_t;
+DoStmt * do_stmt_t;
+OptDb * opt_db_t;
+ColumnAttribute * column_attribute_t;
+AnalyzeTableStmt * analyze_table_stmt_t;
+RowTypes * row_types_t;
+RequireList * require_list_t;
+OrderExpr * order_expr_t;
+ViewAlgorithm * view_algorithm_t;
+OptLowPriority * opt_low_priority_t;
+Not * not_t;
+FilterDef * filter_def_t;
+OptSuspend * opt_suspend_t;
+FilterDbIdent * filter_db_ident_t;
+SqlStmt * sql_stmt_t;
+DropUserStmt * drop_user_stmt_t;
+RoleIdent * role_ident_t;
+SpCChistics * sp_c_chistics_t;
+AlterCommandsModifier * alter_commands_modifier_t;
+PartitionClause * partition_clause_t;
+AlterEventStmt * alter_event_stmt_t;
+OptComma * opt_comma_t;
+PartOption * part_option_t;
+IfExists * if_exists_t;
+OuterJoinType * outer_join_type_t;
+SpProcStmt * sp_proc_stmt_t;
+LimitOption * limit_option_t;
+ProfileDef * profile_def_t;
+SignalConditionInformationItemName * signal_condition_information_item_name_t;
+NameOb * name_ob_t;
+OptWindowFrameExclusion * opt_window_frame_exclusion_t;
+Install * install_t;
+DropFunctionStmt * drop_function_stmt_t;
+AlterViewStmt * alter_view_stmt_t;
+SystemVariable * system_variable_t;
+SearchedWhenClauseList * searched_when_clause_list_t;
+OptionalBraces * optional_braces_t;
+SlaveUserNameOpt * slave_user_name_opt_t;
+CastType * cast_type_t;
+DeallocateOrDrop * deallocate_or_drop_t;
+OptionValueList * option_value_list_t;
+SelectOptions * select_options_t;
+Definer * definer_t;
+Start * start_t;
+GroupReplication * group_replication_t;
+ValueOrValues * value_or_values_t;
+OptKeyAlgo * opt_key_algo_t;
+SpUnlabeledBlock * sp_unlabeled_block_t;
+WindowDefinitionList * window_definition_list_t;
+FromTables * from_tables_t;
+MasterDef * master_def_t;
+NumericType * numeric_type_t;
+CreateTableStmt * create_table_stmt_t;
+OptAclType * opt_acl_type_t;
+SearchedCaseStmt * searched_case_stmt_t;
+UndoTablespaceOption * undo_tablespace_option_t;
+SignedNum * signed_num_t;
+Execute * execute_t;
+AlterInstanceStmt * alter_instance_stmt_t;
+OptLimitClause * opt_limit_clause_t;
+FilterTableIdent * filter_table_ident_t;
+IdentKeywordsAmbiguous2Labels * ident_keywords_ambiguous_2_labels_t;
+OptLoadDataCharset * opt_load_data_charset_t;
+WindowDefinition * window_definition_t;
+SizeNumber * size_number_t;
+HandlerScanFunction * handler_scan_function_t;
+SpProcStmtIterate * sp_proc_stmt_iterate_t;
+TsOptionComment * ts_option_comment_t;
+SpChistic * sp_chistic_t;
+TextStringValidated * text_string_validated_t;
+SpName * sp_name_t;
+AlterOrderList * alter_order_list_t;
+LoadStmt * load_stmt_t;
+OptStorage * opt_storage_t;
+MergeInsertTypes * merge_insert_types_t;
+Uninstall * uninstall_t;
+DefaultCollation * default_collation_t;
+AlterProcedureStmt * alter_procedure_stmt_t;
+ShowParam * show_param_t;
+SpProcStmtStatement * sp_proc_stmt_statement_t;
+LineTerm * line_term_t;
+PartValueItem * part_value_item_t;
+RepairTableStmt * repair_table_stmt_t;
+BoolPri * bool_pri_t;
+OptGconcatSeparator * opt_gconcat_separator_t;
+PurgeOption * purge_option_t;
+FlushOptions * flush_options_t;
+OptAll * opt_all_t;
+OptEvComment * opt_ev_comment_t;
+TableToTableList * table_to_table_list_t;
+FilterStringList * filter_string_list_t;
+IntoDestination * into_destination_t;
+OptUsePartition * opt_use_partition_t;
+AlterLogfileStmt * alter_logfile_stmt_t;
+OptChecksumType * opt_checksum_type_t;
+InnerJoinType * inner_join_type_t;
+ColumnsClause * columns_clause_t;
+SimpleIdent * simple_ident_t;
+SlaveConnectionOpts * slave_connection_opts_t;
+BinlogIn * binlog_in_t;
+GeometryFunction * geometry_function_t;
+TransactionCharacteristics * transaction_characteristics_t;
+FilterWildDbTableString * filter_wild_db_table_string_t;
+TransactionAccessModeTypes * transaction_access_mode_types_t;
+SpBlockContent * sp_block_content_t;
+RoleKeyword * role_keyword_t;
+OptSpatialIndexOptions * opt_spatial_index_options_t;
+ConditionInformationItemName * condition_information_item_name_t;
+TsOptionFileBlockSize * ts_option_file_block_size_t;
+KeyCacheName * key_cache_name_t;
+OptEvStatus * opt_ev_status_t;
+UdfExpr * udf_expr_t;
+SpOptDefault * sp_opt_default_t;
+ResetOptions * reset_options_t;
+UsePartition * use_partition_t;
+FieldsOrVars * fields_or_vars_t;
+SpProcStmtFetch * sp_proc_stmt_fetch_t;
+RoleIdentOrText * role_ident_or_text_t;
+QuerySpecification * query_specification_t;
+LinesOrRows * lines_or_rows_t;
+SpPdparamList * sp_pdparam_list_t;
+FieldTermList * field_term_list_t;
+SpProcStmtOpen * sp_proc_stmt_open_t;
+SearchedWhenClause * searched_when_clause_t;
+OptIndexTypeClause * opt_index_type_clause_t;
+OptAlterCommandList * opt_alter_command_list_t;
+AlterTableStmt * alter_table_stmt_t;
+DefaultEncryption * default_encryption_t;
+SpDecl * sp_decl_t;
+Flush * flush_t;
+WhereClause * where_clause_t;
+OptNumParts * opt_num_parts_t;
+NameList * name_list_t;
+OptStartTransactionOptionList * opt_start_transaction_option_list_t;
+OptOrderClause * opt_order_clause_t;
+OptDatadirSsl * opt_datadir_ssl_t;
+LgUndofile * lg_undofile_t;
+OptTo * opt_to_t;
+OptInto * opt_into_t;
+OptDeleteOption * opt_delete_option_t;
+OptIgnoreLines * opt_ignore_lines_t;
+AlterUserCommand * alter_user_command_t;
+JtOnResponse * jt_on_response_t;
+Show * show_t;
+Schema * schema_t;
+ExecuteVarIdent * execute_var_ident_t;
+OptMatchClause * opt_match_clause_t;
+OptForce * opt_force_t;
+LockingClauseList * locking_clause_list_t;
+UserList * user_list_t;
+TableIdentOptWild * table_ident_opt_wild_t;
+DiagnosticsInformation * diagnostics_information_t;
+ElseClauseOpt * else_clause_opt_t;
+DefaultRoleClause * default_role_clause_t;
+CreateIndexStmt * create_index_stmt_t;
+OptValues * opt_values_t;
+OptFieldTerm * opt_field_term_t;
+GetDiagnostics * get_diagnostics_t;
+FilterDbPairList * filter_db_pair_list_t;
+SpPdparams * sp_pdparams_t;
+SpOptLabel * sp_opt_label_t;
+RenameList * rename_list_t;
+NoDefinerTail * no_definer_tail_t;
+Commit * commit_t;
+ConditionInformation * condition_information_t;
+SlavePluginDirOpt * slave_plugin_dir_opt_t;
+OptFieldLength * opt_field_length_t;
+StatementInformationItemName * statement_information_item_name_t;
+KeycacheList * keycache_list_t;
+OptDerivedColumnList * opt_derived_column_list_t;
+LineTermList * line_term_list_t;
+IndexType * index_type_t;
+VariableAux * variable_aux_t;
+OptKeyDefinition * opt_key_definition_t;
+CharsetName * charset_name_t;
+OptCacheKeyList * opt_cache_key_list_t;
+CommonIndexOption * common_index_option_t;
+WindowingClause * windowing_clause_t;
+OptOrderingDirection * opt_ordering_direction_t;
+OptVarType * opt_var_type_t;
+UserVariable * user_variable_t;
+OptVarIdentType * opt_var_ident_type_t;
+OptPrecision * opt_precision_t;
+IsolationTypes * isolation_types_t;
+OptLogfileGroupName * opt_logfile_group_name_t;
+QueryPrimary * query_primary_t;
+Nvarchar * nvarchar_t;
+ExecuteUsing * execute_using_t;
+GroupingOperation * grouping_operation_t;
+SubPartDefinition * sub_part_definition_t;
+BitExpr * bit_expr_t;
+TableConstraintDef * table_constraint_def_t;
+IdentKeywordsAmbiguous3Roles * ident_keywords_ambiguous_3_roles_t;
+AlterTablespaceStmt * alter_tablespace_stmt_t;
+Not2 * not2_t;
+OptDropTsOptions * opt_drop_ts_options_t;
+IndexOptions * index_options_t;
+SelectStmtWithInto * select_stmt_with_into_t;
+TsOptionUndoBufferSize * ts_option_undo_buffer_size_t;
+StandaloneAlterCommands * standalone_alter_commands_t;
+WindowSpecDetails * window_spec_details_t;
+OptIdent * opt_ident_t;
+OptSavepoint * opt_savepoint_t;
+Values * values_t;
+IndexHintsList * index_hints_list_t;
+VcpuRangeSpecList * vcpu_range_spec_list_t;
+SpIf * sp_if_t;
+OptEvOnCompletion * opt_ev_on_completion_t;
+PrepareSrc * prepare_src_t;
+SimpleStatementOrBegin * simple_statement_or_begin_t;
+ServerOption * server_option_t;
+OptResourceGroupVcpuList * opt_resource_group_vcpu_list_t;
+KeycacheStmt * keycache_stmt_t;
+DefaultCharset * default_charset_t;
+OptionValue * option_value_t;
+IdentKeyword * ident_keyword_t;
+OptPrivileges * opt_privileges_t;
+AlterList * alter_list_t;
+OptPrimary * opt_primary_t;
+Savepoint * savepoint_t;
+OptNoWriteToBinlog * opt_no_write_to_binlog_t;
+OptAlterTablespaceOptions * opt_alter_tablespace_options_t;
+KeyUsageElement * key_usage_element_t;
+CreateResourceGroupStmt * create_resource_group_stmt_t;
+FromClause * from_clause_t;
+OptSetVarIdentType * opt_set_var_ident_type_t;
+OptSubPart * opt_sub_part_t;
+OptMiRepairTypes * opt_mi_repair_types_t;
+HexStringValue * hex_string_value_t;
+OptExpr * opt_expr_t;
+OptComponent * opt_component_t;
+Grant * grant_t;
+Subquery * subquery_t;
+MiCheckTypes * mi_check_types_t;
+FunctionCallGeneric * function_call_generic_t;
+CheckTableStmt * check_table_stmt_t;
+RoleOrPrivilegeList * role_or_privilege_list_t;
+WithList * with_list_t;
+TriggerFollowsPrecedesClause * trigger_follows_precedes_clause_t;
+TextStringSys * text_string_sys_t;
+AlterListItem * alter_list_item_t;
+ServerOptionsList * server_options_list_t;
+WsNumCodepoints * ws_num_codepoints_t;
+OptIgnore * opt_ignore_t;
+OptOuter * opt_outer_t;
+OptResourceGroupEnableDisable * opt_resource_group_enable_disable_t;
+TemporalLiteral * temporal_literal_t;
+OptSubPartition * opt_sub_partition_t;
+MiRepairType * mi_repair_type_t;
+DropViewStmt * drop_view_stmt_t;
+FilterTableList * filter_table_list_t;
+FloatOptions * float_options_t;
+Intnum * intnum_t;
+OptTemporary * opt_temporary_t;
+SlaveUntil * slave_until_t;
+EvStarts * ev_starts_t;
+OptConvertXid * opt_convert_xid_t;
+OptReferences * opt_references_t;
+Precision * precision_t;
+InSumExpr * in_sum_expr_t;
+CreateDatabaseOption * create_database_option_t;
+LvalueKeyword * lvalue_keyword_t;
+ShowEngineParam * show_engine_param_t;
+TypeDatetimePrecision * type_datetime_precision_t;
+OptFieldOrVarSpec * opt_field_or_var_spec_t;
+UserIdentOrText * user_ident_or_text_t;
+TableIdent * table_ident_t;
+ParamMarker * param_marker_t;
+LabelKeyword * label_keyword_t;
+DescribeStmt * describe_stmt_t;
+KeyOrIndex * key_or_index_t;
+WindowFuncCall * window_func_call_t;
+StandaloneAlterTableAction * standalone_alter_table_action_t;
+OptFull * opt_full_t;
+ViewReplace * view_replace_t;
+UlongNum * ulong_num_t;
+ViewSelect * view_select_t;
+SpLabeledControl * sp_labeled_control_t;
+DropSrsStmt * drop_srs_stmt_t;
+SfTail * sf_tail_t;
+OptIndexHintsList * opt_index_hints_list_t;
+SignalStmt * signal_stmt_t;
+OrderClause * order_clause_t;
+CheckConstraint * check_constraint_t;
+StringValue * string_value_t;
+StartOptionValueListFollowingOptionType * start_option_value_list_following_option_type_t;
+OptNumBuckets * opt_num_buckets_t;
+Duplicate * duplicate_t;
+EvSqlStmtInner * ev_sql_stmt_inner_t;
+OptSsl * opt_ssl_t;
+ConnectOption * connect_option_t;
+OptFilterTableList * opt_filter_table_list_t;
+SpCond * sp_cond_t;
+StorageMedia * storage_media_t;
+SlaveUntilOpts * slave_until_opts_t;
+InsertLockOption * insert_lock_option_t;
+CommonTableExpr * common_table_expr_t;
+OptionValueFollowingOptionType * option_value_following_option_type_t;
+User * user_t;
+ThreadIdListOptions * thread_id_list_options_t;
+WindowName * window_name_t;
+OldOrNewCharsetName * old_or_new_charset_name_t;
+Interval * interval_t;
+SpCChistic * sp_c_chistic_t;
+EvAlterOnScheduleCompletion * ev_alter_on_schedule_completion_t;
+TriggerTail * trigger_tail_t;
+AsCreateQueryExpression * as_create_query_expression_t;
+PartValueList * part_value_list_t;
+Create * create_t;
+BeginStmt * begin_stmt_t;
+OptOnePhase * opt_one_phase_t;
+SpFetchList * sp_fetch_list_t;
+DataOrXml * data_or_xml_t;
+ViewSuid * view_suid_t;
+IntoClause * into_clause_t;
+TimestampValue * timestamp_value_t;
+ConnectOptions * connect_options_t;
+IdentListArg * ident_list_arg_t;
+OptFilterStringList * opt_filter_string_list_t;
+OptLocal * opt_local_t;
+OptionValueNoOptionType * option_value_no_option_type_t;
+AllOrAltPartNameList * all_or_alt_part_name_list_t;
+AlterLockOption * alter_lock_option_t;
+AlterCommandsModifierList * alter_commands_modifier_list_t;
+KeyList * key_list_t;
+OptColumnAttributeList * opt_column_attribute_list_t;
+OptTransactionAccessMode * opt_transaction_access_mode_t;
+ConditionInformationItem * condition_information_item_t;
+TsOptionEncryption * ts_option_encryption_t;
+DropLogfileStmt * drop_logfile_stmt_t;
+Ident * ident_t;
+AlterDatabaseStmt * alter_database_stmt_t;
+IdentKeywordsAmbiguous4SystemVariables * ident_keywords_ambiguous_4_system_variables_t;
+Or * or_t;
+ColumnDef * column_def_t;
+TableReference * table_reference_t;
+SpTail * sp_tail_t;
+OptWhereClause * opt_where_clause_t;
+TsOptionMaxSize * ts_option_max_size_t;
+Role * role_t;
+TextString * text_string_t;
+WindowFrameStart * window_frame_start_t;
+FieldOptions * field_options_t;
+AlterTablePartitionOptions * alter_table_partition_options_t;
+TableToTable * table_to_table_t;
+EvOnCompletion * ev_on_completion_t;
+OrderingDirection * ordering_direction_t;
+UserFunc * user_func_t;
+LockStrength * lock_strength_t;
+ExplainStmt * explain_stmt_t;
+WithValidation * with_validation_t;
+OptFulltextIndexOptions * opt_fulltext_index_options_t;
+OptWithClause * opt_with_clause_t;
+StatementInformationItem * statement_information_item_t;
+SingleTableParens * single_table_parens_t;
+WindowNameOrSpec * window_name_or_spec_t;
+CollationName * collation_name_t;
+OptShowCmdType * opt_show_cmd_type_t;
+MiRepairTypes * mi_repair_types_t;
+OptLogfileGroupOptions * opt_logfile_group_options_t;
+InitLexCreateInfo * init_lex_create_info_t;
+OptDeleteOptions * opt_delete_options_t;
+OptLockingClauseList * opt_locking_clause_list_t;
+Visibility * visibility_t;
+LoadDataSetList * load_data_set_list_t;
+OptWildOrWhere * opt_wild_or_where_t;
+AlterInstanceAction * alter_instance_action_t;
+OptColumnList * opt_column_list_t;
+JoinedTableParens * joined_table_parens_t;
+AlterUserStmt * alter_user_stmt_t;
+SlaveUserPassOpt * slave_user_pass_opt_t;
+DropUndoTablespaceStmt * drop_undo_tablespace_stmt_t;
+BinlogBase64Event * binlog_base64_event_t;
+OptFilterDbList * opt_filter_db_list_t;
+CreateUserList * create_user_list_t;
+OptionType * option_type_t;
+OptLineTerm * opt_line_term_t;
+KillOption * kill_option_t;
+OptIndexNameAndType * opt_index_name_and_type_t;
+RealUlonglongNum * real_ulonglong_num_t;
+WindowFrameUnits * window_frame_units_t;
+TextStringFilesystem * text_string_filesystem_t;
+MasterResetOptions * master_reset_options_t;
+TableElementList * table_element_list_t;
+FulltextIndexOptions * fulltext_index_options_t;
+SqlStatement * sql_statement_t;
+WindowSpec * window_spec_t;
+OptEvRenameTo * opt_ev_rename_to_t;
+ImportStmt * import_stmt_t;
+EventTail * event_tail_t;
+OptConstraintName * opt_constraint_name_t;
+LabelIdent * label_ident_t;
+AlterAlgorithmOption * alter_algorithm_option_t;
+TernaryOption * ternary_option_t;
+LockingClause * locking_clause_t;
+ConstraintEnforcement * constraint_enforcement_t;
+GroupList * group_list_t;
+ProfileDefs * profile_defs_t;
+DropDatabaseStmt * drop_database_stmt_t;
+SetExprOrDefault * set_expr_or_default_t;
+OptColumn * opt_column_t;
+DescribeCommand * describe_command_t;
+FieldTerm * field_term_t;
+TableReferenceListParens * table_reference_list_parens_t;
+EmptySelectOptions * empty_select_options_t;
+IdentKeywordsAmbiguous1RolesAndLabels * ident_keywords_ambiguous_1_roles_and_labels_t;
+InsertQueryExpression * insert_query_expression_t;
+CharacterSet * character_set_t;
+VcpuNumOrRange * vcpu_num_or_range_t;
+SimpleWhenClauseList * simple_when_clause_list_t;
+LockOption * lock_option_t;
+SimpleCaseStmt * simple_case_stmt_t;
+DropTsOption * drop_ts_option_t;
+FlushOptionsList * flush_options_list_t;
+SpDeclIdents * sp_decl_idents_t;
+UnionOption * union_option_t;
+Nchar * nchar_t;
+ThreadIdList * thread_id_list_t;
+OptSimpleLimit * opt_simple_limit_t;
+RowSubquery * row_subquery_t;
+OptValue * opt_value_t;
+SelectVarIdent * select_var_ident_t;
+Set * set_t;
+DropTriggerStmt * drop_trigger_stmt_t;
+OptFromFirstLast * opt_from_first_last_t;
+OptIndexLockAndAlgorithm * opt_index_lock_and_algorithm_t;
+OptFilterDbPairList * opt_filter_db_pair_list_t;
+Xid * xid_t;
+EvEnds * ev_ends_t;
+AlterLogfileGroupOption * alter_logfile_group_option_t;
+FlushOption * flush_option_t;
+TextStringSysNonewline * text_string_sys_nonewline_t;
+OptPlace * opt_place_t;
+OptCollate * opt_collate_t;
+OptCreateDatabaseOptions * opt_create_database_options_t;
+EvSqlStmt * ev_sql_stmt_t;
+PreloadList * preload_list_t;
+OptGroupClause * opt_group_clause_t;
+SetResourceGroupStmt * set_resource_group_stmt_t;
+WhenList * when_list_t;
+OptEvSqlStmt * opt_ev_sql_stmt_t;
+RestartServerStmt * restart_server_stmt_t;
+SingleTable * single_table_t;
+TableSubquery * table_subquery_t;
+OptFromClause * opt_from_clause_t;
+StartTransactionOptionList * start_transaction_option_list_t;
+OptEndOfInput * opt_end_of_input_t;
+LimitClause * limit_clause_t;
+OptPartDefs * opt_part_defs_t;
+EscTableReference * esc_table_reference_t;
+Variable * variable_t;
+NumLiteral * num_literal_t;
+Release * release_t;
+OptExprList * opt_expr_list_t;
+Varchar * varchar_t;
+AlterServerStmt * alter_server_stmt_t;
+OldOrNewCharsetNameOrDefault * old_or_new_charset_name_or_default_t;
+DataValue * data_value_t;
+OptAs * opt_as_t;
+ExplainableStmt * explainable_stmt_t;
+Help * help_t;
+IdentOrText * ident_or_text_t;
+TablespaceOption * tablespace_option_t;
+OptResourceGroupPriority * opt_resource_group_priority_t;
+PartDefList * part_def_list_t;
+SlavePluginAuthOpt * slave_plugin_auth_opt_t;
+TableOrTables * table_or_tables_t;
+SelectItemList * select_item_list_t;
+OptHavingClause * opt_having_clause_t;
+GroupingExpr * grouping_expr_t;
+IdentKeywordsUnambiguous * ident_keywords_unambiguous_t;
+TableLock * table_lock_t;
+ExprOrDefault * expr_or_default_t;
+OptNot * opt_not_t;
+Change * change_t;
+SignalInformationItemList * signal_information_item_list_t;
+OptCharsetWithOptBinary * opt_charset_with_opt_binary_t;
+Equal * equal_t;
+TrgActionTime * trg_action_time_t;
+OptDuplicate * opt_duplicate_t;
+TsOptionAutoextendSize * ts_option_autoextend_size_t;
+AlterUser * alter_user_t;
+DecimalVal * decimal_val_t;
+ShutdownStmt * shutdown_stmt_t;
+FunctionCallKeyword * function_call_keyword_t;
+CreateRoleStmt * create_role_stmt_t;
+Kill * kill_t;
+OptDuplicateAsQe * opt_duplicate_as_qe_t;
+FulltextOptions * fulltext_options_t;
+SimpleIdentList * simple_ident_list_t;
+OptProfileDefs * opt_profile_defs_t;
+QueryExpressionOrParens * query_expression_or_parens_t;
+FilterDefs * filter_defs_t;
+GorderList * gorder_list_t;
+OptUndoTablespaceOptions * opt_undo_tablespace_options_t;
+InsertValues * insert_values_t;
+OptDescribeColumn * opt_describe_column_t;
+ReplaceStmt * replace_stmt_t;
+PartOptionList * part_option_list_t;
+OptReplacePassword * opt_replace_password_t;
+SpHcond * sp_hcond_t;
+IntervalTimeStamp * interval_time_stamp_t;
+BinlogFrom * binlog_from_t;
+OptAccountLockPasswordExpireOption * opt_account_lock_password_expire_option_t;
+OptExtended * opt_extended_t;
+OptionValueListContinued * option_value_list_continued_t;
+GrantIdent * grant_ident_t;
+StartSlaveOpts * start_slave_opts_t;
+LockedRowAction * locked_row_action_t;
+OptRestrict * opt_restrict_t;
+Slave * slave_t;
+SelectAlias * select_alias_t;
+SpFdparamList * sp_fdparam_list_t;
+IndexHintType * index_hint_type_t;
+UpdateElem * update_elem_t;
+SpOptInout * sp_opt_inout_t;
+TsOptionRedoBufferSize * ts_option_redo_buffer_size_t;
+OptOnUpdateDelete * opt_on_update_delete_t;
+OptWindowFrameClause * opt_window_frame_clause_t;
+TableFactor * table_factor_t;
+SignalAllowedExpr * signal_allowed_expr_t;
+TsOptionExtentSize * ts_option_extent_size_t;
+AlterLockOptionValue * alter_lock_option_value_t;
+OptSetSignalInformation * opt_set_signal_information_t;
+OptIgnoreLeaves * opt_ignore_leaves_t;
+OptAccountLockPasswordExpireOptions * opt_account_lock_password_expire_options_t;
+TableElement * table_element_t;
+OptOf * opt_of_t;
+SumExpr * sum_expr_t;
+Deallocate * deallocate_t;
+SlaveResetOptions * slave_reset_options_t;
+AlterTablespaceOptionList * alter_tablespace_option_list_t;
+CreateSrsStmt * create_srs_stmt_t;
+SpatialIndexOptions * spatial_index_options_t;
+AlterFunctionStmt * alter_function_stmt_t;
+LoadDataLock * load_data_lock_t;
+OptGrantOption * opt_grant_option_t;
+OptBinMod * opt_bin_mod_t;
+OptIndexOptions * opt_index_options_t;
+WithClause * with_clause_t;
+JtColumnType * jt_column_type_t;
+ResetOption * reset_option_t;
+OptCreateTableOptionsEtc * opt_create_table_options_etc_t;
+LogfileGroupOptionList * logfile_group_option_list_t;
+OptExistingWindowName * opt_existing_window_name_t;
+JtColumn * jt_column_t;
+OptConstraintEnforcement * opt_constraint_enforcement_t;
+PartValueItemList * part_value_item_list_t;
+SignalValue * signal_value_t;
+TransactionAccessMode * transaction_access_mode_t;
+NaturalJoinType * natural_join_type_t;
+OptTsDatafileName * opt_ts_datafile_name_t;
+AlterOrderItem * alter_order_item_t;
+DerivedTable * derived_table_t;
+Rename * rename_t;
+Prepare * prepare_t;
+OptWork * opt_work_t;
+OptExplainFormatType * opt_explain_format_type_t;
+HandlerRkeyFunction * handler_rkey_function_t;
+BeginOrStart * begin_or_start_t;
+DecNumError * dec_num_error_t;
+HandlerStmt * handler_stmt_t;
+Identifier * identifier_t;
+AlterResourceGroupStmt * alter_resource_group_stmt_t;
+StringList * string_list_t;
+PurgeOptions * purge_options_t;
+ExecuteVarList * execute_var_list_t;
+RealType * real_type_t;
+SpHandlerType * sp_handler_type_t;
+UndoTablespaceState * undo_tablespace_state_t;
+FromOrIn * from_or_in_t;
+ViewReplaceOrAlgorithm * view_replace_or_algorithm_t;
+SelectOptionList * select_option_list_t;
+OptWild * opt_wild_t;
+TableLockList * table_lock_list_t;
+TextStringLiteral * text_string_literal_t;
+DropServerStmt * drop_server_stmt_t;
+IndexOption * index_option_t;
+DefinerOpt * definer_opt_t;
+StatementInformation * statement_information_t;
+Reset * reset_t;
+SignedLiteral * signed_literal_t;
+ViewTail * view_tail_t;
+TablespaceOptionList * tablespace_option_list_t;
+SpHcondElement * sp_hcond_element_t;
+RequireListElement * require_list_element_t;
+Rollback * rollback_t;
+Now * now_t;
+OptAlterLogfileGroupOptions * opt_alter_logfile_group_options_t;
+SimpleStatement * simple_statement_t;
+OptPartValues * opt_part_values_t;
+OptProfileArgs * opt_profile_args_t;
+UlonglongNum * ulonglong_num_t;
+SpProcStmtIf * sp_proc_stmt_if_t;
+DeleteOption * delete_option_t;
+OptChannel * opt_channel_t;
+ColumnList * column_list_t;
+OptIsolationLevel * opt_isolation_level_t;
+Xa * xa_t;
+IgnoreServerIdList * ignore_server_id_list_t;
+SpProcStmtLeave * sp_proc_stmt_leave_t;
+SimpleWhenClause * simple_when_clause_t;
+SimpleIdentQ * simple_ident_q_t;
+DropEventStmt * drop_event_stmt_t;
+OptUdfExprList * opt_udf_expr_list_t;
+RealUlongNum * real_ulong_num_t;
+SelectOption * select_option_t;
+RoleList * role_list_t;
+FilterDbList * filter_db_list_t;
+UdfType * udf_type_t;
+SpProcStmtReturn * sp_proc_stmt_return_t;
+InsertStmt * insert_stmt_t;
+SpLabeledBlock * sp_labeled_block_t;
+OptPartitionClause * opt_partition_clause_t;
+TableList * table_list_t;
+UsingList * using_list_t;
+SpProcStmtClose * sp_proc_stmt_close_t;
+SimpleExpr * simple_expr_t;
+PreloadStmt * preload_stmt_t;
+PreloadKeys * preload_keys_t;
+KeysOrIndex * keys_or_index_t;
+OptGorderClause * opt_gorder_clause_t;
+InsertIdent * insert_ident_t;
+MasterFileDef * master_file_def_t;
+SlaveThreadOption * slave_thread_option_t;
+PartValueItemListParen * part_value_item_list_paren_t;
+OptAccountLockPasswordExpireOptionList * opt_account_lock_password_expire_option_list_t;
+OptHistogram * opt_histogram_t;
+MiCheckType * mi_check_type_t;
+TextLiteral * text_literal_t;
+OptGrantAs * opt_grant_as_t;
+OptDistinct * opt_distinct_t;
+OptXmlRowsIdentifiedBy * opt_xml_rows_identified_by_t;
+OptQueryExpansion * opt_query_expansion_t;
+FuncDatetimePrecision * func_datetime_precision_t;
+SpFdparams * sp_fdparams_t;
+ConditionNumber * condition_number_t;
+CreateUser * create_user_t;
+GrantOptions * grant_options_t;
+IntType * int_type_t;
+AlterUserList * alter_user_list_t;
+OptSlaveThreadOptionList * opt_slave_thread_option_list_t;
+OptCreatePartitioningEtc * opt_create_partitioning_etc_t;
+IdentSys * ident_sys_t;
+EvScheduleTime * ev_schedule_time_t;
+ExprList * expr_list_t;
+SpProcStmtUnlabeled * sp_proc_stmt_unlabeled_t;
+OptStoredAttribute * opt_stored_attribute_t;
+KeyUsageList * key_usage_list_t;
+CreateTableOptions * create_table_options_t;
+CallStmt * call_stmt_t;
+Unicode * unicode_t;
+MasterOrBinary * master_or_binary_t;
+TsOptionEngine * ts_option_engine_t;
+ResourceGroupTypes * resource_group_types_t;
+OptWithValidation * opt_with_validation_t;
+OptInner * opt_inner_t;
+TextStringSysList * text_string_sys_list_t;
+OptSignalValue * opt_signal_value_t;
+OptEqual * opt_equal_t;
+OptGeneratedAlways * opt_generated_always_t;
+OptKeyOrIndex * opt_key_or_index_t;
+SlaveThreadOptionList * slave_thread_option_list_t;
+AssignToKeycache * assign_to_keycache_t;
+StandardFloatOptions * standard_float_options_t;
+OlapOpt * olap_opt_t;
+FieldOption * field_option_t;
+ConstraintKeyType * constraint_key_type_t;
+QueryExpressionBody * query_expression_body_t;
+OptLeadLagInfo * opt_lead_lag_info_t;
+FieldLength * field_length_t;
+UndoTablespaceOptionList * undo_tablespace_option_list_t;
+DropTsOptionList * drop_ts_option_list_t;
+FieldOrVar * field_or_var_t;
+LimitOptions * limit_options_t;
+OrderList * order_list_t;
+PartDefinition * part_definition_t;
+QueryExpressionParens * query_expression_parens_t;
+SpPdparam * sp_pdparam_t;
+TableFunction * table_function_t;
+OptArrayCast * opt_array_cast_t;
+OptLinear * opt_linear_t;
+DecNum * dec_num_t;
+MasterDefs * master_defs_t;
+QuerySpecOption * query_spec_option_t;
+ColumnFormat * column_format_t;
+OptWindowingClause * opt_windowing_clause_t;
+Fields * fields_t;
+OptLoadDataSetSpec * opt_load_data_set_spec_t;
+StartTransactionOption * start_transaction_option_t;
+AdmPartition * adm_partition_t;
+ValuesList * values_list_t;
+LoadDataSetElem * load_data_set_elem_t;
+DropResourceGroupStmt * drop_resource_group_stmt_t;
+FilterString * filter_string_t;
+TableLockingList * table_locking_list_t;
+WindowFrameExtent * window_frame_extent_t;
+FieldOptList * field_opt_list_t;
+OptPartOptions * opt_part_options_t;
+IndexHintClause * index_hint_clause_t;
+OptTableList * opt_table_list_t;
+OptLockedRowAction * opt_locked_row_action_t;
+OptOnEmptyOrError * opt_on_empty_or_error_t;
+SpatialIndexOption * spatial_index_option_t;
+FulltextIndexOption * fulltext_index_option_t;
+PartFuncMax * part_func_max_t;
+UseType * use_type_t;
+DateTimeType * date_time_type_t;
+FunctionCallConflict * function_call_conflict_t;
+ReplaceLockOption * replace_lock_option_t;
+OptWindowClause * opt_window_clause_t;
+CaseStmtSpecification * case_stmt_specification_t;
+SpAChistics * sp_a_chistics_t;
+JoinedTable * joined_table_t;
+SelectItem * select_item_t;
+DropRoleStmt * drop_role_stmt_t;
+TableWild * table_wild_t;
+SelectVarList * select_var_list_t;
+SetFunctionSpecification * set_function_specification_t;
+InsertFromConstructor * insert_from_constructor_t;
+CreateTableOption * create_table_option_t;
+AlterLogfileGroupOptionList * alter_logfile_group_option_list_t;
+OptExceptRoleList * opt_except_role_list_t;
+TruncateStmt * truncate_stmt_t;
+OptimizeTableStmt * optimize_table_stmt_t;
+DropTablespaceStmt * drop_tablespace_stmt_t;
+OptTablespaceOptions * opt_tablespace_options_t;
+Revoke * revoke_t;
+SrsAttributes * srs_attributes_t;
+OptUnique * opt_unique_t;
+OptDefault * opt_default_t;
+IdentOrEmpty * ident_or_empty_t;
+OptKeyUsageList * opt_key_usage_list_t;
+RoleOrPrivilege * role_or_privilege_t;
+PartValuesIn * part_values_in_t;
+WhichArea * which_area_t;
+OptFlushLock * opt_flush_lock_t;
+Type * type_t;
+OptRetainCurrentPassword * opt_retain_current_password_t;
+RequireClause * require_clause_t;
+KeyPart * key_part_t;
+Sqlstate * sqlstate_t;
+RowValue * row_value_t;
+DropTableStmt * drop_table_stmt_t;
+IndexTypeClause * index_type_clause_t;
+SpSuid * sp_suid_t;
+ColumnAttributeList * column_attribute_list_t;
+FunctionCallNonkeyword * function_call_nonkeyword_t;
+OptOnError * opt_on_error_t;
+OptWithAdminOption * opt_with_admin_option_t;
+CloneStmt * clone_stmt_t;
+SpProcStmts * sp_proc_stmts_t;
+StartOptionValueList * start_option_value_list_t;
+SubPartList * sub_part_list_t;
+TsOptionInitialSize * ts_option_initial_size_t;
+SelectStmt * select_stmt_t;
+References * references_t;
+WindowFrameBound * window_frame_bound_t;
+OptRelease * opt_release_t;
+OptParenExprList * opt_paren_expr_list_t;
+OptPrecisionX * opt_precision_x_t;
+OptElse * opt_else_t;
+OptIfNotExists * opt_if_not_exists_t;
+KeyListWithExpression * key_list_with_expression_t;
+ReferenceList * reference_list_t;
+OptInsertUpdateList * opt_insert_update_list_t;
+StartEntry * start_entry_t;
+TextStringPassword * text_string_password_t;
+SpProcStmts1 * sp_proc_stmts1_t;
+ConnectOptionList * connect_option_list_t;
+OptIfExistsIdent * opt_if_exists_ident_t;
+Purge * purge_t;
+OptDiscardOldPassword * opt_discard_old_password_t;
+SimpleIdentNospvar * simple_ident_nospvar_t;
+ColumnsList * columns_list_t;
+SpHcondList * sp_hcond_list_t;
+PartTypeDef * part_type_def_t;
+TextStringHash * text_string_hash_t;
+OptMiCheckTypes * opt_mi_check_types_t;
+CreateDatabaseOptions * create_database_options_t;
+SlaveStart * slave_start_t;
+DropIndexStmt * drop_index_stmt_t;
+DefinerTail * definer_tail_t;
+OptChain * opt_chain_t;
+OptTable * opt_table_t;
+OptJoinOrResume * opt_join_or_resume_t;
+AlterTablespaceOption * alter_tablespace_option_t;
+InternalVariableName * internal_variable_name_t;
+CreateTableOptionsSpaceSeparated * create_table_options_space_separated_t;
+Checksum * checksum_t;
+HandlerRkeyMode * handler_rkey_mode_t;
+TableAliasRefList * table_alias_ref_list_t;
+SpFdparam * sp_fdparam_t;
+OptNameList * opt_name_list_t;
+NoDefiner * no_definer_t;
+IsolationLevel * isolation_level_t;
+
+#line 1759 "bison_parser.h"
+
+};
+#line 31 "bison.y"
+typedef union FF_STYPE FF_STYPE;
+# define FF_STYPE_IS_TRIVIAL 1
+# define FF_STYPE_IS_DECLARED 1
+#endif
+
+/* Location type.  */
+#if ! defined FF_LTYPE && ! defined FF_LTYPE_IS_DECLARED
+typedef struct FF_LTYPE FF_LTYPE;
+struct FF_LTYPE
+{
+  int first_line;
+  int first_column;
+  int last_line;
+  int last_column;
+};
+# define FF_LTYPE_IS_DECLARED 1
+# define FF_LTYPE_IS_TRIVIAL 1
+#endif
+
+
+
+int ff_parse (SqlStmt* result, yyscan_t scanner);
+
+#endif /* !YY_FF_BISON_PARSER_H_INCLUDED  */

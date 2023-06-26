@@ -1,0 +1,22 @@
+#!/bin/bash
+
+source /workspace/scripts/base_env.sh
+source /workspace/scripts/env.sh
+
+while killall -9 my_8888 1>&2
+do
+    sleep 0.3
+done
+
+casedir="$(cat)"
+echo "$casedir" 1>&2
+SQLSIM_RUN_CASES_IN_DIR="$casedir" SQLSIM_TIMEOUT_MS=100000 /workspace/bld_griffin/autodriver_odbc_v5_aflpp dsnForFuzzer < /dev/null > /dev/null 2> /dev/null || true
+
+if ! pgrep my_8888 1>&2 > /dev/null
+then 
+    # server crashed.
+    echo "Server crashed." 1>&2
+    kill -SIGABRT $$
+else
+    echo "Server normal." 1>&2
+fi

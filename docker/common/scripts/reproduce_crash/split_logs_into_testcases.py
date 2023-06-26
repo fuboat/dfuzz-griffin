@@ -9,13 +9,14 @@ def main(argv):
     log_dir = None
     output_dir = None
     meta_track = False
+    after_flag = None
 
     def usage():
         print(argv[0] + " --log_dir=dir1 --output_dir=dir2 [--meta]")
         sys.exit(1)
 
     try:
-        opts, args = getopt.getopt(argv[1:],"l:o:",["log_dir=", "output_dir=", "meta"])
+        opts, args = getopt.getopt(argv[1:],"l:o:",["log_dir=", "output_dir=", "meta", "after="])
     except getopt.GetoptError:
         usage()
 
@@ -26,6 +27,8 @@ def main(argv):
             output_dir = arg
         elif opt == '--meta':
             meta_track = True
+        elif opt == '--after':
+            after_flag = arg.encode('utf-8')
 
     if log_dir == None:
         print("Please set --log_dir")
@@ -45,18 +48,21 @@ def main(argv):
     for file in log_files:
         with open(os.path.join(log_dir, file), "rb") as f:
             log_content += f.read()
-    print(log_content)
+    # print(log_content)
     
     
     if meta_track == True:
-        flag_bgn = b'[GRIFFIN DEBUG][META BEGIN]'
-        flag_end = b'[GRIFFIN DEBUG][META END]'
+        flag_bgn = b'[GRIFFIN DEBUG][TESTCASE ONEONE BEGIN]'
+        flag_end = b'[GRIFFIN DEBUG][TESTCASE ONEONE END]'
     else:
         flag_bgn = b'[GRIFFIN DEBUG][TESTCASE BEGIN]'
         flag_end = b'[GRIFFIN DEBUG][TESTCASE END]'
     
     testcase_content_list = []
     
+    if after_flag is not None:
+        content_split_by_end = log_content.split(after_flag)[-1]
+
     contents_split_by_end = log_content.split(flag_end)
     for content_split_by_end in contents_split_by_end:
         after_split = content_split_by_end.split(flag_bgn)

@@ -1,0 +1,41 @@
+----- 和 3.sql 应该是同一个
+
+create table t1 (a date);
+create function t1_min() returns int return (select min(a) from t1);
+set @@session.autocommit=t1_min();
+UPDATE t1 SET a=100;
+
+----- 关闭当前 client
+----- 新开一个 client
+
+create table t1 (a date);
+create function t1_min() returns int return (select min(a) from t1);
+set @@session.autocommit=t1_min();
+UPDATE t1 SET a=100;
+
+/*
+mysqld(my_print_stacktrace+0x2c)[0x557bbc526e7c]
+mysqld(handle_fatal_signal+0x501)[0x557bbbe3df01]
+/lib/x86_64-linux-gnu/libpthread.so.0(+0x12730)[0x7fe607563730]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x10b)[0x7fe60703e7bb]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0x121)[0x7fe607029535]
+mysqld(+0x6c1055)[0x557bbbe05055]
+mysqld(+0x6c03f9)[0x557bbbe043f9]
+mysqld(_Z15row_search_mvccPh15page_cur_mode_tP14row_prebuilt_tmm+0x761)[0x557bbc7c4cd1]
+mysqld(_ZN11ha_innobase10index_readEPhPKhj16ha_rkey_function+0x37e)[0x557bbc6c312e]
+mysqld(_ZN11ha_innobase11index_firstEPh+0x30)[0x557bbc6b53b0]
+mysqld(_ZN11ha_innobase8rnd_nextEPh+0x2f)[0x557bbc6c35ef]
+mysqld(_ZN7handler11ha_rnd_nextEPh+0x15c)[0x557bbbe9138c]
+mysqld(_Z13rr_sequentialP11READ_RECORD+0x35)[0x557bbc274b15]
+mysqld(_Z12mysql_updateP3THDR4ListI4ItemES4_y15enum_duplicatesPyS6_+0xcc6)[0x557bbc385286]
+mysqld(_ZN14Sql_cmd_update23try_single_table_updateEP3THDPb+0x188)[0x557bbc387bf8]
+mysqld(_ZN14Sql_cmd_update7executeEP3THD+0x27)[0x557bbc387f17]
+mysqld(_Z21mysql_execute_commandP3THDb+0x3cc0)[0x557bbc307910]
+mysqld(_Z11mysql_parseP3THDP12Parser_state+0x3dd)[0x557bbc30a95d]
+mysqld(_Z16dispatch_commandP3THDPK8COM_DATA19enum_server_command+0x1062)[0x557bbc30ba32]
+mysqld(_Z10do_commandP3THD+0x207)[0x557bbc30cd77]
+mysqld(handle_connection+0x298)[0x557bbc3c5188]
+mysqld(pfs_spawn_thread+0x157)[0x557bbc9d3357]
+/lib/x86_64-linux-gnu/libpthread.so.0(+0x7fa3)[0x7fe607558fa3]
+/lib/x86_64-linux-gnu/libc.so.6(clone+0x3f)[0x7fe6071004cf]
+*/

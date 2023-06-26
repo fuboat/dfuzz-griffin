@@ -16,8 +16,8 @@ std::string removeSQLComments(const std::string& sql) {
     boost::regex commentPattern("(--[^\\n]*|#[^\\n]*|/\\*.*?\\*/)",
                                 boost::regex::perl | boost::regex::no_mod_s);
     std::string withoutComments = boost::regex_replace(sql, commentPattern, "");
-    boost::regex emptyLinePattern("\\n[\\s\\t]*\\n", boost::regex::perl);
-    return boost::regex_replace(withoutComments, emptyLinePattern, "\n");
+    boost::regex emptyLinePattern("(\\n[\\s\\t]*\\n)+", boost::regex::perl);
+    return boost::regex_replace(withoutComments, emptyLinePattern, std::string(1, '\0'));
 }
 
 int main(int argc, char ** argv) {
@@ -69,7 +69,7 @@ int main(int argc, char ** argv) {
 
     for (int i = 0; i < (int) testcase_splitted.size(); ++ i) {
         char number[100];
-        sprintf(number, "%*d", number_width, (int)i);
+        sprintf(number, "%0*d", number_width, (int)i);
         string outputpath =
             output_dir + "/" + output_file_prefix + "." + std::string(number);
         ofstream outf(outputpath);

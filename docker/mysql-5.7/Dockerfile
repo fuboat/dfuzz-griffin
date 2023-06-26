@@ -85,10 +85,12 @@ RUN cp    /root/bin_aflpp/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld
 
 WORKDIR /root/
 
-COPY --from=griffin_base_ex     /workspace      /workspace
+COPY --from=griffin_base_ex     /workspace        /workspace
+COPY --from=griffin_build       /workspace/source /workspace/source
 
 COPY configs                    /workspace/configs
 COPY libraries                  /workspace/libraries
 COPY scripts                    /workspace/scripts
+COPY seeds_5.7.42/              /workspace/seeds
 
 ENV GRIFFIN_CONTAINER=1

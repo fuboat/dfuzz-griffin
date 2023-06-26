@@ -141,6 +141,8 @@ void do_libary_initialize(Mutator & mutator){
 #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
     if (!SQUIRREL_DISABLE_INIT_LIB) {
       g_mutator.init(INIT_LIB_PATH);
+    } else {
+      g_mutator.init("/dev/null");
     }
     g_mutator.init_data_library(GLOBAL_TYPE_PATH);
     g_mutator.init_safe_generate_type(SAFE_GENERATE_PATH);
@@ -150,7 +152,9 @@ void do_libary_initialize(Mutator & mutator){
     unlink(SAFE_GENERATE_PATH.data());
 #elif defined(SQUIRREL_SQLITE)
     if (!SQUIRREL_DISABLE_INIT_LIB) {
-      g_mutator.init(INIT_LIB_PATH);
+      g_mutator.init(INIT_LIB_PATH, "", PRAGMA_PATH);
+    } else {
+      g_mutator.init("/dev/null", "", PRAGMA_PATH);
     }
 
     unlink(INIT_LIB_PATH.data());

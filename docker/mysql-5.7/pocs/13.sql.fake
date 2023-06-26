@@ -1,0 +1,35 @@
+-- 取决于 mysql 的栈空间配置。
+
+INSTALL PLUGIN mysqlx SONAME 'mysqlx.so';
+UNINSTALL PLUGIN mysqlx;
+SELECT '1' RLIKE RPAD('1', 10000, '(');
+
+/*
+[force_exit_all] #0 0x1c24c9d (p_ere+0x4d)
+[force_exit_all] #1 0x1c25508 (p_ere+0x8b8)
+[force_exit_all] #2 0x1c25508 (p_ere+0x8b8)
+[force_exit_all] #3 0x1c25508 (p_ere+0x8b8)
+...
+[force_exit_all] #1760 0x1c25508 (p_ere+0x8b8)
+[force_exit_all] #1761 0x1c25508 (p_ere+0x8b8)
+[force_exit_all] #1762 0x1c25508 (p_ere+0x8b8)
+[force_exit_all] #1763 0x1c25508 (p_ere+0x8b8)
+[force_exit_all] #1764 0x1c25508 (p_ere+0x8b8)
+[force_exit_all] #1765 0x1c25508 (p_ere+0x8b8)
+[force_exit_all] #1766 0x1c25508 (p_ere+0x8b8)
+[force_exit_all] #1767 0x1c23ec9 (my_regcomp+0x409)
+[force_exit_all] #1768 0x892e38 (_ZN15Item_func_regex7regcompEb+0x2b8)
+[force_exit_all] #1769 0x8935a4 (_ZN15Item_func_regex10fix_fieldsEP3THDPP4Item+0x5c4)
+[force_exit_all] #1770 0x11ec6fd (_Z12setup_fieldsP3THD20Bounds_checked_arrayIP4ItemER4ListIS2_EmPS6_bb+0x49d)
+[force_exit_all] #1771 0x12dd886 (_ZN13st_select_lex7prepareEP3THD+0x746)
+[force_exit_all] #1772 0x12ef367 (_Z12handle_queryP3THDP3LEXP12Query_resultyy+0x2d7)
+[force_exit_all] #1773 0x128aba8 (_ZL21execute_sqlcom_selectP3THDP10TABLE_LIST+0x628)
+[force_exit_all] #1774 0x1282ccc (_Z21mysql_execute_commandP3THDb+0x44cc)
+[force_exit_all] #1775 0x127d67b (_Z11mysql_parseP3THDP12Parser_state+0x70b)
+[force_exit_all] #1776 0x127b02c (_Z16dispatch_commandP3THDPK8COM_DATA19enum_server_command+0x1fdc)
+[force_exit_all] #1777 0x127c79b (_Z10do_commandP3THD+0x3eb)
+[force_exit_all] #1778 0x13e27c4 (handle_connection+0x2c4)
+[force_exit_all] #1779 0x1b77cc0 (pfs_spawn_thread+0x180)
+[force_exit_all] #1780 0x7fa223fa1609 (start_thread+0xd9)
+[force_exit_all] #1781 0x7fa2237ba133 (clone+0x43)
+*/
