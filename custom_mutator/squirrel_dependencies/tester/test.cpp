@@ -4,13 +4,13 @@
 #endif
 
 #ifdef SQUIRREL_MYSQL
-#include "../mysql/include/mutate.h"
+#include "../mysql/include/mutator.h"
 #include "../mysql/parser/bison_parser.h"
 #include "../mysql/parser/flex_lexer.h"
 #endif
 
 #ifdef SQUIRREL_POSTGRES
-#include "../postgres/include/mutate.h"
+#include "../postgres/include/mutator.h"
 #include "../postgres/parser/bison_parser.h"
 #include "../postgres/parser/flex_lexer.h"
 #endif
@@ -24,7 +24,7 @@ using SqlStmt = Program;
 
 #include <cassert>
 
-#include "../custom_mutator/lego.hh"
+// #include "../custom_mutator/lego.hh"
 #include "../adaptor/adaptor.hh"
 #include "debug_helper.hh"
 #include "dmp_diff.hpp"

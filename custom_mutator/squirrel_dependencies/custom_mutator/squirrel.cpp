@@ -19,37 +19,41 @@
 std::string writeStringToTempFile(const std::string& str);
 
 #ifdef SQUIRREL_MYSQL
-#include "../mysql/include/mutate.h"
-#include "../mysql/custom_mutator/mutator_utils.hh"
+#include "../mysql/include/mutator.h"
+// #include "../mysql/custom_mutator/mutator_utils.hh"
 
 #include "../mysql/include/mysql_init_lib.h"
-#include "../mysql/include/safe_generate_type.h"
+// #include "../mysql/include/safe_generate_type.h"
 #include "../mysql/include/global_data_lib_mysql.h"
 
 const string INIT_LIB_CONTENT((const char *) mysql_init_lib, mysql_init_lib_len);
-const string SAFE_GENERATE_CONTENT((const char *) safe_generate_type, safe_generate_type_len);
+// const string SAFE_GENERATE_CONTENT((const char *) safe_generate_type, safe_generate_type_len);
 const string GLOBAL_TYPE_CONTENT((const char *) global_data_lib_mysql, global_data_lib_mysql_len);
 
 const string INIT_LIB_PATH = writeStringToTempFile(INIT_LIB_CONTENT);
-const string SAFE_GENERATE_PATH = writeStringToTempFile(SAFE_GENERATE_CONTENT);
+// const string SAFE_GENERATE_PATH = writeStringToTempFile(SAFE_GENERATE_CONTENT);
 const string GLOBAL_TYPE_PATH = writeStringToTempFile(GLOBAL_TYPE_CONTENT);
+
+using SqlStmt = Program;
+
 #endif
 
 #ifdef SQUIRREL_POSTGRES
-#include "../postgres/include/mutate.h"
-#include "../postgres/custom_mutator/mutator_utils.hh"
+#include "../postgres/include/mutator.h"
 
 #include "../postgres/include/pqsql_init_lib.h"
-#include "../postgres/include/safe_generate_type.h"
 #include "../postgres/include/global_data_lib_pqsql.h"
 
 const string INIT_LIB_CONTENT((const char *) pqsql_init_lib, pqsql_init_lib_len);
-const string SAFE_GENERATE_CONTENT((const char *) safe_generate_type, safe_generate_type_len);
+// const string SAFE_GENERATE_CONTENT((const char *) safe_generate_type, safe_generate_type_len);
 const string GLOBAL_TYPE_CONTENT((const char *) global_data_lib_pqsql, global_data_lib_pqsql_len);
 
 const string INIT_LIB_PATH = writeStringToTempFile(INIT_LIB_CONTENT);
-const string SAFE_GENERATE_PATH = writeStringToTempFile(SAFE_GENERATE_CONTENT);
+// const string SAFE_GENERATE_PATH = writeStringToTempFile(SAFE_GENERATE_CONTENT);
 const string GLOBAL_TYPE_PATH = writeStringToTempFile(GLOBAL_TYPE_CONTENT);
+
+using SqlStmt = Program;
+
 #endif
 
 #ifdef SQUIRREL_SQLITE
@@ -119,16 +123,6 @@ struct MutatorPlusPlus : public Mutator {
 
 char * g_libary_path = NULL;
 
-vector<string> splitTestcase(const string & testcase) {
-  auto stmts = splitlines(testcase);
-  
-  for (int i = 1; i < stmts.size(); ++ i) {
-    stmts[i] = stmts[i - 1] + "\n" + stmts[i];
-  }
-
-  return stmts;
-}
-
 void do_libary_initialize(Mutator & mutator){
 
   static bool mutator_initialized = false;
@@ -145,11 +139,11 @@ void do_libary_initialize(Mutator & mutator){
       g_mutator.init("/dev/null");
     }
     g_mutator.init_data_library(GLOBAL_TYPE_PATH);
-    g_mutator.init_safe_generate_type(SAFE_GENERATE_PATH);
+    // g_mutator.init_safe_generate_type(SAFE_GENERATE_PATH);
 
     unlink(INIT_LIB_PATH.data());
     unlink(GLOBAL_TYPE_PATH.data());
-    unlink(SAFE_GENERATE_PATH.data());
+    // unlink(SAFE_GENERATE_PATH.data());
 #elif defined(SQUIRREL_SQLITE)
     if (!SQUIRREL_DISABLE_INIT_LIB) {
       g_mutator.init(INIT_LIB_PATH, "", PRAGMA_PATH);
@@ -345,7 +339,6 @@ extern "C" size_t afl_custom_fuzz(MutatorPlusPlus *data, uint8_t *buf, size_t bu
   }
   
   data->cur_testcase = std::move(new_testcase);
-  fill_testcase(data->cur_testcase);
   * out_buf = (uint8_t *) data->cur_testcase.data();
     
   return data->cur_testcase.size();

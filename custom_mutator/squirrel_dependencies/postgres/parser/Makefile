@@ -17,10 +17,10 @@ FLEX?=flex
 all: bison_parser.cpp flex_lexer.cpp
 
 bison_parser.cpp: bison.y
-	$(BISON) bison.y --output=bison_parser.cpp --defines=bison_parser.h --verbose -Wconflicts-rr --debug -v
+	$(BISON) bison.y --output=bison_parser.cpp --defines=bison_parser.h --verbose -Wconflicts-rr
 
 flex_lexer.cpp: flex.l
-	$(FLEX) -Ca flex.l
+	$(FLEX) flex.l
 
 clean:
 	rm -f bison_parser.cpp flex_lexer.cpp bison_parser.h flex_lexer.h *.output

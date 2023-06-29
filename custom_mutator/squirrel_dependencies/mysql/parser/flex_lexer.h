@@ -460,12 +460,6 @@ void yyfree ( void * , yyscan_t yyscanner );
 #define COMMENT 1
 #define singlequotedstring 2
 #define C_COMMENT 3
-#define hint 4
-#define in_c_comment 5
-#define log_level 6
-#define sq 7
-#define dq 8
-#define bt 9
 
 #endif
 
@@ -737,9 +731,9 @@ extern int yylex \
 #undef yyTABLES_NAME
 #endif
 
-#line 1027 "flex.l"
+#line 334 "flex.l"
 
 
-#line 744 "flex_lexer.h"
+#line 738 "flex_lexer.h"
 #undef ff_IN_HEADER
 #endif /* ff_HEADER_H */
