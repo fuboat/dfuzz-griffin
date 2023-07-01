@@ -340,9 +340,12 @@ int main(int argc, char **argv, char **envp) {
                         std::vector<std::string> query_result;
 
                         // log the stmt
-                        fwrite(stmt.data(), stmt.size() + 1, 1, f_testcase_output);
-                        fflush(f_testcase_output);
-                        
+                        if (f_testcase_output != NULL) {
+                            fwrite(stmt.data(), stmt.size() + 1, 1,
+                                   f_testcase_output);
+                            fflush(f_testcase_output);
+                        }
+
                         shell.exe_with_result(stmt, errmsg, query_result, true);
                         // msg_handler(errmsg);
                         if (env_SQLSIM_METADATA_ENABLE) {
@@ -476,13 +479,17 @@ int main(int argc, char **argv, char **envp) {
             memset(sub_shm_ptr, 0, get_afl_map_size());
         }
 
-        fprintf(f_testcase_output, "\n[GRIFFIN DEBUG][TESTCASE ONEONE BEGIN]\n");
-        fflush(f_testcase_output);
+        if (f_testcase_output != NULL) {
+            fprintf(f_testcase_output, "\n[GRIFFIN DEBUG][TESTCASE ONEONE BEGIN]\n");
+            fflush(f_testcase_output);
+        }
         process->start_loop(str.str());
         process->wait_with_timeout(SQLSIM_TIMEOUT_MS(), exe_result, is_success,
                                    reason);
-        fprintf(f_testcase_output, "\n[GRIFFIN DEBUG][TESTCASE ONEONE END]\n");
-        fflush(f_testcase_output);
+        if (f_testcase_output != NULL) {
+            fprintf(f_testcase_output, "\n[GRIFFIN DEBUG][TESTCASE ONEONE END]\n");
+            fflush(f_testcase_output);
+        }
 
         if (shmid != -1) {
             memcpy(get_afl_area_ptr(), sub_shm_ptr, get_afl_map_size());

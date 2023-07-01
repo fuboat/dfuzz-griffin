@@ -519,7 +519,10 @@ bool ShellManager::reset_db_with_success_check() {
     }
     if (proxy_client.get() != NULL) {
         this->client = NULL;
-        proxy_client->reset_db();
+        bool is_success = proxy_client->reset_db_with_success_check();
+        if (!is_success) {
+            return false;
+        }
         m_conn(m_odbc_conn_str);
         return true;
     }

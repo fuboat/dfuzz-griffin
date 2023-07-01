@@ -89,6 +89,7 @@ then
     docker cp "$tempseedsdir" "$container":/workspace/seeds_before_min
     docker exec "$container" bash -c "
 source /workspace/scripts/base_env.sh
+unset AFL_CUSTOM_MUTATOR_LIBRARY
 AFL_BENCH_JUST_ONE=1 /workspace/binaries/AFLplusplus_modified/afl-fuzz -i /workspace/seeds_before_min/ -o \$GRIFFIN_OUTPUT_PATH -S seeds -- /workspace/bld_griffin/autodriver_odbc_v5_aflpp NULL
 "
     docker exec "$container" bash -c "
