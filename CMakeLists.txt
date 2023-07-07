@@ -7,16 +7,18 @@ set(GRIFFIN_C_COMPILER clang-12)
 set(GRIFFIN_CXX_COMPILER clang++-12)
 set(GRIFFIN_LD ld.lld-12)
 set(GRIFFIN_LLVM_CONFIG llvm-config-12)
-set(CMAKE_C_COMPILER ${GRIFFIN_C_COMPILER})
-set(CMAKE_CXX_COMPILER ${GRIFFIN_CXX_COMPILER})
+# set(CMAKE_C_COMPILER ${GRIFFIN_C_COMPILER})
+# set(CMAKE_CXX_COMPILER ${GRIFFIN_CXX_COMPILER})
 project(griffin)
 
 # set all code as PIC
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_BUILD_RPATH /workspace/bld_griffin_dynamic)
 
+set(EXTRA_LIBS odbc odbcinst pthread dl boost_serialization boost_regex boost_program_options pq ssl crypto)
+
 # with or without quote, that's a difference
-set(GRIFFIN_LDFLAGS "-lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto -g")
+set(GRIFFIN_LDFLAGS "-g")
 set(AUTODRIVER_LDFLAGS -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto -g)
 set(CMAKE_EXE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 set(CMAKE_MODULE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
@@ -66,7 +68,7 @@ add_library(sqlsim ${GRIFFIN_LIBRARY_TYPE}
     src/uni_clientsProcessor.cpp
 )
 
-target_link_libraries(sqlsim ${EXTRA_LIBS})
+# target_link_libraries(sqlsim PUBLIC ${GRIFFIN_LIBRARY} ${EXTRA_LIBS})
 
 # build extensions
 add_subdirectory(extensions)

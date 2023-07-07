@@ -30,6 +30,7 @@ using SqlStmt = Program;
 #include "dmp_diff.hpp"
 #include "utils.hh"
 #include "utils_string.hh"
+#include "file_utils.hh"
 
 extern const char *stmtStr;
 
@@ -37,6 +38,8 @@ extern const char *stmtStr;
 #include <vector>
 
 using Point = std::pair<int, int>;
+
+void do_libary_initialize(Mutator & mutator);
 
 std::string escape_string(const std::string &s) {
     std::string res;
@@ -69,9 +72,113 @@ namespace SquirrelAdaptor {
     std::vector<std::string> lex_string(std::string const &content);
 };
 
-int main() {
-    auto content = getfilecontent("/tmp/zzz");
-    SquirrelAdaptor::lex_string(content);
+std::string validate_test_case(std::string const & content, Mutator & mutator) {
+    auto parsable = SquirrelAdaptor::getSquirrelParsable(content);
+    SquirrelAdaptor::newline2zero(parsable);
+    parsable = SquirrelAdaptor::getSquirrelParsable(parsable);
+
+    // std::cerr << "[Parsable]:" << std::endl << parsable;
+ 
+    vector<IR *> ir_set;
+    auto program = parser(parsable);
+
+    if (program == NULL) {
+        std::cerr << "Failed to parse. Switch to 'SELECT 1'." << std::endl;
+        program = parser("SELECT 1;");
+    }
+
+    if (program == NULL) {
+        std::cerr << "Failed to parse." << std::endl;
+        return "";
+    }
+
+    IR * ir;
+
+    try {
+        ir = program->translate(ir_set);
+    } catch (...) {
+        for (auto ir : ir_set) {  // add
+            delete ir;            //
+        }                         //
+        program->deep_delete();
+        std::cerr << "Failed to translate." << std::endl;
+        return "";
+    }
+
+    /*** Extract the structor of the ir.  ***/
+    mutator.extract_struct(ir);
+
+    /*** Validating the case. ***/
+    string new_case;
+#if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+    if (mutator.validate(ir)) {
+        new_case = ir->to_string();
+    } else {
+        std::cerr << "Failed to validate." << std::endl;
+        new_case = "SELECT 1;";
+    }
+#elif defined(SQUIRREL_SQLITE)
+    new_case = mutator.validate(ir);
+    if (new_case == "") {
+        std::cerr << "Failed to validate." << std::endl;
+        new_case = "SELECT 1;";
+    }
+#endif
+
+    /*** Get the merged version. ***/
+    auto merged = SquirrelAdaptor::diff3MergeWithZeroReturn(content, parsable, new_case);
+
+    auto all_to_oneline = [](string str) {
+        std::replace(str.begin(), str.end(), '\n', ' ');
+        return str;
+    };
+
+    std::cout << "[ORIGIN]:   " << all_to_oneline(content) << std::endl;
+    std::cout << "[PARSABLE]: " << all_to_oneline(parsable) << std::endl;
+    std::cout << "[MUTATED]:  " << all_to_oneline(new_case) << std::endl;
+    std::cout << "[MERGED]: " << all_to_oneline(merged) << std::endl;
+
+    std::cout << std::endl;
+
+    return merged;
+}
+
+int main(int argc, char ** argv) {
+
+    if (argc != 3) {
+        std::cerr << "Please set $1 as the dir of test cases, and $2 as the dir of output dir." << std::endl;
+        exit(1);
+    }
+
+    string indir(argv[1]);
+    string outdir(argv[2]);
+
+    vector<string> testcases;
+    vector<string> filenames;
+
+    FileUtils::get_testsuite(indir, testcases, filenames);
+
+    srand(time(0));
+
+    Mutator mutator;
+
+    do_libary_initialize(mutator);
+
+    for (int i = 0; i < (int) testcases.size(); ++ i) {
+        std::cerr << "Processing file [" << filenames[i] << "]" << std::endl;
+
+        auto validated_case = validate_test_case(testcases[i], mutator);
+        auto outfilepath = outdir + "/" + filenames[i];
+        ofstream outf(outfilepath);
+
+        if (!outf) {
+            std::cerr << "Error to open file [" << outfilepath << "]: " << strerror(errno) << std::endl;
+            exit(1);
+        }
+
+        outf << validated_case;
+        outf.close();
+    }
 
     return 0;
 }

@@ -40,6 +40,7 @@ ln -s "$exe_dir"/mserver5 "$exe_path"
 
 echo "$lib_dir" | tr ' ' ':'
 /workspace/binaries/attaching_all_child \
+/workspace/binaries/timeout -s 2000000 \
 env LD_LIBRARY_PATH="$lib_dir":"$lib_dir"/monetdb5 \
 LD_PRELOAD="$(echo "$lib_dir"/* "$lib_dir"/monetdb5/* | tr ' ' ':')" \
 "$exe_path" --in-memory --set mapi_port="$port_to_use" &

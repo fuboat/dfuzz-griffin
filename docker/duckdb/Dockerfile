@@ -20,17 +20,16 @@ COPY --from=duckdb_src /root/duckdb /root/duckdb
 FROM griffin_duckdb_base AS griffin_duckdb_original
 WORKDIR /root/duckdb/
 WORKDIR /root/bld_original
-RUN CC=clang-12 CXX=clang++-12 cmake /root/duckdb/ -DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_SANITIZER=OFF -DENABLE_UBSAN=OFF -DBUILD_ODBC_DRIVER=ON
+RUN CC=clang-12 CXX=clang++-12 \
+    cmake /root/duckdb/ -DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_SANITIZER=OFF -DENABLE_UBSAN=OFF -DBUILD_ODBC_DRIVER=ON
 RUN make install DESTDIR=/root/bin_original -j20
 
 FROM griffin_duckdb_base AS griffin_duckdb_aflpp
 WORKDIR /root/duckdb
 WORKDIR /root/bld_aflpp
 RUN CC=/root/AFLplusplus/afl-clang-fast CXX=/root/AFLplusplus/afl-clang-fast++ \
-    CFLAGS="-fsanitize=address" CXXFLAGS="-fsanitize=address" \
-    LDFLAGS="-fsanitize=address" \
-    cmake /root/duckdb/ -DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_SANITIZER=ON -DENABLE_UBSAN=ON -DBUILD_JEMALLOC_EXTENSION=OFF -DBUILD_ODBC_DRIVER=ON
-RUN AFL_USE_ASAN=1 make install DESTDIR=/root/bin_aflpp -j20
+    cmake /root/duckdb/ -DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_SANITIZER=OFF -DENABLE_UBSAN=OFF -DBUILD_JEMALLOC_EXTENSION=OFF -DBUILD_ODBC_DRIVER=ON
+RUN make install DESTDIR=/root/bin_aflpp -j20
 
 FROM griffin_duckdb_base AS griffin_duckdb 
 COPY --from=griffin_duckdb_original /root/bld_original   /root/bld_original

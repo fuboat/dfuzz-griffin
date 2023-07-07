@@ -956,7 +956,7 @@ class MyersDiff {
           } else {
             post_ins = true;
           }
-          /*
+          / *
            * Five types to be split:
            * <ins>A</ins><del>B</del>XY<ins>C</ins><del>D</del>
            * <ins>A</ins>X<ins>C</ins><del>D</del>
@@ -1118,7 +1118,7 @@ class MyersDiff {
         diffs.removeLast();  // Remove the dummy entry at the end.
       }
 
-      /*
+      / *
        * Second pass: look for single edits surrounded on both sides by
     equalities
        * which can be shifted sideways to eliminate an equality.

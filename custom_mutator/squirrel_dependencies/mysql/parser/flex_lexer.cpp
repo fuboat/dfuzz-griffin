@@ -2686,10 +2686,10 @@ YY_RULE_SETUP
 TOKEN(HAVING)
 	YY_BREAK
 case 204:
-#line 273 "flex.l"
+#line 274 "flex.l"
 case 205:
 YY_RULE_SETUP
-#line 273 "flex.l"
+#line 274 "flex.l"
 {
 	yylval->fval = atof(yytext);
 	TOKEN_VIRTUAL(val);
@@ -2698,7 +2698,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 206:
 YY_RULE_SETUP
-#line 279 "flex.l"
+#line 280 "flex.l"
 {
 	yylval->ival = atol(yytext);
 	TOKEN_VIRTUAL(val);
@@ -2707,7 +2707,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 207:
 YY_RULE_SETUP
-#line 285 "flex.l"
+#line 286 "flex.l"
 {
 	std::string s(yytext);
 	yylval->sval = strdup(s.substr(1, s.size()-1).c_str());
@@ -2717,7 +2717,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 208:
 YY_RULE_SETUP
-#line 292 "flex.l"
+#line 293 "flex.l"
 {
 	yylval->sval = strdup(yytext);
 	TOKEN_VIRTUAL(identifier);
@@ -2726,7 +2726,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 209:
 YY_RULE_SETUP
-#line 298 "flex.l"
+#line 299 "flex.l"
 {
 	TOKEN_VIRTUAL(single_quote_string_literal);
 	BEGIN singlequotedstring; strbuf = std::stringstream{}; strbuf << '\'';
@@ -2734,7 +2734,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 210:
 YY_RULE_SETUP
-#line 303 "flex.l"
+#line 304 "flex.l"
 {
 	TOKEN_CONTINUE_LAST();
 	strbuf << '\'';
@@ -2743,7 +2743,7 @@ YY_RULE_SETUP
 case 211:
 /* rule 211 can match eol */
 YY_RULE_SETUP
-#line 308 "flex.l"
+#line 309 "flex.l"
 {
 	TOKEN_CONTINUE_LAST();
 	strbuf << yytext;
@@ -2751,7 +2751,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 212:
 YY_RULE_SETUP
-#line 313 "flex.l"
+#line 314 "flex.l"
 {
 	TOKEN_CONTINUE_LAST();
 	BEGIN 0; 
@@ -2766,14 +2766,14 @@ YY_RULE_SETUP
 case 213:
 /* rule 213 can match eol */
 YY_RULE_SETUP
-#line 325 "flex.l"
+#line 326 "flex.l"
 {
 	TOKEN_VIRTUAL(whitespace);
 	}
 	YY_BREAK
 case 214:
 YY_RULE_SETUP
-#line 329 "flex.l"
+#line 330 "flex.l"
 {
     TOKEN_VIRTUAL(others);
     /*fprintf(stdout, "[SQL-Lexer-Error] Unknown Character: %c\n", yytext[0]); */
@@ -2781,7 +2781,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 215:
 YY_RULE_SETUP
-#line 334 "flex.l"
+#line 335 "flex.l"
 ECHO;
 	YY_BREAK
 #line 2788 "flex_lexer.cpp"
@@ -3938,7 +3938,7 @@ void yyfree (void * ptr , yyscan_t yyscanner)
 
 #define YYTABLES_NAME "yytables"
 
-#line 334 "flex.l"
+#line 335 "flex.l"
 
 
 void end_token_record() {

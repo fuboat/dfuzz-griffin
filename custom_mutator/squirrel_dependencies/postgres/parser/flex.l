@@ -244,6 +244,7 @@ SECOND	TOKEN(SECOND)
 WINDOW	TOKEN(WINDOW)
 NOTHING	TOKEN(NOTHING)
 HAVING	TOKEN(HAVING)
+
 -?[0-9]+"."[0-9]* |
 "."[0-9]* {
 	yylval->fval = atof(yytext);

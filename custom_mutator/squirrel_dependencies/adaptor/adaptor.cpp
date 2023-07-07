@@ -34,6 +34,7 @@ namespace SquirrelAdaptor {
 
 #define WHITESPACE_TOKEN_NAME "whitespace"
 
+using tokenname_content_t = std::pair<std::string, std::string>;
 using tokenname_content_list_t = std::vector<std::pair<std::string, std::string> >;
 using tokenname_list_t = std::vector<std::string>;
 using namespace std;
@@ -147,14 +148,66 @@ tokenname_content_list_t lex_string(std::string const &content) {
     return tokenname_content_list;
 }
 
+tokenname_content_list_t lex_string_with_zero(std::string const &content) {
+    auto stmts = split_string_by_char(content);
+
+    tokenname_content_list_t whole_result;
+
+    for (const auto & stmt : stmts) {
+        auto result = lex_string(stmt);
+
+        bool all_is_whitespace = 1;
+
+        for (const auto & p : result) {
+            if (p.first != WHITESPACE_TOKEN_NAME) {
+                all_is_whitespace = false;
+            }
+        }
+
+        // Empty statement is useless.
+        if (!all_is_whitespace) {
+            whole_result.insert(whole_result.end(), result.begin(), result.end());
+            whole_result.push_back(tokenname_content_t("ZERO_CHAR", std::string("\0", 1)));
+        }
+    }
+
+    return whole_result;
+}
+
+string concatTokens2stringSmart(tokenname_content_list_t const & tokenContentList) {
+    string ret;
+
+    for (int i = 0; i < (int) tokenContentList.size(); ++ i) {
+        if (i > 0) {
+            
+            // Whitelist: in which situation, do not insert whitespace?
+            if (tokenContentList[i].second == ":" &&
+                tokenContentList[i - 1].second == ":") {
+
+            } else {
+                ret += " ";
+            }
+        }
+        ret += tokenContentList[i].second;
+    }
+
+    return ret;
+}
+
 tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
                                tokenname_content_list_t const &mutableContent,
                                tokenname_content_list_t const &mutatedContent) {
-    using Diff = MyersDiff<tokenname_list_t>;
+    using Diff = MyersDiff<tokenname_content_list_t>;
 
-    auto tokensOfOrigin = tokennameContentList2tokennameList(originContent);
-    auto tokensOfMutable = tokennameContentList2tokennameList(mutableContent);
-    auto tokensOfMutated = tokennameContentList2tokennameList(mutatedContent);
+    auto tokensOfOrigin = originContent;
+    auto tokensOfMutable = mutableContent;
+    auto tokensOfMutated = mutatedContent;
+
+    // using Diff = MyersDiff<tokenname_list_t>;
+
+    // auto tokensOfOrigin = tokennameContentList2tokennameList(originContent);
+    // auto tokensOfMutable = tokennameContentList2tokennameList(mutableContent);
+    // auto tokensOfMutated = tokennameContentList2tokennameList(mutatedContent);
 
     Diff diff1{tokensOfMutable, tokensOfOrigin};
     Diff diff2{tokensOfMutable, tokensOfMutated};
@@ -180,6 +233,11 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
     };
 
     tokenname_content_list_t result;
+
+    bool diff2_recent_delete_identifier = false;
+    bool diff2_recent_add_identifier = false;
+    tokenname_content_p diff2_deleted_identifier_str;
+    tokenname_content_p * diff2_added_identifier_str_ptr = NULL;
 
     while (true) {
         // printf("diff1 pos: %d in range(%d)    diff2 pos: %d in range(%d)     diff1_curit_len = %d, diff2_curit_len = %d\n",
@@ -208,6 +266,9 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
             bool diff2_del = diff2_it->operation == Operation::DELETE;
 
             if ((diff1_keep || diff1_del) && diff2_keep) {
+                diff2_recent_add_identifier = false;
+                diff2_recent_delete_identifier = false;
+
                 // result.push_back(mutableContent[index_of_mutable]);
                 result.push_back(mutatedContent[index_of_mutated]);
                 assert(mutableContent[index_of_mutable].first ==
@@ -221,9 +282,30 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
                 int cur_index_of_mutated = getIndexOfMutated();
                 result.push_back(mutatedContent[cur_index_of_mutated]);
                 assert(index_of_mutated == cur_index_of_mutated);
+
+                if (diff2_recent_delete_identifier) {
+                    if (result.back().second == "x") {
+                        result.back() = diff2_deleted_identifier_str;
+                    }
+                }
+                diff2_recent_add_identifier = true;
+                diff2_recent_delete_identifier = false;
+                diff2_added_identifier_str_ptr = &result.back();
+
                 ++ index_of_mutated;
                 ++ diff2_curit_handled_length;
             } else if ((diff1_keep || diff1_del) && diff2_del) {
+                
+                if (diff2_recent_add_identifier) {
+                    if (diff2_added_identifier_str_ptr->second == "x") {
+                        *diff2_added_identifier_str_ptr = originContent[index_of_origin];
+                    }
+                }
+
+                diff2_recent_add_identifier = false;
+                diff2_recent_delete_identifier = true;
+                diff2_deleted_identifier_str = originContent[index_of_origin];
+
                 index_of_origin += diff1_keep;
                 ++ index_of_mutable;
                 ++ diff1_curit_handled_length;
@@ -234,10 +316,20 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
                 assert(index_of_origin == cur_index_of_origin);
                 ++ index_of_origin;
                 ++ diff1_curit_handled_length;
-            } else if (diff1_add && diff2_add) {
+            } else if (diff1_add && diff2_add) {                
                 int cur_index_of_mutated = getIndexOfMutated();
                 result.push_back(mutatedContent[cur_index_of_mutated]);
                 assert(index_of_mutated == cur_index_of_mutated);
+
+                if (diff2_recent_delete_identifier) {
+                    if (result.back().second == "x") {
+                        result.back() = diff2_deleted_identifier_str;
+                    }
+                }
+                diff2_recent_add_identifier = true;
+                diff2_recent_delete_identifier = false;
+                diff2_added_identifier_str_ptr = &result.back();
+
                 ++ index_of_mutated;
                 ++ diff2_curit_handled_length;
             } else if (diff1_add && diff2_del) {
@@ -317,21 +409,45 @@ string concat_string(vector<string> const & strs, string const & join_str) {
     return ret;
 }
 
+char getLastVisibleChar(const std::string& str) {
+    for (int i = (int) str.length() - 1; i >= 0; i--) {
+        if (!std::isspace(str[i])) {
+            return str[i];
+        }
+    }
+    return '\0'; // Return null character if no visible character is found
+}
+
 string getSquirrelParsable(string const& originalTestcase) {
     auto splitted = split_string_by_char(originalTestcase, '\0');
 
     if (splitted.size() == 1) {
-        SqlStmt * sql = parser(splitted.back());
 
-        if (sql != NULL) {
-            std::vector<IR*> v;
-            IR * ir = sql->translate(v);
-            auto translate = ir->to_string();
-            deep_delete(ir);
-            return translate;
-        } else {
-            return "";
+        for (int i = 0; i < 2; ++i) {
+            SqlStmt *sql = parser(splitted.back());
+
+            if (sql != NULL) {
+                std::vector<IR *> v;
+                IR *ir = sql->translate(v);
+                sql->deep_delete();
+                auto translate = ir->to_string();
+                deep_delete(ir);
+
+                if (getLastVisibleChar(translate) != ';') {
+                    translate.push_back(';');
+                }
+
+                return translate;
+            }
+
+            // Try to add a ';' char to the end of testcase.
+            // Maybe it can be parsable.
+            /*** TODO: other better idea? ***/
+
+            splitted.back().push_back(';');
         }
+
+        return "";
     } else {
         vector<string> parsableList;
 
@@ -366,28 +482,42 @@ std::string diff3Merge(std::string const &originCase,
 
     auto mergedList = diff3(originList, parsableList, mutatedList);
 
-    return concat_string(tokennameContentList2contentList(mergedList), " ");
+    return concatTokens2stringSmart(mergedList);
 }
 
 std::string diff3MergeWithZeroReturn(std::string const &originCase,
                                      std::string const &parsableCase,
                                      std::string const &mutatedCase) {
-    std::string originCaseNoZero = originCase;
-    std::replace(originCaseNoZero.begin(), originCaseNoZero.end(), '\0', '\n');
+    std::string const & originCaseWithZero = originCase;
 
-    auto originList = remove_whitespace_token(lex_string(originCaseNoZero));
-    auto parsableList = remove_whitespace_token(lex_string(parsableCase));
-    auto mutatedList = remove_noNewlineWhitespace_token(lex_string(mutatedCase));
+    std::string parsableCaseWithZero = parsableCase;
+    newline2zero(parsableCaseWithZero);
 
-    // std::cout << "[originList]: " << originList << std::endl;
-    // std::cout << "[parsableList]: " << parsableList << std::endl;
-    // std::cout << "[mutatedList]: " << mutatedList << std::endl;
+    std::string mutatedCaseWithZero = mutatedCase;
+    newline2zero(mutatedCaseWithZero);
+
+    auto originList = remove_whitespace_token(lex_string_with_zero(originCaseWithZero));
+    auto parsableList = remove_whitespace_token(lex_string_with_zero(parsableCaseWithZero));
+    auto mutatedList = remove_whitespace_token(lex_string_with_zero(mutatedCaseWithZero));
+
+    // std::cerr << "[originList]: " << originList << std::endl;
+    // std::cerr << "[parsableList]: " << parsableList << std::endl;
+    // std::cerr << "[mutatedList]: " << mutatedList << std::endl;
 
     auto mergedList = diff3(originList, parsableList, mutatedList);
 
-    auto preResult = concat_string(tokennameContentList2contentList(mergedList), " ");
-    std::replace(preResult.begin(), preResult.end(), '\n', '\0');
+    auto preResult = concatTokens2stringSmart(mergedList);
 
     return preResult;
+}
+
+std::string IR2stringWithZero(IR * ir) {
+    auto testcase = ir->to_string();
+    std::replace(testcase.begin(), testcase.end(), '\n', '\0');
+    return testcase;
+}
+
+void newline2zero(std::string & str) {
+    std::replace(str.begin(), str.end(), '\n', '\0');
 }
 }  // namespace SquirrelAdaptor

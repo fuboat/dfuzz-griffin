@@ -79,7 +79,7 @@ struct Client {
 
     virtual void get_metadata_status(Metadata &metadata,
                              std::string const &meta_query_str) = 0;
-    virtual ~Client() noexcept(false) = default;
+    // virtual ~Client() noexcept(false) = default;
 };
 
 struct OdbcClient : Client {

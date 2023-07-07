@@ -556,6 +556,25 @@ void sync_fuzzers(afl_state_t *afl) {
   u32            sync_cnt = 0, synced = 0, entries = 0;
   u8             path[PATH_MAX + 1 + NAME_MAX];
 
+  // add by fuboat
+  static u8 * virgin_bits_backup = NULL;
+  static int virgin_bits_backup_map_size = 0;
+
+  if (getenv("SQLSIM_AFLPP_DISABLE_SYNC_BITMAP")) {
+    if (virgin_bits_backup_map_size < afl->fsrv.map_size) {
+      if (virgin_bits_backup != NULL) {
+        virgin_bits_backup = realloc(virgin_bits_backup, afl->fsrv.map_size);
+      } else {
+        virgin_bits_backup = malloc(afl->fsrv.map_size);
+      }
+
+      virgin_bits_backup_map_size = afl->fsrv.map_size;
+    }
+
+    memcpy(virgin_bits_backup, afl->virgin_bits, afl->fsrv.map_size);
+  }
+  // end by fuboat
+
   sd = opendir(afl->sync_dir);
   if (!sd) { PFATAL("Unable to open '%s'", afl->sync_dir); }
 
@@ -757,6 +776,15 @@ void sync_fuzzers(afl_state_t *afl) {
   afl->last_sync_time = get_cur_time();
   afl->last_sync_cycle = afl->queue_cycle;
 
+  // add by fuboat
+  if (getenv("SQLSIM_AFLPP_DISABLE_SYNC_BITMAP")) {
+    if (virgin_bits_backup_map_size == afl->fsrv.map_size) {
+      memcpy(afl->virgin_bits, virgin_bits_backup, afl->fsrv.map_size);
+    } else {
+      memset(afl->virgin_bits, 255, afl->fsrv.map_size);
+    }
+  }
+  // end by fuboat
 }
 
 /* Trim all new test cases to save cycles when doing deterministic checks. The

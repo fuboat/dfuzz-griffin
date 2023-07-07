@@ -16,7 +16,7 @@ add_library(jdbc_plugin MODULE jdbc_plugin.cpp client client.cpp)
 add_executable(client client.cpp)
 target_link_libraries(client /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so)
 target_link_libraries(jdbc_plugin /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so)
-target_link_libraries(jdbc_plugin sqlsim)
+target_link_libraries(jdbc_plugin sqlsim ${EXTRA_LIBS})
 
 function(add_javaclass javaclassname)
     add_custom_command(

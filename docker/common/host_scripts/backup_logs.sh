@@ -16,4 +16,6 @@ do
     docker cp "$x":/workspace/fuzzing/fuzz_out_dir/default/crashes   ./"$x"/fuzzing/fuzz_out_dir/default/
     docker cp "$x":/workspace/fuzzing/fuzz_out_dir/default/plot_data ./"$x"/fuzzing/fuzz_out_dir/default/ 
     docker cp "$x":/workspace/fuzzerStatLogging ./"$x"/
+
+    rm $(find "$x" -name core)
 done

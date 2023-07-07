@@ -2119,6 +2119,13 @@ int main(int argc, char **argv_orig, char **envp) {
   memset(afl->virgin_crash, 255, map_size);
 
   perform_dry_run(afl);
+  
+  // add by fuboat
+  if (getenv("SQLSIM_AFLPP_DISABLE_DRY_RUN")) {
+    // if the env set, then disable dry run.
+    memset(afl->virgin_bits, 255, map_size);
+  }
+  // end by fuboat
 
   if (afl->q_testcase_max_cache_entries) {
 

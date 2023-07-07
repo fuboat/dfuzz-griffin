@@ -17,10 +17,10 @@ COPY ./extensions            /workspace/source/extensions
 COPY ./CMakeLists.txt        /workspace/source/CMakeLists.txt
 
 WORKDIR /workspace/bld_griffin
-RUN CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source
+RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source
 # RUN CFLAGS="-O0 -g" CXXFLAGS="-O0 -g" cmake ../source
 RUN make -j10
 
 WORKDIR /workspace/bld_griffin_dynamic
-RUN CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source -DBUILD_SHARED_LIBS=ON
+RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source -DBUILD_SHARED_LIBS=ON
 RUN make -j10

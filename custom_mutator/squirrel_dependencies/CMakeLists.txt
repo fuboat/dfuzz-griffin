@@ -25,16 +25,22 @@ function(add_squirrel_implementation dbms)
     message(STATUS "cpp files of ${dbms}: ${CPP_FILES}")
 
     add_library(squirrel_${dbms} MODULE ${CPP_FILES} custom_mutator/squirrel.cpp adaptor/adaptor.cpp)
+    # set_target_properties(squirrel_${dbms} PROPERTIES CMAKE_CXX_COMPILER "g++")
     set_target_properties(squirrel_${dbms} PROPERTIES LINK_FLAGS "-Wl,--as-needed")
-    target_compile_options(squirrel_${dbms} PRIVATE -std=c++20 -g)
-    target_link_options(squirrel_${dbms} PRIVATE -ldl -lstdc++ -lgcc_s)
+    # target_compile_options(squirrel_${dbms} PRIVATE -std=c++2a -g)
+    # target_link_options(squirrel_${dbms} PRIVATE -ldl -lstdc++ -lgcc_s)
+    target_compile_options(squirrel_${dbms} PRIVATE -std=c++2a -g -pg) 
+    target_link_options(squirrel_${dbms} PRIVATE -ldl -lstdc++ -lgcc_s -pg)
     string(TOUPPER "${dbms}" dbms_UPPER)
     target_compile_definitions(squirrel_${dbms} PRIVATE SQUIRREL_${dbms_UPPER})
 
     add_library(squirrel_${dbms}_shared SHARED ${CPP_FILES} custom_mutator/squirrel.cpp adaptor/adaptor.cpp)
+    # set_target_properties(squirrel_${dbms}_shared PROPERTIES CMAKE_CXX_COMPILER "g++")
     set_target_properties(squirrel_${dbms}_shared PROPERTIES LINK_FLAGS "-Wl,--as-needed")
-    target_compile_options(squirrel_${dbms}_shared PRIVATE -std=c++20  -g)
-    target_link_options(squirrel_${dbms}_shared PRIVATE -ldl -lstdc++ -lgcc_s)
+    # target_compile_options(squirrel_${dbms}_shared PRIVATE -std=c++2a  -g)
+    # target_link_options(squirrel_${dbms}_shared PRIVATE -ldl -lstdc++ -lgcc_s)
+    target_compile_options(squirrel_${dbms}_shared PRIVATE -std=c++2a -g -pg)
+    target_link_options(squirrel_${dbms}_shared PRIVATE -ldl -lstdc++ -lgcc_s -pg)
     string(TOUPPER "${dbms}" dbms_UPPER)
     target_compile_definitions(squirrel_${dbms}_shared PRIVATE SQUIRREL_${dbms_UPPER})
 
@@ -69,14 +75,14 @@ add_squirrel_implementation(mysql)
 
 #     add_library(lego_${dbms} MODULE ${CPP_FILES} custom_mutator/lego.cpp adaptor/adaptor.cpp)
 #     set_target_properties(lego_${dbms} PROPERTIES LINK_FLAGS "-Wl,--as-needed")
-#     target_compile_options(lego_${dbms} PRIVATE -std=c++20 -g)
+#     target_compile_options(lego_${dbms} PRIVATE -std=c++2a -g)
 #     target_link_options(lego_${dbms} PRIVATE -ldl -lstdc++ -lgcc_s)
 #     string(TOUPPER "${dbms}" dbms_UPPER)
 #     target_compile_definitions(lego_${dbms} PRIVATE SQUIRREL_${dbms_UPPER})
 
 #     add_library(lego_${dbms}_shared SHARED ${CPP_FILES} custom_mutator/lego.cpp)
 #     set_target_properties(lego_${dbms}_shared PROPERTIES LINK_FLAGS "-Wl,--as-needed")
-#     target_compile_options(lego_${dbms}_shared PRIVATE -std=c++20 -g)
+#     target_compile_options(lego_${dbms}_shared PRIVATE -std=c++2a -g)
 #     target_link_options(lego_${dbms}_shared PRIVATE -ldl -lstdc++ -lgcc_s)
 #     string(TOUPPER "${dbms}" dbms_UPPER)
 #     target_compile_definitions(lego_${dbms}_shared PRIVATE SQUIRREL_${dbms_UPPER})
@@ -88,11 +94,38 @@ add_squirrel_implementation(mysql)
 # add_lego_implementation(mysql)
 
 function(add_lego_tester_binary dbms)
+set(POSSIBLE_CPP_FILES 
+"${dbms}/include/mutator.h"
+"${dbms}/include/mutate.h"
+"${dbms}/include/ast.h"
+"${dbms}/include/utils.h"
+"${dbms}/include/define.h"
+"${dbms}/src/mutate.cpp"
+"${dbms}/src/mutator.cpp"
+"${dbms}/custom_mutator/mutator_utils.cpp"
+"${dbms}/src/ast.cpp"
+"${dbms}/src/utils.cpp"
+"${dbms}/srcs/mutator.cpp"
+"${dbms}/srcs/ast.cpp"
+"${dbms}/srcs/utils.cpp"
+"${dbms}/parser/bison_parser.cpp"
+"${dbms}/parser/flex_lexer.cpp")
+
+set(CPP_FILES "")
+foreach(source ${POSSIBLE_CPP_FILES})
+    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${source})
+        list(APPEND CPP_FILES ${source})
+    endif()
+endforeach()
+message(STATUS "cpp files of ${dbms}: ${CPP_FILES}")
+
     # file(GLOB CPP_FILES "${dbms}/src/{mutate,mutator,ast,utils}.cpp" "${dbms}/parser/{bison_parser,flex_lexer}.cpp")
-    add_executable(tester_${dbms} ${CPP_FILES} tester/test.cpp)
-    target_compile_options(squirrel_${dbms} PRIVATE -std=c++20 -g)
-    target_link_libraries(tester_${dbms} squirrel_${dbms}_shared)
-    target_link_libraries(tester_${dbms} sqlsim)
+    add_executable(tester_${dbms} ${CPP_FILES} tester/test.cpp  custom_mutator/squirrel.cpp adaptor/adaptor.cpp)
+    set_target_properties(tester_${dbms} PROPERTIES CMAKE_CXX_COMPILER "g++")
+    target_compile_options(tester_${dbms} PRIVATE -std=c++2a -g -pg)
+    # target_link_libraries(tester_${dbms} squirrel_${dbms}_shared)
+    target_link_libraries(tester_${dbms} sqlsim ${EXTRA_LIBS})
+    target_link_options(tester_${dbms} PRIVATE -pg)
     string(TOUPPER "${dbms}" dbms_UPPER)
     target_compile_definitions(tester_${dbms} PRIVATE SQUIRREL_${dbms_UPPER})
 endfunction()

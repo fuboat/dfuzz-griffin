@@ -11,6 +11,7 @@
 #define SQUIRREL_DISABLE_INIT_LIB   getenv("SQUIRREL_DISABLE_INIT_LIB")
 #define SQUIRREL_DISABLE_MERGE      getenv("SQUIRREL_DISABLE_MERGE")
 #define SQUIRREL_MUTATE_CORE_LIMIT  1000
+#define SQUIRREL_BOTH_MERGE_AND_UNMERGE getenv("SQUIRREL_BOTH_MERGE_AND_UNMERGE")
 
 #if !(defined(SQUIRREL_MYSQL) || defined(SQUIRREL_SQLITE) || defined(SQUIRREL_POSTGRES))
 #define SQUIRREL_SQLITE
@@ -108,14 +109,15 @@ struct MutatorPlusPlus : public Mutator {
 
 #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
 
-    this->add_ir_to_library_no_deepcopy(ir_set.back());
+    this->add_ir_to_library(ir_set.back());
 
 #elif defined(SQUIRREL_SQLITE)
 
     this->add_to_library(ir_set.back());
-    deep_delete(ir_set.back());
 
 #endif
+
+    deep_delete(ir_set.back());
     
     return ;    
   }
@@ -180,13 +182,21 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
 
   std::cout << "[Original]: " << testcase << std::endl;
   auto parsable = SquirrelAdaptor::getSquirrelParsable(testcase);
+  SquirrelAdaptor::newline2zero(parsable);
+  parsable = SquirrelAdaptor::getSquirrelParsable(parsable);
   std::cout << "[Parsable]: " << parsable << std::endl;
   SqlStmt* program = parser(parsable);
   vector<IR*> ir_set;
   vector<IR*> mutated_tree;
   
+  if (program == NULL) {
+    program = parser("SELECT 1;");
+  }
+
   if(program == NULL) {
     return result;
+    /*** TODO: What to do when failed to parse? ***/
+    
   }
   
   try{
@@ -212,6 +222,14 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
   deep_delete(ir);
   
   for (auto & ir : mutated_tree) {
+
+    if (getenv("SQUIRREL_LIMIT_MUTATE_COUNT")) {
+      if (rand() % mutated_tree.size() >= 10) {
+        deep_delete(ir);
+        continue;
+      }
+    }
+
     std::string new_case;
 #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)    
     if (mutator->validate(ir)) {
@@ -220,6 +238,8 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
 #elif defined(SQUIRREL_SQLITE)
     new_case = mutator->validate(ir);
 #endif
+
+    SquirrelAdaptor::newline2zero(new_case);
 
     if (new_case != "") {
       auto all_to_oneline = [](string str) {
@@ -230,7 +250,14 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
     if (!SQUIRREL_DISABLE_MERGE) {
       result.push_back(
           SquirrelAdaptor::diff3MergeWithZeroReturn(testcase, parsable, new_case));
-    } else {
+      /*** TODO: In merge mode, should we exclude the squirrel only test case?
+       ***/
+      if (SQUIRREL_BOTH_MERGE_AND_UNMERGE) {
+        result.push_back(new_case);
+      }
+    } 
+    else 
+    {
       result.push_back(new_case);
     }
 

@@ -15,4 +15,6 @@ std::string diff3MergeWithZeroReturn(std::string const &originCase,
 vector<string> split_string_by_char(std::string const& str,
                                     char delimiter = '\0');
 string concat_string(vector<string> const & strs, string const & join_str);
+string IR2stringWithZero(IR * ir);
+void newline2zero(std::string & str);
 }  // namespace SquirrelAdaptor

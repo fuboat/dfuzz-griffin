@@ -479,6 +479,16 @@ save_if_interesting(afl_state_t *afl, void *mem, u32 len, u8 fault) {
 
     }
 
+    // add by fuboat
+    if (getenv("SQLSIM_AFLPP_NEW_COV_SEED_ONLY")) {
+      // Only reserve the test cases trigger new coverage.
+      // If new_bits < 2, return 0 to ignore it.
+      if (new_bits < 2) {
+        return 0;
+      }
+    }
+    // end by fuboat
+
     classified = new_bits;
 
 #ifndef SIMPLE_FILES

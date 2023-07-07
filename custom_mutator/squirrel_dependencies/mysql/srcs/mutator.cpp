@@ -624,43 +624,49 @@ bool Mutator::fix(IR *root) {
 
   auto stmts = split_to_stmt(root, m_save, split_stmt_types_);
 
-  if (stmts.size() > 8) {
-    connect_back(m_save);
-    return false;
-  }
+  //// modified by fuboat:
+  // if (stmts.size() > 8) {
+  //   connect_back(m_save);
+  //   return false;
+  // }
 
   clear_scope_library(true);
   for (auto &stmt : stmts) {
     map<IR **, IR *> m_substmt_save;
     auto substmts = split_to_stmt(stmt, m_substmt_save, split_substmt_types_);
 
+    //// modified by fuboat:
+    // ignore error during validating.
+
     int stmt_num = substmts.size();
     if (stmt_num > 4) {
-      connect_back(m_save);
-      connect_back(m_substmt_save);
-      return false;
-    }
-    for (auto &substmt : substmts) {
-      clear_scope_library(false);
-      int tmp_node_num = calc_node(substmt);
-      if ((stmt_num == 1 && tmp_node_num > 150) || tmp_node_num > 120) {
-        connect_back(m_save);
-        connect_back(m_substmt_save);
-        return false;
-      }
-      res = fix_one(substmt, scope_library_) && res;
+      // connect_back(m_save);
+      // connect_back(m_substmt_save);
+      // return false;
+    } else {
+      for (auto &substmt : substmts) {
+        clear_scope_library(false);
+        int tmp_node_num = calc_node(substmt);
+        if ((stmt_num == 1 && tmp_node_num > 150) || tmp_node_num > 120) {
+            // connect_back(m_save);
+            // connect_back(m_substmt_save);
+            // return false;
+        } else {
+            res = fix_one(substmt, scope_library_) && res;
+        }
 
-      if (res == false) {
-        connect_back(m_save);
-        connect_back(m_substmt_save);
-        return false;
+        if (res == false) {
+            // connect_back(m_save);
+            // connect_back(m_substmt_save);
+            // return false;
+        }
       }
     }
     res = connect_back(m_substmt_save) && res;
   }
   res = connect_back(m_save) && res;
 
-  return res;
+  return true;
 }
 
 vector<IR *> Mutator::split_to_stmt(IR *root, map<IR **, IR *> &m_save,

@@ -39,6 +39,7 @@ void init_plugin() {
 
     for (auto & shell : *clients_prepare) {
         UtilsODBC::init_shell_manager(config_map, shell, false);
+        shell.exe("PRAGMA threads=1;");
     }
 
     fprintf(stderr,
