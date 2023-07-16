@@ -54,6 +54,9 @@ int yyerror(YYLTYPE* llocp, Program * result, yyscan_t scanner, const char *msg)
                         yylloc->last_column++; \
                 } \
         }
+#define my_yyclearin do { \
+      yydestruct ("Clearin: discarding", yytoken, &yylval, &yylloc, result, scanner); \
+      yychar = YYEMPTY; } while (0)
 }
 
 // Define the names of the created files (defined in Makefile)
@@ -498,45 +501,10 @@ int yyerror(YYLTYPE* llocp, Program * result, yyscan_t scanner, const char *msg)
  *********************************/
 %destructor { } <fval> <ival> /*<uval> <bval> */<program_t>
 %destructor { free( ($$) ); } <sval>
-/*
-%destructor {
-    cout << "try to delete column_name_t" << endl;
-    if($$ != NULL){
-        if($$->identifier1_) delete $$->identifier1_;
-        if($$->identifier2_) delete $$->identifier2_;
-    }
-    delete $$;
-} column_name
-
-%destructor{
-    cout << "try to delete table_name_t" << endl;
-    if($$ != NULL){
-        delete($$->table_name_);
-        delete($$->database_name_);
-    }
-    delete $$;
-}  table_name
-
-
-%destructor{
-    cout << "FUCK here" << endl;
-    if($$ != NULL){
-        delete($$->id_);
-    }
-    delete $$;
-} <hint_t> <with_description_t> <prepare_statement_t> <execute_statement_t> <column_def_t> <drop_statement_t> <update_clause_t> <function_expr_t> <table_alias_t> <alias_t>
-
-%destructor{
-    cout << "FUCK me" << endl;
-    if($$ != NULL){
-        for(auto &i: $$->v_expr_list_){
-            delete(i);
-        }
-        delete($$);
-    }
-} <expr_list_t>
-*/
-%destructor { if($$!=NULL)$$->deep_delete(); } <*> 
+%destructor { 
+    cout << "FUCK * destructor" << endl;
+    if($$!=NULL)$$->deep_delete(); 
+} <*> 
 
 /******************************
  ** Token Precedence and Associativity
@@ -573,7 +541,7 @@ int yyerror(YYLTYPE* llocp, Program * result, yyscan_t scanner, const char *msg)
 
 // Defines our general input.
 input:
-    error input { $$ = $2;  } |
+    error input { my_yyclearin; yyerrok; $$ = $2;  } |
         statement_list opt_semicolon {
             $$ = NULL;
             result->statement_list_ = $1;
@@ -583,7 +551,7 @@ input:
 
 
 statement_list:
-    error statement_list { $$ = $2;  } |
+    error statement_list { my_yyclearin; yyerrok; $$ = $2;  } |
         statement {
             $$ = new StatementList();
             if ($1 != NULL) $$->v_statement_list_.push_back($1);
@@ -595,7 +563,7 @@ statement_list:
     ;
 
 statement:
-    error statement { $$ = $2;  } |
+    error statement { my_yyclearin; yyerrok; $$ = $2;  } |
         prepare_statement opt_hints {
             $$ = new Statement();
             $$->sub_type_ = CASE1;
@@ -627,11 +595,11 @@ statement:
             $$->cmd_ = $1;
         }
     }
-    // | /* empty */ { $$ = NULL; /* TODO */ };
+    ;
 
 
 cmd:
-    error cmd { $$ = $2;  } |
+    error cmd { my_yyclearin; yyerrok; $$ = $2;  } |
         cmd_pragma {$$ = $1;}
     |   cmd_reindex {$$ = $1;}
     |   cmd_analyze {$$ = $1;}
@@ -642,11 +610,10 @@ cmd:
     |   vacuum_statement {$$ = $1;}
     |   begin_statement {$$ = $1;}
     |   commit_statement {$$ = $1;}
-    //|	savepoint_statement { $$ = NULL; /* TODO */ }
     ;
 
 cmd_release:
-    error cmd_release { $$ = $2;  } |
+    error cmd_release { my_yyclearin; yyerrok; $$ = $2;  } |
         RELEASE SAVEPOINT savepoint_name {
             $$ = new CmdRelease();
             $$->sub_type_ = CASE0;
@@ -659,12 +626,8 @@ cmd_release:
         }
     ;
 
-savepoint_statement:
-	SAVEPOINT savepoint_name { /* TODO */ }
-	;
-
 savepoint_name:
-    error savepoint_name { $$ = $2;  } |
+    error savepoint_name { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER {
             $$ = new SavepointName();
             $$->id_ = new Identifier($1, id_savepoint_name);
@@ -673,7 +636,7 @@ savepoint_name:
     ;
 
 cmd_pragma:
-    error cmd_pragma { $$ = $2;  } |
+    error cmd_pragma { my_yyclearin; yyerrok; $$ = $2;  } |
         PRAGMA pragma_key{
             $$ = new CmdPragma();
             $$->sub_type_ = CASE0;
@@ -694,19 +657,19 @@ cmd_pragma:
     ;
 
 cmd_reindex:
-    error cmd_reindex { $$ = $2;  } |
+    error cmd_reindex { my_yyclearin; yyerrok; $$ = $2;  } |
        REINDEX {$$ = new CmdReindex(); $$->sub_type_ = CASE0;}
     |   REINDEX table_name {$$ = new CmdReindex(); $$->sub_type_ = CASE1; $$->table_name_ = $2; $$->table_name_->table_name_->id_type_ = id_top_table_name;}
     ;
 
 cmd_analyze:
-    error cmd_analyze { $$ = $2;  } |
+    error cmd_analyze { my_yyclearin; yyerrok; $$ = $2;  } |
        ANALYZE {$$ = new CmdAnalyze(); $$->sub_type_ = CASE0;}
     |   ANALYZE table_name {$$ = new CmdAnalyze(); $$->sub_type_ = CASE1; $$->table_name_ = $2; $$->table_name_->table_name_->id_type_ = id_top_table_name;}
     ;
 
 cmd_attach:
-    error cmd_attach { $$ = $2;  } |
+    error cmd_attach { my_yyclearin; yyerrok; $$ = $2;  } |
         ATTACH expr AS schema_name{
             $$ = new CmdAttach();
             $$->sub_type_ = CASE0;
@@ -722,7 +685,7 @@ cmd_attach:
     ;
 
 cmd_detach:
-    error cmd_detach { $$ = $2;  } |
+    error cmd_detach { my_yyclearin; yyerrok; $$ = $2;  } |
         DETACH schema_name {
             $$ = new CmdDetach();
             $$->sub_type_ = CASE0;
@@ -736,13 +699,13 @@ cmd_detach:
     ;
 
 pragma_key:
-    error pragma_key { $$ = $2;  } | 
+    error pragma_key { my_yyclearin; yyerrok; $$ = $2;  } | 
         pragma_name {$$ = new PragmaKey(); $$->sub_type_ = CASE0; $$->pragma_name_ = $1;}
     |   schema_name '.' pragma_name { $$ = new PragmaKey(); $$->sub_type_ = CASE1; $$->schema_name_ = $1; $$->pragma_name_ = $3;}
     ;
 
 pragma_value:
-    error pragma_value { $$ = $2;  } |
+    error pragma_value { my_yyclearin; yyerrok; $$ = $2;  } |
         num_literal {$$ = new PragmaValue(); $$->sub_type_ = CASE0; $$->num_literal_ = $1;}
     |   string_literal {$$ = new PragmaValue(); $$->sub_type_ = CASE1; $$->string_literal_ = $1;}
     |   IDENTIFIER {$$ = new PragmaValue(); $$->sub_type_ = CASE2; $$->id_ = new Identifier($1, id_pragma_value); free($1);}
@@ -752,21 +715,21 @@ pragma_value:
     ;
 
 schema_name:
-    error schema_name { $$ = $2;  } |
+    error schema_name { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER {
             $$ = new SchemaName(); $$->id_ = new Identifier($1, id_schema_name); free($1);
             }
     ;
     
 pragma_name:
-    error pragma_name { $$ = $2;  } |
+    error pragma_name { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER {$$ = new PragmaName(); $$->id_ = new Identifier($1, id_pragma_name); free($1);}
     ;
 
 
 
 preparable_statement:
-    error preparable_statement { $$ = $2;  } |
+    error preparable_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         select_statement { $$ = $1; }  
     |   import_statement { $$ = $1; }
     |   create_statement { $$ = $1; }
@@ -780,7 +743,7 @@ preparable_statement:
     ;
 
 rollback_statement:
-    error rollback_statement { $$ = $2;  } | // add z
+    error rollback_statement { my_yyclearin; yyerrok; $$ = $2;  } | // add z
         ROLLBACK opt_transaction opt_to_savepoint {
             $$ = new RollbackStatement();
             $$->opt_transaction_ = $2;
@@ -789,7 +752,7 @@ rollback_statement:
  ;
 
 opt_transaction:
-    error opt_transaction { $$ = $2;  } | // add z 
+    error opt_transaction { my_yyclearin; yyerrok; $$ = $2;  } | // add z 
         TRANSACTION {
             $$ = new OptTransaction();
             $$->sub_type_ = CASE0;
@@ -821,7 +784,7 @@ opt_transaction:
 
 
 vacuum_statement:
-    error vacuum_statement { $$ = $2;  } | //add z
+    error vacuum_statement { my_yyclearin; yyerrok; $$ = $2;  } | //add z
         VACUUM opt_schema_name INTO file_path{
             $$ = new VacuumStatement();
             $$->sub_type_ = CASE0;
@@ -836,7 +799,7 @@ vacuum_statement:
     ;
 
 opt_schema_name:
-    error opt_schema_name { $$ = $2;  } | //add z
+    error opt_schema_name { my_yyclearin; yyerrok; $$ = $2;  } | //add z
         schema_name {
             $$ = new OptSchemaName();
             $$->sub_type_ = CASE0;
@@ -849,7 +812,7 @@ opt_schema_name:
     ;
 
 begin_statement:
-    error begin_statement { $$ = $2;  } | //add z
+    error begin_statement { my_yyclearin; yyerrok; $$ = $2;  } | //add z
         BEGIN opt_transaction {
             $$ = new BeginStatement();
             $$->sub_type_ = CASE0;
@@ -873,7 +836,7 @@ begin_statement:
  ;
 
 commit_statement:
-    error commit_statement { $$ = $2;  } | //add z
+    error commit_statement { my_yyclearin; yyerrok; $$ = $2;  } | //add z
         COMMIT opt_transaction {
             $$ = new CommitStatement();
             $$->sub_type_ = CASE0;
@@ -888,12 +851,12 @@ commit_statement:
 
 
 opt_upsert_clause:
-    error opt_upsert_clause { $$ = $2;  } |
+    error opt_upsert_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         upsert_clause {$$ = new OptUpsertClause(); $$->sub_type_ = CASE0; $$->upsert_clause_ = $1;}
     |   /* empty */ {$$ = new OptUpsertClause(); $$->sub_type_ = CASE1;}
 
 upsert_clause:
-    error upsert_clause { $$ = $2;  } |
+    error upsert_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         ON CONFLICT DO NOTHING {
             $$ = new UpsertClause();
             $$->sub_type_ = CASE0;
@@ -922,7 +885,7 @@ upsert_clause:
  ;
 
 indexed_column_list:
-    error indexed_column_list { $$ = $2;  } |
+    error indexed_column_list { my_yyclearin; yyerrok; $$ = $2;  } |
         indexed_column {
             $$ = new IndexedColumnList();
             $$->v_indexed_column_list_.push_back($1);
@@ -934,7 +897,7 @@ indexed_column_list:
  ;
 
 indexed_column:
-    error indexed_column { $$ = $2;  } |
+    error indexed_column { my_yyclearin; yyerrok; $$ = $2;  } |
         expr opt_collate opt_order_type {
             $$ = new IndexedColumn();
             $$->expr_ = $1;
@@ -944,7 +907,7 @@ indexed_column:
  ;
 
 opt_collate:
-    error opt_collate { $$ = $2;  } |
+    error opt_collate { my_yyclearin; yyerrok; $$ = $2;  } |
         COLLATE collation_name {
             $$ = new OptCollate();
             $$->sub_type_ = CASE0;
@@ -959,7 +922,7 @@ opt_collate:
 
 
 assign_list:
-    error assign_list { $$ = $2;  } |
+    error assign_list { my_yyclearin; yyerrok; $$ = $2;  } |
         assign_clause {
             $$ = new AssignList();
             $$->v_assign_list_.push_back($1);
@@ -973,7 +936,7 @@ assign_list:
 
 
 opt_null:
-    error opt_null { $$ = $2;  } |
+    error opt_null { my_yyclearin; yyerrok; $$ = $2;  } |
         NULLS FIRST {
             $$ = new OptNull();
             $$->str_val_ = string("NULLS FIRST");
@@ -989,7 +952,7 @@ opt_null:
  ;
 
 assign_clause:
-    error assign_clause { $$ = $2;  } |
+    error assign_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         column_name_list '=' expr {
             $$ = new AssignClause();
             $$->column_name_list_ = $1;
@@ -998,7 +961,7 @@ assign_clause:
  ;
 
 column_name_list:
-    error column_name_list { $$ = $2;  } |
+    error column_name_list { my_yyclearin; yyerrok; $$ = $2;  } |
         column_name {
             $$ = new ColumnNameList();
             $$->v_column_name_list_.push_back($1);
@@ -1010,7 +973,7 @@ column_name_list:
 ;
 
 collation_name:
-    error collation_name { $$ = $2;  } |
+    error collation_name { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER {
             $$ = new CollationName(); 
             $$->id_ = new Identifier($1, id_collation_name); 
@@ -1023,7 +986,7 @@ collation_name:
  ******************************/
 
 opt_hints:
-    error opt_hints { $$ = $2;  } |
+    error opt_hints { my_yyclearin; yyerrok; $$ = $2;  } |
     WITH HINT '(' hint_list ')' { 
         $$ = new OptionalHints();
         $$->sub_type_ = CASE0;
@@ -1034,7 +997,7 @@ opt_hints:
 
 
 hint_list:
-    error hint_list { $$ = $2;  } |
+    error hint_list { my_yyclearin; yyerrok; $$ = $2;  } |
       hint { 
           $$ = new HintList();
           $$->v_hint_list_.push_back($1); 
@@ -1043,7 +1006,7 @@ hint_list:
     ;
 
 hint:
-    error hint { $$ = $2;  } |
+    error hint { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER {
             $$ = new Hint();
             $$->sub_type_ = CASE1;
@@ -1064,7 +1027,7 @@ hint:
  * Prepared Statement
  ******************************/
 prepare_statement:
-    error prepare_statement { $$ = $2;  } |
+    error prepare_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         PREPARE IDENTIFIER FROM prepare_target_query {
             $$ = new PrepareStatement();
             $$->id_ = new Identifier($2);
@@ -1074,7 +1037,7 @@ prepare_statement:
     ;
 
 prepare_target_query:
-    error prepare_target_query { $$ = $2;  } | STRING 
+    error prepare_target_query { my_yyclearin; yyerrok; $$ = $2;  } | STRING 
         {
             $$ = new PrepareTargetQuery();
             $$->prep_target_que_ = "'" + string($1) + "'";
@@ -1083,7 +1046,7 @@ prepare_target_query:
     ;
 
 execute_statement:
-    error execute_statement { $$ = $2;  } |
+    error execute_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         EXECUTE IDENTIFIER {
             $$ = new ExecuteStatement();
             $$->sub_type_ = CASE0;
@@ -1104,7 +1067,7 @@ execute_statement:
  * Import Statement
  ******************************/
 import_statement:
-    error import_statement { $$ = $2;  } |
+    error import_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         IMPORT FROM import_file_type FILE file_path INTO table_name {
             $$ = new ImportStatement();
             $$->import_file_type_ = $3;
@@ -1114,12 +1077,12 @@ import_statement:
     ;
 
 import_file_type:
-    error import_file_type { $$ = $2;  } |
+    error import_file_type { my_yyclearin; yyerrok; $$ = $2;  } |
         CSV { $$ = new ImportFileType(); $$->str_val_ = "CSV"; }
     ;
 
 file_path:
-    error file_path { $$ = $2;  } |
+    error file_path { my_yyclearin; yyerrok; $$ = $2;  } |
         string_literal { 
             $$ = new FilePath();
             $$->str_val_ = $1->str_val_;
@@ -1134,7 +1097,7 @@ file_path:
  ******************************/
 
 show_statement:
-    error show_statement { $$ = $2;  } |
+    error show_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         SHOW TABLES {
             $$ = new ShowStatement();
             $$->sub_type_ = CASE0;
@@ -1160,7 +1123,7 @@ show_statement:
  * ALTER TABLE a ADD COLUMN c(name INT);
  *****************************/
 alter_statement:
-    error alter_statement { $$ = $2;  } |
+    error alter_statement { my_yyclearin; yyerrok; $$ = $2;  } |
 	ALTER TABLE table_name RENAME TO table_name {
 		$$ = new AlterStatement();
 		$$->sub_type_ = CASE0;
@@ -1185,7 +1148,7 @@ alter_statement:
  ;
 
 opt_column:
-    error opt_column { $$ = $2;  } |
+    error opt_column { my_yyclearin; yyerrok; $$ = $2;  } |
 	COLUMN {
 		$$ = new OptColumn();
 		$$->sub_type_ = CASE0;
@@ -1205,7 +1168,7 @@ opt_column:
  * CREATE TABLE students FROM TBL FILE 'test/students.tbl'
  ******************************/
 create_statement:
-    error create_statement { $$ = $2;  } |
+    error create_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         CREATE TABLE opt_not_exists table_name FROM TBL FILE file_path {
             $$ = new CreateStatement();
             $$->sub_type_ = CASE0;
@@ -1214,7 +1177,7 @@ create_statement:
             $$->file_path_ = $8;
             $$->table_name_->table_name_->id_type_ = id_create_table_name;
         }
-    |   CREATE TABLE opt_not_exists table_name '(' column_def_commalist table_constraint_commalist_or_empty ')' opt_without_rowid {
+    |   CREATE TABLE opt_not_exists table_name '(' column_def_commalist ')' {
             $$ = new CreateStatement();
             $$->sub_type_ = CASE1;
             $$->opt_not_exists_ = $3;
@@ -1245,7 +1208,7 @@ create_statement:
             $$->table_name_->table_name_->id_type_ = id_create_table_name;
         }
     //add 2
-    |   CREATE opt_unique INDEX opt_not_exists index_name ON table_name '(' ident_commalist index_constraint_commalist_or_not ')' opt_where {
+    |   CREATE opt_unique INDEX opt_not_exists index_name ON table_name '(' ident_commalist ')' opt_where {
             $$ = new CreateStatement();
             $$->sub_type_ = CASE4;
             $$->opt_unique_ = $2;
@@ -1257,7 +1220,7 @@ create_statement:
             for(auto &i: $$->ident_commalist_->v_iden_comma_list_){
                 i->id_type_ = id_column_name;
             }
-            $$->opt_where_ = $12;
+            $$->opt_where_ = $11;
         }
     |   CREATE VIRTUAL TABLE  opt_not_exists table_name USING module_name {
             $$ = new CreateStatement();
@@ -1284,73 +1247,20 @@ create_statement:
         } 
     ;
 
-index_constraint_commalist_or_not:
-	',' index_constraint_commalist { /* TODO */ }
-	| /* empty */ { }
-	;
-
-index_constraint_commalist:
-	index_constraint { /* TODO */ }
-	| index_constraint_commalist ',' index_constraint { /* TODO */ }
-	;
-
-index_constraint:
-	string_literal opt_order_type { /* TODO */ }
-	;
-
-opt_without_rowid:
-	WITHOUT ROWID { /*TODO*/ }
-    | /* empty */ {}
-    ;
-
-table_constraint_commalist_or_empty:
-	',' table_constraint_commalist { /*TODO*/ }
-    | /* empty */ {}
-    ;
-
-table_constraint_commalist:
-	table_constraint_with_name_or_not {/* TODO */}
-    | table_constraint_commalist ',' table_constraint_with_name_or_not { /* TODO */ }
-    ;
-
-table_constraint_with_name_or_not:
-	table_constraint {/* TODO */}
-    | CONSTRAINT IDENTIFIER table_constraint { /* TODO */ }
-    ;
-
-table_constraint:
-	PRIMARY KEY '(' ident_commalist ')' { /* TODO */ }
-    | CHECK '(' expr ')' { /* TODO */ }
-    | CHECK '(' function_expr ')' { /* TODO */ }
-    | FOREIGN KEY '(' ident_commalist ')' REFERENCES table_name opt_foreign_key_constraint { /*TODO*/ }
-    | UNIQUE '(' ident_with_order_or_not_commalist ')' { /* TODO */ };
-
-ident_with_order_or_not_commalist:
-	ident_with_order_or_not { /* TODO */ }
-	| ident_with_order_or_not_commalist ',' ident_with_order_or_not { /* TODO */ };
-
-ident_with_order_or_not:
-	IDENTIFIER { /* TODO */ }
-	| IDENTIFIER opt_order_type { /* TODO */ };
-
-opt_foreign_key_constraint:
-	DEFERRABLE INITIALLY IMMEDIATE { /* TODO */ }
-    | /* empty */ {};
-
 opt_unique:
-    error opt_unique { $$ = $2;  } |
+    error opt_unique { my_yyclearin; yyerrok; $$ = $2;  } |
         UNIQUE {$$ = new OptUnique(); $$->str_val_ = string("UNIQUE");}
     | /* empty */ {$$ = new OptUnique(); $$->str_val_ = string("");}
     ;
 
 index_name:
-    error index_name { $$ = $2;  } |
+    error index_name { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER {$$ = new IndexName(); $$->id_ = new Identifier($1, id_index_name); free($1);}
         | IDENTIFIER '.' IDENTIFIER {$$ = new IndexName(); $$->id_ = new Identifier($3, id_index_name); free($3);}
     ;
 
 trigger_declare:
-    error trigger_declare { $$ = $2;  } |
+    error trigger_declare { my_yyclearin; yyerrok; $$ = $2;  } |
         opt_tmp TRIGGER opt_not_exists trigger_name opt_trigger_time trigger_event ON table_name opt_for_each opt_when {
             $$ = new TriggerDeclare();
             $$->opt_tmp_ = $1;
@@ -1365,18 +1275,18 @@ trigger_declare:
     ;
 
 opt_tmp:
-    error opt_tmp { $$ = $2;  } |
+    error opt_tmp { my_yyclearin; yyerrok; $$ = $2;  } |
         TEMP {$$ = new OptTmp(); $$->str_val_ = string("TEMP");}
     |   /* empty */  {$$ = new OptTmp(); $$->str_val_ = string("");}
     ;
 
 trigger_name:
-    error trigger_name { $$ = $2;  } |
+    error trigger_name { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER {$$ = new TriggerName(); $$->id_ = new Identifier($1, id_trigger_name); free($1);}
     ;
 
 opt_trigger_time:
-    error opt_trigger_time { $$ = $2;  } |
+    error opt_trigger_time { my_yyclearin; yyerrok; $$ = $2;  } |
         BEFORE {$$ = new OptTriggerTime(); $$->str_val_ = string("BEFORE");}
     |   AFTER {$$ = new OptTriggerTime(); $$->str_val_ = string("AFTER");}
     |   INSTEAD OF {$$ = new OptTriggerTime(); $$->str_val_ = string("INSTEAD OF");}
@@ -1384,38 +1294,38 @@ opt_trigger_time:
     ;
 
 trigger_event:
-    error trigger_event { $$ = $2;  } |
+    error trigger_event { my_yyclearin; yyerrok; $$ = $2;  } |
         DELETE {$$ = new TriggerEvent(); $$->sub_type_ = CASE0;}
     |   INSERT {$$ = new TriggerEvent(); $$->sub_type_ = CASE1;}
     |   UPDATE opt_of_column_list {$$ = new TriggerEvent(); $$->sub_type_ = CASE2; $$->opt_of_column_list_ = $2;}
     ;
 
 opt_of_column_list:
-    error opt_of_column_list { $$ = $2;  } |
+    error opt_of_column_list { my_yyclearin; yyerrok; $$ = $2;  } |
         OF ident_commalist {$$ = new OptOfColumnList(); $$->sub_type_ = CASE0; $$->ident_commalist_ = $2;}
     |   /* empty */ {$$ = new OptOfColumnList(); $$->sub_type_ = CASE1;}
     ;
 
 opt_for_each:
-    error opt_for_each { $$ = $2;  } |
+    error opt_for_each { my_yyclearin; yyerrok; $$ = $2;  } |
         FOR EACH ROW {$$ = new OptForEach(); $$->str_val_ = string("FOR EACH ROW");}
     |   /* empty */ {$$ = new OptForEach(); $$->str_val_ = string("");}
     ;
 
 opt_when:
-    error opt_when { $$ = $2;  } |
+    error opt_when { my_yyclearin; yyerrok; $$ = $2;  } |
         WHEN expr {$$ = new OptWhen(); $$->sub_type_ = CASE0; $$->expr_ = $2;}
     |   /* empty */ {$$ = new OptWhen(); $$->sub_type_ = CASE1;}
     ;
 
 trigger_cmd_list:
-    error trigger_cmd_list { $$ = $2;  } |
+    error trigger_cmd_list { my_yyclearin; yyerrok; $$ = $2;  } |
         trigger_cmd ';' {$$ = new TriggerCmdList(); if ($1 != NULL) $$->v_trigger_cmd_list_.push_back($1);}
     |   trigger_cmd_list trigger_cmd ';' { if ($2 != NULL) $1->v_trigger_cmd_list_.push_back($2); $$ = $1;}
     ;
 
 trigger_cmd:
-    error trigger_cmd { $$ = $2;  } |
+    error trigger_cmd { my_yyclearin; yyerrok; $$ = $2;  } |
         select_statement {$$ = new TriggerCmd(); $$->stmt_ = $1;}
     |   update_statement {$$ = new TriggerCmd(); $$->stmt_ = $1;}
     |   insert_statement { if ($1 == NULL) $$ = NULL; else { $$ = new TriggerCmd(); $$->stmt_ = $1; } }
@@ -1423,19 +1333,19 @@ trigger_cmd:
     ;
 
 module_name:
-    error module_name { $$ = $2;  } |
+    error module_name { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER {$$ = new ModuleName(); $$->id_ = new Identifier($1); free($1);}
     ;
    
 
 opt_not_exists:
-    error opt_not_exists { $$ = $2;  } |
+    error opt_not_exists { my_yyclearin; yyerrok; $$ = $2;  } |
         IF NOT EXISTS { $$ = new OptNotExists(); $$->sub_type_ = CASE0; }
     |   /* empty */ { $$ = new OptNotExists(); $$->sub_type_ = CASE1; }
     ;
 
 column_def_commalist:
-    error column_def_commalist { $$ = $2;  } |
+    error column_def_commalist { my_yyclearin; yyerrok; $$ = $2;  } |
         column_def { 
             $$ = new ColumnDefCommaList(); 
             $$->v_column_def_comma_list_.push_back($1); 
@@ -1447,7 +1357,7 @@ column_def_commalist:
     ;
 
 column_def:
-    error column_def { $$ = $2;  } |
+    error column_def { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER column_type opt_column_arglist {
             $$ = new ColumnDef();
 			$$->id_ = new Identifier($1, id_create_column_name);
@@ -1464,13 +1374,13 @@ column_def:
     ;
 
 opt_column_arglist:
-    error opt_column_arglist { $$ = $2;  } |
+    error opt_column_arglist { my_yyclearin; yyerrok; $$ = $2;  } |
         column_arglist {$$ = new OptColumnArglist(); $$->sub_type_ = CASE0; $$->column_arglist_ = $1;}
     |   /* empty */ {$$ = new OptColumnArglist(); $$->sub_type_ = CASE1;}
     ;
 
 column_arglist:
-    error column_arglist { $$ = $2;  } |
+    error column_arglist { my_yyclearin; yyerrok; $$ = $2;  } |
         column_arglist column_arg {
             if ($2 != NULL) $1->v_column_arg_.push_back($2);
             $$ = $1;
@@ -1490,7 +1400,7 @@ column_arglist:
     ;
 
 column_arg:
-    error column_arg { $$ = $2;  } |
+    error column_arg { my_yyclearin; yyerrok; $$ = $2;  } |
         NULL opt_on_conflict {$$ = new ColumnArg(); $$->sub_type_ = CASE0; $$->opt_on_conflict_ = $2;}
     |   NOT NULL opt_on_conflict {$$ = new ColumnArg(); $$->sub_type_ = CASE1; $$->opt_on_conflict_ = $3;}
     |   PRIMARY KEY opt_order_type opt_on_conflict opt_autoinc {
@@ -1504,19 +1414,15 @@ column_arg:
     |   GENERATED ALWAYS AS '(' expr ')' {$$ = new ColumnArg(); $$->sub_type_ = CASE4; $$->expr_ = $5;}
     |   AS '(' expr ')' {$$ = new ColumnArg(); $$->sub_type_ = CASE5; $$->expr_ = $3;}
     |   CHECK '(' expr ')' {$$ = new ColumnArg(); $$->sub_type_ = CASE6; $$->expr_ = $3;}
-    |   DEFAULT '(' function_expr ')' { $$ = new ColumnArg(); $$->sub_type_ = CASE0; $$->opt_on_conflict_ = new OptOnConflict(); $$->opt_on_conflict_->sub_type_ = CASE1;/* TODO */ }
-    |	DEFAULT '(' expr ')' { $$ = new ColumnArg(); $$->sub_type_ = CASE0; $$->opt_on_conflict_ = new OptOnConflict(); $$->opt_on_conflict_->sub_type_ = CASE1;/* TODO */ }
-    |	DEFAULT literal { $$ = new ColumnArg(); $$->sub_type_ = CASE0; $$->opt_on_conflict_ = new OptOnConflict(); $$->opt_on_conflict_->sub_type_ = CASE1;/* TODO */ };
-
 
 opt_on_conflict:
-    error opt_on_conflict { $$ = $2;  } | 
+    error opt_on_conflict { my_yyclearin; yyerrok; $$ = $2;  } | 
         ON CONFLICT resolve_type {$$ = new OptOnConflict(); $$->sub_type_ = CASE0; $$->resolve_type_ = $3;}
     |   /* empty */ {$$ = new OptOnConflict(); $$->sub_type_ = CASE1;}
     ;
 
 resolve_type:
-    error resolve_type { $$ = $2;  } |
+    error resolve_type { my_yyclearin; yyerrok; $$ = $2;  } |
         IGNORE {$$ = new ResolveType(); $$->str_val_ = string("IGNORE");}
     |   REPLACE {$$ = new ResolveType(); $$->str_val_ = string("REPLACE");}
     |   ROLLBACK {$$ = new ResolveType(); $$->str_val_ = string("ROLLBACK");}
@@ -1525,14 +1431,14 @@ resolve_type:
     ;
 
 opt_autoinc:
-    error opt_autoinc { $$ = $2;  } |
+    error opt_autoinc { my_yyclearin; yyerrok; $$ = $2;  } |
         AUTOINCR {$$ = new OptAutoinc(); $$->str_val_ = string("AUTOINCR");}
     |   /* empty */ {$$ = new OptAutoinc(); $$->str_val_ = string("");}
     ;
 
 
 column_type:
-    error column_type { $$ = $2;  } |
+    error column_type { my_yyclearin; yyerrok; $$ = $2;  } |
         INT { $$ = new ColumnType(); $$->str_val_ = string("INT"); }
     |   INTEGER { $$ = new ColumnType(); $$->str_val_ = string("INTEGER"); }
     |   LONG { $$ = new ColumnType(); $$->str_val_ = string("LONG"); }
@@ -1564,7 +1470,7 @@ column_type:
  ******************************/
 
 drop_statement:
-    error drop_statement { $$ = $2;  } |
+    error drop_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         DROP TABLE opt_exists table_name {
             $$ = new DropStatement();
             $$->sub_type_ = CASE0;
@@ -1604,7 +1510,7 @@ drop_statement:
     ;
 
 opt_exists:
-    error opt_exists { $$ = $2;  } |
+    error opt_exists { my_yyclearin; yyerrok; $$ = $2;  } |
         IF EXISTS   { $$ = new OptExists(); $$->str_val_=string("IF EXISTS"); }
     |   /* empty */ { $$ = new OptExists(); $$->str_val_=string(""); }
     ;
@@ -1615,7 +1521,7 @@ opt_exists:
  * DELETE FROM students <=> TRUNCATE students
  ******************************/
 delete_statement:
-    error delete_statement { $$ = $2;  } |
+    error delete_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         DELETE FROM table_name opt_where {
             $$ = new DeleteStatement();
             $$->sub_type_ = CASE0;
@@ -1626,7 +1532,7 @@ delete_statement:
     ;
 
 truncate_statement:
-    error truncate_statement { $$ = $2;  } |
+    error truncate_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         TRUNCATE table_name {
             $$ = new DeleteStatement();
             $$->sub_type_ = CASE1;
@@ -1642,7 +1548,7 @@ truncate_statement:
  * INSERT INTO employees SELECT * FROM stundents
  ******************************/
 insert_statement:
-    error insert_statement { $$ = $2;  } |
+    error insert_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         insert_type INTO table_name opt_column_list VALUES super_list opt_upsert_clause{
             $$ = new InsertStatement();
             $$->sub_type_ = CASE0;
@@ -1678,7 +1584,7 @@ insert_statement:
     };*/
 
 super_list:
-    error super_list { $$ = $2;  } |
+    error super_list { my_yyclearin; yyerrok; $$ = $2;  } |
         '(' literal_list ')'{
             $$ = new SuperList(); $$->v_super_list_.push_back($2);
         }
@@ -1689,14 +1595,14 @@ super_list:
     ;
 
 insert_type:
-    error insert_type { $$ = $2;  } |
+    error insert_type { my_yyclearin; yyerrok; $$ = $2;  } |
         INSERT { $$ = new InsertType(); $$->sub_type_ = CASE0; $$->str_val_ = string("INSERT"); }
         | REPLACE {$$ = new InsertType(); $$->sub_type_ = CASE1; $$->str_val_  = string("REPLACE");}
         | INSERT OR resolve_type {$$ = new InsertType(); $$->sub_type_ = CASE2; $$->resolve_type_ = $3;}
         ;
 
 opt_column_list:
-    error opt_column_list { $$ = $2;  } |
+    error opt_column_list { my_yyclearin; yyerrok; $$ = $2;  } |
         '(' ident_commalist ')' { $$ = new OptColumnList(); $$->sub_type_ = CASE0; $$->ident_comma_list_ = $2; }
     |   /* empty */ { $$ = new OptColumnList(); $$->sub_type_ = CASE1; }
     ;
@@ -1708,7 +1614,7 @@ opt_column_list:
  ******************************/
 
 update_statement:
-    error update_statement { $$ = $2;  } |
+    error update_statement { my_yyclearin; yyerrok; $$ = $2;  } |
     UPDATE table_ref_name_no_alias SET update_clause_commalist opt_where {
         $$ = new UpdateStatement();
         $$->table_ref_name_no_alias_ = $2; //had set id_top_table_name in table_ref_name_no_alias
@@ -1724,7 +1630,7 @@ update_statement:
     ;
 
 update_clause_commalist:
-    error update_clause_commalist { $$ = $2;  } |
+    error update_clause_commalist { my_yyclearin; yyerrok; $$ = $2;  } |
         update_clause { 
             $$ = new UpdateClauseCommalist(); 
             $$->v_update_clause_list_.push_back($1); 
@@ -1735,7 +1641,7 @@ update_clause_commalist:
     ;
 
 update_clause:
-    error update_clause { $$ = $2;  } |
+    error update_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER '=' expr {
             $$ = new UpdateClause();
             $$->id_ = new Identifier($1, id_column_name);
@@ -1750,7 +1656,7 @@ update_clause:
  ******************************/
 
 select_statement:
-    error select_statement { $$ = $2;  } |
+    error select_statement { my_yyclearin; yyerrok; $$ = $2;  } |
         opt_with_clause select_with_paren {
             $$ = new SelectStatement();
             $$->sub_type_ = CASE0;
@@ -1777,19 +1683,19 @@ select_statement:
     ;
 
 select_with_paren:
-    error select_with_paren { $$ = $2;  } |
+    error select_with_paren { my_yyclearin; yyerrok; $$ = $2;  } |
         '(' select_no_paren ')' { $$ = new SelectWithParen(); $$->sub_type_ = CASE0; $$->select_no_paren_=$2;}
     |   '(' select_with_paren ')' { $$ = new SelectWithParen(); $$->sub_type_ = CASE1; $$->select_with_paren_=$2;}
     ;
 
 select_paren_or_clause:
-    error select_paren_or_clause { $$ = $2;  } |
+    error select_paren_or_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         select_with_paren {$$ = new SelectParenOrClause(); $$->sub_type_=CASE0; $$->select_with_paren_=$1;}
     |   select_clause {$$=new SelectParenOrClause(); $$->sub_type_=CASE1; $$->select_clause_=$1;}
     ;
 
 select_no_paren:
-    error select_no_paren { $$ = $2;  } |
+    error select_no_paren { my_yyclearin; yyerrok; $$ = $2;  } |
         select_clause opt_order opt_limit {
             $$ = new SelectNoParen();
             $$->sub_type_ = CASE0;
@@ -1809,7 +1715,7 @@ select_no_paren:
     ;
 
 set_operator:
-    error set_operator { $$ = $2;  } |
+    error set_operator { my_yyclearin; yyerrok; $$ = $2;  } |
         set_type opt_all {
             $$ = new SetOperator();
             $$->set_type_ = $1;
@@ -1818,20 +1724,20 @@ set_operator:
     ;
 
 set_type:
-    error set_type { $$ = $2;  } |
+    error set_type { my_yyclearin; yyerrok; $$ = $2;  } |
         UNION {$$ = new SetType(); $$->str_val_ = string("UNION");}
     |   INTERSECT {$$ = new SetType(); $$->str_val_ = string("INTERSECT");}
     |   EXCEPT  {$$ = new SetType(); $$->str_val_ = string("EXCEPT");}
     ;
 
 opt_all:
-    error opt_all { $$ = $2;  } |
+    error opt_all { my_yyclearin; yyerrok; $$ = $2;  } |
         ALL {$$ = new OptAll(); $$->str_val_ = string("ALL");}
     |   /* empty */ {$$ = new OptAll(); $$->str_val_ = string("");}
     ;
 
 select_clause:
-    error select_clause { $$ = $2;  } |
+    error select_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         SELECT opt_top opt_distinct select_list opt_from_clause opt_where opt_group {
             $$ = new SelectClause();
             $$->sub_type_ = CASE0;
@@ -1857,23 +1763,23 @@ select_clause:
     ;
 
 window_clause:
-    error window_clause { $$ = $2;  } |
+    error window_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         WINDOW windowdefn_list {$$ = new WindowClause(); $$->windowdefn_list_ = $2;}
     ;
 
 windowdefn_list:
-    error windowdefn_list { $$ = $2;  } |
+    error windowdefn_list { my_yyclearin; yyerrok; $$ = $2;  } |
         windowdefn {$$ = new WindowDefnList(); $$->v_windowdefn_list_.push_back($1);}
     |   windowdefn_list ',' windowdefn {$1->v_windowdefn_list_.push_back($3); $$ = $1;}
     ;
 
 windowdefn:
-    error windowdefn { $$ = $2;  } |
+    error windowdefn { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER AS '(' window ')' {$$ = new WindowDefn(); $$->id_ = new Identifier($1); $$->window_ = $4; free($1);}
     ;
 
 window:
-    error window { $$ = $2;  } |
+    error window { my_yyclearin; yyerrok; $$ = $2;  } |
         opt_base_window_name PARTITION BY expr_list opt_order opt_frame {
             $$ = new Window();
             $$->sub_type_ = CASE0;
@@ -1892,13 +1798,13 @@ window:
     ;
 
 opt_base_window_name:
-    error opt_base_window_name { $$ = $2;  } |
+    error opt_base_window_name { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER {$$ = new OptBaseWindowName(); $$->sub_type_ = CASE0; $$->id_ = new Identifier($1); free($1);}
     | /* empty */ {$$ = new OptBaseWindowName(); $$->sub_type_ = CASE1;}
     ;
 
 opt_frame:
-    error opt_frame { $$ = $2;  } |
+    error opt_frame { my_yyclearin; yyerrok; $$ = $2;  } |
         range_or_rows frame_bound_s opt_frame_exclude {
             $$ = new OptFrame(); 
             $$->sub_type_ = CASE0; 
@@ -1918,39 +1824,39 @@ opt_frame:
     ;
 
 range_or_rows:
-    error range_or_rows { $$ = $2;  } |
+    error range_or_rows { my_yyclearin; yyerrok; $$ = $2;  } |
         RANGE {$$ = new RangeOrRows(); $$->str_val_ = string("RANGE");}
     |   ROWS {$$ = new RangeOrRows(); $$->str_val_ = string("ROWS");}
     |   GROUPS {$$ = new RangeOrRows(); $$->str_val_ = string("GROUPS");}
     ;
 
 frame_bound_s:
-    error frame_bound_s { $$ = $2;  } |
+    error frame_bound_s { my_yyclearin; yyerrok; $$ = $2;  } |
         frame_bound {$$ = new FrameBoundS(); $$->sub_type_ = CASE0; $$->frame_bound_ = $1;}
     |   UNBOUNDED PRECEDING {$$ = new FrameBoundS(); $$->sub_type_ = CASE1;}
     ;
 
 frame_bound_e:
-    error frame_bound_e { $$ = $2;  } |
+    error frame_bound_e { my_yyclearin; yyerrok; $$ = $2;  } |
         frame_bound {$$ = new FrameBoundE(); $$->sub_type_ = CASE0; $$->frame_bound_ = $1;}
     |   UNBOUNDED FOLLOWING {$$ = new FrameBoundE(); $$->sub_type_ = CASE1;}
     ;
 
 frame_bound:
-    error frame_bound { $$ = $2;  } |
+    error frame_bound { my_yyclearin; yyerrok; $$ = $2;  } |
         expr PRECEDING {$$ = new FrameBound(); $$->sub_type_ = CASE0; $$->expr_ = $1;}
     |   expr FOLLOWING {$$ = new FrameBound(); $$->sub_type_ = CASE1; $$->expr_ = $1;}
     |   CURRENT ROW {$$ = new FrameBound(); $$->sub_type_ = CASE2;}
     ;
 
 opt_frame_exclude:
-    error opt_frame_exclude { $$ = $2;  } |
+    error opt_frame_exclude { my_yyclearin; yyerrok; $$ = $2;  } |
         EXCLUDE frame_exclude {$$ = new OptFrameExclude(); $$->sub_type_ = CASE0; $$->frame_exclude_ = $2;}
     |   /* empty */ {$$ = new OptFrameExclude(); $$->sub_type_ = CASE1; }
     ;
 
 frame_exclude:
-    error frame_exclude { $$ = $2;  } |
+    error frame_exclude { my_yyclearin; yyerrok; $$ = $2;  } |
         NO OTHERS {$$ = new FrameExclude(); $$->str_val_ = string("NO OTHERS");}
     |   CURRENT ROW {$$ = new FrameExclude(); $$->str_val_ = string("CURRENT ROW");}
     |   GROUP {$$ = new FrameExclude(); $$->str_val_ = string("GROUP");}
@@ -1959,13 +1865,13 @@ frame_exclude:
 
 
 opt_distinct:
-    error opt_distinct { $$ = $2;  } |
+    error opt_distinct { my_yyclearin; yyerrok; $$ = $2;  } |
         DISTINCT { $$ = new OptDistinct();  $$->str_val_ = string("DISTINCT");}
     |   /* empty */ { $$ = new OptDistinct();  $$->str_val_ = string("");}
     ;
 
 select_list:
-    error select_list { $$ = $2;  } |
+    error select_list { my_yyclearin; yyerrok; $$ = $2;  } |
         expr_list {
             $$ = new SelectList();
             $$->expr_list_ = $1;
@@ -1973,27 +1879,25 @@ select_list:
     ;
 
 opt_from_clause:
-    error opt_from_clause { $$ = $2;  } |
+    error opt_from_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         from_clause  { $$ = new OptFromClause(); $$->sub_type_ = CASE0; $$->from_clause_ = $1;}
     |   /* empty */  { $$ = new OptFromClause(); $$->sub_type_ = CASE1;}
     ;
 
 from_clause:
-    error from_clause { $$ = $2;  } |
+    error from_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         FROM table_ref { $$ = new FromClause(); $$->table_ref_ = $2;}
     ;
 
 
 opt_where:
-    error opt_where { $$ = $2;  } |
+    error opt_where { my_yyclearin; yyerrok; $$ = $2;  } |
         WHERE expr { $$ = new OptWhere(); $$->sub_type_ = CASE0; $$->expr_ = $2; }
-    |	WHERE string_literal {  /*TODO*/  $$ = new OptWhere(); $$->sub_type_ = CASE1; }
-    |   WHERE SPEXPRESSION { /*TODO*/ $$ = new OptWhere(); $$->sub_type_ = CASE1; }
     |   /* empty */ { $$ = new OptWhere(); $$->sub_type_ = CASE1;}
     ;
 
 opt_group:
-    error opt_group { $$ = $2;  } |
+    error opt_group { my_yyclearin; yyerrok; $$ = $2;  } |
         GROUP BY expr_list opt_having {
             $$ = new OptGroup();
             $$->sub_type_ = CASE0;
@@ -2004,29 +1908,29 @@ opt_group:
     ;
 
 opt_having:
-    error opt_having { $$ = $2;  } |
+    error opt_having { my_yyclearin; yyerrok; $$ = $2;  } |
         HAVING expr { $$ = new OptHaving(); $$->sub_type_ = CASE0; $$->expr_ = $2; }
     |   /* empty */ { $$ = new OptHaving(); $$->sub_type_ = CASE1;} ;
     
 opt_order:
-    error opt_order { $$ = $2;  } |
+    error opt_order { my_yyclearin; yyerrok; $$ = $2;  } |
         ORDER BY order_list opt_collate { $$ = new OptOrder(); $$->sub_type_ = CASE0; $$->order_list_ = $3; }
     |   /* empty */ {  $$ = new OptOrder(); $$->sub_type_ = CASE1;}
     ;
 
 order_list:
-    error order_list { $$ = $2;  } |
+    error order_list { my_yyclearin; yyerrok; $$ = $2;  } |
         order_desc { $$ = new OrderList(); $$->v_order_desc_.push_back($1); }
     |   order_list ',' order_desc { $1->v_order_desc_.push_back($3); $$ = $1; }
     ;
 
 order_desc:
-    error order_desc { $$ = $2;  } |
+    error order_desc { my_yyclearin; yyerrok; $$ = $2;  } |
         expr opt_order_type opt_null{ $$ = new OrderDesc(); $$->expr_ = $1; $$->opt_order_type_ = $2; $$->opt_null_ = $3;}
     ;
 
 opt_order_type:
-    error opt_order_type { $$ = $2;  } |
+    error opt_order_type { my_yyclearin; yyerrok; $$ = $2;  } |
         ASC { $$ = new OptOrderType(); $$->str_val_ = string("ASC"); }
     |   DESC { $$ = new OptOrderType(); $$->str_val_ = string("DESC"); }
     |   /* empty */ { $$ = new OptOrderType(); $$->str_val_ = string(""); }
@@ -2034,7 +1938,7 @@ opt_order_type:
 
 
 opt_top:
-    error opt_top { $$ = $2;  } |
+    error opt_top { my_yyclearin; yyerrok; $$ = $2;  } |
         TOP int_literal { 
             $$ = new OptTop(); 
             $$->sub_type_ = CASE0;
@@ -2047,7 +1951,7 @@ opt_top:
     ;
 
 opt_limit:
-    error opt_limit { $$ = $2;  } |
+    error opt_limit { my_yyclearin; yyerrok; $$ = $2;  } |
         LIMIT expr { $$ = new OptLimit(); $$->sub_type_ = CASE0; $$->expr1_ = $2;}
     |   OFFSET expr { $$ = new OptLimit(); $$->sub_type_ = CASE1; $$->expr1_ = $2;}
     |   LIMIT expr OFFSET expr { $$ = new OptLimit(); $$->sub_type_ = CASE2; $$->expr1_ = $2; $$->expr2_ = $4;}
@@ -2060,7 +1964,7 @@ opt_limit:
  * Expressions
  ******************************/
 expr_list:
-    error expr_list { $$ = $2;  } |
+    error expr_list { my_yyclearin; yyerrok; $$ = $2;  } |
         expr_alias { 
             $$ = new ExprList(); 
             $$->v_expr_list_.push_back($1); 
@@ -2071,7 +1975,7 @@ expr_list:
     ;
 
 opt_literal_list:
-    error opt_literal_list { $$ = $2;  } |
+    error opt_literal_list { my_yyclearin; yyerrok; $$ = $2;  } |
         literal_list { 
             $$ = new OptLiteralList();
             $$->sub_type_ = CASE0;
@@ -2083,7 +1987,7 @@ opt_literal_list:
     ;
 
 literal_list:
-    error literal_list { $$ = $2;  } |
+    error literal_list { my_yyclearin; yyerrok; $$ = $2;  } |
         literal { 
             $$ = new LiteralList(); 
             $$->v_literal_list_.push_back($1); 
@@ -2095,7 +1999,7 @@ literal_list:
     ;
 
 expr_alias:
-    error expr_alias { $$ = $2;  } |
+    error expr_alias { my_yyclearin; yyerrok; $$ = $2;  } |
         expr opt_alias {
             $$ = new ExprAlias();
             $$->expr_ = $1;
@@ -2104,7 +2008,7 @@ expr_alias:
     ;
 
 expr:
-    error expr { $$ = $2;  } |
+    error expr { my_yyclearin; yyerrok; $$ = $2;  } |
         operand {$$ = $1;}
     |   between_expr {$$ = $1;}
     |   logic_expr {$$ = $1;}
@@ -2114,7 +2018,7 @@ expr:
     ;
 
 operand:
-    error operand { $$ = $2;  } | 
+    error operand { my_yyclearin; yyerrok; $$ = $2;  } | 
         '(' expr ')' { $$ = new Operand(); $$->sub_type_ = CASE0; $$->expr_ = $2; } 
     |   array_index { $$ = new Operand(); $$->sub_type_ = CASE1; $$->expr_ = $1; }
     |   scalar_expr { $$ = new Operand(); $$->sub_type_ = CASE1; $$->expr_ = $1; }
@@ -2128,7 +2032,7 @@ operand:
     ;
 
 cast_expr:
-    error cast_expr { $$ = $2;  } |
+    error cast_expr { my_yyclearin; yyerrok; $$ = $2;  } |
 	    CAST '(' expr AS column_type ')' {
 		    $$ = new CastExpr();
 		    $$->expr_ = $3;
@@ -2137,13 +2041,13 @@ cast_expr:
     ;
 
 scalar_expr:
-    error scalar_expr { $$ = $2;  } |
+    error scalar_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         column_name {$$ = new ScalarExpr(); $$->sub_type_=CASE0; $$->column_name_ = $1;}
     |   literal {$$ = new ScalarExpr(); $$->sub_type_=CASE1; $$->literal_ = $1;}
     ;
 
 unary_expr:
-    error unary_expr { $$ = $2;  } |
+    error unary_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         '-' operand { 
             $$ =new UnaryExpr(); 
             $$->sub_type_ = CASE0;
@@ -2177,7 +2081,7 @@ unary_expr:
     ;
 
 binary_expr:
-    error binary_expr { $$ = $2;  } |
+    error binary_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         comp_expr {$$ = new BinaryExpr(); $$->sub_type_ = CASE0; $$->comp_expr_ = $1;}
     |   operand '-' operand         { $$ = new BinaryExpr(); $$->sub_type_ = CASE1; $$->operand1_ = $1; $$->operand2_ = $3; $$->operator_ = string("-");}
     |   operand '+' operand         { $$ = new BinaryExpr(); $$->sub_type_ = CASE1; $$->operand1_ = $1; $$->operand2_ = $3; $$->operator_ = string("+");}
@@ -2195,13 +2099,13 @@ binary_expr:
     ;
 
 logic_expr:
-    error logic_expr { $$ = $2;  } |
+    error logic_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         expr AND expr   { $$ = new LogicExpr(); $$->expr1_=$1; $$->expr2_=$3; $$->operator_=string("AND"); }
     |   expr OR expr    { $$ = new LogicExpr(); $$->expr1_=$1; $$->expr2_=$3; $$->operator_=string("OR"); }
     ;
 
 in_expr:
-    error in_expr { $$ = $2;  } |
+    error in_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         operand IN '(' expr_list ')'            { $$ = new InExpr(); $$->sub_type_=CASE0; $$->operand_=$1; $$->expr_list_=$4;}
     |   operand NOT IN '(' expr_list ')'        { $$ = new InExpr(); $$->sub_type_=CASE1; $$->operand_=$1; $$->expr_list_=$5;}
     |   operand IN '(' select_no_paren ')'      { $$ = new InExpr(); $$->sub_type_=CASE2; $$->operand_=$1; $$->select_no_paren_=$4;}
@@ -2211,7 +2115,7 @@ in_expr:
 // CASE grammar based on: flex & bison by John Levine
 // https://www.safaribooksonline.com/library/view/flex-bison/9780596805418/ch04.html#id352665
 case_expr:
-    error case_expr { $$ = $2;  } |
+    error case_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         CASE expr case_list END             { $$ = new CaseExpr(); $$->sub_type_=CASE0; $$->case_expr_=$2; $$->case_list_=$3; }
     |   CASE expr case_list ELSE expr END   { $$ = new CaseExpr(); $$->sub_type_=CASE1; $$->case_expr_=$2; $$->case_list_=$3; $$->else_expr_=$5;}
     |   CASE case_list END                  { $$ = new CaseExpr(); $$->sub_type_=CASE2; $$->case_list_=$2; }
@@ -2219,19 +2123,19 @@ case_expr:
     ;
 
 case_list:
-    error case_list { $$ = $2;  } |
+    error case_list { my_yyclearin; yyerrok; $$ = $2;  } |
         WHEN expr THEN expr              { $$ = new CaseList(); $$->v_case_list_.push_back(new CaseClause($2,$4)); }
     |   case_list WHEN expr THEN expr    { $$->v_case_list_.push_back(new CaseClause($3, $5)); $$ = $1; }
     ;
 
 exists_expr:
-    error exists_expr { $$ = $2;  } |
+    error exists_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         EXISTS '(' select_no_paren ')' { $$ = new ExistsExpr(); $$->sub_type_=CASE0; $$->select_no_paren_=$3;}
     |   NOT EXISTS '(' select_no_paren ')' { $$ = new ExistsExpr(); $$->sub_type_=CASE1; $$->select_no_paren_=$4;}
     ;
 
 comp_expr:
-    error comp_expr { $$ = $2;  } |
+    error comp_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         operand '=' operand         {$$ = new CompExpr(); $$->operand1_ = $1; $$->operand2_ = $3; $$->operator_ = string("="); }
     |   operand EQUALS operand          { $$ = new CompExpr(); $$->operand1_ = $1; $$->operand2_ = $3; $$->operator_ = string("=="); }//zr
     |   operand NOTEQUALS operand   { $$ = new CompExpr(); $$->operand1_ = $1; $$->operand2_ = $3; $$->operator_ = string("!="); }//zr
@@ -2242,7 +2146,7 @@ comp_expr:
     ;
 
 function_expr:
-    error function_expr { $$ = $2;  } | 
+    error function_expr { my_yyclearin; yyerrok; $$ = $2;  } | 
                IDENTIFIER '(' ')' opt_filter_clause opt_over_clause{ 
                    $$ = new FunctionExpr(); 
                    $$->sub_type_ = CASE0; 
@@ -2264,7 +2168,7 @@ function_expr:
        ;
 
 opt_over_clause:
-    error opt_over_clause { $$ = $2;  } |
+    error opt_over_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         OVER '(' window ')' {$$ = new OptOverClause(); $$->sub_type_ = CASE0; $$->window_ = $3;}
     |   OVER  IDENTIFIER /* over window_name */ {
         $$ = new OptOverClause(); 
@@ -2276,14 +2180,14 @@ opt_over_clause:
     ;
 
 opt_filter_clause:
-    error opt_filter_clause { $$ = $2;  } |
+    error opt_filter_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         FILTER '(' WHERE expr ')' {$$ = new OptFilterClause(); $$->sub_type_ = CASE0; $$->expr_ = $4;}
     | /* emtpy */ {$$ = new OptFilterClause(); $$->sub_type_ = CASE1;}
     ;
 
 
 extract_expr:
-    error extract_expr { $$ = $2;  } |
+    error extract_expr { my_yyclearin; yyerrok; $$ = $2;  } |
          EXTRACT '(' datetime_field FROM expr ')'    { 
              $$ = new ExtractExpr();
              $$->datetime_field_ = $3;
@@ -2293,7 +2197,7 @@ extract_expr:
     ;
 
 datetime_field:
-    error datetime_field { $$ = $2;  } |
+    error datetime_field { my_yyclearin; yyerrok; $$ = $2;  } |
         SECOND { $$ = new DatetimeField(); $$->str_val_ = string("SECOND"); }
     |   MINUTE { $$ = new DatetimeField(); $$->str_val_ = string("MINUTE"); }
     |   HOUR { $$ = new DatetimeField(); $$->str_val_ = string("HOUR"); }
@@ -2303,22 +2207,22 @@ datetime_field:
     ;
 
 array_expr:
-    error array_expr { $$ = $2;  } |
+    error array_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         ARRAY '[' expr_list ']' { $$ = new ArrayExpr(); $$->expr_list_=$3; }
     ;
 
 array_index:
-    error array_index { $$ = $2;  } |
+    error array_index { my_yyclearin; yyerrok; $$ = $2;  } |
         operand '[' int_literal ']' { $$ = new ArrayIndex(); $$->operand_ = $1; $$->int_literal_ = $3;}
     ;
 
 between_expr:
-    error between_expr { $$ = $2;  } |
+    error between_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         operand BETWEEN operand AND operand { $$ = new BetweenExpr(); $$->operand1_=$1; $$->operand2_=$3; $$->operand3_=$5;}
     ;
 
 column_name:
-    error column_name { $$ = $2;  } |
+    error column_name { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER { $$ = new ColumnName(); $$->sub_type_=CASE0; $$->identifier1_=new Identifier($1, id_column_name); free($1);}
     |   IDENTIFIER '.' IDENTIFIER { $$ = new ColumnName(); $$->sub_type_=CASE1; $$->identifier1_=new Identifier($1, id_table_name); $$->identifier2_=new Identifier($3, id_column_name); free($1); free($3);}
     |   '*' { $$ = new ColumnName(); $$->sub_type_=CASE2; }
@@ -2326,7 +2230,7 @@ column_name:
     ;
 
 literal:
-    error literal { $$ = $2;  } |
+    error literal { my_yyclearin; yyerrok; $$ = $2;  } |
         string_literal  {$$=$1;}
     |   bool_literal  {$$=$1;}
     |   num_literal  {$$=$1;}
@@ -2335,34 +2239,34 @@ literal:
     ;
 
 string_literal:
-    error string_literal { $$ = $2;  } |
+    error string_literal { my_yyclearin; yyerrok; $$ = $2;  } |
         STRING { $$ = new StringLiteral(); $$->str_val_ = $1; free($1);}
     ;
 
 bool_literal:
-    error bool_literal { $$ = $2;  } |
+    error bool_literal { my_yyclearin; yyerrok; $$ = $2;  } |
         TRUE { $$ = new BoolLiteral(); $$->b_val_=true; }
     |   FALSE { $$ = new BoolLiteral(); $$->b_val_=false; }
     ;
 
 num_literal:
-    error num_literal { $$ = $2;  } |
+    error num_literal { my_yyclearin; yyerrok; $$ = $2;  } |
         FLOATVAL { $$ = new NumLiteral(); $$->sub_type_=CASE0; $$->f_val_ = $1; }
     |   int_literal {$$ = new NumLiteral(); $$->sub_type_=CASE1; $$->int_literal_ = $1;}
     ;
 
 int_literal:
-    error int_literal { $$ = $2;  } |
+    error int_literal { my_yyclearin; yyerrok; $$ = $2;  } |
         INTVAL {$$ = new IntLiteral(); $$->int_val_=$1; }
     ;
 
 null_literal:
-    error null_literal { $$ = $2;  } |
+    error null_literal { my_yyclearin; yyerrok; $$ = $2;  } |
             NULL { $$ = new NullLiteral(); }
     ;
 
 param_expr:
-    error param_expr { $$ = $2;  } |
+    error param_expr { my_yyclearin; yyerrok; $$ = $2;  } |
         '?' {
             $$ = new ParamExpr();
         }
@@ -2375,7 +2279,7 @@ param_expr:
 
 
 table_ref:
-    error table_ref { $$ = $2;  } |
+    error table_ref { my_yyclearin; yyerrok; $$ = $2;  } |
         table_prefix table_name opt_alias opt_index opt_on opt_using{
             $$ = new TableRef();
             $$->sub_type_ = CASE0;
@@ -2419,7 +2323,7 @@ table_ref:
     ;
 
 table_prefix:
-    error table_prefix { $$ = $2;  } |
+    error table_prefix { my_yyclearin; yyerrok; $$ = $2;  } |
         table_ref join_op{
             $$ = new TablePrefix();
             $$->sub_type_ = CASE0;
@@ -2432,7 +2336,7 @@ table_prefix:
         }
     ;
 join_op:
-    error join_op { $$ = $2;  } |
+    error join_op { my_yyclearin; yyerrok; $$ = $2;  } |
         ',' {$$ = new JoinOp(); $$->sub_type_ = CASE0; }
     |   JOIN {$$ = new JoinOp(); $$->sub_type_ = CASE1; }
     |   join_kw JOIN {$$ = new JoinOp(); $$->sub_type_ = CASE2; $$->join_kw_ = $1;}
@@ -2455,27 +2359,27 @@ join_op:
     ;
     
 opt_index:
-    error opt_index { $$ = $2;  } |
+    error opt_index { my_yyclearin; yyerrok; $$ = $2;  } |
         INDEXED BY column_name {$$ = new OptIndex(); $$->sub_type_ = CASE0; $$->column_name_ = $3; }
     |   NOT INDEXED {$$ = new OptIndex(); $$->sub_type_ = CASE1; }
     |   /*empty*/ {$$ = new OptIndex(); $$->sub_type_ = CASE2; }
     ;
 
 opt_on:
-    error opt_on { $$ = $2;  } |
+    error opt_on { my_yyclearin; yyerrok; $$ = $2;  } |
         ON expr{$$ = new OptOn(); $$->sub_type_ = CASE0; $$->expr_ = $2; }
     |   /*empty*/ {$$ = new OptOn(); $$->sub_type_ = CASE1; }
     ;
 
 opt_using:
-    error opt_using { $$ = $2;  } |
+    error opt_using { my_yyclearin; yyerrok; $$ = $2;  } |
         USING '(' ident_commalist ')' {$$ = new OptUsing(); $$->sub_type_ = CASE0; $$->ident_commalist_ = $3; }
     |   /*empty*/ {$$ = new OptUsing(); $$->sub_type_ = CASE1; }
     ; 
 
 
 table_ref_name_no_alias:
-    error table_ref_name_no_alias { $$ = $2;  } |
+    error table_ref_name_no_alias { my_yyclearin; yyerrok; $$ = $2;  } |
         table_name {
             $$ = new TableRefNameNoAlias();
             $$->table_name_ = $1;
@@ -2483,7 +2387,7 @@ table_ref_name_no_alias:
         }
     ;
 table_name:
-    error table_name { $$ = $2;  } |
+    error table_name { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER                { $$ = new TableName(); $$->sub_type_ = CASE0; $$->table_name_ = new Identifier($1, id_table_name); $$->database_name_ = NULL; free($1);}
     |   IDENTIFIER '.' IDENTIFIER { 
 			$$ = new TableName(); 
@@ -2496,13 +2400,13 @@ table_name:
     ;
 
 alias:
-    error alias { $$ = $2;  } |
+    error alias { my_yyclearin; yyerrok; $$ = $2;  } |
         AS IDENTIFIER { $$ = new Alias(); $$->sub_type_ = CASE0; $$->id_ = new Identifier($2); free($2); }
     ;
 
 
 opt_alias:
-    error opt_alias { $$ = $2;  } |
+    error opt_alias { my_yyclearin; yyerrok; $$ = $2;  } |
         alias { $$ = new OptAlias(); $$->sub_type_ = CASE0; $$->alias_=$1;}
     |   /* empty */ { $$ = new OptAlias(); $$->sub_type_ = CASE1; }
     ;
@@ -2512,18 +2416,18 @@ opt_alias:
  ******************************/
 
 opt_with_clause:
-    error opt_with_clause { $$ = $2;  } |
+    error opt_with_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         with_clause { $$ = new OptWithClause(); $$->sub_type_ = CASE0; $$->with_clause_=$1;}
     |   /* empty */ { $$ = new OptWithClause(); $$->sub_type_ = CASE1; }
     ;
 
 with_clause:
-    error with_clause { $$ = $2;  } |
+    error with_clause { my_yyclearin; yyerrok; $$ = $2;  } |
         WITH with_description_list { $$ = new WithClause(); $$->with_description_list_ = $2; }
     ;
 
 with_description_list:
-    error with_description_list { $$ = $2;  } |
+    error with_description_list { my_yyclearin; yyerrok; $$ = $2;  } |
         with_description {
             $$ = new WithDescriptionList();
             $$->v_with_description_list_.push_back($1);
@@ -2535,7 +2439,7 @@ with_description_list:
     ;
 
 with_description:
-    error with_description { $$ = $2;  } |
+    error with_description { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER AS select_with_paren {
             $$ = new WithDescription();
             $$->id_ = new Identifier($1);
@@ -2550,7 +2454,7 @@ with_description:
  ******************************/
 
 join_kw:
-    error join_kw { $$ = $2;  } |
+    error join_kw { my_yyclearin; yyerrok; $$ = $2;  } |
         INNER       { $$ = new JoinKw(); $$->str_val_ = string("INNER"); }
     |   LEFT OUTER  { $$ = new JoinKw(); $$->str_val_ = string("LEFT OUTER"); }
     |   LEFT        { $$ = new JoinKw(); $$->str_val_ = string("LEFT"); }
@@ -2566,7 +2470,7 @@ join_kw:
 
 /*
 join_condition:
-    error join_condition { $$ = $2;  } |
+    error join_condition { my_yyclearin; yyerrok; $$ = $2;  } |
         expr { $$ = new JoinCondition(); $$->expr_ = $1;}
         ;
 */
@@ -2576,14 +2480,14 @@ join_condition:
  ******************************/
 
 opt_semicolon:
-    error opt_semicolon { $$ = $2;  } |
+    error opt_semicolon { my_yyclearin; yyerrok; $$ = $2;  } |
         ';' {$$ = new OptSemicolon(); $$->str_val_ = string(";");}
     |   /* empty */{$$ = new OptSemicolon(); $$->str_val_ = string("");}
     ;
 
 
 ident_commalist:
-    error ident_commalist { $$ = $2;  } |
+    error ident_commalist { my_yyclearin; yyerrok; $$ = $2;  } |
         IDENTIFIER { $$ = new IdentCommaList(); $$->v_iden_comma_list_.push_back(new Identifier($1)); free($1);}
     |   ident_commalist ',' IDENTIFIER { $1->v_iden_comma_list_.push_back(new Identifier($3)); $$ = $1; free($3);}
     ;

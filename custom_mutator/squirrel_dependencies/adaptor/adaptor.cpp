@@ -24,24 +24,25 @@ using SqlStmt = Program;
 using SqlStmt = Program;
 #endif
 
+#include <fstream>
+
 #include "../tester/dmp_diff.hpp"
 #include "adaptor.hh"
 #include "debug_helper.hh"
 
-#include <fstream>
-
 namespace SquirrelAdaptor {
 
 #define WHITESPACE_TOKEN_NAME "whitespace"
+#define ZERO_TOKEN_NAME "ZERO_CHAR"
 
 using tokenname_content_t = std::pair<std::string, std::string>;
-using tokenname_content_list_t = std::vector<std::pair<std::string, std::string> >;
+using tokenname_content_list_t =
+    std::vector<std::pair<std::string, std::string> >;
 using tokenname_list_t = std::vector<std::string>;
 using namespace std;
 
 tokenname_content_list_t remove_whitespace_token(
-    tokenname_content_list_t const
-        &tokenname_and_content_list) {
+    tokenname_content_list_t const &tokenname_and_content_list) {
     tokenname_content_list_t result;
 
     for (const auto &token_content_p : tokenname_and_content_list) {
@@ -53,9 +54,22 @@ tokenname_content_list_t remove_whitespace_token(
     return result;
 }
 
+tokenname_content_list_t remove_whitespace_and_zero_token(
+    tokenname_content_list_t const &tokenname_and_content_list) {
+    tokenname_content_list_t result;
+
+    for (const auto &token_content_p : tokenname_and_content_list) {
+        if (token_content_p.first != WHITESPACE_TOKEN_NAME &&
+            token_content_p.first != ZERO_TOKEN_NAME) {
+            result.push_back(token_content_p);
+        }
+    }
+
+    return result;
+}
+
 tokenname_content_list_t remove_noNewlineWhitespace_token(
-    tokenname_content_list_t const
-        &tokenname_and_content_list) {
+    tokenname_content_list_t const &tokenname_and_content_list) {
     tokenname_content_list_t result;
 
     for (const auto &token_content_p : tokenname_and_content_list) {
@@ -68,8 +82,7 @@ tokenname_content_list_t remove_noNewlineWhitespace_token(
     return result;
 }
 
-tokenname_list_t remove_whitespace_token(
-    tokenname_list_t const &token_list) {
+tokenname_list_t remove_whitespace_token(tokenname_list_t const &token_list) {
     tokenname_list_t result;
 
     for (const auto &token : token_list) {
@@ -81,23 +94,27 @@ tokenname_list_t remove_whitespace_token(
     return result;
 }
 
-tokenname_list_t tokennameContentList2tokennameList(tokenname_content_list_t const & content);
-tokenname_list_t tokennameContentList2contentList(tokenname_content_list_t const & content);
+tokenname_list_t tokennameContentList2tokennameList(
+    tokenname_content_list_t const &content);
+tokenname_list_t tokennameContentList2contentList(
+    tokenname_content_list_t const &content);
 
-tokenname_list_t tokennameContentList2tokennameList(tokenname_content_list_t const & content) {
+tokenname_list_t tokennameContentList2tokennameList(
+    tokenname_content_list_t const &content) {
     tokenname_list_t result;
 
-    for (const auto & t : content) {
+    for (const auto &t : content) {
         result.push_back(t.first);
     }
 
     return result;
 }
 
-tokenname_list_t tokennameContentList2contentList(tokenname_content_list_t const & content) {
+tokenname_list_t tokennameContentList2contentList(
+    tokenname_content_list_t const &content) {
     tokenname_list_t result;
 
-    for (const auto & t : content) {
+    for (const auto &t : content) {
         result.push_back(t.second);
     }
 
@@ -109,7 +126,6 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
                                tokenname_content_list_t const &mutated);
 
 tokenname_content_list_t lex_string(std::string const &content) {
-
     tokenname_content_list.clear();
     tokenname_content_list_inner.clear();
 
@@ -121,10 +137,23 @@ tokenname_content_list_t lex_string(std::string const &content) {
     YYSTYPE yylval = yylval_init_v;
     YYLTYPE yylloc = yylloc_init_v;
 
+    int lex_ret;
+
     ff_lex_init(&scanner);
     buffer = ff__scan_string(content.c_str(), scanner);
-    while (ff_lex(&yylval, &yylloc, scanner) != 0)
-        ;
+    while ((lex_ret = ff_lex(&yylval, &yylloc, scanner)) != 0) {
+#if defined(SQUIRREL_SQLITE)
+        if (lex_ret == SQL_IDENTIFIER || lex_ret == SQL_STRING) {
+            free(yylval.sval);
+            yylval.sval = NULL;
+        }
+#elif (defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES))
+        if (lex_ret == SQL_IDENTIFIER || lex_ret == SQL_STRINGLITERAL) {
+            free(yylval.sval);
+            yylval.sval = NULL;
+        }
+#endif
+    }
     ff__delete_buffer(buffer, scanner);
     ff_lex_destroy(scanner);
 
@@ -132,7 +161,7 @@ tokenname_content_list_t lex_string(std::string const &content) {
 
     // Check whether the length matches
     int tot_len = 0;
-    for (const auto & tokenname_content_p : tokenname_content_list) {
+    for (const auto &tokenname_content_p : tokenname_content_list) {
         tot_len += tokenname_content_p.second.length();
     }
 
@@ -140,7 +169,10 @@ tokenname_content_list_t lex_string(std::string const &content) {
         std::cout << "[[ ! tot_len != content.size() ]]" << std::endl;
         std::cout << content << std::endl;
         std::cout << tokenname_content_list << std::endl;
-        std::cout << concat_string(tokennameContentList2contentList(tokenname_content_list), "") << std::endl;
+        std::cout << concat_string(tokennameContentList2contentList(
+                                       tokenname_content_list),
+                                   "")
+                  << std::endl;
     }
 
     assert(tot_len == content.size());
@@ -153,12 +185,12 @@ tokenname_content_list_t lex_string_with_zero(std::string const &content) {
 
     tokenname_content_list_t whole_result;
 
-    for (const auto & stmt : stmts) {
+    for (const auto &stmt : stmts) {
         auto result = lex_string(stmt);
 
         bool all_is_whitespace = 1;
 
-        for (const auto & p : result) {
+        for (const auto &p : result) {
             if (p.first != WHITESPACE_TOKEN_NAME) {
                 all_is_whitespace = false;
             }
@@ -166,24 +198,25 @@ tokenname_content_list_t lex_string_with_zero(std::string const &content) {
 
         // Empty statement is useless.
         if (!all_is_whitespace) {
-            whole_result.insert(whole_result.end(), result.begin(), result.end());
-            whole_result.push_back(tokenname_content_t("ZERO_CHAR", std::string("\0", 1)));
+            whole_result.insert(whole_result.end(), result.begin(),
+                                result.end());
+            whole_result.push_back(
+                tokenname_content_t(ZERO_TOKEN_NAME, std::string("\0", 1)));
         }
     }
 
     return whole_result;
 }
 
-string concatTokens2stringSmart(tokenname_content_list_t const & tokenContentList) {
+string concatTokens2stringSmart(
+    tokenname_content_list_t const &tokenContentList) {
     string ret;
 
-    for (int i = 0; i < (int) tokenContentList.size(); ++ i) {
+    for (int i = 0; i < (int)tokenContentList.size(); ++i) {
         if (i > 0) {
-            
             // Whitelist: in which situation, do not insert whitespace?
             if (tokenContentList[i].second == ":" &&
                 tokenContentList[i - 1].second == ":") {
-
             } else {
                 ret += " ";
             }
@@ -206,8 +239,9 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
     // using Diff = MyersDiff<tokenname_list_t>;
 
     // auto tokensOfOrigin = tokennameContentList2tokennameList(originContent);
-    // auto tokensOfMutable = tokennameContentList2tokennameList(mutableContent);
-    // auto tokensOfMutated = tokennameContentList2tokennameList(mutatedContent);
+    // auto tokensOfMutable =
+    // tokennameContentList2tokennameList(mutableContent); auto tokensOfMutated
+    // = tokennameContentList2tokennameList(mutatedContent);
 
     Diff diff1{tokensOfMutable, tokensOfOrigin};
     Diff diff2{tokensOfMutable, tokensOfMutated};
@@ -224,12 +258,14 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
 
     auto getIndexOfMutated = [&]() {
         assert(diff2_it->operation == Operation::INSERT);
-        return diff2_it->text.from - tokensOfMutated.begin() + diff2_curit_handled_length;
+        return diff2_it->text.from - tokensOfMutated.begin() +
+               diff2_curit_handled_length;
     };
 
     auto getIndexOfOrigin = [&]() {
         assert(diff1_it->operation == Operation::INSERT);
-        return diff1_it->text.from - tokensOfOrigin.begin() + diff1_curit_handled_length;
+        return diff1_it->text.from - tokensOfOrigin.begin() +
+               diff1_curit_handled_length;
     };
 
     tokenname_content_list_t result;
@@ -237,22 +273,25 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
     bool diff2_recent_delete_identifier = false;
     bool diff2_recent_add_identifier = false;
     tokenname_content_p diff2_deleted_identifier_str;
-    tokenname_content_p * diff2_added_identifier_str_ptr = NULL;
+    tokenname_content_p *diff2_added_identifier_str_ptr = NULL;
 
     while (true) {
-        // printf("diff1 pos: %d in range(%d)    diff2 pos: %d in range(%d)     diff1_curit_len = %d, diff2_curit_len = %d\n",
+        // printf("diff1 pos: %d in range(%d)    diff2 pos: %d in range(%d)
+        // diff1_curit_len = %d, diff2_curit_len = %d\n",
         //        diff1_it - diff1.begin(), diff1.end() - diff1.begin(),
         //        diff2_it - diff2.begin(), diff2.end() - diff2.begin(),
         //        diff1_curit_handled_length,
         //        diff2_curit_handled_length);
 
-        while (diff1_it < diff1.end() && diff1_curit_handled_length >= diff1_it->text.size()) {
-            ++ diff1_it;
+        while (diff1_it < diff1.end() &&
+               diff1_curit_handled_length >= diff1_it->text.size()) {
+            ++diff1_it;
             diff1_curit_handled_length = 0;
         }
 
-        while (diff2_it < diff2.end() && diff2_curit_handled_length >= diff2_it->text.size()) {
-            ++ diff2_it;
+        while (diff2_it < diff2.end() &&
+               diff2_curit_handled_length >= diff2_it->text.size()) {
+            ++diff2_it;
             diff2_curit_handled_length = 0;
         }
 
@@ -274,10 +313,10 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
                 assert(mutableContent[index_of_mutable].first ==
                        mutatedContent[index_of_mutated].first);
                 index_of_origin += diff1_keep;
-                ++ index_of_mutable;
-                ++ index_of_mutated;
-                ++ diff1_curit_handled_length;
-                ++ diff2_curit_handled_length;
+                ++index_of_mutable;
+                ++index_of_mutated;
+                ++diff1_curit_handled_length;
+                ++diff2_curit_handled_length;
             } else if ((diff1_keep || diff1_del) && diff2_add) {
                 int cur_index_of_mutated = getIndexOfMutated();
                 result.push_back(mutatedContent[cur_index_of_mutated]);
@@ -292,13 +331,13 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
                 diff2_recent_delete_identifier = false;
                 diff2_added_identifier_str_ptr = &result.back();
 
-                ++ index_of_mutated;
-                ++ diff2_curit_handled_length;
+                ++index_of_mutated;
+                ++diff2_curit_handled_length;
             } else if ((diff1_keep || diff1_del) && diff2_del) {
-                
                 if (diff2_recent_add_identifier) {
                     if (diff2_added_identifier_str_ptr->second == "x") {
-                        *diff2_added_identifier_str_ptr = originContent[index_of_origin];
+                        *diff2_added_identifier_str_ptr =
+                            originContent[index_of_origin];
                     }
                 }
 
@@ -307,16 +346,16 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
                 diff2_deleted_identifier_str = originContent[index_of_origin];
 
                 index_of_origin += diff1_keep;
-                ++ index_of_mutable;
-                ++ diff1_curit_handled_length;
-                ++ diff2_curit_handled_length;
+                ++index_of_mutable;
+                ++diff1_curit_handled_length;
+                ++diff2_curit_handled_length;
             } else if (diff1_add && diff2_keep) {
                 int cur_index_of_origin = getIndexOfOrigin();
                 result.push_back(originContent[cur_index_of_origin]);
                 assert(index_of_origin == cur_index_of_origin);
-                ++ index_of_origin;
-                ++ diff1_curit_handled_length;
-            } else if (diff1_add && diff2_add) {                
+                ++index_of_origin;
+                ++diff1_curit_handled_length;
+            } else if (diff1_add && diff2_add) {
                 int cur_index_of_mutated = getIndexOfMutated();
                 result.push_back(mutatedContent[cur_index_of_mutated]);
                 assert(index_of_mutated == cur_index_of_mutated);
@@ -330,15 +369,16 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
                 diff2_recent_delete_identifier = false;
                 diff2_added_identifier_str_ptr = &result.back();
 
-                ++ index_of_mutated;
-                ++ diff2_curit_handled_length;
+                ++index_of_mutated;
+                ++diff2_curit_handled_length;
             } else if (diff1_add && diff2_del) {
                 /* Old Version.
                 ++ index_of_origin;
                 ++ diff1_curit_handled_length;
                 */
 
-                index_of_origin += diff1_it->text.size() - diff1_curit_handled_length;
+                index_of_origin +=
+                    diff1_it->text.size() - diff1_curit_handled_length;
                 diff1_curit_handled_length = diff1_it->text.size();
             } else {
                 assert(false);
@@ -347,7 +387,7 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
             bool diff1_keep = diff1_it->operation == Operation::EQUAL ||
                               diff1_it->operation == Operation::DELETE;
             bool diff1_add = diff1_it->operation == Operation::INSERT;
-            
+
             assert(!diff1_keep);
             assert(diff1_add);
             assert(index_of_mutable == mutableContent.size());
@@ -355,7 +395,7 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
             int index_of_origin = getIndexOfOrigin();
             result.push_back(originContent[index_of_origin]);
 
-            ++ diff1_curit_handled_length;
+            ++diff1_curit_handled_length;
 
         } else if (diff2_it != diff2.end()) {
             bool diff2_keep = diff2_it->operation == Operation::EQUAL;
@@ -370,7 +410,7 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
             int index_of_mutated = getIndexOfMutated();
             result.push_back(mutatedContent[index_of_mutated]);
 
-            ++ diff2_curit_handled_length;
+            ++diff2_curit_handled_length;
         } else {
             break;
         }
@@ -379,7 +419,7 @@ tokenname_content_list_t diff3(tokenname_content_list_t const &originContent,
     return result;
 }
 
-vector<string> split_string_by_char(std::string const & str, char delimiter) {
+vector<string> split_string_by_char(std::string const &str, char delimiter) {
     vector<string> result;
     result.push_back("");
 
@@ -394,11 +434,11 @@ vector<string> split_string_by_char(std::string const & str, char delimiter) {
     return result;
 }
 
-string concat_string(vector<string> const & strs, string const & join_str) {
+string concat_string(vector<string> const &strs, string const &join_str) {
     string ret;
 
     bool is_first = true;
-    for (const auto & str : strs) {
+    for (const auto &str : strs) {
         if (!is_first) {
             ret += join_str;
         }
@@ -409,20 +449,19 @@ string concat_string(vector<string> const & strs, string const & join_str) {
     return ret;
 }
 
-char getLastVisibleChar(const std::string& str) {
-    for (int i = (int) str.length() - 1; i >= 0; i--) {
+char getLastVisibleChar(const std::string &str) {
+    for (int i = (int)str.length() - 1; i >= 0; i--) {
         if (!std::isspace(str[i])) {
             return str[i];
         }
     }
-    return '\0'; // Return null character if no visible character is found
+    return '\0';  // Return null character if no visible character is found
 }
 
-string getSquirrelParsable(string const& originalTestcase) {
+string getSquirrelParsable(string const &originalTestcase) {
     auto splitted = split_string_by_char(originalTestcase, '\0');
 
     if (splitted.size() == 1) {
-
         for (int i = 0; i < 2; ++i) {
             SqlStmt *sql = parser(splitted.back());
 
@@ -451,7 +490,7 @@ string getSquirrelParsable(string const& originalTestcase) {
     } else {
         vector<string> parsableList;
 
-        for (const auto & str : splitted) {
+        for (const auto &str : splitted) {
             parsableList.push_back(getSquirrelParsable(str));
         }
 
@@ -488,7 +527,7 @@ std::string diff3Merge(std::string const &originCase,
 std::string diff3MergeWithZeroReturn(std::string const &originCase,
                                      std::string const &parsableCase,
                                      std::string const &mutatedCase) {
-    std::string const & originCaseWithZero = originCase;
+    std::string const &originCaseWithZero = originCase;
 
     std::string parsableCaseWithZero = parsableCase;
     newline2zero(parsableCaseWithZero);
@@ -496,9 +535,12 @@ std::string diff3MergeWithZeroReturn(std::string const &originCase,
     std::string mutatedCaseWithZero = mutatedCase;
     newline2zero(mutatedCaseWithZero);
 
-    auto originList = remove_whitespace_token(lex_string_with_zero(originCaseWithZero));
-    auto parsableList = remove_whitespace_token(lex_string_with_zero(parsableCaseWithZero));
-    auto mutatedList = remove_whitespace_token(lex_string_with_zero(mutatedCaseWithZero));
+    auto originList =
+        remove_whitespace_token(lex_string_with_zero(originCaseWithZero));
+    auto parsableList =
+        remove_whitespace_token(lex_string_with_zero(parsableCaseWithZero));
+    auto mutatedList =
+        remove_whitespace_token(lex_string_with_zero(mutatedCaseWithZero));
 
     // std::cerr << "[originList]: " << originList << std::endl;
     // std::cerr << "[parsableList]: " << parsableList << std::endl;
@@ -511,13 +553,69 @@ std::string diff3MergeWithZeroReturn(std::string const &originCase,
     return preResult;
 }
 
-std::string IR2stringWithZero(IR * ir) {
+bool compareStringTokens(std::string const &a, std::string const &b) {
+    auto aTokens = lex_string_with_zero(a);
+    auto bTokens = lex_string_with_zero(b);
+
+    aTokens = remove_whitespace_and_zero_token(aTokens);
+    bTokens = remove_whitespace_and_zero_token(bTokens);
+
+    auto aTokenNames = tokennameContentList2tokennameList(aTokens);
+    auto bTokenNames = tokennameContentList2tokennameList(bTokens);
+
+    // std::cerr << aTokenNames << std::endl;
+    // std::cerr << bTokenNames << std::endl;
+
+    return aTokenNames == bTokenNames;
+}
+
+std::string IR2stringWithZero(IR *ir) {
     auto testcase = ir->to_string();
     std::replace(testcase.begin(), testcase.end(), '\n', '\0');
     return testcase;
 }
 
-void newline2zero(std::string & str) {
+void newline2zero(std::string &str) {
     std::replace(str.begin(), str.end(), '\n', '\0');
+}
+
+IR *sql2IR(std::string const &testcase) {
+    SqlStmt *program = parser(testcase);
+
+    vector<IR *> ir_set;
+
+    if (program == NULL) {
+        return NULL;
+    }
+
+    try {
+        program->translate(ir_set);
+    } catch (...) {
+        for (auto ir : ir_set) {  // add
+            delete ir;            //
+        }                         //
+        program->deep_delete();
+        return NULL;
+    }
+
+    program->deep_delete();
+
+    auto ir = ir_set.back();
+
+    return ir;
+}
+
+std::string sql2IR2sql(std::string const &testcase) {
+    auto ir = sql2IR(testcase);
+
+    if (ir != NULL) {
+        auto result = ir->to_string();
+
+        deep_delete(ir);
+
+        return result;
+    } else {
+        return "";
+    }
 }
 }  // namespace SquirrelAdaptor

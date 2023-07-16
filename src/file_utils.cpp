@@ -45,6 +45,8 @@ bool FileUtils::get_testsuite(string const& dir_path, vector<string>& testsuite,
         }
     }
 
+    closedir(d);
+
     assert(filenames.size() == testsuite.size());
 
     return true;

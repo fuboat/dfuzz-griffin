@@ -1,8 +1,6 @@
 #include <string>
 
 namespace SquirrelAdaptor {
-using namespace std;
-
 std::string getSquirrelParsable(std::string const& originalTestcase);
 std::string diff3Merge(std::string const& originCase,
                        std::string const& parsableCase,
@@ -12,9 +10,17 @@ std::string diff3Merge(std::string const& originCase,
 std::string diff3MergeWithZeroReturn(std::string const &originCase,
                                      std::string const &parsableCase,
                                      std::string const &mutatedCase);
-vector<string> split_string_by_char(std::string const& str,
+std::vector<std::string> split_string_by_char(std::string const& str,
                                     char delimiter = '\0');
-string concat_string(vector<string> const & strs, string const & join_str);
-string IR2stringWithZero(IR * ir);
+std::string concat_string(std::vector<std::string> const & strs, std::string const & join_str);
+std::string IR2stringWithZero(IR * ir);
 void newline2zero(std::string & str);
+bool compareStringTokens(std::string const & a, std::string const & b);
+
+/*
+    straightly use the parser() function and translate() function 
+    of squirrel to get the IR
+*/
+IR* sql2IR(std::string const & testcase);
+std::string sql2IR2sql(std::string const & testcase);
 }  // namespace SquirrelAdaptor

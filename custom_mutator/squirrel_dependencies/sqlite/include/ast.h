@@ -148,6 +148,7 @@ public:
     NODETYPE type_;
     unsigned int sub_type_;
     virtual IR* translate(vector<IR*> &v_ir_collector);
+    virtual void deep_delete() {}
 };
 
 class Opt: public Node{

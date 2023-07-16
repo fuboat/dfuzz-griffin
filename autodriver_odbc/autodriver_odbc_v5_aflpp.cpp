@@ -28,7 +28,8 @@ struct AutodriverConfig {
         ("SQLSIM_CLEAN_ENV_DRIVER",     "the env variables to clean. For example, export SQLSIM_CLEAN_ENV='LD_PRELOAD LD_LIBRARY_PATH'.")
         ("SQLSIM_DISABLE_INTERNAL_SHM", "disable the internal shm?")
         ("SQLSIM_RUN_CASES_IN_DIR",     "Run testcases in directories one by one; the order is the sort of their name.")
-        ("SQLSIM_AFL_LOOP_COUNT",       "The afl loop count value to use. It controls that how many test cases to run with a shellManager.");
+        ("SQLSIM_AFL_LOOP_COUNT",       "The afl loop count value to use. It controls that how many test cases to run with a shellManager.")
+        ("SQLSIM_LOG_ERROR_MSG_PATH",   "The path to save log error msg. With the error message, we can analysis the syntactic errors and semantic errors. Only work when SQLSIM_METADATA_PERSISTENT not set.");
     }
 };
 
@@ -48,6 +49,7 @@ auto env_SQLSIM_CLEAN_ENV_DRIVER =      getenv("SQLSIM_CLEAN_ENV_DRIVER");
 auto env_SQLSIM_DISABLE_INTERNAL_SHM =  getenv("SQLSIM_DISABLE_INTERNAL_SHM");
 auto env_SQLSIM_RUN_CASES_IN_DIR =      getenv("SQLSIM_RUN_CASES_IN_DIR");
 auto env_SQLSIM_AFL_LOOP_COUNT =        getenv("SQLSIM_AFL_LOOP_COUNT");
+auto env_SQLSIM_LOG_ERROR_MSG_PATH =    getenv("SQLSIM_LOG_ERROR_MSG_PATH");
 
 #define SQLSIM_TIMEOUT_MS() \
     (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
@@ -249,8 +251,14 @@ int main(int argc, char **argv, char **envp) {
 
     MultiprocessWithTimeout *process = NULL;
     static FILE * f_testcase_output = NULL;
+    static FILE * f_log_error_msg = NULL;
+
     if (SQLSIM_TESTCASE_OUTPUT_PATH != NULL) {
         f_testcase_output = fopen(SQLSIM_TESTCASE_OUTPUT_PATH, "a");
+    }
+
+    if (env_SQLSIM_LOG_ERROR_MSG_PATH != NULL) {
+        f_log_error_msg = fopen(env_SQLSIM_LOG_ERROR_MSG_PATH, "a");
     }
 
     while (true) {
@@ -347,6 +355,17 @@ int main(int argc, char **argv, char **envp) {
                         }
 
                         shell.exe_with_result(stmt, errmsg, query_result, true);
+
+                        if (env_SQLSIM_LOG_ERROR_MSG_PATH != NULL &&
+                            f_log_error_msg != NULL) {
+                            auto content_to_write =
+                                "[SQLSIM LOG] " +
+                                UtilsString::string_to_one_line(errmsg) + "\n";
+                            fwrite(content_to_write.data(),
+                                   content_to_write.size(), 1, f_log_error_msg);
+                            fflush(f_log_error_msg);
+                        }
+
                         // msg_handler(errmsg);
                         if (env_SQLSIM_METADATA_ENABLE) {
                             Metadata m;

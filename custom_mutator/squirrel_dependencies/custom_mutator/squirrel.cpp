@@ -8,10 +8,11 @@
 #include <iostream>
 #include <algorithm>
 
-#define SQUIRREL_DISABLE_INIT_LIB   getenv("SQUIRREL_DISABLE_INIT_LIB")
-#define SQUIRREL_DISABLE_MERGE      getenv("SQUIRREL_DISABLE_MERGE")
-#define SQUIRREL_MUTATE_CORE_LIMIT  1000
+#define SQUIRREL_DISABLE_INIT_LIB       getenv("SQUIRREL_DISABLE_INIT_LIB")
+#define SQUIRREL_DISABLE_MERGE          getenv("SQUIRREL_DISABLE_MERGE")
+#define SQUIRREL_MUTATE_CORE_LIMIT      500
 #define SQUIRREL_BOTH_MERGE_AND_UNMERGE getenv("SQUIRREL_BOTH_MERGE_AND_UNMERGE")
+#define SQUIRREL_ENTRIE_PARSE_LIMIT     getenv("SQUIRREL_ENTRIE_PARSE_LIMIT")
 
 #if !(defined(SQUIRREL_MYSQL) || defined(SQUIRREL_SQLITE) || defined(SQUIRREL_POSTGRES))
 #define SQUIRREL_SQLITE
@@ -87,40 +88,40 @@ struct MutatorPlusPlus : public Mutator {
   vector<string> mutate_result;
   vector<string> mutate_result_split;
 
-  void add_testcase(const string & contents) {
-    SqlStmt* program = parser(contents);
-    vector<IR*> ir_set;
+//   void add_testcase(const string & contents) {
+//     SqlStmt* program = parser(contents);
+//     vector<IR*> ir_set;
         
-    if (program == NULL) {
-      return ;
-    }
+//     if (program == NULL) {
+//       return ;
+//     }
     
-    try{
-      program->translate(ir_set);
-    }catch(...){
-      for(auto ir: ir_set){ //add
-	delete ir;          //
-      }                     // 
-      program->deep_delete();
-      return ;
-    }
+//     try{
+//       program->translate(ir_set);
+//     }catch(...){
+//       for(auto ir: ir_set){ //add
+// 	delete ir;          //
+//       }                     // 
+//       program->deep_delete();
+//       return ;
+//     }
     
-    program->deep_delete();
+//     program->deep_delete();
 
-#if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+// #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
 
-    this->add_ir_to_library(ir_set.back());
+//     this->add_ir_to_library(ir_set.back());
 
-#elif defined(SQUIRREL_SQLITE)
+// #elif defined(SQUIRREL_SQLITE)
 
-    this->add_to_library(ir_set.back());
+//     this->add_to_library(ir_set.back());
 
-#endif
+// #endif
 
-    deep_delete(ir_set.back());
+//     deep_delete(ir_set.back());
     
-    return ;    
-  }
+//     return ;    
+//   }
 };
 
 char * g_libary_path = NULL;
@@ -180,11 +181,25 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
     return result;
   }
 
-  std::cout << "[Original]: " << testcase << std::endl;
-  auto parsable = SquirrelAdaptor::getSquirrelParsable(testcase);
-  SquirrelAdaptor::newline2zero(parsable);
-  parsable = SquirrelAdaptor::getSquirrelParsable(parsable);
-  std::cout << "[Parsable]: " << parsable << std::endl;
+  std::string parsable;
+
+  if (!SQUIRREL_DISABLE_MERGE) {
+    std::cout << "[Original]: " << testcase << std::endl;
+    parsable = SquirrelAdaptor::getSquirrelParsable(testcase);
+    SquirrelAdaptor::newline2zero(parsable);
+    parsable = SquirrelAdaptor::getSquirrelParsable(parsable);
+    std::cout << "[Parsable]: " << parsable << std::endl;
+  } else {
+    /*** 
+     * For default squirrel, we do not get parsable.
+     * However, current 'parser' function will auto get parsable.
+     * We compare the translate result with the original one,
+     * to know whether it can be parsed.
+     ***/
+    parsable = testcase;
+    std::replace(parsable.begin(), parsable.end(), '\0', '\n');
+  }
+
   SqlStmt* program = parser(parsable);
   vector<IR*> ir_set;
   vector<IR*> mutated_tree;
@@ -212,6 +227,22 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
   program->deep_delete();
 
   auto ir = ir_set.back();
+
+  if (SQUIRREL_DISABLE_MERGE) {
+    /***
+     * For default squirrel, we need to check 
+     * if the original one is parsable by comparing the
+     * translate result.
+     ***/
+
+    if (!SquirrelAdaptor::compareStringTokens(parsable, ir->to_string())) {
+      /*** If not, force exit. otherwise continue. ***/
+      std::cerr << "failed to compare string tokens: " << std::endl << parsable << std::endl;
+      deep_delete(ir);
+      return result;
+    }
+  }
+
 #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
   mutator->add_ir_to_library(ir);
 #elif defined(SQUIRREL_SQLITE)
@@ -284,6 +315,54 @@ vector<string> mutate_testcase_universe(MutatorPlusPlus * mutator, const string 
       SquirrelAdaptor::split_string_by_char(testcase, '\0');
   vector<string> result_testcases;
 
+  if (SQUIRREL_ENTRIE_PARSE_LIMIT) { 
+    if (testcase.size() > SQUIRREL_MUTATE_CORE_LIMIT) {
+      return result_testcases;
+    }
+
+    return mutate_testcase_core(mutator, testcase);
+  }
+
+#if 0
+  if (SQUIRREL_ENTRIE_PARSE_LIMIT) {
+    auto testcase_no_zero = testcase;
+    std::replace(testcase_no_zero.begin(), testcase_no_zero.end(), '\0', '\n');
+
+    SqlStmt *program = parser(testcase_no_zero);
+    vector<IR *> ir_set;
+
+    if (program == NULL) {
+    return result_testcases;
+    }
+
+    try {
+    program->translate(ir_set);
+    } catch (...) {
+    for (auto ir : ir_set) {  // add
+      delete ir;              //
+    }                         //
+    program->deep_delete();
+    return result_testcases;
+    }
+
+    program->deep_delete();
+
+    auto ir = ir_set.back();
+
+    /***
+     * For default squirrel, we need to check if the original one is parsable by
+     *comparing the translate result.
+     ***/
+    if (!SquirrelAdaptor::compareStringTokens(testcase_no_zero,
+                                              ir->to_string())) {
+    /*** If not, force exit. otherwise continue. ***/
+    deep_delete(ir);
+    return result_testcases;
+    }
+    deep_delete(ir);
+  }
+#endif 
+
   string current_testcase;
 
   for (const auto & stmt : testcase_splitted) {
@@ -325,7 +404,7 @@ extern "C" unsigned int afl_custom_fuzz_count(MutatorPlusPlus *data, const unsig
     // has mutated.
     // use the previous result.
 
-    data->add_testcase(testcase);
+    // data->add_testcase(testcase);
     data->orig_testcase = testcase;
     
     data->mutate_result.clear();
@@ -349,7 +428,7 @@ extern "C" size_t afl_custom_fuzz(MutatorPlusPlus *data, uint8_t *buf, size_t bu
     // has mutated.
     // use the previous result.
 
-    data->add_testcase(testcase);
+    // data->add_testcase(testcase);
     data->orig_testcase = testcase;
     
     data->mutate_result.clear();

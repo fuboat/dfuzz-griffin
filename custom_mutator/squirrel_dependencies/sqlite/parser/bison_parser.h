@@ -78,8 +78,11 @@ extern int ff_debug;
                         yylloc->last_column++; \
                 } \
         }
+#define my_yyclearin do { \
+      yydestruct ("Clearin: discarding", yytoken, &yylval, &yylloc, result, scanner); \
+      yychar = YYEMPTY; } while (0)
 
-#line 83 "bison_parser.h"
+#line 86 "bison_parser.h"
 
 /* Token type.  */
 #ifndef FF_TOKENTYPE
@@ -300,10 +303,10 @@ extern int ff_debug;
 
 /* Value type.  */
 #if ! defined FF_STYPE && ! defined FF_STYPE_IS_DECLARED
-#line 95 "bison_parser.y"
+#line 98 "bison_parser.y"
 union HSQL_STYPE
 {
-#line 95 "bison_parser.y"
+#line 98 "bison_parser.y"
 
     double fval;
     int64_t ival;
@@ -495,10 +498,10 @@ union HSQL_STYPE
     std::vector<OrderDesc*>* order_vec;
     std::vector<WithDescription*>* with_description_vec;
 
-#line 499 "bison_parser.h"
+#line 502 "bison_parser.h"
 
 };
-#line 95 "bison_parser.y"
+#line 98 "bison_parser.y"
 typedef union HSQL_STYPE FF_STYPE;
 # define FF_STYPE_IS_TRIVIAL 1
 # define FF_STYPE_IS_DECLARED 1
