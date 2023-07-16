@@ -219,16 +219,16 @@ int main_test_parsable(int argc, char ** argv) {
 
                 deep_delete(ir);
             }
-            {
-                static int x = 0;
-                ++ x;
-                if (x == 84) {
-                    std::cerr << "<<<<" << std::endl;
-                    std::cerr << stmt << std::endl;
-                    std::cout << ">>>>" << std::endl;
-                    exit(0);
-                }
-            }
+            // {
+            //     static int x = 0;
+            //     ++ x;
+            //     if (x == 84) {
+            //         std::cerr << "<<<<" << std::endl;
+            //         std::cerr << stmt << std::endl;
+            //         std::cout << ">>>>" << std::endl;
+            //         exit(0);
+            //     }
+            // }
         }
 
         std::cerr << "Current testcase stmts: tot = " << tot_stmts
