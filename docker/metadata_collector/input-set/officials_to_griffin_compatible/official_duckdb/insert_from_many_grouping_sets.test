@@ -1,0 +1,45 @@
+# name: test/sql/insert/insert_from_many_grouping_sets.test
+# description: Test parallel insert from many groups
+# group: [insert]
+
+# FIXME: occasionally this test fails on the CI with a thread sanitizer failure
+mode skip
+
+;
+CREATE TABLE integers AS SELECT i, i%2 as j FROM generate_series(0,999999,1) tbl(i);
+
+;
+CREATE TABLE integers2 AS SELECT * FROM integers GROUP BY GROUPING SETS ((), (i), (i, j), (j));
+
+;
+SELECT SUM(i), SUM(j), COUNT(*), COUNT(i), COUNT(j) FROM integers;
+;
+499999500000	500000	1000000	1000000	1000000
+
+;
+SELECT SUM(i), SUM(j), COUNT(*), COUNT(i), COUNT(j) FROM integers2;
+;
+999999000000	500001	2000003	2000000	1000002
+
+;
+DROP TABLE integers;
+
+;
+DROP TABLE integers2;
+
+# now with null values
+;
+CREATE TABLE integers AS SELECT case when i%2=0 then null else i end AS i, i%2 as j  FROM generate_series(0,999999,1) tbl(i);
+
+;
+CREATE TABLE integers2 AS SELECT * FROM integers GROUP BY GROUPING SETS ((), (i), (i, j), (j));
+
+;
+SELECT SUM(i), SUM(j), COUNT(*), COUNT(i), COUNT(j) FROM integers
+;
+250000000000	500000	1000000	500000	1000000
+
+;
+SELECT SUM(i), SUM(j), COUNT(*), COUNT(i), COUNT(j) FROM integers2
+;
+500000000000	500001	1000005	1000000	500003

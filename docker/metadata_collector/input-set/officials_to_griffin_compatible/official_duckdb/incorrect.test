@@ -1,0 +1,149 @@
+# name: test/sql/function/list/lambdas/incorrect.test
+# description: Test incorrect usage of the lambda functions
+# group: [lambdas]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE incorrect_test (i integer);
+
+foreach func_name list_transform list_filter
+
+;
+SELECT ${func_name}()
+
+;
+SELECT ${func_name}([])
+
+;
+SELECT ${func_name}([1], x -> x, 3)
+
+;
+SELECT ${func_name}(1, 2, 3)
+
+;
+SELECT ${func_name}(NULL, NULL)
+
+;
+SELECT ${func_name}(NULL, x)
+
+;
+SELECT ${func_name}([1, 2], (SELECT 1) -> x + 1)
+
+;
+SELECT ${func_name}(NULL, i) FROM incorrect_test
+
+;
+SELECT ${func_name}(NULL, x -> y)
+
+;
+SELECT ${func_name}([1])
+
+;
+SELECT ${func_name}([1], NULL)
+
+;
+SELECT ${func_name}(1, x -> x + 1)
+
+;
+SELECT ${func_name}([[1]], x -> x + 1)
+
+;
+SELECT ${func_name}(1, 1)
+
+;
+SELECT ${func_name}([True], x -> x, x -> x)
+
+endloop
+
+# lambda parameter has the same name as a column
+;
+CREATE TABLE l_test (l integer[])
+
+;
+SELECT l, list_transform(l, l -> l + 1) FROM l_test
+
+;
+select list_apply(i, x -> x * 3 + 2 / zz) from (values (list_value(1, 2, 3))) tbl(i);
+
+# lambda cannot be the root of a plan
+;
+select x -> x + 1 from (values (list_value(1, 2, 3))) tbl(i);
+
+;
+select i -> i + 1 from (values (list_value(1, 2, 3))) tbl(i);
+
+;
+select list_apply(i, y + 1 -> x + 1) from (values (list_value(1, 2, 3))) tbl(i);
+
+;
+select list_apply(i, a.x -> x + 1) from (values (list_value(1, 2, 3))) tbl(i);
+
+;
+select list_apply(i, x -> x + 1 AND y + 1) from (values (list_value(1, 2, 3))) tbl(i);
+
+;
+CREATE TABLE l_filter_test (l integer[])
+
+;
+SELECT l, list_filter(l, l -> l > 1) FROM l_filter_test
+
+;
+SELECT list_transform([1, 2], (x, y) -> x + y)
+
+;
+SELECT list_transform([1, 2], (x, y, z) -> x + y + z)
+
+;
+SELECT list_filter([1, 2], (x, y) -> x >= y)
+
+;
+SELECT list_filter([1, 2], (x, y, z) -> x >= y AND y >= z)
+
+# using lambdas in functions that do not support them
+;
+SELECT cos(x -> x + 1)
+
+;
+SELECT cos([1], x -> x + 1)
+
+# don't allow lambdas in check constraints
+# FIXME: support lambdas in CHECK constraints
+
+;
+create table lambda_check (i BIGINT[],
+    CHECK (list_filter(i, x -> x % 2 = 0) == []));
+;
+Not implemented Error: Lambda functions are currently not supported in CHECK constraints.
+
+;
+create table lambda_check (i BIGINT[],
+    CHECK (list_transform(i, x -> x % 2) == []));
+;
+Not implemented Error: Lambda functions are currently not supported in CHECK constraints.
+
+;
+create table lambda_check (i BIGINT[],
+    CHECK ([x + 1 for x in i if i > 0] == []));
+;
+Not implemented Error: Lambda functions are currently not supported in CHECK constraints.
+
+;
+create table lambda_check (
+	i BIGINT[],
+	j BIGINT[],
+	CHECK ((list_apply(i, x -> list_count(list_filter(j, y -> y%2=0)) + x)) == []));
+;
+Not implemented Error: Lambda functions are currently not supported in CHECK constraints.
+
+# don't allow lambdas in check constraints
+# FIXME: allow lambdas in generated columns
+
+;
+CREATE TABLE unit2(
+	price INTEGER[],
+	total_price INTEGER GENERATED ALWAYS AS (list_transform(price, x -> x + 1)) VIRTUAL
+);
+;
+Not implemented Error: Lambda functions are currently not supported in generated columns.

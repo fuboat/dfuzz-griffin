@@ -1,0 +1,13 @@
+# name: test/sql/attach/attach_fsspec.test
+# description: Test attach using fsspec
+# group: [attach]
+
+;
+ATTACH 'dummy_extension:/hello.world';
+---
+Extension not found
+
+;
+ATTACH 'file://dummy.csv'
+---
+File not found

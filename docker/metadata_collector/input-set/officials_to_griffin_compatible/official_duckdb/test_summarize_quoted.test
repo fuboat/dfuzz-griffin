@@ -1,0 +1,71 @@
+# name: test/sql/show_select/test_summarize_quoted.test
+# group: [show_select]
+
+;
+pragma enable_verification;
+
+# Quoted table name, no schema name
+;
+create table "a.b.c" (x int);
+
+;
+summarize "a.b.c";
+;
+x	INTEGER	NULL	NULL	0	NULL	NULL	NULL	NULL	NULL	0	%
+
+;
+create schema defg;
+
+;
+drop table "a.b.c";
+
+;
+create table defg."a.b.c" (x int);
+
+# Non-quoted schema name, quoted table name
+;
+summarize defg."a.b.c";
+;
+x	INTEGER	NULL	NULL	0	NULL	NULL	NULL	NULL	NULL	0	%
+
+;
+drop table defg."a.b.c";
+
+;
+create table defg.abc (x int);
+
+# Non-quoted schema name, non-quoted table name
+;
+summarize defg.abc;
+;
+x	INTEGER	NULL	NULL	0	NULL	NULL	NULL	NULL	NULL	0	%
+
+;
+drop table defg.abc;
+
+;
+drop schema defg;
+
+;
+create schema "d.e.f.g";
+
+;
+create table "d.e.f.g"."a.b.c" (x int);
+
+# Quoted schema name, quoted table name
+;
+summarize "d.e.f.g"."a.b.c";
+;
+x	INTEGER	NULL	NULL	0	NULL	NULL	NULL	NULL	NULL	0	%
+
+;
+drop table "d.e.f.g"."a.b.c"
+
+;
+create table "d.e.f.g".abc (x int);
+
+# Quoted schema name, non-quoted table name
+;
+summarize "d.e.f.g".abc;
+;
+x	INTEGER	NULL	NULL	0	NULL	NULL	NULL	NULL	NULL	0	%

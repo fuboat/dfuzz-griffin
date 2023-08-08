@@ -1,0 +1,89 @@
+;
+CREATE SCHEMA s1
+
+;
+CREATE USER bruce WITH PASSWORD 'bruce' name 'willis' schema s1
+
+;
+CREATE USER alice WITH PASSWORD 'alice' name 'wonderland' schema s1
+
+;
+CREATE TABLE s1.test(d int)
+
+;
+CREATE ROLE role1
+
+;
+GRANT ALL ON s1.test to role1
+
+# check that bruce cannot grant role1
+@connection(id=bruce, username=bruce, password=bruce)
+;
+SET role role1
+
+@connection(id=bruce)
+;
+select * from test
+
+@connection(id=bruce)
+;
+GRANT role1 TO alice FROM current_user
+
+@connection(id=bruce)
+;
+GRANT role1 TO bruce FROM current_user
+
+# check that bruce can grant role1 once he's assigned the role
+;
+GRANT role1 TO bruce WITH ADMIN OPTION
+
+@connection(id=bruce)
+;
+SET role role1
+
+@connection(id=bruce)
+;
+select * from test
+;
+
+@connection(id=bruce)
+;
+GRANT role1 TO alice FROM current_user
+
+@connection(id=bruce)
+;
+GRANT role1 TO bruce FROM current_user
+
+# revoke role1 from bruce and check that he's lost his privileges
+;
+REVOKE role1 FROM bruce
+
+;
+REVOKE role1 FROM alice
+
+@connection(id=bruce1, username=bruce, password=bruce)
+;
+select * from test
+
+@connection(id=bruce1)
+;
+GRANT role1 TO alice FROM current_user
+
+# grant sysadmin to bruce and check that he now can do everything again
+# as a sysadmin
+;
+GRANT sysadmin TO bruce
+
+@connection(id=bruce1)
+;
+SET role sysadmin
+
+@connection(id=bruce1)
+;
+select * from test
+;
+
+@connection(id=bruce1)
+;
+GRANT role1 TO alice FROM current_role
+

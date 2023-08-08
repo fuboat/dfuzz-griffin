@@ -1,0 +1,123 @@
+# name: test/sql/storage/compression/string/blob.test
+# description: blob tests
+# group: [string]
+
+load __TEST_DIR__/test_string_compression.db
+
+foreach enable_fsst_vector true false
+
+;
+SET enable_fsst_vectors='${enable_fsst_vector}'
+
+foreach compression fsst dictionary
+
+;
+PRAGMA force_compression='${compression}'
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE blobs (b BYTEA);
+
+# Insert valid hex strings
+;
+INSERT INTO blobs VALUES('\xaa\xff\xaa'), ('\xAA\xFF\xAA\xAA\xFF\xAA'), ('\xAA\xFF\xAA\xAA\xFF\xAA\xAA\xFF\xAA')
+
+;
+SELECT * FROM blobs
+;
+\xAA\xFF\xAA
+\xAA\xFF\xAA\xAA\xFF\xAA
+\xAA\xFF\xAA\xAA\xFF\xAA\xAA\xFF\xAA
+
+# Insert valid hex strings, lower case
+;
+DELETE FROM blobs
+
+;
+INSERT INTO blobs VALUES('\xaa\xff\xaa'), ('\xaa\xff\xaa\xaa\xff\xaa'), ('\xaa\xff\xaa\xaa\xff\xaa\xaa\xff\xaa')
+
+;
+SELECT * FROM blobs
+;
+\xAA\xFF\xAA
+\xAA\xFF\xAA\xAA\xFF\xAA
+\xAA\xFF\xAA\xAA\xFF\xAA\xAA\xFF\xAA
+
+;
+checkpoint
+
+;
+SELECT lower(compression)='${compression}' FROM pragma_storage_info('blobs') WHERE segment_type ILIKE 'BLOB' LIMIT 1
+;
+1
+
+# Insert valid hex strings with number and letters
+;
+DELETE FROM blobs
+
+;
+INSERT INTO blobs VALUES('\xaa1199'), ('\xaa1199aa1199'), ('\xaa1199aa1199aa1199')
+
+;
+SELECT * FROM blobs
+;
+\xAA1199
+\xAA1199aa1199
+\xAA1199aa1199aa1199
+
+# Insert invalid hex strings (invalid hex chars: G, H, I)
+;
+INSERT INTO blobs VALUES('\xGA\xFF\xAA')
+
+# Insert invalid hex strings (odd # of chars)
+;
+INSERT INTO blobs VALUES('\xA')
+
+;
+INSERT INTO blobs VALUES('\xAA\xA')
+
+;
+INSERT INTO blobs VALUES('blablabla\x')
+
+;
+checkpoint
+
+;
+SELECT lower(compression)='${compression}' FROM pragma_storage_info('blobs') WHERE segment_type ILIKE 'BLOB' LIMIT 1
+;
+1
+
+;
+CREATE TABLE blob_empty (b BYTEA);
+
+;
+INSERT INTO blob_empty VALUES(''), (''::BLOB)
+
+;
+INSERT INTO blob_empty VALUES(NULL), (NULL::BLOB)
+
+;
+SELECT * FROM blob_empty
+;
+(empty)
+(empty)
+NULL
+NULL
+
+# FSST will get skipped for only empty/null strings
+;
+SELECT lower(compression)!='fsst' FROM pragma_storage_info('blob_empty') WHERE segment_type ILIKE 'BLOB' LIMIT 1
+;
+1
+
+;
+DROP TABLE blobs;
+
+;
+DROP TABLE blob_empty;
+
+endloop
+
+endloop

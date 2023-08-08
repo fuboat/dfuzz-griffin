@@ -1,0 +1,17 @@
+# name: test/fuzzer/pedro/limit_on_any_subquery.test
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+SELECT 1 WHERE 1 < ANY(SELECT 2 LIMIT 0%);
+;
+
+
+;
+CREATE TABLE test (x INT);
+
+;
+SELECT 1 WHERE 1 < ANY(SELECT 2 FROM test);
+;

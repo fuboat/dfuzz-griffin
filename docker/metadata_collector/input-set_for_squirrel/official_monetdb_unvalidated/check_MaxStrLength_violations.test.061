@@ -1,0 +1,3 @@
+
+SELECT '"sys"."function_languages"."language_keyword"' as full_col_nm, 20 as max_allowed_length, length("language_keyword") as data_length, t."language_keyword" as data_value FROM "sys"."function_languages" t WHERE "language_keyword" IS NOT NULL AND length("language_keyword") > (select type_digits from sys._columns where name = 'language_keyword' and table_id in (select id from tables where name = 'function_languages' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

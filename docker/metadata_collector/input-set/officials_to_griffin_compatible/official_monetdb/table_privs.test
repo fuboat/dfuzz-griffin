@@ -1,0 +1,69 @@
+;
+CREATE USER my_user with password 'p1' name 'User with role' schema sys
+
+;
+CREATE USER my_user2 with password 'p2' name 'User without role' schema sys
+
+;
+CREATE SCHEMA my_schema
+
+;
+CREATE table my_schema.test (i int, b bigint)
+
+;
+GRANT SELECT on table my_schema.test to my_user
+
+;
+GRANT INSERT on table my_schema.test to my_user
+
+;
+GRANT UPDATE on table my_schema.test to my_user
+
+;
+GRANT DELETE on table my_schema.test to my_user
+
+@connection(id=user1, username=my_user, password=p1)
+;
+select * from my_schema.test
+;
+
+@connection(id=user1)
+;
+insert into my_schema.test values(1,1)
+
+@connection(id=user1)
+;
+update my_schema.test set b = 2
+
+@connection(id=user1)
+;
+delete from my_schema.test
+
+@connection(id=user2, username=my_user2, password=p2)
+;
+select * from my_schema.test
+
+@connection(id=user2)
+;
+insert into my_schema.test values(1,1)
+
+@connection(id=user2)
+;
+update my_schema.test set b = 2
+
+@connection(id=user2)
+;
+delete from my_schema.test
+
+;
+drop table my_schema.test
+
+;
+drop schema my_schema
+
+;
+drop user my_user
+
+;
+drop user my_user2
+

@@ -1,0 +1,32 @@
+# name: test/sql/copy/parquet/test_parquet_duplicate_columns.test
+# group: [parquet]
+
+require parquet
+
+;
+COPY (SELECT 1 as a, 2 as a, 3 as a) TO '__TEST_DIR__/dupe_cols.parquet';
+
+# The duplicate column(s) get `:{index}` appended to it
+;
+SELECT a, "a:1", "a:2" FROM '__TEST_DIR__/dupe_cols.parquet';
+;
+1	2	3
+
+# Original names are not preserved if a dupe appears first
+;
+COPY (SELECT 1 as a, 2 as a, 3 as "a:1") TO '__TEST_DIR__/dupe_cols.parquet';
+
+# original 'a:1' is renamed to 'a:2'
+;
+SELECT a, "a:1", "a:1:1" FROM '__TEST_DIR__/dupe_cols.parquet';
+;
+1	2	3
+
+;
+COPY (SELECT 1 as a, 3 as "a:1", 2 as a) TO '__TEST_DIR__/dupe_cols.parquet';
+
+# Here the name is preserved, because it appears before the dupe
+;
+SELECT a, "a:1", "a:2" FROM '__TEST_DIR__/dupe_cols.parquet';
+;
+1	3	2

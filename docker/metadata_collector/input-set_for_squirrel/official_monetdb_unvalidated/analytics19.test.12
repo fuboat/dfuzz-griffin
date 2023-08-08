@@ -1,0 +1,6 @@
+
+select avg(aa) over (order by bb rows between 5 preceding and 0 following),
+       avg(aa) over (order by bb rows between 5 preceding and 2 following),
+       avg(aa) over (partition by bb order by bb rows between 5 preceding and 0 following),
+       avg(aa) over (partition by bb order by bb rows between 5 preceding and 2 following) from analytics
+;

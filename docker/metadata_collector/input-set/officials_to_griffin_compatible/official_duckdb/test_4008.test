@@ -1,0 +1,21 @@
+# name: test/issues/general/test_4008.test
+# description: Issue 4008: ANY/ALL without comparison operators
+# group: [general]
+
+;
+PRAGMA enable_verification;
+
+;
+select 1 - any(select 1);
+
+;
+select 1 = all(select 1);
+;
+1
+
+;
+select 1 where 2 + all(select 2);
+
+;
+select 1 where 2 > any(select 2);
+;

@@ -1,0 +1,152 @@
+;
+b:= json.isvalid("{}")
+
+;
+io.print(b)
+;
+true
+
+;
+b:= json.isvalid("{}  ")
+
+;
+io.print(b)
+;
+true
+
+;
+b:= json.isvalid("{")
+
+;
+io.print(b)
+;
+false
+
+;
+b:= json.isvalid("}")
+
+;
+io.print(b)
+;
+false
+
+;
+b:= json.isvalid("{}  }")
+
+;
+io.print(b)
+;
+false
+
+;
+b:= json.isvalid("{}  }[1]")
+
+;
+io.print(b)
+;
+false
+
+;
+b:= json.isvalid("{\"null\": null}")
+
+;
+io.print(b)
+;
+true
+
+;
+b:= json.isvalid("{[}]")
+
+;
+io.print(b)
+;
+false
+
+;
+b:= json.isvalid("{:1}")
+
+;
+io.print(b)
+;
+false
+
+;
+b:= json.isvalid("{\"k\"}")
+
+;
+io.print(b)
+;
+false
+
+;
+b:= json.isvalid("{\"k\" :}")
+
+;
+io.print(b)
+;
+false
+
+;
+b:= json.isvalid("{\"f1\"::1")
+
+;
+io.print(b)
+;
+false
+
+;
+b:= json.isvalid("{\"f1\":1,\"f2\":2} ")
+
+;
+io.print(b)
+;
+true
+
+;
+b:= json.isvalid("{\"f1\":1,\"f2\":2")
+
+;
+io.print(b)
+;
+false
+
+;
+b:= json.isvalid("{\"f1\":{\"f12\":3},\"f2\":[2,3,4]}")
+
+;
+io.print(b)
+;
+true
+
+;
+b:= json.isvalid("[ ]")
+
+;
+io.print(b)
+;
+true
+
+;
+b:= json.isvalid("[1,\"f2\", 2]")
+
+;
+io.print(b)
+;
+true
+
+;
+b:= json.isvalid("[1 , 2 ]")
+
+;
+io.print(b)
+;
+true
+
+;
+b:= json.isvalid("[\"\\/\" , 2 ]")
+
+;
+io.print(b)
+;
+true
+

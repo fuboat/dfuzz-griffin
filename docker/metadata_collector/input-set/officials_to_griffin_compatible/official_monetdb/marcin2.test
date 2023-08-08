@@ -1,0 +1,115 @@
+;
+start transaction
+
+;
+create table t3(id int, val int)
+
+;
+insert into t3 values(2,6)
+
+;
+insert into t3 values(2,NULL)
+
+;
+insert into t3 values(2,5)
+
+;
+insert into t3 values(1,NULL)
+
+;
+insert into t3 values(1,5)
+
+;
+insert into t3 values(1,6)
+
+;
+insert into t3 values(NULL,5)
+
+;
+insert into t3 values(NULL,6)
+
+;
+insert into t3 values(NULL,NULL)
+
+;
+commit
+
+;
+select val from t3 order by val
+;
+5
+5
+5
+6
+6
+6
+NULL
+NULL
+NULL
+
+;
+select id from t3 order by id
+;
+1
+1
+1
+2
+2
+2
+NULL
+NULL
+NULL
+
+;
+select * from t3 order by val,id
+;
+1
+5
+1
+6
+1
+NULL
+2
+5
+2
+6
+2
+NULL
+NULL
+5
+NULL
+6
+NULL
+NULL
+
+;
+select * from t3 order by id,val
+;
+1
+5
+1
+6
+1
+NULL
+2
+5
+2
+6
+2
+NULL
+NULL
+5
+NULL
+6
+NULL
+NULL
+
+;
+select sum(*) from t3
+
+;
+select sum(*),val from t3 group by val 
+
+;
+drop table t3
+

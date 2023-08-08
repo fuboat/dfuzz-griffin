@@ -1,0 +1,9 @@
+
+create function get_production_type (id_production integer)
+returns varchar(32)
+  return
+    select t.production_steps
+    from   production as p,
+           production_type as t
+    where  t.production_type_id = p.production_type_id
+    and    p.production_id = id_production;

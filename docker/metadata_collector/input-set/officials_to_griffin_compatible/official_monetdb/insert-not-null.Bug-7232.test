@@ -1,0 +1,40 @@
+;
+CREATE TABLE test(k int NOT NULL)
+
+;
+START TRANSACTION
+
+@connection(id=2, username=monetdb, password=monetdb)
+;
+START TRANSACTION
+
+;
+INSERT INTO test VALUES (1)
+
+@connection(id=2)
+;
+INSERT INTO test VALUES (2)
+
+;
+COMMIT
+
+@connection(id=2)
+;
+COMMIT
+
+;
+SELECT k FROM test
+;
+1
+2
+
+@connection(id=2)
+;
+SELECT k FROM test
+;
+1
+2
+
+;
+DROP TABLE test
+

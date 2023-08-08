@@ -1,0 +1,95 @@
+;
+start transaction
+
+;
+create schema s1
+
+;
+CREATE USER u1 WITH PASSWORD '1' NAME 'u1' SCHEMA s1
+
+;
+CREATE FUNCTION s1.f1(a int) RETURNS INT BEGIN RETURN 10 + a; END
+
+;
+CREATE FUNCTION s1.f1(a int, b int) RETURNS INT BEGIN RETURN b + a; END
+
+;
+CREATE FUNCTION s1.f1() RETURNS INT BEGIN RETURN 10; END
+
+;
+commit
+
+@connection(id=tc, username=u1, password=1)
+;
+SELECT s1.f1()
+
+@connection(id=tc)
+;
+SELECT s1.f1(1)
+
+@connection(id=tc)
+;
+SELECT s1.f1(cast(1 as int))
+
+@connection(id=tc)
+;
+SELECT s1.f1(1, 2)
+
+@connection(id=tc)
+;
+CALL sys.clearrejects()
+
+;
+GRANT EXECUTE ON FUNCTION s1.f1 TO u1
+
+;
+GRANT EXECUTE ON FUNCTION s1.f1() TO u1
+
+@connection(id=tc)
+;
+SELECT s1.f1()
+;
+10
+
+@connection(id=tc)
+;
+SELECT s1.f1(1)
+
+@connection(id=tc)
+;
+SELECT s1.f1(cast(1 as int))
+
+;
+REVOKE EXECUTE ON FUNCTION s1.f1() FROM u1
+
+@connection(id=tc)
+;
+SELECT s1.f1()
+
+;
+GRANT EXECUTE ON FUNCTION s1.f1(int) TO u1
+
+@connection(id=tc)
+;
+SELECT s1.f1(1)
+;
+11
+
+@connection(id=tc)
+;
+SELECT s1.f1(cast(1 as int))
+;
+11
+
+;
+start transaction
+
+;
+drop user u1
+
+;
+drop schema s1 cascade
+
+;
+commit
+

@@ -1,0 +1,37 @@
+# name: test/sql/upsert/upsert_unique_null.test
+# group: [upsert]
+
+;
+pragma enable_verification;
+
+;
+create or replace table tbl (
+	a integer unique,
+	b integer
+);
+
+;
+insert into tbl VALUES (3,2), (1,3);
+
+;
+insert into tbl(b) VALUES (5) ON CONFLICT (a) DO UPDATE SET b = 8;
+
+# UNIQUE can be NULL, PRIMARY KEY can't be
+;
+select * from tbl;
+;
+3	2
+1	3
+NULL	5
+
+;
+insert into tbl(b) VALUES (5) ON CONFLICT (a) DO UPDATE SET b = 8;
+
+# And NULL does not take part in the UNIQUE Index, so it does not activate the ON CONFLICT clause
+;
+select * from tbl;
+;
+3	2
+1	3
+NULL	5
+NULL	5

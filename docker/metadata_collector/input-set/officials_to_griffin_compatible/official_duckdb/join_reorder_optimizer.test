@@ -1,0 +1,67 @@
+# name: test/optimizer/join_reorder_optimizer.test
+# description: Make sure we can emit a vaild join order by DPhyp if hypergraph is connected
+# group: [optimizer]
+
+;
+CREATE TABLE t1(c1 int, c2 int, c3 int, c4 int)
+
+;
+INSERT INTO t1 VALUES (1, 1, 1, 1)
+
+;
+INSERT INTO t1 VALUES (1, 1, 1, 1)
+
+;
+CREATE TABLE t2 AS SELECT * FROM t1
+
+;
+INSERT INTO t2 VALUES (1, 1, 1, 1)
+
+;
+CREATE TABLE t3 AS SELECT * FROM t2
+
+;
+INSERT INTO t2 VALUES (1, 1, 1, 1)
+
+;
+CREATE TABLE t4 AS SELECT * FROM t3
+
+;
+INSERT INTO t2 VALUES (1, 1, 1, 1)
+
+;
+PRAGMA debug_force_no_cross_product=true
+
+;
+EXPLAIN 
+SELECT 
+  COUNT(*) 
+FROM 
+  t1, t2, t3, t4 
+WHERE 
+  t1.c1 = t2.c1 AND 
+  t2.c2 = t3.c2 AND 
+  t3.c3 = t4.c3
+
+;
+EXPLAIN 
+SELECT 
+  COUNT(*) 
+FROM 
+  t1, t2, t3, t4 
+WHERE 
+  t1.c1 = t2.c1 AND 
+  t2.c2 = t3.c2 AND 
+  t3.c3 = t4.c3 AND 
+  t4.c4 = t1.c4
+
+;
+EXPLAIN 
+SELECT 
+  COUNT(*) 
+FROM 
+  t1, t2, t3, t4 
+WHERE 
+  t1.c1 = t2.c1 AND 
+  t2.c2 = t3.c2 AND 
+  t1.c1 + t2.c2 + t3.c3= 3 * t4.c4

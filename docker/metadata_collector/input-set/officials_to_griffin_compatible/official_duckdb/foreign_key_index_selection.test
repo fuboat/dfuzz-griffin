@@ -1,0 +1,37 @@
+# name: test/issues/fuzz/foreign_key_index_selection.test
+# description: Issue #3352: String null pointer in foreign key
+# group: [fuzz]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE s1(t0 INTEGER, a TEXT, b TEXT);
+
+# key does not exist
+;
+CREATE TABLE c2(c0 INTEGER, c1 INTEGER UNIQUE, FOREIGN KEY (c0) REFERENCES s1(tz));
+
+# key does not have an index on it
+;
+CREATE TABLE c2(c0 INTEGER, c1 INTEGER UNIQUE, FOREIGN KEY (c0) REFERENCES s1(t0));
+
+;
+CREATE TABLE s2(t0 INTEGER, a TEXT, b TEXT, UNIQUE (t0, a));
+
+# key does not have an index on it
+;
+CREATE TABLE c2(c0 INTEGER, c1 INTEGER UNIQUE, FOREIGN KEY (c0) REFERENCES s2(t0));
+
+# this works
+;
+CREATE TABLE s3(t0 INTEGER UNIQUE, a TEXT, b TEXT, UNIQUE (t0, a));
+
+;
+CREATE TABLE c2(c0 INTEGER, c1 INTEGER UNIQUE, FOREIGN KEY (c0) REFERENCES s3(t0));
+
+;
+INSERT INTO s3 VALUES (1, 'a', 'b');
+
+;
+INSERT INTO c2 VALUES (1, 2);

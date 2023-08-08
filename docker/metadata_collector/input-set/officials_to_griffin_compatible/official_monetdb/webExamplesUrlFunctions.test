@@ -1,0 +1,108 @@
+;
+drop table if exists urlt
+
+;
+create table urlt (c url)
+
+;
+insert into urlt values ('https://me@www.monetdb.org:458/Doc/Abc.html?lang=nl&sort=asc#example')
+
+;
+select c from urlt
+;
+https://me@www.monetdb.org:458/Doc/Abc.html?lang=nl&sort=asc#example
+
+;
+select sys.getanchor(c) from urlt
+;
+example
+
+;
+select sys.getbasename(c) from urlt
+;
+Abc
+
+;
+select sys.getcontext(c) from urlt
+;
+/Doc/Abc.html
+
+;
+select sys.getdomain(c) from urlt
+;
+org
+
+;
+select sys.getextension(c) from urlt
+;
+html
+
+;
+select sys.getfile(c) from urlt
+;
+Abc.html
+
+;
+select sys.gethost(c) from urlt
+;
+www.monetdb.org
+
+;
+select sys.getport(c) from urlt
+;
+458
+
+;
+select sys.getprotocol(c) from urlt
+;
+https
+
+;
+select sys.getquery(c) from urlt
+;
+lang=nl&sort=asc
+
+;
+select sys.getroboturl(c) from urlt
+;
+https://me@www.monetdb.org:458/robots.txt
+
+;
+select sys.getuser(c) from urlt
+;
+me
+
+;
+select sys.isaurl(c) from urlt
+;
+1
+
+;
+select sys.newurl('https', 'usr@www.a.com:123', 'docs/index.html')
+;
+https://usr@www.a.com:123/docs/index.html
+
+;
+select sys.newurl('https', 'www.a.com', 5567, 'docs/index.html')
+;
+https://www.a.com:5567/docs/index.html
+
+# new Sep2022 function: sys.url_extract_host(url string, no_www bool)
+;
+select sys.url_extract_host(c, false) from urlt
+;
+www.monetdb.org
+
+;
+select sys.url_extract_host(c, true) from urlt
+;
+monetdb.org
+
+;
+select sys.url_extract_host('this is not a www.url.com/pliant string', true)
+;
+NULL
+
+;
+drop table if exists urlt
+

@@ -1,0 +1,13 @@
+
+SELECT COALESCE(products."description", 'all_products') AS "description",
+       COALESCE(sale_day, 'all_days') AS sale_day,
+       CAST(totals.total AS DECIMAL (12,4))
+FROM (
+    SELECT productid, sale_day, SUM(units * price) AS total
+    FROM products
+    LEFT JOIN sales ON sales.productid = products.id
+    GROUP BY ROLLUP(productid, sale_day)
+) AS totals
+LEFT JOIN products ON products.id = totals.productid
+ORDER BY sale_day NULLS LAST, productid NULLS LAST
+;

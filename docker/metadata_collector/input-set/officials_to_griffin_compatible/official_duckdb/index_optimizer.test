@@ -1,0 +1,43 @@
+# name: test/optimizer/index_optimizer.test
+# description: Test Optimizer uses indexes on point queries
+# group: [optimizer]
+
+;
+PRAGMA explain_output = OPTIMIZED_ONLY;
+
+;
+CREATE TABLE integers(i INTEGER, j INTEGER)
+
+;
+insert into integers values (1,1), (2,2), (3,3)
+
+# Test single column
+
+;
+create index i_index on integers(i);
+
+;
+EXPLAIN SELECT i FROM integers  where i = 1
+;
+logical_opt	<REGEX>:.*INDEX_SCAN.*
+
+;
+drop index i_index
+
+# Test more complex expression
+
+;
+create index i_index on integers using art((i+j))
+
+;
+EXPLAIN SELECT i FROM integers  where i+j = 2
+;
+logical_opt	<REGEX>:.*INDEX_SCAN.*
+
+;
+SELECT i FROM integers  where i+j = 2
+;
+1
+
+;
+drop index i_index

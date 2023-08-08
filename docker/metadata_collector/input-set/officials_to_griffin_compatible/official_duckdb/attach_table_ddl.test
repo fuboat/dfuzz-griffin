@@ -1,0 +1,110 @@
+# name: test/sql/attach/attach_table_ddl.test
+# description: Test various DDL statements on an attached database
+# group: [attach]
+
+require skip_reload
+
+;
+PRAGMA enable_verification
+
+;
+ATTACH DATABASE ':memory:' AS new_database;
+
+;
+CREATE SCHEMA new_database.s1;
+
+foreach prefix new_database.s1 new_database
+
+;
+CREATE TABLE ${prefix}.integers(i INTEGER)
+
+# insert
+;
+INSERT INTO ${prefix}.integers VALUES (42);
+
+;
+SELECT * FROM ${prefix}.integers
+;
+42
+
+# update
+;
+UPDATE ${prefix}.integers SET i=i+1
+;
+1
+
+;
+SELECT * FROM ${prefix}.integers
+;
+43
+
+# delete
+;
+DELETE FROM ${prefix}.integers WHERE i=43
+;
+1
+
+;
+SELECT COUNT(*) FROM ${prefix}.integers
+;
+0
+
+# alter table statements
+
+# add column
+;
+ALTER TABLE ${prefix}.integers ADD COLUMN j VARCHAR
+
+;
+INSERT INTO ${prefix}.integers VALUES (1, 'T100');
+
+;
+SELECT * FROM ${prefix}.integers
+;
+1	T100
+
+# alter type
+;
+ALTER TABLE ${prefix}.integers ALTER j TYPE INT USING REPLACE(j, 'T', '')::INT
+
+;
+SELECT * FROM ${prefix}.integers
+;
+1	100
+
+# drop column
+;
+ALTER TABLE ${prefix}.integers DROP COLUMN j
+
+;
+SELECT * FROM ${prefix}.integers
+;
+1
+
+# rename column
+;
+ALTER TABLE ${prefix}.integers RENAME COLUMN i TO k
+
+;
+SELECT k FROM ${prefix}.integers
+;
+1
+
+# drop table
+;
+DROP TABLE ${prefix}.integers
+
+# rename table
+;
+CREATE TABLE ${prefix}.t1(i INTEGER)
+
+;
+ALTER TABLE ${prefix}.t1 RENAME TO t2
+
+;
+SELECT * FROM ${prefix}.t2
+
+;
+DROP TABLE ${prefix}.t2
+
+endloop

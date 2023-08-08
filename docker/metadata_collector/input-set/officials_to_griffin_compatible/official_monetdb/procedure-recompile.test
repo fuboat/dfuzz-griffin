@@ -1,0 +1,51 @@
+;
+create table x (a int)
+
+;
+insert into x values (1),(2)
+
+;
+create procedure myproc() begin insert into x values (3); end
+
+;
+select a from x
+;
+1
+2
+
+;
+call myproc()
+
+;
+select a from x
+;
+1
+2
+3
+
+;
+alter table x add constraint mycon primary key(a)
+
+;
+select a from x
+;
+1
+2
+3
+
+;
+call myproc()
+
+;
+select a from x
+;
+1
+2
+3
+
+;
+drop procedure myproc
+
+;
+drop table x
+

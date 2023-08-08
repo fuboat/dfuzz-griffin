@@ -1,0 +1,3 @@
+
+SELECT '"sys"."range_partitions"."minimum"' as full_col_nm, 2048 as max_allowed_length, length("minimum") as data_length, t."minimum" as data_value FROM "sys"."range_partitions" t WHERE "minimum" IS NOT NULL AND length("minimum") > (select type_digits from sys._columns where name = 'minimum' and table_id in (select id from tables where name = 'range_partitions' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

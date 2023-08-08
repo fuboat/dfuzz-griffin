@@ -1,0 +1,36 @@
+# name: test/sql/generated_columns/virtual/primary_key.test
+# description: Test generated columns with the PRIMARY KEY constraint
+# group: [virtual]
+
+;
+PRAGMA enable_verification
+
+# Not supported appended to the column definition
+;
+CREATE TABLE unit (
+	price INTEGER,
+	amount_sold AS (price) PRIMARY KEY,
+);
+
+# Also not as a column list
+;
+CREATE TABLE unit (
+	price INTEGER,
+	amount_sold AS (price),
+	PRIMARY KEY (amount_sold),
+);
+
+# Show that proper PRIMARY KEY constraints still work when mixed in when generated columns
+;
+CREATE TABLE tbl (
+	gen1 AS (price),
+	gen2 AS (price),
+	price INTEGER PRIMARY KEY
+);
+
+;
+INSERT INTO tbl VALUES (5);
+
+# Violates primary key constraint
+;
+INSERT INTO tbl VALUES (5);

@@ -1,0 +1,80 @@
+;
+select * from sys.querylog_history
+;
+
+;
+select * from sys.querylog_catalog
+;
+
+;
+select * from sys.querylog_calls
+;
+
+;
+call querylog_enable()
+
+;
+select 1
+;
+1
+
+;
+select owner, query, pipe, plan from sys.querylog_catalog
+;
+monetdb
+select 1@;
+default_pipe
+user.main
+monetdb
+select owner, query, pipe, plan from sys.querylog_catalog@;
+default_pipe
+user.main
+
+;
+select arguments, tuples from sys.querylog_calls
+;
+function user.main():void;
+1
+function user.main():void;
+4
+
+;
+select owner, query, pipe, plan, arguments, tuples from sys.querylog_history
+;
+monetdb
+select 1@;
+default_pipe
+user.main
+function user.main():void;
+1
+monetdb
+select arguments, tuples from sys.querylog_calls@;
+default_pipe
+user.main
+function user.main():void;
+2
+monetdb
+select owner, query, pipe, plan from sys.querylog_catalog@;
+default_pipe
+user.main
+function user.main():void;
+4
+
+;
+call querylog_disable()
+
+;
+call sys.querylog_empty()
+
+;
+select * from sys.querylog_history
+;
+
+;
+select * from sys.querylog_calls
+;
+
+;
+select * from sys.querylog_catalog
+;
+

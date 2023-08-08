@@ -39,6 +39,10 @@ COPY --from=griffin_monetdb_aflpp    /root/bin_aflpp    /root/bin_aflpp
 
 COPY scripts        /workspace/scripts
 COPY configs        /workspace/configs
+
+RUN apt update
+RUN apt -y install libyaml-cpp-dev
+
 COPY --from=griffin_base_ex     /workspace      /workspace
 
 ENV GRIFFIN_CONTAINER=1

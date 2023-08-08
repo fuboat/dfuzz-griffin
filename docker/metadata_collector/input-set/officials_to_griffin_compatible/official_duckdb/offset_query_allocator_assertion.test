@@ -1,0 +1,16 @@
+# name: test/fuzzer/pedro/offset_query_allocator_assertion.test
+# description: Issue #4576: OFFSET query taking too long
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE t0 (c0 INT, c1 INT);
+
+;
+INSERT INTO t0 (VALUES (1, 1),(2, 2),(3, 3));
+
+;
+SELECT c0 FROM t0 OFFSET 42949672960;
+;

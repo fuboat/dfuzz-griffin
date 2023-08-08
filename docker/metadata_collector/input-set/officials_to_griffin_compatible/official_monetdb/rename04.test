@@ -1,0 +1,115 @@
+;
+create table "trychangeme" (something int)
+
+;
+insert into "trychangeme" values (1)
+
+;
+start transaction
+
+;
+insert into "trychangeme" values (2)
+
+;
+select "something" from "trychangeme"
+;
+1
+2
+
+;
+alter table "trychangeme" rename to "anothername"
+
+;
+select "something" from "anothername"
+;
+1
+2
+
+;
+select "name" from sys.tables where "name" in ('trychangeme', 'anothername')
+;
+anothername
+
+;
+insert into "anothername" values (3)
+
+;
+select "something" from "anothername"
+;
+1
+2
+3
+
+;
+savepoint sp1
+
+;
+insert into "anothername" values (4)
+
+;
+select "something" from "anothername"
+;
+1
+2
+3
+4
+
+;
+alter table "anothername" rename column "something" to "somethingelse"
+
+;
+select "somethingelse" from "anothername"
+;
+1
+2
+3
+4
+
+;
+select "name" from sys.columns where "table_id" in (select "id" from sys.tables where "name" = 'anothername')
+;
+somethingelse
+
+;
+rollback to savepoint sp1
+
+;
+insert into "anothername" values (5)
+
+;
+select "something" from "anothername"
+;
+1
+2
+3
+5
+
+;
+select "name" from sys.columns where "table_id" in (select "id" from sys.tables where "name" = 'anothername')
+;
+something
+
+;
+rollback
+
+;
+select "name" from sys.tables where "name" in ('trychangeme', 'anothername')
+;
+trychangeme
+
+;
+insert into "trychangeme" values (6)
+
+;
+select "something" from "trychangeme"
+;
+1
+6
+
+;
+drop table "trychangeme"
+
+;
+select "name" from sys.tables where "name" in ('trychangeme', 'anothername')
+;
+

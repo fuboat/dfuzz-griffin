@@ -1,0 +1,18 @@
+
+CREATE FUNCTION fGetNearbyObjAllEq (ra float, "dec" float, r float)
+RETURNS TABLE (
+    objID bigint,
+    run int ,
+    camcol int ,
+    field int ,
+    rerun int ,
+    type int ,
+    mode tinyint ,
+    cx float ,
+    cy float ,
+    cz float ,
+    htmID bigint,
+    distance float		
+  ) 
+BEGIN
+	DECLARE d2r float, nx float,ny float,nz float ;

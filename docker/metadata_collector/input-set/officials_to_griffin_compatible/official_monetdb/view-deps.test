@@ -1,0 +1,33 @@
+;
+create table fine(y int, z int)
+
+;
+start transaction
+
+@connection(id=2, username=monetdb, password=monetdb)
+;
+start transaction
+
+;
+alter table fine drop column y
+
+@connection(id=2)
+;
+create view myv7(a,b) as select y, z from sys.fine
+
+;
+commit
+
+@connection(id=2)
+;
+commit
+
+@connection(id=2)
+;
+select * from myv7
+;
+
+@connection(id=2)
+;
+drop table fine
+

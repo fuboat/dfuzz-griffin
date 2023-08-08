@@ -1,0 +1,9 @@
+# name: test/fuzzer/afl/invalid_foreign_key.test
+# description: Foreign key without primary/unique key counterpart
+# group: [afl]
+
+;
+PRAGMA enable_verification
+
+;
+create table y(y int, foreign key (y) references y(y));

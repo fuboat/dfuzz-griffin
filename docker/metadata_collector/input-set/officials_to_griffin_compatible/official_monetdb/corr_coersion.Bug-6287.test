@@ -1,0 +1,35 @@
+;
+CREATE TABLE x ( a DOUBLE , b DOUBLE )
+
+;
+INSERT INTO x VALUES (1.0,2.0)
+
+;
+INSERT INTO x VALUES (2.0,3.0)
+
+;
+SELECT * FROM x
+;
+1.000
+2.000
+2.000
+3.000
+
+;
+SELECT CORR( a , b ) FROM x
+;
+1.000
+
+;
+SELECT CORR( a , CAST( b AS INTEGER ) ) FROM x
+;
+1.000
+
+;
+SELECT CORR( CAST( a AS INTEGER ) , b ) FROM x
+;
+1.000
+
+;
+drop table x
+

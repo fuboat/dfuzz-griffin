@@ -1,0 +1,89 @@
+# name: test/sql/vacuum/test_analyze.test
+# description: Test ANALYZE statement
+# group: [vacuum]
+
+# need this, else the distinct stats sampling is different
+require vector_size 1024
+
+require skip_reload
+
+;
+analyze
+
+;
+vacuum
+
+;
+vacuum test
+
+;
+analyze test
+
+;
+create table test (i int, j int)
+
+;
+analyze test
+
+;
+create view testview as select * from test
+
+;
+analyze testview
+
+;
+insert into test select range % 5000, range % 5000 from range(10000)
+
+# inaccurate approx unique due to sampling
+;
+select stats(i) from test limit 1
+;
+[Min: 0, Max: 4999][Has Null: false, Has No Null: true][Approx Unique: 9435]
+
+;
+select stats(j) from test limit 1
+;
+[Min: 0, Max: 4999][Has Null: false, Has No Null: true][Approx Unique: 9435]
+
+# we enable verify_parallelism only for ANALYZE
+;
+pragma verify_parallelism
+
+;
+analyze test(i)
+
+;
+pragma disable_verify_parallelism
+
+# i is more accurate now
+;
+select stats(i) from test limit 1
+;
+[Min: 0, Max: 4999][Has Null: false, Has No Null: true][Approx Unique: 5080]
+
+# j is not yet accurate
+;
+select stats(j) from test limit 1
+;
+[Min: 0, Max: 4999][Has Null: false, Has No Null: true][Approx Unique: 9435]
+
+# now we analyze the whole table
+;
+pragma verify_parallelism
+
+;
+analyze test
+
+;
+pragma disable_verify_parallelism
+
+# both i and j should be more accurate
+;
+select stats(i) from test limit 1
+;
+[Min: 0, Max: 4999][Has Null: false, Has No Null: true][Approx Unique: 5080]
+
+;
+select stats(j) from test limit 1
+;
+[Min: 0, Max: 4999][Has Null: false, Has No Null: true][Approx Unique: 5080]

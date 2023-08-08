@@ -1,0 +1,267 @@
+;
+create table bigtable2882 (i int)
+
+;
+insert into bigtable2882 values (1)
+
+;
+select count(*) from bigtable2882
+;
+1
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+2
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+4
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+8
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+16
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+32
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+64
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+128
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+256
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+512
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+1024
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+2048
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+4096
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+8192
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+16384
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+32768
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+65536
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+131072
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+262144
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+524288
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+1048576
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+2097152
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+4194304
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+8388608
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+16777216
+
+;
+insert into bigtable2882 (select * from bigtable2882)
+
+;
+select count(*) from bigtable2882
+;
+33554432
+
+;
+create table test2882(id bigint)
+
+;
+insert into test2882(id) SELECT ROW_NUMBER () OVER () FROM bigtable2882 limit 20000000
+
+;
+select count(*) from test2882
+;
+20000000
+
+;
+select * from test2882 where id = 1
+;
+1
+
+;
+select * from test2882 where id = 20000000
+;
+20000000
+
+;
+select * from test2882 where id in (1, 20000000)
+;
+1
+20000000
+
+;
+delete from test2882 where id = 1
+
+;
+delete from test2882 where id = 20000000
+
+;
+select count(*) from test2882
+;
+19999998
+
+;
+select * from test2882 where id = 1
+;
+
+;
+select * from test2882 where id = 20000000
+;
+
+;
+select * from test2882 where id in (1, 20000000)
+;
+
+;
+drop table bigtable2882
+
+;
+drop table test2882
+

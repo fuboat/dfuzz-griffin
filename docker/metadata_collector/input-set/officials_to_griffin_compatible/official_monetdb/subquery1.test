@@ -1,0 +1,342 @@
+;
+CREATE TABLE integers(i INTEGER)
+
+;
+INSERT INTO integers VALUES (1), (2), (3), (NULL)
+
+;
+SELECT * FROM integers WHERE i=(SELECT 1)
+;
+1
+
+;
+SELECT * FROM integers WHERE i=(SELECT SUM(1))
+;
+1
+
+;
+SELECT * FROM integers WHERE i=(SELECT MIN(i) FROM integers)
+;
+1
+
+;
+SELECT * FROM integers WHERE i=(SELECT MAX(i) FROM integers)
+;
+3
+
+;
+SELECT *, (SELECT MAX(i) FROM integers) FROM integers ORDER BY i
+;
+1
+3
+2
+3
+3
+3
+NULL
+3
+
+;
+SELECT (SELECT 42) AS k, MAX(i) FROM integers GROUP BY k
+;
+42
+3
+
+;
+SELECT i, MAX((SELECT 42)) FROM integers GROUP BY i ORDER BY i
+;
+1
+42
+2
+42
+3
+42
+NULL
+42
+
+;
+SELECT (SELECT * FROM integers WHERE i>10) FROM integers
+;
+NULL
+NULL
+NULL
+NULL
+
+;
+SELECT * FROM integers WHERE i=(SELECT i FROM integers WHERE i IS NOT NULL ORDER BY i)
+
+;
+SELECT * FROM integers WHERE i=(SELECT i FROM integers WHERE i IS NOT NULL ORDER BY i LIMIT 1)
+
+;
+SELECT * FROM integers WHERE i=(SELECT 1, 2)
+
+;
+SELECT * FROM integers WHERE i=(SELECT i, i + 2 FROM integers)
+
+;
+SELECT * FROM integers WHERE EXISTS (SELECT 1, 2)
+;
+1
+2
+3
+NULL
+
+;
+SELECT * FROM integers WHERE EXISTS (SELECT i, i + 2 FROM integers)
+;
+1
+2
+3
+NULL
+
+;
+SELECT (SELECT i FROM integers WHERE i=1)
+;
+1
+
+;
+SELECT * FROM integers WHERE i > (SELECT i FROM integers WHERE i=1)
+;
+2
+3
+
+;
+SELECT * FROM integers WHERE EXISTS(SELECT 1) ORDER BY i
+;
+1
+2
+3
+NULL
+
+;
+SELECT * FROM integers WHERE EXISTS(SELECT * FROM integers) ORDER BY i
+;
+1
+2
+3
+NULL
+
+;
+SELECT * FROM integers WHERE EXISTS(SELECT NULL) ORDER BY i
+;
+1
+2
+3
+NULL
+
+;
+SELECT * FROM integers WHERE NOT EXISTS(SELECT * FROM integers) ORDER BY i
+;
+
+;
+SELECT EXISTS(SELECT * FROM integers)
+;
+1
+
+;
+SELECT EXISTS(SELECT * FROM integers WHERE i>10)
+;
+0
+
+;
+SELECT EXISTS(SELECT * FROM integers), EXISTS(SELECT * FROM integers)
+;
+1
+1
+
+;
+SELECT EXISTS(SELECT * FROM integers) AND EXISTS(SELECT * FROM integers)
+;
+1
+
+;
+SELECT EXISTS(SELECT EXISTS(SELECT * FROM integers))
+;
+1
+
+;
+SELECT * FROM integers WHERE 1 IN (SELECT 1) ORDER BY i
+;
+1
+2
+3
+NULL
+
+;
+SELECT * FROM integers WHERE 1 IN (SELECT * FROM integers) ORDER BY i
+;
+1
+2
+3
+NULL
+
+;
+SELECT * FROM integers WHERE 1 IN (SELECT NULL) ORDER BY i
+;
+
+;
+SELECT 1 IN (SELECT NULL) FROM integers
+;
+NULL
+NULL
+NULL
+NULL
+
+;
+SELECT NULL IN (SELECT * FROM integers) FROM integers
+;
+NULL
+NULL
+NULL
+NULL
+
+;
+SELECT CAST(SUM(i) AS BIGINT) FROM integers WHERE 1 IN (SELECT * FROM integers)
+;
+6
+
+;
+SELECT (SELECT (SELECT (SELECT 42)))
+;
+42
+
+;
+SELECT (SELECT EXISTS(SELECT * FROM integers WHERE i>2)) FROM integers
+;
+1
+1
+1
+1
+
+;
+SELECT (SELECT MAX(i) FROM integers) AS k, CAST(SUM(i) AS BIGINT) FROM integers GROUP BY k
+;
+3
+6
+
+;
+SELECT i % 2 AS k, CAST(SUM(i) AS BIGINT) FROM integers GROUP BY k HAVING SUM(i) > (SELECT MAX(i) FROM integers)
+;
+1
+4
+
+;
+SELECT i FROM integers WHERE NOT(i IN (SELECT i FROM integers WHERE i>1))
+;
+1
+
+;
+SELECT (SELECT CAST(SUM(i) AS BIGINT) FROM integers), (SELECT 42)
+;
+6
+42
+
+;
+SELECT 1 FROM integers WHERE SUM(i) > 1
+
+;
+SELECT SUM(SUM(i)) FROM integers
+
+;
+SELECT i1.i FROM integers i1 WHERE i1.i >= (SELECT i1.i, i2.i FROM integers i2 WHERE i2.i > 1)
+
+;
+SELECT i1.i FROM integers i1 GROUP BY (SELECT SUM(i1.i) + i2.i FROM integers i2)
+
+;
+SELECT i1.i FROM integers i1 GROUP BY (SELECT i2.i FROM integers i2)
+
+;
+SELECT 1 FROM integers i1 GROUP BY (VALUES(1), (2))
+
+;
+SELECT 1 FROM integers i1 GROUP BY (VALUES(1,2,3))
+
+;
+SELECT (VALUES(1))
+;
+1
+
+;
+SELECT (VALUES(1),(2))
+
+;
+SELECT (VALUES(1,2,3))
+
+;
+SELECT i FROM integers ORDER BY (SELECT 1)
+;
+1
+2
+3
+NULL
+
+;
+SELECT i FROM integers ORDER BY (SELECT 2)
+
+;
+SELECT i FROM integers ORDER BY (SELECT -1)
+;
+1
+2
+3
+NULL
+
+;
+drop TABLE integers
+
+;
+CREATE TABLE strings(v VARCHAR(128))
+
+;
+INSERT INTO strings VALUES ('hello'), ('world'), (NULL)
+
+;
+SELECT NULL IN (SELECT * FROM strings)
+;
+NULL
+
+;
+SELECT 'hello' IN (SELECT * FROM strings)
+;
+1
+
+;
+SELECT 'bla' IN (SELECT * FROM strings)
+;
+NULL
+
+;
+SELECT 'bla' IN (SELECT * FROM strings WHERE v IS NOT NULL)
+;
+0
+
+;
+SELECT * FROM strings WHERE EXISTS(SELECT NULL)
+;
+NULL
+hello
+world
+
+;
+SELECT * FROM strings WHERE EXISTS(SELECT v FROM strings WHERE v='bla')
+;
+
+;
+SELECT (SELECT v FROM strings WHERE v='hello') FROM strings
+;
+hello
+hello
+hello
+
+;
+SELECT (SELECT v FROM strings WHERE v='bla') FROM strings
+;
+NULL
+NULL
+NULL
+
+;
+drop table strings
+

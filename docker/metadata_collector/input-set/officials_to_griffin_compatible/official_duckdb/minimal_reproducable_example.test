@@ -1,0 +1,34 @@
+# name: test/sql/upsert/minimal_reproducable_example.test
+# group: [upsert]
+
+;
+pragma enable_verification;
+
+# Create a table with 3 columns, 2 of which are indexed on
+;
+create or replace table tbl(
+	i integer PRIMARY KEY,
+	j integer UNIQUE,
+	k integer
+);
+
+# Add 3 rows
+;
+insert into tbl VALUES (1, 10, 1), (2, 20, 1), (3, 30, 2);
+
+;
+select * from tbl;
+;
+1	10	1
+2	20	1
+3	30	2
+
+;
+insert into tbl VALUES (3,5,1) ON CONFLICT (i) DO UPDATE SET k = k + excluded.k;
+
+;
+select * from tbl;
+;
+1	10	1
+2	20	1
+3	30	3

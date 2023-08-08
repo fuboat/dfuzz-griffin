@@ -1,0 +1,3 @@
+
+SELECT '"sys"."dependencies_vw"."obj_type"' as full_col_nm, 13 as max_allowed_length, length("obj_type") as data_length, t."obj_type" as data_value FROM "sys"."dependencies_vw" t WHERE "obj_type" IS NOT NULL AND length("obj_type") > (select type_digits from sys._columns where name = 'obj_type' and table_id in (select id from tables where name = 'dependencies_vw' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

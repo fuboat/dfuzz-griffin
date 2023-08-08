@@ -1,0 +1,102 @@
+;
+set optimizer = 'sequential_pipe'
+
+;
+create table udf_reverse ( x string )
+
+;
+insert into udf_reverse values ('MonetDB')
+
+;
+insert into udf_reverse values ('Database Architecture')
+
+;
+insert into udf_reverse values ('Information Systems')
+
+;
+insert into udf_reverse values ('Centrum Wiskunde & Informatica')
+
+;
+select * from udf_reverse
+;
+Centrum Wiskunde & Informatica
+Database Architecture
+Information Systems
+MonetDB
+
+;
+create procedure profiler.starttrace() external name profiler."starttrace"
+
+;
+create procedure profiler.stoptrace() external name profiler.stoptrace
+
+;
+call profiler."starttrace"()
+
+;
+select reverse('MonetDB')
+;
+BDtenoM
+
+;
+call profiler.stoptrace()
+
+;
+select count(*) from sys.tracelog() where stmt like '% batudf.reverse%'
+;
+0
+
+;
+select count(*) from sys.tracelog() where stmt like '% udf.reverse%'
+;
+1
+
+;
+select reverse('MonetDB')
+;
+BDtenoM
+
+;
+call profiler."starttrace"()
+
+;
+select reverse(x) from udf_reverse
+;
+BDtenoM
+acitamrofnI & ednuksiW murtneC
+erutcetihcrA esabataD
+smetsyS noitamrofnI
+
+;
+call profiler.stoptrace()
+
+;
+select count(*) from sys.tracelog() where stmt like '% batudf.reverse%'
+;
+1
+
+;
+select count(*) from sys.tracelog() where stmt like '% udf.reverse%'
+;
+0
+
+;
+select reverse(x) from udf_reverse
+;
+BDtenoM
+acitamrofnI & ednuksiW murtneC
+erutcetihcrA esabataD
+smetsyS noitamrofnI
+
+;
+drop procedure profiler.starttrace()
+
+;
+drop procedure profiler.stoptrace()
+
+;
+drop table udf_reverse
+
+;
+set optimizer = 'default_pipe'
+

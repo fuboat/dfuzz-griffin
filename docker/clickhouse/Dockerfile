@@ -25,6 +25,10 @@ COPY scripts        /workspace/scripts
 COPY configs        /workspace/configs
 COPY seeds          /workspace/seeds
 COPY libraries      /workspace/libraries
+
+RUN apt update
+RUN apt -y install libyaml-cpp-dev
+
 COPY --from=griffin_base_ex     /workspace      /workspace
 
 ENV GRIFFIN_CONTAINER=1

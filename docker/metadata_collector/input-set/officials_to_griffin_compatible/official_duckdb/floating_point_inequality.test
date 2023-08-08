@@ -1,0 +1,15 @@
+# name: test/fuzzer/pedro/floating_point_inequality.test
+# group: [pedro]
+
+;
+pragma enable_verification
+
+;
+SELECT -0::DOUBLE, 0::DOUBLE;
+;
+-0.0	0.0
+
+;
+SELECT '+nan'::DOUBLE, '-nan'::DOUBLE;
+;
+nan	-nan

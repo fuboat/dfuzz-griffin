@@ -1,0 +1,145 @@
+;
+start transaction
+
+;
+create table savepointtest (id int, primary key(id))
+
+;
+select * from savepointtest
+;
+
+;
+savepoint name1
+
+;
+insert into savepointtest values(1), (2), (3)
+
+;
+select * from savepointtest
+;
+1
+2
+3
+
+;
+savepoint name2
+
+;
+insert into savepointtest values(4), (5), (6)
+
+;
+select * from savepointtest
+;
+1
+2
+3
+4
+5
+6
+
+;
+insert into savepointtest values(7), (8), (9)
+
+;
+savepoint name3
+
+;
+select * from savepointtest
+;
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+;
+release savepoint name1
+
+;
+select * from savepointtest
+;
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+;
+rollback to savepoint name1
+
+;
+select * from savepointtest
+
+;
+commit
+
+;
+start transaction
+
+;
+create table x(x int)
+
+;
+insert into x values (1)
+
+;
+SELECT x FROM x
+;
+1
+
+;
+savepoint sp1
+
+;
+insert into x values (2)
+
+;
+SELECT x FROM x
+;
+1
+2
+
+# give one error
+;
+ups
+
+;
+rollback to savepoint sp1
+
+;
+SELECT x FROM x
+;
+1
+
+;
+insert into x values (3)
+
+;
+SELECT x FROM x
+;
+1
+3
+
+# give another error
+;
+mistake
+
+;
+rollback to savepoint sp1
+
+;
+SELECT x FROM x
+;
+1
+
+;
+rollback
+

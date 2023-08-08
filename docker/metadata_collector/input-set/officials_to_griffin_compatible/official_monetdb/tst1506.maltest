@@ -1,0 +1,249 @@
+;
+	x:= bat.new(:bit)
+
+;
+	x:= bat.append(x,true)
+
+;
+	x:= bat.append(x,false)
+
+;
+	x:= bat.append(x,nil:bit)
+
+;
+	io.print(x)
+;
+0
+1
+1
+0
+2
+NULL
+
+;
+	Ai:= bat.new(:int)
+
+;
+	bat.append(Ai,1)
+
+;
+	bat.append(Ai,2)
+
+;
+	bat.append(Ai,3)
+
+;
+	Air:= bat.new(:int)
+
+;
+	bat.append(Air,-1)
+
+;
+	bat.append(Air,-2)
+
+;
+	bat.append(Air,-3)
+
+;
+	As:= bat.new(:str)
+
+;
+	bat.append(As,"hello")
+
+;
+	bat.append(As,"new")
+
+;
+	bat.append(As,"world")
+
+;
+	Asr:= bat.new(:str)
+
+;
+	bat.append(Asr,"HELLO")
+
+;
+	bat.append(Asr,"NEW")
+
+;
+	bat.append(Asr,"WORLD")
+
+;
+	io.print(Ai)
+;
+0
+1
+1
+2
+2
+3
+
+;
+	io.print(Air)
+;
+0
+-1
+1
+-2
+2
+-3
+
+;
+	io.print(As)
+;
+0
+hello
+1
+new
+2
+world
+
+;
+	io.print(Asr)
+;
+0
+HELLO
+1
+NEW
+2
+WORLD
+
+;
+io.print("ifthen group")
+;
+"ifthen group"
+
+;
+	xif2:= batcalc.ifthenelse(x,Ai,Air)
+
+;
+io.print(x,xif2)
+;
+0
+1
+1
+1
+0
+-2
+2
+NULL
+-3
+
+;
+	xif2:= batcalc.ifthenelse(x,Ai,-999)
+
+;
+io.print(x,xif2)
+;
+0
+1
+1
+1
+0
+-999
+2
+NULL
+-999
+
+;
+	xif2:= batcalc.ifthenelse(x,999,Air)
+
+;
+io.print(x,xif2)
+;
+0
+1
+999
+1
+0
+-2
+2
+NULL
+-3
+
+;
+	sif2:= batcalc.ifthenelse(x,As,Asr)
+
+;
+io.print(x,sif2)
+;
+0
+1
+hello
+1
+0
+NEW
+2
+NULL
+WORLD
+
+;
+	sif2:= batcalc.ifthenelse(x,As,"unknown")
+
+;
+io.print(x,sif2)
+;
+0
+1
+hello
+1
+0
+unknown
+2
+NULL
+unknown
+
+;
+	sif2:= batcalc.ifthenelse(x,"unknown",Asr)
+
+;
+io.print(x,sif2)
+;
+0
+1
+unknown
+1
+0
+NEW
+2
+NULL
+WORLD
+
+;
+io.print(x,xif1)
+
+;
+	xif3:= batcalc.ifthenelse(x,x,true)
+
+;
+io.print(x,x,xif3)
+;
+0
+1
+1
+1
+1
+0
+0
+1
+2
+NULL
+NULL
+1
+
+;
+	xif4:= batcalc.ifthenelse(x,1,2)
+
+;
+io.print(x,xif4)
+;
+0
+1
+1
+1
+0
+2
+2
+NULL
+2
+

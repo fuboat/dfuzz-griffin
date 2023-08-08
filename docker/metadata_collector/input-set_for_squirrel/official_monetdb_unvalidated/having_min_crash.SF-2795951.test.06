@@ -1,0 +1,2 @@
+"	1	true	0	0
+6984	"dependency_tables_on_functions"	2000	"create view sys.dependency_tables_on_functions as\nselect t.schema_id as table_schema_id, t.id as table_id, t.name as table_name, f.name as function_name, f.type as function_type, dep.depend_type as depend_type\n from sys.functions as f, sys.tables as t, sys.dependencies as dep\n where t.id = dep.id and f.id = dep.depend_id\n and dep.depend_type = 7 and f.type <> 2 and t.type not in (1, 11)\n order by t.name, t.schema_id, f.name, f.id;

@@ -38,10 +38,10 @@ mysql"
 # squirrelDbs="mysql"
 
 squirrelVersion="sqlite"
-if [[ "$dbms" == "clickhouse" ]]
-then
-    squirrelVersion="mysql"    
-fi
+# if [[ "$dbms" == "clickhouse" ]]
+# then
+#     squirrelVersion="mysql"    
+# fi
 
 for ((x=1; x<=1; ++x))
 do
@@ -161,7 +161,6 @@ do
     --docker_params " -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
     -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
     -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1"
-
     ######################################
     ### Griffin with compatible seeds. ###
     ######################################

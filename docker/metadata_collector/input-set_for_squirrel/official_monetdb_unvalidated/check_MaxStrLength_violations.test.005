@@ -1,0 +1,3 @@
+
+SELECT '"sys"."_tables"."query"' as full_col_nm, 1048576 as max_allowed_length, length("query") as data_length, t."query" as data_value FROM "sys"."_tables" t WHERE "query" IS NOT NULL AND length("query") > (select type_digits from sys._columns where name = 'query' and table_id in (select id from tables where name = '_tables' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

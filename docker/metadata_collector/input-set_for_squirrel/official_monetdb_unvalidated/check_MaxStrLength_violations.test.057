@@ -1,0 +1,3 @@
+
+SELECT '"sys"."dependency_views_on_views"."view1_name"' as full_col_nm, 1024 as max_allowed_length, length("view1_name") as data_length, t."view1_name" as data_value FROM "sys"."dependency_views_on_views" t WHERE "view1_name" IS NOT NULL AND length("view1_name") > (select type_digits from sys._columns where name = 'view1_name' and table_id in (select id from tables where name = 'dependency_views_on_views' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

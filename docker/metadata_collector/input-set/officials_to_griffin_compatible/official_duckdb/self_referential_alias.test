@@ -1,0 +1,23 @@
+# name: test/fuzzer/afl/self_referential_alias.test
+# description: Invalid column assertion error
+# group: [afl]
+
+;
+PRAGMA enable_verification
+
+;
+SELECT x x WHERE x = 0;
+;
+Binder Error
+
+;
+CREATE TABLE integers (a INT);
+
+;
+INSERT INTO integers VALUES (0), (1), (2);
+
+;
+SELECT a as b, d as c, c as d from integers;
+;
+Binder Error
+

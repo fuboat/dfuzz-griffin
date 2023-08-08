@@ -1,0 +1,56 @@
+# name: test/fuzzer/pedro/floating_point_conversion_overflow.test
+# description: Floating-point conversion overflow
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+foreach float_type REAL DOUBLE
+
+foreach type UTINYINT USMALLINT UINTEGER UBIGINT
+
+;
+SELECT 0::${float_type}::${type}
+
+;
+SELECT (-1)::${float_type}::${type}
+
+endloop
+
+;
+SELECT 255::${float_type}::UTINYINT
+
+;
+SELECT 256::${float_type}::UTINYINT
+
+;
+SELECT 65535::${float_type}::USMALLINT
+
+;
+SELECT 65536::${float_type}::USMALLINT
+
+endloop
+
+;
+SELECT 4294967167::REAL::UINTEGER
+
+;
+SELECT 4294967168::REAL::UINTEGER
+
+;
+SELECT 4294967295::DOUBLE::UINTEGER
+
+;
+SELECT 4294967296::DOUBLE::UINTEGER
+
+;
+SELECT 18446743523953736703::REAL::UBIGINT
+
+;
+SELECT 18446743523953736704::REAL::UBIGINT
+
+;
+SELECT 18446744073709550591::DOUBLE::UBIGINT
+
+;
+SELECT 18446744073709550592::DOUBLE::UBIGINT

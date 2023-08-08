@@ -1,0 +1,58 @@
+;
+start transaction
+
+;
+create table savepointtest (id int, primary key(id))
+
+;
+savepoint name1
+
+;
+insert into savepointtest values(1), (2), (3)
+
+;
+insert into savepointtest values(4), (5), (6)
+
+;
+insert into savepointtest values(7), (8), (9)
+
+;
+savepoint name3
+
+;
+select * from savepointtest
+;
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+;
+commit
+
+;
+select 42
+;
+42
+
+;
+select * from savepointtest
+;
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+;
+drop table if exists savepointtest
+

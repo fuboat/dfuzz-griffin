@@ -1,0 +1,32 @@
+# name: test/fuzzer/pedro/nan_as_seed.test
+# description: Issue #4984 (42): Nan as seed
+# group: [pedro]
+
+;
+pragma enable_verification
+
+;
+create table test as select range i from range(10000)
+
+foreach type FLOAT DOUBLE REAL
+
+foreach val nan
+
+;
+SELECT setseed('${val}'::${type});
+;
+SETSEED accepts seed values
+
+;
+SELECT setseed(0.5);
+
+;
+SELECT 1, random();
+
+;
+select * from test using sample 100;
+
+endloop
+
+endloop
+

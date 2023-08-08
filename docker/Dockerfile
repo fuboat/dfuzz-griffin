@@ -5,6 +5,7 @@
 FROM griffin_base AS griffin_build
 
 RUN apt update
+RUN apt -y install libyaml-cpp-dev
 
 RUN cp /usr/include/postgresql/* /usr/include/ -r
 

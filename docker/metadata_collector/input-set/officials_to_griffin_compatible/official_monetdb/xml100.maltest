@@ -1,0 +1,55 @@
+;
+b:= "Mary Ann Walker"
+
+;
+c:= "brown"
+
+;
+n:= nil:xml
+
+;
+io.print(n)
+;
+NULL
+
+;
+ns:= xml.str(n)
+
+;
+io.print(ns)
+;
+NULL
+
+;
+bx:= xml.xml(b)
+
+;
+cx:= xml.xml(c)
+
+;
+xp:= xml.element("person",bx)
+
+;
+io.print(xp)
+;
+<person>Mary Ann Walker</person>
+
+;
+xh:= xml.element("hair",nil:xml,nil:xml,cx)
+
+;
+io.print(xh)
+;
+<hair>brown</hair>
+
+;
+xx:= xml.forest(xp,xh)
+
+;
+xs:= xml.str(xx)
+
+;
+io.print(xs)
+;
+"<person>Mary Ann Walker</person><hair>brown</hair>"
+

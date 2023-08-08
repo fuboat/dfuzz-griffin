@@ -1,0 +1,31 @@
+;
+function dir():void;
+	d:= bbp.getRefCount();
+	dl:=bbp.getLRefCount();
+	dn:= bbp.getNames();
+	ds:= algebra.sort(dn,false,false,false);
+	io.print(ds,d,dl);
+end dir
+
+;
+function createBAT(name:str):bat[:int];
+    res:= bat.new(:int);
+    bat.setName(res,name);
+	z:= bbp.getLRefCount(res);
+	io.print(z);
+    return res;
+end createBAT
+
+;
+d:= user.createBAT("one")
+;
+1
+
+;
+i:= bbp.getLRefCount(d)
+
+;
+io.print(i)
+;
+1
+

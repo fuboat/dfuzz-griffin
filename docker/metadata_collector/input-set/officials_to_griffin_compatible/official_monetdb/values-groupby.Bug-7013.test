@@ -1,0 +1,31 @@
+;
+START TRANSACTION
+
+;
+CREATE VIEW v AS SELECT a1, a2 FROM (VALUES (1,2)) as (a1,a2) GROUP BY a1, a2
+
+;
+SELECT a1 from v
+;
+1
+
+;
+SELECT a2 from v
+;
+2
+
+;
+SELECT a1, a2 from v
+;
+1
+2
+
+;
+SELECT * from v
+;
+1
+2
+
+;
+ROLLBACK
+

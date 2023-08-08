@@ -1,0 +1,243 @@
+;
+CREATE SCHEMA foo
+
+;
+SET SCHEMA foo
+
+;
+SELECT s.name, c.remark FROM sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id where not s.system
+;
+foo
+NULL
+
+;
+SELECT s.name, a.name, c.remark FROM sys.auths a, sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id WHERE s."authorization" = a.id AND s.name = 'foo'
+;
+foo
+monetdb
+NULL
+
+;
+COMMENT ON SCHEMA foo IS 'foo foo'
+
+;
+SELECT s.name, c.remark FROM sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id where not s.system
+;
+foo
+foo foo
+
+;
+SELECT s.name, a.name, c.remark FROM sys.auths a, sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id WHERE s."authorization" = a.id AND s.name = 'foo'
+;
+foo
+monetdb
+foo foo
+
+;
+COMMENT ON SCHEMA foo IS 'bar bar'
+
+;
+SELECT s.name, c.remark FROM sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id where not s.system
+;
+foo
+bar bar
+
+;
+SELECT s.name, a.name, c.remark FROM sys.auths a, sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id WHERE s."authorization" = a.id AND s.name = 'foo'
+;
+foo
+monetdb
+bar bar
+
+;
+COMMENT ON SCHEMA foo IS NULL
+
+;
+SELECT s.name, c.remark FROM sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id where not s.system
+;
+foo
+NULL
+
+;
+SELECT s.name, a.name, c.remark FROM sys.auths a, sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id WHERE s."authorization" = a.id AND s.name = 'foo'
+;
+foo
+monetdb
+NULL
+
+;
+COMMENT ON SCHEMA foo IS 'foo bar'
+
+;
+SELECT s.name, c.remark FROM sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id where not s.system
+;
+foo
+foo bar
+
+;
+SELECT s.name, a.name, c.remark FROM sys.auths a, sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id WHERE s."authorization" = a.id AND s.name = 'foo'
+;
+foo
+monetdb
+foo bar
+
+;
+COMMENT ON SCHEMA foo IS ''
+
+;
+SELECT s.name, c.remark FROM sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id where not s.system
+;
+foo
+NULL
+
+;
+SELECT s.name, a.name, c.remark FROM sys.auths a, sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id WHERE s."authorization" = a.id AND s.name = 'foo'
+;
+foo
+monetdb
+NULL
+
+;
+COMMENT ON SCHEMA foo IS 'one final comment'
+
+;
+CREATE SCHEMA "space separated"
+
+;
+COMMENT ON SCHEMA "space separated" IS 'space separated'
+
+;
+SELECT s.name, c.remark FROM sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id where not s.system
+;
+foo
+one final comment
+space separated
+space separated
+
+;
+SELECT s.name, a.name, c.remark FROM sys.auths a, sys.schemas s LEFT OUTER JOIN sys.comments c ON s.id = c.id WHERE s."authorization" = a.id AND s.name = 'space separated'
+;
+space separated
+monetdb
+space separated
+
+;
+DROP SCHEMA "space separated"
+
+;
+SELECT s.name,
+      t.name,
+      (CASE WHEN t.system THEN 'SYSTEM ' ELSE '' END) || tt.table_type_name,
+      c.remark
+    FROM sys._tables t
+    LEFT OUTER JOIN sys.comments c ON t.id = c.id
+    LEFT OUTER JOIN sys.schemas s ON t.schema_id = s.id
+    LEFT OUTER JOIN sys.table_types tt ON t.type = tt.table_type_id
+    WHERE NOT t.system
+;
+
+;
+CREATE TABLE tab(i INT, j DECIMAL(4,2))
+
+;
+SELECT s.name,
+      t.name,
+      (CASE WHEN t.system THEN 'SYSTEM ' ELSE '' END) || tt.table_type_name,
+      c.remark
+    FROM sys._tables t
+    LEFT OUTER JOIN sys.comments c ON t.id = c.id
+    LEFT OUTER JOIN sys.schemas s ON t.schema_id = s.id
+    LEFT OUTER JOIN sys.table_types tt ON t.type = tt.table_type_id
+    WHERE NOT t.system
+;
+foo
+tab
+TABLE
+NULL
+
+;
+COMMENT ON TABLE tab IS 'table'
+
+;
+SELECT s.name,
+      t.name,
+      (CASE WHEN t.system THEN 'SYSTEM ' ELSE '' END) || tt.table_type_name,
+      c.remark
+    FROM sys._tables t
+    LEFT OUTER JOIN sys.comments c ON t.id = c.id
+    LEFT OUTER JOIN sys.schemas s ON t.schema_id = s.id
+    LEFT OUTER JOIN sys.table_types tt ON t.type = tt.table_type_id
+    WHERE NOT t.system
+;
+foo
+tab
+TABLE
+table
+
+;
+COMMENT ON TABLE foo.tab IS 'qualified table'
+
+;
+SELECT s.name,
+      t.name,
+      (CASE WHEN t.system THEN 'SYSTEM ' ELSE '' END) || tt.table_type_name,
+      c.remark
+    FROM sys._tables t
+    LEFT OUTER JOIN sys.comments c ON t.id = c.id
+    LEFT OUTER JOIN sys.schemas s ON t.schema_id = s.id
+    LEFT OUTER JOIN sys.table_types tt ON t.type = tt.table_type_id
+    WHERE NOT t.system
+;
+foo
+tab
+TABLE
+qualified table
+
+;
+SET SCHEMA sys
+
+;
+COMMENT ON TABLE foo.tab IS 'table'
+
+;
+SET SCHEMA foo
+
+;
+SELECT s.name,
+      t.name,
+      (CASE WHEN t.system THEN 'SYSTEM ' ELSE '' END) || tt.table_type_name,
+      c.remark
+    FROM sys._tables t
+    LEFT OUTER JOIN sys.comments c ON t.id = c.id
+    LEFT OUTER JOIN sys.schemas s ON t.schema_id = s.id
+    LEFT OUTER JOIN sys.table_types tt ON t.type = tt.table_type_id
+    WHERE NOT t.system
+;
+foo
+tab
+TABLE
+table
+
+;
+CREATE VIEW vivi AS SELECT * FROM tab
+
+;
+COMMENT ON VIEW vivi IS 'phew'
+
+;
+SELECT s.name,
+      t.name,
+      (CASE WHEN t.system THEN 'SYSTEM ' ELSE '' END) || tt.table_type_name,
+      c.remark
+    FROM sys._tables t
+    LEFT OUTER JOIN sys.comments c ON t.id = c.id
+    LEFT OUTER JOIN sys.schemas s ON t.schema_id = s.id
+    LEFT OUTER JOIN sys.table_types tt ON t.type = tt.table_type_id
+    WHERE NOT t.system
+      AND t.type = 1
+;
+foo
+vivi
+VIEW
+phew
+

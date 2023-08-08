@@ -1,0 +1,65 @@
+# name: test/sql/parser/invisible_spaces.test
+# description: Test invisible spaces
+# group: [parser]
+
+;
+PRAGMA enable_verification
+
+# non-breaking space
+;
+SELECT 42;
+;
+42
+
+# test all special unicode spaces
+# see https://jkorpela.fi/chars/spaces.html for a list
+foreach unicode_space                       ​   　   ﻿  
+
+;
+SELECT${unicode_space}42;
+;
+42
+
+# unicode space in strings are not modified
+;
+SELECT${unicode_space}strlen('${unicode_space}')>=2;
+;
+true
+
+# unicode spaces in strings with escaped quotes
+;
+SELECT${unicode_space}strlen(' ''${unicode_space}')>=4;
+;
+true
+
+# unicode space in comment
+;
+SELECT${unicode_space} -- ${unicode_space};
+42
+;
+42
+
+# multiple unicode spaces
+;
+SELECT${unicode_space}42${unicode_space}${unicode_space}${unicode_space}${unicode_space}${unicode_space}
+;
+42
+
+# invisible space in identifiers
+;
+SELECT a${unicode_space} FROM (SELECT 42) t(a);
+;
+42
+
+endloop
+
+# the query can still fail even after replacing unicode spaces
+;
+SELEC 
+
+# only a unicode space
+;
+ 
+
+;
+S

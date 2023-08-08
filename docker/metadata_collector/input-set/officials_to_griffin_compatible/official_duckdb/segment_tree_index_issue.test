@@ -1,0 +1,57 @@
+# name: test/fuzzer/pedro/segment_tree_index_issue.test
+# description: Segment tree index issue
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE t0 (c1 INT);
+
+;
+INSERT INTO t0 VALUES (0);
+
+;
+START TRANSACTION;
+
+;
+INSERT INTO t0 VALUES (1);
+
+;
+DELETE FROM t0 USING (SELECT 1) t1;
+
+;
+SELECT * FROM t0
+;
+
+;
+COMMIT
+
+# now do the same but with a table with foreign key constraints
+;
+DROP TABLE t0
+
+;
+CREATE TABLE t0 (c1 INT PRIMARY KEY);
+
+;
+CREATE TABLE fk_integers(id INTEGER REFERENCES t0(c1))
+
+;
+INSERT INTO t0 VALUES (0);
+
+;
+START TRANSACTION;
+
+;
+INSERT INTO t0 VALUES (1);
+
+;
+DELETE FROM t0 USING (SELECT 1) t1;
+
+;
+SELECT * FROM t0
+;
+
+;
+COMMIT

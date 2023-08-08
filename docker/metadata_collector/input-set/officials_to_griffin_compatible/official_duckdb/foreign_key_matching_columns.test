@@ -1,0 +1,107 @@
+# name: test/sql/constraints/foreignkey/foreign_key_matching_columns.test
+# description: Issue #3505: foreign key support without an explicit column name
+# group: [foreignkey]
+
+;
+PRAGMA enable_verification
+
+# non-existant reference
+;
+CREATE TABLE routes (
+	route_id TEXT PRIMARY KEY,
+	agency_id TEXT,
+	FOREIGN KEY (agency_id) REFERENCES agency
+);
+
+;
+CREATE TABLE agency (
+	agency_id TEXT PRIMARY KEY,
+	agency_name TEXT UNIQUE NOT NULL
+);
+
+# column count mismatch
+;
+CREATE TABLE routes (
+	route_id TEXT PRIMARY KEY,
+	agency_id TEXT,
+	FOREIGN KEY (route_id, agency_id) REFERENCES agency
+);
+
+;
+CREATE TABLE routes (
+	route_id TEXT PRIMARY KEY,
+	agency_id TEXT,
+	FOREIGN KEY (agency_id) REFERENCES agency
+);
+
+# verify foreign key functionality
+;
+INSERT INTO routes VALUES (1, 1);
+
+;
+INSERT INTO agency VALUES (1, 1);
+
+;
+INSERT INTO routes VALUES (1, 1);
+
+# now without a primary key
+;
+DROP TABLE agency;
+
+;
+DROP TABLE routes;
+
+;
+DROP TABLE agency;
+
+;
+CREATE TABLE agency (
+	agency_id TEXT,
+	agency_name TEXT NOT NULL
+);
+
+;
+CREATE TABLE routes (
+	route_id TEXT PRIMARY KEY,
+	agency_id TEXT,
+	FOREIGN KEY (agency_id) REFERENCES agency
+);
+
+# self-referential primary key
+;
+CREATE TABLE routes (
+	route_id TEXT PRIMARY KEY,
+	agency_id TEXT,
+	FOREIGN KEY (agency_id) REFERENCES routes
+);
+
+;
+INSERT INTO routes VALUES (1, NULL);
+
+;
+INSERT INTO routes VALUES (2, 2);
+
+;
+INSERT INTO routes VALUES (2, 1);
+
+# multi-column primary key constraint
+;
+DROP TABLE routes;
+
+;
+DROP TABLE agency;
+
+;
+CREATE TABLE agency (
+	agency_id TEXT,
+	agency_id_2 TEXT,
+	agency_name TEXT NOT NULL,
+	PRIMARY KEY (agency_id, agency_id_2)
+);
+
+;
+CREATE TABLE routes (
+	route_id TEXT PRIMARY KEY,
+	agency_id TEXT,
+	FOREIGN KEY (route_id, agency_id) REFERENCES agency
+);

@@ -1,0 +1,36 @@
+# name: test/fuzzer/pedro/setop_type_mismatch.test
+# description: Correlated SetOp type mismatches
+# group: [pedro]
+
+;
+SELECT '\x1E' FROM (SELECT 1) t1(c0) ORDER BY ALL OFFSET (SELECT DISTINCT 6.5 FROM (SELECT 1) t1(c0) UNION ALL SELECT 3);
+;
+\x1E
+
+;
+CREATE TABLE t1 (c0 BOOLEAN, c1 BIGINT);
+
+;
+INSERT INTO t1 (c1) VALUES (1);
+
+;
+SELECT ((SELECT 0) UNION (SELECT t1.c0) OFFSET 1) FROM t1;
+;
+NULL
+
+;
+CREATE TABLE t2 (c0 DECIMAL);
+
+;
+SELECT (SELECT 0 WHERE CAST(c0 AS VARCHAR) LIKE '1' INTERSECT (SELECT 1)) FROM t2;
+;
+
+;
+CREATE TABLE t3 (c1 INT);
+
+;
+CREATE TABLE t4 (c0 BOOLEAN, c1 INT);
+
+;
+SELECT 1 FROM t4 JOIN t3 ON 0 WHERE EXISTS (SELECT 1 INTERSECT SELECT 1 FROM t4 JOIN t3 t0(c1) ON 0 WHERE NOT c0);
+;

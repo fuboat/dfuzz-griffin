@@ -1,0 +1,157 @@
+;
+start transaction
+
+;
+create table T ( I int, F float ) 
+
+;
+insert into T values ( 1, 0.1 )
+
+;
+insert into T values ( 2, 0.2 )
+
+;
+insert into T values ( 3, 0.3 )
+
+;
+select * from T where I <  2
+;
+1
+0.100
+
+;
+select * from T where I <  '2'
+;
+1
+0.100
+
+;
+select * from T where F <  0.2
+;
+1
+0.100
+
+;
+select * from T where F <  '0.2'
+;
+1
+0.100
+
+;
+select * from T where I <= 2
+;
+1
+0.100
+2
+0.200
+
+;
+select * from T where I <= '2'
+;
+1
+0.100
+2
+0.200
+
+;
+select * from T where F <= 0.2
+;
+1
+0.100
+2
+0.200
+
+;
+select * from T where F <= '0.2'
+;
+1
+0.100
+2
+0.200
+
+;
+select * from T where I  = 2
+;
+2
+0.200
+
+;
+select * from T where I  = '2'
+;
+2
+0.200
+
+;
+select * from T where F  = 0.2
+;
+2
+0.200
+
+;
+select * from T where F  = '0.2'
+;
+2
+0.200
+
+;
+select * from T where I >= 2
+;
+2
+0.200
+3
+0.300
+
+;
+select * from T where I >= '2'
+;
+2
+0.200
+3
+0.300
+
+;
+select * from T where F >= 0.2
+;
+2
+0.200
+3
+0.300
+
+;
+select * from T where F >= '0.2'
+;
+2
+0.200
+3
+0.300
+
+;
+select * from T where I >  2
+;
+3
+0.300
+
+;
+select * from T where I >  '2'
+;
+3
+0.300
+
+;
+select * from T where F >  0.2
+;
+3
+0.300
+
+;
+select * from T where F >  '0.2'
+;
+3
+0.300
+
+;
+drop table T
+
+;
+commit
+

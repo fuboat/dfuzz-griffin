@@ -1,0 +1,65 @@
+# name: test/sql/generated_columns/virtual/cascading_delete.test
+# description: Test the chain reaction effect of deleting a column that is a dependency of a generated column
+# group: [virtual]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE unit (
+	price INTEGER,
+	amount_sold INTEGER,
+	total_profit as (price * amount_sold),
+	profit_total AS (total_profit),
+	dependent AS (profit_total),
+	also_dependent AS (profit_total * dependent),
+	dont_delete_me AS (amount_sold),
+);
+
+;
+INSERT INTO unit VALUES (5,4)
+
+;
+SELECT * FROM unit;
+;
+5	4	20	20	20	400	4
+
+# Is a dependency of 1 or more columns - CASCADE required
+;
+ALTER TABLE unit DROP COLUMN price;
+
+;
+ALTER TABLE unit DROP COLUMN price CASCADE;
+
+;
+SELECT * FROM unit;
+;
+4	4
+
+;
+INSERT INTO unit VALUES (5)
+
+;
+SELECT * FROM unit;
+;
+4	4
+5	5
+
+;
+ALTER TABLE unit DROP COLUMN dont_delete_me;
+
+;
+SELECT * FROM unit;
+;
+4
+5
+
+# Cant delete last column
+;
+ALTER TABLE unit DROP COLUMN amount_sold CASCADE;
+
+;
+SELECT * FROM unit;
+;
+4
+5

@@ -1,0 +1,138 @@
+;
+start transaction
+
+;
+create table t3220 (y double, z real)
+
+;
+insert into t3220 values (0,0)
+
+;
+insert into t3220 values (0.1,0.1)
+
+;
+insert into t3220 values (-0.1,-0.1)
+
+;
+insert into t3220 values (-0.2,-0.2)
+
+;
+insert into t3220 values (0.2,0.2)
+
+;
+select * from t3220
+;
+-0.100
+-0.100
+-0.200
+-0.200
+0.000
+0.000
+0.100
+0.100
+0.200
+0.200
+
+;
+select * from t3220 where y = 0
+;
+0.000
+0.000
+
+;
+select * from t3220 where z = 0
+;
+0.000
+0.000
+
+;
+select * from t3220 where y < 0
+;
+-0.100
+-0.100
+-0.200
+-0.200
+
+;
+select * from t3220 where z < 0
+;
+-0.100
+-0.100
+-0.200
+-0.200
+
+;
+select * from t3220 where y > 0
+;
+0.100
+0.100
+0.200
+0.200
+
+;
+select * from t3220 where z > 0
+;
+0.100
+0.100
+0.200
+0.200
+
+;
+select * from t3220 where y <> 0
+;
+-0.100
+-0.100
+-0.200
+-0.200
+0.100
+0.100
+0.200
+0.200
+
+;
+select * from t3220 where z <> 0
+;
+-0.100
+-0.100
+-0.200
+-0.200
+0.100
+0.100
+0.200
+0.200
+
+;
+select * from t3220 where y > 0.1
+;
+0.200
+0.200
+
+;
+select * from t3220 where y < 0.1
+;
+-0.100
+-0.100
+-0.200
+-0.200
+0.000
+0.000
+
+;
+select * from t3220 where y < -0.1
+;
+-0.200
+-0.200
+
+;
+select * from t3220 where y > -0.1
+;
+0.000
+0.000
+0.100
+0.100
+0.200
+0.200
+
+;
+rollback
+

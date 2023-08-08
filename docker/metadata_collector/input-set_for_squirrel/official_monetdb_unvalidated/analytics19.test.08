@@ -1,0 +1,6 @@
+
+select avg(interval '-1' second) over (partition by bb),
+       avg(interval '-1' second) over (partition by bb order by bb asc),
+       avg(interval '-100' month) over (partition by bb order by bb desc),
+       avg(interval '-100' month) over (order by bb desc) from analytics
+;

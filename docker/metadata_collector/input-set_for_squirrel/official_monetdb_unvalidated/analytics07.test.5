@@ -1,0 +1,6 @@
+
+select count(*) over (order by aa desc range between interval '0' second preceding and interval '0' second following),
+       count(*) over (order by aa desc range between interval '3' hour preceding and interval '3' hour following),
+       count(*) over (order by aa desc range between interval '60' minute preceding and interval '60' minute following),
+       count(*) over (order by aa desc range between current row and current row) from testintervals3
+;

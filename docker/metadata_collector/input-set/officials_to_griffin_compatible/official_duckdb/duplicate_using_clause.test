@@ -1,0 +1,47 @@
+# name: test/fuzzer/pedro/duplicate_using_clause.test
+# description: Issue #4561: Binding assertion error
+# group: [pedro]
+
+;
+pragma enable_verification
+
+;
+CREATE TABLE t1(c0 INT);
+
+;
+SELECT * FROM t1 JOIN t1 t2 USING (c0, c0)
+;
+
+;
+SELECT * FROM (t1 JOIN t1 t2 USING (c0)), (SELECT 42)
+;
+
+;
+SELECT * FROM (t1 JOIN t1 t2 USING (c0, c0)), (SELECT 42)
+;
+
+;
+create table tbl as select 42 AS i;
+
+;
+select * from tbl t1 join tbl t2 using (i) join tbl t3 using (i);
+;
+42
+
+;
+select * from tbl t1 join tbl t2 using (i, i) join tbl t3 using (i, i, i);
+;
+42
+
+;
+create or replace table tbl as select 42 AS i, 84 as j;
+
+;
+select * from tbl t1 join tbl t2 using (i, j) join tbl t3 using (i, j);
+;
+42	84
+
+;
+select * from tbl t1 join tbl t2 using (i, j, i) join tbl t3 using (i, i, i, j, i);
+;
+42	84

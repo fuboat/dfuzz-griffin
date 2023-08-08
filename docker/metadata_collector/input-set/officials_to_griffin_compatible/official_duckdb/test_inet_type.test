@@ -1,0 +1,62 @@
+# name: test/sql/inet/test_inet_type.test
+# description: Test inet type
+# group: [inet]
+
+require inet
+
+;
+PRAGMA enable_verification
+
+;
+SELECT '127.0.0.1'::INET::VARCHAR
+;
+127.0.0.1
+
+;
+SELECT '127.0.0.1/17'::INET::VARCHAR
+;
+127.0.0.1/17
+
+;
+SELECT '127.0.0.1'::INET
+;
+127.0.0.1
+
+;
+select '127.000.0000.1'::inet;
+;
+127.0.0.1
+
+;
+SELECT INET '0.0.0.0/0', INET '255.255.255.255/31'
+;
+0.0.0.0/0	255.255.255.255/31
+
+;
+SELECT typeof('127.0.0.1/17'::INET)
+;
+inet
+
+;
+select '127'::inet;
+
+;
+select '127..1'::inet;
+
+;
+SELECT '256.0.0.1'::INET::VARCHAR
+
+;
+SELECT '-1.0.0.1'::INET::VARCHAR
+
+;
+SELECT '127..0.1'::INET::VARCHAR
+
+;
+SELECT '127.0.0.1/33'::INET::VARCHAR
+
+;
+SELECT '127.0.0.1/333'::INET::VARCHAR
+
+;
+SELECT '127.0.0.1/33333333333333333333'::INET::VARCHAR

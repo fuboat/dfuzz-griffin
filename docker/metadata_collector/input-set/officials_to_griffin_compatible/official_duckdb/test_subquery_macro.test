@@ -1,0 +1,64 @@
+# name: test/sql/catalog/function/test_subquery_macro.test
+# description: Test Macro with subquery
+# group: [function]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE integers (a INT)
+
+;
+INSERT INTO integers VALUES (1)
+
+;
+CREATE MACRO subquery(a) AS (SELECT a)
+
+;
+SELECT subquery(1)
+;
+1
+
+;
+SELECT subquery(NULL)
+;
+NULL
+
+;
+SELECT subquery(3) + a FROM integers
+;
+4
+
+;
+SELECT subquery(a) FROM integers
+;
+1
+
+# macro parameters and column names should not conflict
+;
+CREATE MACRO a1(a) AS (SELECT a + a FROM integers)
+
+;
+CREATE MACRO a1(b) AS (SELECT a + a FROM integers)
+
+;
+SELECT a1(3)
+;
+2
+
+;
+SELECT a1(3) + a FROM integers
+;
+3
+
+# never allow columns with the same name as parameters
+;
+CREATE MACRO a2(a) AS (SELECT i.a + a FROM integers i)
+
+;
+CREATE MACRO a2(b) AS (SELECT i.a + b FROM integers i)
+
+;
+SELECT a2(3)
+;
+4

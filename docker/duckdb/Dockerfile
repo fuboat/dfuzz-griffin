@@ -37,6 +37,9 @@ COPY --from=griffin_duckdb_original /root/bin_original   /root/bin_original
 COPY --from=griffin_duckdb_aflpp    /root/bld_aflpp      /root/bld_aflpp
 COPY --from=griffin_duckdb_aflpp    /root/bin_aflpp      /root/bin_aflpp
 
+RUN apt update
+RUN apt -y install libyaml-cpp-dev
+
 COPY --from=griffin_base_ex     /workspace      /workspace
 
 COPY configs    /workspace/configs

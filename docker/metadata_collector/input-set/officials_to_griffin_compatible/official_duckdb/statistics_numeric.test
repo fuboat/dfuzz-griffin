@@ -1,0 +1,102 @@
+# name: test/optimizer/statistics/statistics_numeric.test
+# description: Statistics propagation of numeric functions
+# group: [statistics]
+
+;
+PRAGMA explain_output = OPTIMIZED_ONLY;
+
+;
+CREATE TABLE integers(i INTEGER);
+
+;
+INSERT INTO integers VALUES (1), (10);
+
+# abs with only positive values
+;
+SELECT ABS(i) FROM integers ORDER BY i
+;
+1
+10
+
+;
+SELECT STATS(ABS(i)) FROM integers LIMIT 1
+;
+<REGEX>:.*1.*10.*
+
+# verify that the call to abs gets removed by the optimizer out
+;
+EXPLAIN SELECT ABS(i) FROM integers ORDER BY i;
+;
+logical_opt	<!REGEX>:.*abs.*
+
+
+# mix of positive and negative values
+;
+INSERT INTO integers VALUES (-5)
+
+;
+SELECT STATS(ABS(i)) FROM integers LIMIT 1
+;
+<REGEX>:.*0.*10.*
+
+;
+SELECT ABS(i) FROM integers ORDER BY i
+;
+5
+1
+10
+
+# the call to abs can no longer be removed
+;
+EXPLAIN SELECT ABS(i) FROM integers ORDER BY i;
+;
+logical_opt	<REGEX>:.*abs.*
+
+
+;
+INSERT INTO integers VALUES (-15)
+
+;
+SELECT STATS(ABS(i)) FROM integers LIMIT 1
+;
+<REGEX>:.*0.*15.*
+
+;
+SELECT ABS(i) FROM integers ORDER BY i
+;
+15
+5
+1
+10
+
+;
+INSERT INTO integers VALUES (0)
+
+;
+SELECT STATS(ABS(i)) FROM integers LIMIT 1
+;
+<REGEX>:.*0.*15.*
+
+;
+SELECT ABS(i) FROM integers ORDER BY i
+;
+15
+5
+0
+1
+10
+
+# only negative values
+;
+DROP TABLE integers
+
+;
+CREATE TABLE integers(i INTEGER);
+
+;
+INSERT INTO integers VALUES (-1), (-10);
+
+;
+SELECT STATS(ABS(i)) FROM integers LIMIT 1
+;
+<REGEX>:.*1.*10.*

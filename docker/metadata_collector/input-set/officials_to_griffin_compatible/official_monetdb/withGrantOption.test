@@ -1,0 +1,93 @@
+;
+CREATE SCHEMA library
+
+;
+CREATE SCHEMA bank
+
+;
+CREATE TABLE bank.loans(nr int, amount int)
+
+;
+CREATE USER alice WITH PASSWORD 'alice' name 'alice' schema library
+
+;
+CREATE USER april WITH PASSWORD 'april' name 'april' schema library
+
+;
+GRANT SELECT ON bank.loans TO april WITH GRANT OPTION
+
+;
+GRANT INSERT ON bank.loans TO april WITH GRANT OPTION
+
+;
+GRANT UPDATE ON bank.loans TO april WITH GRANT OPTION
+
+;
+GRANT DELETE ON bank.loans TO april WITH GRANT OPTION
+
+@connection(id=alice, username=alice, password=alice)
+;
+INSERT INTO bank.loans VALUES (12, 127), (42, 8191)
+
+@connection(id=alice)
+;
+UPDATE bank.loans SET amount = amount - 100 WHERE nr = 42
+
+@connection(id=alice)
+;
+DELETE FROM bank.loans WHERE nr = 12
+
+@connection(id=alice)
+;
+SELECT * FROM bank.loans
+
+@connection(id=april, username=april, password=april)
+;
+GRANT SELECT ON bank.loans TO alice WITH GRANT OPTION
+
+@connection(id=april)
+;
+GRANT INSERT ON bank.loans TO alice WITH GRANT OPTION
+
+@connection(id=april)
+;
+GRANT UPDATE ON bank.loans TO alice WITH GRANT OPTION
+
+@connection(id=april)
+;
+GRANT DELETE ON bank.loans TO alice WITH GRANT OPTION
+
+@connection(id=april)
+;
+INSERT INTO bank.loans VALUES (12, 127), (42, 8191)
+
+@connection(id=april)
+;
+UPDATE bank.loans SET amount = amount - 100 WHERE nr = 42
+
+@connection(id=april)
+;
+DELETE FROM bank.loans WHERE nr = 12
+
+@connection(id=april)
+;
+SELECT * FROM bank.loans
+;
+42
+8091
+
+;
+DROP TABLE bank.loans
+
+;
+DROP USER april
+
+;
+DROP USER alice
+
+;
+DROP SCHEMA bank
+
+;
+DROP SCHEMA library
+

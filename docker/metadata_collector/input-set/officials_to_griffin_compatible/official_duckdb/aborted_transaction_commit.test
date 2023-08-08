@@ -1,0 +1,45 @@
+# name: test/sql/transactions/aborted_transaction_commit.test
+# description: Commit aborted transaction becomes a rollback
+# group: [transactions]
+
+;
+CREATE TABLE keys(i INTEGER PRIMARY KEY);
+
+# start transactions
+;
+BEGIN TRANSACTION;
+
+;
+INSERT INTO keys VALUES (1);
+
+;
+INSERT INTO keys VALUES (1);
+;
+constraint violated
+
+# commit becomes a rollback
+;
+COMMIT
+
+;
+SELECT COUNT(*) FROM keys
+;
+0
+
+# BEGIN TRANSACTION does require a valid transaction
+;
+BEGIN TRANSACTION;
+
+;
+INSERT INTO keys VALUES (1);
+
+;
+INSERT INTO keys VALUES (1);
+;
+constraint violated
+
+# commit becomes a rollback
+;
+BEGIN TRANSACTION
+;
+ROLLBACK

@@ -1,0 +1,117 @@
+# name: test/sql/function/string/test_right.test
+# description: RIGHT test
+# group: [string]
+
+;
+PRAGMA enable_verification
+
+foreach FUN RIGHT RIGHT_GRAPHEME
+
+# test RIGHT on positive positions
+;
+SELECT ${FUN}('abcd', 0), ${FUN}('abc', 1), ${FUN}('abc', 2), ${FUN}('abc', 3), ${FUN}('abc', 4)
+;
+(empty)	c	bc	abc	abc
+
+;
+SELECT ${FUN}('🦆ab', 0), ${FUN}('🦆ab', 1), ${FUN}('🦆ab', 2), ${FUN}('🦆ab', 3), ${FUN}('🦆ab', 4)
+;
+(empty)	b	ab	🦆ab	🦆ab
+
+# test RIGHT on negative positions
+;
+SELECT ${FUN}('abcd', 0), ${FUN}('abc', -1), ${FUN}('abc', -2), ${FUN}('abc', -3), ${FUN}('abc', -4)
+;
+(empty)	bc	c	(empty)	(empty)
+
+;
+SELECT ${FUN}('🦆ab', 0), ${FUN}('🦆ab', -1), ${FUN}('🦆ab', -2), ${FUN}('🦆ab', -3), ${FUN}('🦆ab', -4)
+;
+(empty)	ab	b	(empty)	(empty)
+
+# test RIGHT on NULL values
+;
+SELECT ${FUN}(NULL, 0), ${FUN}('abc', NULL), ${FUN}(NULL, NULL)
+;
+NULL	NULL	NULL
+
+;
+SELECT ${FUN}(NULL, 0), ${FUN}('🦆ab', NULL), ${FUN}(NULL, NULL)
+;
+NULL	NULL	NULL
+
+# test on tables
+;
+DROP TABLE IF EXISTS strings
+
+;
+CREATE TABLE strings(a STRING, b BIGINT)
+
+;
+INSERT INTO STRINGS VALUES ('abcd', 0), ('abc', 1), ('abc', 2), ('abc', 3), ('abc', 4)
+
+;
+SELECT ${FUN}(a, b) FROM strings
+;
+(empty)
+c
+bc
+abc
+abc
+
+;
+DROP TABLE IF EXISTS strings
+
+;
+CREATE TABLE strings(a STRING, b BIGINT)
+
+;
+INSERT INTO STRINGS VALUES ('abcd', 0), ('abc', -1), ('abc', -2), ('abc', -3), ('abc', -4)
+
+;
+SELECT ${FUN}(a, b) FROM strings
+;
+(empty)
+bc
+c
+(empty)
+(empty)
+
+;
+DROP TABLE IF EXISTS strings
+
+;
+CREATE TABLE strings(a STRING, b BIGINT)
+
+;
+INSERT INTO STRINGS VALUES (NULL, 0), ('abc', NULL), (NULL, NULL)
+
+;
+SELECT ${FUN}(a, b) FROM strings
+;
+NULL
+NULL
+NULL
+
+endloop
+
+# grapheme clusters
+;
+SELECT RIGHT_GRAPHEME('🦆🤦S̈', 0), RIGHT_GRAPHEME('🦆🤦S̈', 1), RIGHT_GRAPHEME('🦆🤦S̈', 2), RIGHT_GRAPHEME('🦆🤦S̈', 3)
+;
+(empty)	S̈	🤦S̈	🦆🤦S̈
+
+;
+SELECT RIGHT_GRAPHEME('🦆🤦S̈', 0), RIGHT_GRAPHEME('🦆🤦S̈', -1), RIGHT_GRAPHEME('🦆🤦S̈', -2), RIGHT_GRAPHEME('🦆🤦S̈', -3)
+;
+(empty)	🤦S̈	S̈	(empty)
+
+# grapheme overflow
+;
+SELECT right_grapheme('a', -9223372036854775808);
+
+;
+SELECT "right"('a', -9223372036854775808);
+
+;
+SELECT right_grapheme('a', 9223372036854775808);

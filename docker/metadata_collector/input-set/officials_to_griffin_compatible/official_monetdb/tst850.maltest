@@ -1,0 +1,22 @@
+;
+function foo();
+	t:= bat.new(:str);
+	bat.append(t,"#hello world");
+	bat.append(t,"#sleep well");
+	b:bat[:bit]:= mal.multiplex("str","startsWith",t,"#");
+	io.print(t, b);
+end;
+
+;
+optimizer.multiplex("user","foo");
+
+;
+user.foo();
+;
+0
+#hello world
+1
+1
+#sleep well
+1
+

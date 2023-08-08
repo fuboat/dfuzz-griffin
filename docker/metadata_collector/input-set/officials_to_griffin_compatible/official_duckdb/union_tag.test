@@ -1,0 +1,84 @@
+# name: test/sql/types/union/union_tag.test
+# description: Test union_tag
+# group: [union]
+
+# See issue #5132 - this should be fixed and then skip_reload can be removed
+require skip_reload
+
+# Union type must be fully resolved
+;
+SELECT union_tag(1);
+
+;
+SELECT union_tag(1::UNION(a INT, b VARCHAR));
+;
+a
+
+# Table queries
+;
+CREATE TABLE tbl1 (u UNION(a INT, b FLOAT, c VARCHAR));
+
+;
+INSERT INTO tbl1 VALUES (1), ('text'), (2.0);
+
+;
+SELECT union_tag(u) FROM tbl1
+;
+a
+c
+b
+
+;
+SELECT u FROM tbl1;
+;
+1
+text
+2.0
+
+
+;
+SELECT union_tag(u) FROM tbl1 WHERE u = (1::UNION(a INT, b FLOAT, c VARCHAR));
+;
+a
+
+;
+SELECT enum_first(union_tag(u)) FROM tbl1 LIMIT 1;
+;
+a
+
+;
+SELECT enum_last(union_tag(u)) FROM tbl1 LIMIT 1;
+;
+c
+
+;
+SELECT enum_range(union_tag(u)) FROM tbl1 LIMIT 1;
+;
+[a, b, c]
+
+;
+SELECT union_tag('foo'::UNION(num INT, str VARCHAR))
+;
+str
+
+# Prepared statements
+;
+PREPARE p1 as SELECT union_tag(u) FROM tbl1;
+
+;
+EXECUTE p1;
+;
+a
+c
+b
+
+;
+PREPARE p2 as SELECT union_tag(?);
+
+;
+EXECUTE p2(1);
+
+;
+EXECUTE p2('woo'::UNION(a INT, b VARCHAR));
+;
+b

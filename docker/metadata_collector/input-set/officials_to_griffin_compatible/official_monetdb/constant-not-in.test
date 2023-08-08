@@ -1,0 +1,34 @@
+;
+CREATE TABLE mytable (i INTEGER)
+
+;
+INSERT INTO mytable VALUES (1)
+
+;
+SELECT 'b' AS c FROM mytable
+;
+b
+
+;
+SELECT *
+FROM (SELECT 'b' AS c FROM mytable) t
+;
+b
+
+;
+SELECT *
+FROM (SELECT 'b' AS c FROM mytable) t
+WHERE c IN ('b')
+;
+b
+
+;
+SELECT *
+FROM (SELECT 'b' AS c FROM mytable) t
+WHERE c NOT IN ('a')
+;
+b
+
+;
+DROP TABLE mytable
+

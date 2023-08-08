@@ -1,0 +1,46 @@
+# name: test/sql/attach/system_catalog.test
+# description: Test interactions with the SYSTEM catalog
+# group: [attach]
+
+require skip_reload
+
+;
+PRAGMA enable_verification
+
+# cannot detach system/temp catalogs
+;
+DETACH DATABASE system
+
+;
+DETACH DATABASE temp
+
+# cannot create entries in the system catalog
+;
+CREATE SCHEMA system.eek
+;
+system catalog
+
+;
+CREATE TABLE system.main.integers(i INTEGER)
+;
+system catalog
+
+;
+CREATE VIEW system.main.integers AS SELECT 42
+;
+system catalog
+
+;
+CREATE SEQUENCE system.main.seq
+;
+system catalog
+
+;
+CREATE MACRO system.main.my_macro(a,b) AS a+b
+;
+system catalog
+
+;
+CREATE TYPE system.main.rainbow AS ENUM ('red', 'orange', 'yellow', 'green', 'blue', 'purple');
+;
+system catalog

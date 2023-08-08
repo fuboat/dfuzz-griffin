@@ -1,0 +1,28 @@
+# name: test/fuzzer/pedro/rename_table_index_rollback.test
+# description: Index not correctly serialized after rename table rollback
+# group: [pedro]
+
+load __TEST_DIR__/wal_rename_table.db
+
+;
+CREATE TABLE t0 (c0 INT);
+
+;
+BEGIN
+
+;
+ALTER TABLE t0 RENAME TO t1;
+
+;
+ROLLBACK
+
+;
+CREATE INDEX i0 ON t0 (c0);
+
+;
+CREATE OR REPLACE VIEW t1 AS (SELECT 1);
+
+restart
+
+;
+SELECT * FROM t0

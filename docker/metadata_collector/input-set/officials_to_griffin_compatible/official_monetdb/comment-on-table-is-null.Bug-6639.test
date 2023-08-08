@@ -1,0 +1,113 @@
+;
+select remark from comments where id in (select id from sys._tables where name = 'abc_6639')
+;
+
+;
+create table abc_6639 (nr int)
+
+;
+comment on table abc_6639 is 'abc_rem'
+
+;
+select remark from comments where id in (select id from sys._tables where name = 'abc_6639')
+;
+abc_rem
+
+;
+select "name", "query", "type", "remark" from describe_table('sys', 'abc_6639')
+;
+abc_6639
+NULL
+TABLE
+abc_rem
+
+;
+comment on table abc_6639 is null
+
+;
+select remark from comments where id in (select id from sys._tables where name = 'abc_6639')
+;
+
+;
+select "name", "query", "type", "remark" from describe_table('sys', 'abc_6639')
+;
+abc_6639
+NULL
+TABLE
+NULL
+
+;
+select number, name, type, type_digits, "null" from sys._columns where table_id in (select id from sys._tables where name = 'comments' and system)
+;
+0
+id
+int
+32
+0
+1
+remark
+varchar
+65000
+0
+
+;
+select "name", "query", "type", "remark" from describe_table('sys', 'comments')
+;
+comments
+NULL
+TABLE
+NULL
+
+;
+comment on table abc_6639 is ''
+
+;
+select remark from comments where id in (select id from sys._tables where name = 'abc_6639')
+;
+
+;
+select "name", "query", "type", "remark" from describe_table('sys', 'abc_6639')
+;
+abc_6639
+NULL
+TABLE
+NULL
+
+;
+comment on table abc_6639 is null
+
+;
+select remark from comments where id in (select id from sys._tables where name = 'abc_6639')
+;
+
+;
+select "name", "query", "type", "remark" from describe_table('sys', 'abc_6639')
+;
+abc_6639
+NULL
+TABLE
+NULL
+
+;
+comment on table abc_6639 is 'abc_rem2'
+
+;
+select remark from comments where id in (select id from sys._tables where name = 'abc_6639')
+;
+abc_rem2
+
+;
+select "name", "query", "type", "remark" from describe_table('sys', 'abc_6639')
+;
+abc_6639
+NULL
+TABLE
+abc_rem2
+
+;
+drop table abc_6639
+
+;
+select remark from comments where id in (select id from sys._tables where name = 'abc_6639')
+;
+

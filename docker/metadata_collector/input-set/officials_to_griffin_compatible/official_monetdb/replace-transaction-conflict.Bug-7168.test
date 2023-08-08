@@ -1,0 +1,48 @@
+;
+CREATE OR REPLACE FUNCTION mybooludf(a bool) RETURNS BOOL RETURN a
+
+;
+start transaction
+
+@connection(id=2, username=monetdb, password=monetdb)
+;
+start transaction
+
+;
+PLAN CREATE OR REPLACE FUNCTION mybooludf(a bool) RETURNS BOOL RETURN a
+
+@connection(id=2)
+;
+PLAN CREATE OR REPLACE FUNCTION mybooludf(a bool) RETURNS BOOL RETURN a
+
+;
+commit
+
+@connection(id=2)
+;
+commit
+
+;
+start transaction
+
+@connection(id=2, username=monetdb, password=monetdb)
+;
+start transaction
+
+;
+CREATE OR REPLACE FUNCTION mybooludf(a bool) RETURNS BOOL RETURN a
+
+@connection(id=2)
+;
+CREATE OR REPLACE FUNCTION mybooludf(a bool) RETURNS BOOL RETURN a
+
+;
+commit
+
+@connection(id=2)
+;
+commit
+
+;
+DROP FUNCTION mybooludf(bool)
+

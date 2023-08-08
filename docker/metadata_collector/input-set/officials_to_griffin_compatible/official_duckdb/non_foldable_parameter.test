@@ -1,0 +1,9 @@
+# name: test/fuzzer/afl/non_foldable_parameter.test
+# description: Execute prepared statement with random function
+# group: [afl]
+
+;
+PREPARE p AS SELECT ?;
+
+;
+EXECUTE p (random());

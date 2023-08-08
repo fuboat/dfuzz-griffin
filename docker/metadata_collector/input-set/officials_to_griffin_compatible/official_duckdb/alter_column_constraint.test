@@ -1,0 +1,75 @@
+# name: test/sql/storage/alter/alter_column_constraint.test
+# description: Issue #1785: ALTER TABLE causes constraints lost in database file after exiting
+# group: [alter]
+
+# load the DB from disk
+load __TEST_DIR__/add_column_constraint.db
+
+;
+CREATE TABLE IF NOT EXISTS a(id INT PRIMARY KEY);
+
+;
+INSERT INTO a(id) VALUES (1);
+
+# add column
+;
+ALTER TABLE a ADD COLUMN c REAL;
+
+;
+INSERT INTO a(id) VALUES (1);
+
+restart
+
+;
+INSERT INTO a(id) VALUES (1);
+
+# add default
+;
+ALTER TABLE a ALTER COLUMN c SET DEFAULT 10;
+
+;
+INSERT INTO a(id) VALUES (1);
+
+restart
+
+;
+INSERT INTO a(id) VALUES (1);
+
+# rename column
+;
+ALTER TABLE a RENAME c TO d;
+
+;
+INSERT INTO a(id) VALUES (1);
+
+restart
+
+;
+INSERT INTO a(id) VALUES (1);
+
+# rename table
+;
+ALTER TABLE a RENAME TO b;
+
+;
+INSERT INTO b(id) VALUES (1);
+
+restart
+
+;
+INSERT INTO b(id) VALUES (1);
+
+# drop column
+;
+ALTER TABLE b DROP d;
+
+;
+INSERT INTO b(id) VALUES (1);
+
+restart
+
+;
+INSERT INTO b(id) VALUES (1);
+
+;
+INSERT INTO b(id) VALUES (2);

@@ -1,0 +1,54 @@
+;
+c:= bat.new(:str);
+
+;
+bat.append(c,"hello");
+
+;
+bat.append(c,"brave");
+
+;
+bat.append(c,"world");
+
+;
+bat.append(c,"");
+
+;
+x:= calc.str(nil);
+
+;
+bat.append(c,x);
+
+;
+bat.append(c,"!");
+
+;
+io.print(c);
+;
+0
+hello
+1
+brave
+2
+world
+3
+(empty)
+4
+NULL
+5
+!
+
+;
+barrier (h,ts):= iterator.new(c);
+	io.printf("[%d,",h);
+	io.printf("%s]\n",ts);
+	redo (h,ts):= iterator.next(c);
+exit (h,ts);
+;
+0,hello
+1,brave
+2,world
+3,
+4,nil
+5,!
+

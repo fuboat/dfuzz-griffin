@@ -1,0 +1,34 @@
+# name: test/fuzzer/pedro/alter_column_generated.test
+# description: Issue #4677: heap-buffer-overflow on ALTER statement
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE t0(c0 AS (1), c1 INT);
+
+;
+ALTER TABLE t0 ALTER c1 SET NOT NULL;
+
+;
+ALTER TABLE t0 ALTER c1 SET NOT NULL;
+
+;
+ALTER TABLE t0 ALTER c0 SET NOT NULL;
+
+;
+INSERT INTO t0 VALUES (NULL);
+
+;
+DROP TABLE t0;
+
+;
+CREATE TABLE t0(c0 AS (1), c1 INT);
+
+;
+INSERT INTO t0 VALUES (NULL);
+
+;
+ALTER TABLE t0 ALTER c1 SET NOT NULL;
+

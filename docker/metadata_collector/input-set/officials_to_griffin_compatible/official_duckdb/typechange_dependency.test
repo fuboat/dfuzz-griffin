@@ -1,0 +1,34 @@
+# name: test/sql/generated_columns/virtual/typechange_dependency.test
+# description: Test changing types of dependencies of generated columns
+# group: [virtual]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE unit (
+	price INTEGER,
+	amount_sold INTEGER,
+	total_profit AS (price * amount_sold)
+);
+
+;
+INSERT INTO unit VALUES (5,4)
+
+;
+SELECT total_profit FROM unit
+;
+20
+
+# Dependency of 'total_price' - the change is prohibited
+;
+ALTER TABLE unit ALTER COLUMN price TYPE BOOLEAN;
+
+# Generated column isn't deleted
+;
+SELECT total_profit FROM unit;
+
+;
+SELECT * FROM unit
+;
+5	4	20

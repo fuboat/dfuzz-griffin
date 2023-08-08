@@ -1,0 +1,2 @@
+"	1	true	0	0
+6992	"dependency_views_on_functions"	2000	"create view sys.dependency_views_on_functions as\nselect v.schema_id as view_schema_id, v.id as view_id, v.name as view_name, f.name as function_name, f.type as function_type, dep.depend_type as depend_type\n from sys.functions as f, sys.tables as v, sys.dependencies as dep\n where v.id = dep.id and f.id = dep.depend_id\n and dep.depend_type = 7 and f.type <> 2 and v.type in (1, 11)\n order by v.name, v.schema_id, f.name, f.id;

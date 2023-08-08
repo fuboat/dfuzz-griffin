@@ -1,0 +1,25 @@
+# name: test/fuzzer/sqlsmith/current_schemas_null.test
+# description: current_schemas null input
+# group: [sqlsmith]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE booleans(bool BOOLEAN);
+
+;
+INSERT INTO booleans VALUES(NULL);
+
+;
+SELECT current_schemas(ref_0.bool) AS c4 FROM booleans AS ref_0;
+
+;
+SELECT current_schemas(false);
+;
+[]
+
+;
+SELECT current_schemas(NULL);
+;
+NULL

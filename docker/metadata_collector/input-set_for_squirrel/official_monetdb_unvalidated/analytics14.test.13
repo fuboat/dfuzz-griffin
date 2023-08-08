@@ -1,0 +1,6 @@
+
+select var_pop(aa) over (order by bb groups between 5 preceding and 0 following),
+       var_pop(aa) over (order by bb groups between 5 preceding and 2 following),
+       var_pop(aa) over (partition by bb order by bb groups between 5 preceding and 0 following),
+       var_pop(aa) over (partition by bb order by bb groups between 5 preceding and 2 following) from analytics
+;

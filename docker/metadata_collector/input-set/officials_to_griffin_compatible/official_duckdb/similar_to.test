@@ -1,0 +1,32 @@
+# name: test/sql/binder/similar_to.test
+# description: Test table alias with single quotes
+# group: [binder]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE depdelay_minutes(depdelay_minutes INTEGER);
+
+;
+SELECT * FROM depdelay
+;
+depdelay_minutes
+
+;
+SELECT depdelay FROM depdelay_minutes
+;
+depdelay_minutes
+
+;
+CREATE TABLE lineitem(i INTEGER);
+
+;
+SELECT * FROM li
+;
+lineitem
+
+;
+SELECT * FROM lineitem_long
+;
+lineitem

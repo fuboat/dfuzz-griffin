@@ -1,0 +1,19 @@
+# name: test/sql/pg_catalog/pg_settings.test
+# description: Test pg_settings function
+# group: [pg_catalog]
+
+;
+SELECT * FROM pg_settings;
+
+;
+SELECT name, setting FROM pg_settings WHERE name='default_null_order';
+;
+default_null_order	nulls_first
+
+;
+SET default_null_order='nulls_last'
+
+;
+SELECT name, setting FROM pg_settings WHERE name='default_null_order';
+;
+default_null_order	nulls_last

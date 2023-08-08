@@ -1,0 +1,66 @@
+# name: test/sql/error/extension_function_error.test
+# description: Test usage of functions/settings that are found in extensions without having the extension loaded
+# group: [error]
+
+# this function is in the dbgen extension
+;
+SELECT dbgen();
+;
+tpch
+
+;
+SELECT DBGEN();
+;
+tpch
+
+
+;
+SELECT * FROM dbgen();
+;
+tpch
+
+;
+CALL dbgen(sf=0.1);
+;
+tpch
+
+# if we use it as a table we don't report this error - though!
+;
+SELECT * FROM dbgen
+;
+Table with name dbgen does not exist
+
+# how about settings
+;
+SET TimeZone='UTC'
+;
+icu
+
+;
+SELECT * FROM TimeZone
+;
+Table with name TimeZone does not exist
+
+# after loading the extension the function works like a normal function
+require tpch
+
+;
+SELECT dbgen()
+;
+Function "dbgen" is a table function but it was used as a scalar function
+
+;
+CALL dbge()
+;
+dbgen
+
+# same for settings
+require icu
+
+;
+SET TimeZon='UTC'
+;
+TimeZone
+
+;
+SET TimeZone='UTC'

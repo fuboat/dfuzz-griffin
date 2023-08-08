@@ -1,0 +1,6 @@
+
+select min(aa) over (partition by bb),
+       min(aa) over (partition by bb order by bb asc),
+       min(aa) over (partition by bb order by bb desc),
+       min(aa) over (order by bb desc) from analytics
+;

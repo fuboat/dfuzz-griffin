@@ -1,0 +1,3 @@
+
+CREATE TABLE replicated_aggregating_merge_tree
+	(d Date, a String, b UInt8, x String, y Int8, z UInt32) ENGINE = ReplicatedAggregatingMergeTree('/clickhouse/tables/{database}/test_00083/01/replicated_aggregating_merge_tree/', 'r1', d, (a, b), 111);

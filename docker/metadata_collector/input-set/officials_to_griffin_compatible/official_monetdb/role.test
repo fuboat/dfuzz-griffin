@@ -1,0 +1,64 @@
+;
+DROP ROLE non_existing_role
+
+;
+CREATE ROLE role1
+
+;
+CREATE ROLE role2
+
+;
+CREATE ROLE role3
+
+;
+CREATE ROLE role1
+
+;
+CREATE USER alice with password 'alice' name 'alice' schema sys
+
+;
+GRANT role1 TO alice
+
+;
+GRANT role2 TO alice
+
+@connection(id=alice, username=alice, password=alice)
+;
+SET ROLE role1
+
+@connection(id=alice)
+;
+SET ROLE role3
+
+;
+REVOKE role1 FROM alice
+
+;
+REVOKE role2 FROM alice
+
+;
+DROP ROLE role2
+
+;
+REVOKE role3 FROM alice
+
+@connection(id=alice2, username=alice, password=alice)
+;
+SET ROLE role1
+
+@connection(id=alice2)
+;
+SET ROLE role2
+
+;
+GRANT non_existing_role TO alice
+
+;
+DROP ROLE role1
+
+;
+DROP ROLE role3
+
+;
+DROP USER alice
+

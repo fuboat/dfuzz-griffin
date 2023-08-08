@@ -1,0 +1,8 @@
+
+select covar_samp(aa, aa) over (),
+       covar_samp(bb, bb) over (),
+       covar_samp(aa, bb) over (),
+       covar_samp(bb, aa) over (),
+       covar_samp(aa, 1) over (),
+       covar_samp(bb, -100) over () from analytics
+;

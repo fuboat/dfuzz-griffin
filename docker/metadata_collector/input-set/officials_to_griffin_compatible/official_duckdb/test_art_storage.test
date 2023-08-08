@@ -1,0 +1,29 @@
+# name: test/sql/index/art/test_art_storage.test
+# description: ART Storage
+# group: [art]
+
+# load the DB from disk
+load __TEST_DIR__/test_index.db
+
+;
+CREATE TABLE integers(i integer,j integer)
+
+;
+CREATE INDEX i_index ON integers(i)
+
+# Insert values and create index
+;
+INSERT INTO integers VALUES (1,1),(2,2),(3,3),(4,4),(5,5),
+
+;
+checkpoint
+
+restart
+
+;
+SELECT j FROM integers where i = 3;
+;
+3
+
+;
+DROP INDEX i_index

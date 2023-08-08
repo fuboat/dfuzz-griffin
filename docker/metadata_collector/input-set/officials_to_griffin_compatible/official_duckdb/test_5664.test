@@ -1,0 +1,27 @@
+# name: test/issues/general/test_5664.test
+# description: Issue 5664: Create type from non-existing type causes INTERNAL Error
+# group: [general]
+
+;
+PRAGMA enable_verification
+
+# create a type with a non-existant type as source
+;
+CREATE TYPE alias as BLOBL;
+
+;
+CREATE TYPE a as BLOB;
+
+;
+CREATE TYPE b as a;
+
+;
+CREATE TABLE test (x b);
+
+;
+INSERT INTO test VALUES ('duckdb');
+
+;
+SELECT typeof(x) FROM test;
+;
+b

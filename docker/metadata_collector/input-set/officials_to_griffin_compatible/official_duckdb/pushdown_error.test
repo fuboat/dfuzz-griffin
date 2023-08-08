@@ -1,0 +1,36 @@
+# name: test/fuzzer/pedro/pushdown_error.test
+# description: WAL cannot alter table
+# group: [pedro]
+
+# fuzzer
+
+;
+PRAGMA enable_verification
+
+load __TEST_DIR__/wal_crash.db
+
+;
+CREATE TABLE t2(c1 INT);
+
+;
+CREATE INDEX i0 ON t2(c1);
+
+;
+CHECKPOINT;
+
+;
+SET wal_autocheckpoint='1TB';
+
+;
+PRAGMA disable_checkpoint_on_shutdown;
+
+;
+DROP INDEX i0;
+
+;
+ALTER TABLE t2 ALTER c1 SET DEFAULT 0;
+
+restart
+
+;
+SELECT * FROM t2;

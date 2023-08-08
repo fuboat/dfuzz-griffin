@@ -1,0 +1,3 @@
+
+SELECT '"sys"."dependency_columns_on_keys"."column_name"' as full_col_nm, 1024 as max_allowed_length, length("column_name") as data_length, t."column_name" as data_value FROM "sys"."dependency_columns_on_keys" t WHERE "column_name" IS NOT NULL AND length("column_name") > (select type_digits from sys._columns where name = 'column_name' and table_id in (select id from tables where name = 'dependency_columns_on_keys' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

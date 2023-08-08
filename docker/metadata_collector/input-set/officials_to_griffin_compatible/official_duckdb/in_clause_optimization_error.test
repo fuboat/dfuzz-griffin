@@ -1,0 +1,39 @@
+# name: test/fuzzer/pedro/in_clause_optimization_error.test
+# description: Issue #4584: In clause optimization error
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE t0(c0 INT);
+
+;
+INSERT INTO t0 VALUES (42)
+
+;
+SELECT 0 FROM t0 WHERE ? IN (1);
+
+;
+PREPARE v1 AS SELECT 0 FROM t0 WHERE ? IN (1);
+
+;
+EXECUTE v1(0)
+;
+
+;
+EXECUTE v1(1)
+;
+0
+
+;
+PREPARE v2 AS SELECT $1 FROM t0 WHERE $1 IN (1);
+
+;
+EXECUTE v2(0)
+;
+
+;
+EXECUTE v2(1)
+;
+1

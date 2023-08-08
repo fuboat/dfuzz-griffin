@@ -1,0 +1,3 @@
+
+SELECT '"sys"."var_values"."var_name"' as full_col_nm, 16 as max_allowed_length, length("var_name") as data_length, t."var_name" as data_value FROM "sys"."var_values" t WHERE "var_name" IS NOT NULL AND length("var_name") > (select type_digits from sys._columns where name = 'var_name' and table_id in (select id from tables where name = 'var_values' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

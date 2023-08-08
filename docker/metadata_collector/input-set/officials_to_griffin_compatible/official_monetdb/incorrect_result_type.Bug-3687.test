@@ -1,0 +1,23 @@
+;
+create table foo (a int)
+
+;
+insert into foo values (1),(2),(3)
+
+;
+select cast(sum(1) as bigint) as v from foo group by a
+;
+1
+1
+1
+
+;
+select cast(100*v as bigint) from (select sum(1) as v from foo group by a) as t
+;
+100
+100
+100
+
+;
+drop table foo
+

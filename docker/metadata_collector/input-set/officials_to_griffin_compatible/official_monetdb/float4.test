@@ -1,0 +1,448 @@
+;
+CREATE TABLE FLOAT4_TBL (f1  real)
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('    0.0')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('1004.30   ')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('     -34.84    ')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('1.2345678901234e+20')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('1.2345678901234e-20')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('10e40')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('-10e40')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('10e-40')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('-10e-40')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('       ')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('xyz')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('5.0.0')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('5 . 0')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('5.   0')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('     - 3.0')
+
+;
+INSERT INTO FLOAT4_TBL(f1) VALUES ('123            5')
+
+;
+SELECT cast('NaN' as real)
+
+;
+SELECT cast('nan' as real)
+
+;
+SELECT cast('   NAN  ' as real)
+
+;
+SELECT cast('infinity' as real)
+
+;
+SELECT cast('          -INFINiTY   ' as real)
+
+;
+SELECT cast('N A N' as real)
+
+;
+SELECT cast('NaN x' as real)
+
+;
+SELECT cast(' INFINITY    x' as real)
+
+;
+SELECT cast('Infinity' as real) + 100.0
+
+;
+SELECT cast('Infinity' as real) / cast('Infinity' as real)
+
+;
+SELECT cast('nan' as real) / cast('nan' as real)
+
+;
+SELECT '' AS five, FLOAT4_TBL.* FROM FLOAT4_TBL
+;
+(empty)
+-0.000
+(empty)
+-34.840
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+1004.300
+(empty)
+123456790000000008192.000
+
+;
+SELECT '' AS four, f.* FROM FLOAT4_TBL f WHERE f.f1 <> '1004.3'
+;
+(empty)
+-0.000
+(empty)
+-34.840
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+123456790000000008192.000
+
+;
+SELECT '' AS one, f.* FROM FLOAT4_TBL f WHERE f.f1 = '1004.3'
+;
+(empty)
+1004.300
+
+;
+SELECT '' AS three, f.* FROM FLOAT4_TBL f WHERE '1004.3' > f.f1
+;
+(empty)
+-0.000
+(empty)
+-34.840
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+0.000
+
+;
+SELECT '' AS three, f.* FROM FLOAT4_TBL f WHERE  f.f1 < '1004.3'
+;
+(empty)
+-0.000
+(empty)
+-34.840
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+0.000
+
+;
+SELECT '' AS four, f.* FROM FLOAT4_TBL f WHERE '1004.3' >= f.f1
+;
+(empty)
+-0.000
+(empty)
+-34.840
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+1004.300
+
+;
+SELECT '' AS four, f.* FROM FLOAT4_TBL f WHERE  f.f1 <= '1004.3'
+;
+(empty)
+-0.000
+(empty)
+-34.840
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+1004.300
+
+;
+SELECT '' AS three, f.f1, f.f1 * '-10' AS x FROM FLOAT4_TBL f
+   WHERE f.f1 > '0.0'
+;
+(empty)
+0.000
+-0.000
+(empty)
+0.000
+-0.000
+(empty)
+1004.300
+-10043.000
+(empty)
+123456790000000008192.000
+-1234567800000000032768.000
+
+;
+SELECT '' AS three, f.f1, f.f1 + '-10' AS x FROM FLOAT4_TBL f
+   WHERE f.f1 > '0.0'
+;
+(empty)
+0.000
+-10.000
+(empty)
+0.000
+-10.000
+(empty)
+1004.300
+994.300
+(empty)
+123456790000000008192.000
+123456790000000008192.000
+
+;
+SELECT '' AS three, f.f1, f.f1 / '-10' AS x FROM FLOAT4_TBL f
+   WHERE f.f1 > '0.0'
+;
+(empty)
+0.000
+-0.000
+(empty)
+0.000
+-0.000
+(empty)
+1004.300
+-100.430
+(empty)
+123456790000000008192.000
+-12345679000000000000.000
+
+;
+SELECT '' AS three, f.f1, f.f1 - '-10' AS x FROM FLOAT4_TBL f
+   WHERE f.f1 > '0.0'
+;
+(empty)
+0.000
+10.000
+(empty)
+0.000
+10.000
+(empty)
+1004.300
+1014.300
+(empty)
+123456790000000008192.000
+123456790000000008192.000
+
+;
+SELECT '' AS bad, f.f1 / '0.0' from FLOAT4_TBL f
+
+;
+SELECT '' AS five, f.f1, abs(f1) AS abs_f1
+   FROM FLOAT4_TBL f
+;
+(empty)
+-0.000
+0.000
+(empty)
+-34.840
+34.840
+(empty)
+0.000
+0.000
+(empty)
+0.000
+0.000
+(empty)
+0.000
+0.000
+(empty)
+1004.300
+1004.300
+(empty)
+123456790000000008192.000
+123456790000000008192.000
+
+;
+SELECT '' AS five, f.f1, truncate(f1) AS trunc_f1
+   FROM FLOAT4_TBL f
+
+;
+SELECT '' AS five, f.f1, round(f.f1, 0) AS round_f1
+   FROM FLOAT4_TBL f
+;
+(empty)
+-0.000
+-0.000
+(empty)
+-34.840
+-35.000
+(empty)
+0.000
+0.000
+(empty)
+0.000
+0.000
+(empty)
+0.000
+0.000
+(empty)
+1004.300
+1004.000
+(empty)
+123456790000000008192.000
+123456790000000008192.000
+
+;
+select ceil(f1) as ceil_f1 from float4_tbl f
+;
+-0.000
+-34.000
+0.000
+1.000
+1.000
+1005.000
+123456790000000008192.000
+
+;
+select ceiling(f1) as ceiling_f1 from float4_tbl f
+;
+-0.000
+-34.000
+0.000
+1.000
+1.000
+1005.000
+123456790000000008192.000
+
+;
+select floor(f1) as floor_f1 from float4_tbl f
+;
+-1.000
+-35.000
+0.000
+0.000
+0.000
+1004.000
+123456790000000008192.000
+
+;
+select sign(f1) as sign_f1 from float4_tbl f
+;
+-1
+-1
+0
+1
+1
+1
+1
+
+;
+SELECT sqrt(cast('64' as double)) AS eight
+;
+8.000
+
+;
+SELECT '' AS three, f.f1, sqrt(f.f1) AS sqrt_f1
+   FROM FLOAT4_TBL f
+   WHERE f.f1 > '0.0'
+;
+(empty)
+0.000
+0.000
+(empty)
+0.000
+0.000
+(empty)
+1004.300
+31.691
+(empty)
+123456790000000008192.000
+11111111000.000
+
+;
+SELECT power(cast('144' as double), cast('0.5' as double))
+;
+12.000
+
+;
+SELECT '' AS three, f.f1, exp(ln(f.f1)) AS exp_ln_f1
+   FROM FLOAT4_TBL f
+   WHERE f.f1 > '0.0'
+;
+(empty)
+0.000
+0.000
+(empty)
+0.000
+0.000
+(empty)
+1004.300
+1004.300
+(empty)
+123456790000000008192.000
+123456980000000000000.000
+
+;
+SELECT '' AS five, * FROM FLOAT4_TBL
+;
+(empty)
+-0.000
+(empty)
+-34.840
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+0.000
+(empty)
+1004.300
+(empty)
+123456790000000008192.000
+
+;
+SELECT '' AS five, f.f1, @f.f1 AS abs_f1 FROM FLOAT4_TBL f
+
+;
+UPDATE FLOAT4_TBL
+   SET f1 = FLOAT4_TBL.f1 * '-1'
+   WHERE FLOAT4_TBL.f1 > '0.0'
+
+;
+SELECT '' AS five, * FROM FLOAT4_TBL
+;
+(empty)
+-0.000
+(empty)
+-0.000
+(empty)
+-0.000
+(empty)
+-1004.300
+(empty)
+-123456790000000008192.000
+(empty)
+-34.840
+(empty)
+0.000
+
+;
+DROP TABLE FLOAT4_TBL
+

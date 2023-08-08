@@ -1,0 +1,3 @@
+
+SELECT '"sys"."value_partitions"."value"' as full_col_nm, 2048 as max_allowed_length, length("value") as data_length, t."value" as data_value FROM "sys"."value_partitions" t WHERE "value" IS NOT NULL AND length("value") > (select type_digits from sys._columns where name = 'value' and table_id in (select id from tables where name = 'value_partitions' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

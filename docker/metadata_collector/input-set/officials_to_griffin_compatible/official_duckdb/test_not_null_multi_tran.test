@@ -1,0 +1,243 @@
+# name: test/sql/alter/alter_col/test_not_null_multi_tran.test
+# description: Test Set/Drop NOT NULL in multiple transactions
+# group: [alter_col]
+
+;
+PRAGMA enable_verification
+
+# Scenario #1, tran1 set not null, tran2 not able to insert
+;
+CREATE TABLE t(i INTEGER, j INTEGER)
+
+;
+BEGIN TRANSACTION
+
+;
+ALTER TABLE t ALTER COLUMN j SET NOT NULL
+
+;
+BEGIN TRANSACTION
+
+;
+INSERT INTO t VALUES(7777, NULL)
+
+;
+INSERT INTO t VALUES(7, 7)
+
+;
+ROLLBACK
+
+;
+COMMIT
+
+;
+SELECT i FROM t
+;
+7
+
+# Scenario #2, tran1 set not null, tran2 failed to commit
+;
+DROP TABLE IF EXISTS t
+
+;
+CREATE TABLE t(i INTEGER, j INTEGER)
+
+;
+BEGIN TRANSACTION
+
+;
+BEGIN TRANSACTION
+
+;
+INSERT INTO t VALUES(7777, NULL)
+
+;
+ALTER TABLE t ALTER COLUMN j SET NOT NULL
+
+;
+COMMIT
+
+;
+COMMIT
+
+;
+INSERT INTO t VALUES(7777, NULL)
+
+;
+SELECT COUNT(*) FROM  t
+;
+0
+
+# Scenario #3, cannot insert if one connection alter column
+;
+DROP TABLE IF EXISTS t
+
+;
+CREATE TABLE t(i INTEGER, j INTEGER)
+
+;
+BEGIN TRANSACTION
+
+;
+ALTER TABLE t ALTER COLUMN j SET NOT NULL
+
+;
+BEGIN TRANSACTION
+
+;
+INSERT INTO t VALUES(1, 1)
+
+;
+COMMIT
+
+;
+ROLLBACK
+
+;
+SELECT count(*) from t
+;
+0
+
+# For following tests:
+# begin t1 and begin t2
+# a1 = alter in t1;
+# c1 = commint t1;
+# i2 = insert in t1;
+# c2 = commit t2
+#
+# Scenario #4, a1+c1+i2+c2
+# i2 failed with following error:
+# Transaction conflict: adding entries to a table that has been altered!
+;
+DROP TABLE IF EXISTS t
+
+;
+CREATE TABLE t(i INTEGER, j INTEGER)
+
+;
+BEGIN TRANSACTION
+
+;
+BEGIN TRANSACTION
+
+;
+ALTER TABLE t ALTER COLUMN j SET NOT NULL
+
+;
+COMMIT
+
+;
+INSERT INTO t VALUES(1, NULL)
+
+;
+ROLLBACK
+
+;
+SELECT count(*) from t
+;
+0
+
+# Scenario #5, i2+a1+c1+c2
+# c2 failed with following error
+# Transaction conflict: adding entries to a table that has been altered!
+;
+DROP TABLE IF EXISTS t
+
+;
+CREATE TABLE t(i INTEGER, j INTEGER)
+
+;
+BEGIN TRANSACTION
+
+;
+BEGIN TRANSACTION
+
+;
+INSERT INTO t VALUES(1, NULL)
+
+;
+ALTER TABLE t ALTER COLUMN j SET NOT NULL
+
+;
+COMMIT
+
+#Failed to commit
+;
+COMMIT
+
+;
+INSERT INTO t VALUES(2, NULL)
+
+;
+SELECT count(*) from t
+;
+0
+
+# Scenario #6, i2+a1+c2+c1
+# c2 failed with following error
+# Transaction conflict: adding entries to a table that has been altered!
+;
+DROP TABLE IF EXISTS t
+
+;
+CREATE TABLE t(i INTEGER, j INTEGER)
+
+;
+BEGIN TRANSACTION
+
+;
+BEGIN TRANSACTION
+
+;
+INSERT INTO t VALUES(1, NULL)
+
+;
+ALTER TABLE t ALTER COLUMN j SET NOT NULL
+
+# Failed to commit
+;
+COMMIT
+
+;
+COMMIT
+
+# Failed to insert null
+;
+INSERT INTO t VALUES(2, NULL)
+
+;
+SELECT count(*) from t
+;
+0
+
+# Scenario #7, i2+c2+a1+c1
+# a1 should failed!
+;
+DROP TABLE IF EXISTS t
+
+;
+CREATE TABLE t(i INTEGER, j INTEGER)
+
+;
+BEGIN TRANSACTION
+
+;
+BEGIN TRANSACTION
+
+;
+INSERT INTO t VALUES(1, NULL)
+
+;
+COMMIT
+
+;
+ALTER TABLE t ALTER COLUMN j SET NOT NULL
+
+;
+ROLLBACK
+
+;
+SELECT count(*) from t
+;
+1
+

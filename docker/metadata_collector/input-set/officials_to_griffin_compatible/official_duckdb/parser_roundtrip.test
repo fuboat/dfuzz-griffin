@@ -1,0 +1,41 @@
+# name: test/fuzzer/pedro/parser_roundtrip.test
+# description: Failed parser round-trip verification
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+SELECT BLOB '\x27'
+;
+\x27
+
+
+# FIXME: explicit cross joins not rendered correctly (yet)
+mode skip
+
+;
+SELECT 1 FROM ((SELECT 2) t0(c0) JOIN (SELECT 3) t1(c0) ON TRUE), ((SELECT 4) t2(c0) JOIN ((SELECT 5) t3(c0) CROSS JOIN (SELECT 6) t4(c0)) ON TRUE);
+;
+1
+
+mode unskip
+
+;
+SELECT CAST('1' COLLATE "nocase" AS INT);
+;
+1
+
+;
+CREATE TABLE t0(c0 INT);
+
+;
+INSERT INTO t0 VALUES (42);
+
+;
+UPDATE t0 SET c0 = (~1);
+
+;
+SELECT * FROM t0
+;
+-2

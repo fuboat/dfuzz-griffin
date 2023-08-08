@@ -1,0 +1,383 @@
+;
+CREATE TABLE INT2_TBL(f1 smallint)
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('0   ')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('  1234 ')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('    -1234')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('34.5')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('32767')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('-32767')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('100000')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('asdf')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('    ')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('- 1234')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('4 444')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('123 dt')
+
+;
+INSERT INTO INT2_TBL(f1) VALUES ('')
+
+;
+SELECT '' AS five, INT2_TBL.*
+
+;
+SELECT '' AS five, * FROM INT2_TBL
+;
+(empty)
+-1234
+(empty)
+-32767
+(empty)
+0
+(empty)
+1234
+(empty)
+32767
+
+;
+SELECT '' AS four, i.* FROM INT2_TBL i WHERE i.f1 <> cast('0' as smallint)
+;
+(empty)
+-1234
+(empty)
+-32767
+(empty)
+1234
+(empty)
+32767
+
+;
+SELECT '' AS four, i.* FROM INT2_TBL i WHERE i.f1 <> cast('0' as integer)
+;
+(empty)
+-1234
+(empty)
+-32767
+(empty)
+1234
+(empty)
+32767
+
+;
+SELECT '' AS one, i.* FROM INT2_TBL i WHERE i.f1 = cast('0' as smallint)
+;
+(empty)
+0
+
+;
+SELECT '' AS one, i.* FROM INT2_TBL i WHERE i.f1 = cast('0' as integer)
+;
+(empty)
+0
+
+;
+SELECT '' AS two, i.* FROM INT2_TBL i WHERE i.f1 < cast('0' as smallint)
+;
+(empty)
+-1234
+(empty)
+-32767
+
+;
+SELECT '' AS two, i.* FROM INT2_TBL i WHERE i.f1 < cast('0' as integer)
+;
+(empty)
+-1234
+(empty)
+-32767
+
+;
+SELECT '' AS three, i.* FROM INT2_TBL i WHERE i.f1 <= cast('0' as smallint)
+;
+(empty)
+-1234
+(empty)
+-32767
+(empty)
+0
+
+;
+SELECT '' AS three, i.* FROM INT2_TBL i WHERE i.f1 <= cast('0' as integer)
+;
+(empty)
+-1234
+(empty)
+-32767
+(empty)
+0
+
+;
+SELECT '' AS two, i.* FROM INT2_TBL i WHERE i.f1 > cast('0' as smallint)
+;
+(empty)
+1234
+(empty)
+32767
+
+;
+SELECT '' AS two, i.* FROM INT2_TBL i WHERE i.f1 > cast('0' as integer)
+;
+(empty)
+1234
+(empty)
+32767
+
+;
+SELECT '' AS three, i.* FROM INT2_TBL i WHERE i.f1 >= cast('0' as smallint)
+;
+(empty)
+0
+(empty)
+1234
+(empty)
+32767
+
+;
+SELECT '' AS three, i.* FROM INT2_TBL i WHERE i.f1 >= cast('0' as integer)
+;
+(empty)
+0
+(empty)
+1234
+(empty)
+32767
+
+;
+SELECT '' AS one, i.* FROM INT2_TBL i WHERE (i.f1 % cast('2' as smallint)) = cast('1' as smallint)
+;
+(empty)
+32767
+
+;
+SELECT '' AS three, i.* FROM INT2_TBL i WHERE (i.f1 % cast('2' as integer)) = cast('0' as smallint)
+;
+(empty)
+-1234
+(empty)
+0
+(empty)
+1234
+
+;
+SELECT '' AS five, i.f1, i.f1 * cast('2' as smallint) AS x FROM INT2_TBL i
+;
+(empty)
+-1234
+-2468
+(empty)
+-32767
+-65534
+(empty)
+0
+0
+(empty)
+1234
+2468
+(empty)
+32767
+65534
+
+;
+SELECT '' AS five, i.f1, i.f1 * cast('2' as smallint) AS x FROM INT2_TBL i
+WHERE abs(f1) < 16384
+;
+(empty)
+-1234
+-2468
+(empty)
+0
+0
+(empty)
+1234
+2468
+
+;
+SELECT '' AS five, i.f1, i.f1 * cast('2' as integer) AS x FROM INT2_TBL i
+;
+(empty)
+-1234
+-2468
+(empty)
+-32767
+-65534
+(empty)
+0
+0
+(empty)
+1234
+2468
+(empty)
+32767
+65534
+
+;
+SELECT '' AS five, i.f1, i.f1 + cast('2' as smallint) AS x FROM INT2_TBL i
+;
+(empty)
+-1234
+-1232
+(empty)
+-32767
+-32765
+(empty)
+0
+2
+(empty)
+1234
+1236
+(empty)
+32767
+32769
+
+;
+SELECT '' AS five, i.f1, i.f1 + cast('2' as smallint) AS x FROM INT2_TBL i
+WHERE f1 < 32766
+;
+(empty)
+-1234
+-1232
+(empty)
+-32767
+-32765
+(empty)
+0
+2
+(empty)
+1234
+1236
+
+;
+SELECT '' AS five, i.f1, i.f1 + cast('2' as integer) AS x FROM INT2_TBL i
+;
+(empty)
+-1234
+-1232
+(empty)
+-32767
+-32765
+(empty)
+0
+2
+(empty)
+1234
+1236
+(empty)
+32767
+32769
+
+;
+SELECT '' AS five, i.f1, i.f1 - cast('2' as smallint) AS x FROM INT2_TBL i
+;
+(empty)
+-1234
+-1236
+(empty)
+-32767
+-32769
+(empty)
+0
+-2
+(empty)
+1234
+1232
+(empty)
+32767
+32765
+
+;
+SELECT '' AS five, i.f1, i.f1 - cast('2' as smallint) AS x FROM INT2_TBL i
+WHERE f1 > -32767
+;
+(empty)
+-1234
+-1236
+(empty)
+0
+-2
+(empty)
+1234
+1232
+(empty)
+32767
+32765
+
+;
+SELECT '' AS five, i.f1, i.f1 - cast('2' as integer) AS x FROM INT2_TBL i
+;
+(empty)
+-1234
+-1236
+(empty)
+-32767
+-32769
+(empty)
+0
+-2
+(empty)
+1234
+1232
+(empty)
+32767
+32765
+
+;
+SELECT '' AS five, i.f1, i.f1 / cast('2' as smallint) AS x FROM INT2_TBL i
+;
+(empty)
+-1234
+-617
+(empty)
+-32767
+-16383
+(empty)
+0
+0
+(empty)
+1234
+617
+(empty)
+32767
+16383
+
+;
+SELECT '' AS five, i.f1, i.f1 / cast('2' as integer) AS x FROM INT2_TBL i
+;
+(empty)
+-1234
+-617
+(empty)
+-32767
+-16383
+(empty)
+0
+0
+(empty)
+1234
+617
+(empty)
+32767
+16383
+

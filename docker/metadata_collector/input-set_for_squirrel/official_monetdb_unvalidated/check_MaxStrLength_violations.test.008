@@ -1,0 +1,3 @@
+
+SELECT '"sys"."auths"."name"' as full_col_nm, 1024 as max_allowed_length, length("name") as data_length, t."name" as data_value FROM "sys"."auths" t WHERE "name" IS NOT NULL AND length("name") > (select type_digits from sys._columns where name = 'name' and table_id in (select id from tables where name = 'auths' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

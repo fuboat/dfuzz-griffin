@@ -1,0 +1,21 @@
+
+CREATE TABLE offsets AS (
+	SELECT
+		CASE WHEN EXTRACT(MINUTE FROM utc_offset) <> 0
+		THEN
+			CASE WHEN utc_offset < INTERVAL 0 SECOND
+				THEN LEFT(utc_offset, 6)
+				ELSE '+' || LEFT(utc_offset, 5)
+			END
+		ELSE
+			CASE WHEN utc_offset < INTERVAL 0 SECOND
+				THEN LEFT(utc_offset, 3)
+				ELSE '+' || LEFT(utc_offset, 2)
+			END
+		END AS utc_offset
+	FROM (
+		SELECT DISTINCT utc_offset
+		FROM pg_timezone_names()
+		ORDER BY ALL
+	) z
+);

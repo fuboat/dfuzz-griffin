@@ -1,0 +1,102 @@
+;
+CREATE TABLE t1841754a (name TEXT, n INTEGER)
+
+;
+CREATE TABLE t1841754b (name TEXT, n INTEGER)
+
+;
+CREATE TABLE t1841754c (name TEXT, n INTEGER)
+
+;
+INSERT INTO t1841754a VALUES ( 'aa', 11 )
+
+;
+INSERT INTO t1841754b VALUES ( 'aa', 12 )
+
+;
+INSERT INTO t1841754b VALUES ( 'bb', 22 )
+
+;
+INSERT INTO t1841754b VALUES ( 'dd', 42 )
+
+;
+INSERT INTO t1841754c VALUES ( 'aa', 13 )
+
+;
+INSERT INTO t1841754c VALUES ( 'bb', 23 )
+
+;
+INSERT INTO t1841754c VALUES ( 'cc', 33 )
+
+;
+SELECT * FROM t1841754a FULL JOIN t1841754b USING (name)
+;
+aa
+11
+12
+bb
+NULL
+22
+dd
+NULL
+42
+
+;
+SELECT * FROM t1841754a FULL JOIN t1841754b USING (name) FULL JOIN t1841754c USING (name)
+;
+aa
+11
+12
+13
+bb
+NULL
+22
+23
+cc
+NULL
+NULL
+33
+dd
+NULL
+42
+NULL
+
+;
+SELECT * FROM t1841754a natural FULL JOIN t1841754b 
+;
+aa
+11
+aa
+12
+bb
+22
+dd
+42
+
+;
+SELECT * FROM t1841754a natural FULL JOIN t1841754b natural FULL JOIN t1841754c
+;
+aa
+11
+aa
+12
+aa
+13
+bb
+22
+bb
+23
+cc
+33
+dd
+42
+
+;
+drop table t1841754a
+
+;
+drop table t1841754b
+
+;
+drop table t1841754c
+

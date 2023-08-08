@@ -1,0 +1,48 @@
+;
+b:= bat.new(:str)
+
+;
+bat.append(b, "hello")
+
+;
+bat.append(b, "world")
+
+;
+k:= 1@0
+
+;
+bat_size_small:= bat.getVHeapSize(b)
+
+;
+barrier i:= 0;
+    u:= uuid.new();
+    s:str:= uuid.str(u);
+    bat.replace(b, k, s);
+	redo i:= iterator.next(1,100);
+exit i;
+
+;
+bat_size_next:= bat.getVHeapSize(b)
+
+;
+x_1:= calc.cmp(bat_size_next, bat_size_small)
+
+;
+io.print(x_1)
+;
+1
+
+;
+bn:= bat.vacuum(b)
+
+;
+bat_size_vacuumed:= bat.getVHeapSize(bn)
+
+;
+x_1:= calc.cmp(bat_size_next, bat_size_vacuumed)
+
+;
+io.print(x_1)
+;
+1
+

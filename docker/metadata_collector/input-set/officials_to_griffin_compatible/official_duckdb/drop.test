@@ -1,0 +1,24 @@
+# name: test/sql/generated_columns/virtual/drop.test
+# description: Remove generated column
+# group: [virtual]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE unit (
+	price INTEGER,
+	amount_sold INTEGER,
+	total_profit AS (price * amount_sold)
+);
+
+;
+INSERT INTO unit VALUES (5,4)
+
+# Delete the generated column
+;
+ALTER TABLE unit DROP COLUMN total_profit;
+
+# We can now no longer select it
+;
+SELECT total_profit FROM unit;

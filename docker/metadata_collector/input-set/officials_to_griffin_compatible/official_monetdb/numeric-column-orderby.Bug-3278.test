@@ -1,0 +1,42 @@
+;
+start transaction
+
+;
+create table testorder (a string, b string)
+
+;
+insert into testorder values ('a', 'z'), ('b', 'y'), ('c', 'x')
+
+;
+select * from testorder
+;
+a
+z
+b
+y
+c
+x
+
+;
+select * from testorder order by 1
+;
+a
+z
+b
+y
+c
+x
+
+;
+select * from testorder order by 2
+;
+a
+z
+b
+y
+c
+x
+
+;
+rollback
+

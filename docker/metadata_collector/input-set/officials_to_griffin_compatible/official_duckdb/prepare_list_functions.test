@@ -1,0 +1,55 @@
+# name: test/sql/prepared/prepare_list_functions.test
+# description: PREPARE of various LIST functions
+# group: [prepared]
+
+# list_aggregate
+;
+PREPARE v1 AS SELECT list_aggregate(?, 'min')
+
+;
+EXECUTE v1([1, 2, 3])
+;
+1
+
+;
+EXECUTE v1(['hello', 'world'])
+;
+hello
+
+
+;
+EXECUTE v1(NULL::INT[])
+;
+NULL
+
+# array_slice
+;
+PREPARE v2 AS SELECT array_slice(?, 1, 2);
+
+;
+EXECUTE v2([1, 2, 3]);
+;
+[1, 2]
+
+;
+EXECUTE v2('123');
+;
+12
+
+# flatten
+;
+PREPARE v3 AS SELECT flatten(?)
+
+;
+EXECUTE v3([[1,2,3],[4,5]]);
+;
+[1, 2, 3, 4, 5]
+
+# list_extract
+;
+PREPARE v4 AS SELECT list_extract(?, 2)
+
+;
+EXECUTE v4([1, 2, 3]);
+;
+2

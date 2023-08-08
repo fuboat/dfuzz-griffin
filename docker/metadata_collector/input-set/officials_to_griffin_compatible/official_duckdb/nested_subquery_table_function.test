@@ -1,0 +1,12 @@
+# name: test/fuzzer/pedro/nested_subquery_table_function.test
+# description: Issue #4676: Subquery as Table UDF argument assertion error
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+SELECT 1 FROM range((SELECT 1) - 0);
+
+;
+SELECT (SELECT 1 FROM range((SELECT 1) - 0));

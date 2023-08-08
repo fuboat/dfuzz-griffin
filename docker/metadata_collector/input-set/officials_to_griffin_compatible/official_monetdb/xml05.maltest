@@ -1,0 +1,46 @@
+;
+b:= bat.new(:str)
+
+;
+bat.append(b,"Mary Ann Walker")
+
+;
+bat.append(b,"Annie Chapman")
+
+;
+h:= bat.new(:str)
+
+;
+bat.append(h,"brown")
+
+;
+bat.append(h,"curly dark brown")
+
+;
+io.print(b)
+;
+0
+Mary Ann Walker
+1
+Annie Chapman
+
+;
+bs:= batxml.xml(b)
+
+;
+bc:= batxml.element("name",bs)
+
+;
+aa:= batxml.root(bc,"1.0","no")
+
+;
+as:= batxml.str(aa)
+
+;
+io.print(as)
+;
+0
+<?xml version="1.0" standalone="no"?><name>Mary Ann Walker</name>
+1
+<?xml version="1.0" standalone="no"?><name>Annie Chapman</name>
+

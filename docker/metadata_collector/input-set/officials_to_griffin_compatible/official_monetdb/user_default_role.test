@@ -1,0 +1,50 @@
+;
+create schema pub
+
+;
+create role bartender
+
+;
+create table pub.beers(name VARCHAR(20))
+
+;
+grant all on pub.beers to bartender
+
+;
+create user foo with password 'foo' name 'foo' schema pub default role bartender
+
+@connection(id=tc, username=foo, password=foo)
+;
+select current_user
+;
+foo
+
+@connection(id=tc)
+;
+select current_role
+;
+bartender
+
+@connection(id=tc)
+;
+insert into pub.beers values ('Amstel'), ('Grolsch'), ('Brand')
+
+@connection(id=tc)
+;
+delete from pub.beers
+
+;
+alter user foo default role foo
+
+@connection(id=foo, username=foo, password=foo)
+;
+select current_user
+;
+foo
+
+@connection(id=foo)
+;
+select current_role
+;
+foo
+

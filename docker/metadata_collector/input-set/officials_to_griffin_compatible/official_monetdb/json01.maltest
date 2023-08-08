@@ -1,0 +1,221 @@
+;
+b:= json.new("{}")
+
+;
+f:= json.filter(b,"f1")
+
+;
+io.print(f)
+;
+"[]"
+
+;
+b:= json.new("{\"f1\":1}")
+
+;
+f:= json.filter(b,"f1")
+
+;
+io.print(f)
+;
+"[1]"
+
+;
+b:= json.new("{\"f1\":1,\"f2\":2}")
+
+;
+f:= json.filter(b,"f2")
+
+;
+io.print(f)
+;
+"[2]"
+
+;
+f:= json.filter(b,"f1,f2")
+
+;
+io.print(f)
+;
+"[1,2]"
+
+;
+b:= json.new("{\"f1\":1,\"f2\":2,\"f1\":3}")
+
+;
+f:= json.filter(b,"f1[0]")
+
+;
+io.print(f)
+;
+"[1]"
+
+;
+f:= json.filter(b,"f1[1]")
+
+;
+io.print(f)
+;
+"[3]"
+
+;
+f:= json.filter(b,"f1[2]")
+
+;
+io.print(f)
+;
+"[]"
+
+;
+f:= json.filter(b,"*")
+
+;
+io.print(f)
+;
+"[1,2,3]"
+
+;
+b:= json.new("{\"f1\":{\"f12\":3},\"f2\":[2,3,4]}")
+
+;
+f:= json.filter(b,"..f12,$..f2[1]")
+
+;
+io.print(f)
+;
+"[3,[2,3,4]]"
+
+;
+f:= json.filter(b,"f1")
+
+;
+io.print(f)
+;
+"[{\"f12\":3}]"
+
+;
+f:= json.filter(b,"f1.f12")
+
+;
+io.print(f)
+;
+"[3]"
+
+;
+f:= json.filter(b,"$.f1.f12")
+
+;
+io.print(f)
+;
+"[3]"
+
+;
+f:= json.filter(b,"..f12")
+
+;
+io.print(f)
+;
+"[3]"
+
+;
+b:= json.new("[1,\"f2\", 2]")
+
+;
+f:= json.filter(b,"[0]")
+
+;
+io.print(f)
+;
+"[1]"
+
+;
+f:= json.filter(b,"[1]")
+
+;
+io.print(f)
+;
+"[\"f2\"]"
+
+;
+f:= json.filter(b,"[2]")
+
+;
+io.print(f)
+;
+"[2]"
+
+;
+f:= json.filter(b,"[3]")
+
+;
+io.print(f)
+;
+"[]"
+
+;
+b:= json.new("[{\"boter\":1},{\"kaas\":2},{\"eieren\":3}]")
+
+;
+f:= json.filter(b,"[*].*")
+
+;
+io.print(f)
+;
+"[1,2,3]"
+
+;
+f:= json.filter(b,"[0]")
+
+;
+io.print(f)
+;
+"[{\"boter\":1}]"
+
+;
+f:= json.filter(b,"[0].boter")
+
+;
+io.print(f)
+;
+"[1]"
+
+;
+f:= json.filter(b,"[1]")
+
+;
+io.print(f)
+;
+"[{\"kaas\":2}]"
+
+;
+f:= json.filter(b,"[1].kaas")
+
+;
+io.print(f)
+;
+"[2]"
+
+;
+f:= json.filter(b,"[2]")
+
+;
+io.print(f)
+;
+"[{\"eieren\":3}]"
+
+;
+f:= json.filter(b,"[2].eieren")
+
+;
+io.print(f)
+;
+"[3]"
+
+;
+f:= json.filter(b,"[3]")
+
+;
+io.print(f)
+;
+"[]"
+

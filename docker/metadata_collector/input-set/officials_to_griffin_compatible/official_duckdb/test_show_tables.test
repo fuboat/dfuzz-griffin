@@ -1,0 +1,114 @@
+# name: test/sql/pragma/test_show_tables.test
+# description: Test SHOW/DESCRIBE tables
+# group: [pragma]
+
+;
+CREATE TABLE integers(i INTEGER, j INTEGER)
+
+;
+CREATE TABLE "select"(i INTEGER);
+
+;
+CREATE VIEW v1 AS SELECT DATE '1992-01-01' AS k
+
+;
+CREATE TABLE t2 (id INTEGER PRIMARY KEY, j VARCHAR UNIQUE)
+
+;
+CREATE SCHEMA s1;
+
+;
+CREATE TABLE s1.tbl(i INTEGER UNIQUE);
+
+;
+CREATE TABLE tbl(i INTEGER PRIMARY KEY);
+
+# We test that right table is described (from s1 schema)
+# column_name | column_type | null | key | default | extra
+;
+DESCRIBE s1.tbl;
+;
+i	INTEGER	YES	UNI	NULL	NULL
+
+# We test that right table is described (from main schema)
+# column_name | column_type | null | key | default | extra
+;
+DESCRIBE tbl;
+;
+i	INTEGER	NO	PRI	NULL	NULL
+
+# Validate PRI and UNI constrains
+# column_name | column_type | null | key | default | extra
+;
+DESCRIBE t2
+;
+id	INTEGER	NO	PRI	NULL	NULL
+j	VARCHAR	YES	UNI	NULL	NULL
+
+# equivalent to DESCRIBE t2
+# column_name | column_type | null | key | default | extra
+;
+PRAGMA SHOW('t2')
+;
+id	INTEGER	NO	PRI	NULL	NULL
+j	VARCHAR	YES	UNI	NULL	NULL
+
+# SHOW and DESCRIBE are aliases
+;
+SHOW TABLES
+;
+integers
+select
+t2
+tbl
+tbl
+v1
+
+;
+DESCRIBE TABLES
+;
+integers
+select
+t2
+tbl
+tbl
+v1
+
+# internally they are equivalent to PRAGMA SHOW_TABLES();
+;
+PRAGMA show_tables
+;
+integers
+select
+t2
+tbl
+tbl
+v1
+
+# column_name | column_type | null | key | default | extra
+;
+SHOW integers
+;
+i	INTEGER	YES	NULL	NULL	NULL
+j	INTEGER	YES	NULL	NULL	NULL
+
+# column_name | column_type | null | key | default | extra
+;
+SHOW "select";
+;
+i	INTEGER	YES	NULL	NULL	NULL
+
+# equivalent to PRAGMA SHOW('integers')
+# column_name | column_type | null | key | default | extra
+;
+PRAGMA SHOW('integers')
+;
+i	INTEGER	YES	NULL	NULL	NULL
+j	INTEGER	YES	NULL	NULL	NULL
+
+# we can also describe views
+# column_name | column_type | null | key | default | extra
+;
+DESCRIBE v1
+;
+k	DATE	YES	NULL	NULL	NULL

@@ -1,0 +1,62 @@
+# for the regex options look into `man 3 pcreapi` 
+
+# basic
+;
+select regexp_replace('foobarbaz', 'b(..)', 'XY')
+;
+fooXYXY
+
+# regex options - capture groups
+;
+select regexp_replace('foobarbaz', 'b(..)', R'X\1Y')
+;
+fooXarYXazY
+
+# regex options - case sensitive
+;
+select regexp_replace('fooBarBaz', 'b(..)', 'XY')
+;
+fooBarBaz
+
+# regex options - case insensitive
+;
+select regexp_replace('fooBarBaz', 'b(..)', 'XY', 'i')
+;
+fooXYXY
+
+# regex options - no dotall
+;
+select regexp_replace(E'foo\nbar', 'foo.+', 'XYZ')
+;
+foo@bar
+
+# regex options - dotall
+;
+select regexp_replace(E'foo\nbar', 'foo.+', 'XYZ', 's')
+;
+XYZ
+
+# regex options - no multiline
+;
+select regexp_replace(E'foo\nbar', '^(foo).*$', 'XYZ')
+;
+foo@bar
+
+# regex options - multiline
+;
+select regexp_replace(E'foo\nbar', '^(foo).*$', 'XYZ', 'm')
+;
+XYZ@bar
+
+# regex option - not extended
+;
+select regexp_replace('foo', 'f o o', 'XYZ')
+;
+foo
+
+# regex option - not extended
+;
+select regexp_replace('foo', 'f o o', 'XYZ', 'x')
+;
+XYZ
+

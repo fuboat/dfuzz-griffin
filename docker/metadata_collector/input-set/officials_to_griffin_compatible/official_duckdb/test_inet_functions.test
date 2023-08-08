@@ -1,0 +1,40 @@
+# name: test/sql/inet/test_inet_functions.test
+# description: Test inet type
+# group: [inet]
+
+require inet
+
+;
+PRAGMA enable_verification
+
+# host
+;
+SELECT host(INET '127.0.0.1/17')
+;
+127.0.0.1
+
+# we support auto-cast from varchar to inet
+;
+SELECT host('127.0.0.1/17')
+;
+127.0.0.1
+
+# subtract
+;
+SELECT INET '127.0.0.255' - 32;
+;
+127.0.0.223
+
+;
+SELECT INET '127.0.0.31' - 32;
+;
+126.255.255.255
+
+;
+SELECT INET '127.0.0.31' - -32;
+;
+127.0.0.63
+
+# underflow
+;
+SELECT INET '0.0.0.0' - 32;

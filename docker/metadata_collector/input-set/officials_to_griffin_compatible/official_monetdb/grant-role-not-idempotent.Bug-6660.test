@@ -1,0 +1,52 @@
+;
+create user mydummyuser with password 'mydummyuser' name 'mydummyuser' schema sys
+
+@connection(id=user, username=mydummyuser, password=mydummyuser)
+;
+set role sysadmin
+
+;
+select count(*) from user_role where login_id in (select id from sys.auths where name = 'mydummyuser')
+;
+0
+
+;
+grant sysadmin to mydummyuser
+
+;
+select count(*) from user_role where login_id in (select id from sys.auths where name = 'mydummyuser')
+;
+1
+
+@connection(id=user)
+;
+set role sysadmin
+
+;
+grant sysadmin to mydummyuser
+
+;
+select count(*) from user_role where login_id in (select id from sys.auths where name = 'mydummyuser')
+;
+1
+
+;
+revoke sysadmin from mydummyuser
+
+;
+select count(*) from user_role where login_id in (select id from sys.auths where name = 'mydummyuser')
+;
+0
+
+;
+revoke sysadmin from mydummyuser
+
+;
+select count(*) from user_role where login_id in (select id from sys.auths where name = 'mydummyuser')
+;
+0
+
+# clean up
+;
+drop user mydummyuser
+

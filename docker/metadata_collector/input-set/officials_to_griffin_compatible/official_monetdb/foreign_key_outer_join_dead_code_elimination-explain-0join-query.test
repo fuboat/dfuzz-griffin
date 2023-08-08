@@ -1,0 +1,40 @@
+;
+set optimizer = 'sequential_pipe'
+
+;
+explain select count(*) from fk
+;
+;
+1
+sql.count
+1
+sql.resultSet
+1
+user.main
+1
+
+;
+explain select id       from fk order by id
+;
+algebra.projection
+1
+algebra.sort
+1
+bat.pack
+5
+;
+1
+sql.bind
+1
+sql.mvc
+1
+sql.resultSet
+1
+sql.tid
+1
+user.main
+1
+
+;
+set optimizer = 'default_pipe'
+

@@ -1,0 +1,15 @@
+# name: test/fuzzer/pedro/local_transaction_delete_empty_tree.test
+# description: Empty segment tree error when deleting in local transaction
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+START TRANSACTION;
+
+;
+CREATE TABLE t1 AS (SELECT 1);
+
+;
+DELETE FROM t1 RETURNING 1;

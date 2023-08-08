@@ -1,0 +1,44 @@
+;
+select startswith(NULL, '')
+;
+NULL
+
+;
+select startswith('', NULL)
+;
+NULL
+
+;
+select startswith('', '')
+;
+True
+
+;
+select startswith('johndoe', '')
+;
+True
+
+;
+select startswith('', 'johndoe')
+;
+False
+
+;
+select startswith('johndoe', 'john')
+;
+True
+
+;
+select startswith('one two three', 'three', true)
+;
+False
+
+;
+select startswith('Müller Thomas', 'müller', true)
+;
+True
+
+;
+select startswith('Müller Thomas', 'müller', false)
+;
+False

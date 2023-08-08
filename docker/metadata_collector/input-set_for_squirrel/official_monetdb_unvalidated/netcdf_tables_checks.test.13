@@ -1,0 +1,3 @@
+
+SELECT '"sys"."netcdf_files"."location"' as full_col_nm, 256 as max_allowed_length, length("location") as data_length, t."location" as data_value FROM "sys"."netcdf_files" t WHERE "location" IS NOT NULL AND length("location") > (select type_digits from sys._columns where name = 'location' and table_id in (select id from tables where name = 'netcdf_files' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

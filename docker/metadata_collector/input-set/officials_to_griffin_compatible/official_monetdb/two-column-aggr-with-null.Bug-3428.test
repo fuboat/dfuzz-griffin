@@ -1,0 +1,36 @@
+;
+start transaction
+
+;
+create table t(a real, b real)
+
+;
+insert into t values (null, 1), (2, 1)
+
+;
+select * from t
+;
+2.000
+1.000
+NULL
+1.000
+
+;
+select sum(a) from t
+;
+2.000
+
+;
+select sum(a * b) from t
+;
+2.000
+
+;
+select sum(a), sum(a * b) from t
+;
+2.000
+2.000
+
+;
+rollback
+

@@ -1,0 +1,9 @@
+
+select
+  id,
+  ba,
+  bb,
+  coalesce((select ROW(min(x), min(y), count(*)) from r where ba = ra and bb = rb group by ra, rb), ROW(null, null, 0)) as ref1,
+  coalesce((select ROW(min(x), min(y), count(*)) from r where (ba = ra or ra is null) group by ra order by ba = ra), ROW(null, null, 0)) as ref4
+from b
+ORDER BY 1, 2, 3;

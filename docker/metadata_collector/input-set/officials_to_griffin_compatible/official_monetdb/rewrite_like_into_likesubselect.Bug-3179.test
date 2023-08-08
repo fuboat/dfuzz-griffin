@@ -1,0 +1,232 @@
+;
+set optimizer='sequential_pipe'
+
+;
+start transaction
+
+;
+explain select name,func from functions where name like '%optimizers%'
+;
+algebra.likeselect
+2
+bat.pack
+5
+;
+1
+sql.bind
+4
+sql.mvc
+1
+sql.projectdelta
+2
+sql.resultSet
+1
+sql.subdelta
+1
+sql.tid
+1
+user.main
+1
+
+;
+explain select name,func from functions where name not like '%optimizers%'
+;
+algebra.likeselect
+2
+bat.pack
+5
+;
+1
+sql.bind
+4
+sql.mvc
+1
+sql.projectdelta
+2
+sql.resultSet
+1
+sql.subdelta
+1
+sql.tid
+1
+user.main
+1
+
+;
+explain select name,func from functions where name ilike '%optimizers%'
+;
+algebra.likeselect
+2
+bat.pack
+5
+;
+1
+sql.bind
+4
+sql.mvc
+1
+sql.projectdelta
+2
+sql.resultSet
+1
+sql.subdelta
+1
+sql.tid
+1
+user.main
+1
+
+;
+explain select name,func from functions where name not ilike '%optimizers%'
+;
+algebra.likeselect
+2
+bat.pack
+5
+;
+1
+sql.bind
+4
+sql.mvc
+1
+sql.projectdelta
+2
+sql.resultSet
+1
+sql.subdelta
+1
+sql.tid
+1
+user.main
+1
+
+;
+create function mycontains(str string, substr string)
+returns boolean
+begin
+	  return str like '%'||substr||'%';
+end
+
+;
+create function not_mycontains(str string, substr string)
+returns boolean
+begin
+	  return str not like '%'||substr||'%';
+end
+
+;
+create function imycontains(str string, substr string)
+returns boolean
+begin
+	  return str ilike '%'||substr||'%';
+end
+
+;
+create function not_imycontains(str string, substr string)
+returns boolean
+begin
+	  return str not ilike '%'||substr||'%';
+end
+
+;
+explain select name,func from functions where mycontains(name, 'optimizers')
+;
+algebra.likeselect
+2
+bat.pack
+5
+;
+1
+sql.bind
+4
+sql.mvc
+1
+sql.projectdelta
+2
+sql.resultSet
+1
+sql.subdelta
+1
+sql.tid
+1
+user.main
+1
+
+;
+explain select name,func from functions where not_mycontains(name, 'optimizers')
+;
+algebra.likeselect
+2
+bat.pack
+5
+;
+1
+sql.bind
+4
+sql.mvc
+1
+sql.projectdelta
+2
+sql.resultSet
+1
+sql.subdelta
+1
+sql.tid
+1
+user.main
+1
+
+;
+explain select name,func from functions where imycontains(name, 'optimizers')
+;
+algebra.likeselect
+2
+bat.pack
+5
+;
+1
+sql.bind
+4
+sql.mvc
+1
+sql.projectdelta
+2
+sql.resultSet
+1
+sql.subdelta
+1
+sql.tid
+1
+user.main
+1
+
+;
+explain select name,func from functions where not_imycontains(name, 'optimizers')
+;
+algebra.likeselect
+2
+bat.pack
+5
+;
+1
+sql.bind
+4
+sql.mvc
+1
+sql.projectdelta
+2
+sql.resultSet
+1
+sql.subdelta
+1
+sql.tid
+1
+user.main
+1
+
+;
+rollback
+
+;
+set optimizer='default_pipe'
+

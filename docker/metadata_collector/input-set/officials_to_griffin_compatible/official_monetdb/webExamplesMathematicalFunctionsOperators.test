@@ -1,0 +1,524 @@
+;
+select 2 + 3 as add23, 2 - 3 as sub23, 2 * 3 as mul23, 5 / 2 as div52, 5.0 / 2 as div502, 5 % 4 as mod54
+;
+5
+-1
+6
+2
+2.500
+1
+
+;
+select 2 ^ 3 
+;
+1
+
+;
+plan select 2 ^ 3 
+;
+project (
+|  [ boolean(1) "true" as "%1"."%1" ]
+) [ "sys"."bit_xor"(tinyint(2) "2", tinyint(2) "3") NOT NULL ]
+
+;
+select 2.0 ^ 3.0 
+;
+1
+
+;
+select |/ 25.0 
+
+;
+select ||/ 27.0 
+
+;
+select 5! 
+
+;
+select !! 5 
+
+;
+select @ -5.0 
+
+;
+select 91 & 15 
+;
+11
+
+;
+select 32 | 3 
+;
+35
+
+;
+select 17 # 5 
+;
+17
+
+;
+select 17 ^ 5 
+;
+20
+
+;
+plan select 17 ^ 5 
+;
+project (
+|  [ boolean(1) "true" as "%1"."%1" ]
+) [ "sys"."bit_xor"(tinyint(5) "17", tinyint(3) "5") NOT NULL ]
+
+;
+select 2 ^ 3 
+;
+1
+
+;
+plan select 2 ^ 3 
+;
+project (
+|  [ boolean(1) "true" as "%1"."%1" ]
+) [ "sys"."bit_xor"(tinyint(2) "2", tinyint(2) "3") NOT NULL ]
+
+;
+select ~1 
+;
+-2
+
+;
+plan select ~1 
+;
+project (
+|  [ boolean(1) "true" as "%1"."%1" ]
+) [ "sys"."bit_not"(tinyint(1) "1") NOT NULL ]
+
+;
+select 1 << 4 
+;
+16
+
+;
+plan select 1 << 4 
+;
+project (
+|  [ boolean(1) "true" as "%1"."%1" ]
+) [ "sys"."left_shift"(tinyint(8) "1", int(32) "4") NOT NULL ]
+
+;
+select left_shift(1, 4) 
+;
+16
+
+;
+select 8 >> 2 
+;
+2
+
+;
+plan select 8 >> 2 
+;
+project (
+|  [ boolean(1) "true" as "%1"."%1" ]
+) [ "sys"."right_shift"(tinyint(8) "8", int(32) "2") NOT NULL ]
+
+;
+select right_shift(16, 2) 
+;
+4
+
+;
+SELECT 10 DIV 5
+
+;
+select abs(-17.4)
+;
+17.400
+
+;
+select bit_and(91, 15), bit_not(1), bit_or(32, 3), bit_xor(17, 5)
+;
+11
+-2
+35
+20
+
+;
+select cbrt(2.0)
+;
+1.260
+
+;
+select sys.cbrt(2.0)
+;
+1.260
+
+;
+select cbrt(27)
+;
+3.000
+
+;
+select ceil(-42.8), ceiling(-95.3), ceil(-42), ceiling(-95)
+;
+-42.000
+-95.000
+-42.000
+-95.000
+
+;
+select ceil(42.8), ceiling(95.3), ceil(42), ceiling(95)
+;
+43.000
+96.000
+42.000
+95.000
+
+;
+select floor(-42.8), floor(-95.3), floor(-42), floor(-95)
+;
+-43.000
+-96.000
+-42.000
+-95.000
+
+;
+select floor(42.8), floor(95.3), floor(42), floor(95)
+;
+42.000
+95.000
+42.000
+95.000
+
+;
+select div(9,4)
+
+;
+select div(9,4.0)
+
+;
+select div(9.0,4.0)
+
+;
+select sys.div(9,4)
+
+;
+select sys.div(9.0,4.0)
+
+;
+select degrees(0.5)
+;
+28.648
+
+;
+select sys.degrees(0.5)
+;
+28.648
+
+;
+select degrees(2)
+;
+114.592
+
+;
+select sys.degrees(2)
+;
+114.592
+
+;
+select degrees(pi())
+;
+180.000
+
+;
+select radians(45.0)
+;
+0.785
+
+;
+select sys.radians(45.0)
+;
+0.785
+
+;
+select radians(180)
+;
+3.142
+
+;
+select sys.degrees(sys.radians(45))
+;
+45.000
+
+;
+select sys.radians(sys.degrees(2))
+;
+2.000
+
+;
+select exp(1), exp(10), exp(1.00), exp(10.00)
+;
+2.718
+22026.466
+2.718
+22026.466
+
+;
+select right_shift(8, 2)
+;
+2
+
+;
+select sql_min(1.2, 5), least(1.2, 5), sql_max(1.2, 5), greatest(1.2, 5)
+;
+1.200
+1.200
+5.000
+5.000
+
+;
+select log(2.0), ln(2), log(64.0, 2), log(2, 64.0), log10(100.0), log2(64.0)
+;
+0.693
+0.693
+0.167
+6.000
+2.000
+6.000
+
+;
+select mod(5.0, 2.1)
+;
+0.800
+
+;
+select pi()
+;
+3.142
+
+;
+select power(2, 5), power(2, 31)
+;
+32.000
+2147483648.000
+
+;
+-- select rand()
+;
+32.000
+2147483648.000
+
+;
+select 2144156907 / 2147483648
+;
+0
+
+;
+-- select rand() / 2147483648
+;
+0
+
+;
+-- select cast(rand() as float) / 2147483648
+;
+0
+
+;
+plan select CAST(RAND() as float) / 2147483648
+;
+project (
+|  [ boolean(1) "true" as "%1"."%1" ]
+) [ "sys"."sql_div"(double(53)["sys"."rand"()], double(53) "2147483648") ]
+
+;
+select rand(0)
+;
+1868859049
+
+;
+select rand(1)
+;
+847553797
+
+;
+select rand(2)
+;
+543032001
+
+;
+select rand(-5)
+;
+1345532277
+
+;
+select random()
+
+;
+select right_shift(16, 2), right_shift(8.0, 2), right_shift(8.2, 2)
+;
+4
+2
+2
+
+;
+select round(41.538)
+
+;
+select round(41.538, 2)
+;
+41.540
+
+;
+select round(42.4382e0, 2)
+;
+42.440
+
+;
+select sign(-8.4), sign(-0), sign(+0), sign(+8.4)
+;
+-1
+0
+0
+1
+
+;
+select sql_add(2, 3.4), sql_sub(5, 7)
+;
+5.400
+-2
+
+;
+select sql_div(3.4, 2), sql_mul(1.2, 5)
+;
+1.700
+6.000
+
+;
+select sql_max(1.2, 5), sql_min(1.2, 5)
+;
+5.000
+1.200
+
+;
+select sql_max(1.2, sql_max(3.3, 5))
+;
+5.000
+
+;
+select sql_min(1.2, sql_min(3.3, 5))
+;
+1.200
+
+;
+select sql_neg(-2.5), sql_neg(2.5)
+;
+2.500
+-2.500
+
+;
+select sqrt(2.0)
+;
+1.414
+
+;
+select sqrt(64)
+;
+8.000
+
+;
+select sys.alpha(5.0, 1.2)
+;
+1.205
+
+;
+select sys.ms_round(1.2359, 2, 0)
+;
+1.240
+
+;
+select sys.ms_trunc(1.2359, 0)
+;
+1.000
+
+;
+select sys.ms_trunc(1.2359, 2)
+;
+1.230
+
+;
+select sys.ms_trunc(1.2359, 3)
+;
+1.235
+
+;
+select acos(0.54), acos(0.25)
+;
+1.000
+1.318
+
+;
+select asin(1.0), atan(1), atan(0.5), atan(1.0, 2.0)
+;
+1.571
+0.785
+0.464
+0.464
+
+;
+select atan2(1.0, 2.0)
+;
+0.464
+
+;
+select cos(12.2), cosh(3.0), cot(16.0)
+;
+0.934
+10.068
+3.326
+
+;
+select degrees(0.5), radians(45)
+;
+28.648
+0.785
+
+;
+select pi()
+;
+3.142
+
+;
+select sin(1.4), sin(2), sinh(0), sinh(1.4)
+;
+0.985
+0.909
+0.000
+1.904
+
+;
+select tan(1.4), tan(2), tanh(0), tanh(1.4)
+;
+5.798
+-2.185
+0.000
+0.885
+
+;
+create sequence tst20210325
+
+;
+select get_value_for('sys', 'tst20210325')
+;
+1
+
+;
+select next_value_for('sys', 'tst20210325')
+;
+1
+
+;
+select get_value_for('sys', 'tst20210325')
+;
+2
+
+;
+drop sequence tst20210325
+

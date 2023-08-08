@@ -1,0 +1,2 @@
+"	1	true	0	0
+7106	"dependency_columns_on_procedures"	2000	"create view sys.dependency_columns_on_procedures as\nselect c.table_id, c.id as column_id, c.name as column_name, p.id as procedure_id, p.name as procedure_name, p.type as procedure_type, dep.depend_type as depend_type\n from sys.functions as p, sys.columns as c, sys.dependencies as dep\n where c.id = dep.id and p.id = dep.depend_id\n and dep.depend_type = 13 and p.type = 2\n order by c.name, c.table_id, p.name, p.id;

@@ -1,0 +1,12 @@
+
+SELECT start_terminal,
+       duration_seconds,
+       cast(SUM(duration_seconds) OVER
+         (PARTITION BY start_terminal) as int) AS running_total,
+       COUNT(duration_seconds) OVER
+         (PARTITION BY start_terminal) AS running_count,
+       AVG(duration_seconds) OVER
+         (PARTITION BY start_terminal) AS running_avg
+  FROM tutorial.dc_bikeshare_q1_2012
+ WHERE start_time < '2012-01-08'
+;

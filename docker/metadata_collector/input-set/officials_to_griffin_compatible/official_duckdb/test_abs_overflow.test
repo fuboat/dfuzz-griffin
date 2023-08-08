@@ -1,0 +1,22 @@
+# name: test/fuzzer/sqlsmith/test_abs_overflow.test
+# description: Fuzzer #29: test abs overflow
+# group: [sqlsmith]
+
+;
+PRAGMA enable_verification
+
+# test abs function on extremes
+
+;
+CREATE TABLE numerics AS SELECT tinyint, smallint, int, bigint FROM test_all_types();
+
+foreach type tinyint smallint int bigint
+
+;
+SELECT abs(${type}) FROM numerics;
+
+;
+SELECT abs(${type}) FROM numerics WHERE ${type} > 0;
+
+endloop
+

@@ -1,0 +1,24 @@
+;
+select profiler.getlimit()
+;
+0
+
+;
+start transaction
+
+;
+CREATE TABLE "t0" ("c0" BIGINT)
+
+;
+INSERT INTO "t0" VALUES (0),(1),(2)
+
+;
+select profiler.getlimit() from t0
+;
+0
+0
+0
+
+;
+rollback
+

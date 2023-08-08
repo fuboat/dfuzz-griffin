@@ -1,0 +1,75 @@
+;
+b:= bat.new(:int);
+
+;
+err := bat.append(b,15);
+
+;
+err := bat.append(b,4);
+
+;
+n0  := calc.int(nil);
+
+;
+err := bat.append(b,n0);
+
+;
+err := bat.append(b,16);
+
+;
+err := bat.append(b,25);
+
+;
+err := bat.append(b,36);
+
+;
+err := bat.append(b,49);
+
+;
+err := bat.append(b,64);
+
+;
+err := bat.append(b,n0);
+
+;
+err := bat.append(b,n0);
+
+;
+err := bat.append(b,81);
+
+;
+io.print(b);
+;
+0
+15
+1
+4
+10
+81
+2
+NULL
+3
+16
+4
+25
+5
+36
+6
+49
+7
+64
+8
+NULL
+9
+NULL
+
+;
+barrier (h,t):= iterator.new(b);
+ 	io.printf("%d,",h);
+  	io.printf("%d:",t);
+	redo (h,t):= iterator.next(b);
+  	io.printf("\n");
+exit (h,t);
+;
+0,15:1,4:2,nil:3,16:4,25:5,36:6,49:7,64:8,nil:9,nil:10,81:
+

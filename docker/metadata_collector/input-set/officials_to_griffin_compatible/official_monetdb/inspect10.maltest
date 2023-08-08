@@ -1,0 +1,32 @@
+;
+function dummy(i:int);
+	io.print(i);
+	b:= mdb.getDefinition();
+	io.print(b);
+	mdb.list();
+end dummy
+
+;
+user.dummy(1)
+;
+end user.dummy;
+
+;
+io.printf("get function properties\n")
+;
+get function properties
+
+;
+l:= inspect.getSignature("user","dummy")
+
+;
+io.print(l)
+;
+0
+(i:int):void;
+
+;
+mdb.list("user","dummy")
+;
+end user.dummy;
+

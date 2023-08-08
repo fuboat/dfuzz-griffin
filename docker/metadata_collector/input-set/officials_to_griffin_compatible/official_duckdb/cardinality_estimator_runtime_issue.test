@@ -1,0 +1,19 @@
+# name: test/fuzzer/pedro/cardinality_estimator_runtime_issue.test
+# description: Issue #4682: Cardinality estimator runtime issue
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE t0 AS (SELECT 2);
+
+;
+DELETE FROM t0 USING generate_series(1);
+
+;
+SELECT * FROM t0
+;
+
+;
+DELETE FROM t0 USING generate_series(1);

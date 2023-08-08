@@ -1,0 +1,25 @@
+;
+CREATE VIEW x AS SELECT 1.0 as score, 'a' as avalue, 'b' AS displayname
+
+;
+SELECT * FROM x
+;
+1.000
+a
+b
+
+;
+SELECT * FROM x ORDER BY score
+;
+1.000
+a
+b
+
+;
+SELECT * FROM (SELECT 1.0 as score) AS x ORDER BY x.score
+;
+1.000
+
+;
+drop view x
+

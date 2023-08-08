@@ -1,0 +1,1044 @@
+@connection(id=mdb1)
+;
+CREATE TABLE integers (i int)
+
+@connection(id=mdb1)
+;
+insert into integers values (1),(2),(3),(NULL)
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+TRUNCATE integers
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+insert into integers values (4),(5),(6)
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+4
+5
+6
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+update integers set i = 7 where i = 6
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+4
+5
+7
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+delete from integers where i = 5
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+4
+7
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+rollback
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+TRUNCATE integers
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+insert into integers values (4),(5),(6)
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+4
+5
+6
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+update integers set i = 7 where i = 6
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+4
+5
+7
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+delete from integers where i = 5
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+4
+7
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+1
+2
+3
+NULL
+
+@connection(id=mdb1)
+;
+commit
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+4
+7
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+4
+7
+
+@connection(id=mdb1)
+;
+TRUNCATE integers
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(1,21,1))
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb2)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+delete from integers where i % 5 <> 0
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+4
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+20
+
+@connection(id=mdb1)
+;
+update integers set i = i + 1 where i % 2 = 0
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+4
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+20
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(1,11,1))
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+14
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+20
+
+@connection(id=mdb1)
+;
+delete from integers where i between 1 and 5
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+8
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+20
+
+@connection(id=mdb1)
+;
+TRUNCATE integers
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+0
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+20
+
+@connection(id=mdb1)
+;
+rollback
+
+@connection(id=mdb2)
+;
+rollback
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(1,21,1))
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+40
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+40
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(1,201,1))
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+delete from integers where i < 21
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+180
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+240
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(11,301,1))
+
+@connection(id=mdb1)
+;
+commit
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+470
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+470
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+470
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+470
+
+@connection(id=mdb1)
+;
+delete from integers where i < 101
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+300
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+470
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(41,161,1))
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+420
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+470
+
+@connection(id=mdb1)
+;
+delete from integers where i between 91 and 120
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+350
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+470
+
+@connection(id=mdb1)
+;
+delete from integers where i between 131 and 140 or i < 91
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+270
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+470
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(41,51,1))
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+280
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+470
+
+@connection(id=mdb1)
+;
+delete from integers where i > 99
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers order by i
+;
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+
+@connection(id=mdb2)
+;
+SELECT count(*) FROM integers
+;
+470
+
+@connection(id=mdb1)
+;
+commit
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers order by i
+;
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers order by i
+;
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+TRUNCATE integers
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+0
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers order by i
+;
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(1,101,1))
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+100
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers order by i
+;
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(1,31,1))
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+130
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers order by i
+;
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+
+@connection(id=mdb1)
+;
+DELETE FROM integers WHERE i between 11 and 20
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+110
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers order by i
+;
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+
+@connection(id=mdb1)
+;
+DELETE FROM integers WHERE i between 1 and 10 or i between 91 and 100
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+80
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers order by i
+;
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(1,11,1))
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+90
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers order by i
+;
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+
+@connection(id=mdb1)
+;
+TRUNCATE integers
+
+@connection(id=mdb1)
+;
+SELECT count(*) FROM integers
+;
+0
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers order by i
+;
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+
+@connection(id=mdb1)
+;
+commit
+
+@connection(id=mdb1)
+;
+SELECT i FROM integers
+;
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers
+;
+
+@connection(id=mdb1)
+;
+insert into integers (select value from generate_series(1,11,1))
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb2)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+delete from integers where i = 10
+
+@connection(id=mdb2)
+;
+delete from integers where i = 10
+
+@connection(id=mdb1)
+;
+commit
+
+@connection(id=mdb2)
+;
+rollback
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb2)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+update integers set i = 2 where i = 1
+
+@connection(id=mdb2)
+;
+update integers set i = 2 where i = 1
+
+@connection(id=mdb1)
+;
+commit
+
+@connection(id=mdb2)
+;
+rollback
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb2)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+delete from integers where i = 9
+
+@connection(id=mdb2)
+;
+truncate integers
+
+@connection(id=mdb1)
+;
+commit
+
+@connection(id=mdb2)
+;
+rollback
+
+@connection(id=mdb1)
+;
+alter table integers add column j int
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb2)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+alter table integers drop column j
+
+@connection(id=mdb2)
+;
+alter table integers drop column j
+
+@connection(id=mdb1)
+;
+commit
+
+@connection(id=mdb2)
+;
+rollback
+
+@connection(id=mdb1)
+;
+CREATE schema another
+
+@connection(id=mdb1)
+;
+CREATE TABLE longs (i bigint)
+
+@connection(id=mdb1)
+;
+insert into longs values (1),(2),(3)
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb2)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+alter table integers rename to goodluck
+
+@connection(id=mdb2)
+;
+alter table longs set schema another
+
+@connection(id=mdb2)
+;
+alter table integers rename to badluck
+
+@connection(id=mdb1)
+;
+rollback
+
+@connection(id=mdb2)
+;
+rollback
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb2)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+alter table integers set schema another
+
+@connection(id=mdb2)
+;
+alter table integers rename to another
+
+@connection(id=mdb1)
+;
+rollback
+
+@connection(id=mdb2)
+;
+rollback
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb2)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+alter table integers add column k int
+
+@connection(id=mdb2)
+;
+alter table integers add column k int
+
+@connection(id=mdb1)
+;
+rollback
+
+@connection(id=mdb2)
+;
+rollback
+
+@connection(id=mdb1)
+;
+create function mytest() returns int return 1
+
+@connection(id=mdb1)
+;
+start transaction
+
+@connection(id=mdb2)
+;
+start transaction
+
+@connection(id=mdb1)
+;
+create or replace function mytest() returns int return 2
+
+@connection(id=mdb2)
+;
+create or replace function mytest() returns int return 3
+
+@connection(id=mdb1)
+;
+drop function mytest()
+
+@connection(id=mdb1)
+;
+commit
+
+@connection(id=mdb2)
+;
+rollback
+
+@connection(id=mdb1)
+;
+update integers set i = 3 where i = 2
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers order by i
+;
+3
+3
+3
+4
+5
+6
+7
+8
+
+@connection(id=mdb1)
+;
+truncate integers
+
+@connection(id=mdb2)
+;
+SELECT i FROM integers order by i
+;
+
+@connection(id=mdb1)
+;
+drop table integers
+
+@connection(id=mdb1)
+;
+drop table longs
+
+@connection(id=mdb1)
+;
+drop schema another
+

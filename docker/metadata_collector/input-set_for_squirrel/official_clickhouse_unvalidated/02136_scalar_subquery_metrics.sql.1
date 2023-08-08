@@ -1,0 +1,8 @@
+
+SELECT read_rows, query FROM system.query_log
+WHERE
+      event_date > yesterday()
+  AND type = 'QueryFinish'
+  AND current_database == currentDatabase()
+  AND query LIKE 'SELECT ''
+ORDER BY query ASC;

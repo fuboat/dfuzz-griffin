@@ -1,0 +1,9 @@
+
+WITH (
+          SELECT event_time_microseconds, event_time
+          FROM system.query_thread_log
+          WHERE current_database = currentDatabase()
+          ORDER BY event_time DESC
+          LIMIT 1
+      ) AS time
+SELECT if(dateDiff('second', toDateTime(time.1), toDateTime(time.2)) = 0, 'ok', toString(time));

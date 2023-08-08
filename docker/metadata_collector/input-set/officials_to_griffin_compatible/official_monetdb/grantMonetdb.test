@@ -1,0 +1,108 @@
+;
+CREATE SCHEMA library
+
+;
+CREATE USER alice WITH PASSWORD 'alice' name 'alice' schema library
+
+;
+CREATE USER april WITH PASSWORD 'april' name 'april' schema library
+
+;
+CREATE TABLE library.orders(price int, name VARCHAR(100))
+
+@connection(id=tc, username=alice, password=alice)
+;
+SET ROLE sysadmin
+
+@connection(id=tc)
+;
+CREATE USER may WITH PASSWORD 'may' NAME 'May' SCHEMA library
+
+@connection(id=tc)
+;
+GRANT ALL ON library.orders TO april
+
+;
+GRANT sysadmin TO alice
+
+@connection(id=tc)
+;
+SET ROLE sysadmin
+
+@connection(id=tc)
+;
+CREATE USER may WITH PASSWORD 'may' NAME 'May' SCHEMA library
+
+@connection(id=tc)
+;
+DROP USER may
+
+@connection(id=tc2, username=april, password=april)
+;
+INSERT INTO library.orders VALUES (12, 'abc'), (42, 'def')
+
+@connection(id=tc2)
+;
+UPDATE library.orders SET price = price*2 WHERE price < 42
+
+@connection(id=tc2)
+;
+DELETE FROM library.orders WHERE price = 42
+
+@connection(id=tc2)
+;
+SELECT * FROM library.orders
+
+@connection(id=tc)
+;
+GRANT ALL ON library.orders TO april
+
+@connection(id=tc2)
+;
+INSERT INTO library.orders VALUES (12, 'abc'), (42, 'def')
+
+@connection(id=tc2)
+;
+UPDATE library.orders SET price = price*2 WHERE price < 42
+
+@connection(id=tc2)
+;
+DELETE FROM library.orders WHERE price = 42
+
+@connection(id=tc2)
+;
+SELECT * FROM library.orders
+;
+24
+abc
+
+@connection(id=tc2)
+;
+DROP TABLE library.orders
+
+@connection(id=tc)
+;
+GRANT sysadmin TO april
+
+;
+REVOKE sysadmin FROM alice
+
+;
+GRANT sysadmin TO alice WITH ADMIN OPTION
+
+@connection(id=tc)
+;
+GRANT sysadmin TO april
+
+;
+DROP TABLE library.orders
+
+;
+DROP SCHEMA library
+
+;
+DROP USER alice
+
+;
+DROP USER april
+

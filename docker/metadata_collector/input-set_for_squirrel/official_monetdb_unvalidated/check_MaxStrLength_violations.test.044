@@ -1,0 +1,3 @@
+
+SELECT '"sys"."dependency_schemas_on_users"."schema_name"' as full_col_nm, 1024 as max_allowed_length, length("schema_name") as data_length, t."schema_name" as data_value FROM "sys"."dependency_schemas_on_users" t WHERE "schema_name" IS NOT NULL AND length("schema_name") > (select type_digits from sys._columns where name = 'schema_name' and table_id in (select id from tables where name = 'dependency_schemas_on_users' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

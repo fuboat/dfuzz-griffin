@@ -1,0 +1,3 @@
+
+SELECT '"sys"."comments"."remark"' as full_col_nm, 65000 as max_allowed_length, length("remark") as data_length, t."remark" as data_value FROM "sys"."comments" t WHERE "remark" IS NOT NULL AND length("remark") > (select type_digits from sys._columns where name = 'remark' and table_id in (select id from tables where name = 'comments' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

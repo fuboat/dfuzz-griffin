@@ -1,0 +1,40 @@
+# name: test/sql/attach/show_databases.test
+# description: Test SHOW DATABASES and USE
+# group: [attach]
+
+require noforcestorage
+
+;
+PRAGMA enable_verification
+
+;
+ATTACH DATABASE ':memory:' AS new_database;
+
+;
+SHOW DATABASES
+;
+memory
+new_database
+
+;
+SELECT name FROM pragma_database_list ORDER BY name
+;
+memory
+new_database
+
+# check changing the default database
+;
+USE new_database
+
+;
+CREATE TABLE tbl AS SELECT 42 i
+
+;
+SELECT * FROM new_database.tbl
+;
+42
+
+;
+USE blablabla
+;
+does not exist

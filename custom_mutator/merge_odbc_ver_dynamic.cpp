@@ -35,6 +35,11 @@
 #define SQLSIM_DEBUG_LEVEL getenv("SQLSIM_DEBUG_LEVEL")
 #define SQLSIM_CLEAN_ENV_MUTATOR getenv("SQLSIM_CLEAN_ENV_MUTATOR")
 #define SQLSIM_TESTCASE_OUTPUT_PATH getenv("SQLSIM_TESTCASE_OUTPUT_PATH")
+#define SQLSIM_FUZZ_COUNT getenv("SQLSIM_FUZZ_COUNT")
+#define SQLSIM_REMOVE_SEMANTIC_ERROR_STMT getenv("SQLSIM_REMOVE_SEMANTIC_ERROR_STMT")
+
+int env_int_SQLSIM_FUZZ_COUNT =
+    SQLSIM_FUZZ_COUNT ? atoi(SQLSIM_FUZZ_COUNT) : 1000;
 
 using namespace std;
 
@@ -195,7 +200,7 @@ extern "C" unsigned int afl_custom_fuzz_count(TestcaseMutatorDynamic *data,
                                               size_t buf_size) {
     // TODO:
     // how many?
-    return 1000;
+    return env_int_SQLSIM_FUZZ_COUNT;
 }
 
 extern "C" void afl_custom_deinit(TestcaseMutatorDynamic *data) { delete data; }

@@ -1,0 +1,25 @@
+# name: test/fuzzer/pedro/having_query_wrong_result.test
+# description: Issue #4680: Having query with wrong result?
+# group: [pedro]
+
+require skip_reload
+
+;
+CREATE SEQUENCE seq;
+
+;
+SELECT nextval('seq');
+;
+1
+
+;
+SELECT currval('seq');
+;
+1
+
+;
+PRAGMA enable_verification
+
+;
+SELECT 1 FROM (SELECT 1) t0(c0) GROUP BY CUBE (1) HAVING (currval('seq') IS NULL);
+;

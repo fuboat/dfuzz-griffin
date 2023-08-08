@@ -1,0 +1,67 @@
+;
+CREATE TABLE people (id TINYINT PRIMARY KEY, name VARCHAR(128) NOT NULL)
+
+;
+INSERT INTO people (id,name) SELECT 0,'Phil Ivey'
+
+;
+INSERT INTO people (id,name) SELECT 1,'Michael Jordan'
+
+;
+INSERT INTO people (id,name) SELECT 2,'Lionel Messi'
+
+;
+SELECT * FROM people ORDER BY id
+;
+0
+Phil Ivey
+1
+Michael Jordan
+2
+Lionel Messi
+
+;
+START TRANSACTION
+
+;
+UPDATE people SET id = -1 WHERE name='Phil Ivey'
+
+;
+SELECT * FROM people ORDER BY id
+;
+-1
+Phil Ivey
+1
+Michael Jordan
+2
+Lionel Messi
+
+;
+UPDATE people SET id = -2 WHERE name='Phil Ivey'
+
+;
+SELECT * FROM people ORDER BY id
+;
+-2
+Phil Ivey
+1
+Michael Jordan
+2
+Lionel Messi
+
+;
+COMMIT
+
+;
+SELECT * FROM people ORDER BY id
+;
+-2
+Phil Ivey
+1
+Michael Jordan
+2
+Lionel Messi
+
+;
+DROP TABLE people
+

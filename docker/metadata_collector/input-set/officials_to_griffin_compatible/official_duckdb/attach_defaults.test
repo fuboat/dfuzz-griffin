@@ -1,0 +1,24 @@
+# name: test/sql/attach/attach_defaults.test
+# description: Test default behavior of ATTACH statement
+# group: [attach]
+
+require noforcestorage
+
+;
+PRAGMA enable_verification
+
+# attach a new database
+;
+ATTACH DATABASE ':memory:' AS new_database;
+
+# we cannot attach a database with the same name
+;
+ATTACH ':memory:' AS new_database;
+;
+already exists
+
+# without attach -> duplicate name (memory)
+;
+ATTACH ':memory:'
+;
+already exists

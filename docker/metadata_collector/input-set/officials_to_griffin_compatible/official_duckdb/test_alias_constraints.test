@@ -1,0 +1,287 @@
+# name: test/sql/types/alias/test_alias_constraints.test
+# description: ALIAS tests on table constraints
+# group: [alias]
+
+require skip_reload
+
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    name text,
+    current_alias alias
+);
+
+# We can't drop alias because person depends on it
+;
+drop type alias
+
+# But if we drop person
+;
+drop table person
+
+# We can drop alias
+;
+drop type alias
+
+# We can recreate all of them again
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    name text,
+    current_alias alias
+);
+
+#Cascading drops (i.e. DROP TYPE alias CASCADE)
+;
+DROP TYPE alias CASCADE
+
+#DROP TYPE after we alter the table so the dependency is gone (ALTER)
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    name text,
+    current_alias alias
+);
+
+;
+ALTER TABLE person ALTER current_alias SET DATA TYPE VARCHAR
+
+;
+DROP TYPE alias
+
+;
+DROP TABLE person
+
+#DROP TYPE after we alter the table so the dependency is gone (DROP COLUMN)
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    name text,
+    current_alias alias
+);
+
+;
+ALTER TABLE person DROP COLUMN current_alias
+
+;
+DROP TYPE alias
+
+;
+DROP TABLE person
+
+#Dependencies introduced by alter statements, i.e. ADD COLUMN with ENUM type
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    name text
+);
+
+;
+ALTER TABLE person ADD COLUMN current_alias alias
+
+;
+DROP TYPE alias
+
+#Dropping the table and type in the same transaction
+;
+BEGIN TRANSACTION;
+
+;
+DROP TABLE person
+
+;
+DROP TYPE alias
+
+;
+COMMIT;
+
+# Try with two dependencies to the same type ( Delete One column, try do delete type, change type of the other column,
+# delete type, recreate type, add column with type, try to delete type)
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    past_alias alias,
+    current_alias alias
+);
+
+;
+ALTER TABLE person DROP COLUMN current_alias
+
+;
+DROP TYPE alias
+
+;
+ALTER TABLE person ALTER past_alias SET DATA TYPE VARCHAR
+
+;
+DROP TYPE alias
+
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+ALTER TABLE person ADD COLUMN current_alias alias
+
+;
+DROP TYPE alias
+
+# Clean-up
+;
+DROP TABLE person
+
+;
+DROP TYPE alias
+
+# Transactions with rollbacks
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    name text,
+    current_alias alias
+);
+
+;
+BEGIN TRANSACTION;
+
+
+;
+ALTER TABLE person ALTER current_alias SET DATA TYPE VARCHAR;
+
+;
+ROLLBACK;
+
+#Fails, alias should still be dependent on by the table
+;
+DROP TYPE alias;
+
+
+#CLEANUP
+;
+DROP TABLE person;
+
+;
+DROP TYPE alias;
+
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    name text,
+    current_alias alias
+);
+
+
+;
+BEGIN TRANSACTION;
+
+
+;
+ALTER TABLE person DROP COLUMN current_alias
+
+;
+ROLLBACK;
+
+#Fails, alias should still be dependent on by the table
+;
+DROP TYPE alias;
+
+#CLEANUP
+;
+DROP TABLE person;
+
+;
+DROP TYPE alias;
+
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    name text );
+
+;
+BEGIN TRANSACTION;
+
+;
+ALTER TABLE person ADD COLUMN current_alias alias
+
+;
+ROLLBACK;
+
+;
+DROP TYPE alias;
+
+;
+DROP TABLE person
+
+# Test Column Rename
+
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    name text,
+    current_alias alias
+);
+
+;
+ALTER TABLE person RENAME COLUMN current_alias TO past_alias
+
+# Check if constraint still there
+;
+DROP TYPE alias
+
+;
+DROP TABLE person
+
+;
+DROP TYPE alias
+
+
+# Test Table Multiple Columns Same Type
+
+;
+CREATE TYPE alias AS VARCHAR;
+
+;
+CREATE TABLE person (
+    name text,
+    current_alias alias,
+    past_alias alias
+);
+
+# Check if constraint still there
+;
+DROP TYPE alias
+
+;
+ALTER TABLE person DROP COLUMN current_alias
+
+;
+DROP TYPE alias
+
+;
+DROP TABLE person
+
+;
+DROP TYPE alias

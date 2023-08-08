@@ -1,0 +1,3 @@
+
+SELECT '"sys"."netcdf_attrs"."att_name"' as full_col_nm, 256 as max_allowed_length, length("att_name") as data_length, t."att_name" as data_value FROM "sys"."netcdf_attrs" t WHERE "att_name" IS NOT NULL AND length("att_name") > (select type_digits from sys._columns where name = 'att_name' and table_id in (select id from tables where name = 'netcdf_attrs' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

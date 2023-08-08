@@ -1,0 +1,44 @@
+# name: test/sql/function/numeric/test_arithmetic_aliases.test
+# description: Check aliases for + - * /
+# group: [numeric]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE test(a integer)
+
+;
+insert into test values (1), (2), (3), (NULL)
+
+;
+select add(a,a) from test
+;
+2
+4
+6
+NULL
+
+;
+select subtract(a,a) from test
+;
+0
+0
+0
+NULL
+
+;
+select multiply(a,a) from test
+;
+1
+4
+9
+NULL
+
+;
+select divide(a,a) from test
+;
+1
+1
+1
+NULL

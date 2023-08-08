@@ -1,0 +1,8 @@
+
+select covar_pop(aa, aa) over (),
+       covar_pop(bb, bb) over (),
+       covar_pop(aa, bb) over (),
+       covar_pop(bb, aa) over (),
+       covar_pop(aa, 1) over (),
+       covar_pop(aa, 1) over () from analytics
+;

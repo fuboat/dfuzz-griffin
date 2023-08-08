@@ -1,0 +1,12 @@
+
+SELECT DISTINCT sqlancer_v0.c1, sqlancer_t0.rowid
+FROM sqlancer_v0 NATURAL FULL JOIN sqlancer_t0 WHERE sqlancer_t0.c0
+UNION
+SELECT DISTINCT sqlancer_v0.c1, sqlancer_t0.rowid
+FROM sqlancer_v0 NATURAL FULL JOIN sqlancer_t0
+WHERE (NOT sqlancer_t0.c0)
+UNION
+SELECT DISTINCT sqlancer_v0.c1, sqlancer_t0.rowid
+FROM sqlancer_v0 NATURAL FULL JOIN sqlancer_t0
+WHERE ((sqlancer_t0.c0) IS NULL)
+ORDER BY 2 ASC;

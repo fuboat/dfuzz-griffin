@@ -1,0 +1,145 @@
+;
+create table null_as_string (i int, s string, d decimal(5,2))
+
+;
+copy 1 records into null_as_string from stdin delimiters ',',E'\n' NULL as ''
+<COPY_INTO_DATA>
+NULL,NULL,NULL
+
+;
+select * from sys.rejects
+;
+1
+1
+'int' expected in 'NULL'
+NULL,NULL,NULL@
+
+;
+call sys.clearrejects()
+
+;
+copy 1 records into null_as_string from stdin delimiters ',',E'\n' NULL as ''
+<COPY_INTO_DATA>
+NULL,zero,0
+
+;
+select * from sys.rejects
+;
+1
+1
+'int' expected in 'NULL'
+NULL,zero,0@
+
+;
+call sys.clearrejects()
+
+;
+copy 1 records into null_as_string from stdin delimiters ',',E'\n' NULL as ''
+<COPY_INTO_DATA>
+1,NULL,1
+
+;
+select * from sys.rejects
+;
+
+;
+call sys.clearrejects()
+
+;
+copy 1 records into null_as_string from stdin delimiters ',',E'\n' NULL as ''
+<COPY_INTO_DATA>
+2,two,NULL
+
+;
+select * from null_as_string
+;
+1
+NULL
+1.000
+
+;
+delete from null_as_string
+
+;
+select * from sys.rejects
+;
+1
+3
+'decimal(5,2)' expected in 'NULL'
+2,two,NULL@
+
+;
+call sys.clearrejects()
+
+;
+copy 1 records into null_as_string from stdin delimiters ',',E'\n' best effort
+<COPY_INTO_DATA>
+,,
+
+;
+select * from sys.rejects
+;
+1
+1
+'int' expected in ''
+,,@
+
+;
+call sys.clearrejects()
+
+;
+copy 1 records into null_as_string from stdin delimiters ',',E'\n' best effort
+<COPY_INTO_DATA>
+,zero,0
+
+;
+select * from sys.rejects
+;
+1
+1
+'int' expected in ''
+,zero,0@
+
+;
+call sys.clearrejects()
+
+;
+copy 1 records into null_as_string from stdin delimiters ',',E'\n' best effort
+<COPY_INTO_DATA>
+1,,1
+
+;
+select * from sys.rejects
+;
+
+;
+call sys.clearrejects()
+
+;
+copy 1 records into null_as_string from stdin delimiters ',',E'\n' best effort
+<COPY_INTO_DATA>
+2,two,
+
+;
+select * from null_as_string
+;
+1
+(empty)
+1.000
+2
+two
+0.000
+
+;
+delete from null_as_string
+
+;
+select * from sys.rejects
+;
+
+;
+call sys.clearrejects()
+
+;
+drop table null_as_string
+

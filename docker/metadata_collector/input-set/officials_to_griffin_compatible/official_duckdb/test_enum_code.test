@@ -1,0 +1,45 @@
+# name: test/sql/function/enum/test_enum_code.test
+# description: Enum Code Function
+# group: [enum]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy', 'anxious')
+
+;
+CREATE TABLE test (x mood)
+
+;
+INSERT INTO test VALUES ('ok'), ('sad'), ('anxious'), ('happy')
+
+;
+SELECT enum_code(x) FROM test
+;
+1
+0
+3
+2
+
+;
+SELECT enum_code('bla')
+
+;
+PREPARE p1 as SELECT enum_code(x) FROM test
+
+;
+EXECUTE p1
+;
+1
+0
+3
+2
+
+;
+PREPARE p2 as SELECT enum_code(?);
+
+;
+EXECUTE p2('happy'::mood)
+;
+2

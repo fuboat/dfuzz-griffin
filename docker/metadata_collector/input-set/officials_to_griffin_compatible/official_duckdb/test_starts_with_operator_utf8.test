@@ -1,0 +1,76 @@
+# name: test/sql/function/string/test_starts_with_operator_utf8.test
+# description: ^@ starts_with operator test with UTF8
+# group: [string]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE strings(s VARCHAR);
+
+;
+INSERT INTO strings VALUES ('átomo')
+
+;
+INSERT INTO strings VALUES ('olá mundo')
+
+;
+INSERT INTO strings VALUES ('你好世界')
+
+;
+INSERT INTO strings VALUES ('two ñ three ₡ four 🦆 end')
+
+# Test one matching UTF8 letter
+;
+SELECT s ^@ 'á' FROM strings
+;
+1
+0
+0
+0
+
+# Test a sentence with an UTF-8
+;
+SELECT s ^@ 'olá mundo' FROM strings
+;
+0
+1
+0
+0
+
+# Test an entire UTF-8 word
+;
+SELECT s ^@ '你好世界' FROM strings
+;
+0
+0
+1
+0
+
+# Test a substring of the haystack from the beginning
+;
+SELECT s ^@ 'two ñ thr' FROM strings
+;
+0
+0
+0
+1
+
+# Test a single UTF8 substring of the haystack in the middle
+;
+SELECT s ^@ 'ñ' FROM strings
+;
+0
+0
+0
+0
+
+# Test a multiple UTF8 substring of the haystack in the middle
+;
+SELECT s ^@ '₡ four 🦆 e' FROM strings
+;
+0
+0
+0
+0
+

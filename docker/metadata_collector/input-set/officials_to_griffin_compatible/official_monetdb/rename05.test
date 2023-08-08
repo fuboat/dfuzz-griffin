@@ -1,0 +1,62 @@
+;
+create schema "nschema"
+
+;
+set schema "nschema"
+
+;
+alter schema "nschema" rename to "nother"
+
+;
+create table "nother"."ntable" (a int)
+
+;
+insert into "nother"."ntable" values (1)
+
+;
+select "a" from "ntable"
+;
+1
+
+;
+select "a" from "nother"."ntable"
+;
+1
+
+;
+alter schema "sys" rename to "nsys"
+
+;
+create function onefunc() returns int
+begin
+	return select count(*) from "ntable";
+end
+
+;
+select onefunc()
+;
+1
+
+;
+alter table "ntable" rename to "ttable"
+
+;
+insert into "ntable" values (1)
+
+;
+select onefunc()
+;
+2
+
+;
+drop function "onefunc"
+
+;
+drop table "ntable"
+
+;
+set schema "sys"
+
+;
+drop schema "nother"
+

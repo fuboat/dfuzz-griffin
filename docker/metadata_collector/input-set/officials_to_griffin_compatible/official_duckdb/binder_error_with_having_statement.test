@@ -1,0 +1,40 @@
+# name: test/fuzzer/pedro/binder_error_with_having_statement.test
+# description: Issue #5984 (8, 12, 15): Another Binder Error
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+
+;
+CREATE TABLE t2(c1 INT, c2 INT);
+
+;
+SELECT 1 alias1 FROM (SELECT 1) t2(c1) GROUP BY ALL HAVING (SELECT c1);
+;
+Binder Error
+
+;
+SELECT 1 alias1 FROM (SELECT 1) t2(c1) GROUP BY ALL HAVING (SELECT alias1);
+;
+1
+
+# works without a group by all
+;
+SELECT 1 alias1 FROM (SELECT 1) t2(c1) GROUP BY c1 HAVING (SELECT c1);
+;
+1
+
+;
+CREATE TABLE t1 (c0 INT);
+
+;
+SELECT 0 c0 FROM t1 GROUP BY ALL HAVING c0 < ALL(SELECT 0 FROM ((SELECT 2) UNION (SELECT 2)) t2 WHERE substr('b', 1, c0) GROUP BY ALL);
+;
+Binder Error
+
+
+;
+SELECT 1 FROM (SELECT 1) t1(c0) GROUP BY ALL HAVING EXISTS (SELECT 1 FROM (SELECT 1) t0(c2) HAVING c0);
+;
+Binder Error

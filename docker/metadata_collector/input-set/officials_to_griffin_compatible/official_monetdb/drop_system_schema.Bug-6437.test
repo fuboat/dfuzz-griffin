@@ -1,0 +1,224 @@
+;
+select name, authorization, owner from sys.schemas where system and name IN ('sys', 'tmp', 'json', 'profiler') order by name
+;
+json
+3
+3
+profiler
+3
+3
+sys
+2
+3
+tmp
+2
+3
+
+;
+set schema profiler
+
+;
+select current_schema
+;
+profiler
+
+;
+drop schema profiler
+
+;
+set schema json
+
+;
+select current_schema
+;
+json
+
+;
+drop schema profiler restrict
+
+;
+select name, authorization, owner from sys.schemas where system and name IN ('sys', 'tmp', 'json', 'profiler') order by name
+;
+json
+3
+3
+profiler
+3
+3
+sys
+2
+3
+tmp
+2
+3
+
+;
+set schema profiler
+
+;
+set schema tmp
+
+;
+select current_schema
+;
+tmp
+
+;
+drop schema json restrict
+
+;
+select name, authorization, owner from sys.schemas where system and name IN ('sys', 'tmp', 'json', 'profiler') order by name
+;
+json
+3
+3
+profiler
+3
+3
+sys
+2
+3
+tmp
+2
+3
+
+;
+set schema json
+
+;
+set schema sys
+
+;
+select current_schema
+;
+sys
+
+;
+drop schema tmp restrict
+
+;
+set schema tmp
+
+;
+drop schema sys restrict
+
+;
+select name, authorization, owner from sys.schemas where system and name IN ('sys', 'tmp', 'json', 'profiler') order by name
+;
+json
+3
+3
+profiler
+3
+3
+sys
+2
+3
+tmp
+2
+3
+
+;
+set schema profiler
+
+;
+select current_schema
+;
+profiler
+
+;
+set schema json
+
+;
+select current_schema
+;
+json
+
+;
+set schema sys
+
+;
+select current_schema
+;
+sys
+
+;
+select name, authorization, owner, "system" from sys.schemas where name IN ('sys', 'tmp', 'json', 'profiler') order by name
+;
+json
+3
+3
+1
+profiler
+3
+3
+1
+sys
+2
+3
+1
+tmp
+2
+3
+1
+
+;
+drop schema profiler cascade
+
+;
+drop schema json cascade
+
+;
+drop schema tmp cascade
+
+;
+select name, authorization, owner, "system" from sys.schemas where name IN ('sys', 'tmp', 'json', 'profiler') order by name
+;
+json
+3
+3
+1
+profiler
+3
+3
+1
+sys
+2
+3
+1
+tmp
+2
+3
+1
+
+;
+set schema tmp
+
+;
+select current_schema
+;
+tmp
+
+;
+drop schema sys cascade
+
+;
+select name, authorization, owner, "system" from sys.schemas where name IN ('sys', 'tmp', 'json', 'profiler') order by name
+;
+json
+3
+3
+1
+profiler
+3
+3
+1
+sys
+2
+3
+1
+tmp
+2
+3
+1
+

@@ -91,12 +91,14 @@ struct AutodriverConfig {
         ("SQLSIM_DISABLE_INTERNAL_SHM", "disable the internal shm?")
         ("SQLSIM_RUN_CASES_IN_DIR",     "Run testcases in directories one by one; the order is the sort of their name.")
         ("SQLSIM_AFL_LOOP_COUNT",       "The afl loop count value to use. It controls that how many test cases to run with a shellManager.")
-        ("SQLSIM_AFL_META_LOOP_COUNT",  "The afl loop count value to use. It controls that how many test cases to run with a shellManager. The Meta version. It is used by the custom mutator.");
+        ("SQLSIM_AFL_META_LOOP_COUNT",  "The afl loop count value to use. It controls that how many test cases to run with a shellManager. The Meta version. It is used by the custom mutator."),
+        ("SQLSIM_REMOVE_SEMANTIC_ERROR_STMT", "remove the stmts that contains semantic error when calculating metadata info?");
     }
 };
 
 auto env_SQLSIM_TIMEOUT_MS =                getenv("SQLSIM_TIMEOUT_MS");
 auto env_SQLSIM_AFL_META_LOOP_COUNT =       getenv("SQLSIM_AFL_META_LOOP_COUNT");
+auto env_SQLSIM_REMOVE_SEMANTIC_ERROR_STMT = getenv("SQLSIM_REMOVE_SEMANTIC_ERROR_STMT");
 
 #define SQLSIM_TIMEOUT_MS() \
     (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
@@ -339,10 +341,17 @@ std::string UniClientsProcessor::subsubprocessController_loop_func(std::string t
                vector<Metadata> >
         metadatainfo_tuple;
 
-    shell.exe_testcase_metadata_v4(testcase, std::get<0>(metadatainfo_tuple),
+    if (env_SQLSIM_REMOVE_SEMANTIC_ERROR_STMT != NULL) {
+        shell.exe_testcase_metadata_v4_1(testcase, std::get<0>(metadatainfo_tuple),
                                    std::get<1>(metadatainfo_tuple),
                                    std::get<2>(metadatainfo_tuple),
                                    std::get<3>(metadatainfo_tuple));
+    } else {
+        shell.exe_testcase_metadata_v4(testcase, std::get<0>(metadatainfo_tuple),
+                                    std::get<1>(metadatainfo_tuple),
+                                    std::get<2>(metadatainfo_tuple),
+                                    std::get<3>(metadatainfo_tuple));
+    }
 
     if (!shell.reset_db_with_success_check()) {
         // reset failed.

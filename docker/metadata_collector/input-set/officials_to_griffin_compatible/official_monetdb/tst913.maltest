@@ -1,0 +1,42 @@
+;
+function foo();
+b:= bat.new(:str);
+bat.append(b,"true");
+bat.append(b,"TRUE");
+bat.append(b,"FALSE");
+bat.append(b,"false");
+bat.append(b,nil:str);
+bc:= batcalc.bit(b);
+io.print(bc);
+end;
+
+;
+user.foo();
+;
+0
+1
+1
+1
+2
+0
+3
+0
+4
+NULL
+
+;
+function bar();
+b:= bat.new(:str);
+bat.append(b,"true");
+bat.append(b,"TRUE");
+bat.append(b,"FALSE");
+bat.append(b,"false");
+bat.append(b,"");
+bat.append(b,nil:str);
+bc:= batcalc.bit(b);
+io.print(bc);
+end;
+
+;
+user.bar();
+

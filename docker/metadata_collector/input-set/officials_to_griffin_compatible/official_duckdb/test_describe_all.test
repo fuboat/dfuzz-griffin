@@ -1,0 +1,29 @@
+# name: test/sql/show_select/test_describe_all.test
+# description: Test describe all
+# group: [show_select]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE integers(i INTEGER, j INTEGER, a INTEGER);
+
+;
+DESCRIBE;
+
+;
+DESCRIBE
+;
+integers	[i, j, a]	[INTEGER, INTEGER, INTEGER]	false
+
+# issue #6393
+;
+DROP TABLE integers
+
+;
+create table t(plant text, dt date, mwh bigint);
+
+;
+DESCRIBE;
+;
+t	[plant, dt, mwh]	[VARCHAR, DATE, BIGINT]	false

@@ -1,0 +1,16 @@
+# name: test/sql/function/date/date_trunc_stats.test
+# description: Test date part stats on empty table
+# group: [date]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE table T1(A0 TIMESTAMP)
+
+;
+SELECT date_trunc('DAY', A0) FROM T1
+
+# Statistics typing for DATE => TIMESTAMP
+;
+SELECT datetrunc('milliseconds', DATE '-2005205-7-28');

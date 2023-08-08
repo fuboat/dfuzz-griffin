@@ -1,0 +1,3 @@
+
+SELECT '"sys"."storage"."mode"' as full_col_nm, 15 as max_allowed_length, length("mode") as data_length, t."mode" as data_value FROM "sys"."storage" t WHERE "mode" IS NOT NULL AND length("mode") > (select type_digits from sys._columns where name = 'mode' and table_id in (select id from tables where name = 'storage' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

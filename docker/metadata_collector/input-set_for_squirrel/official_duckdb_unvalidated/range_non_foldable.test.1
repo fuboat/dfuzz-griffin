@@ -1,0 +1,7 @@
+
+SELECT to_timestamp(range) as entry
+FROM range(
+  epoch(date_trunc('month', current_date)),
+  epoch(date_trunc('month', current_date) + interval '1 month' - interval '1 day'),
+  epoch(interval '1 day')
+)

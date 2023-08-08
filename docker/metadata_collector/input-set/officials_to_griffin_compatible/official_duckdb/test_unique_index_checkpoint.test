@@ -1,0 +1,41 @@
+# name: test/sql/storage/test_unique_index_checkpoint.test
+# description: Verify that unique indexes are correctly checkpointed
+# group: [storage]
+
+# issue #6214
+
+load __TEST_DIR__/test_unique_index.db
+
+;
+CREATE TABLE test(i INTEGER, j INTEGER);
+
+;
+INSERT INTO test VALUES (1,100),(2,200);
+
+;
+CREATE UNIQUE INDEX idx ON test (i);
+
+restart
+
+;
+INSERT INTO test VALUES (1,101),(2,201);
+;
+TransactionContext Error: Failed to commit: Constraint Error: PRIMARY KEY or UNIQUE constraint violated: duplicated key
+
+restart
+
+;
+CREATE TABLE IF NOT EXISTS unique_index_test AS
+SELECT i AS ordernumber, j AS quantity FROM test;
+
+restart
+
+;
+CREATE UNIQUE INDEX unique_index_test_ordernumber_idx_unique ON unique_index_test (ordernumber);
+
+restart
+
+;
+INSERT INTO unique_index_test VALUES (1,101),(2,201);
+;
+TransactionContext Error: Failed to commit: Constraint Error: PRIMARY KEY or UNIQUE constraint violated: duplicated key

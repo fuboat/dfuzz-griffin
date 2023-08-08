@@ -1,0 +1,6 @@
+
+select covar_pop(aa, aa) over (partition by bb),
+       covar_pop(aa, aa) over (partition by bb order by bb asc),
+       covar_pop(aa, aa) over (partition by bb order by bb desc),
+       covar_pop(aa, aa) over (order by bb desc) from analytics
+;

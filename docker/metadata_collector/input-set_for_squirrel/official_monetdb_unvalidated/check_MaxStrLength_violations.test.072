@@ -1,0 +1,3 @@
+
+SELECT '"sys"."index_types"."index_type_name"' as full_col_nm, 25 as max_allowed_length, length("index_type_name") as data_length, t."index_type_name" as data_value FROM "sys"."index_types" t WHERE "index_type_name" IS NOT NULL AND length("index_type_name") > (select type_digits from sys._columns where name = 'index_type_name' and table_id in (select id from tables where name = 'index_types' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

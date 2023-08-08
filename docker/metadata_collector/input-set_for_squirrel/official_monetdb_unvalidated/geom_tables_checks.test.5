@@ -1,0 +1,3 @@
+
+SELECT '"sys"."geometry_columns"."f_table_schema"' as full_col_nm, 1024 as max_allowed_length, length("f_table_schema") as data_length, t."f_table_schema" as data_value FROM "sys"."geometry_columns" t WHERE "f_table_schema" IS NOT NULL AND length("f_table_schema") > (select type_digits from sys._columns where name = 'f_table_schema' and table_id in (select id from tables where name = 'geometry_columns' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

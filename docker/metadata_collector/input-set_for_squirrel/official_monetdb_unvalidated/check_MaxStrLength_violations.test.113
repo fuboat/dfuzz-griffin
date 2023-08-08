@@ -1,0 +1,3 @@
+
+SELECT '"sys"."users"."fullname"' as full_col_nm, 2024 as max_allowed_length, length("fullname") as data_length, t."fullname" as data_value FROM "sys"."users" t WHERE "fullname" IS NOT NULL AND length("fullname") > (select type_digits from sys._columns where name = 'fullname' and table_id in (select id from tables where name = 'users' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

@@ -1,0 +1,74 @@
+# name: test/sql/catalog/function/test_macro_relpersistence_conflict.test
+# description: Test Macro temporary/if exists/or replace
+# group: [function]
+
+require skip_reload
+
+# load the DB from disk
+load __TEST_DIR__/my_macro_database.db
+
+;
+PRAGMA disable_checkpoint_on_shutdown
+
+;
+PRAGMA wal_autocheckpoint='1TB';
+
+;
+create macro test(a, b) as a + b
+
+;
+select test(4, 2)
+;
+6
+
+;
+create or replace macro test(a, b) as a + a
+
+# should be different now
+;
+select test(4, 2)
+;
+8
+
+# should be ignored
+;
+create macro if not exists test(a, b) as a + b
+
+;
+select test(4, 2)
+;
+8
+
+;
+drop macro test
+
+# now let's do the same stuff with a temporary macro
+;
+create temporary macro test(a, b) as a + b
+
+;
+select test(4, 2)
+;
+6
+
+;
+create or replace temporary macro test(a, b) as a + a
+
+;
+select test(4, 2)
+;
+8
+
+;
+create temporary macro if not exists test(a, b) as a + b
+
+;
+select test(4, 2)
+;
+8
+
+restart
+
+# macro should be gone
+;
+select test(4, 2)

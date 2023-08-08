@@ -32,17 +32,13 @@ done
 
 mkdir -p "$targetDir"
 
-if grep "sqlite" <<< "$(basename "$originDir")"
-then
-    ../common/bld_griffin/custom_mutator/squirrel_dependencies/tester_sqlite   "$middleDir" "$targetDir"
-fi
-
 if grep "mysql" <<< "$(basename "$originDir")"
 then
-    ../common/bld_griffin/custom_mutator/squirrel_dependencies/tester_mysql    "$middleDir" "$targetDir"
+    ../common/bld_griffin/custom_mutator/squirrel_dependencies/tester_mysql    squirrel_validate "$middleDir" "$targetDir"
+elif grep "postgres" <<< "$(basename "$originDir")"
+then
+    ../common/bld_griffin/custom_mutator/squirrel_dependencies/tester_postgres squirrel_validate "$middleDir" "$targetDir"
+else
+    ../common/bld_griffin/custom_mutator/squirrel_dependencies/tester_sqlite   squirrel_validate "$middleDir" "$targetDir"
 fi
 
-if grep "postgres" <<< "$(basename "$originDir")"
-then
-    ../common/bld_griffin/custom_mutator/squirrel_dependencies/tester_postgres "$middleDir" "$targetDir"
-fi

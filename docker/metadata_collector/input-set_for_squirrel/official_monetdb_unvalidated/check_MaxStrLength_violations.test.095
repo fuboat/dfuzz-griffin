@@ -1,0 +1,3 @@
+
+SELECT '"sys"."storagemodelinput"."schema"' as full_col_nm, 1024 as max_allowed_length, length("schema") as data_length, t."schema" as data_value FROM "sys"."storagemodelinput" t WHERE "schema" IS NOT NULL AND length("schema") > (select type_digits from sys._columns where name = 'schema' and table_id in (select id from tables where name = 'storagemodelinput' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

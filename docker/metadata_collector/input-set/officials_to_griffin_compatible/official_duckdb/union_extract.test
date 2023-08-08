@@ -1,0 +1,134 @@
+# name: test/sql/types/union/union_extract.test
+# description: Test union_extract
+# group: [union]
+
+;
+SELECT union_extract(1, 'b');
+
+;
+SELECT union_extract(1::UNION(a INT, b FLOAT), 'a');
+;
+1
+
+;
+CREATE TABLE tbl1 (u UNION(a INT, b FLOAT, c VARCHAR));
+
+;
+INSERT INTO tbl1 VALUES (1), ('text'), (2.0);
+
+# Dot syntax
+;
+SELECT u.a FROM tbl1 WHERE u.a IS NOT NULL
+;
+1
+
+;
+SELECT u.a FROM tbl1
+;
+1
+NULL
+NULL
+
+;
+SELECT u.b FROM tbl1 WHERE u.b IS NOT NULL
+;
+2.0
+
+;
+SELECT u.b FROM tbl1
+;
+NULL
+NULL
+2.0
+
+;
+SELECT u.c FROM tbl1 WHERE u.c IS NOT NULL
+;
+text
+
+;
+SELECT u.c FROM tbl1
+;
+NULL
+text
+NULL
+
+;
+SELECT u.a, u.b, u.c FROM tbl1
+;
+1		NULL	NULL
+NULL	NULL	text
+NULL	2.0		NULL
+
+# Function call
+;
+SELECT union_extract(u, 'a') FROM tbl1 WHERE union_extract(u, 'a') IS NOT NULL
+;
+1 
+
+;
+SELECT union_extract(u, 'a') FROM tbl1
+;
+1 
+NULL
+NULL
+
+;
+SELECT union_extract(u, 'b') FROM tbl1 WHERE union_extract(u, 'b') IS NOT NULL
+;
+2.0
+
+;
+SELECT union_extract(u, 'b') FROM tbl1
+;
+NULL
+NULL
+2.0
+
+;
+SELECT union_extract(u, 'c') FROM tbl1 WHERE union_extract(u, 'c') IS NOT NULL
+;
+text
+
+;
+SELECT union_extract(u, 'c') FROM tbl1
+;
+NULL
+text
+NULL
+
+;
+SELECT 
+    union_extract(u, 'a'), 
+    union_extract(u, 'c'),
+    union_extract(u, 'b')
+FROM tbl1
+;
+1		NULL	NULL
+NULL	text	NULL
+NULL	NULL	2.0
+
+# Prepared statements
+;
+PREPARE p1 AS SELECT union_extract(u, ?) FROM tbl1;
+
+;
+EXECUTE p1('a');
+;
+1
+NULL
+NULL
+
+;
+EXECUTE p1('b');
+;
+NULL
+NULL
+2.0
+
+;
+EXECUTE p1('c');
+;
+NULL
+text
+NULL

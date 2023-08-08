@@ -1,0 +1,247 @@
+-- test syntax: CREATE USER user_name WITH [ ENCRYPTED | UNENCRYPTED ] PASSWORD 'user_password' NAME 'full name'
+--    [SCHEMA schema_name] [SCHEMA PATH string] [MAX_MEMORY bytes] [MAX_WORKERS count] [OPTIMIZER optimizer] [DEFAULT ROLE ident]
+
+;
+create user testu01;
+
+;
+create user testu02 with password 'testu02';
+
+;
+create user testu03 with password e'test\tu03' name e'Test\bu03'
+
+;
+create user testu04 with password r'test\tu04' name r'Test\bu04' schema tmp
+
+;
+create user testu05a with password r'test\tu05' name r'Test\bu05' schema PATH 'sys,tmp'
+
+;
+create user testu05b with password r'test\tu05' name r'Test\bu05' schema PATH '"sys","tmp"'
+
+;
+create user testu06 with password r'test\tu06' name r'Test\bu06' max_MEMORY 123456789
+
+;
+create user testu07 with password r'test\tu07' name r'Test\bu07' max_WORKERS 123
+
+;
+create user testu08a with password r'test\tu08' name r'Test\bu08' Optimizer minimal_pipe
+
+;
+create user testu08b with password r'test\tu08' name r'Test\bu08' Optimizer 'minimal_pipe'
+
+;
+create role testR1
+
+;
+create user testu09 with password r'test\tu09' name r'Test\bu09' DEFAULT role testR1
+
+
+;
+select name, fullname, default_schema > 2000, schema_path, max_memory, max_workers, optimizer, default_role > 2000 from sys.users where name like 'test%' order by name
+;
+testu03
+Test@u03
+1
+"sys"
+0
+0
+default_pipe
+1
+testu04
+Test\bu04
+1
+"sys"
+0
+0
+default_pipe
+1
+testu05b
+Test\bu05
+1
+"sys","tmp"
+0
+0
+default_pipe
+1
+testu06
+Test\bu06
+1
+"sys"
+123456789
+0
+default_pipe
+1
+testu07
+Test\bu07
+1
+"sys"
+0
+123
+default_pipe
+1
+testu08b
+Test\bu08
+1
+"sys"
+0
+0
+minimal_pipe
+1
+testu09
+Test\bu09
+1
+"sys"
+0
+0
+default_pipe
+1
+
+
+--cleanup
+;
+drop user testu09
+
+;
+drop role testR1
+
+;
+drop user testu08b
+
+;
+drop user testu08a
+
+;
+drop user testu07
+
+;
+drop user testu06
+
+;
+drop user testu05b
+
+;
+drop user testu05a
+
+;
+drop user testu04
+
+;
+drop user testu03
+
+;
+drop user testu02
+
+;
+drop user testu01
+
+
+-- note: create user statements without SCHEMA ... also create a schema implicitly !!! show them
+;
+select name, authorization > 3, owner > 3 from sys.schemas where not system and name like 'test%' order by name
+;
+testu03
+1
+0
+testu05b
+1
+0
+testu06
+1
+0
+testu07
+1
+0
+testu08b
+1
+0
+testu09
+1
+0
+
+-- how can we now drop those users? change the default schema value? try it
+;
+alter user testu03 set schema sys
+
+;
+drop user testu03
+
+;
+alter user testu03 schema path '"sys"'
+
+;
+drop user testu03
+
+-- try to drop the schema first
+;
+drop schema testu03
+-- it succeeds
+
+;
+drop user testu03
+-- finally the created user (and implictly created schema) can be dropped
+
+;
+drop schema testu05b
+
+;
+alter user testu05b set schema sys
+
+;
+drop schema testu05b
+
+;
+drop user testu05b
+
+;
+drop schema testu06
+
+;
+alter user testu06 set schema sys
+
+;
+drop schema testu06
+
+;
+drop user testu06
+
+;
+drop schema testu07
+
+;
+alter user testu07 set schema sys
+
+;
+drop schema testu07
+
+;
+drop user testu07
+
+;
+drop schema testu08b
+
+;
+alter user testu08b set schema sys
+
+;
+drop schema testu08b
+
+;
+drop user testu08b
+
+;
+drop schema testu09
+
+;
+drop user testu09
+-- this user was already dropped, see above
+
+;
+select name, authorization > 3, owner > 3 from sys.schemas where not system and name like 'test%' order by name
+;
+
+;
+select name, fullname, default_schema > 2000, schema_path, max_memory, max_workers, optimizer, default_role > 2000 from sys.users where name like 'test%' order by name
+;
+

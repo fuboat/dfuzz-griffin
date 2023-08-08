@@ -1,0 +1,45 @@
+# name: test/sql/generated_columns/virtual/select.test
+# description: Remove generated column
+# group: [virtual]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE unit (price INTEGER, amount_sold INTEGER);
+
+;
+INSERT INTO unit VALUES (5,4)
+
+;
+ALTER TABLE unit ADD COLUMN total_profit INTEGER GENERATED ALWAYS AS (price * amount_sold) VIRTUAL;
+
+# CREATE
+
+;
+CREATE TABLE tbl (
+	price INTEGER,
+	amount_sold INTEGER,
+	total_profit AS (price * amount_sold),
+);
+
+;
+INSERT INTO tbl VALUES (5,4);
+
+#Select basic
+;
+SELECT total_profit FROM tbl
+;
+20
+
+#Select *
+;
+SELECT * FROM tbl
+;
+5	4	20
+
+#Select tbl.*
+;
+SELECT tbl.* FROM tbl
+;
+5	4	20

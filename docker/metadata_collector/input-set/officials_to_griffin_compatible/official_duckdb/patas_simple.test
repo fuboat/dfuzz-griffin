@@ -1,0 +1,43 @@
+# name: test/sql/storage/compression/patas/patas_simple.test
+# description: Test storage of patas, but simple
+# group: [patas]
+
+# load the DB from disk
+load __TEST_DIR__/test_patas.db
+
+;
+PRAGMA force_compression='uncompressed'
+
+# Create a table with random doubles compressed as Uncompressed
+;
+create table random_double as select random()::DOUBLE as data from range(129) tbl(i);
+
+;
+checkpoint
+
+;
+SELECT compression FROM pragma_storage_info('random_double') WHERE segment_type == 'double' AND compression != 'Uncompressed';
+;
+
+# Now create a duplicate of this table, compressed with Chimp instead
+;
+PRAGMA force_compression='patas'
+
+;
+create table random_chimp_double as select * from random_double;
+
+;
+checkpoint
+
+;
+SELECT compression FROM pragma_storage_info('random_chimp_double') WHERE segment_type == 'double' AND compression != 'Patas';
+;
+
+# Assert that the data was not corrupted by compressing to Chimp
+;
+select * from random_double;
+;
+
+;
+select * from random_chimp_double;
+;

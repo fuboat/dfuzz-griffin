@@ -1,0 +1,39 @@
+# name: test/sql/types/enum/test_3641.test
+# description: Test Enum -> Enum missing conversion
+# group: [enum]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy');
+
+;
+CREATE TYPE mood_2 AS ENUM ('very sad', 'very ok', 'very happy');
+
+;
+CREATE TABLE m (
+    m mood,
+    m_2 mood_2
+);
+
+;
+insert into m values ('sad', 'very sad')
+
+;
+select *  from m where m = ''
+;
+
+;
+SELECT m='' FROM m
+;
+NULL
+
+# implicit cast
+;
+SELECT * FROM m WHERE m=m_2
+;
+
+# explicit cast
+;
+SELECT * FROM m WHERE m::mood_2=m_2

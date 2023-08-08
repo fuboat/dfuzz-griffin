@@ -1,0 +1,456 @@
+;
+create table analytics (aa int, bb int)
+
+;
+insert into analytics values (15, 3), (3, 1), (2, 1), (5, 3), (NULL, 2), (3, 2), (4, 1), (6, 3), (8, 2), (NULL, 4)
+
+;
+select cast(sum(1) over () as bigint), rank() over (), nth_value(1, 1) over ()
+;
+1
+1
+1
+
+;
+select avg(sum(aa) over ()) from analytics
+
+;
+select cast(sum(1) * count(*) over () as bigint)
+;
+1
+
+;
+select cast(sum(aa) * count(*) over () as bigint) from analytics
+;
+46
+
+;
+select cast(aa * count(1) over () as bigint) from analytics
+;
+150
+20
+30
+30
+40
+50
+60
+80
+NULL
+NULL
+
+;
+select cast(sum(aa) * count(1) over () as bigint) from analytics
+;
+46
+
+;
+select cast(sum(aa) * count(1 + aa) / avg(1) over () as bigint) from analytics
+;
+368
+
+;
+select avg(sum(aa)) over () from analytics
+;
+46.000
+
+;
+select sum(cast(aa as double)) over (rows unbounded preceding) from analytics
+;
+15.000
+18.000
+20.000
+25.000
+25.000
+28.000
+32.000
+38.000
+46.000
+46.000
+
+;
+select sum(cast(aa as double)) over (range unbounded preceding) from analytics
+;
+46.000
+46.000
+46.000
+46.000
+46.000
+46.000
+46.000
+46.000
+46.000
+46.000
+
+;
+select avg(avg(aa)) over (rows unbounded preceding) from analytics
+;
+5.750
+
+;
+select avg(avg(aa)) over (range unbounded preceding) from analytics
+;
+5.750
+
+;
+select avg(sum(aa)) over (rows unbounded preceding) from analytics
+;
+46.000
+
+;
+select avg(sum(aa)) over (range unbounded preceding) from analytics
+;
+46.000
+
+;
+select avg(sum(aa)) over (), avg(avg(aa)) over () from analytics
+;
+46.000
+5.750
+
+;
+select avg(sum(aa)) over (),
+       cast(sum(aa) * count(case when bb < 2 then bb - 1 else bb + 1 end) / avg(1) over (rows between current row and current row) as bigint),
+       avg(sum(aa)) over (rows unbounded preceding),
+       avg(sum(aa)) over (range unbounded preceding) from analytics
+;
+46.000
+460
+46.000
+46.000
+
+;
+select avg(sum(aa)) over () from analytics group by aa
+;
+6.571
+6.571
+6.571
+6.571
+6.571
+6.571
+6.571
+6.571
+
+;
+select cast(sum(aa) * count(aa) / avg(aa) over (order by aa desc rows between current row and unbounded following) as bigint) from analytics group by aa
+;
+1
+1
+1
+2
+2
+2
+5
+NULL
+
+;
+select avg(sum(aa)) over ( order by aa desc),
+       avg(sum(aa)) over (rows unbounded preceding),
+       cast(sum(aa) * count(aa) / avg(aa) over (rows between current row and unbounded following) as bigint),
+       avg(sum(aa)) over (range unbounded preceding) from analytics group by aa
+;
+11.500
+11.500
+2
+6.571
+15.000
+15.000
+2
+6.571
+6.571
+6.571
+1
+6.571
+6.571
+6.571
+NULL
+6.571
+7.333
+7.333
+5
+6.571
+7.600
+7.600
+1
+6.571
+8.500
+8.500
+1
+6.571
+9.667
+9.667
+2
+6.571
+
+;
+select cast(sum(aa) * count(aa) over () as bigint),
+       cast(sum(aa) over () as bigint) from analytics group by aa
+;
+105
+43
+14
+43
+28
+43
+35
+43
+42
+43
+42
+43
+56
+43
+NULL
+43
+
+;
+select cast(sum(sum(aa)) over () as bigint),
+       cast(sum(aa) * count(count(aa)) over () as bigint) from analytics group by aa
+;
+46
+120
+46
+16
+46
+32
+46
+40
+46
+48
+46
+48
+46
+64
+46
+NULL
+
+;
+select count(aa) over (),
+       avg(aa) over () * count(aa) from analytics group by aa
+;
+7
+0.000
+7
+12.286
+7
+6.143
+7
+6.143
+7
+6.143
+7
+6.143
+7
+6.143
+7
+6.143
+
+;
+select cast(sum(aa) over () as bigint),
+       cast(sum(aa) over () as bigint),
+       cast(sum(aa) * count(aa) over () as bigint) from analytics group by aa
+;
+43
+43
+105
+43
+43
+14
+43
+43
+28
+43
+43
+35
+43
+43
+42
+43
+43
+42
+43
+43
+56
+43
+43
+NULL
+
+;
+select 21 - avg(sum(aa)) over (),
+       avg(45 * count(aa) + sum(aa)) over (),
+       cast(sum(aa) * count(aa) over () as bigint) from analytics group by aa
+;
+14.429
+58.000
+105
+14.429
+58.000
+14
+14.429
+58.000
+28
+14.429
+58.000
+35
+14.429
+58.000
+42
+14.429
+58.000
+42
+14.429
+58.000
+56
+14.429
+58.000
+NULL
+
+;
+select avg(sum(aa)) over (partition by bb) from analytics group by bb
+;
+11.000
+26.000
+9.000
+NULL
+
+;
+select cast(sum(aa) * 100 / sum(sum(aa)) over () as bigint) from analytics
+;
+100
+
+;
+select cast(sum(aa) * 100 / sum(sum(aa)) over (partition by bb) as bigint) from analytics group by bb
+;
+100
+100
+100
+NULL
+
+;
+select cast(sum(aa) * 100 / sum(sum(aa)) over (partition by bb) as bigint) from analytics
+
+;
+select cast(prod(sum(aa)) * count(1 + aa) / avg(null) over () as bigint) from analytics
+
+;
+select avg(sum(aa) over ()) over () from analytics
+
+;
+select avg(aa) over (partition by sum(aa) over ()) from analytics
+
+;
+select rank() over (partition by case when aa > 5 then aa else aa + 5 end) from analytics
+;
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+
+;
+select rank() over (partition by sum(aa)) from analytics
+;
+1
+
+;
+select rank() over (partition by 12*sum(aa)) from analytics
+;
+1
+
+;
+select rank() over (partition by sum(aa)) from analytics group by aa
+;
+1
+1
+1
+1
+1
+1
+1
+1
+
+;
+select rank() over (partition by sum(aa)) from analytics group by bb
+;
+1
+1
+1
+1
+
+;
+select rank() over (partition by sum(aa)*sum(bb)) from analytics
+;
+1
+
+;
+select rank() over (partition by sum(aa), sum(bb)) from analytics
+;
+1
+
+;
+select rank() over (partition by sum(aa), sum(bb)) from analytics group by aa
+;
+1
+1
+1
+1
+1
+1
+1
+1
+
+;
+select rank() over (partition by sum(aa), bb) from analytics group by aa
+
+;
+select min(aa) over (partition by sum(bb)) from analytics
+
+;
+select min(aa) over (partition by sum(aa)) from analytics
+
+;
+select rank() over (order by sum(aa)) from analytics
+;
+1
+
+;
+select rank() over (order by sum(aa), sum(bb)) from analytics
+;
+1
+
+;
+select rank() over (order by sum(aa), bb) from analytics
+
+;
+select min(aa) over (order by sum(bb)) from analytics
+
+;
+select dense_rank() over (partition by sum(aa) order by avg(bb)) from analytics
+;
+1
+
+;
+select avg(sum(aa)) over (rows unbounded preceding),
+       rank() over (partition by sum(aa)) from analytics
+;
+46.000
+1
+
+;
+select 1 from analytics order by sum(sum(aa)) over ()
+;
+1
+
+;
+select 1 from analytics having sum(aa) over ()
+
+;
+select sum(avg(aa) over ()) from analytics
+
+;
+drop table analytics
+

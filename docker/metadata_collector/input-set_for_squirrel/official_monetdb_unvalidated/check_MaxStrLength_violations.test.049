@@ -1,0 +1,3 @@
+
+SELECT '"sys"."dependency_tables_on_indexes"."index_name"' as full_col_nm, 1024 as max_allowed_length, length("index_name") as data_length, t."index_name" as data_value FROM "sys"."dependency_tables_on_indexes" t WHERE "index_name" IS NOT NULL AND length("index_name") > (select type_digits from sys._columns where name = 'index_name' and table_id in (select id from tables where name = 'dependency_tables_on_indexes' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

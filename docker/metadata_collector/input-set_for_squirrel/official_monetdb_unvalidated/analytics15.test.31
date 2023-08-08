@@ -1,0 +1,6 @@
+
+select covar_samp(aa, 1) over (rows between 5 preceding and 0 following),
+       covar_samp(aa, aa) over (rows between 5 preceding and 2 following),
+       covar_samp(aa, -100) over (partition by bb order by bb rows between 5 preceding and 0 following),
+       covar_samp(aa, bb) over (partition by bb order by bb rows between 5 preceding and 2 following) from analytics
+;

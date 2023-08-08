@@ -1,0 +1,48 @@
+# name: test/fuzzer/pedro/delete_add_column.test
+# description: Delete from altered table triggers assertion
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE t1 AS SELECT 1 c1;
+
+;
+ALTER TABLE t1 ADD c0 INT;
+
+;
+SELECT * FROM t1
+;
+1	NULL
+
+;
+TRUNCATE t1;
+
+;
+SELECT * FROM t1
+;
+
+;
+DROP TABLE t1
+
+;
+CREATE TABLE t1(c0 VARCHAR);
+
+;
+ALTER TABLE t1 ADD c1 INT;
+
+;
+INSERT INTO t1 AS t0(c0) VALUES(4);
+
+;
+SELECT * FROM t1
+;
+4	NULL
+
+;
+DELETE FROM t1;
+
+;
+SELECT * FROM t1
+;

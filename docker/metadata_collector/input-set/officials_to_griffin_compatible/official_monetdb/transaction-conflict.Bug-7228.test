@@ -1,0 +1,54 @@
+;
+START TRANSACTION
+
+@connection(id=2, username=monetdb, password=monetdb)
+;
+START TRANSACTION
+
+@connection(id=2)
+;
+CREATE TABLE a(s string, i int, b1 bigint)
+
+@connection(id=2)
+;
+COMMIT
+
+@connection(id=2)
+;
+START TRANSACTION
+
+@connection(id=2)
+;
+ALTER TABLE a ADD UNIQUE (s, b1)
+
+@connection(id=2)
+;
+COMMIT
+
+@connection(id=2)
+;
+START TRANSACTION
+
+@connection(id=2)
+;
+CREATE TABLE b(i int)
+
+@connection(id=2)
+;
+UPDATE a SET i = 1
+
+@connection(id=2)
+;
+DROP TABLE b
+
+@connection(id=2)
+;
+COMMIT
+
+@connection(id=2)
+;
+DROP TABLE a
+
+;
+ROLLBACK
+

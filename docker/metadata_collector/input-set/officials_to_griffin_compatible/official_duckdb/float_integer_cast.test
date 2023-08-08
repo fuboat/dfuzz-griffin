@@ -1,0 +1,46 @@
+# name: test/sql/cast/float_integer_cast.test
+# description: Statistical rounding in float => int casts
+# group: [cast]
+
+;
+PRAGMA enable_verification
+
+# PG uses statistical ("Banker's") rounding for floating point => integer
+
+foreach src FLOAT DOUBLE
+
+foreach dst TINYINT SMALLINT INTEGER BIGINT HUGEINT
+
+;
+select cast(0.5::${src} as ${dst}) as x;
+;
+0
+
+;
+select cast(0.55::${src} as ${dst}) as x;
+;
+1
+
+;
+select cast(1.5::${src} as ${dst}) as x;
+;
+2
+
+;
+select cast(-0.5::${src} as ${dst}) as x;
+;
+0
+
+;
+select cast(-0.55::${src} as ${dst}) as x;
+;
+-1
+
+;
+select cast(-1.5::${src} as ${dst}) as x;
+;
+-2
+
+endloop
+
+endloop

@@ -1,0 +1,3 @@
+
+SELECT '"sys"."spatial_ref_sys"."proj4text"' as full_col_nm, 2048 as max_allowed_length, length("proj4text") as data_length, t."proj4text" as data_value FROM "sys"."spatial_ref_sys" t WHERE "proj4text" IS NOT NULL AND length("proj4text") > (select type_digits from sys._columns where name = 'proj4text' and table_id in (select id from tables where name = 'spatial_ref_sys' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

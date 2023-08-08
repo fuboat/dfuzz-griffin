@@ -1,0 +1,12 @@
+# name: test/fuzzer/pedro/regr_count_validity.test
+# description: Recursive CTE error
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE t0 (c0 INT);
+
+;
+SELECT regr_count(1,1) FROM t0;

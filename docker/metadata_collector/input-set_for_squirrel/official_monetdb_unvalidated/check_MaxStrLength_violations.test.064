@@ -1,0 +1,3 @@
+
+SELECT '"sys"."functions"."func"' as full_col_nm, 8196 as max_allowed_length, length("func") as data_length, t."func" as data_value FROM "sys"."functions" t WHERE "func" IS NOT NULL AND length("func") > (select type_digits from sys._columns where name = 'func' and table_id in (select id from tables where name = 'functions' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

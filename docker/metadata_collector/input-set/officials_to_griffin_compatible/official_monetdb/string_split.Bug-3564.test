@@ -1,0 +1,67 @@
+;
+select split_part('joeuser@mydatabase','@',0) AS "an error"
+
+;
+select split_part('joeuser@mydatabase','@',1) AS "joeuser"
+;
+joeuser
+
+;
+select split_part('joeuser@mydatabase','@',2) AS "mydatabase"
+;
+mydatabase
+
+;
+select split_part('joeuser@mydatabase','@',3) AS "empty string"
+;
+(empty)
+
+;
+select split_part('','@',3) AS "error"
+;
+(empty)
+
+;
+start transaction
+
+;
+create table somestrings(a string)
+
+;
+insert into somestrings values(''),(' '),('joeuser@mydatabase'), ('a@'), ('@b'), ('a@@@b'), ('@@b')
+
+;
+select * from somestrings
+;
+ 
+(empty)
+@@b
+@b
+a@
+a@@@b
+joeuser@mydatabase
+
+;
+select split_part(a,'@',1), split_part(a,'@',2) from somestrings
+;
+ 
+(empty)
+(empty)
+(empty)
+(empty)
+(empty)
+(empty)
+b
+a
+(empty)
+a
+(empty)
+joeuser
+mydatabase
+
+;
+drop table somestrings
+
+;
+rollback
+

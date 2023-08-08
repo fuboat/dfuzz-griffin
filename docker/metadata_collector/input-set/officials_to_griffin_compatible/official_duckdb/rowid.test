@@ -1,0 +1,44 @@
+# name: test/sql/generated_columns/virtual/rowid.test
+# description: Create a generated column using the 'rowid' system column
+# group: [virtual]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE unit (price INTEGER, amount_sold INTEGER);
+
+;
+INSERT INTO unit VALUES (5,4)
+
+;
+INSERT INTO unit VALUES (4,5)
+
+# Rowid as a system column is not supported
+;
+ALTER TABLE unit ADD COLUMN total_profit BIGINT GENERATED ALWAYS AS (price * rowid) VIRTUAL;
+
+;
+ALTER TABLE unit ADD COLUMN rowid INTEGER;
+
+# Cant create a generated column named 'rowid' that also tries to reference the 'rowid' system column
+;
+CREATE TABLE tbl (
+	price INTEGER,
+	rowid BIGINT GENERATED ALWAYS AS (rowid) VIRTUAL
+);
+
+# Reference a standard column named 'rowid'
+;
+CREATE TABLE tbl (
+	rowid INTEGER,
+	index INTEGER GENERATED ALWAYS AS (rowid) VIRTUAL
+)
+
+;
+INSERT INTO tbl VALUES (5)
+
+;
+SELECT index FROM tbl;
+;
+5

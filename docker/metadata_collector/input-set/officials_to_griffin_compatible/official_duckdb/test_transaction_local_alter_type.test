@@ -1,0 +1,36 @@
+# name: test/sql/transactions/test_transaction_local_alter_type.test
+# description: Test ALTER TYPE on transaction local data
+# group: [transactions]
+
+;
+PRAGMA enable_verification
+
+# perform different operations on the same data within one transaction
+;
+BEGIN TRANSACTION
+
+;
+CREATE TABLE integers(i INTEGER, j INTEGER)
+
+;
+INSERT INTO integers VALUES (1, 1), (2, 2), (3, 3)
+
+;
+ALTER TABLE integers ALTER j TYPE BIGINT
+
+;
+SELECT * FROM integers ORDER BY 1
+;
+1	1
+2	2
+3	3
+
+;
+COMMIT
+
+;
+SELECT * FROM integers ORDER BY 1
+;
+1	1
+2	2
+3	3

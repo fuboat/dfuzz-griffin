@@ -1,0 +1,29 @@
+;
+CREATE TABLE "sys"."number" (
+        "isanumber" int
+)
+
+;
+COPY 2 RECORDS INTO "number" FROM stdin USING DELIMITERS ';', E'\n'
+<COPY_INTO_DATA>
+1
+bla
+
+;
+select * from "number"
+;
+
+;
+drop table "number"
+
+;
+select * from sys.rejects
+;
+2
+1
+'int' expected in 'bla'
+bla@
+
+;
+call sys.clearrejects()
+

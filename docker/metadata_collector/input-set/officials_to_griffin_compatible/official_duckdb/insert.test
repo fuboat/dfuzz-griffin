@@ -1,0 +1,75 @@
+# name: test/sql/generated_columns/virtual/insert.test
+# description: Test that all types of inserting work
+# group: [virtual]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE test (
+    foo INTEGER,
+    bar INTEGER GENERATED ALWAYS AS (foo+1) VIRTUAL,
+    foobar INTEGER DEFAULT 5
+);
+
+#Inserting into a generated column by name
+;
+INSERT INTO test (bar) VALUES (5)
+
+#Using column names
+;
+INSERT INTO test (foo, foobar) VALUES (1, 10);
+
+#Relying on DEFAULT constraint
+;
+INSERT INTO test (foo) VALUES (12)
+
+;
+SELECT * FROM test
+;
+1	2	10
+12	13	5
+
+#Using VALUES with not enough values - cant rely on DEFAULT here
+;
+INSERT INTO test VALUES (22)
+
+#Using VALUES correctly
+;
+INSERT INTO test VALUES (22, 10);
+
+#Using VALUES incorrectly, too many values
+;
+INSERT INTO test VALUES (22, 10, 10)
+
+;
+CREATE TABLE tbl (
+    x INTEGER,
+    y BOOLEAN AS (x),
+);
+
+;
+INSERT INTO tbl VALUES (5);
+
+;
+SELECT * FROM tbl;
+;
+5	True
+
+;
+INSERT INTO tbl VALUES (0);
+
+;
+SELECT * FROM tbl;
+;
+5	True
+0	False
+
+;
+CREATE TABLE tbl2 (
+	x TEXT,
+	y BOOLEAN AS (x),
+);
+
+;
+INSERT INTO tbl2 VALUES ('test');

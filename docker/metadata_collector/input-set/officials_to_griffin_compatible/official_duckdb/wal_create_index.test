@@ -1,0 +1,170 @@
+# name: test/sql/storage/wal/wal_create_index.test
+# description: Test serialization of index to WAL
+# group: [wal]
+
+# load the DB from disk
+load __TEST_DIR__/test_wal_create_index.db
+
+;
+PRAGMA disable_checkpoint_on_shutdown;
+
+;
+PRAGMA wal_autocheckpoint='1TB';
+
+;
+PRAGMA explain_output = OPTIMIZED_ONLY;
+
+;
+CREATE TABLE integers(i INTEGER, j INTEGER);
+
+;
+INSERT INTO integers VALUES (1,1), (2,2), (3,3);
+
+# Test single column
+;
+CREATE UNIQUE INDEX i_index ON integers(i);
+
+;
+EXPLAIN SELECT i FROM integers WHERE i = 1
+;
+logical_opt	<REGEX>:.*INDEX_SCAN.*
+
+restart
+
+;
+PRAGMA disable_checkpoint_on_shutdown;
+
+;
+PRAGMA wal_autocheckpoint='1TB';
+
+;
+EXPLAIN SELECT i FROM integers WHERE i = 1
+;
+logical_opt	<REGEX>:.*INDEX_SCAN.*
+
+;
+INSERT INTO integers VALUES (1, 1);
+;
+TransactionContext Error: Failed to commit: Constraint Error: PRIMARY KEY or UNIQUE constraint violated: duplicated key
+
+restart
+
+;
+PRAGMA disable_checkpoint_on_shutdown;
+
+;
+PRAGMA wal_autocheckpoint='1TB';
+
+;
+DROP INDEX i_index;
+
+restart
+
+# test more complex expressions
+
+;
+PRAGMA disable_checkpoint_on_shutdown;
+
+;
+PRAGMA wal_autocheckpoint='1TB';
+
+;
+CREATE UNIQUE INDEX i_index ON integers USING art((i + j));
+
+;
+EXPLAIN SELECT i FROM integers WHERE i + j = 2;
+;
+logical_opt	<REGEX>:.*INDEX_SCAN.*
+
+restart
+
+;
+PRAGMA disable_checkpoint_on_shutdown;
+
+;
+PRAGMA wal_autocheckpoint='1TB';
+
+;
+EXPLAIN SELECT i FROM integers WHERE i + j = 2;
+;
+logical_opt	<REGEX>:.*INDEX_SCAN.*
+
+;
+SELECT i FROM integers WHERE i + j = 2
+;
+1
+
+;
+INSERT INTO integers VALUES (1, 1);
+;
+TransactionContext Error: Failed to commit: Constraint Error: PRIMARY KEY or UNIQUE constraint violated: duplicated key
+
+;
+DROP INDEX i_index;
+
+restart
+
+# change the order of the columns in the index expressions
+
+;
+PRAGMA disable_checkpoint_on_shutdown;
+
+;
+PRAGMA wal_autocheckpoint='1TB';
+
+;
+CREATE UNIQUE INDEX i_index ON integers USING art((j + i));
+
+;
+EXPLAIN SELECT i FROM integers WHERE j + i = 2;
+;
+logical_opt	<REGEX>:.*INDEX_SCAN.*
+
+restart
+
+;
+PRAGMA disable_checkpoint_on_shutdown;
+
+;
+PRAGMA wal_autocheckpoint='1TB';
+
+;
+EXPLAIN SELECT i FROM integers WHERE j + i = 2;
+;
+logical_opt	<REGEX>:.*INDEX_SCAN.*
+
+;
+SELECT i FROM integers WHERE j + i = 2
+;
+1
+
+;
+INSERT INTO integers VALUES (1, 1);
+;
+TransactionContext Error: Failed to commit: Constraint Error: PRIMARY KEY or UNIQUE constraint violated: duplicated key
+
+;
+DROP INDEX i_index;
+
+restart
+
+# compound keys
+
+;
+PRAGMA disable_checkpoint_on_shutdown;
+
+;
+PRAGMA wal_autocheckpoint='1TB';
+
+;
+CREATE UNIQUE INDEX i_index ON integers USING art((j + i), j, i);
+
+restart
+
+;
+INSERT INTO integers VALUES (1, 1);
+;
+TransactionContext Error: Failed to commit: Constraint Error: PRIMARY KEY or UNIQUE constraint violated: duplicated key
+
+;
+DROP INDEX i_index;

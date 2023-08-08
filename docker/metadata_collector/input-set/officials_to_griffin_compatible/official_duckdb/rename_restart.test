@@ -1,0 +1,30 @@
+# name: test/fuzzer/pedro/rename_restart.test
+# description: Rename table restart
+# group: [pedro]
+
+load __TEST_DIR__/rename_restart.db
+
+;
+SET wal_autocheckpoint='10MB';
+
+;
+CREATE TABLE t0(c0 INT);
+
+;
+CREATE VIEW t1 AS SELECT 1 c0;
+
+;
+CREATE INDEX i1 ON t0(c0);
+
+;
+ALTER TABLE t0 RENAME TO t1;
+;
+t1
+
+;
+CHECKPOINT;
+
+restart
+
+;
+select 42

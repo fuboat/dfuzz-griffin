@@ -1,0 +1,22 @@
+# name: test/fuzzer/pedro/test_segv_argmax.test
+# group: [pedro]
+
+;
+CREATE TABLE t1 (
+	c0 VARCHAR,
+	c1 TINYINT
+);
+
+;
+INSERT INTO t1(c0,c1) VALUES ('test1',43);
+
+;
+delete from t1;
+
+;
+INSERT INTO t1(c0,c1) VALUES ('test2',52);
+
+;
+SELECT argmax(c1,c0) FROM t1 group by c0;
+;
+52

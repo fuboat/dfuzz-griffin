@@ -1,0 +1,55 @@
+;
+CREATE TABLE testusers (
+id INT NOT NULL AUTO_INCREMENT,
+name VARCHAR(40),
+fullname VARCHAR(100),
+PRIMARY KEY (id)
+)
+
+;
+INSERT INTO testusers (id, name, fullname) VALUES (1, 'wendy', 'Wendy
+Wones')
+
+;
+select * from testusers
+;
+1
+wendy
+Wendy@Wones
+
+;
+INSERT INTO testusers (name, fullname) VALUES ('fred', 'Fred Flintstone')
+
+;
+select * from testusers
+;
+1
+wendy
+Wendy@Wones
+
+;
+INSERT INTO testusers (name, fullname) VALUES ('fred', 'Fred Flintstone')
+
+;
+select * from testusers
+;
+1
+wendy
+Wendy@Wones
+2
+fred
+Fred Flintstone
+
+;
+select count(*) from sequences
+;
+1
+
+;
+drop table testusers
+
+;
+select count(*) from sequences
+;
+0
+

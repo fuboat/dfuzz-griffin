@@ -1,0 +1,171 @@
+;
+bv:= bat.new(:int)
+
+;
+bat.append(bv,959217167 )
+
+;
+bat.append(bv,1920220901 )
+
+;
+bat.append(bv,1303856962 )
+
+;
+bat.append(bv,1667896496 )
+
+;
+bat.append(bv,1080090866 )
+
+;
+bat.append(bv,527076325 )
+
+;
+bat.append(bv,266430612 )
+
+;
+bat.append(bv,1674978691 )
+
+;
+bat.append(bv,1863672321 )
+
+;
+bat.append(bv,58690783 )
+
+;
+io.print(bv)
+;
+0
+959217167
+1
+1920220901
+2
+1303856962
+3
+1667896496
+4
+1080090866
+5
+527076325
+6
+266430612
+7
+1674978691
+8
+1863672321
+9
+58690783
+
+;
+s0:= algebra.select(bv,nil:bat[:oid],nil:int,nil:int,true,true,false)
+
+;
+io.print(s0)
+;
+
+;
+s1:= algebra.select(bv,nil:bat[:oid],nil:int,959217167,true,true,false)
+
+;
+io.print(s1)
+;
+0
+0
+1
+5
+2
+6
+3
+9
+
+;
+s2:= algebra.select(bv,nil:bat[:oid],959217167,959217167,true,true,false)
+
+;
+io.print(s2)
+;
+0
+0
+
+;
+s3:= algebra.select(bv,nil:bat[:oid],1863672321,nil:int,true,true,false)
+
+;
+io.print(s3)
+;
+0
+1
+1
+8
+
+;
+bat.orderidx(bv,3)
+
+;
+ord := bat.getorderidx(bv)
+
+;
+io.print(ord)
+;
+0
+9
+1
+6
+2
+5
+3
+0
+4
+4
+5
+2
+6
+3
+7
+7
+8
+8
+9
+1
+
+;
+x0:= algebra.select(bv,nil:bat[:oid],nil:int,nil:int,true,true,false)
+
+;
+io.print(x0)
+;
+
+;
+x1:= algebra.select(bv,nil:bat[:oid],nil:int,959217167,true,true,false)
+
+;
+io.print(x1)
+;
+0
+0
+1
+5
+2
+6
+3
+9
+
+;
+x2:= algebra.select(bv,nil:bat[:oid],959217167,959217167,true,true,false)
+
+;
+io.print(x2)
+;
+0
+0
+
+;
+x3:= algebra.select(bv,nil:bat[:oid],1863672321,nil:int,true,true,false)
+
+;
+io.print(x3)
+;
+0
+1
+1
+8
+

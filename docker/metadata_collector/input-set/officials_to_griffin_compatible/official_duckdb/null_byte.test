@@ -1,0 +1,129 @@
+# name: test/sql/function/string/null_byte.test
+# description: Test string functions with null bytes
+# group: [string]
+
+;
+PRAGMA enable_verification
+
+;
+SELECT chr(0)
+;
+\0
+
+;
+SELECT chr(0)::blob
+;
+\x00
+
+;
+select ascii(chr(0));
+;
+0
+
+;
+CREATE TABLE null_byte AS SELECT concat('goo', chr(0), 'se') AS v
+;
+1
+
+;
+SELECT * FROM null_byte
+;
+goo\0se
+
+;
+SELECT * FROM null_byte WHERE contains(v, chr(0))
+;
+goo\0se
+
+;
+SELECT instr(v, chr(0)) FROM null_byte
+;
+4
+
+;
+SELECT * FROM null_byte WHERE v LIKE concat('%', chr(0), '%')
+;
+goo\0se
+
+;
+SELECT * FROM null_byte WHERE regexp_matches(v, chr(0))
+;
+goo\0se
+
+;
+SELECT * FROM null_byte WHERE regexp_full_match(v, concat('goo', chr(0), 'se'))
+;
+goo\0se
+
+# nested types
+;
+SELECT {'a': v} FROM null_byte
+;
+{'a': goo\0se}
+
+;
+SELECT [v] FROM null_byte
+;
+[goo\0se]
+
+;
+SELECT LENGTH(v) FROM null_byte
+;
+6
+
+;
+SELECT STRLEN(v) FROM null_byte
+;
+6
+
+;
+SELECT LENGTH_GRAPHEME(v) FROM null_byte
+;
+6
+
+;
+SELECT v||v FROM null_byte
+;
+goo\0segoo\0se
+
+;
+SELECT printf('%s - zzz', v) FROM null_byte
+;
+goo\0se - zzz
+
+;
+SELECT substr(v, 4) FROM null_byte
+;
+\0se
+
+;
+CREATE TABLE more_null_bytes AS
+SELECT 1 AS id, v FROM null_byte
+UNION ALL
+SELECT 2 AS id, substr(v, 4, 1) FROM null_byte
+UNION ALL
+SELECT 3 AS id, v FROM null_byte
+
+;
+SELECT * FROM more_null_bytes ORDER BY v, id
+;
+2	\0
+1	goo\0se
+3	goo\0se
+
+;
+SELECT v, SUM(id) FROM more_null_bytes GROUP BY v ORDER BY ALL
+;
+\0	2
+goo\0se	4
+
+;
+SELECT v, SUM(id) FROM more_null_bytes GROUP BY v ORDER BY ALL
+;
+\0	2
+goo\0se	4
+
+;
+SELECT COUNT(*) FROM null_byte JOIN more_null_bytes USING(v)
+;
+2

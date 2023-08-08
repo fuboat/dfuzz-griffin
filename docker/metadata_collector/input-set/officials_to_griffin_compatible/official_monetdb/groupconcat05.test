@@ -1,0 +1,243 @@
+;
+start transaction
+
+;
+create table testmore (a int, b clob)
+
+;
+insert into testmore values (1, 'another'), (1, 'testing'), (1, 'todo')
+
+;
+select a, group_concat(b, '!') from testmore group by a
+;
+1
+another!testing!todo
+
+;
+select group_concat(b, '!') from testmore
+;
+another!testing!todo
+
+;
+insert into testmore values (2, 'lets'), (3, 'get'), (2, 'harder')
+
+;
+insert into testmore values (3, 'even'), (2, 'more'), (1, '')
+
+;
+select a, group_concat(b, '') from testmore group by a
+;
+1
+anothertestingtodo
+2
+letshardermore
+3
+geteven
+
+;
+select group_concat(b, '') from testmore
+;
+anothertestingtodoletsgetharderevenmore
+
+;
+select a, group_concat(b, '-') from testmore group by a
+;
+1
+another-testing-todo-
+2
+lets-harder-more
+3
+get-even
+
+;
+select a, group_concat(b) from testmore group by a
+;
+1
+another,testing,todo,
+2
+lets,harder,more
+3
+get,even
+
+;
+insert into testmore values (3, 'even'), (2, NULL), (1, '')
+
+;
+select a, group_concat(b, E'XyZ\n') from testmore group by a
+;
+1
+anotherXyZ@testingXyZ@todoXyZ@XyZ@
+2
+letsXyZ@harderXyZ@more
+3
+getXyZ@evenXyZ@even
+
+;
+select a, group_concat(b, NULL) from testmore group by a
+;
+1
+anothertestingtodo
+2
+letshardermore
+3
+geteveneven
+
+;
+select group_concat(b, NULL) from testmore
+;
+anothertestingtodoletsgetharderevenmoreeven
+
+;
+select group_concat(a, NULL) from testmore
+;
+111232321321
+
+;
+select group_concat(a, a) from testmore
+;
+11111223322332211332211
+
+;
+select group_concat(a, 8) from testmore
+;
+18181828382838281838281
+
+;
+select group_concat(a, b) from testmore
+;
+1testing1todo1lets2get3harder2even3more21even321
+
+;
+select group_concat(b, a) from testmore
+;
+another1testing1todo2lets3get2harder3even2more13even1
+
+;
+select group_concat('😀', '😁') as "😃" from (values (1),(2),(3), (NULL)) v
+;
+@@@@@@@
+
+;
+select group_concat('😀', '😁') over () as "😃" from (values (1),(2),(3), (NULL)) v
+;
+@@@@@@@
+@@@@@@@
+@@@@@@@
+@@@@@@@
+
+;
+select group_concat(null) || 'a'
+;
+NULL
+
+;
+select group_concat(null) || 'a' from testmore
+;
+NULL
+
+;
+select group_concat(null) over () || 'a'
+;
+NULL
+
+;
+select group_concat(null) over () || 'a' from testmore
+;
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+
+;
+select group_concat('') || 'a' where false
+;
+NULL
+
+;
+select group_concat('') over () || 'a' where false
+;
+
+;
+select group_concat('')
+;
+(empty)
+
+;
+select group_concat('') from testmore
+;
+,,,,,,,,,,,
+
+;
+select group_concat('') over () from testmore
+;
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+
+;
+select group_concat('', '') over () from testmore
+;
+(empty)
+(empty)
+(empty)
+(empty)
+(empty)
+(empty)
+(empty)
+(empty)
+(empty)
+(empty)
+(empty)
+(empty)
+
+;
+ 
+select listagg(a) from testmore
+;
+1,1,1,2,3,2,3,2,1,3,2,1
+
+;
+select listagg(b) from testmore
+;
+another,testing,todo,lets,get,harder,even,more,,even,
+
+;
+select listagg(a, a) from testmore
+;
+11111223322332211332211
+
+;
+select listagg(b, b) from testmore
+;
+anothertestingtestingtodotodoletsletsgetgetharderharderevenevenmoremoreeveneven
+
+;
+select listagg(a, b) from testmore
+;
+1testing1todo1lets2get3harder2even3more21even321
+
+;
+select listagg(b, a) from testmore
+;
+another1testing1todo2lets3get2harder3even2more13even1
+
+;
+rollback
+

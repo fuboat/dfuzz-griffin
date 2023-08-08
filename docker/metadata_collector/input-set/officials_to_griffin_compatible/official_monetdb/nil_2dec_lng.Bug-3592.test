@@ -1,0 +1,24 @@
+;
+create table foo_nil_2dec (t timestamp,v decimal(18,9))
+
+;
+insert into foo_nil_2dec values (timestamp '2014-10-05',42)
+
+;
+insert into foo_nil_2dec values (timestamp '2014-10-05',43)
+
+;
+select (t-(select timestamp '1970-1-1')),v from foo_nil_2dec union all select (t-(select timestamp '1970-1-1')),null from foo_nil_2dec
+;
+16348 days, 0:00:00
+42.000
+16348 days, 0:00:00
+43.000
+16348 days, 0:00:00
+NULL
+16348 days, 0:00:00
+NULL
+
+;
+drop table foo_nil_2dec
+

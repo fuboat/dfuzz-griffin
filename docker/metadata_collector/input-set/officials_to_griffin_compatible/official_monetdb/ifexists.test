@@ -1,0 +1,166 @@
+;
+START TRANSACTION
+
+;
+CREATE TABLE hello(i INTEGER)
+
+;
+INSERT INTO hello VALUES (2), (3), (4)
+
+;
+CREATE TABLE IF NOT EXISTS hello(i INTEGER)
+
+;
+SELECT * FROM hello
+;
+2
+3
+4
+
+;
+ROLLBACK
+
+;
+SELECT name FROM tables WHERE name='hello'
+;
+
+;
+START TRANSACTION
+
+;
+CREATE TABLE hello(i INTEGER)
+
+;
+CREATE TABLE hello(i INTEGER)
+
+;
+ROLLBACK
+
+;
+START TRANSACTION
+
+;
+CREATE TABLE hello(i INTEGER)
+
+;
+SELECT name FROM tables WHERE name='hello'
+;
+hello
+
+;
+DROP TABLE IF EXISTS hello
+
+;
+DROP TABLE IF EXISTS hello
+
+;
+SELECT 1
+;
+1
+
+;
+ROLLBACK
+
+;
+START TRANSACTION
+
+;
+CREATE TABLE hello(i INTEGER)
+
+;
+DROP TABLE hello
+
+;
+DROP TABLE hello
+
+;
+ROLLBACK
+
+;
+START TRANSACTION
+
+;
+CREATE SCHEMA IF NOT EXISTS hello
+
+;
+SELECT name FROM schemas WHERE name='hello'
+;
+hello
+
+;
+CREATE SCHEMA IF NOT EXISTS hello
+
+;
+CREATE TABLE hello.tbl(i INTEGER)
+
+;
+INSERT INTO hello.tbl VALUES (3)
+
+;
+SELECT * FROM hello.tbl
+;
+3
+
+;
+ROLLBACK
+
+;
+SELECT name FROM schemas WHERE name='hello'
+;
+
+;
+START TRANSACTION
+
+;
+CREATE SCHEMA hello
+
+;
+CREATE SCHEMA hello
+
+;
+ROLLBACK
+
+;
+START TRANSACTION
+
+;
+CREATE SCHEMA hello
+
+;
+SELECT name FROM schemas WHERE name='hello'
+;
+hello
+
+;
+DROP SCHEMA IF EXISTS hello
+
+;
+DROP SCHEMA IF EXISTS hello
+
+;
+SELECT 1
+;
+1
+
+;
+SELECT name FROM schemas WHERE name='hello'
+;
+
+;
+ROLLBACK
+
+;
+START TRANSACTION
+
+;
+CREATE SCHEMA hello
+
+;
+DROP SCHEMA hello
+
+;
+DROP SCHEMA hello
+
+;
+ROLLBACK
+

@@ -1,0 +1,6 @@
+
+select group_concat(aa, bb) over (partition by bb),
+       group_concat(aa, bb) over (partition by bb order by bb asc),
+       group_concat(aa, bb) over (partition by bb order by bb desc),
+       group_concat(aa, bb) over (order by bb desc) from analytics
+;

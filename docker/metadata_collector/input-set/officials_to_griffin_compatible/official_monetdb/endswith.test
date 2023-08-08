@@ -1,0 +1,44 @@
+;
+select endsWith(NULL, '')
+;
+NULL
+
+;
+select endsWith('', NULL)
+;
+NULL
+
+;
+select endsWith('', '')
+;
+True
+
+;
+select endsWith('johndoe', '')
+;
+True
+
+;
+select endsWith('', 'johndoe')
+;
+False
+
+;
+select endsWith('johndoe', 'doe')
+;
+True
+
+;
+select endswith('one two three', 'three', true)
+;
+True
+
+;
+select endswith('Thomas Müller', 'müller', true)
+;
+True
+
+;
+select endswith('Thomas Müller', 'müller', false)
+;
+False

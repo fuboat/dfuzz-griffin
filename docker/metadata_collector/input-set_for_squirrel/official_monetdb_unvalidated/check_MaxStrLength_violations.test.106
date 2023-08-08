@@ -1,0 +1,3 @@
+
+SELECT '"sys"."triggers"."condition"' as full_col_nm, 2048 as max_allowed_length, length("condition") as data_length, t."condition" as data_value FROM "sys"."triggers" t WHERE "condition" IS NOT NULL AND length("condition") > (select type_digits from sys._columns where name = 'condition' and table_id in (select id from tables where name = 'triggers' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

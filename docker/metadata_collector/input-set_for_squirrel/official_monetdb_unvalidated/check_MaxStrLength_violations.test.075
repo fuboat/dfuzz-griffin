@@ -1,0 +1,3 @@
+
+SELECT '"sys"."keywords"."keyword"' as full_col_nm, 40 as max_allowed_length, length("keyword") as data_length, t."keyword" as data_value FROM "sys"."keywords" t WHERE "keyword" IS NOT NULL AND length("keyword") > (select type_digits from sys._columns where name = 'keyword' and table_id in (select id from tables where name = 'keywords' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

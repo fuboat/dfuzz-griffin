@@ -1,0 +1,107 @@
+# Also testing dependencies on types
+
+;
+DROP TYPE xml
+
+;
+DROP FUNCTION xml(STRING)
+
+;
+DROP FUNCTION str(xml)
+
+;
+DROP FUNCTION "comment"(STRING)
+
+;
+CREATE TABLE x (x XML)
+
+;
+CREATE TABLE y (x XML, y XML)
+
+;
+CREATE TABLE z (x XML, y XML, z INT)
+
+;
+CREATE INDEX z1 ON z(x)
+
+;
+CREATE INDEX z2 ON z(x,y)
+
+;
+CREATE INDEX z3 ON z(y,z)
+
+;
+CREATE INDEX z4 ON z(z)
+
+;
+INSERT INTO z VALUES (NULL, NULL, 1)
+
+;
+SELECT "sqlname" FROM "types" WHERE "sqlname" = 'xml'
+;
+xml
+
+;
+SELECT "name" FROM "sys"."tables" WHERE "name" IN ('x', 'y', 'z')
+;
+x
+y
+z
+
+;
+SELECT * FROM z
+;
+NULL
+NULL
+1
+
+;
+SELECT "name" FROM "sys"."idxs" WHERE "name" IN ('z1', 'z2', 'z3', 'z4')
+;
+z1
+z2
+z3
+z4
+
+-- quicker way to drop all functions which use xml datatype
+;
+DROP TYPE xml CASCADE
+
+;
+SELECT "sqlname" FROM "types" WHERE "sqlname" = 'xml'
+;
+
+;
+SELECT "name" FROM "sys"."tables" WHERE "name" IN ('x', 'y', 'z')
+;
+z
+
+;
+SELECT * FROM z
+;
+1
+
+;
+SELECT "name" FROM "sys"."idxs" WHERE "name" IN ('z1', 'z2', 'z3', 'z4')
+;
+z4
+
+;
+DROP INDEX z4
+
+;
+DROP TABLE z
+
+-- these functions return xml so they depend on it and were removed by the drop cascade statement
+;
+DROP FUNCTION parse (STRING, STRING, STRING)
+
+;
+DROP FUNCTION pi (STRING, STRING)
+
+;
+DROP FUNCTION attribute (STRING, STRING)
+
+;
+DROP FUNCTION isdocument (STRING)
+

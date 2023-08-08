@@ -1,0 +1,29 @@
+;
+module dummy;
+
+;
+function hello():void;
+	io.print("hello world\n");
+end hello;
+
+;
+function doit(i:int, j:str):int;
+	io.print(i);
+	io.print(j);
+	return doit:= 3;
+end doit;
+
+;
+dummy.hello();
+;
+"hello world\n"
+
+;
+z:=dummy.doit(1,"help");
+;
+"help"
+1
+
+;
+optimizer.macro("dummy","hello");
+

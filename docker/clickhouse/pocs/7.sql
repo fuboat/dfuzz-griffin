@@ -1,0 +1,1 @@
+SELECT toDecimalString ( '110' :: Decimal256 ( 45 ) , * ) ;

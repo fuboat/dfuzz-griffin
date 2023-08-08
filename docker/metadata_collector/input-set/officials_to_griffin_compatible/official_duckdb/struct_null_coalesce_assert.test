@@ -1,0 +1,18 @@
+# name: test/fuzzer/sqlsmith/struct_null_coalesce_assert.test
+# description: Assertion trigger in coalesce with null structs
+# group: [sqlsmith]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE struct_tbl("struct" STRUCT(a INTEGER, b VARCHAR));
+
+;
+SELECT CAST(COALESCE(CAST(NULL AS STRUCT(a INTEGER, b VARCHAR)), CAST(NULL AS STRUCT(a INTEGER, b VARCHAR))) AS STRUCT(a INTEGER, b VARCHAR))
+;
+NULL
+
+;
+INSERT INTO struct_tbl (VALUES (CAST(COALESCE(CAST(NULL AS STRUCT(a INTEGER, b VARCHAR)), CAST(NULL AS STRUCT(a INTEGER, b VARCHAR))) AS STRUCT(a INTEGER, b VARCHAR))));
+

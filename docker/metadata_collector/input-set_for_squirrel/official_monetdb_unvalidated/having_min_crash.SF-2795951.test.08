@@ -1,0 +1,2 @@
+"	1	true	0	0
+7001	"dependency_columns_on_functions"	2000	"create view sys.dependency_columns_on_functions as\nselect c.table_id, c.id as column_id, c.name, f.id as function_id, f.name as function_name, f.type as function_type, dep.depend_type as depend_type\n from sys.functions as f, sys.columns as c, sys.dependencies as dep\n where c.id = dep.id and f.id = dep.depend_id\n and dep.depend_type = 7 and f.type <> 2\n order by c.name, c.table_id, f.name, f.id;

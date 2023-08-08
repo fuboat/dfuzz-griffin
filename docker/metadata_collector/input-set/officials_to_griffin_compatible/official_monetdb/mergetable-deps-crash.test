@@ -1,0 +1,40 @@
+;
+create table child (i int)
+
+;
+start transaction
+
+@connection(id=2, username=monetdb, password=monetdb)
+;
+start transaction
+
+;
+create merge table mt (i int)
+
+;
+alter table mt add table child
+
+@connection(id=2)
+;
+drop table child
+
+;
+commit
+
+@connection(id=2)
+;
+commit
+
+;
+select * from mt
+;
+
+;
+alter table mt drop table child
+
+;
+drop table child
+
+;
+drop table mt
+

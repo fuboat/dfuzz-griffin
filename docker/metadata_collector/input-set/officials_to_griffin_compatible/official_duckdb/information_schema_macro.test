@@ -1,0 +1,20 @@
+# name: test/sql/catalog/function/information_schema_macro.test
+# description: Issue #3690: Creating a MACRO in pg_catalog or information_schema causes duckdb to crash
+# group: [function]
+
+;
+PRAGMA enable_verification
+
+;
+create macro information_schema.foo(a) as a;
+
+;
+create table information_schema.integers(i int);
+
+;
+select information_schema.foo(42)
+;
+42
+
+;
+select * from information_schema.integers

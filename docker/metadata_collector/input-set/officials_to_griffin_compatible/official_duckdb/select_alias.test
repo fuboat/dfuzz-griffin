@@ -1,0 +1,41 @@
+# name: test/sql/generated_columns/virtual/select_alias.test
+# group: [virtual]
+
+;
+pragma enable_verification
+
+;
+CREATE TABLE tbl (
+	price INTEGER,
+	amount_sold INTEGER,
+	total_profit AS (price * amount_sold),
+	order_id BIGINT,
+	y as (order_id + total_profit - amount_sold)
+);
+
+foreach table_alias tbl t2 y order_id total_profit amount_sold price "a.b.c"
+
+# Alias all columns
+;
+select * from tbl ${table_alias}(y, order_id, total_profit, amount_sold, price);
+;
+
+;
+select * from tbl ${table_alias};
+;
+
+# Alias as completely different things
+;
+select * from tbl ${table_alias}(a, b, c, d, e);
+;
+
+;
+select a, b from tbl ${table_alias}(e, c, b, d, a);
+;
+
+;
+select y, amount_sold from tbl;
+;
+
+#table_alias
+endloop

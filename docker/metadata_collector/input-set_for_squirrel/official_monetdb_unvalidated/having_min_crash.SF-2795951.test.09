@@ -1,0 +1,2 @@
+"	1	true	0	0
+7049	"dependency_tables_on_indexes"	2000	"create view sys.dependency_tables_on_indexes as\nselect t.schema_id as table_schema_id, t.id as table_id, t.name as table_name, i.id as index_id, i.name as index_name, i.type as index_type, cast(10 as smallint) as depend_type\n from sys.tables as t, sys.idxs as i\n where i.table_id = t.id\n \n and (i.table_id, i.name) not in (select k.table_id, k.name from sys.keys k)\n order by t.schema_id, t.name, i.name;

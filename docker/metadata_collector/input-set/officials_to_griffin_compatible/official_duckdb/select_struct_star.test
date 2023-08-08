@@ -1,0 +1,46 @@
+# name: test/sql/projection/select_struct_star.test
+# description: SELECT struct.*;
+# group: [projection]
+
+;
+PRAGMA enable_verification
+
+# create table
+;
+CREATE TABLE test(a STRUCT(i INT, j INT));
+
+# insertion: 1 affected row
+;
+INSERT INTO test VALUES ({i: 1, j: 2});
+;
+1
+
+;
+SELECT a.* FROM test;
+;
+1	2
+
+;
+SELECT a.* EXCLUDE(j) FROM test;
+;
+1
+
+;
+SELECT a.* EXCLUDE(i) FROM test;
+;
+2
+
+;
+SELECT a.* REPLACE(a.i + 3 AS i) FROM test;
+;
+4	2
+
+;
+CREATE TABLE a(i row(t int));
+
+;
+CREATE TABLE b(i row(t int));
+
+# Binder Error: Ambiguous reference to column name "i" (use: "b.i" or "a.i")
+;
+SELECT i.* FROM a, b;

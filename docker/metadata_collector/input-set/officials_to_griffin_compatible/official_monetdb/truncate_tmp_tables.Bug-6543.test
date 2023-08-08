@@ -1,0 +1,84 @@
+;
+CREATE TEMP TABLE tmptable6543 (id int NOT NULL PRIMARY KEY, name VARCHAR(99) NOT NULL) ON COMMIT PRESERVE ROWS
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp.triggers
+;
+0
+
+;
+TRUNCATE TABLE tmp.triggers
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp.triggers
+;
+0
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp.objects
+;
+1
+
+;
+TRUNCATE TABLE tmp.objects
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp.objects
+;
+1
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp.keys
+;
+1
+
+;
+TRUNCATE TABLE tmp.keys
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp.keys
+;
+1
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp.idxs
+;
+1
+
+;
+TRUNCATE TABLE tmp.idxs
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp.idxs
+;
+1
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp._tables
+;
+1
+
+;
+TRUNCATE TABLE tmp._tables
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp._tables
+;
+1
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp._columns
+;
+1
+
+;
+TRUNCATE TABLE tmp._columns
+
+;
+SELECT (COUNT(*) > 0) AS has_rows FROM tmp._columns
+;
+1
+
+;
+DROP TABLE tmptable6543
+

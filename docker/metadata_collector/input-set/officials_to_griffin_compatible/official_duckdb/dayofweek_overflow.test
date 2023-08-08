@@ -1,0 +1,19 @@
+# name: test/fuzzer/sqlsmith/dayofweek_overflow.test
+# description: Test overflow in dayofweek
+# group: [sqlsmith]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE dates(date DATE);
+
+;
+INSERT INTO dates VALUES('5877642-06-25 (BC)');
+
+;
+INSERT INTO dates VALUES('5881580-07-10');
+
+;
+SELECT dayofweek(CAST(ref_0.date AS DATE)) AS c9 FROM dates AS ref_0
+

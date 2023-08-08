@@ -1,0 +1,46 @@
+# name: test/sql/export/export_generated_columns.test
+# description: Test export of generated columns
+# group: [export]
+
+;
+BEGIN TRANSACTION
+
+;
+CREATE TABLE tbl (
+	x INTEGER,
+	gen_x AS (x + 5)
+);
+
+;
+INSERT INTO tbl VALUES(5);
+
+# Generated columns can not be inserted into directly
+;
+INSERT INTO tbl VALUES(2,3)
+
+# 'x' can not be removed, as 'gen_x' depends on it
+;
+ALTER TABLE tbl DROP COLUMN x;
+
+;
+EXPORT DATABASE '__TEST_DIR__/export_generated_columns' (FORMAT CSV);
+
+;
+ROLLBACK
+
+;
+IMPORT DATABASE '__TEST_DIR__/export_generated_columns'
+
+# We can get the data we exported just now
+;
+SELECT * FROM tbl
+;
+5	10
+
+# Generated columns can not be inserted into directly
+;
+INSERT INTO tbl VALUES(2,3)
+
+# 'x' can not be removed, as 'gen_x' depends on it
+;
+ALTER TABLE tbl DROP COLUMN x;

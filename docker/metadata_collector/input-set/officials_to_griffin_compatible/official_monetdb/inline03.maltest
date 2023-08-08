@@ -1,0 +1,32 @@
+;
+inline function foo(a:int,b:int):int
+
+;
+	base:=1
+
+;
+	c:= a+b
+
+;
+	c:= c *base
+
+;
+	return c
+
+;
+end foo
+
+;
+function qry();
+	b:= bat.new(:int);
+	bat.append(b,1);
+	z:bat[:int]:= mal.multiplex("user","foo",b,b);
+	z:bat[:int]:= mal.multiplex("user","foo",b,2);
+end qry
+
+;
+	optimizer.inline("user","qry")
+
+;
+	optimizer.remap("user","qry")
+

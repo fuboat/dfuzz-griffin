@@ -1,0 +1,32 @@
+# name: test/sql/types/enum/test_enums_and_built_in_types.test
+# description: ENUM types and built-in types
+# group: [enum]
+
+load :memory:
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TYPE "integer" AS ENUM ('1', '2', '3');
+
+restart
+
+# use a type that is almost a built-in type
+;
+SELECT 4::INTEGEE
+
+restart
+
+# cannot drop built-in types
+;
+DROP TYPE "INTEGER"
+
+;
+DROP TYPE "INTEGEE"
+
+restart
+
+# cannot create built-in type
+;
+CREATE TYPE integer AS ENUM ('1', '2', '3');

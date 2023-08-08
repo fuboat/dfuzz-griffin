@@ -1,0 +1,32 @@
+# name: test/fuzzer/pedro/nested_limit_subquery.test
+# description: Test correlated limit
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+SELECT 1 FROM (SELECT 1) t0(c0) WHERE (SELECT c0);
+;
+1
+
+;
+SELECT 1 FROM (SELECT 1) t0(c0) WHERE (SELECT (SELECT c0));
+;
+1
+
+;
+SELECT 1 FROM (SELECT 1) t0(c0) WHERE (SELECT (SELECT 1 ORDER BY c0));
+;
+1
+
+;
+SELECT 1 FROM (SELECT 1) t0(c0) WHERE (SELECT 1 LIMIT c0);
+;
+Correlated columns not supported in LIMIT/OFFSET
+
+;
+SELECT 1 FROM (SELECT 1) t0(c0) WHERE (SELECT (SELECT 1 LIMIT c0));
+;
+Correlated columns not supported in LIMIT/OFFSET
+

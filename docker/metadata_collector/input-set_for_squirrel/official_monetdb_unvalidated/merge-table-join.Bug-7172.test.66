@@ -1,0 +1,12 @@
+
+select
+"dim_periodi"."year4" as "c0",
+"classi"."codice" as "c1",
+count(*) as "m0"
+from "dw_hospital"."dim_periodi" as "dim_periodi",
+"dw_hospital"."facts_costi" as "facts_costi",
+"dw_hospital"."dim_classi_movimenti" as "classi"
+where "facts_costi"."periodo_id" = "dim_periodi"."id"
+and "facts_costi"."classe_movimento_id" = "classi"."id"
+group by "dim_periodi"."year4","classi"."codice"
+;

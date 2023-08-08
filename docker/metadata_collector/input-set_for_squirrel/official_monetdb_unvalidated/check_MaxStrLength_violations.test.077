@@ -1,0 +1,3 @@
+
+SELECT '"sys"."privilege_codes"."privilege_code_name"' as full_col_nm, 40 as max_allowed_length, length("privilege_code_name") as data_length, t."privilege_code_name" as data_value FROM "sys"."privilege_codes" t WHERE "privilege_code_name" IS NOT NULL AND length("privilege_code_name") > (select type_digits from sys._columns where name = 'privilege_code_name' and table_id in (select id from tables where name = 'privilege_codes' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

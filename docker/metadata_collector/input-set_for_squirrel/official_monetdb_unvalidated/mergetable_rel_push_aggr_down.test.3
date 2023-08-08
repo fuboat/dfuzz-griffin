@@ -1,0 +1,13 @@
+
+select count(*) FROM (
+    SELECT myalias.col5 AS field1,
+           myalias.col4 AS field2,
+           myalias.col3 AS field3,
+           myalias.col1 AS field4,
+           myalias.col2 AS field5,
+           (COUNT(*)),
+           'bb7fd938-43b0-11ea-b44c-845ddc3cb4be' AS MyID
+    FROM "myschema"."mymerge" myalias
+    WHERE myalias.col7 >= 1577914380 AND myalias.col7 <= 1580423692
+    GROUP BY field3, field5, field1, field4, field2) AS mycount
+;

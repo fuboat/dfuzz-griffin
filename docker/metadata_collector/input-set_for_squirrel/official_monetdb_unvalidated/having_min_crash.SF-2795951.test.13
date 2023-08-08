@@ -1,0 +1,2 @@
+"	1	true	0	0
+7135	"dependency_functions_on_types"	2000	"create view sys.dependency_functions_on_types as\nselect dt.id as type_id, dt.sqlname as type_name, f.id as function_id, f.name as function_name, f.type as function_type, dep.depend_type as depend_type\n from sys.functions as f, sys.types as dt, sys.dependencies as dep\n where dep.id = dt.id and dep.depend_id = f.id\n and dep.depend_type = 15\n order by dt.sqlname, f.name, f.id;

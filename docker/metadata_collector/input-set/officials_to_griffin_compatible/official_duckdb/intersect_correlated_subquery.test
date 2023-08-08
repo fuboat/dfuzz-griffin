@@ -1,0 +1,17 @@
+# name: test/fuzzer/pedro/intersect_correlated_subquery.test
+# description: Intersect correlated subquery
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE t0 (c1 TINYINT);
+
+;
+SELECT (SELECT 1 INTERSECT SELECT 1 HAVING true) FROM t0;
+;
+
+;
+SELECT (SELECT 1 INTERSECT SELECT 1 HAVING t0.rowid) FROM t0;
+;

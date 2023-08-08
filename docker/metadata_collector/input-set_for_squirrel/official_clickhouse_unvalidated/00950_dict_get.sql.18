@@ -1,0 +1,6 @@
+
+select 'dictGetOrDefault', 'hashed_decimals' as dict_name, toUInt64(1) as k,
+    dictGetOrDefault(dict_name, 'd32', k, toDecimal32(42, 4)),
+    dictGetOrDefault(dict_name, 'd64', k, toDecimal64(42, 6)),
+    dictGetOrDefault(dict_name, 'd128', k, toDecimal128(42, 1)),
+    dictGetOrDefault(dict_name, ('d32', 'd64', 'd128'), k, (toDecimal32(42, 4), toDecimal64(42, 6), toDecimal128(42, 1)));

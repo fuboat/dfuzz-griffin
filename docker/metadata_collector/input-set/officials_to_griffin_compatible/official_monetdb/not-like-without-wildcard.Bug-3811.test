@@ -1,0 +1,38 @@
+;
+start transaction
+
+;
+create table test (id int, value text)
+
+;
+insert into test values (1, 'Alice'), (2, 'Bob'), (3, 'Carol')
+
+;
+select * from test
+;
+1
+Alice
+2
+Bob
+3
+Carol
+
+;
+select * from test where value not like 'Bob'
+;
+1
+Alice
+3
+Carol
+
+;
+select * from test where value not ilike 'Bob'
+;
+1
+Alice
+3
+Carol
+
+;
+rollback
+

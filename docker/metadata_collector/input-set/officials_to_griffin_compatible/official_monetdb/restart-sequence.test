@@ -1,0 +1,83 @@
+;
+START TRANSACTION
+
+;
+CREATE SEQUENCE "mytest" AS int
+
+;
+SELECT q.name, s.name, q."start", q."minvalue", q."maxvalue",	q."increment", q.cacheinc, q."cycle"  FROM SEQUENCES q, SCHEMAS s where s.id = q.schema_id
+;
+mytest
+sys
+1
+0
+9223372036854775807
+1
+1
+0
+
+;
+SELECT NEXT VALUE FOR "mytest"
+;
+1
+
+;
+SELECT NEXT VALUE FOR "mytest"
+;
+2
+
+;
+SELECT q.name, s.name, q."start", q."minvalue", q."maxvalue",	q."increment", q.cacheinc, q."cycle"  FROM SEQUENCES q, SCHEMAS s where s.id = q.schema_id
+;
+mytest
+sys
+1
+0
+9223372036854775807
+1
+1
+0
+
+;
+ALTER SEQUENCE "mytest" RESTART WITH 10
+
+;
+SELECT q.name, s.name, q."start", q."minvalue", q."maxvalue",	q."increment", q.cacheinc, q."cycle"  FROM SEQUENCES q, SCHEMAS s where s.id = q.schema_id
+;
+mytest
+sys
+10
+0
+9223372036854775807
+1
+1
+0
+
+;
+SELECT NEXT VALUE FOR "mytest"
+;
+10
+
+;
+SELECT NEXT VALUE FOR "mytest"
+;
+11
+
+;
+SELECT q.name, s.name, q."start", q."minvalue", q."maxvalue",	q."increment", q.cacheinc, q."cycle"  FROM SEQUENCES q, SCHEMAS s where s.id = q.schema_id
+;
+mytest
+sys
+10
+0
+9223372036854775807
+1
+1
+0
+
+;
+DROP SEQUENCE "mytest"
+
+;
+ROLLBACK
+

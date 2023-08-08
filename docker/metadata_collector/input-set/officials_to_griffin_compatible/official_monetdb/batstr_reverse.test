@@ -1,0 +1,52 @@
+;
+create function reverse(x string) returns string external name str.reverse
+
+;
+create table foo(x string)
+
+;
+insert into foo values('johndoe'), ('janedoe')
+
+;
+select reverse(x) from foo
+;
+eodnhoj
+eodenaj
+
+;
+drop table foo
+
+;
+create table bar(x string)
+
+;
+insert into bar values('johndoe'), (''), ('janedoe')
+
+;
+select reverse(x) from bar;
+;
+eodnhoj
+(empty)
+eodenaj
+
+;
+drop table bar
+
+;
+create table baz(x string)
+
+;
+insert into baz values('johndoe'), (NULL), ('janedoe')
+
+;
+select reverse(x) from baz;
+;
+eodnhoj
+NULL
+eodenaj
+
+;
+drop table baz
+
+;
+drop function reverse(string)

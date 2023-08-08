@@ -1,0 +1,6 @@
+
+SELECT id, dep_name, salary,
+       cast(SUM(salary)  OVER  (PARTITION BY dep_name ORDER BY salary
+                           RANGE BETWEEN 100.0 PRECEDING AND 50.0 FOLLOWING) as DECIMAL(7,2)) AS sum_over_range
+FROM   employee
+;

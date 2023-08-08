@@ -1,0 +1,112 @@
+# name: test/sql/attach/attach_transactionality.test
+# description: Test transactionality of attach
+# group: [attach]
+
+require skip_reload
+
+;
+PRAGMA enable_verification
+
+# straightforward attach and rollback
+;
+BEGIN TRANSACTION
+
+;
+ATTACH '__TEST_DIR__/attach_transaction.db'
+
+;
+ROLLBACK
+
+# attach and insert data, then rollback
+# the data should never make it into the attached database
+;
+BEGIN TRANSACTION
+
+;
+ATTACH '__TEST_DIR__/attach_transaction.db'
+
+;
+CREATE TABLE attach_transaction.integers(i INTEGER)
+
+;
+INSERT INTO attach_transaction.integers VALUES (42)
+
+;
+ROLLBACK
+
+# now commit
+;
+BEGIN TRANSACTION
+
+;
+ATTACH '__TEST_DIR__/attach_transaction.db'
+
+;
+CREATE TABLE attach_transaction.integers(i INTEGER)
+
+;
+INSERT INTO attach_transaction.integers VALUES (42)
+
+;
+COMMIT
+
+# rollback detach
+;
+BEGIN TRANSACTION
+
+;
+DETACH attach_transaction
+
+;
+ROLLBACK
+
+;
+DETACH attach_transaction
+
+# what if we attach, push entries, then detach, and then rollback!?
+;
+BEGIN TRANSACTION
+
+;
+ATTACH '__TEST_DIR__/attach_transaction.db'
+
+;
+INSERT INTO attach_transaction.integers VALUES (84)
+
+;
+DETACH attach_transaction
+
+;
+ROLLBACK
+
+# now do the same but commit
+;
+BEGIN TRANSACTION
+
+;
+ATTACH '__TEST_DIR__/attach_transaction.db'
+
+# verify the previous data was not written
+;
+SELECT * FROM attach_transaction.integers
+;
+42
+
+;
+INSERT INTO attach_transaction.integers VALUES (84)
+
+;
+DETACH attach_transaction
+
+;
+COMMIT
+
+# now if we attach we should see [42, 84]
+;
+ATTACH '__TEST_DIR__/attach_transaction.db'
+
+;
+SELECT * FROM attach_transaction.integers ORDER BY 1
+;
+42
+84

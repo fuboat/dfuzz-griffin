@@ -1,0 +1,97 @@
+# name: test/sql/settings/drop_set_schema.test
+# group: [settings]
+
+# 'db2' is an in-memory database, which no longer exists after restarting
+# So we have to exclude this test from Force Restart runs
+require skip_reload
+
+;
+pragma enable_verification;
+
+# Create a new schema
+;
+create schema my_schema;
+
+# Verify that 'main' is the default
+;
+select current_schema();
+;
+main
+
+# Set it as the default schema
+;
+SET schema='my_schema';
+
+# Verify that it changed
+;
+select current_schema();
+;
+my_schema
+
+# Then drop it
+;
+drop schema my_schema;
+
+# The 'current_schema' setting should be reset to the default ('main')
+;
+select current_schema();
+;
+main
+
+# Create two new schemas
+
+;
+create schema schema1;
+
+;
+create schema schema2;
+
+# Set the current schema to 'schema1'
+;
+set schema='schema1';
+
+;
+select current_schema();
+;
+schema1
+
+# Then drop 'schema2'
+;
+drop schema schema2;
+
+# The current schema should be unaffected
+;
+select current_schema();
+;
+schema1
+
+# Create a new in memory db
+;
+ATTACH ':memory:' as db2;
+
+# Create an identically named schema
+;
+create schema db2.schema1;
+
+# USE would change the current_schema, so we can't use that
+#statement ok
+#USE db2;
+
+# Drop this schema
+;
+drop schema db2.schema1;
+
+# The current schema should again be unaltered
+;
+select current_schema();
+;
+schema1
+
+# Only when we drop the other 'schema1' should it be altered again
+;
+drop schema schema1;
+
+;
+select current_schema();
+;
+main

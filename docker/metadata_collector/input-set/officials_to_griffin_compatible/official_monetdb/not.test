@@ -1,0 +1,29 @@
+;
+create table nntest(alive boolean)
+
+;
+insert into nntest(alive) values(False)
+
+;
+select n.alive from nntest n
+;
+0
+
+;
+select not n.alive from nntest n
+;
+1
+
+;
+select not not n.alive from nntest n
+;
+0
+
+;
+select not not not n.alive from nntest n
+;
+1
+
+;
+drop table nntest
+

@@ -1,0 +1,37 @@
+;
+b:= bat.new(:str)
+
+;
+bat.append(b,"one")
+
+;
+bat.append(b,"two")
+
+;
+io.print(b)
+;
+0
+one
+1
+two
+
+;
+barrier (h,t):= iterator.new(b)
+
+;
+	io.print(h)
+
+;
+	io.print(t)
+
+;
+	redo (h,t):= iterator.next(b)
+
+;
+exit (h,t)
+;
+"one"
+"two"
+0@0
+1@0
+

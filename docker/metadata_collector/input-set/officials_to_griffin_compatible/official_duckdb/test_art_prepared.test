@@ -1,0 +1,30 @@
+# name: test/sql/index/art/test_art_prepared.test
+# description: Test ART with prepared statements
+# group: [art]
+
+;
+CREATE TABLE integers(i INTEGER);
+
+;
+INSERT INTO integers VALUES (1), (2), (4);
+
+;
+CREATE INDEX i_index ON integers(i);
+
+;
+PRAGMA explain_output='optimized_only'
+
+# verify that the index scan is being used
+;
+EXPLAIN SELECT * FROM integers WHERE i=2
+;
+logical_opt	<REGEX>:.*INDEX_SCAN.*
+
+# verify that the index scan is being used with prepared statements as well
+;
+PREPARE v1 AS SELECT * FROM integers WHERE i=$1
+
+;
+EXPLAIN EXECUTE v1(2)
+;
+logical_opt	<REGEX>:.*INDEX_SCAN.*

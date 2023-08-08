@@ -1,0 +1,135 @@
+# name: test/sql/function/string/test_translate.test
+# description: TRANSLATE test
+# group: [string]
+
+;
+PRAGMA enable_verification
+
+# test translate on NULLs
+;
+select TRANSLATE('This is the main test string', NULL, 'ALT')
+;
+NULL
+
+;
+select TRANSLATE(NULL, 'main', 'ALT')
+;
+NULL
+
+;
+select TRANSLATE('This is the main test string', 'main', NULL)
+;
+NULL
+
+# test translate on scalars
+;
+select TRANSLATE('12', '2', 'a')
+;
+1a
+
+;
+select TRANSLATE('abcde', 'abcde', 'fghij')
+;
+fghij
+
+;
+select TRANSLATE('abcde', 'aabcc', '14235')
+;
+123de
+
+;
+select TRANSLATE('https://dxyzdb.org', 'zyx.orghttps:/', 'kcu')
+;
+duckdb
+
+;
+select TRANSLATE('12345', '14367', 'ax')
+;
+a2x5
+
+;
+select TRANSLATE('hacco worcdxxx', 'acx2', 'el')
+;
+hello world
+
+;
+select TRANSLATE('hacCo worcd', 'acC', 'ellaabb')
+;
+hello world
+
+;
+select TRANSLATE('RÄcks', 'Ä', 'A')
+;
+RAcks
+
+;
+select TRANSLATE('🦆', '🦆', 'D')
+;
+D
+
+;
+select TRANSLATE('MotörHeadΩ', 'aeΩ', 'eÄ')
+;
+MotörHÄed
+
+;
+select TRANSLATE('This is 🐱.', '🐱', '🦆')
+;
+This is 🦆.
+
+;
+select TRANSLATE('Äañt₡Xá你好世界我', 'ñá世界我xyz', 'naDBá')
+;
+Äant₡Xa你好DBá
+
+# test translate on tables
+;
+CREATE TABLE strings(a STRING, b STRING)
+
+;
+INSERT INTO strings VALUES ('Hello', 'World'), ('HuLlD', NULL), ('MotörHead','RÄcks'), ('', NULL), ('Hi', '🦆')
+
+;
+select TRANSLATE(a, 'öHl', 'oA-') FROM strings
+;
+Ae--o
+AuL-D
+MotorAead
+(empty)
+Ai
+
+;
+select TRANSLATE(a, 'loD', '🦆') FROM strings
+;
+He🦆🦆
+HuL🦆
+MtörHead
+(empty)
+Hi
+
+;
+select TRANSLATE(b, 'ÄW🦆l', 'ow🐱') FROM strings
+;
+word
+NULL
+Rocks
+NULL
+🐱
+
+;
+select TRANSLATE(a, 'oel', 'OEL') FROM strings WHERE b IS NOT NULL
+;
+HELLO
+MOtörHEad
+Hi
+
+# test incorrect usage of translate
+;
+select TRANSLATE(1)
+
+;
+select TRANSLATE(1, 2)
+
+;
+select TRANSLATE(1, 2, 3, 4)
+

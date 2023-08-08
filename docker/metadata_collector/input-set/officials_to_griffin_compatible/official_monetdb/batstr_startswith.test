@@ -1,0 +1,75 @@
+;
+create table foo(x string)
+
+;
+insert into foo values ('johndoe'),('janedoe'),('robertdoe')
+
+;
+select startswith(x, '') from foo
+;
+True
+True
+True
+
+;
+select startswith('', x) from foo
+;
+False
+False
+False
+
+;
+drop table foo
+
+;
+create table bar(x string, y string)
+
+;
+insert into bar values ('johndoe','doe'),('Müller Thomas', 'Thomas Müller'),('Thomas Müller', 'Müller Thomas')
+
+;
+select startswith(x, 'Müller') from bar
+;
+False
+True
+False
+
+;
+drop table bar
+
+;
+create table baz(x string)
+
+;
+create table bazbaz(x string)
+
+;
+insert into baz values ('john doe'),('jane doe'),('robert doe')
+
+;
+insert into bazbaz values ('john'),('jane'),('robert')
+
+;
+select * from baz where [baz.x] startswith ['john', true];
+;
+john doe
+
+;
+select * from baz where [baz.x] startswith ['doe', true];
+;
+
+;
+select * from baz,bazbaz where [baz.x] startswith [bazbaz.x, true];
+;
+john doe
+john
+jane doe
+jane
+robert doe
+robert
+
+;
+drop table baz
+
+;
+drop table bazbaz

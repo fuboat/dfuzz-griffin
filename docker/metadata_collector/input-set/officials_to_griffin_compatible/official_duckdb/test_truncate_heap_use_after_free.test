@@ -1,0 +1,20 @@
+# name: test/fuzzer/pedro/test_truncate_heap_use_after_free.test
+# group: [pedro]
+
+;
+CREATE TABLE t2 (c2 INT);
+
+;
+START TRANSACTION;
+
+;
+INSERT INTO t2 VALUES (1),(0);
+
+;
+UPDATE t2 SET c2 = DEFAULT;
+
+;
+COMMIT;
+
+;
+TRUNCATE t2;

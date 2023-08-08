@@ -1,0 +1,20 @@
+;
+set optimizer = 'sequential_pipe'
+
+;
+   plan select count(*) from fk
+;
+project (
+|  [ "sys"."cnt"(clob "sys", clob "fk") NOT NULL as "%1"."%1" ]
+) [ "%1"."%1" NOT NULL ]
+
+;
+   plan select id       from fk order by id
+;
+project (
+| table("sys"."fk") [ "fk"."id" NOT NULL UNIQUE HASHCOL  ]
+) [ "fk"."id" NOT NULL UNIQUE HASHCOL  ] [ "fk"."id" ASC NOT NULL UNIQUE HASHCOL  ]
+
+;
+set optimizer = 'default_pipe'
+

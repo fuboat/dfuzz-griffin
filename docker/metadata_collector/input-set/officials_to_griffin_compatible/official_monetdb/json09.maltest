@@ -1,0 +1,60 @@
+;
+j:= bat.new(:json)
+
+;
+b:= json.new("[1,\"f2\", 2]")
+
+;
+bat.append(j,b)
+
+;
+b:= json.new("[]")
+
+;
+bat.append(j,b)
+
+;
+b:= json.new("[1,\"f2\", 2]")
+
+;
+bat.append(j,b)
+
+;
+f:bat[:json]:= mal.manifold("json","filter",j,0)
+
+;
+io.print(f)
+;
+0
+[1]
+1
+[]
+2
+[1]
+
+;
+f:bat[:json]:= mal.manifold("json","filter",j,1)
+
+;
+io.print(f)
+;
+0
+["f2"]
+1
+[]
+2
+["f2"]
+
+;
+f:bat[:json]:= mal.manifold("json","filter",j,2)
+
+;
+io.print(f)
+;
+0
+[2]
+1
+[]
+2
+[2]
+

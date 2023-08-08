@@ -1,0 +1,149 @@
+;
+CREATE TABLE VARCHAR_TBL(f1 varchar(1))
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('a')
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('A')
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('1')
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES (2)
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('3')
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('')
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('cd')
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('c     ')
+
+;
+SELECT '' AS seven, VARCHAR_TBL.* FROM VARCHAR_TBL
+;
+(empty)
+(empty)
+(empty)
+1
+(empty)
+2
+(empty)
+3
+(empty)
+A
+(empty)
+a
+
+;
+SELECT '' AS six, c.*
+   FROM VARCHAR_TBL c
+   WHERE c.f1 <> 'a'
+;
+(empty)
+(empty)
+(empty)
+1
+(empty)
+2
+(empty)
+3
+(empty)
+A
+
+;
+SELECT '' AS one, c.*
+   FROM VARCHAR_TBL c
+   WHERE c.f1 = 'a'
+;
+(empty)
+a
+
+;
+SELECT '' AS five, c.*
+   FROM VARCHAR_TBL c
+   WHERE c.f1 < 'a'
+;
+(empty)
+(empty)
+(empty)
+1
+(empty)
+2
+(empty)
+3
+(empty)
+A
+
+;
+SELECT '' AS six, c.*
+   FROM VARCHAR_TBL c
+   WHERE c.f1 <= 'a'
+;
+(empty)
+(empty)
+(empty)
+1
+(empty)
+2
+(empty)
+3
+(empty)
+A
+(empty)
+a
+
+;
+SELECT '' AS one, c.*
+   FROM VARCHAR_TBL c
+   WHERE c.f1 > 'a'
+;
+
+;
+SELECT '' AS two, c.*
+   FROM VARCHAR_TBL c
+   WHERE c.f1 >= 'a'
+;
+(empty)
+a
+
+;
+DROP TABLE VARCHAR_TBL
+
+;
+CREATE TABLE VARCHAR_TBL(f1 varchar(4))
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('a')
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('ab')
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('abcd')
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('abcde')
+
+;
+INSERT INTO VARCHAR_TBL (f1) VALUES ('abcd    ')
+
+;
+SELECT '' AS four, VARCHAR_TBL.* FROM VARCHAR_TBL
+;
+(empty)
+a
+(empty)
+ab
+(empty)
+abcd
+
+;
+DROP TABLE VARCHAR_TBL
+

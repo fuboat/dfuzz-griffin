@@ -1,0 +1,2 @@
+"	1	true	0	0
+9201	"tablestorage"	2000	"create view sys.""tablestorage"" as\nselect ""schema"", ""table"",\n max(""count"") as ""rowcount"",\n count(*) as ""storages"",\n sum(columnsize) as columnsize,\n sum(heapsize) as heapsize,\n sum(hashes) as hashsize,\n sum(""imprints"") as imprintsize,\n sum(orderidx) as orderidxsize\n from sys.""storage""\ngroup by ""schema"", ""table""\norder by ""schema"", ""table"";

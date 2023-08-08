@@ -1,0 +1,22 @@
+# name: test/fuzzer/pedro/temp_table_cleanup.test
+# description: Use-after-free on temporary table after transaction has stopped running
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+concurrentloop i 0 10
+
+;
+CREATE TEMP TABLE t2 AS (SELECT 1);
+
+;
+INSERT INTO t2 VALUES (42);
+
+;
+DELETE FROM t2
+
+endloop
+
+;
+SELECT 42

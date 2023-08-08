@@ -1,0 +1,64 @@
+;
+create schema changeme
+
+;
+select "name", "system" from sys.schemas where "name" = 'changeme'
+;
+changeme
+0
+
+;
+select "name", "system" from sys.schemas where "name" = 'changed'
+;
+
+;
+alter schema "changeme" rename to "changed"
+
+;
+select "name", "system" from sys.schemas where "name" = 'changeme'
+;
+
+;
+select "name", "system" from sys.schemas where "name" = 'changed'
+;
+changed
+0
+
+;
+create table "changed"."testme" (oneval int)
+
+;
+insert into "changed"."testme" values (1), (2), (NULL)
+
+;
+alter schema "changeme" rename to "another"
+
+;
+alter schema "changed" rename to "another"
+
+;
+select oneval from "changeme"."testme"
+
+;
+select oneval from "changed"."testme"
+;
+1
+2
+NULL
+
+;
+drop table "changeme"."testme"
+
+;
+drop table "changed"."testme"
+
+;
+drop schema "changeme"
+
+;
+drop schema "changed"
+
+;
+select "name", "system" from sys.schemas where "name" in ('changeme', 'changed')
+;
+

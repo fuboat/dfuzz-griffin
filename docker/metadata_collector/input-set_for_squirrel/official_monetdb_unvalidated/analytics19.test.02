@@ -1,0 +1,6 @@
+
+select avg(aa) over (partition by bb),
+       avg(aa) over (partition by bb order by bb asc),
+       avg(aa) over (partition by bb order by bb desc),
+       avg(aa) over (order by bb desc) from analytics
+;

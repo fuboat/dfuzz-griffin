@@ -1,0 +1,30 @@
+# name: test/issues/general/test_4612.test
+# description: Issue 4612: Can't select by blob field
+# group: [general]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE blobs (b BYTEA);
+
+;
+INSERT INTO blobs VALUES('\xaa\xff\xaa'), ('\xAA\xFF\xAA\xAA\xFF\xAA'), ('\xAA\xFF\xAA\xAA\xFF\xAA\xAA\xFF\xAA');
+
+;
+SELECT * FROM blobs;
+;
+\xAA\xFF\xAA
+\xAA\xFF\xAA\xAA\xFF\xAA
+\xAA\xFF\xAA\xAA\xFF\xAA\xAA\xFF\xAA
+
+
+;
+SELECT * FROM blobs where b = '\xaa\xff\xaA';
+;
+\xAA\xFF\xAA
+
+;
+SELECT * FROM blobs where b = '\xAA\xFF\xAA';
+;
+\xAA\xFF\xAA

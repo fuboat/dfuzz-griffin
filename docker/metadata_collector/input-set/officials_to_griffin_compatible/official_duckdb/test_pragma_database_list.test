@@ -1,0 +1,20 @@
+# name: test/sql/pragma/test_pragma_database_list.test
+# description: Test PRAGMA database_list
+# group: [pragma]
+
+# explicitly load an in-memory database
+load
+
+;
+PRAGMA database_list
+
+;
+SELECT * FROM pragma_database_list
+
+;
+SELECT name, file FROM pragma_database_list
+;
+memory	NULL
+
+;
+PRAGMA database_list()

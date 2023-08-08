@@ -1,0 +1,63 @@
+# name: test/sql/function/string/test_substring_utf8.test
+# description: Substring test with UTF8
+# group: [string]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE strings(s VARCHAR);
+
+;
+INSERT INTO strings VALUES ('twoñthree₡four🦆end')
+
+;
+SELECT substring(s from 1 for 7) FROM strings
+;
+twoñthr
+
+;
+SELECT substring(s from 10 for 7) FROM strings
+;
+₡four🦆e
+
+;
+SELECT substring(s from 15 for 7) FROM strings
+;
+🦆end
+
+foreach FUN substr substring_grapheme
+
+# negative lengths and offsets
+;
+SELECT ${FUN}(s, -4, 4) FROM strings
+;
+🦆end
+
+;
+SELECT ${FUN}(s, -1, -4) FROM strings
+;
+r🦆en
+
+;
+SELECT ${FUN}(s, 0, -4) FROM strings
+;
+(empty)
+
+;
+SELECT ${FUN}(s, 0, 5) FROM strings
+;
+twoñ
+
+;
+SELECT ${FUN}(s, 5, -5) FROM strings
+;
+twoñ
+
+# length is optional
+;
+SELECT ${FUN}(s, 5) FROM strings
+;
+three₡four🦆end
+
+endloop

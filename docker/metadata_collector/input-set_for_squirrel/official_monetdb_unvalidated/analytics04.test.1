@@ -1,0 +1,9 @@
+
+select count(*) over (rows between 3 preceding and 2 preceding),
+       count(*) over (rows between 2 following and 3 following),
+       count(*) over (rows between 3 preceding and 3 preceding),
+       count(*) over (rows between 3 preceding and 9 preceding),
+       count(*) over (rows between current row and current row),
+       count(*) over (rows between 0 following and 0 following),
+       count(*) over (rows between 0 preceding and 0 preceding) from analytics
+;

@@ -1,0 +1,20 @@
+# name: test/sql/cast/decimal_integer_cast.test
+# description: Issue #2965
+# group: [cast]
+
+;
+PRAGMA enable_verification
+
+foreach datatype TINYINT SMALLINT INTEGER BIGINT HUGEINT
+
+;
+SELECT CAST(0.55 AS ${datatype}) as x;
+;
+1
+
+;
+SELECT CAST(-0.55 AS ${datatype}) as x;
+;
+-1
+
+endloop

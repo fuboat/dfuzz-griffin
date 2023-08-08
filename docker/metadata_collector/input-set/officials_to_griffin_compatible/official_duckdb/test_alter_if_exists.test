@@ -1,0 +1,138 @@
+# name: test/sql/alter/test_alter_if_exists.test
+# description: Test ALTER SEQUENCE IF EXISTS
+# group: [alter]
+
+# sequence does not exist
+;
+ALTER SEQUENCE IF EXISTS seq OWNED BY x;
+
+# Add column to non-existing table
+;
+ALTER TABLE IF EXISTS t0 ADD COLUMN c0 INT;
+
+# Make sure the column was not actually created
+;
+INSERT INTO t0 VALUES (42);
+
+# Add column if not exists to non-existing table
+;
+ALTER TABLE IF EXISTS t0 ADD COLUMN IF NOT EXISTS c0 int;
+
+;
+INSERT INTO t0 VALUES (42);
+
+;
+CREATE TABLE t0 (c0 INT);
+
+# Alter existing table add column if not exist
+;
+ALTER TABLE t0 ADD COLUMN IF NOT EXISTS c0 int;
+
+# Ensure the column was added
+;
+INSERT INTO t0 VALUES (42);
+
+# Alter existing table with existing column
+;
+ALTER TABLE t0 ADD COLUMN c0 int;
+
+# Alter existing table with new column
+;
+ALTER TABLE t0 ADD COLUMN c1 int;
+
+# Ensure the column was added
+;
+INSERT INTO t0 VALUES (42, 43);
+
+# Alter existing table with new column if not exists
+;
+ALTER TABLE t0 ADD COLUMN IF NOT EXISTS c2 int;
+
+# Ensure the column was added
+;
+INSERT INTO t0 VALUES (42, 43, 44);
+
+# Drop existing column if not exists
+;
+ALTER TABLE IF EXISTS t1 DROP COLUMN IF EXISTS c3;
+
+;
+ALTER TABLE IF EXISTS t0 DROP COLUMN if EXISTS c3;
+
+;
+ALTER TABLE t1 DROP COLUMN IF EXISTS c3;
+
+;
+ALTER TABLE t1 DROP COLUMN c3;
+
+;
+ALTER TABLE t0 DROP COLUMN c3;
+
+;
+ALTER TABLE t0 DROP COLUMN IF EXISTS c3
+
+;
+ALTER TABLE IF EXISTS t0 DROP COLUMN c3
+
+# Change type of column if exists
+;
+ALTER TABLE IF EXISTS t1 ALTER COLUMN c0 TYPE varchar;
+
+# Not supported for ALTER COLUMN
+;
+ALTER TABLE IF EXISTS t1 ALTER COLUMN IF EXISTS c0 TYPE varchar;
+
+# 'rowid' pseudo-column
+;
+CREATE TABLE unit (price INTEGER, amount_sold INTEGER);
+
+;
+ALTER TABLE unit DROP COLUMN IF EXISTS rowid;
+
+;
+SELECT rowid FROM unit;
+;
+
+;
+INSERT INTO unit VALUES (10, 5);
+
+;
+SELECT rowid FROM unit;
+;
+0
+
+;
+ALTER TABLE unit ADD COLUMN rowid INTEGER;
+
+# Ensure the column was added
+;
+INSERT INTO unit VALUES (20, 10, 1337);
+
+;
+ALTER TABLE unit DROP COLUMN IF EXISTS rowid;
+
+# Ensure the column was removed
+;
+INSERT INTO unit VALUES (30, 20);
+
+;
+ALTER TABLE unit ADD COLUMN IF NOT EXISTS rowid INTEGER;
+
+# Ensure the column was added
+;
+INSERT INTO unit VALUES (40, 30, 1337);
+
+;
+ALTER TABLE unit ADD COLUMN IF NOT EXISTS rowid INTEGER;
+
+;
+ALTER TABLE unit DROP COLUMN rowid;
+
+# We should get back the values of the original rowid pseudo column
+;
+SELECT rowid FROM unit;
+;
+0
+1
+2
+3

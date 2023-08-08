@@ -1,0 +1,18 @@
+# name: test/sql/catalog/view/view_if_not_exists.test
+# description: Test view if not exists
+# group: [view]
+
+;
+PRAGMA enable_verification
+
+# create a table
+;
+CREATE VIEW v1 AS SELECT 42
+
+;
+CREATE VIEW IF NOT EXISTS v1 AS SELECT 84;
+
+;
+SELECT * FROM v1
+;
+42

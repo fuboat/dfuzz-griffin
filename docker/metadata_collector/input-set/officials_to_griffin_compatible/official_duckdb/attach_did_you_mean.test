@@ -1,0 +1,72 @@
+# name: test/sql/attach/attach_did_you_mean.test
+# description: The error messages that suggest possible alternative mixed with ATTACH
+# group: [attach]
+
+require noforcestorage
+
+;
+ATTACH DATABASE ':memory:' AS db1;
+
+# did you mean errors with an attached database
+;
+CREATE TABLE hello(i INTEGER);
+
+;
+CREATE TABLE db1.test(a INTEGER);
+
+;
+SELECT * FROM test;
+;
+Did you mean "db1.test"
+
+;
+CREATE SCHEMA db1.myschema
+
+;
+CREATE TABLE db1.myschema.blablabla(i INTEGER)
+
+;
+SELECT * FROM blablabla;
+;
+Did you mean "db1.myschema.blablabla"
+
+# what if we switch the default database?
+;
+USE db1
+
+;
+SELECT * FROM test
+
+;
+SELECT * FROM blablabla
+;
+Did you mean "myschema.blablabla"
+
+;
+SELECT * FROM myschema.blablabla
+
+;
+SELECT * FROM hello;
+;
+Did you mean "memory.hello"
+
+;
+SELECT * FROM memory.hello
+
+# what if we switch default database AND default schema?
+;
+USE "db1.myschema"
+
+;
+SELECT * FROM blablabla
+
+;
+SELECT * FROM test;
+
+;
+SELECT * FROM db1.main.test
+
+;
+SELECT * FROM hello;
+;
+Did you mean "memory.hello"

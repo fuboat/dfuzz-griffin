@@ -1,0 +1,47 @@
+# name: test/sql/storage/compression/bitpacking/bitpacking_nulls.test
+# description: Test bitpacking with nulls
+# group: [bitpacking]
+
+# load the DB from disk
+load __TEST_DIR__/test_bitpacking.db
+
+;
+PRAGMA force_compression='bitpacking'
+
+foreach bitpacking_mode delta_for for constant_delta constant
+
+;
+PRAGMA force_bitpacking_mode='${bitpacking_mode}'
+
+# simple compression with few values
+;
+CREATE TABLE test (a BIGINT);
+
+# Constant compressible range
+;
+INSERT INTO test SELECT case when i%5=0 then null else 1337 end FROM range(0,10000) tbl(i);
+
+# Constant delta compressible range
+;
+INSERT INTO test SELECT case when i%5=0 then null else i end FROM range(0,10000) tbl(i);
+
+# FOR/FOR-delta compressible range
+;
+INSERT INTO test SELECT case when i%5=0 then null else i/2 end FROM range(0,10000) tbl(i);
+
+;
+checkpoint
+
+;
+SELECT compression FROM pragma_storage_info('test') WHERE segment_type ILIKE 'BIGINT' and compression != 'BitPacking';
+;
+
+;
+select sum(a), min(a), max(a) from test;
+;
+70694000	0	9999
+
+;
+DROP TABLE test;
+
+endloop

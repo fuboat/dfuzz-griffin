@@ -1,0 +1,6 @@
+
+select stddev_samp(aa) over (rows between 5 preceding and 0 following),
+       stddev_samp(aa) over (rows between 5 preceding and 2 following),
+       stddev_samp(aa) over (partition by bb order by bb rows between 5 preceding and 0 following),
+       stddev_samp(aa) over (partition by bb order by bb rows between 5 preceding and 2 following) from analytics
+;

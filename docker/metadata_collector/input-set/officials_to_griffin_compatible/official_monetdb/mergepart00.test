@@ -1,0 +1,29 @@
+;
+SELECT COUNT(*) from table_partitions
+;
+0
+
+;
+CREATE MERGE TABLE myfirstattempt (a int, b varchar(32)) PARTITION BY RANGE ON (d)
+
+;
+SELECT COUNT(*) from table_partitions
+;
+0
+
+;
+CREATE MERGE TABLE mysecondattempt (a int, b varchar(32)) PARTITION BY RANGE ON (a)
+
+;
+SELECT COUNT(*) from table_partitions
+;
+1
+
+;
+DROP TABLE mysecondattempt
+
+;
+SELECT COUNT(*) from table_partitions
+;
+0
+

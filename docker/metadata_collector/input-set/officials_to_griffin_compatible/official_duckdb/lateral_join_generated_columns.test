@@ -1,0 +1,23 @@
+# name: test/sql/subquery/lateral/lateral_join_generated_columns.test
+# description: Test lateral joins with generated columns
+# group: [lateral]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE tbl (
+	x INTEGER,
+	gen_x AS (x + 5)
+);
+
+;
+INSERT INTO tbl VALUES (1), (2), (3), (NULL);
+
+;
+SELECT * FROM tbl, (SELECT gen_x + 10) ORDER BY x NULLS LAST
+;
+1	6	16
+2	7	17
+3	8	18
+NULL	NULL	NULL

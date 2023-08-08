@@ -1,0 +1,25 @@
+# name: test/fuzzer/pedro/natural_join_generated_heap_overflow.test
+# description: Issue #4675: Natural join with generated column heap overflow
+# group: [pedro]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE t0 (c1 AS (1), c0 INT);
+
+;
+SELECT 1 FROM t0 JOIN (SELECT 8) t1(c0) USING (c0);
+;
+
+;
+SELECT 1 FROM t0 NATURAL INNER JOIN (SELECT 8) t1(c0);
+;
+
+;
+INSERT INTO t0 VALUES (8)
+
+;
+SELECT 1 FROM t0 NATURAL INNER JOIN (SELECT 8) t1(c0);
+;
+1

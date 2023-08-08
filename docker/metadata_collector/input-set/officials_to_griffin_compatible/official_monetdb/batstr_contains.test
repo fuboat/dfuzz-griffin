@@ -1,0 +1,137 @@
+;
+create table foo(x string)
+
+;
+create table bar(x string)
+
+;
+insert into foo values ('john doe'),('jane doe'),('robert doe')
+
+;
+insert into bar values ('johndoe'),('Müller Thomas'),('Thomas MüLLer')
+
+;
+select contains(x, '') from foo
+;
+True
+True
+True
+
+;
+select contains('', x) from foo
+;
+False
+False
+False
+
+;
+select contains(x, 'doe') from foo
+;
+True
+True
+True
+
+;
+select contains('jane doe', x) from foo
+;
+False
+True
+False
+
+;
+select contains(x, 'MüLLer') from bar
+;
+False
+False
+True
+
+;
+select contains(x, 'Müller') from bar
+;
+False
+True
+False
+
+;
+select contains('MüLLER Thomas', x, true) from bar
+;
+False
+True
+False
+
+;
+select contains(x, 'DOE', true) from foo
+;
+True
+True
+True
+
+;
+select contains(x, 'DOE', false) from foo
+;
+False
+False
+False
+
+;
+select contains('doe', x, true) from foo
+;
+False
+False
+False
+
+;
+drop table foo
+
+;
+drop table bar
+
+;
+create table baz(x string, y string)
+
+;
+create table bazbaz(x string, y string)
+
+;
+insert into baz values ('john doe', 'braga'),('jane doe', 'amsterdam'),('robert doe', 'paris')
+
+;
+insert into bazbaz values ('john', '21'),('jane', '22'),('robert', '23')
+
+;
+select * from baz where [baz.x] contains ['john', true];
+;
+john doe
+braga
+
+;
+select * from baz where [baz.x] contains ['doe', true];
+;
+john doe
+braga
+jane doe
+amsterdam
+robert doe
+paris
+
+;
+select * from baz,bazbaz where [baz.x] contains [bazbaz.x, true];
+;
+john doe
+braga
+john
+21
+jane doe
+amsterdam
+jane
+22
+robert doe
+paris
+robert
+23
+
+;
+drop table baz
+
+;
+drop table bazbaz

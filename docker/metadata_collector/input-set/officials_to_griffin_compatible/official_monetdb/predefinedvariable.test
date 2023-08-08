@@ -1,0 +1,88 @@
+;
+select optimizer
+;
+default_pipe
+
+;
+select current_schema
+;
+sys
+
+;
+select sys.optimizer
+;
+default_pipe
+
+;
+select tmp.optimizer
+
+;
+set optimizer = 'minimal_pipe'
+
+;
+select optimizer
+;
+minimal_pipe
+
+;
+set sys.optimizer = 'minimal_pipe'
+
+;
+select sys.optimizer
+;
+minimal_pipe
+
+;
+create table mynewone( i integer, optimizer integer)
+
+;
+insert into mynewone(i, optimizer) values(1,2)
+
+;
+select i, optimizer from mynewone
+;
+1
+2
+
+;
+select i, sys.optimizer from mynewone
+;
+1
+minimal_pipe
+
+;
+create function foo()
+returns integer
+begin
+	return optimizer;
+end
+
+;
+create function foo2()
+returns integer
+begin
+	return sys.optimizer;
+end
+
+;
+create procedure poo()
+begin
+	set optimizer='sequential_pipe';
+end
+
+;
+create procedure poo2()
+begin
+	set sys.optimizer='sequential_pipe';
+end
+
+;
+create procedure poo4()
+begin
+	set optimizer='deep-pipe';
+	select optimizer; --error, regular select statements not allowed inside procedures (disallowed by the parser)
+end
+
+;
+set optimizer = 'default_pipe'
+

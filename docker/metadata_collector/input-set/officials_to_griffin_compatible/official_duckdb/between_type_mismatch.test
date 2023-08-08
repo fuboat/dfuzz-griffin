@@ -1,0 +1,12 @@
+# name: test/fuzzer/pedro/between_type_mismatch.test
+# description: Between type mismatch
+# group: [pedro]
+
+;
+PRAGMA enable_verification;
+
+;
+CREATE TABLE t0 (c1 USMALLINT);
+
+;
+SELECT 1 FROM (SELECT 1) t1(c0) JOIN t0 ON c1 BETWEEN c0 AND 1;

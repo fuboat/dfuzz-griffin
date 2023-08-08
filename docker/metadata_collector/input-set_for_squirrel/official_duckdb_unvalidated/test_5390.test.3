@@ -1,0 +1,9 @@
+
+SELECT *
+    FROM t1
+    LEFT JOIN t0 ON t1.rowid = t0.rowid
+INTERSECT
+SELECT *
+    FROM t1
+    LEFT JOIN t0 ON t1.rowid = t0.rowid
+    WHERE -1 = t1.rowid;

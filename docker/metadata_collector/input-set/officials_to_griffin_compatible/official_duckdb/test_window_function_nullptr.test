@@ -1,0 +1,14 @@
+# name: test/fuzzer/pedro/test_window_function_nullptr.test
+# group: [pedro]
+
+;
+PRAGMA DEBUG_WINDOW_MODE='separate';
+
+;
+CREATE TABLE t1 (c1 INT);
+
+;
+INSERT INTO t1(c1) VALUES (1);
+
+;
+SELECT count(*) OVER () FROM t1;

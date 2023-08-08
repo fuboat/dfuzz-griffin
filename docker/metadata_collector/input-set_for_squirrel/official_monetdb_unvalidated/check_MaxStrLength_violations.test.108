@@ -1,0 +1,3 @@
+
+SELECT '"sys"."triggers"."new_name"' as full_col_nm, 1024 as max_allowed_length, length("new_name") as data_length, t."new_name" as data_value FROM "sys"."triggers" t WHERE "new_name" IS NOT NULL AND length("new_name") > (select type_digits from sys._columns where name = 'new_name' and table_id in (select id from tables where name = 'triggers' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

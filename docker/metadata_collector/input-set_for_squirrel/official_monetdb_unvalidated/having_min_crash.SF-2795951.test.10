@@ -1,0 +1,2 @@
+"	1	true	0	0
+7069	"dependency_tables_on_foreignkeys"	2000	"create view sys.dependency_tables_on_foreignkeys as\nselect t.schema_id as table_schema_id, t.id as table_id, t.name as table_name, fk.name as fk_name, cast(k.type as smallint) as key_type, cast(11 as smallint) as depend_type\n from sys.tables as t, sys.keys as k, sys.keys as fk\n where fk.rkey = k.id and k.table_id = t.id\n order by t.schema_id, t.name, fk.name;

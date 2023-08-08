@@ -1,0 +1,23 @@
+# name: test/fuzzer/pedro/index_on_altered_table.test
+# description: Issue #4696: Alter table transaction conflict
+# group: [pedro]
+
+load __TEST_DIR__/index_on_altered_table.db
+
+;
+CREATE TABLE t4 (c0 DATE, c3 VARCHAR(10));
+
+;
+BEGIN TRANSACTION
+
+;
+ALTER TABLE t4 ADD c1 BLOB;
+
+;
+CREATE INDEX i3 ON t4 (c3);
+
+;
+COMMIT;
+
+;
+CHECKPOINT

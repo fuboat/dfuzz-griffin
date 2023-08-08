@@ -1,0 +1,23 @@
+# name: test/sql/types/enum/test_enum_duckdb_types.test
+# description: ENUM types in duckdb_types() function
+# group: [enum]
+
+;
+PRAGMA enable_verification
+
+;
+SELECT type_name, logical_type FROM duckdb_types() WHERE NOT internal
+;
+
+;
+CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy');
+
+;
+select 'happy'::mood;
+;
+happy
+
+;
+SELECT type_name, logical_type FROM duckdb_types() WHERE NOT internal
+;
+mood	ENUM

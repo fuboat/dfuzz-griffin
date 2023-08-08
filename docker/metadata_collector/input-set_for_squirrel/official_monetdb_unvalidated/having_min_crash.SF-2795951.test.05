@@ -1,0 +1,2 @@
+"	1	true	0	0
+6976	"dependency_schemas_on_users"	2000	"create view sys.dependency_schemas_on_users as\nselect s.id as schema_id, s.name as schema_name, u.name as user_name, cast(6 as smallint) as depend_type\n from sys.users as u, sys.schemas as s\n where u.default_schema = s.id\n order by s.name, u.name;

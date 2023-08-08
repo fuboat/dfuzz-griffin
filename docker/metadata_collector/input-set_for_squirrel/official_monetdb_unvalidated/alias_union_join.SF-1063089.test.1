@@ -1,0 +1,10 @@
+
+select locallinks.url, allentries.psize
+from links locallinks inner join (
+	select url, psize
+		from entries union
+			select url, psize
+				from tempEntries
+	) as allentries
+	on locallinks.url=allentries.url
+;

@@ -1,0 +1,81 @@
+;
+create table tmp1(i int)
+
+;
+insert into tmp1 values(1)
+
+;
+create table tmp2(i int)
+
+;
+insert into tmp2 values(2)
+
+;
+alter table tmp1 add table tmp2
+
+;
+select * from tmp1
+;
+1
+
+;
+drop table tmp1
+
+;
+drop table tmp2
+
+# A test for merge tables with different column names on the children
+;
+start transaction
+
+;
+create merge table ups(a int)
+
+;
+create table notsame(b int)
+
+;
+alter table ups add table notsame
+
+;
+insert into notsame values (1)
+
+;
+select a, 2 from ups
+;
+1
+2
+
+;
+select *, 2 from ups
+;
+1
+2
+
+;
+select *, 2 from ups as x(x)
+;
+1
+2
+
+;
+select a as x, 2 from ups
+;
+1
+2
+
+;
+select *, 2 from ups as x
+;
+1
+2
+
+;
+select a as y, 2 from ups as x
+;
+1
+2
+
+;
+rollback
+

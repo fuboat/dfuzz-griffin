@@ -1,0 +1,79 @@
+# name: test/issues/fuzz/bitwise_shift_overflow.test
+# description: Issue #3365: Undefined behavior at bitwise.cpp:148:38
+# group: [fuzz]
+
+;
+PRAGMA enable_verification
+
+# issue tests
+;
+SELECT 1000::bigint<<55;
+
+;
+SELECT 256::bigint<<55;
+
+;
+SELECT 255::bigint<<55;
+;
+9187343239835811840
+
+;
+SELECT 0::bigint<<999;
+;
+0
+
+# all integer types
+# tinyint
+;
+SELECT 10::tinyint<<4::tinyint;
+
+;
+SELECT 10::tinyint<<3::tinyint;
+;
+80
+
+# cannot left shift negative numbers
+;
+SELECT (-128)::tinyint<<0::tinyint;
+
+;
+SELECT (-10)::tinyint<<4::tinyint;
+
+;
+SELECT (-10)::tinyint<<3::tinyint;
+
+# smallint
+;
+SELECT 1000::smallint<<6::smallint;
+
+;
+SELECT 1000::smallint<<5::smallint;
+;
+32000
+
+# integer
+;
+SELECT 1000::integer<<22::integer;
+
+;
+SELECT 1000::integer<<21::integer;
+;
+2097152000
+
+# bigint
+;
+SELECT 1000::bigint<<54::bigint;
+
+;
+SELECT 1000::bigint<<53::bigint;
+;
+9007199254740992000
+
+# hugeint
+;
+SELECT 1000::hugeint<<118::hugeint;
+
+;
+SELECT 1000::hugeint<<117::hugeint;
+;
+166153499473114484112975882535043072000

@@ -1,0 +1,32 @@
+;
+CREATE TABLE A (a CHAR (10))
+
+;
+CREATE VIEW A_VIEW AS
+SELECT CAST (a AS NUMERIC (5, 2)) AS b
+FROM A
+
+;
+INSERT INTO A VALUES (' 54.')
+
+;
+select * from A
+;
+ 54.
+
+;
+select CAST (a as NUMERIC (5, 2)) from A
+;
+54.000
+
+;
+select * from A_VIEW
+;
+54.000
+
+;
+drop view A_VIEW
+
+;
+drop table A
+

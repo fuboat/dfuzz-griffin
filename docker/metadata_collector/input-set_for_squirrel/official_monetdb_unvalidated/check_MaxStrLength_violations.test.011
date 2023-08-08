@@ -1,0 +1,3 @@
+
+SELECT '"sys"."columns"."storage"' as full_col_nm, 2048 as max_allowed_length, length("storage") as data_length, t."storage" as data_value FROM "sys"."columns" t WHERE "storage" IS NOT NULL AND length("storage") > (select type_digits from sys._columns where name = 'storage' and table_id in (select id from tables where name = 'columns' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

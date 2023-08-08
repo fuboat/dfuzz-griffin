@@ -1,0 +1,6 @@
+
+SELECT id, dep_name, salary,
+       cast(SUM(salary)  OVER  (PARTITION BY dep_name ORDER BY salary
+                           GROUPS BETWEEN 1 PRECEDING AND 1 FOLLOWING) as DECIMAL(7,2)) AS sum_over_groups
+FROM   employee
+;

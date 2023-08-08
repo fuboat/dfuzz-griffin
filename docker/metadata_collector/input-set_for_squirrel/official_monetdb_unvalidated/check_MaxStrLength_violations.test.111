@@ -1,0 +1,3 @@
+
+SELECT '"sys"."types"."sqlname"' as full_col_nm, 1024 as max_allowed_length, length("sqlname") as data_length, t."sqlname" as data_value FROM "sys"."types" t WHERE "sqlname" IS NOT NULL AND length("sqlname") > (select type_digits from sys._columns where name = 'sqlname' and table_id in (select id from tables where name = 'types' and schema_id in (select id from sys.schemas where name = 'sys')))
+;

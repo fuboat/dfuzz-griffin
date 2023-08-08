@@ -1,0 +1,36 @@
+;
+m:= inspect.getModule()
+
+;
+m0:= algebra.select(m,nil:bat[:oid],"bat", "bat", true,true,false)
+
+;
+k:= inspect.getKind()
+
+;
+f:= inspect.getFunction()
+
+;
+s:= inspect.getSignatures()
+
+;
+f0:= algebra.projection(m0,f)
+
+;
+(fv,forder):= algebra.sort(f0,false,false,true)
+
+;
+m1:= algebra.projectionpath(forder,m0,m)
+
+;
+k0:= algebra.projectionpath(forder,m0,k)
+
+;
+s0:= algebra.projectionpath(forder,m0,s)
+
+;
+io.print(fv,k0,m1,s0)
+;
+370 values hashing to 89098586f700282e5acd6dcc6c1e6c8b
+
+

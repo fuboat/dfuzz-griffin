@@ -1,0 +1,26 @@
+# name: test/sql/generated_columns/virtual/collate.test
+# description: Test generated columns with the COLLATE option
+# group: [virtual]
+
+;
+PRAGMA enable_verification
+
+#Add a collation to a generated column
+;
+CREATE TABLE tbl (
+	price VARCHAR,
+	also_price VARCHAR AS (price) COLLATE NOCASE
+);
+
+;
+CREATE TABLE coll (
+	g1 AS (x),
+	g2 AS (x),
+	x VARCHAR COLLATE NOCASE
+);
+
+;
+INSERT INTO coll VALUES ('string'), ('STRING')
+
+;
+SELECT * FROM coll;

@@ -39,5 +39,9 @@ RUN make install
 WORKDIR /root/
 
 COPY .                          /workspace/
+
+RUN apt update
+RUN apt -y install libyaml-cpp-dev
+
 COPY --from=griffin_base_ex     /workspace      /workspace
 ENV GRIFFIN_CONTAINER=1

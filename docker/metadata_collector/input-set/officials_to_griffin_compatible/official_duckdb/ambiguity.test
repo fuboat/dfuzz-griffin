@@ -1,0 +1,58 @@
+# name: test/sql/generated_columns/virtual/ambiguity.test
+# description: Test if the columnrefs in a generated-column expression can result in ambiguity
+# group: [virtual]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE unit (
+	price INTEGER,
+	amount_sold INTEGER,
+	total_profit AS (price * amount_sold)
+);
+
+# Not allowed to have qualified (tbl.name) column references
+;
+CREATE TABLE unit2 (
+	price INTEGER,
+	amount_sold INTEGER,
+	total_profit AS (price / amount_sold),
+	profit_total AS (unit2.price * unit2.amount_sold)
+);
+
+;
+CREATE TABLE unit2 (
+	price INTEGER,
+	amount_sold INTEGER,
+	total_profit AS (price / amount_sold),
+	profit_total AS (price * amount_sold)
+);
+
+;
+INSERT INTO unit VALUES (5,4)
+
+# Ambiguous, both have 'total_profit'
+;
+SELECT total_profit FROM unit, unit2
+
+;
+INSERT INTO unit2 VALUES (100, 4)
+
+# When using the table name, we avoid ambiguity
+;
+SELECT unit.total_profit FROM unit, unit2
+
+# When using aliases for tables, this should still work
+;
+SELECT unit.total_profit FROM unit AS unit2, unit2 AS unit
+;
+25
+
+# No ambiguity here
+;
+SELECT profit_total FROM unit2
+
+# Aliasing the table name shouldn't break the generated expression
+;
+SELECT profit_total FROM unit2 as unit

@@ -1,0 +1,48 @@
+# name: test/sql/generated_columns/virtual/alter_table.test
+# description: Test generated columns added through ALTER TABLE query
+# group: [virtual]
+
+;
+PRAGMA enable_verification
+
+;
+CREATE TABLE unit (price INTEGER, amount_sold INTEGER);
+
+# Cant create a column with a duplicate name
+;
+CREATE TABLE unit (price INTEGER, amount_sold INTEGER);
+
+;
+INSERT INTO unit VALUES (5,4)
+
+# Function doesnt exist
+;
+ALTER TABLE unit ADD COLUMN profit_total BOOLEAN GENERATED ALWAYS AS(non_existant_function() * price) VIRTUAL;
+
+# Adding a generated column after table creation is not supported yet
+;
+ALTER TABLE unit ADD COLUMN profit_total BOOLEAN GENERATED ALWAYS AS(price) VIRTUAL;
+
+# Expression contains a subquery
+;
+ALTER TABLE unit ADD COLUMN total_profit BOOLEAN GENERATED ALWAYS AS((SELECT 1)) VIRTUAL;
+
+;
+ALTER TABLE unit ADD COLUMN total_profit INTEGER GENERATED ALWAYS AS (price * amount_sold) VIRTUAL;
+
+# Cant add to a generated column
+;
+INSERT INTO unit (total_profit) VALUES (1)
+
+# Only 2 real columns exist in the table
+;
+INSERT INTO unit VALUES (1,1,1)
+
+;
+INSERT INTO unit VALUES (0,1)
+
+;
+SELECT * FROM unit
+;
+5	4
+0	1

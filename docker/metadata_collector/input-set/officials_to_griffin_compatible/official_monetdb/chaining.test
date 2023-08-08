@@ -1,0 +1,98 @@
+;
+START TRANSACTION
+
+;
+COMMIT AND CHAIN
+
+;
+COMMIT
+
+;
+START TRANSACTION
+
+;
+CREATE TABLE x (x int)
+
+;
+SELECT x FROM x
+;
+
+;
+COMMIT AND CHAIN
+
+;
+SELECT x FROM x
+;
+
+;
+INSERT INTO x VALUES (1)
+
+;
+SELECT x FROM x
+;
+1
+
+;
+COMMIT
+
+;
+SELECT x FROM x
+;
+1
+
+;
+START TRANSACTION
+
+;
+SELECT x FROM x
+;
+1
+
+;
+INSERT INTO x VALUES (2)
+
+;
+SELECT x FROM x
+;
+1
+2
+
+;
+ROLLBACK AND CHAIN
+
+;
+SELECT x FROM x
+;
+1
+
+;
+INSERT INTO x VALUES (3)
+
+;
+SELECT x FROM x
+;
+1
+3
+
+;
+COMMIT
+
+;
+SELECT x FROM x
+;
+1
+3
+
+;
+INSERT INTO x VALUES (4)
+
+;
+SELECT x FROM x
+;
+1
+3
+4
+
+;
+DROP TABLE x
+

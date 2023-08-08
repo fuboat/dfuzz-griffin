@@ -1,0 +1,6 @@
+
+SELECT * FROM t0, t1 WHERE (t0.rowid IN (0.1::DOUBLE))
+UNION ALL
+SELECT * FROM t0, t1 WHERE (NOT (t0.rowid IN (0.1::DOUBLE)))
+UNION ALL
+SELECT * FROM t0, t1 WHERE (((t0.rowid IN (0.1::DOUBLE))) IS NULL);

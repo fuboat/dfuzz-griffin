@@ -1,0 +1,124 @@
+;
+CREATE MERGE TABLE testme (a int, b varchar(32)) PARTITION BY RANGE ON (a)
+
+;
+CREATE TABLE sublimits1 (a int, b varchar(32))
+
+;
+CREATE TABLE sublimits2 (a int, b varchar(32))
+
+;
+INSERT INTO sublimits1 VALUES (0, 'dummy')
+
+;
+ALTER TABLE testme ADD TABLE sublimits1 AS PARTITION FOR NULL VALUES
+
+;
+TRUNCATE sublimits1
+
+;
+ALTER TABLE testme ADD TABLE sublimits1 AS PARTITION FOR NULL VALUES
+
+;
+INSERT INTO testme VALUES (NULL, 'first'), (NULL, NULL)
+
+;
+INSERT INTO sublimits1 VALUES (NULL, 'second'), (NULL, NULL)
+
+;
+INSERT INTO testme VALUES (2, 'third')
+
+;
+INSERT INTO sublimits1 VALUES (2, 'third')
+
+;
+SELECT a, b FROM testme
+;
+NULL
+NULL
+NULL
+NULL
+NULL
+first
+NULL
+second
+
+;
+SELECT a, b FROM sublimits1
+;
+NULL
+NULL
+NULL
+NULL
+NULL
+first
+NULL
+second
+
+;
+ALTER TABLE testme ADD TABLE sublimits2 AS PARTITION FOR NULL VALUES
+
+;
+ALTER TABLE testme ADD TABLE sublimits2 AS PARTITION FROM '301' TO '500' WITH NULL VALUES
+
+;
+ALTER TABLE testme ADD TABLE sublimits2 AS PARTITION FROM '301' TO '500'
+
+;
+INSERT INTO testme VALUES (NULL, 'fourth'), (303, 'null'), (NULL, 'fifth')
+
+;
+SELECT a, b FROM testme
+;
+303
+null
+NULL
+NULL
+NULL
+NULL
+NULL
+fifth
+NULL
+first
+NULL
+fourth
+NULL
+second
+
+;
+SELECT a, b FROM sublimits1
+;
+NULL
+NULL
+NULL
+NULL
+NULL
+fifth
+NULL
+first
+NULL
+fourth
+NULL
+second
+
+;
+SELECT a, b FROM sublimits2
+;
+303
+null
+
+;
+ALTER TABLE testme DROP TABLE sublimits1
+
+;
+ALTER TABLE testme DROP TABLE sublimits2
+
+;
+DROP TABLE sublimits1
+
+;
+DROP TABLE sublimits2
+
+;
+DROP TABLE testme
+
