@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+select @@global.slave_rows_search_algorithms;
+set @saved_slave_rows_search_algorithms= @@global.slave_rows_search_algorithms;
+set @@global.slave_rows_search_algorithms= 'TABLE_SCAN,INDEX_SCAN';
+
+
+
+
+
+
+set @@global.slave_rows_search_algorithms= @saved_slave_rows_search_algorithms;
+
+

@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.binlog_rotate_encryption_master_key_at_startup);
+
+
+SELECT COUNT(@@SESSION.binlog_rotate_encryption_master_key_at_startup);
+
+
+SELECT VARIABLE_NAME FROM performance_schema.global_variables WHERE VARIABLE_NAME='binlog_rotate_encryption_master_key_at_startup';
+SELECT VARIABLE_NAME FROM performance_schema.session_variables WHERE VARIABLE_NAME='binlog_rotate_encryption_master_key_at_startup';
+
+
+
+
+
+
+SET GLOBAL binlog_rotate_encryption_master_key_at_startup= ON;
+
+SET GLOBAL binlog_rotate_encryption_master_key_at_startup= OFF;

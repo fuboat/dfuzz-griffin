@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+
+let $cnt = 3;
+while ($cnt <= 127)
+{
+  let $undo_space_name = undo_$cnt;
+  let $datafile = undo_$cnt.ibu;
+  eval CREATE UNDO TABLESPACE $undo_space_name ADD DATAFILE '$datafile';
+  inc $cnt;
+}
+
+
+CREATE UNDO TABLESPACE undo_128 ADD DATAFILE 'undo_128.ibu';
+SHOW WARNINGS;
+
+let $cnt = 3;
+while ($cnt <= 127)
+{
+  let $undo_space_name = undo_$cnt;
+  eval ALTER UNDO TABLESPACE $undo_space_name SET INACTIVE; 
+  inc $cnt;
+}
+
+
+let $cnt = 3;
+while ($cnt <= 127)
+{
+  let $inactive_undo_space = undo_$cnt;
+  source include/wait_until_undo_space_is_empty.inc;
+  inc $cnt;
+}
+
+
+let $cnt = 3;
+while ($cnt <= 127)
+{
+  let $undo_space_name = undo_$cnt;
+  eval DROP UNDO TABLESPACE $undo_space_name; 
+  inc $cnt;
+}
+
+
+call mtr.add_suppression("\\[Warning\\] .* Log writer is waiting for checkpointer to to catch up lag");
+call mtr.add_suppression("\\[ERROR\\] .* Cannot create undo tablespace undo_128 at undo_128.ibu because 127 undo tablespaces already exist");
+
+

@@ -1,0 +1,49 @@
+
+
+
+
+
+
+
+
+
+drop schema if exists xtest;
+create schema xtest;
+use xtest;
+create table mytable (pk int primary key auto_increment, data varchar(100));
+delimiter //
+create procedure result_and_error ()
+begin
+select 1;
+select * from invalid_table;
+end//
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "insert into mytable values (DEFAULT, \'one\')"
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "insert into mytable values (DEFAULT, \'two\')"
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "insert into mytable values (DEFAULT, \'three\')"
+}
+
+
+
+
+
+
+drop schema if exists xtest;
+
+EOF
+
+
+
+
+

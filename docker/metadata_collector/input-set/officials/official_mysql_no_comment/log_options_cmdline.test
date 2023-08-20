@@ -1,0 +1,953 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(a int);
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 SELECT FOUND_ROWS();
+
+
+
+connect(con1,localhost,unknown_user,,*NO-ONE*);
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 SELECT FOUND_ROWS();
+
+
+
+connect(con2,localhost,unknown_user,,*NO-ONE*);
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 SELECT FOUND_ROWS();
+
+
+
+connect(con3,localhost,unknown_user,,*NO-ONE*);
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(con4,localhost,unknown_user,,*NO-ONE*);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(con4,localhost,unknown_user,,*NO-ONE*);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.LOG_ERROR_SERVICES;
+
+
+
+
+SET GLOBAL LOG_ERROR_SERVICES=@@GLOBAL.LOG_ERROR_SERVICES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT component_urn from mysql.component WHERE component_urn LIKE "log_%";
+
+
+
+
+UNINSTALL COMPONENT "file://component_log_sink_json";
+
+
+
+
+
+
+
+
+
+INSTALL COMPONENT "file://component_log_sink_json";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT component_urn FROM mysql.component;
+
+SELECT @@global.log_error_services;
+
+INSTALL COMPONENT "file://component_log_sink_json";
+
+SHOW WARNINGS;
+
+SELECT component_urn FROM mysql.component;
+
+
+
+
+
+
+
+
+
+connect(con5,localhost,unknown_user,,*NO-ONE*);
+
+
+
+
+
+SELECT component_urn FROM mysql.component;
+
+
+
+
+UNINSTALL COMPONENT "file://component_log_sink_json";
+
+
+SET GLOBAL log_error_services= DEFAULT;
+
+
+SELECT component_urn FROM mysql.component;
+
+
+
+
+
+UNINSTALL COMPONENT "file://component_log_sink_json";
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT error_code, data
+  FROM performance_schema.error_log
+ WHERE data LIKE "%'file://component_log_sink_json'%"
+   AND error_code="MY-013129" AND data LIKE "%MY-003529%";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNINSTALL COMPONENT "file://component_log_sink_json";
+
+
+SELECT @@log_error_services;
+SELECT @@dragnet.log_error_filter_rules;
+
+SET @saved_log_error_verbosity= @@global.log_error_verbosity;
+
+
+SET GLOBAL log_error_verbosity= 3;
+
+
+
+SET GLOBAL dragnet.log_error_filter_rules="IF err_code==ER_ACCESS_DENIED_ERROR_WITH_PASSWORD THEN throttle 3/3600.";
+
+
+
+connect(con6,localhost,unknown_user,,*NO-ONE*);
+
+
+
+connect(con6,localhost,unknown_user,,*NO-ONE*);
+
+
+
+connect(con6,localhost,unknown_user,,*NO-ONE*);
+
+
+
+connect(con6,localhost,unknown_user,,*NO-ONE*);
+
+
+
+connect(con6,localhost,unknown_user,,*NO-ONE*);
+
+SET GLOBAL log_error_verbosity= @saved_log_error_verbosity;
+
+
+
+SET PERSIST dragnet.log_error_filter_rules= "IF prio>INFORMATION THEN drop.";
+
+
+
+
+
+
+
+
+
+SELECT @@global.dragnet.log_error_filter_rules;
+
+RESET PERSIST `dragnet.log_error_filter_rules`;
+
+
+SET GLOBAL log_error_services= default;
+
+
+
+SELECT @@global.dragnet.log_error_filter_rules;
+
+
+
+
+
+
+
+
+
+INSTALL COMPONENT "file://component_log_filter_dragnet";
+
+
+
+
+
+
+
+
+
+
+SELECT @@global.dragnet.log_error_filter_rules;
+
+
+
+UNINSTALL COMPONENT "file://component_log_filter_dragnet";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@global.log_error_suppression_list;
+
+
+
+
+
+SET @saved_log_error_verbosity= @@global.log_error_verbosity;
+
+
+SET GLOBAL log_error_verbosity= 3;
+
+
+
+
+connect(con6,localhost,unknown_user_filtered,,*NO-ONE*);
+
+
+SET @@global.log_error_suppression_list="";
+SELECT @@global.log_error_suppression_list;
+
+
+
+connect(con6,localhost,unknown_user_unfiltered,,*NO-ONE*);
+
+SET GLOBAL log_error_verbosity= @saved_log_error_verbosity;
+SET @@global.log_error_suppression_list=DEFAULT;
+
+
+
+
+SET PERSIST log_error_suppression_list= "MY-10000";
+
+
+
+
+
+
+
+
+SELECT @@global.log_error_suppression_list;
+
+RESET PERSIST `log_error_suppression_list`;
+
+
+SET GLOBAL log_error_suppression_list= DEFAULT;
+SET GLOBAL log_error_services= DEFAULT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@global.log_error_suppression_list;
+
+
+
+
+
+
+
+
+
+
+
+
+INSTALL COMPONENT "file://component_log_sink_json";
+INSTALL COMPONENT "file://component_log_filter_dragnet";
+
+
+
+
+SET PERSIST dragnet.log_error_filter_rules="IF EXISTS msg THEN drop.";
+
+UNINSTALL COMPONENT "file://component_log_sink_json";
+UNINSTALL COMPONENT "file://component_log_filter_dragnet";
+
+
+
+
+
+
+
+
+
+
+
+RESET PERSIST `dragnet.log_error_filter_rules`;
+
+SET GLOBAL log_error_services= DEFAULT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL log_error_services="log_filter_dragnet;log_sink_json";
+
+
+
+
+
+
+
+SET PERSIST dragnet.log_error_filter_rules="IF err_code==ER_BASEDIR_SET_TO THEN SET cat:='meow-wl14793'.";
+
+
+SELECT @@global.dragnet.log_error_filter_rules;
+
+
+SET PERSIST log_error_services="log_filter_dragnet;log_sink_json";
+
+
+
+
+
+
+
+
+
+SELECT @@global.log_error_services;
+
+
+SELECT @@global.dragnet.log_error_filter_rules;
+
+
+SET @@global.dragnet.log_error_filter_rules= DEFAULT;
+
+SELECT JSON_EXTRACT(data,'$.err_symbol'),JSON_EXTRACT(data,'$.cat')
+  FROM performance_schema.error_log
+ WHERE LEFT(data,1)='{'
+   AND JSON_EXTRACT(data,'$.err_symbol')="ER_BASEDIR_SET_TO"
+ ORDER BY logged DESC LIMIT 1;
+
+
+RESET PERSIST `log_error_services`;
+RESET PERSIST `dragnet.log_error_filter_rules`;
+SET GLOBAL dragnet.log_error_filter_rules=DEFAULT;
+SET GLOBAL log_error_services= DEFAULT;
+
+
+
+
+
+
+
+
+
+
+
+
+   use strict;
+   use JSON;
+
+   
+   
+   
+   my @ignore_patterns=();
+
+   my $ignore_regex= scalar(@ignore_patterns)?
+                     "(". join('|', @ignore_patterns). ")":
+                     "";
+   
+   
+   
+   my $file= $ENV{'LOG_FILE1'} or die("logfile1 not set");
+   my $result=0;
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     next if $ignore_regex and $line =~ /$ignore_regex/;
+
+     if ($line =~ /\[Note\]/ or $line =~ /\[Warning\]/) {
+       
+       print;
+       $result=1;
+     }
+   }
+   close(FILE);
+   if($result) {
+   print "[ FAIL ] Error log contains WARNING's/NOTE's even with 
+   }
+   else {
+   print "[ PASS ] Error log does not contain WARNING's/NOTE's with 
+   }
+
+   
+   
+   
+   $file= $ENV{'LOG_FILE2'} or die("log file2 not set");
+   my $result_note=0;
+   my $result_warning=0;
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     next if $ignore_regex and $line =~ /$ignore_regex/;
+
+     if ($line =~ /\[Note\]/) {
+       $result_note=1;
+       print;
+       }
+     if ($line =~ /\[Warning\]/) {
+       $result_warning=1;
+       }
+     }
+   close(FILE);
+   if($result_note) {
+   print "[ FAIL ] Error log contains NOTE's even with 
+   }
+   elsif (!$result_warning) {
+   print "[ FAIL ] Error log does not WARNING's with 
+   }
+   else {
+   print "[ PASS ] Error log does not contain NOTE's with 
+   }
+
+   
+   
+   
+   $file= $ENV{'LOG_FILE3'} or die("log file3 not set");
+   $result_note=0;
+   $result_warning=0;
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     if ($line =~ /\[Note\]/) {
+       $result_note=1;
+       }
+     elsif ($line =~ /\[Warning\]/) {
+       $result_warning=1;
+       }
+     }
+   close(FILE);
+   if($result_note and $result_warning) {
+   print "[ PASS ] Error log contains NOTE's & WARNING's with 
+   }
+   else {
+   print "[ FAIL ] Error log does not include WARNING's AND/OR NOTE's with 
+   }
+
+   
+   
+   
+   $file= $ENV{'LOG_FILE4'} or die("log file4 not set");
+   $result=0;
+   my $verbosity_adjust_message_logged= 0;
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     next if $ignore_regex and $line =~ /$ignore_regex/;
+
+     if ($line =~ /\[Note\]/) {
+       print;
+       $result=1;
+       }
+     elsif ($line =~ /\[Warning\]/) {
+       if ( $line =~ /option 'log_error_verbosity': value -1 adjusted to 1/) {
+         $verbosity_adjust_message_logged=1;
+         }
+       else {
+         $result=1;
+         print;
+         }
+       }
+     }
+   close(FILE);
+
+   if($result) {
+     print "[ FAIL ] Error log contains NOTE's and/or WARNING's with 
+     }
+   else {
+     if ($verbosity_adjust_message_logged) {
+       print "[ FAIL ] Error log does contain a warning that log_error_verbosity is adjusted to 1 from -1\n";
+       }
+     else {
+       
+       print "[ PASS ] Error log does not contain NOTE's or WARNING's with 
+       }
+     }
+
+   
+   
+   
+   $file= $ENV{'LOG_FILE5'} or die("log file5 not set");
+   $result=0;
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     next if $ignore_regex and $line =~ /$ignore_regex/;
+
+     if ($line =~ /\[Note\]/ or $line =~ /\[Warning\]/) {
+       print;
+       $result=1;
+       }
+     }
+   close(FILE);
+   if($result) {
+     print "[ FAIL ] Error log contains WARNING's/NOTE's even with 
+     }
+   else {
+     print "[ PASS ] Error log does not contain WARNING's/NOTE's with 
+     }
+
+   
+   
+   
+   my $file= $ENV{'LOG_FILE6'} or die("log file6 not set");
+   my $result=0;
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     next if $ignore_regex and $line =~ /$ignore_regex/;
+
+     if ($line =~ /\[Note\]/) {
+       print;
+       $result=1;
+       }
+     }
+   close(FILE);
+
+   if($result) {
+     print "[ FAIL ] Error log contains NOTE's even with 
+     }
+   else {
+     print "[ PASS ] Error log does not contain NOTE's with 
+     }
+
+   
+   
+   
+   $file= $ENV{'LOG_FILE7'} or die("log file7 not set");
+   $result=1;
+   $verbosity_adjust_message_logged= 0;
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     if ($line =~ /\[Note\]/) {
+       $result=0;
+       }
+     if ($line =~ /\[Warning\].*'log_error_verbosity': unsigned value 7 adjusted to 3/) {
+       $verbosity_adjust_message_logged= 1;
+       }
+     }
+   close(FILE);
+
+   if($result) {
+     print "[ FAIL ] Error log does not include NOTE's with 
+     }
+   else {
+     if ($verbosity_adjust_message_logged) {
+       print "[ PASS ] Error log contains NOTE's with 
+       }
+     else {
+       print "[ FAIL ] Error log does not contain a warning that log_error_verbosity is adjusted to 3 from 7\n";
+       }
+     }
+
+   
+   
+   
+   $file= $ENV{'LOG_FILE8'} or die("log file8 not set");
+   $result=0;
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     if ($line =~ /\[Note\] \[[^]]*\] \[[^]]*\] Access denied for user \'unknown_user\'/) {
+         $result=1;
+       }
+     }
+   close(FILE);
+   if($result) {
+     print "[ PASS ] Error log contains a NOTE with compiled-in message 'Access denied' when lc_messages_dir does not contain error messages\n";
+     }
+   else {
+     print "[ FAIL ] Error log does not contain a NOTE with compiled-in message 'Access denied'  when lc_messages_dir does not contain error messages\n";
+     }
+
+   
+   
+   
+   my $file= $ENV{'LOG_FILE11j'};
+   open(FILE,"$file") or die("Unable to open $file $!\n");
+   my @log_lines=<FILE>;
+   close(FILE);
+ 
+   
+   my $string = "[\n".join("", @log_lines)."\n]";
+   $string =~ s/\}\n\{/\},\n\{/g ;
+   my $parsed_json;
+   my $success=1;
+   $parsed_json = decode_json $string;
+   unless ( $parsed_json )
+   {
+     print "[ FAIL ] Error while parsing the error log as a json document:\n$@\n";
+     $success=0;
+   }
+   if($success)
+   {
+     print "[ PASS ] Error log successfully parsed as a json document\n";
+     for my $item( @$parsed_json ){
+        if ( $item->{'msg'} =~ /Access denied for user \'unknown_user\'/) {
+          print "[ PASS ] Expected entry found in the json error log: " . $item->{'msg'} . "\n";
+        }
+        
+        
+        if ( $item->{'err_symbol'} =~ /ER_STARTING_AS/ &&
+             exists($item->{'buffered'})) {
+          print "[ PASS ] Expected entry found in the json error log: " . $item->{'err_symbol'} . "\n";
+        }
+     }
+   }
+
+   
+   
+   
+   my $file= $ENV{'LOG_FILE13'} or die("log file13 not set");
+   my $result=0;
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     if ($line =~ /\[Note\] \[[^]]*\] \[[^]]*\] Access denied for user \'unknown_user\'/) {
+         $result= $result + 1;
+       }
+     }
+   close(FILE);
+   if ($result == 3) {
+     print "[ PASS ] Error log messages throttled at three for 'Access denied' messages\n";
+   }
+   else
+   {
+     if ($result > 3) {
+       print "[ FAIL ] Error log has $result 'Access denied' messages despite being throttled at 3\n";
+     }
+     else {
+       print "[ FAIL ] Error log does not contain expected number of 'Access denied' messages\n";
+     }
+   }
+
+   
+   
+   
+   my $file= $ENV{'LOG_FILE16'} or die("log file16 not set");
+
+   my $result=0;
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     if ($line =~ /\[Note\] \[[^]]*\] \[[^]]*\] Access denied for user \'unknown_user_filtered\'/) {
+         $result= 1;
+         print "[ FAIL ] Offender: $line\n";
+       }
+     }
+   close(FILE);
+   if ($result == 1) {
+     print "[ FAIL ] Error log has $result 'Access denied' message(s) despite of them being in the supression list\n";
+   }
+   else
+   {
+     print "[ PASS ] 'Access denied' messages filtered as per suppression list\n";
+   }
+
+   my $result=0;
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     if ($line =~ /\[Note\] \[[^]]*\] \[[^]]*\] Access denied for user \'unknown_user_unfiltered\'/) {
+         $result= 1;
+       }
+     }
+   close(FILE);
+   if ($result == 1) {
+     print "[ PASS ] 'Access denied' messages not filtered, as per suppression list.\n";
+   }
+   else
+   {
+     print "[ FAIL ] 'Access denied' messages filtered despite of them not being in the supression list!\n";
+   }
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

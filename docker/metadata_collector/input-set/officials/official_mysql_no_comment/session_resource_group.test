@@ -1,0 +1,65 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+CREATE RESOURCE GROUP my_group TYPE=USER;
+
+
+
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  -v%WORKER_RESOURCE_GROUP%=USR_default
+  
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  -v%WORKER_RESOURCE_GROUP%=my_group
+  
+
+
+DROP RESOURCE GROUP my_group FORCE;
+

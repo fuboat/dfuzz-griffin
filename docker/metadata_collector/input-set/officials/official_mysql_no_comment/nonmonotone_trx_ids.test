@@ -1,0 +1,41 @@
+
+
+
+
+CREATE TABLE t1(id INT PRIMARY KEY, v INT NOT NULL) ENGINE=InnoDB;
+
+
+
+
+
+DELIMITER |;
+CREATE PROCEDURE create_rw_transactions(k INT)
+ BEGIN
+     WHILE 1 DO
+       START TRANSACTION;
+         UPDATE t1 SET v=v+1 WHERE id=k;
+       COMMIT;
+     END WHILE;
+ END|
+DELIMITER ;|
+let $N=120;
+let $i=0;
+while($i<$N){
+    
+        
+        
+    
+}
+
+let $i=0;
+while($i<$N){
+    
+    
+}
+
+
+DROP PROCEDURE create_rw_transactions;
+DROP TABLE t1;
+
+
+

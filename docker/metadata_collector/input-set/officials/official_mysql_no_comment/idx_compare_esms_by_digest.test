@@ -1,0 +1,44 @@
+
+
+
+
+
+let $table = "events_statements_summary_by_digest";
+let $key_group = 17;
+let $target_schema = test2;
+
+
+
+
+
+
+truncate performance_schema.events_statements_summary_by_digest;
+
+
+
+
+CREATE DATABASE test2;
+
+USE test2;
+SELECT COUNT(*) FROM test.t1;
+USE test;
+
+
+
+
+
+eval SELECT digest INTO @target_digest
+  FROM performance_schema.events_statements_summary_by_digest
+  WHERE schema_name = '$target_schema' LIMIT 1;
+
+
+
+
+let $key_group = 17;
+
+SET @pfs_columns = "SCHEMA_NAME, DIGEST, DIGEST_TEXT";
+
+
+DROP DATABASE test2;
+
+

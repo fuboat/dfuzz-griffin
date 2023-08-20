@@ -1,0 +1,106 @@
+
+
+
+
+
+call mtr.add_suppression("Deadlock found");
+
+
+connection master;
+CREATE TABLE t1 (a INT PRIMARY KEY, b INT);
+INSERT INTO t1 VALUES (1,1), (2,2), (3,3), (4,4);
+
+
+SELECT count_transactions_retries FROM performance_schema.replication_applier_status;
+
+
+set @@global.replica_exec_mode= 'IDEMPOTENT';
+UPDATE t1 SET a = 5, b = 47 WHERE a = 1;
+SELECT * FROM t1 order by a;
+
+connection master;
+UPDATE t1 SET a = 5, b = 5 WHERE a = 1;
+SELECT * FROM t1 order by a;
+
+
+
+set @@global.replica_exec_mode= default;
+SELECT count_transactions_retries FROM performance_schema.replication_applier_status;
+SELECT * FROM t1 order by a;
+source include/check_slave_is_running.inc;
+
+connection slave;
+call mtr.add_suppression("Slave SQL.*Could not execute Update_rows event on table test.t1");
+call mtr.add_suppression("Slave SQL for channel '': worker thread retried transaction");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped");
+
+
+
+
+
+
+
+connection slave;
+
+set @save_innodb_lock_wait_timeout=@@global.innodb_lock_wait_timeout;
+set @save_replica_transaction_retries=@@global.replica_transaction_retries;
+
+
+set @@global.innodb_lock_wait_timeout=1;
+set @@global.replica_transaction_retries=2;
+
+
+
+connection slave1;
+BEGIN;
+INSERT INTO t1 SET a = 6, b = 7;
+
+connection master;
+INSERT INTO t1 SET a = 99, b = 99; 
+XA START 'xa1';
+INSERT INTO t1 SET a = 6, b = 6; 
+XA END 'xa1';
+XA PREPARE 'xa1';
+
+connection slave;
+
+
+
+
+
+
+
+set @@global.innodb_lock_wait_timeout=1;
+set @@global.replica_transaction_retries=100;
+SELECT count_transactions_retries FROM performance_schema.replication_applier_status INTO @last_retries;
+
+
+
+
+
+connection slave1;
+ROLLBACK;
+
+connection master;
+XA COMMIT 'xa1';
+
+
+
+
+connection slave;
+
+
+
+
+
+set @@global.innodb_lock_wait_timeout=@save_innodb_lock_wait_timeout;
+set @@global.replica_transaction_retries= @save_replica_transaction_retries;
+
+
+
+
+
+connection master;
+DROP TABLE t1;
+
+

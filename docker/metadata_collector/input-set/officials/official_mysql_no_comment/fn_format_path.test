@@ -1,0 +1,79 @@
+
+
+
+
+
+
+
+let $page_size = `select @@innodb_page_size`;
+let $MYSQLD_BASEDIR= `select @@basedir`;
+
+
+
+let $CUSTOM_DATADIR = $MYSQL_TMP_DIR/custom_datadir/data;
+
+
+
+
+let BOOTSTRAP_SQL=$MYSQL_TMP_DIR/boot.sql;
+
+
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test DEFAULT CHARACTER SET latin1;
+EOF
+
+
+let NEW_CMD = $MYSQLD 
+
+
+
+
+
+
+
+
+
+
+SELECT sys.format_path(NULL);
+
+
+SET @mypath := CONCAT(@@global.basedir, 'logs/binlog.000001');
+
+SELECT sys.format_path(@mypath);
+
+
+SET @mypath := CONCAT(@@global.datadir, 'foo/bar.foo');
+
+SELECT sys.format_path(@mypath);
+
+
+SET @mypath := CONCAT(@@global.tmpdir, '/foo/bar.foo');
+
+SELECT sys.format_path(@mypath);
+
+
+SET @mypath := CONCAT(@@global.innodb_data_home_dir, '/foo/bar.ibd');
+
+SELECT sys.format_path(@mypath);
+
+
+SET @mypath := CONCAT(@@global.innodb_log_group_home_dir, '/
+
+SELECT sys.format_path(@mypath);
+
+
+SET @mypath := CONCAT(@@global.innodb_undo_directory, '/undo0');
+
+SELECT sys.format_path(@mypath);
+
+
+SELECT sys.format_path('/foo/bar/baz.foo');
+
+
+let $restart_parameters=;
+
+
+
+
+
+

@@ -1,0 +1,164 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while($i>0)
+{
+  while($j>0)
+  {
+    if ($j == 3)
+    {
+      
+      
+    }
+
+    if ($j == 2)
+    {
+      
+      
+    }
+
+    if ($j == 1)
+    {
+      
+      
+    }
+
+    
+    if ($i == 1)
+    {
+      
+      
+    }
+
+    
+    if ($i == 2)
+    {
+      
+      
+    }
+
+    
+    if ($i == 3)
+    {
+      
+      
+    }
+
+    
+    if ($i == 4)
+    {
+      
+      
+    }
+
+    
+    
+
+    
+    
+    
+
+    
+  }
+  
+}
+
+
+
+
+
+
+SET GLOBAL binlog_transaction_compression_level_zstd = 0;
+SELECT @@global.binlog_transaction_compression_level_zstd;
+
+SET SESSION binlog_transaction_compression_level_zstd = 0;
+SELECT @@session.binlog_transaction_compression_level_zstd;
+
+
+SET GLOBAL binlog_transaction_compression_level_zstd = 23;
+SELECT @@global.binlog_transaction_compression_level_zstd;
+
+SET SESSION binlog_transaction_compression_level_zstd = 23;
+SELECT @@session.binlog_transaction_compression_level_zstd;
+
+
+
+
+
+CREATE USER user1;
+
+
+
+
+SET GLOBAL binlog_transaction_compression_level_zstd = 10;
+
+
+
+GRANT SYSTEM_VARIABLES_ADMIN ON *.* TO user1@'%';
+
+SET GLOBAL binlog_transaction_compression_level_zstd= 10;
+
+
+DROP USER user1;
+
+
+
+
+
+BEGIN;
+
+
+
+SET SESSION binlog_transaction_compression_level_zstd=11;
+
+
+SET GLOBAL binlog_transaction_compression_level_zstd=11;
+
+
+SET PERSIST binlog_transaction_compression_level_zstd=11;
+
+
+SET PERSIST_ONLY binlog_transaction_compression_level_zstd=11;
+
+ROLLBACK;
+
+
+
+
+
+RESET PERSIST;
+
+
+
+

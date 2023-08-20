@@ -1,0 +1,45 @@
+
+
+
+
+source include/not_valgrind.inc;
+source include/not_crashrep.inc;
+source include/have_debug.inc;
+
+
+CALL mtr.add_suppression("\\[ERROR\\] .* Unable to read page \\[page id: space=.*, page number=.*\\] into the buffer pool after 100 attempts");
+CALL mtr.add_suppression("\\[ERROR\\] .* Database page corruption on disk or a failed");
+CALL mtr.add_suppression("\\[ERROR\\] .* Assertion failure: buf0buf\.cc:[0-9]+:ib::fatal triggered");
+CALL mtr.add_suppression("\\[ERROR\\] .* Trying to do I/O to a tablespace which exists without an \.ibd data file");
+CALL mtr.add_suppression("\\[ERROR\\] .* trying to read page \\[page id: space=.*, page number=.*\\] in nonexisting or being-dropped tablespace");
+
+
+CREATE TABLE t1(c1 INT);
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG='+d,ib_create_table_fail_disk_full';
+
+
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+DROP TABLE t1;

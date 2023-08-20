@@ -1,0 +1,102 @@
+
+
+
+
+
+
+SET @global_saved_tmp =  @@global.offline_mode;
+
+
+
+
+let $user_count= `SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST
+  WHERE USER != 'event_scheduler'`;
+
+
+
+
+
+CREATE USER 'user1'@'localhost';
+CREATE USER 'user2'@'localhost';
+CREATE USER 'user3'@'localhost';
+
+
+
+
+
+SET GLOBAL offline_mode = ON;
+
+
+
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+
+SET GLOBAL offline_mode = ON;
+
+
+let $count_sessions= $user_count;
+
+
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+
+
+
+
+
+
+
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+SET GLOBAL offline_mode = OFF;
+
+
+
+
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+
+
+
+SET GLOBAL offline_mode = OFF;
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+
+
+
+
+
+
+
+
+
+
+SELECT @user_count;
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+
+SET GLOBAL offline_mode = ON;
+
+
+let $count_sessions= 1 + $user_count;
+
+
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+
+
+
+
+
+
+
+
+let $count_sessions= $user_count;
+
+
+DROP USER 'user1'@'localhost';
+DROP USER 'user2'@'localhost';
+DROP USER 'user3'@'localhost';
+
+
+SET @@global.offline_mode = @global_saved_tmp;

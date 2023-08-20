@@ -1,0 +1,256 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @transaction_isolation_global_orig = @@global.transaction_isolation;
+SET GLOBAL transaction_isolation= 'READ-COMMITTED';
+SET @transaction_isolation_session_orig = @@global.transaction_isolation;
+SET SESSION transaction_isolation= 'READ-COMMITTED';
+
+
+
+SET @transaction_isolation_global_orig = @@global.transaction_isolation;
+SET GLOBAL transaction_isolation= 'READ-COMMITTED';
+SET @transaction_isolation_session_orig = @@global.transaction_isolation;
+SET SESSION transaction_isolation= 'READ-COMMITTED';
+
+
+
+
+
+CREATE TABLE t1 (a INT PRIMARY KEY);
+INSERT INTO t1 VALUES (10),(20);
+
+
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG='d,group_replication_before_message_broadcast';
+BEGIN;
+UPDATE t1 set a= 1 where a= 10;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+UPDATE t1 SET a=3 WHERE a=10;
+DELETE FROM t1 where a=20;
+COMMIT;
+
+
+
+
+
+SET DEBUG_SYNC='now SIGNAL waiting';
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+UPDATE t1 set a= 30 where a= 3;
+
+
+
+
+
+
+BEGIN;
+UPDATE t1 SET a=10 WHERE a=3;
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM t1;
+SET @@GLOBAL.DEBUG='d,group_replication_before_message_broadcast';
+BEGIN;
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UPDATE t1 SET a=1 where a=10;
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now SIGNAL waiting';
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL transaction_isolation= @transaction_isolation_global_orig;
+SET SESSION transaction_isolation= @transaction_isolation_session_orig;
+
+SET DEBUG_SYNC='RESET';
+
+
+
+
+SET GLOBAL transaction_isolation= @transaction_isolation_global_orig;
+SET SESSION transaction_isolation= @transaction_isolation_session_orig;
+
+DROP TABLE t1;
+
+

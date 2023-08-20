@@ -1,0 +1,172 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create user user2@localhost identified by 'user2';
+grant all on *.* to user2@localhost;
+
+
+
+
+
+
+
+ DROP SCHEMA if EXISTS mysqlxplugin;
+ CREATE SCHEMA mysqlxplugin DEFAULT CHARSET='utf8';
+ USE mysqlxplugin;
+
+ CREATE TABLE categories (
+ CategoryID int NOT NULL AUTO_INCREMENT,
+ CategoryName varchar(100),
+ CategoryDescription varchar(200),
+ CategoryIMEI tinyint,	  
+ CategoryDecimal decimal(5,2),
+ PRIMARY key (CategoryID)
+ );
+
+ INSERT INTO categories(CategoryID, CategoryName, CategoryDescription, CategoryIMEI, CategoryDecimal)
+ VALUES
+ (1,'Sports','Sports related category',1,235.15),
+ (2,'Entertaiment','Entertaiment related category',2,235.15),
+ (3, 'Home','Home related category',3,235.15),
+ (4, 'Kitchen','Kitchen related category',4,235.15);
+
+
+ UPDATE categories SET CategoryName = 'Sports Update' where CategoryID =1;
+
+
+ UPDATE categories SET CategoryIMEI = 110 where CategoryID = 1;
+
+
+ UPDATE categories SET CategoryDecimal = 613.47 where CategoryID =1;
+
+
+
+ UPDATE categories SET 
+ CategoryName='"Quotes"', 
+ CategoryDescription='Quote Categories', 
+ CategoryIMEI = 3, 
+ CategoryDecimal = 235.15 
+ WHERE CategoryID = 3;
+
+
+ UPDATE categories SET 
+ CategoryName=NULL, 
+ CategoryDescription=NULL, 
+ CategoryIMEI = NULL, 
+ CategoryDecimal = NULL
+ WHERE CategoryID = 4;
+
+
+ UPDATE categories SET CategoryDecimal = 999.99
+ WHERE CategoryID = 3;
+
+ UPDATE categories SET CategoryDecimal = -999.99
+ WHERE CategoryID = 3;
+
+
+ UPDATE categories SET CategoryIMEI = 127
+ WHERE CategoryID = 4;
+
+ UPDATE categories SET CategoryIMEI = -128
+ WHERE CategoryID = 4;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE mysqlxplugin;
+
+
+
+
+
+
+
+ UPDATE categories SET CategoryNoExist = 2 where CategoryID =1;
+
+
+
+
+
+
+ UPDATE categories set CategoryIMEI = 'TinyInt' WHERE CategoryID = 2;
+
+
+
+
+ UPDATE categories set CategoryDecimal = 'Decimal' WHERE CategoryID = 2;
+
+
+
+
+
+
+ UPDATE categories SET CategoryDecimal = 1000.00 WHERE CategoryID = 3;
+
+
+
+
+ UPDATE categories SET CategoryDecimal = -1000.00 WHERE CategoryID = 3;
+
+
+
+
+ UPDATE categories SET CategoryIMEI = 128 WHERE CategoryID = 4;
+
+
+
+
+ UPDATE categories SET CategoryIMEI = -129 WHERE CategoryID = 4;
+
+
+
+
+
+UPDATE categories_no_exist set CategoryIMEI = 'TinyInt' WHERE CategoryID = 2;
+
+
+
+
+
+
+
+ DROP SCHEMA if EXISTS mysqlxplugin;
+ DROP USER user2@localhost;
+
+EOF
+
+
+
+
+

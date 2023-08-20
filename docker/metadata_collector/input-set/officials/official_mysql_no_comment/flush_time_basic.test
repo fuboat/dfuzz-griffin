@@ -1,0 +1,60 @@
+SET @start_global_value = @@global.flush_time;
+
+
+
+
+select @@global.flush_time;
+
+select @@session.flush_time;
+show global variables like 'flush_time';
+show session variables like 'flush_time';
+
+select * from performance_schema.global_variables where variable_name='flush_time';
+select * from performance_schema.session_variables where variable_name='flush_time';
+
+
+
+
+
+set global flush_time=1;
+select @@global.flush_time;
+
+set session flush_time=1;
+
+
+
+
+
+SET global flush_time = DEFAULT;
+SELECT @@global.flush_time;
+
+
+
+
+
+SET @@global.flush_time = -1024;
+SELECT @@global.flush_time;
+
+
+
+
+
+set global flush_time=1.1;
+
+set global flush_time=1e1;
+
+set global flush_time="foo";
+
+set global flush_time=" ";
+
+
+
+
+
+
+set global flush_time=0;
+select @@global.flush_time;
+set global flush_time=cast(-1 as unsigned int);
+select @@global.flush_time;
+
+SET @@global.flush_time = @start_global_value;

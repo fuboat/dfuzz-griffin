@@ -1,0 +1,71 @@
+
+
+
+
+
+
+
+
+
+
+let HELP_VERBOSE_OUTPUT= $MYSQL_TMP_DIR/server.out;
+let HVARGS= 
+
+
+
+
+
+
+
+
+
+
+
+
+  use strict;
+  use File::Basename;
+  use Config;
+  use File::Spec;
+
+  my $binary= $ENV{'MYSQLD'};
+  
+  my $bindir= dirname($binary);
+  my $binary= basename($binary);
+  
+  chdir("$bindir/..") || die "Cannot chdir to $bindir/..; $!";
+
+  my $relbindir= basename($bindir);
+  
+  my $exe= File::Spec->catfile($relbindir, $binary);
+  my $syscmd= "$exe $ENV{'HVARGS'}";
+  
+
+  (system($syscmd) == 0) || die "system($syscmd) failed: $!";
+EOF
+
+
+
+
+
+
+
+
+  use strict;
+  use File::Basename;
+  use Config;
+
+  
+  my $binary= $ENV{'MYSQLD'};
+  my $bindir= dirname($binary);
+  $binary= basename($binary);
+  chdir("$bindir/..") || die "Cannot chdir to $bindir/..; $!";
+
+  
+  $ENV{'PATH'}="$bindir$Config{'path_sep'}$ENV{'PATH'}";
+  
+  my $syscmd= "$binary $ENV{'HVARGS'}";
+  
+  (system($syscmd) == 0) || die "system($syscmd) failed: $!";
+EOF
+
+

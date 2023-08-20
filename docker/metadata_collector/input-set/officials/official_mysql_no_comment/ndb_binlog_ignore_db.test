@@ -1,0 +1,84 @@
+
+
+reset master;
+
+
+
+
+
+
+create database mysqltest;
+use mysqltest;
+create table t1 (a int primary key, b int) engine=ndb;
+insert into t1 values (1, 1);
+
+use test;
+insert into mysqltest.t1 values(2,2);
+
+
+
+drop database mysqltest;
+
+
+reset master;
+use mysql;
+
+
+create table invisible(a int primary key) engine=myisam;
+insert into invisible values (1);
+insert into invisible values (2);
+delete from invisible;
+drop table invisible;
+
+
+
+
+
+create table invisible(a int primary key) engine=ndb;
+insert into invisible values (1);
+insert into invisible values (2);
+delete from invisible;
+drop table invisible;
+
+
+
+
+
+
+insert into ndb_binlog_index values (12, 'F', 23, 0, 0, 0, 0, 3, 44, 55, 66, 'H');
+insert into ndb_binlog_index values (20, 'G', 23, 0, 0, 0, 0, 5, 44, 55, 77, 'I');
+
+delete from ndb_binlog_index;
+
+
+
+
+
+create database test2;
+use test2;
+
+create table t1 (a int primary key) engine=ndb;
+
+insert into t1 values (1);
+insert into t1 values (2);
+
+delete from t1;
+
+drop table t1;
+
+drop database test2;
+
+
+use test;
+create table raw_binlog_rows (txt varchar(1000));
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+
+select count(1) > 0 from raw_binlog_rows where txt like '%ndb_apply_status%';
+
+drop table raw_binlog_rows;
+

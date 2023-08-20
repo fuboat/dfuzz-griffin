@@ -1,0 +1,91 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (col1 POINT, col2 POINT SRID 4326) ENGINE = MyISAM;
+
+CREATE TABLE t1 (col1 POINT, col2 POINT SRID 2000) ENGINE = MyISAM;
+
+INSERT INTO t1(col1, col2)
+  VALUES (ST_GeomFromText('POINT(0 0)'),
+          ST_GeomFromText('POINT(0 0)', 2000));
+
+INSERT INTO t1(col1, col2)
+  VALUES (ST_GeomFromText('POINT(1 1)', 2000),
+          ST_GeomFromText('POINT(1 1)', 2000));
+
+
+
+
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.ST_GEOMETRY_COLUMNS;
+
+SELECT ST_SRID(col1) AS no_srid, ST_SRID(col2) AS srid_2000 FROM t1;
+
+
+
+
+DELETE FROM t1;
+
+ALTER TABLE t1 CHANGE COLUMN col1 col1 POINT SRID 2000;
+ALTER TABLE t1 CHANGE COLUMN col2 col2 POINT SRID 0;
+
+INSERT INTO t1(col1, col2)
+  VALUES (ST_GeomFromText('POINT(0 0)', 2000),
+          ST_GeomFromText('POINT(0 0)', 0));
+
+INSERT INTO t1(col1, col2)
+  VALUES (ST_GeomFromText('POINT(1 1)', 2000),
+          ST_GeomFromText('POINT(1 1)', 0));
+
+SELECT * FROM INFORMATION_SCHEMA.ST_GEOMETRY_COLUMNS;
+
+
+
+
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.ST_GEOMETRY_COLUMNS;
+
+SELECT ST_SRID(col1) AS srid_2000, ST_SRID(col2) AS srid_0 FROM t1;
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+

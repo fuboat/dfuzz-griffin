@@ -1,0 +1,39 @@
+
+
+
+
+call mtr.add_suppression("Error during SSL handshake");
+
+
+
+
+SHOW STATUS LIKE 'ssl_cipher';
+
+EOF
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT 1 FROM performance_schema.global_status WHERE variable_name='mysqlx_port' AND variable_value!='';
+
+
+exec $MYSQLXTEST
+  -u root
+  
+  
+  
+
+
+
+
+
+
+
+
+
+

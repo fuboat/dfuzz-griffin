@@ -1,0 +1,61 @@
+
+
+
+
+
+select @@global.host_cache_size;
+
+
+select @@session.host_cache_size;
+
+show global variables like 'host_cache_size';
+
+show session variables like 'host_cache_size';
+
+
+select * from performance_schema.global_variables
+  where variable_name='host_cache_size';
+
+select * from performance_schema.session_variables
+  where variable_name='host_cache_size';
+
+
+
+
+
+
+set global host_cache_size=1;
+select @@global.host_cache_size;
+
+set global host_cache_size=12;
+select @@global.host_cache_size;
+
+set global host_cache_size=0;
+select @@global.host_cache_size;
+
+set global host_cache_size=65536;
+select @@global.host_cache_size;
+
+
+set session host_cache_size=1;
+
+
+set global host_cache_size=-1;
+select @@global.host_cache_size;
+
+set global host_cache_size=-1024;
+select @@global.host_cache_size;
+
+set global host_cache_size=65537;
+select @@global.host_cache_size;
+
+set global host_cache_size=100000;
+select @@global.host_cache_size;
+
+set global host_cache_size=4294967295;
+select @@global.host_cache_size;
+
+
+set global host_cache_size=123;
+select @@global.host_cache_size;
+

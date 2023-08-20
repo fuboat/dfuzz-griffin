@@ -1,0 +1,53 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+STOP SLAVE;
+
+
+let $master_host= query_get_value(SHOW SLAVE STATUS, Master_Host, 1);
+
+
+
+
+error ER_WRONG_ARGUMENTS;
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="";
+
+
+let $master_host= query_get_value(SHOW SLAVE STATUS, Master_Host, 1);
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="foo";
+
+
+let $master_host= query_get_value(SHOW SLAVE STATUS, Master_Host, 1);
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="127.0.0.1";
+let $master_host= query_get_value(SHOW SLAVE STATUS, Master_Host, 1);
+
+
+
+START SLAVE;
+
+

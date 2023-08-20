@@ -1,0 +1,113 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $date_to_restore=`SELECT password_last_changed from mysql.user where user='mysql.session'`;
+let $date_to_restore_priv=`SELECT timestamp from mysql.tables_priv where user='mysql.session'`;
+USE test;
+CREATE TABLE test.tmp_user AS SELECT * FROM mysql.user;
+INSERT INTO tmp_user SELECT * FROM mysql.user;
+
+CREATE TABLE tmp_global_grants AS SELECT * FROM mysql.global_grants;
+INSERT INTO tmp_global_grants SELECT * FROM mysql.global_grants;
+
+DROP USER "mysql.session"@"localhost";
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TRUNCATE TABLE mysql.user;
+INSERT IGNORE INTO mysql.user SELECT * FROM tmp_user;
+DROP TABLE tmp_user;
+
+TRUNCATE TABLE mysql.global_grants;
+INSERT IGNORE INTO mysql.global_grants SELECT * FROM tmp_global_grants;
+DROP TABLE tmp_global_grants;
+
+
+
+
+INSERT IGNORE INTO mysql.db VALUES ('localhost', 'performance_schema', 'mysql.session','Y','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N');
+
+
+FLUSH PRIVILEGES;
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("There was an error when trying to access the server with user: mysql.session.*");
+call mtr.add_suppression("Failed to establish an internal server connection to execute plugin operations");
+call mtr.add_suppression("It was not possible to establish a connection to server SQL service");
+call mtr.add_suppression("On plugin shutdown it was not possible to reset the server read mode settings.");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+

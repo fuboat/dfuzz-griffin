@@ -1,0 +1,97 @@
+
+
+
+
+
+
+
+
+
+
+TRUNCATE TABLE performance_schema.events_statements_summary_by_digest;
+
+
+
+
+select 1 from expect_unary;
+
+select +1 from expect_unary;
+
+select -1 from expect_unary;
+
+select ++++++++++++++++++++++++++++++++++++++++++++++++1 from expect_unary;
+
+select 
+
+
+select 0+1 from expect_binary;
+
+select 0-1 from expect_binary;
+
+select 0 ++++++++++++++++++++++++++++++++++++++++++++++++1 from expect_binary;
+
+select 0 
+
+
+insert into expect_full_reduce values (0, 0, 0);
+
+insert into expect_full_reduce values (0, 0, -1);
+
+insert into expect_full_reduce values (0, 0, +1);
+
+insert into expect_full_reduce values (0, -1, 0);
+
+insert into expect_full_reduce values (0, -1, -1);
+
+insert into expect_full_reduce values (0, -1, +1);
+
+insert into expect_full_reduce values (0, +1, 0);
+
+insert into expect_full_reduce values (0, +1, -1);
+
+insert into expect_full_reduce values (0, +1, +1);
+
+insert into expect_full_reduce values (-1, 0, 0);
+
+insert into expect_full_reduce values (-1, 0, -1);
+
+insert into expect_full_reduce values (-1, 0, +1);
+
+insert into expect_full_reduce values (-1, -1, 0);
+
+insert into expect_full_reduce values (-1, -1, -1);
+
+insert into expect_full_reduce values (-1, -1, +1);
+
+insert into expect_full_reduce values (-1, +1, 0);
+
+insert into expect_full_reduce values (-1, +1, -1);
+
+insert into expect_full_reduce values (-1, +1, +1);
+
+insert into expect_full_reduce values (+1, 0, 0);
+
+insert into expect_full_reduce values (+1, 0, -1);
+
+insert into expect_full_reduce values (+1, 0, +1);
+
+insert into expect_full_reduce values (+1, -1, 0);
+
+insert into expect_full_reduce values (+1, -1, -1);
+
+insert into expect_full_reduce values (+1, -1, +1);
+
+insert into expect_full_reduce values (+1, +1, 0);
+
+insert into expect_full_reduce values (+1, +1, -1);
+
+insert into expect_full_reduce values (+1, +1, +1);
+
+
+select a-b, a+b, -a, -b, +a, +b from expect_unchanged;
+
+
+
+SELECT SCHEMA_NAME, DIGEST_TEXT, COUNT_STAR
+  FROM performance_schema.events_statements_summary_by_digest;
+

@@ -1,0 +1,76 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET foreign_key_checks=0;
+
+
+
+
+CREATE TABLE child_table (c1 INT PRIMARY KEY,
+                          FOREIGN KEY (c1) REFERENCES parent_table(c1));
+
+
+
+
+
+INSERT INTO child_table VALUES(1);
+
+
+
+CREATE TABLE parent_table (c1 INT PRIMARY KEY);
+
+
+
+
+
+INSERT INTO child_table VALUES(2);
+
+
+
+SET foreign_key_checks=1;
+
+
+
+
+
+
+INSERT INTO child_table VALUES(3);
+
+
+
+
+INSERT INTO parent_table VALUES(3);
+INSERT INTO child_table VALUES(3);
+
+
+
+DROP TABLE child_table;
+DROP TABLE parent_table;
+
+

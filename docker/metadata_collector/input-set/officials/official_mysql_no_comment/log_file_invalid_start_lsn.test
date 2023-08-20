@@ -1,0 +1,49 @@
+
+
+
+
+
+let $tmp_dir = $MYSQLTEST_VARDIR/tmp;
+let MYSQLD_DATADIR = $tmp_dir/log_invalid_file;
+let MYSQLD_ERROR_LOG = $tmp_dir/my_restart.err;
+let MYSQLD_EXTRA_ARGS = ;
+let SEARCH_FILE = $MYSQLD_ERROR_LOG;
+
+
+
+
+perl;
+    require 'include/ib_redo_log_files.inc';
+    my $fpath = '';
+    for my $f (log_get_non_tmp_files()) {
+        $fpath = $f;
+        last;
+    }
+    open my $fh, '+<:raw', $fpath or die "open failed: $!\n";
+    seek $fh, 8+7, 0;
+    syswrite($fh, 123, 1) == 1 or die "write failed: $!\n";
+    close $fh or die "close failed: $!\n";
+EOF
+
+
+
+
+let SEARCH_PATTERN = Invalid redo log header checksum;
+
+
+let MYSQLD_EXTRA_ARGS = 
+
+
+
+
+let SEARCH_PATTERN = The redo log file .* has invalid start_lsn;
+
+
+
+
+
+
+let MYSQLD_ARGS=;
+let MYSQLD_EXTRA_ARGS=;
+let MYSQLD_DATADIR=;
+let MYSQLD_ERROR_LOG=;

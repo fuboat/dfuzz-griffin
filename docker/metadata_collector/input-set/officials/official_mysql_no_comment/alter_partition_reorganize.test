@@ -1,0 +1,109 @@
+
+let $t3_table_options = MAX_ROWS=333333;
+
+
+
+
+
+
+
+
+
+ALTER TABLE t1
+  algorithm=inplace,
+  reorganize partition;
+ALTER TABLE t1
+  algorithm=copy,
+  reorganize partition;
+ALTER TABLE t1
+  algorithm=default,
+  reorganize partition;
+
+
+
+
+
+
+set @@ndb_allow_copying_alter_table = 0;
+ALTER TABLE t1
+  reorganize partition;
+set @@ndb_allow_copying_alter_table = default;
+
+
+
+
+
+ALTER TABLE t1
+  reorganize partition;
+
+
+
+
+
+
+if (!`select LOCATE("max_rows=", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't3'`)
+{
+  die t3 has not MAX_ROWS set;
+}
+
+
+ALTER TABLE t3
+  algorithm=inplace,
+  reorganize partition;
+
+
+
+
+
+if (!`select LOCATE("max_rows=", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't3'`)
+{
+  die t3 has not MAX_ROWS set;
+}
+
+ALTER TABLE t3
+  reorganize partition;
+
+
+
+
+
+if (!`select LOCATE("max_rows=", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't3'`)
+{
+  die t3 has not MAX_ROWS set;
+}
+
+set @@ndb_allow_copying_alter_table = 0;
+ALTER TABLE t3
+  algorithm=copy,
+  reorganize partition;
+set @@ndb_allow_copying_alter_table = default;
+
+
+
+
+
+if (!`select LOCATE("max_rows=", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't3'`)
+{
+  die t3 has not MAX_ROWS set;
+}
+
+set @@ndb_allow_copying_alter_table = 0;
+
+ALTER TABLE t3
+  reorganize partition;
+set @@ndb_allow_copying_alter_table = default;
+
+
+
+
+
+
+

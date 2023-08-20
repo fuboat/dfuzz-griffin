@@ -1,0 +1,59 @@
+
+
+
+
+
+
+
+
+disable_query_log;
+call mtr.add_suppression("handler error HA_ERR_UNSUPPORTED");
+call mtr.add_suppression("NDB Replica: Configuration with number of replication sources = .* is not supported when applying to Ndb");
+call mtr.add_suppression(".*Worker 1 failed executing transaction.*");
+call mtr.add_suppression(".*coordinator and worker threads are stopped.*");
+enable_query_log;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table t1 (a int) engine=ndb;
+insert into t1 values(1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table t1;
+
+
+
+
+
+

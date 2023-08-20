@@ -1,0 +1,335 @@
+
+
+
+
+call mtr.add_suppression("NDB: Failed to drop fk");
+call mtr.add_suppression("NDB: Failed to list dependent objects for table");
+
+
+
+
+
+
+
+
+
+SET SESSION debug="+d,ndb_metadata_compare_skip";
+
+
+create table t4(id int primary key, val int) engine=ndb;
+insert into t4 values (1,1), (2,2), (3,3), (4,4), (5,5);
+
+set @save_debug = @@session.debug;
+
+SET SESSION debug="+d,early_trans_timeout";
+
+delete from t4 where id > 0;
+SET SESSION debug=@save_debug;
+
+drop table t4;
+
+
+create table t4(id int primary key, val int) engine=ndb;
+insert into t4 values (1,1), (2,2), (3,3), (4,4), (5,5);
+
+set @save_debug = @@session.debug;
+
+SET SESSION debug="+d,early_trans_timeout";
+
+
+
+delete ignore from t4 where id > 0;
+SET SESSION debug=@save_debug;
+
+drop table t4;
+
+
+create table t4(id int primary key, val int) engine=ndb;
+insert into t4 values (1,1), (2,2), (3,3), (4,4), (5,5);
+
+set @save_debug = @@session.debug;
+
+SET SESSION debug="+d,early_trans_timeout";
+
+update t4 set val = 0 where id > 0;
+SET SESSION debug=@save_debug;
+
+drop table t4;
+
+
+
+
+
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+create table t1(id int primary key, val int)engine=ndb;
+show warnings;
+
+SET SESSION debug=@save_debug;
+
+
+create table t2(id int primary key, val int)engine=ndb;
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+drop table t2;
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t2;
+
+
+create table t3(id int primary key, val int)engine=ndb;
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+create unique index val_unq on t3(val);
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t3;
+
+
+create table t4(id int primary key, val int, unique key val_unq(val))engine=ndb;
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+drop index val_unq on t4;
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t4;
+
+
+create table t1(id int primary key, val int)engine=ndb;
+
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+alter table t1 add partition partitions 2;
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t1;
+
+
+create table t1(id int primary key, val int) engine=ndb;
+create table t2(id int primary key, id2 int, constraint t2_fk foreign key(id2) references t1(id))engine=ndb;
+
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+alter table t2 algorithm=inplace, drop foreign key t2_fk;
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t2;
+drop table t1;
+
+create logfile group lg1 add undofile 'undo1.dat' engine=ndb;
+create tablespace ts1 add datafile 'data1.dat' use logfile group lg1 engine=ndb;
+
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+alter tablespace ts1 drop datafile 'data1.dat';
+show warnings;
+
+SET SESSION debug=@save_debug;
+
+
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+alter logfile group lg1 add undofile 'undo2.dat' engine=ndb;
+show warnings;
+
+SET SESSION debug=@save_debug;
+alter tablespace ts1 drop datafile 'data1.dat';
+drop tablespace ts1;
+drop logfile group lg1 engine=ndb;
+
+
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+create table t1(id int primary key, val int)engine=ndb;
+show warnings;
+
+SET SESSION debug=@save_debug;
+
+
+create table t1(id int primary key, val int) engine=ndb;
+
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+alter table t1 add partition partitions 2;
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t1;
+
+
+create table t1(id int primary key, val int) engine=ndb;
+
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+drop table t1;
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t1;
+
+
+create table t1(id int primary key, val int) engine=ndb;
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+create unique index val_unq on t1(val);
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t1;
+
+
+create table t1(id int primary key, val int, unique key val_unq(val))engine=ndb;
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+drop index val_unq on t1;
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t1;
+
+
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+create logfile group lg1 add undofile 'undo1.dat' engine=ndb;
+show warnings;
+
+SET SESSION debug=@save_debug;
+
+
+create logfile group lg1 add undofile 'undo1.dat' engine=ndb;
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+drop logfile group lg1 engine=ndb;
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop logfile group lg1 engine=ndb;
+
+
+create table t1(id int primary key, val int) engine=ndb;
+create table t2(id int primary key, val int) engine=ndb;
+
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+alter table t2 add constraint foreign key (id) references t1(id);
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t2;
+drop table t1;
+
+
+create table t1(id int primary key, val int) engine=ndb;
+create table t2(id int primary key, id2 int, constraint t2_fk foreign key(id2) references t1(id))engine=ndb;
+
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+alter table t2 algorithm=inplace, drop foreign key t2_fk;
+
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t2;
+drop table t1;
+
+
+create logfile group lg1 add undofile 'undo1.dat' engine=ndb;
+create tablespace ts1 add datafile 'data1.dat' use logfile group lg1 engine=ndb;
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+alter tablespace ts1 add datafile 'data2.dat';
+show warnings;
+
+SET SESSION debug=@save_debug;
+alter tablespace ts1 drop datafile 'data1.dat';
+drop tablespace ts1;
+drop logfile group lg1 engine=ndb;
+
+
+create logfile group lg1 add undofile 'undo1.dat' engine=ndb;
+create tablespace ts1 add datafile 'data1.dat' use logfile group lg1 engine=ndb;
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+alter tablespace ts1 drop datafile 'data1.dat';
+show warnings;
+
+SET SESSION debug=@save_debug;
+alter tablespace ts1 drop datafile 'data1.dat';
+drop tablespace ts1;
+drop logfile group lg1 engine=ndb;
+
+
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+create table t1(id int primary key, val int) engine=ndb;
+show warnings;
+
+SET SESSION debug=@save_debug;
+
+
+create table t1(id int primary key, val int) engine=ndb;
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_dictsignal_timeout";
+
+drop table if exists t1;
+show warnings;
+
+SET SESSION debug=@save_debug;
+drop table t1;
+
+
+create table t1(id int primary key, val int unique) engine=ndb;
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_simulate_nodefail";
+
+show create table t1;
+show warnings;
+SET SESSION debug=@save_debug;
+drop table t1;
+
+
+create table t1(id int primary key, val int) engine=ndb;
+insert into t1 values(1,1), (2,2), (3,3), (4,4), (5,5);
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_start_transaction_fail";
+
+update t1 set val = 11111 where id > 0;
+show warnings;
+SET SESSION debug=@save_debug;
+drop table t1;
+
+

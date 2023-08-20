@@ -1,0 +1,93 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(i INT PRIMARY KEY);
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+INSERT INTO t1 values (1);
+
+
+
+
+
+CALL mtr.add_suppression("Could not execute Write_rows event on table test.t1");
+CALL mtr.add_suppression("The applier thread execution was aborted. Unable to process more transactions, this member will now leave the group.");
+CALL mtr.add_suppression("Fatal error during execution on the Applier process of Group Replication. The server will now leave the group.");
+CALL mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+CALL mtr.add_suppression("Skipping leave operation: concurrent attempt to leave the group is on-going.");
+CALL mtr.add_suppression("The slave coordinator and worker threads are stopped");
+SET sql_log_bin=1;
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL "group_replication_applier";
+DROP TABLE t1;
+

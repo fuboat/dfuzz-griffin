@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.ssl_cert);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.ssl_cert=1;
+
+
+SELECT COUNT(@@GLOBAL.ssl_cert);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.ssl_cert = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='ssl_cert';
+
+
+
+SELECT COUNT(@@GLOBAL.ssl_cert);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='ssl_cert';
+
+
+
+
+
+
+
+
+
+SELECT @@ssl_cert = @@GLOBAL.ssl_cert;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@ssl_cert);
+
+
+
+SELECT COUNT(@@local.ssl_cert);
+
+
+
+SELECT COUNT(@@SESSION.ssl_cert);
+
+
+SELECT COUNT(@@GLOBAL.ssl_cert);
+
+
+
+SELECT ssl_cert;
+
+
+

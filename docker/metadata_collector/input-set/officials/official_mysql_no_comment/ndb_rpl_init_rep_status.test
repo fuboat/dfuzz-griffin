@@ -1,0 +1,83 @@
+
+
+
+
+
+
+
+reset master;
+stop slave;
+
+
+
+use test;
+create table t1 (a int primary key, b int) engine=ndb;
+
+insert into t1 values (1,1);
+
+
+
+select * from mysql.ndb_apply_status;
+
+
+set @slave_server_id:= @@server_id;
+select @slave_server_id;
+
+reset slave;
+start slave;
+
+
+
+
+select server_id from mysql.ndb_apply_status order by server_id;
+
+
+
+drop table test.t1;
+stop slave;
+reset slave;
+insert into mysql.ndb_apply_status values (@slave_server_id, 111, 'Fictional log', 222, 333);
+start slave;
+
+
+
+
+select server_id from mysql.ndb_apply_status order by server_id;
+
+
+drop table test.t1;
+
+
+stop slave;
+
+reset slave;
+
+
+
+set @other_local_server_id=@slave_server_id+1;
+set @other_remote_server_id=@slave_server_id+2;
+insert into mysql.ndb_apply_status values (@slave_server_id, 111, 'Fictional log', 222, 333);
+insert into mysql.ndb_apply_status values (@other_local_server_id, 222, 'Fictional log', 222, 333);
+insert into mysql.ndb_apply_status values (@other_remote_server_id, 444, 'Fictional log', 222, 333);
+
+let $local_server_ids = `select @other_local_server_id`;
+
+
+start slave;
+
+
+
+
+select server_id from mysql.ndb_apply_status order by server_id;
+
+
+
+stop slave;
+CHANGE REPLICATION SOURCE TO IGNORE_SERVER_IDS= ();
+start slave;
+
+drop table test.t1;
+sync_slave_with_master;
+
+
+

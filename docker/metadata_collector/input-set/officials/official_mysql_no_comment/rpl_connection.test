@@ -1,0 +1,25 @@
+
+
+
+
+
+
+
+
+call mtr.add_suppression(".*Invalid .* username when attempting to connect to the master server.*");
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER= '', SOURCE_PASSWORD= '';
+START SLAVE;
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER= 'root', SOURCE_PASSWORD= '';
+START SLAVE;
+
+

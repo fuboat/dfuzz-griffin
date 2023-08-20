@@ -1,0 +1,1182 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+XA START 'test1';
+INSERT INTO t1 VALUES (10);
+XA END 'test1';
+XA PREPARE 'test1';
+XA ROLLBACK 'test1';
+SELECT * FROM t1;
+
+
+XA START 'test2';
+
+XA START 'test-bad';
+INSERT INTO t1 VALUES (20);
+
+XA PREPARE 'test2';
+XA END 'test2';
+XA PREPARE 'test2';
+XA COMMIT 'test2';
+SELECT * FROM t1;
+
+
+XA START 'testa','testb';
+INSERT INTO t1 VALUES (30);
+
+
+COMMIT;
+
+XA END 'testa','testb';
+
+
+BEGIN;
+
+CREATE TABLE t2 (a INT);
+
+
+
+
+
+XA START 'testa','testb';
+
+XA START 'testa','testb', 123;
+
+
+XA START 0x7465737462, 0x2030405060, 0xb;
+INSERT INTO t1 VALUES (40);
+XA END 'testb',' 0@P`',11;
+XA PREPARE 'testb',0x2030405060,11;
+
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (42);
+COMMIT WORK;
+
+
+XA RECOVER;
+
+
+
+XA PREPARE 'testa','testb';
+
+
+XA RECOVER;
+
+
+XA COMMIT 'testb',0x2030405060,11;
+
+XA ROLLBACK 'testa','testb';
+
+
+
+XA COMMIT 'testb',0x2030405060,11;
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(a INT, b INT, c VARCHAR(20), PRIMARY KEY(a));
+INSERT INTO t1 VALUES (1, 1, 'a');
+INSERT INTO t1 VALUES (2, 2, 'b');
+
+
+
+
+
+XA START 'a','b';
+UPDATE t1 SET c = 'aa' WHERE a = 1;
+
+XA START 'a','c';
+UPDATE t1 SET c = 'bb' WHERE a = 2;
+
+
+
+
+
+UPDATE t1 SET c = 'aa' WHERE a = 1;
+
+SELECT COUNT(*) FROM t1;
+
+XA END 'a','c';
+XA ROLLBACK 'a','c';
+
+
+
+
+XA START 'a','c';
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+CREATE TABLE t1(a INT);
+XA START 'x';
+SET SESSION autocommit=0;
+INSERT INTO t1 VALUES(1);
+
+SET SESSION autocommit=1;
+SELECT @@autocommit;
+INSERT INTO t1 VALUES(1);
+XA END 'x';
+XA COMMIT 'x' ONE PHASE;
+DROP TABLE t1;
+SET SESSION autocommit=1;
+
+
+
+
+
+XA START 'a';
+XA END 'a';
+XA ROLLBACK 'a';
+XA START 'a';
+XA END 'a';
+XA ROLLBACK 'a';
+
+
+
+
+
+XA START 'a';
+XA END 'a';
+XA PREPARE 'a';
+XA COMMIT 'a';
+
+XA START 'a';
+XA END 'a';
+XA PREPARE 'a';
+XA COMMIT 'a';
+
+
+
+
+CREATE TABLE t1(a INT, KEY(a));
+INSERT INTO t1 VALUES(1),(2);
+
+
+
+BEGIN;
+UPDATE t1 SET a=3 WHERE a=1;
+
+
+BEGIN;
+UPDATE t1 SET a=4 WHERE a=2;
+
+
+let $conn_id= `SELECT CONNECTION_ID()`;
+SEND UPDATE t1 SET a=5 WHERE a=2;
+
+
+let $wait_timeout= 2;
+let $wait_condition= SELECT 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+WHERE ID=$conn_id AND STATE='Searching rows for update';
+
+
+
+UPDATE t1 SET a=5 WHERE a=1;
+ROLLBACK;
+
+
+
+REAP;
+ROLLBACK;
+BEGIN;
+UPDATE t1 SET a=3 WHERE a=1;
+
+
+XA START 'xid1';
+UPDATE t1 SET a=4 WHERE a=2;
+
+
+SEND UPDATE t1 SET a=5 WHERE a=2;
+
+
+let $wait_timeout= 2;
+let $wait_condition= SELECT 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+WHERE ID=$conn_id AND STATE='Searching rows for update';
+
+
+
+UPDATE t1 SET a=5 WHERE a=1;
+
+XA END 'xid1';
+XA ROLLBACK 'xid1';
+
+XA START 'xid1';
+XA END 'xid1';
+XA ROLLBACK 'xid1';
+
+
+REAP;
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+XA START 'x';
+XA END 'x';
+
+
+XA END 'x';
+XA PREPARE 'x';
+
+
+XA PREPARE 'x';
+XA ROLLBACK 'x';
+
+
+
+
+
+
+CREATE TABLE t1(a INT, b INT, PRIMARY KEY(a));
+INSERT INTO t1 VALUES (1, 1), (2, 2);
+
+
+XA START 'a';
+UPDATE t1 SET b= 3 WHERE a=1;
+
+
+XA START 'b';
+UPDATE t1 SET b=4 WHERE a=2;
+
+
+
+
+
+
+UPDATE t1 SET b=6 WHERE a=2;
+
+
+XA COMMIT 'a';
+
+
+
+
+XA END 'b';
+XA ROLLBACK 'b';
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+XA START 'a';
+INSERT INTO t1 VALUES (1);
+
+SAVEPOINT savep;
+
+XA END 'a';
+
+SELECT * FROM t1;
+
+INSERT INTO t1 VALUES (2);
+
+SAVEPOINT savep;
+
+SET @a=(SELECT * FROM t1);
+
+XA PREPARE 'a';
+SELECT * FROM t1;
+INSERT INTO t1 VALUES (2);
+SAVEPOINT savep;
+
+
+
+XA COMMIT 'a';
+SELECT * FROM t1;
+
+SET @a=(SELECT * FROM t1);
+UPDATE t1 SET a=1 WHERE a=2;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+CREATE TABLE t2 (a INT) ENGINE=InnoDB;
+INSERT INTO t2 VALUES (1);
+
+START TRANSACTION;
+
+
+DELETE FROM t1;
+
+
+XA START 'xid1';
+
+
+
+SELECT a FROM t2 WHERE a=1 FOR SHARE;
+
+
+
+
+
+
+let $wait_condition=
+  SELECT COUNT(*) = 1 FROM information_schema.innodb_trx
+  WHERE trx_query = 'SELECT a FROM t1 WHERE a=1 FOR UPDATE' AND
+  trx_operation_state = 'starting index read' AND
+  trx_state = 'LOCK WAIT';
+
+
+
+SELECT a FROM t2 WHERE a=1 FOR UPDATE;
+
+
+
+
+
+
+XA COMMIT 'xid1';
+
+
+
+COMMIT;
+
+
+
+XA START 'xid1';
+
+XA END 'xid1';
+XA PREPARE 'xid1';
+XA ROLLBACK 'xid1';
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+XA START 0xABCDEF1234567890, 0x01, 0x02 ;
+XA END 0xABCDEF1234567890, 0x01, 0x02 ;
+XA PREPARE 0xABCDEF1234567890, 0x01, 0x02 ;
+
+XA RECOVER convert xid;
+XA ROLLBACK 0xABCDEF1234567890, 0x01, 0x02 ;
+
+
+
+XA START 0x4142434445, 0x46, 0x02 ;
+XA END 0x4142434445, 0x46, 0x02 ;
+XA PREPARE 0x4142434445, 0x46, 0x02 ;
+
+XA RECOVER;
+XA ROLLBACK 0x4142434445, 0x46, 0x02 ;
+
+
+call mtr.add_suppression("Found 1 prepared XA transactions");
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT) ENGINE=INNODB;
+XA START 'xid1';
+INSERT INTO t1 VALUES (1);
+XA END 'xid1';
+
+
+
+
+
+SELECT * FROM t1;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+SET SESSION autocommit=0;
+START TRANSACTION;
+
+XA START 'xid1';
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+XA START 'xid1' RESUME;
+
+
+
+
+
+
+
+
+
+XA START 'xid1';
+XA END 'xid1';
+XA START 'xid1' RESUME;
+XA END 'xid1';
+
+
+
+
+
+
+
+
+
+
+
+
+
+XA START 'xid1';
+XA END 'xid1';
+
+XA START 'xid2' RESUME;
+
+
+
+
+
+
+
+
+
+
+XA START 'xid1';
+
+XA END 'xid1' SUSPEND;
+XA END 'xid1';
+
+
+
+
+
+
+
+
+
+
+
+
+XA START 'xid1';
+
+XA END 'xid2';
+XA END 'xid1';
+
+
+
+
+
+
+
+
+
+
+
+XA START 'xid1';
+
+XA ROLLBACK 'xid1';
+XA END 'xid1';
+
+
+
+
+
+
+
+
+
+
+
+XA START 'xid1';
+XA END 'xid1';
+
+XA PREPARE 'xid2';
+
+
+
+
+
+
+
+
+
+
+XA START 'xid1';
+XA END 'xid1';
+XA PREPARE 'xid1';
+
+XA ROLLBACK 'xid2';
+XA ROLLBACK 'xid1';
+
+
+
+
+CREATE TABLE t1(i INT);
+INSERT INTO t1 VALUES (1);
+SET SESSION autocommit = OFF;
+XA START 'xid3';
+INSERT INTO t1 VALUES (2);
+XA END 'xid3';
+XA PREPARE 'xid3';
+
+
+XA ROLLBACK 'xid3';
+
+XA START 'xid4';
+INSERT INTO t1 VALUES (3);
+XA END 'xid4';
+XA PREPARE 'xid4';
+
+INSERT INTO t1 VALUES (4);
+
+
+XA COMMIT 'xid4';
+ROLLBACK WORK;
+
+
+XA COMMIT 'xid4';
+SELECT * FROM t1 ORDER BY i;
+SET SESSION autocommit = DEFAULT;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+XA START '1', 0x01, 18446744073709551615;
+
+
+
+
+
+
+
+
+SET SESSION lock_wait_timeout=1;
+CREATE TABLE asd (a INT);
+XA START 'test1';
+INSERT INTO asd VALUES (1);
+XA END 'test1';
+
+
+FLUSH TABLE WITH READ LOCK;
+
+
+
+XA PREPARE 'test1';
+SHOW ERRORS;
+
+UNLOCK TABLES;
+
+
+XA START 'test1';
+INSERT INTO asd VALUES (1);
+XA END 'test1';
+XA PREPARE 'test1';
+
+FLUSH TABLES WITH READ LOCK;
+
+
+
+XA ROLLBACK 'test1';
+SHOW ERRORS;
+
+XA RECOVER;
+
+
+XA COMMIT 'test1';
+SHOW ERRORS;
+
+XA RECOVER;
+
+UNLOCK TABLES;
+
+XA ROLLBACK 'test1';
+
+XA RECOVER;
+DROP TABLE asd;
+
+
+
+
+
+
+
+
+
+
+
+
+XA RECOVER;
+
+
+
+
+
+
+CREATE USER u1;
+GRANT XA_RECOVER_ADMIN ON *.* TO u1;
+
+CREATE USER u2;
+
+XA START 'xid1';
+XA END 'xid1';
+XA PREPARE 'xid1';
+
+
+
+
+
+
+
+XA RECOVER;
+
+
+
+
+
+
+
+XA RECOVER;
+SHOW WARNINGS;
+
+
+
+
+
+
+
+
+
+
+XA RECOVER;
+XA COMMIT 'xid1';
+
+
+
+
+
+
+XA START 'xid2';
+XA END 'xid2';
+XA PREPARE 'xid2';
+
+XA RECOVER;
+SHOW WARNINGS;
+
+
+XA COMMIT 'xid2';
+
+
+
+
+DROP USER u1, u2;
+
+
+
+CREATE USER u1;
+GRANT SUPER ON *.* TO u1;
+SHOW GRANTS FOR u1;
+
+
+XA START 'xid1';
+XA END 'xid1';
+XA PREPARE 'xid1';
+
+
+XA RECOVER;
+XA COMMIT 'xid1';
+
+
+
+
+
+DROP USER u1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+XA START 'xid1';
+XA END 'xid1';
+XA PREPARE 'xid1';
+
+
+
+
+
+
+SET autocommit = 0;
+XA RECOVER;
+
+
+
+XA COMMIT 'xid1';
+
+
+
+
+
+
+
+XA START 'xid1';
+XA END 'xid1';
+XA PREPARE 'xid1';
+
+
+
+
+
+
+SET autocommit = 0;
+XA RECOVER;
+
+
+
+XA ROLLBACK 'xid1';
+SET autocommit = DEFAULT;
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT) ENGINE=INNODB;
+XA START X'1A2B3C4D5E6F',X'F6E5D4C3B2A1',12345;
+INSERT INTO t1 VALUES (1);
+XA END X'1A2B3C4D5E6F',X'F6E5D4C3B2A1',12345;
+XA PREPARE X'1A2B3C4D5E6F',X'F6E5D4C3B2A1',12345;
+
+
+
+
+XA ROLLBACK X'1A2B3C4D5E6F',X'F6E5D4C3B2A1',2;
+XA RECOVER CONVERT XID;
+XA ROLLBACK X'1A2B3C4D5E6F',X'F6E5D4C3B2A1',12345;
+DROP TABLE t1;
+
+
+
+
+
+CREATE TEMPORARY TABLE temp1(i INT);
+XA START 'xa1';
+
+INSERT INTO temp1 VALUES (1),(2),(3);
+XA END 'xa1';
+XA ROLLBACK 'xa1';
+
+XA START 'xa2';
+
+CREATE TEMPORARY TABLE temp2(i INT);
+XA END 'xa2';
+XA ROLLBACK 'xa2';
+
+XA START 'xa3';
+
+SELECT * FROM temp1;
+XA END 'xa3';
+XA ROLLBACK 'xa3';
+
+
+INSERT INTO temp1 VALUES (1),(2),(3);
+XA START 'xa3_';
+
+DROP TEMPORARY TABLE temp1;
+XA END 'xa3_';
+XA ROLLBACK 'xa3_';
+
+DROP TEMPORARY TABLE temp1;
+
+
+XA START 'xa4';
+
+SET SESSION xa_detach_on_prepare=OFF;
+XA END 'xa4';
+XA ROLLBACK 'xa4';
+
+
+CREATE TABLE t1(c1 VARCHAR(128));
+
+
+
+
+connect(xc1,localhost,root,,);
+XA START 'xa1';
+INSERT INTO t1 VALUES ('Inserted by xa1');
+XA END 'xa1';
+XA PREPARE 'xa1';
+XA ROLLBACK 'xa1';
+SELECT * FROM t1;
+
+
+
+
+
+
+
+XA START 'xa2';
+INSERT INTO t1 VALUES ('Inserted by xa2');
+XA END 'xa2';
+XA PREPARE 'xa2';
+XA COMMIT 'xa2';
+
+
+
+
+
+
+
+XA START 'xa5';
+INSERT INTO t1 VALUES ('Inserted by xa5');
+XA END 'xa5';
+XA PREPARE 'xa5';
+SELECT * FROM t1;
+XA COMMIT 'xa5';
+
+
+
+
+SELECT * FROM t1;
+
+
+
+XA START 'xa6';
+INSERT INTO t1 VALUES ('Inserted by xa6');
+XA END 'xa6';
+XA PREPARE 'xa6';
+INSERT INTO t1 VALUES ('Inserted after prepare');
+SELECT * FROM t1;
+XA COMMIT 'xa6';
+
+
+
+
+SELECT * FROM t1;
+
+
+
+XA START 'xa7';
+INSERT INTO t1 VALUES ('Inserted by xa7');
+XA END 'xa7';
+XA PREPARE 'xa7';
+CREATE TABLE t2(i INT);
+INSERT INTO t2 VALUES (1), (2), (3);
+ALTER TABLE t2 ADD COLUMN j INT;
+INSERT INTO t2 VALUES (4,4),(5,5);
+XA COMMIT 'xa7';
+
+
+
+
+SELECT * FROM t1;
+SELECT * FROM t2;
+DROP TABLE t2;
+
+
+
+XA START 'xa8';
+INSERT INTO t1 VALUES ('Inserted by xa8');
+XA END 'xa8';
+XA PREPARE 'xa8';
+SET SESSION autocommit = OFF;
+BEGIN WORK;
+INSERT INTO t1 VALUES ('Inserted by normal transaction');
+ROLLBACK WORK;
+XA COMMIT 'xa8';
+
+
+
+
+SELECT * FROM t1;
+
+
+
+SET SESSION autocommit=OFF;
+
+XA START 'xa10';
+INSERT INTO t1 VALUES ('Inserted by xa10');
+XA END 'xa10';
+XA PREPARE 'xa10';
+SAVEPOINT s1;
+INSERT INTO t1 VALUES ('Inserted in savepoint s1');
+ROLLBACK TO s1;
+INSERT INTO t1 VALUES ('Inserted by normal transaction');
+COMMIT WORK;
+XA COMMIT 'xa10';
+
+
+
+
+SELECT * FROM t1;
+
+
+
+XA START 'xa11';
+INSERT INTO t1 VALUES ('Inserted by xa11');
+XA END 'xa11';
+XA PREPARE 'xa11';
+HANDLER t1 OPEN;
+HANDLER t1 READ FIRST;
+HANDLER t1 close;
+XA COMMIT 'xa11';
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+
+XA START 'xa3';
+INSERT INTO t1 VALUES ('Inserted by xa3');
+XA END 'xa3';
+XA PREPARE 'xa3';
+SELECT object_type, object_name, lock_type, lock_duration, lock_status
+FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+
+XA ROLLBACK 'xa3';
+
+SELECT * FROM t1;
+SELECT object_type, object_name, lock_type, lock_duration, lock_status
+FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+
+
+
+
+
+
+
+
+
+connect(xc4,localhost,root,,);
+XA START 'xa4';
+INSERT INTO t1 VALUES ('Inserted by xa4');
+XA END 'xa4';
+XA PREPARE 'xa4';
+SELECT object_type, object_name, lock_type, lock_duration, lock_status
+FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+
+XA COMMIT 'xa4';
+
+SELECT * FROM t1;
+SELECT object_type, object_name, lock_type, lock_duration, lock_status
+FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+CREATE TABLE t1(d VARCHAR(128));
+INSERT INTO t1 VALUES ('Row 1'), ('Row 2');
+
+
+
+XA START 'xa3';
+SELECT * FROM t1;
+XA END 'xa3';
+XA PREPARE 'xa3';
+XA START 'xa3x';
+SELECT d FROM t1;
+XA END 'xa3x';
+XA PREPARE 'xa3x';
+
+
+
+
+
+
+
+
+XA ROLLBACK 'xa3';
+XA COMMIT 'xa3x';
+DROP TABLE t1;
+
+
+CREATE USER xau;
+
+
+SET xa_detach_on_prepare = OFF;
+
+
+
+
+GRANT GROUP_REPLICATION_ADMIN ON *.* TO xau;
+
+
+
+SET xa_detach_on_prepare = OFF;
+
+
+
+
+GRANT SESSION_VARIABLES_ADMIN ON *.* TO xau;
+
+SET xa_detach_on_prepare = OFF;
+
+
+
+
+DROP USER xau;
+
+
+
+
+
+CREATE TABLE t7(i INT);
+connect(con7,localhost,root,,);
+XA START 'xa7';
+INSERT INTO t7 VALUES (1),(2),(3);
+XA END 'xa7';
+XA PREPARE 'xa7';
+
+
+
+
+
+
+XA RECOVER;
+
+
+
+XA RECOVER;
+XA ROLLBACK 'xa7';
+SELECT * FROM t7;
+DROP TABLE t7;
+
+
+
+CREATE TABLE t8(i INT);
+INSERT INTO t8 VALUES (1),(2),(3);
+connect(con8,localhost,root,,);
+XA START 'xa8';
+SELECT * FROM t8;
+XA END 'xa8';
+XA PREPARE 'xa8';
+
+
+
+
+
+
+XA RECOVER;
+
+
+
+XA RECOVER;
+
+XA ROLLBACK 'xa8';
+DROP TABLE t8;
+
+

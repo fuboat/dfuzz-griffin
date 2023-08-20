@@ -1,0 +1,56 @@
+
+
+
+
+
+
+
+
+
+
+create table t2 (a int key) engine=ndb;
+
+
+alter table t2 rename t1;
+
+
+reset master;
+
+
+
+
+
+
+
+
+connection server2;
+
+
+connection server1;
+
+
+insert into t1 values(1);
+
+
+select * from t1;
+
+
+
+
+PURGE MASTER LOGS TO 'binlog.000002';
+
+
+
+
+drop table t1;
+
+
+
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+
+
+
+connection server2;
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");

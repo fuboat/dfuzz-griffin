@@ -1,0 +1,128 @@
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_ddl_threads = 1;
+CREATE TABLE t1(col1 INT PRIMARY KEY, col2 int, col3 varchar(64), col4 BLOB);
+
+CREATE TABLE t2(col1 INT PRIMARY KEY, col2 int, col3 varchar(64), col4 BLOB)
+ENCRYPTION = 'Y';
+
+CREATE UNDO TABLESPACE undo_02 ADD DATAFILE 'undo_02.ibu';
+
+ALTER UNDO TABLESPACE undo_02 SET INACTIVE;
+
+
+
+
+SET DEBUG_SYNC = 'clone_state_transit_file_copy SIGNAL start_ddl WAIT_FOR resume_clone_file';
+SET DEBUG_SYNC = 'clone_page_copy SIGNAL start_ddl_inplace WAIT_FOR resume_clone_page';
+
+
+connect (con1,localhost,root,,);
+
+
+connect (con2,localhost,root,,);
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now SIGNAL resume_clone_file';
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl_inplace';
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now SIGNAL resume_clone_page';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t2;
+
+
+
+
+
+
+SET DEBUG_SYNC = 'RESET';
+
+
+UNINSTALL PLUGIN clone;
+
+SET GLOBAL innodb_ddl_threads = default;
+

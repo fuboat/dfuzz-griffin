@@ -1,0 +1,160 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create database alter_db1 charset utf8mb4;
+create table alter_db1.t1 (a int);
+
+create database drop_db1;
+create database drop_db2;
+create table drop_db2.t1(a int) engine ndb;
+create database drop_db3;
+create table drop_db3.t1(a int);
+
+create database restore_db1;
+create table restore_db1.t1(a int) engine ndb;
+create database restore_db2 charset latin1;
+create table restore_db2.t1(a int) engine ndb;
+create database restore_db3 charset latin1;
+create table restore_db3.t1(a int) engine ndb;
+
+
+
+
+drop database restore_db1;
+drop database restore_db2;
+
+
+
+
+
+
+
+wait
+EOF
+
+
+
+
+
+
+
+
+
+
+
+create database create_db;
+
+create table create_db.t1(a int) engine ndb;
+create table create_db.t2(a int);
+
+
+alter database alter_db1 charset latin1;
+
+create database alter_db2 charset utf8mb4;
+alter database alter_db2 charset latin1;
+
+
+drop database drop_db1;
+drop database drop_db2;
+drop database drop_db3;
+
+
+drop database restore_db3;
+
+
+
+
+
+
+
+
+restart
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+show create database create_db;
+
+show tables from create_db;
+show create table create_db.t1;
+
+show create table create_db.t2;
+
+
+show create database alter_db1;
+
+show create database alter_db2;
+
+
+
+
+show create database drop_db1;
+
+show create database drop_db2;
+
+show create database drop_db3;
+
+
+call mtr.add_suppression("Database 'drop_db3' has tables. Skipped dropping it");
+
+
+
+show create database restore_db1;
+show create table restore_db1.t1;
+
+
+
+show create database restore_db2;
+show create table restore_db2.t1;
+
+
+
+
+show create database restore_db3;
+show create table restore_db3.t1;
+
+
+call mtr.add_suppression("Database 'restore_db3' has tables. Skipped dropping it");
+
+
+
+
+
+
+drop table create_db.t2;
+
+drop table drop_db3.t1;
+
+drop database create_db;
+drop database alter_db1;
+drop database alter_db2;
+drop database drop_db3;
+drop database restore_db1;
+drop database restore_db2;
+drop database restore_db3;
+
+
+

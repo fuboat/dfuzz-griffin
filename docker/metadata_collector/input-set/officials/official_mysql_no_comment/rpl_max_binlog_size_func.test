@@ -1,0 +1,42 @@
+source include/have_log_bin.inc;
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+SET @saved_max_binlog_size= @@global.max_binlog_size;
+SET @@global.max_binlog_size = 4096;
+CREATE TABLE t1(a CHAR(5));
+
+
+let $a = 50;
+
+while ($a){
+INSERT INTO t1 VALUES ('mysql');
+dec $a;
+}
+
+SELECT COUNT(*) FROM t1;
+
+
+let $MYSQLD_DATADIR=`select @@datadir`;
+
+
+
+
+
+SET @@global.max_binlog_size= @saved_max_binlog_size;
+
+DROP TABLE t1;
+
+
+
+
+

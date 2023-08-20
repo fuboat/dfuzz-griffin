@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+let $count_sessions= 1;
+
+
+call mtr.add_suppression("Plugin mysqlx reported: .*Could not open internal MySQL session.");
+call mtr.add_suppression("Plugin mysqlx reported: ..: Error initializing session for connection: Too many connections");
+call mtr.add_suppression("Plugin mysqlx reported: .Kill client: 1040 Too many connections.");
+
+
+SET GLOBAL MAX_CONNECTIONS=3;
+SET GLOBAL MYSQLX_MAX_CONNECTIONS=30;
+CREATE USER xuser@localhost IDENTIFIED BY 'xuser_pwd';
+SHOW GRANTS FOR xuser@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+SET @@GLOBAL.MAX_CONNECTIONS= DEFAULT;
+SET @@GLOBAL.MYSQLX_MAX_CONNECTIONS= DEFAULT;
+DROP USER xuser@localhost;
+
+

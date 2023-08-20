@@ -1,0 +1,112 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.thread_handling);
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.thread_handling=1;
+
+
+
+SELECT COUNT(@@GLOBAL.thread_handling);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.thread_handling = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='thread_handling';
+
+
+
+SELECT COUNT(@@GLOBAL.thread_handling);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='thread_handling';
+
+
+
+
+
+
+
+
+
+SELECT @@thread_handling = @@GLOBAL.thread_handling;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@thread_handling);
+
+
+
+SELECT COUNT(@@local.thread_handling);
+
+
+
+
+SELECT COUNT(@@SESSION.thread_handling);
+
+
+
+SELECT COUNT(@@GLOBAL.thread_handling);
+
+
+
+SELECT thread_handling;
+
+
+

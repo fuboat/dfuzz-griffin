@@ -1,0 +1,98 @@
+source include/have_debug.inc;
+source include/have_debug_sync.inc;
+source include/have_binlog_format_mixed_or_statement.inc;
+source include/master-slave.inc;
+source include/force_myisam_default.inc;
+source include/have_myisam.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT KEY, c2 INT) ENGINE=InnoDB;
+CREATE TABLE t2 (c1 INT) ENGINE=MyISAM;
+INSERT INTO t1 VALUES(1, 1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+UPDATE t1 SET c2 = 2 WHERE c1 = 1;
+
+
+BEGIN;
+INSERT INTO t1 VALUES(2, 2);
+INSERT INTO t2 VALUES(1);
+UPDATE t1 SET c2 = 3 WHERE c1 = 1;
+COMMIT;
+
+
+
+
+
+
+let $show_statement= SHOW PROCESSLIST;
+let $field= Info;
+let $condition= = 'UPDATE t1 SET c2 = 3 WHERE c1 = 1';
+source include/wait_show_condition.inc;
+
+send STOP SLAVE;
+
+
+ROLLBACK;
+
+
+SET DEBUG_SYNC= 'now SIGNAL signal.continue';
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+
+
+source include/wait_for_slave_to_stop.inc;
+
+
+reap;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/start_slave.inc;
+
+
+DROP TABLE t1, t2;
+
+

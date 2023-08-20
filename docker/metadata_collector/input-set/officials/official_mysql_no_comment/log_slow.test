@@ -1,0 +1,48 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@global.slow_query_log INTO @save_sql;
+
+
+SET @@global.slow_query_log=1;
+
+
+SHOW SESSION STATUS LIKE 'Slow_queries';
+SELECT variable_name,variable_value
+  FROM performance_schema.session_status
+ WHERE variable_name = "Slow_queries";
+
+SET SESSION long_query_time=0;
+
+
+SELECT variable_name,variable_value
+  FROM performance_schema.session_status
+ WHERE variable_name = "Slow_queries";
+
+
+SHOW SESSION STATUS LIKE 'Slow_queries';
+
+
+
+SET @@global.slow_query_log=0;
+
+
+SELECT variable_name,variable_value
+  FROM performance_schema.session_status
+ WHERE variable_name = "Slow_queries";
+
+
+SHOW SESSION STATUS LIKE 'Slow_queries';
+
+SET SESSION long_query_time=DEFAULT;
+SET @@global.slow_query_log=@save_sql;

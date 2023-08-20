@@ -1,0 +1,137 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let GREP_START=`SELECT DATE_FORMAT(CONVERT_TZ(SYSDATE(6),'SYSTEM','UTC'),'%Y%m%d%H%i%s%f');`;
+
+SET @@global.log_error_verbosity=3;
+
+let $log_error_= `SELECT @@GLOBAL.log_error`;
+if($log_error_ == "stderr")
+{
+  let $log_error_ = $MYSQLTEST_VARDIR/log/mysqld.1.err;
+}
+FLUSH LOGS;
+
+
+
+SET @@session.debug="+d,parser_stmt_to_error_log";
+
+
+
+SET @@session.debug="+d,log_error_normalize";
+
+
+SET @@session.debug="+d,parser_stmt_to_error_log_with_system_prio";
+
+SELECT @@global.log_error_services;
+
+
+
+
+SELECT @@syseventlog.tag;
+
+SELECT "*** SWITCHING ERROR LOG TO SYSEVENTLOG ***";
+INSTALL COMPONENT "file://component_log_sink_syseventlog";
+
+
+SELECT @@global.syseventlog.tag;
+
+
+SET @@global.syseventlog.tag="wl9343";
+SELECT @@global.syseventlog.tag;
+
+SET @@global.log_error_services="log_filter_internal; log_sink_internal; log_sink_syseventlog";
+SELECT "logging to syslog";
+
+
+SET @@global.syseventlog.tag="wl9343_2";
+SELECT @@global.syseventlog.tag;
+
+SET @@global.log_error_services="log_filter_internal; log_sink_internal";
+
+SET @@global.syseventlog.tag=DEFAULT;
+SELECT @@global.syseventlog.tag;
+
+
+SET GLOBAL syseventlog.include_pid = OFF;
+
+SET GLOBAL syseventlog.facility = "local1";
+
+
+
+SET PERSIST syseventlog.tag = "wl11828";
+
+
+
+SET @@global.log_error_services=DEFAULT;
+UNINSTALL COMPONENT "file://component_log_sink_syseventlog";
+
+
+
+
+
+
+SELECT @@syseventlog.tag;
+
+RESET PERSIST `syseventlog.tag`;
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@syseventlog.tag;
+
+
+
+
+
+
+
+
+
+SELECT @@syseventlog.tag;
+
+
+SET GLOBAL log_error_services= default;
+
+
+
+
+SET @@session.debug="-d,parser_stmt_to_error_log_with_system_prio";
+SET @@session.debug="-d,parser_stmt_to_error_log";
+SET @@session.debug="-d,log_error_normalize";
+
+
+
+FLUSH ERROR LOGS;
+
+let $restart_parameters = restart:;
+
+
+
+
+
+
+

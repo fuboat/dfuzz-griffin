@@ -1,0 +1,328 @@
+
+
+
+
+
+
+
+
+CREATE DATABASE xtest;
+USE xtest;
+CREATE TABLE `scalar_types`(`number_uint` INTEGER UNSIGNED DEFAULT 10, `number_sint` INTEGER DEFAULT -10, `value_bool` BOOLEAN DEFAULT 0, `value_string` VARCHAR(255) default NULL, `number_float` FLOAT DEFAULT 1.1, `number_double` DOUBLE DEFAULT 2.2, `value_blob` TINYBLOB DEFAULT NULL);
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "INSERT INTO `xtest`.`scalar_types`(`number_sint`, `number_uint`, `value_string`) VALUES(0, ?, 'First inserted row'),(?, 1,'Second inserted row'), (-1, 0,?)"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_UINT
+        v_unsigned_int: 1
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_SINT
+        v_signed_int: -1
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+           value: "\"Thrid\" inserted 'row'"
+        }
+      }
+  }  
+}
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "INSERT INTO `xtest`.`scalar_types`(`number_float`, `number_double`, `value_blob`) VALUES(0.1, ?, 'First inserted blob'),(?, 200.01,'Second inserted blob'), (10.11, 2.2, ?), (111, 222, ?)"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_DOUBLE
+        v_double: 200.01
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_DOUBLE
+        v_double: 10.11
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+           value: "\"Thrid\" inserted 'blob'"
+        }
+      }
+  }  
+  args {
+      type: SCALAR
+      scalar {
+        type: V_NULL
+      }
+  }  
+}
+
+EOF
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xtest`.`scalar_types` WHERE `number_uint`=?"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_UINT
+        v_unsigned_int: 1
+      }
+  }
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xtest`.`scalar_types` WHERE `number_sint`=?"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_SINT
+        v_signed_int: -1
+      }
+  }
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xtest`.`scalar_types` WHERE `value_blob` LIKE ?"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+           value: "%blob%"
+        }
+      }
+  }
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xtest`.`scalar_types` WHERE `value_string` IS ?"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_NULL
+      }
+  }
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xtest`.`scalar_types` WHERE `value_string` LIKE ?"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+        	value: "%inserted 'row%"
+        }
+      }
+  }
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xtest`.`scalar_types` WHERE `number_double` = ?"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_DOUBLE
+        v_double: 2.2
+      }
+  }
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT `number_sint`,? FROM `xtest`.`scalar_types` LIMIT 1" 
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+        	value: "number_sint"
+        }
+      }
+  }
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT `number_sint`,? FROM `xtest`.`scalar_types` LIMIT 1"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+                value: "number_sint"
+        }
+      }
+  }
+  compact_metadata : true
+}
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT `number_sint`,? FROM `xtest`.`scalar_types` LIMIT 1"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+                value: "number_sint"
+        }
+      }
+  }
+  compact_metadata : false
+}
+
+EOF
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xtest`.`scalar_types`"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+        	value: "%inserted 'row%"
+        }
+      }
+  }
+}
+
+
+
+USE `xtest`;
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM ?" 
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+        	value: "scalar_types"
+        }
+      }
+  }
+}
+
+
+EOF
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: %STMT%
+  args {
+    type: SCALAR
+    scalar {
+      type: V_BOOL
+      v_bool: %ARG%
+    }
+  }
+  namespace: 'sql'
+}
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "booleans"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: '{"_id":"001", "active":true, "name":"foo"}'
+        }
+      }
+    }
+  }
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: '{"_id":"002", "active":false, "name":"bar"}'
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+CREATE TABLE xtest.classic(name varchar(32), active BOOLEAN);
+INSERT INTO xtest.classic(name, active) VALUES('foo', true),('bar', false);
+
+
+
+
+EOF
+
+
+
+
+SELECT * FROM `xtest`.`scalar_types`;
+
+
+
+
+
+
+
+
+

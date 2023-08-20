@@ -1,0 +1,889 @@
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "%NAME%"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: %VALUE%
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 1
+  stmt {
+    type: FIND
+    find {
+      collection {
+        name: "data"
+        schema: "xtest"
+      }
+      data_model: DOCUMENT
+      criteria {
+        type: OPERATOR
+        operator {
+          name: "cont_in"
+          param {
+            type: PLACEHOLDER
+            position: 0
+          }
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "array"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+  args {
+    type: SCALAR
+    scalar {
+      type: V_STRING
+      v_string {
+        value: 'cde'
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+  args {
+    type: SCALAR
+    scalar {
+      type: V_UINT
+      v_unsigned_int: 345
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+  args {
+    type: SCALAR
+    scalar {
+      type: V_DOUBLE
+      v_double: 3.4
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+  args {
+    type: SCALAR
+    scalar {
+      type: V_BOOL
+      v_bool: true
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+  args {
+    type: SCALAR
+    scalar {
+      type: V_NULL
+    }
+  }
+}
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 1
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 2
+  stmt {
+    type: FIND
+    find {
+      collection {
+        name: "data"
+        schema: "xtest"
+      }
+      data_model: DOCUMENT
+      criteria {
+        type: OPERATOR
+        operator {
+          name: "cont_in"
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "scalar"
+              }
+            }
+          }
+          param {
+            type: PLACEHOLDER
+            position: 0
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 2
+  args {
+    type: SCALAR
+    scalar {
+      type: V_STRING
+      v_string {
+        value: 'abc'
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 2
+  args {
+    type: SCALAR
+    scalar {
+      type: V_UINT
+      v_unsigned_int: 123
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 2
+  args {
+    type: SCALAR
+    scalar {
+      type: V_DOUBLE
+      v_double: 2.3
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 2
+  args {
+    type: SCALAR
+    scalar {
+      type: V_BOOL
+      v_bool: true
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 2
+  args {
+    type: SCALAR
+    scalar {
+      type: V_NULL
+    }
+  }
+}
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 2
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 3
+  stmt {
+    type: FIND
+    find {
+      collection {
+        name: "data"
+        schema: "xtest"
+      }
+      data_model: DOCUMENT
+      criteria {
+        type: OPERATOR
+        operator {
+          name: "not_cont_in"
+          param {
+            type: PLACEHOLDER
+            position: 0
+          }
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "array"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+  args {
+    type: SCALAR
+    scalar {
+      type: V_STRING
+      v_string {
+        value: 'cde'
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+  args {
+    type: SCALAR
+    scalar {
+      type: V_UINT
+      v_unsigned_int: 345
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+  args {
+    type: SCALAR
+    scalar {
+      type: V_DOUBLE
+      v_double: 3.4
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+  args {
+    type: SCALAR
+    scalar {
+      type: V_BOOL
+      v_bool: true
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+  args {
+    type: SCALAR
+    scalar {
+      type: V_NULL
+    }
+  }
+}
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 3
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 4
+  stmt {
+    type: FIND
+    find {
+      collection {
+        name: "data"
+        schema: "xtest"
+      }
+      data_model: DOCUMENT
+      criteria {
+        type: OPERATOR
+        operator {
+          name: "=="
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "scalar"
+              }
+            }
+          }
+          param {
+            type: OPERATOR operator {
+              name: "cast"
+              param {
+                type: PLACEHOLDER
+                position: 0
+              }
+              param {
+                type : LITERAL
+                  literal { type: V_OCTETS v_octets {value:"JSON"} }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 4
+  args {
+    type: SCALAR
+    scalar {
+      type: V_STRING
+      v_string {
+        value: 'abc'
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 4
+  args {
+    type: SCALAR
+    scalar {
+      type: V_UINT
+      v_unsigned_int: 123
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 4
+  args {
+    type: SCALAR
+    scalar {
+      type: V_DOUBLE
+      v_double: 2.3
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 4
+  args {
+    type: SCALAR
+    scalar {
+      type: V_BOOL
+      v_bool: true
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 4
+  args {
+    type: SCALAR
+    scalar {
+      type: V_NULL
+    }
+  }
+}
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 4
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 5
+  stmt {
+    type: FIND
+    find {
+      collection {
+        name: "data"
+        schema: "xtest"
+      }
+      data_model: DOCUMENT
+      criteria {
+        type: OPERATOR
+        operator {
+          name: "&&"
+          param {
+            type: OPERATOR
+            operator {
+              name: "cont_in"
+              param {
+                type: PLACEHOLDER position: 0
+              }
+              param {
+                type: IDENT
+                identifier {
+                  document_path {
+                    type: MEMBER
+                    value: "array"
+                  }
+                }
+              }
+            }
+          }
+          param {
+            type: OPERATOR
+            operator {
+              name: "!="
+              param {
+                type: IDENT
+                identifier {
+                  document_path {
+                    type: MEMBER
+                    value: "scalar"
+                  }
+                }
+              }
+              param {
+                type: PLACEHOLDER position: 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 5
+  args {
+    type: SCALAR
+    scalar {
+      type: V_STRING
+      v_string {
+        value: 'cde'
+      }
+    }
+  }
+}
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 5
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 6
+  stmt {
+    type: FIND
+    find {
+      collection {
+        name: "data"
+        schema: "xtest"
+      }
+      data_model: DOCUMENT
+      criteria {
+        type: OPERATOR
+        operator {
+          name: "cont_in"
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "scalar"
+              }
+            }
+          }
+          param {
+            type: PLACEHOLDER
+            position: 0
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 6
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '["abc","cde"]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 6
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '[123, 345]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 6
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '[2.3, 3.4]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 6
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '[true, false]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 6
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '[null, null]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 6
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '["abc", 123, 2.3, true, null]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 6
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 7
+  stmt {
+    type: FIND
+    find {
+      collection {
+        name: "data"
+        schema: "xtest"
+      }
+      data_model: DOCUMENT
+      criteria {
+        type: OPERATOR
+        operator {
+          name: "not_cont_in"
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "scalar"
+              }
+            }
+          }
+          param {
+            type: PLACEHOLDER
+            position: 0
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 7
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '["abc","cde"]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 7
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '[123, 345]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 7
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '[2.3, 3.4]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 7
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '[true, false]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 7
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '[null, null]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 7
+  args {
+    type: SCALAR
+    scalar {
+      type: V_OCTETS
+      v_octets {
+        value: '["abc", 123, 2.3, true, null]'
+        content_type: 2
+      }
+    }
+  }
+}
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 7
+}
+
+EOF
+
+CREATE SCHEMA IF NOT EXISTS xtest;
+USE xtest;
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+
+

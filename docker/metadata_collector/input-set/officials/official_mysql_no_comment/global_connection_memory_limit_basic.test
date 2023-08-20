@@ -1,0 +1,30 @@
+
+
+
+
+SELECT @@global.global_connection_memory_limit;
+
+
+SELECT @@session.global_connection_memory_limit;
+
+SET @@global.global_connection_memory_limit = 25666777;
+SELECT @@global.global_connection_memory_limit;
+
+SET @@global.global_connection_memory_limit = -5666777;
+SELECT @@global.global_connection_memory_limit;
+
+SET @@global.global_connection_memory_limit = -1;
+SELECT @@global.global_connection_memory_limit;
+
+SET @@global.global_connection_memory_limit = 0;
+SELECT @@global.global_connection_memory_limit;
+
+SET @@global.global_connection_memory_limit = default;
+
+
+SET @@global.global_connection_memory_limit = NULL;
+SELECT @@global.global_connection_memory_limit;
+
+
+SET @@global.global_connection_memory_limit = 'foo';
+SELECT @@global.global_connection_memory_limit;

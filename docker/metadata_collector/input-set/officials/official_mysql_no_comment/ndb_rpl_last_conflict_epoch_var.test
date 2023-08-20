@@ -1,0 +1,158 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+let $SLAVE_SERVER_ID= `select @@server_id`;
+echo SLAVE_SERVER_ID: $SLAVE_SERVER_ID;
+
+
+
+
+START SLAVE;
+let $MASTER_SERVER_ID= `select @@server_id`;
+echo MASTER_SERVER_ID: $MASTER_SERVER_ID;
+
+
+
+
+
+drop table if exists mysql.ndb_replication;
+CREATE TABLE mysql.ndb_replication
+  (db VARBINARY(63),
+   table_name VARBINARY(63),
+   server_id INT UNSIGNED,
+   binlog_type INT UNSIGNED,
+   conflict_fn VARBINARY(128),
+   PRIMARY KEY USING HASH (db,table_name,server_id))
+  ENGINE=NDB PARTITION BY KEY(db,table_name);
+
+
+
+eval replace into mysql.ndb_replication values
+  ("test", "t1", $SLAVE_SERVER_ID, 7, NULL),
+  ("test", "t1", $MASTER_SERVER_ID, 7, "NDB\$EPOCH()");
+
+
+create table test.t1 (
+  a int primary key,
+  b int,
+  c varchar(2000)) engine=ndb;
+
+insert into test.t1 values (1,1,repeat("B", 1000));
+
+
+
+
+
+stop slave;
+
+
+
+stop slave;
+
+
+update test.t1 set b=2 where a=1;
+
+
+
+begin;
+update test.t1 set b=3 where a=1;
+insert into test.t1 values (2,2,repeat("A", 1000));
+commit;
+
+
+
+
+
+select @master_session_epoch:=Variable_value
+from performance_schema.global_status
+where Variable_name="Ndb_last_commit_epoch_session";
+
+
+
+
+show status like 'ndb_conflict_last_conflict_epoch';
+
+
+start slave;
+
+
+
+
+
+
+
+
+
+select @max_replicated_epoch:=Variable_value
+from performance_schema.global_status
+where Variable_name="Ndb_slave_max_replicated_epoch";
+
+
+
+
+select @max_replicated_epoch+0 < @master_session_epoch+0 as '@max_replicated_epoch < @master_session_epoch';
+
+
+select @conflict_detected_epoch:=Variable_value
+from performance_schema.global_status
+where Variable_name="ndb_conflict_last_conflict_epoch";
+
+
+
+
+select @conflict_detected_epoch+0 != 0 as '@conflict_detected_epoch != 0';
+
+select @conflict_detected_epoch+0 > @max_replicated_epoch+0 as '@conflict_detected_epoch > @max_replicated_epoch';
+
+
+
+
+
+
+start slave;
+
+
+
+
+
+
+
+
+
+
+
+select @max_replicated_epoch:=Variable_value
+from performance_schema.global_status
+where Variable_name="Ndb_slave_max_replicated_epoch";
+
+select @conflict_detected_epoch:=Variable_value
+from performance_schema.global_status
+where Variable_name="ndb_conflict_last_conflict_epoch";
+
+
+
+select @max_replicated_epoch+0 = @conflict_detected_epoch+0 as '@max_replicated_epoch = @conflict_detected_epoch';
+
+
+
+drop table test.t1;
+drop table mysql.ndb_replication;
+
+
+
+
+
+stop slave;
+
+

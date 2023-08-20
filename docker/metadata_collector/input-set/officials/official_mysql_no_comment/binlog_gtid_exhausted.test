@@ -1,0 +1,226 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("An error occurred during flush stage of the commit");
+call mtr.add_suppression("Attempting backtrace. You can use the following information to find out");
+
+
+
+
+SET GLOBAL binlog_error_action=IGNORE_ERROR;
+CREATE TABLE t1 (a INT PRIMARY KEY) ENGINE=InnoDB;
+
+
+RESET MASTER;
+SET GLOBAL gtid_purged = CONCAT(@@GLOBAL.server_uuid, ':1-9223372036854775805');
+INSERT INTO t1 VALUES (1);
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+DROP TABLE t1;
+
+
+CREATE TABLE t1 (a INT PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+
+RESET MASTER;
+
+
+
+SET GLOBAL gtid_purged = CONCAT(@@GLOBAL.server_uuid, ':1-9223372036854775805');
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+SET GLOBAL binlog_error_action=ABORT_SERVER;
+
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+RESET MASTER;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+CREATE TABLE t1(i INT);
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+CREATE TABLE t1(i INT);
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+

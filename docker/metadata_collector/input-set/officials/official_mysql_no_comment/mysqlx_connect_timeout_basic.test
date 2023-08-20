@@ -1,0 +1,40 @@
+
+
+
+
+
+SET @mysqlx_connect_timeout_sav= @@global.mysqlx_connect_timeout;
+
+
+SET GLOBAL mysqlx_connect_timeout=20;
+
+
+SET @@global.mysqlx_connect_timeout=500;
+show variables like 'mysqlx_connect_timeout';
+
+
+
+SET mysqlx_connect_timeout=20;
+
+SET @@local.mysqlx_connect_timeout=20;
+
+SET @@mysqlx_connect_timeout=20;
+
+SET @@session.mysqlx_connect_timeout=20;
+
+SET SESSION mysqlx_connect_timeout=20;
+
+
+SET GLOBAL mysqlx_connect_timeout=0;
+
+SET GLOBAL mysqlx_connect_timeout=1;
+
+
+SET GLOBAL mysqlx_connect_timeout=-4686234;
+
+SET GLOBAL mysqlx_connect_timeout='gduges7';
+
+show variables like 'mysqlx_connect_timeout';
+SET GLOBAL mysqlx_connect_timeout=300;
+
+SET @@global.mysqlx_connect_timeout= @mysqlx_connect_timeout_sav;

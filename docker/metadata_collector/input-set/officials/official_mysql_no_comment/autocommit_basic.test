@@ -1,0 +1,191 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.autocommit;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@autocommit = 0;
+SET @@autocommit = DEFAULT;
+SELECT @@autocommit;
+
+
+
+
+
+
+SET @@autocommit = @start_value;
+SELECT @@autocommit = 1;
+
+
+
+
+
+
+SET @@autocommit = 0;
+SELECT @@autocommit;
+SET @@autocommit = 1;
+SELECT @@autocommit;
+
+
+
+
+
+
+
+
+SET @@autocommit = 2;
+
+SET @@autocommit = -1;
+
+SET @@autocommit = TRUEF;
+
+SET @@autocommit = TRUE_F;
+
+SET @@autocommit = FALSE0;
+
+SET @@autocommit = OON;
+
+SET @@autocommit = ONN;
+
+SET @@autocommit = OOFF;
+
+SET @@autocommit = 0FF;
+
+SET @@autocommit = ' ';
+
+SET @@autocommit = " ";
+
+SET @@autocommit = '';
+
+
+
+
+
+
+
+SET @@global.autocommit = 0;
+SELECT @@global.autocommit;
+SET @@global.autocommit = 1;
+
+
+
+
+
+
+
+
+SELECT IF(@@session.autocommit, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.session_variables 
+WHERE VARIABLE_NAME='autocommit';
+
+
+
+
+
+
+
+SET @@autocommit = 1;
+
+SELECT IF(@@autocommit, "ON", "OFF") = VARIABLE_VALUE
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='autocommit';
+
+
+
+
+
+
+
+SET @@autocommit = OFF;
+SELECT @@autocommit;
+SET @@autocommit = ON;
+SELECT @@autocommit;
+
+
+
+
+
+
+SET @@autocommit = TRUE;
+SELECT @@autocommit;
+SET @@autocommit = FALSE;
+SELECT @@autocommit;
+
+
+
+
+
+
+
+
+SET @@autocommit = 0;
+SELECT @@autocommit = @@local.autocommit;
+SELECT @@local.autocommit = @@session.autocommit;
+SET @@autocommit = 1;
+SELECT @@autocommit = @@local.autocommit;
+SELECT @@session.autocommit = @@autocommit;
+
+
+
+
+
+
+
+SET autocommit = 1;
+SELECT @@autocommit;
+
+SELECT local.autocommit;
+
+SELECT session.autocommit;
+
+SELECT autocommit = @@session.autocommit;
+
+
+
+
+
+
+SET @@global.autocommit = @start_value;
+SELECT @@global.autocommit;
+
+
+
+

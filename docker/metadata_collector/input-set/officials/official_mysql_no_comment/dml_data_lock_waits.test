@@ -1,0 +1,32 @@
+
+
+
+select * from performance_schema.data_lock_waits;
+
+
+select * from performance_schema.data_lock_waits
+  where blocking_thread_id='foo';
+
+
+insert into performance_schema.data_lock_waits
+  set blocking_engine='FOO', blocking_thread_id=1;
+
+
+update performance_schema.data_lock_waits
+  set blocking_thread_id=12 where blocking_engine='foo';
+
+
+delete from performance_schema.data_lock_waits;
+
+
+delete from performance_schema.data_lock_waits
+  where blocking_engine='CYCLE';
+
+
+LOCK TABLES performance_schema.data_lock_waits READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.data_lock_waits WRITE;
+UNLOCK TABLES;
+

@@ -1,0 +1,75 @@
+
+
+
+
+create table t1(id int primary key, val blob) engine=ndb;
+
+
+let $i= 100;
+while ($i)
+{
+  eval INSERT INTO t1 values ($i, REPEAT('$i', 1000));
+  dec $i;
+}
+
+
+
+select count(*) from ndbinfo.logbuffers where log_type like "BACKUP%" and used > 0;
+
+
+
+
+
+select count(*) from ndbinfo.logbuffers where log_type like "BACKUP%";
+
+let $data_buf_usage_before =
+    `select used from ndbinfo.logbuffers
+     where node_id = 1 and log_type like 'BACKUP-DATA'`;
+let $log_buf_usage_before =
+    `select used from ndbinfo.logbuffers
+     where node_id = 1 and log_type like 'BACKUP-LOG'`;
+
+
+if (!$data_buf_usage_before)
+{
+  die The backup data buffer usage should not be zero;
+}
+if (!$log_buf_usage_before)
+{
+  die The backup log buffer usage should not be zero;
+}
+
+update t1 set val = REPEAT('x', 1000) where id < 25;
+
+let $log_buf_usage_after =
+    `select used from ndbinfo.logbuffers
+     where node_id = 1 and log_type like 'BACKUP-LOG'`;
+
+
+if ($log_buf_usage_after == $log_buf_usage_before)
+{
+  die The backup log buffer usage failed to increase when UPDATES were executed;
+}
+
+
+
+
+
+
+
+
+
+
+let $mysql_errno = ER_GET_ERRMSG;
+while($mysql_errno)
+{
+  sleep 1;
+  
+  drop table t1;
+}
+
+
+
+select count(*) from ndbinfo.logbuffers where log_type like "BACKUP%" and used > 0;
+
+

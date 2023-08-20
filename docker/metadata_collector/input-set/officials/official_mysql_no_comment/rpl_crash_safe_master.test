@@ -1,0 +1,210 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+
+
+connection master;
+RESET MASTER;
+
+connection slave;
+
+
+connection master;
+call mtr.add_suppression("Attempting backtrace");
+call mtr.add_suppression("allocated tablespace *., old maximum was 0");
+call mtr.add_suppression("Error in Log_event::read_log_event()");
+call mtr.add_suppression("Buffered warning: Performance schema disabled");
+
+
+
+
+CREATE TABLE t1(a LONGBLOB) ENGINE=INNODB;
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+let $rows= 3;
+WHILE($rows)
+{
+  INSERT INTO t1 (a) VALUES (REPEAT('a',2));
+  dec $rows;
+}
+
+
+
+eval SET SESSION debug=CONCAT(IF(LENGTH('$old_debug') > 0, "$old_debug:", ""), "d,debug,info,enter,return,crash_commit_after_prepare");
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+let $rows= 3;
+WHILE($rows)
+{
+  INSERT INTO t1 (a) VALUES (REPEAT('a',2));
+  dec $rows;
+}
+
+
+
+eval SET SESSION debug=CONCAT(IF(LENGTH('$old_debug') > 0, "$old_debug:", ""), "d,debug,info,enter,return,crash_commit_after_log");
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+DROP TABLE t1;
+
+
+
+connection master;
+
+
+
+CREATE TABLE t1(a LONGBLOB) ENGINE=INNODB;
+
+
+
+BEGIN;
+let $rows= 24;
+WHILE($rows)
+{
+  INSERT INTO t1 (a) VALUES (REPEAT('a',6144));
+  dec $rows;
+}
+
+
+
+eval SET SESSION debug=CONCAT(IF(LENGTH('$old_debug') > 0, "$old_debug:", ""), "d,debug,info,enter,return,half_binlogged_transaction");
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+DROP TABLE t1;
+connection slave;
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 0;

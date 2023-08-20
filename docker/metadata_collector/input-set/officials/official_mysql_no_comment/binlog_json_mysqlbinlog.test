@@ -1,0 +1,49 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+CREATE TABLE t (i INT, j JSON);
+SET @@SESSION.BINLOG_ROW_IMAGE = MINIMAL;
+INSERT INTO t VALUES (1, '{"a" : 1}');
+
+
+
+eval UPDATE t SET j = '$long_json' WHERE i = 1;
+
+UPDATE t SET j = '1' WHERE i = 1;
+DELETE FROM t;
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+

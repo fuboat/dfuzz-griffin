@@ -1,0 +1,52 @@
+SELECT COUNT(@@GLOBAL.innodb_doublewrite_pages);
+
+
+
+
+SET @@GLOBAL.innodb_doublewrite_pages=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_doublewrite_pages);
+
+
+
+
+SELECT @@GLOBAL.innodb_doublewrite_pages = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_doublewrite_pages';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_doublewrite_pages);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_doublewrite_pages';
+
+
+
+SELECT @@innodb_doublewrite_pages = @@GLOBAL.innodb_doublewrite_pages;
+
+
+
+SELECT COUNT(@@innodb_doublewrite_pages);
+
+
+
+SELECT COUNT(@@local.innodb_doublewrite_pages);
+
+
+
+SELECT COUNT(@@SESSION.innodb_doublewrite_pages);
+
+
+SELECT COUNT(@@GLOBAL.innodb_doublewrite_pages);
+
+
+
+SELECT innodb_doublewrite_pages;
+
+
+

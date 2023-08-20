@@ -1,0 +1,100 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@session.default_storage_engine = 'InnoDB';
+
+
+
+
+
+
+
+
+connection master;
+create table t1 (a int, b int generated always as (a+1) virtual);
+show create table t1;
+insert into t1 values (1,default);
+insert into t1 values (2,default);
+select * from t1;
+save_master_pos;
+
+connection slave;
+sync_with_master;
+select * from t1;
+
+connection master;
+drop table t1;
+save_master_pos;
+
+connection slave;
+sync_with_master;
+
+
+
+
+
+
+
+CREATE TABLE gtable (doc JSON);
+INSERT INTO gtable (doc) VALUES
+('{"id": 1, "name": "Omar Bras"}'),
+('{"id": 2, "name": "Omar Mex"}');
+ALTER TABLE gtable ADD COLUMN gtext TEXT GENERATED ALWAYS AS
+(JSON_UNQUOTE(JSON_EXTRACT(doc, '$.name'))) VIRTUAL,
+ADD UNIQUE INDEX name_index (gtext(50));
+UPDATE gtable SET doc=JSON_SET(doc,'$.name',"Omar Argentina") WHERE JSON_EXTRACT(doc, "$.id") = 2;
+INSERT INTO gtable(doc) VALUES (NULL);
+SELECT * FROM gtable;
+UPDATE gtable SET doc= '{ "id": 4, "name": "Omar Ara" }' where doc IS NULL;
+SELECT * FROM gtable ORDER BY gtext;
+UPDATE gtable SET doc= NULL WHERE JSON_EXTRACT(doc, "$.id") = 4;
+SELECT * FROM gtable ORDER BY gtext;
+
+
+SHOW CREATE TABLE gtable;
+
+SELECT * FROM gtable ORDER BY gtext;
+
+
+
+
+
+
+DROP TABLE gtable;
+
+
+
+
+
+
+
+
+
+
+

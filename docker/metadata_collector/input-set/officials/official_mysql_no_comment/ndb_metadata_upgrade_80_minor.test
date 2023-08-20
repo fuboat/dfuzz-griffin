@@ -1,0 +1,100 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $mysqld_name=mysqld.1.1;
+
+
+
+SHOW TABLES;
+
+
+SHOW CREATE TABLE t1;
+
+SELECT * FROM t1;
+SHOW CREATE TABLE t2;
+SELECT * FROM t2;
+SHOW CREATE TABLE t3;
+INSERT INTO t3(c1) VALUES(14);
+
+SELECT * FROM t3;
+SHOW CREATE TABLE t4;
+SELECT * FROM t4;
+SHOW CREATE TABLE t5;
+SELECT * FROM t5;
+
+
+DROP TABLE t1, t2, t3, t4, t5;
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile.dat';
+DROP TABLESPACE ts1;
+DROP LOGFILE GROUP lg1
+  ENGINE NDB;
+

@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("did not acquire snapshot lock");
+
+
+call mtr.add_suppression("did not acquire snapshot lock");
+
+
+CREATE USER IF NOT EXISTS "tx"@"localhost";
+send GRANT NDB_STORED_USER ON *.* TO "tx"@"localhost";
+
+
+CREATE USER IF NOT EXISTS "tx"@"localhost";
+GRANT NDB_STORED_USER ON *.* TO "tx"@"localhost";
+
+
+
+
+SLEEP 1;
+DROP USER "tx"@"localhost";
+
+
+
+

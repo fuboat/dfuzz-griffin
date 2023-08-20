@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+select @@global.lock_order_dependencies;
+
+
+select @@session.lock_order_dependencies;
+
+show global variables like 'lock_order_dependencies';
+
+show session variables like 'lock_order_dependencies';
+
+select * from performance_schema.global_variables
+  where variable_name='lock_order_dependencies';
+
+select * from performance_schema.session_variables
+  where variable_name='lock_order_dependencies';
+
+
+
+
+
+
+set global lock_order_dependencies="foo";
+
+
+set session lock_order_dependencies="foo";
+

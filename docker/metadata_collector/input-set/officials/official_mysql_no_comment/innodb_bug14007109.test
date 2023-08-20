@@ -1,0 +1,38 @@
+
+
+
+
+
+
+
+
+CREATE TABLE bug14007109 (
+	a VARCHAR(512), PRIMARY KEY (a)
+) ENGINE=INNODB STATS_PERSISTENT=1 charset latin1;
+
+BEGIN;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $i=900;
+while ($i) {
+        eval INSERT INTO bug14007109 VALUES (REPEAT(1000+$i, 128));
+        dec $i;
+}
+
+COMMIT;
+
+
+ANALYZE TABLE bug14007109;
+
+DROP TABLE bug14007109;

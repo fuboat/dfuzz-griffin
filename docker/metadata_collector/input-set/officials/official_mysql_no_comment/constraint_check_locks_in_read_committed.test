@@ -1,0 +1,135 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ( $i <= 17 )
+{
+    
+    
+    CREATE TABLE `t1` (
+    `a` tinyint(4) NOT NULL,
+    `b` tinyint(4) NOT NULL,
+    PRIMARY KEY (`b`),
+    UNIQUE KEY `a` (`a`)
+    ) ENGINE=InnoDB;
+    INSERT INTO t1 VALUES
+        ( 0, 0 ),
+        ( 1, 1 ),
+        ( 2, 2 ),
+        ( 3, 3 ),
+        ( 4, 4 );
+
+    
+    SELECT * FROM t1;
+    SET GLOBAL innodb_purge_stop_now = ON;
+
+    DELETE FROM t1 WHERE a=2 AND b=2;
+
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+    BEGIN;
+    
+    
+    if($i == 0){
+        
+        INSERT INTO t1 VALUES (5,5);
+    }
+    if($i == 1){
+        
+        
+        INSERT INTO t1 VALUES (0,5);
+    }
+    if($i == 2){
+        
+        
+        INSERT INTO t1 VALUES (5,0);
+    }
+    if($i == 3){
+        
+        
+        INSERT INTO t1 VALUES (0,0);
+    }
+    if($i == 4){
+        
+        INSERT INTO t1 VALUES (2,5);
+    }
+    if($i == 5){
+        
+        INSERT INTO t1 VALUES (5,2);
+    }
+    if($i == 6){
+        
+        INSERT INTO t1 VALUES (2,2);
+    }
+    if($i == 7){
+        
+        
+        INSERT INTO t1 VALUES (2,0);
+    }
+    if($i == 8){
+        
+        
+        INSERT INTO t1 VALUES (0,2);
+    }
+
+    if($i == 9){
+        
+        REPLACE INTO t1 VALUES (5,5);
+    }
+    if($i == 10){
+        
+        REPLACE INTO t1 VALUES (0,5);
+    }
+    if($i == 11){
+        
+        REPLACE INTO t1 VALUES (5,0);
+    }
+    if($i == 12){
+        
+        REPLACE INTO t1 VALUES (0,0);
+    }
+    if($i == 13){
+        
+        REPLACE INTO t1 VALUES (2,5);
+    }
+    if($i == 14){
+        
+        REPLACE INTO t1 VALUES (5,2);
+    }
+    if($i == 15){
+        
+        REPLACE INTO t1 VALUES (2,2);
+    }
+    if($i == 16){
+        
+        REPLACE INTO t1 VALUES (2,0);
+    }
+    if($i == 17){
+        
+        REPLACE INTO t1 VALUES (0,2);
+    }
+
+    SELECT index_name,lock_type,lock_mode,lock_status,lock_data
+    FROM performance_schema.data_locks
+    WHERE object_schema='test' AND object_name = 't1';
+
+    COMMIT;
+    
+    SELECT * FROM t1;
+    
+    
+    SET GLOBAL innodb_purge_run_now = ON;
+    DROP TABLE t1;
+
+    
+}

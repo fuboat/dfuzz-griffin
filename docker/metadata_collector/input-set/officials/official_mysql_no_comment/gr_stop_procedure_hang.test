@@ -1,0 +1,123 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Transaction cannot be executed while Group Replication is stopping.");
+call mtr.add_suppression("Run function 'before_commit' in plugin 'group_replication' failed");
+SET SESSION sql_log_bin= 1;
+
+
+CREATE TABLE test.t1 (a INT PRIMARY KEY);
+USE test;
+delimiter $$;
+CREATE PROCEDURE insert_into_t1()
+     BEGIN
+     DECLARE x INT;
+     SET x=1;
+     WHILE x<200 DO
+     INSERT INTO t1 VALUES (x);
+     SET x=x+1;
+     END WHILE;
+     end$$
+delimiter ;$$
+
+
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG='d,group_replication_before_commit_hook_wait';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now SIGNAL continue_commit';
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP PROCEDURE insert_into_t1;
+DROP TABLE t1;
+
+
+
+DROP PROCEDURE insert_into_t1;
+DROP TABLE t1;
+
+
+

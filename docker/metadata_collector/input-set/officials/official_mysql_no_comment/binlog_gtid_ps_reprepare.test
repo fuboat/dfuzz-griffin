@@ -1,0 +1,197 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+CREATE TABLE t2 (a INT);
+PREPARE stmt1 FROM 'INSERT INTO t1 VALUES (1)';
+DELIMITER $;
+CREATE PROCEDURE p1 ()
+BEGIN
+  INSERT INTO t2 VALUES(2);
+END
+$
+
+CREATE PROCEDURE p2 ()
+BEGIN
+  EXECUTE stmt1;
+END
+$
+DELIMITER ;$
+
+
+
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:1';
+BEGIN;
+EXECUTE stmt1;
+COMMIT;
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:2';
+TRUNCATE TABLE t1;
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:3';
+
+EXECUTE stmt1;
+
+
+
+
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:4';
+CALL p1();
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:5';
+TRUNCATE TABLE t2;
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:6';
+
+CALL p1();
+
+
+
+
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:7';
+CALL p2();
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:8';
+TRUNCATE TABLE t1;
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:9';
+
+CALL p2();
+
+
+
+
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:10';
+TRUNCATE TABLE t1;
+
+
+
+
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:11';
+
+
+
+EXECUTE stmt1;
+
+INSERT INTO t1 VALUES(10);
+
+
+
+
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:12';
+TRUNCATE TABLE t2;
+
+SET gtid_next = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:13';
+
+
+
+CALL p1;
+
+INSERT INTO t2 VALUES(10);
+
+
+
+SET gtid_next = DEFAULT;
+
+
+
+DEALLOCATE PREPARE stmt1;
+DROP TABLE t1, t2;
+DROP PROCEDURE p1;
+DROP PROCEDURE p2;

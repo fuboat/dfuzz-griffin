@@ -1,0 +1,80 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT KEY) ENGINE=InnoDB;
+
+
+
+
+
+
+
+SET @saved_replica_transaction_retries = @@GLOBAL.replica_transaction_retries;
+SET @saved_innodb_lock_wait_timeout = @@GLOBAL.innodb_lock_wait_timeout;
+SET GLOBAL replica_transaction_retries = 1;
+SET GLOBAL innodb_lock_wait_timeout = 1;
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(1);
+
+
+INSERT INTO t1 VALUES(1);
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression(".*worker thread retried transaction 1 time.*");
+CALL mtr.add_suppression(".*The slave coordinator and worker threads are "
+                         "stopped, possibly leaving data in inconsistent.*");
+
+
+
+
+
+
+
+RESET SLAVE ALL;
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+SET GLOBAL replica_transaction_retries = @saved_replica_transaction_retries;
+SET GLOBAL innodb_lock_wait_timeout = @saved_innodb_lock_wait_timeout;
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_LOG_FILE = "$binlog_file", SOURCE_LOG_POS = $binlog_position,
+     SOURCE_USER='root', SOURCE_HOST='127.0.0.1', SOURCE_PORT=$MASTER_MYPORT;
+
+
+
+DROP TABLE t1;
+

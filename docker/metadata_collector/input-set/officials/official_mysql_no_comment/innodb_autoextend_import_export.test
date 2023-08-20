@@ -1,0 +1,715 @@
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning] .*MY-\\d+.* Cannot calculate statistics for table");
+
+
+
+
+
+let $MYSQLD_DATADIR = `SELECT @@datadir`;
+let $MYSQLD_TMPDIR = `SELECT @@tmpdir`;
+
+CREATE DATABASE db_source;
+USE db_source;
+DELIMITER |;
+CREATE PROCEDURE bulk_insert_source()
+BEGIN
+  DECLARE i INT DEFAULT 1;
+  WHILE i < 500 DO
+    INSERT INTO tsource VALUES(i, repeat('aaaaaa', 10000));
+    SET i = i + 1;
+  END WHILE;
+END
+|
+DELIMITER ;|
+
+CREATE DATABASE db_destination;
+USE db_destination;
+DELIMITER |;
+CREATE PROCEDURE bulk_insert_dest()
+BEGIN
+  DECLARE i INT DEFAULT 1;
+  WHILE i < 500 DO
+    INSERT INTO tsource VALUES(i, repeat('aaaaaa', 10000));
+    SET i = i + 1;
+  END WHILE;
+END
+|
+DELIMITER ;|
+
+
+
+
+
+
+
+
+
+
+
+
+USE db_source;
+CREATE TABLE tsource (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M;
+
+call bulk_insert_source();
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+USE db_destination;
+CREATE TABLE tsource (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M;
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+ALTER TABLE tsource IMPORT TABLESPACE;
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+
+
+USE db_source;
+CREATE TABLE tsource (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M;
+
+call bulk_insert_source();
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+USE db_destination;
+CREATE TABLE tsource (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M;
+
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+
+
+
+
+
+
+
+
+
+USE db_source;
+CREATE TABLE tsource (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 8M;
+
+USE db_destination;
+CREATE TABLE tsource (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4m;
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+ALTER TABLE tsource IMPORT TABLESPACE;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+call bulk_insert_dest();
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+
+
+
+
+
+
+
+
+
+USE db_source;
+CREATE TABLE tsource (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 8M, ENCRYPTION='Y';
+
+call bulk_insert_source();
+
+SELECT COUNT(*) FROM tsource;
+
+USE db_destination;
+CREATE TABLE tsource (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4m, ENCRYPTION='Y';
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+
+
+
+
+
+
+
+
+
+USE db_source;
+CREATE TABLE tsource (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 8M, ENCRYPTION='Y';
+
+call bulk_insert_source();
+
+SELECT COUNT(*) FROM tsource;
+
+USE db_destination;
+CREATE TABLE tsource (c1 INT, c2 TEXT) ENCRYPTION='Y';
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+
+ALTER TABLE tsource IMPORT TABLESPACE;
+DROP TABLE tsource;
+
+
+
+
+
+
+CREATE TABLE tsource (c1 INT, c2 TEXT) ENCRYPTION='Y';
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE db_source;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+call bulk_insert_source();
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+USE db_destination;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 8M
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+
+
+USE db_source;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+call bulk_insert_source();
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+USE db_destination;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 8M
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+
+
+USE db_source;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+call bulk_insert_source();
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+USE db_destination;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 8M
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE db_source;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M, ENCRYPTION='Y'
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+call bulk_insert_source();
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+USE db_destination;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M, ENCRYPTION='Y'
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+
+
+
+
+USE db_source;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M, ENCRYPTION='Y'
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+call bulk_insert_source();
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+USE db_destination;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M, ENCRYPTION='Y'
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+
+
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+DROP TABLE tsource;
+
+
+
+
+
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M, ENCRYPTION='Y'
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+
+
+
+
+USE db_source;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M, ENCRYPTION='Y'
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+call bulk_insert_source();
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+USE db_destination;
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M, ENCRYPTION='Y'
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+
+
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+DROP TABLE tsource;
+
+
+
+
+
+CREATE TABLE tsource(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M, ENCRYPTION='Y'
+  PARTITION BY RANGE(c1) (
+    PARTITION p0 VALUES LESS THAN (250),
+    PARTITION p1 VALUES LESS THAN (600),
+    PARTITION p2 VALUES LESS THAN MAXVALUE);
+
+ALTER TABLE tsource DISCARD TABLESPACE;
+
+USE db_source;
+FLUSH TABLE tsource FOR EXPORT;
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+USE db_destination;
+
+ALTER TABLE tsource IMPORT TABLESPACE;
+
+
+SELECT COUNT(*) FROM tsource;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsource%';
+
+DROP TABLE tsource;
+
+USE db_source;
+DROP TABLE tsource;
+
+
+USE db_source;
+DROP PROCEDURE bulk_insert_source;
+DROP DATABASE db_source;
+
+USE db_destination;
+DROP PROCEDURE bulk_insert_dest;
+DROP DATABASE db_destination;

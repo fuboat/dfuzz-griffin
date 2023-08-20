@@ -1,0 +1,117 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Query execution was interrupted.");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+
+
+CREATE TABLE t1 (f INT) ENGINE= INNODB;
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,dbug.reached_commit';
+
+
+
+
+INSERT INTO t1 VALUES (10);
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR Reached';
+FLUSH TABLES WITH READ LOCK;
+
+SET DEBUG_SYNC= 'now SIGNAL signal.commit_continue';
+
+
+let $wait_condition= SELECT COUNT(*) = 1 FROM information_schema.processlist
+                     WHERE state = "Waiting for commit lock";
+
+
+
+let $sql_thread_id= `SELECT ID FROM information_schema.processlist
+                     WHERE state= "Waiting for commit lock"`;
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,dbug.reached_commit';
+UNLOCK TABLES;
+
+
+if (`SELECT @@GLOBAL.relay_log_info_repository = 'TABLE'`)
+{
+  
+}
+if (`SELECT @@GLOBAL.relay_log_info_repository = 'FILE'`)
+{
+  
+  CREATE TABLE rli_table(rli_info VARCHAR(100));
+  
+  
+  
+  
+  
+  DROP TABLE rli_table;
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+

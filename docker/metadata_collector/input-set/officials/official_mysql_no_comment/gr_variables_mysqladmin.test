@@ -1,0 +1,73 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_ip_allowlist= "AUTOMATIC";
+
+
+
+
+
+
+
+
+
+
+
+perl;
+sub mySubroutine () {
+my $search_file="$ENV{'MYSQLTEST_VARDIR'}/tmp/group_replication_variables_mysqladmin.tmp" or die "SEARCH_FILE not set";
+my $search_pattern="$_[0]";
+my $found=0;
+my $line;
+my @varlist;
+
+open(FILE, "$search_file") or die("Unable to open '$search_file': $!\n");
+my @file_content=<FILE>;
+foreach $line ( @file_content ) {
+    if ( $line =~ /($search_pattern)/ ) {
+        $found= 1;
+	
+	push @varlist,split (/[\|\s]+/,$line)
+    }
+}
+close(FILE);
+print join("\n",@varlist);
+
+if ( ($found == 0) && (not $line =~ m{$search_pattern}) ) {
+    die("
+    }
+}
+
+
+
+
+
+&mySubroutine('group_replication_allow_local_lower_version_join');
+&mySubroutine('group_replication_auto_increment_increment');
+&mySubroutine('group_replication_bootstrap_group');
+&mySubroutine('group_replication_components_stop_timeout');
+&mySubroutine('group_replication_compression_threshold');
+&mySubroutine('group_replication_force_members');
+&mySubroutine('group_replication_ip_allowlist');
+&mySubroutine('group_replication_poll_spin_loops');
+&mySubroutine('group_replication_recovery_complete_at');
+&mySubroutine('group_replication_recovery_reconnect_interval');
+&mySubroutine('group_replication_recovery_retry_count');
+&mySubroutine('group_replication_start_on_boot');
+EOF
+
+
+
+
+

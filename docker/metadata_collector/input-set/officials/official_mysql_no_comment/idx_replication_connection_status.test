@@ -1,0 +1,57 @@
+
+
+
+
+let $select_column = SERVICE_STATE;
+let $table = performance_schema.replication_connection_status;
+
+
+
+
+
+
+source include/stop_slave.inc;
+RESET SLAVE ALL;
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST='localhost', SOURCE_USER='root', SOURCE_PORT=$MASTER_MYPORT, SOURCE_DELAY=2 FOR CHANNEL 'channel_1';
+
+source include/start_slave.inc;
+
+
+select THREAD_ID from performance_schema.replication_connection_status
+  where CHANNEL_NAME = "channel_1"
+  into @tid;
+
+
+
+
+
+
+let $column_count = 1;
+let $col1 = CHANNEL_NAME;
+let $col1_act = "channel_1";
+
+
+
+
+
+
+
+let $column_count = 1;
+let $col1 = THREAD_ID;
+let $col1_act = @tid;
+
+
+
+
+source include/stop_slave.inc;
+RESET SLAVE ALL;
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1', SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root';
+
+
+source include/start_slave.inc;
+
+
+

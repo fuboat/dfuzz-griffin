@@ -1,0 +1,138 @@
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(i int);
+
+SET SESSION debug="+d,abort_rename_after_update";
+
+
+
+RENAME TABLE t1 to t2;
+
+SET SESSION debug="-d,abort_rename_after_update";
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+SET @old_lock_wait_timeout= @@lock_wait_timeout;
+connect (con1, localhost, root,,);
+SET @old_lock_wait_timeout= @@lock_wait_timeout;
+connection default;
+
+
+
+
+
+
+
+CREATE TABLE t1 (i INT);
+CREATE TABLE t2 (j INT);
+
+
+connection con1;
+
+SELECT * FROM t1;
+SET DEBUG_SYNC='open_tables_after_open_and_process_table SIGNAL opened WAIT_FOR go';
+
+connection default;
+
+
+SET DEBUG_SYNC='now WAIT_FOR opened';
+LOCK TABLES t2 WRITE;
+
+
+
+SET @@lock_wait_timeout= 1;
+
+RENAME TABLE t2 TO t1;
+SET @@lock_wait_timeout= @old_lock_wait_timeout;
+UNLOCK TABLES;
+
+
+
+
+
+
+LOCK TABLE t1 WRITE;
+SET @@lock_wait_timeout= 1;
+
+RENAME TABLE t1 TO t3;
+SET @@lock_wait_timeout= @old_lock_wait_timeout;
+UNLOCK TABLES;
+
+
+
+LOCK TABLES t2 WRITE;
+SET @@lock_wait_timeout= 1;
+
+RENAME TABLE t2 TO t1;
+UNLOCK TABLES;
+
+SET DEBUG_SYNC='now SIGNAL go';
+connection con1;
+
+connection default;
+SET DEBUG_SYNC='RESET';
+DROP TABLES t1, t2;
+
+
+
+
+
+CREATE TABLE t1 (i INT);
+CREATE TABLE t2 (j INT);
+CREATE VIEW v1 AS SELECT * FROM t1;
+CREATE VIEW v2 AS SELECT * FROM t2;
+
+
+
+connection con1;
+SET DEBUG_SYNC='open_tables_after_open_and_process_table SIGNAL opened WAIT_FOR go';
+
+connection default;
+
+
+SET DEBUG_SYNC='now WAIT_FOR opened';
+LOCK TABLES v1 WRITE;
+
+
+
+SET @@lock_wait_timeout= 1;
+
+RENAME TABLE v1 TO v2;
+SET @@lock_wait_timeout= @old_lock_wait_timeout;
+UNLOCK TABLES;
+
+SET DEBUG_SYNC='now SIGNAL go';
+connection con1;
+
+connection default;
+SET DEBUG_SYNC='RESET';
+DROP VIEW v1;
+DROP VIEW v2;
+DROP TABLES t1, t2;
+
+
+connection con1;
+disconnect con1;
+
+connection default;
+

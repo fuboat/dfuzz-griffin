@@ -1,0 +1,225 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_global_value = @@global.tmp_table_size;
+SET @start_session_value = @@session.tmp_table_size;
+
+
+
+
+
+
+SET @@global.tmp_table_size = 100;
+SET @@global.tmp_table_size = DEFAULT;
+
+SET @@session.tmp_table_size = 200;
+SET @@session.tmp_table_size = DEFAULT;
+
+
+
+
+
+
+
+SELECT @@global.tmp_table_size >= 16777216;
+
+SELECT @@session.tmp_table_size >= 16777216;
+
+
+
+
+
+
+SET @@global.tmp_table_size = 1024;
+SELECT @@global.tmp_table_size;
+SET @@global.tmp_table_size = 60020;
+SELECT @@global.tmp_table_size;
+SET @@global.tmp_table_size = 4294967295;
+SELECT @@global.tmp_table_size;
+
+
+
+
+
+
+
+SET @@session.tmp_table_size = 1024;
+SELECT @@session.tmp_table_size;
+
+SET @@session.tmp_table_size = 4294967295;
+SELECT @@session.tmp_table_size;
+SET @@session.tmp_table_size = 65535;
+SELECT @@session.tmp_table_size;
+
+
+
+
+
+
+
+SET @@global.tmp_table_size = 0;
+SELECT @@global.tmp_table_size;
+
+SET @@global.tmp_table_size = -1024;
+SELECT @@global.tmp_table_size;
+
+
+SET @@global.tmp_table_size = 1000;
+SELECT @@global.tmp_table_size;
+SET @@global.tmp_table_size = 4294967299;
+SELECT @@global.tmp_table_size;
+
+SET @@global.tmp_table_size = ' ';
+SELECT @@global.tmp_table_size;
+
+
+SET @@global.tmp_table_size = ON;
+
+
+SET @@global.tmp_table_size = OFF;
+
+SET @@global.tmp_table_size = True;
+SELECT @@global.tmp_table_size;
+
+SET @@global.tmp_table_size = False;
+SELECT @@global.tmp_table_size;
+
+
+SET @@global.tmp_table_size = 65530.34;
+
+
+SET @@global.tmp_table_size ="Test";
+
+
+SET @@session.tmp_table_size = ON;
+
+
+SET @@session.tmp_table_size = OFF;
+
+SET @@session.tmp_table_size = True;
+SELECT @@session.tmp_table_size;
+
+
+SET @@session.tmp_table_size = 65530.34;
+
+SET @@session.tmp_table_size = False;
+SELECT @@session.tmp_table_size;
+
+
+SET @@session.tmp_table_size = "Test";
+
+
+SET @@session.tmp_table_size = ' ';
+SELECT @@session.tmp_table_size;
+
+SET @@session.tmp_table_size = 1000;
+SELECT @@session.tmp_table_size;
+SET @@session.tmp_table_size = 12345678901;
+
+
+SELECT @@session.tmp_table_size IN (12345678901,4294967295);
+
+
+
+
+
+
+
+SELECT @@global.tmp_table_size = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='tmp_table_size';
+
+
+
+
+
+
+
+
+SELECT @@session.tmp_table_size = VARIABLE_VALUE
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='tmp_table_size';
+
+
+
+
+
+
+
+SET @@global.tmp_table_size = 1024;
+SET @@tmp_table_size = 4294967295;
+SELECT @@tmp_table_size = @@global.tmp_table_size;
+
+
+
+
+
+
+
+SET @@tmp_table_size = 100;
+SELECT @@tmp_table_size = @@local.tmp_table_size;
+SELECT @@local.tmp_table_size = @@session.tmp_table_size;
+
+
+
+
+
+
+
+SET tmp_table_size = 1027;
+SELECT @@tmp_table_size;
+
+
+SELECT local.tmp_table_size;
+
+
+SELECT global.tmp_table_size;
+
+
+SELECT tmp_table_size = @@session.tmp_table_size;
+
+
+
+
+
+SET @@global.tmp_table_size = @start_global_value;
+SET @@session.tmp_table_size = @start_session_value;
+
+
+
+
+

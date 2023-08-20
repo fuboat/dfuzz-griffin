@@ -1,0 +1,657 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER 'user3'@'%';
+GRANT ALL PRIVILEGES ON `roelt`.`test2` TO 'user3'@'%';
+
+
+
+
+
+
+
+SHOW GRANTS FOR 'user3'@'%';
+
+DROP USER 'user3'@'%';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO mysql.user VALUES
+('localhost','B19011337_nhash','*46ABF58B20022A84DF7B2E8B1AC8219C8DA71553','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0,0,'','','N'),
+('localhost','B19011337_ohash','0f0ea7602c473904','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0,0,'','','N');
+
+call mtr.add_suppression("Some of the user accounts with SUPER");
+call mtr.add_suppression("perform the MySQL upgrade procedure");
+call mtr.add_suppression("For complete");
+call mtr.add_suppression("User entry .B19011337");
+
+
+FLUSH PRIVILEGES;
+
+
+
+
+
+let SEARCH_FILE= $test_error_log;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT plugin FROM mysql.user WHERE user='B19011337_nhash';
+
+
+SELECT plugin FROM mysql.user WHERE user='B19011337_ohash';
+
+
+DROP USER B19011337_nhash@localhost;
+DROP USER B19011337_ohash@localhost;
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Column count of mysql.* is wrong. "
+                         "Expected .*, found .*. "
+                         "The table is probably corrupted");
+
+let server_log= $MYSQLTEST_VARDIR/log/mysqld.1.err;
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("The plugin 'mysql_old_password' used to authenticate user 'user_old_pass_wp'@'%' is not loaded. Nobody can currently login using this account.");
+
+
+
+
+call mtr.add_suppression("Some of the user accounts with SUPER");
+call mtr.add_suppression("1. Stop");
+call mtr.add_suppression("2. Run");
+call mtr.add_suppression("3. Restart");
+call mtr.add_suppression("For complete");
+
+
+
+INSERT INTO mysql.user VALUES
+('%','user_old_pass_wp','0f0ea7602c473904','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','','','','',0,0,0,0,'mysql_old_password','','N');
+INSERT INTO mysql.user VALUES
+('%','user_old_pass_pn','0f0ea7602c473904','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','','','','',0,0,0,0,'','','N'),
+('%','su_old_pass_pn','0f0ea7602c473904','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0,0,'','','N'),
+('%','user_nat_pass_pn','*46ABF58B20022A84DF7B2E8B1AC8219C8DA71553','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','','','','',0,0,0,0,NULL,'','N'),
+('%','user_nat_pass_wp','*46ABF58B20022A84DF7B2E8B1AC8219C8DA71553','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','','','','',0,0,0,0,'mysql_native_password','','N');
+
+FLUSH PRIVILEGES;
+
+
+let SEARCH_FILE= $test_error_log;
+
+
+
+
+
+
+
+
+
+
+connect (con0,localhost,root,,);
+
+
+
+
+connect (con1,localhost,user_old_pass_pn,lala,,,,SSL);
+
+
+
+
+
+connect (con2,localhost,user_old_pass_wp,lala,);
+
+
+connect (con3,localhost,user_nat_pass_pn,lala,);
+
+
+
+connect (con4,localhost,user_nat_pass_wp,lala,);
+
+connection con3;
+
+
+
+SELECT * FROM mysql.user WHERE user="user_nat_pass_pn";
+
+
+
+connection con0;
+
+GRANT ALL PRIVILEGES ON mysql.* TO 'user_nat_pass_pn'@'%' WITH GRANT OPTION;
+
+connection con3;
+
+
+
+SELECT * FROM mysql.user WHERE user="user_nat_pass_pn";
+
+
+
+connection con0;
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'user_nat_pass_pn'@'%';
+
+connection con3;
+
+
+
+SELECT * FROM mysql.user WHERE user="user_nat_pass_pn";
+
+connection con0;
+
+SELECT authentication_string FROM mysql.user where user='user_nat_pass_pn';
+SELECT password_expired FROM mysql.user where user='user_nat_pass_pn';
+
+
+ALTER USER 'user_nat_pass_pn'@'%' PASSWORD EXPIRE;
+
+SELECT authentication_string FROM mysql.user WHERE user='user_nat_pass_pn';
+SELECT password_expired FROM mysql.user WHERE user='user_nat_pass_pn';
+
+
+UPDATE mysql.user SET authentication_string='' WHERE user='user_nat_pass_pn';
+
+
+
+connection con0;
+
+UPDATE mysql.user SET Select_priv='Y', Insert_priv='Y', Update_priv='Y', Delete_priv='Y', Create_priv='Y', Drop_priv='Y', Reload_priv='Y', Shutdown_priv='Y', Process_priv='Y', File_priv='Y', Grant_priv='Y', References_priv='Y', Index_priv='Y', Alter_priv='Y', Show_db_priv='Y', Super_priv='Y', Create_tmp_table_priv='Y', Lock_tables_priv='Y', Execute_priv='Y', Repl_slave_priv='Y', Repl_client_priv='Y', Create_view_priv='Y', Show_view_priv='Y', Create_routine_priv='Y', Alter_routine_priv='Y', Create_user_priv='Y', Event_priv='Y', Trigger_priv='Y', Create_tablespace_priv='Y' where user="user_nat_pass_pn";
+
+FLUSH PRIVILEGES;
+
+
+
+SELECT * FROM mysql.user WHERE user="user_nat_pass_pn";
+
+connection default;
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("User entry 'user_old_pass_pn'@'%' has an empty plugin value. The user will be ignored and no one can login with this user anymore.");
+call mtr.add_suppression("User entry 'su_old_pass_pn'@'%' has an empty plugin value. The user will be ignored and no one can login with this user anymore.");
+
+
+let SEARCH_FILE= $test_error_log;
+
+
+
+
+
+
+
+
+
+disconnect con0;
+disconnect con3;
+disconnect con4;
+
+
+
+
+ALTER USER 'user_nat_pass_pn'@'%' PASSWORD EXPIRE;
+SELECT password_expired FROM mysql.user WHERE user='user_nat_pass_pn';
+SET PASSWORD FOR user_nat_pass_pn@'%' = 'lala';
+SELECT password_expired FROM mysql.user WHERE user='user_nat_pass_pn';
+
+ALTER USER 'user_nat_pass_wp'@'%' ACCOUNT LOCK;
+SELECT account_locked FROM mysql.user WHERE user='user_nat_pass_wp';
+ALTER USER 'user_nat_pass_wp'@'%' ACCOUNT UNLOCK;
+SELECT account_locked FROM mysql.user WHERE user='user_nat_pass_wp';
+
+
+
+
+
+connect (con5,localhost,user_old_pass_wp,lala,);
+
+
+
+CREATE USER super@localhost IDENTIFIED BY 'lala';
+GRANT ALL PRIVILEGES ON *.* TO super@localhost WITH GRANT OPTION;
+SELECT user FROM mysql.user WHERE user='super';
+
+
+
+DROP USER 'super'@'localhost';
+DROP USER 'user_old_pass_pn'@'%';
+DROP USER 'su_old_pass_pn'@'%';
+DROP USER 'user_old_pass_wp'@'%';
+DROP USER 'user_nat_pass_pn'@'%';
+DROP USER 'user_nat_pass_wp'@'%';
+
+
+
+
+
+
+
+
+
+
+let server_log= $MYSQLTEST_VARDIR/log/mysqld.1.err;
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO mysql.user VALUES
+('localhost','B20614545','0f0ea7602c473904','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','','','','',0,0,0,0,'','','N');
+
+FLUSH PRIVILEGES;
+
+
+let SEARCH_FILE= $test_error_log;
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("User entry 'B20614545'@'localhost' has an empty plugin value. The user will be ignored and no one can login with this user anymore.");
+
+
+let SEARCH_FILE= $test_error_log;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT plugin FROM mysql.user WHERE user='B20614545';
+
+DROP USER B20614545@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+
+CREATE USER u1;
+GRANT SUPER ON *.* TO u1;
+
+
+
+
+REVOKE XA_RECOVER_ADMIN ON *.* FROM root@localhost;
+REVOKE XA_RECOVER_ADMIN ON *.* FROM `mysql.session`@localhost;
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR u1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR u1;
+
+
+
+
+
+
+
+
+REVOKE XA_RECOVER_ADMIN ON *.* FROM u1;
+REVOKE XA_RECOVER_ADMIN ON *.* FROM `mysql.session`@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR u1;
+
+
+DROP USER u1;
+
+
+
+
+
+
+
+
+
+
+REVOKE BACKUP_ADMIN ON *.* FROM root@localhost;
+REVOKE XA_RECOVER_ADMIN ON *.* FROM root@localhost;
+REVOKE BACKUP_ADMIN ON *.* FROM `mysql.session`@localhost;
+REVOKE XA_RECOVER_ADMIN ON *.* FROM `mysql.session`@localhost;
+CREATE USER u1;
+CREATE USER u2;
+
+GRANT RELOAD ON *.* TO u1;
+GRANT RELOAD ON *.* TO u2 WITH GRANT OPTION;
+
+GRANT SUPER ON *.* TO u1;
+GRANT SUPER ON *.* TO u2 WITH GRANT OPTION;
+
+SHOW GRANTS FOR u1;
+SHOW GRANTS FOR u2;
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR u1;
+
+
+SHOW GRANTS FOR u2;
+DROP USER u1;
+DROP USER u2;
+
+
+
+REVOKE XA_RECOVER_ADMIN ON *.* FROM `mysql.session`@localhost;
+
+
+
+
+
+REVOKE RESOURCE_GROUP_ADMIN ON *.* FROM root@localhost;
+REVOKE RESOURCE_GROUP_ADMIN ON *.* FROM `mysql.session`@localhost;
+
+
+
+CREATE USER user1;
+GRANT SUPER ON *.* TO user1;
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR user1;
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR user1;
+DROP USER user1;
+
+
+
+REVOKE RESOURCE_GROUP_ADMIN ON *.* FROM `mysql.session`@localhost;
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+
+CREATE USER u1;
+GRANT SUPER ON *.* TO u1;
+
+
+
+
+REVOKE SERVICE_CONNECTION_ADMIN ON *.* FROM root@localhost;
+REVOKE SERVICE_CONNECTION_ADMIN ON *.* FROM `mysql.session`@localhost;
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR u1;
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR u1;
+
+
+
+
+
+
+
+
+REVOKE SERVICE_CONNECTION_ADMIN ON *.* FROM u1;
+REVOKE SERVICE_CONNECTION_ADMIN ON *.* FROM `mysql.session`@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR u1;
+
+
+DROP USER u1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+
+CREATE USER u1;
+GRANT SUPER ON *.* TO u1;
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR u1;
+
+
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR u1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR u1;
+
+
+DROP USER u1;
+
+
+
+
+
+
+
+
+
+
+
+REVOKE SHOW_ROUTINE ON *.* FROM root@localhost;
+
+
+CREATE USER sheldon;
+
+
+GRANT SELECT ON *.* TO sheldon;
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR sheldon;
+
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR root@localhost;
+SHOW GRANTS FOR sheldon;
+
+
+DROP USER sheldon;
+
+
+
+

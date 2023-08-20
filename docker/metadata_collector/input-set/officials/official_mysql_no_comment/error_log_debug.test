@@ -1,0 +1,98 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSTALL COMPONENT 'file://component_log_sink_test';
+SET @@global.log_error_services="log_filter_internal;log_sink_test";
+
+SET @@session.debug="+d,parser_stmt_to_error_log_with_system_prio";
+SELECT "Hello World";
+
+
+SELECT COUNT(*)=0
+  FROM performance_schema.error_log
+ WHERE logged>=@startup AND data='Parser saw: SELECT "Hello World"';
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*)=0
+  FROM performance_schema.error_log;
+
+
+SET @@global.log_error_services=DEFAULT;
+
+
+DELETE FROM mysql.component
+      WHERE component_urn='file://component_log_sink_test';
+
+
+
+
+
+
+
+
+
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+ ORDER BY logged DESC LIMIT 1;
+
+SET @@session.debug="+d,parser_stmt_to_error_log_with_system_prio";
+
+SELECT "Hello World";
+
+SELECT COUNT(*)=1
+  FROM performance_schema.error_log
+ WHERE  logged>=@startup AND data='Parser saw: SELECT "Hello World"';
+
+
+
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+ ORDER BY logged DESC LIMIT 1;
+
+
+
+SELECT error_code,data
+  FROM performance_schema.error_log
+ WHERE  logged>=@startup AND data='Parser saw: SELECT "Hello World"';
+
+
+SELECT COUNT(*)>1 FROM performance_schema.error_log;
+
+
+SET @@session.debug="+d,parser_stmt_to_error_log_with_system_prio";
+SELECT "Hello World";
+
+
+SELECT error_code,data
+  FROM performance_schema.error_log
+ WHERE  logged>=@startup AND data='Parser saw: SELECT "Hello World"';
+
+
+
+SET @@session.debug="-d,parser_stmt_to_error_log_with_system_prio";
+
+
+
+

@@ -1,0 +1,62 @@
+
+
+
+
+source include/master-slave.inc;
+source include/have_debug.inc;
+source include/have_debug_sync.inc;
+
+
+source include/have_binlog_format_statement.inc;
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 INT) ENGINE=InnoDB;
+CREATE TABLE t2(c1 INT) ENGINE=InnoDB;
+
+
+SET DEBUG_SYNC= 'RESET';
+source include/stop_slave.inc;
+
+
+
+
+
+SET GLOBAL debug= '+d,after_mysql_insert';
+source include/start_slave.inc;
+
+
+
+
+let $tmp_table_stm= CREATE TEMPORARY TABLE tt1(c1 INT) ENGINE = InnoDB;
+source extra/rpl_tests/rpl_stop_slave.test;
+
+
+
+
+let $tmp_table_stm= CREATE TEMPORARY TABLE tt1(c1 INT) ENGINE = InnoDB
+                    SELECT c1 FROM t2;
+source extra/rpl_tests/rpl_stop_slave.test;
+
+
+
+
+
+
+SET GLOBAL debug= '-d,after_mysql_insert';
+source include/restart_slave_sql.inc;
+
+connection slave;
+call mtr.add_suppression("Slave SQL.*Request to stop slave SQL Thread received while applying a group that has non-transactional changes; waiting for completion of the group");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+connection master;
+
+
+DROP TABLE t1, t2;
+
+

@@ -1,0 +1,211 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin = 0;
+call mtr.add_suppression("This member could not reach a majority of the members for more than 10 seconds. The member will now leave the group as instructed by the group_replication_unreachable_majority_timeout option");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("\\[GCS\\] Timeout while waiting for the group communication engine to exit!");
+call mtr.add_suppression("\\[GCS\\] The member has failed to gracefully leave the group.");
+call mtr.add_suppression("Started auto-rejoin procedure attempt*");
+call mtr.add_suppression("Auto-rejoin procedure attempt*");
+call mtr.add_suppression("Unable to initialize the Group Replication applier module.");
+call mtr.add_suppression("Slave SQL for channel 'group_replication_applier': Could not execute Update_rows event on table test.t1; Duplicate entry '1' for key 't1.PRIMARY'.*");
+call mtr.add_suppression("Slave SQL for channel 'group_replication_applier': Worker .* failed executing transaction .*; Could not execute Update_rows event on table test.t1; Duplicate entry '1' for key 't1.PRIMARY'*");
+call mtr.add_suppression("Slave SQL for channel 'group_replication_applier': ... The slave coordinator and worker threads are stopped,*");
+call mtr.add_suppression("The applier thread execution was aborted. Unable to process more transactions, this member will now leave the group.");
+call mtr.add_suppression("Fatal error during execution on the Applier process of Group Replication. The server will now leave the group.");
+call mtr.add_suppression("Unable to confirm whether the server has left the group or not. Check performance_schema.replication_group_members to check group membership information.");
+SET SESSION sql_log_bin = 1;
+
+
+
+SET @debug_saved = @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG='+d,group_replication_rejoin_short_retry';
+SET @@GLOBAL.DEBUG='+d,group_replication_stop_before_rejoin_loop';
+
+
+CREATE TABLE t1(a INT PRIMARY KEY);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+INSERT INTO t1 VALUES(0);
+UPDATE t1 SET a=1 WHERE a=0;
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+
+
+SET SESSION sql_log_bin= 0;
+INSERT INTO t1 VALUES(1);
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_autorejoin_tries = 1;
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR signal.autorejoin_entering_loop";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = "now SIGNAL signal.autorejoin_enter_loop";
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+DROP TABLE t1;
+SET SESSION sql_log_bin= 1;
+RESET SLAVE ALL FOR CHANNEL "group_replication_applier";
+SET @@GLOBAL.DEBUG = @debug_saved;
+SET DEBUG_SYNC= 'RESET';
+SET @@GLOBAL.group_replication_autorejoin_tries = default;
+
+
+
+
+DROP TABLE t1;
+
+

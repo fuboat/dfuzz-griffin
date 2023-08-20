@@ -1,0 +1,84 @@
+
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG='+d,DDL_Log_remove_inject_error_1';
+
+CREATE TABLE t1 (f1 INT, f2 CHAR(6), KEY(f2));
+SET GLOBAL DEBUG='-d,DDL_Log_remove_inject_error_1';
+
+
+CREATE TABLE t9 (f1 INT, f2 CHAR(6), KEY(f2));
+DROP TABLE t9;
+
+CREATE TABLE t9 (f1 INT, f2 CHAR(6), KEY(f2));
+DROP TABLE t9;
+
+
+SET GLOBAL DEBUG='+d,DDL_Log_remove_inject_error_2';
+
+CREATE TABLE t1 (f1 INT, f2 CHAR(6), KEY(f2));
+SET GLOBAL DEBUG='-d,DDL_Log_remove_inject_error_2';
+
+
+CREATE TABLE t9 (f1 INT, f2 CHAR(6), KEY(f2));
+DROP TABLE t9;
+
+CREATE TABLE t9 (f1 INT, f2 CHAR(6), KEY(f2));
+DROP TABLE t9;
+
+
+SET GLOBAL DEBUG='+d,DDL_Log_remove_inject_error_3';
+
+CREATE TABLE t1 (f1 INT, f2 CHAR(6), KEY(f2));
+SET GLOBAL DEBUG='-d,DDL_Log_remove_inject_error_3';
+
+
+CREATE TABLE t9 (f1 INT, f2 CHAR(6), KEY(f2));
+DROP TABLE t9;
+
+CREATE TABLE t9 (f1 INT, f2 CHAR(6), KEY(f2));
+DROP TABLE t9;
+
+
+
+CREATE TABLE t1 (f1 INT, f2 CHAR(6), KEY(f2));
+
+SET GLOBAL DEBUG='+d,DDL_Log_remove_inject_error_4';
+
+
+ALTER TABLE t1 RENAME TO t2;
+SET GLOBAL DEBUG='-d,DDL_Log_remove_inject_error_4';
+ALTER TABLE t1 RENAME TO t2;
+
+
+CREATE TABLE t9 (f1 INT, f2 CHAR(6), KEY(f2));
+DROP TABLE t9;
+
+CREATE TABLE t9 (f1 INT, f2 CHAR(6), KEY(f2));
+DROP TABLE t9;
+
+
+SET GLOBAL DEBUG='+d,DDL_Log_remove_inject_error_5';
+
+
+ALTER TABLE t2 RENAME TO t1;
+SET GLOBAL DEBUG='-d,DDL_Log_remove_inject_error_5';
+ALTER TABLE t2 RENAME TO t1;
+DROP TABLE t1;
+
+
+CREATE TABLE t9 (f1 INT, f2 CHAR(6), KEY(f2));
+DROP TABLE t9;
+
+CREATE TABLE t9 (f1 INT, f2 CHAR(6), KEY(f2));
+DROP TABLE t9;
+
+
+call mtr.add_suppression("\\[ERROR\\] .* Too many concurrent transactions while clearing the DDL Log. Please increase the number of Rollback Segments");
+

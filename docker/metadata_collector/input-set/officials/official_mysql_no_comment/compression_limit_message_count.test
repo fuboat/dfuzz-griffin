@@ -1,0 +1,204 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE test_table(data TEXT);
+INSERT INTO test_table(data) VALUES
+   ("my first row"),
+   ("my second row"),
+   ("my third row"),
+   ("my fourth row"),
+   ("my fifth row"),
+   ("my sixth row"),
+   ("my seventh row"),
+   ("my eighth row"),
+   ("my ninth row"),
+   ( "my tenth row");
+
+
+
+
+
+
+
+
+newsession %SESSION%	-;
+
+callmacro Verify_its_xprotocol_connection;
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "compression"
+      value {
+        type: OBJECT
+        obj {
+          fld {
+            key: "algorithm"
+            value {
+              type: SCALAR
+              scalar {
+                type: V_STRING
+                v_string {
+                  value: "%OPTION_COMPRESSION_ALGORITHM%"
+                }
+              }
+            }
+          }
+          fld {
+            key: "server_max_combine_messages"
+            value {
+              type: SCALAR
+              scalar {
+                type: V_SINT
+                v_signed_int: %MAX_MSG%
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+recvok;
+enable_compression %OPTION_COMPRESSION_ALGORITHM%;
+login;
+
+
+
+
+
+
+
+
+
+
+
+callmacro New_session_with_compression	SomeSession	%MAX_MSGS_PER_COMPRESSION%;
+
+
+
+
+stmtsql SELECT * FROM test.test_table;
+callmacro Assert_metadata	BYTES	"data";
+callmacro Assert_rows	10;
+callmacro Assert_message	Mysqlx.Resultset.FetchDone;
+callmacro Assert_notice_session_state	ROWS_AFFECTED	v_unsigned_int:0;
+callmacro Assert_message Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+stmtsql SELECT * FROM test.test_table;
+repeat %NUM_OF_COMPRESSION_MSGS%;
+callmacro Assert_frame	COMPRESSION;
+endrepeat;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+EOF
+
+
+let $iteration=3;
+while ($iteration)
+{
+  let $algo=`select json_unquote(JSON_EXTRACT('["NONE","DEFLATE_STREAM","LZ4_MESSAGE","ZSTD_STREAM"]', '$[$iteration]'))`;
+  
+  
+  
+  exec $MYSQLXTEST
+    
+    -ux_root 
+    
+    
+    -v %MAX_MSGS_PER_COMPRESSION%=1
+    -v %NUM_OF_COMPRESSION_MSGS%=13
+    
+
+  
+  
+  
+  exec $MYSQLXTEST
+    
+    -ux_root 
+    
+    
+    -v %MAX_MSGS_PER_COMPRESSION%=2
+    -v %NUM_OF_COMPRESSION_MSGS%=7
+    
+
+
+  
+  
+  
+  exec $MYSQLXTEST
+    
+    -ux_root 
+    
+    
+    -v %MAX_MSGS_PER_COMPRESSION%=3
+    -v %NUM_OF_COMPRESSION_MSGS%=5
+    
+
+  
+  
+  
+  exec $MYSQLXTEST
+    
+    -ux_root 
+    
+    
+    -v %MAX_MSGS_PER_COMPRESSION%=6
+    -v %NUM_OF_COMPRESSION_MSGS%=3
+    
+
+  
+  
+  
+  exec $MYSQLXTEST
+    
+    -ux_root 
+    
+    
+    -v %MAX_MSGS_PER_COMPRESSION%=1000000
+    -v %NUM_OF_COMPRESSION_MSGS%=1
+    
+
+  
+  
+  
+  exec $MYSQLXTEST
+    
+    -ux_root 
+    
+    
+    -v %MAX_MSGS_PER_COMPRESSION%=9223372036854775807
+    -v %NUM_OF_COMPRESSION_MSGS%=1
+    
+
+  dec $iteration;
+}
+
+
+DROP TABLE test_table;
+
+

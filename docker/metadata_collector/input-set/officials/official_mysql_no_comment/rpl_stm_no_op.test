@@ -1,0 +1,94 @@
+
+
+
+
+
+
+
+
+source include/master-slave.inc;
+
+
+connection slave;
+create database mysqltest;
+connection master;
+drop database if exists mysqltest;
+
+
+
+
+show tables from mysqltest;
+
+
+connection slave;
+create table t1 (a int);
+connection master;
+drop table if exists t1;
+
+
+
+select * from t1;
+
+
+connection master;
+create table t1 (a int, b int);
+
+insert into t1 values(1,1);
+connection master;
+delete from t1;
+
+select * from t1;
+
+
+insert into t1 values(1,1);
+connection master;
+insert into t1 values(2,1);
+update t1 set a=2;
+
+select * from t1;
+
+
+
+
+
+connection master;
+create table t2 (a int, b int);
+delete from t1;
+insert into t1 values(1,1);
+insert into t2 values(1,1);
+
+
+
+update t1 set a=2;
+
+connection master;
+UPDATE t1, t2 SET t1.a = t2.a;
+
+
+select * from t1;
+select * from t2;
+
+
+
+connection master;
+delete from t1;
+delete from t2;
+
+
+
+insert into t1 values(1,1);
+insert into t2 values(1,1);
+
+connection master;
+DELETE t1.*, t2.* from t1, t2;
+
+
+select * from t1;
+select * from t2;
+
+
+
+connection master;
+drop table t1, t2;
+
+

@@ -1,0 +1,17 @@
+
+
+
+
+SELECT sys.ps_is_thread_instrumented(NULL);
+
+
+SELECT sys.ps_is_thread_instrumented(CONNECTION_ID());
+
+
+UPDATE performance_schema.threads SET instrumented = 'NO' WHERE processlist_id = CONNECTION_ID();
+SELECT sys.ps_is_thread_instrumented(CONNECTION_ID());
+
+
+SELECT sys.ps_is_thread_instrumented(234623462376);
+
+

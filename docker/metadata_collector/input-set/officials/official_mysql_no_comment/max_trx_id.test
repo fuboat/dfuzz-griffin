@@ -1,0 +1,134 @@
+
+
+
+
+
+
+
+
+
+
+
+
+let $INNODB_PAGE_SIZE = `select @@innodb_page_size`;
+let $tmp_dir = $MYSQLTEST_VARDIR/tmp;
+let $MYSQLD_DATADIR = $tmp_dir/max_trx_id;
+let $MYSQLD_ERROR_LOG = $tmp_dir/my_restart.err;
+let $MYSQLD_EXTRA_ARGS = 
+
+
+
+let $restart_parameters = restart: 
+
+
+
+
+CREATE TABLE t (a INT NOT NULL AUTO_INCREMENT PRIMARY KEY, c INT NOT NULL, INDEX(c)) ENGINE=InnoDB;
+
+
+
+
+while ($i <= $N) {
+  INSERT INTO t (a, c) VALUES (NULL, 0);
+  
+}
+
+INSERT INTO t (a, c) VALUES (-1, 0);
+
+DELIMITER |;
+CREATE PROCEDURE trx_loop(IN id INT)
+BEGIN
+    WHILE 1 DO
+      START TRANSACTION;
+        UPDATE t SET c = c + 1 WHERE a = id;
+      COMMIT;
+      START TRANSACTION;
+        SELECT * FROM t WHERE a = id FOR UPDATE;
+      COMMIT;
+    END WHILE;
+END|
+DELIMITER ;|
+
+
+
+
+
+
+
+while ($i <= $N) {
+  
+  
+  
+
+  START TRANSACTION;
+  
+  
+}
+
+
+
+
+
+while ($i <= $N) {
+  
+  
+  
+}
+
+
+
+
+
+SET DEBUG_SYNC = "trx_sys_write_max_trx_id__ser SIGNAL write_waiting WAIT_FOR write_go";
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR write_waiting";
+
+
+
+
+SET GLOBAL DEBUG = "+d,trx_sys_write_max_trx_id__all_blocked";
+SET DEBUG_SYNC = "now SIGNAL con_go";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UPDATE t SET c = c + 1;
+
+
+
+
+
+
+
+
+
+
+UPDATE t SET c = c + 1;
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart:;
+
+
+

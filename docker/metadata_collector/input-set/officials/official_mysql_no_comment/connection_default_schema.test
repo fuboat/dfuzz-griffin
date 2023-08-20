@@ -1,0 +1,146 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+call mtr.add_suppression("Plugin mysqlx reported: '.*: Unsuccessful login attempt");
+
+CREATE DATABASE xdb;
+CREATE DATABASE ydb;
+
+CREATE USER 'user_with_access_to_xdb'@'%';
+CREATE USER 'user_with_access_to_ydb'@'%';
+
+GRANT SELECT ON xdb.* TO 'user_with_access_to_xdb'@'%';
+GRANT SELECT ON ydb.* TO 'user_with_access_to_ydb'@'%';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -uroot
+  
+  -f $MYSQL_TMP_DIR/connection_default_schema_manual.tmp;
+
+
+
+
+
+
+
+
+
+
+let $execute_command=$MYSQL;
+let $user=user_with_access_to_xdb;
+let $schema=xdb;
+
+
+
+
+let $execute_command=$MYSQLXTEST;
+let $user=user_with_access_to_xdb;
+let $schema=xdb;
+
+
+
+
+
+
+
+
+
+
+
+
+let $execute_command=$MYSQL;
+let $user=user_with_access_to_xdb;
+let $schema=ydb;
+let $expect_error=ERROR 1044 ;
+
+
+
+
+let $execute_command=$MYSQLXTEST 
+let $user=user_with_access_to_xdb;
+let $schema=ydb;
+let $expect_error=code 1044;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $execute_command=$MYSQL;
+let $user=root;
+let $schema=non_existing_schema;
+let $expect_error=ERROR 1049 ;
+
+
+
+
+let $execute_command=$MYSQLXTEST 
+let $user=root;
+let $schema=non_existing_schema;
+let $expect_error=code 1049;
+
+
+
+
+
+
+
+
+
+DROP USER 'user_with_access_to_xdb'@'%';
+DROP USER 'user_with_access_to_ydb'@'%';
+
+DROP DATABASE xdb;
+DROP DATABASE ydb;
+

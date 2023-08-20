@@ -1,0 +1,167 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+EOF
+
+
+EOF
+
+
+
+
+
+SET GLOBAL mysqlx_socket=null;
+
+SET @@global.mysqlx_socket='invalid';
+
+SET GLOBAL mysqlx_socket=$MYSQL_TMP_DIR/socket_mysqlx.sock;
+
+
+
+call mtr.add_suppression("Plugin mysqlx reported: .Setup of socket: '' failed, the socket file path is empty");
+let $restart_parameters = restart: 
+
+
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  
+  
+
+
+call mtr.add_suppression("Plugin mysqlx reported: .Setup of socket: '\(.+\)' failed, can't create lock file /dev/null/mysqlx\.sock\.lock");
+let $restart_parameters = restart: 
+
+
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  
+  
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  
+  
+
+
+
+call mtr.add_suppression("Plugin mysqlx reported: 'X Plugins UNIX socket must use different file than MySQL server. X Plugin won't be accessible through UNIX socket");
+
+
+let $restart_parameters = restart: 
+
+
+
+
+
+
+
+ 
+
+
+connect(socket_con,localhost,x_root,,,,$MASTER_MYSOCK);
+connection default;
+disconnect socket_con;
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Plugin mysqlx reported: .Setup of socket: '\(.+\)' failed, .bind... on UNIX socket failed with error");
+
+
+let $restart_parameters = restart: 
+
+
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  
+  
+
+
+
+call mtr.add_suppression("Plugin mysqlx reported: .Setup of socket: '\(.+\)' failed, can't create lock file .+\.lock");
+
+
+let $restart_parameters = restart: 
+
+
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  
+  
+
+
+
+call mtr.add_suppression("Plugin mysqlx reported: .Setup of socket: '\(.+\)' failed, can't create lock file .*ne/x.sock.lock");
+
+
+let $restart_parameters = restart: 
+
+
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  
+  
+
+
+
+call mtr.add_suppression("Plugin mysqlx reported: .Setup of socket: '\(.+\)' failed, the socket file path is too long");
+
+let $restart_parameters = restart: 
+
+
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  
+  
+
+
+
+
+
+
+
+
+

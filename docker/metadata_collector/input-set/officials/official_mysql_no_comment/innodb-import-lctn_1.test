@@ -1,0 +1,241 @@
+
+
+
+
+let MYSQLD_DATADIR =`SELECT @@datadir`;
+
+
+
+
+
+
+
+select @@lower_case_table_names;
+
+
+CREATE TABLE t1 (c1 INT) ENGINE = InnoDB
+PARTITION BY HASH (c1) PARTITIONS 3;
+INSERT INTO t1 VALUES (1),(2),(3),(4),(5),(6);
+SELECT c1 FROM t1 ORDER BY c1;
+FLUSH TABLES t1 FOR EXPORT;
+perl;
+require 'include/innodb-util.inc';
+ib_backup_tablespaces("test", "t1
+EOF
+
+UNLOCK TABLES;
+DROP TABLE t1;
+
+CREATE TABLE t1 (c1 INT) ENGINE = InnoDB
+PARTITION BY HASH (c1) PARTITIONS 3;
+
+ALTER TABLE t1 DISCARD TABLESPACE;
+
+perl;
+require 'include/innodb-util.inc';
+ib_restore_tablespaces("test", "t1
+EOF
+ALTER TABLE t1 IMPORT TABLESPACE;
+SELECT * FROM t1 ORDER BY c1;
+DROP TABLE t1;
+
+
+
+
+create table t1 (f1 int ,f2 int) partition by range (f1)
+subpartition by key (f2)
+(
+partition ABCdef values less than (10) (
+subpartition SUB_ABCdef0,
+subpartition SUB_abcdef1
+),
+partition ABC values less than (50) (
+subpartition SUB_ABC0,
+subpartition SUB_abc1
+) ,
+partition def values less than (100) (
+subpartition sub_def0,
+subpartition SUB_DEF1
+));
+insert into t1 values (90,10) ,(40,78) ,(5,76);
+SELECT * from t1 order by f1;
+FLUSH TABLES t1 FOR EXPORT;
+
+perl;
+require 'include/innodb-util.inc';
+ib_backup_tablespaces("test", "t1
+		     , "t1
+                     ,  "t1
+EOF
+unlock tables;
+drop table t1;
+
+create table t1 (f1 int ,f2 int) partition by range (f1)
+subpartition by key (f2)
+(
+partition ABCdef values less than (10) (
+subpartition SUB_ABCdef0,
+subpartition SUB_abcdef1
+),
+partition ABC values less than (50) (
+subpartition SUB_ABC0,
+subpartition SUB_abc1
+) ,
+partition def values less than (100) (
+subpartition sub_def0,
+subpartition SUB_DEF1
+));
+
+ALTER TABLE t1 DISCARD TABLESPACE;
+perl;
+require 'include/innodb-util.inc';
+ib_restore_tablespaces("test", "t1
+		     , "t1
+                     ,  "t1
+EOF
+ALTER TABLE t1 IMPORT TABLESPACE;
+SELECT * FROM t1 ORDER BY f1;
+DROP TABLE t1;
+
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE = InnoDB ENCRYPTION='Y'
+PARTITION BY RANGE (c1) ( PARTITION ABC VALUES LESS THAN (10));
+INSERT INTO t1 VALUES (1),(2),(3),(4),(5),(6);
+SELECT c1 FROM t1 ORDER BY c1;
+FLUSH TABLES t1 FOR EXPORT;
+
+perl;
+require 'include/innodb-util.inc';
+ib_backup_tablespaces("test", "t1
+ib_backup_cfp_file("test", "t1
+EOF
+
+UNLOCK TABLES;
+DROP TABLE t1;
+
+CREATE TABLE t1 (c1 INT) ENGINE = InnoDB ENCRYPTION='Y'
+PARTITION BY RANGE (c1) ( PARTITION ABC VALUES LESS THAN (10));
+ALTER TABLE t1 DISCARD TABLESPACE;
+
+perl;
+require 'include/innodb-util.inc';
+ib_restore_tablespaces("test", "t1
+ib_restore_cfp_file("test", "t1
+EOF
+ALTER TABLE t1 IMPORT TABLESPACE;
+SELECT * FROM t1 ORDER BY c1;
+DROP TABLE t1;
+
+
+let $restart_parameters = restart: ;
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE = InnoDB
+PARTITION BY RANGE (c1) ( PARTITION ABCD VALUES LESS THAN (10));
+INSERT INTO t1 VALUES (1),(2),(3),(4),(5),(8);
+SELECT c1 FROM t1 ORDER BY c1;
+FLUSH TABLES t1 FOR EXPORT;
+
+perl;
+require 'include/innodb-util.inc';
+ib_backup_ibd_file("test", "t1
+EOF
+
+UNLOCK TABLES;
+DROP TABLE t1;
+
+CREATE TABLE t1 (c1 INT) ENGINE = InnoDB
+PARTITION BY RANGE (c1) ( PARTITION ABCD VALUES LESS THAN (10));
+ALTER TABLE t1 DISCARD TABLESPACE;
+
+perl;
+require 'include/innodb-util.inc';
+ib_restore_ibd_files("test", "t1
+EOF
+ALTER TABLE t1 IMPORT TABLESPACE;
+SELECT * FROM t1 ORDER BY c1;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+use db1;
+CREATE TABLE t1 (
+  f1 int
+) ENGINE=InnoDB
+PARTITION BY RANGE (f1)
+(PARTITION PART_one VALUES LESS THAN (10),
+ PARTITION PART_two VALUES LESS THAN (20));
+ALTER TABLE t1 DISCARD TABLESPACE;
+
+
+
+
+
+
+ALTER TABLE t1 IMPORT TABLESPACE;
+SELECT * from t1 ORDER BY f1;
+ALTER TABLE t1 FORCE;
+SELECT * from t1 ORDER BY f1;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+use db1;
+CREATE TABLE t1 (
+  f1 int
+) ENGINE=InnoDB
+PARTITION BY RANGE (f1)
+(PARTITION PART_one VALUES LESS THAN (10),
+ PARTITION PART_two VALUES LESS THAN (20),
+ PARTITION PART_three VALUES LESS THAN (30));
+
+ALTER TABLE t1 DISCARD TABLESPACE;
+
+
+
+
+
+
+ALTER TABLE t1 IMPORT TABLESPACE;
+SELECT * from t1 ORDER BY f1;
+ALTER TABLE t1 FORCE;
+SELECT * from t1 ORDER BY f1;
+
+DROP TABLE t1;
+
+
+
+
+DROP DATABASE db1;
+

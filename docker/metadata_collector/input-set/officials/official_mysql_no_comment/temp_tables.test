@@ -1,0 +1,46 @@
+
+
+CALL mtr.add_suppression("default_tmp_storage_engine is set to a disabled storage engine .*");
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE t1(a int PRIMARY KEY, b varchar(255)) ENGINE=NDBCLUSTER;
+
+CREATE TABLE t1 (a int PRIMARY KEY, b varchar(255)) ENGINE=NDBCLUSTER;
+CREATE TEMPORARY TABLE tt1 AS SELECT * FROM t1;
+SHOW CREATE TABLE tt1;
+
+
+
+
+CREATE TEMPORARY TABLE tt1 LIKE t1;
+
+
+
+SET default_tmp_storage_engine=NDBCLUSTER;
+
+
+CREATE TEMPORARY TABLE tt1 LIKE t1;
+
+
+
+SET default_tmp_storage_engine=MEMORY;
+
+
+CREATE TEMPORARY TABLE tt1 LIKE t1;
+
+SET default_tmp_storage_engine=default;
+DROP TABLE t1;
+
+
+
+
+CREATE TEMPORARY TABLE t1 (a int KEY) ENGINE=MYISAM;
+
+ALTER TABLE t1 ENGINE=NDB;
+DROP TABLE t1;

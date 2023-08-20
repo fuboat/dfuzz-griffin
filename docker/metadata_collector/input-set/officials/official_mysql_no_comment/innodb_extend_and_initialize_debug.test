@@ -1,0 +1,149 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET PERSIST innodb_extend_and_initialize=FALSE;
+SELECT @@GLOBAL.innodb_extend_and_initialize;
+
+
+
+
+DROP TABLE IF EXISTS ttext1;
+CREATE TABLE ttext1(c1 INT, c2 TEXT);
+
+INSERT INTO ttext1 VALUES(1, REPEAT('abcdef', 10000));
+INSERT INTO ttext1 VALUES(2, REPEAT('abcdef', 10000));
+INSERT INTO ttext1 VALUES(3, REPEAT('abcdef', 10000));
+
+
+SET SESSION debug='+d,ib_posix_fallocate_fail_eintr';
+INSERT INTO ttext1 VALUES(4, REPEAT('abcdef', 10000));
+
+SELECT COUNT(*) FROM ttext1;
+
+DROP TABLE ttext1;
+
+SET SESSION debug='-d,ib_posix_fallocate_fail_eintr';
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+SET SESSION debug='+d,ib_crash_after_writing_redo_extend_1';
+
+
+CREATE TABLE t1(a char(1), b char(1), key(a, b)) ENGINE=innodb;
+
+
+
+
+
+INSERT INTO t1 VALUES('a','b');
+
+
+
+
+CREATE TABLE ttext1(c1 INT, c2 TEXT);
+
+INSERT INTO ttext1 VALUES(1, REPEAT('abcdef',10000));
+INSERT INTO ttext1 VALUES(2, REPEAT('abcdef',10000));
+INSERT INTO ttext1 VALUES(3, REPEAT('abcdef',10000));
+
+
+
+SET SESSION debug='+d,ib_crash_after_writing_redo_extend_1';
+
+
+INSERT INTO ttext1 VALUES(4, REPEAT('abcdef',10000));
+
+
+
+
+SELECT COUNT(*) FROM ttext1;
+
+
+INSERT INTO ttext1 VALUES(5, REPEAT('abcdef',10000));
+INSERT INTO ttext1 VALUES(6, REPEAT('abcdef',10000));
+
+SELECT COUNT(*) FROM ttext1;
+
+
+DROP TABLE ttext1;
+
+SET PERSIST innodb_extend_and_initialize=DEFAULT;
+SELECT @@GLOBAL.innodb_extend_and_initialize;
+
+
+
+
+SET @@GLOBAL.INNODB_CHECKPOINT_DISABLED='ON';
+
+DROP TABLE IF EXISTS ttext;
+CREATE TABLE ttext(c1 INT, c2 TEXT);
+
+
+INSERT INTO ttext VALUES(1, REPEAT('abcdef',10000));
+INSERT INTO ttext VALUES(2, REPEAT('abcdef',10000));
+INSERT INTO ttext VALUES(3, REPEAT('abcdef',10000));
+INSERT INTO ttext VALUES(4, REPEAT('abcdef',10000));
+SELECT COUNT(*) FROM ttext;
+
+
+
+
+
+SELECT @@GLOBAL.INNODB_CHECKPOINT_DISABLED;
+
+SELECT @@GLOBAL.innodb_extend_and_initialize;
+
+SELECT COUNT(*) FROM ttext;
+
+DROP TABLE ttext;
+
+SET PERSIST innodb_extend_and_initialize=DEFAULT;
+SELECT @@GLOBAL.innodb_extend_and_initialize;
+
+
+
+
+SET @@GLOBAL.innodb_extend_and_initialize='OFF';
+SELECT @@GLOBAL.innodb_extend_and_initialize;
+
+
+SET @@GLOBAL.INNODB_CHECKPOINT_DISABLED='ON';
+
+CREATE TABLE ttext(c1 INT, c2 TEXT);
+
+
+INSERT INTO ttext VALUES(1, REPEAT('abcdef',10000));
+INSERT INTO ttext VALUES(2, REPEAT('abcdef',10000));
+INSERT INTO ttext VALUES(3, REPEAT('abcdef',10000));
+INSERT INTO ttext VALUES(4, REPEAT('abcdef',10000));
+SELECT COUNT(*) FROM ttext;
+
+
+
+
+
+SELECT @@GLOBAL.INNODB_CHECKPOINT_DISABLED;
+SELECT @@GLOBAL.innodb_extend_and_initialize;
+
+SELECT COUNT(*) FROM ttext;
+
+DROP TABLE ttext;
+
+RESET PERSIST;

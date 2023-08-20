@@ -1,0 +1,31 @@
+
+
+
+
+
+select * from performance_schema.setup_instruments
+  where name in ('error') and enabled='YES';
+
+
+
+use non_existing_db;
+
+SELECT * from non_existing_table;
+
+
+
+select * from performance_schema.events_errors_summary_global_by_error
+  where SUM_ERROR_RAISED > 0 OR SUM_ERROR_HANDLED > 0;
+
+select * from performance_schema.events_errors_summary_by_thread_by_error
+  where SUM_ERROR_RAISED > 0 OR SUM_ERROR_HANDLED > 0;
+
+select * from performance_schema.events_errors_summary_by_user_by_error
+  where SUM_ERROR_RAISED > 0 OR SUM_ERROR_HANDLED > 0;
+
+select * from performance_schema.events_errors_summary_by_host_by_error
+  where SUM_ERROR_RAISED > 0 OR SUM_ERROR_HANDLED > 0;
+
+select * from performance_schema.events_errors_summary_by_account_by_error
+  where SUM_ERROR_RAISED > 0 OR SUM_ERROR_HANDLED > 0;
+

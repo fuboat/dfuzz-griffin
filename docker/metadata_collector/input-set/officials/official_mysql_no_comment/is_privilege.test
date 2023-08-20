@@ -1,0 +1,46 @@
+
+CREATE USER test@localhost;
+
+
+connect (con1, localhost, test, , );
+
+
+SELECT table_name FROM information_schema.TABLES WHERE TABLE_SCHEMA='performance_schema' ORDER BY table_name;
+
+
+
+
+
+GRANT SELECT ON performance_schema.cond_instances TO test@localhost;
+
+
+GRANT SELECT ON performance_schema.setup_consumers TO test@localhost;
+
+
+GRANT SELECT ON performance_schema.accounts TO test@localhost;
+
+
+GRANT SELECT ON performance_schema.setup_objects TO test@localhost;
+
+
+
+
+
+SELECT table_name FROM information_schema.TABLES WHERE TABLE_SCHEMA='performance_schema' ORDER BY table_name;
+
+
+SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, ORDINAL_POSITION
+  FROM INFORMATION_SCHEMA.COLUMNS
+  WHERE TABLE_SCHEMA='performance_schema'
+  AND TABLE_NAME IN ('accounts', 'cond_instances', 'setup_consumers',
+    'setup_objects', 'processlist', 'global_status')
+  ORDER BY TABLE_SCHEMA, TABLE_NAME, ORDINAL_POSITION, COLUMN_NAME;
+
+
+
+
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM test@localhost;
+
+
+DROP USER test@localhost;

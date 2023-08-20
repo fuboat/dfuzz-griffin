@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+
+
+SELECT @@table_open_cache_instances;
+
+CREATE TABLE t1(a INT);
+INSERT INTO t1 VALUES(1);
+
+
+connection con1;
+SELECT * FROM t1;
+disconnect con1;
+
+
+connection con2;
+PREPARE s FROM 'SELECT * FROM `t1`';
+disconnect con2;
+
+
+connection default;
+DROP TABLE t1;

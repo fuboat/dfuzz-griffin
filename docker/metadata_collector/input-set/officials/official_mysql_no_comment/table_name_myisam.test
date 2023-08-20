@@ -1,0 +1,167 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE test;
+CREATE TABLE `
+
+INSERT INTO `
+
+CREATE TABLE `sql_1` (a int, b text);
+INSERT INTO `sql_1` VALUES(1,'one');
+
+
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;
+
+
+
+DROP TABLE `
+DROP TABLE `sql_1`;
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;
+
+
+
+
+
+CREATE TEMPORARY TABLE sql_temp2_myisam (a int, b text) ENGINE=MYISAM;
+INSERT INTO sql_temp2_myisam VALUES(1,'one');
+
+
+
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;
+
+
+
+DROP TABLE sql_temp2_myisam;
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;
+
+
+
+
+
+CREATE TEMPORARY TABLE `
+CHECK TABLE `
+INSERT INTO `
+
+
+
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;
+
+
+
+DROP TABLE `
+
+
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;
+
+
+
+
+
+
+CREATE TEMPORARY TABLE `sql_temp4_myisam` (a int, b text) ENGINE=MYISAM;
+INSERT INTO `sql_temp4_myisam` VALUES(1,'one');
+
+CREATE TEMPORARY TABLE `
+INSERT INTO `
+
+
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;
+
+
+
+TRUNCATE TABLE `sql_temp4_myisam`;
+TRUNCATE TABLE `
+
+
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;
+
+
+
+DROP TABLE `sql_temp4_myisam`;
+DROP TABLE `
+
+
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;
+
+
+
+
+
+USE test;
+CREATE TABLE t1 (a int) ENGINE=MYISAM;
+INSERT INTO t1 VALUES (1), (2), (3);
+
+ALTER TABLE t1 ADD COLUMN (b int);
+
+
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;
+
+
+
+DROP TABLE t1;
+
+
+
+
+SELECT object_type, object_schema, object_name
+FROM performance_schema.objects_summary_global_by_type
+WHERE object_schema="test"
+ORDER BY object_name;

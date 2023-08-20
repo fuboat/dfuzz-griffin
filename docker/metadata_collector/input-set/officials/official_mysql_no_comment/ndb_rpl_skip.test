@@ -1,0 +1,170 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table t1 (a int not null, b int, c int, unique(c)) engine=ndb;
+
+
+
+
+let $1=1000;
+disable_query_log;
+while ($1)
+{
+ eval insert into t1 values($1, $1, $1);
+ dec $1;
+}
+enable_query_log;
+
+
+
+
+
+select count(*) from t1;
+
+
+call mtr.add_suppression(".*NDB Replica: SQL thread stopped as attempting to apply new epoch.*while lower received epoch.*has not been committed.*");
+call mtr.add_suppression(".*Could not execute Write_rows event on table.*");
+call mtr.add_suppression(".*Slave: Got error 173 'Unknown error code' from NDBCLUSTER.*");
+call mtr.add_suppression(".*coordinator and worker threads are stopped.*");
+
+
+
+
+insert into t1 values (2001,2001,1001);
+insert into t1 values (2002,2002,1002);
+insert into t1 values (2003,2003,1003);
+
+
+
+
+
+
+
+insert into t1 values (1001,1001,1001); 
+
+
+
+
+
+
+select * from t1 where a=1001;
+
+
+
+insert into t1 values (3000,3000,3000);
+
+
+
+
+
+
+
+select * from t1 where a=3000;
+
+
+
+
+start replica;
+
+
+
+
+
+select * from t1 where a=3000;
+
+
+
+
+
+show variables like 'ndb_applier_allow_skip_epoch';
+set global ndb_applier_allow_skip_epoch = 1;
+show variables like 'ndb_applier_allow_skip_epoch';
+
+
+call mtr.add_suppression(".*NDB Replica: SQL thread attempting to apply new epoch.*while lower received epoch.*has not been committed.*");
+call mtr.add_suppression(".*coordinator and worker threads are stopped.*");
+
+
+
+
+insert into t1 values (1002,1002,1002); 
+
+
+
+
+
+
+select * from t1 where a=1001;
+
+
+
+insert into t1 values (3001,3001,3001);
+
+
+
+
+
+select * from t1 where a=3001;
+
+
+
+
+
+
+
+
+
+
+begin;
+  
+  update t1 set b=1234 where a < 500;
+  
+  update t1 set b=1234, c=1003 where a = 500;
+  
+  update t1 set b=1234 where a > 500 and a <= 1000;
+commit;
+
+select count(1) from t1 where b=1234;
+
+
+
+
+
+
+
+select count(1) from t1 where b=1234;
+select * from t1 where a=500;
+
+
+
+eval select epoch - $epoch1 as epoch_diff from mysql.ndb_apply_status;
+
+
+set global ndb_applier_allow_skip_epoch=0;
+
+
+drop table t1;
+
+
+

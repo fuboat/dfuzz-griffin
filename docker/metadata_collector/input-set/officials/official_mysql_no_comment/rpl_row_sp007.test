@@ -1,0 +1,57 @@
+
+
+
+
+
+
+
+
+
+
+
+delimiter |;
+eval CREATE PROCEDURE test.p1(IN i INT)
+BEGIN
+  DECLARE CONTINUE HANDLER FOR sqlexception BEGIN END;
+  DROP TABLE IF EXISTS test.t1;
+  CREATE TABLE test.t1 (num INT,PRIMARY KEY(num))ENGINE=$engine_type;
+  START TRANSACTION;
+    INSERT INTO test.t1 VALUES(i);
+    savepoint t1_save;
+    INSERT INTO test.t1 VALUES (14);
+    ROLLBACK to savepoint t1_save;
+    COMMIT;
+END|
+delimiter ;|
+
+let $message=< 
+
+CALL test.p1(12);
+SELECT * FROM test.t1;
+
+
+let $message=< 
+
+
+SELECT * FROM test.t1;
+
+let $message=< 
+
+connection master;
+CALL test.p1(13);
+SELECT * FROM test.t1;
+
+let $message=< 
+
+
+SELECT * FROM test.t1;
+
+connection master;
+
+
+
+DROP PROCEDURE test.p1;
+DROP TABLE test.t1;
+
+
+

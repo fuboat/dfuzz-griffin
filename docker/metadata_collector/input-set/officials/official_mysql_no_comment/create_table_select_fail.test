@@ -1,0 +1,51 @@
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  a int,
+  b int
+) ENGINE NDB;
+
+INSERT INTO t1 VALUES (1, NULL);
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t2 (
+  a int,
+  b int not null
+) ENGINE NDB
+AS SELECT * FROM t1;
+
+
+
+SELECT * FROM t2;
+
+
+DROP TABLE t1;
+
+
+
+let $i = $NUM_MYSQLDS;
+while($i)
+{
+  
+  
+  SELECT * FROM t2;
+  set global ndb_dbg_check_shares=1;
+  dec $i;
+}
+

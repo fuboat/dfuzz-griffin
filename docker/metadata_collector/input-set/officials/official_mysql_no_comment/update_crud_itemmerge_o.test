@@ -1,0 +1,894 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create user updateitemmerge@localhost identified by 'updateitemmerge';
+grant all on *.* to updateitemmerge@localhost;
+CREATE SCHEMA mysqlxcoll;
+
+
+
+
+
+
+
+
+
+
+
+
+ SET SQL_SAFE_UPDATES = 0;
+USE mysqlxcoll;
+INSERT INTO maincoll (doc) values ('{"_id": "1", "name": ["Victor"], "last_name": ["Otero"],"amount": [4.99]}');
+INSERT INTO maincoll (doc) values ('{"_id": "2", "name": ["Gonzalo"], "last_name": ["Chrystens"],"amount": [120.57]}');
+INSERT INTO maincoll (doc) values ('{"_id": "3", "name": ["Abraham"], "last_name": ["Vega"],"amount": [74.56]}');
+INSERT INTO maincoll (doc) values ('{"_id": "4", "name": ["Jennifer"], "last_name": ["Leon"],"amount": [387.14]}');
+INSERT INTO maincoll (doc) values ('{"_id": "5", "name": ["Jhonny"], "last_name": ["Test"],"amount": [125.45]}');
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "{\"name\":\"Vic\", \"last_name\":\"Ote\"}"  }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "{\"reference\":\"from Mexico\"}"  }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:"{\"name\":\"> with id 3\",\"applied_operator\":\"> with id 3\"}"} 
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<"
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value:  "{\"name\":\"< with id 2\",\"applied_operator\":\"< with id 2\"}"   }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "{\"name\":\"<= with id 2\",\"applied_operator\":\"<= with id 2\"}"  }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"amount":256.57, "name": ">= with id 3"}'} 
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"4"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"amount":24.8752643, "last_name": "!= 4"}'} 
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"name": null}'} 
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"amount": "String"}'} 
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"0"}
+        }
+      }
+    }
+  }
+  limit {
+    row_count: 1
+  }  
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "_id"
+      }
+    }
+    direction: DESC
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"amount": 1234.567}'} 
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"0"}
+        }
+      }
+    }
+  }
+  limit {
+    row_count: 2
+  }  
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "_id"
+      }
+    }
+    direction: ASC
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"amount": 9876.543}'} 
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"name": 199896}'} 
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+START TRANSACTION;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"amount": 452.253}'} 
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+ROLLBACK;
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"amount": 452.253}'} 
+      }
+    }
+  }
+}
+
+
+
+COMMIT;
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'iamnotadoc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"amount": 987.24}'} 
+      }
+    }
+  }
+}
+
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "{\"reference\":\"from Mexico\""  }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "\"reference\":\"from Mexico\"}"  }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+    }
+    operation: ITEM_MERGE
+    value {
+      type: LITERAL
+      literal {
+        type: V_OCTETS v_octets {value:'{"amount": 987.24 "name": "Name"}'} 
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+DROP USER updateitemmerge@localhost;
+SET SQL_SAFE_UPDATES = 1;
+
+EOF
+
+
+
+
+DROP SCHEMA if EXISTS mysqlxcoll;
+
+

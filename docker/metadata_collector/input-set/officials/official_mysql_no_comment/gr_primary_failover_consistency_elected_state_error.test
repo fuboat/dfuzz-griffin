@@ -1,0 +1,133 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("The appointed primary for election left the group, this operation will be aborted and if present the old primary member will be re-elected.");
+set session sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("There was an issue on the primary election process: Could not wait for the execution of local transactions. The member will now leave the group.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("Skipping leave operation: concurrent attempt to leave the group is on-going.");
+call mtr.add_suppression("A critical error occurred during the local execution of this action. The member will now leave the group.");
+call mtr.add_suppression("The member will now leave the group as its configuration may have diverged.");
+set session sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_wait_for_gtid_execution_force_error';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,group_replication_wait_for_gtid_execution_force_error';
+
+
+
+
+SET @@SESSION.group_replication_consistency= BEFORE_ON_PRIMARY_FAILOVER;
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= DEFAULT;
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CREATE TABLE test.t1 (a int primary key);
+
+DROP TABLE t1;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

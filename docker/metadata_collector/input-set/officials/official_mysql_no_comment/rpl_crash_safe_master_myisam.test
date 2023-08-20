@@ -1,0 +1,71 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+
+
+connection master;
+RESET MASTER;
+
+
+
+
+connection master;
+call mtr.add_suppression("Attempting backtrace");
+call mtr.add_suppression("allocated tablespace *., old maximum was 0");
+call mtr.add_suppression("Error in Log_event::read_log_event()");
+call mtr.add_suppression("Buffered warning: Performance schema disabled");
+
+
+
+
+
+
+CREATE TABLE t2(a LONGBLOB) ENGINE=MYISAM;
+
+
+
+eval SET SESSION debug=CONCAT(IF(LENGTH('$old_debug') > 0, "$old_debug:", ""), "d,debug,info,enter,return,half_binlogged_transaction");
+
+
+INSERT INTO t2 (a) VALUES (REPEAT('a',16384));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM t2;
+
+DROP TABLE t2;
+connection slave;
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 0;

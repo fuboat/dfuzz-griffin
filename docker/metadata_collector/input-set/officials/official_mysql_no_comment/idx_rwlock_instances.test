@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+
+let $select_column = READ_LOCKED_BY_COUNT;
+let $table = performance_schema.rwlock_instances;
+
+select OBJECT_INSTANCE_BEGIN, NAME from performance_schema.rwlock_instances
+  limit 1
+  into @oib, @name;
+
+
+select WRITE_LOCKED_BY_THREAD_ID  from performance_schema.rwlock_instances
+  where WRITE_LOCKED_BY_THREAD_ID  is not NULL
+  limit 1
+  into @wlbtid;
+
+
+
+
+
+let $column_count = 1;
+let $col1 = OBJECT_INSTANCE_BEGIN;
+let $col1_act = @oib;
+
+
+
+
+
+
+
+let $column_count = 1;
+let $col1 = NAME;
+let $col1_act = @name;
+
+
+
+
+
+
+
+
+
+
+
+

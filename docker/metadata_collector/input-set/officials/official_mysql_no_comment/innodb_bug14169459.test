@@ -1,0 +1,62 @@
+
+
+
+SET default_storage_engine=InnoDB;
+
+
+
+LET $innodb_file_per_table_orig=`select @@innodb_file_per_table`;
+
+
+LET $MYSQL_DATA_DIR = `select @@datadir`;
+
+
+SET GLOBAL innodb_file_per_table=ON;
+
+
+
+
+
+CREATE TEMPORARY TABLE t14169459_1 (a INT, b TEXT) engine=InnoDB;
+CREATE TABLE t14169459_2 (a INT, b TEXT) engine=InnoDB;
+
+INSERT INTO t14169459_1 VALUES (1, 'one'),(2, 'two');
+INSERT INTO t14169459_2 VALUES (1, 'one'),(2, 'two');
+SELECT * FROM t14169459_1;
+SELECT * FROM t14169459_2;
+SHOW CREATE TABLE t14169459_1;
+SHOW CREATE TABLE t14169459_2;
+
+
+
+
+
+
+
+FLUSH TABLES t14169459_2 FOR EXPORT;
+SELECT * FROM t14169459_2;
+UNLOCK TABLES;
+
+
+ALTER TABLE t14169459_2 DISCARD TABLESPACE;
+
+SELECT * FROM t14169459_2;
+
+
+
+
+
+
+
+
+DROP TABLE t14169459_1;
+DROP TABLE t14169459_2;
+
+
+
+
+
+
+
+eval set global innodb_file_per_table=$innodb_file_per_table_orig;
+

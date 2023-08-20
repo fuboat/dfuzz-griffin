@@ -1,0 +1,59 @@
+
+
+
+
+
+
+call mtr.add_suppression("Failed to setup SSL");
+call mtr.add_suppression("SSL error: SSL_CTX_set_default_verify_paths failed");
+
+
+let server_log= $MYSQLTEST_VARDIR/log/openssl_skip_cert_generation.err;
+
+
+
+let SEARCH_FILE= $server_log;
+let $restart_file= $MYSQLTEST_VARDIR/tmp/mysqld.1.expect;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Skipping generation of SSL certificates as certificate files are present in data directory;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection default;
+
+
+
+

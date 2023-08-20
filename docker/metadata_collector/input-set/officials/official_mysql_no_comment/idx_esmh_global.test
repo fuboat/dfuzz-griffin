@@ -1,0 +1,30 @@
+
+
+
+
+
+let $select_column = COUNT_BUCKET;
+let $table = performance_schema.events_statements_histogram_global;
+
+let $olddb = `select database()`;
+create database explain_test_db;
+use explain_test_db;
+
+
+
+select 1;
+
+eval use $olddb;
+
+
+
+
+
+let $column_count = 1;
+let $col1 = BUCKET_NUMBER;
+let $col1_act = 12;
+
+
+
+
+drop database explain_test_db;

@@ -1,0 +1,152 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @session_start_value = @@session.timestamp;
+
+
+
+
+
+
+
+SET @@timestamp = DEFAULT;
+SELECT FLOOR(@@timestamp) = UNIX_TIMESTAMP();
+
+
+
+
+
+
+
+SET @@global.timestamp = "1000";
+
+
+
+
+
+
+SET @@timestamp = 0;
+SELECT FLOOR(@@timestamp) = UNIX_TIMESTAMP();
+
+
+
+SET @@timestamp = -1000000000;
+SELECT FLOOR(@@timestamp) = UNIX_TIMESTAMP();
+
+SET @temp_ts = @@timestamp - @@timestamp;
+SELECT @temp_ts;
+
+
+
+
+
+
+
+
+SET @@timestamp = "100";
+
+
+SET @@timestamp = " ";
+
+
+SET @@timestamp = 9999999999999999999999;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@timestamp = OFF;
+
+
+SET @@timestamp = ON;
+
+SET @@timestamp = TRUE;
+SELECT @@timestamp;
+
+SET @@timestamp = FALSE;
+
+
+
+
+
+
+
+
+
+
+SET @@timestamp = 123456;
+SELECT @@timestamp = @@local.timestamp and @@timestamp = @@session.timestamp;
+SET @@timestamp = 654321;
+SELECT @@timestamp = @@local.timestamp and @@timestamp = @@session.timestamp;
+
+
+
+
+
+
+
+SET timestamp = 1;
+SELECT @@timestamp;
+
+SELECT local.timestamp;
+
+SELECT session.timestamp;
+
+SELECT timestamp = @@session.timestamp;
+
+
+
+
+
+SET @@timestamp = @session_start_value;
+
+
+
+
+

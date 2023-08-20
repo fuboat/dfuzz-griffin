@@ -1,0 +1,240 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  if ($primary_key == true) {
+    
+  }
+
+  if ($alter_on == master) {
+    
+  }
+  if ($alter_on == slave) {
+    
+  }
+
+  
+  
+  
+  
+
+  
+  
+  SET @@session.sql_log_bin = 0;
+  eval CREATE TABLE t (a INT $aditional_column_prop,
+                       INDEX ((a+1)), KEY ((a+10)));
+  ALTER TABLE t ADD COLUMN b INT;
+  SET @@session.sql_log_bin = 1;
+
+  
+  
+  SET @@session.sql_log_bin = 0;
+  eval CREATE TABLE t (a INT $aditional_column_prop, b INT,
+                       INDEX ((a+1)), KEY ((a+10)));
+  SET @@session.sql_log_bin = 1;
+
+  
+  INSERT INTO t VALUES (1, 2);
+  UPDATE t SET b = 1 WHERE a = 1;
+  INSERT INTO t VALUES (2, 2);
+  DELETE FROM t WHERE b = 2;
+  
+
+  
+  
+
+  
+  DROP TABLE t;
+  
+
+PROCEDURE
+
+
+
+
+
+  
+
+  if ($primary_key == true) {
+    
+  }
+
+  
+  
+  
+  
+
+  
+  eval CREATE TABLE t (a INT $aditional_column_prop, b INT,
+                       INDEX ((a+1)), KEY ((a+10)));
+  
+
+  
+  
+  SET @@session.sql_log_bin = 0;
+  ALTER TABLE t ADD COLUMN c INT DEFAULT 1;
+  SET @@session.sql_log_bin = 1;
+
+  
+  INSERT INTO t (a, b) VALUES (1, 2);
+  UPDATE t SET b = 1 WHERE a = 1;
+  INSERT INTO t (a, b) VALUES (2, 2);
+  DELETE FROM t WHERE b = 2;
+
+  
+  
+
+  
+  DROP TABLE t;
+  
+
+PROCEDURE
+
+
+
+
+
+
+while ($k != 2) {
+  if ($k == 0) {
+    
+  }
+  if ($k == 1) {
+    
+  }
+
+  
+
+  
+  while ($n != 2) {
+    if ($n == 0) {
+      
+    }
+    if ($n == 1) {
+      
+    }
+
+    
+    while ($l != 2) {
+      if ($l == 0) {
+        
+      }
+      if ($l == 1) {
+        
+      }
+
+      
+
+      
+    }
+
+    
+  }
+
+  
+}
+
+
+
+
+
+
+while ($k != 2) {
+  if ($k == 0) {
+    
+  }
+  if ($k == 1) {
+    
+  }
+
+  
+
+  
+  while ($n != 2) {
+    if ($n == 0) {
+      
+    }
+    if ($n == 1) {
+      
+    }
+
+    
+    while ($l != 2) {
+      if ($l == 0) {
+        
+      }
+      if ($l == 1) {
+        
+      }
+
+      
+
+      
+    }
+
+    
+  }
+
+  
+}
+
+
+
+
+
+
+

@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+
+
+
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"coll"}
+	ER_SUCCESS;
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"coll"}
+	ER_TABLE_EXISTS_ERROR;
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"coll","options":{"reuse_existing":false}}
+	ER_TABLE_EXISTS_ERROR;
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"coll","options":{"reuse_existing":true}}
+	ER_SUCCESS;
+
+
+
+CREATE TABLE xtest.fake_coll (field INT);
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"fake_coll"}
+	ER_TABLE_EXISTS_ERROR;
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"fake_coll","options":{"reuse_existing":false}}
+	ER_TABLE_EXISTS_ERROR;
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"fake_coll","options":{"reuse_existing":true}}
+	ER_X_INVALID_COLLECTION;
+
+EOF
+
+CREATE SCHEMA xtest DEFAULT CHARSET 'UTF8MB4';
+
+exec $MYSQLXTEST -ux_root 
+  
+
+
+

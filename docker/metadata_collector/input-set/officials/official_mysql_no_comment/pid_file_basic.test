@@ -1,0 +1,25 @@
+
+
+
+
+select @@global.pid_file;
+
+select @@session.pid_file;
+
+show global variables like 'pid_file';
+
+show session variables like 'pid_file';
+
+
+select * from performance_schema.global_variables where variable_name='pid_file';
+
+select * from performance_schema.session_variables where variable_name='pid_file';
+
+
+
+
+
+
+set global pid_file=1;
+
+set session pid_file=1;

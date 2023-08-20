@@ -1,0 +1,12 @@
+
+INSTALL COMPONENT "file://component_test_string_service";
+UNINSTALL COMPONENT "file://component_test_string_service";
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_string_service.log;
+remove_file $MYSQLD_DATADIR/test_string_service.log;
+
+
+

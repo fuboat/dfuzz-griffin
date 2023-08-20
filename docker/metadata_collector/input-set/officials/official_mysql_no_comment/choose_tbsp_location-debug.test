@@ -1,0 +1,86 @@
+
+
+
+
+
+
+
+
+
+
+
+LET $innodb_file_per_table_orig=`select @@innodb_file_per_table`;
+
+
+call mtr.add_suppression("Cannot find space id [0-9]+ in the tablespace memory cache");
+call mtr.add_suppression("Cannot rename table 'test/t1' to 'test/t2' since the dictionary cache already contains 'test/t2'.");
+
+
+LET $MYSQL_DATA_DIR = `select @@datadir`;
+LET $data_directory_clause = DATA DIRECTORY='$MYSQL_TMP_DIR/alt_dir';
+
+
+SET GLOBAL innodb_file_per_table=ON;
+
+
+
+
+
+
+eval CREATE TABLE t1 (a int KEY, b text) ENGINE=Innodb $data_directory_clause ;
+INSERT INTO t1 VALUES (1, "tablespace");
+SELECT * FROM t1;
+
+
+
+
+
+
+SET SESSION debug="+d,fil_rename_tablespace_failure_1";
+
+
+RENAME TABLE t1 TO t2;
+
+SET SESSION debug="-d,fil_rename_tablespace_failure_1";
+INSERT INTO t1 VALUES (2, "tablespace");
+SELECT * FROM t1;
+
+
+
+
+
+SET SESSION debug="+d,fil_rename_tablespace_failure_2";
+
+
+RENAME TABLE t1 TO t2;
+
+SET SESSION debug="-d,fil_rename_tablespace_failure_2";
+INSERT INTO t1 VALUES (3, "tablespace");
+SELECT * FROM t1;
+
+
+
+
+
+SET SESSION debug="+d,dict_table_rename_in_cache_failure";
+
+
+RENAME TABLE t1 TO t2;
+
+SET SESSION debug="-d,dict_table_rename_in_cache_failure";
+INSERT INTO t1 VALUES (4, "tablespace");
+SELECT * FROM t1;
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+eval set global innodb_file_per_table=$innodb_file_per_table_orig;
+
+

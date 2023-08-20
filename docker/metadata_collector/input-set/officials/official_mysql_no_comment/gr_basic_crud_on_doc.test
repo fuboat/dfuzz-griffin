@@ -1,0 +1,757 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL GROUP_REPLICATION_GROUP_NAME = 'aaaaaaaa-bbbb-aaaa-aaaa-aaaaaaaaaaaa';
+SET GLOBAL GROUP_REPLICATION_BOOTSTRAP_GROUP=1;
+START GROUP_REPLICATION;
+SET GLOBAL GROUP_REPLICATION_BOOTSTRAP_GROUP=0;
+
+EOF
+
+
+
+
+SET GLOBAL GROUP_REPLICATION_GROUP_NAME = 'aaaaaaaa-bbbb-aaaa-aaaa-aaaaaaaaaaaa';
+CHANGE REPLICATION SOURCE TO SOURCE_USER='root' FOR CHANNEL 'group_replication_recovery';
+START GROUP_REPLICATION;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: OBJECT
+      object {
+        fld {
+          key: "House"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Stark"
+              }
+            }
+          }
+        }
+        fld {
+          key: "_id"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "6c706242055ae611fd36b86b23c1b9b9"
+              }
+            }
+          }
+        }
+        fld {
+          key: "name"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "John Snow"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: OBJECT
+      object {
+        fld {
+          key: "House"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Stark"
+              }
+            }
+          }
+        }
+        fld {
+          key: "_id"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "ac1fc3b0055ae611fd36b86b23c1b9b9"
+              }
+            }
+          }
+        }
+        fld {
+          key: "name"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Rob Stark"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  row {
+    field {
+      type: OBJECT
+      object {
+        fld {
+          key: "House"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Stark"
+              }
+            }
+          }
+        }
+        fld {
+          key: "_id"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "4261c3b0055ae611fd36b86b23c1b9b9"
+              }
+            }
+          }
+        }
+        fld {
+          key: "name"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Arya Stark"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  row {
+    field {
+      type: OBJECT
+      object {
+        fld {
+          key: "House"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Stark"
+              }
+            }
+          }
+        }
+        fld {
+          key: "_id"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "6e62c3b0055ae611fd36b86b23c1b9b9"
+              }
+            }
+          }
+        }
+        fld {
+          key: "name"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Brandon Stark"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "name"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {
+            value: "John Snow"
+          }
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "House"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "Targaryen"
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+}
+
+EOF
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "&&"
+      param {
+        type: OPERATOR
+        operator {
+          name: "=="
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "House"
+              }
+            }
+          }
+          param {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Targaryen"
+              }
+            }
+          }
+        }
+      }
+      param {
+        type: OPERATOR
+        operator {
+          name: "=="
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "name"
+              }
+            }
+          }
+          param {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "John Snow"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "House"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "Stark"
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: OBJECT
+      object {
+        fld {
+          key: "House"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Stark "
+              }
+            }
+          }
+        }
+        fld {
+          key: "_id"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "1616f2480b5ae611c319b86b23c1b9b9"
+              }
+            }
+          }
+        }
+        fld {
+          key: "name"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Sansa Stark"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Crud.Delete {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "like"
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "name"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {
+            value: "Robb%"
+          }
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+}
+
+EOF
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: OBJECT
+      object {
+        fld {
+          key: "House"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Stark"
+              }
+            }
+          }
+        }
+        fld {
+          key: "_id"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "8cd5d2d90e5ae611e325b86b23c1b9b9"
+              }
+            }
+          }
+        }
+        fld {
+          key: "name"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Benjen Stark"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  row {
+    field {
+      type: OBJECT
+      object {
+        fld {
+          key: "House"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Stark"
+              }
+            }
+          }
+        }
+        fld {
+          key: "_id"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "b2d7d2d90e5ae611e325b86b23c1b9b9"
+              }
+            }
+          }
+        }
+        fld {
+          key: "name"
+          value {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {
+                value: "Ned Stark"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "name"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {
+            value: "Arya Stark"
+          }
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "A girl has NoName"
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Crud.Delete {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+  limit {
+    row_count: 3
+  }
+}
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "characters"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+}
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

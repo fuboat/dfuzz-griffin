@@ -1,0 +1,277 @@
+
+
+
+
+
+
+let $old_innodb_lock_wait_timeout= `SELECT @@innodb_lock_wait_timeout`;
+create schema xtest default charset 'utf8mb4';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+use xtest;
+insert into test_coll (doc) values ('{"_id": "1", "a": 1}');
+insert into test_coll (doc) values ('{"_id": "2", "a": 2}');
+insert into test_coll (doc) values ('{"_id": "3", "a": 30}');
+insert into test_coll (doc) values ('{"_id": "4", "a": 30}');
+set global innodb_lock_wait_timeout=3;
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "test_coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT identifier {
+          name: "%ID%"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_STRING
+            v_string {
+              value: "%VALUE%"
+            }
+        }
+      }
+    }
+  }
+  locking: %LOCKING%
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "test_coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  projection {
+    alias: "a"
+    source {
+      type: IDENT
+      identifier {
+        document_path {
+          type: MEMBER
+          value: "a"
+        }
+      }
+    }
+  }
+  grouping {
+    type: IDENT
+    identifier {
+      document_path {
+        type: MEMBER
+        value: "a"
+      }
+    }
+  }
+  locking: %LOCK_TYPE%
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "test_coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  locking: %LOCK_TYPE%
+  locking_options: %OPTION_TYPE%
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "test_coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  locking_options: %OPTION%
+}
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+eval SET GLOBAL innodb_lock_wait_timeout=$old_innodb_lock_wait_timeout;
+

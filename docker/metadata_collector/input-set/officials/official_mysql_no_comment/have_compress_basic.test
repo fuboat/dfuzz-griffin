@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.have_compress);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.have_compress=1;
+
+
+SELECT COUNT(@@GLOBAL.have_compress);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.have_compress = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='have_compress';
+
+
+
+SELECT COUNT(@@GLOBAL.have_compress);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='have_compress';
+
+
+
+
+
+
+
+
+
+SELECT @@have_compress = @@GLOBAL.have_compress;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@have_compress);
+
+
+
+SELECT COUNT(@@local.have_compress);
+
+
+
+SELECT COUNT(@@SESSION.have_compress);
+
+
+SELECT COUNT(@@GLOBAL.have_compress);
+
+
+
+SELECT have_compress;
+
+
+

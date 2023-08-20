@@ -1,0 +1,186 @@
+
+
+
+
+
+CREATE TABLE t1 (col1 INT, INDEX ((ABS(col1))));
+INSERT INTO t1 VALUES (-12);
+
+
+SET SESSION debug="+d,show_hidden_columns";
+SELECT * FROM t1;
+SET SESSION debug="-d,show_hidden_columns";
+
+
+
+
+
+
+SET SESSION debug="+d,show_hidden_columns";
+SELECT * FROM t1;
+SET SESSION debug="-d,show_hidden_columns";
+
+EXPLAIN SELECT col1 FROM t1 WHERE ABS(col1) = 12;
+
+SET SESSION debug="+d,show_hidden_columns";
+SHOW CREATE TABLE t1;
+SET SESSION debug="-d,show_hidden_columns";
+
+
+DROP TABLE t1;
+
+SET @start_row_image_value= @@session.binlog_row_image;
+
+
+SET @@session.binlog_row_image= MINIMAL;
+CREATE TABLE t1 (col1 INT, INDEX ((ABS(col1))));
+INSERT INTO t1 VALUES (-12);
+
+
+
+
+SET SESSION debug="+d,show_hidden_columns";
+SELECT * FROM t1;
+EXPLAIN SELECT col1 FROM t1 WHERE ABS(col1) = 12;
+SHOW CREATE TABLE t1;
+SET SESSION debug="-d,show_hidden_columns";
+
+
+DROP TABLE t1;
+
+
+SET @@session.binlog_row_image= noblob;
+CREATE TABLE t1 (col1 INT, INDEX ((ABS(col1))));
+INSERT INTO t1 VALUES (-12);
+
+
+
+
+SET SESSION debug="+d,show_hidden_columns";
+SELECT * FROM t1;
+EXPLAIN SELECT col1 FROM t1 WHERE ABS(col1) = 12;
+SHOW CREATE TABLE t1;
+SET SESSION debug="-d,show_hidden_columns";
+
+
+DROP TABLE t1;
+
+SET @@session.binlog_row_image= @start_row_image_value;
+
+
+
+
+
+CREATE TABLE t1 (col1 INT, UNIQUE INDEX idx ((col1 + col1)));
+
+
+INSERT INTO t1 (col1) VALUES (1);
+
+
+call mtr.add_suppression("Slave SQL for channel '': .*Could not execute Write_rows event on table test.t1");
+call mtr.add_suppression("Slave SQL for channel '': .*Error 'Duplicate entry '2'");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+INSERT INTO t1 (col1) VALUES (1), (2);
+
+
+
+
+
+DELETE FROM t1;
+START SLAVE;
+
+
+INSERT INTO t1 (col1) VALUES (3), (4);
+SELECT col1 FROM t1;
+
+
+SELECT col1 FROM t1;
+
+
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t(a INT, b INT, UNIQUE INDEX c ((a + b)));
+INSERT INTO t VALUES (1, 2);
+INSERT INTO t VALUES (2, 3);
+INSERT INTO t VALUES (3, 4);
+
+
+SELECT a, b FROM t;
+
+UPDATE t SET b = 5 WHERE b - a = 1;
+SELECT a, b FROM t;
+
+
+DROP TABLE t;
+
+
+
+
+
+CREATE TABLE t (a INT, b INT, INDEX c ((a + b)));
+INSERT INTO t VALUES (3, 5);
+INSERT INTO t VALUES (1, 2);
+INSERT INTO t VALUES (2, 7);
+SELECT a, b FROM t;
+UPDATE t SET a = 4 WHERE a + b = 3;
+SELECT a, b FROM t;
+
+
+SELECT a, b FROM t;
+UPDATE t SET a = 9 WHERE a + b = 8;
+SELECT a, b FROM t;
+
+
+DROP TABLE t;
+
+
+
+
+
+CREATE TABLE t(a INT, b INT);
+
+
+ALTER TABLE t ADD UNIQUE INDEX i ((a + b));
+
+
+INSERT INTO t VALUES (1, 2);
+
+
+SELECT a, b FROM t;
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+SET @@session.sql_log_bin = 0;
+CREATE TABLE t (a INT, INDEX ((a+1)));
+ALTER TABLE t ADD COLUMN b INT;
+SET @@session.sql_log_bin = 1;
+
+SET @@session.sql_log_bin = 0;
+CREATE TABLE t (a INT, b INT, INDEX ((a+1)));
+SET @@session.sql_log_bin = 1;
+
+INSERT INTO t VALUES (1, 2);
+
+
+
+
+
+
+
+DROP TABLE t;
+
+

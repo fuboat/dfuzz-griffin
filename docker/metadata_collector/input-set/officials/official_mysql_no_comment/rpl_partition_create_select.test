@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE store (store_id INT) PARTITION BY RANGE (store_id) ( PARTITION p0 VALUES LESS THAN (10), PARTITION p1 VALUES LESS THAN (20));
+
+
+INSERT INTO store VALUES (5);
+INSERT INTO store VALUES (12);
+
+
+
+
+
+
+
+CREATE TABLE emp (m INT) PARTITION BY RANGE (store_id) ( PARTITION p0 VALUES LESS THAN (10), PARTITION p1 VALUES LESS THAN (20))
+SELECT store_id FROM store;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition = SELECT COUNT(*) = 1 FROM INFORMATION_SCHEMA.PARTITIONS WHERE TABLE_NAME = "emp" AND  PARTITION_NAME ="p0";
+
+let $wait_condition = SELECT COUNT(*) = 1 FROM INFORMATION_SCHEMA.PARTITIONS WHERE TABLE_NAME = "emp" AND  PARTITION_NAME ="p1";
+
+
+
+
+INSERT INTO emp values (3, 12);
+
+
+
+
+
+INSERT INTO emp values (4, 6), (5, 13) ;
+
+
+
+
+
+DROP TABLE store;
+DROP TABLE emp;
+RESET MASTER;
+

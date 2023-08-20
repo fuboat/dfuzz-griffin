@@ -1,0 +1,133 @@
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  a INT PRIMARY KEY,
+  b INT NOT NULL,
+  c INT NOT NULL,
+  UNIQUE ib(b),
+  INDEX ic(c)
+) ENGINE NDB;
+
+INSERT INTO t1 VALUES (1,2,3),(2,3,5),(3,4,6),(4,5,8),(5,6,2),(6,7,2);
+
+CREATE TABLE parent (
+  c1 INT PRIMARY KEY
+) ENGINE NDB;
+
+INSERT INTO parent VALUES (1),(2);
+
+CREATE TABLE child (
+  c1 INT PRIMARY KEY,
+  c2 INT,
+  INDEX xc2(c2),
+  FOREIGN KEY(c2)
+    REFERENCES parent(c1)
+    ON DELETE CASCADE
+) ENGINE NDB;
+
+INSERT INTO child VALUES (1,1),(2,2);
+
+
+
+
+DROP TABLE t1,child,parent;
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("NDB: Metadata check has failed");
+CALL mtr.add_suppression("NDB: The NDB Dictionary table definition is not identical");
+CALL mtr.add_suppression("NDB: Diff in 'index_count'");
+
+SET @old_ndb_metadata_check = @@global.ndb_metadata_check;
+SET @old_ndb_metadata_check_interval = @@global.ndb_metadata_check_interval;
+SET GLOBAL ndb_metadata_check = true;
+SET GLOBAL ndb_metadata_check_interval = 5;
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check;
+SET GLOBAL ndb_metadata_check_interval = @old_ndb_metadata_check_interval;
+
+
+
+
+
+
+
+
+
+SHOW TABLES;
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check = true;
+SET GLOBAL ndb_metadata_check_interval = 5;
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check;
+SET GLOBAL ndb_metadata_check_interval = @old_ndb_metadata_check_interval;
+
+
+
+
+
+
+
+SHOW TABLES;
+SHOW CREATE TABLE t1;
+
+SELECT * FROM t1;
+SHOW CREATE TABLE parent;
+
+SELECT * FROM parent;
+SHOW CREATE TABLE child;
+
+SELECT * FROM child;
+
+DROP TABLE t1,child,parent;
+
+
+

@@ -1,0 +1,80 @@
+
+
+
+
+
+SELECT @@global.log_slow_extra INTO @old_lse;
+SELECT @@global.log_output     INTO @old_lo;
+SELECT @@global.slow_query_log INTO @old_sql;
+
+
+
+
+SET GLOBAL log_slow_extra=symbol;
+
+
+SET GLOBAL log_slow_extra="string";
+
+
+SET GLOBAL log_slow_extra=99;
+
+
+SET GLOBAL log_slow_extra=0.5;
+
+
+
+
+
+SET SESSION log_slow_extra=0;
+
+
+
+
+SET GLOBAL slow_query_log=0;
+
+SET GLOBAL log_slow_extra=0;
+SELECT @@global.log_slow_extra;
+
+SET GLOBAL log_slow_extra=1;
+SELECT @@global.log_slow_extra;
+
+SET GLOBAL log_slow_extra=DEFAULT;
+SELECT @@global.log_slow_extra;
+
+
+
+
+
+SET GLOBAL slow_query_log=1;
+
+
+
+
+SET GLOBAL log_output="TABLE";
+SELECT @@global.log_slow_extra INTO @old;
+SET GLOBAL log_slow_extra=1;
+
+SELECT @@global.log_slow_extra!=@old;
+SET GLOBAL log_slow_extra=DEFAULT;
+
+
+
+
+SET GLOBAL log_output="NONE";
+SELECT @@global.log_slow_extra INTO @old;
+SET GLOBAL log_slow_extra=1;
+
+SELECT @@global.log_slow_extra!=@old;
+SET GLOBAL log_slow_extra=DEFAULT;
+
+
+
+SET GLOBAL log_slow_extra=@old_lse;
+SET GLOBAL log_output=@old_lo;
+SET GLOBAL slow_query_log=@old_sql;
+TRUNCATE TABLE mysql.general_log;
+TRUNCATE TABLE mysql.slow_log;
+
+
+
+

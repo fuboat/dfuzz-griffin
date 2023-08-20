@@ -1,0 +1,87 @@
+
+
+
+
+
+
+CREATE DATABASE xtest;
+CREATE USER 'user1'@'127.0.0.1' IDENTIFIED BY 'user1_pass';
+CREATE USER 'user2'@'127.0.0.1' IDENTIFIED BY 'user2_pass';
+
+GRANT SELECT ON xtest.* TO user1@'127.0.0.1';
+GRANT SELECT ON xtest.* TO user2@'127.0.0.1';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -v%EXPECTED_CLIENT_ID%=1
+  
+  
+  
+  
+  
+  
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -v%EXPECTED_CLIENT_ID%=3
+  
+  
+  
+  
+  
+  
+  
+
+
+DROP USER 'user1'@'127.0.0.1';
+DROP USER 'user2'@'127.0.0.1';
+
+

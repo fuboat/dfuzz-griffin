@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.binlog_rows_query_log_events;
+
+
+
+
+
+SET @start_value= @@global.binlog_rows_query_log_events;
+
+SELECT COUNT(@@GLOBAL.binlog_rows_query_log_events);
+
+
+SELECT COUNT(@@SESSION.binlog_rows_query_log_events);
+
+
+
+
+
+
+SET @@GLOBAL.binlog_rows_query_log_events=TRUE;
+SELECT @@GLOBAL.binlog_rows_query_log_events;
+
+SET @@SESSION.binlog_rows_query_log_events=TRUE;
+SELECT @@SESSION.binlog_rows_query_log_events;
+
+
+
+
+
+
+
+SELECT
+IF(@@GLOBAL.binlog_rows_query_log_events, "ON", "OFF") = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='binlog_rows_query_log_events';
+
+
+
+SELECT COUNT(@@GLOBAL.binlog_rows_query_log_events);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='binlog_rows_query_log_events';
+
+
+
+
+
+
+
+
+
+
+SELECT
+IF(@@SESSION.binlog_rows_query_log_events, "ON", "OFF") = VARIABLE_VALUE
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='binlog_rows_query_log_events';
+
+
+
+SELECT COUNT(@@SESSION.binlog_rows_query_log_events);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='binlog_rows_query_log_events';
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@binlog_rows_query_log_events);
+
+SELECT COUNT(@@local.binlog_rows_query_log_events);
+
+SELECT COUNT(@@SESSION.binlog_rows_query_log_events);
+
+SELECT COUNT(@@GLOBAL.binlog_rows_query_log_events);
+
+
+SET @@global.binlog_rows_query_log_events= @start_value;

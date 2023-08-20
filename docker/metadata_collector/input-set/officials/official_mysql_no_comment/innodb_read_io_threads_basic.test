@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+
+
+select @@global.innodb_read_io_threads;
+
+select @@session.innodb_read_io_threads;
+show global variables like 'innodb_read_io_threads';
+show session variables like 'innodb_read_io_threads';
+
+select * from performance_schema.global_variables where variable_name='innodb_read_io_threads';
+select * from performance_schema.session_variables where variable_name='innodb_read_io_threads';
+
+
+
+
+
+
+set global innodb_read_io_threads=1;
+
+set session innodb_read_io_threads=1;
+

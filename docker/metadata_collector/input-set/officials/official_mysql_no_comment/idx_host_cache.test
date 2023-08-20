@@ -1,0 +1,53 @@
+
+
+
+
+
+
+let $select_column = SUM_CONNECT_ERRORS;
+let $table = performance_schema.host_cache;
+
+
+
+
+
+call mtr.add_suppression("192.0.2.4");
+
+
+
+CREATE USER 'user4'@'santa.claus.ipv4.example.com';
+GRANT SELECT ON test.* TO 'user4'@'santa.claus.ipv4.example.com';
+
+SET global debug= "+d,vio_peer_addr_fake_ipv4,getnameinfo_fake_ipv4,getaddrinfo_fake_good_ipv4";
+
+connect (con4, "127.0.0.1", user4, , test, $MASTER_MYPORT,);
+SELECT "Con4 is alive" AS "";
+SELECT current_user() AS "";
+disconnect con4;
+
+
+SET global debug= default;
+
+
+
+
+
+let $column_count = 1;
+let $col1 = IP;
+let $col1_act = "192.0.2.4";
+
+
+
+
+
+
+
+let $column_count = 1;
+let $col1 = HOST;
+let $col1_act = "santa.claus.ipv4.example.com";
+
+
+
+
+REVOKE SELECT ON test.* FROM 'user4'@'santa.claus.ipv4.example.com';
+DROP USER 'user4'@'santa.claus.ipv4.example.com';

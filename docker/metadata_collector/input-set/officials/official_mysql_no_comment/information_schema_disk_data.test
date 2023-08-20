@@ -1,0 +1,97 @@
+
+
+SET information_schema_stats_expiry=0;
+
+CREATE LOGFILE GROUP lg_1
+  ADD UNDOFILE 'undofile.dat'
+  INITIAL_SIZE 16M
+  UNDO_BUFFER_SIZE = 1M
+  ENGINE=NDB;
+
+
+
+let $logfilegroup_objectid =
+  `SELECT LOGFILE_GROUP_NUMBER FROM INFORMATION_SCHEMA.FILES
+      WHERE LOGFILE_GROUP_NAME='lg_1'`;
+
+
+SELECT id, fq_name FROM ndbinfo.dict_obj_info WHERE type = 21;
+
+
+
+
+let $undofile_objectid =
+  `SELECT FILE_ID FROM INFORMATION_SCHEMA.FILES
+      WHERE ENGINE='ndbcluster' AND FILE_TYPE='UNDO LOG'`;
+
+
+SELECT id, fq_name FROM ndbinfo.dict_obj_info WHERE type = 23;
+
+
+ALTER LOGFILE GROUP lg_1
+  ADD UNDOFILE 'undofile1.dat'
+  INITIAL_SIZE 16M
+  ENGINE=NDB;
+
+
+
+SELECT FILE_NAME, FILE_TYPE, LOGFILE_GROUP_NAME, ENGINE,
+  TOTAL_EXTENTS, EXTENT_SIZE, INITIAL_SIZE, MAXIMUM_SIZE, EXTRA
+FROM INFORMATION_SCHEMA.FILES
+WHERE ENGINE='ndbcluster' AND FILE_TYPE='UNDO LOG';
+
+CREATE TABLESPACE ts_1
+  ADD DATAFILE 'datafile.dat'
+  USE LOGFILE GROUP lg_1
+  INITIAL_SIZE 2M
+  ENGINE NDB;
+
+
+
+let $datafile_objectid =
+  `SELECT FILE_ID FROM INFORMATION_SCHEMA.FILES
+      WHERE ENGINE='ndbcluster' AND FILE_TYPE='DATAFILE'`;
+let $datafile_objectid_ndbinfo = `SELECT id FROM ndbinfo.dict_obj_info WHERE type = 22`;
+
+assert($datafile_objectid_ndbinfo == $datafile_objectid);
+
+
+ALTER TABLESPACE ts_1
+  ADD DATAFILE 'datafile2.dat'
+  INITIAL_SIZE = 4M;
+
+CREATE TABLE t1 (
+  a int PRIMARY KEY,
+  b varchar(255)
+) ENGINE = NDB
+  TABLESPACE ts_1
+  STORAGE DISK;
+
+INSERT INTO t1 VALUES (1, "We have got Chhetri");
+
+
+
+SELECT FILE_NAME, FILE_TYPE, TABLESPACE_NAME,
+  LOGFILE_GROUP_NAME, ENGINE, FREE_EXTENTS, TOTAL_EXTENTS, EXTENT_SIZE,
+  INITIAL_SIZE, MAXIMUM_SIZE, ROW_FORMAT
+FROM INFORMATION_SCHEMA.FILES
+WHERE ENGINE='ndbcluster' AND FILE_TYPE='DATAFILE';
+
+DROP TABLE t1;
+
+
+
+SELECT FILE_NAME, FREE_EXTENTS, TOTAL_EXTENTS
+FROM information_schema.files
+WHERE ENGINE='ndbcluster' AND FILE_TYPE='DATAFILE';
+
+ALTER TABLESPACE ts_1
+  DROP DATAFILE 'datafile.dat';
+
+ALTER TABLESPACE ts_1
+  DROP DATAFILE 'datafile2.dat';
+
+DROP TABLESPACE ts_1;
+
+DROP LOGFILE GROUP lg_1
+  ENGINE=NDB;

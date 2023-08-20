@@ -1,0 +1,91 @@
+
+
+
+
+
+
+
+
+
+connection master;
+set @save_general_log = @@global.general_log;
+set @save_log_output = @@global.log_output;
+
+connection slave;
+set @save_replica_net_timeout = @@global.replica_net_timeout;
+
+connection master;
+set @@global.general_log = ON;
+set @@global.log_output = 'table,file';
+
+connection slave;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST = '127.0.0.1',SOURCE_PORT = $MASTER_MYPORT,
+SOURCE_USER = 'root', SOURCE_HEARTBEAT_PERIOD = 0;
+
+set @@global.replica_net_timeout = @@global.net_read_timeout * 2;
+let $idle_time=`select @@global.replica_net_timeout * 2`;
+
+let $replica_net_timeout = `select @@global.replica_net_timeout`;
+
+
+
+
+
+eval select 'master is idle for ', sleep($idle_time);
+
+
+
+
+
+connection master;
+
+
+
+
+
+
+
+
+while ($timeout)
+{
+  
+  
+  if($ts_flag)
+  {
+     
+  }
+  
+  
+}
+
+
+
+
+
+
+
+
+connection master;
+set @@global.general_log = @save_general_log;
+set @@global.log_output = @save_log_output;
+TRUNCATE TABLE mysql.general_log;
+connection slave;
+set @@global.replica_net_timeout = @save_replica_net_timeout;
+
+

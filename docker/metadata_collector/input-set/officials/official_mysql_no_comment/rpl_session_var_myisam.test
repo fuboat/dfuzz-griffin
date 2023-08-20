@@ -1,0 +1,31 @@
+
+
+
+
+source include/force_myisam_default.inc;
+source include/have_myisam.inc;
+source include/master-slave.inc;
+
+disable_query_log;
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+enable_query_log;
+
+
+
+
+
+connection master;
+CREATE TABLE t1 (
+  `id` int(11) NOT NULL auto_increment,
+  `data` varchar(100),
+  PRIMARY KEY  (`id`)
+ ) ENGINE=MyISAM;
+
+INSERT INTO t1(data) VALUES(SESSION_USER());
+
+
+SELECT length(data) < 100 FROM t1;
+connection master;
+drop table t1;
+
+

@@ -1,0 +1,220 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET PERSIST group_replication_enforce_update_everywhere_checks= OFF;
+SET PERSIST group_replication_single_primary_mode= ON;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET PERSIST group_replication_start_on_boot= ON;
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_clone_threshold= 1;
+
+SET @@GLOBAL.DEBUG='+d,gr_clone_process_before_execution';
+
+START GROUP_REPLICATION;
+
+SET DEBUG_SYNC = 'now WAIT_FOR signal.gr_clone_thd_paused';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition= SELECT COUNT(*) = 1 FROM performance_schema.replication_group_members
+   WHERE member_role="SECONDARY" AND member_id="$server_uuid";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now SIGNAL signal.gr_clone_thd_continue';
+SET @@GLOBAL.DEBUG = '-d,gr_clone_process_before_execution';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'RESET';
+
+
+
+RESET PERSIST IF EXISTS group_replication_enforce_update_everywhere_checks;
+RESET PERSIST IF EXISTS group_replication_single_primary_mode;
+RESET PERSIST IF EXISTS group_replication_group_name;
+RESET PERSIST IF EXISTS group_replication_local_address;
+RESET PERSIST IF EXISTS group_replication_group_seeds;
+RESET PERSIST IF EXISTS group_replication_start_on_boot;
+RESET PERSIST IF EXISTS group_replication_communication_stack;
+
+SET GLOBAL read_only= FALSE;
+
+set session sql_log_bin=0;
+call mtr.add_suppression("This member will start distributed recovery using clone. It is due to the number of missing transactions being higher than the configured threshold of 1.");
+call mtr.add_suppression("Plugin group_replication reported: 'Internal query:  CLONE INSTANCE FROM \"root\"@127.0.0.1:[0-9]+ IDENTIFIED BY \"\\*\\*\\*\\*\\*\" REQUIRE NO SSL; result in error. Error number: 1317'");
+call mtr.add_suppression("There was an issue when cloning from another server: Error number: 1317 Error message: Query execution was interrupted'");
+call mtr.add_suppression("Clone removing all user data for provisioning: Started");
+call mtr.add_suppression("Clone removing all user data for provisioning: Finished");
+set session sql_log_bin=1;
+
+
+
+

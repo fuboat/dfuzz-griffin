@@ -1,0 +1,95 @@
+
+source include/not_valgrind.inc;
+
+
+
+
+
+
+
+
+
+
+
+source include/master-slave.inc;
+source include/have_debug.inc;
+source include/have_debug_sync.inc;
+
+
+
+
+
+source include/have_binlog_format_mixed.inc;
+
+connection slave;
+
+call mtr.add_suppression("Slave I/O: Master command COM_REGISTER_SLAVE failed: .*");
+call mtr.add_suppression("Slave I/O: .* failed with error: Lost connection to MySQL server at 'reading initial communication packet'");
+call mtr.add_suppression("Fatal error: The slave I/O thread stops because master and slave have equal MySQL server ids; .*");
+call mtr.add_suppression("Slave I/O thread .* register on master");
+call mtr.add_suppression("Unknown system variable 'SERVER_UUID' on master");
+
+
+
+
+let $dbug_sync_point= 'debug_lock.before_get_UNIX_TIMESTAMP';
+let $debug_sync_action= 'now SIGNAL signal.get_unix_timestamp';
+source extra/rpl_tests/rpl_get_master_version_and_clock.test; 
+
+
+connection slave;
+
+let $dbug_sync_point= 'debug_lock.before_get_SERVER_ID';
+let $debug_sync_action= 'now SIGNAL signal.get_server_id';
+source extra/rpl_tests/rpl_get_master_version_and_clock.test;
+
+
+connection slave;
+
+let $dbug_sync_point= 'dbug.before_get_SOURCE_UUID';
+let $debug_sync_action= 'now SIGNAL signal.get_source_uuid';
+source extra/rpl_tests/rpl_get_master_version_and_clock.test;
+
+
+
+connection slave;
+reset master;
+
+source include/stop_slave.inc;
+
+eval CHANGE REPLICATION SOURCE to SOURCE_PORT=$SLAVE_MYPORT;
+start slave;
+
+
+let $slave_io_errno= 13117;
+let $show_slave_io_error= 1;
+source include/wait_for_slave_io_error.inc;
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+
+
+
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

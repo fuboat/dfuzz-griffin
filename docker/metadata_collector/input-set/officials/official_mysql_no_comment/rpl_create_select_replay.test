@@ -1,0 +1,356 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+CREATE TABLE t0 (f1 INT);
+CREATE TABLE t1 AS SELECT * FROM t0;
+
+
+
+
+
+DROP TABLE t0,t1;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t0,t1;
+RESET MASTER;
+
+
+SET GLOBAL DEBUG='+d, crash_on_transactional_ddl_commit';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t0;
+RESET MASTER;
+SET global DEBUG='-d, crash_on_transactional_ddl_commit';
+
+RESET MASTER;
+
+
+
+
+
+CREATE TABLE t0 (f1 INT);
+INSERT INTO t0 VALUES (1);
+INSERT INTO t0 VALUES (2);
+INSERT INTO t0 VALUES (3);
+INSERT INTO t0 VALUES (4);
+CREATE TABLE t1 AS SELECT * FROM t0;
+
+
+
+
+
+DROP TABLE t0,t1;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t0,t1;
+RESET MASTER;
+
+
+SET GLOBAL DEBUG='+d, crash_on_transactional_ddl_commit';
+
+
+
+
+
+
+
+
+
+SET global DEBUG='-d, crash_on_transactional_ddl_commit';
+
+
+
+
+
+DROP TABLE t0;
+
+
+
+
+RESET MASTER;
+
+SET GLOBAL DEBUG='+d, force_rollback_in_replica_on_transactional_ddl_commit';
+
+
+SET global DEBUG='-d, force_rollback_in_replica_on_transactional_ddl_commit';
+
+
+
+
+
+DROP TABLE t0;
+RESET MASTER;
+
+
+
+
+
+CREATE TABLE t0 (f1 INT);
+DELIMITER |;
+CREATE PROCEDURE proc1()
+BEGIN
+  CREATE TABLE t1 AS SELECT * FROM t0;
+END|
+DELIMITER ;|
+CALL proc1();
+
+
+
+
+
+DROP TABLE t0,t1;
+DROP PROCEDURE proc1;
+RESET MASTER;
+
+
+
+
+
+
+
+DROP TABLE t0,t1;
+DROP PROCEDURE proc1;
+RESET MASTER;
+
+
+SET GLOBAL DEBUG='+d, crash_on_transactional_ddl_commit';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t0;
+DROP PROCEDURE proc1;
+RESET MASTER;
+
+SET global DEBUG='-d, crash_on_transactional_ddl_commit';
+
+RESET MASTER;
+
+
+
+
+
+CREATE TABLE t0 (f1 INT);
+INSERT INTO t0 VALUES (1);
+INSERT INTO t0 VALUES (2);
+INSERT INTO t0 VALUES (3);
+INSERT INTO t0 VALUES (4);
+DELIMITER |;
+CREATE PROCEDURE proc1()
+BEGIN
+  CREATE TABLE t1 AS SELECT * FROM t0;
+END|
+DELIMITER ;|
+CALL proc1();
+
+
+
+
+
+DROP TABLE t0,t1;
+DROP PROCEDURE proc1;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t0,t1;
+DROP PROCEDURE proc1;
+RESET MASTER;
+
+
+SET GLOBAL DEBUG='+d, crash_on_transactional_ddl_commit';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t0;
+DROP PROCEDURE proc1;
+RESET MASTER;
+
+SET global DEBUG='-d, crash_on_transactional_ddl_commit';
+
+RESET MASTER;
+
+
+
+
+
+CREATE TABLE t0 (f1 INT);
+INSERT INTO t0 VALUES (1);
+INSERT INTO t0 VALUES (2);
+INSERT INTO t0 VALUES (3);
+INSERT INTO t0 VALUES (4);
+
+PREPARE stmt FROM "CREATE TABLE t1 AS SELECT * FROM t0";
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+
+
+
+
+DROP TABLE t0,t1;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t0,t1;
+RESET MASTER;
+SET GLOBAL DEBUG='+d, crash_on_transactional_ddl_commit';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t0;
+
+RESET MASTER;

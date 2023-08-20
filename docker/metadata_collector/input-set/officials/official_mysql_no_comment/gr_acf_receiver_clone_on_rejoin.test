@@ -1,0 +1,488 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('ch1', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '10.0.0.2', 3306, '', 80, 70);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST='10.0.0.1', SOURCE_USER='root', SOURCE_AUTO_POSITION=1, SOURCE_CONNECTION_AUTO_FAILOVER=0, SOURCE_PORT=3306, SOURCE_CONNECT_RETRY=1, SOURCE_RETRY_COUNT=1 FOR CHANNEL 'ch1';
+
+
+
+
+
+
+SET PERSIST local_infile= ON;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET PERSIST group_replication_enforce_update_everywhere_checks=FALSE;
+SET PERSIST group_replication_single_primary_mode=TRUE;
+SET PERSIST group_replication_start_on_boot= ON;
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_clone_threshold= 1;
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL super_read_only = 0;
+SET @debug_saved = @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG='+d,group_replication_stop_before_rejoin';
+
+
+
+
+
+SET GLOBAL super_read_only = 1;
+
+
+SET DEBUG_SYNC = "now WAIT_FOR signal.autorejoin_waiting";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('ch1', '10.0.0.1', 3307, '', 50);
+
+INSERT INTO t1 VALUES (3);
+INSERT INTO t1 VALUES (4);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_clone_threshold= 1;
+
+SET DEBUG_SYNC = "now SIGNAL signal.autorejoin_continue";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+RESET PERSIST IF EXISTS group_replication_enforce_update_everywhere_checks;
+RESET PERSIST IF EXISTS group_replication_single_primary_mode;
+RESET PERSIST IF EXISTS group_replication_group_name;
+RESET PERSIST IF EXISTS group_replication_local_address;
+RESET PERSIST IF EXISTS group_replication_group_seeds;
+RESET PERSIST IF EXISTS group_replication_communication_stack;
+RESET PERSIST IF EXISTS group_replication_start_on_boot;
+RESET PERSIST IF EXISTS local_infile;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNINSTALL PLUGIN clone;
+
+
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("The Monitor IO thread failed to connect to the source .* for channel 'ch1', thence it will try to connect to another source.");
+set session sql_log_bin=1;
+
+
+
+
+
+UNINSTALL PLUGIN clone;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNINSTALL PLUGIN clone;
+
+set session sql_log_bin=0;
+call mtr.add_suppression("Recovery from master pos .* and file .* for channel 'ch1'. Previous relay log pos and relay log file had been set to .* respectively.");
+call mtr.add_suppression("The Monitor IO thread failed to connect to the source .* for channel 'ch1', thence it will try to connect to another source.");
+call mtr.add_suppression("This member will start distributed recovery using clone. It is due to the number of missing transactions being higher than the configured threshold of*");
+call mtr.add_suppression("Member was expelled from the group due to network failures, changing member status to ERROR.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("Started auto-rejoin procedure attempt*");
+call mtr.add_suppression("Auto-rejoin procedure attempt 1 of 1");
+call mtr.add_suppression("Clone removing all user data for provisioning: Started");
+call mtr.add_suppression("Clone removing all user data for provisioning: Finished");
+call mtr.add_suppression("Relay log information for channel 'ch1' was found after a clone operation. Relay log recovery will be executed to adjust positions .*");
+call mtr.add_suppression("Error during .* Could not locate rotate event from the master.");
+call mtr.add_suppression("Server was not able to find a rotate event from master server to initialize relay log recovery for channel .*");
+set session sql_log_bin=1;
+
+
+

@@ -1,0 +1,110 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP USER dbdict_test@localhost;
+CREATE USER dbdict_test@localhost;
+
+
+connect (con,localhost,dbdict_test,,);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $char_set_condition= character_set_name IN ('utf8','latin1','binary');
+let $collation_condition=
+   (collation_name LIKE CONCAT(character_set_name,'_general_ci')
+    OR
+    collation_name LIKE CONCAT(character_set_name,'_bin'));
+
+eval SELECT *
+FROM information_schema.character_sets
+WHERE $char_set_condition
+ORDER BY character_set_name;
+
+
+eval SELECT *
+FROM information_schema.collations
+WHERE $char_set_condition
+  AND $collation_condition
+ORDER BY collation_name;
+
+
+eval SELECT *
+FROM information_schema.collation_character_set_applicability
+WHERE $char_set_condition
+  AND $collation_condition
+ORDER BY collation_name, character_set_name;
+
+
+
+connection con;
+disconnect con;
+
+
+connection default;
+DROP USER dbdict_test@localhost;
+

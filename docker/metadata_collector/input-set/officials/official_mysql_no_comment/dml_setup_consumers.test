@@ -1,0 +1,37 @@
+
+
+select * from performance_schema.setup_consumers;
+
+select * from performance_schema.setup_consumers
+  where name='events_waits_current';
+
+select * from performance_schema.setup_consumers
+  where enabled='YES';
+
+select * from performance_schema.setup_consumers
+  where enabled='NO';
+
+
+insert into performance_schema.setup_consumers
+  set name='FOO', enabled='YES';
+
+
+update performance_schema.setup_consumers
+  set name='FOO';
+
+update performance_schema.setup_consumers
+  set enabled='YES';
+
+
+delete from performance_schema.setup_consumers;
+
+
+delete from performance_schema.setup_consumers
+  where name='events_waits_current';
+
+LOCK TABLES performance_schema.setup_consumers READ;
+UNLOCK TABLES;
+
+LOCK TABLES performance_schema.setup_consumers WRITE;
+UNLOCK TABLES;
+

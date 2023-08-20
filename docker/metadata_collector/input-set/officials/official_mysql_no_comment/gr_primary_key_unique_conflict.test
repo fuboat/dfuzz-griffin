@@ -1,0 +1,95 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT UNIQUE KEY NOT NULL);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("Table t1_null does not have any PRIMARY KEY. This is not compatible with Group Replication.");
+set session sql_log_bin=1;
+
+CREATE TABLE t1_null (c1 INT UNIQUE KEY);
+
+
+INSERT INTO t1_null values (5);
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t1_null;
+
+

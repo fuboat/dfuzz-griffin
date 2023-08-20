@@ -1,0 +1,87 @@
+
+
+
+connection master;
+CREATE TABLE t1 (a int key, b int) ENGINE=NDB;
+sync_slave_with_master;
+SHOW TABLES;
+
+
+
+connection slave;
+RESET MASTER;
+
+
+connection master;
+INSERT INTO t1 VALUES (1,2);
+
+sync_slave_with_master;
+connection slave;
+INSERT INTO t1 VALUES (2,3);
+
+
+
+
+
+
+
+
+
+
+
+STOP SLAVE;
+
+
+
+connection master;
+
+START SLAVE;
+
+connection slave;
+sync_slave_with_master master;
+
+
+
+
+
+
+
+
+
+
+source include/check_slave_is_running.inc;
+
+
+SELECT * FROM t1 ORDER BY a;
+
+
+
+
+
+
+
+
+
+
+STOP SLAVE;
+save_master_pos;
+
+connection slave;
+START SLAVE;
+
+
+sync_with_master;
+SELECT * FROM t1 ORDER BY a;
+
+
+
+
+
+source include/check_slave_is_running.inc;
+
+
+DROP TABLE t1;
+
+
+
+

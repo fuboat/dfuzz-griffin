@@ -1,0 +1,39 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 INT, c2 INT);
+CREATE TABLE t2(c1 INT, c2 INT);
+
+INSERT INTO t1 VALUES(1, 1), (2, 2);
+
+
+
+
+eval SELECT * FROM t1 INTO OUTFILE "$data_path/wl9218.txt"
+     FIELDS TERMINATED BY '\b' ENCLOSED BY '\0'
+     LINES TERMINATED BY '\n\r';
+
+
+eval LOAD DATA INFILE "$data_path/wl9218.txt" INTO TABLE t2
+     FIELDS TERMINATED BY '\b' ENCLOSED BY '\0'
+     LINES TERMINATED BY '\n\r';
+
+
+
+
+
+
+DROP TABLE t1, t2;
+
+
+

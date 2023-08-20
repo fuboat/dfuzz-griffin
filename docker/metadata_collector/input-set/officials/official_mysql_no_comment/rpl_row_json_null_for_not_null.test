@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (i INT, j JSON NOT NULL);
+SET SESSION binlog_row_value_options = 'PARTIAL_JSON';
+
+INSERT IGNORE INTO t VALUES (1, NULL);  
+SELECT * FROM t;
+
+
+
+
+SELECT * FROM t;
+
+DROP TABLE t;
+
+

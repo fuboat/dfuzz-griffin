@@ -1,0 +1,177 @@
+
+
+
+
+
+
+
+
+
+
+
+SET @start_global_value = @@global.transaction_read_only;
+SELECT @start_global_value;
+SET @start_session_value = @@session.transaction_read_only;
+SELECT @start_session_value;
+
+
+
+
+
+
+SET @@global.transaction_read_only = ON;
+SET @@global.transaction_read_only = DEFAULT;
+SELECT @@global.transaction_read_only;
+
+SET @@session.transaction_read_only = ON;
+SET @@session.transaction_read_only = DEFAULT;
+SELECT @@session.transaction_read_only;
+
+
+
+
+
+
+SET @@global.transaction_read_only = ON;
+SELECT @@global.transaction_read_only;
+SET @@global.transaction_read_only = OFF;
+SELECT @@global.transaction_read_only;
+SET @@global.transaction_read_only = 0;
+SELECT @@global.transaction_read_only;
+SET @@global.transaction_read_only = 1;
+SELECT @@global.transaction_read_only;
+SET @@global.transaction_read_only = TRUE;
+SELECT @@global.transaction_read_only;
+SET @@global.transaction_read_only = FALSE;
+SELECT @@global.transaction_read_only;
+
+
+
+
+
+
+ 
+SET @@session.transaction_read_only = ON;
+SELECT @@session.transaction_read_only;
+SET @@session.transaction_read_only = OFF;
+SELECT @@session.transaction_read_only;
+SET @@session.transaction_read_only = 0;
+SELECT @@session.transaction_read_only;
+SET @@session.transaction_read_only = 1;
+SELECT @@session.transaction_read_only;
+SET @@session.transaction_read_only = TRUE;
+SELECT @@session.transaction_read_only;
+SET @@session.transaction_read_only = FALSE;
+SELECT @@session.transaction_read_only;
+
+
+
+
+
+
+
+SET @@global.transaction_read_only = 'ONN';
+
+SET @@global.transaction_read_only = "OFFF";
+
+SET @@global.transaction_read_only = TTRUE;
+
+SET @@global.transaction_read_only = FELSE;
+
+SET @@global.transaction_read_only = -1024;
+
+SET @@global.transaction_read_only = 65536;
+
+SET @@global.transaction_read_only = 65530.34;
+
+SET @@global.transaction_read_only = test;
+
+
+SET @@session.transaction_read_only = ONN;
+
+SET @@session.transaction_read_only = ONF;
+
+SET @@session.transaction_read_only = OF;
+
+SET @@session.transaction_read_only = 'OFN';
+
+SET @@session.transaction_read_only = -2;
+
+SET @@session.transaction_read_only = 65530.34;
+
+SET @@session.transaction_read_only = 65550;
+
+
+SET @@session.transaction_read_only = test;
+SELECT @@session.transaction_read_only;
+
+
+
+
+
+
+
+
+SELECT IF(@@global.transaction_read_only, "ON", "OFF") = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='transaction_read_only';
+
+
+
+
+
+
+
+SELECT IF(@@session.transaction_read_only, "ON", "OFF") = VARIABLE_VALUE
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='transaction_read_only';
+
+
+
+
+
+
+
+SET @@transaction_read_only = OFF;
+SET @@global.transaction_read_only = ON;
+SELECT @@transaction_read_only = @@global.transaction_read_only;
+
+
+
+
+
+
+
+SET @@transaction_read_only = ON;
+SELECT @@transaction_read_only = @@local.transaction_read_only;
+SELECT @@local.transaction_read_only = @@session.transaction_read_only;
+
+
+
+
+
+
+
+SET @@session.transaction_read_only= 0;
+
+
+SET transaction_read_only = 1;
+SELECT @@transaction_read_only;
+
+
+
+SELECT session.transaction_read_only;
+
+
+
+
+
+SET @@global.transaction_read_only = @start_global_value;
+SELECT @@global.transaction_read_only;
+SET @@session.transaction_read_only = @start_session_value;
+SELECT @@session.transaction_read_only;
+
+
+
+
+

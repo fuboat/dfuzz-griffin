@@ -1,0 +1,48 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Assert_select
+	Key_name
+	foo
+	SHOW INDEX FROM xtest.bar WHERE Key_name='foo';
+
+
+
+SET SQL_MODE='%MODES%';
+
+
+
+
+
+
+
+
+
+callmacro Assert_select
+	Key_name
+	null
+	SHOW INDEX FROM xtest.bar WHERE Key_name='foo';
+
+EOF
+
+CREATE SCHEMA xtest DEFAULT CHARSET 'utf8mb4';
+
+
+
+
+

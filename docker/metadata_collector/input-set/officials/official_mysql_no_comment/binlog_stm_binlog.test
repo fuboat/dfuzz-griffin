@@ -1,0 +1,26 @@
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+create table t1 (a int, b int) engine=innodb;
+begin;
+insert into t1 values (1,2);
+commit;
+source include/show_binlog_events.inc;
+drop table t1;
+
+
+
+

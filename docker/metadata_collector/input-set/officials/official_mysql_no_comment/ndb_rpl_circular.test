@@ -1,0 +1,155 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a int key, b int) ENGINE=ndb;
+
+sync_slave_with_master master;
+
+SHOW TABLES;
+
+
+
+INSERT INTO t1 VALUES (1,2);
+
+
+
+INSERT INTO t1 VALUES (2,3);
+
+
+
+sync_slave_with_master master;
+
+
+
+
+SELECT * FROM t1 ORDER BY a;
+
+
+
+
+
+
+
+show variables like 'server_id';
+show variables like 'log_bin';
+show variables like 'log_replica_updates';
+
+
+source include/check_slave_is_running.inc;
+
+
+SELECT * FROM t1 ORDER BY a;
+
+source include/check_slave_is_running.inc;
+
+
+show variables like 'server_id';
+show variables like 'log_bin';
+show variables like 'log_replica_updates';
+
+
+
+
+
+STOP SLAVE;
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+start slave;
+create table t1 (a int primary key, b int) engine=ndb;
+show variables like '%log_orig%';
+
+
+select server_id, log_name from mysql.ndb_apply_status order by server_id;
+
+set global ndb_log_apply_status=On;
+show variables like 'ndb_log_apply_status';
+
+
+
+select server_id, log_name from mysql.ndb_apply_status order by server_id;
+
+select inserts, updates, deletes, schemaops, orig_server_id from mysql.ndb_binlog_index order by position,orig_epoch;
+
+set global ndb_log_apply_status=On;
+show variables like 'ndb_log_apply_status';
+
+
+
+stop slave;
+insert into t1 values (1,1);
+
+
+
+
+select server_id, log_name from mysql.ndb_apply_status order by server_id;
+
+
+
+
+
+select inserts, updates, deletes, schemaops, orig_server_id from mysql.ndb_binlog_index order by position,orig_epoch;
+
+
+
+select server_id, log_name from mysql.ndb_apply_status order by server_id;
+
+start slave;
+
+
+
+
+
+select server_id, log_name from mysql.ndb_apply_status order by server_id;
+
+
+
+select server_id, log_name from mysql.ndb_apply_status order by server_id;
+
+insert into t1 values (2,2);
+
+
+
+
+
+
+
+select server_id, log_name from mysql.ndb_apply_status order by server_id;
+
+
+
+stop slave;
+set global ndb_log_apply_status=off;
+
+
+set global ndb_log_apply_status=off;
+stop slave;
+
+drop table t1;
+
+
+
+drop table t1;
+
+
+

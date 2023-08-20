@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create user 'user_ssl'@'santa.claus.ipv6.example.com' REQUIRE SSL;
+create user 'user_ssl_x509'@'santa.claus.ipv6.example.com'
+  identified by 'good_password'
+  REQUIRE SUBJECT '/C=??/ST=??/L=??/
+    O=No such thing/
+    CN=Santa Claus/emailAddress=santa.claus@example.com';
+grant select on test.* to 'user_ssl'@'santa.claus.ipv6.example.com',
+  'user_ssl_x509'@'santa.claus.ipv6.example.com';
+
+connect (con1,"::1",root,,test,$MASTER_MYPORT,);
+select "Con1 is alive";
+select current_user();
+disconnect con1;
+
+
+set global debug= "+d,vio_peer_addr_fake_ipv6,getnameinfo_fake_ipv6,getaddrinfo_fake_good_ipv6";
+
+
+
+connect (con2a,"::1",user_ssl,,test,$MASTER_MYPORT,);
+
+
+
+
+
+
+
+connect (con2b,"::1",user_ssl,,test,$MASTER_MYPORT,);
+
+
+
+
+
+
+
+connect (con2c,"::1",user_ssl_x509,good_password,test,$MASTER_MYPORT,,SSL);
+
+
+
+
+
+
+
+connect (con2d,"::1",user_ssl_x509,good_password,test,$MASTER_MYPORT,,SSL);
+
+
+
+
+
+drop user 'user_ssl'@'santa.claus.ipv6.example.com';
+drop user 'user_ssl_x509'@'santa.claus.ipv6.example.com';
+
+set global debug= default;
+

@@ -1,0 +1,76 @@
+
+
+
+
+
+
+
+eval INSTALL PLUGIN null_audit SONAME '$AUDIT_NULL';
+
+CREATE USER audit_user@localhost IDENTIFIED BY 'audit_pw';
+GRANT ALL PRIVILEGES ON *.* TO audit_user@localhost WITH GRANT OPTION;
+
+
+
+
+
+CREATE USER user1_mysqlx@localhost
+            IDENTIFIED WITH 'mysql_native_password' BY 'auth_string1';
+
+CREATE USER user3_mysqlx@localhost
+IDENTIFIED WITH 'mysql_native_password' BY 'auth_string3'
+REQUIRE CIPHER "DHE-RSA-AES256-SHA" AND
+SUBJECT "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client"
+ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA"
+PASSWORD EXPIRE NEVER;
+
+CREATE USER user5_mysqlx@localhost
+            IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE SSL;
+
+GRANT ALL ON *.* TO user1_mysqlx@localhost;
+GRANT ALL ON *.* TO user3_mysqlx@localhost;
+GRANT ALL ON *.* TO user5_mysqlx@localhost;
+
+EOF
+
+
+
+
+
+SELECT USER();
+
+EOF
+
+SET GLOBAL null_audit_event_order_check_consume_ignore_count = 6;
+SET GLOBAL null_audit_event_order_check = "MYSQL_AUDIT_CONNECTION_PRE_AUTHENTICATE;;ABORT_RET";
+
+exec $MYSQLXTEST
+    
+    -u user1_mysqlx 
+    
+
+
+exec $MYSQLXTEST
+    
+    -u user3_mysqlx 
+    
+    
+
+
+exec $MYSQLXTEST
+    
+    -u user5_mysqlx 
+    
+
+UNINSTALL PLUGIN null_audit;
+
+
+
+
+
+DROP USER user1_mysqlx@localhost,user3_mysqlx@localhost,
+          user5_mysqlx@localhost,audit_user@localhost; 
+
+
+

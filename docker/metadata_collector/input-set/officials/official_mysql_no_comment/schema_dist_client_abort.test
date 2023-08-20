@@ -1,0 +1,151 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set GLOBAL debug="+d,ndb_schema_dist_client_not_ready";
+
+
+
+call mtr.add_suppression("Distribution of .* not ready!");
+
+
+
+
+CREATE TABLE t1(
+  a int primary key
+) engine = NDB;
+
+
+set GLOBAL debug="-d,ndb_schema_dist_client_not_ready";
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+CREATE TABLE t1 (
+  a int primary key
+) engine NDB;
+
+
+
+set GLOBAL debug="+d,ndb_schema_dist_client_killed_before_write";
+
+
+
+call mtr.add_suppression("Distribution of .* aborted!");
+
+
+
+
+
+
+
+CREATE TABLE t2 (
+  a int primary key
+) engine NDB;
+
+
+
+
+
+call mtr.add_suppression("Failed to distribute 'ALTER TABLE t1'");
+
+ALTER TABLE t1 ADD COLUMN b int, algorithm = COPY;
+
+
+set GLOBAL debug="-d,ndb_schema_dist_client_killed_before_write";
+
+DROP TABLE t1;
+
+
+
+set GLOBAL debug="+d,ndb_schema_dist_client_killed_after_write";
+
+
+
+call mtr.add_suppression("Distribution of .* client killed .*!");
+
+
+
+CREATE TABLE t1(
+  a int primary key
+) engine = NDB;
+
+
+set GLOBAL debug="-d,ndb_schema_dist_client_killed_after_write";
+
+DROP TABLE t1;
+
+
+
+
+
+
+set GLOBAL debug="+d,ndb_skip_participant_ack";
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  a INT PRIMARY KEY
+) ENGINE = NDB;
+
+
+
+
+
+let $wait_condition= SELECT COUNT(*)
+                       FROM INFORMATION_SCHEMA.TABLES
+                       WHERE TABLE_SCHEMA = 'test' AND TABLE_NAME = 't1';
+
+
+
+
+
+let $mysqld_name=mysqld.1.1;
+
+
+
+
+set GLOBAL debug="-d,ndb_skip_participant_ack";
+
+
+
+
+
+
+
+
+
+
+show create table t1;
+
+
+DROP TABLE t1;

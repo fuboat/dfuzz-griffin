@@ -1,0 +1,119 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE BANK default charset=latin1 default collate=latin1_bin;
+
+
+USE BANK;
+
+SHOW CREATE TABLE ACCOUNT_TYPE;
+SELECT * FROM GL            ORDER BY TIME,ACCOUNT_TYPE;
+SELECT * FROM ACCOUNT       ORDER BY ACCOUNT_ID;
+SELECT COUNT(*) FROM TRANSACTION;
+SELECT * FROM SYSTEM_VALUES ORDER BY SYSTEM_VALUES_ID;
+SELECT * FROM mysql.ndb_apply_status WHERE server_id=0;
+
+
+let $show_varpart_db=BANK;
+let $show_varpart_table=GL;
+
+let $show_varpart_db=BANK;
+let $show_varpart_table=ACCOUNT;
+
+let $show_varpart_db=BANK;
+let $show_varpart_table=TRANSACTION;
+
+let $show_varpart_db=BANK;
+let $show_varpart_table=SYSTEM_VALUES;
+
+let $show_varpart_db=BANK;
+let $show_varpart_table=ACCOUNT_TYPE;
+
+
+
+
+
+
+
+TRUNCATE GL;
+TRUNCATE ACCOUNT;
+TRUNCATE TRANSACTION;
+TRUNCATE SYSTEM_VALUES;
+TRUNCATE ACCOUNT_TYPE;
+
+
+let $show_varpart_db=BANK;
+let $show_varpart_table=GL;
+
+let $show_varpart_db=BANK;
+let $show_varpart_table=ACCOUNT;
+
+let $show_varpart_db=BANK;
+let $show_varpart_table=TRANSACTION;
+
+let $show_varpart_db=BANK;
+let $show_varpart_table=SYSTEM_VALUES;
+
+let $show_varpart_db=BANK;
+let $show_varpart_table=ACCOUNT_TYPE;
+
+
+
+
+
+
+
+SELECT * FROM GL            ORDER BY TIME,ACCOUNT_TYPE;
+SELECT * FROM ACCOUNT       ORDER BY ACCOUNT_ID;
+SELECT COUNT(*) FROM TRANSACTION;
+SELECT * FROM SYSTEM_VALUES ORDER BY SYSTEM_VALUES_ID;
+SELECT * FROM mysql.ndb_apply_status WHERE server_id=0;
+
+
+
+let $show_attributes_db=BANK;
+let $show_attributes_table=DESCRIPTION;
+
+
+
+DROP TABLE GL;
+DROP TABLE ACCOUNT;
+DROP TABLE TRANSACTION;
+DROP TABLE SYSTEM_VALUES;
+DROP TABLE ACCOUNT_TYPE;
+
+
+
+
+SELECT * FROM GL            ORDER BY TIME,ACCOUNT_TYPE;
+SELECT * FROM ACCOUNT       ORDER BY ACCOUNT_ID;
+SELECT COUNT(*) FROM TRANSACTION;
+SELECT * FROM SYSTEM_VALUES ORDER BY SYSTEM_VALUES_ID;
+
+DROP DATABASE BANK;
+
+USE test;
+
+select a,b,hex(b0),hex(b1),hex(b2),hex(b3),b4,hex(b5),b6,hex(b7) from t1 order by 1,2;
+drop table t1;
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,114 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @default_sql_quote_show_create = @@sql_quote_show_create;
+
+
+
+
+
+CREATE TEMPORARY TABLE t1(a varchar(20), b varchar(20));
+
+
+
+
+
+
+SET SESSION sql_quote_show_create = TRUE;
+
+SHOW CREATE DATABASE test;
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+
+
+SET SESSION sql_quote_show_create = FALSE;
+
+SHOW CREATE DATABASE test;
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+
+
+connect (con_int1,localhost,root,,);
+
+
+connection con_int1;
+SELECT @@SESSION.sql_quote_show_create;
+
+
+SET SESSION sql_quote_show_create = FALSE;
+
+
+connect (con_int2,localhost,root,,);
+
+
+connection con_int2;
+SELECT @@SESSION.sql_quote_show_create;
+
+
+SET SESSION sql_quote_show_create = TRUE;
+
+
+connection con_int2;
+SELECT @@SESSION.sql_quote_show_create;
+
+
+
+connection con_int1;
+SELECT @@SESSION.sql_quote_show_create;
+
+
+
+connection default;
+
+
+disconnect con_int1;
+disconnect con_int2;
+
+
+
+
+
+
+
+
+SET @@sql_quote_show_create = @default_sql_quote_show_create;
+
+DROP TABLE t1;

@@ -1,0 +1,137 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/master-slave.inc;
+
+
+
+
+create table t1 (n int not null primary key);
+
+
+
+insert into t1 values (1);
+
+
+connection master;
+
+insert into t1 values (1);
+
+insert into t1 values (2),(3);
+
+
+
+select * from t1 order by n;
+
+
+insert into t1 values (7),(8);
+
+connection master;
+set sql_mode=strict_trans_tables;
+insert into t1 values (7), (8), (9);
+
+
+select * from t1 order by n;
+source include/check_slave_is_running.inc;
+
+
+connection master;
+drop table t1;
+
+
+
+
+
+
+connection master;
+create table t1(a int primary key);
+insert into t1 values (1),(2);
+SET SQL_LOG_BIN=0;
+delete from t1;
+SET SQL_LOG_BIN=1;
+set sql_mode=strict_trans_tables;
+insert into t1 values (1), (2), (3);
+
+
+
+select * from t1;
+source include/check_slave_is_running.inc;
+
+
+
+
+connection master;
+drop table t1;
+
+
+
+
+
+
+
+
+connection master;
+
+SET SQL_LOG_BIN=0;
+CREATE TABLE t1(id INT NOT NULL PRIMARY KEY, data INT) Engine=InnoDB;
+SHOW CREATE TABLE t1;
+SET SQL_LOG_BIN=1;
+
+connection slave;
+
+call mtr.add_suppression("Slave SQL.*Could not execute .*te_rows event on table test.t.; Duplicate entry.* Error_code: 1062");
+
+CREATE TABLE t1(id INT NOT NULL PRIMARY KEY, data INT) Engine=InnoDB;
+SHOW CREATE TABLE t1;
+
+connection master;
+
+INSERT INTO t1 VALUES(1, 1);
+INSERT INTO t1 VALUES(2, 1);
+INSERT INTO t1 VALUES(3, 1);
+INSERT INTO t1 VALUES(4, 1);
+
+SET SQL_LOG_BIN=0;
+DELETE FROM t1 WHERE id = 4;
+SET SQL_LOG_BIN=1;
+UPDATE t1 SET id= id + 3, data = 2;
+
+
+
+let $error= query_get_value("SHOW SLAVE STATUS", Last_SQL_Error, 1);
+echo $error;
+
+
+
+
+
+
+connection master;
+
+DROP TABLE t1;
+
+
+

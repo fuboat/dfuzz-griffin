@@ -1,0 +1,21 @@
+
+ALTER TABLE performance_schema.keyring_keys
+  ADD COLUMN foo INTEGER;
+
+
+TRUNCATE TABLE performance_schema.keyring_keys;
+
+
+ALTER TABLE performance_schema.keyring_keys ADD INDEX test_index(KEY_ID);
+
+
+CREATE UNIQUE INDEX test_index ON performance_schema.keyring_keys(KEY_ID);
+
+
+DROP INDEX `PRIMARY`
+  ON performance_schema.keyring_keys;
+
+CREATE TABLE test.create_select
+  AS SELECT * from performance_schema.keyring_keys;
+
+DROP TABLE test.create_select;

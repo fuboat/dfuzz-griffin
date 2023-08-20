@@ -1,0 +1,84 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table if exists t1,t2,t3,t4,t5,t6;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE= MyISAM;
+LOCK TABLE t1 WRITE;
+
+    
+    connect (con1,localhost,root,,);
+    let $con1_id= `SELECT CONNECTION_ID()`;
+    SET SESSION debug="+d,sleep_open_and_lock_after_open";
+    send INSERT INTO t1 VALUES (1);
+
+connection default;
+
+
+
+let $wait_condition= SELECT 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+    WHERE ID = $con1_id AND STATE = 'Waiting for table metadata lock';
+
+
+
+FLUSH TABLES;
+
+
+
+
+let $wait_condition= SELECT 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+    WHERE ID = $con1_id AND STATE = 'Waiting for table metadata lock';
+
+
+
+FLUSH TABLES;
+
+
+SELECT * FROM t1;
+
+UNLOCK TABLES;
+    
+    connection con1;
+    reap;
+    SET SESSION debug="-d,sleep_open_and_lock_after_open";
+    disconnect con1;
+
+connection default;
+DROP TABLE t1;
+

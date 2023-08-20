@@ -1,0 +1,132 @@
+
+
+
+
+
+
+
+
+
+source include/have_binlog_format_row.inc;
+
+
+
+
+
+
+
+
+
+
+
+source include/master-slave.inc;
+source include/have_debug.inc;
+source include/force_myisam_default.inc;
+source include/have_myisam.inc;
+
+
+let $binlog_start= query_get_value("SHOW MASTER STATUS", Position, 1);
+let $master_binlog= query_get_value(SHOW MASTER STATUS, File, 1);
+create table t1(a int, b int) engine= myisam;
+insert into t1(a,b) values(1,1),(2,1);
+update t1 set a = a + 5 where b = 1 LIMIT 1;
+delete from t1 where a = 6;
+
+
+create table t2(a int, b int) engine=innodb;
+begin;
+insert into t2(a,b) values(2,1),(3,1);
+update t2 set a = a + 5 where b = 1;
+delete from t2 where a = 7;
+commit;
+
+
+begin;
+insert into t1(a,b) values(1,5);
+insert into t2(a,b) values(2,5);
+insert into t2(a,b) values(2,6);
+insert into t1(a,b) values(1,7);
+commit;
+
+drop table t1, t2;
+let $end_pos= query_get_value("SHOW MASTER STATUS", Position, 1);
+
+create table t3(a int, b int) engine= myisam;
+create table t4(a int, b int) engine= myisam;
+create table t5(a int, b int) engine= myisam;
+insert into t3(a, b) values(1,1);
+
+
+insert into t4(a, b) values(2,1);
+
+
+update t3,t4 set t3.a=3, t4.a=4 where t3.b=t4.b;
+
+
+
+insert into t5(a, b) values(3,1);
+
+
+update t4,t5 set t4.a=4, t5.a=5 where t4.b=t5.b;
+
+FLUSH TABLES;
+
+
+create table t6(a VARCHAR(60)) engine= myisam;
+load data infile '../../std_data/words.dat' into table t6;
+
+drop table t3, t6;
+drop table t4, t5;
+
+
+source include/show_binlog_events.inc;
+
+FLUSH LOGS;
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+source include/show_binlog_events.inc;
+
+connect (master2,localhost,root,,);
+connection master2;
+
+set @@session.binlog_rows_query_log_events= off;
+let $binlog_start= query_get_value(SHOW MASTER STATUS, Position, 1);
+
+
+create table t7(a bigint) engine= myisam;
+insert into t7(a) values(1),(2);
+delete from t7 where a = 1;
+
+set session binlog_format=mixed;
+set @@session.binlog_rows_query_log_events= on;
+
+
+insert into t7(a) values(UUID_SHORT());
+drop table t7;
+source include/show_binlog_events.inc;
+
+
+
+
+
+
+
+
+source include/show_binlog_events.inc;
+
+

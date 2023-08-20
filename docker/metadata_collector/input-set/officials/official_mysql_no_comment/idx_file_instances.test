@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+
+let $select_column = count(*);
+let $table = performance_schema.file_instances;
+
+select FILE_NAME, EVENT_NAME from performance_schema.file_instances
+  limit 1
+  into @fname, @ename;
+
+
+
+
+
+let $column_count = 1;
+let $col1 = FILE_NAME;
+let $col1_act = @fname;
+
+
+
+
+
+
+
+let $column_count = 1;
+let $col1 = EVENT_NAME;
+let $col1_act = @ename;
+
+

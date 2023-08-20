@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+set @save_debug = @@global.debug;
+
+
+
+
+
+set global debug='+d,ndb_schema_dist_63byte_limit';
+
+let $name64 = abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123;
+
+eval SELECT LENGTH('$name64') as should_be_64_bytes,
+            CHAR_LENGTH('$name64') as should_be_64_characters;
+
+
+
+
+call mtr.add_suppression("Failed to distribute");
+
+
+
+eval CREATE DATABASE $name64;
+
+eval USE $name64;
+
+CREATE TABLE t1 (
+  a int
+);
+
+
+CREATE TABLE t2 (
+  a int
+) ENGINE=NDB;
+show warnings;
+
+eval DROP DATABASE $name64;
+
+set @@global.debug = @save_debug;

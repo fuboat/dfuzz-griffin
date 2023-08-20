@@ -1,0 +1,220 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.log_output;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@global.log_output = FILE;
+SET @@global.log_output = DEFAULT;
+SELECT @@global.log_output;
+
+
+
+
+
+
+
+SET @@global.log_output = NULL;
+
+
+SET @@global.log_output = "";
+
+
+
+
+
+
+SET @@global.log_output = 'TABLE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = 'FILE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = 'NONE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = 'FILE,TABLE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = 'TABLE,FILE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = 'NONE,TABLE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = 'NONE,FILE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = 'FILE,TABLE,NONE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = 'TABLE,NONE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = 'TABLE,TABLE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = ',TABLE';
+SELECT @@global.log_output;
+
+SET @@global.log_output = 'TABLE,,FILE,,,';
+SELECT @@global.log_output;
+
+
+
+
+
+
+
+
+SET @@global.log_output = -1;
+
+
+SET @@global.log_output = TAB;
+
+
+SET @@global.log_output = NIL;
+
+
+SET @@global.log_output = 'FIL';
+
+
+SET @@global.log_output = 'T';
+
+
+
+SET @@global.log_output = 'TABLE, FILE';
+
+
+SET @@global.log_output = ' TABLE,FILE';
+
+
+
+
+
+
+
+SET @@log_output = 0;
+
+SELECT @@session.log_output;
+
+
+
+
+
+
+
+
+SELECT @@log_output = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='log_output';
+
+
+
+
+
+
+
+
+
+
+SET @@global.log_output = 0;
+SELECT @@global.log_output;
+
+SET @@global.log_output = 1;
+SELECT @@global.log_output;
+
+SET @@global.log_output = 2;
+SELECT @@global.log_output;
+
+SET @@global.log_output = 3;
+SELECT @@global.log_output;
+
+SET @@global.log_output = 4;
+SELECT @@global.log_output;
+
+SET @@global.log_output = 5;
+SELECT @@global.log_output;
+
+SET @@global.log_output = 6;
+SELECT @@global.log_output;
+
+SET @@global.log_output = 7;
+SELECT @@global.log_output;
+
+
+SET @@global.log_output = 8;
+
+
+
+
+
+
+
+SET @@global.log_output = TRUE;
+SELECT @@global.log_output;
+
+
+SET @@global.log_output = FALSE;
+SELECT @@global.log_output;
+
+
+
+
+
+
+SET log_output = ON;
+
+SET global log_output = 'TABLE';
+SELECT @@global.log_output;
+
+
+
+
+
+SET @@global.log_output = @start_value;
+SELECT @@global.log_output;
+
+TRUNCATE TABLE mysql.general_log;
+
+
+

@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @configured_rec_policy= @@GLOBAL.group_replication_recovery_complete_at;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_recovery_complete_at= "transactions_certified";
+
+
+
+
+
+SET GLOBAL group_replication_recovery_complete_at= @configured_rec_policy;
+
+
+
+
+
+SET GLOBAL group_replication_recovery_complete_at= 0;
+
+
+
+
+
+SET GLOBAL group_replication_recovery_complete_at= 1;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_recovery_complete_at= "invalid_value";
+
+
+SET GLOBAL group_replication_recovery_complete_at= 20;
+
+
+
+
+
+SET GLOBAL group_replication_recovery_complete_at= @configured_rec_policy;
+
+

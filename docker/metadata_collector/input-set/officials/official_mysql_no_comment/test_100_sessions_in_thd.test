@@ -1,0 +1,24 @@
+
+
+
+
+
+eval INSTALL PLUGIN test_session_in_thd SONAME '$TEST_SESSION_IN_THD';
+
+SHOW VARIABLES LIKE '%test_session%';
+
+
+SELECT sleep(3);
+
+
+
+
+UNINSTALL PLUGIN test_session_in_thd;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_session_in_thd.log;
+remove_file $MYSQLD_DATADIR/test_session_in_thd.log;
+

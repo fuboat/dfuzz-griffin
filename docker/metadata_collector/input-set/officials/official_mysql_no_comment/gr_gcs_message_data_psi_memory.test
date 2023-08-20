@@ -1,0 +1,130 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.setup_instruments WHERE NAME LIKE 'memory/group_rpl/Gcs_message_data::m_buffer';
+
+
+
+SELECT EVENT_NAME FROM performance_schema.memory_summary_global_by_event_name WHERE EVENT_NAME LIKE 'memory/group_rpl/Gcs_message_data::m_buffer';
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 INT NOT NULL PRIMARY KEY, c2 LONGBLOB) ENGINE=innodb;
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_before_message_broadcast';
+
+BEGIN;
+INSERT INTO t1 VALUES (1, repeat('a',1024*1024));
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_after_before_commit_hook';
+SET @@GLOBAL.DEBUG= '-d,group_replication_before_message_broadcast';
+SET DEBUG_SYNC= "now SIGNAL waiting";
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,group_replication_after_before_commit_hook';
+SET DEBUG_SYNC= "now SIGNAL signal.group_replication_after_before_commit_hook_continue";
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.setup_instruments WHERE NAME LIKE 'memory/group_rpl/Gcs_message_data::m_buffer';
+
+
+
+
+SELECT EVENT_NAME, CURRENT_NUMBER_OF_BYTES_USED FROM performance_schema.memory_summary_global_by_event_name WHERE EVENT_NAME LIKE 'memory/group_rpl/Gcs_message_data::m_buffer';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

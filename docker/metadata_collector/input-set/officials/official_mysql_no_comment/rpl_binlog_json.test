@@ -1,0 +1,62 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+CREATE TABLE tab1 (json_col1 JSON);
+INSERT INTO tab1 (json_col1) VALUES ('{"key": "value", "key2": [1, 2, 3]}');
+SELECT json_col1 FROM tab1;
+
+SELECT json_col1 FROM tab1;
+connection master;
+UPDATE tab1 SET json_col1 = JSON_SET(json_col1, '$.key3', 'abc');
+SELECT json_col1 FROM tab1;
+
+SELECT json_col1 FROM tab1;
+connection master;
+UPDATE tab1 SET json_col1 = NULL;
+SELECT json_col1 FROM tab1;
+
+SELECT json_col1 FROM tab1;
+connection master;
+UPDATE tab1 SET json_col1 = '[ 1, { "k" : "v" } ]' WHERE json_col1 IS NULL;
+SELECT json_col1 FROM tab1;
+
+SELECT json_col1 FROM tab1;
+connection master;
+INSERT INTO tab1 VALUES (NULL);
+SELECT json_col1 FROM tab1;
+
+SELECT json_col1 FROM tab1;
+connection master;
+DELETE FROM tab1;
+SELECT json_col1 FROM tab1;
+
+SELECT json_col1 FROM tab1;
+connection master;
+DROP TABLE tab1;
+
+FLUSH LOGS;
+
+
+
+
+
+

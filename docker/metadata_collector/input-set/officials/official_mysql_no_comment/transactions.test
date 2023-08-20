@@ -1,0 +1,135 @@
+
+
+
+
+
+
+
+SET autocommit = 0;
+SELECT @@autocommit;
+
+
+
+START TRANSACTION;
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT "Rewrite me conn 1"', 'SELECT "Rewritten conn 1 rule 1"' );
+
+COMMIT;
+
+
+
+START TRANSACTION;
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT "Rewrite me conn 2"', 'SELECT "Rewritten conn 2 rule 1"' );
+
+COMMIT;
+
+CALL query_rewrite.flush_rewrite_rules();
+SELECT "Rewrite me conn 1";
+SELECT "Rewrite me conn 2";
+
+
+CALL query_rewrite.flush_rewrite_rules();
+SELECT "Rewrite me conn 1";
+SELECT "Rewrite me conn 2";
+
+
+
+
+
+SELECT "Rewrite me conn 1";
+SELECT "Rewrite me conn 2";
+
+
+
+SELECT xxx(pattern) FROM query_rewrite.rewrite_rules;
+
+
+
+
+
+
+
+
+SET autocommit = 0;
+SELECT @@autocommit;
+
+START TRANSACTION;
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT "Rewrite me"', 'SELECT "Rewritten w/rule 1"' );
+
+CALL query_rewrite.flush_rewrite_rules();
+SELECT 'Rewrite me';
+SHOW STATUS LIKE 'Rewriter_%';
+
+
+
+
+
+
+
+
+
+SET autocommit = 0;
+SELECT @@autocommit;
+
+
+CALL mtr.add_suppression("Got error from storage engine while refreshing rewrite rules.");
+
+
+
+SELECT xxx(pattern) FROM query_rewrite.rewrite_rules;
+
+START TRANSACTION;
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT "Rewrite me"', 'SELECT "Rewritten w/rule 1"' );
+
+SET @@global.innodb_lock_wait_timeout = 1;
+SELECT load_rewrite_rules();
+SET @@global.innodb_lock_wait_timeout = DEFAULT;
+
+SELECT 'Rewrite me';
+SHOW STATUS LIKE 'Rewriter_%';
+COMMIT;
+SELECT 'Rewrite me';
+SHOW STATUS LIKE 'Rewriter_%';
+SELECT load_rewrite_rules();
+SELECT 'Rewrite me';
+SHOW STATUS LIKE 'Rewriter_%';
+
+
+
+
+
+
+
+
+SET autocommit = 1;
+SELECT @@autocommit;
+
+
+
+
+SELECT xxx(pattern) FROM query_rewrite.rewrite_rules;
+
+START TRANSACTION;
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT "Rewrite me"', 'SELECT "Rewritten w/rule 1"' );
+
+SET @@global.innodb_lock_wait_timeout = 1;
+SELECT load_rewrite_rules();
+SET @@global.innodb_lock_wait_timeout = DEFAULT;
+SELECT 'Rewrite me';
+COMMIT;
+SELECT 'Rewrite me';
+SELECT load_rewrite_rules();
+SELECT 'Rewrite me';
+
+SET autocommit = DEFAULT;
+
+

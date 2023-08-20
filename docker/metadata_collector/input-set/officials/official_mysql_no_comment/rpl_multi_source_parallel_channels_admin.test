@@ -1,0 +1,107 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES (1);
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+STOP SLAVE SQL_THREAD FOR CHANNEL 'ch2';
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+STOP SLAVE IO_THREAD FOR CHANNEL 'ch1';
+RESET SLAVE ALL;
+RESET MASTER;
+DROP TABLE t1;
+
+
+
+
+
+
+DROP TABLE t1;
+

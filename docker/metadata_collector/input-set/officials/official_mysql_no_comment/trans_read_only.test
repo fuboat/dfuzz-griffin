@@ -1,0 +1,43 @@
+
+
+
+
+
+
+
+
+SET @transaction_read_only_save = @@transaction_read_only;
+
+SET @@global.transaction_read_only = ON;
+
+
+connect (con1, localhost, root);
+SELECT @@transaction_read_only;
+SET SESSION TRANSACTION READ WRITE;
+SELECT @@transaction_read_only;
+disconnect con1;
+
+
+
+connection default;
+SELECT @@transaction_read_only;
+
+
+
+
+
+SET SESSION TRANSACTION READ WRITE;
+
+SET TRANSACTION READ ONLY;
+
+
+
+CREATE TABLE t1 (a INT);
+
+START TRANSACTION READ ONLY;
+
+DROP TABLE t1;
+
+
+
+SET @@global.transaction_read_only = @transaction_read_only_save;

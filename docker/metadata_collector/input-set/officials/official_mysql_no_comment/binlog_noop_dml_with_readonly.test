@@ -1,0 +1,172 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @saved_value_super= @@GLOBAL.SUPER_READ_ONLY;
+SET @saved_value= @@GLOBAL.read_only;
+
+
+CREATE TABLE t1 (a INT);
+INSERT INTO t1 VALUES (1);
+
+
+
+connect (con1,localhost,root,,test);
+BEGIN;
+UPDATE t1 SET a = 1;
+
+connection default;
+SET GLOBAL SUPER_READ_ONLY=1;
+
+connection con1;
+
+COMMIT;
+
+
+
+
+
+
+BEGIN;
+SELECT * FROM t1;
+COMMIT;
+
+
+BEGIN;
+SELECT * FROM t1 UNION SELECT * FROM t1;
+COMMIT;
+
+connection default;
+SET GLOBAL SUPER_READ_ONLY=0;
+
+
+connection con1;
+CREATE TEMPORARY TABLE t2 (a INT ) ENGINE=INNODB;
+
+connection default;
+
+
+connection con1;
+BEGIN;
+UPDATE t1 SET a = 1;
+INSERT INTO t2 values(10);
+
+connection default;
+SET GLOBAL SUPER_READ_ONLY=1;
+
+connection con1;
+
+COMMIT;
+
+
+
+
+
+DROP TABLE t2;
+
+connection default;
+SET GLOBAL SUPER_READ_ONLY=0;
+SET GLOBAL READ_ONLY=0;
+
+
+CREATE USER test@localhost;
+GRANT CREATE TEMPORARY TABLES, UPDATE, DROP ON *.* TO test@localhost;
+
+
+connect (con2,localhost,test,,test);
+
+
+connection con2;
+BEGIN;
+UPDATE t1 SET a = 1;
+
+connection default;
+SET GLOBAL READ_ONLY=1;
+
+connection con2;
+
+COMMIT;
+
+connection default;
+
+
+
+
+SET GLOBAL READ_ONLY=0;
+
+
+
+connection con2;
+CREATE TEMPORARY TABLE t2 (a INT) ENGINE=INNODB;
+
+connection default;
+
+
+connection con2;
+BEGIN;
+UPDATE t1 SET a = 1;
+INSERT INTO t2 values(10);
+
+connection default;
+SET GLOBAL READ_ONLY=1;
+
+connection con2;
+
+COMMIT;
+
+connection default;
+
+
+
+
+connection con2;
+DROP TABLE t2;
+
+
+connection default;
+DROP USER test@localhost;
+SET GLOBAL SUPER_READ_ONLY= @saved_value_super;
+SET GLOBAL read_only= @saved_value;
+DROP TABLE t1;
+
+
+
+

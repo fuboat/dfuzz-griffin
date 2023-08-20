@@ -1,0 +1,228 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import assert_notices.macro;
+
+echo;
+echo 
+echo 
+
+echo;
+echo 
+echo 
+
+repeat 10	%SESSION_ID%;
+newsession session_%SESSION_ID%	x_root;
+endrepeat;
+
+
+echo;
+echo 
+echo 
+
+setsession;
+repeat 10	%SESSION_ID%;
+echo kill session_%SESSION_ID%;
+quiet;
+stmtsql SELECT id FROM information_schema.processlist WHERE command LIKE 'Sleep' AND user LIKE 'x_root' AND info LIKE "PLUGIN%" ORDER BY id;
+recvtovar %CONNECTION_ID_TO_KILL% id;
+KILL %CONNECTION_ID_TO_KILL%;
+noquiet;
+endrepeat;
+
+
+echo;
+echo 
+echo 
+
+varlet %ER_SESSION_WAS_KILLED% 3169;
+repeat 10	%SESSION_ID%;
+setsession session_%SESSION_ID%;
+callmacro Assert_notice_warning	ERROR	%ER_SESSION_WAS_KILLED%;
+recvuntildisc show-received;
+endrepeat;
+
+EOF
+
+
+
+
+import assert_notices.macro;
+
+echo;
+echo 
+echo 
+
+CREATE TABLE test.some_table(some_column INT);
+
+
+DELIMITER //
+CREATE PROCEDURE test.loop_in_sp()
+BEGIN
+  REPEAT
+    SET @A=1;
+  UNTIL FALSE END REPEAT;
+END
+//
+DELIMITER ;
+
+
+echo;
+echo 
+echo 
+
+newsession session_WRITE_LOCK	x_root;
+quiet;
+stmtsql SELECT connection_id() AS Value;
+noquiet;
+recvtovar %connection_id_WRITE_LOCK% Value;
+LOCK TABLE test.some_table WRITE;
+
+newsession session_READ_LOCK	x_root;
+quiet;
+stmtsql SELECT connection_id() AS Value;
+noquiet;
+recvtovar %connection_id_READ_LOCK% Value;
+stmtsql SELECT * FROM test.some_table;
+
+newsession session_SLEEP	x_root;
+quiet;
+stmtsql SELECT connection_id() AS Value;
+noquiet;
+recvtovar %connection_id_SLEEP% Value;
+stmtsql SELECT SLEEP(10000);
+
+newsession session_SP	x_root;
+quiet;
+stmtsql SELECT connection_id() AS Value;
+noquiet;
+recvtovar %connection_id_SP% Value;
+stmtsql CALL test.loop_in_sp();
+
+
+setsession;
+quiet;
+wait_for 3	SELECT count(*) FROM information_schema.processlist WHERE (state like "Waiting%" or  state like "User sleep%" or state like 'closing tables%') and user = "x_root";
+noquiet;
+
+
+echo;
+echo 
+echo 
+
+setsession;
+
+quiet;
+KILL %connection_id_READ_LOCK%;
+KILL %connection_id_SLEEP%;
+KILL %connection_id_SP%;
+KILL %connection_id_WRITE_LOCK%;
+noquiet;
+
+echo;
+echo 
+echo 
+
+varlet %ER_SESSION_WAS_KILLED% 3169;
+varlet %ER_QUERY_INTERRUPTED% 1317;
+
+setsession session_WRITE_LOCK;
+callmacro Assert_notice_warning	ERROR	%ER_SESSION_WAS_KILLED%;
+recvuntildisc show-received;
+
+setsession session_READ_LOCK;
+recvtype Mysqlx.Error code %ER_QUERY_INTERRUPTED%;
+recvuntildisc show-received;
+
+setsession session_SLEEP;
+recvresult;
+callmacro Assert_notice_warning	ERROR	%ER_SESSION_WAS_KILLED%;
+recvuntildisc show-received;
+
+setsession session_SP;
+recvtype Mysqlx.Error code %ER_QUERY_INTERRUPTED%;
+recvuntildisc show-received;
+
+EOF
+
+
+
+echo;
+echo 
+echo 
+
+echo;
+echo 
+echo 
+
+repeat 10	%SESSION_ID%;
+newsession session_noauth_%SESSION_ID%	-;
+
+recvtype Mysqlx.Notice.Frame type 5;
+endrepeat;
+
+echo;
+echo 
+echo 
+
+setsession;
+repeat 10	%SESSION_ID%;
+echo kill session_noauth_%SESSION_ID%;
+quiet;
+stmtsql SELECT id FROM information_schema.processlist WHERE command NOT LIKE 'Killed' AND user LIKE 'unauthenticated user' AND info LIKE "PLUGIN%" ORDER BY id;
+recvtovar %CONNECTION_ID_TO_KILL% id;
+KILL %CONNECTION_ID_TO_KILL%;
+noquiet;
+endrepeat;
+
+
+echo;
+echo 
+echo 
+
+repeat 10	%SESSION_ID%;
+setsession session_noauth_%SESSION_ID%;
+echo 
+recvuntildisc show-received;
+endrepeat;
+
+EOF
+
+
+
+
+
+
+
+
+DROP TABLE test.some_table;
+DROP PROCEDURE test.loop_in_sp;
+

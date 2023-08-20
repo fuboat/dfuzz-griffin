@@ -1,0 +1,150 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression('Found invalid event in binary log');
+call mtr.add_suppression("Slave I/O for channel '': Relay log write failure: could not queue event from master");
+call mtr.add_suppression('event read from binlog did not pass crc check');
+call mtr.add_suppression('Replication event checksum verification failed');
+call mtr.add_suppression('Event crc check failed! Most likely there is event corruption');
+call mtr.add_suppression("Slave SQL for channel '': Error initializing relay log position: I/O error reading event at position .*, Error_code: MY-013117");
+
+SET @old_source_verify_checksum = @@source_verify_checksum;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT NOT NULL PRIMARY KEY, b VARCHAR(10), c VARCHAR(100));
+
+let $i=`SELECT 3+CEILING(10*RAND())`;
+let $j=1;
+let $pos=0;
+while ($i) {  
+  eval INSERT INTO t1 VALUES ($j, 'a', NULL);
+  if (`SELECT RAND() > 0.7`)
+  {
+    eval UPDATE t1 SET c = REPEAT('a', 20) WHERE a = $j;
+  }
+  if (`SELECT RAND() > 0.8`)
+  {
+    eval DELETE FROM t1 WHERE a = $j;
+  }
+  if (!$pos) {
+    let $pos= query_get_value(SHOW MASTER STATUS, Position, 1);
+    
+    
+    
+    
+  }
+  dec $i;
+  inc $j;
+}
+
+
+
+
+
+
+
+
+
+
+
+send_eval SHOW BINLOG EVENTS FROM $pos;
+
+
+reap;
+
+
+
+
+START SLAVE IO_THREAD;
+let $slave_io_errno= 13114; 
+
+
+
+
+
+
+SET GLOBAL source_verify_checksum=0;
+
+START SLAVE IO_THREAD;
+let $slave_io_errno= 13122,13115; 
+
+
+
+
+
+
+SET GLOBAL source_verify_checksum=1;
+
+
+
+
+
+
+
+
+START SLAVE IO_THREAD;
+let $slave_io_errno= 13122,13115; 
+
+
+
+
+
+
+
+
+START SLAVE SQL_THREAD;
+let $slave_sql_errno= 13117; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL source_verify_checksum = @old_source_verify_checksum;
+DROP TABLE t1;
+
+
+

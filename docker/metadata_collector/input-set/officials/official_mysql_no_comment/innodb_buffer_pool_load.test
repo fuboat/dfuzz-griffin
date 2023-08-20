@@ -1,0 +1,235 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_buffer_pool_dump_pct=100;
+
+
+CREATE TABLE ib_bp_test
+(a INT AUTO_INCREMENT, b VARCHAR(64), c TEXT, PRIMARY KEY (a), KEY (b, c(128)))
+ENGINE=INNODB;
+
+let $check_cnt =
+SELECT COUNT(*) FROM information_schema.innodb_buffer_page_lru
+WHERE table_name LIKE '%ib_bp_test%';
+
+
+
+
+
+
+
+
+INSERT INTO ib_bp_test (b, c) VALUES (REPEAT('b', 64), REPEAT('c', 256));
+INSERT INTO ib_bp_test (b, c) VALUES (REPEAT('B', 64), REPEAT('C', 256));
+let $i=12;
+while ($i)
+{
+  
+  INSERT INTO ib_bp_test (b, c) SELECT b, c FROM ib_bp_test;
+  dec $i;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+my $fn = $ENV{'IBDUMPFILE'};
+open(my $fh, '>>', $fn) || die "perl open($fn): $!";
+print $fh "123456,0\n";
+print $fh "0,123456\n";
+print $fh "123456,123456\n";
+close($fh);
+EOF
+
+
+
+
+
+let $wait_condition =
+  SELECT SUBSTR(variable_value, 1, 33) = 'Buffer pool(s) load completed at '
+  FROM performance_schema.global_status
+  WHERE LOWER(variable_name) = 'innodb_buffer_pool_load_status';
+
+
+
+
+
+
+SELECT variable_value
+FROM performance_schema.global_status
+WHERE LOWER(variable_name) = 'innodb_buffer_pool_load_status';
+
+
+
+
+
+
+
+call mtr.add_suppression("Error parsing");
+
+
+
+
+perl;
+my $fn = $ENV{'IBDUMPFILE'};
+open(my $fh, '>>', $fn) || die "perl open($fn): $!";
+print $fh "abcdefg\n";
+close($fh);
+EOF
+
+
+
+
+
+let $wait_condition =
+  SELECT SUBSTR(variable_value, 1, 13) = 'Error parsing'
+  FROM performance_schema.global_status
+  WHERE LOWER(variable_name) = 'innodb_buffer_pool_load_status';
+
+
+
+
+
+
+
+
+perl;
+my $fn = $ENV{'IBDUMPFILE'};
+my $space = $ENV{'SPACE'};
+open(my $fh, '>', $fn) || die "perl open($fn): $!";
+print $fh "$space,10000\n";
+print $fh "$space,10001\n";
+print $fh "$space,10002\n";
+close($fh);
+EOF
+
+
+
+
+
+let $wait_condition =
+  SELECT SUBSTR(variable_value, 1, 33) = 'Buffer pool(s) load completed at '
+  FROM performance_schema.global_status
+  WHERE LOWER(variable_name) = 'innodb_buffer_pool_load_status';
+
+
+
+
+
+
+SELECT variable_value
+FROM performance_schema.global_status
+WHERE LOWER(variable_name) = 'innodb_buffer_pool_load_status';
+
+
+DROP TABLE ib_bp_test;
+SET GLOBAL innodb_buffer_pool_dump_pct=default;
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR1 = $MYSQL_TMP_DIR/datadir1/data;
+
+let $MYSQLD_BASEDIR= `select @@basedir`;
+
+
+
+
+let BOOTSTRAP_SQL=$MYSQL_TMP_DIR/boot.sql;
+let $start_page_size=`SELECT variable_value FROM performance_schema.global_status WHERE LOWER(variable_name) = 'innodb_page_size'`;
+
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test;
+EOF
+
+let NEW_CMD = $MYSQLD 
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a int) ENGINE=innodb;
+INSERT INTO t1 VALUES (1), (2), (3);
+
+SET GLOBAL innodb_buffer_pool_dump_now=ON;
+
+
+
+let $wait_condition =
+  SELECT SUBSTR(variable_value, 1, 33) = 'Buffer pool(s) dump completed at '
+  FROM performance_schema.global_status
+  WHERE LOWER(variable_name) = 'innodb_buffer_pool_dump_status';
+
+
+
+
+
+SELECT variable_value
+FROM performance_schema.global_status
+WHERE LOWER(variable_name) = 'innodb_buffer_pool_dump_status';
+
+
+SET GLOBAL innodb_buffer_pool_load_now = ON;
+
+
+
+let $wait_condition =
+  SELECT SUBSTR(variable_value, 1, 33) = 'Buffer pool(s) load completed at '
+  FROM performance_schema.global_status
+  WHERE LOWER(variable_name) = 'innodb_buffer_pool_load_status';
+
+
+
+
+
+SELECT variable_value
+FROM performance_schema.global_status
+WHERE LOWER(variable_name) = 'innodb_buffer_pool_load_status';
+
+
+DROP TABLE t1;
+DROP DATABASE test;
+
+let $restart_parameters=;
+
+
+
+
+
+

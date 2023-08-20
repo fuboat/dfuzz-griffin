@@ -1,0 +1,1005 @@
+
+
+
+
+CREATE TABLE t1(f1 INT, f2 INT);
+INSERT INTO t1 VALUES
+(1,1),(2,2),(3,3);
+
+CREATE TABLE t2(f1 INT NOT NULL, f2 INT NOT NULL, f3 CHAR(200), KEY(f1, f2));
+INSERT INTO t2 VALUES
+(1,1, 'qwerty'),(1,2, 'qwerty'),(1,3, 'qwerty'),
+(2,1, 'qwerty'),(2,2, 'qwerty'),(2,3, 'qwerty'), (2,4, 'qwerty'),(2,5, 'qwerty'),
+(3,1, 'qwerty'),(3,4, 'qwerty'),
+(4,1, 'qwerty'),(4,2, 'qwerty'),(4,3, 'qwerty'), (4,4, 'qwerty'),
+(1,1, 'qwerty'),(1,2, 'qwerty'),(1,3, 'qwerty'),
+(2,1, 'qwerty'),(2,2, 'qwerty'),(2,3, 'qwerty'), (2,4, 'qwerty'),(2,5, 'qwerty'),
+(3,1, 'qwerty'),(3,4, 'qwerty'),
+(4,1, 'qwerty'),(4,2, 'qwerty'),(4,3, 'qwerty'), (4,4, 'qwerty');
+
+CREATE TABLE t3 (f1 INT NOT NULL, f2 INT, f3 VARCHAR(32),
+                 PRIMARY KEY(f1), KEY f2_idx(f1), KEY f3_idx(f3));
+INSERT INTO t3 VALUES
+(1, 1, 'qwerty'), (2, 1, 'ytrewq'),
+(3, 2, 'uiop'), (4, 2, 'poiu'), (5, 2, 'lkjh'),
+(6, 2, 'uiop'), (7, 2, 'poiu'), (8, 2, 'lkjh'),
+(9, 2, 'uiop'), (10, 2, 'poiu'), (11, 2, 'lkjh'),
+(12, 2, 'uiop'), (13, 2, 'poiu'), (14, 2, 'lkjh');
+INSERT INTO t3 SELECT f1 + 20, f2, f3 FROM t3;
+INSERT INTO t3 SELECT f1 + 40, f2, f3 FROM t3;
+
+ANALYZE TABLE t1;
+ANALYZE TABLE t2;
+ANALYZE TABLE t3;
+
+
+
+set optimizer_switch=default;
+
+
+FLUSH STATUS;
+SELECT f1 FROM t3 WHERE f1 > 30 AND f1 < 33;
+SHOW STATUS LIKE 'handler_read%';
+
+
+FLUSH STATUS;
+SELECT  f1 FROM t3 WHERE f1 > 30 AND f1 < 33;
+SHOW STATUS LIKE 'handler_read%';
+
+EXPLAIN SELECT f1 FROM t3 WHERE f1 > 30 AND f1 < 33;
+
+
+EXPLAIN SELECT  f1 FROM t3 WHERE f1 > 30 AND f1 < 33;
+
+
+EXPLAIN SELECT  f1 FROM t3 WHERE f1 > 30 AND f1 < 33;
+
+
+EXPLAIN SELECT  f1 FROM t3 WHERE f1 > 30 AND f1 < 33;
+
+
+EXPLAIN SELECT  f1 FROM t3 WHERE f1 > 30 AND f1 < 33;
+
+
+set optimizer_switch='index_condition_pushdown=on';
+
+EXPLAIN SELECT  f2 FROM
+  (SELECT f2, f3, f1 FROM t3 WHERE f1 > 27 AND f3 = 'poiu') AS TD
+    WHERE TD.f1 > 27 AND TD.f3 = 'poiu';
+
+EXPLAIN SELECT  f2 FROM
+  (SELECT  f2, f3, f1 FROM t3 WHERE f1 > 27 AND f3 = 'poiu') AS TD
+    WHERE TD.f1 > 27 AND TD.f3 = 'poiu';
+
+EXPLAIN SELECT  f2 FROM
+  (SELECT  f2, f3, f1 FROM t3 WHERE f1 > 27 AND f3 = 'poiu') AS TD
+    WHERE TD.f1 > 27 AND TD.f3 = 'poiu';
+
+
+EXPLAIN SELECT f2 FROM
+  (SELECT  f2, f3, f1 FROM t3 WHERE f1 > 27 AND f3 = 'poiu') AS TD
+    WHERE TD.f1 > 27 AND TD.f3 = 'poiu';
+
+
+EXPLAIN SELECT f2 FROM
+  (SELECT  f2, f3, f1 FROM t3 WHERE f1 > 27 AND f3 = 'poiu') AS TD
+    WHERE TD.f1 > 27 AND TD.f3 = 'poiu';
+
+
+set optimizer_switch=default;
+set optimizer_switch='batched_key_access=off,mrr_cost_based=off';
+
+
+FLUSH STATUS;
+
+SELECT t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+SHOW STATUS LIKE 'handler_read%';
+
+
+FLUSH STATUS;
+
+SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+SHOW STATUS LIKE 'handler_read%';
+
+EXPLAIN SELECT t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1; 
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+set optimizer_switch='batched_key_access=off,mrr_cost_based=on';
+
+EXPLAIN SELECT t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+set optimizer_switch='batched_key_access=on,mrr_cost_based=off';
+
+EXPLAIN SELECT t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+set optimizer_switch='mrr=off';
+EXPLAIN SELECT t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+set optimizer_switch='mrr=on';
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+
+set optimizer_switch='batched_key_access=off,mrr_cost_based=off,semijoin=off,materialization=off';
+
+EXPLAIN UPDATE t3
+SET f3 = 'mnbv' WHERE f1 > 30 AND f1 < 33 AND (t3.f1, t3.f2, t3.f3) IN
+  (SELECT t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+    t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1);
+
+
+
+EXPLAIN UPDATE  t3
+SET f3 = 'mnbv' WHERE f1 > 30 AND f1 < 33 AND (t3.f1, t3.f2, t3.f3) IN
+  (SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+    t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1);
+
+EXPLAIN DELETE FROM t3
+WHERE f1 > 30 AND f1 < 33 AND (t3.f1, t3.f2, t3.f3) IN
+  (SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+    t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1);
+
+
+
+EXPLAIN DELETE  FROM t3
+WHERE f1 > 30 AND f1 < 33 AND (t3.f1, t3.f2, t3.f3) IN
+  (SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+    t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1);
+
+EXPLAIN INSERT INTO t3(f1, f2, f3)
+(SELECT t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+  t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1);
+
+
+EXPLAIN INSERT INTO t3(f1, f2, f3)
+(SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+  t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1);
+
+
+EXPLAIN INSERT  INTO t3(f1, f2, f3)
+(SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+  t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1);
+
+EXPLAIN REPLACE INTO t3(f1, f2, f3)
+(SELECT t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+  t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1);
+
+
+EXPLAIN REPLACE INTO t3(f1, f2, f3)
+(SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+  t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1);
+
+
+EXPLAIN REPLACE  INTO t3(f1, f2, f3)
+SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+  t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1;
+
+
+EXPLAIN REPLACE  INTO t3(f1, f2, f3)
+SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+  t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1;
+
+
+
+
+EXPLAIN SELECT  * FROM t2;
+
+EXPLAIN SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1;
+
+
+PREPARE stmt1 FROM "SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1";
+EXECUTE stmt1;
+EXECUTE stmt1;
+DEALLOCATE PREPARE stmt1;
+
+
+EXPLAIN SELECT tbl2.f1, tbl2.f2, tbl2.f3 FROM t1 tbl1,t2 tbl2
+WHERE tbl1.f1=tbl2.f1 AND tbl2.f2 BETWEEN tbl1.f1 and tbl1.f2 and tbl2.f2 + 1 >= tbl1.f1 + 1;
+
+EXPLAIN SELECT  tbl2.f1, tbl2.f2, tbl2.f3 FROM t1 tbl1,t2 tbl2
+WHERE tbl1.f1=tbl2.f1 AND tbl2.f2 BETWEEN tbl1.f1 and tbl1.f2 and tbl2.f2 + 1 >= tbl1.f1 + 1;
+
+
+EXPLAIN
+SELECT 
+t2.f1, t2.f2, t2.f3 FROM t1,t2 WHERE t1.f1=t2.f1 AND
+t2.f2 BETWEEN t1.f1 AND t1.f2 AND t2.f2 + 1 >= t1.f1 + 1;
+
+
+EXPLAIN SELECT  f2 FROM
+  (SELECT  f2, f3, f1 FROM t3 WHERE f1 > 2 AND f3 = 'poiu') AS TD
+    WHERE TD.f1 > 2 AND TD.f3 = 'poiu';
+
+
+EXPLAIN SELECT * FROM
+  (SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2,t3) tt;
+
+
+EXPLAIN SELECT  * FROM (SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1) AS s1;
+
+
+EXPLAIN SELECT * FROM (SELECT  tb2.f1, tb2.f2, tb2.f3 FROM t1 tb1,t2 tb2
+WHERE tb1.f1=tb2.f1 AND tb2.f2 BETWEEN tb1.f1 and tb1.f2 and tb2.f2 + 1 >= tb1.f1 + 1) AS s1;
+
+EXPLAIN SELECT * FROM (SELECT  tb2.f1, tb2.f2, tb2.f3 FROM t1 tb1,t2 tb2
+WHERE tb1.f1=tb2.f1 AND tb2.f2 BETWEEN tb1.f1 and tb1.f2 and tb2.f2 + 1 >= tb1.f1 + 1) AS s1;
+
+
+FLUSH STATUS;
+SELECT  * FROM (SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1) AS s1;
+SHOW STATUS LIKE 'handler_read%';
+
+PREPARE stmt1 FROM "SELECT  * FROM (SELECT  t2.f1, t2.f2, t2.f3 FROM t1,t2
+WHERE t1.f1=t2.f1 AND t2.f2 BETWEEN t1.f1 and t1.f2 and t2.f2 + 1 >= t1.f1 + 1) AS s1";
+
+FLUSH STATUS;
+EXECUTE stmt1;
+SHOW STATUS LIKE 'handler_read%';
+
+FLUSH STATUS;
+EXECUTE stmt1;
+SHOW STATUS LIKE 'handler_read%';
+
+DEALLOCATE PREPARE stmt1;
+
+DROP TABLE t1, t2, t3;
+
+
+
+set optimizer_switch=default;
+set optimizer_switch='block_nested_loop=on';
+
+CREATE TABLE t1 (a INT, b INT);
+INSERT INTO t1 VALUES (1,1),(2,2);
+CREATE TABLE t2 (a INT, b INT);
+INSERT INTO t2 VALUES (1,1),(2,2);
+CREATE TABLE t3 (a INT, b INT);
+INSERT INTO t3 VALUES (1,1),(2,2);
+
+
+FLUSH STATUS;
+
+SELECT t1.* FROM t1,t2,t3;
+SHOW STATUS LIKE 'handler_read%';
+
+
+FLUSH STATUS;
+SELECT t1.* FROM t1,t2,t3;
+SHOW STATUS LIKE 'handler_read%';
+
+EXPLAIN SELECT t1.* FROM t1,t2,t3;
+EXPLAIN SELECT t1.* FROM t1,t2,t3;
+EXPLAIN SELECT t1.* FROM t1,t2,t3;
+EXPLAIN SELECT t1.* FROM t1,t2,t3;
+
+set optimizer_switch='block_nested_loop=off';
+
+EXPLAIN SELECT t1.* FROM t1,t2,t3;
+EXPLAIN SELECT t1.* FROM t1,t2,t3;
+EXPLAIN SELECT t1.* FROM t1,t2,t3;
+EXPLAIN SELECT t1.* FROM t1,t2,t3;
+EXPLAIN SELECT t1.* FROM t1,t2,t3;
+
+DROP TABLE t1, t2, t3;
+
+
+
+set optimizer_switch = DEFAULT;
+CREATE TABLE t1 (a INT, b INT, PRIMARY KEY (a));
+CREATE TABLE t2 (a INT, INDEX a (a));
+CREATE TABLE t3 (a INT, b INT, INDEX a (a,b));
+INSERT INTO t1 VALUES (1,10), (2,20), (3,30),  (4,40);
+INSERT INTO t2 VALUES (2), (3), (4), (5);
+INSERT INTO t3 VALUES (10,3), (20,4), (30,5);
+ANALYZE TABLE t1, t2, t3;
+
+SET optimizer_prune_level = 0;
+
+EXPLAIN SELECT  * FROM t1 JOIN t2 ON t1.b = t2.a WHERE
+t2.a IN (SELECT  t3.b FROM t3 JOIN t1 t4 ON t3.b = t4.b);
+
+EXPLAIN SELECT  * FROM t1 JOIN t2 ON t1.b = t2.a WHERE
+t2.a IN (SELECT  t3.b FROM t3 JOIN t1 t4 ON t3.b = t4.b);
+
+EXPLAIN SELECT  * FROM t1 JOIN t2 ON t1.b = t2.a WHERE
+t2.a IN (SELECT  t3.b FROM t3 JOIN t1 t4 ON t3.b = t4.b);
+
+EXPLAIN SELECT  * FROM t1 JOIN t2 ON t1.b = t2.a WHERE
+t2.a IN (SELECT  t3.b FROM t3 JOIN t1 t4 ON t3.b = t4.b);
+
+EXPLAIN SELECT  * FROM t1 JOIN t2 ON t1.b = t2.a WHERE
+t2.a IN (SELECT  t3.b FROM t3 JOIN t1 t4 ON t3.b = t4.b);
+
+EXPLAIN SELECT  * FROM t1 JOIN t2 ON t1.b = t2.a WHERE
+t2.a IN (SELECT  t3.b FROM t3 JOIN t1 t4 ON t3.b = t4.b);
+
+EXPLAIN SELECT  * FROM t1 JOIN t2 ON t1.b = t2.a WHERE
+t2.a IN (SELECT  t3.b FROM t3 JOIN t1 t4 ON t3.b = t4.b);
+
+EXPLAIN SELECT  * FROM t1 JOIN t2 ON t1.b = t2.a WHERE
+t2.a IN (SELECT  t3.b FROM t3 JOIN t1 t4 ON t3.b = t4.b);
+
+SET optimizer_prune_level = DEFAULT;
+
+DROP TABLE t1, t2, t3;
+
+
+set optimizer_switch=default;
+
+CREATE TABLE t1
+(
+  f1 int NOT NULL DEFAULT '0',
+  f2 int NOT NULL DEFAULT '0',
+  f3 int NOT NULL DEFAULT '0',
+  INDEX idx1(f2, f3), INDEX idx2(f3)
+);
+
+INSERT INTO t1(f1) VALUES (1), (2), (3), (4), (5), (6), (7), (8);
+INSERT INTO t1(f2, f3) VALUES (3,4), (3,4);
+ANALYZE TABLE t1;
+
+set optimizer_switch='mrr=on,mrr_cost_based=off';
+
+
+FLUSH STATUS;
+SELECT * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+SHOW STATUS LIKE 'handler_read%';
+
+
+FLUSH STATUS;
+SELECT  * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+SHOW STATUS LIKE 'handler_read%';
+
+EXPLAIN SELECT * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+EXPLAIN SELECT  * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+EXPLAIN SELECT  * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+EXPLAIN SELECT  * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+set optimizer_switch='mrr=off,mrr_cost_based=off';
+
+EXPLAIN SELECT * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+EXPLAIN SELECT  * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+EXPLAIN SELECT  * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+EXPLAIN SELECT  * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+set optimizer_switch='mrr=off,mrr_cost_based=on';
+
+EXPLAIN SELECT * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+EXPLAIN SELECT  * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+EXPLAIN SELECT  * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+EXPLAIN SELECT  * FROM t1 WHERE f2 <= 3 AND 3 <= f3;
+
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t(a INT);
+INSERT INTO t VALUES (1);
+
+
+SET optimizer_switch='block_nested_loop=on';
+
+EXPLAIN SELECT 1 FROM t t1 LEFT JOIN t t2 ON 1 LEFT JOIN (t t3 LEFT JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN t t2 ON 1 LEFT JOIN (t t3 LEFT JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN t t2 ON 1 LEFT JOIN (t t3 LEFT JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN t t2 ON 1 LEFT JOIN (t t3 LEFT JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN t t2 ON 1 LEFT JOIN (t t3 LEFT JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON 1 LEFT JOIN t t4 ON 1) ON 1 WHERE 1;
+
+SELECT  1 FROM t t1 LEFT JOIN t t2 ON 1 LEFT JOIN (t t3 LEFT JOIN t t4 ON 1) ON 1;
+SELECT  1 FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON 1 LEFT JOIN t t4 ON 1) ON 1 WHERE 1;
+
+
+SET optimizer_switch='block_nested_loop=off';
+
+EXPLAIN SELECT 1 FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON 1 INNER JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON 1 INNER JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON 1 INNER JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON 1 INNER JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON 1 INNER JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON 1 INNER JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON 1 INNER JOIN t t4 ON 1) ON 1;
+EXPLAIN SELECT  1 FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON 1 INNER JOIN t t4 ON 1) ON 1;
+
+DROP TABLE t;
+
+
+CREATE TABLE t(a INT, b INT, KEY k(a));
+INSERT INTO t VALUES (1,1);
+
+EXPLAIN SELECT * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 USING(a) LEFT JOIN t t4 USING(a)) USING(a);
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 USING(a) LEFT JOIN t t4 USING(a)) USING(a);
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 USING(a) LEFT JOIN t t4 USING(a)) USING(a);
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 USING(a) LEFT JOIN t t4 USING(a)) USING(a);
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 USING(a) LEFT JOIN t t4 USING(a)) USING(a);
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 USING(a) LEFT JOIN t t4 USING(a)) USING(a);
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 USING(a) LEFT JOIN t t4 USING(a)) USING(a);
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 USING(a) LEFT JOIN t t4 USING(a)) USING(a);
+
+
+
+SET optimizer_switch='block_nested_loop=on,batched_key_access=on,mrr_cost_based=off';
+
+EXPLAIN SELECT * FROM t t1 INNER JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b LEFT JOIN t t4 ON t3.b=t4.b) ON t1.a=t2.a;
+EXPLAIN SELECT  * FROM t t1 INNER JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b LEFT JOIN t t4 ON t3.b=t4.b) ON t1.a=t2.a;
+EXPLAIN SELECT  * FROM t t1 INNER JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b LEFT JOIN t t4 ON t3.b=t4.b) ON t1.a=t2.a;
+EXPLAIN SELECT  * FROM t t1 INNER JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b LEFT JOIN t t4 ON t3.b=t4.b) ON t1.a=t2.a;
+EXPLAIN SELECT  * FROM t t1 INNER JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b LEFT JOIN t t4 ON t3.b=t4.b) ON t1.a=t2.a;
+EXPLAIN SELECT  * FROM t t1 INNER JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b LEFT JOIN t t4 ON t3.b=t4.b) ON t1.a=t2.a;
+EXPLAIN SELECT  * FROM t t1 INNER JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b LEFT JOIN t t4 ON t3.b=t4.b) ON t1.a=t2.a;
+EXPLAIN SELECT  * FROM t t1 INNER JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b LEFT JOIN t t4 ON t3.b=t4.b) ON t1.a=t2.a;
+
+
+SET optimizer_switch='batched_key_access=off';
+
+EXPLAIN SELECT * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+
+
+SET optimizer_switch='block_nested_loop=off';
+
+EXPLAIN SELECT * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+EXPLAIN SELECT  * FROM t t1 LEFT JOIN (t t2 LEFT JOIN t t3 ON t2.b=t3.b INNER JOIN t t4 ON t3.a=t4.a) ON t1.b=t2.b;
+
+DROP TABLE t;
+
+set optimizer_switch=default;
+
+
+
+
+
+CREATE TABLE t1 (i INT PRIMARY KEY);
+
+SELECT  1;
+SELECT  * FROM t1;
+SELECT  * FROM t1;
+SELECT  * FROM t1;
+
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t1(a INT, KEY(a));
+INSERT INTO t1(a) SELECT  1 FROM t1;
+DROP TABLE t1;
+
+
+
+
+CREATE TABLE t1 (i INT, j INT);
+CREATE INDEX i1 ON t1(i);
+CREATE INDEX i2 ON t1(j);
+
+
+
+
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+
+
+
+
+
+
+
+SELECT `) */ 1;
+
+
+
+
+
+
+
+
+
+
+
+SELECT   1;
+SELECT   1;
+SELECT   1;
+SELECT   1;
+
+SELECT   1 UNION SELECT 1;
+(SELECT  1) UNION (SELECT 1);
+((SELECT   1));
+EXPLAIN SELECT  1 UNION SELECT  1;
+EXPLAIN (SELECT  1) UNION (SELECT  1);
+
+UPDATE   t1 SET i = 10;
+INSERT   INTO t1 VALUES ();
+REPLACE  INTO t1 VALUES ();
+DELETE   FROM t1 WHERE 1;
+
+SELECT     1 FROM t1;
+SELECT    1 FROM t1 a, t1 b;
+
+SELECT  1 FROM t1;
+SELECT  1 FROM t1;
+SELECT  1 FROM t1;
+
+
+
+
+
+
+EXPLAIN SELECT  1;
+EXPLAIN INSERT  INTO t1 VALUES (10, 10);
+EXPLAIN REPLACE  INTO t1 VALUES (10, 10);
+EXPLAIN UPDATE  t1 SET i = 10 WHERE j = 10;
+EXPLAIN DELETE  FROM t1 WHERE i = 10;
+
+
+
+
+
+CREATE INDEX 3rd_index ON t1(i, j);
+SELECT  1 FROM t1;
+
+CREATE INDEX `$index` ON t1(j, i);
+SELECT  1 FROM t1;
+
+CREATE TABLE ` quoted name тест` (i INT);
+SELECT  1 FROM t1;
+SELECT  1 FROM t1;
+DROP TABLE ` quoted name тест`;
+
+SET SQL_MODE = 'ANSI_QUOTES';
+
+CREATE TABLE " quoted name тест" (i INT);
+SELECT  1 FROM t1;
+SELECT  1 FROM t1;
+
+CREATE TABLE `test1``test2``` (i INT);
+
+SELECT  1;
+SELECT  1;
+
+SET SQL_MODE = '';
+
+SELECT  1 FROM t1;
+
+DROP TABLE ` quoted name тест`;
+DROP TABLE `test1``test2```;
+
+EXPLAIN SELECT  1;
+EXPLAIN SELECT  1;
+EXPLAIN SELECT  1;
+EXPLAIN SELECT /*+ QB_NAME(`a
+b`) */ 1;
+
+
+EXPLAIN SELECT  1;
+
+SET NAMES utf8;
+
+EXPLAIN SELECT  1;
+
+
+CREATE TABLE tableТ (i INT);
+SELECT  1 FROM t1;
+SELECT  1 FROM t1;
+DROP TABLE tableТ;
+
+CREATE TABLE таблица (i INT);
+
+SELECT  1 FROM t1;
+SELECT  1 FROM t1;
+SELECT  1 FROM t1;
+
+
+SELECT  1 FROM t1;
+
+DROP TABLE таблица;
+
+SET NAMES DEFAULT;
+
+
+
+
+
+SELECT * FROM (SELECT  1) a;
+SELECT (SELECT  1);
+SELECT 1 FROM DUAL WHERE 1 IN (SELECT  1);
+
+
+
+
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+SELECT  1;
+(SELECT 1) UNION (SELECT  1);
+
+INSERT INTO t1 VALUES (1, 1), (2, 2);
+
+
+
+
+
+SELECT 1 FROM  t1;
+SELECT 1 FROM  t1 WHERE  1 ;
+
+SELECT  1
+  FROM  t1;
+
+SELECT  1 FROM t1;
+
+SELECT /*+
+  NO_ICP(@qb ident)
+*/ 1 FROM t1;
+
+SELECT /*+
+  ? bad syntax
+*/ 1;
+
+SELECT
+ 1;
+
+DROP TABLE t1;
+
+
+
+
+
+
+CREATE TABLE t1 (i INT);
+EXPLAIN SELECT  1 FROM t1;
+DROP TABLE t1;
+
+
+
+
+
+DELIMITER |;
+CREATE PROCEDURE p1()
+BEGIN
+  DECLARE cur1 CURSOR FOR  SELECT 1;
+  OPEN cur1;
+END|
+DELIMITER ;|
+CALL p1();
+CALL p1();
+DROP PROCEDURE p1;
+
+
+
+
+
+
+create table t1(a int);
+
+explain select * from (select * from t1) as dt;
+explain select  * from (select * from t1) as dt;
+explain select  * from (select * from t1) as dt;
+
+explain select  * from (select * from t1) as dt;
+
+create view v1 as (select * from t1);
+explain select * from v1;
+explain select  * from v1;
+explain select  * from v1;
+drop view v1;
+
+
+create algorithm=merge view v1 as (select * from t1);
+explain select * from v1;
+explain select  * from v1;
+explain select  * from v1;
+drop view v1;
+
+create algorithm=temptable view v1 as (select * from t1);
+explain select * from v1;
+explain select  * from v1;
+explain select  * from v1;
+drop view v1;
+
+
+
+set optimizer_switch="derived_merge=off";
+
+explain select * from (select * from t1) as dt;
+explain select  * from (select * from t1) as dt;
+explain select  * from (select * from t1) as dt;
+
+create view v1 as (select * from t1);
+explain select * from v1;
+explain select  * from v1;
+explain select  * from v1;
+drop view v1;
+
+set optimizer_switch=default;
+
+
+
+create table t2(a int, b int);
+create table t3 like t2;
+
+explain select  *
+ from (select * from t1) as dt, (select * from t2) as dt2;
+
+
+
+explain select  *
+ from (select * from t1) as dt, (select * from t2) as dt2;
+
+
+
+explain select  * from t1 where a =
+(select  3
+  from (select * from t1) as dt, (select * from t2) as dt2);
+
+
+
+explain select  * from t1 where a =
+(select  3
+  from (select * from t1) as dt, (select * from t2) as dt2);
+
+
+
+explain select  *
+ from (select * from t1) as dt, (select * from t2) as dt2,
+      (select * from t3) as dt3;
+
+
+
+
+explain select * from
+(
+ select * from t1
+ where (1,a,2) =  (
+                   select @n:=@n+1, t2.a, sum(t2.b)
+                   from (select @n:=1) as dt, t2
+                   group by t2.a
+                  )
+) as dt2
+;
+
+explain select  * from
+(
+ select * from t1
+ where (1,a,2) =  (
+                   select @n:=@n+1, t2.a, sum(t2.b)
+                   from (select @n:=1) as dt, t2
+                   group by t2.a
+                  )
+) as dt2
+;
+
+
+
+let $query_end=
+view v1 as select (select t1.a from t1 where t1.a=t2.a) from t2;
+eval create $query_end;
+explain select * from v1;
+drop view v1;
+eval create algorithm=merge $query_end;
+explain select * from v1;
+drop view v1;
+
+
+
+select  * from (select 1 from t1 limit 1) dt;
+select  * from (select 1 from t1) dt;
+
+
+
+insert into t1 values(1),(2);
+create view v1 as
+ select  * from t1 where a <> 0;
+
+let $query_part=t3, v1 set t3.a=v1.a+10 where t3.a-v1.a=0;
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+eval explain update $query_part;
+eval update $query_part;
+select * from t3;
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+eval explain update  $query_part;
+eval update  $query_part;
+select * from t3;
+
+
+
+let $query_part=t3, v1 set v1.a=t3.a+10 where t3.a-v1.a=0;
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+
+delete from t1;
+insert into t1 values(1),(2);
+eval explain update $query_part;
+eval update $query_part;
+select * from t1;
+
+delete from t1;
+insert into t1 values(1),(2);
+
+eval update  $query_part;
+select * from t1;
+
+
+
+let $query_part=t3, (select * from t1) dt set t3.a=dt.a+10 where t3.a-dt.a=0;
+
+delete from t1;
+insert into t1 values(1),(2);
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+eval explain update $query_part;
+eval update $query_part;
+select * from t3;
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+eval explain update  $query_part;
+eval update  $query_part;
+select * from t3;
+
+
+
+
+
+
+delete from t1;
+insert into t1 values(1),(2);
+
+let $query_part=
+t3 set b=NULL
+where a in (select  a
+            from (select * from t1 where a>1) dt);
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+eval explain update $query_part;
+eval update $query_part;
+select * from t3;
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+
+eval explain update  $query_part;
+eval update  $query_part;
+select * from t3;
+
+
+
+
+let $query_part=
+t3 set b=NULL
+where a in (select  a
+            from (select * from t3 where b>1) dt);
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+eval explain update $query_part;
+eval update $query_part;
+select * from t3;
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+
+
+
+eval update  $query_part;
+select * from t3;
+
+
+
+let $query_part=t3.* from t3, v1 where t3.a-v1.a=0;
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+eval explain delete $query_part;
+eval delete $query_part;
+select * from t3;
+
+delete from t3;
+insert into t3 values(1,1),(2,2);
+eval explain delete  $query_part;
+eval delete  $query_part;
+select * from t3;
+
+drop view v1;
+
+drop table t1,t2,t3;
+
+
+
+
+
+
+PREPARE stmt FROM 'SELECT /*+ 10';

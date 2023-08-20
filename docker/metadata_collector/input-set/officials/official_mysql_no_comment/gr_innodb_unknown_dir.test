@@ -1,0 +1,57 @@
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Cannot create a tablespace for table .* because the directory is not a valid location. The DATA DIRECTORY location must be in a known directory");
+call mtr.add_suppression("Cannot create tablespace .* because the directory is not a valid location. The DATAFILE location must be in a known directory");
+SET SESSION sql_log_bin= 1;
+
+LET $MYSQLD_DATADIR=`select @@datadir`;
+LET $UNKNOWN_DIR=$MYSQLD_DATADIR/../unknown_dir;
+
+
+
+
+
+
+
+eval CREATE TABLE t1 (c1 INT) DATA DIRECTORY='$UNKNOWN_DIR';
+
+SHOW WARNINGS;
+
+
+
+
+
+
+eval CREATE TABLESPACE t2 ADD DATAFILE '$UNKNOWN_DIR/bad_2.ibd';
+
+SHOW WARNINGS;
+
+
+
+
+
+
+eval CREATE TABLE t3(c1 INT)
+       PARTITION BY HASH(c1) (
+         PARTITION p1  DATA DIRECTORY='$UNKNOWN_DIR',
+         PARTITION p2  DATA DIRECTORY='$UNKNOWN_DIR',
+         PARTITION p3  DATA DIRECTORY='$UNKNOWN_DIR');
+
+SHOW WARNINGS;
+
+
+
+
+
+
+

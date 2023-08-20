@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_data_home_dir);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_data_home_dir=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_data_home_dir);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_data_home_dir = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_data_home_dir';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_data_home_dir);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_data_home_dir';
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_data_home_dir = @@GLOBAL.innodb_data_home_dir;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_data_home_dir);
+
+
+
+SELECT COUNT(@@local.innodb_data_home_dir);
+
+
+
+SELECT COUNT(@@SESSION.innodb_data_home_dir);
+
+
+SELECT COUNT(@@GLOBAL.innodb_data_home_dir);
+
+
+
+SELECT innodb_data_home_dir;
+
+
+

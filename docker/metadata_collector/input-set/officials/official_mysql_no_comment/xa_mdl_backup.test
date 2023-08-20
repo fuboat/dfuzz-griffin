@@ -1,0 +1,333 @@
+
+
+
+
+
+
+let $perf_lock_enabled=`select enabled FROM performance_schema.setup_instruments WHERE name='wait/lock/metadata/sql/mdl'`;
+UPDATE performance_schema.setup_instruments SET ENABLED=1 WHERE name='wait/lock/metadata/sql/mdl';
+
+
+
+connect (con1, localhost, root, ,test);
+CREATE TABLE t1 (a INT);
+
+
+
+
+SELECT * FROM t1;
+XA START 'test';
+INSERT INTO t1 VALUES (10);
+XA END 'test';
+XA PREPARE 'test';
+
+
+
+disconnect con1;
+
+connection default;
+
+SELECT * FROM t1;
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+SHOW TABLES;
+
+XA RECOVER;
+
+
+
+XA COMMIT 'test';
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+XA RECOVER;
+
+SELECT * FROM t1;
+DROP TABLE t1;
+
+
+
+connect (con1, localhost, root, ,test);
+CREATE TABLE t1 (a INT);
+
+
+
+
+SELECT * FROM t1;
+XA START 'test';
+INSERT INTO t1 VALUES (10);
+XA END 'test';
+XA PREPARE 'test';
+
+
+
+disconnect con1;
+
+connection default;
+
+SELECT * FROM t1;
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+SHOW TABLES;
+
+XA RECOVER;
+
+
+
+XA ROLLBACK 'test';
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+XA RECOVER;
+
+SELECT * FROM t1;
+DROP TABLE t1;
+
+
+
+connect (con1, localhost, root, ,test);
+CREATE TABLE t1 (a INT);
+
+
+
+
+SELECT * FROM t1;
+XA START 'test';
+INSERT INTO t1 VALUES (10);
+XA END 'test';
+XA PREPARE 'test';
+
+connect (con2, localhost, root, ,test);
+
+SELECT * FROM t1;
+
+connection default;
+let $wait_condition=SELECT count(*) = 2 from performance_schema.metadata_locks where object_name='t1';
+
+
+
+connection con1;
+disconnect con1;
+
+connection default;
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+SHOW TABLES;
+
+XA RECOVER;
+
+
+
+XA COMMIT 'test';
+let $wait_condition=SELECT count(*) = 0 from performance_schema.metadata_locks where object_name='t1';
+
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+XA RECOVER;
+connection con2;
+
+disconnect con2;
+
+connection default;
+
+
+
+connect (con1, localhost, root, ,test);
+CREATE TABLE t1 (a INT);
+XA START 'test';
+INSERT INTO t1 VALUES (10);
+XA END 'test';
+XA PREPARE 'test';
+
+
+
+disconnect con1;
+
+connection default;
+
+
+
+SELECT * FROM t1;
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+SHOW TABLES;
+
+XA RECOVER;
+
+
+
+XA COMMIT 'test';
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+XA RECOVER;
+
+SELECT * FROM t1;
+DROP TABLE t1;
+
+
+
+connect (con1, localhost, root, ,test);
+CREATE TABLE t1 (a INT);
+XA START 'test';
+INSERT INTO t1 VALUES (10);
+
+XA END 'test';
+XA PREPARE 'test';
+
+
+
+disconnect con1;
+
+connection default;
+
+
+
+SELECT * FROM t1;
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+SHOW TABLES;
+
+XA RECOVER;
+
+
+
+XA ROLLBACK 'test';
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+XA RECOVER;
+
+SELECT * FROM t1;
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+CREATE TABLE t2 (a INT);
+CREATE TABLE t3 (a INT);
+
+
+
+
+SELECT * FROM t1;
+
+SELECT * FROM t2;
+
+SELECT * FROM t3;
+connect (con1, localhost, root, ,test);
+XA START 'test1';
+INSERT INTO t1 VALUES (10);
+XA END 'test1';
+XA PREPARE 'test1';
+disconnect con1;
+
+
+connect (con1, localhost, root, ,test);
+XA START 'test2';
+INSERT INTO t2 VALUES (20);
+XA END 'test2';
+XA PREPARE 'test2';
+disconnect con1;
+
+
+connect (con1, localhost, root, ,test);
+XA START 'test3';
+INSERT  INTO t3 VALUES (30);
+XA END 'test3';
+XA PREPARE 'test3';
+disconnect con1;
+
+
+connection default;
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+SHOW TABLES;
+
+XA RECOVER;
+
+
+
+XA COMMIT 'test2';
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+XA RECOVER;
+DROP TABLE t2;
+
+
+XA COMMIT 'test1';
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+XA RECOVER;
+DROP TABLE t1;
+
+
+XA COMMIT 'test3';
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+XA RECOVER;
+DROP TABLE t3;
+
+
+
+
+CREATE TABLE t1 (a INT);
+CREATE TABLE t2 (a INT);
+connect (con1, localhost, root, ,test);
+XA START 'test1';
+INSERT INTO t1 VALUES (10);
+XA END 'test1';
+XA PREPARE 'test1';
+disconnect con1;
+
+
+connect (con1, localhost, root, ,test);
+XA START 'test2';
+INSERT INTO t2 VALUES (20);
+XA END 'test2';
+XA PREPARE 'test2';
+disconnect con1;
+
+
+
+
+connection default;
+
+
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+SHOW TABLES;
+
+XA RECOVER;
+
+
+
+XA COMMIT 'test1';
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+XA RECOVER;
+DROP TABLE t1;
+
+
+
+XA COMMIT 'test2';
+
+SELECT object_type, object_schema, object_name, lock_type, lock_duration, lock_status FROM performance_schema.metadata_locks WHERE object_schema = 'test';
+
+XA RECOVER;
+DROP TABLE t2;
+
+
+
+
+
+
+
+

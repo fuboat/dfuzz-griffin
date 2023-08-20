@@ -1,0 +1,83 @@
+
+
+
+
+
+
+CREATE TABLE bug18384390 (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	txt VARCHAR(10000)
+) ENGINE=INNODB STATS_AUTO_RECALC=0;
+
+INSERT INTO bug18384390 (txt) VALUES (REPEAT('0', 10000));
+
+while ($i < 10) {
+	INSERT INTO bug18384390 (txt) SELECT txt FROM bug18384390;
+	
+}
+
+
+
+
+
+ANALYZE TABLE bug18384390;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($n_rows < $min_allowed) {
+	
+	
+}
+
+if ($n_rows > $max_allowed) {
+	
+	
+}
+
+if ($table_rows < $min_allowed) {
+	
+	
+}
+
+if ($table_rows > $max_allowed) {
+	
+	
+}
+
+if ($n_diff < $min_allowed) {
+	
+	
+}
+
+if ($n_diff > $max_allowed) {
+	
+	
+}
+
+if ($cardinality < $min_allowed) {
+	
+	
+}
+
+if ($cardinality > $max_allowed) {
+	
+	
+}
+
+DROP TABLE bug18384390;

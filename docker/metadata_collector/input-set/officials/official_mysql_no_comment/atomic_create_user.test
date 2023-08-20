@@ -1,0 +1,236 @@
+
+
+
+
+
+
+
+
+
+CREATE USER userX;
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+
+
+
+CREATE USER userY, userZ, userX;
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+
+
+
+
+
+
+
+
+
+
+CREATE USER userY, userZ;
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+
+
+
+
+
+
+
+CREATE USER ''@localhost,
+            userA IDENTIFIED BY 'abcd'
+            PASSWORD EXPIRE;
+
+
+CREATE USER ''@'' PASSWORD EXPIRE;
+
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+
+
+
+CREATE USER userA IDENTIFIED BY 'abcd', userB IDENTIFIED WITH 'blahblah';
+
+
+
+CREATE USER userA IDENTIFIED BY 'abcd',
+            userB IDENTIFIED WITH 'mysql_native_password' AS 'hahaha';
+
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE mysql.tmp_user LIKE mysql.user;
+INSERT INTO mysql.tmp_user SELECT * FROM mysql.user WHERE user LIKE 'userX';
+UPDATE mysql.tmp_user SET user='userW' WHERE user LIKE 'userX';
+INSERT INTO mysql.user SELECT * FROM mysql.tmp_user;
+DROP TABLE mysql.tmp_user;
+
+
+
+
+
+
+
+CREATE USER userW IDENTIFIED BY 'abcd', userV IDENTIFIED BY 'haha';
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+
+
+
+
+
+
+FLUSH PRIVILEGES;
+
+DROP USER userW, userX, userY, userZ;
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Following users were specified in CREATE USER IF NOT EXISTS but they already exist.");
+
+CREATE USER userX;
+
+
+
+CREATE USER IF NOT EXISTS userX, userY, userZ;
+
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+
+
+
+
+
+
+CREATE USER IF NOT EXISTS userX, userY, userZ;
+
+
+
+
+
+
+
+
+CREATE USER IF NOT EXISTS ''@'' PASSWORD EXPIRE;
+
+
+CREATE USER IF NOT EXISTS ''@localhost PASSWORD EXPIRE;
+
+
+
+CREATE USER IF NOT EXISTS userA IDENTIFIED BY 'abcd', userB IDENTIFIED WITH 'blahblah', userX;
+
+
+
+CREATE USER IF NOT EXISTS userA IDENTIFIED BY 'abcd',
+                          userB IDENTIFIED WITH 'mysql_native_password' AS 'hahaha';
+
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE mysql.tmp_user LIKE mysql.user;
+INSERT INTO mysql.tmp_user SELECT * FROM mysql.user WHERE user LIKE 'userX';
+UPDATE mysql.tmp_user SET user='userW' WHERE user LIKE 'userX';
+INSERT INTO mysql.user SELECT * FROM mysql.tmp_user;
+DROP TABLE mysql.tmp_user;
+
+
+
+
+
+
+
+
+CREATE USER IF NOT EXISTS userW IDENTIFIED BY 'abcd',
+                          userV IDENTIFIED BY 'haha';
+
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+
+
+
+
+DROP USER userV, userW, userX, userY, userZ;
+
+
+
+
+
+
+
+
+CREATE USER userX;
+CREATE ROLE 'roleX', 'roleY', 'roleZ';
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+
+
+
+CREATE USER userY, userZ, userX DEFAULT ROLE 'roleX';
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+SELECT user FROM mysql.default_roles where user LIKE 'user%';
+
+
+
+
+
+
+
+
+CREATE USER userY, userZ DEFAULT ROLE 'roleX', 'roleY';
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+SELECT user FROM mysql.default_roles where user LIKE 'user%';
+
+
+
+
+
+
+
+CREATE USER userA IDENTIFIED BY 'abcd',
+            userB IDENTIFIED WITH 'mysql_native_password' AS 'hahaha'
+            DEFAULT ROLE roleX;
+
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+SELECT user FROM mysql.default_roles WHERE user LIKE 'user%';
+
+
+
+
+
+
+
+DROP USER userX, userY, userZ;
+DROP ROLE roleX, roleY, roleZ;
+
+
+
+
+
+
+

@@ -1,0 +1,63 @@
+
+
+
+
+
+
+
+call mtr.add_suppression("Maximum number of authentication attempts reached, login failed");
+call mtr.add_suppression("Access denied for user .*");
+
+
+
+
+
+
+
+SELECT user, plugin FROM mysql.user WHERE user = REPLACE(USER(), '@localhost', '');
+SHOW STATUS LIKE 'Mysqlx_ssl_active';
+
+EOF
+
+
+
+
+
+
+
+CREATE USER xuser_test@localhost
+            IDENTIFIED WITH 'test_plugin_server' BY 'test';
+GRANT ALL ON *.* TO xuser_test@localhost;
+
+CREATE USER xuser_nologin@localhost
+            IDENTIFIED WITH 'mysql_no_login' BY 'nologin';
+GRANT ALL ON *.* TO xuser_nologin@localhost;
+
+
+SELECT user, plugin FROM mysql.user WHERE user LIKE 'xuser%';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP USER xuser_test@localhost;
+DROP USER xuser_nologin@localhost;
+UNINSTALL PLUGIN test_plugin_server;
+UNINSTALL PLUGIN mysql_no_login;
+

@@ -1,0 +1,181 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.table_open_cache ;
+SELECT IF(@@open_files_limit < 5000, 4000, @start_value);
+
+
+
+
+
+
+
+SET @@global.table_open_cache  = 99;
+SET @@global.table_open_cache  = DeFAULT;
+SELECT @@global.table_open_cache;
+
+
+
+
+
+
+
+SET @@global.table_open_cache = Default;
+SELECT IF(@@open_files_limit < 5000, 4000, @@global.table_open_cache) = 4000;
+
+
+
+
+
+
+
+SET @@global.table_open_cache  = 8;
+SELECT @@global.table_open_cache ;
+
+SET @@global.table_open_cache  = 1;
+SELECT @@global.table_open_cache ;
+
+SET @@global.table_open_cache  = 524288;
+SELECT @@global.table_open_cache ;
+
+SET @@global.table_open_cache  = 18000;
+SELECT @@global.table_open_cache ;
+SET @@global.table_open_cache  = 65535;
+SELECT @@global.table_open_cache ;
+
+
+
+
+
+
+
+
+SET @@global.table_open_cache  = -1;
+SELECT @@global.table_open_cache  ;
+
+SET @@global.table_open_cache = 524289;
+SELECT @@global.table_open_cache ;
+
+SET @@global.table_open_cache = 100000000000;
+SELECT @@global.table_open_cache ;
+
+SET @@global.table_open_cache = -1024;
+SELECT @@global.table_open_cache ;
+
+SET @@global.table_open_cache = 0;
+SELECT @@global.table_open_cache ;
+
+
+SET @@global.table_open_cache = 10000.01;
+
+
+SET @@global.table_open_cache = ON;
+
+SET @@global.table_open_cache= 'test';
+
+
+SET @@global.table_open_cache = '';
+
+
+
+
+
+
+
+
+SET @@session.table_open_cache = 0;
+
+
+
+
+
+
+
+
+SELECT @@global.table_open_cache = VARIABLE_VALUE FROM performance_schema.global_variables WHERE VARIABLE_NAME='table_open_cache';
+
+
+
+
+
+
+
+
+SET @@global.table_open_cache = TRUE;
+SELECT @@global.table_open_cache ;
+
+SET @@global.table_open_cache = FALSE;
+SELECT @@global.table_open_cache ;
+
+
+
+
+
+
+
+SET @@global.table_open_cache = 10;
+SELECT @@table_open_cache = @@global.table_open_cache ;
+
+
+
+
+
+
+
+
+SET table_open_cache = 8;
+
+SET global.table_open_cache = 10;
+
+SELECT global.table_open_cache ;
+
+SELECT table_open_cache;
+
+SELECT @@session.table_open_cache ;
+
+
+
+
+
+
+SET @@global.table_open_cache = @start_value;
+SELECT IF(@@open_files_limit < 5000, 4000, @start_value);
+
+
+
+
+
+

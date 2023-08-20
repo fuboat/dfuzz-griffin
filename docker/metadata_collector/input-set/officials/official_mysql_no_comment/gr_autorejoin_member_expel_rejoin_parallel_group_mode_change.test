@@ -1,0 +1,172 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin = 0;
+call mtr.add_suppression("Member was expelled from the group due to network failures, changing member status to ERROR.");
+call mtr.add_suppression("Started auto-rejoin procedure attempt*");
+call mtr.add_suppression("Auto-rejoin procedure attempt*");
+call mtr.add_suppression("The member configuration is not compatible with the group configuration. Variables such as group_replication_single_primary_mode or group_replication_enforce_update_everywhere_checks.*");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+SET sql_log_bin = 1;
+
+
+
+SET @debug_saved = @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG='+d,group_replication_rejoin_short_retry';
+SET @@GLOBAL.DEBUG='+d,group_replication_stop_before_rejoin';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_autorejoin_tries = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR signal.autorejoin_waiting";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_switch_to_single_primary_mode();
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = "now SIGNAL signal.autorejoin_continue";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG = @debug_saved;
+SET @@GLOBAL.group_replication_autorejoin_tries = default;
+
+
+
+
+

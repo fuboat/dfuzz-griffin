@@ -1,0 +1,672 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $load_unit= 10000;
+
+
+
+
+
+
+
+
+  let $max_row_count= 10000;        
+
+
+let $test_debug= 0;
+
+
+let $max_con=            10;
+
+let $high_load_duration= 60;
+
+
+
+CREATE SCHEMA my_schema;
+USE my_schema;
+CREATE FUNCTION f_thread_id (i INT) RETURNS CHAR(4) DETERMINISTIC
+RETURN CONCAT(LPAD(CAST(i AS CHAR),3,'_'),'_') ;
+SELECT CONCAT('->', f_thread_id( 1), '<-');
+SELECT CONCAT('->', f_thread_id(12), '<-');
+
+
+
+
+SET @extra_int    = 1;
+SET @extra_string = f_thread_id(@extra_int);
+SELECT @extra_int , @extra_string;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $part= AS my_result
+FROM (SELECT 1 AS my_col UNION SELECT 12 UNION SELECT 123
+UNION SELECT 1234 UNION SELECT 12345) AS tx;
+
+let $function_name= f_col_int1;
+eval CREATE FUNCTION $function_name (i INT) RETURNS INT(20) DETERMINISTIC
+RETURN i * 1000 + @extra_int ;
+eval SELECT $function_name(my_col) $part;
+
+let $function_name= f_col_int2;
+eval CREATE FUNCTION $function_name (i INT) RETURNS INT(20) DETERMINISTIC
+RETURN @extra_int * 10000000 + i ;
+eval SELECT $function_name(my_col) $part;
+
+let $function_name= f_col_int3;
+eval CREATE FUNCTION $function_name (i INT) RETURNS INT(20) DETERMINISTIC
+RETURN @extra_int ;
+eval SELECT $function_name(my_col) $part;
+
+let $function_name= f_col_blob;
+eval CREATE FUNCTION $function_name (i INT) RETURNS BLOB DETERMINISTIC
+RETURN RPAD(@extra_string,(@@innodb_page_size / 2 ) + 1,'a');
+eval SELECT CONCAT('->', SUBSTR($function_name(my_col) FROM 1 FOR 10),
+     '<-.....->', SUBSTR($function_name(my_col) FROM -10 FOR 10), '<-') $part;
+
+let $function_name= f_col_char0;
+eval CREATE FUNCTION $function_name (i INT) RETURNS CHAR(255) DETERMINISTIC
+RETURN LPAD(CAST(i AS CHAR),255,' ');
+eval SELECT CONCAT('->', $function_name(my_col), '<-') $part;
+
+let $function_name= f_col_char1;
+eval CREATE FUNCTION $function_name (i INT) RETURNS CHAR(26) DETERMINISTIC
+RETURN
+CONCAT('B',
+   LPAD(SUBSTR(CAST(i AS CHAR),1,(LENGTH(CAST(i AS CHAR)) DIV 2)),10,' '),
+   @extra_string,
+   RPAD(SUBSTR(CAST(i AS CHAR), -((LENGTH(CAST(i AS CHAR)) + 1) DIV 2)),10,' '),
+   'E') ;
+eval SELECT CONCAT('->', $function_name(my_col), '<-') $part;
+
+let $function_name= f_col_char2;
+eval CREATE FUNCTION $function_name (i INT) RETURNS CHAR(26) DETERMINISTIC
+RETURN
+CONCAT('B',
+   RPAD(SUBSTR(CAST(i AS CHAR),1,(LENGTH(CAST(i AS CHAR)) DIV 2)),10,' '),
+   @extra_string,
+   LPAD(SUBSTR(CAST(i AS CHAR), -((LENGTH(CAST(i AS CHAR)) + 1) DIV 2)),10,' '),
+   'E');
+eval SELECT CONCAT('->', $function_name(my_col), '<-') $part;
+
+let $function_name= f_col_char3;
+eval CREATE FUNCTION $function_name (i INT) RETURNS CHAR(26) DETERMINISTIC
+RETURN
+CONCAT('B',@extra_string,LPAD(CAST(i AS CHAR),20,' '),'E');
+eval SELECT CONCAT('->', $function_name(my_col), '<-') $part;
+
+let $function_name= f_col_char4;
+eval CREATE FUNCTION $function_name (i INT) RETURNS CHAR(26) DETERMINISTIC
+RETURN
+CONCAT('B',RPAD(CAST(i AS CHAR),20,' '),@extra_string,'E');
+eval SELECT CONCAT('->', $function_name(my_col), '<-') $part;
+
+
+
+CREATE TABLE my_metrics LIKE information_schema.innodb_metrics;
+ALTER TABLE my_metrics ADD COLUMN phase ENUM('after', 'before'),
+DROP COLUMN SUBSYSTEM, DROP COLUMN TYPE, DROP COLUMN COMMENT,
+ADD PRIMARY KEY (NAME,phase);
+let $empty_my_metrics= DELETE FROM my_metrics;
+let $before_my_metrics= INSERT INTO my_metrics
+SELECT NAME, COUNT, MAX_COUNT, MIN_COUNT, AVG_COUNT,
+COUNT_RESET, MAX_COUNT_RESET, MIN_COUNT_RESET, AVG_COUNT_RESET,
+TIME_ENABLED, TIME_DISABLED, TIME_ELAPSED, TIME_RESET,
+STATUS, 'before'
+FROM information_schema.innodb_metrics
+WHERE NAME LIKE 'innodb_rwlock_sx_%';
+let $after_my_metrics= INSERT INTO my_metrics
+SELECT NAME, COUNT, MAX_COUNT, MIN_COUNT, AVG_COUNT,
+COUNT_RESET, MAX_COUNT_RESET, MIN_COUNT_RESET, AVG_COUNT_RESET,
+TIME_ENABLED, TIME_DISABLED, TIME_ELAPSED, TIME_RESET,
+STATUS, 'after'
+FROM information_schema.innodb_metrics
+WHERE NAME LIKE 'innodb_rwlock_sx_%';
+let $print_metrics= SELECT NAME, COUNT, MAX_COUNT, MIN_COUNT, AVG_COUNT,
+COUNT_RESET, MAX_COUNT_RESET, MIN_COUNT_RESET, AVG_COUNT_RESET,
+TIME_ENABLED, TIME_DISABLED, TIME_ELAPSED, TIME_RESET, STATUS
+FROM information_schema.innodb_metrics
+WHERE NAME LIKE 'innodb_rwlock_sx_%'
+ORDER BY NAME;
+
+
+CREATE TABLE t1 (
+   col_int0 BIGINT,
+   col_int1 BIGINT,
+   col_int2 BIGINT,
+   col_int3 BIGINT,
+   col_blob BLOB,
+   col_char0 VARCHAR(255),
+   col_char1 VARCHAR(30),
+   col_char2 VARCHAR(30),
+   col_char3 VARCHAR(30),
+   col_char4 VARCHAR(30)
+) ENGINE = InnoDB charset latin1;
+
+
+
+ALTER TABLE t1 ADD UNIQUE KEY uidx_col_int0 (col_int0),
+ADD UNIQUE KEY uidx1 (col_int1, col_char0),
+ADD UNIQUE KEY uidx2 (col_int2, col_char0, col_int1),
+ADD UNIQUE KEY uidx3 (col_int3, col_int2, col_char0),
+ADD UNIQUE KEY uidx4 (col_char1, col_char0),
+ADD UNIQUE KEY uidx5 (col_char2, col_char0, col_char1),
+ADD UNIQUE KEY uidx6 (col_char3, col_char2, col_char0),
+ADD UNIQUE KEY uidx7 (col_int1, col_int2, col_int3, col_char4,
+                 col_char1, col_char2, col_char3, col_char0),
+ADD KEY idx8 (col_blob(10), col_char4);
+
+delimiter |;
+CREATE PROCEDURE proc_fill_t1 (max_row_count INT, load_unit INT)
+BEGIN
+   DECLARE my_count INTEGER DEFAULT 0;
+   DECLARE max_load_count INTEGER DEFAULT 0;
+   DROP TABLE IF EXISTS t0;
+   CREATE TEMPORARY TABLE t0 (col_int0 BIGINT, PRIMARY KEY(col_int0));
+   WHILE (my_count < load_unit ) DO
+      SET my_count = my_count + 1;
+      INSERT INTO t0 SET col_int0 = my_count;
+   END WHILE;
+   SET max_load_count = (SELECT (max_row_count DIV load_unit) + 1 );
+   SELECT COUNT(col_int0) INTO @val FROM t1;
+   SET my_count = 0;
+   REPEAT
+      INSERT INTO t1 (col_int0, col_int1, col_int2, col_int3, col_blob,
+                      col_char0, col_char1, col_char2,col_char3,col_char4)
+      SELECT col_int0 + @val,
+             f_col_int1(col_int0 + @val),
+             f_col_int2(col_int0 + @val),
+             f_col_int3(col_int0 + @val),
+             f_col_blob(col_int0 + @val),
+             f_col_char0(col_int0 + @val),
+             f_col_char1(col_int0 + @val),
+             f_col_char2(col_int0 + @val),
+             f_col_char3(col_int0 + @val),
+             f_col_char4(col_int0 + @val)
+      FROM t0;
+      COMMIT;
+      SELECT MAX(col_int0) INTO @val FROM t1;
+      SET my_count = my_count + 1;
+   UNTIL( my_count > max_load_count OR @val >= max_row_count )
+   END REPEAT;
+   DROP TEMPORARY TABLE t0;
+END|
+delimiter ;|
+
+delimiter |;
+CREATE PROCEDURE proc_dml (max_duration INT, t1_stripe_half INT)
+BEGIN
+   DECLARE aux INTEGER DEFAULT 0;
+   DECLARE start_time INT;
+   DECLARE CONTINUE HANDLER FOR SQLEXCEPTION, SQLWARNING, NOT FOUND BEGIN END;
+
+   SET @extra_int    = CONNECTION_ID();
+   SET @extra_string = f_thread_id(@extra_int);
+   SELECT ROUND(MAX(col_int0) / 2 ) INTO @t1_half FROM t1;
+   
+   
+   
+   
+   
+   SELECT GET_LOCK('Blocker', 30) INTO @aux;
+   
+   SELECT RELEASE_LOCK('Blocker') INTO @aux;
+   SET start_time = UNIX_TIMESTAMP();
+
+   WHILE (UNIX_TIMESTAMP() - start_time < max_duration) DO
+      SET @aux = @t1_half - t1_stripe_half + ROUND(RAND() * t1_stripe_half * 2);
+      UPDATE t1 SET
+         col_int1  = f_col_int1(col_int0),
+         col_int2  = f_col_int2(col_int0),
+         col_int3  = f_col_int3(col_int0),
+         col_blob  = f_col_blob(col_int0),
+         col_char0 = f_col_char0(col_int0),
+         col_char1 = f_col_char1(col_int0),
+         col_char2 = f_col_char2(col_int0),
+         col_char3 = f_col_char3(col_int0),
+         col_char4 = f_col_char4(col_int0)
+      WHERE col_int0 = @aux;
+      COMMIT;
+   END WHILE;
+END|
+delimiter ;|
+
+SET GLOBAL innodb_monitor_disable = "innodb_rwlock_sx_%";
+SET @pre_reset_ts = NOW();
+
+SET GLOBAL innodb_monitor_reset   = "innodb_rwlock_sx_%";
+SET @pre_enable_ts = NOW();
+
+SET GLOBAL innodb_monitor_enable  = "innodb_rwlock_sx_%";
+
+SET @pre_collect_ts = NOW();
+eval $empty_my_metrics;
+eval $before_my_metrics;
+
+
+let $check_statement=
+SELECT COUNT(*) <> 3 FROM my_metrics
+WHERE NAME IN ('innodb_rwlock_sx_spin_waits',
+               'innodb_rwlock_sx_spin_rounds',
+               'innodb_rwlock_sx_os_waits');
+if(`$check_statement`)
+{
+   
+   eval $check_statement;
+   SELECT NAME FROM my_metrics
+   ORDER BY NAME;
+   exit;
+}
+
+
+SELECT COUNT(*) INTO @sx_count FROM my_metrics;
+
+
+let $check_statement=
+SELECT COUNT(*) <> @sx_count FROM my_metrics
+WHERE STATUS = 'enabled';
+if(`$check_statement`)
+{
+   
+   eval $check_statement;
+   SELECT NAME, STATUS FROM my_metrics
+   ORDER BY NAME;
+   exit;
+}
+
+
+
+let $check_statement=
+SELECT COUNT(*) <> @sx_count FROM my_metrics
+WHERE @pre_reset_ts < TIME_RESET;
+if(`$check_statement`)
+{
+   
+   eval $check_statement;
+   SELECT NAME, @pre_reset_ts, TIME_RESET FROM my_metrics
+   ORDER BY NAME;
+   exit;
+}
+
+
+
+let $check_statement=
+SELECT COUNT(*) <> @sx_count FROM my_metrics
+WHERE @pre_enable_ts < TIME_ENABLED;
+if(`$check_statement`)
+{
+   
+   eval $check_statement;
+   SELECT NAME, @pre_enable_ts, TIME_ENABLED FROM my_metrics
+   ORDER BY NAME;
+   exit;
+}
+
+
+
+
+let $check_statement=
+SELECT COUNT(*) <> @sx_count FROM my_metrics
+WHERE TIME_RESET < TIME_ENABLED AND TIME_ENABLED < @pre_collect_ts
+  AND TIME_ELAPSED > 0;
+if(`$check_statement`)
+{
+   
+   eval $check_statement;
+   SELECT NAME, @pre_collect_ts, TIME_RESET, TIME_ENABLED, TIME_ELAPSED
+   FROM my_metrics
+   ORDER BY NAME;
+   exit;
+}
+
+
+
+let $check_statement=
+SELECT COUNT(*) <> @sx_count FROM my_metrics
+WHERE COUNT_RESET = MAX_COUNT_RESET;
+if(`$check_statement`)
+{
+   
+   eval $check_statement;
+   SELECT NAME, COUNT_RESET, MAX_COUNT_RESET FROM my_metrics
+   ORDER BY NAME;
+   exit;
+}
+
+
+SET GLOBAL innodb_monitor_reset = "innodb_rwlock_sx_%";
+
+if($test_debug)
+{
+   
+   eval $print_metrics;
+}
+SHOW ENGINE INNODB STATUS;
+
+
+eval $empty_my_metrics;
+eval $before_my_metrics;
+
+
+SET @extra_string = '__0_';
+SET @extra_int    =    0;
+
+
+
+
+eval SET @max_row_count = $max_row_count;
+
+eval SET @load_unit = $load_unit;
+SET @start_time = UNIX_TIMESTAMP();
+SET AUTOCOMMIT = OFF;
+CALL proc_fill_t1 (@max_row_count, @load_unit);
+
+SET AUTOCOMMIT = ON;
+SELECT col_int0 INTO @t1_half FROM t1
+WHERE col_int0 >= (@val DIV 2) ORDER BY col_int0 LIMIT 1;
+
+
+if($test_debug)
+{
+   
+   SELECT COUNT(*) AS table_row_count,
+          UNIX_TIMESTAMP() - @start_time AS fill_run_time
+   FROM t1;
+   eval $print_metrics;
+}
+SHOW ENGINE INNODB STATUS;
+
+
+
+
+SELECT col_int0, col_int1, col_int2, col_int3,
+   CONCAT('->', SUBSTR(col_blob FROM 1 FOR 10),
+     '<-.....->', SUBSTR(col_blob FROM -10 FOR 10), '<-') AS  col_blobx,
+   CONCAT('->',col_char0,'<-') AS col_char0x,
+   CONCAT('->',col_char1,'<-') AS col_char1x,
+   CONCAT('->',col_char2,'<-') AS col_char2x,
+   CONCAT('->',col_char3,'<-') AS col_char3x,
+   CONCAT('->',col_char4,'<-') AS col_char4x
+FROM t1 WHERE col_int0 between 98 AND 102;
+
+
+
+if (0)
+{
+   ANALYZE TABLE t1;
+   SELECT n_rows, clustered_index_size, sum_of_other_index_sizes
+   FROM mysql.innodb_table_stats;
+
+   
+   
+   
+   
+   
+   
+
+   
+   SELECT t1.index_name, t1.stat_value AS idx_pages, t2.stat_value AS idx_leaf_pages,
+          (t1.stat_value - t2.stat_value - 1) / t1.stat_value AS sx_page_ratio
+   FROM mysql.innodb_index_stats t1, mysql.innodb_index_stats t2
+   WHERE t1.index_name = t2.index_name
+     AND t1.stat_name = 'size' AND t2.stat_name = 'n_leaf_pages'
+   ORDER BY t1.index_name;
+   
+}
+
+
+
+
+SET @start_time = UNIX_TIMESTAMP();
+SELECT 1 FROM t1 WHERE col_int0 = @t1_half FOR UPDATE;
+SELECT GET_LOCK('Blocker', 1000) ;
+
+let $num= $max_con;
+while ($num)
+{
+   
+   USE my_schema;
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   eval CALL proc_dml($high_load_duration,@t1_half);
+   dec $num;
+}
+
+SELECT RELEASE_LOCK('Blocker') ;
+
+COMMIT;
+let $num= $max_con;
+while ($num)
+{
+   
+   
+   dec $num;
+}
+
+
+
+
+
+
+
+
+if($test_debug)
+{
+   
+   SELECT UNIX_TIMESTAMP() - @start_time AS update_battle_run_time;
+   eval $print_metrics;
+}
+SHOW ENGINE INNODB STATUS;
+
+
+
+
+SET @start_time = UNIX_TIMESTAMP();
+ALTER TABLE t1 ADD KEY idx_col_char4_col_char0 (col_char4,col_char0);
+
+if($test_debug)
+{
+   
+   SELECT UNIX_TIMESTAMP() - @start_time AS add_key_run_time;
+   eval $print_metrics;
+}
+SHOW ENGINE INNODB STATUS;
+
+
+
+
+
+SET @start_time   = UNIX_TIMESTAMP();
+SET @extra_int    = 13;
+SET @extra_string = f_thread_id(@extra_int);
+eval UPDATE t1 SET
+   col_int1  = f_col_int1(col_int0),  col_int2  = f_col_int2(col_int0),
+   col_int3  = f_col_int3(col_int0),  col_blob  = f_col_blob(col_int0),
+   col_char0 = f_col_char0(col_int0), col_char1 = f_col_char1(col_int0),
+   col_char2 = f_col_char2(col_int0), col_char3 = f_col_char3(col_int0),
+   col_char4 = f_col_char4(col_int0)
+WHERE col_int0 BETWEEN @t1_half - 2500 AND @t1_half + 2500;
+COMMIT;
+
+if($test_debug)
+{
+   
+   SELECT UNIX_TIMESTAMP() - @start_time AS total_update_run_time;
+   eval $print_metrics;
+}
+SHOW ENGINE INNODB STATUS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval $after_my_metrics;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $check_statement=
+SELECT COUNT(*) <> @sx_count FROM my_metrics
+WHERE phase = 'after' AND COUNT_RESET = MAX_COUNT_RESET;
+if(`$check_statement`)
+{
+   
+   eval $check_statement;
+   SELECT * FROM my_metrics
+   ORDER BY NAME, phase;
+   exit;
+}
+
+
+eval $empty_my_metrics;
+eval $before_my_metrics;
+SET GLOBAL innodb_monitor_reset = "innodb_rwlock_sx_%";
+eval $after_my_metrics;
+
+
+let $check_statement=
+SELECT COUNT(*) <> @sx_count FROM my_metrics
+WHERE phase = 'before' AND COUNT_RESET = MAX_COUNT_RESET;
+if(`$check_statement`)
+{
+   
+   eval $check_statement;
+   SELECT * FROM my_metrics
+   ORDER BY NAME, phase;
+   exit;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+let $check_statement=
+SELECT COUNT(*) <> @sx_count FROM my_metrics t_after JOIN my_metrics t_before
+ON t_after.COUNT >= t_before.COUNT AND t_after.MAX_COUNT >= t_before.MAX_COUNT
+   AND t_after.NAME = t_before.NAME
+WHERE t_after.phase = 'after' AND t_before.phase = 'before';
+if(`$check_statement`)
+{
+   
+   eval $check_statement;
+   SELECT * FROM my_metrics
+   ORDER BY NAME, phase;
+   exit;
+}
+
+
+
+
+
+
+
+
+
+
+
+let $num= $max_con;
+while ($num)
+{
+   
+   
+   
+   dec $num;
+}
+
+USE test;
+DROP SCHEMA my_schema;
+SET GLOBAL innodb_monitor_disable   = all;
+SET GLOBAL innodb_monitor_reset_all = all;
+SET GLOBAL innodb_monitor_disable   = "innodb_rwlock_sx_%";
+SET GLOBAL innodb_monitor_reset     = "innodb_rwlock_sx_%";
+
+

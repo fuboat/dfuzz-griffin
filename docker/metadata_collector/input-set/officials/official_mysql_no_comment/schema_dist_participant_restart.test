@@ -1,0 +1,113 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection mysqld1;
+
+
+
+
+SET DEBUG_SYNC="ndb_schema_before_write WAIT_FOR reached_check_wakeup_clients";
+
+
+
+SET GLOBAL DEBUG="+d,ndb_check_wakeup_clients_syncpoint";
+
+
+
+SET DEBUG_SYNC="ndb_schema_after_write SIGNAL continue_check_wakeup_clients";
+
+
+
+send CREATE TABLE t1 (a INT) ENGINE NDB;
+
+
+connection mysqld6;
+let $mysqld_name=mysqld.6.1;
+
+
+
+connection mysqld1;
+reap;
+SHOW CREATE TABLE t1;
+
+
+
+connection mysqld6;
+
+
+connection mysqld1;
+set GLOBAL debug="-d,ndb_check_wakeup_clients_syncpoint";
+set debug_sync="RESET";
+DROP TABLE t1;
+
+
+
+
+
+
+connection mysqld2;
+set GLOBAL debug="+d,ndb_defer_sending_participant_ack";
+
+
+connection mysqld1;
+send CREATE TABLE t1 (a INT) ENGINE NDB;
+
+
+
+
+
+
+connection mysqld6;
+let $ndb_select_all_log= $MYSQLTEST_VARDIR/tmp/ndb_select_all.log;
+let $wait_counter= 100; 
+while ($wait_counter)
+{
+  exec $NDB_SELECT_ALL -d mysql ndb_schema_result > $ndb_select_all_log;
+  let $success=`SELECT LOAD_FILE("$ndb_select_all_log") LIKE "%5 rows returned%"`;
+  if ($success)
+  {
+    let $wait_counter= 0;
+  }
+  if (!$success)
+  {
+    sleep 0.1;
+    dec $wait_counter;
+    if (!$wait_counter)
+    {
+      die Expected participants did not reply before wait timeout;
+    }
+  }
+}
+remove_file $ndb_select_all_log;
+
+
+
+
+
+
+connection mysqld2;
+set GLOBAL debug="-d,ndb_defer_sending_participant_ack";
+SET DEBUG_SYNC="now SIGNAL resume_sending_participant_ack";
+
+
+connection mysqld1;
+reap;
+SHOW CREATE TABLE t1;
+
+
+
+connection mysqld6;
+
+
+connection mysqld1;
+DROP TABLE t1;

@@ -1,0 +1,145 @@
+
+
+
+
+
+
+
+
+
+
+DROP SCHEMA IF EXISTS xtest;
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.xtable (xcolumn VARCHAR(20));
+SHOW STATUS LIKE 'Mysqlx_sessions';
+SHOW STATUS LIKE 'Mysqlx_crud_insert';
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  projection {
+    name: "xcolumn"
+  }
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "xstring"
+        }
+      }
+    }
+  }
+}
+
+
+SHOW STATUS LIKE 'Mysqlx_crud_insert';
+SHOW STATUS LIKE 'Mysqlx_crud_find';
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+}
+
+
+SHOW STATUS LIKE 'Mysqlx_crud_find';
+SHOW STATUS LIKE 'Mysqlx_crud_update';
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "xcolumn"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"xstring"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "xcolumn"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "updated_xstring"
+        }
+      }
+    }
+  }
+}
+
+
+SHOW STATUS LIKE 'Mysqlx_crud_update';
+SHOW STATUS LIKE 'Mysqlx_crud_delete';
+
+Mysqlx.Crud.Delete {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "xcolumn"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"updated_xstring"}
+        }
+      }
+    }
+  }
+}
+
+
+SHOW STATUS LIKE 'Mysqlx_crud_delete';
+SHOW STATUS LIKE 'Mysqlx_stmt_execute_%';
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT COUNT(*) FROM xtest.xtable"
+}
+
+
+SHOW STATUS LIKE 'Mysqlx_stmt_execute_%';
+DROP SCHEMA IF EXISTS xtest;
+
+EOF
+
+
+
+
+

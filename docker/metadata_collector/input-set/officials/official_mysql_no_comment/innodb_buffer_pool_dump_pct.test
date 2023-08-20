@@ -1,0 +1,147 @@
+
+
+
+
+
+
+
+
+
+
+let MYSQLD_DATADIR = `SELECT @@datadir`;
+
+
+CREATE TABLE tab5 (col1 int auto_increment primary key,
+col2 VARCHAR(25), col3 varchar(25)) ENGINE=InnoDB;
+
+
+CREATE INDEX idx1 ON tab5(col2(10));
+CREATE INDEX idx2 ON tab5(col3(10));
+
+
+INSERT INTO tab5(col2,col3) VALUES('Test for wl6504','Test for dump pct');
+
+
+SET GLOBAL innodb_buffer_pool_filename=ib_buffer_pool100;
+
+SET GLOBAL innodb_buffer_pool_dump_pct=100;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT variable_value INTO @IBPDS
+FROM performance_schema.global_status
+WHERE variable_name = 'INNODB_BUFFER_POOL_DUMP_STATUS';
+
+
+
+SET GLOBAL innodb_buffer_pool_dump_now=ON;
+
+
+
+
+
+
+
+let $wait_condition = SELECT count(*) = 1
+FROM performance_schema.global_status
+WHERE variable_name = 'INNODB_BUFFER_POOL_DUMP_STATUS'
+AND variable_value != @IBPDS
+AND variable_value like 'Buffer pool(s) dump completed at%';
+
+
+
+
+
+
+SET GLOBAL innodb_buffer_pool_filename=ib_buffer_pool50;
+
+
+SET GLOBAL innodb_buffer_pool_dump_pct=50;
+
+
+SELECT @@global.innodb_buffer_pool_dump_pct;
+
+
+
+SELECT variable_value INTO @IBPDS
+FROM performance_schema.global_status
+WHERE variable_name = 'INNODB_BUFFER_POOL_DUMP_STATUS';
+
+
+
+SET GLOBAL innodb_buffer_pool_dump_now=ON;
+
+
+
+
+
+
+
+let $wait_condition = SELECT count(*) = 1
+FROM performance_schema.global_status
+WHERE variable_name = 'INNODB_BUFFER_POOL_DUMP_STATUS'
+AND variable_value != @IBPDS
+AND variable_value like 'Buffer pool(s) dump completed at%'; 
+
+
+
+
+
+
+perl;
+my $dir = $ENV{'MYSQLD_DATADIR'};
+my $size;
+opendir(DIR, $dir) or die $!;
+while (my $file = readdir(DIR))
+{
+
+  if ($file =~ m/\ib_buffer_pool50$/) {
+    $size50 = -s "$dir/$file";
+  } elsif ($file =~ m/\ib_buffer_pool100$/) {
+    $size100 = -s "$dir/$file";
+  }
+
+}
+
+
+ if ($size100 > $size50) {
+   print "wl6504 test PASS\n";
+ } else {
+   print "wl6504 test FAIL\n";
+ }
+
+ close(DIR);
+ exit(0)
+EOF
+
+
+SET GLOBAL innodb_buffer_pool_dump_pct=Default;
+SET GLOBAL innodb_buffer_pool_filename=Default;
+
+
+
+
+DROP TABLE tab5;

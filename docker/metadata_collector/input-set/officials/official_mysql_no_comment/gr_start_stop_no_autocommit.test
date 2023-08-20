@@ -1,0 +1,166 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin = 0;
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+SET SESSION sql_log_bin = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.super_read_only= 1;
+SET @saved_autocommit = @@SESSION.autocommit;
+SET @@SESSION.autocommit = 0;
+
+START GROUP_REPLICATION;
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.super_read_only= 1;
+SET @@SESSION.autocommit = 0;
+
+STOP GROUP_REPLICATION;
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.read_only= 0;
+SET @@SESSION.autocommit = 0;
+
+STOP GROUP_REPLICATION;
+
+INSERT INTO t1 VALUES (1);
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.autocommit = @saved_autocommit;
+SET @@GLOBAL.read_only= 0;
+
+SET SESSION sql_log_bin = 0;
+DROP TABLE t1;
+SET SESSION sql_log_bin = 1;
+
+

@@ -1,0 +1,72 @@
+
+
+
+
+
+
+
+
+let $select_column = count(*);
+let $table = performance_schema.mutex_instances;
+
+create database explain_test_db;
+create table explain_test_db.explain_test_table (c int);
+lock table explain_test_db.explain_test_table write;
+
+connect(con1, 127.0.0.1, root,,);
+
+
+
+
+insert into explain_test_db.explain_test_table values ('1');
+
+
+
+
+select OBJECT_INSTANCE_BEGIN, NAME, LOCKED_BY_THREAD_ID
+  from performance_schema.mutex_instances
+  where LOCKED_BY_THREAD_ID is not NULL
+  limit 1
+  into @oib, @name, @lbtid;
+
+
+
+
+
+let $column_count = 1;
+let $col1 = OBJECT_INSTANCE_BEGIN;
+let $col1_act = @oib;
+
+
+
+
+
+
+
+let $column_count = 1;
+let $col1 = NAME;
+let $col1_act = @name;
+
+
+
+
+
+
+
+let $column_count = 1;
+let $col1 = LOCKED_BY_THREAD_ID;
+let $col1_act = @lbtid;
+
+
+
+
+unlock tables;
+
+
+
+
+
+
+
+drop table explain_test_db.explain_test_table;
+drop database explain_test_db;

@@ -1,0 +1,573 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS xplugintest;
+DROP DATABASE IF EXISTS xplugintest_1;
+CREATE DATABASE xplugintest;
+CREATE DATABASE xplugintest_1;
+USE xplugintest;
+
+
+
+CREATE TABLE `scalar_types`(`number_uint` INTEGER UNSIGNED DEFAULT 10, `number_sint` INTEGER DEFAULT -10, `value_bool` BOOLEAN DEFAULT 0, `value_string` VARCHAR(255) default NULL, `number_float` FLOAT DEFAULT 1.1, `number_double` DOUBLE DEFAULT 2.2, `value_blob` TINYBLOB DEFAULT NULL);
+
+
+
+
+
+SHOW STATUS like 'Mysqlx_stmt_execute_sql%';
+SHOW STATUS like 'Mysqlx_stmt_execute_mysqlx%';
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "INSERT INTO `xplugintest`.`scalar_types`(`number_sint`, `number_uint`, `value_string`) VALUES(0, ?, 'First inserted row'),(?, 1,'Second inserted row'), (-1, 0,?)"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_UINT
+        v_unsigned_int: 1
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_SINT
+        v_signed_int: -1
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+           value: "\"Thrid\" inserted 'row'"
+        }
+      }
+  }  
+}
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "INSERT INTO `xplugintest`.`scalar_types`(`number_float`, `number_double`, `value_blob`) VALUES(0.1, ?, 'First inserted blob'),(?, 200.01,'Second inserted blob'), (10.11, 2.2, ?), (111, 222, ?)"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_DOUBLE
+        v_double: 200.01
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_DOUBLE
+        v_double: 10.11
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+           value: "\"Thrid\" inserted 'blob'"
+        }
+      }
+  }  
+  args {
+      type: SCALAR
+      scalar {
+        type: V_NULL
+      }
+  }  
+}
+
+
+SHOW STATUS like 'Mysqlx_stmt_execute_sql%';
+SHOW STATUS like 'Mysqlx_stmt_execute_mysqlx%';
+
+EOF
+
+
+
+
+
+SHOW STATUS like 'Mysqlx_stmt_execute_sql%';
+SHOW STATUS like 'Mysqlx_stmt_execute_mysqlx%';
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xplugintest`.`scalar_types` WHERE `number_uint`=?"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_UINT
+        v_unsigned_int: 1
+      }
+  }
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xplugintest`.`scalar_types` WHERE `number_sint`=?"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_SINT
+        v_signed_int: -1
+      }
+  }
+}
+
+
+
+SHOW STATUS like 'Mysqlx_stmt_execute_sql%';
+SHOW STATUS like 'Mysqlx_stmt_execute_mysqlx%';
+
+
+EOF
+
+
+
+
+
+
+
+SHOW STATUS like 'Mysqlx_stmt_execute_sql%';
+SHOW STATUS like 'Mysqlx_stmt_execute_mysqlx%';
+
+EOF
+
+
+
+
+SELECT * FROM `xplugintest`.`scalar_types`;
+
+
+
+
+
+
+
+
+
+SHOW STATUS like 'Mysqlx_stmt_execute_sql%';
+SHOW STATUS like 'Mysqlx_stmt_execute_mysqlx%';
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+    type: LITERAL
+    literal {
+      type: V_STRING
+      v_string {
+        value: "\n{\n         \"_id\": \"1\",\n         \"name\": \"Omar Bras\", \"id\": \"1\"\n}"
+      }
+    }
+  }}
+  row {
+    field {
+    type: LITERAL
+    literal {
+      type: V_STRING
+      v_string {
+        value: "\n{\n         \"_id\": \"2\",\n         \"name\": \"Omar Mex\", \"id\": \"2\"\n}"
+      }
+    }}
+  }
+}
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+    type: LITERAL
+    literal {
+      type: V_STRING
+      v_string {
+        value: "\n{\n         \"_id\": \"3\",\n         \"name\": \"Omar Peru\", \"id\": \"3\"\n}"
+      }
+    }
+  }}
+}
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "errorstatement"
+  args {
+    type: SCALAR
+    scalar {
+      type: V_STRING
+      v_string {
+        value: "nodatabase"
+      }
+    }
+  }
+  namespace: "mysqlx"
+}
+
+
+
+
+
+
+
+
+
+SHOW STATUS like 'Mysqlx_stmt_execute_sql%';
+
+SHOW STATUS like 'Mysqlx_stmt_execute_mysqlx%';
+
+SHOW STATUS like 'Mysqlx_crud_insert%';
+SHOW STATUS like 'Mysqlx_stmt_list_objects%';
+
+EOF
+
+
+
+
+
+
+DROP DATABASE xplugintest;
+DROP DATABASE xplugintest_1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS xplugintest;
+DROP DATABASE IF EXISTS xplugintest_1;
+CREATE DATABASE xplugintest;
+CREATE DATABASE xplugintest_1;
+USE xplugintest;
+
+
+
+CREATE TABLE `scalar_types`(`number_uint` INTEGER UNSIGNED DEFAULT 10, `number_sint` INTEGER DEFAULT -10, `value_bool` BOOLEAN DEFAULT 0, `value_string` VARCHAR(255) default NULL, `number_float` FLOAT DEFAULT 1.1, `number_double` DOUBLE DEFAULT 2.2, `value_blob` TINYBLOB DEFAULT NULL);
+
+
+
+
+SHOW STATUS like 'Mysqlx_stmt_create_collection';
+SHOW STATUS like 'Mysqlx_stmt_create_collection_index%';
+SHOW STATUS like 'Mysqlx_rows_sent%';
+SHOW STATUS like 'Mysqlx_bytes_sent';
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "create_collection"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "create_collection_index"
+}
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "INSERT INTO `xplugintest`.`scalar_types`(`number_sint`, `number_uint`, `value_string`) VALUES(0, ?, 'First inserted row'),(?, 1,'Second inserted row'), (-1, 0,?)"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_UINT
+        v_unsigned_int: 1
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_SINT
+        v_signed_int: -1
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+           value: "\"Thrid\" inserted 'row'"
+        }
+      }
+  }  
+}
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "INSERT INTO `xplugintest`.`scalar_types`(`number_float`, `number_double`, `value_blob`) VALUES(0.1, ?, 'First inserted blob'),(?, 200.01,'Second inserted blob'), (10.11, 2.2, ?), (111, 222, ?)"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_DOUBLE
+        v_double: 200.01
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_DOUBLE
+        v_double: 10.11
+      }
+  }
+  args {
+      type: SCALAR
+      scalar {
+        type: V_STRING
+        v_string {
+           value: "\"Thrid\" inserted 'blob'"
+        }
+      }
+  }  
+  args {
+      type: SCALAR
+      scalar {
+        type: V_NULL
+      }
+  }  
+}
+
+
+USE xplugintest;
+SHOW STATUS like 'Mysqlx_stmt_create_collection';
+
+
+CREATE TABLE `table4` (`number_uint` INTEGER UNSIGNED DEFAULT 10, `number_sint` INTEGER DEFAULT -10, `value_bool` BOOLEAN DEFAULT 0, `value_string` VARCHAR(255) default NULL, `number_float` FLOAT DEFAULT 1.1, `number_double` DOUBLE DEFAULT 2.2, `value_blob` TINYBLOB DEFAULT NULL);
+
+ALTER TABLE xplugintest.table4 ADD FULLTEXT INDEX `fulltext_idx_1` (value_string);
+
+SHOW STATUS like 'Mysqlx_stmt_create_collection';
+SHOW STATUS like 'Mysqlx_stmt_create_collection_index%';
+SHOW STATUS like 'Mysqlx_rows_sent%';
+SHOW STATUS like 'Mysqlx_bytes_sent';
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xplugintest`.`scalar_types` WHERE `number_uint`=?"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_UINT
+        v_unsigned_int: 1
+      }
+  }
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT * FROM `xplugintest`.`scalar_types` WHERE `number_sint`=?"
+  args {
+      type: SCALAR
+      scalar {
+        type: V_SINT
+        v_signed_int: -1
+      }
+  }
+}
+
+
+
+SHOW STATUS like 'Mysqlx_stmt_create_collection';
+SHOW STATUS like 'Mysqlx_stmt_create_collection_index%';
+SHOW STATUS like 'Mysqlx_rows_sent%';
+SHOW STATUS like 'Mysqlx_bytes_sent';
+
+SHOW STATUS like 'Mysqlx_stmt_drop_collection';
+SHOW STATUS like 'Mysqlx_stmt_drop_collection_index%';
+SHOW STATUS like 'Mysqlx_stmt_ping%';
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "drop_collection_index"
+}
+
+
+
+
+DROP TABLE xplugintest.table3;
+ALTER TABLE xplugintest.table4 DROP INDEX `fulltext_idx_1`;
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "drop_collection"
+}
+
+
+
+
+
+
+
+
+
+SHOW STATUS like 'Mysqlx_stmt_drop_collection';
+SHOW STATUS like 'Mysqlx_stmt_drop_collection_index%';
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    namespace : "bla"
+    stmt : "ping"
+}
+
+
+
+
+
+
+
+SHOW STATUS like 'Mysqlx_stmt_ping%';
+
+
+
+
+SHOW STATUS like 'Mysqlx_expect_close%';
+SHOW STATUS like 'Mysqlx_expect_open%';
+
+Mysqlx.Expect.Open {
+    cond {
+        condition_key: 1
+    }
+}
+
+Mysqlx.Expect.Open {
+}
+
+
+SHOW STATUS like 'Mysqlx_expect_close%';
+SHOW STATUS like 'Mysqlx_expect_open%';
+
+Mysqlx.Expect.Close {
+}
+
+
+SHOW STATUS like 'Mysqlx_expect_close%';
+SHOW STATUS like 'Mysqlx_expect_open%';
+
+Mysqlx.Expect.Close {
+}
+
+
+SHOW STATUS like 'Mysqlx_expect_close%';
+SHOW STATUS like 'Mysqlx_expect_open%';
+
+
+EOF
+
+
+
+
+
+DROP DATABASE xplugintest;
+DROP DATABASE xplugintest_1;
+

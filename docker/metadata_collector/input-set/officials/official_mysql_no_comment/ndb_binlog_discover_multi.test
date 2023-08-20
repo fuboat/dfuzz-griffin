@@ -1,0 +1,96 @@
+
+
+
+
+
+
+
+
+
+
+
+
+reset master;
+
+reset master;
+
+
+
+create table t1 (a int unsigned auto_increment not null primary key)
+engine=ndbcluster;
+
+
+
+
+
+
+
+call mtr.add_suppression("mysqld startup An incident event has been written");
+
+
+
+
+wait
+EOF
+
+
+
+
+
+
+
+
+
+alter table t1 algorithm=inplace, add column b varchar(16);
+
+
+create database test_db;
+create table test_db.t1(a int) engine ndb;
+
+
+
+
+
+restart
+EOF
+
+
+
+
+
+
+
+
+show tables;
+show tables in test_db;
+show create table t1;
+show create table test_db.t1;
+
+
+
+insert into t1 (b) values('String to find');
+
+
+
+insert into test_db.t1 values (1);
+
+
+
+
+
+select * from t1;
+select * from test_db.t1;
+
+
+FLUSH BINARY LOGS;
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+
+
+
+
+drop database test_db;
+drop table t1;

@@ -1,0 +1,478 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin = 0;
+
+
+CREATE TABLE algorithms (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name TEXT NOT NULL);
+INSERT INTO algorithms(name) VALUES
+  ('default'),
+  ('zlib'),
+  ('zstd'),
+  ('uncompressed'),
+  ('zlib,zstd'),
+  ('zlib,uncompressed'),
+  ('zstd,uncompressed'),
+  ('zlib,zstd,uncompressed');
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+
+
+CREATE TABLE levels (
+  id INT AUTO_INCREMENT PRIMARY KEY COMMENT 'order in which to set option',
+  level TEXT NOT NULL COMMENT 'compression level',
+  position INT NOT NULL COMMENT 'expected ordinal position of achieved compression'
+);
+
+
+
+INSERT INTO levels(level, position) VALUES
+
+  
+  ('default', 3),
+  
+  
+  ('22', 5);
+
+
+
+
+
+
+
+CREATE FUNCTION set_intersection(set1 TEXT, set2 TEXT) RETURNS TEXT BEGIN
+  DECLARE ret TEXT DEFAULT '';
+  DECLARE elem TEXT;
+  WHILE set1 != '' DO
+    SET elem = SUBSTRING_INDEX(set1, ',', 1);
+    IF FIND_IN_SET(elem, set2) THEN
+      SET ret = sys.list_add(ret, elem);
+      SET set2 = sys.list_drop(set2, elem);
+    END IF;
+    SET set1 = sys.list_drop(set1, elem);
+  END WHILE;
+  RETURN ret;
+END|
+
+
+SET sql_log_bin = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+
+  
+  
+  
+  eval $change_master_base;
+  
+  if ($change_master_algorithm != '') {
+    eval $change_master_algorithm;
+  }
+  if ($change_master_level != '') {
+    eval $change_master_level;
+  }
+  
+  eval SET @@global.replica_compressed_protocol = $replica_compressed_protocol;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  if ($expected_algorithm == uncompressed) {
+    
+    
+  }
+  if ($expected_algorithm != uncompressed) {
+    
+    
+  }
+  
+  
+
+  
+  
+  RESET MASTER;
+  RESET SLAVE ALL;
+  
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  if ($level_it != 1) {
+    
+    if ($better_than_last) {
+      
+      
+    }
+    if (!$better_than_last) {
+      
+      
+    }
+    
+  }
+
+  
+
+  
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  START SLAVE IO_THREAD;
+  
+  
+  
+  
+  
+  RESET SLAVE ALL;
+EOF
+
+
+
+
+
+CREATE TABLE t (a LONGTEXT);
+eval INSERT INTO t VALUES (REPEAT('a', $data_size));
+
+
+
+
+
+
+
+while ($master_algorithm_it <= $algorithm_count) {
+  
+  
+  
+  if ($master_algorithm == default) {
+    
+  }
+
+  
+
+  
+  if ($master_algorithm_text == default) {
+    eval SET @@global.protocol_compression_algorithms = DEFAULT;
+  }
+  if ($master_algorithm != default) {
+    eval SET @@global.protocol_compression_algorithms = '$master_algorithm';
+  }
+  SELECT @@global.protocol_compression_algorithms;
+
+  
+  
+  while ($slave_algorithm_it <= $algorithm_count) {
+    
+    
+    
+    
+    if ($slave_algorithm == default) {
+      
+      
+    }
+
+    
+    
+    if ($slave_algorithm == uncompressed) {
+      
+    }
+
+    while ($replica_compressed_protocol < $replica_compressed_protocol_iterations) {
+      
+      if ($replica_compressed_protocol) {
+        
+      }
+
+      
+      
+
+      if ($intersection != '') {
+        let $expected_algorithm = `
+          SELECT IF(FIND_IN_SET('zlib', '$intersection'), 'zlib',
+                    IF(FIND_IN_SET('zstd', '$intersection'), 'zstd',
+                       'uncompressed'))`;
+
+        if ($expected_algorithm == zstd) {
+          
+          
+          while ($level_it <= $level_count) {
+            
+            
+
+            
+            
+            
+            if ($level != 'default') {
+              
+            }
+
+            
+
+            
+
+            
+          }
+        }
+        if ($expected_algorithm != zstd) {
+          
+          
+        }
+      }
+
+      if ($intersection == '') {
+        
+        
+      }
+      
+    }
+    
+  }
+  
+}
+
+
+
+
+
+
+SET sql_log_bin = 0;
+DROP TABLE algorithms;
+DROP TABLE levels;
+DROP TABLE t;
+DROP FUNCTION set_intersection;
+SET sql_log_bin = 1;
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST = '127.0.0.1', SOURCE_PORT = $SERVER_MYPORT_1, SOURCE_USER = 'root';
+
+
+
+
+

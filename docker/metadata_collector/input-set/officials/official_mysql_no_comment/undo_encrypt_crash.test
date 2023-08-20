@@ -1,0 +1,100 @@
+
+
+
+
+
+
+
+
+
+let $MYSQLD_BASEDIR= `select @@basedir`;
+let $START_PAGE_SIZE= `select @@innodb_page_size`;
+let $LOG_CAPACITY= `select @@innodb_redo_log_capacity`;
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR = $MYSQL_TMP_DIR/datadir/data;
+
+
+let $MYSQLD_UNDO_DATADIR = $MYSQL_TMP_DIR/innodb_undo_data_dir;
+
+
+let $MYSQLD_HOME_DATA_DIR = $MYSQL_TMP_DIR/innodb_data_home_dir;
+
+
+let $BOOTSTRAP_SQL=$MYSQL_TMP_DIR/boot.sql;
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test;
+EOF
+
+
+
+
+
+
+
+let NEW_CMD = $MYSQLD 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $NEW_CMD = $MYSQLD 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+SHUTDOWN;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

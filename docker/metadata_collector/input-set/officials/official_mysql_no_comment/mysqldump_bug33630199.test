@@ -1,0 +1,144 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $mysqldumpfile = $MYSQLTEST_VARDIR/tmp/bug33630199_dump.sql;
+
+
+CREATE DATABASE db;
+
+USE db;
+
+
+CREATE TABLE t(num INT, num2 INT);
+
+
+
+
+DELIMITER $;
+
+CREATE PROCEDURE insertParallely()
+BEGIN
+ DECLARE counter INT DEFAULT 1;
+ WHILE counter <= 10000 DO
+  INSERT INTO db.t VALUES(counter, 1);
+  SET counter = counter + 1;
+ END WHILE;
+END$
+
+DELIMITER ;$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UPDATE db.t SET num2=2 WHERE num2=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE db;
+
+
+
+

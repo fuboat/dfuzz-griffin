@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+select load_file("/proc/uptime");
+
+
+SET @old_net_buffer_length = @@global.net_buffer_length;
+SET @old_max_allowed_packet= @@global.max_allowed_packet;
+SET GLOBAL net_buffer_length = 1024;
+SET GLOBAL max_allowed_packet = 1024;
+connect (con2,localhost,root,,);  
+select load_file("/proc/modules");
+connection default;
+SET GLOBAL max_allowed_packet = @old_max_allowed_packet;
+SET GLOBAL net_buffer_length = @old_net_buffer_length;
+connect (con3,localhost,root,,);  
+
+
+
+select load_file("/proc/self/fd/0");
+
+
+disconnect con2;
+disconnect con3;
+
+connection default;
+
+
+
+select load_file("/proc/uptime");

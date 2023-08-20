@@ -1,0 +1,56 @@
+
+
+
+CALL mtr.add_suppression("
+
+
+let BASEDIR=    `select @@basedir`;
+let DDIR=       $MYSQL_TMP_DIR/dd_bootstrap_test;
+let MYSQLD_LOG= $MYSQL_TMP_DIR/server.log;
+let extra_args= 
+let BOOTSTRAP_SQL= $MYSQL_TMP_DIR/tiny_bootstrap.sql;
+
+
+
+
+
+
+write_file $BOOTSTRAP_SQL;
+  CREATE SCHEMA test;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set names utf8;
+create table `Ö` (id int);
+show tables from test like 'Ö';
+show tables from test like 'ö';
+drop table `Ö`;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

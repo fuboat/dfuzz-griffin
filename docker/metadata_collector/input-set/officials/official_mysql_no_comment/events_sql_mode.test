@@ -1,0 +1,200 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@session.time_zone=@@global.log_timestamps;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT FROM_UNIXTIME(VARIABLE_VALUE/1000000)
+  INTO @pfs_errlog_latest
+  FROM performance_schema.global_status
+ WHERE VARIABLE_NAME LIKE "Error_log_latest_write";
+
+
+
+
+
+
+
+
+
+
+SET @@global.debug="+d,log_event_query_string";
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.sql_mode = '';
+SET @@GLOBAL.sql_mode = '';
+
+
+CREATE SCHEMA s;
+CREATE TABLE s.modes (time TIMESTAMP, sess VARCHAR(256), glob VARCHAR (256));
+
+
+CREATE EVENT s.ev
+  ON SCHEDULE EVERY 1 SECOND
+  ON COMPLETION PRESERVE
+  ENABLE
+  DO
+    INSERT INTO s.modes VALUES (now(), @@SESSION.sql_mode, @@GLOBAL.sql_mode);
+
+
+let $wait_condition=
+  SELECT COUNT(*)>0 FROM s.modes;
+
+
+
+
+
+
+
+SELECT data
+  FROM performance_schema.error_log
+ WHERE error_code=@err_code
+   AND logged>@pfs_errlog_latest
+ ORDER BY logged ASC LIMIT 1;
+
+
+
+SELECT prio,error_code,data
+  FROM performance_schema.error_log
+ WHERE data LIKE "Event Scheduler: %"
+   AND logged>@pfs_errlog_latest
+ LIMIT 3;
+
+
+
+SELECT FROM_UNIXTIME(VARIABLE_VALUE/1000000)
+  INTO @pfs_errlog_latest
+  FROM performance_schema.global_status
+ WHERE VARIABLE_NAME LIKE "Error_log_latest_write";
+
+
+SET @@GLOBAL.sql_mode = 'ANSI_QUOTES';
+
+
+TRUNCATE s.modes;
+
+
+let $wait_condition=
+  SELECT COUNT(*)>0 FROM s.modes;
+
+
+
+
+
+
+
+SELECT data
+  FROM performance_schema.error_log
+ WHERE error_code=@err_code
+   AND logged>@pfs_errlog_latest
+ ORDER BY logged ASC LIMIT 1;
+
+
+
+
+
+
+
+
+
+
+SELECT prio,error_code,data
+  FROM performance_schema.error_log
+ WHERE data LIKE "Event Scheduler: %"
+   AND logged>@pfs_errlog_latest
+ LIMIT 3;
+
+
+DROP EVENT s.ev;
+
+SET @@SESSION.sql_mode = 'ANSI_QUOTES';
+
+
+CREATE EVENT s.ev
+  ON SCHEDULE EVERY 1 SECOND
+  ON COMPLETION PRESERVE
+  ENABLE
+  DO
+    INSERT INTO s.modes VALUES (now(), @@SESSION.sql_mode, @@GLOBAL.sql_mode);
+
+
+
+TRUNCATE s.modes;
+
+
+let $wait_condition=
+  SELECT COUNT(*)>0 FROM s.modes;
+
+
+
+
+SELECT data
+  FROM performance_schema.error_log
+ WHERE error_code=@err_code
+ ORDER BY logged DESC LIMIT 1;
+
+
+SET @@GLOBAL.sql_mode = DEFAULT;
+DROP SCHEMA s;
+
+
+SET @@global.debug="-d,log_event_query_string";
+
+

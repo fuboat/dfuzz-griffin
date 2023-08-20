@@ -1,0 +1,327 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters = "restart: 
+
+
+
+SELECT @@innodb_temp_tablespaces_dir;
+
+
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+
+
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES  WHERE ID = connection_id();
+
+
+let $restart_parameters=;
+
+let $MYSQLD_DATADIR=`SELECT @@datadir`;
+
+
+SELECT @@innodb_temp_tablespaces_dir;
+
+
+SET GLOBAL big_tables=ON;
+
+
+connect (con1, localhost, root,,);
+
+connection con1;
+
+
+
+
+CREATE TEMPORARY TABLE test.t1(a INT, b BLOB);
+CREATE TEMPORARY TABLE test.t2(a INT, b BLOB);
+INSERT INTO t1 values (1, 'hello'), (2, 'hi'), (3, 'wl11613'), (4, 'temp'), (5, 'tablespace');
+INSERT INTO t2 values (1, 'hello'), (2, 'hi'), (3, 'wl11613'), (4, 'temp'), (5, 'tablespace');
+
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+
+
+connect (con2, localhost, root,,);
+connection con2;
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE test.t1(a INT, b BLOB);
+CREATE TEMPORARY TABLE test.t2(a INT, b BLOB);
+INSERT INTO t1 values (1, 'hello'), (2, 'hi'), (3, 'wl11613'), (4, 'temp'), (5, 'tablespace');
+INSERT INTO t2 values (1, 'hello'), (2, 'hi'), (3, 'wl11613'), (4, 'temp'), (5, 'tablespace');
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t2;
+INSERT INTO t2 SELECT * FROM t1;
+
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+
+
+
+
+SELECT USER, b.STATE, INFO, SIZE, a.STATE, PURPOSE FROM
+  INFORMATION_SCHEMA.PROCESSLIST a, INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES b
+  WHERE a.ID=b.ID ORDER BY SPACE;
+
+
+
+
+
+connect (con3, localhost, root,,);
+connection con3;
+
+CREATE TEMPORARY TABLE test.t1(a INT, b BLOB);
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+
+connect (con4, localhost, root,,);
+connection con4;
+
+CREATE TEMPORARY TABLE test.t1(a INT, b BLOB);
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+
+connect (con5, localhost, root,,);
+connection con5;
+
+CREATE TEMPORARY TABLE test.t1(a INT, b BLOB);
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+
+connect (con6, localhost, root,,);
+connection con6;
+
+
+
+
+SET SESSION DEBUG = "+d,fil_create_temp_tablespace_fail_fallocate";
+CREATE TEMPORARY TABLE test.t1(a INT, b BLOB);
+SET SESSION DEBUG = "-d,fil_create_temp_tablespace_fail_fallocate";
+
+
+
+
+
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+disconnect con1;
+disconnect con2;
+disconnect con3;
+disconnect con4;
+disconnect con5;
+disconnect con6;
+
+
+
+
+
+
+connection default;
+
+let $wait_timeout= 60;
+let $wait_condition= SELECT COUNT(*) = 1 from INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES WHERE STATE = 'ACTIVE';
+
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters=;
+
+
+
+
+
+
+
+
+
+test contents
+EOF
+
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+
+
+
+SET GLOBAL big_tables=ON;
+
+
+SELECT @@innodb_temp_tablespaces_dir;
+
+
+connect (con1, localhost, root,,);
+
+connection con1;
+SET SESSION DEBUG='+d,ibt_pool_exhausted';
+
+CREATE TEMPORARY TABLE t1 (a INT);
+SET SESSION DEBUG='-d,ibt_pool_exhausted';
+
+CREATE TABLE t3(a INT, b BLOB);
+INSERT INTO t3 VALUES (1, 'hi'), (2, 'hello');
+
+SET SESSION DEBUG='+d,ibt_pool_exhausted';
+
+
+INSERT INTO t3 SELECT * FROM t3;
+SET SESSION DEBUG='-d,ibt_pool_exhausted';
+
+
+
+let $wl6737_auto_inc = auto_increment;
+
+
+
+
+
+
+
+
+
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+disconnect con1;
+connection default;
+
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+
+SET GLOBAL big_tables=default;
+
+
+
+
+set @@innodb_strict_mode=0;
+CREATE TEMPORARY table t1(a INT) TABLESPACE=innodb_temporary;
+set @@innodb_strict_mode=1;
+CREATE TEMPORARY table t2(a INT) TABLESPACE=innodb_temporary;
+SHOW WARNINGS;
+
+CREATE TEMPORARY TABLE t3 (a INT);
+ALTER TABLE t3 TABLESPACE innodb_temporary;
+SHOW WARNINGS;
+
+
+CREATE TEMPORARY TABLE t4 (a INT) TABLESPACE=innodb_system;
+
+
+CREATE TEMPORARY TABLE t4 (a INT) TABLESPACE=mysql;
+
+CREATE TABLESPACE tbs ADD DATAFILE 'tbs.ibd' engine=INNODB;
+
+CREATE TEMPORARY TABLE t4 (a INT) TABLESPACE=tbs;
+
+
+
+SELECT PATH, SIZE, STATE, PURPOSE FROM INFORMATION_SCHEMA.INNODB_SESSION_TEMP_TABLESPACES ORDER BY SPACE;
+
+
+
+
+DROP TABLESPACE tbs;
+
+
+call mtr.add_suppression("Unable to allocate temporary tablespace for this session");
+call mtr.add_suppression("Failed to preallocate data for file");
+

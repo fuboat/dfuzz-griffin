@@ -1,0 +1,21 @@
+
+
+
+
+call mtr.add_suppression("duplicate variable name");
+INSTALL COMPONENT "file://component_test_status_var_service";
+SHOW STATUS WHERE VARIABLE_NAME LIKE '%component%';
+
+
+
+SHOW STATUS WHERE VARIABLE_NAME LIKE '%component%';
+UNINSTALL COMPONENT "file://component_test_status_var_service";
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_component_status_var_service.log;
+remove_file $MYSQLD_DATADIR/test_component_status_var_service.log;
+
+

@@ -1,0 +1,369 @@
+
+
+
+
+
+
+
+
+
+
+create database db1;
+create database db2;
+
+use db1;
+create table tab1 (a int primary key) engine=ndb;
+create table tab2 (a int primary key,
+        b varchar(20),
+        c int,
+        d text,
+        unique(c)) engine=ndb;
+insert into tab1 values (1),(2),(3),(4),(5),(6),(7),(8),(9),(0);
+insert into tab2 values (1, "Donnington", 1, repeat("O", 1000)),
+(2, "Basingstoke", 2, repeat("P", 1000)),
+(3, "George", 3, repeat("Q", 1000)),
+(4, "Spottiswoode", 4, repeat("R", 1000)),
+(5, "Sciennes", 5, repeat("S", 1000)),
+(6, "Cairns", 6, repeat("T", 1000)),
+(7, "Highlea", 7, repeat("U", 1000));
+
+
+
+select * from tab1 order by a;
+select * from tab2 order by a;
+
+use db2;
+
+create table tab1 (a int primary key) engine=ndb;
+create table tab2 (a int primary key, b varchar(20), c int, unique(c), d text) engine=ndb;
+
+insert into tab1 select * from db1.tab1;
+insert into tab2 select * from db1.tab2;
+
+
+
+select * from tab1 order by a;
+select * from tab2 order by a;
+
+
+
+
+
+
+drop table db1.tab1, db1.tab2, db2.tab1, db2.tab2;
+
+
+
+SET @old_ndb_metadata_check_server2 = @@global.ndb_metadata_check;
+SET GLOBAL ndb_metadata_check = false;
+
+SET @old_ndb_metadata_check_server1 = @@global.ndb_metadata_check;
+SET GLOBAL ndb_metadata_check = false;
+
+
+
+
+
+
+
+
+use db1;
+
+select * from tab1 order by a;
+select * from tab2 order by a;
+
+use db2;
+
+select * from tab1 order by a;
+select * from tab2 order by a;
+
+drop table db1.tab1, db1.tab2, db2.tab1, db2.tab2;
+
+
+
+
+
+
+
+use db1;
+
+show create table tab1;
+
+show create table tab2;
+use db2;
+
+select * from tab1 order by a;
+select * from tab2 order by a;
+
+drop table db2.tab1, db2.tab2;
+
+
+
+
+
+
+
+use db1;
+
+select * from tab1 order by a;
+select * from tab2 order by a;
+
+use db2;
+
+show create table tab1;
+
+show create table tab2;
+
+drop table db1.tab1, db1.tab2;
+
+
+
+
+
+
+
+use db1;
+
+show create table tab1;
+
+show create table tab2;
+use db2;
+
+show create table tab1;
+
+show create table tab2;
+
+
+
+
+
+
+
+
+use db1;
+
+show create table tab2;
+
+select * from tab1 order by a;
+
+use db2;
+
+show create table tab1;
+
+select * from tab2 order by a;
+
+
+drop table db1.tab1, db2.tab2;
+
+
+
+
+
+
+
+
+use db1;
+
+show create table tab1;
+
+select * from tab2 order by a;
+
+use db2;
+
+show create table tab2;
+
+select * from tab1 order by a;
+
+drop table db1.tab2, db2.tab1;
+
+
+
+
+
+
+
+
+
+use db1;
+
+show create table tab2;
+
+select * from tab1 order by a;
+
+use db2;
+
+show create table tab1;
+
+show create table tab2;
+
+drop table db1.tab1;
+
+
+
+
+
+
+
+
+use db1;
+
+show create table tab1;
+
+select * from tab2 order by a;
+
+use db2;
+
+show create table tab1;
+
+show create table tab2;
+
+drop table db1.tab2;
+
+
+
+
+
+
+
+
+use db1;
+
+show create table tab2;
+
+select * from tab1 order by a;
+
+use db2;
+
+show create table tab1;
+
+show create table tab2;
+
+drop table db1.tab1;
+
+
+
+
+
+
+
+
+use db1;
+
+show create table tab1;
+
+show create table tab2;
+use db2;
+
+select * from tab1 order by a;
+select * from tab2 order by a;
+
+drop table db2.tab1, db2.tab2;
+
+
+
+
+
+
+
+
+use db1;
+show create table tab1;
+show create table tab2;
+use db2;
+
+show create table tab2;
+
+select * from tab1 order by a;
+
+drop table db1.tab1,db1.tab2,db2.tab1;
+
+
+
+
+
+
+
+
+
+show databases like "db%";
+use db1;
+
+show create table tab1;
+
+show create table tab2;
+use db2;
+
+show create table tab1;
+
+show create table tab2;
+
+
+
+
+
+
+
+
+show databases like "db%";
+
+use db1;
+
+select * from tab1 order by a;
+select * from tab2 order by a;
+use db2;
+
+select * from tab1 order by a;
+select * from tab2 order by a;
+
+drop table db1.tab1, db1.tab2;
+drop table db2.tab1, db2.tab2;
+
+
+
+
+
+
+
+
+use db1;
+show create table tab1;
+
+select * from tab2 order by a;
+
+use db2;
+
+show create table tab1;
+
+show create table tab2;
+
+drop table db1.tab1, db1.tab2;
+
+
+
+
+
+
+
+
+use db1;
+
+show create table tab1;
+
+show create table tab2;
+use db2;
+show create table tab1;
+show create table tab2;
+
+drop table db2.tab1, db2.tab2;
+
+drop database db1;
+drop database db2;
+
+
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check_server2;
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check_server1;
+
+
+

@@ -1,0 +1,71 @@
+
+
+
+
+
+
+
+
+create table t1(id int primary key, val int) engine=ndb;
+
+let $i = 0;
+while($i < 1000)
+{
+  eval insert into t1 values ($i, $i);
+  inc $i;
+}
+
+
+
+
+
+
+
+update t1 set val=12345 where id between 125 and 850;
+
+
+
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE ndb_restore_output (a varchar(512));
+
+eval LOAD DATA INFILE '$dump_file' INTO TABLE ndb_restore_output
+  FIELDS TERMINATED BY '\n';
+
+
+
+UPDATE ndb_restore_output SET a = TRIM(TRAILING "\r" FROM a);
+
+
+select count(*) > 0 from ndb_restore_output where a like "Thread % failed, exiting" order by a;
+
+truncate table t1;
+
+
+
+
+
+
+
+truncate table ndb_restore_output;
+
+eval LOAD DATA INFILE '$dump_file' INTO TABLE ndb_restore_output
+  FIELDS TERMINATED BY '\n';
+
+
+
+UPDATE ndb_restore_output SET a = TRIM(TRAILING "\r" FROM a);
+
+
+select count(*) > 0 from ndb_restore_output where a like "Thread % failed, exiting" order by a;
+
+drop table t1;
+
+
+

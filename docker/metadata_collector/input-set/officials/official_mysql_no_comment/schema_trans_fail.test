@@ -1,0 +1,28 @@
+
+
+
+
+
+
+
+SET SESSION debug="+d,ndb_schema_trans_start_fail";
+
+CREATE TABLE t1(a int primary key) engine = NDB;
+SHOW WARNINGS;
+SET SESSION debug="-d,ndb_schema_trans_start_fail";
+
+
+
+SELECT * FROM t1;
+
+
+
+SET SESSION debug="+d,ndb_schema_trans_commit_fail";
+
+CREATE TABLE t1(a int primary key) engine = NDB;
+SHOW WARNINGS;
+SET SESSION debug="-d,ndb_schema_trans_commit_fail";
+
+
+
+SELECT * FROM t1;

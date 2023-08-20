@@ -1,0 +1,35 @@
+
+
+
+
+
+
+DROP DATABASE IF EXISTS pfs_charset_test;
+
+CREATE DATABASE pfs_charset_test;
+USE pfs_charset_test;
+
+
+
+
+SET NAMES cp1251;
+
+TRUNCATE TABLE performance_schema.events_statements_summary_by_digest;
+CREATE TABLE долен_регистър_1251a (s1 INT);
+CREATE TABLE ДоЛеН_регистър_1251b (s1 INT, s2 INT);
+
+
+
+
+SET NAMES utf8;
+
+CREATE TABLE Р”РћР›Р•Рќ_СЂРµРіРёСЃС‚СЉСЂ_СѓС‚С„8 (s1 INT);
+
+
+
+
+SET NAMES latin1;
+SELECT * FROM performance_schema.events_statements_summary_by_digest
+  WHERE digest_text LIKE 'XXXYYY%' LIMIT 1;
+
+DROP DATABASE pfs_charset_test;

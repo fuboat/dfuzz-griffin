@@ -1,0 +1,246 @@
+
+
+
+
+
+set @old_ndb_autoincrement_prefetch_sz = @@session.ndb_autoincrement_prefetch_sz;
+set ndb_autoincrement_prefetch_sz = 1;
+
+
+use test;
+
+
+
+
+
+
+create table test.autokey (
+  ak   bigint unsigned not null auto_increment,
+  ok   bigint unsigned not null,
+  data varchar(200) not null,
+  primary key(ak),
+  key(ok))
+engine=ndb;
+
+insert into test.autokey (ok,data) values 
+  (1, "1-1"),
+  (1, "1-2"),
+  (1, "1-3"),
+  (1, "1-4"),
+  (2, "2-1"),
+  (2, "2-2"),
+  (2, "2-3"),
+  (3, "3-1"),
+  (3, "3-2"),
+  (3, "3-3");
+
+select * from test.autokey order by data;
+
+
+
+
+
+
+
+insert into test.autokey (ok,data) values
+  (4, "4-1"),
+  (4, "4-2"),
+  (4, "4-3"),
+  (5, "5-1"),
+  (5, "5-2");
+
+update test.autokey set data = concat(data, "-mk2");
+
+
+
+update test.autokey set ok=ok, data=concat(data,"-1");
+
+
+
+
+delete from test.autokey where ok=2;
+
+
+
+
+
+
+select * from test.autokey order by data;
+
+
+insert into test.autokey (ok,data) values (6, "6-1");
+select ak from test.autokey where ok=6;
+
+
+
+drop table test.autokey;
+
+
+
+
+
+
+create table test.autokey (
+  ak   bigint unsigned not null auto_increment,
+  ok   bigint unsigned not null,
+  data varchar(200) not null,
+  primary key(ok,ak))
+engine=ndb partition by key(ok);
+
+
+
+
+
+select * from test.autokey order by data;
+
+
+insert into test.autokey (ok,data) values (6, "6-1");
+select ak from test.autokey where ok=6;
+
+
+
+drop table test.autokey;
+
+
+
+
+
+
+
+
+create table test.autokey (
+  ak   bigint unsigned not null auto_increment,
+  ok   int unsigned not null,
+  data varchar(250) not null,
+  primary key(ok,ak))
+engine=ndb partition by key(ok);
+
+
+
+
+
+select * from test.autokey order by data;
+
+
+insert into test.autokey (ok,data) values (6, "6-1");
+select ak from test.autokey where ok=6;
+
+
+
+drop table test.autokey;
+
+
+
+
+
+
+create table test.autokey (
+  ak   bigint unsigned not null auto_increment,
+  ok   bigint unsigned not null,
+  data varchar(200) not null,
+  primary key(ok,ak))
+engine=ndb partition by key(ok);
+
+insert into test.autokey (ok,data) values 
+  (1, "1-1"),
+  (1, "1-2"),
+  (1, "1-3"),
+  (1, "1-4"),
+  (2, "2-1"),
+  (2, "2-2"),
+  (2, "2-3"),
+  (3, "3-1"),
+  (3, "3-2"),
+  (3, "3-3");
+
+select * from test.autokey order by data;
+
+
+
+
+
+
+
+insert into test.autokey (ok,data) values
+  (4, "4-1"),
+  (4, "4-2"),
+  (4, "4-3"),
+  (5, "5-1"),
+  (5, "5-2");
+
+update test.autokey set data = concat(data, "-mk2");
+delete from test.autokey where ok=2;
+
+
+
+
+
+
+select * from test.autokey order by data;
+
+
+insert into test.autokey (ok,data) values (6, "6-1");
+select ak from test.autokey where ok=6;
+
+
+
+drop table test.autokey;
+
+
+
+
+create table test.autokey (
+  ak   bigint unsigned not null auto_increment,
+  ok   bigint unsigned not null,
+  data varchar(200) not null,
+  primary key(ak),
+  key(ok))
+engine=ndb;
+
+
+
+
+
+select * from test.autokey order by data;
+
+
+insert into test.autokey (ok,data) values (6, "6-1");
+select ak from test.autokey where ok=6;
+
+
+
+drop table test.autokey;
+
+
+
+
+
+
+create table test.autokey (
+  ak   bigint unsigned not null auto_increment,
+  ok   int unsigned not null,
+  data varchar(20) not null,
+  primary key(ak),
+  key(ok))
+engine=ndb;
+
+
+
+
+
+select * from test.autokey order by data;
+
+
+insert into test.autokey (ok,data) values (6, "6-1");
+select ak from test.autokey where ok=6;
+
+
+
+drop table test.autokey;
+
+
+set ndb_autoincrement_prefetch_sz = @old_ndb_autoincrement_prefetch_sz;
+
+
+
+

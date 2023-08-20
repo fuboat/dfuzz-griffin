@@ -1,0 +1,106 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $mysqld_name=mysqld.1.1;
+
+
+connection server2;
+
+let $mysqld_name=mysqld.2.1;
+
+
+connection server1;
+SHOW CREATE TABLE t1;
+
+SELECT * FROM t1;
+
+ALTER TABLE t1 DROP COLUMN b;
+INSERT INTO t1 values (4),(5);
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+
+
+
+SHOW CREATE TABLE t1;
+
+SELECT * FROM t1;
+
+ALTER TABLE t1 DROP COLUMN b;
+
+INSERT INTO t1 values (4),(5);
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @old_ndb_metadata_check = @@global.ndb_metadata_check;
+SET GLOBAL ndb_metadata_check = true;
+SET @old_ndb_metadata_check_interval = @@global.ndb_metadata_check_interval;
+SET GLOBAL ndb_metadata_check_interval = 0;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check;
+SET GLOBAL ndb_metadata_check_interval = @old_ndb_metadata_check_interval;
+
+
+
+
+
+
+
+SELECT * FROM t1;
+
+ALTER TABLE t1 DROP COLUMN b;
+
+INSERT INTO t1 values (4),(5);
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+

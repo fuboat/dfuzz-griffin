@@ -1,0 +1,366 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE test;
+
+CREATE TABLE tab(j1 JSON);
+
+
+set @chars128 = repeat('x',128);
+set @data_1 = repeat('abcdefghijklmnopqrstuvwxyz1234', 6006);
+set @json_doc_1 = concat('["', @data_1, '", "Sven', @chars128 ,'", "', @data_1, '"]');
+INSERT INTO tab VALUES
+(@json_doc_1);
+ANALYZE TABLE tab;
+
+select json_extract(j1, '$[1]') from tab;
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_SET(j1, '$[1]', concat('Viswa',@chars128));
+
+
+
+select json_extract(j1, '$[1]') from tab;
+let $sql_to_do=UPDATE tab SET j1 = JSON_REPLACE(j1, '$[1]', concat('Nath',@chars128));
+
+
+
+select json_extract(j1, '$[1]') from tab;
+
+
+
+ALTER TABLE tab MODIFY j1 LONGTEXT ;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_SET(j1, '$[1]', concat('Setlongtext',@chars128));
+
+
+ANALYZE TABLE tab;
+
+
+SELECT JSON_STORAGE_SIZE(j1) FROM tab;
+
+SELECT JSON_STORAGE_FREE(j1) FROM tab;
+
+
+SELECT json_extract(j1, '$[1]') FROM tab;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_REPLACE(j1, '$[1]', concat('Replongtext',@chars128));
+
+
+
+ANALYZE TABLE tab;
+
+
+SELECT JSON_STORAGE_SIZE(j1) FROM tab;
+
+SELECT JSON_STORAGE_FREE(j1) FROM tab;
+
+
+SELECT json_extract(j1, '$[1]') from tab;
+
+
+ALTER TABLE tab MODIFY j1 JSON ;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_SET(j1, '$[1]', concat('Setjson',@chars128));
+
+
+
+ANALYZE TABLE tab;
+
+
+SELECT  json_extract(j1, '$[1]') FROM tab;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_REPLACE(j1, '$[1]', concat('Repjson',@chars128));
+
+
+
+ANALYZE TABLE tab;
+
+
+SELECT json_extract(j1, '$[1]') FROM tab;
+
+
+ALTER TABLE tab ROW_FORMAT = COMPRESSED ;
+
+SHOW CREATE TABLE tab;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_SET(j1, '$[1]', concat('Setcomp',@chars128));
+
+
+ANALYZE TABLE tab;
+
+
+SELECT  json_extract(j1, '$[1]') FROM tab;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_REPLACE(j1, '$[1]', concat('Repcomp',@chars128));
+
+
+
+SELECT json_extract(j1, '$[1]') FROM tab;
+
+
+ALTER TABLE tab ROW_FORMAT = DYNAMIC;
+
+ANALYZE TABLE tab;
+
+SHOW CREATE TABLE tab;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_SET(j1, '$[1]', concat('Setdyna',@chars128));
+
+
+ANALYZE TABLE tab;
+
+
+SELECT  json_extract(j1, '$[1]') FROM tab;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_REPLACE(j1, '$[1]', concat('Repdyna',@chars128));
+
+
+ANALYZE TABLE tab;
+
+
+SELECT json_extract(j1, '$[1]') FROM tab;
+
+
+ALTER TABLE tab ROW_FORMAT = REDUNDANT ;
+
+SHOW CREATE TABLE tab;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_SET(j1, '$[1]', concat('Setredu',@chars128));
+
+
+ANALYZE TABLE tab;
+
+
+SELECT  json_extract(j1, '$[1]') FROM tab;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_REPLACE(j1, '$[1]', concat('Repredu',@chars128));
+
+
+
+SELECT json_extract(j1, '$[1]') FROM tab;
+
+
+ALTER TABLE tab ROW_FORMAT = COMPACT ;
+
+SHOW CREATE TABLE tab;
+
+ANALYZE TABLE tab;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_SET(j1, '$[1]', concat('Setcomp',@chars128));
+
+
+ANALYZE TABLE tab;
+
+
+SELECT  json_extract(j1, '$[1]') FROM tab;
+
+
+let $sql_to_do= UPDATE tab SET j1 = JSON_REPLACE(j1, '$[1]', concat('Repcomp',@chars128));
+
+
+
+SELECT json_extract(j1, '$[1]') FROM tab;
+
+
+CREATE VIEW view_tab AS SELECT * FROM tab;
+
+
+let $sql_to_do= UPDATE view_tab SET j1 = JSON_SET(j1, '$[1]', concat('Setview',@chars128));
+
+
+ANALYZE TABLE tab;
+
+
+SELECT JSON_STORAGE_SIZE(j1) FROM view_tab;
+
+SELECT JSON_STORAGE_FREE(j1) FROM view_tab;
+
+
+SELECT  json_extract(j1, '$[1]') FROM view_tab;
+
+
+let $sql_to_do= UPDATE view_tab SET j1 = JSON_REPLACE(j1, '$[1]', concat('Repview',@chars128));
+
+
+
+SELECT json_extract(j1, '$[1]') FROM view_tab;
+
+ANALYZE TABLE tab;
+
+
+SELECT JSON_STORAGE_SIZE(j1) FROM view_tab;
+
+SELECT JSON_STORAGE_FREE(j1) FROM view_tab;
+
+
+ALTER TABLE tab COMPRESSION = 'ZLIB';
+
+SHOW CREATE TABLE tab;
+
+delimiter |;
+
+
+CREATE PROCEDURE proc_json_update()
+begin
+
+UPDATE tab SET j1 = JSON_REPLACE(j1, '$[1]', concat('Reppro',@chars128));
+
+end|
+
+delimiter ;|
+
+CALL proc_json_update();
+
+ANALYZE TABLE tab;
+
+
+SELECT  json_extract(j1, '$[1]') FROM tab;
+
+
+SELECT JSON_STORAGE_SIZE(j1) FROM view_tab;
+
+SELECT JSON_STORAGE_FREE(j1) FROM view_tab;
+
+DROP PROCEDURE proc_json_update;
+
+
+ALTER TABLE tab COMPRESSION = 'LZ4';
+
+SHOW CREATE TABLE tab;
+
+delimiter |;
+
+
+CREATE PROCEDURE proc_json_update()
+begin
+  START TRANSACTION;
+  UPDATE tab SET j1 = JSON_SET(j1, '$[1]', concat('SetLZ',@chars128));
+  ROLLBACK;
+  START TRANSACTION;
+  UPDATE tab SET j1 = JSON_SET(j1, '$[1]', concat('SetLZ',@chars128));
+  COMMIT;
+end|
+
+delimiter ;|
+
+set debug = '+d,lob_print_partial_update_hit';
+
+CALL proc_json_update();
+
+ANALYZE TABLE tab;
+
+
+SELECT  json_extract(j1, '$[1]') FROM tab;
+
+
+let SEARCH_FILE= $MYSQLTEST_VARDIR/log/mysqld.1.err;
+
+let SEARCH_PATTERN= LOB partial update;
+
+
+
+CREATE TABLE tab1(id INT PRIMARY KEY, j1 JSON);
+
+INSERT INTO tab1 VALUES(1, '{"a":"a","b":"b"}');
+
+INSERT INTO tab1 VALUES(2, NULL);
+
+ALTER TABLE tab1 modify j1 BLOB;
+
+SHOW CREATE TABLE tab1;
+
+
+UPDATE tab1 SET j1 = JSON_SET(j1, '$.a', 'x');
+
+
+SELECT JSON_STORAGE_SIZE(j1) FROM tab1;
+
+
+SELECT JSON_STORAGE_FREE(j1) FROM tab1;
+
+
+CREATE TABLE tab2(id INT PRIMARY KEY, c1 JSON, c2 JSON GENERATED ALWAYS AS (c1) STORED);
+
+INSERT INTO tab2 VALUES(1, '{"a":"a","b":"b"}', DEFAULT);
+
+ANALYZE TABLE tab2;
+
+
+
+EXPLAIN FORMAT=JSON UPDATE tab2 SET c2 = JSON_SET(c2, '$.a', 'x');
+
+
+CREATE TABLE tab3 (a INT, j1 JSON, j2 JSON) PARTITION BY LINEAR HASH(a) PARTITIONS 3;
+
+SHOW CREATE TABLE tab3;
+
+INSERT INTO tab3 VALUES(1, '{"a":"a","b":"b"}', '{"a":"a","b":"b"}');
+
+INSERT INTO tab3 VALUES(2, NULL, NULL);
+
+INSERT INTO tab3 VALUES(1, '{"a":"aa","b":"bb"}', '{"a":"aa","b":"bb"}');
+
+INSERT INTO tab3 VALUES(2, '["Sachin","Tendulkar"]','["Virat","Kohili"]');
+
+INSERT INTO tab3 VALUES(3, '[100 ,{"A1": "Amarnath","B1": "Binni"}]','[200,{"A2": "Azar","S1": "Srikanth"}]');
+
+INSERT INTO tab3 VALUES(3, '{"Chetan": [300,400],"Sasri": [500,600]}','{"Dhoni": [700,800],"Sidhu": [900,100]}');
+
+SELECT * FROM tab3 order by a;
+
+
+
+let $sql_to_do= UPDATE tab3 SET j1 = JSON_SET(j1, '$.a', 'x'),
+j2 = JSON_SET(j2, '$.a', 'y'),
+j1 = JSON_SET(j1, '$.b', 'z');
+
+
+SELECT * FROM tab3 order by a;
+
+
+
+let $sql_to_do= UPDATE tab3 SET j1 = JSON_REPLACE(j1,'$[1].A1', 'PartRe') ;
+
+
+
+SELECT json_extract(j1, '$[1].A1') FROM tab3;
+
+SELECT * FROM tab3 order by a;
+
+
+DROP TABLE tab2;
+
+DROP TABLE tab3;
+
+DROP PROCEDURE proc_json_update;
+
+DROP VIEW view_tab;
+
+DROP TABLE tab;
+
+DROP TABLE tab1;
+set debug = '-d,lob_print_partial_update_hit';

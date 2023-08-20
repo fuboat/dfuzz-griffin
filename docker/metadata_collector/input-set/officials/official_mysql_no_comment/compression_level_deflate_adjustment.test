@@ -1,0 +1,60 @@
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_deflate_default_compression_level=4;
+SET GLOBAL mysqlx_deflate_max_client_compression_level=5;
+exec $MYSQLXTEST -ux_root 
+    
+    -v%EXPECT_LEVEL%=4
+    -v%ALGO%=DEFLATE
+    
+
+
+SET GLOBAL mysqlx_deflate_default_compression_level=4;
+SET GLOBAL mysqlx_deflate_max_client_compression_level=5;
+exec $MYSQLXTEST -ux_root 
+    
+    
+    -v%EXPECT_LEVEL%=1
+    
+
+
+SET GLOBAL mysqlx_deflate_default_compression_level=4;
+SET GLOBAL mysqlx_deflate_max_client_compression_level=DEFAULT;
+exec $MYSQLXTEST -ux_root 
+    
+    
+     -v%EXPECT_LEVEL%=5
+    
+
+
+SET GLOBAL mysqlx_deflate_default_compression_level=4;
+SET GLOBAL mysqlx_deflate_max_client_compression_level=9;
+exec $MYSQLXTEST -ux_root 
+    
+    
+    -v%EXPECT_LEVEL%=9
+    
+
+
+SET GLOBAL mysqlx_deflate_default_compression_level=5;
+SET GLOBAL mysqlx_deflate_max_client_compression_level=3;
+exec $MYSQLXTEST -ux_root 
+    
+    -v%EXPECT_LEVEL%=3
+    
+
+
+
+SET GLOBAL mysqlx_deflate_max_client_compression_level=DEFAULT;
+SET GLOBAL mysqlx_deflate_default_compression_level=DEFAULT;
+SET GLOBAL mysqlx_compression_algorithms=DEFAULT;
+
+

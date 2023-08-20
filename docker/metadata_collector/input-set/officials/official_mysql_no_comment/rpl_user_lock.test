@@ -1,0 +1,111 @@
+
+
+
+
+
+
+
+CALL mtr.add_suppression(
+     CONCAT('Unsafe statement written to the binary log using ',
+            'statement format since BINLOG_FORMAT = STATEMENT'));
+
+
+
+
+
+
+
+
+
+
+
+DROP TRIGGER IF EXISTS trig_t1_ins;
+DROP TABLE IF EXISTS t1;
+
+CREATE TABLE t1 (col1 INT, col2 INT);
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 SELECT GET_LOCK('a',0),     1;
+
+INSERT INTO t1 SELECT IS_USED_LOCK('a'),   2;
+
+INSERT INTO t1 SELECT IS_FREE_LOCK('a'),   3;
+
+INSERT INTO t1 SELECT RELEASE_LOCK('a'),   4;
+
+INSERT INTO t1 SELECT RELEASE_ALL_LOCKS(), 5;
+
+
+
+
+
+
+CREATE TRIGGER trig_t1_ins BEFORE INSERT ON t1 FOR EACH ROW
+BEGIN
+  SET @aux = GET_LOCK(2,0);
+  IF @aux <> 1 THEN
+      SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'LOCK 2 not got. Abort.', MYSQL_ERRNO = 9999;
+  END IF;
+END;|
+
+
+INSERT INTO t1 VALUES (6,6), (7,7), (8,8);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT @@binlog_format <> 'statement'`)
+{
+   let $master_avg_col1= `SELECT AVG(col1) FROM t1`;
+   let $master_avg_col2= `SELECT AVG(col2) FROM t1`;
+   
+   let $slave_avg_col1= `SELECT AVG(col1) FROM t1`;
+   let $slave_avg_col2= `SELECT AVG(col2) FROM t1`;
+   if (`SELECT $master_avg_col1 <> $slave_avg_col1 OR
+               $master_avg_col2 <> $slave_avg_col2`)
+   {
+   
+   
+   SELECT col1, col2 FROM t1 ORDER BY col2;
+   
+   
+   SELECT col1, col2 FROM t1 ORDER BY col2;
+   
+   
+   
+   }
+}
+
+
+DROP TRIGGER trig_t1_ins;
+DROP TABLE t1;
+
+
+
+
+
+

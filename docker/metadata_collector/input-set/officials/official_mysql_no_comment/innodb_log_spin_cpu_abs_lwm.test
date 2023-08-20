@@ -1,0 +1,94 @@
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_log_spin_cpu_abs_lwm);
+
+
+let cpu=`SELECT @@GLOBAL.innodb_log_spin_cpu_abs_lwm`;
+
+
+
+
+
+SET @@GLOBAL.innodb_log_spin_cpu_abs_lwm=-1;
+
+SELECT @@innodb_log_spin_cpu_abs_lwm;
+
+
+
+
+
+SET @@GLOBAL.innodb_log_spin_cpu_abs_lwm=1;
+SELECT @@innodb_log_spin_cpu_abs_lwm;
+
+SET @@GLOBAL.innodb_log_spin_cpu_abs_lwm=101;
+SELECT @@innodb_log_spin_cpu_abs_lwm;
+
+SELECT COUNT(@@GLOBAL.innodb_log_spin_cpu_abs_lwm);
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_log_spin_cpu_abs_lwm = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_log_spin_cpu_abs_lwm';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_log_spin_cpu_abs_lwm);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_log_spin_cpu_abs_lwm';
+
+
+
+
+
+
+SELECT @@innodb_log_spin_cpu_abs_lwm = @@GLOBAL.innodb_log_spin_cpu_abs_lwm;
+
+
+
+
+
+
+SELECT COUNT(@@innodb_log_spin_cpu_abs_lwm);
+
+
+
+SELECT COUNT(@@local.innodb_log_spin_cpu_abs_lwm);
+
+
+
+SELECT COUNT(@@SESSION.innodb_log_spin_cpu_abs_lwm);
+
+
+SELECT COUNT(@@GLOBAL.innodb_log_spin_cpu_abs_lwm);
+
+
+
+SELECT innodb_log_spin_cpu_abs_lwm;
+
+SET GLOBAL innodb_log_spin_cpu_abs_lwm = 200;
+SELECT @@innodb_log_spin_cpu_abs_lwm;
+
+SET GLOBAL innodb_log_spin_cpu_abs_lwm = 100;
+SELECT @@innodb_log_spin_cpu_abs_lwm;
+
+SET GLOBAL innodb_log_spin_cpu_abs_lwm = 0;
+SELECT @@innodb_log_spin_cpu_abs_lwm;
+
+SET GLOBAL innodb_log_spin_cpu_abs_lwm = 80;
+SELECT @@innodb_log_spin_cpu_abs_lwm;
+
+SET GLOBAL innodb_log_spin_cpu_abs_lwm = 70;
+SELECT @@innodb_log_spin_cpu_abs_lwm;
+
+eval SET @@GLOBAL.innodb_log_spin_cpu_abs_lwm=$cpu;
+SELECT @@innodb_log_spin_cpu_abs_lwm;

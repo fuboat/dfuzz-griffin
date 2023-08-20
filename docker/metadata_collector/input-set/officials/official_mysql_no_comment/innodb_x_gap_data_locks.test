@@ -1,0 +1,70 @@
+
+
+
+
+
+
+
+drop table if exists t1_x_gap;
+
+
+
+use test;
+create table t1_x_gap (id int(10) primary key, x int(10)) engine=INNODB;
+insert into t1_x_gap values (1,10),(2,20),(3,30),(4,40),(5,50);
+
+start transaction;
+select * from t1_x_gap where id<5 for update;
+
+
+select object_schema, object_name, lock_type, lock_mode, lock_status, lock_data
+  from performance_schema.data_locks
+  where object_name="t1_x_gap"
+  order by lock_type, lock_mode, lock_status, lock_data;
+
+
+start transaction;
+
+insert into t1_x_gap values (0,0);
+
+
+let $wait_condition= SELECT COUNT(*)>=1 FROM performance_schema.data_locks
+  where OBJECT_NAME='t1_x_gap' and LOCK_STATUS='WAITING';
+
+
+
+
+
+select object_schema, object_name, lock_type, lock_mode, lock_status
+  from performance_schema.data_locks
+  where object_name="t1_x_gap"
+  order by lock_type, lock_mode, lock_status;
+
+
+commit;
+
+
+
+let $wait_condition= SELECT COUNT(*)=0 FROM performance_schema.data_locks
+  where OBJECT_NAME='t1_x_gap' and LOCK_STATUS='WAITING';
+
+
+
+select object_schema, object_name, lock_type, lock_mode, lock_status
+  from performance_schema.data_locks
+  where object_name="t1_x_gap";
+
+
+
+commit;
+
+
+drop table t1_x_gap;
+
+
+
+
+
+
+let $count_sessions= 1;
+

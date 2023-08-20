@@ -1,0 +1,207 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_global_value = @@global.net_buffer_length;
+
+
+
+
+
+
+SET @@global.net_buffer_length = DEFAULT;
+connect(con1,localhost,root,,);
+connection con1;
+
+
+
+
+
+
+SET @@global.net_buffer_length = 10000;
+SET @@global.net_buffer_length = DEFAULT;
+SELECT @@global.net_buffer_length;
+
+
+SET @@session.net_buffer_length = 20000;
+
+SET @@session.net_buffer_length = DEFAULT;
+SELECT @@session.net_buffer_length;
+
+
+
+
+
+
+
+SET @@global.net_buffer_length = DEFAULT;
+SELECT @@global.net_buffer_length = 16384;
+
+
+
+
+
+
+
+SET @@global.net_buffer_length = 1024;
+SELECT @@global.net_buffer_length;
+SET @@global.net_buffer_length = 1025;
+SELECT @@global.net_buffer_length;
+SET @@global.net_buffer_length = 1048576;
+SELECT @@global.net_buffer_length;
+SET @@global.net_buffer_length = 1048575;
+SELECT @@global.net_buffer_length;
+SET @@global.net_buffer_length = 65535;
+SELECT @@global.net_buffer_length;
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+SET @@global.net_buffer_length = 0;
+SELECT @@global.net_buffer_length;
+SET @@global.net_buffer_length = -1024;
+SELECT @@global.net_buffer_length;
+SET @@global.net_buffer_length = 1023;
+SELECT @@global.net_buffer_length;
+SET @@global.net_buffer_length = 1048577;
+SELECT @@global.net_buffer_length;
+SET @@global.net_buffer_length = 104857633;
+SELECT @@global.net_buffer_length;
+
+SET @@global.net_buffer_length = 65530.34;
+SELECT @@global.net_buffer_length;
+
+SET @@global.net_buffer_length = test;
+SELECT @@global.net_buffer_length;
+
+SET @@global.net_buffer_length = ' ';
+SELECT @@global.net_buffer_length;
+
+
+
+SET @@session.net_buffer_length = test;
+SELECT @@session.net_buffer_length;
+
+
+
+
+
+
+
+
+SELECT @@global.net_buffer_length = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='net_buffer_length';
+
+
+
+
+
+
+
+
+SELECT @@session.net_buffer_length = VARIABLE_VALUE 
+FROM performance_schema.session_variables 
+WHERE VARIABLE_NAME='net_buffer_length';
+
+
+
+
+
+
+
+SET @@global.net_buffer_length = TRUE;
+SELECT @@global.net_buffer_length;
+SET @@global.net_buffer_length = FALSE;
+SELECT @@global.net_buffer_length;
+
+
+
+
+
+
+
+SET @@global.net_buffer_length = 2048;
+SELECT @@net_buffer_length = @@global.net_buffer_length;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@net_buffer_length;
+
+SELECT local.net_buffer_length;
+
+SELECT session.net_buffer_length;
+
+SELECT net_buffer_length = @@session.net_buffer_length;
+
+
+
+
+
+
+connection default;
+
+SET @@global.net_buffer_length = @start_global_value;
+
+
+
+
+
+
+

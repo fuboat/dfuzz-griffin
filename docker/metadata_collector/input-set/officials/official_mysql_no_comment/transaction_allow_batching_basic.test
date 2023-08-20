@@ -1,0 +1,45 @@
+
+SET @start_global_value = @@session.transaction_allow_batching;
+SELECT @start_global_value as "Should be off by default";
+
+
+
+
+
+select @@global.transaction_allow_batching;
+select @@session.transaction_allow_batching;
+show global variables like 'transaction_allow_batching';
+show session variables like 'transaction_allow_batching';
+
+select * from performance_schema.global_variables where variable_name='transaction_allow_batching';
+select * from performance_schema.session_variables where variable_name='transaction_allow_batching';
+
+
+
+
+
+
+set global transaction_allow_batching = 1;
+set session transaction_allow_batching = TRUE;
+select @@session.transaction_allow_batching;
+
+
+
+
+
+set transaction_allow_batching=1.1;
+
+set transaction_allow_batching=1e1;
+
+set transaction_allow_batching="foobar";
+
+
+
+
+
+set session transaction_allow_batching = @start_global_value;
+select @@session.transaction_allow_batching;
+
+
+
+

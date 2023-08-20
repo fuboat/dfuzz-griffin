@@ -1,0 +1,143 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @session_sql_big_selects = @@SESSION.sql_big_selects;
+SET @session_max_join_size = @@SESSION.max_join_size;
+SET @global_max_join_size = @@GLOBAL.max_join_size;
+
+
+SET MAX_JOIN_SIZE=9;
+
+
+
+
+
+CREATE TEMPORARY TABLE t1(a varchar(20) not null, b varchar(20));
+CREATE TEMPORARY TABLE t2(a varchar(20) null, b varchar(20));
+
+INSERT INTO t1 VALUES('aa','bb');
+INSERT INTO t1 VALUES('aa1','bb');
+INSERT INTO t1 VALUES('aa2','bb');
+INSERT INTO t1 VALUES('aa3','bb');
+INSERT INTO t1 VALUES('aa4','bb');
+
+INSERT INTO t2 VALUES('aa','bb');
+INSERT INTO t2 VALUES('aa1','bb');
+INSERT INTO t2 VALUES('aa2','bb');
+INSERT INTO t2 VALUES('aa3','bb');
+INSERT INTO t2 VALUES('aa4','bb');
+
+ANALYZE TABLE t1, t2;
+
+
+
+
+
+
+
+
+SELECT * FROM t1 INNER JOIN t2 ON t1.a = t2.a;
+
+
+
+
+
+
+
+SET SESSION SQL_BIG_SELECTS = 1;
+
+SELECT * FROM t1 INNER JOIN t2 ON t1.a = t2.a;
+
+
+SET SESSION SQL_BIG_SELECTS = 0;
+
+
+DELETE FROM t2 WHERE a = 'aa4';
+ANALYZE TABLE t1, t2;
+SELECT * FROM t1 INNER JOIN t2 ON t1.a = t2.a;
+
+
+
+
+
+
+
+
+connect (con_int1,localhost,root,,);
+
+
+connection con_int1;
+
+SELECT @@SESSION.sql_big_selects;
+
+SET SESSION sql_big_selects = 0;
+
+
+connect (con_int2,localhost,root,,);
+
+
+connection con_int2;
+
+SELECT @@SESSION.sql_big_selects;
+
+
+SET SESSION sql_big_selects = 1;
+
+
+connection con_int1;
+
+SELECT @@SESSION.sql_big_selects;
+
+
+
+connection con_int2;
+
+SELECT @@SESSION.sql_big_selects;
+
+
+
+connection default;
+
+
+disconnect con_int1;
+disconnect con_int2;
+
+
+
+
+
+
+SET @@SESSION.sql_big_selects = @session_sql_big_selects;
+SET @@SESSION.max_join_size = @session_max_join_size;
+SET @@GLOBAL.max_join_size = @global_max_join_size;
+
+DROP TABLE t1;
+DROP TABLE t2;

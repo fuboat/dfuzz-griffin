@@ -1,0 +1,79 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1_nontrans (n INT NOT NULL PRIMARY KEY) ENGINE=MYISAM;
+
+
+call mtr.add_suppression("You need to use 
+
+CREATE TABLE t2_nontrans (a INT) ENGINE=MYISAM;
+INSERT INTO t1_nontrans VALUES (1);
+INSERT INTO t1_nontrans VALUES (2);
+
+
+
+CREATE TABLE t2_nontrans (a INT);
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1_nontrans VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1_nontrans VALUES (2);
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1_nontrans, t2_nontrans;
+
+
+

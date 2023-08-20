@@ -1,0 +1,60 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("NDB: Found temporary table test.
+
+
+CREATE TABLE t1(
+  a INT PRIMARY KEY,
+  b INT UNIQUE KEY
+)ENGINE = NDB;
+
+
+CREATE TABLE t2(
+  a INT,
+  b INT,
+  c INT UNIQUE KEY,
+  CONSTRAINT fk1 FOREIGN KEY (a) REFERENCES t1(a),
+  CONSTRAINT fk2 FOREIGN KEY (b) REFERENCES t1(b)
+)ENGINE = NDB;
+
+INSERT INTO t1 VALUES (1,10), (2,20), (3,30), (4,40);
+INSERT INTO t2 VALUES (1,10,100), (2,20,200);
+
+
+SET debug='+d,ndb_simulate_crash_during_alter_table_rename1';
+
+
+ALTER TABLE t1 ALGORITHM=COPY;
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT count(*) FROM ndbinfo.dict_obj_info WHERE REGEXP_LIKE(fq_name, '
+
+
+SELECT a, b FROM t1 ORDER BY a;
+SELECT a, b, c FROM t2 ORDER BY a;
+
+
+DROP TABLE t2, t1;

@@ -1,0 +1,143 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @save_session_debug= @@SESSION.debug;
+
+
+
+SET @@SESSION.debug = "+d,transaction_write_set_savepoint_level";
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+CREATE TABLE t2 (c1 INT NOT NULL PRIMARY KEY);
+CREATE TABLE t3 (c1 INT NOT NULL PRIMARY KEY);
+CREATE TABLE t4 (c1 INT NOT NULL PRIMARY KEY);
+
+DELIMITER |;
+
+
+
+
+CREATE TRIGGER t1_tr1 BEFORE INSERT ON t1 FOR EACH ROW
+BEGIN
+  SAVEPOINT S1;
+  INSERT INTO t2 VALUES (NEW.c1);
+END|
+
+
+
+
+CREATE FUNCTION f1(x INT) RETURNS INT
+BEGIN
+  INSERT INTO t2 VALUES (x);
+  SAVEPOINT S1;
+  INSERT INTO t1 VALUES (100);
+  ROLLBACK TO S1;
+
+  RETURN (1);
+END|
+
+DELIMITER ;|
+
+BEGIN;
+
+
+SAVEPOINT S1;
+INSERT INTO t1 VALUES (1);
+
+
+ROLLBACK TO S1;
+
+
+
+SELECT f1(102);
+
+
+
+SET @@SESSION.debug = "+d,transaction_write_set_size_2";
+
+
+
+SELECT f1(101);
+
+COMMIT;
+
+SET @@SESSION.debug= @save_session_debug;
+
+
+
+
+DELIMITER |;
+CREATE TRIGGER t3_tr1 AFTER INSERT ON t3 FOR EACH ROW
+BEGIN
+        DECLARE EXIT HANDLER FOR SQLEXCEPTION
+                BEGIN
+                        ROLLBACK TO SAVEPOINT inside_trigger;
+                        INSERT INTO t4 VALUES (NEW.c1*20);
+                END;
+
+        SAVEPOINT inside_trigger;
+
+        INSERT INTO t4 VALUES (NEW.c1);
+
+        RELEASE SAVEPOINT inside_trigger;
+
+END|
+DELIMITER ;|
+
+
+INSERT INTO t3 values (1);
+
+
+INSERT INTO t4 values (2);
+INSERT INTO t3 values (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP FUNCTION f1;
+DROP TABLE t1;
+DROP TABLE t2;
+DROP TABLE t3;
+DROP TABLE t4;

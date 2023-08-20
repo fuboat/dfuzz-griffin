@@ -1,0 +1,31 @@
+
+
+
+
+
+
+
+
+
+create table bug46000(`id` int,key `GEN_CLUST_INDEX`(`id`))engine=innodb;
+
+
+
+create table bug46000(`id` int, key `GEN_clust_INDEX`(`id`))engine=innodb;
+
+show warnings;
+
+create table bug46000(id int) engine=innodb;
+
+
+
+create index GEN_CLUST_INDEX on bug46000(id);
+
+show warnings;
+
+
+
+
+create index idx on bug46000(id);
+
+drop table bug46000;

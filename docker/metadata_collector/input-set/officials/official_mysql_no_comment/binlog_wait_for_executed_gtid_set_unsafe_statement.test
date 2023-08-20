@@ -1,0 +1,21 @@
+
+
+
+
+
+
+call mtr.add_suppression("Unsafe statement written to the binary log using*");
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+
+
+CREATE TABLE wait_for_executed_gtid_set(i INT);
+
+
+
+
+DROP TABLE t1;
+DROP TABLE wait_for_executed_gtid_set;

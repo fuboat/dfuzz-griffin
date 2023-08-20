@@ -1,0 +1,318 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Slave I/O thread .* register on master");
+call mtr.add_suppression("Slave I/O: Master command COM_REGISTER_SLAVE failed: .*");
+CALL mtr.add_suppression(".*master and slave have equal MySQL server UUIDs.*");
+CALL mtr.add_suppression("Master's UUID has changed, although this should not happen unless you have changed it manually");
+CALL mtr.add_suppression("Slave I/O: SET @master_heartbeat_period to master failed with error: Lost connection to MySQL server during query");
+CALL mtr.add_suppression("Notifying master by SET @master_binlog_checksum= @@global.binlog_checksum failed with error");
+CALL mtr.add_suppression("A slave with the same server_uuid/server_id as this slave has connected to the master");
+
+
+SET @@GLOBAL.LOG_ERROR_VERBOSITY= 3;
+
+
+
+
+
+
+
+
+connection server_3;
+
+
+connection master;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+
+
+
+
+
+
+
+source include/check_slave_param.inc;
+
+
+
+
+
+
+source include/check_slave_param.inc;
+
+
+
+
+
+
+
+connection master;
+
+
+
+
+
+
+
+connection slave;
+START SLAVE IO_THREAD;
+
+let $show_statement= SHOW SLAVE STATUS;
+
+
+
+connection master;
+
+
+
+
+
+
+
+
+
+connection server_3;
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST= '127.0.0.1',
+     SOURCE_PORT= $MASTER_MYPORT,
+     SOURCE_USER= 'root',
+     SOURCE_LOG_FILE='master-bin.000001';
+
+
+
+connection master;
+
+
+
+
+connection master;
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+
+
+
+
+
+
+
+
+
+let $old_master_log_file= query_get_value(SHOW SLAVE STATUS, Master_Log_File, 1);
+let $old_master_log_pos= query_get_value(SHOW SLAVE STATUS, Read_Master_Log_Pos, 1);
+
+CHANGE REPLICATION SOURCE TO SOURCE_PORT= 1111;
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_PORT= $MASTER_MYPORT,
+       SOURCE_LOG_FILE= '$old_master_log_file', SOURCE_LOG_POS= $old_master_log_pos;
+
+
+
+
+
+
+
+STOP SLAVE IO_THREAD;
+
+let $old_master_log_file= query_get_value(SHOW SLAVE STATUS, Master_Log_File, 1);
+let $old_master_log_pos= query_get_value(SHOW SLAVE STATUS, Read_Master_Log_Pos, 1);
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST= 'localhost';
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST= '127.0.0.1',
+       SOURCE_LOG_FILE= '$old_master_log_file', SOURCE_LOG_POS= $old_master_log_pos;
+
+
+
+
+
+
+
+STOP SLAVE IO_THREAD;
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST= '127.0.0.1', SOURCE_PORT= 1111;
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST= '127.0.0.1', SOURCE_PORT= $MASTER_MYPORT,
+       SOURCE_LOG_FILE= '$old_master_log_file', SOURCE_LOG_POS= $old_master_log_pos;
+
+
+
+
+
+
+
+STOP SLAVE IO_THREAD;
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST= '127.0.0.1', SOURCE_PORT= $MASTER_MYPORT;
+
+
+
+eval CHANGE REPLICATION SOURCE TO 
+       SOURCE_LOG_FILE= '$old_master_log_file', SOURCE_LOG_POS= $old_master_log_pos;
+
+
+
+
+
+
+
+connection slave;
+RESET SLAVE;
+
+
+
+eval CHANGE REPLICATION SOURCE TO 
+       SOURCE_LOG_FILE= '$old_master_log_file', SOURCE_LOG_POS= $old_master_log_pos;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET @@GLOBAL.log_error_verbosity= $old_log_error_verbosity;
+
+

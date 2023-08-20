@@ -1,0 +1,25 @@
+
+
+
+alter table performance_schema.accounts
+  add column foo integer;
+
+truncate table performance_schema.accounts;
+
+
+ALTER TABLE performance_schema.accounts ADD INDEX test_index(CURRENT_CONNECTIONS);
+
+
+CREATE UNIQUE INDEX test_index ON performance_schema.accounts(CURRENT_CONNECTIONS);
+
+
+DROP INDEX `PRIMARY` ON performance_schema.accounts;
+
+
+DROP INDEX `ACCOUNT`
+  ON performance_schema.accounts;
+
+CREATE TABLE test.create_select
+  AS SELECT * from performance_schema.accounts;
+
+DROP TABLE test.create_select;

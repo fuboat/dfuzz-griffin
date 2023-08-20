@@ -1,0 +1,114 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t8;
+SELECT * FROM t8 ORDER BY a;
+
+
+
+
+ALTER TABLE t8
+  CHANGE COLUMN d d INT NOT NULL,
+  ALGORITHM = COPY;
+
+
+
+SHOW CREATE TABLE t8;
+
+
+
+
+
+USE ndb_ddl_test;
+SHOW CREATE TABLE t1;
+SELECT * FROM t1 ORDER BY a;
+
+
+
+
+ALTER TABLE t1
+  ADD CONSTRAINT t1_c1 CHECK(a < 5),
+  ALGORITHM = COPY;
+
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+USE ndb_ddl_test;
+SHOW CREATE TABLE t1;
+set debug='+d,ndb_simulate_alter_failure_rename1';
+
+ALTER TABLE t1
+  ADD COLUMN c INT,
+  ALGORITHM = COPY;
+
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+ALTER TABLE t1
+  ADD COLUMN c INT,
+  ALGORITHM = COPY;
+SHOW CREATE TABLE t1;
+
+
+
+
+set debug='+d,ndb_simulate_alter_failure_rename2';
+
+ALTER TABLE t1
+  DROP COLUMN c,
+  ALGORITHM = COPY;
+
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+ALTER TABLE t1
+  DROP COLUMN c,
+  ALGORITHM = COPY;
+SHOW CREATE TABLE t1;
+
+
+
+
+set debug='+d,ndb_simulate_failure_after_table_rename';
+
+ALTER TABLE t1
+  RENAME TO t1_new,
+  ALGORITHM = COPY;
+
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+ALTER TABLE t1
+  RENAME TO t1_new,
+  ALGORITHM = COPY;
+SHOW CREATE TABLE t1_new;
+
+

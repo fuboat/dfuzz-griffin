@@ -1,0 +1,45 @@
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+INSERT INTO t1 VALUES (1);
+DROP TABLE t1;
+
+
+
+
+
+RESET SLAVE;
+
+
+
+
+if ($SYSTEM_PATH_SEPARATOR != /) {
+  
+}
+
+
+
+START SLAVE IO_THREAD;
+
+
+
+
+
+
+
+if (`SELECT "$master_file" != "" OR
+            "$master_pos" != "0" OR
+            "$relay_log_file" != "slave-relay-bin.000001" OR
+            "$relay_log_pos" != "4"`) {
+  
+  
+}
+
+
+

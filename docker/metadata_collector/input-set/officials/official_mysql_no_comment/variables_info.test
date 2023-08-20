@@ -1,0 +1,340 @@
+
+
+
+
+CALL mtr.add_suppression("Plugin mysqlx reported: 'All I/O interfaces are disabled");
+
+
+drop table if exists test.marker;
+
+
+create table test.marker(before_marker timestamp, after_marker timestamp);
+
+
+
+
+
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE, SET_TIME, SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_SOURCE = 'EXPLICIT' AND
+  VARIABLE_NAME LIKE 'performance%'
+  order by VARIABLE_NAME;
+
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE, SET_TIME, SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_SOURCE = 'COMMAND_LINE' AND
+  (VARIABLE_NAME = 'max_connections' OR
+  VARIABLE_NAME = 'skip_networking')
+  order by VARIABLE_NAME;
+
+
+
+
+
+
+
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE, SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_SOURCE = 'COMMAND_LINE' AND
+  (VARIABLE_NAME = 'max_connections' OR
+  VARIABLE_NAME = 'skip_networking')
+  order by VARIABLE_NAME;
+
+
+
+SET PERSIST sort_buffer_size=256000;
+SET PERSIST max_heap_table_size=999424, replica_net_timeout=124;
+SET PERSIST innodb_default_row_format=COMPACT;
+SET @@persist.max_execution_time=44000, @@persist.max_user_connections=30;
+
+select VARIABLE_NAME, VARIABLE_SOURCE, SET_TIME, SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_SOURCE = 'PERSISTED'
+  order by VARIABLE_NAME;
+
+
+
+
+
+
+
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE, SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_SOURCE = 'PERSISTED'
+  order by VARIABLE_NAME;
+
+
+
+SELECT now() into @before_timestamp;
+
+
+sleep 1;
+
+SET GLOBAL sort_buffer_size=256000;
+SET GLOBAL max_heap_table_size=999424, replica_net_timeout=124;
+SET @@global.max_execution_time=440000, @@global.max_user_connections=30;
+SET GLOBAL innodb_default_row_format=DEFAULT;
+
+
+sleep 1;
+
+SELECT now() into @after_timestamp;
+
+truncate table test.marker;
+insert into test.marker values (@before_timestamp, @after_timestamp);
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE, SET_TIME, SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_SOURCE = 'PERSISTED'
+  order by VARIABLE_NAME;
+
+select VARIABLE_NAME, VARIABLE_SOURCE,
+  if (SET_TIME >= @before_timestamp, "pass", "fail") as SET_TIME_BEFORE_CHECK,
+  if (SET_TIME <= @after_timestamp, "pass", "fail") as SET_TIME_AFTER_CHECK,
+  SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_NAME in
+    ('sort_buffer_size',
+     'max_heap_table_size',
+     'replica_net_timeout',
+     'max_execution_time',
+     'max_user_connections',
+     'innodb_default_row_format')
+  order by VARIABLE_NAME;
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'innodb_fast_shutdown' OR
+  VARIABLE_NAME = 'innodb_file_per_table';
+
+
+
+
+
+
+
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE, SET_TIME, SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'innodb_fast_shutdown' OR
+  VARIABLE_NAME = 'innodb_file_per_table';
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER WL9720@localhost;
+GRANT ALL ON *.* to WL9720@localhost;
+
+
+
+SELECT now() into @before_timestamp;
+
+
+sleep 1;
+
+SET SESSION max_heap_table_size=999424;
+
+
+sleep 1;
+
+SELECT now() into @after_timestamp;
+
+truncate table test.marker;
+insert into test.marker values (@before_timestamp, @after_timestamp);
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE,
+  if (SET_TIME >= @before_timestamp, "pass", "fail") as SET_TIME_BEFORE_CHECK,
+  if (SET_TIME <= @after_timestamp, "pass", "fail") as SET_TIME_AFTER_CHECK,
+  SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'max_heap_table_size';
+
+disconnect con1;
+connection default;
+
+
+
+select before_marker, after_marker into @before_timestamp, @after_timestamp
+  from test.marker;
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE,
+  if (SET_TIME >= @before_timestamp, "pass", "fail") as SET_TIME_BEFORE_CHECK,
+  if (SET_TIME <= @after_timestamp, "pass", "fail") as SET_TIME_AFTER_CHECK,
+  SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'max_heap_table_size';
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE, SET_TIME, SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'session_track_system_variables';
+
+
+
+SELECT now() into @before_timestamp;
+
+
+sleep 1;
+
+SET GLOBAL session_track_system_variables=DEFAULT;
+
+
+sleep 1;
+
+SELECT now() into @after_timestamp;
+
+truncate table test.marker;
+insert into test.marker values (@before_timestamp, @after_timestamp);
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE,
+  if (SET_TIME >= @before_timestamp, "pass", "fail") as SET_TIME_BEFORE_CHECK,
+  if (SET_TIME <= @after_timestamp, "pass", "fail") as SET_TIME_AFTER_CHECK,
+  SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'session_track_system_variables';
+
+disconnect con1;
+connection default;
+
+select before_marker, after_marker into @before_timestamp, @after_timestamp
+  from test.marker;
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE,
+  if (SET_TIME >= @before_timestamp, "pass", "fail") as SET_TIME_BEFORE_CHECK,
+  if (SET_TIME <= @after_timestamp, "pass", "fail") as SET_TIME_AFTER_CHECK,
+  SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'session_track_system_variables';
+
+
+
+
+
+
+
+
+
+
+select VARIABLE_NAME, VARIABLE_SOURCE, SET_TIME, SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'session_track_system_variables';
+
+
+DROP USER WL9720@localhost;
+
+
+select SET_TIME
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'sql_auto_is_null';
+
+
+sleep 1;
+
+SET SESSION sql_auto_is_null= 1;
+
+select SET_TIME is not null as CHECK_TIME
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'sql_auto_is_null';
+
+select SET_TIME
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'sort_buffer_size';
+
+
+sleep 1;
+
+SET GLOBAL sort_buffer_size= 256000;
+
+select SET_TIME is not null as CHECK_TIME
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'sort_buffer_size';
+
+
+
+
+
+select SET_TIME is not null as CHECK_TIME
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'foreign_key_checks';
+
+SELECT now() into @before_timestamp;
+
+
+sleep 1;
+
+SET PERSIST foreign_key_checks = 0;
+
+
+sleep 1;
+
+SELECT now() into @after_timestamp;
+
+select VARIABLE_NAME, VARIABLE_SOURCE,
+  if (SET_TIME >= @before_timestamp, "pass", "fail") as SET_TIME_BEFORE_CHECK,
+  if (SET_TIME <= @after_timestamp, "pass", "fail") as SET_TIME_AFTER_CHECK,
+  SET_USER, SET_HOST
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'foreign_key_checks';
+
+select SET_TIME
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'sql_log_bin';
+
+
+sleep 1;
+
+
+
+SET @@persist.sql_log_bin=0;
+
+select SET_TIME
+  from performance_schema.variables_info
+  where VARIABLE_NAME = 'sql_log_bin';
+
+
+SET GLOBAL sort_buffer_size= DEFAULT;
+SET PERSIST foreign_key_checks = DEFAULT;
+RESET PERSIST;
+
+drop table test.marker;
+
+SELECT 'END OF TEST';

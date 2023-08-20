@@ -1,0 +1,26 @@
+
+
+
+
+select @@global.open_files_limit;
+
+select @@session.open_files_limit;
+
+show global variables like 'open_files_limit';
+
+show session variables like 'open_files_limit';
+
+
+select * from performance_schema.global_variables where variable_name='open_files_limit';
+
+select * from performance_schema.session_variables where variable_name='open_files_limit';
+
+
+
+
+
+
+set global open_files_limit=1;
+
+set session open_files_limit=1;
+

@@ -1,0 +1,106 @@
+
+
+
+
+
+
+SET @global_saved_tmp =  @@global.offline_mode;
+
+
+
+let $user_count= `SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST
+  WHERE USER != 'event_scheduler'`;
+
+
+
+
+let $nbconn_max= 100;
+let $nbconn= $nbconn_max;
+while ($nbconn)
+{
+  eval CREATE USER 'user$nbconn'@'localhost';
+  dec $nbconn;
+}
+
+
+let $nbsu_max= 3;
+let $nbsu= $nbsu_max;
+while ($nbsu)
+{
+  
+  dec $nbsu;
+}
+
+let $nbconn= $nbconn_max;
+while ($nbconn)
+{
+  
+  dec $nbconn;
+}
+
+
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+
+SET GLOBAL offline_mode = ON;
+
+
+let $count_sessions= $nbsu_max + $user_count;
+
+
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+
+SET GLOBAL offline_mode = OFF;
+
+
+let $nbconn= $nbconn_max;
+while ($nbconn)
+{
+  
+  
+  dec $nbconn;
+}
+
+
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+
+SET GLOBAL offline_mode = ON;
+
+
+let $count_sessions= $nbsu_max + $user_count;
+
+
+SELECT COUNT(USER) FROM INFORMATION_SCHEMA.PROCESSLIST;
+SHOW STATUS LIKE 'threads_connected';
+
+
+let $nbconn= $nbconn_max;
+while ($nbconn)
+{
+  
+  dec $nbconn;
+}
+
+let $nbsu= $nbsu_max;
+while ($nbsu)
+{
+  
+  dec $nbsu;
+}
+
+
+let $count_sessions= $user_count;
+
+
+let $nbconn= $nbconn_max;
+while ($nbconn)
+{
+  eval DROP USER 'user$nbconn'@'localhost';
+  dec $nbconn;
+}
+
+
+SET @@global.offline_mode = @global_saved_tmp;
+

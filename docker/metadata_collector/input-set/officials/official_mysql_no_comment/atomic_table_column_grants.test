@@ -1,0 +1,235 @@
+
+
+
+
+
+
+
+
+
+
+CREATE USER userX, userY, userZ;
+CREATE DATABASE db1;
+CREATE TABLE db1.table1(c1 int, c2 int, c3 int);
+
+
+
+GRANT SELECT ON db1.table1 TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+
+GRANT INSERT , UPDATE ON db1.table1 TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+
+
+CREATE USER userA, userB;
+GRANT SELECT ON db1.table1 to userX WITH GRANT OPTION;
+
+
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+SHOW GRANTS FOR userA;
+SHOW GRANTS FOR userB;
+
+connect(conn_userX, localhost, userX,,,,,);
+connection conn_userX;
+
+
+GRANT SELECT ON db1.table1 TO userY, userZ;
+
+
+
+GRANT SELECT ON db1.table1 TO userA, userB, userC;
+
+connection default;
+disconnect conn_userX;
+
+
+
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+SHOW GRANTS FOR userA;
+SHOW GRANTS FOR userB;
+
+
+
+
+DROP USER userX, userY, userZ, userA, userB;
+DROP TABLE db1.table1;
+DROP DATABASE db1;
+
+
+
+
+
+
+
+CREATE USER userX, userY, userZ;
+CREATE DATABASE db1;
+CREATE TABLE db1.table1(c1 int, c2 int, c3 int);
+
+
+
+GRANT SELECT(c1, c2) ON db1.table1 TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+
+GRANT INSERT(c1, c3), UPDATE(c2, c3) ON db1.table1 TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+
+
+CREATE USER userA, userB;
+GRANT SELECT(c1, c3) ON db1.table1 to userX WITH GRANT OPTION;
+
+
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+SHOW GRANTS FOR userA;
+SHOW GRANTS FOR userB;
+
+connect(conn_userX, localhost, userX,,,,,);
+connection conn_userX;
+
+
+GRANT SELECT(c1) ON db1.table1 TO userY, userZ;
+
+
+
+GRANT SELECT(c1) ON db1.table1 TO userA, userB, userC;
+
+connection default;
+disconnect conn_userX;
+
+
+
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+SHOW GRANTS FOR userA;
+SHOW GRANTS FOR userB;
+
+
+
+
+DROP USER userX, userY, userZ, userA, userB;
+DROP TABLE db1.table1;
+DROP DATABASE db1;
+
+
+
+
+
+
+
+CREATE USER userX, userY, userZ;
+CREATE DATABASE db1;
+CREATE TABLE db1.table1(c1 int, c2 int, c3 int);
+
+
+
+GRANT SELECT ON db1.table1 TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+
+GRANT INSERT(c1, c3) , UPDATE ON db1.table1 TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+
+
+CREATE USER userA, userB;
+GRANT SELECT(c1, c3), INSERT ON db1.table1 to userX WITH GRANT OPTION;
+
+
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+SHOW GRANTS FOR userA;
+SHOW GRANTS FOR userB;
+
+connect(conn_userX, localhost, userX,,,,,);
+connection conn_userX;
+
+
+GRANT SELECT(c1), INSERT ON db1.table1 TO userY, userZ;
+
+
+
+GRANT SELECT(c1), INSERT ON db1.table1 TO userA, userB, userC;
+
+connection default;
+disconnect conn_userX;
+
+
+
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+SHOW GRANTS FOR userA;
+SHOW GRANTS FOR userB;
+
+
+
+
+DROP USER userX, userY, userZ, userA, userB;
+DROP TABLE db1.table1;
+DROP DATABASE db1;
+
+
+
+
+
+
+

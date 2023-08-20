@@ -1,0 +1,118 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE TABLE test.t1 (a int primary key);
+SET sql_log_bin=1;
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE TABLE test.t1 (a int primary key);
+SET sql_log_bin=1;
+
+
+
+
+
+
+
+
+USE test;
+
+
+while($i)
+{
+    
+    
+}
+
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE TABLE test.t1 (a int primary key);
+SET sql_log_bin=1;
+LOCK TABLES t1 READ;
+
+connect(server3_2,localhost,root,,test,$SERVER_MYPORT_3,$SERVER_MYSOCK_3);
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=1 FROM performance_schema.replication_connection_status WHERE channel_name='group_replication_recovery' AND service_state='ON';
+
+
+
+if (`SELECT COUNT(*)=1 FROM performance_schema.replication_connection_status WHERE channel_name='group_replication_recovery' AND service_state='ON' AND source_uuid='$server2_uuid'`)
+{
+  
+}
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+USE test;
+
+
+
+while($i)
+{
+    
+    
+    
+}
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE test.t1;
+
+

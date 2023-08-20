@@ -1,0 +1,132 @@
+
+
+
+
+
+
+
+
+
+
+
+
+CALL execute_dml(0, 0, 10, 10, 10, 0);
+
+SET GLOBAL DEBUG = '+d,local_release_clone_file_pin';
+
+
+
+SET DEBUG_SYNC = 'clone_before_init_meta SIGNAL start_ddl_0 WAIT_FOR resume_clone_0';
+SET DEBUG_SYNC = 'clone_file_copy SIGNAL start_ddl_1 WAIT_FOR resume_clone_1';
+SET DEBUG_SYNC = 'clone_file_copy_end_before_ack SIGNAL start_ddl_2 WAIT_FOR resume_clone_2';
+SET DEBUG_SYNC = 'clone_before_file_ddl_meta SIGNAL start_ddl_3 WAIT_FOR resume_clone_3';
+SET DEBUG_SYNC = 'clone_page_copy SIGNAL start_ddl_4 WAIT_FOR resume_clone_4';
+SET DEBUG_SYNC = 'clone_before_page_ddl_meta SIGNAL start_ddl_5 WAIT_FOR resume_clone_5';
+SET DEBUG_SYNC = 'clone_redo_copy SIGNAL start_ddl_6 WAIT_FOR resume_clone_6';
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl_0';
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+CALL execute_dml(0, 0, 10, 10, 10, 0);
+SET DEBUG_SYNC = 'now SIGNAL resume_clone_0';
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl_1';
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+CALL execute_dml(0, 0, 10, 10, 10, 0);
+SET DEBUG_SYNC = 'now SIGNAL resume_clone_1';
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl_2';
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+CALL execute_dml(0, 0, 10, 10, 10, 0);
+SET DEBUG_SYNC = 'now SIGNAL resume_clone_2';
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl_3';
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+CALL execute_dml(0, 0, 10, 10, 10, 0);
+SET DEBUG_SYNC = 'now SIGNAL resume_clone_3';
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl_4';
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+CALL execute_dml(0, 0, 10, 10, 10, 0);
+SET DEBUG_SYNC = 'now SIGNAL resume_clone_4';
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl_5';
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+CALL execute_dml(0, 0, 10, 10, 10, 0);
+SET DEBUG_SYNC = 'now SIGNAL resume_clone_5';
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl_6';
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+CALL execute_dml(0, 0, 10, 10, 10, 0);
+SET DEBUG_SYNC = 'now SIGNAL resume_clone_6';
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG = '-d,local_release_clone_file_pin';
+
+disconnect con1;
+
+SET DEBUG_SYNC = 'RESET';
+
+
+
+
+
+
+
+select STATE, ERROR_NO, length(BINLOG_FILE) > 0, length(GTID_EXECUTED) > 0,
+(BINLOG_POSITION > 0) from performance_schema.clone_status;
+
+
+CALL execute_dml(3, 0, 1, 1, 1, 0);
+CALL execute_dml(0, 0, 10, 10, 10, 0);
+
+
+SHOW CREATE TABLE t1;
+SELECT count(*) from t1;
+SELECT col1, col2, col3 FROM t1 ORDER BY col1 LIMIT 10;
+SELECT col1, col2, col3 FROM t1 ORDER BY col1 DESC LIMIT 10;
+
+SHOW CREATE TABLE t2;
+SELECT count(*) from t2;
+SELECT col1, col2, col3 FROM t2 ORDER BY col1 LIMIT 10;
+SELECT col1, col2, col3 FROM t2 ORDER BY col1 DESC LIMIT 10;
+
+
+
+
+
+
+
+
+
+UNINSTALL PLUGIN clone;

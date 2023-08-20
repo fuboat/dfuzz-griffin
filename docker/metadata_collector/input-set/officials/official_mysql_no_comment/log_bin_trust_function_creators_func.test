@@ -1,0 +1,151 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/have_log_bin.inc;
+
+
+drop table if exists t1;
+
+
+
+
+
+
+
+
+SET @start_value= @@global.log_bin_trust_function_creators;
+
+
+CREATE USER tt@localhost;
+
+
+SET @@global.log_bin_trust_function_creators = 0;
+
+
+CREATE TABLE t2 (a INT);
+
+
+connect (test_con1,localhost,tt,,);
+connection test_con1;
+
+SELECT @@log_bin_trust_function_creators;
+
+
+delimiter |;
+
+CREATE FUNCTION f1(a INT) RETURNS INT
+BEGIN
+   IF (a < 3) THEN
+    INSERT INTO t2 VALUES (a);
+  END IF;
+  RETURN 1;
+END|
+delimiter ;|
+
+
+delimiter |;
+
+CREATE FUNCTION f1(a INT) RETURNS INT DETERMINISTIC
+BEGIN
+   IF (a < 3) THEN
+    INSERT INTO t2 VALUES (a);
+  END IF;
+  RETURN 1;
+END|
+delimiter ;|
+
+connection default;
+
+
+delimiter |;
+CREATE FUNCTION f1(a INT) RETURNS INT DETERMINISTIC
+BEGIN
+   IF (a < 3) THEN
+    INSERT INTO t2 VALUES (a);
+  END IF;
+  RETURN 1;
+END|
+delimiter ;|
+
+
+CREATE TABLE t1 (a INT);
+
+
+INSERT INTO t1 VALUES (1),(2),(3);
+SELECT f1(a) FROM t1;
+
+
+DROP FUNCTION f1;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+connection default;
+
+
+SET @@global.log_bin_trust_function_creators = 1;
+
+
+connect (test_con2,localhost,tt,,);
+connection test_con2;
+
+
+SELECT @@log_bin_trust_function_creators;
+SELECT @@sql_log_bin;
+
+
+delimiter |;
+CREATE FUNCTION f1(a INT) RETURNS INT
+BEGIN
+   IF (a < 3) THEN
+    INSERT INTO t2 VALUES (a);
+  END IF;
+  RETURN 1;
+END|
+delimiter ;|
+
+
+CREATE TABLE t1 (a INT);
+
+
+INSERT INTO t1 VALUES (1),(2),(3);
+SELECT f1(a) FROM t1;
+
+
+DROP FUNCTION f1;
+
+
+DROP TABLE t1,t2;
+
+
+disconnect test_con2;
+
+connection default;
+
+DROP USER tt@localhost;
+SET @@global.log_bin_trust_function_creators= @start_value;
+

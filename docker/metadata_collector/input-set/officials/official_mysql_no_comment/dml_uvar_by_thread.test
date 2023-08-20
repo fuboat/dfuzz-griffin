@@ -1,0 +1,45 @@
+
+
+
+select * from performance_schema.user_variables_by_thread
+  where variable_name like 'foo%' limit 1;
+
+select * from performance_schema.user_variables_by_thread
+  where variable_name='FOO';
+
+
+
+insert into performance_schema.user_variables_by_thread
+  set thread_id=12, variable_name='foo', variable_value='bar';
+
+
+update performance_schema.user_variables_by_thread
+  set thread_id=12;
+
+
+update performance_schema.user_variables_by_thread
+  set thread_id=12 where variable_name like "FOO";
+
+
+delete from performance_schema.user_variables_by_thread
+  where thread_id=1;
+
+
+delete from performance_schema.user_variables_by_thread;
+
+
+LOCK TABLES performance_schema.user_variables_by_thread READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.user_variables_by_thread WRITE;
+UNLOCK TABLES;
+
+DELIMITER |;
+
+CREATE TRIGGER test_uvar_trigger
+    AFTER INSERT ON performance_schema.user_variables_by_thread
+     FOR EACH ROW BEGIN
+     set @a='OK';
+END|
+DELIMITER ;|

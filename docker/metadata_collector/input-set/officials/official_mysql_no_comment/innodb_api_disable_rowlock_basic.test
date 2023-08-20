@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_disable_rowlock);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_api_disable_rowlock=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_disable_rowlock);
+
+
+
+
+
+
+
+
+
+
+
+SELECT IF(@@GLOBAL.innodb_api_disable_rowlock, 'ON', 'OFF') = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_api_disable_rowlock';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_disable_rowlock);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_api_disable_rowlock';
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_api_disable_rowlock = @@GLOBAL.innodb_api_enable_binlog;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_api_disable_rowlock);
+
+
+
+SELECT COUNT(@@local.innodb_api_disable_rowlock);
+
+
+
+SELECT COUNT(@@SESSION.innodb_api_disable_rowlock);
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_disable_rowlock);
+
+
+
+SELECT innodb_api_disable_rowlock;
+
+
+

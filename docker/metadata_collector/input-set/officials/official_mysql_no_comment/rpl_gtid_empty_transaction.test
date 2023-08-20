@@ -1,0 +1,354 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t_ignore(id INT);
+INSERT INTO t_ignore VALUES (1);
+DROP TABLE t_ignore;
+
+CREATE TABLE t_ignore_wild(id INT);
+INSERT INTO t_ignore_wild VALUES (1);
+DROP TABLE t_ignore_wild;
+
+
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE t_ignore(a INT);
+ALTER TABLE t_ignore ADD COLUMN b INT;
+INSERT INTO t_ignore VALUES (1, 2);
+DROP TEMPORARY TABLE t_ignore;
+
+CREATE TEMPORARY TABLE t_ignore_wild(a INT);
+ALTER TABLE t_ignore_wild ADD COLUMN b INT;
+INSERT INTO t_ignore_wild VALUES (1, 2);
+DROP TEMPORARY TABLE t_ignore_wild;
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db_ignore;
+USE db_ignore;
+CREATE TABLE t1 (a INT);
+INSERT INTO t1 VALUES (1);
+USE test;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE db_ignore;
+
+
+
+
+
+
+
+CREATE DATABASE db_binlog_ignore;
+USE db_binlog_ignore;
+CREATE TABLE t1 (a INT);
+INSERT INTO t1 VALUES (1);
+USE test;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE db_binlog_ignore;
+
+
+
+
+
+
+
+SET @save.binlog_format= @@global.binlog_format;
+
+
+
+SET @@global.binlog_format= 'row';
+source include/start_slave_sql.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE t2 (a INT);
+ALTER TABLE t2 ADD COLUMN b INT;
+INSERT INTO t2 VALUES (1, 2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TEMPORARY TABLE t2;
+
+
+
+
+
+
+SET @@global.binlog_format= @save.binlog_format;
+
+
+
+
+
+
+
+SET @save.binlog_format= @@global.binlog_format;
+SET @@global.binlog_format= 'row';
+source include/start_slave_sql.inc;
+
+
+SET @@session.binlog_format= statement;
+CREATE TABLE t1(id INT) ENGINE = InnoDB;
+
+
+INSERT INTO t1 VALUES (0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UPDATE t1 SET id= 1 WHERE id = 0;
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+SET @@global.binlog_format= @save.binlog_format;
+
+
+
+
+
+SET @@SESSION.binlog_format= 'row';
+
+eval SET @@SESSION.GTID_NEXT = '$uuida:1';
+COMMIT;
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+
+delimiter |;
+
+CREATE PROCEDURE p1()
+BEGIN
+  SET @@SESSION.GTID_NEXT = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:2';
+  START TRANSACTION;
+  COMMIT;
+  SET @@SESSION.GTID_NEXT = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:3';
+  START TRANSACTION;
+  COMMIT;
+END|
+
+delimiter ;|
+
+
+
+
+
+
+CALL p1();
+
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT) ENGINE = InnoDB;
+
+
+
+
+
+
+DROP TABLE t2;
+
+
+INSERT INTO t1 VALUES (1, 1);
+
+BEGIN;
+INSERT INTO t1 VALUES (2);
+ROLLBACK;
+
+
+
+
+
+
+DROP TABLE t1;
+DROP PROCEDURE p1;
+
+

@@ -1,0 +1,55 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Failed to establish an internal server connection to execute plugin operations");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= '+d,group_replication_sql_service_force_error';
+
+
+SET GLOBAL group_replication_bootstrap_group=ON;
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,group_replication_sql_service_force_error';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save;
+

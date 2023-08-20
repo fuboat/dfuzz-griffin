@@ -1,0 +1,46 @@
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.mysqlx_ssl_cipher);
+
+
+
+
+SET @@GLOBAL.mysqlx_ssl_cipher=1;
+
+
+
+
+
+SELECT @@GLOBAL.mysqlx_ssl_cipher = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='mysqlx_ssl_cipher';
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='mysqlx_ssl_cipher';
+
+
+
+
+SELECT @@mysqlx_ssl_cipher = @@GLOBAL.mysqlx_ssl_cipher;
+
+
+
+SELECT COUNT(@@mysqlx_ssl_cipher);
+
+SELECT COUNT(@@local.mysqlx_ssl_cipher);
+
+
+SELECT COUNT(@@SESSION.mysqlx_ssl_cipher);
+
+SELECT COUNT(@@GLOBAL.mysqlx_ssl_cipher);
+
+SELECT mysqlx_ssl_cipher;
+
+
+

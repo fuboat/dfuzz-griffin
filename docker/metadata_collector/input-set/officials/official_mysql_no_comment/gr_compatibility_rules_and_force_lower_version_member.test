@@ -1,0 +1,139 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_compatibility_higher_major_version';
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET session sql_log_bin=0;
+call mtr.add_suppression("Member version is incompatible with the group");
+SET session sql_log_bin=1;
+
+SET @debug2_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= '+d,group_replication_compatibility_rule_error_higher';
+
+SET GLOBAL group_replication_allow_local_lower_version_join= ON;
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug2_save;
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_allow_local_lower_version_join= ON;
+
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+SET GLOBAL group_replication_allow_local_lower_version_join= OFF;
+
+

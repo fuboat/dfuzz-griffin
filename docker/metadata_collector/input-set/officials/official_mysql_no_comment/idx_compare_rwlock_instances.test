@@ -1,0 +1,39 @@
+
+
+
+
+
+let $table = "rwlock_instances";
+let $name_column = NAME;
+let $target_name = wait/synch/prlock/sql/MDL_lock::rwlock;
+
+
+
+
+
+
+
+
+eval SELECT object_instance_begin, write_locked_by_thread_id
+  INTO @object_instance_begin, @target_id
+  FROM performance_schema.rwlock_instances
+  WHERE name = '$target_name' LIMIT 1;
+
+
+
+
+let $key_group = 12;
+
+
+
+
+let $key_group = 13;
+
+
+
+
+
+
+
+
+

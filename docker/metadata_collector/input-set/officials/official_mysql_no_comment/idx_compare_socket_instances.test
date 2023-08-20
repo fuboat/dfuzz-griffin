@@ -1,0 +1,38 @@
+
+
+
+
+
+let $table = "socket_instances";
+
+
+
+
+
+
+
+
+eval SELECT object_instance_begin, socket_id, ip, port
+  INTO @object_instance_begin, @target_id, @target_ip, @target_port
+  FROM performance_schema.socket_instances
+  WHERE event_name = 'wait/io/socket/sql/server_tcpip_socket';
+
+
+
+
+let $key_group = 12;
+
+
+
+
+let $key_group = 14;
+let $id_column = SOCKET_ID;
+
+
+
+
+let $key_group = 16.1;
+let $target_ip = `SELECT @target_ip`;
+
+
+

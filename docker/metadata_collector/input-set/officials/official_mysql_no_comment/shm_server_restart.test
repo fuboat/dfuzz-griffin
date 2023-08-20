@@ -1,0 +1,31 @@
+
+
+
+
+let $shm_name= query_get_value("SHOW GLOBAL VARIABLES LIKE 'shared_memory_base_name'", Value, 1);
+
+
+connect(shm_con,localhost,root,,,,$shm_name,SHM);
+
+connection default;
+
+
+
+disconnect shm_con;
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(shm_con,localhost,root,,,,$shm_name,SHM);
+connection shm_con;
+
+SELECT 100;

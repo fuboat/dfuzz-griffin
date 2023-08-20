@@ -1,0 +1,65 @@
+
+
+
+
+
+
+connection slave;
+STOP SLAVE;
+connection master;
+DROP TABLE IF EXISTS t1;
+RESET MASTER;
+connection slave;
+DROP TABLE IF EXISTS t1;
+RESET SLAVE;
+START SLAVE;
+
+
+
+
+connection master;
+CREATE TABLE t1 (a INT PRIMARY KEY, b LONG) ENGINE=NDB;
+INSERT INTO t1 VALUES (1,1), (2,2);
+SELECT * FROM t1 ORDER BY a,b;
+
+
+
+sync_slave_with_master;
+INSERT INTO t1 VALUE (3,3);
+SELECT * FROM t1 ORDER BY a,b;
+
+connection master;
+TRUNCATE TABLE t1;
+SELECT * FROM t1 ORDER BY a,b;
+
+sync_slave_with_master;
+
+SELECT * FROM t1 ORDER BY a,b;
+
+connection master;
+DROP TABLE t1;
+source include/show_binlog_events.inc;
+
+
+connection master;
+CREATE TABLE t1 (a INT PRIMARY KEY, b LONG) ENGINE=NDB;
+INSERT INTO t1 VALUES (1,1), (2,2);
+SELECT * FROM t1 ORDER BY a,b;
+
+sync_slave_with_master;
+INSERT INTO t1 VALUE (3,3);
+SELECT * FROM t1 ORDER BY a,b;
+
+connection master;
+DELETE FROM t1;
+SELECT * FROM t1 ORDER BY a,b;
+
+sync_slave_with_master;
+
+SELECT * FROM t1 ORDER BY a,b;
+
+connection master;
+DROP TABLE t1;
+source include/show_binlog_events.inc;
+
+

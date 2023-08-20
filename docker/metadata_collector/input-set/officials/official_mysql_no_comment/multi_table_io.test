@@ -1,0 +1,51 @@
+
+
+
+
+
+
+
+
+
+drop schema if exists test1;
+drop table  if exists test.t1;
+
+
+create schema test1;
+let $engine_type= myisam;
+eval create table test.t1 (col1 bigint, col2 varchar(30)) engine = $engine_type;
+insert into test.t1 values(1,'One');
+create table test1.t2 like test.t1;
+
+show create table test.t1;
+show create table test1.t2;
+
+
+let $schema_to_dump= 'test','test1';
+
+
+update performance_schema.setup_consumers set enabled = 'YES';
+
+
+insert into test1.t2 select * from test.t1;
+insert into marker set a = 1;
+
+select * from test.t1 natural join test1.t2;
+insert into marker set a = 1;
+
+select * from test.t1 where col2 = (select col2 from test1.t2 where test.t1.col1 = test1.t2.col1);
+insert into marker set a = 1;
+
+update test.t1 AS a natural join test1.t2 AS b SET a.col2 = 'updated' , b.col2 = 'updated';
+insert into marker set a = 1;
+
+delete from test.t1, test1.t2 using test.t1 inner join test1.t2
+where test.t1.col1 = test1.t2.col1;
+
+
+
+
+
+drop table test.t1;
+drop schema test1;
+

@@ -1,0 +1,370 @@
+
+
+
+
+
+
+
+
+
+let DATADIR_LOCATION=$MYSQLTEST_VARDIR/mysqld.1/data;
+
+let wl7706_log= $MYSQLTEST_VARDIR/log/wl7706_log.txt;
+let SEARCH_FILE= $wl7706_log;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Certificate files are present in given dir. Skipping generation.;
+
+let SEARCH_PATTERN= RSA key files are present in given dir. Skipping generation.;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Executing : openssl x509;
+
+let SEARCH_PATTERN= Executing : openssl req;
+
+let SEARCH_PATTERN= RSA key files are present in given dir. Skipping generation.;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Certificate files are present in given dir. Skipping generation.;
+
+let SEARCH_PATTERN= Executing : openssl genrsa;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Certificate files are present in given dir. Skipping generation.;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Certificate files are present in given dir. Skipping generation.;
+
+let SEARCH_PATTERN= RSA key files are present in given dir. Skipping generation.;
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Failed to access directory pointed by;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Maximum number of characters allowed as the value for 
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= MySQL_Server_wl7706_test_Auto_Generated_CA_Certificate;
+
+let SEARCH_PATTERN= MySQL_Server_wl7706_test_Auto_Generated_Server_Certificate;
+
+let SEARCH_PATTERN= MySQL_Server_wl7706_test_Auto_Generated_Server_Certificate;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN=Invalid string;
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN=MySQL SSL Certificate and RSA Key Generation Utility;
+
+
+
+
+
+let SEARCH_PATTERN=MySQL SSL Certificate and RSA Key Generation Utility;
+
+
+
+
+
+let SEARCH_PATTERN=Ver ;
+
+
+
+
+
+let SEARCH_PATTERN=Ver ;
+
+
+
+
+
+
+
+
+
+
+let $LONG_PATH=`SELECT REPEAT('/asdfg', 100)`;
+
+
+
+let SEARCH_PATTERN=Dir path is too long;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= MySQL_Server_.*_Auto_Generated_CA_Certificate;
+
+
+
+let SEARCH_PATTERN= MySQL_Server_.*_Auto_Generated_Server_Certificate;
+
+
+
+let SEARCH_PATTERN= MySQL_Server_.*_Auto_Generated_Client_Certificate;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let mysqladmin_log=$MYSQLTEST_VARDIR/log/mysqladmin_log.txt;
+
+
+let CADIR_LOCATION=$MYSQLTEST_VARDIR/tmp/certs;
+
+
+
+
+
+
+
+
+let server_log= $MYSQLTEST_VARDIR/log/mysql_ssl_rsa_setup.err;
+let $restart_file= $MYSQLTEST_VARDIR/tmp/mysqld.1.expect;
+
+
+
+
+
+
+
+
+
+
+
+
+
+  my $file= $ENV{'mysqladmin_log'};
+  my $pattern= "SSL connection error";
+  open(FILE, "$file") or die("unable to open $file: $!\n");
+  my $count = 0;
+  while (<FILE>) {
+    if ($_ =~ m/$pattern/) {
+      $count++;
+      break;
+    }
+  }
+  if ($count == 0){
+    print "No ssl errors found after running mysql server with newely created certs.\n";
+  } else {
+    print "test failed.\n";
+  }
+  close(file);
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

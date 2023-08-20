@@ -1,0 +1,350 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1');
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', 3100, 'net', 30, 11);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source(9, '127.0.0.1', 3100);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '', 3100);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', '3100');
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', 3100, '', 0);
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', 3100, '', 200);
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', 3100, '', '100');
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', 3100);
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_source('', '127.0.0.1', 3100);
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', 3100, 100);
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', 3100, 'blue');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_source('', '127.0.0.1');
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_source('', '127.0.0.1', 3100, 'net', 30);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_source(9, '127.0.0.1', 3100);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_source('', '', 3100);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_source('', '127.0.0.1', '3100');
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_source('', '127.0.0.1', 3100, 100);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', 3100, '');
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_source('', '127.0.0.1', 3100, '');
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_source('ch2', '127.0.0.1', 77100);
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER 'async_user' IDENTIFIED BY 'pass';
+
+
+connect(connect_async, localhost, async_user, pass);
+
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', 3100);
+
+
+SELECT asynchronous_connection_failover_delete_source('', '127.0.0.1', 3100);
+
+
+SELECT * FROM mysql.replication_asynchronous_connection_failover;
+
+
+SELECT asynchronous_connection_failover_reset();
+
+
+
+
+
+
+
+
+
+
+
+
+GRANT REPLICATION_SLAVE_ADMIN ON *.* TO 'async_user';
+
+
+connect(connect_async, localhost, async_user, pass);
+
+SELECT asynchronous_connection_failover_add_source('', '127.0.0.1', 3100);
+
+SELECT asynchronous_connection_failover_delete_source('', '127.0.0.1', 3100);
+
+SELECT asynchronous_connection_failover_reset();
+
+
+
+
+DROP USER 'async_user';
+
+
+
+
+
+RESET REPLICA ALL;
+
+

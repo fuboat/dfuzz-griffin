@@ -1,0 +1,119 @@
+
+
+
+
+
+
+connect (mon_con,localhost,root,,,,,SSL);
+
+update performance_schema.threads
+  set INSTRUMENTED = "NO" where THREAD_ID = PS_CURRENT_THREAD_ID();
+
+update performance_schema.setup_instruments
+  set enabled = "NO" where NAME like "wait/%";
+
+update performance_schema.setup_instruments
+  set enabled = "YES" where NAME LIKE "wait/io/socket/%";
+
+truncate performance_schema.events_waits_history_long;
+
+connect (ssl_con,localhost,root,,,,,SSL);
+
+
+
+connection mon_con;
+
+select sleep(1);
+connection ssl_con;
+
+let ssl_con_tid= `SELECT PS_CURRENT_THREAD_ID()`;
+
+connection mon_con;
+
+select sleep(1);
+connection ssl_con;
+
+
+
+select "SSL statement";
+
+connect (clear_con,localhost,root,,,,,);
+
+
+
+connection mon_con;
+
+select sleep(1);
+connection clear_con;
+
+let clear_con_tid= `SELECT PS_CURRENT_THREAD_ID()`;
+
+connection mon_con;
+
+select sleep(1);
+connection clear_con;
+
+
+
+select "CLEAR statement";
+
+connection mon_con;
+
+
+
+
+
+eval set @clear_con_tid = $clear_con_tid;
+eval set @ssl_con_tid = $ssl_con_tid;
+
+
+
+
+
+select THREAD_ID, NAME, CONNECTION_TYPE
+  from performance_schema.threads
+  where THREAD_ID = @clear_con_tid;
+
+
+
+select EVENT_NAME,
+  left(SOURCE, locate(":", SOURCE)) as PRINT_SOURCE,
+  OBJECT_NAME, OPERATION,
+  (NUMBER_OF_BYTES >= 1) as PRINT_NUMBER_OF_BYTES
+  from performance_schema.events_waits_history_long
+  where (THREAD_ID = @clear_con_tid)
+  group by EVENT_NAME, PRINT_SOURCE, OBJECT_NAME, OPERATION, PRINT_NUMBER_OF_BYTES
+  order by EVENT_NAME, PRINT_SOURCE, OBJECT_NAME, OPERATION, PRINT_NUMBER_OF_BYTES;
+
+
+
+
+select THREAD_ID, NAME, CONNECTION_TYPE
+  from performance_schema.threads
+  where THREAD_ID = @ssl_con_tid;
+
+
+
+
+select EVENT_NAME,
+  left(SOURCE, locate(":", SOURCE)) as PRINT_SOURCE,
+  OBJECT_NAME, OPERATION,
+  (NUMBER_OF_BYTES >= 1) as PRINT_NUMBER_OF_BYTES
+  from performance_schema.events_waits_history_long
+  where (THREAD_ID = @ssl_con_tid)
+  group by EVENT_NAME, PRINT_SOURCE, OBJECT_NAME, OPERATION, PRINT_NUMBER_OF_BYTES
+  order by EVENT_NAME, PRINT_SOURCE, OBJECT_NAME, OPERATION, PRINT_NUMBER_OF_BYTES;
+
+connection default;
+disconnect ssl_con;
+disconnect clear_con;
+disconnect mon_con;
+
+update performance_schema.setup_instruments
+  set ENABLED = "yes" where NAME like "wait/%";
+
+
+
+
+
+

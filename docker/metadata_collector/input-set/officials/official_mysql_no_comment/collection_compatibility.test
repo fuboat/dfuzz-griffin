@@ -1,0 +1,327 @@
+
+
+
+
+
+
+create schema xtest default charset 'utf8mb4';
+
+
+
+
+
+
+
+CREATE TABLE xtest.%NAME% (doc JSON, _id VARBINARY(32) GENERATED ALWAYS AS
+ (JSON_UNQUOTE(JSON_EXTRACT(doc, '$._id'))) STORED PRIMARY KEY) CHARSET utf8mb4
+ ENGINE=InnoDB;
+
+
+
+
+
+CREATE TABLE xtest.%NAME% (doc JSON, _id VARCHAR(32) GENERATED ALWAYS AS
+ (JSON_UNQUOTE(JSON_EXTRACT(doc, '$._id'))) STORED PRIMARY KEY)
+ CHARSET utf8mb4 ENGINE=InnoDB;
+
+
+
+
+
+CREATE TABLE xtest.%NAME% (`doc` json DEFAULT NULL, `_id` varbinary(32)
+ GENERATED ALWAYS AS (json_unquote(json_extract(`doc`,_utf8mb4'$._id'))) STORED
+ NOT NULL, `_json_schema` json GENERATED ALWAYS AS (_utf8mb4'{"type":"object"}')
+ VIRTUAL, PRIMARY KEY (`_id`), CONSTRAINT
+ `$val_strict_F2DE1896B6B5A7BAD6369FB94E3B214EBC2F27EA` CHECK
+ (JSON_SCHEMA_VALID(`_json_schema`,`doc`)) ENFORCED) CHARSET utf8mb4
+ ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+
+stmtsql SELECT column_name FROM information_schema.columns WHERE
+ table_name = '%COLLECTION_NAME%' ORDER BY column_name ASC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin create_collection	{"schema": "xtest", "name": "foobar", "options": {
+  "validation": {
+    "level": "STRICT",
+    "schema": "{\"type\": \"object\"}"
+  }
+}};
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin create_collection	{"schema": "xtest", "name": "bar", "options": {
+  "validation": {
+    "schema": "{\"type\": \"object\"}"
+  }
+}};
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin ensure_collection	{"schema": "xtest", "name": "foobar", "options": {
+  "validation": {
+    "schema": "{\"type\": \"object\"}"
+  }
+}};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin create_collection	{"schema": "xtest", "name": "new_coll2", "options": {
+  "validation": {
+    "schema": "{\"type\": \"object\"}"
+  }
+}};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Insert_value_to_collection	old_coll
+	'{"_id": "1", "name": "Robb", "amount": 125.21}';
+
+stmtadmin modify_collection_options
+	{"schema": "xtest", "name": "old_coll", "options": {
+    "validation": {
+      "level":"strict"
+    }
+  }
+};
+
+
+
+
+
+
+
+
+
+
+
+callmacro Insert_value_to_collection	old_coll
+	'{"_id": "1", "name": "Robb", "amount": 125.21}';
+
+stmtadmin modify_collection_options
+	{"schema": "xtest", "name": "old_coll", "options": {
+    "validation": {
+      "level": "strict",
+      "schema":{"type":"object"}
+    }
+  }
+};
+
+
+
+
+
+
+
+
+
+
+
+callmacro Insert_value_to_collection
+	old_coll
+	'{"_id": "1", "name": "Robb", "amount": 125.21}';
+
+stmtadmin modify_collection_options
+	{"schema": "xtest", "name": "old_coll", "options": {
+    "validation": {
+      "schema":{"type":"object"},
+      "level":"off"
+    }
+  }
+};
+
+
+
+
+
+
+
+
+
+
+callmacro Insert_value_to_collection	old_coll
+	'{"_id": "1", "name": "Robb", "amount": 125.21}';
+
+callmacro Insert_value_to_collection	old_coll
+	'{"_id": "2", "name": "Bob", "amount": 11.19}';
+
+callmacro Insert_value_to_collection	old_coll
+	'{"_id": "3", "name": "John", "amount": 223.17}';
+
+
+varlet %STR%  "type": "object", "properties": {
+   "amount": {"type": "number", "minimum": 100}},
+ "required": ["amount"];
+
+
+
+
+
+callmacro Update_item old_coll
+	amount
+	{type: V_DOUBLE v_double: 11.19}
+	{type: V_DOUBLE v_double: 200};
+
+
+
+
+
+
+
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "old_coll", "options": ["validation"]};
+
+
+
+
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "old_coll", "options": ["foo", "validation"]};
+
+
+
+EOF
+
+exec $MYSQLXTEST
+	-ux_root
+	
+	-v%CREATE_COLLECTION%=create_collection_varchar32
+	
+
+exec $MYSQLXTEST
+	-ux_root
+	
+	-v%CREATE_COLLECTION%=create_collection_varbin32
+	
+
+exec $MYSQLXTEST
+	-ux_root
+	
+	-v%CREATE_COLLECTION%=create_collection_with_json_schema
+	
+
+
+

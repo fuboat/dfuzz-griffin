@@ -1,0 +1,52 @@
+
+
+
+
+CALL mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Cannot add field.*");
+
+
+
+
+
+
+SHOW KEYS FROM mysql.db;
+SHOW KEYS FROM mysql.tables_priv;
+SHOW KEYS FROM mysql.columns_priv;
+SHOW KEYS FROM mysql.procs_priv;
+
+
+
+
+
+
+
+
+
+SHOW KEYS FROM mysql.db;
+SHOW KEYS FROM mysql.tables_priv;
+SHOW KEYS FROM mysql.columns_priv;
+SHOW KEYS FROM mysql.procs_priv;
+
+CREATE USER wl14965_u2;
+GRANT ALL ON test.* to wl14965_u2;
+SHOW GRANTS FOR wl14965_u2;
+DROP USER wl14965_u2;
+
+
+
+EXPLAIN SELECT * FROM mysql.db WHERE host='' AND user='';
+
+EXPLAIN SELECT * FROM mysql.tables_priv WHERE host='' AND user='';
+
+EXPLAIN SELECT * FROM mysql.columns_priv WHERE host='' AND user='';
+
+EXPLAIN SELECT * FROM mysql.procs_priv WHERE host='' AND user='';
+
+
+DROP DATABASE wl14965;
+
+
+
+
+
+

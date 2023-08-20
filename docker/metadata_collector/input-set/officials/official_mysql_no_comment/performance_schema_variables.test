@@ -1,0 +1,142 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $num_global_status_vars =
+  `select count(*) from performance_schema.global_status
+     where VARIABLE_NAME LIKE 'Ndb\_%'`;
+
+
+
+
+let $num_global_status_vars_case =
+  `select count(*) from performance_schema.global_status
+     where VARIABLE_NAME LIKE binary 'Ndb\_%'`;
+
+
+
+if ($num_global_status_vars != $num_global_status_vars_case)
+{
+  die Faulty prefix of some global Ndb_ status variables;
+}
+
+
+let $num_session_status_vars =
+  `select count(*) from performance_schema.session_status
+     where VARIABLE_NAME LIKE 'Ndb\_%'`;
+
+
+
+
+let $num_session_status_vars_case =
+  `select count(*) from performance_schema.session_status
+     where VARIABLE_NAME LIKE binary 'Ndb\_%'`;
+
+
+
+if ($num_session_status_vars != $num_session_status_vars_case)
+{
+  die Faulty prefix of some session Ndb_ status variables;
+}
+
+
+if ($num_session_status_vars != $num_global_status_vars)
+{
+  die Difference in number of sesssion and global status variables;
+}
+
+
+
+select VARIABLE_NAME, VARIABLE_VALUE
+  from performance_schema.global_status
+  where VARIABLE_NAME = 'Ndb_sorted_scan_count';
+
+
+
+select VARIABLE_NAME, VARIABLE_VALUE
+  from performance_schema.session_status
+  where VARIABLE_NAME = 'Ndb_config_from_host';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $num_global_variables_vars =
+  `select count(*) from performance_schema.global_variables
+     where VARIABLE_NAME LIKE 'ndb\_%'`;
+
+
+
+
+let $num_global_variables_vars_case =
+  `select count(*) from performance_schema.global_variables
+     where VARIABLE_NAME LIKE binary 'ndb\_%'`;
+
+
+
+if ($num_global_variables_vars != $num_global_variables_vars_case)
+{
+  die Faulty prefix of some global ndb_ variables;
+}
+
+
+let $num_session_variables_vars =
+  `select count(*) from performance_schema.session_variables
+     where VARIABLE_NAME LIKE 'ndb\_%'`;
+
+
+
+
+let $num_session_variables_vars_case =
+  `select count(*) from performance_schema.session_variables
+     where VARIABLE_NAME LIKE binary 'ndb\_%'`;
+
+
+
+if ($num_session_variables_vars != $num_session_variables_vars_case)
+{
+  die Faulty prefix of some session ndb_ variables;
+}
+
+
+if ($num_session_variables_vars != $num_global_variables_vars)
+{
+  die Difference in number of sesssion and global variables;
+}
+
+
+
+select VARIABLE_NAME, VARIABLE_VALUE
+  from performance_schema.global_variables
+  where VARIABLE_NAME = 'ndb_version_string';
+
+
+
+select VARIABLE_NAME, VARIABLE_VALUE
+  from performance_schema.session_variables
+  where VARIABLE_NAME = 'ndb_nodeid';

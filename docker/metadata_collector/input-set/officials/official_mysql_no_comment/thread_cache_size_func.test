@@ -1,0 +1,118 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_thread_cache_size = @@GLOBAL.thread_cache_size;
+
+FLUSH STATUS;
+
+
+SET @@GLOBAL.thread_cache_size=3;
+SHOW STATUS LIKE 'Threads_cached';
+
+
+
+
+
+
+
+CONNECT (conn1,localhost,root,,);
+
+CONNECT (conn2,localhost,root,,);
+
+CONNECT (conn3,localhost,root,,);
+
+CONNECT (conn4,localhost,root,,);
+
+
+CONNECTION default;
+
+
+let $wait_condition= SELECT COUNT(*)= 6 FROM INFORMATION_SCHEMA.PROCESSLIST;
+
+
+SHOW STATUS LIKE 'Threads_cached';
+
+
+
+
+
+
+
+DISCONNECT conn1;
+DISCONNECT conn2;
+DISCONNECT conn3;
+DISCONNECT conn4;
+
+
+
+
+
+
+let $wait_condition= SELECT COUNT(*)= 2 FROM INFORMATION_SCHEMA.PROCESSLIST;
+
+
+SHOW STATUS LIKE 'Threads_cached';
+
+
+
+
+
+SET @@GLOBAL.thread_cache_size= 1;
+
+
+CONNECT (conn1,localhost,root,,);
+
+CONNECT (conn2,localhost,root,,);
+
+
+CONNECTION default;
+
+
+let $wait_condition= SELECT COUNT(*)= 4 FROM INFORMATION_SCHEMA.PROCESSLIST;
+
+
+
+DISCONNECT conn1;
+DISCONNECT conn2;
+
+
+let $wait_condition= SELECT COUNT(*)= 2 FROM INFORMATION_SCHEMA.PROCESSLIST;
+
+
+SHOW STATUS LIKE 'Threads_cached';
+
+
+
+
+
+
+SET @@GLOBAL.thread_cache_size = @global_thread_cache_size;
+

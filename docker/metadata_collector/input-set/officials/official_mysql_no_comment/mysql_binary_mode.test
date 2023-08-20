@@ -1,0 +1,173 @@
+
+source include/force_binlog_format_statement.inc;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+let $table_name_right= `SELECT 0x410D0A42`;
+
+
+let $table_name_wrong= `SELECT 0x410A42`;
+
+
+let $char= `SELECT 0x410042`;
+
+eval CREATE TABLE `$table_name_right` (c1 CHAR(100));
+
+
+
+
+
+
+
+eval INSERT INTO `$table_name_right` VALUES("$char");
+
+
+let $char= $table_name_right;
+eval INSERT INTO `$table_name_right` VALUES("$char");
+
+eval SELECT HEX(c1) FROM `$table_name_right`;
+
+
+let $binlog_file= query_get_value(SHOW MASTER STATUS, File, 1);
+FLUSH LOGS;
+eval DROP TABLE `$table_name_right`;
+
+
+let $MYSQLD_DATADIR= `SELECT @@datadir`;
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT CONVERT(@@VERSION_COMPILE_OS USING latin1) IN ('Win32', 'Win64', 'Windows')`)
+{
+  eval DROP TABLE `$table_name_right`;
+}
+
+if (`SELECT CONVERT(@@VERSION_COMPILE_OS USING latin1) NOT IN ('Win32', 'Win64', 'Windows')`)
+{
+  eval DROP TABLE `$table_name_wrong`;
+}
+
+
+
+
+RESET MASTER;
+
+eval SELECT HEX(c1) FROM `$table_name_right`;
+
+
+eval DROP TABLE `$table_name_right`;
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+let $tbl= `SELECT 0x610D0A62`;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT CONVERT(@@VERSION_COMPILE_OS USING latin1) IN ('Win32', 'Win64', 'Windows')`)
+{
+  
+}
+if (`SELECT CONVERT(@@VERSION_COMPILE_OS USING latin1) NOT IN ('Win32', 'Win64', 'Windows')`)
+{
+  
+}
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+

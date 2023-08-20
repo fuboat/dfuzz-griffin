@@ -1,0 +1,95 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @old_binlog_row_image= @@SESSION.BINLOG_ROW_IMAGE;
+SET @old_binlog_row_value_options= @@SESSION.BINLOG_ROW_VALUE_OPTIONS;
+SET @@SESSION.BINLOG_ROW_IMAGE= MINIMAL;
+SET @@SESSION.BINLOG_ROW_VALUE_OPTIONS= PARTIAL_JSON;
+
+
+
+
+
+
+
+SET @old_binlog_row_image= @@GLOBAL.BINLOG_ROW_IMAGE;
+SET @old_binlog_row_value_options= @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS;
+SET @@GLOBAL.BINLOG_ROW_IMAGE= MINIMAL;
+SET @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS= PARTIAL_JSON;
+
+
+
+
+
+
+
+CREATE TABLE t (i INT, j JSON,
+                v VARCHAR(256) AS (JSON_PRETTY(j)) VIRTUAL,
+                s VARCHAR(256) AS (JSON_PRETTY(j)) STORED);
+
+INSERT INTO t (j) VALUES ('[{"a":"abc"},{"b":"abcd"}]'),
+                         ('{"key":[{"key":"value"},{"key":"value2"}]}');
+
+
+
+
+
+
+
+
+UPDATE t SET j= JSON_REPLACE(j, '$[0].a',"a");
+
+
+
+
+
+
+UPDATE t SET j= JSON_SET(j, '$.key[0]', "a");
+
+
+
+
+
+
+UPDATE t SET j= JSON_REMOVE(j, '$.key[0].key');
+
+
+
+
+
+
+
+
+DROP TABLE t;
+SET @@SESSION.BINLOG_ROW_VALUE_OPTIONS= @old_binlog_row_value_options;
+SET @@SESSION.BINLOG_ROW_IMAGE= @old_binlog_row_image;
+
+
+
+SET @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS= @old_binlog_row_value_options;
+SET @@GLOBAL.BINLOG_ROW_IMAGE= @old_binlog_row_image;
+
+
+
+
+
+
+

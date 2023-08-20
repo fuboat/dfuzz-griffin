@@ -1,0 +1,92 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+STOP GROUP_REPLICATION;
+
+
+STOP GROUP_REPLICATION;
+

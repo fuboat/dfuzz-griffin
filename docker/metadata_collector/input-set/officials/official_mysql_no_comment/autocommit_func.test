@@ -1,0 +1,166 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table if exists t1;
+
+
+
+
+
+
+
+CREATE TABLE t1
+(
+id INT NOT NULL auto_increment,
+PRIMARY KEY (id),
+name varchar(30)
+) ENGINE = INNODB;
+
+
+
+
+
+
+
+SET @@autocommit = 0;
+
+
+
+
+
+
+
+
+
+CONNECT (test_con1,localhost,root,,);
+CONNECTION test_con1;
+
+
+
+SELECT @@autocommit;
+
+
+SET @@autocommit = 0;
+
+INSERT into t1(name) values('Record_1');
+INSERT into t1(name) values('Record_2');
+SELECT * from t1;
+
+
+
+
+CONNECT (test_con2,localhost,root,,);
+CONNECTION test_con2;
+SELECT * from t1;
+
+
+
+
+
+
+
+
+
+
+
+CONNECTION test_con1;
+SELECT * from t1;
+COMMIT;
+
+
+
+
+CONNECTION test_con2;
+SELECT * from t1;
+
+
+
+
+
+
+
+
+
+CONNECTION test_con1;
+SELECT * from t1;
+
+
+UPDATE t1 set name = 'Record_12' where name = 'Record_1';
+SELECT * from t1;
+
+
+CONNECTION test_con2;
+SELECT * from t1;
+
+
+CONNECTION test_con1;
+ROLLBACK;
+SELECT * from t1;
+
+
+
+
+
+
+
+
+
+
+
+
+CONNECTION test_con1;
+INSERT into t1(name) values('Record_3');
+
+
+
+
+
+CONNECTION test_con2;
+SELECT * from t1;
+SET @@autocommit = 1;
+INSERT into t1(name) values('Record_4');
+INSERT into t1(name) values('Record_5');
+SELECT * from t1;
+
+
+CONNECTION test_con1;
+SELECT * from t1;
+INSERT into t1(name) values('Record_6');
+SELECT * from t1;
+
+
+CONNECTION test_con2;
+SELECT * from t1;
+
+
+CONNECTION test_con1;
+COMMIT;
+
+
+DROP table t1;
+
+
+DISCONNECT test_con1;
+DISCONNECT test_con2;
+
+
+

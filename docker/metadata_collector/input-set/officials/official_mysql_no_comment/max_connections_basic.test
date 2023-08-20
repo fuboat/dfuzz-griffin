@@ -1,0 +1,186 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.max_connections;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@global.max_connections = 5000;
+SET @@global.max_connections = DEFAULT;
+SELECT @@global.max_connections;
+
+
+
+
+
+
+SET @@global.max_connections = @start_value;
+SELECT @@global.max_connections = 151;
+
+
+
+
+
+
+
+SET @@global.max_connections = 100000;
+SELECT @@global.max_connections;
+SET @@global.max_connections = 99999;
+SELECT @@global.max_connections;
+SET @@global.max_connections = 65536;
+SELECT @@global.max_connections;
+SET @@global.max_connections = 1;
+SELECT @@global.max_connections;
+SET @@global.max_connections = 2;
+SELECT @@global.max_connections;
+
+
+
+
+
+
+
+SET @@global.max_connections = -1;
+SELECT @@global.max_connections;
+SET @@global.max_connections = 100000000000;
+SELECT @@global.max_connections;
+
+SET @@global.max_connections = 10000.01;
+SELECT @@global.max_connections;
+SET @@global.max_connections = -1024;
+SELECT @@global.max_connections;
+SET @@global.max_connections = 0;
+SELECT @@global.max_connections;
+SET @@global.max_connections = 100001;
+SELECT @@global.max_connections;
+
+
+SET @@global.max_connections = ON;
+SELECT @@global.max_connections;
+
+SET @@global.max_connections = 'test';
+SELECT @@global.max_connections;
+
+SET @@global.max_connections = ' ';
+SELECT @@global.max_connections;
+
+
+
+
+
+
+
+
+SET @@session.max_connections = 4096;
+
+SELECT @@session.max_connections;
+
+
+
+
+
+
+
+
+SELECT @@global.max_connections = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='max_connections';
+
+SELECT @@max_connections = VARIABLE_VALUE 
+FROM performance_schema.session_variables 
+WHERE VARIABLE_NAME='max_connections';
+
+
+
+
+
+
+
+
+SET @@global.max_connections = TRUE;
+SELECT @@global.max_connections;
+SET @@global.max_connections = FALSE;
+SELECT @@global.max_connections;
+
+
+
+
+
+
+
+SET @@global.max_connections = 5000;
+SELECT @@max_connections = @@global.max_connections;
+
+
+
+
+
+
+
+
+SET max_connections = 6000;
+SELECT @@max_connections;
+
+SET local.max_connections = 7000;
+
+SELECT local.max_connections;
+
+SET global.max_connections = 8000;
+
+SELECT global.max_connections;
+
+SELECT max_connections;
+
+SELECT @@session.max_connections;
+
+
+
+
+
+
+SET @@global.max_connections = @start_value;
+SELECT @@global.max_connections;
+
+
+
+
+
+

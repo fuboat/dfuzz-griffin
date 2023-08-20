@@ -1,0 +1,1171 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create user updatearrayinsert@localhost identified by 'updatearrayinsert';
+grant all on *.* to updatearrayinsert@localhost;
+CREATE SCHEMA mysqlxcoll;
+
+
+
+
+
+
+
+
+
+
+
+
+ SET SQL_SAFE_UPDATES = 0;
+USE mysqlxcoll;
+INSERT INTO maincoll (doc) values ('{"_id": "1", "name": ["Victor"], "last_name": ["Otero"],"amount": [4.99]}');
+INSERT INTO maincoll (doc) values ('{"_id": "2", "name": ["Gonzalo"], "last_name": ["Chrystens"],"amount": [120.57]}');
+INSERT INTO maincoll (doc) values ('{"_id": "3", "name": ["Abraham"], "last_name": ["Vega"],"amount": [74.56]}');
+INSERT INTO maincoll (doc) values ('{"_id": "4", "name": ["Jennifer"], "last_name": ["Leon"],"amount": [387.14]}');
+INSERT INTO maincoll (doc) values ('{"_id": "5", "name": ["Jhonny"], "last_name": ["Test"],"amount": [125.45]}');
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'name'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "Victor_Extra_Name"  }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'name'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "\"VictorArrayInsert\""  }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'last_name'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "extra_last_name"  }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<"
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'last_name'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "extra_last_name_2"  }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'last_name'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "extra_last_name_3"  }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE v_double: 257.52
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"4"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE v_double: 546.12
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 1}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE v_double: 6.2564
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_FLOAT v_float: 356.859
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_NULL
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 1}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE v_double: 1.00
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 2}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE v_double: 2.00
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 3}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE v_double: 3.00
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 4}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE v_double: 4.00
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 5}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "Index_5" } 
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'name'}
+      document_path {type: ARRAY_INDEX index: 3}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_UINT v_unsigned_int: 253
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"0"}
+        }
+      }
+    }
+  }
+  limit {
+    row_count: 1
+  }  
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "_id"
+      }
+    }
+    direction: DESC
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE v_double: 1234.567
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"0"}
+        }
+      }
+    }
+  }
+  limit {
+    row_count: 2
+  }  
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "_id"
+      }
+    }
+    direction: ASC
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE v_double: 9876.543
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+START TRANSACTION;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'name'}
+      document_path {type: ARRAY_INDEX index: 3}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "i_must_be_rollback" }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+ROLLBACK;
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'name'}
+      document_path {type: ARRAY_INDEX index: 3}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "i_must_be_commited" }
+      }
+    }
+  }
+}
+
+
+
+COMMIT;
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'iamnotadoc'
+      document_path {type: MEMBER value: 'i_donot_exists'}
+      document_path {type: ARRAY_INDEX index: 3}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "Test" }
+      }
+    }
+  }
+}
+
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'name'}
+      document_path {type: ARRAY_INDEX index: 3}
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING v_string { value: "Test" }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'doc'
+      document_path {type: MEMBER value: 'amount'}
+      document_path {type: ARRAY_INDEX index: 9999999}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE v_double: 20.00
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+
+
+
+
+DROP USER updatearrayinsert@localhost;
+SET SQL_SAFE_UPDATES = 1;
+
+EOF
+
+
+
+
+DROP SCHEMA if EXISTS mysqlxcoll;
+
+

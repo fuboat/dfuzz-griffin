@@ -1,0 +1,133 @@
+
+
+
+
+
+
+
+
+
+
+select * from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%";
+
+
+describe performance_schema.pfs_example_continent;
+
+
+show create table performance_schema.pfs_example_continent;
+
+
+select * from performance_schema.pfs_example_continent;
+
+
+
+
+
+INSTALL COMPONENT "file://component_pfs_example_component_population";
+
+select TABLE_SCHEMA, TABLE_NAME, ENGINE, VERSION, TABLE_COMMENT
+  from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%"
+  order by table_name;
+
+describe performance_schema.pfs_example_continent;
+
+show create table performance_schema.pfs_example_continent;
+
+select * from performance_schema.pfs_example_continent;
+
+
+
+
+
+UNINSTALL COMPONENT "file://component_pfs_example_component_population";
+
+select * from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%";
+
+
+describe performance_schema.pfs_example_continent;
+
+
+show create table performance_schema.pfs_example_continent;
+
+
+select * from performance_schema.pfs_example_continent;
+
+
+
+
+
+
+
+select * from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%";
+
+
+describe performance_schema.pfs_example_continent;
+
+
+show create table performance_schema.pfs_example_continent;
+
+
+select * from performance_schema.pfs_example_continent;
+
+
+
+
+
+INSTALL COMPONENT "file://component_pfs_example_component_population";
+
+select TABLE_SCHEMA, TABLE_NAME, ENGINE, VERSION, TABLE_COMMENT
+  from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%"
+  order by table_name;
+
+describe performance_schema.pfs_example_continent;
+
+show create table performance_schema.pfs_example_continent;
+
+select * from performance_schema.pfs_example_continent;
+
+
+
+
+
+
+
+select TABLE_SCHEMA, TABLE_NAME, ENGINE, VERSION, TABLE_COMMENT
+  from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%"
+  order by table_name;
+
+describe performance_schema.pfs_example_continent;
+
+show create table performance_schema.pfs_example_continent;
+
+select * from performance_schema.pfs_example_continent;
+
+
+
+
+
+UNINSTALL COMPONENT "file://component_pfs_example_component_population";
+
+select * from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%";
+
+
+describe performance_schema.pfs_example_continent;
+
+
+show create table performance_schema.pfs_example_continent;
+
+
+select * from performance_schema.pfs_example_continent;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/pfs_example_component_population.log;
+remove_file $MYSQLD_DATADIR/pfs_example_component_population.log;

@@ -1,0 +1,97 @@
+
+
+
+
+
+call mtr.add_suppression("duplicate variable name");
+call mtr.add_suppression("variable name.*not found");
+call mtr.add_suppression("INNODB:");
+call mtr.add_suppression("Failed to set up SSL");
+
+INSTALL COMPONENT "file://component_test_sys_var_service";
+
+SELECT VARIABLE_NAME, MIN_VALUE, MAX_VALUE FROM performance_schema.variables_info
+       WHERE VARIABLE_NAME LIKE '%component%'
+       ORDER BY VARIABLE_NAME;
+
+SELECT @@test_component.str_sys_var;
+SELECT @@test_component.uint_sys_var;
+
+
+let $MYSQLD_DATADIR= `SELECT @@datadir`;
+let $MYSQL_BASEDIR= `SELECT @@basedir`;
+let $MYSQL_SOCKET= `SELECT @@socket`;
+let $MYSQL_PIDFILE= `SELECT @@pid_file`;
+let $MYSQL_PORT= `SELECT @@port`;
+let $MYSQL_MESSAGESDIR= `SELECT @@lc_messages_dir`;
+let $MYSQL_HOME=`SELECT @@basedir`;
+let $MYSQL_SERVER_ID= `SELECT @@server_id`;
+
+
+[mysqld]
+loose-test-component.uint-sys-var=1234
+loose-test-component.str-sys-var="before restart"
+EOF
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@test_component.str_sys_var;
+SELECT @@test_component.uint_sys_var;
+
+
+[mysqld]
+loose-test-component.uint-sys-var=1234
+loose-test-component.str-sys-var="before 2nd restart"
+EOF
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@test_component.str_sys_var;
+SELECT @@test_component.uint_sys_var;
+
+
+[mysqld]
+loose-test-component.uint-sys-var=5678
+loose-test-component.str-sys-var=9999
+EOF
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@test_component.str_sys_var;
+SELECT @@test_component.uint_sys_var;
+
+UNINSTALL COMPONENT "file://component_test_sys_var_service";
+let $MYSQLD_DATADIR= `select @@datadir`;
+remove_file $MYSQLD_DATADIR/test_component_sys_var_service.log;
+
+
+let $restart_parameters = restart:;
+
+
+
+
+

@@ -1,0 +1,349 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = STREAM FOR CHANNEL 'channel_1';
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.sql_require_primary_key = 1;
+
+CREATE TABLE t1 (a INT PRIMARY KEY);
+
+
+
+
+START REPLICA;
+
+
+
+
+
+
+
+
+
+STOP REPLICA;
+
+START REPLICA;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+STOP REPLICA;
+
+
+
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = ON FOR CHANNEL 'channel_1';
+
+
+
+
+CREATE TABLE t2 (a INT);
+
+
+
+
+START REPLICA;
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t2;
+RESET MASTER;
+
+
+
+
+STOP REPLICA;
+RESET REPLICA;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+SET @@global.sql_require_primary_key = 0;
+CREATE TABLE t3 (a INT PRIMARY KEY);
+
+
+
+
+START REPLICA;
+
+
+
+
+
+
+
+
+
+
+
+
+
+STOP REPLICA;
+
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = OFF FOR CHANNEL 'channel_1';
+
+START REPLICA;
+
+
+
+
+SET @@global.sql_require_primary_key = 1;
+CREATE TABLE t4 (a INT PRIMARY KEY);
+SET @@global.sql_require_primary_key = 0;
+CREATE TABLE t5 (a INT);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = GENERATE FOR CHANNEL 'channel_1';
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = ON FOR CHANNEL 'channel_3';
+
+
+
+
+
+
+
+
+
+SET @@global.sql_require_primary_key = 0;
+CREATE TABLE t6 (a INT);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t7 (a INT);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t3;
+DROP TABLE t4;
+DROP TABLE t5;
+DROP TABLE t6;
+
+
+
+
+
+
+
+DROP TABLE t7;
+
+
+
+
+CALL mtr.add_suppression(".*Access denied; you need .at least one of. the SUPER, SYSTEM_VARIABLES_ADMIN or SESSION_VARIABLES_ADMIN privilege.*");
+CALL mtr.add_suppression(".*The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state.*");
+CALL mtr.add_suppression(".*Unable to create or change a table without a primary key*");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

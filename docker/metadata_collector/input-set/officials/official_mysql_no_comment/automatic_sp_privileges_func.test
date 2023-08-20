@@ -1,0 +1,148 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_automatic_sp_privileges = @@GLOBAL.automatic_sp_privileges;
+
+CREATE TABLE t1 (a varchar(200));
+
+INSERT INTO t1 VALUES('Procedure Executed.');
+
+
+
+
+
+CREATE USER 'userTest'@'localhost';
+CREATE USER 'userTest1'@'localhost';
+
+
+
+
+
+connection default;
+SET GLOBAL automatic_sp_privileges = TRUE;
+
+
+connect (conUser,localhost,userTest,,);
+
+connection conUser;
+
+delimiter |;
+
+CREATE PROCEDURE testProc ()
+BEGIN
+SELECT * FROM t1;
+END;|
+
+delimiter ;|
+
+CALL testProc();
+
+
+
+
+
+
+connection default;
+SET GLOBAL automatic_sp_privileges = FALSE;
+
+
+connect (conUser1,localhost,userTest1,,);
+
+connection conUser1;
+
+delimiter |;
+
+CREATE PROCEDURE testProc1 ()
+BEGIN
+SELECT * FROM t1;
+END;|
+
+delimiter ;|
+
+
+
+
+CALL testProc1();
+
+
+
+
+ALTER PROCEDURE testProc1 COMMENT 'My Comment';
+
+
+
+
+DROP PROCEDURE testProc1;
+
+
+connection default;
+
+GRANT EXECUTE, ALTER ROUTINE ON PROCEDURE testProc1 TO 'userTest1'@'localhost';
+
+
+connection conUser1;
+
+CALL testProc1();
+
+
+ALTER PROCEDURE testProc1 COMMENT 'My Comment';
+
+
+
+
+
+
+
+connection default;
+
+
+disconnect conUser;
+disconnect conUser1;
+
+SET GLOBAL automatic_sp_privileges = @global_automatic_sp_privileges;
+
+
+
+
+
+
+REVOKE EXECUTE, ALTER ROUTINE ON PROCEDURE testProc FROM 'userTest'@'localhost';
+
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'userTest'@'localhost';
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'userTest1'@'localhost';
+
+
+DROP PROCEDURE testProc;
+
+DROP PROCEDURE testProc1;
+
+DROP USER 'userTest'@'localhost';
+DROP USER 'userTest1'@'localhost';
+
+DROP TABLE t1;

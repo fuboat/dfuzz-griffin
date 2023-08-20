@@ -1,0 +1,161 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.table_definition_cache;
+SELECT IF(@@open_files_limit < 5000, 2000, @start_value);
+
+
+
+
+
+
+SET @@global.table_definition_cache = 100;
+SET @@global.table_definition_cache = DEFAULT;
+SELECT IF(@@open_files_limit < 5000, 2000, @@global.table_definition_cache);
+
+
+
+
+
+
+
+SET @@global.table_definition_cache = DEFAULT;
+SELECT IF(@@open_files_limit < 5000, 2000, @@global.table_definition_cache) = 2000;
+
+
+
+
+
+
+
+SET @@global.table_definition_cache = 1;
+SELECT @@global.table_definition_cache;
+SET @@global.table_definition_cache = 2;
+SELECT @@global.table_definition_cache;
+SET @@global.table_definition_cache = 524287;
+SELECT @@global.table_definition_cache;
+SET @@global.table_definition_cache = 524288;
+SELECT @@global.table_definition_cache;
+
+
+
+
+
+
+
+SET @@global.table_definition_cache = 0;
+SELECT @@global.table_definition_cache;
+SET @@global.table_definition_cache = -1024;
+SELECT @@global.table_definition_cache;
+SET @@global.table_definition_cache = 524289;
+SELECT @@global.table_definition_cache;
+SET @@global.table_definition_cache = 42949672950;
+SELECT @@global.table_definition_cache;
+
+
+SET @@global.table_definition_cache = 21221204.10;
+
+SET @@global.table_definition_cache = ON;
+
+
+
+
+
+
+
+
+SET @@session.table_definition_cache = 0;
+
+SELECT @@session.table_definition_cache;
+
+
+
+
+
+
+
+
+SELECT @@global.table_definition_cache = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='table_definition_cache';
+
+
+
+
+
+
+
+SET @@global.table_definition_cache = TRUE;
+SELECT @@global.table_definition_cache;
+SET @@global.table_definition_cache = FALSE;
+SELECT @@global.table_definition_cache;
+
+
+
+
+
+
+
+SET @@global.table_definition_cache = 5;
+SELECT @@table_definition_cache = @@global.table_definition_cache;
+
+
+
+
+
+
+
+SET table_definition_cache = 1;
+
+SET global.table_definition_cache = 1;
+
+SELECT global.table_definition_cache;
+
+SELECT table_definition_cache;
+
+SELECT @@session.table_definition_cache;
+
+
+
+
+
+SET @@global.table_definition_cache = @start_value;
+SELECT IF(@@open_files_limit < 5000, 2000, @@global.table_definition_cache);
+
+
+
+
+
+

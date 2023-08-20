@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+
+SET sql_mode = default;
+
+
+
+
+
+
+
+connection master;
+
+CREATE TABLE t1 (a INT, b INT);
+GET DIAGNOSTICS @var1 = NUMBER;
+INSERT INTO t1 VALUES (@var1, 0), (@var1, 0);
+
+DELIMITER |;
+CREATE PROCEDURE p1()
+LANGUAGE SQL
+BEGIN
+  DECLARE count INT;
+  UPDATE t1 SET b = 2 WHERE a = 0;
+  GET DIAGNOSTICS count = ROW_COUNT;
+  INSERT INTO t1 VALUES (1, count);
+END|
+DELIMITER ;|
+
+CALL p1();
+
+
+
+connection slave;
+
+SELECT * FROM t1 ORDER BY a;
+
+connection master;
+
+
+
+
+DROP TABLE t1;
+DROP PROCEDURE p1;
+
+
+
+

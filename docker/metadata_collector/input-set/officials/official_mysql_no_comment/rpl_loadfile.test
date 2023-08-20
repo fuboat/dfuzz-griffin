@@ -1,0 +1,117 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+let $file= $MYSQLTEST_VARDIR/tmp/bug_39701.data;
+
+
+
+
+disable_warnings;
+DROP TABLE IF EXISTS t1;
+enable_warnings;
+
+CREATE TABLE t1 (t text);
+DELIMITER |;
+CREATE PROCEDURE p(file varchar(4096)) 
+  BEGIN
+    INSERT INTO t1 VALUES (LOAD_FILE(file));
+  END|
+DELIMITER ;|
+
+
+connection slave;
+source include/stop_slave.inc;
+
+connection master;
+
+
+
+
+
+
+
+remove_file $file;
+
+
+
+connection slave;
+source include/start_slave.inc;
+
+connection master;
+
+
+
+
+
+
+let $diff_tables= master:t1, slave:t1;
+source include/diff_tables.inc;
+
+
+
+DROP TABLE t1;
+DROP PROCEDURE p;
+
+

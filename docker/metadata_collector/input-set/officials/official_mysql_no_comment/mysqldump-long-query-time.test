@@ -1,0 +1,91 @@
+
+
+
+
+SET @my_slow_query_log_file = @@GLOBAL.slow_query_log_file;
+SET @my_slow_query_log = @@GLOBAL.slow_query_log;
+SET GLOBAL slow_query_log_file = "mysqldump_long_query_time-slow.log";
+SET GLOBAL slow_query_log = ON;
+
+CREATE DATABASE mysqldump_long_query_time;
+USE mysqldump_long_query_time;
+
+
+
+
+
+let MYSQLD_DATADIR = `SELECT @@datadir`;
+
+
+open FILE, "$ENV{'MYSQLD_DATADIR'}/mysqldump_long_query_time-slow.log" or die;
+my @lines = <FILE>;
+foreach $line (@lines) {
+  if ($line =~ /^select/) {
+    print $line;
+  }
+}
+close FILE
+EOF
+
+
+
+
+
+SET @my_long_query_time = @@GLOBAL.long_query_time;
+SET GLOBAL long_query_time = 0;
+
+CREATE TABLE t1 (i int, c char(255));
+
+INSERT INTO t1 VALUES (0, lpad('a', 250, 'b'));
+INSERT INTO t1 SELECT i+1,c FROM t1;
+INSERT INTO t1 SELECT i+2,c FROM t1;
+INSERT INTO t1 SELECT i+4,c FROM t1;
+INSERT INTO t1 SELECT i+8,c FROM t1;
+INSERT INTO t1 SELECT i+16,c FROM t1;
+
+
+
+
+
+
+open FILE, "$ENV{'MYSQLD_DATADIR'}/mysqldump_long_query_time-slow.log" or die;
+my @lines = <FILE>;
+foreach $line (@lines) {
+  if ($line =~ /^select/) {
+    print $line;
+  }
+}
+close FILE
+EOF
+
+
+
+
+
+SET @@GLOBAL.long_query_time = @my_long_query_time;
+
+
+
+
+
+
+
+open FILE, "$ENV{'MYSQLD_DATADIR'}/mysqldump_long_query_time-slow.log" or die;
+my @lines = <FILE>;
+foreach $line (@lines) {
+  if ($line =~ /^select/) {
+    print $line;
+  }
+}
+close FILE
+EOF
+
+
+
+remove_file $MYSQLD_DATADIR/mysqldump_long_query_time-slow.log;
+
+DROP DATABASE mysqldump_long_query_time;
+
+SET @@GLOBAL.slow_query_log_file = @my_slow_query_log_file;
+SET @@GLOBAL.slow_query_log = @my_slow_query_log;
+SET @@GLOBAL.long_query_time = @my_long_query_time;

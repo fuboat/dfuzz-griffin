@@ -1,0 +1,315 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $HAVE_LINUX = `SELECT CONVERT(@@version_compile_os using latin1) IN ("Linux")`;
+if ($HAVE_LINUX)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+use Sys::MemInfo qw(totalmem freemem totalswap);
+my $dir = $ENV{'MYSQLTEST_VARDIR'};
+$total_mem=&totalmem/1024;
+my $filename="$dir/tmpfile.txt";
+open(my $fh, '>', $filename) or die "Could not open file '$filename' $!";
+print $fh "let \$total_mem = $total_mem\; \n";
+close $fh;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+if ($total_mem > $mem_size4G) {
+   
+}
+if ($total_mem <= $mem_size4G) {
+   
+}
+if ($total_mem < $mem_size1G) {
+   
+}
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Resizing redo log");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Starting to delete and rewrite redo log files.");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* New redo log files created");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Option innodb_dedicated_server is ignored ");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\D+.*  No argument was provided to 
+
+
+
+
+
+
+
+
+
+
+
+SELECT VARIABLE_VALUE AS INNODB_DEDICATED_SERVER
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_dedicated_server';
+
+SELECT VARIABLE_VALUE/(1024*1024) AS BUFFER_POOL_SIZE_IN_MB
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_buffer_pool_size';
+
+SELECT VARIABLE_VALUE/(1024*1024) AS LOG_CAPACITY_IN_MB
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_redo_log_capacity';
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+let $explicit_default_wait_counter=100000;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set @innodb_chunk_instance_product = @@global.innodb_buffer_pool_chunk_size/1024 * @@global.innodb_buffer_pool_instances;
+let $expected_innodb_buffer_pool_size = `select ROUND(ceil($calculated_buffer_pool_size/@innodb_chunk_instance_product) * @innodb_chunk_instance_product)`;
+
+
+
+if ($expected_innodb_buffer_pool_size > $mem_size128G) {
+   
+}
+if ($expected_innodb_buffer_pool_size <= $mem_size128G) {
+    
+}
+if ($expected_innodb_buffer_pool_size <= $mem_size8G) {
+   
+}
+if ($expected_innodb_buffer_pool_size < $mem_size1G) {
+   
+}
+let $expected_innodb_redo_log_capacity = `select $calculated_log_capacity`;
+
+
+
+SELECT VARIABLE_VALUE AS INNODB_DEDICATED_SERVER
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_dedicated_server';
+
+let $actual_innodb_buffer_pool_size = `select  ROUND(@@global.innodb_buffer_pool_size/1024,2)`;
+
+eval select $expected_innodb_buffer_pool_size = $actual_innodb_buffer_pool_size into @final_pool_size_result;
+
+
+select @final_pool_size_result;
+
+let $actual_innodb_redo_log_capacity = `select  ROUND(@@global.innodb_redo_log_capacity/1024,2)`;
+
+eval select $expected_innodb_redo_log_capacity = $actual_innodb_redo_log_capacity into @final_log_capacity_result;
+
+
+select @final_log_capacity_result;
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+SELECT VARIABLE_VALUE AS INNODB_DEDICATED_SERVER
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_dedicated_server';
+
+SELECT VARIABLE_VALUE/(1024*1024) AS BUFFER_POOL_SIZE_IN_MB
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_buffer_pool_size';
+
+let $actual_innodb_redo_log_capacity = `select  ROUND(@@global.innodb_redo_log_capacity/1024,2)`;
+
+eval select $expected_innodb_redo_log_capacity = $actual_innodb_redo_log_capacity into @final_log_capacity_result;
+
+
+select @final_log_capacity_result;
+
+
+
+let server_log= $MYSQLTEST_VARDIR/log/mysqld.1.err;
+let SEARCH_FILE= $server_log;
+let SEARCH_PATTERN= \\[Warning\\] .*MY-\\d+.* Option innodb_dedicated_server is ignored for innodb_buffer_pool_size;
+ 
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+let $explicit_default_wait_counter=100000;
+
+
+
+SELECT VARIABLE_VALUE AS INNODB_DEDICATED_SERVER
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_dedicated_server';
+
+let $actual_innodb_buffer_pool_size = `select  ROUND(@@global.innodb_buffer_pool_size/1024,2)`;
+
+eval select $expected_innodb_buffer_pool_size = $actual_innodb_buffer_pool_size into @final_pool_size_result;
+
+
+select @final_pool_size_result;
+
+SELECT VARIABLE_VALUE/(1024*1024) AS LOG_CAPACITY_IN_MB
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_redo_log_capacity';
+
+
+let server_log= $MYSQLTEST_VARDIR/log/mysqld.1.err;
+let SEARCH_FILE= $server_log;
+let SEARCH_PATTERN= \\[Warning\\] .*MY-\\d+.* Option innodb_dedicated_server is ignored for innodb_redo_log_capacity;
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+let $explicit_default_wait_counter=100000;
+
+
+
+select VARIABLE_VALUE as INNODB_DEDICATED_SERVER from performance_schema.global_variables where VARIABLE_NAME='innodb_dedicated_server';
+
+SELECT VARIABLE_VALUE AS INNODB_DEDICATED_SERVER
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_dedicated_server';
+
+SELECT VARIABLE_VALUE/(1024*1024) AS BUFFER_POOL_SIZE_IN_MB
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_buffer_pool_size';
+
+SELECT VARIABLE_VALUE/(1024*1024) AS LOG_CAPACITY_IN_MB
+  FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='innodb_redo_log_capacity';
+
+
+let server_log= $MYSQLTEST_VARDIR/log/mysqld.1.err;
+let SEARCH_FILE= $server_log;
+let SEARCH_PATTERN= \\[Warning\\] .*MY-\\d+.* Option innodb_dedicated_server is ignored for innodb_buffer_pool_size;
+
+let SEARCH_PATTERN= \\[Warning\\] .*MY-\\d+.* Option innodb_dedicated_server is ignored for innodb_redo_log_capacity;
+
+
+
+
+
+
+
+
+
+
+SET innodb_dedicated_server = 0;
+SELECT @@innodb_dedicated_server;
+
+
+SELECT local.innodb_dedicated_server;
+
+
+SET global innodb_dedicated_server = 0;
+SELECT @@global.innodb_dedicated_server;
+
+
+set session innodb_dedicated_server=1;
+SELECT @@innodb_dedicated_server;
+
+show global variables like 'innodb_dedicated_server';
+show session variables like 'innodb_dedicated_server';
+
+
+
+
+
+
+SELECT @@global.innodb_dedicated_server;
+select * from performance_schema.global_variables where variable_name='innodb_dedicated_server';
+select * from performance_schema.session_variables where variable_name='innodb_dedicated_server';
+
+
+
+
+
+set persist_only innodb_dedicated_server=off;
+

@@ -1,0 +1,115 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION=0;
+
+call mtr.add_suppression("An unexpected event sequence was detected by the IO thread");
+call mtr.add_suppression("GTID_LOG_EVENT .* is not expected in an event stream");
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE= InnoDB;
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+CREATE TABLE t2 (c1 INT) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (3);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+RESET MASTER;
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 1;
+
+
+
+
+DROP TABLE t1,t2;
+RESET MASTER;
+
+
+
+

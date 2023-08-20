@@ -1,0 +1,53 @@
+
+
+
+
+
+
+let $sql = RENAME TABLE;
+
+
+let $sql = $sql t1 to t1_new_name,;
+
+
+
+
+let $sql = $sql t3 to ndb_ddl_test2.t3,;
+
+
+let $sql = $sql t4 to ndb_ddl_test2.t4_new_name;
+
+eval $sql;
+
+
+
+
+USE ndb_ddl_test;
+
+RENAME TABLE t5 to t50, t2 to t2;
+
+
+
+
+USE ndb_ddl_test;
+SHOW CREATE TABLE t2;
+SHOW CREATE TABLE t5;
+RENAME TABLE t2 to t2_temp_name, t5 to t2, t2_temp_name to t5;
+
+SHOW CREATE TABLE t2;
+SHOW CREATE TABLE t5;
+
+
+
+
+
+USE ndb_ddl_test;
+
+RENAME TABLE t5 to t50, t50 to t500, t500 to t2;
+
+SHOW CREATE TABLE t2;
+SHOW CREATE TABLE t5;
+
+
+
+

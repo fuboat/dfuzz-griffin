@@ -1,0 +1,189 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE USER 'rpl_user' IDENTIFIED BY '';
+GRANT ALL PRIVILEGES ON *.* TO 'rpl_user';
+FLUSH PRIVILEGES;
+SET sql_log_bin=1;
+
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE USER 'rpl_user' IDENTIFIED BY '';
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'rpl_user';
+FLUSH PRIVILEGES;
+SET sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+DROP USER 'rpl_user';
+SET sql_log_bin=1;
+
+
+
+
+SET sql_log_bin=0;
+DROP USER 'rpl_user';
+SET sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin = 0;
+call mtr.add_suppression("The source .* for channel 'ch1_3' has joined the group .*, and so added its entry into replication_asynchronous_connection_failover table.");
+call mtr.add_suppression("The master's UUID has changed, although this should not happen unless you have changed it manually.*");
+call mtr.add_suppression("The source .* has lost quorum, and so channel 'ch1_3' connected to it will be stopped.*");
+call mtr.add_suppression("The source .* does not have quorum, and so connection will be killed for channel 'ch1_3'. Check for errors in its error log.");
+call mtr.add_suppression("The source (.*) does not belong to the group majority, .*");
+call mtr.add_suppression("The group .* for the channel .* has been removed, and so removed its entry from replication_asynchronous_connection_failover_managed and all the group members from replication_asynchronous_connection_failover table.");
+call mtr.add_suppression("The group .* for the channel .* has been added, and so added its entry in replication_asynchronous_connection_failover_managed and source to replication_asynchronous_connection_failover table.");
+call mtr.add_suppression("The Monitor IO thread failed to connect to the source .* for channel 'ch1_3', thence it will try to connect to another source.");
+call mtr.add_suppression("The .* thread failed to detect if the source belongs to the group majority on the source .* for channel.*");
+SET SESSION sql_log_bin = 1;
+
+

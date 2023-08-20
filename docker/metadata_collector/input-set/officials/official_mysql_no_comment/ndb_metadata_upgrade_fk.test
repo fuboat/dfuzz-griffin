@@ -1,0 +1,214 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $mysqld_name=mysqld.1.1;
+
+
+connection server2;
+
+let $mysqld_name=mysqld.2.1;
+
+
+
+connection server1;
+
+SHOW CREATE TABLE parent;
+
+SELECT * FROM parent;
+
+
+INSERT INTO parent VALUES (3, 30);
+
+DELETE FROM parent WHERE c1 = 1;
+
+SELECT * FROM parent;
+
+
+query_vertical
+SELECT * FROM information_schema.referential_constraints
+  WHERE constraint_schema='test'
+    AND table_name='child'
+  ORDER BY constraint_name ASC;
+SHOW CREATE TABLE child;
+
+SELECT * FROM child;
+
+
+INSERT INTO child VALUES (3, 30);
+
+INSERT INTO child VALUES (4, 40);
+
+SELECT * FROM child;
+
+
+query_vertical
+SELECT * FROM information_schema.referential_constraints
+  WHERE constraint_schema='test'
+    AND table_name='self_ref'
+  ORDER BY constraint_name ASC;
+SHOW CREATE TABLE self_ref;
+
+SELECT * FROM self_ref;
+
+
+INSERT INTO self_ref VALUES (3, 2);
+
+INSERT INTO self_ref VALUES (4, 5);
+DELETE FROM self_ref WHERE c1 = 1;
+
+SELECT * FROM self_ref;
+
+
+DROP TABLE child;
+DROP TABLE parent;
+DROP TABLE self_ref;
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE parent;
+
+SELECT * FROM parent;
+
+
+INSERT INTO parent VALUES (3, 30);
+
+DELETE FROM parent WHERE c1 = 1;
+
+SELECT * FROM parent;
+
+
+SHOW CREATE TABLE child;
+query_vertical
+SELECT * FROM information_schema.referential_constraints
+  WHERE constraint_schema='test'
+    AND table_name='child'
+  ORDER BY constraint_name ASC;
+
+SELECT * FROM child;
+
+
+INSERT INTO child VALUES (3, 30);
+
+INSERT INTO child VALUES (4, 40);
+
+SELECT * FROM child;
+
+
+SHOW CREATE TABLE self_ref;
+query_vertical
+SELECT * FROM information_schema.referential_constraints
+  WHERE constraint_schema='test'
+    AND table_name='self_ref'
+  ORDER BY constraint_name ASC;
+
+SELECT * FROM self_ref;
+
+
+INSERT INTO self_ref VALUES (3, 2);
+
+INSERT INTO self_ref VALUES (4, 5);
+DELETE FROM self_ref WHERE c1 = 1;
+
+SELECT * FROM self_ref;
+
+DROP TABLE child;
+DROP TABLE parent;
+DROP TABLE self_ref;
+
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE child;
+SHOW CREATE TABLE parent;
+
+
+SELECT * FROM parent;
+
+SELECT * FROM child;
+
+
+query_vertical
+SELECT * FROM information_schema.referential_constraints
+  WHERE constraint_schema='test'
+    AND table_name='child'
+  ORDER BY constraint_name ASC;
+
+INSERT INTO parent VALUES (3, 30);
+
+DELETE FROM parent WHERE c1 = 1;
+INSERT INTO child VALUES (3, 30);
+
+INSERT INTO child VALUES (4, 40);
+
+
+SELECT * FROM parent;
+
+SELECT * FROM child;
+
+
+DROP TABLE child;
+DROP TABLE parent;
+DROP TABLE self_ref;
+
+

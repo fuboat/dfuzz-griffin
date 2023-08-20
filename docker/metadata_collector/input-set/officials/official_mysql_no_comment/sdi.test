@@ -1,0 +1,496 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $MYSQLD_BASEDIR= `select @@basedir`;
+let $START_PAGE_SIZE= `select @@innodb_page_size`;
+let $LOG_CAPACITY= `select @@innodb_redo_log_capacity`;
+
+
+let $MYSQLD_DATADIR = $MYSQL_TMP_DIR/datadir;
+
+
+let BOOTSTRAP_SQL=$MYSQL_TMP_DIR/boot.sql;
+
+
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test;
+EOF
+
+
+let NEW_CMD = $MYSQLD 
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+CREATE TABLE t2 (a INT PRIMARY KEY, b BLOB);
+CREATE TABLE t3 (a INT PRIMARY KEY, b SMALLINT, c TEXT, d JSON, UNIQUE KEY k1(b), KEY k2(b, c(20)));
+CREATE TABLE t4 (a INT PRIMARY KEY, b TINYINT, c MEDIUMINT, d BIGINT);
+CREATE TABLE t5 (a INT NOT NULL, b INT NOT NULL, PRIMARY KEY(a,b), c DECIMAL(5,2), d FLOAT(7,4), e DOUBLE);
+create table `t6` (
+  `c0291` char(140) not null,
+  `c0292` int(10) unsigned zerofill not null,
+  `c0293` time(3) default null,
+  `c0294` int(11) not null,
+  `c0295` binary(1) not null,
+  `c0296` datetime(6) not null,
+  `c0297` date default null,
+  `c0298` mediumtext not null,
+  `c0299` int(10) unsigned zerofill not null,
+  `c0300` decimal(54,6) not null,
+  primary key (`c0296`,`c0298`(186)),
+  unique key `i0002` (`c0294`),
+  unique key `i0005` (`c0298`(102)),
+  unique key `i0007` (`c0299`,`c0292`,`c0297`),
+  unique key `i0008` (`c0296`,`c0293`),
+  unique key `i0001` (`c0297`,`c0298`(240),`c0296`,`c0293`,`c0294`),
+  unique key `i0004` (`c0296`,`c0295`,`c0293`,`c0291`(95),`c0298`(215)),
+  key `i0003` (`c0296`,`c0291`(26)),
+  key `i0006` (`c0297`,`c0296`,`c0293`,`c0294`),
+  key `i0009` (`c0299`,`c0292`,`c0300`) using btree
+) engine=innodb default charset=latin1 row_format=compact;
+
+CREATE TABLE t7(
+	a TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	b INT NOT NULL DEFAULT '123',
+	c TIMESTAMP NOT NULL DEFAULT '2000-01-01 00:00:00'
+) ROW_FORMAT=REDUNDANT ENGINE=InnoDB;
+
+CREATE TABLESPACE ts1 ADD DATAFILE 'ts1.ibd';
+CREATE TABLE t8(fld1 INT NOT NULL PRIMARY KEY) TABLESPACE=ts1 ENGINE=InnoDB;
+CREATE TABLE t9(fld1 INT NOT NULL, fld2 INT AS (fld1) VIRTUAL, KEY(fld2),
+                FOREIGN KEY(fld1) REFERENCES t8(fld1) ON UPDATE CASCADE) TABLESPACE=ts1 ENGINE=InnoDB;
+
+CREATE TABLE t10(a INT PRIMARY KEY, b JSON, c BLOB, d LONGBLOB, e MEDIUMBLOB, f TINYBLOB);
+
+CREATE TABLE t11 (a INT, b INT, c INT GENERATED ALWAYS AS(a+b), h VARCHAR(10),
+j INT, m INT  GENERATED ALWAYS AS(b + x), n VARCHAR(10),
+p VARCHAR(20) GENERATED ALWAYS AS(CONCAT(n, y)),
+x INT, y CHAR(20), z INT, INDEX idx1(c), INDEX idx2 (m), INDEX idx3(p)) ENGINE=InnoDB;
+
+CREATE TABLE t12 (
+    id INT NOT NULL,
+    store_id INT NOT NULL,
+    x INT GENERATED ALWAYS AS (id + store_id)
+) ENGINE=InnoDB
+PARTITION BY RANGE (store_id) (
+    PARTITION p0 VALUES LESS THAN (6),
+    PARTITION p1 VALUES LESS THAN (11),
+    PARTITION p2 VALUES LESS THAN (16),
+    PARTITION p3 VALUES LESS THAN (21)
+);
+
+CREATE TABLE t13 (
+  FTS_DOC_ID BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  id int(10) not null ,
+  first_name varchar(50) NOT NULL,
+  last_name varchar(50) NOT NULL,
+  PRIMARY KEY (FTS_DOC_ID),
+  UNIQUE KEY idx_1 (first_name, last_name),
+  FULLTEXT KEY `idx_2` (first_name)
+) ENGINE=InnoDB;
+
+CREATE TABLE t14 (
+  i int(10) unsigned not null auto_increment primary key,
+  a varchar(255) not null,
+  FULLTEXT KEY (a)
+) ENGINE = INNODB;
+
+create table t15 (c1 int, c2 geometry not null SRID 0, spatial index (c2)) engine=innodb;
+
+CREATE TABLE t16 (
+        a INT,
+        b INT,
+        c INT,
+        d INT,
+        e INT,
+        f INT,
+        PRIMARY KEY (a),
+        INDEX i1 (b),
+        INDEX i2 (c),
+        INDEX i3 (d),
+        INDEX i4 (e)
+) ENGINE=INNODB TABLESPACE=`innodb_system`;
+
+SET GLOBAL innodb_file_per_table=OFF;
+
+CREATE TABLE t17(
+        c1 iNT AUTO_INCREMENT PRIMARY KEY) ENGINE=InnoDB;
+
+SET GLOBAL innodb_file_per_table=default;
+
+SET NAMES UTF8;
+CREATE TABLE t18(హి  INT, శరెెనిక BLOB);
+
+
+
+
+
+
+
+
+
+CREATE TABLE t18_ (a INT NOT NULL, b INT)
+    PARTITION BY RANGE (a) PARTITIONS 3 SUBPARTITION BY KEY (b) (
+        PARTITION p1 VALUES LESS THAN (200) (
+            SUBPARTITION p11,
+            SUBPARTITION p12,
+            SUBPARTITION p13),
+        PARTITION p2 VALUES LESS THAN (600) (
+            SUBPARTITION p21,
+            SUBPARTITION p22,
+            SUBPARTITION p23),
+        PARTITION p3 VALUES LESS THAN (1800) (
+            SUBPARTITION p31,
+            SUBPARTITION p32,
+            SUBPARTITION p33));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+ALTER TABLE t1 ADD COLUMN b INT;
+
+
+ALTER TABLE t2 ADD INDEX k1(b(10));
+
+
+ALTER TABLE t3 DROP INDEX k2;
+
+
+ALTER TABLE t4 DROP COLUMN d;
+
+
+ALTER TABLE t10 CHANGE a pk INT;
+
+
+ALTER TABLE t11 DROP COLUMN m;
+
+
+CREATE TABLE t19(a INT) TABLESPACE=`ts1`;
+CREATE TABLE t20(a INT, b INT) TABLESPACE=`ts1`;
+DROP TABLE t19;
+DROP TABLE t20;
+
+
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+
+
+if ($MTR_RECORD == 0) {
+
+}
+
+
+
+if ($MTR_RECORD == 1) {
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Operating system error number 2 in a file operation.");
+call mtr.add_suppression("The error means the system cannot find the path specified.");
+call mtr.add_suppression("Cannot open datafile for read-only:");
+call mtr.add_suppression("Cannot calculate statistics for table .* because the \.ibd file is missing");
+call mtr.add_suppression("Tablespace .*, name 'ts1', file 'ts1.ibd' is missing!");
+call mtr.add_suppression("Cannot find tablespace for 'ts1' in the tablespace memory cache");
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+CREATE TABLESPACE ts1 ADD DATAFILE 'ts1.ibd';
+CREATE DATABASE sdi;
+
+CREATE TABLE sdi.t1(i int) TABLESPACE ts1;
+
+
+
+
+
+
+
+
+
+
+ALTER TABLE sdi.t1 ADD COLUMN j INT;
+
+ALTER TABLE sdi.t1 RENAME COLUMN i to j;
+
+ALTER TABLESPACE ts1 RENAME to ts2;
+SHOW WARNINGS;
+DROP DATABASE sdi;
+DROP TABLESPACE ts1;

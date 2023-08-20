@@ -1,0 +1,223 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+echo 
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+echo 
+
+
+
+
+echo 
+Mysqlx.Connection.CapabilitiesGet {
+}
+
+
+echo 
+echo 
+echo 
+
+
+echo send/receive;
+expecterror 0, CR_SERVER_GONE_ERROR;
+Mysqlx.Connection.CapabilitiesGet {
+}
+expecterror 0, CR_SERVER_GONE_ERROR;
+
+
+
+
+
+
+expecterror CR_SERVER_GONE_ERROR;
+Mysqlx.Connection.CapabilitiesGet {
+}
+
+echo 
+expecterror CR_SERVER_GONE_ERROR;
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+echo 
+
+
+
+echo 
+
+echo 
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+echo 
+
+
+
+
+echo 
+
+
+
+echo 
+
+
+echo 
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_connect_timeout = 4;
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+
+
+
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+
+
+
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_connect_timeout = 2;
+
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+
+SET GLOBAL mysqlx_connect_timeout = 4;
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -u x_root 
+  -v%SESSION_CLOSE_SCENARIO%=Session_reset
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_connect_timeout = DEFAULT;
+

@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+
+
+select @@global.innodb_ft_total_cache_size;
+
+select @@session.innodb_ft_total_cache_size;
+show global variables like 'innodb_ft_total_cache_size';
+show session variables like 'innodb_ft_total_cache_size';
+
+select * from performance_schema.global_variables where variable_name='innodb_ft_total_cache_size';
+select * from performance_schema.session_variables where variable_name='innodb_ft_total_cache_size';
+
+
+
+
+
+
+set global innodb_ft_total_cache_size=1;
+
+set session innodb_ft_total_cache_size=1;
+

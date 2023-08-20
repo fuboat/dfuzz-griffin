@@ -1,0 +1,398 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let MYSQLD_BASEDIR= `SELECT @@basedir`;
+let MYSQLD_DATADIR= `SELECT @@datadir`;
+let SEARCH_FILE= $MYSQLTEST_VARDIR/log/my_restart.err;
+call mtr.add_suppression("Unable to read tablespace .* page no .* into the buffer pool after 100 attempts");
+call mtr.add_suppression("innodb_checksum_algorithm is set to");
+
+SET GLOBAL innodb_file_per_table=on;
+
+
+
+CREATE TABLE tab1 (pk INTEGER NOT NULL PRIMARY KEY,
+linestring_key GEOMETRY NOT NULL,
+linestring_nokey GEOMETRY NOT NULL)
+ENGINE=InnoDB ;
+
+INSERT INTO tab1 (pk, linestring_key, linestring_nokey)
+VALUES (1, ST_GeomFromText('POINT(10 10) '), ST_GeomFromText('POINT(10 10) '));
+
+
+CREATE INDEX linestring_index ON tab1(linestring_nokey(5));
+
+ALTER TABLE tab1 ADD  KEY (linestring_key(5));
+
+
+CREATE TABLE tab2(col_1 CHAR (255) ,
+col_2 VARCHAR (255), col_3 longtext,
+col_4 longtext,col_5 longtext,
+col_6 longtext , col_7 int )
+engine = innodb row_format=compressed key_block_size=4;
+
+CREATE INDEX idx1 ON tab2(col_3(10));
+CREATE INDEX idx2 ON tab2(col_4(10));
+CREATE INDEX idx3 ON tab2(col_5(10));
+
+
+SET @col_1 = repeat('a', 5);
+SET @col_2 = repeat('b', 20);
+SET @col_3 = repeat('c', 100);
+SET @col_4 = repeat('d', 100);
+SET @col_5 = repeat('e', 100);
+SET @col_6 = repeat('f', 100);
+
+
+let $i = 5;
+while ($i) {
+ eval INSERT INTO tab2(col_1,col_2,col_3,col_4,col_5,col_6,col_7)
+ VALUES (@col_1,@col_2,@col_3,@col_4,@cl_5,@col_6,$i);
+ dec $i;
+}
+
+
+SELECT * FROM tab2 ORDER BY col_7;
+
+
+
+
+
+
+
+
+perl;
+foreach (glob("$ENV{MYSQLD_DATADIR}/*/*.ibd")) {
+	system("$ENV{INNOCHECKSUM} 
+}
+EOF
+
+
+
+
+
+INSERT INTO tab1 (pk, linestring_key, linestring_nokey)
+VALUES (2, ST_GeomFromText('LINESTRING(10 10,20 20,30 30)'), ST_GeomFromText('LINESTRING(10 10,20 20,30 30)'));
+
+
+SET @col_1 = repeat('a', 5);
+SET @col_2 = repeat('b', 20);
+SET @col_3 = repeat('c', 100);
+SET @col_4 = repeat('d', 100);
+SET @col_5 = repeat('e', 100);
+SET @col_6 = repeat('f', 100);
+
+
+let $i = 6;
+eval INSERT INTO tab2(col_1,col_2,col_3,col_4,col_5,col_6,col_7)
+VALUES (@col_1,@col_2,@col_3,@col_4,@cl_5,@col_6,$i);
+
+
+SELECT pk,ST_AsText(linestring_key),ST_AsText(linestring_nokey)
+FROM tab1 ORDER BY pk;
+
+
+SELECT * FROM tab2 ORDER BY col_7;
+
+
+
+
+
+
+
+
+perl;
+foreach (glob("$ENV{MYSQLD_DATADIR}/*/*.ibd")) {
+	system("$ENV{INNOCHECKSUM} 
+}
+EOF
+
+
+
+
+
+
+INSERT INTO tab1 (pk, linestring_key, linestring_nokey)
+VALUES (3, ST_GeomFromText('POLYGON((0 0,5 5,10 10,15 15,0 0),(10 10,20 20,30 30,40 40,10 10))'),
+ST_GeomFromText('POLYGON((0 0,5 5,10 10,15 15,0 0),(10 10,20 20,30 30,40 40,10 10))'));
+
+
+SET @col_1 = repeat('g', 5);
+SET @col_2 = repeat('h', 20);
+SET @col_3 = repeat('i', 100);
+SET @col_4 = repeat('j', 100);
+SET @col_5 = repeat('k', 100);
+SET @col_6 = repeat('l', 100);
+
+
+let $i = 7;
+eval INSERT INTO tab2(col_1,col_2,col_3,col_4,col_5,col_6,col_7)
+VALUES (@col_1,@col_2,@col_3,@col_4,@cl_5,@col_6,$i);
+
+
+
+SELECT pk,ST_AsText(linestring_key),ST_AsText(linestring_nokey)
+FROM tab1 ORDER BY pk;
+
+
+SELECT * FROM tab2 ORDER BY col_7;
+
+
+
+
+
+
+
+
+
+perl;
+foreach (glob("$ENV{MYSQLD_DATADIR}/undo*")) {
+	system("$ENV{INNOCHECKSUM} 
+}
+foreach (glob("$ENV{MYSQLD_DATADIR}/*/*.ibd")) {
+	system("$ENV{INNOCHECKSUM} 
+}
+EOF
+
+let $restart_parameters = restart: 
+
+
+
+INSERT INTO tab1 (pk, linestring_key, linestring_nokey)
+VALUES (4, ST_GeomFromText('MULTIPOINT(0 0,5 5,10 10,20 20) '), ST_GeomFromText('MULTIPOINT(0 0,5 5,10 10,20 20) '));
+
+
+SET @col_1 = repeat('m', 5);
+SET @col_2 = repeat('n', 20);
+SET @col_3 = repeat('o', 100);
+SET @col_4 = repeat('p', 100);
+SET @col_5 = repeat('q', 100);
+SET @col_6 = repeat('r', 100);
+
+
+let $i = 8;
+eval INSERT INTO tab2(col_1,col_2,col_3,col_4,col_5,col_6,col_7)
+VALUES (@col_1,@col_2,@col_3,@col_4,@cl_5,@col_6,$i);
+
+
+
+SELECT pk,ST_AsText(linestring_key),ST_AsText(linestring_nokey)
+FROM tab1 ORDER BY pk;
+
+
+SELECT * FROM tab2 ORDER BY col_7;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+use strict;
+use warnings;
+use File::Copy;
+my $dir = $ENV{'MYSQLTEST_VARDIR'} or die $!;
+my $datadir=$ENV{'MYSQLD_DATADIR'};
+$datadir =~ s/\\/\//g;
+opendir(DIR, $dir) or die $!;
+my $file= 'dump.txt';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $!;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $!;
+while(<IN_FILE>)
+{
+ 
+ 
+ 
+  unless (/Inode page/) {
+   s/\\/\//g;
+   s/$datadir/MYSQLD_DATADIR/g;
+   s/\s*[1-9][0-9]*\s*/
+   s/\s+0\s+/0/g;
+   print OUT_FILE;
+ }
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+closedir(DIR);
+EOF
+
+
+cat_file $MYSQLTEST_VARDIR/tmp/dump.txt;
+
+
+
+
+
+
+
+
+
+
+perl;
+use strict;
+use warnings;
+use File::Copy;
+my $dir = $ENV{'MYSQLTEST_VARDIR'};
+my $datadir=$ENV{'MYSQLD_DATADIR'};
+$datadir =~ s/\\/\//g;
+opendir(DIR, $dir) or die $!;
+my $file= 'dump.txt';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $!;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $!;
+while(<IN_FILE>)
+{
+ 
+ 
+ 
+ unless (/Inode page/) {
+   s/\\/\//g;
+   s/$datadir/MYSQLD_DATADIR/g;
+   s/\s*[1-9][0-9]*\s*/
+   s/\s+0\s+/0/g;
+   print OUT_FILE;
+ }
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+closedir(DIR);
+EOF
+
+
+cat_file $MYSQLTEST_VARDIR/tmp/dump.txt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Error: Unable to seek to necessary offset: Invalid argument;
+
+
+
+
+let SEARCH_PATTERN= Error: Unable to seek to necessary offset: Invalid argument;
+
+
+
+
+let SEARCH_PATTERN= Error: Unable to seek to necessary offset: Invalid argument;
+
+
+
+
+let SEARCH_PATTERN= Error: Unable to seek to necessary offset: Invalid argument;
+
+
+
+
+
+
+let SEARCH_PATTERN= Incorrect unsigned integer value: '18446744073709551616';
+
+
+
+
+let SEARCH_PATTERN= Incorrect unsigned integer value: '18446744073709551616';
+
+
+
+
+let SEARCH_PATTERN= Incorrect unsigned integer value: '18446744073709551616';
+
+
+
+
+let SEARCH_PATTERN= Incorrect unsigned integer value: '18446744073709551616';
+
+
+
+
+let SEARCH_PATTERN= Incorrect unsigned integer value: '18446744073709551616';
+
+
+
+
+let SEARCH_PATTERN= Incorrect unsigned integer value: '18446744073709551616';
+
+
+
+
+let SEARCH_PATTERN= Incorrect unsigned integer value: '18446744073709551616';
+
+
+
+
+let SEARCH_PATTERN= Incorrect unsigned integer value: '18446744073709551616';
+
+
+
+
+
+
+
+
+DROP TABLE tab1;
+DROP TABLE tab2;
+SET GLOBAL innodb_file_per_table=default;

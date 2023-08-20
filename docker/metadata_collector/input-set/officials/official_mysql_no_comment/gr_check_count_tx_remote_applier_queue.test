@@ -1,0 +1,128 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin=0;
+CREATE TABLE test.t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+SET SESSION sql_log_bin=1;
+
+
+
+
+
+INSERT INTO test.t1 VALUES (1);
+
+
+
+
+
+
+
+
+SET @debug_group_replication_recovery_complete_at= @@GLOBAL.group_replication_recovery_complete_at;
+
+
+SET SESSION sql_log_bin=0;
+CREATE TABLE test.t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+SET SESSION sql_log_bin=1;
+
+
+SET @@global.group_replication_recovery_complete_at= "transactions_certified";
+
+
+
+LOCK TABLE test.t1 READ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+insert into test.t1 values(100);
+insert into test.t1 values(102);
+
+
+
+
+
+
+
+unlock tables;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_recovery_complete_at= @debug_group_replication_recovery_complete_at;
+
+
+
+DROP TABLE test.t1;
+

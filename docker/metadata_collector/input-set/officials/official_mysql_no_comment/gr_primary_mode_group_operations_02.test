@@ -1,0 +1,84 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER 'group_rpl_user1' IDENTIFIED BY '';
+
+CREATE USER 'group_rpl_user2' IDENTIFIED BY '';
+GRANT GROUP_REPLICATION_ADMIN ON *.* TO 'group_rpl_user2';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode();
+
+
+SELECT group_replication_switch_to_single_primary_mode();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_switch_to_single_primary_mode();
+
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode();
+
+
+
+
+
+
+
+
+
+DROP USER group_rpl_user1;
+DROP USER group_rpl_user2;
+
+
+

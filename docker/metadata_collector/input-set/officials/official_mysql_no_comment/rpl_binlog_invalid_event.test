@@ -1,0 +1,24 @@
+
+
+
+CREATE TABLE t1(c1 VARCHAR(10240)) ENGINE = INNODB;
+
+
+BEGIN;
+
+
+
+eval INSERT INTO t1 VALUES("$value");
+
+
+COMMIT;
+
+
+
+INSERT INTO t1 VALUES(1);
+
+
+
+DROP TABLE t1;
+
+

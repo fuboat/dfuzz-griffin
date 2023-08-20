@@ -1,0 +1,30 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (i INT, j JSON);
+
+INSERT INTO t VALUES (1, '{"name": "strawberry", "price": 1}');
+
+
+UPDATE t SET j= JSON_REPLACE(j, '$.name', "apple");
+
+
+
+
+
+DROP TABLE t;
+
+

@@ -1,0 +1,44 @@
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT);
+INSERT INTO t1 VALUES(1);
+
+
+BEGIN;
+INSERT INTO t1 VALUES(2);
+
+SET GLOBAL innodb_log_flush_now = ON;
+
+
+
+
+
+
+
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/my_restart.err;
+let SEARCH_PATTERN= MY-013023;
+
+
+
+
+let $restart_parameters = "restart: 
+
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/my_restart.err;
+let SEARCH_PATTERN= MY-013012;
+
+
+
+
+
+let $restart_parameters = "restart:";
+
+DROP TABLE t1;

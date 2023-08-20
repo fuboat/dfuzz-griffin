@@ -1,0 +1,76 @@
+
+
+
+
+
+connection slave;
+
+
+
+connection master;
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+
+
+BEGIN;
+INSERT INTO t1 VALUES (1),(2),(3),(4),(5),(6),(7),(8),(9),(10);
+COMMIT;
+
+
+flush logs;
+
+
+create table raw_data(txt varchar(1000));
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+
+select replace(txt, '\r', '') from raw_data where txt like '%
+
+drop table raw_data;
+
+
+INSERT INTO t1 SELECT a+10 FROM t1;
+INSERT INTO t1 SELECT a+20 FROM t1;
+INSERT INTO t1 SELECT a+40 FROM t1;
+
+UPDATE t1 SET a = a+1;
+UPDATE t1 SET a = a+1;
+UPDATE t1 SET a = a+1;
+UPDATE t1 SET a = a+1;
+UPDATE t1 SET a = a+1;
+
+
+
+
+DELETE FROM t1 WHERE a > 390;
+
+
+
+
+
+
+
+connection slave;
+
+
+SELECT count(*) from t1;
+source include/check_slave_is_running.inc;
+
+connection master;
+DROP TABLE t1;
+
+
+
+connection master;
+
+
+

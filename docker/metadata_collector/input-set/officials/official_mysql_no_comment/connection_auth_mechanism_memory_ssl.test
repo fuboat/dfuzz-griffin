@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Login_ok	REQUIRED	plain	xuser_ssl	pass;
+callmacro Login_ok	REQUIRED	memory	xuser_ssl	pass;
+callmacro Login_failed	DISABLED	memory	xuser_ssl	pass;
+EOF
+
+CREATE USER xuser_ssl@localhost
+  IDENTIFIED WITH 'mysql_native_password' BY 'pass'
+  REQUIRE SSL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+  
+  
+
+
+
+
+
+
+DROP USER xuser_ssl@localhost;
+

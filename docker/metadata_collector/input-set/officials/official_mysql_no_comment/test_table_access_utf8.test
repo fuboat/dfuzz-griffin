@@ -1,0 +1,78 @@
+
+
+SET NAMES "utf8mb4";
+
+INSTALL COMPONENT 'file://component_test_table_access';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT HEX('∀p∊ℙ');
+SELECT HEX('∃s∊ℚ');
+SELECT HEX('∃s∊𝕊');
+SELECT HEX('s(p)≎⊤');
+
+CREATE SCHEMA `∀p∊ℙ`;
+
+show databases;
+
+CREATE TABLE `∀p∊ℙ`.`∃s∊ℚ`(`s(p)≎⊤` VARCHAR(255) CHARACTER SET `utf8mb4`);
+
+CREATE TABLE `∀p∊ℙ`.`∃s∊𝕊`(`s(p)≎⊤` VARCHAR(255) CHARACTER SET `utf8mb4`);
+
+use `∀p∊ℙ`;
+
+show tables;
+
+show create table `∃s∊ℚ`;
+
+show create table `∃s∊𝕊`;
+
+SELECT * FROM `∀p∊ℙ`.`∃s∊ℚ`;
+
+SELECT * FROM `∀p∊ℙ`.`∃s∊𝕊`;
+
+SELECT test_table_access_driver("MATH-INSERT-UTF8MB3");
+
+SELECT * FROM `∀p∊ℙ`.`∃s∊ℚ`;
+TRUNCATE TABLE `∀p∊ℙ`.`∃s∊ℚ`;
+
+SELECT * FROM `∀p∊ℙ`.`∃s∊ℚ`;
+
+SELECT test_table_access_driver("MATH-INSERT-UTF8MB4");
+
+SELECT * FROM `∀p∊ℙ`.`∃s∊𝕊`;
+TRUNCATE TABLE `∀p∊ℙ`.`∃s∊𝕊`;
+
+SELECT * FROM `∀p∊ℙ`.`∃s∊𝕊`;
+
+
+
+
+
+
+
+SELECT * FROM `∀p∊ℙ`.`∃s∊ℚ`;
+
+SELECT * FROM `∀p∊ℙ`.`∃s∊𝕊`;
+
+DROP TABLE `∀p∊ℙ`.`∃s∊ℚ`;
+DROP TABLE `∀p∊ℙ`.`∃s∊𝕊`;
+DROP SCHEMA `∀p∊ℙ`;
+
+UNINSTALL COMPONENT 'file://component_test_table_access';
+

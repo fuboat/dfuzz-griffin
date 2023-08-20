@@ -1,0 +1,1682 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create user updatecruduser@localhost identified by 'updatecruduser';
+grant all on *.* to updatecruduser@localhost;
+
+
+
+
+
+
+
+ DROP SCHEMA if EXISTS mysqlxplugin;
+ CREATE SCHEMA mysqlxplugin DEFAULT CHARSET='utf8';
+ USE mysqlxplugin;
+
+ CREATE TABLE categories (
+ CategoryID int NOT NULL AUTO_INCREMENT,
+ CategoryName varchar(100),
+ CategoryDescription varchar(200),
+ CategoryIMEI tinyint,
+ CategoryDecimal decimal(5,2),
+ CategoryBool bit(1),
+ PRIMARY key (CategoryID)
+ );
+
+ INSERT INTO categories(CategoryID, CategoryName, CategoryDescription, CategoryIMEI, CategoryDecimal,CategoryBool)
+ VALUES
+ (1,'Sports','Sports related category',1,235.15,true),
+ (2,'Entertaiment','Entertaiment related category',2,235.15,false),
+ (3, 'Home','Home related category',3,235.15,true),
+ (4, 'Kitchen','Kitchen related category',4,235.15,false),
+ (5, 'Garden','Garden related category',5,535.15,true),
+ (6, 'Toys','Toys related category',6,635.15,false);
+
+
+
+ SET SQL_SAFE_UPDATES = 1;
+
+ SHOW STATUS like 'Mysqlx_crud_update';
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 1
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryName"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "SportsUpdate"
+        }
+      }
+    }
+  }
+}
+
+
+
+
+select * from mysqlxplugin.categories where CategoryID=1;
+SHOW STATUS like 'Mysqlx_crud_update';
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 1
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryIMEI"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_SINT
+        v_signed_int: 110
+      }
+    }
+  }
+}
+
+
+
+
+select * from mysqlxplugin.categories where CategoryID=1;
+SHOW STATUS like 'Mysqlx_crud_update';
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 1
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryDecimal"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE
+        v_double: 613.57
+      }
+    }
+  }
+}
+
+
+
+
+select * from mysqlxplugin.categories where CategoryID in (1,2);
+SHOW STATUS like 'Mysqlx_crud_update';
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 2
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryDescription"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+      	type: V_STRING
+       v_string{
+       	value: "\"Quotes\""
+        }
+      }
+    }
+  }
+}
+
+
+
+
+select * from mysqlxplugin.categories where CategoryID=2;
+SHOW STATUS like 'Mysqlx_crud_update';
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 2
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryName"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+      	type: V_NULL
+      }
+    }
+  }
+}
+
+
+
+
+select * from mysqlxplugin.categories where CategoryID in (2,3);
+SHOW STATUS like 'Mysqlx_crud_update';
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 2
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryDecimal"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+      	type: V_DOUBLE
+      	v_double: 999.99
+      }
+    }
+  }
+}
+
+
+
+
+select * from mysqlxplugin.categories where CategoryID != 2;
+SHOW STATUS like 'Mysqlx_crud_update';
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "in"
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 3
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 4
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryDecimal"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+      	type: V_DOUBLE
+      	v_double: -999.99
+      }
+    }
+  }
+}
+
+
+
+
+select * from mysqlxplugin.categories where CategoryID in (3,4);
+SHOW STATUS like 'Mysqlx_crud_update';
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 2
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryIMEI"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+      	type: V_DOUBLE
+      	v_double: 127
+      }
+    }
+  }
+}
+
+
+
+
+select * from mysqlxplugin.categories where CategoryID != 2;
+SHOW STATUS like 'Mysqlx_crud_update';
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "in"
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 4
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 5
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryIMEI"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+      	type: V_DOUBLE
+      	v_double: -128
+      }
+    }
+  }
+}
+
+
+
+
+select * from mysqlxplugin.categories where CategoryID in (4,5);
+SHOW STATUS like 'Mysqlx_crud_update';
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ USE mysqlxplugin;
+
+ SET SQL_SAFE_UPDATES = 0;
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "noschemalikethis"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "in"
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 4
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 5
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryIMEI"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+      	type: V_DOUBLE
+      	v_double: 101
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "notablelikethis"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "in"
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 4
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 5
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryIMEI"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+      	type: V_DOUBLE
+      	v_double: 101.02
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "in"
+      param {
+        type: IDENT
+        identifier {
+          name: "nocolumnname"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 4
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 5
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryIMEI"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+      	type: V_DOUBLE
+      	v_double: 101
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 4
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryDecimal"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_DOUBLE
+        v_double: 1000.00
+      }
+    }
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+             type: V_SINT
+             v_signed_int: 4
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryIMEI"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+      	type: V_DOUBLE
+      	v_double: -129
+      }
+    }
+  }
+
+
+}
+
+
+
+
+
+
+
+select * from mysqlxplugin.categories where CategoryID=4;
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "categories"
+    schema: "mysqlxplugin"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "CategoryID"
+        }
+      }
+      param {
+        type: LITERAL
+          literal {
+               type: V_SINT
+               v_signed_int: 4
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "CategoryIMEI"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+        literal {
+                type: V_DOUBLE
+                v_double: -99
+      }
+    }
+  }
+
+  operation {
+    source {
+      name: "CategoryDecimal"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+        literal {
+                type: V_DOUBLE
+                v_double: 501.11
+        }
+    }
+  }
+
+}
+
+
+select * from mysqlxplugin.categories where CategoryID=4;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ SET SQL_SAFE_UPDATES = 0;
+USE mysqlxcoll;
+INSERT INTO maincoll (doc) values ('{"_id": "1", "name": "Victor", "last_name": "Otero","amount": 4.99}');
+INSERT INTO maincoll (doc) values ('{"_id": "2", "name": "Gonzalo", "last_name": "Chrystens","amount": 120.57}');
+INSERT INTO maincoll (doc) values ('{"_id": "3", "name": "Abraham", "last_name": "Vega","amount": 74.56}');
+INSERT INTO maincoll (doc) values ('{"_id": "4", "name": "Jennifer", "last_name": "Leon","amount": 387.14}');
+INSERT INTO maincoll (doc) values ('{"_id": "5", "name": "Jhonny", "last_name": "Test","amount": 125.45}');
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "_id"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"xtest_>\""
+        }
+      }
+    }
+  }
+}
+
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<"
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "_id"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"xtest_<\""
+        }
+      }
+    }
+  }
+}
+
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<="
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "_id"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"xtest_<=\""
+        }
+      }
+    }
+  }
+}
+
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">="
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "_id"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"4"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"xtest_>=\""
+        }
+      }
+    }
+  }
+}
+
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "_id"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "last_name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"xtest_!=\""
+        }
+      }
+    }
+  }
+}
+
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "_id"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"0"}
+        }
+      }
+    }
+  }
+  limit {
+    row_count: 1
+  }
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "_id"
+      }
+    }
+    direction: DESC
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "last_name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"Limit1OrderDesc\""
+        }
+      }
+    }
+  }
+}
+
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "_id"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"0"}
+        }
+      }
+    }
+  }
+  limit {
+    row_count: 2
+  }
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "_id"
+      }
+    }
+    direction: ASC
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "last_name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"Limit2OrderAsc\""
+        }
+      }
+    }
+  }
+}
+
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "_id"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "xtest"
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+START TRANSACTION;
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "_id"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+          literal {
+            type: V_OCTETS
+            v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+        literal {
+          type: V_STRING
+          v_string {
+            value: "name_mul_update_save_a"
+          }
+        }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "last_name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+        literal {
+          type: V_STRING
+          v_string {
+            value: "last_name_mul_update_save_a"
+          }
+      }
+    }
+  }
+}
+
+
+select doc FROM mysqlxcoll.maincoll where _id > 3;
+SAVEPOINT A;
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "_id"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+          literal {
+            type: V_OCTETS
+            v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+        literal {
+          type: V_STRING
+          v_string {
+            value: "name_mul_update_save_b"
+          }
+        }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "last_name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+        literal {
+          type: V_STRING
+          v_string {
+            value: "last_name_mul_update_save_b"
+          }
+      }
+    }
+  }
+}
+
+
+select doc FROM mysqlxcoll.maincoll where _id > 3;
+ROLLBACK TO SAVEPOINT A;
+COMMIT;
+select doc FROM mysqlxcoll.maincoll where _id > 3;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "last_name"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+          literal {
+            type: V_STRING
+            v_string {
+               value: "Chrystens"
+            }
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "_id"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"11"}
+        }
+    }
+  }
+}
+
+
+
+
+select doc FROM mysqlxcoll.maincoll;
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "last_name"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+          literal {
+            type: V_STRING
+            v_string {
+               value: "Chrystens"
+            }
+          }
+      }
+    }
+  }
+  operation {
+    source {
+        name: "_id"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"11"}
+        }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "&&"
+      param {
+        type: OPERATOR
+        operator {
+          name: ">="
+          param {
+             type: IDENT
+             identifier {
+                document_path {
+                   type: MEMBER
+                   value: "_id"
+                }
+             }
+           }
+          param {
+            type: LITERAL
+              literal {
+                type: V_SINT
+                v_signed_int: 4
+              }
+          }
+        }
+      }
+      param {
+        type: OPERATOR
+        operator {
+          name: "=="
+          param {
+            type: IDENT
+            identifier {
+              name: "_id"
+            }
+          }
+          param {
+            type: LITERAL
+              literal {
+                type: V_SINT
+	             v_signed_int: 4
+              }
+          }
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "amount"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"444"}
+      }
+    }
+  }
+
+
+}
+
+
+SELECT doc FROM mysqlxcoll.maincoll;
+
+
+
+
+
+
+
+ DROP USER updatecruduser@localhost;
+ SET SQL_SAFE_UPDATES = 1;
+
+EOF
+
+CREATE SCHEMA mysqlxcoll;
+
+
+
+
+ DROP SCHEMA if EXISTS mysqlxplugin;
+ DROP SCHEMA if EXISTS mysqlxcoll;
+
+

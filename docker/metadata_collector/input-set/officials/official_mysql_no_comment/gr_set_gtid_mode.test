@@ -1,0 +1,164 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.GTID_MODE= OFF;
+
+
+
+
+
+
+
+SET @@GLOBAL.GTID_MODE= OFF_PERMISSIVE;
+
+
+
+
+
+
+
+SET @@GLOBAL.GTID_MODE= ON_PERMISSIVE;
+
+
+
+
+
+
+SET @@GLOBAL.GTID_MODE= ON;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.GTID_MODE= ON_PERMISSIVE;
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+SET @@GLOBAL.GTID_MODE= OFF_PERMISSIVE;
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+SET @@GLOBAL.GTID_MODE= OFF;
+
+
+
+
+
+START GROUP_REPLICATION;
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Gtid mode should be ON for Group Replication");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+SET @@GLOBAL.GTID_MODE= OFF_PERMISSIVE;
+SET @@GLOBAL.GTID_MODE= ON_PERMISSIVE;
+SET @@GLOBAL.GTID_MODE= ON;
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+

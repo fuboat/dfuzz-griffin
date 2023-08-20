@@ -1,0 +1,106 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.BINLOG_ROW_IMAGE = 'MINIMAL';
+SET @@SESSION.BINLOG_ROW_VALUE_OPTIONS = 'PARTIAL_JSON';
+
+
+SET @old_binlog_row_image= @@GLOBAL.BINLOG_ROW_IMAGE;
+SET @old_binlog_row_value_options= @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS;
+SET @@GLOBAL.BINLOG_ROW_IMAGE = 'MINIMAL';
+SET @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS = 'PARTIAL_JSON';
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (i INT PRIMARY KEY, j JSON);
+CREATE TABLE t2 (i INT PRIMARY KEY, j JSON);
+
+INSERT INTO t1 VALUES (1, '["a-1", "b-1"]');
+INSERT INTO t2 VALUES (1, '["c-1", "d-1"]');
+
+
+
+
+
+
+
+UPDATE t1, t2 SET t1.j= JSON_SET(t1.j, '$[0]', 'a-2'),
+                  t2.j= JSON_SET(t2.j, '$[0]', 'c-2');
+
+
+
+
+
+
+
+
+
+UPDATE t1, t2 SET t1.j= JSON_SET(t1.j, '$[0]', 'a-3'),
+                  t2.j= '["c-3", "d-1"]';
+
+
+
+
+
+
+
+
+
+UPDATE t1, t2 SET t1.j= '["a-4", "b-1"]',
+                  t2.j= JSON_SET(t2.j, '$[0]', 'c-4');
+
+
+
+
+
+
+
+
+
+UPDATE t1, t2 SET t1.j= '["a-5", "b-1"]',
+                  t2.j= '["c-5", "d-1"]';
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1, t2;
+
+
+SET @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS= @old_binlog_row_value_options;
+SET @@GLOBAL.BINLOG_ROW_IMAGE= @old_binlog_row_image;
+
+

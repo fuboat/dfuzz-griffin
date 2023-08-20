@@ -1,0 +1,133 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER sys_user, non_sys_user;
+GRANT CONNECTION_ADMIN, SYSTEM_VARIABLES_ADMIN ON *.* TO non_sys_user;
+GRANT SYSTEM_USER, CREATE, SELECT, INSERT, EXECUTE,SET_USER_ID,
+      SYSTEM_VARIABLES_ADMIN ON *.* TO sys_user;
+connect(sys_user_con,localhost,sys_user,,);
+connect(non_sys_user_con,localhost,non_sys_user,,);
+connection default;
+
+
+
+
+
+connection sys_user_con;
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+
+let $tab_count= 5;
+
+let $i= $tab_count;
+while ($i)
+{
+  eval CREATE TABLE t$i (a$i INT, KEY(a$i));
+  eval INSERT INTO t$i VALUES (1),(2),(3),(4),(5),(6),(7);
+  dec $i ;
+}
+SET SESSION optimizer_search_depth=0;
+
+let $i=$tab_count;
+while ($i)
+{
+  let $a= a$i;
+  let $t= t$i;
+  dec $i;
+  if ($i)
+  {
+    let $comma=,;
+    let $from=$comma$t$from;
+    let $where=a$i=$a $and $where;
+  }
+  if (!$i)
+  {
+    let $from=FROM $t$from;
+    let $where=WHERE $where;
+  }
+  let $and=AND;
+}
+
+
+SET DEBUG_SYNC= 'before_join_optimize SIGNAL in_sync WAIT_FOR continue';
+eval PREPARE stmt FROM 'SELECT count(*) $from $where';
+send EXECUTE stmt;
+
+
+
+connection non_sys_user_con;
+SET DEBUG_SYNC= 'now WAIT_FOR in_sync';
+
+
+eval KILL QUERY $SU_CON_ID;
+SET DEBUG_SYNC= 'now SIGNAL continue';
+connection sys_user_con;
+
+reap;
+
+SET DEBUG_SYNC= 'before_join_optimize SIGNAL in_sync WAIT_FOR continue';
+send EXECUTE stmt;
+
+
+
+connection default;
+REVOKE SYSTEM_USER ON *.* FROM sys_user;
+
+connection non_sys_user_con;
+SET DEBUG_SYNC= 'now WAIT_FOR in_sync';
+
+
+eval KILL QUERY $SU_CON_ID;
+SET DEBUG_SYNC= 'now SIGNAL continue';
+
+connection sys_user_con;
+
+reap;
+
+SET DEBUG_SYNC= 'before_join_optimize SIGNAL in_sync WAIT_FOR continue';
+send EXECUTE stmt;
+
+
+connection default;
+SET DEBUG_SYNC= 'now WAIT_FOR in_sync';
+
+eval KILL QUERY $SU_CON_ID;
+SET DEBUG_SYNC= 'now SIGNAL continue';
+
+
+connection sys_user_con;
+
+reap;
+SET DEBUG_SYNC = 'RESET';
+
+
+connection default;
+
+let $i= $tab_count;
+while ($i)
+{
+  eval DROP TABLE t$i;
+  dec $i ;
+}
+
+
+
+connection default;
+disconnect sys_user_con;
+disconnect non_sys_user_con;
+DROP USER sys_user, non_sys_user;
+
+

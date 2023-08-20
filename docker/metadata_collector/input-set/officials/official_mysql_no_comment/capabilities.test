@@ -1,0 +1,653 @@
+call mtr.add_suppression("Capability expired password failed with error: Invalid data, expected numeric type");
+
+
+
+
+
+
+
+
+Mysqlx.Connection.CapabilitiesGet {
+}
+
+EOF
+
+
+
+
+
+Mysqlx.Connection.CapabilitiesGet {
+}
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "NotExistingCapability"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_BOOL
+          v_bool: 1
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "doc.formats"
+      value {
+        type: SCALAR
+        scalar {
+         type: V_STRING
+         v_string {
+          value: "text"
+        }
+       }
+     }
+   }
+ }
+}
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+capabilities {
+ capabilities {
+    name: "authentication.mechanisms"
+    value {
+      type: ARRAY
+      array {
+        value {
+          type: SCALAR
+          scalar {
+            type: V_STRING
+            v_string {
+              value: "MYSQL41"
+            }
+          }
+        }
+        value {
+          type: SCALAR
+          scalar {
+            type: V_STRING
+            v_string {
+              value: "PLAIN"
+            }
+          }
+        }
+      }
+    }
+  }
+ }
+}
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "client.interactive"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_BOOL
+          v_bool: 1
+        }
+     }
+   }
+    capabilities {
+      name: "client.interactive"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_BOOL
+          v_bool: 1
+        }
+     }
+   }
+ }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "client.interactive"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_BOOL
+          v_bool: 1
+        }
+     }
+   }
+ }
+}
+
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "message.maxSendLength"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_STRING
+          v_string {
+            value: "int32"
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "message.maxReceiveLength"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_STRING
+          v_string {
+            value: "int32"
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_BOOL
+          v_bool:1
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_BOOL
+          v_bool:0
+        }
+      }
+    }
+  }
+}
+
+EOF
+
+
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_STRING
+          v_string {value: "1"}
+        }
+      }
+    }
+  }
+}
+
+EOF
+
+
+
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_FLOAT
+          v_float:19.49
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_DOUBLE
+          v_double:1111111
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_NULL
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type:V_OCTETS
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type:V_UINT
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type:V_SINT
+        }
+      }
+    }
+  }
+}
+
+
+EOF
+
+
+
+
+
+
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: %NAME%
+      value {
+        type: SCALAR
+        scalar {
+          type: V_BOOL
+          v_bool: 0
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: %NAME%
+      value {
+        type: SCALAR
+        scalar {
+          type: V_BOOL
+          v_bool: 1
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: %NAME%
+      value {
+        type: SCALAR
+        scalar {
+          type: V_FLOAT
+          v_float:1.0
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: %NAME%
+      value {
+        type: SCALAR
+        scalar {
+          type: V_FLOAT
+          v_float:0.0
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: %NAME%
+      value {
+        type: SCALAR
+        scalar {
+          type: V_DOUBLE
+          v_double:1.0
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: %NAME%
+      value {
+        type: SCALAR
+        scalar {
+          type: V_DOUBLE
+          v_double:0.0
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: %NAME%
+      value {
+        type: SCALAR
+        scalar {
+          type: V_UINT
+          v_unsigned_int:1
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: %NAME%
+      value {
+        type: SCALAR
+        scalar {
+          type: V_UINT
+          v_unsigned_int:0
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: %NAME%
+      value {
+        type: SCALAR
+        scalar {
+          type: V_SINT
+          v_signed_int:1
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: %NAME%
+      value {
+        type: SCALAR
+        scalar {
+          type: V_SINT
+          v_signed_int:0
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+Mysqlx.Connection.CapabilitiesGet {
+}
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_BOOL
+          v_bool: 0
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_FLOAT
+          v_float:19.49
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_DOUBLE
+          v_double:1111111
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type: V_NULL
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type:V_OCTETS
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type:V_UINT
+        }
+      }
+    }
+  }
+}
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "tls"
+      value {
+        type: SCALAR
+        scalar {
+          type:V_SINT
+        }
+      }
+    }
+  }
+}
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+
+
+
+
+
+
+

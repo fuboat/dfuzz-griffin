@@ -1,0 +1,160 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Statement is unsafe because it is being used inside a XA transaction");
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST= '127.0.0.1', SOURCE_USER= 'root';
+START SLAVE;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+USE test;
+CREATE TABLE T1 (C1 INT PRIMARY KEY, C2 INT );
+
+XA START 'xstatement1';
+INSERT INTO T1 VALUES (1,12);
+INSERT INTO T1 VALUES (2,1234);
+INSERT INTO T1 VALUES (3,98765);
+UPDATE T1 SET C2 = C2 - 10;
+XA END 'xstatement1';
+XA PREPARE 'xstatement1';
+XA COMMIT 'xstatement1';
+
+DELETE FROM T1 WHERE C2 = 0;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE test;
+CREATE TABLE T2 (C1 CHAR(20) PRIMARY KEY, C2 INT );
+INSERT INTO T2 VALUES ('ABC',23);
+UPDATE T2 SET C2 = C2 + 27;
+INSERT INTO T1 VALUES (4,34);
+INSERT INTO T2 VALUES ('ABCDEF',23);
+INSERT INTO T1 VALUES (5,1234);
+INSERT INTO T2 VALUES ('ABCDEFGHIJ',23);
+DELETE FROM T2 WHERE C1 = 'ABC';
+INSERT INTO T2 VALUES ('XYZ',23);
+UPDATE T2 SET C1 = 'ABC' WHERE C1 ='XYZ';
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+USE test;
+DROP TABLE T2;
+
+EOF
+
+
+
+
+
+
+
+USE test;
+DROP TABLE T1;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

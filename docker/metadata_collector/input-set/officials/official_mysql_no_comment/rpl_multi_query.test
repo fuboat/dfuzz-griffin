@@ -1,0 +1,26 @@
+
+
+
+
+
+
+
+
+
+create database mysqltest;
+
+delimiter /;
+create table mysqltest.t1 ( n int);
+insert into mysqltest.t1 values(1)/
+insert into mysqltest.t1 values(2);
+insert into mysqltest.t1 values(3);
+insert into mysqltest.t1 values(4);
+insert into mysqltest.t1 values(5)/
+delimiter ;/
+
+select * from mysqltest.t1;
+connection master;
+source include/show_binlog_events.inc;
+drop database mysqltest;
+
+

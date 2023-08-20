@@ -1,0 +1,89 @@
+
+
+
+
+
+
+
+
+
+
+eval set @tmpdir='$MYSQLTEST_VARDIR/tmp';
+
+
+
+
+
+
+SET SESSION select_into_buffer_size=262144;
+
+
+
+CREATE TABLE t1 (a TEXT, b TEXT) ENGINE=INNODB;
+
+
+CREATE TABLE t2 (a TEXT, b TEXT) ENGINE=INNODB;
+
+
+
+INSERT INTO t2 (a, b) VALUES (REPEAT('a', 512), REPEAT('b', 512));
+INSERT INTO t2 (a, b) VALUES (REPEAT('A', 512), REPEAT('B', 512));
+let $i=14;
+while ($i) {
+  INSERT INTO t2 (a, b) SELECT a, b FROM t2;
+  dec $i;
+}
+
+
+SET GLOBAL debug = '+d,print_select_into_flush_stats';
+
+
+SET GLOBAL debug = '-d,print_select_into_flush_stats';
+
+
+
+SET GLOBAL debug = '+d,print_select_into_flush_stats';
+
+
+
+
+
+
+
+
+DELETE FROM t2;
+INSERT INTO t2 (a, b) VALUES (REPEAT('a', 10000), REPEAT('b', 10000));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL debug = '-d,print_select_into_flush_stats';
+
+
+
+SELECT /*+ SET_VAR(select_into_disk_sync_delay = 5000) 
+           SET_VAR(select_into_disk_sync = ON)
+           SET_VAR(select_into_buffer_size = 16384) */
+  @@select_into_disk_sync_delay, @@select_into_disk_sync, @@select_into_buffer_size;
+
+SET SESSION select_into_buffer_size=default;
+DROP TABLE t1, t2;

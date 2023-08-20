@@ -1,0 +1,142 @@
+
+
+
+
+
+
+
+
+
+USE test;
+
+
+SELECT connection_id() INTO @cid;
+
+
+
+SELECT thread_id FROM performance_schema.threads
+  WHERE PROCESSLIST_ID = @cid INTO @tid;
+
+
+
+connect(con1, localhost, root,,);
+let $con1_id = `SELECT connection_id()`;
+
+
+
+
+
+eval SELECT $con1_id INTO @cid_1;
+
+
+
+
+SELECT thread_id FROM performance_schema.threads
+  WHERE PROCESSLIST_ID = @cid_1 INTO @tid_1;
+
+
+
+SELECT @cid <> @cid_1 AS "Expect 1";
+SELECT @tid <> @tid_1 AS "Expect 1";
+
+
+
+
+
+SELECT ps_current_thread_id() - @tid AS "Expect 0";
+
+
+
+
+SELECT ps_current_thread_id(1);
+
+
+
+
+
+SELECT ps_thread_id(NULL) AS "Expect NULL";
+
+
+
+SELECT ps_thread_id(@cid) - @tid AS "Expect 0";
+
+
+
+SELECT ps_thread_id(@cid_1) - @tid_1 AS "Expect 0";
+
+
+
+SELECT ps_thread_id(@cid + 0) - @tid AS "Expect 0";
+
+
+
+SELECT ps_thread_id(9999999) AS "Expect NULL";
+
+
+
+SELECT ps_thread_id("foo") AS "Expect NULL";
+
+
+
+SELECT ps_thread_id(-1) AS "Expect NULL";
+
+
+
+
+SELECT ps_thread_id(1, 2);
+
+
+
+
+SELECT ps_thread_id();
+
+
+
+
+
+
+
+USE test;
+CREATE FUNCTION ps_current_thread_id() RETURNS varchar(100) return "This is function ps_current_thread_id()";
+
+SHOW WARNINGS;
+
+CREATE FUNCTION ps_thread_id() RETURNS varchar(100) return "This is a function ps_thread_id()";
+
+SHOW WARNINGS;
+
+
+
+SELECT test.ps_current_thread_id();
+SELECT test.ps_thread_id();
+
+
+
+SELECT ps_current_thread_id() - @tid AS "Expect 0";
+SELECT ps_current_thread_id() - @tid AS "Expect 0";
+
+
+
+DROP FUNCTION test.ps_current_thread_id;
+DROP FUNCTION test.ps_thread_id;
+
+
+
+
+
+SELECT PS_CURRENT_THREAD_ID() into @this_tid;
+SELECT CONNECTION_ID() into @this_cid;
+
+SELECT PS_THREAD_ID(my_cid) = @this_tid AS PS_TID_CHECK,
+       sys.ps_thread_id(my_cid) = @this_tid AS SYS_TID_CHECK
+  FROM (SELECT @this_cid AS my_cid
+        UNION ALL
+        SELECT CAST(1234567890 AS UNSIGNED)
+        UNION ALL
+        SELECT NULL
+        UNION ALL
+        SELECT @this_cid
+        UNION ALL
+        SELECT CAST(1234567890 AS UNSIGNED)
+       ) t;
+

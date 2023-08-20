@@ -1,0 +1,168 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT @@have_dynamic_loading != 'YES'`) {
+  
+}
+
+if (!`select count(*) from information_schema.plugins where PLUGIN_NAME like 'group_replication'`)
+{
+  
+}
+
+
+
+
+
+SET @saved_rli_rep= @@GLOBAL.relay_log_info_repository;
+SET @saved_mi_rep= @@GLOBAL.master_info_repository;
+
+
+
+
+if ($group_rep_exist) {
+
+
+RESET SLAVE ALL FOR CHANNEL "group_replication_applier";
+
+
+
+}
+
+
+
+
+
+SET @@GLOBAL.relay_log_info_repository='FILE';
+SET @@GLOBAL.master_info_repository='TABLE';
+
+
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+SET @@GLOBAL.relay_log_info_repository='TABLE';
+SET @@GLOBAL.master_info_repository='FILE';
+
+
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+SET @@GLOBAL.relay_log_info_repository='FILE';
+SET @@GLOBAL.master_info_repository='FILE';
+
+
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE USER 'internal_usr'@'%' IDENTIFIED BY 'unique_password';
+GRANT GROUP_REPLICATION_STREAM ON *.* TO 'internal_usr'@'%';
+FLUSH PRIVILEGES;
+SET sql_log_bin=1;
+
+SET @@GLOBAL.relay_log_info_repository='TABLE';
+SET @@GLOBAL.master_info_repository='TABLE';
+
+
+CHANGE MASTER TO MASTER_USER='internal_usr', MASTER_PASSWORD='unique_password' FOR CHANNEL 'group_replication_recovery';
+
+
+
+
+
+SET @@GLOBAL.master_info_repository='FILE';
+
+
+SET @@GLOBAL.relay_log_info_repository='FILE';
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.relay_log_info_repository= @saved_rli_rep;
+SET @@GLOBAL.master_info_repository= @saved_mi_rep;
+
+call mtr.add_suppression("Master info repository must be set to TABLE.");
+call mtr.add_suppression("Relay log info repository must be set to TABLE.");
+
+SET sql_log_bin=0;
+DROP USER 'internal_usr';
+SET sql_log_bin=1;
+
+

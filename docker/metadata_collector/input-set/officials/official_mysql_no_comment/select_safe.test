@@ -1,0 +1,429 @@
+
+
+
+
+
+drop table if exists t1;
+
+
+SET SQL_SAFE_UPDATES=1,SQL_SELECT_LIMIT=4, MAX_JOIN_SIZE=8;
+create table t1 (a int auto_increment primary key, b char(20)) charset utf8mb4;
+insert into t1 values(1,"test");
+SELECT SQL_BUFFER_RESULT * from t1;
+update t1 set b="a" where a=1;
+delete from t1 where a=1;
+insert into t1 values(1,"test"),(2,"test2");
+SELECT SQL_BUFFER_RESULT * from t1;
+update t1 set b="a" where a=1;
+select 1 from t1,t1 as t2,t1 as t3;
+
+
+
+update t1 set b="a";
+
+update t1 set b="a" where b="test";
+
+delete from t1;
+
+delete from t1 where b="test";
+
+delete from t1 where a+0=1;
+
+
+
+
+select 1 from t1,t1 as t2,t1 as t3,t1 as t4,t1 as t5, t1 as t6;
+
+select 
+  1 from t1,t1 as t2,t1 as t3,t1 as t4,t1 as t5, t1 as t6;
+
+
+
+select 
+  1 from t1,t1 as t2,t1 as t3,t1 as t4,t1 as t5, t1 as t6;
+update t1 set b="a" limit 1;
+update t1 set b="a" where b="b" limit 2; 
+delete from t1 where b="test" limit 1;
+delete from t1 where a+0=1 limit 2;
+
+
+
+alter table t1 add key b (b);
+SET MAX_JOIN_SIZE=1;
+SELECT @@MAX_JOIN_SIZE, @@SQL_BIG_SELECTS;
+insert into t1 values (null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a");
+
+SELECT * from t1 order by a;
+SET SQL_BIG_SELECTS=1;
+SELECT * from t1 order by a;
+SET MAX_JOIN_SIZE=1;
+
+SELECT * from t1;
+SET MAX_JOIN_SIZE=DEFAULT;
+SELECT * from t1 order by a;
+
+
+
+
+analyze table t1;
+insert into t1 values (null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a"),(null,"a");
+ANALYZE TABLE t1;
+explain select STRAIGHT_JOIN * from t1,t1 as t2 where t1.b=t2.b;
+set MAX_SEEKS_FOR_KEY=1;
+explain select STRAIGHT_JOIN * from t1,t1 as t2 where t1.b=t2.b;
+SET MAX_SEEKS_FOR_KEY=DEFAULT;
+
+drop table t1;
+
+
+create table t1 (a int);
+insert into t1 values (1),(2),(3),(4),(5);
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+analyze table t1;
+
+
+set local  max_join_size=4;
+select * from (select * from t1) x;
+
+set max_join_size=3;
+
+select * from (select * from t1) x;
+
+set local  max_join_size=1;
+
+select * from (select a.a as aa, b.a as ba from t1 a, t1 b) x;
+
+set local  max_join_size=1;
+
+
+select * from (select 1 union select 2 union select 3) x;
+drop table t1;
+
+SET SQL_SAFE_UPDATES=0,SQL_SELECT_LIMIT=DEFAULT, MAX_JOIN_SIZE=DEFAULT;
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL, c2 VARCHAR(200) NOT NULL,
+                 UNIQUE KEY idx1 (c1), UNIQUE KEY idx2 (c2));
+CREATE TABLE t2 (c1 INT NOT NULL, c2 VARCHAR(200) NOT NULL,
+                 UNIQUE KEY idx1 (c1));
+INSERT INTO t1 VALUES (1, 'a'), (2, 'b'), (3, 'c'), (4, 'd');
+INSERT INTO t2 VALUES (11, 'a'), (12, 'b'), (3, 'c'), (14, 'd');
+ANALYZE TABLE t1, t2;
+
+SET SESSION sql_safe_updates=1;
+
+SET RANGE_OPTIMIZER_MAX_MEM_SIZE= 1;
+
+let query1= DELETE FROM t1 WHERE c1 IN (1,22);
+
+let query2= UPDATE t1 SET c1=20 WHERE c1 IN (1,22);
+
+let query3= DELETE t1 FROM t1 JOIN t2 ON t1.c2 = t2.c1;
+
+let query4= UPDATE t1, t2 SET t1.c1=20 WHERE t1.c2 = t2.c1;
+
+let query5= DELETE t2 FROM t1 JOIN t2 ON t1.c2 = t2.c1;
+
+let query6= DELETE FROM t1 WHERE c2 IN(1,2222);
+
+let query7= UPDATE t1 SET c1=20 WHERE c2 IN(1,2222);
+
+let query8= DELETE FROM t2 WHERE c2 IN('a','e');
+
+let query9= DELETE FROM t2;
+
+
+
+eval EXPLAIN $query1;
+
+eval $query1;
+
+eval EXPLAIN $query2;
+
+eval $query2;
+SET RANGE_OPTIMIZER_MAX_MEM_SIZE= default;
+
+eval EXPLAIN $query3;
+
+
+eval $query3;
+
+eval EXPLAIN $query4;
+
+
+eval $query4;
+
+eval EXPLAIN $query5;
+
+eval $query5;
+
+eval EXPLAIN $query6;
+
+eval $query6;
+
+eval EXPLAIN $query7;
+
+eval $query7;
+
+eval EXPLAIN $query8;
+
+eval $query8;
+
+
+eval EXPLAIN $query9;
+
+eval $query9;
+
+SET sql_log_bin= 0;
+
+eval $query9;
+SET sql_log_bin= default;
+
+DROP TABLE t1, t2;
+SET SESSION sql_safe_updates=default;
+
+
+
+
+
+
+CREATE TABLE t1(id INT PRIMARY KEY, x INT);
+INSERT INTO t1
+WITH RECURSIVE qn AS (SELECT 1 AS n UNION ALL SELECT 1+n FROM qn WHERE n < 100)
+SELECT n, n FROM qn;
+
+
+CREATE TABLE t2(id INT PRIMARY KEY, x INT);
+INSERT INTO t2 SELECT * FROM t1 WHERE id <= 10;
+
+ANALYZE TABLE t1, t2;
+
+
+SELECT 
+COUNT(*) FROM t1, t2 WHERE t1.x = t2.x;
+
+SELECT 
+COUNT(*) FROM t1, t2 WHERE t1.x = t2.x;
+
+
+
+
+
+SELECT 
+COUNT(*) FROM t1, t2 WHERE t1.id = t2.x;
+
+SELECT 
+COUNT(*) FROM t1, t2 WHERE t1.id = t2.x;
+
+
+SELECT  COUNT(x) FROM t1
+UNION ALL SELECT COUNT(x) FROM t2;
+SELECT  COUNT(x) FROM t1
+UNION SELECT COUNT(x) FROM t2;
+
+SELECT  COUNT(x) FROM t1
+UNION ALL SELECT COUNT(x) FROM t2;
+
+SELECT  COUNT(x) FROM t1
+UNION SELECT COUNT(x) FROM t2;
+
+
+
+
+
+
+
+
+
+SELECT  COUNT(*) FROM t1, t2
+WHERE t1.x=t2.x AND (SELECT MAX(t1.id+t2.id+t3.id) FROM t2 AS t3);
+
+SELECT  COUNT(*) FROM t1, t2
+WHERE t1.x=t2.x AND (SELECT MAX(t1.id+t2.id+t3.id) FROM t2 AS t3);
+
+
+
+
+SET max_join_size = 1111;
+
+if (`SELECT NOT FIND_IN_SET('hypergraph_optimizer=on', @@optimizer_switch)`) {
+  
+  
+  
+  SET max_join_size = 10111;
+}
+
+SELECT COUNT(*) FROM t1 LEFT JOIN t2
+ON t1.x=t2.x AND (SELECT MAX(t1.id+t2.id+t3.id) FROM t2 AS t3);
+SET max_join_size = @@max_join_size - 2;
+
+SELECT COUNT(*) FROM t1 LEFT JOIN t2
+ON t1.x=t2.x AND (SELECT MAX(t1.id+t2.id+t3.id) FROM t2 AS t3);
+SET max_join_size = DEFAULT;
+
+
+
+
+SET max_join_size = 120;
+
+if (`SELECT NOT FIND_IN_SET('hypergraph_optimizer=on', @@optimizer_switch)`) {
+  
+  
+  
+  SET max_join_size = @@max_join_size - 10;
+}
+
+SELECT COUNT(*) FROM t1, t2
+WHERE t1.x=t2.x AND (SELECT DISTINCT t3.x>0 FROM t2 AS t3);
+SET max_join_size = @@max_join_size - 1;
+
+SELECT COUNT(*) FROM t1, t2
+WHERE t1.x=t2.x AND (SELECT DISTINCT t3.x>0 FROM t2 AS t3);
+SET max_join_size = DEFAULT;
+
+
+
+SELECT  COUNT(*) FROM
+(SELECT DISTINCT x FROM t1) AS dt1,
+(SELECT DISTINCT x FROM t2) AS dt2 WHERE dt1.x=dt2.x;
+
+SELECT  COUNT(*) FROM
+(SELECT DISTINCT x FROM t1) AS dt1,
+(SELECT DISTINCT x FROM t2) AS dt2 WHERE dt1.x=dt2.x;
+
+DROP TABLE t1, t2;
+
+
+CREATE TABLE t(id INT PRIMARY KEY AUTO_INCREMENT, x INT, y INT, KEY (x));
+INSERT INTO t(x, y) VALUES (1, 1), (2, 2), (3, 3), (4, 4), (5, 5),
+                           (6, 6), (7, 7), (8, 8), (9, 9), (10, 10);
+INSERT INTO t(x, y) SELECT x, y FROM t;
+INSERT INTO t(x, y) SELECT x, y FROM t;
+INSERT INTO t(x, y) SELECT x, y FROM t;
+ANALYZE TABLE t;
+
+
+SET max_join_size = 9;
+
+SELECT 1 FROM t LIMIT 10;
+
+SELECT x FROM t ORDER BY x LIMIT 10;
+
+SELECT * FROM t ORDER BY id LIMIT 10;
+
+SET max_join_size = 10;
+SELECT 1 FROM t LIMIT 10;
+SELECT x FROM t ORDER BY x LIMIT 10;
+SELECT * FROM t ORDER BY id LIMIT 10;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET max_join_size = 29;
+if (`SELECT FIND_IN_SET('hypergraph_optimizer=on', @@optimizer_switch)`) {
+  
+  
+  
+  SET max_join_size = 79;
+  
+}
+
+SELECT 1 FROM t WHERE y = 3 ORDER BY x LIMIT 3;
+SET max_join_size = @@max_join_size + 1;
+SELECT 1 FROM t WHERE y = 3 ORDER BY x LIMIT 3;
+
+
+
+SELECT  y FROM t ORDER BY y LIMIT 10;
+SELECT  y FROM t ORDER BY y LIMIT 10;
+
+
+
+
+SET max_join_size = 79;
+
+SELECT SUM(y) FROM t LIMIT 10;
+
+SELECT SUM(y) FROM t GROUP BY x LIMIT 10;
+
+SELECT SUM(x) FROM t GROUP BY y LIMIT 10;
+
+SET max_join_size = 80;
+SELECT SUM(y) FROM t LIMIT 10;
+
+SELECT SUM(y) FROM t GROUP BY x LIMIT 10;
+
+SELECT SUM(x) FROM t GROUP BY y LIMIT 10;
+
+
+SET max_join_size = 6;
+
+(SELECT 1 FROM t LIMIT 3) UNION DISTINCT (SELECT 1 FROM t LIMIT 4);
+
+(SELECT 1 FROM t LIMIT 3) UNION DISTINCT (SELECT 1 FROM t LIMIT 4) LIMIT 1;
+
+(SELECT 1 FROM t LIMIT 3) UNION ALL (SELECT 1 FROM t LIMIT 4);
+
+(SELECT 1 FROM t LIMIT 3) UNION ALL (SELECT 1 FROM t LIMIT 4) LIMIT 10;
+
+SET max_join_size = 7;
+(SELECT 1 FROM t LIMIT 3) UNION DISTINCT (SELECT 1 FROM t LIMIT 4);
+(SELECT 1 FROM t LIMIT 3) UNION DISTINCT (SELECT 1 FROM t LIMIT 4) LIMIT 1;
+(SELECT 1 FROM t LIMIT 3) UNION ALL (SELECT 1 FROM t LIMIT 4);
+(SELECT 1 FROM t LIMIT 3) UNION ALL (SELECT 1 FROM t LIMIT 4) LIMIT 10;
+
+
+
+SET max_join_size = 4;
+
+(SELECT 1 FROM t LIMIT 3) UNION ALL (SELECT 1 FROM t LIMIT 4) LIMIT 5;
+SET max_join_size = 5;
+(SELECT 1 FROM t LIMIT 3) UNION ALL (SELECT 1 FROM t LIMIT 4) LIMIT 5;
+
+
+
+
+
+
+
+
+
+SET max_join_size = 17;
+
+SELECT 1 FROM t AS t1, t AS t2 WHERE t1.x = t2.x LIMIT 16;
+SET max_join_size = @@max_join_size + 1;
+SELECT 1 FROM t AS t1, t AS t2 WHERE t1.x = t2.x LIMIT 16;
+
+
+
+
+SET max_join_size = 81;
+
+SELECT 1 FROM t AS t1, t AS t2 WHERE t1.y = t2.y LIMIT 16;
+SET max_join_size = @@max_join_size + 1;
+SELECT 1 FROM t AS t1, t AS t2 WHERE t1.y = t2.y LIMIT 16;
+
+SET max_join_size = DEFAULT;
+DROP TABLE t;

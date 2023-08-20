@@ -1,0 +1,237 @@
+
+
+
+
+LET $restart_parameters = restart:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test DEFAULT CHARACTER SET latin1;
+EOF
+
+
+
+
+
+CREATE TABLE t1(col1 INT PRIMARY KEY, col2 char(64));
+
+INSERT INTO t1 VALUES(10, 'clone row 1');
+INSERT INTO t1 VALUES(20, 'clone row 2');
+INSERT INTO t1 VALUES(30, 'clone row 3');
+
+
+
+CREATE SCHEMA testdb_clone;
+CREATE USER 'user_clone'@'localhost' IDENTIFIED BY '123';
+GRANT ALL ON testdb_clone.* TO 'user_clone'@'localhost';
+GRANT SELECT ON performance_schema.* to 'user_clone'@'localhost';
+SELECT USER, HOST, PRIV FROM mysql.global_grants
+WHERE USER = 'user_clone' ORDER BY PRIV;
+
+
+
+SELECT user();
+if($remote_clone) {
+  
+  
+  
+}
+
+connection default;
+GRANT SYSTEM_VARIABLES_ADMIN ON *.* TO 'user_clone'@'localhost';
+
+
+connection con1;
+SELECT user();
+
+USE testdb_clone;
+
+CREATE TABLE t1(col1 INT PRIMARY KEY, col2 char(64));
+
+INSERT INTO t1 VALUES(10, 'clone row 1');
+INSERT INTO t1 VALUES(20, 'clone row 2');
+INSERT INTO t1 VALUES(30, 'clone row 3');
+
+SELECT * from t1 ORDER BY col1;
+
+
+
+
+
+DROP TABLE t1;
+
+connection default;
+
+
+GRANT BACKUP_ADMIN on *.* to 'user_clone'@'localhost';
+
+SELECT USER, HOST, PRIV FROM mysql.global_grants
+WHERE USER = 'user_clone' ORDER BY PRIV;
+
+connection con1;
+
+if($remote_clone) {
+  
+  
+  
+
+  connection default;
+
+  
+  select @@clone_valid_donor_list;
+  set @blah = '127.0.0.1:8976';
+  SET GLOBAL clone_valid_donor_list = @blah;
+  select @@clone_valid_donor_list;
+  SET GLOBAL clone_valid_donor_list = default;
+  select @@clone_valid_donor_list;
+  SET GLOBAL clone_valid_donor_list = NULL;
+  select @@clone_valid_donor_list;
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  connection con1;
+}
+
+
+
+
+
+connection default;
+
+DROP SCHEMA testdb_clone;
+DROP USER 'user_clone'@'localhost';
+
+
+
+
+
+
+
+CREATE TABLE t2(col1 INT PRIMARY KEY) TABLESPACE = tbs1;
+
+
+
+
+
+
+
+DROP TABLE t2;
+DROP TABLESPACE tbs1;
+
+UNINSTALL PLUGIN clone;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (col1 INT PRIMARY KEY)  ENCRYPTION="Y";
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+SET GLOBAL innodb_redo_log_encrypt = ON;
+SELECT @@global.innodb_redo_log_encrypt ;
+SELECT @@global.innodb_undo_log_encrypt ;
+
+
+
+
+
+SET GLOBAL innodb_redo_log_encrypt = OFF;
+
+
+
+
+SET GLOBAL innodb_undo_log_encrypt = ON;
+SELECT @@global.innodb_redo_log_encrypt ;
+SELECT @@global.innodb_undo_log_encrypt ;
+
+
+
+
+
+SET GLOBAL innodb_undo_log_encrypt = OFF;
+
+
+
+
+UNINSTALL PLUGIN clone;
+
+SELECT @@sql_require_primary_key into @saved_sql_require_primary_key;
+SET sql_require_primary_key = OFF;
+
+
+
+
+UNINSTALL PLUGIN clone;
+
+SET sql_require_primary_key = ON;
+
+
+
+
+SET global sql_require_primary_key = @saved_sql_require_primary_key;
+
+
+
+UNINSTALL PLUGIN clone;
+UNINSTALL PLUGIN keyring_file;
+
+let $restart_parameters = "restart:";
+
+
+DROP TABLE t1;
+
+
+
+
+

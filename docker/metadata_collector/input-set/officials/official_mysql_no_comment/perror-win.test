@@ -1,0 +1,37 @@
+
+
+
+
+
+
+
+
+
+perl;
+open(FILE, ">", "$ENV{MYSQL_TMP_DIR}/perror_syslocale.inc") or die $!;
+
+if(`systeminfo /FO LIST | findstr /C:"System Locale"` =~ m/en-us/)
+ {print FILE "let \$non_eng_sys= 0;\n";}
+else
+ {print FILE "let \$non_eng_sys= 1;\n";}
+ 
+close FILE;
+EOF
+
+source $MYSQL_TMP_DIR/perror_syslocale.inc;
+remove_file $MYSQL_TMP_DIR/perror_syslocale.inc;
+
+if ($non_eng_sys)
+{
+  skip Need an English Windows Installation;
+}
+
+
+
+
+
+
+
+
+
+

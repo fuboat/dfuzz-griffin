@@ -1,0 +1,30 @@
+
+
+
+
+
+
+
+
+
+
+set global innodb_compression_level = 0;
+
+create table t1 (f1 int primary key, f2 longblob, key(f2(50)))
+engine=innodb row_format=compressed;
+
+show create table t1;
+
+start transaction;
+insert into t1 values (1, repeat('x', 50000));
+SET DEBUG = '+d,crash_middle_of_lob_rollback_6';
+
+
+
+rollback;
+
+
+
+select * from t1;
+drop table t1;
+set global innodb_compression_level = default;

@@ -1,0 +1,171 @@
+
+
+
+
+
+
+
+
+
+
+let $MYSQLD_OLD_DATADIR = `select @@datadir`;
+
+
+
+
+let $MYSQLD_NEW_DATADIR = $MYSQL_TMP_DIR/new_datadir/data;
+
+
+
+
+
+
+
+
+CREATE TABLESPACE ts1 ADD DATAFILE 'ts1.ibd' Engine=InnoDB;
+
+CREATE TABLE tab1(c1 int, c2 varchar(10)) TABLESPACE=ts1;
+
+INSERT INTO tab1 VALUES(1, 'VISH');
+
+CREATE TABLE tab2(c1 int, c2 varchar(10)) Engine=InnoDB;
+
+INSERT INTO tab2 VALUES(2, 'VISH');
+
+CREATE INDEX ix1 ON tab1(c2) USING BTREE;
+
+CREATE INDEX ix1 ON tab2(c2) ;
+
+
+CREATE UNDO TABLESPACE undo_003 ADD DATAFILE 'undo_003.ibu';
+CREATE UNDO TABLESPACE undo_004 ADD DATAFILE 'undo_004.ibu';
+
+
+SELECT  file_name,file_type,tablespace_name FROM 
+        INFORMATION_SCHEMA.FILES 
+        WHERE FILE_TYPE LIKE '%undo%';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@datadir;
+
+
+SHOW CREATE TABLE tab1;
+
+SHOW CREATE TABLE tab2;
+
+
+SELECT * FROM tab1;
+
+SELECT * FROM tab2;
+
+ALTER UNDO TABLESPACE innodb_undo_001 SET INACTIVE;
+let $inactive_undo_space = innodb_undo_001;
+source include/wait_until_undo_space_is_empty.inc;
+
+ALTER UNDO TABLESPACE innodb_undo_002 SET INACTIVE;
+let $inactive_undo_space = innodb_undo_002;
+source include/wait_until_undo_space_is_empty.inc;
+
+SELECT name,space_type,state 
+       FROM INFORMATION_SCHEMA.INNODB_TABLESPACES 
+       WHERE space_type = 'Undo';
+
+DELETE FROM tab1;
+
+DELETE FROM tab2;
+
+ALTER TABLE tab1 add column c3 varchar(10);
+
+INSERT INTO tab1 VALUES(1, 'VISH','NATH');
+
+INSERT INTO tab2 VALUES(2, 'VISH');
+
+SELECT * FROM tab1;
+
+SELECT * FROM tab2;
+
+SELECT name,space_type,state 
+       FROM INFORMATION_SCHEMA.INNODB_TABLESPACES 
+       WHERE space_type = 'Undo';
+
+ALTER UNDO TABLESPACE innodb_undo_001 SET ACTIVE;
+ALTER UNDO TABLESPACE innodb_undo_002 SET ACTIVE;
+
+ALTER UNDO TABLESPACE undo_003 SET INACTIVE;
+let $inactive_undo_space = undo_003;
+source include/wait_until_undo_space_is_empty.inc;
+
+ALTER UNDO TABLESPACE undo_004 SET INACTIVE;
+let $inactive_undo_space = undo_004;
+source include/wait_until_undo_space_is_empty.inc;
+
+SELECT name,space_type,state 
+       FROM INFORMATION_SCHEMA.INNODB_TABLESPACES 
+       WHERE space_type = 'Undo';
+
+
+DROP TABLE tab1;
+DROP TABLE tab2;
+DROP TABLESPACE ts1;
+DROP UNDO TABLESPACE undo_003;
+DROP UNDO TABLESPACE undo_004;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@datadir;
+
+
+DROP TABLE tab1;
+DROP TABLE tab2;
+DROP TABLESPACE ts1;
+SELECT name,space_type,state 
+       FROM INFORMATION_SCHEMA.INNODB_TABLESPACES 
+       WHERE space_type = 'Undo';
+
+ALTER UNDO TABLESPACE undo_003 SET INACTIVE;
+let $inactive_undo_space = undo_003;
+source include/wait_until_undo_space_is_empty.inc;
+
+ALTER UNDO TABLESPACE undo_004 SET INACTIVE;
+let $inactive_undo_space = undo_004;
+source include/wait_until_undo_space_is_empty.inc;
+
+SELECT name,space_type,state 
+       FROM INFORMATION_SCHEMA.INNODB_TABLESPACES 
+       WHERE space_type = 'Undo';
+DROP UNDO TABLESPACE undo_003;
+DROP UNDO TABLESPACE undo_004;
+

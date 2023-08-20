@@ -1,0 +1,183 @@
+
+
+
+
+
+
+
+
+
+
+
+sync_slave_with_master;
+
+call mtr.add_suppression('Slave I/O: Get master BINLOG_CHECKSUM failed with error');
+
+let $status_items= Master_User, Master_Host;
+source include/show_slave_status.inc;
+
+source include/stop_slave.inc;
+
+CHANGE REPLICATION SOURCE to SOURCE_USER='test';
+source include/show_slave_status.inc;
+
+reset slave;
+source include/show_slave_status.inc;
+
+
+CHANGE REPLICATION SOURCE to SOURCE_USER='root';
+source include/start_slave.inc;
+sync_with_master;
+source include/show_slave_status.inc;
+
+
+
+source include/stop_slave.inc;
+reset slave;
+source include/start_slave.inc;
+connection master;
+create temporary table t1 (a int);
+sync_slave_with_master;
+source include/stop_slave.inc;
+reset slave;
+reset master; 
+source include/start_slave.inc;
+sync_with_master;
+show status like 'replica_open_temp_tables';
+connection master;
+drop temporary table if exists t1;
+sync_slave_with_master;
+
+
+
+
+
+
+source include/stop_slave.inc;
+reset slave;
+source include/check_slave_no_error.inc;
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE to SOURCE_USER='impossible_user_name';
+start slave;
+let $slave_io_errno= 1045;
+
+
+
+
+CHANGE REPLICATION SOURCE to SOURCE_USER='root';
+source include/start_slave.inc;
+source include/check_slave_no_error.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE to SOURCE_USER='impossible_user_name';
+start slave;
+let $slave_io_errno= 1045;
+
+
+
+reset slave;
+source include/check_slave_no_error.inc;
+
+CHANGE REPLICATION SOURCE to SOURCE_USER='root';
+
+
+
+
+
+
+reset slave;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+reset slave all;
+
+start slave;
+
+
+if ($_show_master_host != No such row)
+{
+  die;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START SLAVE IO_THREAD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Slave I/O for channel '': Fatal error: Invalid .* username when attempting to connect to the master server*");
+
+

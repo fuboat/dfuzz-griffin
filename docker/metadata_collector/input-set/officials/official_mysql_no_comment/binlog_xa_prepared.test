@@ -1,0 +1,187 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT @@global.log_bin`)
+{
+  RESET MASTER;
+}
+
+
+
+CREATE VIEW v_processlist  as SELECT * FROM performance_schema.threads where type = 'FOREGROUND';
+
+
+
+
+
+call mtr.add_suppression("Found 1 prepared XA transactions");
+
+
+CREATE TABLE t (a INT) ENGINE=innodb;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($k < $one_phase_number)
+{
+    
+    
+    
+    
+
+    
+}
+
+
+DROP TABLE t;
+
+DROP VIEW v_processlist;
+
+if (`SELECT @@global.log_bin`)
+{
+  
+  
+}
+
+
+
+
+
+
+
+if (`SELECT @@global.gtid_mode = 'ON' and @@global.log_bin = 1`)
+{
+  
+  
+  
+  
+  
+}
+
+if (`SELECT @@global.gtid_mode = 'OFF' or @@global.log_bin = 0`)
+{
+  
+  
+  
+  
+  
+  
+}
+
+if (`SELECT @@global.log_bin = 1`)
+{
+  
+  
+  RESET MASTER;
+
+  
+
+  if (`SELECT @@global.gtid_mode = 'ON' and @@global.log_bin = 1`)
+  {
+    
+    
+    
+    
+    
+  }
+  if (`SELECT @@global.gtid_mode = 'OFF' or @@global.log_bin = 0`)
+  {
+    
+    
+    
+    
+    
+}
+
+  
+}
+
+XA RECOVER;
+
+
+
+
+
+CREATE TABLE t(a INT);
+XA START 'xa1';
+INSERT INTO t SET a = 1;
+XA END 'xa1';
+
+SET @@SESSION.pseudo_replica_mode=1;
+XA PREPARE 'xa1';
+
+
+
+
+XA ROLLBACK 'xa1';
+
+
+
+XA START 'xa1';
+INSERT INTO t SET a = 1;
+XA END 'xa1';
+XA PREPARE 'xa1';
+
+SET @@SESSION.pseudo_replica_mode=1;
+XA COMMIT 'xa1';
+
+DROP TABLE t;
+
+

@@ -1,0 +1,691 @@
+
+
+
+
+
+drop table if exists t1;
+
+
+
+
+
+
+create table t1(a int);
+insert into t1 values(1);
+
+
+
+
+
+
+select "Test delimiter : from command line" as "_";
+
+
+select "Test delimiter :; from command line" as "_";
+
+
+select "Test 'go' command(vertical output) \G" as "_";
+
+
+select "Test  'go' command \g" as "_";
+
+
+drop table t1;
+
+
+
+
+create table t1(a int);
+lock tables t1 write;
+
+unlock tables;
+drop table t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table t1(a int, b varchar(255), c int);
+
+
+drop table t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+open(FILE,">","$ENV{'MYSQLTEST_VARDIR'}/tmp/b19216.tmp") or die;
+print FILE "select\n";
+print FILE "'a','a','a','a','a','a','a','a','a','a','a','a','a','a','a','a','a','a','a','a',\n" x 3400;
+print FILE "'b';\n";
+close FILE;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table t17583 (a int);
+insert into t17583 (a) values (0),(1),(2),(3),(4),(5),(6),(7),(8),(9);
+insert into t17583 select a from t17583;
+insert into t17583 select a from t17583;
+insert into t17583 select a from t17583;
+insert into t17583 select a from t17583;
+insert into t17583 select a from t17583;
+insert into t17583 select a from t17583;
+insert into t17583 select a from t17583;
+
+select count(*) from t17583;
+
+drop table t17583;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DELIMITER /
+SELECT 1/
+EOF
+
+remove_file $MYSQLTEST_VARDIR/tmp/bug21412.sql;
+
+
+
+DELIMITER \
+EOF
+
+remove_file $MYSQLTEST_VARDIR/tmp/bug21412.sql;
+
+
+
+DELIMITER \\
+EOF
+
+remove_file $MYSQLTEST_VARDIR/tmp/bug21412.sql;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+﻿select "This is a file starting with UTF8 BOM 0xEFBBBF";
+EOF
+
+remove_file $MYSQLTEST_VARDIR/tmp/bug29323.sql;
+
+
+
+
+
+
+
+
+
+
+
+
+
+delimiter ||
+select 2 ||
+EOF
+
+
+remove_file $MYSQLTEST_VARDIR/tmp/bug38158.sql;
+
+
+
+
+
+
+
+
+
+
+
+
+;DELIMITER DELIMITER
+;
+SELECT 1DELIMITER
+DELIMITER ;
+SELECT 1;
+EOF
+
+
+
+remove_file $MYSQLTEST_VARDIR/tmp/bug31060.sql;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.sql_mode='';
+
+
+
+
+
+
+
+
+
+
+
+drop tables t1, t2;
+
+SET @@global.sql_mode=DEFAULT;
+
+
+
+
+
+
+
+
+
+
+SELECT '< & >' AS `<`;
+EOF
+
+
+remove_file $MYSQLTEST_VARDIR/tmp/bug27884.sql;
+
+
+
+
+
+create table t1 (a char(5));
+insert into t1 values ('\0b\0');
+
+
+
+
+
+
+
+drop table t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE connected_db;
+CREATE DATABASE connected_db;
+USE connected_db;
+CREATE TABLE `table_in_connected_db`(a INT);
+EOF
+
+CREATE DATABASE connected_db;
+
+USE connected_db;
+SHOW TABLES;
+DROP DATABASE connected_db;
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (i INT);
+CREATE TABLE test.t1 (i INT);
+USE test;
+
+CREATE TABLE connected_db.t2 (i INT);
+CREATE TABLE t2 (i INT);
+EOF
+
+CREATE DATABASE connected_db;
+
+SHOW TABLES IN connected_db;
+SHOW TABLES IN test;
+USE test;
+DROP TABLE t1;
+DROP DATABASE connected_db;
+
+
+
+
+CREATE DATABASE test1;
+USE test1;
+USE test1;
+
+CREATE TABLE connected_db.t1 (i INT);
+EOF
+
+
+SHOW TABLES IN test;
+SHOW TABLES IN test1;
+DROP DATABASE test1;
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (i INT);
+CREATE TABLE test.t1 (i INT);
+CONNECT test;
+CREATE TABLE connected_db.t2 (i INT);
+CREATE TABLE t2 (i INT);
+USE connected_db;
+
+CREATE TABLE connected_db.t3 (i INT);
+CREATE TABLE t3 (i INT);
+EOF
+
+CREATE DATABASE connected_db;
+
+SHOW TABLES IN connected_db;
+SHOW TABLES IN test;
+DROP TABLE test.t1;
+DROP TABLE test.t2;
+DROP DATABASE connected_db;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (i INT);
+CREATE TABLE test.t1 (i INT);
+USE test;
+CREATE TABLE test.t2 (i INT);
+CREATE TABLE t2 (i INT);
+EOF
+
+
+SHOW TABLES IN test;
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE `table_in_connected_db`(i INT);
+USE non_existent_db;
+
+CREATE TABLE `table_in_non_existent_db`(i INT);
+EOF
+
+
+
+
+DROP DATABASE connected_db;
+CREATE DATABASE connected_db;
+USE non_existent_db;
+
+CREATE TABLE `table_in_non_existent_db`(i INT);
+USE connected_db;
+
+CREATE TABLE `table_in_connected_db`(i INT);
+EOF
+
+CREATE DATABASE connected_db;
+
+SHOW TABLES IN connected_db;
+
+
+SHOW TABLES IN connected_db;
+DROP DATABASE connected_db;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+resetconnection;
+CREATE DATABASE wl6797;
+USE wl6797;
+CREATE TABLE t1 (a int);
+PREPARE x FROM 'INSERT INTO t1 VALUES (1), (2)';
+EXECUTE x;
+SELECT * FROM t1 ORDER BY 1;
+
+
+resetconnection;
+
+EXECUTE x;
+EOF
+
+
+DROP TABLE wl6797.t1;
+DROP DATABASE wl6797;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER bug21464621 IDENTIFIED BY 'password' PASSWORD EXPIRE;
+
+
+
+
+
+
+
+DROP USER bug21464621;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

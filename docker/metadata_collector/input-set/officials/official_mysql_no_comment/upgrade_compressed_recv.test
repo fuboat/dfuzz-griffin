@@ -1,0 +1,67 @@
+
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR1 = $MYSQL_TMP_DIR/data57;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $MYSQLD_LOG= $MYSQLTEST_VARDIR/log/innodb_upgrade_compressed.log;
+
+
+
+
+
+let $restart_parameters = "restart: 
+
+
+
+SELECT * FROM test.t_compressed;
+SHOW CREATE TABLE test.t_compressed;
+
+
+
+SET GLOBAL innodb_log_checkpoint_now=ON;
+SET GLOBAL innodb_page_cleaner_disabled_debug = 1;
+SET GLOBAL innodb_dict_stats_disabled_debug = 1;
+SET GLOBAL innodb_master_thread_disabled_debug = 1;
+
+INSERT INTO test.t_compressed VALUES (1, 'hello'), (2, 'hi');
+INSERT INTO test.t_compressed VALUES (3, 'satya'), (4, 'bodapati');
+
+INSERT INTO test.t_blob VALUES ('hello', 'hi', 'satya', 'bodapati');
+INSERT INTO test.t_blob VALUES ('hi', 'hello', 'satya', 'bodapati');
+
+
+
+
+SELECT * FROM test.t_compressed;
+SELECT * FROM test.t_blob;
+
+let $restart_parameters =;
+
+
+
+
+
+
+

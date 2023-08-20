@@ -1,0 +1,49 @@
+
+
+call mtr.add_suppression("Server SSL certificate doesn't verify");
+
+let $crllen=`select length(trim(coalesce(@@ssl_crl, ''))) + length(trim(coalesce(@@ssl_crlpath, '')))`;
+if (!$crllen)
+{
+  skip Needs OpenSSL;
+}
+
+
+
+let $ssl_base = 
+let $ssl_crl = $ssl_base 
+let $ssl_crlpath = $ssl_base 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $admin_prefix = 
+let $admin_suffix = 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

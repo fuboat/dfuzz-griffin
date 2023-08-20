@@ -1,0 +1,87 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE=InnoDB;
+
+
+
+LOCK TABLES t1 WRITE;
+
+
+INSERT INTO t1 (c1) VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($i < $num_inserts)
+{
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR receiver_reached_pause_on_queue_event';
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now SIGNAL receiver_continue_queuing_event';
+
+
+

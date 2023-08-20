@@ -1,0 +1,44 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_RETRY_COUNT=3, SOURCE_HOST='300.1.1.1', SOURCE_CONNECT_RETRY=1;
+START SLAVE io_thread;
+
+
+
+
+
+
+
+
+
+if (!`SELECT "$error" LIKE "%retries: 3%"`)
+{
+  
+  
+  
+  
+}
+
+
+RESET SLAVE;
+CHANGE REPLICATION SOURCE TO SOURCE_HOST = '127.0.0.1';
+
+
+

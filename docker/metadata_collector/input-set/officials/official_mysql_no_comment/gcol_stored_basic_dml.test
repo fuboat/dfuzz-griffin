@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@session.default_storage_engine = 'ndbcluster';
+
+
+create table stored_basic
+   (i int not null primary key,
+    gcol_int int GENERATED ALWAYS AS (100 + i) STORED,
+    misc int,
+    gcol_str varchar(20) GENERATED ALWAYS AS (concat("User ", i)) STORED
+   );
+
+insert into stored_basic(i) values(1), (2), (3), (4), (5);
+
+select * from stored_basic order by i;
+
+
+
+
+
+
+delete from stored_basic where i = 1;
+
+
+delete from stored_basic where gcol_int = 102;
+
+
+delete from stored_basic where misc is null;
+
+
+
+
+insert into stored_basic(i) values(1), (2), (3), (4), (5);
+
+
+
+select gcol_str from stored_basic;
+
+
+
+update stored_basic set gcol_int = 44 where i = 4;
+
+
+update stored_basic set misc = 44 where gcol_int = 104;
+
+
+create table stored_basic_2 like stored_basic;
+
+
+insert into stored_basic_2 (i,misc) select i,misc from stored_basic;
+select * from stored_basic_2 order by i;
+
+
+drop table stored_basic_2;
+drop table stored_basic;
+

@@ -1,0 +1,184 @@
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Maximum number of authentication attempts reached");
+call mtr.add_suppression("Access denied for user .*");
+
+
+
+
+
+
+
+
+newsession seq	-;
+
+callmacro Verify_its_xprotocol_connection;
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_native	native	test	sha256_memory;
+
+login xuser_native	native	test	plain;
+closesession;
+
+
+
+
+
+
+
+
+
+
+
+newsession seq	-;
+callmacro Verify_its_xprotocol_connection;
+
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_sha256	sha256	test	sha256_memory;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_sha256	sha256	test	mysql41;
+
+login xuser_sha256	sha256	test	plain;
+closesession;
+
+
+
+
+
+
+
+
+
+
+
+newsession seq	-;
+
+callmacro Verify_its_xprotocol_connection;
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_cache2	wrong_pass	test	sha256_memory;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_cache2	wrong_pass	test	mysql41;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_cache2	wrong_pass	test	plain;
+peerdisc 30000 30000;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+newsession seq	-;
+callmacro Verify_its_xprotocol_connection;
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+login xuser_sha256	sha256	test	sha256_memory;
+
+Mysqlx.Session.Reset {
+}
+recvtype Mysqlx.Ok;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_sha256	sha256	test	mysql41;
+
+login xuser_sha256	sha256	test	sha256_memory;
+
+closesession;
+
+
+
+
+newsession seq	-;
+callmacro Verify_its_xprotocol_connection;
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+login xuser_sha256	sha256	test	sha256_memory;
+
+Mysqlx.Session.Reset {
+}
+recvtype Mysqlx.Ok;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_sha256	wrong_pass	test	mysql41;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_sha256	wrong_pass	test	sha256_memory;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_sha256	wrong_pass	test	plain;
+
+peerdisc 30000 30000;
+
+EOF
+
+
+
+callmacro Verify_its_xprotocol_connection;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login locked_user   pass    test    sha256_memory;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login locked_user   pass    test    mysql41;
+
+EOF
+
+
+
+
+
+CREATE USER user_to_lock@localhost IDENTIFIED WITH 'caching_sha2_password' BY 'xxx';
+GRANT ALL ON *.* TO user_to_lock@localhost;
+
+
+exec $MYSQLXTEST -u user_to_lock  -p "xxx" 
+
+ALTER USER user_to_lock@localhost ACCOUNT LOCK;
+
+
+
+exec $MYSQLXTEST -u user_to_lock  -p "xxx" 
+
+
+
+exec $MYSQLXTEST -u user_to_lock  -p "xxx" 
+
+
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST 
+
+
+
+
+
+
+DROP USER user_to_lock@localhost;

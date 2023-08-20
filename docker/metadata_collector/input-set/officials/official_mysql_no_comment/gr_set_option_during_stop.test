@@ -1,0 +1,154 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,gr_plugin_gr_stop_after_holding_plugin_running_lock';
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR signal.reached_plugin_gr_stop_after_holding_plugin_running_lock";
+SET @@GLOBAL.DEBUG='-d,gr_plugin_gr_stop_after_holding_plugin_running_lock';
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin = 0;
+CREATE TABLE gr_options_that_cannot_be_change (id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(64) UNIQUE KEY);
+INSERT INTO gr_options_that_cannot_be_change (name)
+ SELECT VARIABLE_NAME FROM performance_schema.global_variables
+ WHERE VARIABLE_NAME LIKE 'group_replication_%'
+ AND VARIABLE_NAME != 'group_replication_allow_local_lower_version_join'
+ AND VARIABLE_NAME != 'group_replication_bootstrap_group'
+ AND VARIABLE_NAME != 'group_replication_communication_stack'
+ AND VARIABLE_NAME != 'group_replication_consistency'
+ AND VARIABLE_NAME != 'group_replication_exit_state_action'
+ AND VARIABLE_NAME NOT LIKE 'group_replication_flow_control_%'
+ AND VARIABLE_NAME != 'group_replication_group_seeds'
+ AND VARIABLE_NAME != 'group_replication_local_address'
+ AND VARIABLE_NAME != 'group_replication_poll_spin_loops'
+ AND VARIABLE_NAME != 'group_replication_ssl_mode'
+ AND VARIABLE_NAME != 'group_replication_start_on_boot'
+ AND VARIABLE_NAME != 'group_replication_tls_source'
+ AND VARIABLE_NAME != 'group_replication_transaction_size_limit'
+ ORDER BY VARIABLE_NAME;
+SET SESSION sql_log_bin = 1;
+
+
+
+while ( $option_id <= $gr_options_that_cannot_be_change_count )
+{
+  
+  
+  
+  
+  
+}
+
+
+
+
+
+
+
+SET SESSION sql_log_bin = 0;
+CREATE TABLE gr_options_that_can_be_change (id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(64) UNIQUE KEY);
+INSERT INTO gr_options_that_can_be_change (name)
+ SELECT gb.VARIABLE_NAME FROM performance_schema.global_variables gb
+ WHERE gb.VARIABLE_NAME LIKE 'group_replication_%'
+ AND gb.VARIABLE_NAME NOT IN (SELECT name FROM gr_options_that_cannot_be_change)
+ ORDER BY gb.VARIABLE_NAME;
+SET SESSION sql_log_bin = 1;
+
+
+
+while ( $option_id <= $gr_options_that_can_be_change_count )
+{
+  
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.resume_plugin_gr_stop_after_holding_plugin_running_lock";
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+SET @@GLOBAL.read_only= 0;
+
+SET SESSION sql_log_bin = 0;
+DROP TABLE gr_options_that_cannot_be_change;
+DROP TABLE gr_options_that_can_be_change;
+SET SESSION sql_log_bin = 1;
+
+

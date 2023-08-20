@@ -1,0 +1,298 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.replica_checkpoint_period= 1;
+
+
+
+CREATE TABLE ils_copy (
+  uuid VARCHAR(36) PRIMARY KEY,
+  master JSON NOT NULL,
+  channels JSON NOT NULL,
+  storage_engines JSON NOT NULL);
+
+CREATE TABLE t1_innodb (c1 INT);
+
+CREATE TABLE t2_myisam (c1 INT) ENGINE=MyISAM;
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST = '127.0.0.1' FOR CHANNEL 'ch1';
+
+
+CALL mtr.add_suppression('Unsafe statement written to the binary log');
+
+
+
+if (`SELECT @@GLOBAL.gtid_mode = "ON"`)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+FLUSH TABLES test.t2_myisam, performance_schema.threads WITH READ LOCK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR reached_collecting_instance_logs_info';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @sql_log_bin = 0;
+
+
+
+
+
+
+SET @sql_log_bin = 0;
+
+
+
+
+FLUSH BINARY LOGS;
+INSERT INTO t1_innodb VALUES (1);
+INSERT INTO t2_myisam VALUES (1);
+FLUSH BINARY LOGS;
+INSERT INTO t1_innodb VALUES (2);
+INSERT INTO t2_myisam VALUES (2);
+
+
+
+
+
+
+
+
+let $wait_condition=
+  SELECT COUNT(*) = 6 FROM performance_schema.threads
+  WHERE PROCESSLIST_ID IN ($tid1, $tid2, $tid3, $tid4, $tid5, $tid6)
+  AND PROCESSLIST_STATE IS NOT NULL;
+
+
+SET DEBUG_SYNC='now SIGNAL continue_collecting_instance_logs_info';
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=
+  SELECT COUNT(*) = 6 FROM performance_schema.threads
+  WHERE PROCESSLIST_ID IN ($tid1, $tid2, $tid3, $tid4, $tid5, $tid6)
+  AND PROCESSLIST_STATE IS NULL;
+
+
+
+
+
+
+if ($rpl_debug)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL 'ch2';
+
+
+
+DROP TABLE ils_copy, t1_innodb, t2_myisam;
+
+

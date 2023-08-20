@@ -1,0 +1,433 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('ch1', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3310);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('ch1', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3310, '', 80, 60, 11);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed(9, 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3310, '', 80, 60);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '', 3310, '', 80, 60);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', '3310', '', 80, 60);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3310, '', 0, 60);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3310, '', 180, 60);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3310, '', '80', 60);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3310, '', 80, 0);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3310, '', 80, 160);
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3310, '', 80, '60');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3310, '', 80, 60);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaabb', '127.0.0.1', 3310, 100, 80, 60);
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.replication_asynchronous_connection_failover;
+SELECT * FROM performance_schema.replication_asynchronous_connection_failover_managed;
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaabb', '10.0.0.10', 1111, 'nets', 20, 10);
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.replication_asynchronous_connection_failover;
+SELECT * FROM performance_schema.replication_asynchronous_connection_failover_managed;
+
+
+SELECT asynchronous_connection_failover_add_managed('ch1', 'GroupReplication', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaabb', '10.0.0.11', 2222, 'blue', 25, 15);
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.replication_asynchronous_connection_failover;
+SELECT * FROM performance_schema.replication_asynchronous_connection_failover_managed;
+
+SELECT asynchronous_connection_failover_delete_managed('', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaabb');
+SELECT asynchronous_connection_failover_delete_managed('ch1', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaabb');
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_managed('');
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_managed('', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 3);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_managed(9, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_managed('', '');
+
+
+
+
+
+
+
+
+
+
+SELECT asynchronous_connection_failover_delete_managed('', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER 'async_user' IDENTIFIED BY 'pass';
+
+
+connect(connect_async, localhost, async_user, pass);
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-bbbb-aaaa-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3100, '', 80, 60);
+
+
+SELECT asynchronous_connection_failover_delete_managed('', 'aaaaaaaa-bbbb-aaaa-aaaa-aaaaaaaaaaaa');
+
+
+SELECT * FROM mysql.replication_asynchronous_connection_failover;
+
+
+SELECT * FROM mysql.replication_asynchronous_connection_failover_managed;
+
+
+
+
+
+
+
+
+
+
+
+
+GRANT REPLICATION_SLAVE_ADMIN ON *.* TO 'async_user';
+
+
+connect(connect_async, localhost, async_user, pass);
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-bbbb-bbbb-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3100, '', 80, 60);
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'aaaaaaaa-bbbb-bbbb-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3100, '', 80, 60);
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'AsyncReplication', 'aaaaaaaa-bbbb-bbbb-aaaa-aaaaaaaaaaaa', '127.0.0.1', 3100, '', 80, 60);
+
+
+SELECT asynchronous_connection_failover_add_managed('', 'GroupReplication', 'UUID', '127.0.0.1', 3100, '', 80, 60);
+
+SELECT asynchronous_connection_failover_delete_managed('', 'aaaaaaaa-bbbb-bbbb-aaaa-aaaaaaaaaaaa');
+
+
+SELECT asynchronous_connection_failover_delete_managed('', 'aaaaaaaa-bbbb-bbbb-aaaa-aaaaaaaaaaaa');
+
+
+SELECT asynchronous_connection_failover_delete_managed('', 'UUID');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP USER 'async_user';
+
+SET SESSION sql_log_bin = 0;
+call mtr.add_suppression("The source .* for channel '.*' has joined the group .*, and so added its entry into replication_asynchronous_connection_failover table.");
+call mtr.add_suppression("The group .* for the channel .* has been removed, and so removed its entry from replication_asynchronous_connection_failover_managed and all the group members from replication_asynchronous_connection_failover table.");
+call mtr.add_suppression("The group .* for the channel .* has been added, and so added its entry in replication_asynchronous_connection_failover_managed and source to replication_asynchronous_connection_failover table.");
+SET SESSION sql_log_bin = 1;
+
+
+

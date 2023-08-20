@@ -1,0 +1,31 @@
+
+
+
+
+
+
+
+
+
+
+CREATE USER 'test'@'localhost' IDENTIFIED BY '';
+GRANT ALL ON *.* TO 'test'@'localhost';
+REVOKE SUPER ON *.* FROM 'test'@'localhost';
+REVOKE SYSTEM_VARIABLES_ADMIN ON *.* FROM 'test'@'localhost';
+REVOKE SESSION_VARIABLES_ADMIN ON *.* FROM 'test'@'localhost';
+
+connect (con1, localhost, test, , );
+
+
+let $complete_log= $MYSQLTEST_VARDIR/log/sys_diagnose.log;
+
+
+
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'test'@'localhost';
+
+
+DROP USER test@localhost;
+
+
+

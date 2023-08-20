@@ -1,0 +1,140 @@
+
+
+
+
+
+
+SET @innodb_lock_wait_timeout_saved = @@global.innodb_lock_wait_timeout;
+
+
+SET @@global.innodb_lock_wait_timeout = 100000;
+
+
+
+
+CREATE TABLE t1(f1 INT KEY,f2 INT);
+INSERT INTO t1 VALUES(2,2);
+
+
+SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+BEGIN;
+
+SELECT COUNT(1) FROM mysql.innodb_table_stats
+WHERE database_name='test' AND table_name='t1' FOR SHARE;
+
+
+INSERT INTO t1 VALUES(1,2);
+
+
+
+SELECT count(1) FROM mysql.innodb_table_stats
+WHERE database_name='test' AND table_name='t1' FOR UPDATE;
+
+
+call mtr.add_suppression(
+  "Cannot save table statistics for table `test`.`t1`: Deadlock"
+);
+COMMIT;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ name TEXT
+) ENGINE=InnoDB
+SELECT table_name AS name
+FROM information_schema.tables
+WHERE table_schema="mysql" AND engine="InnoDB"
+AND table_name NOT IN (
+ "ndb_binlog_index", "user", "db", "tables_priv", "columns_priv",
+ "procs_priv", "proxies_priv", "role_edges", "default_roles",
+ "global_grants", "password_history",
+ "replication_asynchronous_connection_failover_managed"
+)
+ORDER BY table_name;
+
+
+
+
+while($i <= $n)
+{
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    BEGIN;
+    if(!$cnt)
+    {
+      SET SESSION sql_mode = "";
+      let $zeros= `
+        SELECT REPEAT("0,", COUNT(*) - 1)
+        FROM information_schema.columns
+        WHERE table_schema = 'mysql'
+        AND table_name = '$name'
+      `;
+
+      
+    }
+    
+    
+
+  
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    BEGIN;
+    
+    SELECT id FROM t1 WHERE id=10 FOR SHARE;
+    SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL c2_will_wait';
+    
+    
+
+  
+    SET DEBUG_SYNC = 'now WAIT_FOR c2_will_wait';
+    
+    SELECT COUNT(*) FROM t1 FOR UPDATE;
+    
+    
+    ROLLBACK;
+
+  
+    
+    
+    ROLLBACK;
+
+  
+  
+  
+
+  
+}
+
+DROP TABLE t1;
+
+SET @@global.innodb_lock_wait_timeout = @innodb_lock_wait_timeout_saved;

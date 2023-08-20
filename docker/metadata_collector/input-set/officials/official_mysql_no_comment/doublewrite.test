@@ -1,0 +1,370 @@
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_fast_shutdown = 0;
+
+
+
+call mtr.add_suppression("Database page [0-9]+:1 contained only zeroes.");
+call mtr.add_suppression("Header page consists of zero bytes");
+call mtr.add_suppression("Checksum mismatch in datafile");
+call mtr.add_suppression("but the innodb_page_size start-up parameter is");
+call mtr.add_suppression("Database page corruption");
+call mtr.add_suppression("Wrong server version");
+
+
+let INNODB_PAGE_SIZE=`select @@innodb_page_size`;
+let MYSQLD_DATADIR=`select @@datadir`;
+
+SHOW VARIABLES LIKE 'innodb_doublewrite';
+SHOW VARIABLES LIKE 'innodb_fil_make_page_dirty_debug';
+SHOW VARIABLES LIKE 'innodb_saved_page_number_debug';
+
+create table t1 (f1 int primary key, f2 blob) engine=innodb;
+
+START TRANSACTION;
+INSERT INTO t1 VALUES(1, repeat('
+INSERT INTO t1 VALUES(2, repeat('+',12));
+INSERT INTO t1 VALUES(3, repeat('/',12));
+INSERT INTO t1 VALUES(4, repeat('-',12));
+INSERT INTO t1 VALUES(5, repeat('.',12));
+COMMIT WORK;
+
+
+
+
+
+
+
+
+
+FLUSH TABLES t1 FOR EXPORT;
+UNLOCK TABLES;
+
+SELECT space FROM INFORMATION_SCHEMA.INNODB_TABLESPACEs
+WHERE name = 'test/t1' INTO @space_id;
+
+SET GLOBAL innodb_checkpoint_disabled=1;
+
+BEGIN;
+INSERT INTO t1 VALUES (6, repeat('%', 12));
+
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+
+SET GLOBAL innodb_saved_page_number_debug = 0;
+
+
+
+
+SET GLOBAL innodb_fil_make_page_dirty_debug = @space_id;
+
+
+
+perl;
+use IO::Handle;
+my $fname= "$ENV{'MYSQLD_DATADIR'}test/t1.ibd";
+open(FILE, "+<", $fname) or die;
+FILE->autoflush(1);
+binmode FILE;
+print FILE chr(0) x ($ENV{'INNODB_PAGE_SIZE'});
+close FILE;
+EOF
+
+
+
+CHECK TABLE t1;
+SELECT f1, f2 FROM t1;
+
+
+
+
+
+
+SELECT space from INFORMATION_SCHEMA.INNODB_TABLESPACES
+WHERE name = 'test/t1' INTO @space_id;
+
+
+FLUSH TABLES t1 FOR EXPORT;
+UNLOCK TABLES;
+
+SET GLOBAL innodb_checkpoint_disabled=1;
+
+BEGIN;
+INSERT INTO t1 VALUES (6, repeat('%', 12));
+
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+
+SET GLOBAL innodb_saved_page_number_debug = 0;
+
+
+
+
+SET GLOBAL innodb_fil_make_page_dirty_debug = @space_id;
+
+
+perl;
+use IO::Handle;
+my $fname= "$ENV{'MYSQLD_DATADIR'}test/t1.ibd";
+open(FILE, "+<", $fname) or die;
+FILE->autoflush(1);
+binmode FILE;
+print FILE chr(0) x ($ENV{'INNODB_PAGE_SIZE'}/2);
+close FILE;
+EOF
+
+
+
+CHECK TABLE t1;
+SELECT f1, f2 FROM t1;
+
+
+
+
+
+
+SELECT space FROM INFORMATION_SCHEMA.INNODB_TABLESPACES
+WHERE name = 'test/t1' INTO @space_id;
+
+
+FLUSH TABLES t1 FOR EXPORT;
+UNLOCK TABLES;
+
+SET GLOBAL innodb_checkpoint_disabled=1;
+
+BEGIN;
+INSERT INTO t1 VALUES (6, repeat('%', 400));
+
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+
+SET GLOBAL innodb_saved_page_number_debug = 1;
+
+
+
+
+SET GLOBAL innodb_fil_make_page_dirty_debug = @space_id;
+
+
+perl;
+use IO::Handle;
+my $fname= "$ENV{'MYSQLD_DATADIR'}test/t1.ibd";
+open(FILE, "+<", $fname) or die;
+FILE->autoflush(1);
+binmode FILE;
+seek(FILE, $ENV{'INNODB_PAGE_SIZE'}, SEEK_SET);
+print FILE chr(0) x ($ENV{'INNODB_PAGE_SIZE'});
+close FILE;
+EOF
+
+
+
+CHECK TABLE t1;
+SELECT f1, f2 FROM t1;
+
+
+
+
+
+
+SELECT space FROM INFORMATION_SCHEMA.INNODB_TABLESPACES
+WHERE name = 'test/t1' into @space_id;
+
+
+FLUSH TABLES t1 FOR EXPORT;
+UNLOCK TABLES;
+
+SET GLOBAL innodb_checkpoint_disabled=1;
+
+BEGIN;
+INSERT INTO t1 VALUES (6, repeat('%', 400));
+
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+
+SET GLOBAL innodb_saved_page_number_debug = 1;
+
+
+
+
+SET GLOBAL innodb_fil_make_page_dirty_debug = @space_id;
+
+
+perl;
+use IO::Handle;
+my $fname= "$ENV{'MYSQLD_DATADIR'}test/t1.ibd";
+open(FILE, "+<", $fname) or die;
+FILE->autoflush(1);
+binmode FILE;
+seek(FILE, $ENV{'INNODB_PAGE_SIZE'}, SEEK_SET);
+print FILE chr(0) x ($ENV{'INNODB_PAGE_SIZE'}/2);
+close FILE;
+EOF
+
+
+
+CHECK TABLE t1;
+SELECT f1, f2 FROM t1;
+
+
+
+
+
+
+SET GLOBAL innodb_master_thread_disabled_debug=1;
+
+BEGIN;
+INSERT INTO t1 VALUES (6, repeat('%', 400));
+
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+
+SET GLOBAL innodb_saved_page_number_debug = 0;
+
+
+
+
+SET GLOBAL innodb_fil_make_page_dirty_debug = 0;
+
+
+
+perl;
+use IO::Handle;
+my $fname= "$ENV{'MYSQLD_DATADIR'}ibdata1";
+open(FILE, "+<", $fname) or die;
+FILE->autoflush(1);
+binmode FILE;
+print FILE chr(0) x ($ENV{'INNODB_PAGE_SIZE'});
+close FILE;
+EOF
+
+
+
+CHECK TABLE t1;
+SELECT f1, f2 FROM t1;
+
+
+
+
+
+
+SET GLOBAL innodb_master_thread_disabled_debug=1;
+
+BEGIN;
+INSERT INTO t1 VALUES (6, repeat('%', 400));
+
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+
+SET GLOBAL innodb_saved_page_number_debug = 0;
+
+
+
+
+SET GLOBAL innodb_fil_make_page_dirty_debug = 0;
+
+
+perl;
+use IO::Handle;
+my $fname= "$ENV{'MYSQLD_DATADIR'}ibdata1";
+open(FILE, "+<", $fname) or die;
+FILE->autoflush(1);
+binmode FILE;
+print FILE chr(0) x ($ENV{'INNODB_PAGE_SIZE'}/2);
+close FILE;
+EOF
+
+
+
+CHECK TABLE t1;
+SELECT f1, f2 FROM t1;
+
+
+
+
+
+
+SET GLOBAL innodb_master_thread_disabled_debug=1;
+
+BEGIN;
+INSERT INTO t1 VALUES (6, repeat('%', 400));
+
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+
+SET GLOBAL innodb_saved_page_number_debug = 1;
+
+
+
+
+SET GLOBAL innodb_fil_make_page_dirty_debug = 0;
+
+
+
+perl;
+use IO::Handle;
+my $fname= "$ENV{'MYSQLD_DATADIR'}ibdata1";
+open(FILE, "+<", $fname) or die;
+FILE->autoflush(1);
+binmode FILE;
+seek(FILE, $ENV{'INNODB_PAGE_SIZE'}, SEEK_SET);
+print FILE chr(0) x ($ENV{'INNODB_PAGE_SIZE'});
+close FILE;
+EOF
+
+
+
+CHECK TABLE t1;
+SELECT f1, f2 FROM t1;
+
+
+
+
+
+
+SET GLOBAL innodb_master_thread_disabled_debug=1;
+
+BEGIN;
+INSERT INTO t1 VALUES (6, repeat('%', 400));
+
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+
+SET GLOBAL innodb_saved_page_number_debug = 1;
+
+
+
+
+SET GLOBAL innodb_fil_make_page_dirty_debug = 0;
+
+
+
+perl;
+use IO::Handle;
+my $fname= "$ENV{'MYSQLD_DATADIR'}ibdata1";
+open(FILE, "+<", $fname) or die;
+FILE->autoflush(1);
+binmode FILE;
+seek(FILE, $ENV{'INNODB_PAGE_SIZE'}, SEEK_SET);
+print FILE chr(x) x ($ENV{'INNODB_PAGE_SIZE'}/2);
+close FILE;
+EOF
+
+
+
+CHECK TABLE t1;
+SELECT f1, f2 FROM t1;
+
+
+
+
+DROP TABLE t1;
+

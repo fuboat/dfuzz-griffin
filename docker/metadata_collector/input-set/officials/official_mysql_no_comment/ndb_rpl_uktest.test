@@ -1,0 +1,115 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table if exists mysql.ndb_replication;
+CREATE TABLE mysql.ndb_replication
+  (db VARBINARY(63),
+   table_name VARBINARY(63),
+   server_id INT UNSIGNED,
+   binlog_type INT UNSIGNED,
+   conflict_fn VARBINARY(128),
+   PRIMARY KEY USING HASH (db,table_name,server_id))
+  ENGINE=NDB PARTITION BY KEY(db,table_name);
+
+
+eval replace into mysql.ndb_replication values
+  ("test", "t1", 0, 7, NULL);
+
+create table test.t1 (
+  a int primary key,
+  b int,
+  c int,
+  unique(c)) engine=ndb;
+
+
+
+insert into test.t1 values (1,1,1), (2,2,2), (3,3,3), (4,4,4), (5,5,5);
+
+
+
+
+
+
+
+
+insert into test.t1 values (6,6,6), (7,7,7), (8,8,8);
+
+update test.t1 set b=10 where a < 6;
+
+select * from t1 order by a;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select * from t1 order by a;
+
+
+
+drop table test.t1;
+drop table mysql.ndb_replication;
+
+
+
+

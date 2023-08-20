@@ -1,0 +1,234 @@
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Maximum number of authentication attempts reached");
+call mtr.add_suppression("Access denied for user .*");
+
+
+
+
+newsession seq	-;
+quiet;
+callmacro Verify_its_xprotocol_connection;
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+noquiet;
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "%AUTH1%"
+    auth_data: "test\0not_existing_user\0invalid_password"
+}
+recvtype Mysqlx.Error severity ERROR;
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "%AUTH2%"
+    auth_data: "test\0not_existing_user\0invalid_password"
+}
+
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "%AUTH3%"
+    auth_data: "test\0not_existing_user\0invalid_password"
+}
+
+
+peerdisc 30000 30000;
+
+EOF
+
+
+
+newsession seq	-;
+quiet;
+callmacro Verify_its_xprotocol_connection;
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+noquiet;
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "%AUTH1%"
+}
+
+recvtype Mysqlx.Session.AuthenticateContinue be-quiet;
+echo Mysqlx.Session.AuthenticateContinue {...};
+
+Mysqlx.Session.AuthenticateContinue {
+    auth_data: "test\0not_existing_user\0invalid_scramble"
+}
+recvtype Mysqlx.Error severity ERROR;
+
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "%AUTH2%"
+}
+
+recvtype Mysqlx.Session.AuthenticateContinue be-quiet;
+echo Mysqlx.Session.AuthenticateContinue {...};
+
+Mysqlx.Session.AuthenticateContinue {
+    auth_data: "test\0not_existing_user\0invalid_scramble"
+}
+recvtype Mysqlx.Error severity ERROR;
+
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "%AUTH3%"
+}
+
+recvtype Mysqlx.Session.AuthenticateContinue be-quiet;
+echo Mysqlx.Session.AuthenticateContinue {...};
+
+Mysqlx.Session.AuthenticateContinue {
+    auth_data: "test\0not_existing_user\0invalid_scramble"
+}
+recvtype Mysqlx.Error severity FATAL;
+
+
+peerdisc 30000 30000;
+
+EOF
+
+
+
+newsession seq	-;
+quiet;
+callmacro Verify_its_xprotocol_connection;
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+noquiet;
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "%AUTH1%"
+}
+
+recvtype Mysqlx.Session.AuthenticateContinue be-quiet;
+echo Mysqlx.Session.AuthenticateContinue {...};
+
+Mysqlx.Session.AuthenticateContinue {
+    auth_data: "test\0not_existing_user\0invalid_scramble"
+}
+recvtype Mysqlx.Error severity ERROR;
+
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "%AUTH2%"
+}
+
+recvtype Mysqlx.Session.AuthenticateContinue be-quiet;
+echo Mysqlx.Session.AuthenticateContinue {...};
+
+Mysqlx.Session.AuthenticateContinue {
+    auth_data: "test\0not_existing_user\0invalid_scramble"
+}
+recvtype Mysqlx.Error severity ERROR;
+
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "%AUTH3%"
+    auth_data: "test\0not_existing_user\0invalid_password"
+}
+
+
+
+peerdisc 30000 30000;
+
+EOF
+
+
+
+callmacro Verify_its_xprotocol_connection;
+%MESSAGE_NAME% {
+	%MESSAGE_FIELD% : "not meaningful field payload"
+}
+
+recvtype Mysqlx.Error severity FATAL;
+peerdisc 30000 30000;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST 
+
+
+
+
+
+
+
+exec $MYSQLXTEST 
+
+
+
+
+
+
+
+exec $MYSQLXTEST 
+
+
+
+
+
+
+
+exec $MYSQLXTEST 
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+	
+	-v%MESSAGE_NAME%=Mysqlx.Session.AuthenticateContinue
+	-v%MESSAGE_FIELD%=auth_data
+	
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+	
+	-v%MESSAGE_NAME%=Mysqlx.Sql.StmtExecute
+	-v%MESSAGE_FIELD%=stmt
+	
+
+
+
+

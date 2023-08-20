@@ -1,0 +1,66 @@
+
+
+
+
+
+
+let $counter = 1;
+while ($counter <= $num_tables)
+{
+   
+   let $tx=t$counter;
+
+  eval TRUNCATE TABLE $tx;
+
+  
+  let $tx_count = `SELECT count(*) from $tx`;
+  if ($tx_count != 0)
+  {
+    echo Wrong number of rows, expected 0 got $tx_count;
+    die Wrong number of rows in truncated table;
+  }
+
+  inc $counter;
+}
+
+
+
+
+
+
+
+
+let $table_id_5 = `SELECT id FROM ndbinfo.dict_obj_info
+                     WHERE fq_name='ndb_ddl_test/def/t5'`;
+
+
+let $table_id_3 = `SELECT id FROM ndbinfo.dict_obj_info
+                     WHERE fq_name='ndb_ddl_test/def/t3'`;
+
+
+if ($table_id_3 >= $table_id_5)
+{
+  echo table_id_3: $table_id_3;
+  echo table_id_5: $table_id_5;
+  die Test assumes that t3 has lower table id than t5;
+}
+
+
+DROP TABLE ndb_ddl_test.t3;
+
+TRUNCATE ndb_ddl_test.t5;
+
+
+let $new_table_id_5 = `SELECT id FROM ndbinfo.dict_obj_info
+                         WHERE fq_name='ndb_ddl_test/def/t5'`;
+
+
+if ($new_table_id_5 == $table_id_5)
+{
+  die Table t5 didnt get the new (lower) table id;
+}
+
+
+
+
+

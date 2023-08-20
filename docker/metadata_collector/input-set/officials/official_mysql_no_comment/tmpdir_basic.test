@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.tmpdir);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.tmpdir=1;
+
+
+SELECT COUNT(@@GLOBAL.tmpdir);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.tmpdir = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='tmpdir';
+
+
+
+SELECT COUNT(@@GLOBAL.tmpdir);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='tmpdir';
+
+
+
+
+
+
+
+
+
+SELECT @@tmpdir = @@GLOBAL.tmpdir;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@tmpdir);
+
+
+
+SELECT COUNT(@@local.tmpdir);
+
+
+
+SELECT COUNT(@@SESSION.tmpdir);
+
+
+SELECT COUNT(@@GLOBAL.tmpdir);
+
+
+
+SELECT tmpdir;
+
+
+

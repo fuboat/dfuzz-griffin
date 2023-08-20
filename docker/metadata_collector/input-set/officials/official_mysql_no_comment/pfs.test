@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*) > 10 FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME LIKE 'ndb%';
+SELECT * FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME = 'ndb_use_copying_alter_table';
+
+
+SELECT * FROM performance_schema.variables_by_thread
+  WHERE VARIABLE_NAME = 'ndb_use_transactions';
+
+SELECT VARIABLE_NAME FROM performance_schema.variables_info
+    WHERE VARIABLE_NAME = 'ndb_version';
+
+
+
+SELECT COUNT(*) > 10 FROM performance_schema.global_status
+  WHERE VARIABLE_NAME LIKE 'Ndb%';
+SELECT * FROM performance_schema.session_status
+  WHERE VARIABLE_NAME = 'Ndb_replica_max_replicated_epoch';
+
+
+
+
+SELECT THREAD_ID, NAME, TYPE, THREAD_OS_ID FROM performance_schema.threads
+  WHERE NAME LIKE "thread/ndbcluster/%" ORDER BY NAME;
+
+
+
+SELECT IF(PFS_MEM.SUM_NUMBER_OF_BYTES_ALLOC > 0, "true", "false") AS has_alloc_mem
+  FROM performance_schema.memory_summary_by_thread_by_event_name PFS_MEM
+  JOIN performance_schema.threads PFS_THR
+  ON PFS_MEM.THREAD_ID = PFS_THR.THREAD_ID
+  WHERE PFS_THR.name LIKE '%ndb_binlog%' AND EVENT_NAME LIKE '%THD::main_mem_root%';
+
+
+SELECT EVENT_NAME
+  FROM performance_schema.memory_summary_by_thread_by_event_name
+  WHERE THREAD_ID = PS_CURRENT_THREAD_ID() AND
+    EVENT_NAME LIKE 'memory/ndbcluster/%';

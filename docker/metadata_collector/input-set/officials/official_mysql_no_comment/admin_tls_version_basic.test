@@ -1,0 +1,74 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.admin_tls_version);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.admin_tls_version=1;
+
+
+SELECT COUNT(@@GLOBAL.admin_tls_version);
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.admin_tls_version = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='admin_tls_version';
+
+
+SELECT COUNT(@@GLOBAL.admin_tls_version);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='admin_tls_version';
+
+
+
+
+
+
+
+
+SELECT @@admin_tls_version = @@GLOBAL.admin_tls_version;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@admin_tls_version);
+
+
+
+SELECT COUNT(@@local.admin_tls_version);
+
+
+
+SELECT COUNT(@@SESSION.admin_tls_version);
+
+
+SELECT COUNT(@@GLOBAL.admin_tls_version);
+
+
+
+SET admin_tls_version = @@GLOBAL.admin_tls_version;
+

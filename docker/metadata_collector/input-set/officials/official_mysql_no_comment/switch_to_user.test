@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT 'ok';
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION DEBUG_SYNC="now WAIT_FOR reached_xpl_switch_to_user_enter";
+SET SESSION DEBUG_SYNC="now SIGNAL continue_xpl_switch_to_user_enter";
+SET SESSION DEBUG_SYNC="now WAIT_FOR reached_xpl_switch_to_user_execute";
+SET SESSION DEBUG_SYNC="now SIGNAL continue_xpl_switch_to_user_execute";
+
+
+
+
+
+
+
+
+
+SET SESSION DEBUG_SYNC="now WAIT_FOR reached_xpl_switch_to_user_enter";
+
+
+SET SESSION DEBUG_SYNC="fill_proc_list_ended SIGNAL reached_sql_show";
+SET SESSION DEBUG_SYNC="fill_proc_list_with_x_root SIGNAL reached_sql_show WAIT_FOR continue_sql_show";
+send SELECT IF(count(user),"Grater than zero", "None") as NoClients  from information_schema.processlist order by user;
+
+
+
+
+
+
+
+SET SESSION DEBUG_SYNC="now WAIT_FOR reached_sql_show";
+SET SESSION DEBUG_SYNC="now SIGNAL continue_xpl_switch_to_user_enter";
+SET SESSION DEBUG_SYNC="now WAIT_FOR reached_xpl_switch_to_user_execute";
+SET SESSION DEBUG_SYNC="now SIGNAL continue_sql_show";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION DEBUG_SYNC="now SIGNAL continue_xpl_switch_to_user_execute";
+
+let $wait_condition=
+  SELECT count(*)= 0 as Num FROM performance_schema.socket_instances WHERE EVENT_NAME LIKE 'wait/io/socket/mysqlx/client_connection';
+
+
+SET SESSION DEBUG_SYNC="RESET";
+
+
+

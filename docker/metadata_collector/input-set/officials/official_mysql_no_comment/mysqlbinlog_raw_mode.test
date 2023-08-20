@@ -1,0 +1,54 @@
+
+
+
+
+
+
+
+
+
+CREATE TABLE raw_mode_exit (exit_code INT);
+
+
+(`$MYSQL_BINLOG 
+EOF
+
+let $wait_condition= SELECT id from information_schema.processlist where processlist.command like '%Binlog%' and state like '%Source has sent%';
+
+
+
+
+$timeout= 30;
+$binlog= $ENV{'MYSQL_TMP_DIR'} . '/binlog.000003';
+$binlog_exists= 0;
+while ($timeout > 0 && $binlog_exists == 0)
+{
+    if (-e $binlog)
+    {
+	$binlog_exists= 1;
+    }
+    sleep 1;
+    $timeout
+}
+if ($timeout == 0 && $binlog_exists == 0)
+{
+    print "Timeout reached but binlog file $binlog was not created";
+}
+EOF
+
+
+
+
+SELECT ((@id := id) - id) from information_schema.processlist where processlist.command like '%Binlog%' and state like '%Source has sent%';
+
+kill @id;
+
+
+
+DROP TABLE raw_mode_exit;
+
+
+
+
+
+

@@ -1,0 +1,89 @@
+
+
+let MYSQLD_DATADIR= `select @@datadir`;
+let SEARCH_FILE= $MYSQLTEST_VARDIR/log/my_restart.err;
+let args=
+
+
+
+
+
+
+
+
+
+let MYSQLD_REDODIR = $MYSQLD_DATADIR/
+
+perl;
+foreach (0, 1, 64*1024-1, 64*1024+1) {
+    my $expected_file_size = $_;
+    my $file_name = "$ENV{MYSQLD_REDODIR}/
+    open($file, '>:raw', $file_name) or die "Unable to open: $!";
+    vec($byte, 0, 8) = 255;
+    print $file $byte for (1..$expected_file_size);
+    close($file);
+    my $actual_file_size = -s $file_name;
+    print "Prepared a file with size = $actual_file_size bytes\n";
+}
+EOF
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= redo log file .*
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= redo log file .*
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= redo log file .*
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= .*
+
+
+
+
+
+
+
+
+
+
+
+

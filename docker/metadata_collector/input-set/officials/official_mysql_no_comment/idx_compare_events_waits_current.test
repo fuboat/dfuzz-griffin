@@ -1,0 +1,26 @@
+
+
+
+
+
+let $table = "events_waits_current";
+let $key_group = 1;
+
+
+
+
+
+
+
+
+
+
+update performance_schema.setup_consumers
+  set enabled = 'NO' where name = 'global_instumentation';
+
+
+
+update performance_schema.setup_consumers
+  set enabled = 'YES' where name = 'global_instumentation';
+
+

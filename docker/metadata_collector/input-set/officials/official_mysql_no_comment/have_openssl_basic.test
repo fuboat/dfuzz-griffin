@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.have_openssl);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.have_openssl=1;
+
+
+SELECT COUNT(@@GLOBAL.have_openssl);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.have_openssl = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='have_openssl';
+
+
+
+SELECT COUNT(@@GLOBAL.have_openssl);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='have_openssl';
+
+
+
+
+
+
+
+
+
+SELECT @@have_openssl = @@GLOBAL.have_openssl;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@have_openssl);
+
+
+
+SELECT COUNT(@@local.have_openssl);
+
+
+
+SELECT COUNT(@@SESSION.have_openssl);
+
+
+SELECT COUNT(@@GLOBAL.have_openssl);
+
+
+
+SELECT have_openssl;
+
+
+

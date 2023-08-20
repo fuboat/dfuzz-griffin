@@ -1,0 +1,132 @@
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Trying to access missing tablespace .*");
+
+
+LET $MYSQLD_DATADIR = `select @@datadir`;
+LET $INNODB_PAGE_SIZE = `select @@innodb_page_size`;
+
+
+CREATE TABLE t1(b INT)ENGINE=innodb;
+
+
+
+ALTER TABLE t1 DISCARD TABLESPACE;
+
+
+
+ALTER TABLE t1 RENAME t2;
+
+
+
+CREATE TABLE t1(c INT)ENGINE=myisam;
+
+
+
+alter table t1 engine=innodb;
+
+
+
+drop table t1;
+drop table t2;
+
+
+CREATE TABLE t1(b INT)ENGINE=innodb;
+
+
+
+ALTER TABLE t1 DISCARD TABLESPACE;
+
+
+
+ALTER TABLE t1 RENAME t2;
+
+
+
+CREATE TABLE t1(c INT)ENGINE=innodb;
+
+
+
+drop table t1;
+drop table t2;
+
+
+
+CREATE TABLE `t1/t2` (b INT, c text) ENGINE=innodb;
+
+
+
+ALTER TABLE `t1/t2` DISCARD TABLESPACE;
+
+
+
+ALTER TABLE `t1/t2` RENAME `t3\t4\t5`;
+
+
+
+drop table `t3\t4\t5`;
+
+
+
+create database `d1/d2\d3`;
+use `d1/d2\d3`;
+
+CREATE TABLE `t1/t2\t3` (b INT, c text) ENGINE=innodb;
+
+
+
+ALTER TABLE `t1/t2\t3` DISCARD TABLESPACE;
+
+
+
+ALTER TABLE `t1/t2\t3` RENAME `t3\t4/t5`;
+
+
+
+drop table `t3\t4/t5`;
+drop database `d1/d2\d3`;
+
+
+
+create database `d1/d2\d3`;
+create database `d4/d5\d6`;
+
+CREATE TABLE `d1/d2\d3`.`t1/t2\t3` (b INT, c text) ENGINE=innodb;
+
+
+
+ALTER TABLE `d1/d2\d3`.`t1/t2\t3` DISCARD TABLESPACE;
+
+
+
+ALTER TABLE `d1/d2\d3`.`t1/t2\t3` RENAME `d4/d5\d6`.`t3\t4/t5`;
+
+
+
+drop table `d4/d5\d6`.`t3\t4/t5`;
+drop database `d1/d2\d3`;
+drop database `d4/d5\d6`;
+
+
+create database `d1/d2`;
+create database `d1`;
+
+CREATE TABLE `d1/d2`.`t1/t2` (b INT, c text) ENGINE=innodb;
+
+
+
+ALTER TABLE `d1/d2`.`t1/t2` DISCARD TABLESPACE;
+
+
+
+ALTER TABLE `d1/d2`.`t1/t2` RENAME `d1`.`d2/t1/t2`;
+
+
+
+drop table `d1`.`d2/t1/t2`;
+drop database `d1/d2`;
+drop database `d1`;

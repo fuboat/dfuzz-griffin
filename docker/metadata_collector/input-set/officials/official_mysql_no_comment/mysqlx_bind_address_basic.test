@@ -1,0 +1,61 @@
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.mysqlx_bind_address);
+
+
+
+
+
+SET @@GLOBAL.mysqlx_bind_address=1;
+
+
+
+SELECT VARIABLE_VALUE = ''
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='mysqlx_bind_address';
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='mysqlx_bind_address';
+
+
+
+
+SELECT @@mysqlx_bind_address is NULL AND @@GLOBAL.mysqlx_bind_address is NULL;
+
+
+SELECT @@mysqlx_bind_address is NOT NULL AND @@GLOBAL.mysqlx_bind_address is NOT NULL;
+
+
+
+
+
+SELECT COUNT(@@mysqlx_bind_address);
+
+
+
+SELECT COUNT(@@local.mysqlx_bind_address);
+
+
+
+SELECT COUNT(@@SESSION.mysqlx_bind_address);
+
+
+SELECT COUNT(@@GLOBAL.mysqlx_bind_address);
+
+
+
+SELECT mysqlx_bind_address;
+
+
+

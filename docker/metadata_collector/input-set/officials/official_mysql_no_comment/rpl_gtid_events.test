@@ -1,0 +1,246 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (!$gtid_mode_on)
+{
+  
+}
+
+
+
+
+CREATE TABLE t1 (a VARCHAR(10000));
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES ('1');
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+RESET MASTER;
+
+
+RESET MASTER;
+INSERT INTO t1 VALUES ('2');
+
+
+
+
+
+
+
+
+FLUSH LOGS;
+INSERT INTO t1 VALUES ('3');
+
+
+
+
+SET @@GLOBAL.MAX_BINLOG_SIZE= 4096;
+
+
+eval INSERT INTO t1 VALUES ('$long_text');
+eval SET @@GLOBAL.MAX_BINLOG_SIZE= $old_max_binlog_size;
+eval INSERT INTO t1 VALUES ('4');
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES ('5');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($is_auto_position_enabled)
+{
+  
+  FLUSH RELAY LOGS;
+  
+}
+
+
+
+
+
+SET @@GLOBAL.MAX_RELAY_LOG_SIZE= 4096;
+
+
+
+INSERT INTO t1 VALUES ('6');
+
+
+
+
+
+
+FLUSH RELAY LOGS;
+
+
+INSERT INTO t1 VALUES ('7');
+
+
+
+
+
+
+eval INSERT INTO t1 VALUES ('$long_text');
+INSERT INTO t1 VALUES ('8');
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES ('9');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN= 0;
+CREATE TEMPORARY TABLE binlogs
+  (id INT PRIMARY KEY AUTO_INCREMENT, filename VARCHAR(512));
+
+
+
+
+
+
+
+while ($i < $count)
+{
+  
+  
+  
+  
+  
+}
+DROP TEMPORARY TABLE binlogs;
+SET SQL_LOG_BIN= 1;
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN= 0;
+CREATE TEMPORARY TABLE relay_logs
+  (id INT PRIMARY KEY AUTO_INCREMENT, filename VARCHAR(512));
+
+
+
+
+
+
+
+while ($i < $count)
+{
+  
+  
+  
+
+  
+}
+DROP TEMPORARY TABLE relay_logs;
+SET SQL_LOG_BIN= 1;
+
+
+
+
+
+
+DROP TABLE t1;
+
+

@@ -1,0 +1,171 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @session_start_value = @@session.foreign_key_checks;
+SELECT @session_start_value;
+
+
+
+
+
+
+SET @@session.foreign_key_checks = 1;
+SET @@session.foreign_key_checks = DEFAULT;
+SELECT @@session.foreign_key_checks;
+
+
+
+
+
+
+
+SET foreign_key_checks = 1;
+SELECT @@foreign_key_checks;
+
+
+SELECT session.foreign_key_checks;
+
+
+SELECT local.foreign_key_checks;
+
+SET session foreign_key_checks = 0;
+SELECT @@session.foreign_key_checks;
+
+
+
+
+
+
+
+SET @@session.foreign_key_checks = 0;
+SELECT @@session.foreign_key_checks;
+SET @@session.foreign_key_checks = 1;
+SELECT @@session.foreign_key_checks;
+
+
+
+
+
+
+
+
+SET @@session.foreign_key_checks = -1;
+
+SET @@session.foreign_key_checks = 2;
+
+SET @@session.foreign_key_checks = "T";
+
+SET @@session.foreign_key_checks = "Y";
+
+SET @@session.foreign_key_checks = TRÜE;
+
+SET @@session.foreign_key_checks = ÕN;
+
+SET @@session.foreign_key_checks = OF;
+
+SET @@session.foreign_key_checks = ÓFF;
+
+SET @@session.foreign_key_checks = '¹';
+
+SET @@session.foreign_key_checks = NO;
+
+
+
+
+
+
+
+SET @@global.foreign_key_checks = 0;
+SELECT @@global.foreign_key_checks;
+SET @@global.foreign_key_checks = 1;
+
+
+
+
+
+
+
+SELECT count(VARIABLE_VALUE) FROM performance_schema.global_variables WHERE VARIABLE_NAME='foreign_key_checks';
+
+
+
+
+
+
+
+
+SELECT IF(@@session.foreign_key_checks, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.session_variables 
+WHERE VARIABLE_NAME='foreign_key_checks';
+
+SELECT @@session.foreign_key_checks;
+
+SELECT VARIABLE_VALUE 
+FROM performance_schema.session_variables 
+WHERE VARIABLE_NAME='foreign_key_checks';
+
+
+
+
+
+
+
+
+SET @@session.foreign_key_checks = OFF;
+SELECT @@session.foreign_key_checks;
+SET @@session.foreign_key_checks = ON;
+SELECT @@session.foreign_key_checks;
+
+
+
+
+
+
+SET @@session.foreign_key_checks = TRUE;
+SELECT @@session.foreign_key_checks;
+SET @@session.foreign_key_checks = FALSE;
+SELECT @@session.foreign_key_checks;
+
+
+
+
+
+SET @@session.foreign_key_checks = @session_start_value;
+SELECT @@session.foreign_key_checks;
+
+
+
+

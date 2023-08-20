@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+
+
+create schema xtest;
+use xtest;
+create table xtable (doc JSON);
+insert into xtable (doc) values ('{"numeric": 2, "string": "2"}');
+insert into xtable (doc) values ('{"numeric": 70, "string": "70"}');
+insert into xtable (doc) values ('{"numeric": 5, "string": "5"}');
+insert into xtable (doc) values ('{"numeric": 10, "string": "10"}');
+insert into xtable (doc) values ('{"numeric": 1, "string": "1"}');
+insert into xtable (doc) values ('{"numeric": 30, "string": "30"}');
+SELECT * FROM xtest.xtable;
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        document_path {
+          type: MEMBER
+          value: "numeric"
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        document_path {
+          type: MEMBER
+          value: "string"
+        }
+      }
+    }
+  }
+}
+
+
+EOF
+
+
+
+
+

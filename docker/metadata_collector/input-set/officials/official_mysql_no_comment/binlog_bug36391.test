@@ -1,0 +1,37 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(id INT);
+let $datadir = `SELECT @@DATADIR`;
+let $binlog= query_get_value(SHOW MASTER STATUS, File, 1);
+let $binlog_path= `SELECT CONCAT(@@DATADIR, '$binlog')`;
+SHOW TABLES;
+FLUSH LOGS;
+copy_file $binlog_path $datadir/binlog.saved;
+DROP TABLE t1;
+
+
+RESET MASTER;
+
+
+SHOW TABLES;
+
+
+DROP TABLE t1;
+

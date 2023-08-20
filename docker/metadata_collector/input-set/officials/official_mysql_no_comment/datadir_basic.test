@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.datadir);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.datadir=1;
+
+
+SELECT COUNT(@@GLOBAL.datadir);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.datadir = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='datadir';
+
+
+
+SELECT COUNT(@@GLOBAL.datadir);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='datadir';
+
+
+
+
+
+
+
+
+
+SELECT @@datadir = @@GLOBAL.datadir;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@datadir);
+
+
+
+SELECT COUNT(@@local.datadir);
+
+
+
+SELECT COUNT(@@SESSION.datadir);
+
+
+SELECT COUNT(@@GLOBAL.datadir);
+
+
+
+SELECT datadir;
+
+
+

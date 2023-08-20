@@ -1,0 +1,209 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS xplugintest;
+CREATE DATABASE xplugintest;
+USE xplugintest;
+CREATE TABLE table1 ( _id INT PRIMARY KEY, doc JSON ) ;
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+   stmt : "SET DEBUG='+d,crash_commit_before'";
+}
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "\n{\n         \"_id\": \"1\",\n         \"name\": \"Omar Bras\", \"id\": \"1\"\n}"
+        }
+    }
+  }}
+  row {
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "\n{\n         \"_id\": \"2\",\n         \"name\": \"Omar Mex\", \"id\": \"2\"\n}"
+        }
+    }}
+  }
+}
+
+
+SELECT * FROM xplugintest.table2;
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM xplugintest.table2;
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "\n{\n         \"_id\": \"1\",\n         \"name\": \"Omar Bras\", \"id\": \"1\"\n}"
+        }
+    }
+  }}
+  row {
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "\n{\n         \"_id\": \"2\",\n         \"name\": \"Omar Mex\", \"id\": \"2\"\n}"
+        }
+    }}
+  }
+}
+
+
+
+SHOW CREATE TABLE xplugintest.table2;
+SELECT * FROM xplugintest.table2;
+
+
+Mysqlx.Sql.StmtExecute {
+   stmt : "SET DEBUG='+d,crash_commit_after'";
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+            name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+               type: V_SINT
+               v_signed_int: 2
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+          type: V_STRING
+          v_string {
+            value: "\"Omar Argentina\""
+          }
+      }
+    }
+  }
+
+
+}
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+USE xplugintest;
+SHOW TABLES;
+
+SELECT * FROM xplugintest.table2;
+
+
+DROP DATABASE IF EXISTS xplugintest;
+

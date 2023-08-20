@@ -1,0 +1,75 @@
+
+
+SELECT @@global.internal_tmp_mem_storage_engine;
+SELECT @@session.internal_tmp_mem_storage_engine;
+
+SET @@global.internal_tmp_mem_storage_engine = 'memory';
+SELECT @@global.internal_tmp_mem_storage_engine;
+
+SET @@global.internal_tmp_mem_storage_engine = 'temptable';
+SELECT @@global.internal_tmp_mem_storage_engine;
+
+SET @@session.internal_tmp_mem_storage_engine = 'memory';
+SELECT @@session.internal_tmp_mem_storage_engine;
+
+SET @@session.internal_tmp_mem_storage_engine = 'temptable';
+SELECT @@session.internal_tmp_mem_storage_engine;
+
+
+SET @@global.internal_tmp_mem_storage_engine = 123;
+SELECT @@global.internal_tmp_mem_storage_engine;
+
+
+SET @@global.internal_tmp_mem_storage_engine = NULL;
+SELECT @@global.internal_tmp_mem_storage_engine;
+
+
+SET @@global.internal_tmp_mem_storage_engine = 'foo';
+SELECT @@global.internal_tmp_mem_storage_engine;
+
+SET @@global.internal_tmp_mem_storage_engine = default;
+SET @@session.internal_tmp_mem_storage_engine = default;
+
+
+
+
+
+
+
+
+
+
+CREATE USER foo@localhost, bar@localhost;
+GRANT SESSION_VARIABLES_ADMIN ON *.* TO foo@localhost;
+
+connect(foo_con,localhost,foo,,);
+
+
+SET @@global.internal_tmp_mem_storage_engine = 123;
+SET @@session.internal_tmp_mem_storage_engine = 'memory';
+
+SET @@global.internal_tmp_mem_storage_engine = default;
+SET @@session.internal_tmp_mem_storage_engine = default;
+
+connect(bar_con,localhost,bar,,);
+
+
+SET @@global.internal_tmp_mem_storage_engine = 123;
+
+SET @@session.internal_tmp_mem_storage_engine = 'memory';
+
+SET @@global.internal_tmp_mem_storage_engine = default;
+
+SET @@session.internal_tmp_mem_storage_engine = default;
+
+connection default;
+disconnect foo_con;
+disconnect bar_con;
+REVOKE SESSION_VARIABLES_ADMIN ON *.* FROM foo@localhost;
+DROP USER foo@localhost, bar@localhost;
+
+
+
+
+
+

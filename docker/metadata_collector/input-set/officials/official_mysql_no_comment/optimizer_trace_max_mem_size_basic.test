@@ -1,0 +1,54 @@
+
+
+
+
+
+
+SELECT @@global.optimizer_trace_max_mem_size;
+SET @@global.optimizer_trace_max_mem_size=5;
+show global variables like 'optimizer_trace_max_mem_size';
+
+select * from performance_schema.global_variables where variable_name='optimizer_trace_max_mem_size';
+
+
+select @@session.optimizer_trace_max_mem_size;
+show session variables like 'optimizer_trace_max_mem_size';
+
+select * from performance_schema.session_variables where variable_name='optimizer_trace_max_mem_size';
+
+
+
+
+
+set session optimizer_trace_max_mem_size=10;
+select @@session.optimizer_trace_max_mem_size;
+show session variables like 'optimizer_trace_max_mem_size';
+
+set session optimizer_trace_max_mem_size=0;
+select @@session.optimizer_trace_max_mem_size;
+show session variables like 'optimizer_trace_max_mem_size';
+
+set session optimizer_trace_max_mem_size=-100;
+select @@session.optimizer_trace_max_mem_size;
+show session variables like 'optimizer_trace_max_mem_size';
+
+
+set session optimizer_trace_max_mem_size=2000000000;
+select @@session.optimizer_trace_max_mem_size;
+show session variables like 'optimizer_trace_max_mem_size';
+
+set session optimizer_trace_max_mem_size=default;
+select @@session.optimizer_trace_max_mem_size;
+show session variables like 'optimizer_trace_max_mem_size';
+
+set global optimizer_trace_max_mem_size=default;
+select @@global.optimizer_trace_max_mem_size;
+show global variables like 'optimizer_trace_max_mem_size';
+
+
+
+
+
+set optimizer_trace_max_mem_size=1.1;
+
+set optimizer_trace_max_mem_size="foobar";

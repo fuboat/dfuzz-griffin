@@ -1,0 +1,968 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select @primary_server_id:=(variable_value+0)
+       from performance_schema.global_variables
+       where variable_name like 'server_id';
+let $PRIMARY_SERVER_ID= query_get_value('select @primary_server_id as v',v,1);
+select @primary_server_port:=(variable_value+0)
+       from performance_schema.global_variables
+       where variable_name like 'port';
+let $PRIMARY_SERVER_PORT= query_get_value('select @primary_server_port as v', v,1);
+
+
+call mtr.add_suppression("Master is configured to log replication events with checksum");
+call mtr.add_suppression("Request to stop slave SQL Thread received while applying a group that has non-transactional changes; waiting for completion of the group");
+
+
+
+select @secondary_server_id:=(variable_value+0)
+       from performance_schema.global_variables
+       where variable_name like 'server_id';
+let $SECONDARY_SERVER_ID= query_get_value('select @secondary_server_id as v',v,1);
+select @secondary_server_port:=(variable_value+0)
+       from performance_schema.global_variables
+       where variable_name like 'port';
+let $SECONDARY_SERVER_PORT= query_get_value('select @secondary_server_port as v', v,1);
+
+
+call mtr.add_suppression("Master is configured to log replication events with checksum");
+call mtr.add_suppression("Request to stop slave SQL Thread received while applying a group that has non-transactional changes; waiting for completion of the group");
+
+
+
+STOP SLAVE;
+
+RESET MASTER;
+
+
+
+STOP SLAVE;
+
+RESET MASTER;
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+drop table if exists mysql.ndb_replication;
+CREATE TABLE mysql.ndb_replication
+  (db VARBINARY(63),
+   table_name VARBINARY(63),
+   server_id INT UNSIGNED,
+   binlog_type INT UNSIGNED,
+   conflict_fn VARBINARY(128),
+   PRIMARY KEY USING HASH (db,table_name,server_id))
+  ENGINE=NDB PARTITION BY KEY(db,table_name);
+
+
+
+
+
+eval replace into mysql.ndb_replication values
+  ("test", "t1", 0, 7, "NDB\$EPOCH2()");
+
+
+create table test.t1$EX(
+   ndb$server_id int unsigned,
+   ndb$master_server_id int unsigned,
+   ndb$master_epoch bigint unsigned,
+   ndb$count int unsigned,
+   k int not null,
+   v$old int,
+   v$new int,
+   c$old varchar(2000),
+   c$new varchar(2000),
+   ndb$op_type           enum('write_row','update_row', 'delete_row') not null,
+   ndb$cft_cause         enum('row_does_not_exist','row_already_exists','data_in_conflict','trans_in_conflict') not null,
+   primary key(ndb$server_id, ndb$master_server_id, ndb$master_epoch, ndb$count)) 
+engine ndb character set latin1;
+
+create table test.t1 (
+  k int primary key,
+  v int,
+  c varchar(2000)) engine=ndb character set latin1;
+
+
+
+
+STOP SLAVE;
+set global ndb_applier_conflict_role="PRIMARY";
+START SLAVE;
+
+STOP SLAVE;
+set global ndb_applier_conflict_role="SECONDARY";
+START SLAVE;
+
+
+
+
+
+insert into test.t1 values 
+  (1,10, "Swimming"),
+  (2,20, "Cycling"),
+  (3,30, "Running"),
+  (4,40, "Triathlon");
+
+
+
+
+while ($loop_count)
+{
+
+
+select * from test.t1 order by k;
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+
+
+STOP SLAVE;
+
+
+
+delete from t1 where k=3;
+
+
+
+delete from t1 where k=3;
+
+
+
+
+insert into t1 values (3,31, "Judo");
+
+
+
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+
+SELECT k, v$old, v$new, c$old, c$new, ndb$op_type, ndb$cft_cause from test.t1$EX order by ndb$count;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+STOP SLAVE;
+
+
+
+STOP SLAVE;
+
+
+DELETE from test.t1 where k=4;
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+DELETE from test.t1 where k=4;
+
+
+
+INSERT into test.t1 values (4, 440, "Fell running");
+
+
+select * from test.t1 order by k;
+
+
+
+START SLAVE;
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+STOP SLAVE;
+
+
+START SLAVE;
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+STOP SLAVE;
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+INSERT into test.t1 values (4, 4444, "Cyclo-cross");
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+
+
+
+
+
+
+STOP SLAVE;
+
+STOP SLAVE;
+
+UPDATE test.t1 SET c="Bathing" where k=1;
+
+
+select * from test.t1 order by k;
+
+
+
+
+select * from test.t1 order by k;
+
+
+START SLAVE;
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+STOP SLAVE;
+
+
+
+update test.t1 SET c="Paddling" where k=1;
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+
+
+
+
+
+STOP SLAVE;
+
+STOP SLAVE;
+
+DELETE from test.t1 where k=2;
+
+
+select * from test.t1 order by k;
+
+
+
+
+select * from test.t1 order by k;
+
+
+START SLAVE;
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+STOP SLAVE;
+
+
+
+INSERT into test.t1 VALUES (2, 22, "Rock-climbing");
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+
+
+
+STOP SLAVE;
+ 
+STOP SLAVE;
+
+
+insert into test.t1 values (5, 50, "Disco dancing");
+select * from test.t1 order by k;
+
+
+
+
+DELETE from test.t1$EX;
+
+
+ 
+insert into test.t1 values (5, 500, "Line dancing");
+select * from test.t1 order by k;
+
+
+
+
+
+
+START SLAVE;
+
+
+
+select * from test.t1 order by k;
+
+
+update test.t1 set v=v+5 where k=5;
+select * from test.t1 order by k;
+
+
+STOP SLAVE; 
+
+
+
+delete from test.t1 where k=5;
+select * from test.t1 order by k;
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+SELECT k, v$old, v$new, c$old, c$new, ndb$op_type, ndb$cft_cause from test.t1$EX order by ndb$count;
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+if ($loop_count)
+{
+  
+
+  
+  
+  
+  STOP SLAVE;
+  
+  DELETE FROM test.t1$EX;
+  
+
+  
+  set global ndb_applier_conflict_role="SECONDARY";
+  
+  STOP SLAVE;
+  
+  DELETE FROM test.t1$EX;
+  
+  
+  
+  set global ndb_applier_conflict_role="PRIMARY";
+  
+  
+  let $switchroles=query_get_value('SELECT $loop_count %2 as odd', odd, 1);
+  if ($switchroles)
+  {
+    
+    
+    
+  }
+  if (!$switchroles)
+  {
+    
+    
+    
+  }  
+
+  
+  
+  
+  delete from test.t1;
+  insert into test.t1 values 
+  (1,10, "Swimming"),
+  (2,20, "Cycling"),
+  (3,30, "Running"),
+  (4,40, "Triathlon");
+
+  
+  START SLAVE;
+  
+  START SLAVE;
+  
+
+  
+  
+  
+  
+  
+}
+
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+STOP SLAVE;
+set global ndb_applier_conflict_role="NONE";
+set global ndb_applier_conflict_role="PASS";
+
+START SLAVE;
+
+STOP SLAVE;
+set global ndb_applier_conflict_role="NONE";
+set global ndb_applier_conflict_role="PASS";
+
+START SLAVE;
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+select * from test.t1 order by k;
+
+
+STOP SLAVE;
+
+
+
+
+
+update test.t1 set c="Capoiera" where c="Judo";
+select * from test.t1 order by k;
+
+
+
+SHOW BINLOG EVENTS;  
+
+
+
+
+
+
+update test.t1 set c="Wing chun" where c="Judo";
+select * from test.t1 order by k;
+
+
+
+SHOW BINLOG EVENTS;  
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+
+
+
+insert into test.t1 values (6, 60, "Cigars");
+insert into test.t1 values (7, 70, "Whisky");
+
+
+
+
+
+
+
+
+
+
+
+set sql_log_bin=0;
+delete from test.t1 where k=7;
+set sql_log_bin=1;
+
+
+set sql_log_bin=0;
+delete from test.t1 where k=6;
+set sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+insert into test.t1 values (6,66, "Snuff");
+select * from test.t1 order by k;
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+update test.t1 set c="Tawny Port" where c="Whisky";
+select * from test.t1 order by k;
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+
+
+delete from test.t1 where k=7;
+select * from test.t1 order by k;
+
+
+
+
+
+select * from test.t1 order by k;
+
+
+
+delete from test.t1 where k in (3, 6);
+
+
+
+
+
+
+STOP SLAVE;
+set global ndb_applier_conflict_role="NONE";
+set global ndb_applier_conflict_role="PRIMARY";
+START SLAVE;
+
+STOP SLAVE;
+set global ndb_applier_conflict_role="NONE";
+set global ndb_applier_conflict_role="SECONDARY";
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+STOP SLAVE;
+
+
+
+update test.t1 set c="Loafing" where k=1;
+
+
+
+
+
+update test.t1 set c="Idling" where k=1;
+
+
+
+
+
+let $e_count=10;
+while ($e_count)
+{
+  eval insert into t1 values ($e_count + 10, 10, "Sequencing");
+  dec $e_count;
+  
+}
+
+
+
+
+
+
+SELECT @ndb_last_conflict_epoch:= VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME LIKE "NDB_CONFLICT_LAST_CONFLICT_EPOCH";
+SELECT @ndb_last_stable_epoch:=VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME LIKE "NDB_CONFLICT_LAST_STABLE_EPOCH";
+SELECT @ndb_max_replicated_epoch:=VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME LIKE "NDB_SLAVE_MAX_REPLICATED_EPOCH";
+
+
+
+
+
+SELECT (@ndb_last_conflict_epoch+0) <= (@ndb_max_replicated_epoch+0) AS SECONDARY_IS_CURRENTLY_CONFLICT_FREE;
+SELECT (@ndb_last_stable_epoch+0) < (@ndb_max_replicated_epoch+0) AS STABLE_EPOCH_LAGS_MAX_REPLICATED_EPOCH;
+SELECT (@ndb_last_stable_epoch+0) = (@ndb_max_replicated_epoch+0) AS STABLE_EPOCH_IS_MAX_REPLICATED_EPOCH;
+
+
+
+
+
+STOP SLAVE;
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+SELECT @ndb_last_conflict_epoch:= VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME LIKE "NDB_CONFLICT_LAST_CONFLICT_EPOCH";
+SELECT @ndb_last_stable_epoch:=VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME LIKE "NDB_CONFLICT_LAST_STABLE_EPOCH";
+SELECT @ndb_max_replicated_epoch:=VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME LIKE "NDB_SLAVE_MAX_REPLICATED_EPOCH";
+
+
+
+
+
+
+
+SELECT (@ndb_last_conflict_epoch+0) <= (@ndb_max_replicated_epoch+0) AS SECONDARY_IS_CURRENTLY_CONFLICT_FREE;
+SELECT (@ndb_last_stable_epoch+0) < (@ndb_max_replicated_epoch+0) AS STABLE_EPOCH_LAGS_MAX_REPLICATED_EPOCH;
+SELECT (@ndb_last_stable_epoch+0) = (@ndb_max_replicated_epoch+0) AS STABLE_EPOCH_IS_MAX_REPLICATED_EPOCH;
+
+
+
+START SLAVE;
+
+
+delete from test.t1 where k >=10;
+
+
+
+
+
+
+
+
+
+
+SELECT @ndb_last_conflict_epoch:= VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME LIKE "NDB_CONFLICT_LAST_CONFLICT_EPOCH";
+SELECT @ndb_last_stable_epoch:=VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME LIKE "NDB_CONFLICT_LAST_STABLE_EPOCH";
+SELECT @ndb_max_replicated_epoch:=VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME LIKE "NDB_SLAVE_MAX_REPLICATED_EPOCH";
+
+
+
+
+
+SELECT (@ndb_last_conflict_epoch+0) <= (@ndb_max_replicated_epoch+0) AS SECONDARY_IS_CURRENTLY_CONFLICT_FREE;
+SELECT (@ndb_last_stable_epoch+0) < (@ndb_max_replicated_epoch+0) AS STABLE_EPOCH_LAGS_MAX_REPLICATED_EPOCH;
+SELECT (@ndb_last_stable_epoch+0) = (@ndb_max_replicated_epoch+0) AS STABLE_EPOCH_IS_MAX_REPLICATED_EPOCH;
+
+
+
+
+
+
+
+STOP SLAVE;
+set global ndb_applier_conflict_role="NONE";
+START SLAVE;
+
+STOP SLAVE;
+set global ndb_applier_conflict_role="NONE";
+START SLAVE;
+
+
+
+
+
+stop slave;
+reset slave;
+drop table test.t1;
+drop table test.t1$EX;
+drop table mysql.ndb_replication;
+
+
+

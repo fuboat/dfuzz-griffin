@@ -1,0 +1,27 @@
+
+
+
+
+
+ALTER TABLE performance_schema.replication_group_member_stats
+  ADD COLUMN foo INTEGER;
+
+
+TRUNCATE TABLE performance_schema.replication_group_member_stats;
+
+
+ALTER TABLE performance_schema.replication_group_member_stats
+  ADD INDEX test_index(Member_Id);
+
+
+CREATE UNIQUE INDEX test_index
+  ON performance_schema.replication_group_member_stats(Member_Id);
+
+
+DROP INDEX `PRIMARY`
+  ON performance_schema.replication_group_member_stats;
+
+CREATE TABLE test.create_select
+  AS SELECT * from performance_schema.replication_group_member_stats;
+
+DROP TABLE test.create_select;

@@ -1,0 +1,19 @@
+
+
+select @@innodb_flush_method;
+
+call mtr.add_suppression("Failed to set O_DIRECT");
+CALL mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Failed to create check sector file*");
+
+call mtr.add_suppression("Failed to set DIRECTIO_ON");
+
+let $restart_parameters=restart: 
+
+select @@innodb_flush_method;
+
+create table t(a serial) engine=innodb;
+
+let $restart_parameters=restart;
+
+
+drop table t;

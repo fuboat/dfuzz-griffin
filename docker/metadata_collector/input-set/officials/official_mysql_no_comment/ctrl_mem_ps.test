@@ -1,0 +1,58 @@
+
+UPDATE performance_schema.setup_instruments
+  SET FLAGS = '', ENABLED='NO'
+  WHERE NAME LIKE 'memory/%';
+
+UPDATE performance_schema.setup_instruments
+  SET FLAGS = 'controlled', ENABLED='YES'
+  WHERE NAME IN ('memory/sql/Prepared_statement::infrastructure',
+  'memory/sql/Prepared_statement::main_mem_root');
+
+
+
+
+
+PREPARE stmt1 FROM "SELECT 1 FROM DUAL;";
+
+
+
+PREPARE stmt2a FROM "SELECT 2 FROM DUAL;";
+PREPARE stmt2b FROM "SELECT 2+2 FROM DUAL;";
+
+
+
+
+
+EXECUTE stmt1;
+
+
+
+EXECUTE stmt2a;
+EXECUTE stmt2b;
+
+
+
+
+
+EXECUTE stmt1;
+
+
+
+EXECUTE stmt2a;
+EXECUTE stmt2b;
+
+
+
+
+
+DEALLOCATE PREPARE stmt1;
+
+
+
+DEALLOCATE PREPARE stmt2a;
+DEALLOCATE PREPARE stmt2b;
+
+
+
+
+

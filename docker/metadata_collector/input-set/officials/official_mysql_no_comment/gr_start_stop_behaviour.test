@@ -1,0 +1,388 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES (2);
+
+
+STOP GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GTID_NEXT= 'aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1';
+
+
+STOP GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+COMMIT;
+SET GTID_NEXT= AUTOMATIC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES (4);
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CALL mtr.add_suppression("Failed to extract the set of items written");
+CALL mtr.add_suppression("Run function 'before_commit' in plugin 'group_replication' failed");
+CREATE TABLE t_without_primary_key(i INT);
+SET SESSION sql_log_bin= 1;
+
+BEGIN;
+
+INSERT INTO t_without_primary_key VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+COMMIT;
+
+SET SESSION sql_log_bin= 0;
+DROP TABLE t_without_primary_key;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+RESET MASTER;
+
+
+
+
+SET GTID_NEXT= 'aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1';
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+COMMIT;
+
+SET GTID_NEXT= AUTOMATIC;
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LOCK table t1 WRITE;
+
+
+
+
+INSERT INTO t1 values (6);
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=0 FROM information_schema.processlist WHERE info='Waiting for table metadata lock';
+
+
+
+
+
+
+STOP GROUP_REPLICATION;
+UNLOCK tables;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LOCK table t1 WRITE;
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+UNLOCK tables;
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+

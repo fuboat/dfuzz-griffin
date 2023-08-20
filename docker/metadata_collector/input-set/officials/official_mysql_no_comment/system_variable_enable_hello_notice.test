@@ -1,0 +1,80 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+echo;
+echo 
+echo 
+SET GLOBAL mysqlx_enable_hello_notice= TRUE;
+
+newsession attempt1	-;
+callmacro Verify_its_xprotocol_connection_with_result;
+login x_root		test	mysql41;
+
+echo;
+echo 
+echo 
+SET GLOBAL mysqlx_enable_hello_notice= FALSE;
+
+newsession attempt2	-;
+login x_root		test	mysql41;
+
+echo;
+echo 
+echo 
+
+SET GLOBAL mysqlx_enable_hello_notice= TRUE;
+
+newsession attempt3	-;
+callmacro Verify_its_xprotocol_connection_with_result;
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+login x_root		test	mysql41;
+
+echo;
+echo 
+echo 
+
+SET GLOBAL mysqlx_enable_hello_notice= FALSE;
+
+newsession attempt4	-;
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+login x_root		test	mysql41;
+
+echo;
+echo 
+echo 
+SET GLOBAL mysqlx_enable_hello_notice= FALSE;
+
+newsession attempt5	some_user;
+expecterror ER_SPECIFIC_ACCESS_DENIED_ERROR;
+SET GLOBAL mysqlx_enable_hello_notice= TRUE;
+
+EOF
+
+CREATE USER 'some_user' @'localhost' IDENTIFIED WITH 'mysql_native_password';
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+
+
+SET GLOBAL mysqlx_enable_hello_notice= DEFAULT;
+DROP USER 'some_user' @'localhost';
+
+

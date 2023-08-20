@@ -1,0 +1,96 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+CREATE TABLE t1 (c1 INT);
+
+while($iterations)
+{
+  
+  
+}
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+use File::Compare;
+my $uncompressed=$ENV{'NOT_COMPRESSED'} or die ("Uncompressed result file name not set!");
+my $compressed=$ENV{'COMPRESSED'} or die ("Compressed result file name not set!");
+die ("Comparison between the output of mysqlbinlog parsing of binary logs transferred with and without compression differs!") if compare($uncompressed, $compressed) == 0;
+EOF
+
+
+
+
+
+RESET MASTER;
+
+
+CREATE TABLE t (a LONGTEXT);
+INSERT INTO t VALUES (REPEAT('a', 1000000));
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+

@@ -1,0 +1,29 @@
+
+
+
+
+
+
+
+
+connect (comp_con,localhost,root,,,,,COMPRESS);
+
+SHOW STATUS LIKE 'Compression%';
+
+
+
+
+connection default;
+disconnect comp_con;
+
+connect(zstd_con, localhost, root,,,,,,,zstd,10);
+
+
+SHOW STATUS LIKE 'Compression%';
+
+
+connection default;
+disconnect zstd_con;
+
+
+

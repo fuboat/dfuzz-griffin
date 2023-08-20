@@ -1,0 +1,147 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Duplicate entry .* for key');
+CALL mtr.add_suppression('A slave with the same server_uuid/server_id as this slave has connected to the master');
+CALL mtr.add_suppression('The slave coordinator and worker threads are stopped');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+INSERT INTO t1 VALUES (3);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (4);
+
+INSERT INTO t1 VALUES (4);
+
+
+
+
+
+
+
+
+
+
+START SLAVE SQL_THREAD FOR CHANNEL 'ch1';
+
+
+
+
+
+
+
+
+
+
+DELETE FROM t1 WHERE c1 = 4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL 'ch1';
+
+
+DROP TABLE t1;
+
+

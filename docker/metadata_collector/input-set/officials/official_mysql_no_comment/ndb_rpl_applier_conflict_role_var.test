@@ -1,0 +1,201 @@
+
+
+
+connection slave;
+
+show global variables like 'ndb_applier_conflict_role';
+
+
+
+
+
+stop slave sql_thread;
+
+
+
+set global ndb_applier_conflict_role = NONE;
+
+
+set global ndb_applier_conflict_role = "PRIMARY";
+show global variables like 'ndb_applier_conflict_role';
+set global ndb_applier_conflict_role = "PRIMARY";
+set global ndb_applier_conflict_role = "SECONDARY";
+show global variables like 'ndb_applier_conflict_role';
+set global ndb_applier_conflict_role = "SECONDARY";
+set global ndb_applier_conflict_role = "NONE";
+set global ndb_applier_conflict_role = "SECONDARY";
+set global ndb_applier_conflict_role = "PRIMARY";
+set global ndb_applier_conflict_role = "NONE";
+set global ndb_applier_conflict_role = "PASS";
+show global variables like 'ndb_applier_conflict_role';
+set global ndb_applier_conflict_role = "PASS";
+set global ndb_applier_conflict_role = "NONE";
+
+
+
+set global ndb_applier_conflict_role = "PRIMARY";
+
+set global ndb_applier_conflict_role = "PASS";
+show global variables like 'ndb_applier_conflict_role';
+
+
+set global ndb_applier_conflict_role = "SECONDARY";
+
+set global ndb_applier_conflict_role = "PASS";
+show global variables like 'ndb_applier_conflict_role';
+
+
+set global ndb_applier_conflict_role = "NONE";
+set global ndb_applier_conflict_role = "PASS";
+
+set global ndb_applier_conflict_role = "PRIMARY";
+show global variables like 'ndb_applier_conflict_role';
+
+
+set global ndb_applier_conflict_role = "SECONDARY";
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = "NONE";
+
+
+
+
+start slave sql_thread;
+
+
+
+set global ndb_applier_conflict_role = "NONE";
+
+set global ndb_applier_conflict_role = "PRIMARY";
+show global variables like 'ndb_applier_conflict_role';
+
+
+set global ndb_applier_conflict_role = "SECONDARY";
+show global variables like 'ndb_applier_conflict_role';
+
+
+set global ndb_applier_conflict_role = "PASS";
+show global variables like 'ndb_applier_conflict_role';
+
+stop slave sql_thread;
+
+
+set global ndb_applier_conflict_role = "PRIMARY";
+
+start slave sql_thread;
+
+set global ndb_applier_conflict_role = "PRIMARY";
+
+set global ndb_applier_conflict_role = "SECONDARY";
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = "NONE";
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = "PASS";
+show global variables like 'ndb_applier_conflict_role';
+
+stop slave sql_thread;
+
+
+set global ndb_applier_conflict_role = "SECONDARY";
+
+start slave sql_thread;
+
+set global ndb_applier_conflict_role = "SECONDARY";
+
+set global ndb_applier_conflict_role = "PRIMARY";
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = "NONE";
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = "PASS";
+show global variables like 'ndb_applier_conflict_role';
+
+stop slave sql_thread;
+
+
+set global ndb_applier_conflict_role = "NONE";
+set global ndb_applier_conflict_role = "PASS";
+
+start slave sql_thread;
+
+set global ndb_applier_conflict_role = "PASS";
+
+set global ndb_applier_conflict_role = "PRIMARY";
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = "SECONDARY";
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = "NONE";
+show global variables like 'ndb_applier_conflict_role';
+
+stop slave sql_thread;
+
+set global ndb_applier_conflict_role = "NONE";
+
+
+
+set global ndb_applier_conflict_role = PR;
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = S;
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = N;
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = PA;
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = 0;
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = 2;
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = 1;
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = 0;
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = 3;
+show global variables like 'ndb_applier_conflict_role';
+
+set global ndb_applier_conflict_role = NON;
+
+start slave sql_thread;
+
+
+
+
+
+call mtr.add_suppression("mysqld startup An incident event has been written to the binary log which will stop the slaves");
+
+
+
+
+
+
+
+
+
+
+
+
+
+show global variables like 'ndb_applier_conflict_role';
+show global variables like 'ndb_slave_conflict_role';
+
+
+
+set global ndb_slave_conflict_role = "PRIMARY";
+show global variables like 'ndb_applier_conflict_role';
+show global variables like 'ndb_slave_conflict_role';
+
+set global ndb_applier_conflict_role = "NONE";
+show global variables like 'ndb_applier_conflict_role';
+show global variables like 'ndb_slave_conflict_role';

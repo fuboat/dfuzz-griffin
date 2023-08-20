@@ -1,0 +1,53 @@
+
+
+
+
+
+
+
+
+
+SELECT enabled INTO @original_setting
+FROM performance_schema.setup_consumers
+WHERE NAME = 'statements_digest';
+
+
+UPDATE performance_schema.setup_consumers
+SET enabled = 'NO'
+WHERE NAME = 'statements_digest';
+
+
+SELECT 'original';
+
+
+
+SELECT sql_text, digest
+FROM performance_schema.events_statements_history
+WHERE sql_text = "SELECT 'original'";
+
+
+
+
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT "original"', 'SELECT "rewritten"' );
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+
+SELECT 'original';
+
+
+
+SELECT sql_text, digest
+FROM performance_schema.events_statements_history
+WHERE sql_text LIKE 'SELECT %' AND sql_text NOT LIKE '%@@skip_networking%@@skip_name_resolve%' ORDER BY event_id;
+
+
+UPDATE performance_schema.setup_consumers
+SET enabled = @original_setting
+WHERE NAME = 'statements_digest';
+
+
+

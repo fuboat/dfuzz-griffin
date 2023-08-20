@@ -1,0 +1,156 @@
+
+
+
+
+
+
+
+
+
+
+
+
+varlet %SIMPLE_SCHEMA% type:SCALAR scalar{
+ type:V_STRING v_string{value: "{\"type\":\"object\"}"}};
+
+varlet %SCHEMA% type:SCALAR scalar{
+ type:V_STRING v_string{value:
+  "{\"type\": \"object\", \"properties\":
+  {\"latitude\": {\"type\": \"number\", \"minimum\": -90, \"maximum\": 90}},
+  \"required\": [\"latitude\"]}"}};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Execute_admin_cmd_with_validation %COMMAND%
+	test_coll
+	%SIMPLE_SCHEMA%
+	"strict";
+
+
+
+
+
+
+callmacro Execute_admin_cmd_with_validation %COMMAND%
+	test_coll
+	%SCHEMA%
+	"strict";
+
+
+
+
+
+
+
+
+
+callmacro Execute_admin_cmd_with_validation %COMMAND%
+	test_coll
+	%SCHEMA%
+	"strict";
+
+
+
+
+
+
+
+
+callmacro Execute_admin_cmd_with_validation %COMMAND%
+	test_coll
+	%SCHEMA%
+	"strict";
+
+
+
+
+callmacro Update_item test_coll
+	latitude
+	{type: V_SINT v_signed_int: 82}
+	{type: V_SINT v_signed_int: 80};
+
+
+
+
+
+
+
+
+callmacro Execute_admin_cmd_with_validation %COMMAND%
+	test_coll
+	%SCHEMA%
+	"strict";
+
+
+
+
+callmacro Update_item test_coll
+	latitude
+	{type: V_SINT v_signed_int: 82}
+	{type: V_SINT v_signed_int: 123};
+
+
+
+
+
+
+callmacro Execute_admin_cmd_with_validation create_collection
+	test_coll
+	%SCHEMA%
+	"strict";
+
+callmacro Execute_admin_cmd_with_validation create_collection
+	test_coll
+	%SCHEMA%
+	"strict";
+
+
+
+
+
+
+callmacro Execute_admin_cmd_with_validation create_collection
+	test_coll
+	%SCHEMA%
+	"strict";
+
+callmacro Execute_admin_cmd_with_validation ensure_collection
+	test_coll
+	%SCHEMA%
+	"strict";
+
+
+
+EOF
+
+
+CREATE SCHEMA IF NOT EXISTS xtest;
+USE xtest;
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+
+
+

@@ -1,0 +1,132 @@
+
+
+
+let $type= 'MYISAM' ;
+
+
+
+select '
+  as test_sequence ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+show grants for second_user@localhost ;
+
+create database mysqltest;
+
+use mysqltest;
+
+
+
+
+use test;
+create user second_user@localhost
+identified by 'looser' ;
+grant select on mysqltest.t9 to second_user@localhost;
+
+show grants for second_user@localhost ;
+
+
+
+connect (con3,localhost,second_user,looser,mysqltest);
+
+connection con3;
+
+select current_user();
+
+
+show grants for current_user();
+prepare s_t9 from 'select c1 as my_col 
+                                 from t9 where c1= 1' ;
+execute s_t9 ;
+
+
+select a as my_col from t1;
+
+
+
+
+connection default;
+grant select on mysqltest.t1 to second_user@localhost;
+
+show grants for second_user@localhost ;
+drop table mysqltest.t9 ;
+
+show grants for second_user@localhost ;
+
+
+
+
+connection con3;
+
+
+show grants for second_user@localhost ;
+prepare s_t1 from 'select a as my_col from t1' ;
+execute s_t1 ;
+
+
+execute s_t9 ;
+deallocate prepare s_t9;
+
+
+
+
+connection default;
+revoke all privileges on mysqltest.t1 from second_user@localhost;
+
+show grants for second_user@localhost ;
+
+
+
+connection con3;
+
+show grants for second_user@localhost ;
+
+
+execute s_t1 ;
+
+
+
+connection default;
+
+disconnect con3 ;
+
+revoke all privileges, grant option from second_user@localhost ;
+
+show grants for second_user@localhost ;
+drop user second_user@localhost ;
+commit ;
+
+show grants for second_user@localhost ;
+
+drop database mysqltest;
+
+
+
+
+
+
+create user drop_user@localhost identified by 'looser';
+prepare stmt3 from ' grant all on test.t1 to drop_user@localhost ';
+grant all on test.t1 to drop_user@localhost;
+prepare stmt3 from ' revoke all privileges on test.t1 from 
+drop_user@localhost ';
+revoke all privileges on test.t1 from drop_user@localhost ;
+prepare stmt3 from ' drop user drop_user@localhost ';
+drop user drop_user@localhost;

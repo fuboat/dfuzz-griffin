@@ -1,0 +1,73 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT PRIMARY KEY);
+
+
+
+
+delimiter $$;
+CREATE PROCEDURE insert_into_t1(IN a INT, IN b INT)
+     BEGIN
+       DECLARE x INT;
+       SET x=a;
+       WHILE x<b DO
+         INSERT INTO t1 VALUES (x);
+         SET x=x+1;
+       END WHILE;
+     END$$
+delimiter ;$$
+
+
+CREATE FUNCTION f1() RETURNS INT RETURN (SELECT COUNT(*) FROM t1);
+
+
+
+
+CALL insert_into_t1(0,10);
+
+
+SELECT f1();
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+DROP PROCEDURE insert_into_t1;
+
+
+
+DROP FUNCTION f1;
+
+
+

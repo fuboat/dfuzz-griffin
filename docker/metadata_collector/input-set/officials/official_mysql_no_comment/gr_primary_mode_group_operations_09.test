@@ -1,0 +1,150 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_block_group_action_stop';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_wait_before_leave_on_error';
+
+
+SET GLOBAL group_replication_enforce_update_everywhere_checks= FALSE;
+SET GLOBAL group_replication_single_primary_mode= TRUE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.action_stop_continue";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.continue_leave_process";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("A member cannot join the group while a group configuration operation 'Change to single primary mode' is running initiated by *");
+set session sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,group_replication_block_group_action_stop';
+
+set session sql_log_bin=0;
+call mtr.add_suppression("A member is joining the group while a group configuration operation 'Change to single primary mode' is running*");
+set session sql_log_bin=1;
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,group_replication_wait_before_leave_on_error';
+
+
+
+

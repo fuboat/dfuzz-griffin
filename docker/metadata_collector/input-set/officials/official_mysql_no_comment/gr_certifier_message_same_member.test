@@ -1,0 +1,74 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= '+d,certifier_inject_duplicate_certifier_data_message';
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(i INT PRIMARY KEY);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(1);
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save;
+DROP TABLE t1;
+

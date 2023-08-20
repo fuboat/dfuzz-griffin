@@ -1,0 +1,230 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Unsafe statement written to the binary log using statement format');
+
+SET @saved_session_sql_generate_invisible_primary_key = @@session.sql_generate_invisible_primary_key;
+SET SESSION sql_generate_invisible_primary_key = ON;
+
+
+
+CREATE TABLE t1(f1 INT, f2 INT);
+INSERT INTO t1 VALUES (1, 10), (2, 20);
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+SET @saved_session_show_gipk_in_create_table_and_information_schema =
+       @@session.show_gipk_in_create_table_and_information_schema;
+SET SESSION show_gipk_in_create_table_and_information_schema = OFF;
+
+CREATE TABLE t1(f1 INT, f2 INT);
+INSERT INTO t1 VALUES (1, 10), (2, 20);
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+SET SESSION show_gipk_in_create_table_and_information_schema =
+              @saved_session_show_gipk_in_create_table_and_information_schema;
+
+
+
+
+
+
+
+DELIMITER $;
+CREATE PROCEDURE p1() BEGIN
+  CREATE TABLE t1(f1 INT, f2 INT);
+  INSERT INTO t1 VALUES(1, 3);
+end
+$
+DELIMITER ;$
+PREPARE stmt1 FROM 'CREATE TABLE t2(f1 INT, f2 INT)';
+
+CALL p1();
+EXECUTE stmt1;
+INSERT INTO t2 VALUES(8, 4);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1, t2;
+
+
+CALL p1();
+EXECUTE stmt1;
+INSERT INTO t2 VALUES(8, 4);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1, t2;
+DROP PROCEDURE p1;
+DROP PREPARE stmt1;
+
+
+
+
+
+
+
+CREATE TABLE t1(f1 INT, f2 INT);
+INSERT INTO t1 VALUES (1, 10), (2, 20);
+
+
+
+
+
+CREATE TABLE t2 (my_row_id BIGINT UNSIGNED INVISIBLE AUTO_INCREMENT PRIMARY KEY)
+             AS SELECT t1.my_row_id, t1.* FROM t1;
+
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE t3 (f1 INT);
+INSERT INTO t3 VALUES (1),(3),(7),(8),(4);
+
+
+
+
+
+CREATE TABLE t4(my_row_id BIGINT UNSIGNED INVISIBLE AUTO_INCREMENT PRIMARY KEY)
+             AS SELECT my_row_id, f1 FROM t3;
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1, t2, t3, t4;
+
+SET SESSION sql_generate_invisible_primary_key =
+              @saved_session_sql_generate_invisible_primary_key;
+

@@ -1,0 +1,188 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Unsafe statement written to the binary log");
+
+
+
+eval INSTALL PLUGIN rpl_semi_sync_source SONAME '$SEMISYNC_SOURCE_PLUGIN';
+
+eval INSTALL PLUGIN rpl_semi_sync_replica SONAME '$SEMISYNC_REPLICA_PLUGIN';
+
+CREATE TABLE rplvars (id INT PRIMARY KEY AUTO_INCREMENT, varname VARCHAR(64), varvalue VARCHAR(256));
+
+
+INSERT INTO rplvars (varname, varvalue)
+ SELECT * FROM performance_schema.global_variables
+ WHERE (VARIABLE_NAME LIKE '%binlog%' OR
+        VARIABLE_NAME LIKE '%gtid%' OR
+        VARIABLE_NAME LIKE '%log_bin%' OR
+        VARIABLE_NAME LIKE '%master%' OR
+        VARIABLE_NAME LIKE '%relay%' OR
+        VARIABLE_NAME LIKE '%replica%' OR
+        VARIABLE_NAME LIKE '%rpl%' OR
+        VARIABLE_NAME LIKE '%semi_sync%' OR
+        VARIABLE_NAME LIKE '%slave%' OR
+        VARIABLE_NAME LIKE '%source%') AND
+       (VARIABLE_NAME NOT IN ('innodb_api_enable_binlog',
+        'innodb_master_thread_disabled_debug', 'innodb_replication_delay'))
+       ORDER BY VARIABLE_NAME;
+
+
+
+CREATE TABLE non_persisted (name VARCHAR(100) PRIMARY KEY);
+INSERT INTO non_persisted VALUES
+  ('gtid_executed'), ('gtid_owned'), ('gtid_purged'), ('log_bin'),
+  ('log_bin_basename'), ('log_bin_index'), ('relay_log'), ('relay_log_basename'),
+  ('relay_log_index'), ('relay_log_info_file'), ('replica_load_tmpdir'),
+  ('slave_load_tmpdir'), ('log_bin_use_v1_row_events');
+
+CREATE TABLE aliases (
+  name VARCHAR(100) PRIMARY KEY
+);
+INSERT INTO aliases(name) VALUES
+  ('init_slave'), ('rpl_stop_slave_timeout'), ('log_slow_slave_statements'),
+  ('slave_max_allowed_packet'), ('slave_compressed_protocol'),
+  ('slave_exec_mode'), ('slave_type_conversions'),
+  ('slave_sql_verify_checksum'), ('slave_parallel_type'),
+  ('slave_preserve_commit_order'), ('master_verify_checksum'),
+  ('log_slave_updates'), ('slave_allow_batching'), ('slave_load_tmpdir'),
+  ('slave_net_timeout'), ('sql_slave_skip_counter'), ('slave_skip_errors'),
+  ('slave_checkpoint_period'), ('slave_checkpoint_group'),
+  ('sync_master_info'), ('slave_transaction_retries'),
+  ('slave_parallel_workers'), ('slave_pending_jobs_size_max'),
+  ('pseudo_slave_mode'), ('skip_slave_start');
+
+
+
+
+
+
+
+
+
+
+
+
+while ( $varid <= $countvars )
+{
+  
+
+  
+  if (`SELECT COUNT(*) FROM non_persisted WHERE name = '$varname'`)
+  {
+    
+  }
+  
+
+  
+  if (`SELECT '$varname' IN ('binlog_direct_non_transactional_updates', 'binlog_order_commits', 'binlog_rows_query_log_events', 'log_bin_trust_function_creators', 'log_slow_replica_statements', 'log_statements_unsafe_for_binlog', 'source_verify_checksum', 'replica_allow_batching', 'replica_compressed_protocol', 'replica_preserve_commit_order', 'replica_sql_verify_checksum', 'relay_log_purge', 'rpl_semi_sync_source_enabled', 'rpl_semi_sync_source_wait_no_replica', 'rpl_semi_sync_replica_enabled', 'binlog_gtid_simple_recovery', 'log_replica_updates', 'relay_log_recovery', 'binlog_rotate_encryption_master_key_at_startup', 'binlog_transaction_compression')`)
+  {
+    
+      
+      
+    
+  }
+
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ( $varid <= $countvars )
+{
+  
+
+  if (!`SELECT COUNT(*) FROM aliases WHERE name = '$varname'`)
+  {
+    if (`SELECT COUNT(*) FROM non_persisted WHERE name = '$varname'`)
+    {
+      
+    }
+    
+  }
+
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @varvalue=NULL;
+
+UNINSTALL PLUGIN rpl_semi_sync_source;
+UNINSTALL PLUGIN rpl_semi_sync_replica;
+DROP TABLE rplvars;
+DROP TABLE aliases;
+DROP TABLE non_persisted;

@@ -1,0 +1,1061 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop schema if exists xtest;
+create schema xtest;
+use xtest;
+create table mytable (id int primary key, name varchar(40), price decimal(5,2), info json);
+insert into mytable values (1, 'banana', 1.20, '{"color": "yellow"}');
+insert into mytable values (2, 'apple', 0.25, '{"color":"red"}');
+insert into mytable values (3, 'tomato', 1.80, '{"color":"red"}');
+insert into mytable values (4, 'mango', 3.14, '{"color":"green"}');
+insert into mytable values (5, 'orange', 0.90, '{"color":"orange"}');
+insert into mytable values (6, 'berry', null, '{"color":"orange"}');
+SELECT * FROM xtest.mytable ORDER BY price;
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "name"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_STRING
+      v_string{
+      	value: "tomato"
+      }
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  projection {
+    source {
+      type: IDENT
+      identifier {
+       name: "name"
+      }
+    }
+  }
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "name"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_STRING
+      v_string{
+      	value: "tomato"
+      }
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "name"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+       type: V_STRING
+      v_string{
+      	value: "tomato"
+      }
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 1.80
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 0
+  }
+   order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "name"
+      }
+    }
+    direction: DESC
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 0
+  }
+   order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "name"
+      }
+    }
+    direction: ASC
+  }
+}
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<"
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 0.25
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">="
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 1.80
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<="
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 0.25
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "in"
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 1.80
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "not_in"
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 1.80
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "is"
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_NULL
+  }
+}
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  operation {
+    source {
+      name: "price"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+          type: V_DOUBLE
+          v_double: 18.00
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 1.80
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.mytable ORDER BY price;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  operation {
+    source {
+      name: "price"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+          type: V_DOUBLE
+          v_double: 10
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 1
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.mytable ORDER BY price;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">="
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  operation {
+    source {
+      name: "price"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+          type: V_DOUBLE
+          v_double: 895.63
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 1.80
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.mytable ORDER BY price;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<="
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  operation {
+    source {
+      name: "price"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+          type: V_DOUBLE
+          v_double: 456.54
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 0.90
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.mytable ORDER BY price;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "name"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  operation {
+    source {
+      name: "price"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+          type: V_FLOAT
+          v_float: 256.53
+      }
+    }
+  }
+  args {
+      type: V_STRING
+      v_string{
+      	value: "berry"
+      }
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.mytable ORDER BY price;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  operation {
+    source {
+      name: "name"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+        	type: V_STRING
+           v_string{
+      	    value: "watermelon"
+        }
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 256.53
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.mytable ORDER BY price;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "name"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  operation {
+    source {
+      name: "price"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+          type: V_NULL
+      }
+    }
+  }
+  args {
+      type: V_STRING
+      v_string{
+      	value: "banana"
+      }
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.mytable ORDER BY price;
+
+
+
+Mysqlx.Crud.Update {
+  collection { 
+  		name: "mytable" 
+  		schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "name"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'info'
+    }
+    operation: ITEM_MERGE
+    value: {
+      type: LITERAL 
+      literal {
+      	type: V_OCTETS 
+      	v_octets {value:'{"third":3.0, "fourth": "four"}'}
+     	}
+    }
+  }
+  args {
+      type: V_STRING
+      v_string{
+      	value: "banana"
+      }
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.mytable ORDER BY price;
+insert into xtest.mytable values (7, 'Grapes',null, '{"third": ["two"]}');
+
+
+
+Mysqlx.Crud.Update {
+  collection { 
+    name: "mytable" 
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "name"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  operation {
+    source {
+      name: 'info'
+      document_path {type: MEMBER value: 'third'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value: {
+      type: LITERAL 
+      literal {
+      	type: V_OCTETS 
+      	v_octets {value:'two.1'}
+     	}
+    }
+  }
+  args {
+      type: V_STRING
+      v_string{
+      	value: "Grapes"
+      }
+   }
+}
+
+
+
+
+SELECT * FROM xtest.mytable ORDER BY price;
+
+
+
+
+
+Mysqlx.Crud.Delete {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 256.53
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.mytable;
+
+
+
+Mysqlx.Crud.Delete {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 256.53
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.mytable;
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 1
+      }
+    }
+  }
+  args {
+      type: V_DOUBLE
+      v_double: 0
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mytable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          name: "price"
+        }
+      }
+      param {
+        type: PLACEHOLDER
+        position: 0
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+drop schema if exists xtest;
+
+EOF
+
+
+
+
+

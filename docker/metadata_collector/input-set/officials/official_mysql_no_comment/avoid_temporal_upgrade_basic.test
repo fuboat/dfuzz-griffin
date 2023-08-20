@@ -1,0 +1,49 @@
+
+
+
+SELECT @@global.avoid_temporal_upgrade;
+SHOW GLOBAL VARIABLES LIKE 'avoid_temporal_upgrade';
+
+SELECT * FROM performance_schema.global_variables WHERE variable_name='avoid_temporal_upgrade';
+
+
+
+
+SELECT @@session.avoid_temporal_upgrade;
+SHOW SESSION VARIABLES LIKE 'avoid_temporal_upgrade';
+
+SELECT * FROM performance_schema.session_variables WHERE variable_name='avoid_temporal_upgrade';
+
+
+SET SESSION avoid_temporal_upgrade= ON;
+
+
+
+
+SET GLOBAL avoid_temporal_upgrade= ON;
+SELECT @@global.avoid_temporal_upgrade;
+
+SET GLOBAL avoid_temporal_upgrade= OFF;
+SELECT @@global.avoid_temporal_upgrade;
+
+SET GLOBAL avoid_temporal_upgrade= 1;
+SELECT @@global.avoid_temporal_upgrade;
+
+SET GLOBAL avoid_temporal_upgrade= 0;
+SELECT @@global.avoid_temporal_upgrade;
+
+
+SET GLOBAL avoid_temporal_upgrade= DEFAULT;
+SELECT @@global.avoid_temporal_upgrade;
+
+
+
+SET GLOBAL avoid_temporal_upgrade= 2;
+
+
+
+
+SET avoid_temporal_upgrade= 1;
+
+
+SELECT @@avoid_temporal_upgrade;

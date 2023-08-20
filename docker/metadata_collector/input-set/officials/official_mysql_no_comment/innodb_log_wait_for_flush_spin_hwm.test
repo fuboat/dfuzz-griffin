@@ -1,0 +1,88 @@
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_log_wait_for_flush_spin_hwm);
+
+
+let cpu=`SELECT @@GLOBAL.innodb_log_wait_for_flush_spin_hwm`;
+
+
+
+
+
+SET @@GLOBAL.innodb_log_wait_for_flush_spin_hwm=-1;
+
+SELECT @@innodb_log_wait_for_flush_spin_hwm;
+
+
+
+
+
+SET @@GLOBAL.innodb_log_wait_for_flush_spin_hwm=1;
+SELECT @@innodb_log_wait_for_flush_spin_hwm;
+
+SELECT COUNT(@@GLOBAL.innodb_log_wait_for_flush_spin_hwm);
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_log_wait_for_flush_spin_hwm = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_log_wait_for_flush_spin_hwm';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_log_wait_for_flush_spin_hwm);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_log_wait_for_flush_spin_hwm';
+
+
+
+
+
+
+SELECT @@innodb_log_wait_for_flush_spin_hwm = @@GLOBAL.innodb_log_wait_for_flush_spin_hwm;
+
+
+
+
+
+
+SELECT COUNT(@@innodb_log_wait_for_flush_spin_hwm);
+
+
+
+SELECT COUNT(@@local.innodb_log_wait_for_flush_spin_hwm);
+
+
+
+SELECT COUNT(@@SESSION.innodb_log_wait_for_flush_spin_hwm);
+
+
+SELECT COUNT(@@GLOBAL.innodb_log_wait_for_flush_spin_hwm);
+
+
+
+SELECT innodb_log_wait_for_flush_spin_hwm;
+
+SET GLOBAL innodb_log_wait_for_flush_spin_hwm = 1000;
+SELECT @@innodb_log_wait_for_flush_spin_hwm;
+
+SET GLOBAL innodb_log_wait_for_flush_spin_hwm = 0;
+SELECT @@innodb_log_wait_for_flush_spin_hwm;
+
+SET GLOBAL innodb_log_wait_for_flush_spin_hwm = 80;
+SELECT @@innodb_log_wait_for_flush_spin_hwm;
+
+SET GLOBAL innodb_log_wait_for_flush_spin_hwm = 50;
+SELECT @@innodb_log_wait_for_flush_spin_hwm;
+
+eval SET @@GLOBAL.innodb_log_wait_for_flush_spin_hwm=$cpu;
+SELECT @@innodb_log_wait_for_flush_spin_hwm;

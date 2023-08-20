@@ -1,0 +1,32 @@
+
+
+
+select * from performance_schema.persisted_variables
+  where variable_name like 'autocommit%' limit 1;
+
+select * from performance_schema.persisted_variables
+  where variable_name='FOO';
+
+
+
+insert into performance_schema.persisted_variables
+  set variable_name='FOO', variable_value='BAR';
+
+
+update performance_schema.persisted_variables
+  set variable_name='FOO', variable_value='BAR';
+
+
+delete from performance_schema.persisted_variables
+  where variable_name <> 'FOO';
+
+
+delete from performance_schema.persisted_variables;
+
+
+LOCK TABLES performance_schema.persisted_variables READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.persisted_variables WRITE;
+UNLOCK TABLES;

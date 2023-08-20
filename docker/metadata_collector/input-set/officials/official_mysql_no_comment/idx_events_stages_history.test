@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+
+let $select_column = END_EVENT_ID;
+let $table = performance_schema.events_stages_history;
+
+select connection_id() into @conid;
+
+let $tid = `select thread_id from performance_schema.threads
+            where PROCESSLIST_ID = @conid`;
+
+truncate table performance_schema.events_stages_history;
+
+
+
+
+
+
+
+
+
+
+let $column_count = 2;
+let $col1 = THREAD_ID;
+let $col2 = EVENT_ID;
+let $col1_act = @tid_default;
+let $col2_act = @eid_default;
+
+

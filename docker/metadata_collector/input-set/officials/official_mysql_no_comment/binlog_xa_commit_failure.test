@@ -1,0 +1,96 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY);
+
+
+
+
+
+
+XA START 'xid1';
+INSERT INTO t1 VALUES (1);
+XA END 'xid1';
+XA PREPARE 'xid1';
+
+let $connection_id= `SELECT CONNECTION_ID()`;
+
+
+
+
+
+let $wait_condition =
+ SELECT COUNT(*) = 0
+ FROM information_schema.processlist
+ WHERE  id = '$connection_id';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+XA RECOVER;
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= '+d,simulate_failure_in_before_commit_hook';
+
+
+XA COMMIT 'xid1';
+SHOW ERRORS;
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Found 1 prepared XA transactions");
+
+XA ROLLBACK 'xid1';

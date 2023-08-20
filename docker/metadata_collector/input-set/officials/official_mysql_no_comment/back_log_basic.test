@@ -1,0 +1,21 @@
+
+
+
+select @@global.back_log;
+
+select @@session.back_log;
+show global variables like 'back_log';
+show session variables like 'back_log';
+
+select * from performance_schema.global_variables where variable_name='back_log';
+select * from performance_schema.session_variables where variable_name='back_log';
+
+
+
+
+
+
+set global back_log=1;
+
+set session back_log=1;
+

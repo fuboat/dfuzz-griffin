@@ -1,0 +1,72 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Attempting backtrace");
+call mtr.add_suppression("allocated tablespace *., old maximum was 0");
+call mtr.add_suppression("Error in Log_event::read_log_event()");
+call mtr.add_suppression("Buffered warning: Performance schema disabled");
+
+RESET MASTER;
+
+CREATE TABLE t1(a LONGBLOB) ENGINE=INNODB;
+
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 (a) VALUES (REPEAT('a',1));
+
+eval SET SESSION debug=CONCAT('$prefix', "fault_injection_crc_value");
+
+INSERT INTO t1 (a) VALUES (REPEAT('a',2));
+COMMIT;
+
+BEGIN;
+INSERT INTO t1 (a) VALUES (REPEAT('a',3));
+
+eval SET SESSION debug=CONCAT('$prefix', "crash_commit_after_prepare");
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+

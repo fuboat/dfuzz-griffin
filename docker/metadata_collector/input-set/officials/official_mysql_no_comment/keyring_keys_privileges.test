@@ -1,0 +1,40 @@
+
+
+
+
+
+
+
+
+CREATE USER happygilmore@localhost identified by 'happy';
+GRANT SELECT ON *.* TO happygilmore@localhost;
+
+
+
+SHOW GRANTS;
+SELECT * FROM performance_schema.keyring_keys;
+
+
+REVOKE SELECT ON *.* FROM happygilmore@localhost;
+
+
+
+
+SHOW GRANTS;
+
+
+SELECT * FROM performance_schema.keyring_keys;
+
+
+GRANT SELECT ON *.* TO happygilmore@localhost;
+
+
+
+
+SHOW GRANTS;
+
+SELECT * FROM performance_schema.keyring_keys;
+
+
+DROP USER happygilmore@localhost;
+

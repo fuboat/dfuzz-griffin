@@ -1,0 +1,93 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Clone removing all user data for provisioning: .*");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.*clone_check_recovery_crashpoint.*");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t1;
+SELECT count(*) from t1;
+SELECT col1, col2, col3 FROM t1 ORDER BY col1 LIMIT 10;
+SELECT col1, col2, col3 FROM t1 ORDER BY col1 DESC LIMIT 10;
+
+SHOW CREATE TABLE t2;
+SELECT count(*) from t2;
+SELECT col1, col2, col3 FROM t2 ORDER BY col1 LIMIT 10;
+SELECT col1, col2, col3 FROM t2 ORDER BY col1 DESC LIMIT 10;
+
+
+connect (con1,localhost,root,,);
+
+
+
+connect (con2,localhost,root,,);
+
+
+
+
+
+SET global debug="+d,clone_recovery_crash_point";
+
+SET global debug="-d,clone_recovery_crash_point";
+
+
+
+
+connection con1;
+
+
+
+connection con2;
+
+
+
+connection default;
+
+disconnect con1;
+disconnect con2;
+
+
+
+
+
+
+SHOW SCHEMAS;
+
+
+
+
+
+
+
+
+
+
+UNINSTALL PLUGIN clone;

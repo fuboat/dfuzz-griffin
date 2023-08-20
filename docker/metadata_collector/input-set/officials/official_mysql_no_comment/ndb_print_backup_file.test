@@ -1,0 +1,140 @@
+source include/have_ndb.inc;
+source suite/ndb/include/backup_restore_setup.inc;
+
+
+
+
+
+
+
+use strict;
+use lib "lib/";
+use My::Find;
+use File::Basename;
+use File::Find;
+use locale ':not_characters';
+
+my $mysql_test_dir = $ENV{MYSQL_TEST_DIR} or die "Need MYSQL_TEST_DIR";
+my $basedir = dirname($mysql_test_dir);
+
+
+
+
+
+
+if (! -d "$basedir/sql" and ! -d "$basedir/bin" )
+{
+  $basedir= dirname($basedir);
+}
+my $bindir = $ENV{MTR_BINDIR} || $basedir; 
+
+my $NDB_PRINT_BACKUP_FILE =  my_find_bin($bindir,
+                                         ["runtime_output_directory", "bin"],
+                                         "ndb_print_backup_file");
+
+
+my $NDB_SAVED_BACKUPS = "$ENV{MYSQL_TEST_DIR}/suite/ndb/backups";
+
+
+my $NDB_ENCRYPTED_CNF = "$ENV{MYSQL_TEST_DIR}/suite/ndb/encrypted_backup.cnf";
+
+sub sorted
+{
+  sort(@_);
+}
+
+sub process
+{
+  return unless -f;
+  my $pwd_arg;
+  if ($File::Find::name =~ /encrypted/)
+  {
+    $pwd_arg = "
+  }
+  my $pwd_arg_printable = $pwd_arg;
+  $pwd_arg_printable =~ s|$ENV{MYSQL_TEST_DIR}/||;
+  print "ndb_print_backup_file ${pwd_arg_printable}" .
+        "suite/ndb/backups" .
+          substr($File::Find::name, length($NDB_SAVED_BACKUPS)) .
+        "\n";
+
+  my $output;
+  open(my $fh, '-|', "$NDB_PRINT_BACKUP_FILE ${pwd_arg}$File::Find::name")
+    or die("Unable to open $File::Find::name: $!\n");
+  {
+    local $/;
+    $output = <$fh>;
+  }
+  close($fh) or die("Unable to close $File::Find::name: $!\n");
+
+  if (!defined($output))
+  {
+    die "Failed running: $NDB_PRINT_BACKUP_FILE $File::Find::name";
+  }
+  
+  $output =~ s/ByteOrder: 0x\d{8}/ByteOrder: 0xXXXXXXXX/m;
+  
+  $output =~ s/\r[\n]?/\n/gm;
+  print length($output) . " bytes in output\n";
+}
+
+find({ wanted => \&process, preprocess => \&sorted }, $NDB_SAVED_BACKUPS);
+
+EOF
+
+
+let $dump_file = $MYSQLTEST_VARDIR/tmp/ndb_mgmd_dump_file.txt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

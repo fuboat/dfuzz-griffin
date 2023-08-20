@@ -1,0 +1,181 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("There was an error when connecting to the donor*");
+call mtr.add_suppression("For details please check performance_schema.replication_connection_status table and error log messages of Slave I/O for channel group_replication_recovery.");
+set session sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY, c2 INT) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+
+
+
+
+LOCK TABLE t1 READ;
+
+
+
+
+INSERT INTO t1 VALUES(1,1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(1,2);
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+SET GLOBAL read_only= 0;
+
+SET GLOBAL super_read_only= 1;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+DROP TABLE t1;
+
+SET GLOBAL group_replication_member_weight= DEFAULT;
+
+
+

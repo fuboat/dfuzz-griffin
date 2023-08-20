@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a TEXT(1048576));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval INSERT INTO t1 VALUES ($big);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($i < $trx_to_shrink)
+{
+  eval INSERT INTO t1 VALUES ($medium);
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($b < 8)
+{
+  
+  
+  
+  while ($i < $trx_to_shrink)
+  {
+    eval INSERT INTO t1 VALUES ($small);
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+
+DROP TABLE t1;
+

@@ -1,0 +1,67 @@
+
+
+
+
+
+DELIMITER |;
+CREATE PROCEDURE insert_rows(IN BASE INT, IN SIZE INT)
+BEGIN
+	DECLARE i INT DEFAULT BASE;
+	WHILE (i <= SIZE) DO
+		INSERT INTO t values (i);
+		SET i = i + 1;
+	END WHILE;
+END|
+DELIMITER ;|
+
+CREATE TABLE t(c int) ENGINE=INNODB;
+
+
+CALL insert_rows(1, 1000);
+
+connect (con1,localhost,root,,);
+connection con1;
+
+let $ID= `SELECT @id := CONNECTION_ID()`;
+SET SESSION DEBUG='+d,ddl_merge_sort_interrupt';
+SET DEBUG_SYNC='ddl_merge_sort_interrupt SIGNAL ready WAIT_FOR interrupt';
+
+
+connection default;
+
+let $ignore= `SELECT @id := $ID`;
+SET DEBUG_SYNC='now WAIT_FOR ready';
+KILL QUERY @id;
+SET DEBUG_SYNC='now SIGNAL interrupt';
+
+connection con1;
+
+
+
+
+connect (con2,localhost,root,,);
+connection con2;
+
+let $ID= `SELECT @id := CONNECTION_ID()`;
+SET SESSION DEBUG='+d,ddl_btree_build_interrupt';
+SET DEBUG_SYNC='ddl_btree_build_interrupt SIGNAL ready WAIT_FOR interrupt';
+
+
+connection default;
+
+let $ignore= `SELECT @id := $ID`;
+SET DEBUG_SYNC='now WAIT_FOR ready';
+KILL QUERY @id;
+SET DEBUG_SYNC='now SIGNAL interrupt';
+
+connection con2;
+
+
+
+
+connection default;
+
+SET DEBUG_SYNC="RESET";
+DROP PROCEDURE insert_rows;
+DROP TABLE t;
+disconnect con1;

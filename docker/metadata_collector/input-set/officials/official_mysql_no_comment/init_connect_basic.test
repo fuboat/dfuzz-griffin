@@ -1,0 +1,158 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_start_value = @@global.init_connect;
+SELECT @global_start_value AS INIT_VALUE;
+
+
+
+
+
+
+
+SELECT init_connect;
+
+SELECT @@init_connect;
+
+SET @@global.init_connect='SET autocomit=0';
+SELECT @@global.init_connect;
+
+SET global init_connect='SET autocomit=0';
+
+
+SELECT global init_connect;
+
+SELECT @@global init_connect;
+
+
+
+
+
+
+SET @@global.init_connect = 'SET join_buffer_size=8200';
+SET @@global.init_connect = DEFAULT;
+SELECT @@global.init_connect;
+
+
+
+
+
+
+SET @@session.init_connect = '';
+
+SET @@init_connect = '';
+
+SELECT @@session.init_connect;
+
+SELECT @@local.init_connect;
+
+
+
+
+
+
+SET @@global.init_connect="";
+SELECT @@global.init_connect;
+
+SET @@global.init_connect='SELECT 1,"abc"';
+SELECT @@global.init_connect;
+
+SET @@global.init_connect='SET @yoursql="mysql"';
+SELECT @@global.init_connect;
+
+SET @@global.init_connect="SET autocomit=0;REVOKE ALL ON INFORMATION_SCHEMA.*";
+SELECT @@global.init_connect;
+
+SET @@global.init_connect='set @a="12\034"';
+SELECT @@global.init_connect;
+SELECT hex(@@global.init_connect);
+SHOW VARIABLES LIKE 'init_connect';
+
+SET @@global.init_connect='SHOW VARIABLES';
+SELECT @@global.init_connect;
+
+SET @@global.init_connect = NULL;
+SELECT @@global.init_connect;
+
+
+SET @@global.init_connect='abc 123 +-*/';
+SELECT @@global.init_connect;
+
+SET @@global.init_connect=this_will_give_syntax_error;
+SELECT @@global.init_connect;
+
+SET @@global.init_connect = init_replica;
+SELECT @@global.init_connect;
+
+
+
+
+
+
+
+SET @@global.init_connect = true;
+
+SET @@global.init_connect = false;
+
+SET @@global.init_connect = 1.1;
+
+SET @@global.init_connect = 0;
+
+SET @@global.init_connect = 1;
+
+SET @@global.init_connect = -1;
+
+SET @@global.init_connect = ON;
+SELECT @@global.init_connect;
+
+
+
+
+
+
+
+SELECT @@global.init_connect = (SELECT VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='init_connect') AS res;
+
+
+
+
+
+SET @@global.init_connect = @global_start_value;
+SELECT @@global.init_connect;
+
+
+
+

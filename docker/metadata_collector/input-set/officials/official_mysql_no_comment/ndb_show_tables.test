@@ -1,0 +1,89 @@
+
+
+
+
+
+
+
+
+
+CREATE TABLE test.t1 (
+  a int primary key,
+  b int
+)engine=ndbcluster;
+
+
+
+
+
+
+
+
+
+CREATE DATABASE TEST_DB;
+CREATE TABLE TEST_DB.t1 (
+  d int primary key,
+  e int
+)engine=ndbcluster;
+
+
+
+
+
+DROP TABLE test.t1;
+
+
+
+
+
+DROP TABLE TEST_DB.t1;
+
+
+
+
+DROP DATABASE TEST_DB;
+
+
+
+
+
+
+
+
+create table t1 (
+ id1 int primary key
+)engine=ndb comment='NDB_TABLE=FULLY_REPLICATED=1,PARTITION_BALANCE=FOR_RA_BY_NODE';
+
+
+let $assert_file= $MYSQLTEST_VARDIR/tmp/ndb_show_tables_out.txt;
+
+
+let $assert_text= Looking for 'HashMap' in lines starting with a number...;
+let $assert_select=^[0-9]+;
+let $assert_match=HashMap;
+
+
+
+
+let $assert_file= $MYSQLTEST_VARDIR/tmp/ndb_show_tables_out.txt;
+
+
+let $assert_text= Looking for 'FullyRepTrigger' in lines starting with a number...;
+let $assert_select=^[0-9]+;
+let $assert_match=FullyRepTrigger;
+
+
+
+drop table t1;
+
+
+
+
+CREATE TABLE test.t1 (
+  a int primary key,
+  b int
+)engine=ndbcluster;
+
+
+
+DROP TABLE test.t1;

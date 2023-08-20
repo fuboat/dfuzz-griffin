@@ -1,0 +1,118 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/have_myisam.inc;
+source include/have_debug.inc;
+source include/have_debug_sync.inc;
+source include/have_binlog_format_row.inc;
+source include/big_test.inc;
+source include/not_mts_replica_parallel_workers.inc;
+
+
+
+source include/master-slave.inc;
+CREATE TABLE t1(c1 INT) ENGINE=MyISAM;
+
+
+call mtr.add_suppression("Slave SQL for channel.*Request to stop slave SQL Thread received while applying a group that has non-transactional changes; waiting for completion of the group");
+
+
+
+
+
+
+
+
+
+while ($iter < 2)
+{
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  SET DEBUG_SYNC= 'now SIGNAL signal.after_do_update_pos_continue';
+
+  
+  
+  
+
+  
+  
+
+  
+  if ($iter == 0)
+  {
+    
+  }
+
+  
+  if ($iter == 1)
+  {
+    
+    
+    
+  }
+
+  
+  
+  
+
+  
+}
+
+
+
+
+DROP TABLE t1;
+

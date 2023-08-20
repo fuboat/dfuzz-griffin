@@ -1,0 +1,108 @@
+
+
+
+
+
+
+
+
+
+
+if (!`select locate('batched_key_access', @@global.optimizer_switch) > 0`)
+{
+  skip Need batched_key_access;
+}
+
+set @@global.optimizer_switch='batched_key_access=on';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE f (
+  col_int_key int DEFAULT NULL
+) ENGINE=ndbcluster;
+
+CREATE TABLE p (
+  col_int int DEFAULT NULL,
+  col_int_unique int DEFAULT NULL,
+  UNIQUE KEY ix1 (col_int,col_int_unique) USING HASH
+) ENGINE=ndbcluster;
+
+insert into f values (1),(NULL);
+insert into p values (NULL,1);
+
+
+
+let $query=
+SELECT * FROM f AS table2
+  STRAIGHT_JOIN p AS table4 ON table4.col_int IS NULL
+                           AND table4.col_int_unique = table2.col_int_key;
+
+
+eval explain format=tree $query;
+
+eval $query;
+
+
+let $query=
+SELECT * FROM f AS table2
+  STRAIGHT_JOIN p AS table4 ON table4.col_int = 1
+                           AND table4.col_int_unique = table2.col_int_key;
+
+
+eval explain format=tree $query;
+
+eval $query;
+
+
+
+
+let $query=
+SELECT * FROM f AS table2
+  STRAIGHT_JOIN p AS table4 ON table4.col_int <=> table2.col_int_key
+                           AND table4.col_int_unique = table2.col_int_key;
+
+eval explain format=tree $query;
+
+eval $query;
+
+let $query=
+SELECT * FROM f AS table2
+  STRAIGHT_JOIN p AS table4 ON table4.col_int = table2.col_int_key
+                           AND table4.col_int_unique <=> table2.col_int_key;
+
+eval explain format=tree $query;
+
+eval $query;
+
+let $query=
+SELECT * FROM f AS table2
+  STRAIGHT_JOIN p AS table4 ON table4.col_int = table2.col_int_key
+                           AND table4.col_int_unique = table2.col_int_key;
+
+eval explain format=tree $query;
+
+eval $query;
+
+DROP TABLE f,p;
+
+set @@global.optimizer_switch=default;

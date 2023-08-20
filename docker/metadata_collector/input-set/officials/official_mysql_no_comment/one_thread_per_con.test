@@ -1,0 +1,79 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+update performance_schema.setup_instruments set enabled='YES'
+  where name like "wait/synch/mutex/mysys/THR_LOCK_myisam";
+
+
+drop table if exists test.t1;
+drop table if exists test.t2;
+drop table if exists test.t3;
+
+
+truncate table performance_schema.events_waits_history_long;
+
+show global variables like "thread_handling";
+
+
+
+connection con1;
+
+
+create table test.t1(a int) engine=MYISAM;
+
+connection con2;
+
+
+create table test.t2(a int) engine=MYISAM;
+
+connection con3;
+
+
+create table test.t3(a int) engine=MYISAM;
+
+
+
+connection default;
+
+
+
+
+eval set @tid= $con1_THREAD_ID;
+
+
+execute stmt_dump_events using @tid;
+execute stmt_dump_thread using @tid;
+
+
+eval set @tid= $con2_THREAD_ID;
+
+
+execute stmt_dump_events using @tid;
+execute stmt_dump_thread using @tid;
+
+
+eval set @tid= $con3_THREAD_ID;
+
+
+execute stmt_dump_events using @tid;
+execute stmt_dump_thread using @tid;
+
+
+
+drop table test.t1;
+drop table test.t2;
+drop table test.t3;
+
+
+

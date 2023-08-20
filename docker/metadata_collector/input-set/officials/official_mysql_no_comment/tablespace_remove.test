@@ -1,0 +1,77 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+LET $innodb_file_per_table_orig=`select @@innodb_file_per_table`;
+
+
+
+
+SET GLOBAL innodb_file_per_table=ON;
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(a INT);
+INSERT INTO t1 VALUES (1),(2),(3),(4);
+INSERT INTO t1 VALUES (1),(2),(3),(4);
+INSERT INTO t1 VALUES (1),(2),(3),(4);
+INSERT INTO t1 VALUES (1),(2),(3),(4);
+INSERT INTO t1 VALUES (1),(2),(3),(4);
+INSERT INTO t1 VALUES (1),(2),(3),(4);
+INSERT INTO t1 VALUES (1),(2),(3),(4);
+INSERT INTO t1 VALUES (1),(2),(3),(4);
+INSERT INTO t1 VALUES (1),(2),(3),(4);
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+
+
+
+
+
+
+
+
+CALL log_spam(13);
+
+
+
+
+
+
+
+
+
+SET DEBUG='+d, space_delete_crash';
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+eval set global innodb_file_per_table=$innodb_file_per_table_orig;
+

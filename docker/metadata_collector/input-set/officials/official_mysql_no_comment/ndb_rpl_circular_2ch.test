@@ -1,0 +1,170 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW VARIABLES LIKE "server_id";
+SET auto_increment_offset = 1;
+SET auto_increment_increment = 2;
+
+SHOW VARIABLES LIKE "server_id";
+SET auto_increment_offset = 1;
+SET auto_increment_increment = 2;
+
+SHOW VARIABLES LIKE "server_id";
+SET auto_increment_offset = 2;
+SET auto_increment_increment = 2;
+
+SHOW VARIABLES LIKE "server_id";
+SET auto_increment_offset = 2;
+SET auto_increment_increment = 2;
+
+
+
+
+
+CREATE TABLE t1 (a INT NOT NULL AUTO_INCREMENT, b VARCHAR(100), c INT NOT NULL, PRIMARY KEY(a)) ENGINE=ndb;
+
+let $wait_binlog_event= CREATE TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $counter= 10;
+while ($counter) {
+ 
+ INSERT INTO t1(b,c) VALUES('master',1);
+ 
+ INSERT INTO t1(b,c) VALUES('master1',1);
+ 
+ INSERT INTO t1(b,c) VALUES('slave',1);
+ 
+ INSERT INTO t1(b,c) VALUES('slave1',1);
+ dec $counter;
+}
+
+
+
+
+let $wait_condition= SELECT COUNT(*)=40 FROM t1 WHERE c = 1;
+
+
+
+
+
+
+let $diff_tables= master:t1, slave:t1;
+source include/diff_tables.inc;
+
+
+
+
+
+
+BEGIN;
+
+BEGIN;
+let $counter= 100;
+
+
+while ($counter) {
+ 
+ INSERT INTO t1(b,c) VALUES('master',2);
+ 
+ INSERT INTO t1(b,c) VALUES('master1',2);
+ 
+ INSERT INTO t1(b,c) VALUES('slave',2);
+ 
+ INSERT INTO t1(b,c) VALUES('slave1',2);
+ dec $counter;
+}
+
+
+COMMIT;
+
+COMMIT;
+
+
+
+let $wait_condition= SELECT COUNT(*)=400 FROM t1 WHERE c = 2;
+
+
+
+
+
+let $diff_tables= master:t1, slave:t1;
+source include/diff_tables.inc;
+
+
+
+
+BEGIN;
+
+BEGIN;
+let $counter= 100;
+
+
+while ($counter) {
+ 
+ INSERT INTO t1(b,c) VALUES('master',3);
+ 
+ INSERT INTO t1(b,c) VALUES('master1',3);
+ 
+ INSERT INTO t1(b,c) VALUES('slave',3);
+ 
+ INSERT INTO t1(b,c) VALUES('slave1',3);
+ dec $counter;
+}
+
+
+ROLLBACK;
+
+ROLLBACK;
+
+
+
+let $wait_condition= SELECT COUNT(*)=200 FROM t1 WHERE c = 3;
+
+
+
+
+
+let $diff_tables= master:t1, slave:t1;
+source include/diff_tables.inc;
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+
+
+
+
+

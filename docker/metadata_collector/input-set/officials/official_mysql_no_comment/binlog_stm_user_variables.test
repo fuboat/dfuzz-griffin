@@ -1,0 +1,89 @@
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (`tinyint` TINYINT,
+                 `smallint` SMALLINT,
+                 `mediumint` MEDIUMINT,
+                 `integer` INTEGER,
+                 `bigint` BIGINT,
+                 `utinyint` TINYINT UNSIGNED,
+                 `usmallint` SMALLINT UNSIGNED,
+                 `umediumint` MEDIUMINT UNSIGNED,
+                 `uinteger` INTEGER UNSIGNED,
+                 `ubigint` BIGINT UNSIGNED,
+                 `double` DOUBLE,
+                 `float` FLOAT,
+                 `real` REAL(30,2),
+                 `decimal` DECIMAL(30,2)) ENGINE = MyISAM;
+
+
+
+
+
+
+TRUNCATE t1;
+
+
+
+INSERT IGNORE INTO t1 VALUES (@positive,
+                              @positive,
+                              @positive,
+                              @positive,
+                              @positive,
+                              @positive,
+                              @positive,
+                              @positive,
+                              @positive,
+                              @positive,
+                              @positive,
+                              @positive,
+                              @positive,
+                              @positive);
+
+
+
+
+
+
+
+
+
+
+
+
+TRUNCATE t1;
+
+
+
+INSERT IGNORE INTO t1 VALUES (@negative,
+                              @negative,
+                              @negative,
+                              @negative,
+                              @negative,
+                              @negative,
+                              @negative,
+                              @negative,
+                              @negative,
+                              @negative,
+                              @negative,
+                              @negative,
+                              @negative,
+                              @negative);
+
+
+
+
+
+
+
+DROP TABLE t1;

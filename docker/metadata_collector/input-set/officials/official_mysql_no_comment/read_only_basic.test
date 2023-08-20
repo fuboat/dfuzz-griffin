@@ -1,0 +1,176 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.read_only;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@global.read_only = 1;
+SET @@global.read_only = DEFAULT;
+SELECT @@global.read_only;
+
+
+
+
+
+
+
+SET @@global.read_only = @start_value;
+SELECT @@global.read_only = 0;
+
+
+
+
+
+
+
+SET @@global.read_only = 0;
+SELECT @@global.read_only;
+SET @@global.read_only = 1;
+SELECT @@global.read_only;
+SET @@global.read_only = TRUE;
+SELECT @@global.read_only;
+SET @@global.read_only = FALSE;
+SELECT @@global.read_only;
+SET @@global.read_only = ON;
+SELECT @@global.read_only;
+SET @@global.read_only = OFF;
+SELECT @@global.read_only;
+
+
+
+
+
+
+
+SET @@global.read_only = -1;
+SELECT @@global.read_only;
+
+SET @@global.read_only = 4294967296;
+SELECT @@global.read_only;
+
+SET @@global.read_only = 10240022115;
+SELECT @@global.read_only;
+
+SET @@global.read_only = 10000.01;
+SELECT @@global.read_only;
+
+SET @@global.read_only = -1024;
+SELECT @@global.read_only;
+
+SET @@global.read_only = 42949672950;
+SELECT @@global.read_only;
+
+
+SET @@global.read_only = 'test';
+SELECT @@global.read_only;
+
+
+
+
+
+
+
+
+SET @@session.read_only = 0;
+SELECT @@read_only;
+
+
+
+
+
+
+
+
+SELECT IF(@@global.read_only, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='read_only';
+
+SELECT IF(@@read_only, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.session_variables 
+WHERE VARIABLE_NAME='read_only';
+
+
+
+
+
+
+
+
+SET @@global.read_only = 1;
+SELECT @@read_only = @@global.read_only;
+
+
+
+
+
+
+
+
+SET read_only = 1;
+SELECT @@read_only;
+
+SET local.read_only = 1;
+
+SELECT local.read_only;
+
+SET global.read_only = 1;
+
+SELECT global.read_only;
+
+SELECT read_only;
+
+SELECT @@session.read_only;
+
+
+
+
+
+
+SET @@global.read_only = @start_value;
+SELECT @@global.read_only;
+
+
+
+
+
+

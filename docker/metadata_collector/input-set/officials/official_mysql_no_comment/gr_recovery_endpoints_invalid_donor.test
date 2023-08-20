@@ -1,0 +1,184 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT NOT NULL AUTO_INCREMENT PRIMARY KEY , b INT);
+
+INSERT INTO test.t1 (b) VALUES (1);
+INSERT INTO test.t1 (b) VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_recovery_reconnect_interval= 1;
+SET GLOBAL group_replication_recovery_retry_count= 1;
+
+
+
+
+
+
+
+
+
+
+
+SET PERSIST group_replication_start_on_boot= ON;
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_clone_threshold= 1;
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG='+d,gr_recovery_endpoints_invalid_donor';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE test.t1;
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("Maximum number of retries when*");
+call mtr.add_suppression("Fatal error during the incremental recovery process of Group Replication.*");
+call mtr.add_suppression("Skipping leave operation: concurrent attempt to leave the group is on-going.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("Due to the number of missing transactions being higher than the configured threshold of*");
+call mtr.add_suppression("Clone removing all user data for provisioning: Started");
+call mtr.add_suppression("Clone removing all user data for provisioning: Finished");
+call mtr.add_suppression("Due to some issue on the previous step distributed recovery is now executing: Incremental Recovery.");
+call mtr.add_suppression("Failed to shutdown components infrastructure.");
+call mtr.add_suppression("Received invalid recovery endpoints configuration from donor. This member is not a valid donor for recovery, so it will be skipped.");
+set session sql_log_bin=1;
+
+
+
+RESET PERSIST IF EXISTS group_replication_group_name;
+RESET PERSIST IF EXISTS group_replication_local_address;
+RESET PERSIST IF EXISTS group_replication_group_seeds;
+RESET PERSIST IF EXISTS group_replication_start_on_boot;
+RESET PERSIST IF EXISTS group_replication_communication_stack;
+
+
+
+
+
+
+UNINSTALL PLUGIN clone;
+
+
+
+
+UNINSTALL PLUGIN clone;
+
+

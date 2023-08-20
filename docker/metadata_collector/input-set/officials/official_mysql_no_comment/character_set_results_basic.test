@@ -1,0 +1,279 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_start_value = @@global.character_set_results;
+SELECT @global_start_value;
+
+SET @session_start_value = @@character_set_results;
+SELECT @session_start_value;
+
+SET @session_start_value = @@local.character_set_results;
+SELECT @session_start_value;
+
+SET @session_start_value = @@session.character_set_results;
+SELECT @session_start_value;
+
+
+
+
+
+
+
+SELECT character_set_results;
+
+SET character_set_results=utf8;
+SELECT @@session.character_set_results;
+
+
+SET global.character_set_results=utf8;
+
+SET session character_set_results=utf8;
+
+
+SELECT session character_set_results;
+
+SET global character_set_results=utf8;
+
+SELECT global character_set_results;
+
+
+
+
+
+SET @@character_set_results = latin5;
+SET @@character_set_results = DEFAULT;
+SELECT @@character_set_results AS DEFAULT_VALUE;
+
+SET @@global.character_set_results = latin5;
+SET @@global.character_set_results = DEFAULT;
+SELECT @@global.character_set_results;
+
+
+
+
+
+SET @@session.character_set_results = utf8;
+SELECT @@session.character_set_results;
+SET @@global.character_set_results = latin2;
+SELECT @@global.character_set_results;
+SELECT @@session.character_set_results AS res_is_utf8;
+
+SET @@session.character_set_results = latin5;
+SELECT @@session.character_set_results;
+SELECT @@global.character_set_results AS res_is_latin2;
+
+SELECT @@global.character_set_results=@@session.character_set_results 
+AS res_is_false;
+
+
+
+
+
+
+SELECT @@character_set_results = @@session.character_set_results AS res;
+SELECT @@character_set_results = @@local.character_set_results AS res;
+
+
+
+
+
+
+SET @@character_set_results = utf8 + latin2;
+
+
+
+
+
+
+let charset_variable = @@session.character_set_results;
+
+
+
+
+
+
+
+
+let charset_variable = @@global.character_set_results;
+
+
+
+
+
+
+
+
+SET @@character_set_results = UTF8;
+SELECT @@character_set_results;
+SET @@character_set_results = utf8;
+SELECT @@character_set_results;
+
+SET @@global.character_set_results = uTf8;
+SELECT @@global.character_set_results;
+
+
+
+
+
+SET @@character_set_results = 1;
+SELECT @@character_set_results;
+SET @@character_set_results = 2;
+SELECT @@character_set_results;
+SET @@character_set_results = 3;
+SELECT @@character_set_results;
+SET @@character_set_results = 36;
+SELECT @@character_set_results;
+SET @@character_set_results = 99;
+SELECT @@character_set_results;
+
+
+SET @@character_set_results = 100;
+
+SET @@global.character_set_results = 1;
+SELECT @@global.character_set_results;
+SET @@global.character_set_results = 2;
+SELECT @@global.character_set_results;
+SET @@global.character_set_results = 3;
+SELECT @@global.character_set_results;
+SET @@global.character_set_results = 36;
+SELECT @@global.character_set_results;
+SET @@global.character_set_results = 99;
+SELECT @@global.character_set_results;
+
+
+SET @@global.character_set_results = 100;
+
+SET @total_charset = (SELECT count(*) FROM INFORMATION_SCHEMA.CHARACTER_SETS);
+SELECT @total_charset;
+
+
+
+
+
+
+
+
+SET @@character_set_results = abc;
+
+SET @@character_set_results = 1utf8;
+
+SET @@character_set_results = 0;
+
+SET @@character_set_results = .1;
+
+SET @@character_set_results = -1;
+
+SET @@character_set_results = "";
+
+SET @@character_set_results = 'utf';
+SET @@character_set_results = true;
+SELECT @@character_set_results AS res_with_true;
+
+
+SET @@character_set_results = ON;
+
+SET @@character_set_results = repeat('e', 256);
+
+SET @@character_set_results = repeat('e', 1024);
+
+
+
+
+
+
+SET @@global.character_set_results = "'latin2'";
+
+SET @@global.character_set_results = 1utf8;
+
+SET @@global.character_set_results = 0;
+
+SET @@global.character_set_results = 0.1;
+
+SET @@global.character_set_results = -1;
+
+SET @@global.character_set_results = "";
+
+SET @@global.character_set_results = 'utf';
+
+SET @@global.character_set_results = true;
+
+
+SET @@global.character_set_results = ON;
+
+SET @@global.character_set_results = repeat('e', 256);
+
+SET @@global.character_set_results = repeat('e', 1024);
+
+
+
+
+
+
+SELECT @@global.character_set_results =
+ (SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='character_set_results') AS res;
+
+SET @@global.character_set_results = 1;
+SELECT @@global.character_set_results;
+
+SELECT @@global.character_set_results =
+ (SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='character_set_results') AS res;
+
+
+
+
+
+
+
+SELECT @@character_set_results =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='character_set_results') AS res;
+SELECT @@local.character_set_results =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='character_set_results') AS res;
+SELECT @@session.character_set_results =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='character_set_results') AS res;
+
+
+
+
+
+SET @@global.character_set_results = @global_start_value;
+SELECT @@global.character_set_results;
+SET @@session.character_set_results = @session_start_value;
+SELECT @@session.character_set_results;
+
+
+
+

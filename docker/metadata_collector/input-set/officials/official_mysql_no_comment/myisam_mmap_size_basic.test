@@ -1,0 +1,25 @@
+
+
+
+
+select @@global.myisam_mmap_size;
+
+select @@session.myisam_mmap_size;
+
+show global variables like 'myisam_mmap_size';
+
+show session variables like 'myisam_mmap_size';
+
+
+select * from performance_schema.global_variables where variable_name='myisam_mmap_size';
+
+select * from performance_schema.session_variables where variable_name='myisam_mmap_size';
+
+
+
+
+
+
+set global myisam_mmap_size=1;
+
+set session myisam_mmap_size=1;

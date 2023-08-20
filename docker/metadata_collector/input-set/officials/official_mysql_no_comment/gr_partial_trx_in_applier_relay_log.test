@@ -1,0 +1,109 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(a INT PRIMARY KEY);
+
+
+
+
+SET sql_log_bin=0;
+call mtr.add_suppression("Fatal error during execution on the Applier process of Group Replication.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("Skipping leave operation: concurrent attempt to leave the group is on-going.");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped");
+SET sql_log_bin=1;
+
+
+
+
+
+
+SET GLOBAL DEBUG="+d,stop_applier_channel_after_reading_write_rows_log_event";
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 values (12);
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG="-d,stop_applier_channel_after_reading_write_rows_log_event";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 values (13);
+
+
+
+
+
+
+
+DROP TABLE t1;
+

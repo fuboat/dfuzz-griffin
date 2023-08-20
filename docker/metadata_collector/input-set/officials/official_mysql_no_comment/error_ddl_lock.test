@@ -1,0 +1,142 @@
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is disabled. All data could be lost in case of a server crash");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is enabled. Data is now safe and can be recovered in case of a server crash.");
+
+
+connect (con1,localhost,root,,);
+
+
+
+
+
+
+
+
+SHOW VARIABLES LIKE 'clone_ddl_timeout';
+SHOW VARIABLES LIKE 'clone_block_ddl';
+
+
+SET GLOBAL clone_block_ddl = true;
+SET GLOBAL clone_ddl_timeout = 1;
+
+SHOW VARIABLES LIKE 'clone_block_ddl';
+SHOW VARIABLES LIKE 'clone_ddl_timeout';
+SHOW VARIABLES LIKE "lock_wait_timeout";
+
+connection default;
+
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+
+
+SHOW STATUS LIKE 'innodb_redo_log_enabled';
+
+
+
+
+SHOW STATUS LIKE 'innodb_redo_log_enabled';
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+
+
+INSERT INTO t1 values(10), (20), (30);
+SELECT * FROM t1 ORDER BY col1;
+
+
+SHOW CREATE TABLE t1;
+SELECT * FROM t1 ORDER BY col1;
+UPDATE t1 SET col2 = col1 + 1000;
+
+
+
+
+
+
+SELECT * FROM t1 ORDER BY col1;
+
+
+SHOW CREATE TABLE t1;
+SELECT * FROM t1 ORDER BY col1;
+UPDATE t1 SET col3 = col2 + 1000;
+
+
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+SELECT * FROM t1 ORDER BY col1;
+
+
+SELECT * FROM t1 ORDER BY col1;
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+disconnect con1;
+SET DEBUG_SYNC = 'RESET';
+
+UNINSTALL PLUGIN clone;
+

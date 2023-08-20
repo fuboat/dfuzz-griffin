@@ -1,0 +1,152 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.enforce_gtid_consistency = ON;
+SET @@global.gtid_mode = OFF_PERMISSIVE;
+SET @@global.gtid_mode = ON_PERMISSIVE;
+SET @@global.gtid_mode = ON;
+
+
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = LOCAL FOR CHANNEL 'channel_1';
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = LOCAL FOR CHANNEL 'channel_2';
+
+
+
+
+
+
+let $setup =
+  SET @@session.sql_log_bin = 0;
+  CREATE TABLE t (a INT);
+  CREATE PROCEDURE workload() BEGIN
+    DECLARE i INT DEFAULT 0;
+    WHILE i < $row_count DO
+      INSERT INTO t VALUES (i);
+      SET i = i + 1;
+    END WHILE;
+  END;
+  SET @@session.sql_log_bin = 1|
+
+
+
+
+
+
+
+
+send CALL workload();
+
+
+
+send CALL workload();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL workload();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $cleanup =
+  SET @@session.sql_log_bin = 0;
+  DROP PROCEDURE workload;
+  DROP TABLE t;
+  SET @@session.sql_log_bin = 1|
+
+
+
+eval $cleanup;
+
+eval $cleanup;
+
+eval $cleanup;
+
+
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = OFF FOR CHANNEL 'channel_1';
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = OFF FOR CHANNEL 'channel_2';
+SET @@global.gtid_mode = ON_PERMISSIVE;
+SET @@global.gtid_mode = OFF_PERMISSIVE;
+SET @@global.gtid_mode = OFF;
+SET @@global.enforce_gtid_consistency = OFF;
+
+
+

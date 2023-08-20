@@ -1,0 +1,143 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table if exists t1;
+drop table if exists t2;
+
+
+
+
+
+
+
+CREATE TABLE t1
+(
+id INT NOT NULL auto_increment,
+PRIMARY KEY (id),
+name VARCHAR(30)
+) ENGINE = INNODB;
+
+
+CREATE TABLE t2
+(
+id INT NOT NULL auto_increment,
+PRIMARY KEY (id),
+name VARCHAR(30)
+) ENGINE = INNODB;
+
+
+
+
+
+
+
+SELECT @@identity = 0;
+
+
+connect (test_con1, localhost, root,,);
+connection test_con1;
+SET @@autocommit = 0;
+
+
+INSERT into t1(name) values('Record_1');
+INSERT into t1(name) values('Record_2');	
+INSERT into t1(name) values('Record_3');
+
+
+SELECT @@identity from t1;
+
+
+
+INSERT into t2(name) values('Record_1');
+
+
+SELECT @@identity from t2;
+
+
+
+
+
+
+
+
+connect (test_con2, localhost, root,,);
+connection test_con2;
+SELECT * from t1;
+
+
+SELECT @@identity from t1;
+
+
+SELECT @@identity from t2;
+
+
+INSERT into t1(name) values('Record_1_1');
+INSERT into t1(name) values('Record_1_2');
+
+
+SELECT @@identity from t1;
+
+
+INSERT into t2(name) values('Record_1_3');
+
+
+SELECT @@identity from t2;
+
+
+
+
+
+
+
+
+connection test_con1;
+
+
+COMMIT;
+
+
+SELECT * from t1;
+SELECT * from t2;
+
+
+SELECT @@identity from t1;
+
+
+SELECT @@identity from t2;
+
+INSERT into t1(name) values('Record_4');
+
+
+SELECT @@identity from t1;
+
+
+drop table t1, t2;
+
+
+disconnect test_con1;
+disconnect test_con2;
+
+
+
+
+

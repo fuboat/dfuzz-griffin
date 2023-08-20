@@ -1,0 +1,132 @@
+
+
+
+
+
+
+call mtr.add_suppression("Plugin mysqlx reported: '3.1: Unhandled message of type 12'");
+call mtr.add_suppression("Plugin mysqlx reported: '4.1: Unhandled message of type 12'");
+call mtr.add_suppression("Plugin mysqlx reported: '5.1: Unhandled message of type 12'");
+
+
+
+
+
+create user killsession@localhost identified by 'killsession';
+select USER,COMMAND,STATE from information_schema.processlist order by ID desc;
+
+EOF
+
+
+
+select user(),current_user(),@@bind_address;
+
+EOF
+
+
+
+
+set @current := connection_id();
+select USER,COMMAND,STATE from information_schema.processlist order by ID desc;
+kill %MYSQLTEST_CONNECTION_ID%;
+
+
+
+kill @current;
+
+EOF
+
+
+
+select USER,COMMAND,STATE from information_schema.processlist order by ID desc;
+
+
+
+kill %MYSQLTEST_CONNECTION_ID%;
+select USER,COMMAND,STATE from information_schema.processlist order by ID desc;
+
+EOF
+
+
+
+
+set @current := connection_id();
+select USER,COMMAND,STATE from information_schema.processlist order by ID desc;
+
+
+
+kill @current;
+
+EOF
+
+
+
+
+select USER,COMMAND,STATE from information_schema.processlist order by ID desc;
+
+
+
+kill 5126;
+
+EOF
+
+
+
+
+
+
+
+let $MYSQLTEST_CONNID_1=`select connection_id()`;
+
+
+
+
+let $wait_for_status_variable =
+ 'Mysqlx_sessions_closed',
+ 'Mysqlx_sessions';
+let $wait_for_status_value = 2, 0;
+source ../include/wait_for_status_variables.inc;
+
+
+
+
+
+
+let $wait_for_status_variable =
+ 'Mysqlx_sessions_closed',
+ 'Mysqlx_sessions';
+let $wait_for_status_value = 3, 0;
+source ../include/wait_for_status_variables.inc;
+
+let $MYSQLTEST_CONNID_2=`select connection_id()`;
+
+
+
+
+
+let $wait_for_status_variable =
+ 'Mysqlx_sessions_fatal_error',
+ 'Mysqlx_sessions';
+let $wait_for_status_value = 1, 0;
+source ../include/wait_for_status_variables.inc;
+
+select USER,COMMAND,STATE from information_schema.processlist order by ID desc;
+
+
+
+
+
+
+let $wait_for_status_variable =
+ 'Mysqlx_sessions_fatal_error',
+ 'Mysqlx_sessions';
+let $wait_for_status_value = 2, 0;
+source ../include/wait_for_status_variables.inc;
+
+select USER,COMMAND,STATE from information_schema.processlist order by ID desc;
+
+show status like 'Mysqlx_sessions%';
+
+
+drop user killsession@localhost;
+

@@ -1,0 +1,384 @@
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+INSERT INTO t1 VALUES (10);
+
+SET @var= (SELECT  1);
+SELECT 1 FROM t1 WHERE a IN (SELECT  1);
+
+SELECT (SELECT  a FROM t1);
+SELECT a FROM t1 WHERE a IN (SELECT  a FROM t1);
+SELECT * FROM t1 WHERE a IN (SELECT  a FROM t1);
+SELECT  * FROM t1
+  WHERE a IN (SELECT  a FROM t1);
+SELECT * FROM t1
+  WHERE a IN (SELECT a FROM t1 UNION SELECT  a FROM t1);
+SELECT  * FROM t1
+  WHERE a IN (SELECT a FROM t1 UNION SELECT  a FROM t1);
+
+SELECT * FROM t1 UNION SELECT  * FROM t1;
+SELECT  * FROM t1
+  UNION SELECT  * FROM t1;
+INSERT INTO t1 SELECT  * FROM t1;
+CREATE TABLE t2 AS SELECT  * FROM t1;
+CREATE TABLE t3 AS SELECT 1 A UNION SELECT 2 UNION SELECT  3;
+CREATE TABLE  t4 (a int);
+CREATE  TABLE t5 (a int);
+DELETE  FROM t1;
+UPDATE  t1 SET a=20;
+ALTER TABLE  t1 ADD b VARCHAR(200);
+ALTER  TABLE t1 ADD c VARCHAR(200);
+
+SELECT  * FROM t1;
+
+DROP TABLE t1, t2, t3, t4, t5;
+
+
+
+
+
+SELECT @@max_execution_time;
+SET @@SESSION.max_execution_time= 1000;
+SELECT @@max_execution_time;
+SET @@SESSION.max_execution_time= 0;
+
+
+
+
+
+
+
+
+SELECT  SLEEP(5);
+
+
+SET @@SESSION.max_execution_time= 1000;
+SELECT SLEEP(5);
+SET @@SESSION.max_execution_time= 0;
+
+
+
+
+
+
+CREATE TABLE t1 (a INT, b VARCHAR(300));
+
+
+INSERT INTO t1 VALUES (1, 'string');
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+
+
+SET @@SESSION.max_execution_time= 2;
+
+
+
+SELECT *, SLEEP(0.5) from t1;
+
+
+connect(con1, localhost, root,,);
+LOCK TABLE t1 WRITE;
+
+connection default;
+
+
+SELECT * FROM t1;
+
+
+
+SELECT  * FROM t1;
+
+connection con1;
+UNLOCK TABLES;
+connection default;
+disconnect con1;
+
+
+CREATE TABLE t2 SELECT * FROM t1;
+ALTER TABLE t2 ADD c VARCHAR(200) default 'new_col';
+
+
+UPDATE t1 SET b= 'new_string';
+
+
+INSERT INTO t1 SELECT * FROM t1;
+
+
+DELETE FROM t2;
+
+
+
+
+
+
+SELECT  (SELECT SLEEP(0.5)) AS true_if_subquery_is_timedout;
+
+
+
+
+PREPARE stmt1 FROM "SELECT *, SLEEP(0.5) FROM t1 WHERE b= 'new_string'";
+PREPARE stmt2 FROM "SELECT  *, SLEEP(0.5) FROM t1 WHERE b= 'new_string'";
+PREPARE stmt3 FROM "SELECT  count(*) FROM t1";
+
+
+
+EXECUTE stmt1;
+
+
+
+EXECUTE stmt2;
+
+
+EXECUTE stmt3;
+DEALLOCATE PREPARE stmt1;
+DEALLOCATE PREPARE stmt2;
+DEALLOCATE PREPARE stmt3;
+
+
+
+
+
+
+
+DELIMITER |;
+
+
+CREATE FUNCTION f1() RETURNS INT
+BEGIN
+  SELECT  SLEEP(1.5) INTO @a;
+  RETURN 1;
+END|
+DROP FUNCTION f1|
+
+CREATE FUNCTION f1() RETURNS INT
+BEGIN
+  SELECT SLEEP(3) INTO @a;
+  RETURN 1;
+END|
+
+CREATE FUNCTION f2() RETURNS INT
+BEGIN
+  INSERT INTO t2 SELECT * FROM t2;
+  RETURN 1;
+END|
+
+DELIMITER ;|
+
+INSERT INTO t2 VALUES (1, 'string1', 'string2');
+
+
+SET @@SESSION.max_execution_time= 2;
+
+
+SELECT f1();
+
+
+
+SELECT  f2();
+
+DROP FUNCTION f1;
+DROP FUNCTION f2;
+
+
+
+DELIMITER |;
+
+
+CREATE PROCEDURE p1()
+BEGIN
+  SELECT  SLEEP(1.5);
+  INSERT INTO t2 SELECT DISTINCT * FROM t2;
+END|
+DROP PROCEDURE p1|
+
+CREATE PROCEDURE p1()
+BEGIN
+  INSERT INTO t2 SELECT DISTINCT * FROM t2;
+  SELECT SLEEP(3);
+END|
+
+DELIMITER ;|
+
+
+CALL p1();
+
+DROP PROCEDURE p1;
+DROP TABLE t2;
+
+
+
+SET @global_event_scheduler_status= @@global.event_scheduler;
+SET @@global.event_scheduler= ON;
+SET @@global.max_execution_time= 1000;
+CREATE TABLE t2 (f1 int, f2 int);
+
+
+SELECT SLEEP(5) into @a;
+SELECT @a;
+
+delimiter |;
+
+
+CREATE EVENT event1 ON SCHEDULE AT CURRENT_TIMESTAMP
+DO BEGIN
+  SELECT SLEEP(2) into @a;
+  SELECT  SLEEP(2) into @b;
+  INSERT INTO t2 VALUES(@a, @b);
+END|
+
+delimiter ;|
+
+
+let $wait_condition= SELECT  COUNT(*) FROM t2;
+
+
+
+
+SELECT  * FROM t2;
+
+DELETE FROM t2;
+SET @@global.event_scheduler= @global_event_scheduler_status;
+SET @@global.max_execution_time= 0;
+
+
+
+delimiter |;
+
+CREATE TABLE t3 (f1 int)|
+
+
+CREATE TRIGGER t1_before_trigger BEFORE INSERT ON t1 FOR EACH ROW
+BEGIN
+  SELECT SLEEP(2) into @a;
+  SELECT  SLEEP(2) into @b;
+  INSERT INTO t3 VALUES(@a);
+  INSERT INTO t3 VALUES(@b);
+END|
+DROP TRIGGER t1_before_trigger|
+
+CREATE TRIGGER t1_before_trigger BEFORE INSERT ON t1 FOR EACH ROW
+BEGIN
+  SELECT SLEEP(2) into @a;
+  INSERT INTO t3 VALUES(@a);
+END
+|
+
+delimiter ;|
+
+
+SELECT SLEEP(5) into @a;
+SELECT  SLEEP(2) into @b;
+SELECT @a, @b;
+
+INSERT INTO t1 VALUES (1, 'string');
+
+
+SELECT  * FROM t3;
+
+DROP TABLE t1,t2,t3;
+
+
+
+
+
+
+
+SET @@SESSION.max_execution_time= 1000;
+SELECT sleep(5);
+
+
+
+SELECT  sleep(5);
+
+SET @@SESSION.max_execution_time= 0;
+
+
+
+
+
+
+
+SELECT CONVERT(VARIABLE_VALUE, UNSIGNED) INTO @time_set
+  FROM performance_schema.global_status
+  WHERE VARIABLE_NAME= 'MAX_EXECUTION_TIME_SET';
+
+SELECT CONVERT(VARIABLE_VALUE, UNSIGNED) INTO @time_exceeded
+  FROM performance_schema.global_status
+  WHERE VARIABLE_NAME= 'MAX_EXECUTION_TIME_EXCEEDED';
+
+
+SELECT  SLEEP(1);
+
+
+
+
+
+
+
+SELECT 1 AS STATUS FROM performance_schema.global_status
+  WHERE VARIABLE_NAME= 'MAX_EXECUTION_TIME_SET'
+        AND CONVERT(VARIABLE_VALUE, UNSIGNED) > @time_set;
+
+SELECT 1 AS STATUS FROM performance_schema.global_status
+  WHERE VARIABLE_NAME= 'MAX_EXECUTION_TIME_EXCEEDED'
+        AND CONVERT(VARIABLE_VALUE, UNSIGNED) > @time_exceeded;
+
+
+
+connect(con1, localhost, root,,);
+
+
+SELECT CONVERT(VARIABLE_VALUE, UNSIGNED) INTO @time_set_failed
+  FROM performance_schema.global_status
+  WHERE VARIABLE_NAME= 'MAX_EXECUTION_TIME_SET_FAILED';
+
+
+SET DEBUG= '+d,thd_timer_create_failure';
+SELECT  SLEEP(1);
+SET DEBUG= '-d,thd_timer_create_failure';
+
+
+SELECT 1 AS STATUS FROM performance_schema.global_status
+  WHERE VARIABLE_NAME= 'MAX_EXECUTION_TIME_SET_FAILED'
+        AND CONVERT(VARIABLE_VALUE, UNSIGNED) > @time_set_failed;
+
+
+SELECT CONVERT(VARIABLE_VALUE, UNSIGNED) INTO @time_set_failed
+  FROM performance_schema.global_status
+  WHERE VARIABLE_NAME= 'MAX_EXECUTION_TIME_SET_FAILED';
+
+SET DEBUG= '+d,thd_timer_set_failure';
+SELECT  SLEEP(1);
+SET DEBUG= '-d,thd_timer_set_failure';
+
+SELECT 1 AS STATUS FROM performance_schema.global_status
+  WHERE VARIABLE_NAME= 'MAX_EXECUTION_TIME_SET_FAILED'
+        AND CONVERT(VARIABLE_VALUE, UNSIGNED) > @time_set_failed;
+
+
+connection default;
+disconnect con1;
+
+SET @@SESSION.max_execution_time= 0;
+
+
+

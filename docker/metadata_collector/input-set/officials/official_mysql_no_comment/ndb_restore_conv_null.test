@@ -1,0 +1,144 @@
+
+
+
+
+
+
+create table nullable_no_nulls (
+  id int primary key,
+  col1 int unsigned,
+  col2 varchar(20),
+  col3 text,
+  col4 date) engine=ndb;
+
+create table nullable_with_nulls (
+  id int primary key,
+  col1 int unsigned,
+  col2 varchar(20),
+  col3 text,
+  col4 date) engine=ndb;
+
+create table not_nullable_no_nulls (
+  id int primary key,
+  col1 int unsigned not null,
+  col2 varchar(20) not null,
+  col3 text not null,
+  col4 date not null)engine=ndb;
+
+
+let $i=100;
+while ($i)
+{
+  eval insert into nullable_no_nulls values ($i, $i, REPEAT("abcde", 4), REPEAT("XYZ", 2000), "2021-04-01");
+  eval insert into nullable_with_nulls values ($i, NULL, NULL, NULL, NULL);
+  eval insert into not_nullable_no_nulls values ($i, $i, REPEAT("abcde", 4), REPEAT("XYZ", 2000), "2021-04-01");
+  dec $i;
+}
+
+
+
+
+
+drop table nullable_no_nulls;
+drop table nullable_with_nulls;
+drop table not_nullable_no_nulls;
+
+
+create table nullable_no_nulls (
+  id int primary key,
+  col1 int unsigned not null,
+  col2 varchar(20) not null,
+  col3 text not null,
+  col4 date not null)engine=ndb;
+
+
+create table nullable_with_nulls (
+  id int primary key not null,
+  col1 int unsigned not null,
+  col2 varchar(20) not null,
+  col3 text not null,
+  col4 date not null) engine=ndb;
+
+
+create table not_nullable_no_nulls (
+  id int primary key,
+  col1 int unsigned,
+  col2 varchar(20),
+  col3 text,
+  col4 date)engine=ndb;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select count(*) from nullable_no_nulls where col2=REPEAT("abcde", 4) and col3=REPEAT("XYZ", 2000) and col4="2021-04-01";
+select count(*) from nullable_with_nulls;
+select count(*) from not_nullable_no_nulls where col2=REPEAT("abcde", 4) and col3=REPEAT("XYZ", 2000) and col4="2021-04-01";
+
+drop table nullable_no_nulls;
+drop table nullable_with_nulls;
+drop table not_nullable_no_nulls;
+
+
+
+create table nullable (
+  id int primary key,
+  col1 int unsigned,
+  col2 varchar(20),
+  col3 text,
+  col4 date) engine=ndb;
+
+
+let $i=100;
+while ($i)
+{
+  eval insert into nullable values ($i, $i, REPEAT("abcde", 4), REPEAT("XYZ", 2000), "2021-04-01");
+  dec $i;
+}
+
+
+
+
+
+
+
+update nullable set col2=NULL;
+
+
+
+
+drop table nullable;
+
+
+create table nullable (
+  id int primary key,
+  col1 int unsigned not null,
+  col2 varchar(20) not null,
+  col3 text not null,
+  col4 date not null)engine=ndb;
+
+
+
+
+
+select * from nullable;
+
+drop table nullable;
+
+

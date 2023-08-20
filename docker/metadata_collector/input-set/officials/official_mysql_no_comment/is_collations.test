@@ -1,0 +1,115 @@
+
+
+
+
+
+
+
+
+
+
+
+
+let $is_table = COLLATIONS;
+
+
+eval SHOW TABLES FROM information_schema LIKE '$is_table';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval DESCRIBE          information_schema.$is_table;
+eval SHOW CREATE TABLE information_schema.$is_table;
+eval SHOW COLUMNS FROM information_schema.$is_table;
+
+
+
+
+
+
+echo 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+
+CREATE DATABASE db_datadict;
+
+
+INSERT INTO information_schema.collations
+SELECT * FROM information_schema.collations;
+
+INSERT INTO information_schema.collations
+       (collation_name,character_set_name,id,is_default,is_compiled,sortlen)
+VALUES (  'cp1251_bin',          'cp1251',50,        '',         '',0);
+
+
+UPDATE information_schema.collations SET description = 'just updated';
+
+
+DELETE FROM information_schema.collations WHERE table_name = 't1';
+
+TRUNCATE information_schema.collations;
+
+
+CREATE INDEX my_idx ON information_schema.collations(character_set_name);
+
+
+ALTER TABLE information_schema.collations DROP PRIMARY KEY;
+
+ALTER TABLE information_schema.collations ADD f1 INT;
+
+ALTER TABLE information_schema.collations ENABLE KEYS;
+
+
+DROP TABLE information_schema.collations;
+
+
+ALTER TABLE information_schema.collations RENAME db_datadict.collations;
+
+ALTER TABLE information_schema.collations
+RENAME information_schema.xcollations;
+
+
+DROP DATABASE db_datadict;
+

@@ -1,0 +1,31 @@
+
+
+
+
+
+
+
+set default_storage_engine=ndb;
+
+
+
+
+create table t(j json, c varchar(20));
+show create table t;
+insert into t values (cast('[1,2,3]' as json), '[a,b,c]');
+insert into t values (cast(7 as json), '7'),  (cast(2 as json), '2');
+insert into t values (cast(7 as json), '7'),  (cast(2 as json), '2');
+
+select group_concat(j order by j), group_concat(distinct j order by j), group_concat(c order by c) from t;
+insert into t values (NULL, NULL);
+
+
+
+
+
+SELECT GROUP_CONCAT(j ORDER BY j) AS c1,
+       GROUP_CONCAT(DISTINCT j ORDER BY j) AS c2,
+       GROUP_CONCAT(c ORDER BY c) AS c3
+FROM t;
+
+drop table t;

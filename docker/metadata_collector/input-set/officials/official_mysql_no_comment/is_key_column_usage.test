@@ -1,0 +1,382 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (!$require_case_insensitive_file_system)
+{
+  
+}
+
+
+let $engine_type= InnoDB;
+
+let $is_table = KEY_COLUMN_USAGE;
+
+
+eval SHOW TABLES FROM information_schema LIKE '$is_table';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval DESCRIBE          information_schema.$is_table;
+
+eval SHOW CREATE TABLE information_schema.$is_table;
+
+eval SHOW COLUMNS FROM information_schema.$is_table;
+
+
+
+
+
+SELECT constraint_catalog, constraint_schema, constraint_name, table_catalog,
+       table_schema, table_name, column_name
+FROM information_schema.key_column_usage
+WHERE (constraint_catalog IS NOT NULL OR table_catalog IS NOT NULL) AND
+      table_name != 'ndb_binlog_index'
+ORDER BY constraint_schema, constraint_name, table_schema, table_name, column_name;
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+
+CREATE DATABASE db_datadict;
+
+
+DROP   USER 'testuser1'@'localhost';
+CREATE USER 'testuser1'@'localhost';
+
+DROP   USER 'testuser2'@'localhost';
+CREATE USER 'testuser2'@'localhost';
+
+USE db_datadict;
+
+
+eval
+CREATE TABLE t1_1
+  (f1 INT NOT NULL, PRIMARY KEY(f1),
+   f2 INT,          INDEX f2_ind(f2))
+ENGINE = $engine_type;
+GRANT SELECT ON t1_1 to 'testuser1'@'localhost';
+
+
+eval
+CREATE TABLE t1_2
+  (f1 INT NOT NULL, PRIMARY KEY(f1),
+   f2 INT,          INDEX f2_ind(f2))
+ENGINE = $engine_type;
+GRANT SELECT ON t1_2 to 'testuser2'@'localhost';
+
+
+let $select= SELECT * FROM information_schema.key_column_usage
+WHERE table_name LIKE 't1_%'
+ORDER BY constraint_catalog, constraint_schema, constraint_name,
+         table_catalog, table_schema, table_name, ordinal_position;
+
+
+eval $select;
+
+
+
+connect (testuser1, localhost, testuser1, , db_datadict);
+eval $select;
+
+
+
+connect (testuser2, localhost, testuser2, , db_datadict);
+eval $select;
+
+
+
+connection default;
+disconnect testuser1;
+disconnect testuser2;
+DROP USER 'testuser1'@'localhost';
+DROP USER 'testuser2'@'localhost';
+DROP TABLE t1_1;
+DROP TABLE t1_2;
+DROP DATABASE IF EXISTS db_datadict;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+DROP TABLE IF EXISTS test.t1_my_table;
+
+CREATE DATABASE db_datadict;
+
+SELECT table_name FROM information_schema.key_column_usage
+WHERE table_name LIKE 't1_my_table%';
+
+eval
+CREATE TABLE test.t1_my_table
+   (f1 CHAR(12), f2 TIMESTAMP, f4 BIGINT, PRIMARY KEY(f1,f2))
+DEFAULT CHARACTER SET latin1 COLLATE latin1_swedish_ci
+ENGINE = $engine_type;
+
+
+
+
+SELECT * FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_table' ORDER BY column_name;
+
+
+
+SELECT DISTINCT table_name FROM information_schema.key_column_usage
+WHERE table_name LIKE 't1_my_table%';
+RENAME TABLE test.t1_my_table TO test.t1_my_tablex;
+SELECT DISTINCT table_name FROM information_schema.key_column_usage
+WHERE table_name LIKE 't1_my_table%';
+
+
+SELECT DISTINCT table_schema,table_name FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex';
+RENAME TABLE test.t1_my_tablex TO db_datadict.t1_my_tablex;
+SELECT DISTINCT table_schema,table_name FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex';
+
+
+SELECT DISTINCT table_name, column_name FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex'
+ORDER BY table_name, column_name;
+ALTER TABLE db_datadict.t1_my_tablex CHANGE COLUMN f1 first_col CHAR(12);
+SELECT DISTINCT table_name, column_name FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex'
+ORDER BY table_name, column_name;
+
+
+
+
+let $my_select = SELECT constraint_schema, constraint_name, table_schema,
+table_name, column_name, ordinal_position
+FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex'
+ORDER BY constraint_schema, constraint_name, table_schema,
+         table_name, ordinal_position;
+
+
+eval $my_select;
+CREATE INDEX f2 ON db_datadict.t1_my_tablex(f2);
+eval $my_select;
+DROP INDEX f2 ON db_datadict.t1_my_tablex;
+
+
+eval $my_select;
+ALTER TABLE db_datadict.t1_my_tablex ADD UNIQUE (f2);
+eval $my_select;
+DROP INDEX f2 ON db_datadict.t1_my_tablex;
+
+
+eval $my_select;
+ALTER TABLE db_datadict.t1_my_tablex ADD UNIQUE my_idx (f2);
+eval $my_select;
+DROP INDEX my_idx ON db_datadict.t1_my_tablex;
+eval $my_select;
+ALTER TABLE db_datadict.t1_my_tablex ADD UNIQUE my_idx (f4,first_col);
+eval $my_select;
+
+
+eval $my_select;
+ALTER TABLE db_datadict.t1_my_tablex
+DROP COLUMN first_col;
+eval $my_select;
+
+
+SELECT table_name, column_name
+FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex'
+ORDER BY table_name, column_name;
+DROP TABLE db_datadict.t1_my_tablex;
+SELECT table_name, column_name
+FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex';
+
+
+SELECT table_name FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex';
+
+eval
+CREATE TABLE db_datadict.t1_my_tablex
+ENGINE = $engine_type AS
+SELECT 1 AS f1;
+SELECT table_name FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex';
+
+ALTER TABLE db_datadict.t1_my_tablex ADD PRIMARY KEY(f1);
+SELECT table_name FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex';
+
+
+SELECT table_name FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex';
+DROP DATABASE db_datadict;
+SELECT table_name FROM information_schema.key_column_usage
+WHERE table_name = 't1_my_tablex';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+DROP TABLE IF EXISTS db_datadict.t1;
+
+CREATE DATABASE db_datadict;
+
+eval
+CREATE TABLE db_datadict.t1 (f1 BIGINT)
+ENGINE = $engine_type;
+
+
+
+
+
+let $my_error_message =
+
+
+
+
+;
+
+
+INSERT INTO information_schema.key_column_usage
+       (constraint_schema, constraint_name, table_name)
+VALUES (          'mysql',       'primary',       'db');
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+
+INSERT INTO information_schema.key_column_usage
+SELECT * FROM information_schema.key_column_usage;
+
+
+
+
+
+let $my_error_message =
+
+
+
+
+;
+
+UPDATE information_schema.key_column_usage
+SET  table_name = 'db1' WHERE constraint_name = 'primary';
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+
+
+
+DELETE FROM information_schema.key_column_usage WHERE table_name = 't1';
+
+TRUNCATE information_schema.key_column_usage;
+
+
+CREATE INDEX i3 ON information_schema.key_column_usage(table_name);
+
+
+ALTER TABLE information_schema.key_column_usage ADD f1 INT;
+
+
+DROP TABLE information_schema.key_column_usage;
+
+
+ALTER TABLE information_schema.key_column_usage
+RENAME db_datadict.key_column_usage;
+
+ALTER TABLE information_schema.key_column_usage
+RENAME information_schema.xkey_column_usage;
+
+
+
+DROP TABLE db_datadict.t1;
+DROP DATABASE db_datadict;

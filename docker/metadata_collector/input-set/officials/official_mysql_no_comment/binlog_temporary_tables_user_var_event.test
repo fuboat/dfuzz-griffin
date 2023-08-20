@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect (con1,localhost,root,,test);
+connection con1;
+
+CREATE TABLE t1 (id INT);
+CREATE TEMPORARY TABLE t2(id INT);
+SET @id := 1;
+DELETE FROM t1 WHERE id LIKE @id;
+
+disconnect con1;
+
+connection default;
+
+
+
+
+DROP TABLE t1;

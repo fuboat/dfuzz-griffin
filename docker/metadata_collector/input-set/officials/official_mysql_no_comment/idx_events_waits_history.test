@@ -1,0 +1,53 @@
+
+
+
+
+
+
+
+
+let $select_column = END_EVENT_ID;
+let $table = performance_schema.events_waits_history;
+
+create database explain_test_db;
+create table explain_test_db.t1 (c int);
+insert into explain_test_db.t1 values ('1');
+
+truncate table performance_schema.events_waits_history;
+
+
+connect(con1,127.0.0.1,root,,);
+
+
+
+
+select connection_id() into @conid;
+
+let $tid = `select thread_id from performance_schema.threads
+            where PROCESSLIST_ID = @conid`;
+
+select * from explain_test_db.t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $column_count = 2;
+let $col1 = THREAD_ID;
+let $col2 = EVENT_ID;
+let $col1_act = @tid;
+let $col2_act = @eid;
+
+
+
+
+drop table explain_test_db.t1;
+drop database explain_test_db;

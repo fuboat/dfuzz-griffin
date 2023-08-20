@@ -1,0 +1,174 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Using ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS implies limitations on the replication topology");
+
+
+CREATE TABLE t(s INT);
+INSERT INTO t VALUES(10);
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = LOCAL, SOURCE_AUTO_POSITION = 0;
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t(s INT);
+INSERT INTO t VALUES(10);
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", SOURCE_AUTO_POSITION = 0;
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = OFF;
+
+
+
+CREATE TABLE t(s INT);
+INSERT INTO t VALUES(10);
+
+INSERT INTO t VALUES(20);
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL sql_replica_skip_counter = 1;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = LOCAL;
+
+
+
+CREATE TABLE t1 (a INT);
+
+
+
+
+SET GLOBAL sql_replica_skip_counter=1;
+
+
+
+INSERT INTO t1 VALUES (20);
+INSERT INTO t1 VALUES (30);
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+

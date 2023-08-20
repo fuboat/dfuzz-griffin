@@ -1,0 +1,97 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Some non-transactional changed tables couldn't be rolled back");
+CREATE TABLE t1 (a int) ENGINE= innodb;
+CREATE TABLE tm (a int) ENGINE= MyISAM;
+
+
+CREATE PROCEDURE p1 ()
+BEGIN
+  START TRANSACTION;
+  INSERT INTO t1 SET a=1;
+  INSERT INTO tm SET a=2;
+  COMMIT;
+  START TRANSACTION;
+  INSERT INTO t1 SET a=1;
+  INSERT INTO tm SET a=2;
+  ROLLBACK;
+END|
+
+CREATE PROCEDURE p2 ()
+BEGIN
+  START TRANSACTION;
+  INSERT INTO t1 SET a=1;
+  COMMIT;
+  START TRANSACTION;
+  INSERT INTO t1 SET a=2;
+  COMMIT;
+  START TRANSACTION;
+  INSERT INTO t1 SET a=3;
+  COMMIT;
+END|
+
+
+
+
+
+
+RESET MASTER;
+
+START TRANSACTION;
+  INSERT INTO t1 SET a=1;
+  INSERT INTO tm SET a=2;
+COMMIT;
+
+
+
+
+RESET MASTER;
+
+START TRANSACTION;
+  INSERT INTO t1 SET a=1;
+  INSERT INTO tm SET a=2;
+ROLLBACK;
+
+
+
+
+RESET MASTER;
+
+
+
+CALL p1();
+
+
+
+
+RESET MASTER;
+
+CALL p2();
+
+
+
+
+DROP PROCEDURE p1;
+DROP PROCEDURE p2;
+DROP TABLE tm,t1;

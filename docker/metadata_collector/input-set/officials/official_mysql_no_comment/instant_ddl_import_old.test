@@ -1,0 +1,146 @@
+
+
+
+
+
+
+
+
+  FLUSH TABLE t1 FOR EXPORT;
+  
+  
+  
+  UNLOCK TABLES;
+EOF
+
+
+  eval ALTER TABLE $target_table DISCARD TABLESPACE;
+  
+  
+  
+  
+  eval ALTER TABLE $target_table IMPORT TABLESPACE;
+EOF
+
+let $MYSQLD_DATADIR = `SELECT @@datadir`;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table t1 (c1 char(10), c2 char(10), c3 char(10), c4 char(10)) row_format=compact;
+
+
+
+
+
+
+
+
+SELECT * FROM t1 ORDER BY c1;
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+create table t1 (c1 char(10), c2 char(20), c3 char(10), c4 char(10)) row_format=compact;
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+create table t1 (c1 char(10), c2 char(10)) row_format=compact;
+ALTER TABLE t1 ADD COLUMN c3 char(10) DEFAULT "c3_def", ADD COLUMN c4 char(10) DEFAULT "c4_def";
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+create table t1 (c1 char(10), c2 char(10)) row_format=compact;
+ALTER TABLE t1 ADD COLUMN c3 char(20) DEFAULT "c3_def", ADD COLUMN c4 char(10) DEFAULT "c4_def";
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+create table t1 (c1 char(10), c2 char(10)) row_format=compact;
+ALTER TABLE t1 ADD COLUMN c3 char(10) DEFAULT "def_c3", ADD COLUMN c4 char(10) DEFAULT "c4_def";
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+

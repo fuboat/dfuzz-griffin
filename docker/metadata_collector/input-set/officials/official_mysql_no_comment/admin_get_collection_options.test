@@ -1,0 +1,187 @@
+
+
+
+
+
+
+
+CREATE SCHEMA xtest;
+CREATE USER test_user@localhost;
+
+
+
+
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "%COLLECTION%", "options": ["validation"]};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": ["foo"]};
+
+
+
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": ["validation", "foo"]};
+
+
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": []};
+
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": [[]]};
+
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": [[ "validation" ]]};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin create_collection	{"schema": "xtest", "name": "test_coll", "options": {
+  "validation": {
+    "schema": {"description": "test"}
+  }
+}};
+
+
+
+
+
+
+
+stmtadmin create_collection	{"schema": "xtest", "name": "test_coll", "options": {
+  "validation": {
+    "schema": {"description": "test"}, "level": "off"
+  }
+}};
+
+
+
+
+
+
+
+stmtadmin create_collection	{"schema": "xtest", "name": "test_coll", "options": {
+  "validation": {
+    "schema": {"description": "t`y\\p\"e o`b`\\\\c\"\"t"}
+  }
+}};
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": ["validation"]};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": ["validation"]};
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": ["foo"]};
+
+
+
+stmtadmin get_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": ["validation"]};
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+DROP USER test_user@localhost;

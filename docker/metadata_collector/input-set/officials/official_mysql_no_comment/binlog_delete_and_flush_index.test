@@ -1,0 +1,117 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+CREATE TABLE t1 (a int);
+
+
+
+
+
+SELECT @index;
+
+
+
+
+
+
+
+
+
+let INDEX_FILE=$index;
+perl;
+$file= $ENV{'INDEX_FILE'};
+open(FILE, ">$file") || die "Unable to open $file.";
+truncate(FILE,0);
+close ($file);
+EOF
+
+
+binlog-b34582.000001
+EOF
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+SELECT @index;
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @index;
+
+RESET MASTER;

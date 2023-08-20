@@ -1,0 +1,233 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+
+CALL mtr.add_suppression('QUERY.*COMMIT or ROLLBACK.* or XID_LOG_EVENT is not expected in an event stream outside a transaction');
+CALL mtr.add_suppression('An unexpected event sequence was detected by the IO thread while queuing the event received from master');
+
+
+
+
+let $fd_event=
+'C9BAVQ8BAAAAdwAAAHsAAAABAAQANS43LjgtcmMtZGVidWctbG9nAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAL0EBVEzgNAAgAEgAEBAQEEgAAXwAEGggAAAAICAgCAAAACgoKKioAEjUA
+AdVXOVA=';
+
+
+eval BINLOG $fd_event;
+SELECT @@SESSION.GTID_NEXT;
+
+
+DO 1;
+SELECT 1;
+SHOW VARIABLES LIKE 'whatever';
+SET @foo = 1;
+SELECT @@SESSION.GTID_NEXT;
+
+
+BEGIN;
+SELECT @@SESSION.GTID_NEXT;
+ROLLBACK;
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+
+eval BINLOG $fd_event;
+SELECT @@SESSION.GTID_NEXT;
+BINLOG '
+qyhTVRMBAAAALQAAAPIBAAAAAGwAAAAAAAEABHRlc3QAAnQxAAEDAAGFeQAI
+qyhTVR4BAAAAKAAAABoCAAAAAGwAAAAAAAEAAgAB//4BAAAAcd2jbw==
+';
+SELECT @@SESSION.GTID_NEXT;
+ROLLBACK;
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+eval BINLOG $fd_event;
+SELECT @@SESSION.GTID_NEXT;
+
+BEGIN;
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+
+eval BINLOG $fd_event;
+SELECT @@SESSION.GTID_NEXT;
+
+BINLOG '
+qyhTVRMBAAAALQAAAPIBAAAAAGwAAAAAAAEABHRlc3QAAnQxAAEDAAGFeQAI
+qyhTVR4BAAAAKAAAABoCAAAAAGwAAAAAAAEAAgAB//4BAAAAcd2jbw==
+';
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+eval BINLOG $fd_event;
+SELECT @@SESSION.GTID_NEXT;
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+SELECT @@SESSION.GTID_NEXT;
+
+
+eval BINLOG $fd_event;
+SELECT @@SESSION.GTID_NEXT;
+SET @@SESSION.GTID_NEXT = DEFAULT;
+SELECT @@SESSION.GTID_NEXT;
+
+
+eval BINLOG $fd_event;
+SELECT @@SESSION.GTID_NEXT;
+SET @@SESSION.GTID_NEXT = 'ANONYMOUS';
+SELECT @@SESSION.GTID_NEXT;
+ROLLBACK;
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+
+SET GLOBAL GTID_MODE = OFF_PERMISSIVE;
+eval BINLOG $fd_event;
+SELECT @@SESSION.GTID_NEXT;
+SET GTID_NEXT = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:1';
+SELECT @@SESSION.GTID_NEXT;
+ROLLBACK;
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+SET GLOBAL GTID_MODE = OFF;
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_LOG_FILE = '$file', SOURCE_LOG_POS = $position;
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO RELAY_LOG_FILE = '$file', RELAY_LOG_POS = $position;
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

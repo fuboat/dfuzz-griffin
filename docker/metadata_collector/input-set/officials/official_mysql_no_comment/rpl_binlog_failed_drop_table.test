@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE `db1`;
+
+USE `db1`;
+
+CREATE TABLE `t1` (`ID` bigint(20) primary key) ENGINE=InnoDB;
+
+CREATE TABLE `t2` (`ID` bigint(20) primary key) ENGINE=InnoDB;
+
+CREATE TABLE `t3` (`ID` bigint(20) primary key) ENGINE=InnoDB;
+
+
+
+
+
+SET SESSION DEBUG='+d,rm_table_no_locks_abort_after_atomic_tables';
+
+DROP TABLE IF EXISTS `db1`.`t1`;
+SET SESSION DEBUG='-d,rm_table_no_locks_abort_after_atomic_tables';
+
+
+
+
+
+
+SET SESSION DEBUG='+d,rm_table_no_locks_abort_after_atomic_tables';
+
+DROP TABLE `t3`, `t1`, `t2`;
+SET SESSION DEBUG='-d,rm_table_no_locks_abort_after_atomic_tables';
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE `db1`;
+
+

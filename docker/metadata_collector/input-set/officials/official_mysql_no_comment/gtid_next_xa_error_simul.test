@@ -1,0 +1,299 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.innodb_lock_wait_timeout = 1;
+
+
+
+
+if ($error_simul != "at_prepare")
+{
+  if ($error_simul != "at_commit")
+  {
+    
+    
+  }
+}
+
+if ($gtid1 != none)
+{
+  if (!$one_phase)
+  {
+    eval SET GTID_NEXT= '$gtid1';
+  }
+  if ($one_phase)
+  {
+    
+    eval SET GTID_NEXT= '$gtid2';
+  }
+}
+
+
+
+
+
+
+if (!$one_phase)
+{
+  if ($error_simul == "at_prepare")
+  {
+    if (!$log_bin)
+    {
+      
+        BEGIN;
+          
+
+      
+        
+        SET @@SESSION.debug = "+d,disable_se_persists_gtid";
+        
+        
+        
+    }
+    if ($log_bin)
+    {
+       
+       SET @@SESSION.debug = "+d,simulate_xa_failure_prepare";
+    }
+  }
+}
+
+eval XA START '$xid';
+eval INSERT INTO t1 VALUES($xid);
+eval XA END '$xid';
+
+if (!$one_phase)
+{
+  
+  eval XA PREPARE '$xid';
+
+  
+  if ($error_simul == "at_prepare")
+  {
+    if (!$log_bin)
+    {
+     
+       ROLLBACK;
+      
+      
+      XA RECOVER;
+    }
+    
+    
+    SHOW WARNINGS;
+    
+    
+    if ($log_bin)
+    {
+       SET @@SESSION.debug = "-d,simulate_xa_failure_prepare";
+    }
+    if (!$log_bin)
+    {
+       
+       SET @@SESSION.debug = "-d,disable_se_persists_gtid";
+       
+    }
+    
+    
+    
+    
+    if (`SELECT GTID_SUBSET('$uuida:$xid', @@GLOBAL.gtid_executed)`)
+    {
+      
+      
+    }
+    if (`SELECT count(*) > 0 FROM mysql.gtid_executed WHERE source_uuid = '$uuida' AND interval_start = $xid AND interval_end = $xid`)
+    {
+       
+       
+    }
+ }
+
+  
+  
+  
+
+  
+
+  
+  
+  
+
+  
+  
+  
+
+  if ($do_shutdown_after_prepare)
+  {
+    if (!$log_bin)
+    {
+      
+    }
+    
+    
+    
+    if (!$log_bin)
+    {
+        
+    }
+     
+     SET @@SESSION.innodb_lock_wait_timeout = 1;
+
+    
+    
+    
+    
+    SELECT sum(interval_end+1)-sum(interval_start) as "count" FROM mysql.gtid_executed FOR UPDATE;
+  }
+
+  
+
+  
+  if ($gtid2 != none)
+  {
+    eval SET GTID_NEXT= '$gtid2';
+  }
+}
+
+if ($commit == ROLLBACK)
+{
+   
+   
+}
+
+
+if ($error_simul == "at_commit")
+{
+  if (!$log_bin)
+  {
+     
+     
+     BEGIN;
+       
+
+     
+     
+     SET @@SESSION.debug = "+d,disable_se_persists_gtid";
+     
+    
+    
+   }
+   if ($log_bin)
+   {
+     SET @@SESSION.debug = "+d,simulate_xa_rm_error";
+     
+   }
+}
+
+
+eval XA $commit '$xid' $one_phase;
+
+
+if ($error_simul == "at_commit")
+{
+  if (!$log_bin)
+  {
+   
+     ROLLBACK;
+    
+    
+    XA RECOVER;
+
+    
+    
+    SHOW WARNINGS;
+    
+    SET @@SESSION.debug = "-d,disable_se_persists_gtid";
+    
+    
+    
+    
+    
+    if (`SELECT GTID_SUBSET('$uuidb:$xid', @@GLOBAL.gtid_executed)`)
+    {
+      
+      
+    }
+    if (`SELECT count(*) > 0 FROM mysql.gtid_executed WHERE source_uuid = '$uuidb' AND interval_start = $xid AND interval_end = $xid`)
+    {
+       
+       
+    }
+  }
+  if ($log_bin)
+  {
+    SET @@SESSION.debug = "-d,simulate_xa_rm_error";
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+SET GTID_NEXT = 'AUTOMATIC';

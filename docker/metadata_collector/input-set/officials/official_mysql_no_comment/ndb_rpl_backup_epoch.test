@@ -1,0 +1,232 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stop slave;
+
+
+use test;
+create table ticker (a int primary key) engine=ndb;
+reset master;
+
+
+
+use test;
+
+delimiter %;
+
+create procedure tick(times int)
+begin
+  set @x = 1;
+  repeat
+    insert into test.ticker values (@x);
+    select sleep(0.1);
+    set @x = @x + 1;
+  until @x > times
+  end repeat;
+end %
+
+delimiter ;%
+
+
+
+
+
+select sleep(2);
+
+
+
+
+
+
+
+
+
+select sleep(2);
+
+
+let $start_backup_extra = SNAPSHOTSTART;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select count(1) from test.ticker;
+select max(a) from test.ticker;
+
+
+
+
+use test;
+create table ticker (a int primary key) engine=ndb;
+
+start slave;
+
+
+
+
+
+
+select count(1) from test.ticker;
+select max(a) from test.ticker;
+
+
+
+
+
+
+while($backup_count)
+{
+  
+  
+  stop slave;
+  truncate table test.ticker;
+  delete from mysql.ndb_apply_status;
+
+  
+  
+  
+
+  
+  select @backup_rows:=count(1) from test.ticker;
+  select @backup_max_val:=max(a) from test.ticker;
+  
+
+  
+  select @backup_rows - @backup_max_val;
+
+  
+
+  
+
+  
+  
+
+  
+
+  start slave;
+
+  
+  
+  
+
+  
+  select count(1) from test.ticker;
+  select max(a) from test.ticker;
+
+  
+  
+
+  
+  stop slave;
+  truncate table test.ticker;
+  delete from mysql.ndb_apply_status;
+
+  
+  
+
+  
+
+  start slave;
+
+  
+  
+  
+
+  
+  select @log_rows:=count(1) from test.ticker;
+  select @log_max_val:=ifnull(max(a),200) from test.ticker;
+  
+
+  
+  
+  select @backup_rows + @log_rows;
+  select @log_max_val;
+
+  
+  if ($total_rows)
+  {
+    
+    
+    select @backup_rows, @log_rows;
+    
+    select * from mysql.ndb_binlog_index;
+    
+  }
+
+  
+  
+}
+
+
+
+
+
+
+drop procedure tick;
+drop table ticker;
+
+
+reset master;
+
+
+
+
+
+
+
+
+

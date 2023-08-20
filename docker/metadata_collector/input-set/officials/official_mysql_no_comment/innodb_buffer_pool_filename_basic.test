@@ -1,0 +1,47 @@
+
+
+
+
+
+
+
+
+
+
+SET @orig = @@global.innodb_buffer_pool_filename;
+SELECT @orig;
+
+
+
+
+
+
+let $status_var = innodb_buffer_pool_dump_status;
+let $status_var_value = Dumping of buffer pool not started;
+
+
+SELECT variable_value
+FROM performance_schema.global_status
+WHERE LOWER(variable_name) = 'innodb_buffer_pool_dump_status';
+
+
+
+
+SET GLOBAL innodb_buffer_pool_filename = 'innodb_foobar_dump';
+
+SET GLOBAL innodb_buffer_pool_dump_now = ON;
+
+
+
+let $wait_condition =
+  SELECT SUBSTR(variable_value, 1, 33) = 'Buffer pool(s) dump completed at '
+  FROM performance_schema.global_status
+  WHERE LOWER(variable_name) = 'innodb_buffer_pool_dump_status';
+
+
+
+
+
+
+
+SET GLOBAL innodb_buffer_pool_filename = @orig;

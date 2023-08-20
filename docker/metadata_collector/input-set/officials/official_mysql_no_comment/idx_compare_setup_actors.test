@@ -1,0 +1,23 @@
+
+
+
+
+
+let $table = "setup_actors";
+let $key_group = 2.7;
+
+
+
+
+
+
+insert into performance_schema.setup_actors values ("localhost","user1","%",'YES','YES');
+insert into performance_schema.setup_actors values ("localhost","user2","%",'YES','YES');
+insert into performance_schema.setup_actors values ("localhost","user3","%",'YES','YES');
+
+
+
+TRUNCATE performance_schema.setup_actors;
+INSERT INTO performance_schema.setup_actors VALUES ('%', '%', '%', 'YES', 'YES');
+
+

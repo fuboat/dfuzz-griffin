@@ -1,0 +1,2308 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @default_innodb_autoinc_lock_mode = @@global.innodb_autoinc_lock_mode;
+
+SELECT @@global.innodb_autoinc_lock_mode;
+
+SET @default_auto_increment_offset = @@global.auto_increment_offset;
+SET @default_auto_increment_increment = @@global.auto_increment_increment;
+
+
+CREATE TABLE t3(cc INT);
+INSERT INTO t3 VALUES (10),(20),(30),(40),(50),(60),(70),(80);
+CREATE TABLE t4(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, cc INT);
+INSERT INTO t4(cc) SELECT * FROM t3;
+
+SHOW CREATE TABLE t4;
+
+INSERT INTO t4(cc) SELECT * FROM t3;
+
+
+SHOW CREATE TABLE t4;
+
+DROP TABLE t4;
+DROP TABLE t3;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, bb INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP1()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<= 10) DO
+INSERT INTO t1 VALUES(NULL,i);
+IF ((i%2) =0 ) THEN
+DELETE FROM t1 WHERE bb=i;
+END IF;
+SET i = i+1;
+END WHILE;
+END //
+DELIMITER ;//
+
+
+
+
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+
+
+SET @@global.auto_increment_offset = 9;
+SET @@global.auto_increment_increment = 10;
+
+TRUNCATE TABLE t1;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+SET @@global.auto_increment_offset = @default_auto_increment_offset;
+SET @@global.auto_increment_increment = @default_auto_increment_increment;
+DROP PROCEDURE POP1;
+DROP TABLE t1;
+
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+CREATE TABLE t2 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+CREATE TABLE t1 (aa INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i <= 10) DO
+INSERT INTO t1 VALUES(i);
+SET i =  i +1;
+END WHILE;
+INSERT INTO t2(aa) SELECT * FROM t1;
+
+END //
+DELIMITER ;//
+
+
+
+
+
+
+
+
+
+
+
+CALL POP();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.auto_increment_offset = 7;
+SET @@global.auto_increment_increment = 15;
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+
+
+CALL POP();
+
+
+
+
+
+
+
+
+
+
+SET @@global.auto_increment_increment = @default_auto_increment_increment;
+SET @@global.auto_increment_offset = @default_auto_increment_offset;
+DROP TABLE t1;
+DROP TABLE t2;
+DROP PROCEDURE POP;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, cc INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP2(IN j INT)
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<=5) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES(100+j,20);
+WHILE(i>=5 && i<=10) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES (200+j,25);
+WHILE(i>=10 && i<=15) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+
+END //
+
+DELIMITER ;//
+
+
+
+
+
+
+
+
+CALL POP2(120);
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+
+
+SET @@global.auto_increment_offset = 13;
+SET @@global.auto_increment_increment = 43;
+
+TRUNCATE TABLE t1;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+CALL POP2(280);
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+SET @@global.auto_increment_offset = @default_auto_increment_offset;
+SET @@global.auto_increment_increment = @default_auto_increment_increment;
+DROP PROCEDURE POP2;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+CREATE TABLE t2(aa INT);
+
+INSERT INTO t2 VALUES(1),(2),(3),(4),(5),(6),(7);
+START TRANSACTION;
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+ROLLBACK;
+
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+SET @@auto_increment_offset = 17;
+SET @@auto_increment_increment = 40;
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+SELECT * FROM t1;
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+CREATE TABLE t2(aa INT);
+
+INSERT INTO t2 VALUES(1),(2),(3),(4),(5),(6),(7);
+START TRANSACTION;
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+ROLLBACK;
+
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+SET @@auto_increment_offset = @default_auto_increment_offset;
+SET @@auto_increment_increment = @default_auto_increment_increment;
+
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, bb INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP1()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<= 10) DO
+INSERT INTO t1 VALUES(NULL,i);
+SET i = i+1;
+END WHILE;
+END //
+DELIMITER ;//
+
+
+
+
+START TRANSACTION;
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+ROLLBACK;
+
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+DROP PROCEDURE POP1;
+DROP TABLE t1;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, cc INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP2(IN j INT)
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<=5) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES(100+j,20);
+WHILE(i>=5 && i<=10) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES (200+j,25);
+WHILE(i>=10 && i<=15) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+
+END //
+
+DELIMITER ;//
+
+
+
+
+START TRANSACTION;
+
+
+
+
+
+CALL POP2(60);
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+ROLLBACK;
+
+
+
+
+
+
+CALL POP2(280);
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+DROP PROCEDURE POP2;
+DROP TABLE t1;
+
+
+
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i <= 10) DO
+INSERT INTO t1(aa) VALUES(i);
+SET i =  i +1;
+END WHILE;
+
+END //
+
+DELIMITER ;//
+
+
+START TRANSACTION;
+
+CALL POP();
+
+
+
+SET SESSION DEBUG="+d,crash_commit_after";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+START TRANSACTION;
+
+CALL POP();
+
+
+
+
+SET SESSION DEBUG="+d,crash_commit_before";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+TRUNCATE TABLE t1;
+
+
+
+SET @@auto_increment_offset = 20;
+SET @@auto_increment_increment = 40;
+
+
+START TRANSACTION;
+
+CALL POP();
+
+
+
+
+SET SESSION DEBUG="+d,crash_commit_after";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+START TRANSACTION;
+
+CALL POP();
+
+
+
+SET SESSION DEBUG="+d,crash_commit_before";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+DROP TABLE t1;
+DROP PROCEDURE POP;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+CREATE TABLE loads ( pkey INT PRIMARY KEY AUTO_INCREMENT, ww CHAR(50));
+
+
+
+
+
+
+
+
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE loads(ww);
+
+
+
+
+
+
+
+SELECT MAX(pkey) FROM loads;
+
+
+
+
+
+
+
+SET @@global.auto_increment_offset = 12;
+SET @@global.auto_increment_increment = 50;
+
+TRUNCATE TABLE loads;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+
+
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE loads(ww);
+
+
+
+
+
+
+
+SELECT MAX(pkey) FROM loads;
+
+
+
+
+
+DROP TABLE loads;
+
+
+
+
+let $restart_parameters=restart: 
+
+
+
+SELECT @@global.innodb_autoinc_lock_mode;
+
+SET @default_auto_increment_offset = @@global.auto_increment_offset;
+SET @default_auto_increment_increment = @@global.auto_increment_increment;
+
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, a INT);
+INSERT INTO t1 values (NULL,3),
+                      (NULL,6),
+                      (NULL,9),
+                      (NULL,12),
+                      (NULL,15);
+SELECT * FROM t1;
+
+
+UPDATE t1 SET pkey = 6
+WHERE a = 15;
+
+SELECT * FROM t1;
+
+
+INSERT INTO t1 VALUES (NULL,18);
+SELECT * FROM t1;
+
+
+DELETE FROM t1 WHERE a = 18;
+
+
+INSERT INTO t1 VALUES (NULL,18);
+
+SELECT * FROM t1;
+
+
+SET @default_auto_increment_increment = @@auto_increment_increment;
+SET @@auto_increment_increment=10;
+SELECT @@session.auto_increment_increment;
+INSERT INTO t1 VALUES (NULL,21),
+                      (NULL,24),
+                      (NULL,27);
+
+SELECT * FROM t1;
+
+SET @default_auto_increment_offset = @@auto_increment_offset;
+SET @@auto_increment_offset=5;
+SELECT @@auto_increment_offset;
+
+INSERT INTO t1 VALUES (NULL,30),
+                      (NULL,33),
+                      (NULL,36);
+
+SELECT * FROM t1;
+
+
+
+
+SET @@auto_increment_offset =150;
+SELECT @@auto_increment_offset;
+
+INSERT INTO t1 VALUES (NULL,39),
+                      (NULL,42),
+                      (NULL,45);
+
+SELECT * FROM t1;
+
+SET @@auto_increment_increment = @default_auto_increment_increment;
+SET @@auto_increment_offset = @default_auto_increment_offset;
+DROP TABLE t1;
+
+
+CREATE TABLE t2( pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, bb INT );
+INSERT INTO t2 VALUES (NULL,10),
+                      (12,20),
+                      (NULL,30),
+                      (NULL,40),
+                      (40,50),
+                      (NULL,60),
+                      (NULL,70);
+SELECT * FROM t2;
+DROP TABLE t2;
+
+
+
+
+CREATE TABLE t3(cc INT);
+INSERT INTO t3 VALUES (10),(20),(30),(40),(50),(60),(70),(80);
+CREATE TABLE t4(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, cc INT);
+INSERT INTO t4(cc) SELECT * FROM t3;
+SHOW CREATE TABLE t4;
+
+INSERT INTO t4(cc) SELECT * FROM t3;
+SHOW CREATE TABLE t4;
+
+DROP TABLE t4;
+DROP TABLE t3;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, bb INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP1()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<= 10) DO
+INSERT INTO t1 VALUES(NULL,i);
+IF ( (i%2) = 0 ) THEN
+DELETE FROM t1 WHERE bb=i;
+END IF;
+SET i = i+1;
+END WHILE;
+END //
+DELIMITER ;//
+
+
+
+
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+SET @@global.auto_increment_offset=10;
+SET @@global.auto_increment_increment=25;
+
+TRUNCATE TABLE t1;
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+SET @@global.auto_increment_offset = @default_auto_increment_offset;
+SET @@global.auto_increment_increment = @default_auto_increment_increment;
+DROP PROCEDURE POP1;
+DROP TABLE t1;
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+CREATE TABLE t2 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+CREATE TABLE t1 (aa INT);
+
+
+DELIMITER //;
+
+CREATE PROCEDURE POP()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i <= 10) DO
+INSERT INTO t1 VALUES(i);
+SET i =  i +1;
+END WHILE;
+INSERT INTO t2(aa) SELECT * FROM t1;
+
+END //
+
+DELIMITER ;//
+
+
+
+
+
+
+
+
+
+
+CALL POP();
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.auto_increment_offset = 16;
+SET @@global.auto_increment_increment = 32;
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+
+
+CALL POP();
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.auto_increment_offset = @default_auto_increment_offset;
+SET @@global.auto_increment_increment = @default_auto_increment_increment;
+DROP PROCEDURE POP;
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, cc INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP2(IN j INT)
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<=5) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES(100+j,20);
+WHILE(i>=5 && i<=10) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES (200+j,25);
+WHILE(i>=10 && i<=15) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+
+END //
+
+DELIMITER ;//
+
+
+
+
+
+
+
+
+
+CALL POP2(70);
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+
+SET @@global.auto_increment_offset = 3;
+SET @@global.auto_increment_increment = 4;
+TRUNCATE TABLE t1;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+
+CALL POP2(80);
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+SET @@global.auto_increment_offset = @default_auto_increment_offset;
+SET @@global.auto_increment_increment = @default_auto_increment_increment;
+DROP PROCEDURE POP2;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+SELECT * FROM t1;
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+CREATE TABLE t2(aa INT);
+
+INSERT INTO t2 VALUES(1),(2),(3),(4),(5),(6),(7);
+START TRANSACTION;
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+ROLLBACK;
+
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+SET @@auto_increment_offset = 17;
+SET @@auto_increment_increment = 40;
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+SELECT * FROM t1;
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+CREATE TABLE t2(aa INT);
+
+INSERT INTO t2 VALUES(1),(2),(3),(4),(5),(6),(7);
+START TRANSACTION;
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+ROLLBACK;
+
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+SET @@auto_increment_offset = @default_auto_increment_offset;
+SET @@auto_increment_increment = @default_auto_increment_increment;
+
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, bb INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP1()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<= 10) DO
+INSERT INTO t1 VALUES(NULL,i);
+SET i = i+1;
+END WHILE;
+END //
+DELIMITER ;//
+
+
+
+
+START TRANSACTION;
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+ROLLBACK;
+
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+DROP PROCEDURE POP1;
+DROP TABLE t1;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, cc INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP2(IN j INT)
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<=5) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES(100+j,20);
+WHILE(i>=5 && i<=10) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES (200+j,25);
+WHILE(i>=10 && i<=15) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+
+END //
+
+DELIMITER ;//
+
+
+
+
+START TRANSACTION;
+
+
+
+
+
+CALL POP2(51);
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+ROLLBACK;
+
+
+
+
+
+
+CALL POP2(150);
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+DROP PROCEDURE POP2;
+DROP TABLE t1;
+
+
+
+
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i <= 10) DO
+INSERT INTO t1(aa) VALUES(i);
+SET i =  i +1;
+END WHILE;
+
+END //
+
+DELIMITER ;//
+
+
+START TRANSACTION;
+
+CALL POP();
+
+
+
+
+SET SESSION DEBUG="+d,crash_commit_after";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+START TRANSACTION;
+
+CALL POP();
+
+
+
+
+SET SESSION DEBUG="+d,crash_commit_before";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+TRUNCATE TABLE t1;
+
+
+
+
+SET @@auto_increment_offset = 8;
+SET @@auto_increment_increment = 13;
+
+
+START TRANSACTION;
+
+CALL POP();
+
+
+
+SET SESSION DEBUG="+d,crash_commit_after";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+START TRANSACTION;
+
+CALL POP();
+
+
+
+SET SESSION DEBUG="+d,crash_commit_before";
+
+
+
+COMMIT;
+
+
+
+SELECT COUNT(*) FROM t1;
+
+DROP TABLE t1;
+DROP PROCEDURE POP;
+
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+CREATE TABLE loads ( pkey INT PRIMARY KEY AUTO_INCREMENT, ww CHAR(50));
+
+
+
+
+
+
+
+
+
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE loads(ww);
+
+
+
+
+
+
+SELECT * FROM loads;
+
+
+
+
+
+
+
+SET @@global.auto_increment_offset = 12;
+SET @@global.auto_increment_increment = 50;
+
+TRUNCATE TABLE loads;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE loads(ww);
+
+
+
+
+
+
+SELECT * FROM loads;
+
+
+
+
+
+DROP TABLE loads;
+
+
+
+
+
+
+
+let $restart_parameters=restart: 
+
+
+SET @default_auto_increment_offset = @@global.auto_increment_offset;
+SET @default_auto_increment_increment = @@global.auto_increment_increment;
+
+
+
+SELECT @@global.innodb_autoinc_lock_mode;
+
+
+
+CREATE TABLE t3(cc INT);
+INSERT INTO t3 VALUES (10),(20),(30),(40),(50),(60),(70),(80);
+CREATE TABLE t4(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, cc INT);
+INSERT INTO t4(cc) SELECT * FROM t3;
+SHOW CREATE TABLE t4;
+
+
+INSERT INTO t4(cc) SELECT * FROM t3;
+SHOW CREATE TABLE t4;
+
+SELECT * FROM t4;
+
+DROP TABLE t4;
+DROP TABLE t3;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, bb INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP1()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<= 10) DO
+INSERT INTO t1 VALUES(NULL,i);
+IF ((i%2) = 0) THEN
+DELETE FROM t1 WHERE bb=i;
+END IF;
+SET i = i+1;
+END WHILE;
+END //
+DELIMITER ;//
+
+
+
+
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+SET @@global.auto_increment_offset = 30;
+SET @@global.auto_increment_increment = 48;
+
+TRUNCATE TABLE t1;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+SET @@global.auto_increment_offset = @default_auto_increment_offset;
+SET @@global.auto_increment_increment = @default_auto_increment_increment;
+DROP PROCEDURE POP1;
+DROP TABLE t1;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+CREATE TABLE t2 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+CREATE TABLE t1 (aa INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i <= 10) DO
+INSERT INTO t1 VALUES(i);
+SET i =  i +1;
+END WHILE;
+INSERT INTO t2(aa) SELECT * FROM t1;
+
+END //
+
+DELIMITER ;//
+
+
+
+
+
+
+
+
+
+CALL POP();
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.auto_increment_offset = 12;
+SET @@global.auto_increment_increment = 50;
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+
+CALL POP();
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.auto_increment_offset = @default_auto_increment_offset;
+SET @@global.auto_increment_increment = @default_auto_increment_increment;
+DROP PROCEDURE POP;
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, cc INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP2(IN j INT)
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<=5) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES(100+j,20);
+WHILE(i>=5 && i<=10) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES (200+j,25);
+WHILE(i>=10 && i<=15) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+
+END //
+
+DELIMITER ;//
+
+
+
+
+
+
+
+
+CALL POP2(50);
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+
+SET @@global.auto_increment_offset = 32;
+SET @@global.auto_increment_increment = 100;
+
+TRUNCATE TABLE t1;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+CALL POP2(180);
+
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+SET @@global.auto_increment_offset = @default_auto_increment_offset;
+SET @@global.auto_increment_increment = @default_auto_increment_increment;
+DROP PROCEDURE POP2;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+CREATE TABLE t2(aa INT);
+
+INSERT INTO t2 VALUES(1),(2),(3),(4),(5),(6),(7);
+START TRANSACTION;
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+ROLLBACK;
+
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+SET @@auto_increment_offset = 17;
+SET @@auto_increment_increment = 40;
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+SELECT * FROM t1;
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+CREATE TABLE t2(aa INT);
+
+INSERT INTO t2 VALUES(1),(2),(3),(4),(5),(6),(7);
+START TRANSACTION;
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+ROLLBACK;
+
+INSERT INTO t1(aa) SELECT * FROM t2;
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+ROLLBACK;
+
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (23),(24);
+INSERT INTO t1 VALUES (NULL),(NULL),(NULL);
+INSERT INTO t1 VALUES (34);
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+SET @@auto_increment_offset = @default_auto_increment_offset;
+SET @@auto_increment_increment = @default_auto_increment_increment;
+
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, bb INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP1()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<= 10) DO
+INSERT INTO t1 VALUES(NULL,i);
+SET i = i+1;
+END WHILE;
+END //
+DELIMITER ;//
+
+
+
+
+START TRANSACTION;
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+ROLLBACK;
+
+
+
+
+
+
+CALL POP1();
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+DROP PROCEDURE POP1;
+DROP TABLE t1;
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+CREATE TABLE t1 (pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, cc INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP2(IN j INT)
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i<=5) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES(100+j,20);
+WHILE(i>=5 && i<=10) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+INSERT INTO t1 VALUES (200+j,25);
+WHILE(i>=10 && i<=15) DO
+INSERT INTO t1(cc) VALUES(i);
+SET i=i+1;
+END WHILE;
+
+END //
+
+DELIMITER ;//
+
+
+
+
+START TRANSACTION;
+
+
+
+
+
+CALL POP2(120);
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+ROLLBACK;
+
+
+
+
+
+
+CALL POP2(280);
+
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+DROP PROCEDURE POP2;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+CREATE TABLE t1(pkey INT NOT NULL AUTO_INCREMENT PRIMARY KEY, aa INT);
+
+DELIMITER //;
+
+CREATE PROCEDURE POP()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE (i <= 10) DO
+INSERT INTO t1(aa) VALUES(i);
+SET i =  i +1;
+END WHILE;
+
+END //
+
+DELIMITER ;//
+
+
+START TRANSACTION;
+
+
+
+
+
+connect(conn1, localhost,root,,);
+
+INSERT INTO t1(aa) VALUES (20);
+
+
+
+
+
+
+
+
+
+SET SESSION DEBUG="+d,crash_commit_after";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+START TRANSACTION;
+
+
+
+
+connect(conn1,localhost,root,,);
+
+INSERT INTO t1(aa) VALUES (20);
+
+
+
+
+
+
+
+
+SET SESSION DEBUG="+d,crash_commit_before";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+TRUNCATE TABLE t1;
+
+
+
+
+
+SET @@auto_increment_offset = 15;
+SET @@auto_increment_increment = 30;
+
+
+START TRANSACTION;
+
+
+
+
+connect(conn1, localhost,root,,);
+
+SET @@auto_increment_offset = 15;
+SET @@auto_increment_increment = 30;
+
+INSERT INTO t1(aa) VALUES (20);
+
+
+
+
+
+
+
+
+
+SET SESSION DEBUG="+d,crash_commit_after";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+
+
+
+SET @@auto_increment_offset = 15;
+SET @@auto_increment_increment = 30;
+
+START TRANSACTION;
+
+
+
+
+connect(conn1,localhost,root,,);
+
+SET @@auto_increment_offset = 15;
+SET @@auto_increment_increment = 30;
+
+
+INSERT INTO t1(aa) VALUES (20);
+
+
+
+
+
+
+
+
+SET SESSION DEBUG="+d,crash_commit_before";
+
+
+
+COMMIT;
+
+
+
+
+SELECT COUNT(*) FROM t1;
+
+DROP TABLE t1;
+DROP PROCEDURE POP;
+
+
+
+
+
+
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+CREATE TABLE loads ( pkey INT PRIMARY KEY AUTO_INCREMENT, ww CHAR(50));
+
+
+
+
+
+
+
+
+
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE loads(ww);
+
+
+
+
+
+
+SELECT * FROM loads;
+
+
+
+
+
+
+
+SET @@global.auto_increment_offset = 12;
+SET @@global.auto_increment_increment = 50;
+
+TRUNCATE TABLE loads;
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+
+
+
+
+
+
+
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE loads(ww);
+
+
+
+
+
+
+SELECT * FROM loads;
+
+
+
+
+
+DROP TABLE loads;
+
+
+
+
+
+
+
+
+SET SESSION information_schema_stats_expiry=0;
+
+CREATE TABLE t1 (a INT AUTO_INCREMENT, b INT DEFAULT 0, PRIMARY KEY (a))
+                ENGINE=InnoDB;
+INSERT INTO t1(`b`) VALUES (1),(1),(1),(1),(1),(1),(1),(1),(1),(1);
+
+ALTER TABLE t1 MODIFY a INT;
+
+ALTER TABLE t1 DROP INDEX `PRIMARY`, ADD COLUMN c INT NOT NULL AUTO_INCREMENT,
+ADD KEY (c);
+
+DROP TABLE t1;
+
+SET @@SESSION.information_schema_stats_expiry = DEFAULT;

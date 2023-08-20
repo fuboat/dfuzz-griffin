@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+
+
+select @@global.innodb_sort_buffer_size;
+
+select @@session.innodb_sort_buffer_size;
+show global variables like 'innodb_sort_buffer_size';
+show session variables like 'innodb_sort_buffer_size';
+
+select * from performance_schema.global_variables where variable_name='innodb_sort_buffer_size';
+select * from performance_schema.session_variables where variable_name='innodb_sort_buffer_size';
+
+
+
+
+
+
+set global innodb_sort_buffer_size=1;
+
+set session innodb_sort_buffer_size=1;
+

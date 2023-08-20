@@ -1,0 +1,23 @@
+
+
+
+CREATE TABLE t (c INT);
+
+INSERT INTO t VALUES (1);
+
+ANALYZE TABLE t;
+
+
+
+
+
+
+
+
+SET debug = '+d,temptable_create_return_full';
+
+SELECT * FROM (SELECT COUNT(*) FROM t GROUP BY c) as dt;
+
+SET debug = '-d,temptable_create_return_full';
+
+DROP TABLE t;

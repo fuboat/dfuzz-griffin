@@ -1,0 +1,1026 @@
+
+
+use ndbinfo;
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table test.t1 (a int primary key, b int, c int, unique(b), key(c))
+engine=ndb
+partition by key(a) partitions 64;
+
+create view frag_locks as 
+  select fq_name = 'test/def/t1' as main_tab,
+         type, 
+         sum(ex_req) as ex_reqs, 
+         sum(ex_imm_ok) as ex_imm_oks, 
+         sum(ex_wait_ok) as ex_wait_oks, 
+         sum(ex_wait_fail) as ex_wait_fails,
+         sum(sh_req) as sh_reqs, 
+         sum(sh_imm_ok) as sh_imm_oks, 
+         sum(sh_wait_ok) as sh_wait_oks, 
+         sum(sh_wait_fail) as sh_wait_fails
+    from locks_per_fragment
+    where 
+         fq_name = 'test/def/t1' or
+         parent_fq_name = 'test/def/t1'
+    group by
+         main_tab, type;     
+
+
+
+select * from frag_locks;
+
+create table baseline as select * from frag_locks;
+create table current like baseline;
+
+create view baseline_diff as
+  select c.ex_reqs - b.ex_reqs as ex_reqs,
+         c.ex_imm_oks - b.ex_imm_oks as ex_imm_oks,
+         c.ex_wait_oks - b.ex_wait_oks as ex_wait_oks,
+         c.ex_wait_fails - b.ex_wait_fails as ex_wait_fails,
+         c.sh_reqs - b.sh_reqs as sh_reqs,
+         c.sh_imm_oks - b.sh_imm_oks as sh_imm_oks,
+         c.sh_wait_oks - b.sh_wait_oks as sh_wait_oks,
+         c.sh_wait_fails - b.sh_wait_fails as sh_wait_fail,
+         c.type,
+         c.main_tab
+         from baseline b join current c on 
+           b.type = c.type and
+           b.main_tab = c.main_tab
+         order by main_tab desc;
+
+
+
+insert into test.t1 values (1,1,1), (2,2,2), (3,3,3), (4,4,4), (5,5,5), (6,6,6), (7,7,7), (8,8,8);
+
+
+
+
+
+
+select * from test.t1 where a=7;
+
+
+
+
+
+
+select * from test.t1 where a=7 lock in share mode;
+
+
+
+
+
+
+
+select * from test.t1 where a=7 for update;
+
+
+
+
+
+
+
+update test.t1 set c=50 where a=5;
+
+
+
+
+
+
+
+update test.t1 set b=50 where a=5;
+
+
+
+
+
+
+
+
+delete from test.t1 where a=5;
+
+
+
+
+
+
+
+select * from test.t1 where b=3;
+
+
+
+
+
+
+
+select * from test.t1 where b=3 lock in share mode;
+
+
+
+
+
+
+
+select * from test.t1 where b=3 for update;
+
+
+
+
+
+
+
+update test.t1 set c=30 where b=3;
+
+
+
+
+
+
+
+update test.t1 set b=30 where b=3;
+
+
+
+
+
+
+
+
+
+
+delete from test.t1 where b=30;
+
+
+
+
+
+
+
+select * from test.t1 order by a;
+
+
+
+
+
+select * from test.t1 where a%1234 = 1233 lock in share mode;
+
+
+
+
+
+select * from test.t1 where a%1234 = 8 lock in share mode;
+
+
+
+
+
+
+select * from test.t1 where a%1234 > 0 order by a lock in share mode;
+
+
+
+
+
+
+select * from test.t1 where a%1234 = 1233 for update;
+
+
+
+
+
+select * from test.t1 where a%1234 = 8 for update;
+
+
+
+
+
+
+select * from test.t1 where a%1234 > 0 order by a for update;
+
+
+
+
+
+
+begin;
+select * from test.t1 where a=1 lock in share mode;
+select * from test.t1 where a=1 lock in share mode;
+select * from test.t1 where a=1 lock in share mode;
+
+select * from test.t1 where a=1 for update;
+select * from test.t1 where a=1 for update;
+select * from test.t1 where a=1 for update;
+commit;
+
+
+
+
+
+
+
+
+connect (con1,localhost,root,,);
+connect (con2,localhost,root,,);
+
+
+
+
+begin;
+select * from test.t1 where a=1 lock in share mode;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rollback;
+
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+select * from test.t1 where a=1 lock in share mode;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rollback;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+select * from test.t1 where a=1 for update;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rollback;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+select * from test.t1 where a=1 lock in share mode;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rollback;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+select * from test.t1 where a=1 for update;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rollback;
+
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+select * from test.t1 where a=1 for update;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rollback;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+select * from test.t1 where a=1 lock in share mode;
+
+
+
+
+
+
+
+
+
+select * from test.t1 where a=1 for update;
+
+
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 where b=1 for update;
+
+
+
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 where a % 1234 =1 for update;
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 where a=1 for update;
+
+
+
+
+
+
+
+
+select * from test.t1 where a=1 lock in share mode;
+
+
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 where b=1 lock in share mode;
+
+
+
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 where a % 1234 =1 lock in share mode;
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 where b=1 for update;
+
+
+
+
+
+
+
+
+select * from test.t1 where b=1 lock in share mode;
+
+
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 where b=1 for update;
+
+
+
+
+
+
+
+
+rollback;
+
+
+
+
+
+
+
+select * from test.t1 order by a;
+
+
+select * from test.t1 where a=1234 lock in share mode;
+
+
+
+
+
+select * from test.t1 where a=1234 for update;
+
+
+
+
+
+update test.t1 set c=1234 where a=1234;
+
+
+
+
+
+delete from test.t1 where a=1234;
+
+
+
+
+
+
+insert into test.t1 values (1,1,1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+delete from test.t1 where a=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+commit;
+
+
+
+
+
+
+
+
+
+
+insert into test.t1 values (1,1,1);
+
+
+
+begin;
+delete from test.t1 where a=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+commit;
+
+
+
+
+
+
+
+
+
+
+insert into test.t1 values (1,1,1);
+
+
+
+begin;
+delete from test.t1 where a=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+commit;
+
+
+
+
+
+
+
+
+
+
+
+
+insert into test.t1 values (1,1,1);
+
+
+
+begin;
+delete from test.t1 where a=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+commit;
+
+
+
+
+
+
+
+
+
+
+
+delete from current; insert into current select * from frag_locks;
+
+select ex_reqs, 
+       (ex_imm_oks + ex_wait_oks),
+       ex_wait_fails,
+       sh_reqs, sh_imm_oks, sh_wait_oks, sh_wait_fail,
+       main_tab, type from baseline_diff order by main_tab desc; 
+
+delete from baseline; insert into baseline select * from current;
+
+
+
+
+
+
+begin;
+delete from test.t1 where a=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+commit;
+
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+insert into test.t1 values (27, 27, 27);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rollback;
+
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+insert into test.t1 values (27, 27, 27);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rollback;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $elapsed_ok_before = query_get_value(select sum(wait_ok_millis) as m from ndbinfo.locks_per_fragment where fq_name='test/def/t1', m, 1);
+let $elapsed_fail_before = query_get_value(select sum(wait_fail_millis) as m from ndbinfo.locks_per_fragment where fq_name='test/def/t1', m, 1);
+
+
+begin;
+select * from test.t1 where a=2 lock in share mode;
+
+
+begin;
+
+select * from test.t1 where a=2 for update;
+rollback;
+
+
+rollback;
+
+
+
+let $elapsed_ok_after = query_get_value(select sum(wait_ok_millis) as m from ndbinfo.locks_per_fragment where fq_name='test/def/t1', m, 1);
+let $elapsed_fail_after = query_get_value(select sum(wait_fail_millis) as m from ndbinfo.locks_per_fragment where fq_name='test/def/t1', m, 1);
+
+
+
+eval select ($elapsed_ok_after - $elapsed_ok_before) > 0 as ok_millis,
+            ($elapsed_fail_after - $elapsed_fail_before) > 0 as fail_millis;
+
+
+
+
+
+
+
+
+
+
+
+let $success=0;
+while (!$success)
+{
+  
+  let $elapsed_ok_before = query_get_value(select sum(wait_ok_millis) as m from ndbinfo.locks_per_fragment where fq_name='test/def/t1', m, 1);
+  let $elapsed_fail_before = query_get_value(select sum(wait_fail_millis) as m from ndbinfo.locks_per_fragment where fq_name='test/def/t1', m, 1);
+
+  
+  
+  begin;
+  select * from test.t1 where a=2 lock in share mode;
+
+  
+  
+  begin;
+  
+  
+  
+  
+  
+  
+  
+  rollback;
+  
+  
+  rollback;
+
+  
+  let $elapsed_ok_after = query_get_value(select sum(wait_ok_millis) as m from ndbinfo.locks_per_fragment where fq_name='test/def/t1', m, 1);
+  let $elapsed_fail_after = query_get_value(select sum(wait_fail_millis) as m from ndbinfo.locks_per_fragment where fq_name='test/def/t1', m, 1);
+
+  
+  eval select ($elapsed_ok_after - $elapsed_ok_before) > 0 as ok_millis into @ok_millis;
+  eval select ($elapsed_fail_after - $elapsed_fail_before) > 0 as fail_millis into @fail_millis;
+  eval select @ok_millis as ok_millis, @fail_millis as fail_millis;
+  let $success = query_get_value(select (@ok_millis > 0) AND (@fail_millis=0) as ok, ok, 1);
+}
+
+
+eval select ($elapsed_ok_after - $elapsed_ok_before) > 0 as ok_millis into @ok_millis;
+eval select ($elapsed_fail_after - $elapsed_fail_before) > 0 as fail_millis into @fail_millis;
+eval select @ok_millis as ok_millis, @fail_millis as fail_millis;
+
+
+
+
+drop table test.t1;
+delete from current;
+delete from baseline;
+
+
+
+
+
+create table test.t1 (a int primary key, b text, c int) engine=ndb;
+
+insert into baseline select * from frag_locks;
+
+insert into test.t1 values (1,repeat('BJC', 300), 1);
+
+
+
+
+
+
+
+
+
+
+select a, length(b) from test.t1 where a=1;
+
+
+
+
+
+
+select a, length(b) from test.t1 where a=1 lock in share mode;
+
+
+
+
+
+
+select a, length(b) from test.t1 where a=1 for update;
+
+
+
+
+
+
+select a, length(b) from test.t1 where c != 1;
+
+
+
+
+
+
+select a, length(b) from test.t1 where c % 1234 = 1;
+
+
+
+
+
+
+select a, length(b) from test.t1 where c % 1234 = 1 lock in share mode;
+
+
+
+
+
+
+select a, length(b) from test.t1 where c % 1234 = 1 for update;
+
+
+
+
+
+drop view baseline_diff;
+drop table current;
+drop table baseline;
+drop view frag_locks;
+
+drop table test.t1;
+

@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_lz4_max_client_compression_level=16;
+let $level=0;
+while ($level <= 16)
+{
+  exec $MYSQLXTEST
+    -ux_root 
+    
+    
+    
+    
+    
+    
+    -v%EXPECT_SERVER_LEVEL%=$level
+    
+  inc $level;
+}
+
+
+
+SET GLOBAL mysqlx_lz4_max_client_compression_level=DEFAULT;
+SET GLOBAL mysqlx_compression_algorithms=DEFAULT;
+
+

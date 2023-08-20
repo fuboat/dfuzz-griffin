@@ -1,0 +1,47 @@
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Cannot allocate .*");
+call mtr.add_suppression(".* failed to allocate the chunk array");
+call mtr.add_suppression(".* failed to allocate new memory");
+call mtr.add_suppression(".* failed; errno 12");
+
+set @before_innodb_buffer_pool_size = @@innodb_buffer_pool_size;
+
+
+SET GLOBAL DEBUG='+d,buf_pool_resize_chunk_null';
+
+
+SET GLOBAL innodb_buffer_pool_size=@before_innodb_buffer_pool_size + 10485760;
+
+let $wait_timeout = 60;
+let $wait_condition =
+  SELECT SUBSTR(variable_value, 1, 27) = 'Resizing buffer pool failed'
+  FROM performance_schema.global_status
+  WHERE LOWER(variable_name) = 'innodb_buffer_pool_resize_status';
+
+
+
+SET GLOBAL DEBUG='-d,buf_pool_resize_chunk_null';
+SET GLOBAL innodb_buffer_pool_size=@before_innodb_buffer_pool_size;
+
+
+
+
+let $wait_timeout = 60;
+let $wait_condition =
+  SELECT SUBSTR(variable_value, 1, 9) = 'Completed'
+  FROM performance_schema.global_status
+  WHERE LOWER(variable_name) = 'innodb_buffer_pool_resize_status';
+
+
+
+
+
+

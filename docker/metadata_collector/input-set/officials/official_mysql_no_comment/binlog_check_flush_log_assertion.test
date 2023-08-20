@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Can't generate a unique log-filename");
+call mtr.add_suppression("MYSQL_BIN_LOG::open failed to generate new file name.");
+call mtr.add_suppression("Failed to locate old binlog or relay log files");
+call mtr.add_suppression('Could not open .*');
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+
+
+FLUSH LOGS;
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+
+RESET MASTER;
+
+
+
+
+RESET MASTER;
+SET GLOBAL binlog_error_action= ABORT_SERVER;
+
+
+
+FLUSH LOGS;

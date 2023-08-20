@@ -1,0 +1,53 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+master-bin.000001
+4
+127.0.0.1
+replicate
+aaaaaaaaaaaaaaab
+$MASTER_MYPORT
+1
+0
+EOF
+
+connection master;
+create user replicate@localhost identified by 'aaaaaaaaaaaaaaab',
+            replicate@127.0.0.1 identified by 'aaaaaaaaaaaaaaab';
+grant replication slave on *.* to replicate@localhost;
+grant replication slave on *.* to replicate@127.0.0.1;
+connection slave;
+
+
+connection master;
+create table t1(n int);
+insert into t1 values(24);
+
+select * from t1;
+connection master;
+drop table t1;
+delete from mysql.user where user="replicate";
+
+
+
+
+

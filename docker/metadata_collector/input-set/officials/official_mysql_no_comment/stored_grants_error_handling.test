@@ -1,0 +1,78 @@
+
+
+
+
+
+connect(mysqld2,127.0.0.1,root,,test,$MASTER_MYPORT1);
+
+
+
+
+CREATE USER "mcmd"@"localhost";
+GRANT ALL PRIVILEGES ON *.* to "mcmd"@"localhost";
+
+
+
+
+
+
+CALL mtr.add_suppression("NDB: Error 626, Tuple did not exist");
+GRANT ALL PRIVILEGES ON *.* to "mcmd"@"localhost";
+
+
+
+
+
+
+
+
+ALTER USER "mcmd"@"localhost" WITH MAX_QUERIES_PER_HOUR 33;
+
+connection mysqld2;
+echo Expect 33;
+SELECT max_questions from mysql.user where user = 'mcmd';
+
+connection default;
+ALTER USER "mcmd"@"localhost" WITH MAX_QUERIES_PER_HOUR 0;
+
+connection mysqld2;
+let $max= `SELECT max_questions from mysql.user where user = 'mcmd'`;
+if ($max != 0)
+{
+  die Test failed 
+}
+
+
+connection default;
+ALTER USER "mcmd"@"localhost" WITH MAX_QUERIES_PER_HOUR 44;
+ALTER USER "mcmd"@"localhost" IDENTIFIED BY "Garb_farb_earb" WITH MAX_QUERIES_PER_HOUR 0;
+
+connection mysqld2;
+echo Expect 0;
+SELECT max_questions from mysql.user where user = 'mcmd';
+
+
+connection default;
+CREATE USER "lu1"@"a";
+ALTER USER "lu1"@"a", "mcmd"@"localhost" WITH MAX_QUERIES_PER_HOUR 55;
+
+connection mysqld2;
+echo Expect 55;
+SELECT max_questions from mysql.user where user = 'mcmd';
+
+connection default;
+ALTER USER "lu1"@"a", "mcmd"@"localhost" WITH MAX_QUERIES_PER_HOUR 0;
+
+connection mysqld2;
+echo Expect 0;
+SELECT max_questions from mysql.user where user = 'mcmd';
+
+
+
+
+
+
+connection default;
+DROP USER mcmd@localhost;
+DROP USER lu1@a;
+

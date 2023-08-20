@@ -1,0 +1,43 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+CREATE TABLE t1 (c1 INT) ENGINE=InnoDB;
+
+
+SET SESSION session_track_gtids='all_gtids';
+
+XA START '1-trx';
+INSERT INTO t1 VALUES(1);
+XA END '1-trx';
+XA PREPARE '1-trx';
+XA COMMIT '1-trx';
+
+
+
+SET SESSION session_track_gtids='own_gtid';
+
+XA START '2-trx';
+INSERT INTO t1 VALUES(1);
+XA END '2-trx';
+XA PREPARE '2-trx';
+XA COMMIT '2-trx';
+
+
+DROP TABLE t1;

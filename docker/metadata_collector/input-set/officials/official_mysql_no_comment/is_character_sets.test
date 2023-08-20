@@ -1,0 +1,108 @@
+
+
+
+
+
+
+
+
+
+
+
+
+let $is_table = CHARACTER_SETS;
+
+
+eval SHOW TABLES FROM information_schema LIKE '$is_table';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval DESCRIBE          information_schema.$is_table;
+eval SHOW CREATE TABLE information_schema.$is_table;
+eval SHOW COLUMNS FROM information_schema.$is_table;
+
+
+
+
+
+
+
+echo 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+
+CREATE DATABASE db_datadict;
+
+
+INSERT INTO information_schema.character_sets
+SELECT * FROM information_schema.character_sets;
+
+
+UPDATE information_schema.character_sets SET description = 'just updated';
+
+
+DELETE FROM information_schema.character_sets WHERE table_name = 't1';
+
+TRUNCATE information_schema.character_sets;
+
+
+CREATE INDEX my_idx ON information_schema.character_sets(character_set_name);
+
+
+ALTER TABLE information_schema.character_sets DROP PRIMARY KEY;
+
+ALTER TABLE information_schema.character_sets ADD f1 INT;
+
+
+DROP TABLE information_schema.character_sets;
+
+
+ALTER TABLE information_schema.character_sets RENAME db_datadict.character_sets;
+
+ALTER TABLE information_schema.character_sets
+RENAME information_schema.xcharacter_sets;
+
+
+DROP DATABASE db_datadict;
+

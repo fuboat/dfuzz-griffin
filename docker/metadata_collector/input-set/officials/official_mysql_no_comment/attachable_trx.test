@@ -1,0 +1,154 @@
+
+
+
+
+
+SET @debug_saved = @@global.debug;
+
+
+START TRANSACTION;
+
+
+CREATE TABLE t1(a INT PRIMARY KEY AUTO_INCREMENT, b VARCHAR(255)) engine = innodb;
+
+
+INSERT INTO t1(b) VALUES ('aaa');
+INSERT INTO t1(b) VALUES ('bbb');
+INSERT INTO t1(b) VALUES ('ccc');
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+START TRANSACTION;
+
+
+INSERT INTO t1(b) VALUES ('ddd');
+SELECT * FROM t1;
+
+
+
+
+
+
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+START TRANSACTION;
+SET @@global.debug = '+d,use_attachable_trx';
+SELECT * FROM t1;
+SET @@global.debug = '-d,use_attachable_trx';
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+START TRANSACTION READ ONLY;
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+START TRANSACTION;
+UPDATE t1 SET b = 'zzz' WHERE a = 2;
+COMMIT;
+
+
+
+
+
+
+
+
+SELECT * FROM t1;
+
+
+
+SET @@global.debug = '+d,use_attachable_trx';
+SELECT * FROM t1;
+SET @@global.debug = '-d,use_attachable_trx';
+
+
+
+COMMIT;
+
+
+SELECT * FROM t1;
+COMMIT;
+
+
+
+
+
+
+
+
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+START TRANSACTION;
+SELECT * FROM t1;
+
+
+
+SAVEPOINT sp1;
+
+
+
+UPDATE t1 SET b = 'xxx' WHERE a = 2;
+SELECT * FROM t1;
+
+
+
+SET @@global.debug = '+d,use_attachable_trx';
+SELECT * FROM t1;
+SET @@global.debug = '-d,use_attachable_trx';
+
+
+
+SELECT * FROM t1;
+
+
+
+ROLLBACK TO SAVEPOINT sp1;
+
+
+
+SELECT * FROM t1;
+
+
+
+COMMIT;
+
+
+
+
+
+DROP TABLE t1;
+
+
+SET @@global.debug = @debug_saved;
+
+
+

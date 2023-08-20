@@ -1,0 +1,79 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.general_log_file;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@global.general_log_file = DEFAULT;
+SET @a=concat(left(@@hostname, instr(concat(@@hostname, '.'), '.')-1), '.log');
+SELECT RIGHT(@@global.general_log_file, length(@a)) = @a;
+
+
+
+
+
+
+
+
+SET @@global.general_log_file = mytest.log;
+
+SET @@global.general_log_file = 12;
+
+
+
+
+
+
+
+
+SELECT @@global.general_log_file = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='general_log_file';
+
+
+SET @@global.general_log_file= @start_value;
+
+
+
+
+

@@ -1,0 +1,254 @@
+
+
+
+
+
+
+
+call mtr.add_suppression(".* since BINLOG_FORMAT = STATEMENT. Statement is unsafe because it uses a system function that may return a different value on the slave. Statement: insert into t2 set data=repeat.*'a', @act_size.*");
+call mtr.add_suppression(".* since BINLOG_FORMAT = STATEMENT. Statement is unsafe because it uses a system function that may return a different value on the slave. Statement: insert into t1 values.* NAME_CONST.*'n',.*, @data .*");
+call mtr.add_suppression("Slave SQL.*Request to stop slave SQL Thread received while applying a group that has non-transactional changes; waiting for completion of the group");
+
+
+connection master;
+set @save_binlog_cache_size = @@global.binlog_cache_size;
+set @save_binlog_checksum = @@global.binlog_checksum;
+set @save_source_verify_checksum = @@global.source_verify_checksum;
+set @@global.binlog_cache_size = 4096;
+set @@global.binlog_checksum = CRC32;
+set @@global.source_verify_checksum = 1;
+
+
+
+
+
+
+source include/stop_slave.inc;
+source include/start_slave.inc;
+
+connection master;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+flush status;
+show status like "binlog_cache_use";
+show status like "binlog_cache_disk_use";
+
+
+
+
+
+let $deviation_size=32;
+eval create table t1 (a int PRIMARY KEY, b CHAR($deviation_size)) engine=innodb;
+
+
+
+
+delimiter |;
+create procedure test.p_init (n int, size int) 
+begin
+  while n > 0 do
+    select round(RAND() * size) into @act_size;
+    set @data = repeat('a', @act_size);
+    insert into t1 values(n, @data );
+    set n= n-1;
+  end while;
+end|
+
+delimiter ;|
+
+let $1 = 4000; 
+
+begin;
+
+
+
+eval call test.p_init($1, $deviation_size);
+
+commit;
+
+show status like "binlog_cache_use";
+
+show status like "binlog_cache_disk_use";
+
+
+
+let $diff_tables= master:t1, slave:t1;
+source include/diff_tables.inc;
+
+
+connection master;
+
+begin;
+delete from t1;
+commit;
+
+
+
+
+
+
+connection master;
+
+flush status;
+let $t2_data_size= `select 3 * @@global.binlog_cache_size`;
+let $t2_aver_size= `select 2 * @@global.binlog_cache_size`;
+let $t2_max_rand=  `select 1 * @@global.binlog_cache_size`;
+
+eval create table t2(a int auto_increment primary key, data VARCHAR($t2_data_size)) ENGINE=Innodb;
+let $1=100;
+
+begin;
+while ($1)
+{
+ eval select round($t2_aver_size + RAND() * $t2_max_rand) into @act_size;
+ set @data = repeat('a', @act_size);
+ insert into t2 set data = @data;
+ dec $1;
+}
+commit;
+
+show status like "binlog_cache_use";
+
+show status like "binlog_cache_disk_use";
+
+
+
+source include/diff_tables.inc;
+
+
+connection master;
+
+begin;
+delete from t2;
+commit;
+
+
+
+
+
+
+connection master;
+
+flush status;
+let $t3_data_size= `select 2 * @@global.binlog_cache_size`;
+let $t3_aver_size= `select (9 * @@global.binlog_cache_size) / 10`;
+let $t3_max_rand=  `select (2 * @@global.binlog_cache_size) / 10`;
+
+eval create table t3(a int auto_increment primary key, data VARCHAR($t3_data_size)) engine=innodb;
+
+let $1= 300;
+
+begin;
+while ($1)
+{
+ eval select round($t3_aver_size + RAND() * $t3_max_rand) into @act_size;
+ insert into t3 set data= repeat('a', @act_size);
+ dec $1;
+}
+commit;
+
+show status like "binlog_cache_use";
+
+show status like "binlog_cache_disk_use";
+
+
+
+source include/diff_tables.inc;
+
+
+connection master;
+
+begin;
+delete from t3;
+commit;
+
+
+
+
+
+
+
+connection master;
+flush status;
+
+delimiter |;
+eval create procedure test.p1 (n int) 
+begin
+  while n > 0 do
+    case (select (round(rand()*100) % 3) + 1)
+    when 1 then
+      select round(RAND() * $deviation_size) into @act_size;
+      set @data = repeat('a', @act_size);
+      insert into t1 values(n, @data);
+    when 2 then
+      begin
+        select round($t2_aver_size + RAND() * $t2_max_rand) into @act_size;
+	insert into t2 set data=repeat('a', @act_size);
+      end;
+    when 3 then
+      begin
+        select round($t3_aver_size + RAND() * $t3_max_rand) into @act_size;
+	insert into t3 set data= repeat('a', @act_size);
+      end;
+    end case;
+    set n= n-1;
+  end while;
+end|
+delimiter ;|
+
+let $1= 1000;
+set autocommit= 0;
+begin;
+
+eval call test.p1($1);
+
+commit;
+
+show status like "binlog_cache_use";
+
+show status like "binlog_cache_disk_use";
+
+
+
+
+source include/diff_tables.inc;
+
+
+source include/diff_tables.inc;
+
+
+source include/diff_tables.inc;
+
+
+connection master;
+
+begin;
+delete from t1;
+delete from t2;
+delete from t3;
+commit;
+
+drop table t1, t2, t3;
+set @@global.binlog_cache_size = @save_binlog_cache_size;
+set @@global.binlog_checksum = @save_binlog_checksum;
+set @@global.source_verify_checksum = @save_source_verify_checksum;
+drop procedure test.p_init;
+drop procedure test.p1;
+
+

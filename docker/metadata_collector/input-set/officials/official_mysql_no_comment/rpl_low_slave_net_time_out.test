@@ -1,0 +1,74 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HEARTBEAT_PERIOD=5;
+SET @save_old_replica_net_timeout=@@global.replica_net_timeout;
+SET @@global.replica_net_timeout=10;
+
+
+
+
+SET @save_debug=@@global.debug;
+SET GLOBAL DEBUG='+d,inject_2sec_sleep_when_skipping_an_event';
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(i INT) engine=innodb;
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG=@save_debug;
+
+SET @@global.replica_net_timeout=@save_old_replica_net_timeout;
+

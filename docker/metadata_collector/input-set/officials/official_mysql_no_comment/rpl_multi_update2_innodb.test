@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+
+call mtr.add_suppression('Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT');
+
+
+
+
+connection master;
+CREATE TABLE t1 ( a INT );
+INSERT INTO t1 VALUES (0);
+UPDATE t1, (SELECT 3 as b) AS x SET t1.a = x.b;
+select * from t1;
+
+
+connection slave;
+select * from t1;
+
+connection master;
+drop table t1;
+
+

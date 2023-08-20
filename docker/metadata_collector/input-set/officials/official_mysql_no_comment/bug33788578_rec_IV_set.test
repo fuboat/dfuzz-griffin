@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[Error\\] .*MY-\\d+.* Record has both instant and version bit set in Table *");
+
+
+CREATE TABLE t1 (a TEXT) ENGINE=INNODB;
+INSERT INTO t1 (a) VALUES ('foo');
+
+ALTER TABLE t1 ADD COLUMN b INT DEFAULT 0, algorithm=instant;
+SELECT * FROM t1;
+
+
+
+connect (con1,localhost,root,,);
+
+connection con1;
+
+SET DEBUG_SYNC='innodb_inplace_alter_table_enter SIGNAL update_now WAIT_FOR update_done';
+send;
+
+ALTER TABLE t1 ADD PRIMARY KEY (b);
+
+connection default;
+
+SET DEBUG_SYNC='now WAIT_FOR update_now';
+
+
+SELECT * FROM t1;
+SHOW CREATE TABLE t1;
+CHECK TABLE t1;
+
+
+
+SET DEBUG = '+d,innodb_rec_instant_version_bit_set';
+
+UPDATE t1 SET b = 1;
+
+SET DEBUG = '-d,ER_IB_REC_INSTANT_VERSION_BIT_SET';
+
+
+SELECT * FROM t1;
+SHOW CREATE TABLE t1;
+CHECK TABLE t1;
+
+SET DEBUG_SYNC='now SIGNAL update_done';
+
+connection con1;
+reap;
+
+connection default;
+disconnect con1;
+
+
+SELECT * FROM t1;
+SHOW CREATE TABLE t1;
+CHECK TABLE t1;
+
+
+
+
+
+
+DROP TABLE t1;

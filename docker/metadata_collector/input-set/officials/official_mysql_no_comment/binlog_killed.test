@@ -1,0 +1,372 @@
+
+
+
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+
+
+
+
+
+
+
+connect (con1, localhost, root,,);
+connect (con2, localhost, root,,);
+
+create table t1 (a int auto_increment, b int, PRIMARY KEY (a)) ENGINE=InnoDB;
+create table t2 (a int auto_increment, b int, PRIMARY KEY (a)) ENGINE=MyISAM;
+create table t3 (a int auto_increment, b int, PRIMARY KEY (a)) ENGINE=InnoDB;
+
+
+
+
+
+connection con1;
+select get_lock("a", 20);
+
+connection con2;
+let $ID= `select connection_id()`;
+
+
+
+
+reset master;
+send insert into t2 values (null, null), (null, get_lock("a", 10));
+
+
+connection con1;
+
+
+
+
+let $wait_condition=
+  select count(*) = 1 from information_schema.processlist
+  where info like "%insert into t2 values%" and state like 'User lock';
+
+
+
+eval kill query $ID;
+
+connection con2;
+
+reap;
+let $rows= `select count(*) from t2  `;
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+
+
+
+
+eval select
+(@a:=load_file("$MYSQLTEST_VARDIR/tmp/kill_query_calling_sp.binlog"))
+is not null;
+
+
+let $error_code= `select @a like "%
+let $insert_binlogged= `select @a like "%insert into%" `;
+eval set @result= $rows - $error_code - $insert_binlogged;
+
+
+
+
+if (`SELECT @result != 0`)
+{
+  
+  
+  SELECT * FROM t2;
+  
+  
+}
+
+select @result ;
+
+
+
+connection con1;
+select RELEASE_LOCK("a");
+
+
+
+
+
+
+
+
+delete from t1;
+delete from t2;
+insert into t1 values (1,1),(2,2);
+
+
+
+
+connection con1;
+begin; update t1 set b=11 where a=2;
+
+connection con2;
+let $ID= `select connection_id()`;
+begin;
+send update t1 set b=b+10;
+
+connection con1;
+
+eval kill query $ID;
+rollback;
+
+
+
+
+
+
+
+
+
+connection con2;
+
+reap;
+rollback;
+select * from t1  order by a ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection con1;
+begin; delete from t1 where a=2;
+
+connection con2;
+let $ID= `select connection_id()`;
+begin;
+send delete from t1 where a=2;
+
+connection con1;
+
+eval kill query $ID;
+rollback;
+
+connection con2;
+
+reap;
+rollback;
+
+select * from t1 order by a ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection con1;
+
+drop table if exists t4;
+
+create table t4 (a int, b int) engine=innodb;
+insert into t4 values (3, 3);
+begin; insert into t1 values (3, 3);
+
+connection con2;
+let $ID= `select connection_id()`;
+begin;
+send insert into t1 select * from t4 for update;
+
+connection con1;
+
+eval kill query $ID;
+rollback;
+
+connection con2;
+
+reap;
+
+rollback;
+select * from t1 ;
+
+drop table t4; 
+
+
+
+
+create table t4 (a int, b int) ENGINE=MyISAM ;
+
+delimiter |;
+create function bug27563(n int) 
+RETURNS int(11)
+DETERMINISTIC
+begin
+  if @b > 0 then
+     select get_lock("a", 20)  into @a;
+  else 
+     set @b= 1;
+  end if;
+  return n;
+end|
+delimiter ;|
+
+
+
+
+
+delete from t4;
+insert into t4 values (1,1), (1,1);
+reset master;
+connection con1;
+select get_lock("a", 20);
+
+connection con2;
+let $ID= `select connection_id()`;
+set @b= 0;
+send update t4 set b=b + bug27563(b);
+
+connection con1;
+let $wait_condition= select count(*) = 1 FROM INFORMATION_SCHEMA.PROCESSLIST where state='User lock';
+source include/wait_condition_or_abort.inc;
+select count(*) FROM INFORMATION_SCHEMA.PROCESSLIST where state='User lock';
+
+
+eval kill query $ID;
+
+connection con2;
+
+reap;
+select * from t4 order by b ;
+select @b  ;
+
+source include/show_binlog_events.inc;
+
+
+
+
+
+
+
+
+
+eval select
+(@a:=load_file("$MYSQLTEST_VARDIR/tmp/binlog_killed_bug27571.binlog"))
+is not null AS Loaded;
+let $error_code= `select @a like "%
+eval select $error_code ;
+
+
+connection con1;
+select RELEASE_LOCK("a");
+
+
+
+
+
+
+delete from t4;
+insert into t4 values (1,1), (2,2);
+reset master;
+connection con1;
+select get_lock("a", 20);
+
+connection con2;
+let $ID= `select connection_id()`;
+set @b= 0;
+send delete from t4 where b=bug27563(1) or b=bug27563(2);
+
+connection con1;
+let $wait_condition= select count(*) = 1 FROM INFORMATION_SCHEMA.PROCESSLIST where state='User lock';
+source include/wait_condition_or_abort.inc;
+select count(*) FROM INFORMATION_SCHEMA.PROCESSLIST where state='User lock';
+
+eval kill query $ID;
+
+connection con2;
+
+reap;
+select count(*) from t4 ;
+select @b  ;
+
+source include/show_binlog_events.inc;
+
+
+
+
+
+
+
+
+
+
+eval select
+(@a:=load_file("$MYSQLTEST_VARDIR/tmp/binlog_killed_bug27571.binlog"))
+is not null AS Loaded;
+
+let $error_code= `select @a like "%
+eval select $error_code ;
+
+
+connection con1;
+select RELEASE_LOCK("a");
+
+
+drop table t4;
+
+
+
+
+
+
+
+
+drop function bug27563;
+
+
+
+
+
+
+connection con1;
+disconnect con1;
+
+connection con2;
+disconnect con2;
+
+connection default;
+
+drop table t1,t2,t3;
+
+

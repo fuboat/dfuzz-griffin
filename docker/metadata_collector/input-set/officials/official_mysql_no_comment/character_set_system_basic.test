@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.character_set_system);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.character_set_system=1;
+
+
+SELECT COUNT(@@GLOBAL.character_set_system);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.character_set_system = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='character_set_system';
+
+
+
+SELECT COUNT(@@GLOBAL.character_set_system);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='character_set_system';
+
+
+
+
+
+
+
+
+
+SELECT @@character_set_system = @@GLOBAL.character_set_system;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@character_set_system);
+
+
+
+SELECT COUNT(@@local.character_set_system);
+
+
+
+SELECT COUNT(@@SESSION.character_set_system);
+
+
+SELECT COUNT(@@GLOBAL.character_set_system);
+
+
+
+SELECT character_set_system;
+
+
+

@@ -1,0 +1,66 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+    require 'include/ib_redo_log_files.inc';
+    my $fpath = '';
+    my $n = 0;
+    for my $f (log_get_non_tmp_files()) {
+        if ($n++ > 0) {
+            $fpath = $f;
+            last;
+        }
+    }
+
+    my $start_lsn = 0;
+    my $start_lsn_orig = 0;
+
+    my $result_file_path = "$ENV{'MYSQLD_DATADIR'}/found.inc";
+
+    if ($fpath ne '') {
+        $start_lsn = log_file_get_start_lsn($fpath);
+        $start_lsn_orig = $start_lsn;
+        $start_lsn += 512;
+        my $packed_start_lsn = pack('Q>', $start_lsn);
+
+        log_file_set_start_lsn($fpath, $start_lsn);
+
+        open my $fh, '+>', $result_file_path or die "open failed: $!\n";
+        syswrite($fh, "let REDO_FILE=$fpath;\n") > 0 or die "write failed: $!\n";
+        syswrite($fh, "let REDO_FILE_NEW_START_LSN=$start_lsn;\n") > 0 or die "write failed: $!\n";
+        syswrite($fh, "let REDO_FILE_OLD_START_LSN=$start_lsn_orig;\n") > 0 or die "write failed: $!\n";
+        close $fh or die "close failed: $!\n";
+    } else {
+        open my $fh, '+>', $result_file_path or die "open failed: $!\n";
+        syswrite($fh, "
+        close $fh or die "close failed: $!\n";
+    }
+
+EOF
+
+
+
+let MYSQLD_EXTRA_ARGS = 
+let SEARCH_FILE = $MYSQLD_ERROR_LOG;
+
+
+
+let SEARCH_PATTERN = The redo log file .* has start_lsn $REDO_FILE_NEW_START_LSN but expected $REDO_FILE_OLD_START_LSN \(end_lsn of the previous redo log file\);
+
+
+
+

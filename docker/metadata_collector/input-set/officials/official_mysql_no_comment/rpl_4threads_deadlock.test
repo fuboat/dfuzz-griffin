@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(master2,127.0.0.1,root,,test,$MASTER_MYPORT,);
+connect(master3,127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+SET @save_debug=@@global.debug;
+SET GLOBAL DEBUG='+d,before_dump_thread_acquires_current_mutex,processlist_acquiring_dump_threads_LOCK_thd_data';
+
+
+
+
+while ($iter)
+{
+  
+  
+  FLUSH LOGS;
+  
+  
+  
+  
+  
+  
+  SET DEBUG_SYNC='now WAIT_FOR dump_thread_signal';
+
+  
+  
+  SET DEBUG_SYNC='show_binlogs_after_lock_log_before_lock_index SIGNAL parked1 WAIT_FOR go_parked1';
+  
+
+  
+  echo "Wait_for parked1";
+  SET DEBUG_SYNC='now WAIT_FOR parked1';
+
+  
+  
+  SET DEBUG_SYNC='purge_logs_after_lock_index_before_thread_count SIGNAL parked2 WAIT_FOR go_parked2';
+  
+
+  
+  echo "Wait_for parked2";
+  SET DEBUG_SYNC='now WAIT_FOR parked2';
+
+  
+  
+  SET DEBUG_SYNC='processlist_after_LOCK_thd_list_before_LOCK_thd_data SIGNAL parked3 WAIT_FOR go_parked3';
+  if ($iter == 1)
+  {
+    
+  }
+  if ($iter == 2)
+  {
+    
+  }
+  
+
+  
+  echo "Wait_for parked3";
+  SET DEBUG_SYNC='now WAIT_FOR parked3';
+
+  echo "now signal go to all 4 waiting threads";
+  SET DEBUG_SYNC='now SIGNAL go_dump_thread';
+  SET DEBUG_SYNC='now SIGNAL go_parked1';
+  SET DEBUG_SYNC='now SIGNAL go_parked2';
+  SET DEBUG_SYNC='now SIGNAL go_parked3';
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+}
+
+
+
+
+
+
+SET DEBUG_SYNC='RESET';
+SET GLOBAL DEBUG=@save_debug;
+source include/rpl_end.inc;

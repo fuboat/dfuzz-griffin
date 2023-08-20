@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @save_binlog_transaction_dependency_history_size= @@global.binlog_transaction_dependency_history_size;
+
+
+
+
+SELECT COUNT(@@GLOBAL.binlog_transaction_dependency_history_size);
+
+
+SELECT COUNT(@@SESSION.binlog_transaction_dependency_history_size);
+
+
+SELECT VARIABLE_NAME FROM performance_schema.global_variables WHERE VARIABLE_NAME='binlog_transaction_dependency_history_size';
+SELECT VARIABLE_NAME FROM performance_schema.session_variables WHERE variable_name='binlog_transaction_dependency_history_size';
+
+
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= 1;
+
+
+
+
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= default;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= ON;
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= OFF;
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= "foo";
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= NULL;
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= 1.0;
+
+
+SELECT @@GLOBAL.binlog_transaction_dependency_history_size;
+
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= 0;
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= -1;
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= 2000000;
+
+
+
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= 1;
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= 20000;
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_history_size= 1000000;
+
+
+
+
+eval SET @@GLOBAL.binlog_transaction_dependency_history_size= @save_binlog_transaction_dependency_history_size;

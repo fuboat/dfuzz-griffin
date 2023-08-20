@@ -1,0 +1,135 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= '+d,certifier_force_1_negative_certification';
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= '+d,certifier_force_1_negative_certification';
+
+SET GTID_NEXT= 'aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:1';
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+SET GTID_NEXT= AUTOMATIC;
+
+
+
+SET @@GLOBAL.DEBUG= @debug_saved;
+
+
+SET @@GLOBAL.DEBUG= @debug_saved;
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Run function 'before_commit' in plugin 'group_replication' failed");
+SET SESSION sql_log_bin= 1;
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_force_error_on_before_commit_listener';
+SET GTID_NEXT= 'aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:2';
+
+INSERT INTO t1 VALUES (3);
+
+
+
+
+
+SET GTID_NEXT= 'aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb:3';
+
+FLUSH RELAY LOGS;
+
+
+
+
+
+SET GTID_NEXT= AUTOMATIC;
+SET @@GLOBAL.DEBUG= @debug_saved;
+
+INSERT INTO t1 VALUES (4);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+

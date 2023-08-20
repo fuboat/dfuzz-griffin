@@ -1,0 +1,197 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($grant_to == '')
+{
+  
+}
+
+
+
+
+
+
+
+
+
+  
+  
+  
+
+  
+  
+  START SLAVE;
+  
+  
+
+  
+  STOP SLAVE;
+  
+
+  
+  START SLAVE;
+  
+
+  
+  
+
+
+PROCEDURE
+
+
+SET @@session.sql_log_bin = OFF;
+CREATE TABLE t(c INT, d INT);
+SET @@session.sql_log_bin = ON;
+
+
+
+
+CALL mtr.add_suppression(".*command denied to user.");
+CALL mtr.add_suppression(".*the option binlog_row_value_options.*");
+CALL mtr.add_suppression(".*The slave coordinator and worker threads are stopped.*");
+CALL mtr.add_suppression(".*Slave worker thread has failed to apply an event. As a consequence, the coordinator*");
+CREATE TABLE t(c INT, d INT);
+
+
+
+while ($context != 0)
+{
+  
+
+  if ($context == 3)
+  {
+    
+  }
+  if ($context == 2)
+  {
+    
+  }
+  if ($context == 1)
+  {
+    
+  }
+
+  while ($privileges != 0)
+  {
+    if ($privileges == 6)
+    {
+      
+      
+    }
+    if ($privileges == 5)
+    {
+      
+      
+    }
+    if ($privileges == 4)
+    {
+      
+      
+
+      
+      
+      
+      SET @binlog_row_value_options_save= @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS;
+      SET @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS= PARTIAL_JSON;
+      
+    }
+    if ($privileges == 3)
+    {
+      
+      
+    }
+    if (`SELECT $privileges = 2 AND $context = 1`)
+    {
+      
+      
+      if (`SELECT @@SESSION.binlog_row_image = "MINIMAL"`)
+      {
+        
+        
+        INSERT INTO t VALUES(10, 10);
+        
+        
+        START SLAVE;
+        
+        
+        STOP SLAVE;
+      }
+      
+      
+    }
+    if (`SELECT $privileges = 1 AND $context = 1`)
+    {
+      
+      
+    }
+
+    if (`SELECT $privileges > 2 OR ($privileges <= 2 AND $context = 1)`)
+    {
+      
+      
+      
+      
+
+      
+      STOP SLAVE;
+
+      if ($privileges == 4)
+      {
+        
+        SET @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS= @binlog_row_value_options_save;
+        
+      }
+
+      
+      
+      
+    }
+
+    
+  }
+
+  
+}
+
+
+DROP TABLE t;
+
+DROP TABLE t;
+
+
+
+
+

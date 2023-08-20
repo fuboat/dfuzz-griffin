@@ -1,0 +1,76 @@
+
+
+
+
+
+SELECT @@GLOBAL.ssl_session_cache_mode;
+
+
+
+
+SET @@GLOBAL.ssl_session_cache_mode=false;
+SELECT @@GLOBAL.ssl_session_cache_mode;
+
+
+
+
+
+
+SELECT @@GLOBAL.ssl_session_cache_mode = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='ssl_session_cache_mode';
+
+
+
+SELECT @@GLOBAL.ssl_session_cache_mode;
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='ssl_session_cache_mode';
+
+
+
+
+
+
+SELECT @@ssl_session_cache_mode = @@GLOBAL.ssl_session_cache_mode;
+
+
+
+
+SELECT @@ssl_session_cache_mode;
+
+
+SELECT @@local.ssl_session_cache_mode;
+
+
+
+SELECT @@SESSION.ssl_session_cache_mode;
+
+
+SELECT @@GLOBAL.ssl_session_cache_mode;
+
+
+
+SELECT ssl_session_cache_mode = @@SESSION.ssl_session_cache_mode;
+
+
+SET @@GLOBAL.ssl_session_cache_mode = true;
+
+
+
+SET @@GLOBAL.ssl_session_cache_mode = false;
+
+
+
+SET @@GLOBAL.ssl_session_cache_mode = default;
+
+
+
+
+SET @@GLOBAL.ssl_session_cache_mode = 'foo';
+
+
+
+SET @@GLOBAL.ssl_session_cache_mode = default;

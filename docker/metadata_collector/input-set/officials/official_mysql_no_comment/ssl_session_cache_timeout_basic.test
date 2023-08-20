@@ -1,0 +1,82 @@
+
+
+
+
+
+SELECT @@GLOBAL.ssl_session_cache_timeout;
+
+
+
+
+SET @@GLOBAL.ssl_session_cache_timeout=400;
+SELECT @@GLOBAL.ssl_session_cache_timeout;
+
+
+
+
+
+
+SELECT @@GLOBAL.ssl_session_cache_timeout = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='ssl_session_cache_timeout';
+
+
+
+SELECT @@GLOBAL.ssl_session_cache_timeout;
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='ssl_session_cache_timeout';
+
+
+
+
+
+
+
+SELECT @@ssl_session_cache_timeout = @@GLOBAL.ssl_session_cache_timeout;
+
+
+
+SELECT @@ssl_session_cache_timeout;
+
+
+SELECT @@local.ssl_session_cache_timeout;
+
+
+
+SELECT @@SESSION.ssl_session_cache_timeout;
+
+
+SELECT @@GLOBAL.ssl_session_cache_timeout;
+
+
+
+SELECT ssl_session_cache_timeout = @@SESSION.ssl_session_cache_timeout;
+
+
+SET @@GLOBAL.ssl_session_cache_timeout = 0;
+
+
+
+SET @@GLOBAL.ssl_session_cache_timeout = 84600;
+
+
+
+SET @@GLOBAL.ssl_session_cache_timeout = -1;
+
+
+
+SET @@GLOBAL.ssl_session_cache_timeout = 84600 + 1;
+
+
+
+SET @@GLOBAL.ssl_session_cache_timeout = 300;
+SET @@GLOBAL.ssl_session_cache_timeout = 301;
+SET @@GLOBAL.ssl_session_cache_timeout = 299;
+
+
+
+SET @@GLOBAL.ssl_session_cache_timeout = default;

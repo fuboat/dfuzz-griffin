@@ -1,0 +1,199 @@
+
+
+
+
+
+connection server2;
+let $save_lock_wait_timeout = `select @@ndb_schema_dist_lock_wait_timeout`;
+set @@global.ndb_schema_dist_lock_wait_timeout = 1;
+
+
+
+call mtr.add_suppression("Failed to acquire exclusive metadata lock");
+call mtr.add_suppression("Failed to rename table definition in DD, continue");
+call mtr.add_suppression("Failed to update table definition in DD");
+call mtr.add_suppression("Failed to update schema version for database");
+call mtr.add_suppression("Failed to execute 'ALTER DATABASE'");
+call mtr.add_suppression("Failed to execute 'DROP DATABASE'");
+call mtr.add_suppression("NDB: Distribution of ALTER TABLE");
+call mtr.add_suppression("Got error '1062: Duplicate entry");
+
+
+
+
+
+connection server1;
+create table t1 ( a int ) engine = ndb;
+
+connection server2;
+begin;
+insert into t1 values(1);
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+alter table t1 rename t2;
+
+connection server2;
+commit;
+
+connection server1;
+drop table t2;
+
+connection server1;
+
+set global ndb_dbg_check_shares=1;
+
+connection server2;
+
+set global ndb_dbg_check_shares=1;
+
+
+
+
+connection server1;
+create table t1 ( a int primary key) engine = ndb;
+
+connection server2;
+begin;
+insert into t1 values(1);
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+alter table t1 algorithm=inplace, add column b int column_format dynamic;
+
+connection server2;
+commit;
+
+connection server1;
+drop table t1;
+
+connection server1;
+
+set global ndb_dbg_check_shares=1;
+
+connection server2;
+
+set global ndb_dbg_check_shares=1;
+
+
+
+
+
+connection server1;
+create table t1 ( a int primary key) engine = ndb;
+
+connection server2;
+begin;
+insert into t1 values(1);
+
+connection server1;
+
+alter table t1 algorithm=copy, add column b int column_format dynamic;
+
+connection server2;
+commit;
+
+connection server1;
+drop table t1;
+
+connection server1;
+
+set global ndb_dbg_check_shares=1;
+
+connection server2;
+
+set global ndb_dbg_check_shares=1;
+
+
+
+
+connection server1;
+create table t1 ( a int primary key, b int) engine = ndb;
+
+connection server2;
+begin;
+insert into t1 values(1, 1);
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+create index ind_b on t1(b) algorithm=inplace;
+
+connection server2;
+commit;
+
+connection server1;
+drop table t1;
+
+connection server1;
+
+set global ndb_dbg_check_shares=1;
+
+connection server2;
+
+set global ndb_dbg_check_shares=1;
+
+
+
+
+connection server1;
+create table t1 ( a int primary key, b int, index ind_b (b)) engine = ndb;
+
+connection server2;
+begin;
+insert into t1 values(1, 1);
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+drop index ind_b on t1;
+
+connection server2;
+commit;
+
+connection server1;
+drop table t1;
+
+connection server1;
+
+set global ndb_dbg_check_shares=1;
+
+connection server2;
+
+set global ndb_dbg_check_shares=1;
+
+
+
+
+connection server1;
+
+
+
+
+create database testdb;
+create table testdb.t1 (a int) engine = ndb;
+
+connection server2;
+begin;
+insert into testdb.t1 values(1);
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+alter database testdb charset = latin1;
+
+connection server2;
+commit;
+
+
+connection server1;
+drop database testdb;
+
+connection server1;
+
+set global ndb_dbg_check_shares=1;
+
+connection server2;
+
+set global ndb_dbg_check_shares=1;
+
+
+
+eval set @@global.ndb_schema_dist_lock_wait_timeout = $save_lock_wait_timeout;

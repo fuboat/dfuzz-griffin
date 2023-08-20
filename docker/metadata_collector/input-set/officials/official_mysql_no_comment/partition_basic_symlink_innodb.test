@@ -1,0 +1,258 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+LET $innodb_file_per_table_orig=`select @@innodb_file_per_table`;
+LET $innodb_strict_mode_orig=`select @@session.innodb_strict_mode`;
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+SET SESSION innodb_strict_mode = ON;
+
+
+
+
+SET GLOBAL innodb_file_per_table = OFF;
+
+
+eval CREATE TABLE t1 (c1 INT)  ENGINE = InnoDB
+PARTITION BY HASH (c1) (
+  PARTITION p0
+    DATA DIRECTORY = '$MYSQLTEST_VARDIR/mysql-test-data-dir'
+    INDEX DIRECTORY = '$MYSQLTEST_VARDIR/mysql-test-idx-dir',
+  PARTITION p1
+    DATA DIRECTORY = '$MYSQLTEST_VARDIR/mysql-test-data-dir'
+    INDEX DIRECTORY = '$MYSQLTEST_VARDIR/mysql-test-idx-dir'
+);
+
+SHOW WARNINGS;
+
+
+
+
+
+
+
+
+SET SESSION innodb_strict_mode = OFF;
+SET GLOBAL innodb_file_per_table = ON;
+
+eval CREATE TABLE t1 (c1 INT) ENGINE = InnoDB
+PARTITION BY HASH (c1)
+(PARTITION p0
+ DATA DIRECTORY = '$MYSQLTEST_VARDIR/mysql-test-data-dir'
+ INDEX DIRECTORY = '$MYSQLTEST_VARDIR/mysql-test-idx-dir',
+ PARTITION p1
+ DATA DIRECTORY = '$MYSQLTEST_VARDIR/mysql-test-data-dir'
+ INDEX DIRECTORY = '$MYSQLTEST_VARDIR/mysql-test-idx-dir'
+);
+SHOW WARNINGS;
+
+
+
+
+eval CREATE TABLE t2 (c1 int) ENGINE = InnoDB
+ DATA DIRECTORY = '$MYSQLTEST_VARDIR/mysql-test-data-dir'
+PARTITION BY HASH (c1)
+(PARTITION p0,
+ PARTITION p1
+);
+
+
+
+
+
+
+
+
+
+
+
+
+FLUSH TABLES;
+
+SHOW CREATE TABLE t1;
+
+SHOW CREATE TABLE t2;
+
+
+
+
+
+ALTER TABLE t1 engine=MyISAM REMOVE PARTITIONING;
+
+SHOW CREATE TABLE t1;
+
+ALTER TABLE t2 engine=MyISAM REMOVE PARTITIONING;
+
+SHOW CREATE TABLE t2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION innodb_strict_mode = ON;
+
+ALTER TABLE t1 engine=InnoDB;
+
+SHOW CREATE TABLE t1;
+
+ALTER TABLE t2 engine=InnoDB;
+
+SHOW CREATE TABLE t2;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+EVAL SET GLOBAL innodb_file_per_table=$innodb_file_per_table_orig;
+EVAL SET SESSION innodb_strict_mode=$innodb_strict_mode_orig;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE test2;
+USE test2;
+
+eval CREATE TABLE t1 (a INT)
+   ENGINE = InnoDB
+   DATA DIRECTORY '$MYSQLTEST_VARDIR/tmp'
+   PARTITION BY LIST (a) (
+    PARTITION p0 VALUES IN (0),
+    PARTITION p1 VALUES IN (1)
+  );
+INSERT INTO t1 VALUES (0);
+
+USE test;
+
+eval CREATE TABLE t1 (a INT)
+   ENGINE = InnoDB
+   DATA DIRECTORY '$MYSQLTEST_VARDIR/tmp'
+   PARTITION BY LIST (a) (
+    PARTITION p0 VALUES IN (0),
+    PARTITION p1 VALUES IN (1)
+  );
+INSERT INTO t1 VALUES (1);
+
+ALTER TABLE test.t1 ENGINE= MyISAM REMOVE PARTITIONING;
+
+
+
+
+
+
+
+
+
+
+
+ALTER TABLE test2.t1 ENGINE= MyISAM REMOVE PARTITIONING;
+
+
+
+
+
+
+
+
+
+
+
+FLUSH TABLES;
+SELECT * FROM test.t1;
+SELECT * FROM test2.t1;
+
+DROP TABLE test2.t1;
+DROP TABLE test.t1;
+DROP DATABASE test2;
+
+
+
+
+
+
+
+
+
+

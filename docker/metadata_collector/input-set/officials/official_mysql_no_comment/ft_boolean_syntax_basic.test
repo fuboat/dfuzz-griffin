@@ -1,0 +1,161 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_start_value = @@global.ft_boolean_syntax;
+SELECT @global_start_value;
+
+
+
+
+
+
+
+SELECT ft_boolean_syntax;
+
+SELECT @@ft_boolean_syntax;
+
+SET @@global.ft_boolean_syntax='+ -><()~*:""&|';
+SELECT @@global.ft_boolean_syntax;
+
+SET global ft_boolean_syntax='$ -><()`*:""&|';
+
+
+SELECT global ft_boolean_syntax;
+
+
+
+
+
+SET @@global.ft_boolean_syntax = '
+SET @@global.ft_boolean_syntax = DEFAULT;
+SELECT @@global.ft_boolean_syntax;
+
+
+
+
+
+
+SET @@session.ft_boolean_syntax = '
+
+SET @@ft_boolean_syntax = '
+
+SELECT @@session.ft_boolean_syntax;
+
+SELECT @@local.ft_boolean_syntax;
+
+
+
+
+
+
+SET @@global.ft_boolean_syntax='+ -><()~*:""&|';
+SELECT @@global.ft_boolean_syntax;
+
+SET @@global.ft_boolean_syntax=' +-><()~*:""&|';
+SELECT @@global.ft_boolean_syntax;
+
+SET @@global.ft_boolean_syntax=' -+()<>~*:``&|';
+SELECT @@global.ft_boolean_syntax;
+
+SET @@global.ft_boolean_syntax='+ -><()~*:""@!';
+SELECT @@global.ft_boolean_syntax;
+
+SET @@global.ft_boolean_syntax=" +-><()~*:''&|";
+SELECT @@global.ft_boolean_syntax;
+
+SET @@global.ft_boolean_syntax=' ~/!@
+SELECT @@global.ft_boolean_syntax;
+
+
+
+
+
+
+
+SET @@global.ft_boolean_syntax = '+-> <()~*:""&|';
+
+SET @@global.ft_boolean_syntax = '0';
+
+SET @@global.ft_boolean_syntax = '1 -><()~*:11&|';
+
+SET @@global.ft_boolean_syntax = '
+
+SET @@global.ft_boolean_syntax = '1234567890ABCD';
+
+SET @@global.ft_boolean_syntax = -1;
+
+SET @@global.ft_boolean_syntax = '+-> <((~*:".&|';
+
+SET @@global.ft_boolean_syntax = ' ';
+
+SET @@global.ft_boolean_syntax = ON;
+
+SET @@global.ft_boolean_syntax = true;
+
+SET @@global.ft_boolean_syntax = + -><()~*:""&|;
+
+SET @@global.ft_boolean_syntax = ENABLE;
+
+SET @@global.ft_boolean_syntax = 'IGNORE';
+
+
+
+
+
+
+SELECT @@global.ft_boolean_syntax = (SELECT VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='ft_boolean_syntax') AS res;
+
+
+
+
+
+
+
+
+SELECT @global_start_value;
+SET @@global.ft_boolean_syntax = @global_start_value;
+
+
+
+
+
+SET @@global.ft_boolean_syntax = DEFAULT;
+SELECT @@global.ft_boolean_syntax;
+
+
+
+

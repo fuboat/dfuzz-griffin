@@ -1,0 +1,58 @@
+
+
+
+
+select * from information_schema.engines
+  where engine = "PERFORMANCE_SCHEMA";
+
+
+show global status like "performance_schema%_lost";
+
+
+
+select * from performance_schema.setup_consumers;
+
+
+
+select * from performance_schema.setup_instruments;
+
+select * from performance_schema.setup_actors;
+select * from performance_schema.setup_objects;
+
+
+
+
+insert into performance_schema.setup_objects values ('TABLE', 'myschema', 'myobject', 'YES', 'YES');
+
+
+insert into performance_schema.setup_actors values ('myhost', 'mysuser', 'myrole', 'YES', 'YES');
+
+
+
+
+select * from performance_schema.setup_objects;
+update performance_schema.setup_objects set OBJECT_NAME = 'myobject';
+delete from performance_schema.setup_objects;
+
+select * from performance_schema.setup_actors;
+update performance_schema.setup_actors set HOST = 'myhost';
+delete from performance_schema.setup_actors;
+
+truncate performance_schema.events_stages_history_long;
+truncate performance_schema.events_statements_history_long;
+truncate performance_schema.events_waits_history_long;
+truncate performance_schema.setup_objects;
+truncate performance_schema.setup_actors;
+
+
+
+
+
+
+show global status like "performance_schema%_lost";
+show session status like "performance_schema%_lost";
+
+
+show global variables like "performance_schema";
+show session variables like "performance_schema";
+

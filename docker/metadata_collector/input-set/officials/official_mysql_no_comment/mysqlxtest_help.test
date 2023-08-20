@@ -1,0 +1,18 @@
+
+
+
+
+
+
+replace_regex /.*mysqlxtest.* Ver .*//,
+              /Copyright .{0,4}[0-9, ]+ Oracle/Copyright DATE Oracle/
+              /using default file name '.*'/using default file name 'SOCK'/;
+error 1;
+exec $MYSQLXTEST 
+
+
+
+
+
+error 1;
+exec $MYSQLXTEST 

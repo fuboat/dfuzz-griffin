@@ -1,0 +1,67 @@
+source include/have_ndb.inc;
+
+echo 
+SELECT RPAD(PLUGIN_NAME, 33, ' ') 'PLUGIN_NAME                      ',
+       LOAD_OPTION, PLUGIN_STATUS, PLUGIN_TYPE
+  FROM INFORMATION_SCHEMA.PLUGINS WHERE PLUGIN_NAME LIKE 'ndb%'
+  ORDER BY PLUGIN_NAME;
+echo;
+
+echo 
+SELECT RPAD(ENGINE, 10, ' ') 'ENGINE    ', SUPPORT
+  FROM INFORMATION_SCHEMA.ENGINES WHERE ENGINE LIKE 'ndb%' ORDER BY ENGINE;
+echo;
+
+echo 
+SELECT DISTINCT TABLE_SCHEMA FROM INFORMATION_SCHEMA.TABLES
+  WHERE TABLE_SCHEMA LIKE 'ndb%' ORDER BY TABLE_SCHEMA;
+echo;
+
+echo 
+SELECT TABLE_SCHEMA, TABLE_NAME, TABLE_TYPE, ENGINE
+  FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME LIKE 'ndb%'
+  ORDER BY TABLE_SCHEMA, TABLE_NAME;
+echo;
+
+echo 
+SELECT COUNT(*) >= 69 FROM performance_schema.session_variables
+  WHERE variable_name LIKE 'ndb%';
+
+echo MYSQLD 
+let $ndb_exec_command= $MYSQLD 
+let $ndb_exec_select= REGEXP_LIKE(output_line,
+                 '^(ndbcluster|ndbinfo|ndb-transid-mysql-connection-map) .*');
+let $ndb_exec_project= output_line;
+source suite/ndb/include/ndb_exec.inc;
+
+echo MYSQLD 
+let $ndb_exec_command= $MYSQLD 
+                               
+let $ndb_exec_select= REGEXP_LIKE(output_line,
+                 '^(ndbcluster|ndbinfo|ndb-transid-mysql-connection-map) .*');
+let $ndb_exec_project= output_line;
+source suite/ndb/include/ndb_exec.inc;
+
+echo MYSQLD 
+let $ndb_exec_command= $MYSQLD 
+let $ndb_exec_select= REGEXP_LIKE(output_line,
+                 '^(ndbcluster|ndbinfo|ndb-transid-mysql-connection-map) .*');
+let $ndb_exec_project= output_line;
+source suite/ndb/include/ndb_exec.inc;
+
+echo MYSQLD 
+let $ndb_exec_command= $MYSQLD 
+                               
+let $ndb_exec_select= REGEXP_LIKE(output_line,
+                 '^(ndbcluster|ndbinfo|ndb-transid-mysql-connection-map) .*');
+let $ndb_exec_project= output_line;
+source suite/ndb/include/ndb_exec.inc;
+
+echo MYSQLD 
+                            
+let $ndb_exec_command= $MYSQLD 
+                       
+let $ndb_exec_select= REGEXP_LIKE(output_line,
+                 '^(ndbcluster|ndbinfo|ndb-transid-mysql-connection-map) .*');
+let $ndb_exec_project= output_line;
+source suite/ndb/include/ndb_exec.inc;

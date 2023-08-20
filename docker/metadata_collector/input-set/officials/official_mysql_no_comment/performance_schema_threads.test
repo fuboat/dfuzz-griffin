@@ -1,0 +1,59 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+CREATE USER 'user_on_localhost'@localhost;
+CREATE USER 'user_on_127_0_0_1'@127.0.0.1;
+
+GRANT SELECT ON *.* TO 'user_on_localhost'@localhost;
+GRANT SELECT ON *.* TO 'user_on_127_0_0_1'@127.0.0.1;
+
+
+
+exec $MYSQLXTEST 
+                 -v%ARG_USER%=x_root -v%ARG_PASS%= -v%ARG_HOST%=localhost -v%ARG_DB%=performance_schema
+                 2>&1;
+
+exec $MYSQLXTEST 
+                 -v%ARG_USER%=user_on_127_0_0_1 -v%ARG_PASS%= -v%ARG_HOST%=localhost -v%ARG_DB%=mysql
+                 2>&1;
+
+exec $MYSQLXTEST 
+                 -v%ARG_USER%=user_on_localhost -v%ARG_PASS%= -v%ARG_HOST%=localhost -v%ARG_DB%=sys
+                 2>&1;
+
+
+
+
+DROP USER 'user_on_localhost'@localhost;
+DROP USER 'user_on_127_0_0_1'@127.0.0.1;
+

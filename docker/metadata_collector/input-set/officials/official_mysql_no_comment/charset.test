@@ -1,0 +1,84 @@
+
+
+
+
+
+
+
+
+
+
+set @@session.end_markers_in_json=on;
+set @@session.optimizer_trace="enabled=on";
+create table t1(a int);
+insert into t1 values(1);
+
+
+
+set names latin1;
+
+
+
+
+
+
+explain select 'ÁÂÃÄÅ', _latin1'ÁÂÃÄÅ' from t1 limit 1;
+
+select (@query:=QUERY)+NULL, (@trace:=TRACE)+NULL from information_schema.OPTIMIZER_TRACE;
+
+select @query, @trace;
+
+
+
+set names utf8;
+select @query, @trace;
+
+
+
+set names latin1;
+create view v1 as select 'ÁÂÃÄÅ' as col from t1 limit 1;
+select * from v1 where v1.col = 'ÁÂÃÄÅ';
+
+select (@query:=QUERY)+NULL, (@trace:=TRACE)+NULL from information_schema.OPTIMIZER_TRACE;
+
+set names utf8;
+select @query, @trace;
+
+drop table t1;
+drop view v1;
+
+
+
+set names latin1;
+create table t1(c char(4) primary key) charset latin1;
+insert into t1 values ('aaa'), ('ÁÂÃÄ');
+select * from t1 where c < 'ÁÂÃÄÅ';
+
+select (@query:=QUERY)+NULL, (@trace:=TRACE)+NULL from information_schema.OPTIMIZER_TRACE;
+
+set names utf8;
+select @query, @trace;
+drop table t1;
+
+
+create table `t
+1	a`(`col
+1	a` int, index `index
+1	a` (`col
+1	a`));
+insert into `t
+1	a` values(2),(3);
+create view `v
+1	a` as select * from `t
+1	a`;
+select `col
+1	a` from `v
+1	a` where `col
+1	a` < 6;
+select query, trace from information_schema.OPTIMIZER_TRACE;
+drop table `t
+1	a`;
+drop view `v
+1	a`;
+
+set optimizer_trace=default;

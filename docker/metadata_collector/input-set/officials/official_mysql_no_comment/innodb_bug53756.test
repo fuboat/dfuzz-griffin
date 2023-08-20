@@ -1,0 +1,184 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS bug_53756 ;
+
+
+
+
+
+CREATE TABLE bug_53756 (pk INT, c1 INT) ENGINE=InnoDB;
+ALTER TABLE bug_53756 ADD PRIMARY KEY (pk);
+INSERT INTO bug_53756 VALUES(1, 11), (2, 22), (3, 33), (4, 44);
+
+
+
+
+
+
+SET GLOBAL TRANSACTION ISOLATION LEVEL READ COMMITTED;
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+COMMIT;
+
+
+
+START TRANSACTION;
+SELECT @@transaction_isolation;
+SELECT * FROM bug_53756;
+
+
+
+
+START TRANSACTION;
+SELECT @@transaction_isolation;
+DELETE FROM bug_53756 WHERE pk=1;
+
+
+
+
+START TRANSACTION;
+SELECT @@transaction_isolation;
+DELETE FROM bug_53756 WHERE pk=2;
+
+
+
+
+START TRANSACTION;
+SELECT @@transaction_isolation;
+UPDATE bug_53756 SET c1=77 WHERE pk=3;
+
+
+
+
+START TRANSACTION;
+SELECT @@transaction_isolation;
+UPDATE bug_53756 SET c1=88 WHERE pk=4;
+
+
+
+
+START TRANSACTION;
+SELECT @@transaction_isolation;
+INSERT INTO bug_53756 VALUES(5, 55);
+
+
+
+
+START TRANSACTION;
+SELECT @@transaction_isolation;
+INSERT INTO bug_53756 VALUES(6, 66);
+
+
+
+
+COMMIT;
+
+
+
+
+COMMIT;
+
+
+
+
+ROLLBACK;
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM bug_53756;
+
+
+
+
+
+
+
+
+
+
+
+START TRANSACTION;
+INSERT INTO bug_53756 VALUES (666,666);
+
+
+SET SESSION debug="+d,crash_commit_before";
+
+
+
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM bug_53756;
+
+
+
+DROP TABLE bug_53756;
+
+
+eval SET GLOBAL transaction_isolation= '$global_isolation';
+eval SET SESSION transaction_isolation= '$session_isolation';
+
+

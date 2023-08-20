@@ -1,0 +1,51 @@
+INSTALL COMPONENT "file://component_test_host_application_signal";
+
+let $log_error_= `SELECT @@GLOBAL.log_error`;
+if($log_error_ == "stderr")
+{
+  let $log_error_ = $MYSQLTEST_VARDIR/log/mysqld.1.err;
+}
+let SEARCH_FILE=$log_error_;
+
+
+SELECT test_shutdown_signal(2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN=Received SHUTDOWN from user .internal signal component service;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN=Received SHUTDOWN from user .internal signal component service;
+
+
+
+
+
+
+
+UNINSTALL COMPONENT "file://component_test_host_application_signal";

@@ -1,0 +1,127 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+SET @@GLOBAL.DEBUG= '+d, disable_gtid_background_persister';
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT) Engine=InnoDB;
+CREATE TABLE t2 (c1 INT) Engine=InnoDB;
+
+
+SET @free_intervals_mutex_before= (
+  SELECT COUNT_STAR
+  FROM performance_schema.events_waits_summary_global_by_event_name WHERE
+  EVENT_NAME='wait/synch/mutex/sql/Gtid_set::gtid_executed::free_intervals_mutex');
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='reached_finish_commit SIGNAL go_con2 WAIT_FOR go_con1';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR go_con2';
+
+
+INSERT INTO t2 VALUES (2);
+
+
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR signal_leaving_finish_commit';
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now SIGNAL go_con1';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @free_intervals_mutex_after= (
+  SELECT COUNT_STAR
+  FROM performance_schema.events_waits_summary_global_by_event_name WHERE
+  EVENT_NAME='wait/synch/mutex/sql/Gtid_set::gtid_executed::free_intervals_mutex');
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d, disable_gtid_background_persister';
+
+DROP TABLE t1, t2;
+RESET MASTER;

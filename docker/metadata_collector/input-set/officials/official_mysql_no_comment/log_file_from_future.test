@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+
+let MYSQLD_DATADIR = `select @@datadir`;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG = '+d,syncpoint_log_before_file_marked_as_full';
+
+SET DEBUG_SYNC = 'now WAIT_FOR reached_log_before_file_marked_as_full';
+
+let REDO_PERL_OUT_FILE = $MYSQLTEST_VARDIR/log/perl_out.inc;
+
+perl;
+    require 'include/ib_redo_log_files.inc';
+    my $fpath = '';
+    for my $f (log_get_non_tmp_files()) {
+        $fpath = $f;
+    }
+    open my $fh, '+>', $ENV{'REDO_PERL_OUT_FILE'} or die "open failed: $!\n";
+    syswrite($fh, "let REDO_FILE=$fpath;\n") > 0 or die "write failed: $!\n";
+    close $fh or die "close failed: $!\n";
+EOF
+
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/mysqld.1.err;
+
+
+
+let SEARCH_PATTERN=Marked the current redo log file .* as incomplete;
+
+
+let MYSQLD_DATADIR =;
+
+
+SET DEBUG_SYNC = 'RESET';
+

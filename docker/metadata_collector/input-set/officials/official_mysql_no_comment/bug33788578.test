@@ -1,0 +1,366 @@
+
+
+
+
+
+
+CREATE TABLE t1_redundant (a TEXT) ENGINE=INNODB, ROW_FORMAT=REDUNDANT;
+INSERT INTO t1_redundant (a) VALUES ('foo');
+
+
+
+
+
+
+
+CREATE TABLE t1_compact (a TEXT) ENGINE=INNODB, ROW_FORMAT=COMPACT;
+INSERT INTO t1_compact (a) VALUES ('foo');
+
+
+
+
+
+
+
+CREATE TABLE t1_dynamic (a TEXT) ENGINE=INNODB, ROW_FORMAT=DYNAMIC;
+INSERT INTO t1_dynamic (a) VALUES ('foo');
+
+
+
+
+
+
+
+
+CREATE TABLE t1_redundant (a TEXT) ENGINE=INNODB, ROW_FORMAT=REDUNDANT;
+INSERT INTO t1_redundant VALUES ('foo');
+ALTER TABLE t1_redundant ADD COLUMN col INT DEFAULT 20, ALGORITHM=INSTANT;
+INSERT INTO t1_redundant VALUES ('row2', 22);
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1_compact (a TEXT) ENGINE=INNODB, ROW_FORMAT=COMPACT;
+INSERT INTO t1_compact VALUES ('foo');
+ALTER TABLE t1_compact ADD COLUMN col INT DEFAULT 20, ALGORITHM=INSTANT;
+INSERT INTO t1_compact VALUES ('row2', 22);
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1_dynamic (a TEXT) ENGINE=INNODB, ROW_FORMAT=DYNAMIC;
+INSERT INTO t1_dynamic VALUES ('foo');
+ALTER TABLE t1_dynamic ADD COLUMN col INT DEFAULT 20, ALGORITHM=INSTANT;
+INSERT INTO t1_dynamic VALUES ('row2', 22);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $DATADIR = $MYSQL_TMP_DIR/data;
+
+
+
+
+
+
+
+SHOW TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM t4_redundant;
+SHOW CREATE TABLE t4_redundant;
+CHECK TABLE t4_redundant;
+
+connect (con1,localhost,root,,);
+
+connection con1;
+SET DEBUG_SYNC='innodb_inplace_alter_table_enter SIGNAL update_now WAIT_FOR update_done';
+send;
+ALTER TABLE t4_redundant ADD PRIMARY KEY (c3);
+
+connection default;
+SET DEBUG_SYNC='now WAIT_FOR update_now';
+
+SELECT * FROM t4_redundant;
+SHOW CREATE TABLE t4_redundant;
+CHECK TABLE t4_redundant;
+
+UPDATE t4_redundant SET c2 = 2222;
+
+SELECT * FROM t4_redundant;
+SHOW CREATE TABLE t4_redundant;
+CHECK TABLE t4_redundant;
+
+SET DEBUG_SYNC='now SIGNAL update_done';
+
+connection con1;
+reap;
+
+connection default;
+disconnect con1;
+
+SELECT * FROM t4_redundant;
+SHOW CREATE TABLE t4_redundant;
+CHECK TABLE t4_redundant;
+
+DROP TABLE t4_redundant;
+
+
+
+CREATE TABLE t5_redundant (c1 TEXT, c2 INT DEFAULT 20, c3 INT NOT NULL) ROW_FORMAT=REDUNDANT, ENGINE=INNODB;
+
+INSERT INTO t5_redundant VALUES ("row1", 2, 3);
+INSERT INTO t5_redundant (c1, c3) VALUES ("row2", 33);
+
+ALTER TABLE t5_redundant ADD COLUMN c4 INT NOT NULL DEFAULT 40, ALGORITHM=INSTANT;
+
+SELECT * FROM t5_redundant;
+SHOW CREATE TABLE t5_redundant;
+CHECK TABLE t5_redundant;
+
+connect (con1,localhost,root,,);
+
+connection con1;
+SET DEBUG_SYNC='innodb_inplace_alter_table_enter SIGNAL update_now WAIT_FOR update_done';
+send;
+ALTER TABLE t5_redundant ADD PRIMARY KEY (c3);
+
+connection default;
+SET DEBUG_SYNC='now WAIT_FOR update_now';
+
+SELECT * FROM t5_redundant;
+SHOW CREATE TABLE t5_redundant;
+CHECK TABLE t5_redundant;
+
+UPDATE t5_redundant SET c2 = 2222;
+
+SELECT * FROM t5_redundant;
+SHOW CREATE TABLE t5_redundant;
+CHECK TABLE t5_redundant;
+
+SET DEBUG_SYNC='now SIGNAL update_done';
+
+connection con1;
+reap;
+
+connection default;
+disconnect con1;
+
+SELECT * FROM t5_redundant;
+SHOW CREATE TABLE t5_redundant;
+CHECK TABLE t5_redundant;
+
+DROP TABLE t5_redundant;
+
+
+
+CREATE TABLE t6_redundant (c1 TEXT, c2 INT DEFAULT 20, c3 INT NOT NULL) ROW_FORMAT=REDUNDANT, ENGINE=INNODB;
+
+ALTER TABLE t6_redundant ADD COLUMN c4 INT NOT NULL DEFAULT 40, ALGORITHM=INSTANT;
+
+INSERT INTO t6_redundant VALUES ("row1", 2, 3, 4);
+INSERT INTO t6_redundant (c1, c3) VALUES ("row2", 33);
+
+SELECT * FROM t6_redundant;
+SHOW CREATE TABLE t6_redundant;
+CHECK TABLE t6_redundant;
+
+connect (con1,localhost,root,,);
+
+connection con1;
+SET DEBUG_SYNC='innodb_inplace_alter_table_enter SIGNAL update_now WAIT_FOR update_done';
+send;
+ALTER TABLE t6_redundant ADD PRIMARY KEY (c3);
+
+connection default;
+SET DEBUG_SYNC='now WAIT_FOR update_now';
+
+SELECT * FROM t6_redundant;
+SHOW CREATE TABLE t6_redundant;
+CHECK TABLE t6_redundant;
+
+UPDATE t6_redundant SET c2 = 2222;
+
+SELECT * FROM t6_redundant;
+SHOW CREATE TABLE t6_redundant;
+CHECK TABLE t6_redundant;
+
+SET DEBUG_SYNC='now SIGNAL update_done';
+
+connection con1;
+reap;
+
+connection default;
+disconnect con1;
+
+SELECT * FROM t6_redundant;
+SHOW CREATE TABLE t6_redundant;
+CHECK TABLE t6_redundant;
+
+DROP TABLE t6_redundant;
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters =;
+
+
+

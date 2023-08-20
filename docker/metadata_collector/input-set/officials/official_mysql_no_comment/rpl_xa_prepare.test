@@ -1,0 +1,197 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT);
+CREATE TABLE t2 (c1 INT);
+
+FLUSH RELAY LOGS;
+CALL mtr.add_suppression("@@SESSION.GTID_NEXT cannot be set to ANONYMOUS when @@GLOBAL.GTID_MODE = ON");
+CALL mtr.add_suppression("When @@SESSION.GTID_NEXT is set to a GTID, you must explicitly set it to a different value after a COMMIT or ROLLBACK");
+CALL mtr.add_suppression("Cannot execute the current event group");
+CALL mtr.add_suppression("The slave coordinator and worker threads are stopped");
+CALL mtr.add_suppression("Error writing relay log configuration.*");
+CALL mtr.add_suppression("Error reading relay log event for channel.*");
+
+
+
+
+
+
+
+XA START 'trx1';
+
+INSERT INTO t1 VALUES (1);
+INSERT INTO t2 VALUES (1);
+
+XA END 'trx1';
+XA PREPARE 'trx1';
+XA COMMIT 'trx1';
+
+
+
+
+
+
+
+
+
+if (`SELECT @@BINLOG_FORMAT != 'STATEMENT'`)
+{
+  
+}
+if (`SELECT @@BINLOG_FORMAT = 'STATEMENT'`)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO RELAY_LOG_FILE='slave-relay-bin.000005', RELAY_LOG_POS=4;
+START REPLICA SQL_THREAD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ALTER TABLE t1 engine=MyISAM;
+
+
+START REPLICA SQL_THREAD UNTIL SQL_AFTER_MTS_GAPS;
+
+CHANGE REPLICATION SOURCE TO RELAY_LOG_FILE='slave-relay-bin.000004', RELAY_LOG_POS=4;
+START REPLICA SQL_THREAD;
+
+
+
+
+
+
+ALTER TABLE t1 engine=Innodb;
+DELETE FROM t1;
+RESET MASTER;
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO RELAY_LOG_FILE='slave-relay-bin.000004', RELAY_LOG_POS=4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO RELAY_LOG_FILE='slave-relay-bin.000004', RELAY_LOG_POS=4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1, t2;
+CALL mtr.add_suppression("Statement is unsafe because it is being used inside a XA transaction");
+

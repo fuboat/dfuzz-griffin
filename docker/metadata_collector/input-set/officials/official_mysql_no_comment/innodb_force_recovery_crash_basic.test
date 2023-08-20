@@ -1,0 +1,29 @@
+
+
+
+
+
+select @@global.innodb_force_recovery_crash in (0, 1);
+select @@global.innodb_force_recovery_crash;
+
+select @@session.innodb_force_recovery_crash;
+show global variables like 'innodb_force_recovery_crash';
+show session variables like 'innodb_force_recovery_crash';
+
+select * from performance_schema.global_variables where variable_name='innodb_force_recovery_crash';
+select * from performance_schema.session_variables where variable_name='innodb_force_recovery_crash';
+
+
+
+
+
+set global innodb_force_recovery_crash=1;
+
+set global innodb_force_recovery_crash=0;
+select @@global.innodb_force_recovery_crash;
+
+set session innodb_force_recovery_crash='some';
+
+set @@session.innodb_force_recovery_crash='some';
+
+set global innodb_force_recovery_crash='some';

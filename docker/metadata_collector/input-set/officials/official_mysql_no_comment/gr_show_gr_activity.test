@@ -1,0 +1,94 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+CREATE TABLE test.t1 (a INT PRIMARY KEY);
+
+
+while($i)
+{
+    
+    
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $field= State;
+let $condition= = 'Source has sent all binlog to replica; waiting for more updates';
+
+
+
+
+
+
+
+
+
+
+let $show_statement= SHOW PROCESSLIST;
+let $field= State;
+let $condition= = 'Replica has read all relay log; waiting for more updates';
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+DROP TABLE test.t1;
+
+SET DEBUG_SYNC= 'RESET';
+
+

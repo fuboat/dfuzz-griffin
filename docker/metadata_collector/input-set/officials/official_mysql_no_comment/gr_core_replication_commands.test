@@ -1,0 +1,287 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("'It is not possible to ensure the proper order when logging the view change log event.'");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("'It is not possible to ensure the proper order when logging the view change log event.'");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+CREATE TABLE test.t1 ( a int primary key);
+
+
+
+while($i)
+{
+    
+    
+}
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$group_replication_group_name:1-103');
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$group_replication_group_name:1-120',5);
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Error while sending message in the group replication incremental recovery process");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT COUNT(*)=1 FROM performance_schema.replication_connection_status WHERE channel_name='group_replication_recovery' AND service_state='ON' AND source_uuid='$server2_uuid'`)
+{
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE test.t2 ( a int primary key);
+
+
+
+
+while($i)
+{
+    
+    
+}
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SELECT WAIT_UNTIL_SQL_THREAD_AFTER_GTIDS("$group_replication_group_name:126", 20, "group_replication_recovery");
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$group_replication_group_name:1-136',10);
+
+
+
+
+
+
+
+
+
+eval SELECT WAIT_UNTIL_SQL_THREAD_AFTER_GTIDS("$group_replication_group_name:1-155", 0, "group_replication_recovery");
+
+
+
+
+eval SELECT WAIT_UNTIL_SQL_THREAD_AFTER_GTIDS("$group_replication_group_name:1-155", 10, "group_replication_applier");
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+
+let $wait_condition=
+  SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+
+
+
+SET DEBUG_SYNC= 'RESET';
+DROP TABLE test.t1;
+DROP TABLE test.t2;
+
+
+
+
+
+

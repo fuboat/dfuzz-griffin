@@ -1,0 +1,23 @@
+
+SET @sql := "CREATE TABLE test.t1 (i INT)";
+CALL sys.execute_prepared_stmt(@sql);
+
+SHOW CREATE TABLE test.t1;
+
+SET @sql := CONCAT('INSERT INTO test.t1 VALUES (', 1, ')');
+CALL sys.execute_prepared_stmt(@sql);
+
+SELECT * FROM test.t1;
+
+SET @sql := "DROP TABLE test.t1";
+CALL sys.execute_prepared_stmt(@sql);
+
+SHOW TABLES;
+
+SET @sql = NULL;
+
+
+
+CALL sys.execute_prepared_stmt(NULL);
+
+CALL sys.execute_prepared_stmt('foo');

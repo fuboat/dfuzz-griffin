@@ -1,0 +1,182 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.automatic_sp_privileges;
+SELECT @start_value;
+
+
+
+
+
+
+SET @@global.automatic_sp_privileges = 0;
+SET @@global.automatic_sp_privileges = DEFAULT;
+SELECT @@global.automatic_sp_privileges;
+
+
+
+
+
+
+
+SET @@global.automatic_sp_privileges = @start_value;
+SELECT @@global.automatic_sp_privileges = TRUE;
+
+
+
+
+
+
+
+SET @@global.automatic_sp_privileges = 0;
+SELECT @@global.automatic_sp_privileges;
+SET @@global.automatic_sp_privileges = 1;
+SELECT @@global.automatic_sp_privileges;
+
+
+
+
+
+
+
+SET @@global.automatic_sp_privileges = 2;
+
+SET @@global.automatic_sp_privileges = -1;
+
+SET @@global.automatic_sp_privileges = TRUEF;
+
+SET @@global.automatic_sp_privileges = TRUE_F;
+
+SET @@global.automatic_sp_privileges = FALSE0;
+
+SET @@global.automatic_sp_privileges = OON;
+
+SET @@global.automatic_sp_privileges = ONN;
+
+SET @@global.automatic_sp_privileges = OOFF;
+
+SET @@global.automatic_sp_privileges = 0FF;
+
+SET @@global.automatic_sp_privileges = ' ';
+
+SET @@global.automatic_sp_privileges = " ";
+
+SET @@global.automatic_sp_privileges = '';
+
+
+
+
+
+
+
+
+SET @@session.automatic_sp_privileges = 1;
+
+SELECT @@session.automatic_sp_privileges;
+
+
+
+
+
+
+
+
+SELECT IF(@@global.automatic_sp_privileges, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='automatic_sp_privileges';
+
+
+
+
+
+
+
+SET @@global.automatic_sp_privileges = OFF;
+SELECT @@global.automatic_sp_privileges;
+SET @@global.automatic_sp_privileges = ON;
+SELECT @@global.automatic_sp_privileges;
+
+
+
+
+
+
+SET @@global.automatic_sp_privileges = TRUE;
+SELECT @@global.automatic_sp_privileges;
+SET @@global.automatic_sp_privileges = FALSE;
+SELECT @@global.automatic_sp_privileges;
+
+
+
+
+
+
+
+SET @@global.automatic_sp_privileges = 1;
+SELECT @@automatic_sp_privileges = @@global.automatic_sp_privileges;
+
+
+
+
+
+
+SET automatic_sp_privileges = 1;
+
+SET local.automatic_sp_privileges = 1;
+
+SELECT local.automatic_sp_privileges;
+
+SET global.automatic_sp_privileges = 1;
+
+SELECT global.automatic_sp_privileges;
+
+SELECT automatic_sp_privileges;
+
+SELECT @@session.automatic_sp_privileges;
+
+
+
+
+
+
+
+SET @@global.automatic_sp_privileges = @start_value;
+SELECT @@global.automatic_sp_privileges;
+
+
+
+
+

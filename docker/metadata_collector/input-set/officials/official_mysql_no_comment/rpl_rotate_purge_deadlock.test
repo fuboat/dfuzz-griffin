@@ -1,0 +1,104 @@
+
+
+
+
+
+
+source include/have_debug_sync.inc;
+source include/have_binlog_format_row.inc;
+source include/master-slave.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+source include/show_binary_logs.inc;
+create table t1 (f text) engine=innodb;
+SET DEBUG_SYNC = 'at_purge_logs_before_date WAIT_FOR rotated';
+send insert into t1 set f=repeat('a', 4096);
+
+connection master1;
+
+let $wait_condition=
+  SELECT COUNT(*) = 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+    WHERE STATE like "debug sync point: at_purge_logs_before_date%";
+
+
+
+source include/show_binary_logs.inc;
+
+insert into t1 set f=repeat('b', 4096);
+
+
+source include/show_binary_logs.inc;
+
+SET DEBUG_SYNC = 'now SIGNAL rotated';
+
+
+SET DEBUG_SYNC = 'RESET';
+
+
+connection master;
+reap;
+SET DEBUG_SYNC = 'RESET';
+
+
+
+
+
+
+
+
+connection master;
+SET DEBUG_SYNC = 'at_purge_logs_before_date WAIT_FOR rotated';
+send insert into t1 set f=repeat('b', 4096);
+
+connection master1;
+
+
+let $wait_condition=
+  SELECT COUNT(*) = 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+    WHERE STATE like "debug sync point: at_purge_logs_before_date%";
+
+
+
+let $_tid= `select id from information_schema.processlist where command like 'Binlog Dump%' limit 1`;
+
+eval kill query $_tid;
+
+
+
+
+
+
+let $wait_condition=
+  SELECT COUNT(*) = 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+    WHERE command like 'Binlog Dump%' and STATE like "Source has sent all binlog to replica%";
+
+
+SET DEBUG_SYNC = 'now SIGNAL rotated';
+
+
+SET DEBUG_SYNC = 'RESET';
+
+connection master;
+reap;
+SET DEBUG_SYNC = 'RESET';
+drop table t1;
+
+
+
+

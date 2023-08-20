@@ -1,0 +1,83 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @save.time_zone= @@time_zone;
+SET time_zone='UTC';
+
+
+
+
+RENAME TABLE mysql.time_zone TO mysql.time_zone_bkup;
+
+
+
+
+CREATE DATABASE IF NOT EXISTS db1;
+
+
+
+CREATE USER u1 IDENTIFIED BY 'Root@123';
+
+
+
+
+call mtr.add_suppression("Slave SQL for channel '': ... The slave coordinator and worker threads are stopped.*");
+call mtr.add_suppression("Slave SQL for channel '':.*failed executing transaction.*");
+call mtr.add_suppression("Slave SQL for channel '': Error 'Table 'mysql.time_zone' doesn't exist' on query.*");
+call mtr.add_suppression("Slave: Unknown or incorrect time zone: 'UTC'.*");
+
+
+START REPLICA SQL_THREAD;
+
+
+
+
+
+
+
+
+
+RESET REPLICA ALL;
+
+
+RENAME TABLE mysql.time_zone_bkup TO mysql.time_zone;
+
+
+
+DROP USER u1;
+DROP DATABASE db1;
+set time_zone= @save.time_zone;
+
+

@@ -1,0 +1,201 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @debug_saved_s1= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= '+d,group_replication_compatibility_higher_patch_version';
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+SET @debug_saved_s2= @@GLOBAL.DEBUG;
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_compatibility_higher_minor_version';
+
+SET session sql_log_bin=0;
+call mtr.add_suppression("Member version is read compatible with the group.");
+SET session sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET session sql_log_bin=0;
+call mtr.add_suppression("Member version is incompatible with the group");
+call mtr.add_suppression("Member version is read compatible with the group.");
+SET session sql_log_bin=1;
+
+
+
+START GROUP_REPLICATION;
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_compatibility_higher_major_version';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @debug_saved_s4= @@GLOBAL.DEBUG;
+
+SET session sql_log_bin=0;
+call mtr.add_suppression("Member version is read compatible with the group.");
+SET session sql_log_bin=1;
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_compatibility_higher_minor_version';
+SET GLOBAL group_replication_group_name= "8a1da670-05fa-11e5-b939-0800200c9a66";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+SET session sql_log_bin=0;
+call mtr.add_suppression("Member version is incompatible with the group");
+SET session sql_log_bin=1;
+
+SET @@GLOBAL.DEBUG= @debug_save_s1;
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save_s2;
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save_s3;
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save_s4;
+
+
+
+

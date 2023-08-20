@@ -1,0 +1,71 @@
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+
+
+
+
+
+SELECT PLUGIN_NAME, PLUGIN_TYPE, PLUGIN_VERSION, PLUGIN_TYPE_VERSION
+FROM information_schema.plugins
+WHERE plugin_name LIKE 'ddl_rewriter';
+
+
+
+SELECT PLUGIN_NAME, PLUGIN_TYPE, PLUGIN_VERSION, PLUGIN_TYPE_VERSION
+FROM information_schema.plugins
+WHERE plugin_name LIKE 'ddl_rewriter';
+
+connection master;
+
+
+
+
+
+CREATE SCHEMA mysqltest_ddl_rewriter;
+USE mysqltest_ddl_rewriter;
+CREATE TABLE t1(i int) DATA DIRECTORY = '/tmp';
+CREATE TABLE t2(i int) INDEX DIRECTORY = '/tmp';
+CREATE TABLE t3(i int) ENCRYPTION = 'n';
+
+
+
+
+
+
+SHOW CREATE TABLE t1;
+SHOW CREATE TABLE t2;
+SHOW CREATE TABLE t3;
+
+
+
+
+
+
+
+USE mysqltest_ddl_rewriter;
+SHOW CREATE TABLE t1;
+SHOW CREATE TABLE t2;
+SHOW CREATE TABLE t3;
+
+
+
+
+
+
+connection master;
+DROP SCHEMA mysqltest_ddl_rewriter;
+UNINSTALL PLUGIN ddl_rewriter;
+
+
+
+

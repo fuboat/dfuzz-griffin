@@ -1,0 +1,107 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Transaction cannot be executed while Group Replication is stopping.");
+call mtr.add_suppression("Run function 'before_commit' in plugin 'group_replication' failed");
+SET SESSION sql_log_bin= 1;
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY);
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save;
+SET @@GLOBAL.DEBUG= 'd,group_replication_after_recovery_module_terminated';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.termination_continue";
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+

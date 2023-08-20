@@ -1,0 +1,93 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.bind_address);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.bind_address=1;
+
+
+SELECT COUNT(@@GLOBAL.bind_address);
+
+
+
+
+
+
+
+
+
+
+
+SELECT VARIABLE_VALUE = ''
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='bind_address';
+
+
+
+SELECT COUNT(@@GLOBAL.bind_address);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='bind_address';
+
+
+
+
+
+
+
+
+
+SELECT @@bind_address is NULL AND @@GLOBAL.bind_address is NULL;
+
+
+SELECT @@bind_address is NOT NULL AND @@GLOBAL.bind_address is NOT NULL;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@bind_address);
+
+
+
+SELECT COUNT(@@local.bind_address);
+
+
+
+SELECT COUNT(@@SESSION.bind_address);
+
+
+SELECT COUNT(@@GLOBAL.bind_address);
+
+
+
+SELECT bind_address;
+
+
+

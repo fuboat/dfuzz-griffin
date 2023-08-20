@@ -1,0 +1,137 @@
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is disabled. All data could be lost in case of a server crash");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is enabled. Data is now safe and can be recovered in case of a server crash.");
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'fil_ibd_created_space SIGNAL start_clone WAIT_FOR resume_ddl_1';
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_clone';
+SET DEBUG_SYNC = 'clone_begin_wait_ddl SIGNAL start_ddl_1 WAIT_FOR resume_clone_1';
+SET DEBUG_SYNC = 'clone_file_copy SIGNAL start_ddl_2 WAIT_FOR resume_clone_2';
+
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl_1';
+SET DEBUG_SYNC = 'clone_notify_ddl_before_state_block SIGNAL resume_ddl_1';
+
+
+
+
+
+
+SET DEBUG_SYNC= 'now SIGNAL resume_clone_1';
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl_2';
+
+
+
+
+
+
+
+
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+INSERT INTO t1 values(10), (20), (30);
+SELECT * FROM t1 ORDER BY col1;
+
+
+
+ALTER TABLE t1 DISCARD TABLESPACE;
+
+
+
+ALTER TABLE t1 IMPORT TABLESPACE;
+
+
+
+
+SET DEBUG_SYNC= 'now SIGNAL resume_clone_2';
+
+connection default;
+
+
+
+
+
+SET DEBUG_SYNC = 'RESET';
+DROP TABLE t2;
+
+
+SET GLOBAL DEBUG = '+d,clone_ddl_error_abort';
+
+SET DEBUG_SYNC = 'clone_file_copy SIGNAL start_ddl WAIT_FOR resume_clone';
+
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_ddl';
+SET DEBUG_SYNC = 'clone_notify_ddl_before_state_block SIGNAL resume_clone';
+
+CREATE TABLE t2(col1 int);
+INSERT INTO t2 VALUES(10), (20), (30);
+SELECT * FROM t2 ORDER BY col1;
+
+connection default;
+
+
+
+
+SET GLOBAL DEBUG = '-d,clone_ddl_error_abort';
+
+
+SET DEBUG_SYNC = 'RESET';
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+connection default;
+
+
+disconnect con1;
+SET DEBUG_SYNC = 'RESET';
+
+
+
+UNINSTALL PLUGIN clone;
+
+
+
+
+
+
+
+UNINSTALL PLUGIN clone;

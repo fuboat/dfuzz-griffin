@@ -1,0 +1,407 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET debug = '+d,skip_dd_table_access_check';
+
+
+let $expected_system_view_count = 44;
+
+
+
+
+
+let $I_S_view_names = test.I_S_view_names;
+
+eval CREATE TABLE $I_S_view_names (name VARCHAR(64) PRIMARY KEY);
+
+
+
+
+
+
+
+
+let $current_i_s_version = `SELECT SUBSTRING_INDEX(
+                            SUBSTRING_INDEX(SUBSTRING(properties,
+                            LOCATE('IS_VERSION', properties), 30), ';', 1)
+                           , '=', -1) AS I_S_VERSION
+                      FROM mysql.dd_properties`;
+
+
+let $current_mysqld_version = `SELECT SUBSTRING_INDEX(
+                            SUBSTRING_INDEX(SUBSTRING(properties,
+                            LOCATE('MYSQLD_VERSION', properties), 30), ';', 1)
+                           , '=', -1) AS MYSQLD_VERSION
+                      FROM mysql.dd_properties`;
+
+
+let $value = `SELECT $current_i_s_version > $current_mysqld_version`;
+if ($value) {
+  echo Error: I_S_VERSION ($current_i_s_version) version found in
+    sql/dd/info_schema/metadata.h is greater than MYSQLD_VERSION
+    ($current_i_s_version). I_S_VERSION should be <= MYSQLD_VERSION.;
+  die;
+}
+
+
+
+CREATE TABLE I_S_check_table (id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+   t TEXT NOT NULL,
+   row_hash VARCHAR(64) DEFAULT NULL);
+
+
+
+
+
+
+
+
+
+
+let $system_view_count_in_dd = `SELECT count(id) FROM mysql.tables
+  WHERE type = 'SYSTEM VIEW' AND CHAR_LENGTH(view_definition_utf8)>0 AND
+  name IN (SELECT name FROM $I_S_view_names)`;
+let $assert_cond = "$system_view_count_in_dd" = "$expected_system_view_count";
+
+
+
+
+
+let $actual_system_view_count = `SELECT COUNT(*) from I_S_check_table`;
+let $assert_cond = "$actual_system_view_count" = "$expected_system_view_count";
+
+
+
+
+INSERT INTO I_S_check_table(t)
+  SELECT CONCAT(id, '-', catalog_id, '-',
+    name, '-', default_collation_id, '-',
+    IFNULL(options, 'NULL'))
+  FROM mysql.schemata
+  WHERE name = 'information_schema';
+
+
+let $I_S_view_ids = SELECT id FROM mysql.tables
+  WHERE type = 'SYSTEM VIEW' AND CHAR_LENGTH(view_definition_utf8)>0 AND
+  name IN (SELECT name FROM $I_S_view_names);
+
+
+eval INSERT INTO I_S_check_table(t)
+  SELECT CONCAT(name, '-', type, '-',
+    IFNULL(collation_id,'NULL'), '-',
+    comment, '-', hidden, '-',
+    view_check_option, '-',
+    view_is_updatable, '-',
+    view_algorithm, '-',
+    view_security_type, '-',
+    view_definer, '-',
+    view_client_collation_id, '-',
+    view_connection_collation_id, '-',
+    IFNULL(view_column_names,'NULL'))
+  FROM mysql.tables
+  WHERE id IN ($I_S_view_ids)
+  ORDER BY id;
+
+
+
+eval INSERT INTO I_S_check_table(t)
+  SELECT CONCAT(name, '-',
+    ordinal_position, '-', type, '-', is_nullable, '-',
+    IFNULL(is_zerofill, 'NULL'), '-',
+    IFNULL(is_unsigned, 'NULL'), '-',
+    IFNULL(char_length, 'NULL'), '-',
+    IFNULL(numeric_precision, 'NULL'), '-',
+    IFNULL(numeric_scale, 'NULL'), '-',
+    IFNULL(datetime_precision, 'NULL'), '-',
+    IFNULL(collation_id, 'NULL'), '-',
+    IFNULL(default_option, 'NULL'), '-',
+    IFNULL(update_option, 'NULL'), '-',
+    IFNULL(is_auto_increment, 'NULL'), '-',
+    comment, '-',
+    hidden, '-',
+    IFNULL(options, 'NULL'), '-',
+    IFNULL(se_private_data, 'NULL'))
+  FROM mysql.columns
+  WHERE table_id IN ($I_S_view_ids)
+  ORDER BY id;
+
+
+
+UPDATE I_S_check_table SET row_hash = SHA2(t, 256);
+
+
+
+SET @old_group_concat_max_len = @@group_concat_max_len;
+SET group_concat_max_len = 100000;
+
+CREATE TABLE whole_schema(row_checksums LONGTEXT, checksum VARCHAR(64));
+INSERT INTO whole_schema (row_checksums)
+  SELECT GROUP_CONCAT(row_hash ORDER BY id)
+    FROM I_S_check_table;
+UPDATE whole_schema SET checksum = SHA2(row_checksums, 256);
+
+let $assert_cond = "[SELECT LENGTH(row_checksums) FROM whole_schema]"
+                    < @@group_concat_max_len;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE I_S_published_schema(
+  mysqld_version VARCHAR(20),
+  i_s_version VARCHAR(20),
+  lctn BOOL,
+  checksum VARCHAR(64),
+  PRIMARY KEY (i_s_version, lctn));
+
+
+INSERT INTO I_S_published_schema (i_s_version, lctn, checksum)
+  VALUES ('80017', 0,
+    '172ff4fb1366414e3fb16c0175eefe861a493dab30d59e299f6186f4abc8d13a');
+INSERT INTO I_S_published_schema (i_s_version, lctn, checksum)
+  VALUES ('80017', 1,
+    '23dbc025dda0dfba52a9e9f09061290347c868735a01258396a55525e894b69b');
+INSERT INTO I_S_published_schema (i_s_version, lctn, checksum)
+  VALUES ('80018', 0,
+    'b0077c83e03d640dcf26fc717accd5081269ea7ff3e6c3282914380a1246c1af');
+INSERT INTO I_S_published_schema (i_s_version, lctn, checksum)
+  VALUES ('80018', 1,
+    'ca7b69e91a233bab7856f491e7dab6caff7f0fd4f56218ece438e95375ff2392');
+INSERT INTO I_S_published_schema (i_s_version, lctn, checksum)
+  VALUES ('80020', 0,
+    'e74c98084d3f83870cd69ec351542ac2bdfe18275fcee10ad4e4f27c35d2c150');
+INSERT INTO I_S_published_schema (i_s_version, lctn, checksum)
+  VALUES ('80020', 1,
+    '1223657a2f27ecdbea64f024eba5799275acd91fd23ef6696696ecf9f64161ec');
+INSERT INTO I_S_published_schema (i_s_version, lctn, checksum)
+  VALUES ('800201', 0,
+    'db2c2bdf36bc5fd81f7f888ab9706774921ff5160b0543936559855f27e8ea51');
+INSERT INTO I_S_published_schema (i_s_version, lctn, checksum)
+  VALUES ('800201', 1,
+    'b3cc231594350f18af9144d492687ca0c16a490b132096671a20b712ee19af76');
+INSERT INTO I_S_published_schema
+  VALUES ('80021', '80021', 0,
+    'be6f4d15dd5f5c817a9e589af721a23319d4e33e62093b00cb240e3fc84e68aa');
+INSERT INTO I_S_published_schema
+  VALUES ('80021', '80021', 1,
+    'b1359fbef2feecf8dfc688dc0716cea8686905aeee15a0115bcbfdbc0dc8f456');
+INSERT INTO I_S_published_schema
+  VALUES ('80022', '80022', 0,
+    '53555f72c6938d7a343d6b344900d52acf4ebe228bb0d70b30eb1ad1ab693a8d');
+INSERT INTO I_S_published_schema
+  VALUES ('80022', '80022', 1,
+    '6702af4a1d352b7c8a27280358b7fa95667c5b3e27d1a7f1e4ffbe791d00dffe');
+INSERT INTO I_S_published_schema
+  VALUES ('80023', '80023', 0,
+        '9c2b5a3a5d542a2408cdab784ecd704649656a4f6f623d12dd5f52d2a5e679f3');
+INSERT INTO I_S_published_schema
+  VALUES ('80023', '80023', 1,
+        'f9e66faba69fd615e14afc9f3253a488609909d9358fd9a79d04a612ba8b0e57');
+INSERT INTO I_S_published_schema
+  VALUES ('80029', '80029', 0,
+        'd8f5013771e8f2d28283159286ec85ec7a481724e3cfdda3c098b7cf2acd9a64');
+INSERT INTO I_S_published_schema
+  VALUES ('80029', '80029', 1,
+        '06bdff30a209ee9b41bf1b654048010e0ca67399ccca594600659816fb3ee036');  
+INSERT INTO I_S_published_schema
+  VALUES ('80030', '80030', 0,
+        'f2f9eac78a7fe69de079bd55831bb4451236c492a76f9195e43051db44e84510');  
+INSERT INTO I_S_published_schema
+  VALUES ('80030', '80030', 1,
+        '4399948df993b3a2084c4a6dd80d76e38b2ff874e68b7e33a16b907eeb090ff0');
+
+LET $checksum_version = `SELECT IF(ISNULL(mysqld_version), "0", i_s_version)
+                  FROM I_S_published_schema i RIGHT OUTER JOIN whole_schema w
+                  ON i.checksum = w.checksum`;
+
+
+
+let $value = `SELECT $checksum_version > $current_i_s_version`;
+if ($value) {
+  echo Error: The checksum in above INSERT is updated for I_S_VERSION
+    $checksum_version, but the version in sql/dd/info_schema/metadata.h
+    $current_i_s_version is different.;
+  die;
+}
+
+
+
+if ($checksum_version == "0") {
+  let $action = `SELECT IF(COUNT(*) > 0,
+                           "update_checksum", "insert_checksum") as ACTION
+                 FROM I_S_published_schema i
+                 WHERE i.mysqld_version = '$current_mysqld_version' AND
+                       i.i_s_version = '$current_mysqld_version'`;
+
+  
+  
+  let $bump_version = `SELECT $current_mysqld_version != $current_i_s_version`;
+  if ($bump_version == "1") {
+    echo Please increase the I_S_VERSION in sql/dd/info_schema/metadata.h
+         to $current_mysqld_version.;
+  }
+
+  if ($action == "update_checksum") {
+    echo The given checksum is a new change for I_S version
+      $current_mysqld_version. Please update the existing INSERT
+      command above as follows:;
+  }
+
+  if ($action == "insert_checksum") {
+    echo There is no known I_S version with the given checksum. Please
+         add a new INSERT command above as follows:;
+  }
+
+  let $whole_checksum = `SELECT checksum FROM whole_schema`;
+  let $lctn = `SELECT @@global.lower_case_file_system`;
+  echo "INSERT INTO I_S_published_schema
+         VALUES ('$current_mysqld_version', '$current_mysqld_version', $lctn,
+                 '$whole_checksum');";
+
+  echo Note: If you are working on patch that is pushed for more than one
+    source tree. e.g., to mysql-8.0 and mysql-trunk. Then there may be
+    cases where checksum would differ in both the tree based on development
+    state. Please take this into consideration.;
+
+  die Error: Please take suggested action below and re-run the test.;
+}
+
+
+if ($checksum_version != "0") {
+  echo The schema checksum corresponds to I_S version $checksum_version.;
+}
+
+
+
+
+
+let $assert_cond = "[SELECT COUNT(i_s_version)
+                       FROM I_S_published_schema i, whole_schema w
+                       WHERE i.checksum = w.checksum
+                       AND lctn = @@global.lower_case_file_system]" >= 1;
+
+
+
+
+
+let $assert_cond = "[SELECT COUNT(i_s_version)
+                       FROM I_S_published_schema i, whole_schema w
+                       WHERE i.checksum = w.checksum
+                       AND lctn = @@global.lower_case_file_system
+                       AND i_s_version = \'$current_i_s_version\']" >= 1;
+let $assert_text = The schema checksum corresponds to
+                       IS_VERSION $current_i_s_version stored on on disk.;
+
+
+
+
+let $assert_cond = "[SELECT COUNT(i_s_version) FROM I_S_published_schema i
+                     WHERE i.i_s_version > $current_i_s_version AND
+                           i.i_s_version != \'800201\']" = 0;
+let $assert_text = The stored I_S version is the latest published I_S version.;
+
+
+SET group_concat_max_len = @old_group_concat_max_len;
+eval DROP TABLES I_S_check_table, whole_schema, I_S_published_schema,
+            $I_S_view_names;
+SET debug = '-d,skip_dd_table_access_check';
+

@@ -1,0 +1,397 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER sys_user, non_sys_user;
+CREATE ROLE system_user_role;
+GRANT SYSTEM_USER ON *.* TO system_user_role;
+GRANT CONNECTION_ADMIN ON *.* TO non_sys_user;
+connect(sys_user_con,localhost,sys_user,,);
+connect(non_sys_user_con,localhost,non_sys_user,,);
+connection default;
+
+
+
+
+
+connection sys_user_con;
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+connection non_sys_user_con;
+
+
+
+eval KILL $SU_CON_ID;
+connection default;
+
+
+GRANT SYSTEM_USER ON *.* TO sys_user;
+connection sys_user_con;
+
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+connection non_sys_user_con;
+
+
+eval KILL $SU_CON_ID;
+
+
+connection default;
+REVOKE SYSTEM_USER ON *.* FROM sys_user;
+connection non_sys_user_con;
+
+
+eval KILL $SU_CON_ID;
+
+
+disconnect sys_user_con;
+connect(sys_user_con,localhost,sys_user,,);
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+connection non_sys_user_con;
+
+eval KILL $SU_CON_ID;
+
+
+
+
+
+connection default;
+GRANT SYSTEM_USER ON *.* TO sys_user,non_sys_user;
+disconnect sys_user_con;
+connect(sys_user_con,localhost,sys_user,,);
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+connection non_sys_user_con;
+
+
+
+
+eval KILL $SU_CON_ID;
+connection default;
+disconnect non_sys_user_con;
+connect(non_sys_user_con,localhost,non_sys_user,,);
+
+
+
+eval KILL $SU_CON_ID;
+
+connection default;
+disconnect non_sys_user_con;
+REVOKE SYSTEM_USER ON *.* FROM non_sys_user, sys_user;
+
+
+
+
+connection default;
+GRANT system_user_role TO sys_user;
+connection sys_user_con;
+
+SET ROLE system_user_role;
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+connect(non_sys_user_con,localhost,non_sys_user,,);
+
+
+
+
+eval KILL $SU_CON_ID;
+connection default;
+GRANT system_user_role TO non_sys_user;
+disconnect non_sys_user_con;
+connect(non_sys_user_con,localhost,non_sys_user,,);
+
+
+
+
+eval KILL $SU_CON_ID;
+
+
+SET ROLE system_user_role;
+
+eval KILL $SU_CON_ID;
+connection sys_user_con;
+
+SET ROLE system_user_role;
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+connection non_sys_user_con;
+SET ROLE NONE;
+
+
+
+eval KILL $SU_CON_ID;
+SET ROLE system_user_role;
+SET ROLE ALL EXCEPT system_user_role;
+
+
+
+
+eval KILL $SU_CON_ID;
+SET ROLE ALL;
+
+
+eval KILL $SU_CON_ID;
+
+connection default;
+REVOKE system_user_role FROM non_sys_user;
+
+GRANT SELECT ON test.* TO sys_user;
+disconnect sys_user_con;
+disconnect non_sys_user_con;
+
+
+
+
+SET DEFAULT ROLE system_user_role TO sys_user;
+connect(sys_user_con,localhost,sys_user);
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+connect(non_sys_user_con,localhost,non_sys_user,,);
+
+
+
+eval KILL $SU_CON_ID;
+connection default;
+GRANT SYSTEM_USER ON *.* TO non_sys_user;
+connection non_sys_user_con;
+
+
+
+
+eval KILL $SU_CON_ID;
+disconnect non_sys_user_con;
+connect(non_sys_user_con,localhost,non_sys_user,,);
+
+
+eval KILL $SU_CON_ID;
+connection default;
+REVOKE SYSTEM_USER ON *.* FROM non_sys_user;
+SET DEFAULT ROLE NONE TO sys_user;
+connection sys_user_con;
+
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+disconnect non_sys_user_con;
+connect(non_sys_user_con,localhost,non_sys_user,,);
+
+
+
+eval KILL $SU_CON_ID;
+
+
+
+
+connection sys_user_con;
+
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+connection default;
+GRANT SYSTEM_USER ON *.* TO sys_user;
+connection sys_user_con;
+SET ROLE NONE;
+connection non_sys_user_con;
+
+
+
+
+eval KILL $SU_CON_ID;
+connection default;
+REVOKE SYSTEM_USER ON *.* FROM sys_user;
+connection sys_user_con;
+SET ROLE system_user_role;
+connection non_sys_user_con;
+
+
+
+
+eval KILL $SU_CON_ID;
+connection sys_user_con;
+SET ROLE NONE;
+connection non_sys_user_con;
+
+
+
+eval KILL $SU_CON_ID;
+connection default;
+REVOKE SYSTEM_USER ON *.* FROM sys_user;
+
+
+
+
+
+connection default;
+disconnect sys_user_con;
+connect(sys_user_con,localhost,sys_user,,);
+
+SET ROLE system_user_role;
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+connect(sys_user_con_1,localhost,sys_user,,);
+
+
+
+
+eval KILL $SU_CON_ID;
+
+SET ROLE system_user_role;
+
+eval KILL $SU_CON_ID;
+
+connection default;
+disconnect sys_user_con_1;
+disconnect sys_user_con;
+GRANT SYSTEM_USER ON *.* TO sys_user;
+connect(sys_user_con,localhost,sys_user,,);
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+connect(sys_user_con_1,localhost,sys_user,,);
+
+eval KILL $SU_CON_ID;
+
+connection  default;
+disconnect sys_user_con_1;
+REVOKE SYSTEM_USER ON *.* FROM sys_user;
+
+
+
+
+
+
+disconnect non_sys_user_con;
+CREATE USER baz@localhost;
+GRANT EXECUTE ON *.* TO non_sys_user;
+GRANT SET_USER_ID, EXECUTE ON *.* TO baz@localhost;
+GRANT system_user_role TO baz@localhost;
+CREATE DEFINER=baz@localhost PROCEDURE test.role_proc()SET ROLE system_user_role;
+
+connect(non_sys_user_con,localhost,non_sys_user,,);
+CALL role_proc();
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+
+connect(non_sys_user_con_1,localhost,non_sys_user,,);
+
+
+
+eval KILL $SU_CON_ID;
+
+
+connection default;
+CREATE USER foo@localhost;
+GRANT CONNECTION_ADMIN ON *.* TO foo@localhost;
+
+DELIMITER $$;
+CREATE DEFINER=root@localhost PROCEDURE test.grant_proc()
+BEGIN
+GRANT SYSTEM_USER ON *.* TO non_sys_user;
+END $$
+DELIMITER ;$$
+
+connection non_sys_user_con;
+
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+call grant_proc();
+
+SHOW GRANTS;
+
+connect(foo_con,localhost,foo,,);
+
+
+
+eval KILL $SU_CON_ID;
+
+
+connection default;
+disconnect non_sys_user_con_1;
+disconnect foo_con;
+DROP PROCEDURE test.role_proc;
+DROP PROCEDURE test.grant_proc;
+DROP USER baz@localhost, foo@localhost;
+REVOKE EXECUTE,SYSTEM_USER ON *.* FROM non_sys_user;
+
+
+
+
+
+
+disconnect non_sys_user_con;
+CREATE USER baz@localhost;
+GRANT EXECUTE ON *.* TO non_sys_user;
+GRANT SET_USER_ID, EXECUTE ON *.* TO baz@localhost;
+GRANT system_user_role TO baz@localhost, non_sys_user;
+CREATE DEFINER=baz@localhost PROCEDURE test.role_proc() SQL SECURITY INVOKER
+ SET ROLE system_user_role;
+
+connect(non_sys_user_con,localhost,non_sys_user,,);
+CALL role_proc();
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+
+connect(non_sys_user_con_1,localhost,non_sys_user,,);
+
+
+
+
+eval KILL $SU_CON_ID;
+
+
+
+connection default;
+disconnect non_sys_user_con_1;
+disconnect non_sys_user_con;
+DROP PROCEDURE test.role_proc;
+DROP USER baz@localhost;
+REVOKE EXECUTE,SYSTEM_USER ON *.* FROM non_sys_user;
+REVOKE system_user_role FROM non_sys_user;
+
+
+
+
+disconnect sys_user_con;
+GRANT SYSTEM_USER ON *.* TO sys_user;
+CREATE USER baz;
+
+connect(sys_user_con,localhost,sys_user,,);
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+
+connect(non_sys_user_con,localhost,non_sys_user,,);
+
+
+eval KILL CONNECTION $SU_CON_ID;
+
+
+connection sys_user_con;
+change_user baz;
+
+
+connection non_sys_user_con;
+
+eval KILL CONNECTION $SU_CON_ID;
+
+
+change_user sys_user;
+let $SU_CON_ID= `SELECT CONNECTION_ID()`;
+
+connect(non_sys_user_con_1,localhost,non_sys_user,,);
+
+connection non_sys_user_con_1;
+
+
+eval KILL CONNECTION $SU_CON_ID;
+
+change_user sys_user;
+
+eval KILL CONNECTION $SU_CON_ID;
+
+
+
+connection default;
+DROP USER baz;
+disconnect non_sys_user_con_1;
+
+
+connection default;
+disconnect sys_user_con;
+disconnect non_sys_user_con;
+DROP USER sys_user, non_sys_user;
+DROP ROLE system_user_role;
+
+

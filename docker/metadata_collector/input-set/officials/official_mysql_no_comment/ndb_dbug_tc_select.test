@@ -1,0 +1,176 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table t1 (
+  a int key,
+  b int
+) charset latin1 engine ndb;
+create table t2 (
+  a int,
+  b int,
+  c int,
+  d int,
+  primary key(a,b),
+  unique(d)
+) charset latin1 engine ndb partition by key(a);
+
+
+let $i= 100;
+let $j= 1;
+while ($i)
+{
+
+
+dec $i;
+inc $j;
+}
+
+
+
+
+
+
+
+
+explain select t2.c from t1,t2 where t1.a=50 and t2.a=t1.a and t2.b=t1.b;
+
+
+let $i= 100;
+while ($i)
+{
+
+dec $i;
+}
+
+
+
+
+
+
+
+
+explain select t1.b from t1,t2 where t2.d=50 and t1.a=t2.a;
+
+
+let $i= 100;
+while ($i)
+{
+
+dec $i;
+}
+
+
+
+
+
+drop table t1,t2;
+
+
+
+
+
+
+create table t1 (
+  a int,
+  b int,
+  primary key(a,b)
+) charset latin1 engine ndb partition by key (a);
+create table t2 (
+  a int,
+  b int,
+  c int,
+  primary key(a,b)
+) charset latin1 engine ndb partition by key (a);
+
+
+
+let $i= 100;
+let $j= 1;
+while ($i)
+{
+
+
+dec $i;
+inc $j;
+}
+
+
+
+
+
+explain select t2.c from t1,t2 where t1.a=50 and t2.a=t1.a and t2.b=t1.b;
+
+
+let $i= 100;
+while ($i)
+{
+
+dec $i;
+}
+
+
+
+
+
+drop table t1,t2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

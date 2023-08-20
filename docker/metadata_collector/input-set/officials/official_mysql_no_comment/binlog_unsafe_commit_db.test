@@ -1,0 +1,47 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+CREATE TABLE t1(c1 INT AUTO_INCREMENT PRIMARY KEY, c2 VARCHAR(200))
+  PARTITION BY HASH (c1) PARTITIONS 4;
+INSERT INTO t1 VALUES(1, ""), (2, ""), (3, ""),(4, "");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;

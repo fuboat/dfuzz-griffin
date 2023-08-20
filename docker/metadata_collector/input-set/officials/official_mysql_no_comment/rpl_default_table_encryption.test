@@ -1,0 +1,256 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  eval $statement;
+  
+  
+  
+  
+  
+  
+  if ($expect_binlog != '') {
+    
+    
+    
+  }
+  if ($expect_binlog == '') {
+    
+    
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  if ($result) {
+    
+    
+    
+    
+  }
+  
+  if (!$result) {
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  }
+  
+  
+  if ($drop_statement != '') {
+    eval $drop_statement;
+  }
+  
+  
+EOF
+
+
+
+
+
+SET @default_table_encryption_save = @@global.default_table_encryption;
+CALL mtr.add_suppression("Could not flush keys to keyring's backup");
+CALL mtr.add_suppression("Incorrect Keyring File");
+
+SET @default_table_encryption_save = @@global.default_table_encryption;
+
+
+
+
+
+
+
+
+
+
+while ($master_global <= 1) {
+  
+  eval SET @@global.default_table_encryption = $master_global;
+
+  
+  while ($slave_global <= 1) {
+    
+    eval SET @@global.default_table_encryption = $slave_global;
+
+    
+    
+    while ($master_session <= 1) {
+      
+      eval SET @@session.default_table_encryption = $master_session;
+
+      
+
+      
+      
+      
+      
+      
+      
+
+      
+      eval SET @@session.default_table_encryption = 1-$master_session;
+      
+      
+      
+      
+      
+      eval SET @@session.default_table_encryption = $master_session;
+
+      
+      
+      
+      
+      
+      
+
+      
+      
+      
+      
+      
+      
+
+      
+
+      
+      
+      
+      
+      
+      
+
+      
+      eval SET @@session.default_table_encryption = 1-$master_session;
+      
+      
+      
+      
+      
+      eval SET @@session.default_table_encryption = $master_session;
+
+      
+      
+      
+      
+      
+      
+
+      
+      
+      
+      
+      
+      
+
+      
+      
+    }
+    
+  }
+  
+}
+
+
+
+
+
+SET @@global.default_table_encryption = @default_table_encryption_save;
+
+SET @@global.default_table_encryption = @default_table_encryption_save;
+
+
+
+
+

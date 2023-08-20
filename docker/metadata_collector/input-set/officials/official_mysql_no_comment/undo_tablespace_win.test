@@ -1,0 +1,134 @@
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_fast_shutdown = 0;
+
+
+
+
+
+
+
+
+
+CREATE UNDO TABLESPACE undo_99 ADD DATAFILE 'undo_\n_99.ibu';
+
+SHOW WARNINGS;
+
+
+
+
+CREATE UNDO TABLESPACE undo_99 ADD DATAFILE 'undo_\r_99.ibu';
+
+SHOW WARNINGS;
+
+
+
+
+CREATE UNDO TABLESPACE undo_99 ADD DATAFILE 'undo_\t_99.ibu';
+
+SHOW WARNINGS;
+
+
+
+
+
+
+call mtr.add_suppression("\\[ERROR\\] .* File .*undo.*");
+call mtr.add_suppression("\\[ERROR\\] .* Operating system error number 123 in a file operation");
+call mtr.add_suppression("\\[ERROR\\] .* Can't create UNDO tablespace undo_99");
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+let $lock_perl_script = $MYSQL_TMP_DIR\lock_tablespace.perl;
+
+write_file $lock_perl_script;
+use Win32API::File 0.08 qw( :ALL );
+my $path  = $ARGV[0];
+my $share  = $ARGV[1];
+
+my $hFile = createFile($path, "re", $share) or die "Can't open $path file";
+
+sleep(10);
+
+CloseHandle($hFile);
+EOF
+
+CREATE TABLE t1 (id INT) ENGINE=InnoDB;
+CREATE UNDO TABLESPACE undo_003 ADD DATAFILE 'undo_003.ibu';
+
+
+
+let $n=10;
+begin;
+while ($n > 0)
+{
+  
+  ALTER UNDO TABLESPACE undo_003 SET INACTIVE;
+  
+  
+  
+  
+  
+  INSERT INTO t1 VALUES (1);
+  
+  ALTER UNDO TABLESPACE undo_003 SET ACTIVE;
+  dec $n;
+}
+
+
+
+ALTER UNDO TABLESPACE undo_003 SET INACTIVE;
+let $inactive_undo_space = undo_003;
+source include/wait_until_undo_space_is_empty.inc;
+ALTER UNDO TABLESPACE undo_003 SET ACTIVE;
+
+
+
+let $n=10;
+begin;
+while ($n > 0)
+{
+  
+  
+  ALTER UNDO TABLESPACE undo_003 SET INACTIVE;
+  
+  
+  
+  
+  
+  INSERT INTO t1 VALUES (1);
+  ALTER UNDO TABLESPACE undo_003 SET ACTIVE;
+  dec $n;
+}
+
+
+
+ALTER UNDO TABLESPACE undo_003 SET INACTIVE;
+let $inactive_undo_space = undo_003;
+source include/wait_until_undo_space_is_empty.inc;
+DROP UNDO TABLESPACE undo_003;
+
+DROP TABLE t1;
+
+
+
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* \\[InnoDB\\] Operating system error number 32 in a file operation");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* \\[InnoDB\\] Operating system error number 80 in a file operation");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* \\[InnoDB\\] The error means that another program is using InnoDB's files.");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* \\[InnoDB\\] Cannot create file '\..undo_003.ibu'");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* \\[InnoDB\\] The file '\..undo_003.ibu' already exists though the corresponding table did not exist.");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* \\[InnoDB\\] Failed to delete file '\..undo_003.ibu'. Please check if any other process is using it.");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* \\[InnoDB\\] Failed to truncate undo tablespace 'undo_003'");
+

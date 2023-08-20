@@ -1,0 +1,80 @@
+
+
+
+
+
+
+
+
+
+
+CREATE USER userX, userY, userZ;
+CREATE DATABASE db1;
+DELIMITER ||;
+CREATE PROCEDURE db1.proc1()
+BEGIN
+  SELECT 1234;
+END ||
+DELIMITER ;||
+
+
+
+
+GRANT EXECUTE ON PROCEDURE db1.proc1 TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+
+
+CREATE USER userA, userB;
+GRANT EXECUTE ON PROCEDURE db1.proc1 to userX WITH GRANT OPTION;
+
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+SHOW GRANTS FOR userA;
+SHOW GRANTS FOR userB;
+
+
+connect(conn_userX, localhost, userX,,,,,);
+connection conn_userX;
+
+
+GRANT EXECUTE ON PROCEDURE db1.proc1 TO userY, userZ;
+
+
+
+GRANT EXECUTE ON PROCEDURE db1.proc1 TO userA, userB, userC;
+
+connection default;
+disconnect conn_userX;
+
+
+
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+SHOW GRANTS FOR userA;
+SHOW GRANTS FOR userB;
+
+
+
+
+DROP USER userX, userY, userZ, userA, userB;
+DROP PROCEDURE db1.proc1;
+DROP DATABASE db1;
+
+
+
+
+
+
+
+

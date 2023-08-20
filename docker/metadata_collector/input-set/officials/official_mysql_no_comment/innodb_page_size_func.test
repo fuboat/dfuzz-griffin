@@ -1,0 +1,283 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $test_debug= 0;
+
+
+
+
+
+
+
+let $minimal_page_size=  4096;
+let $default_page_size= 16384;
+
+let $maximal_page_size= 65536;
+let $legal_page_size_list= $minimal_page_size,8192,16384,32768,$maximal_page_size;
+let $start_page_size=
+`SELECT variable_value FROM performance_schema.global_status
+WHERE LOWER(variable_name) = 'innodb_page_size'`;
+
+if(`SELECT $start_page_size NOT IN ($legal_page_size_list)`)
+{
+   
+   
+   
+   exit;
+}
+let $other_page_size= $minimal_page_size;
+if($start_page_size == $minimal_page_size)
+{
+   let $other_page_size= $maximal_page_size;
+}
+let $other_page_size_k=    `SELECT $other_page_size DIV 1024`;
+let $other_page_size_nk=       `SELECT CONCAT($other_page_size_k,'k')`;
+let $other_page_size_nkaramel= `SELECT CONCAT($other_page_size_k,'karamel')`;
+let $other_page_size_ncaramel= `SELECT CONCAT($other_page_size_k,'caramel')`;
+if ($start_page_size < $maximal_page_size)
+{
+   let $out_range_page_size= `SELECT $maximal_page_size * 4`;
+   let $adjust_page_size = $maximal_page_size;
+}
+if ($start_page_size > $minimal_page_size)
+{
+   let $out_range_page_size= `SELECT $minimal_page_size DIV 2`;
+   let $adjust_page_size = $minimal_page_size;
+}
+let $illegal_pagesize= `SELECT $minimal_page_size + 1`;
+let $zero_test= 1;
+if ($start_page_size == $minimal_page_size)
+{
+   let $zero_test= 0;
+}
+if ($test_debug)
+{
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+}
+
+
+let $error_log= $MYSQLTEST_VARDIR/log/my_restart.err;
+
+
+
+let SEARCH_FILE= $error_log;
+
+
+
+let $mysqld=$MYSQLD_CMD 
+
+
+
+
+
+
+
+
+if ( $default_page_size != $other_page_size )
+{
+   
+   
+   let SEARCH_PATTERN=  innodb-page-size has been changed from the default value $default_page_size to $other_page_size;
+   
+}
+
+let SEARCH_PATTERN=Data file '.*ibdata1' uses page size $start_page_size, but the innodb_page_size start-up parameter is $other_page_size;
+
+
+let SEARCH_PATTERN= \[ERROR\] \[[^]]*\] \[[^]]*\] Aborting;
+
+
+
+
+if ( $default_page_size != $other_page_size )
+{
+   
+   
+   let SEARCH_PATTERN=  innodb-page-size has been changed from the default value $default_page_size to $other_page_size;
+   
+}
+
+
+let SEARCH_PATTERN=Data file '.*ibdata1' uses page size $start_page_size, but the innodb_page_size start-up parameter is $other_page_size;
+
+
+
+let SEARCH_PATTERN= \[ERROR\] \[[^]]*\] \[[^]]*\] Aborting;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= \[Warning\] \[[^]]*\] \[[^]]*\] option 'innodb-page-size': unsigned value $out_range_page_size adjusted to $adjust_page_size;
+
+if ( $default_page_size != $adjust_page_size )
+{
+   
+   
+   let SEARCH_PATTERN=  innodb-page-size has been changed from the default value $default_page_size to $adjust_page_size;
+   
+}
+
+
+
+
+
+
+
+
+
+if ($zero_test)
+{
+   if ($test_debug)
+   {
+     
+   }
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= \[Warning\] \[[^]]*\] \[[^]]*\] option 'innodb-page-size': unsigned value 0 adjusted to $minimal_page_size;
+
+
+
+let SEARCH_PATTERN=  innodb-page-size has been changed from the default value $default_page_size to $minimal_page_size;
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= \[ERROR\] .*MY-\\d+.* Invalid page size=$illegal_pagesize;
+
+
+
+
+
+
+
+
+
+
+
+
+if ( $default_page_size != $adjust_page_size )
+{
+   
+   
+   let SEARCH_PATTERN=  innodb-page-size has been changed from the default value $default_page_size to $other_page_size;
+   
+}
+
+
+
+
+
+
+
+
+
+
+
+if ($zero_test)
+{
+   if ($test_debug)
+   {
+     
+   }
+
+
+
+
+let SEARCH_PATTERN= Unknown suffix 'c' used for variable 'innodb-page-size' \(value '$other_page_size_ncaramel'\);
+
+
+
+
+let SEARCH_PATTERN= \[Warning\] \[[^]]*\] \[[^]]*\] option 'innodb-page-size': unsigned value 0 adjusted to $minimal_page_size;
+
+
+
+let SEARCH_PATTERN= mysqld.*: Error while setting value '$other_page_size_ncaramel' to 'innodb-page-size';
+
+}
+
+
+
+
+
+
+call mtr.add_suppression("Ignoring ib_4096_0.dblwr - page size doesn't match");
+
+

@@ -1,0 +1,36 @@
+
+
+
+
+
+SET @mysqlx_max_allowed_packet_sav= @@global.mysqlx_max_allowed_packet;
+
+
+SET GLOBAL mysqlx_max_allowed_packet=5000000;
+SET @@global.mysqlx_max_allowed_packet=7000000;
+show variables like 'mysqlx_max_allowed_packet';
+
+
+
+SET mysqlx_max_allowed_packet=5000000;
+
+SET @@local.mysqlx_max_allowed_packet=5000000;
+
+SET @@mysqlx_max_allowed_packet=5000000;
+
+SET @@session.mysqlx_max_allowed_packet=5000000;
+
+SET SESSION mysqlx_max_allowed_packet=5000000;
+
+SET @@global.mysqlx_max_allowed_packet=0;
+
+
+
+SET @@global.mysqlx_max_allowed_packet=-123;
+
+SET @@global.mysqlx_max_allowed_packet='crash
+
+show variables like 'mysqlx_max_allowed_packet';
+SET @@global.mysqlx_max_allowed_packet=1048576;
+
+SET @@global.mysqlx_max_allowed_packet= @mysqlx_max_allowed_packet_sav;

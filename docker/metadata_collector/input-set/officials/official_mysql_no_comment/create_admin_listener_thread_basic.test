@@ -1,0 +1,50 @@
+
+CALL mtr.add_suppression("Failed to initialize TLS for channel: mysql_admin");
+CALL mtr.add_suppression("Failed to set up SSL because of the following SSL library error");
+
+
+
+
+
+select @@global.create_admin_listener_thread;
+
+select @@session.create_admin_listener_thread;
+show global variables like 'create_admin_listener_thread';
+show session variables like 'create_admin_listener_thread';
+
+select * from performance_schema.global_variables where variable_name='create_admin_listener_thread';
+select * from performance_schema.session_variables where variable_name='create_admin_listener_thread';
+select * from performance_schema.variables_info where variable_name='create_admin_listener_thread';
+
+
+
+
+
+
+
+
+set global create_admin_listener_thread=1;
+
+set session create_admin_listener_thread=1;
+
+set persist create_admin_listener_thread=1;
+
+
+
+
+
+
+
+
+
+
+
+select * from performance_schema.global_variables where variable_name='create_admin_listener_thread';
+select * from performance_schema.session_variables where variable_name='create_admin_listener_thread';
+
+
+
+
+
+
+

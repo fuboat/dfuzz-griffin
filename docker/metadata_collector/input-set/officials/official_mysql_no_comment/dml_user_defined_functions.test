@@ -1,0 +1,41 @@
+
+
+
+select * from performance_schema.user_defined_functions
+  where UDF_NAME like '%' limit 1;
+
+select * from performance_schema.user_defined_functions
+  where UDF_NAME='niamatakava';
+
+
+
+insert into performance_schema.user_defined_functions
+  set UDF_NAME='FOO', UDF_RETURN_TYPE='int', UDF_TYPE='function',
+      UDF_LIBRARY='bar', UDF_USAGE_COUNT=2;
+
+
+update performance_schema.user_defined_functions
+  set UDF_USAGE_COUNT=12;
+
+
+update performance_schema.user_defined_functions
+  set UDF_USAGE_COUNT=12 where UDF_NAME='FOO';
+
+select UDF_USAGE_COUNT from performance_schema.user_defined_functions
+  where UDF_NAME='::1';
+
+
+delete from performance_schema.user_defined_functions
+  where UDF_NAME='foo';
+
+
+delete from performance_schema.user_defined_functions;
+
+
+LOCK TABLES performance_schema.user_defined_functions READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.user_defined_functions WRITE;
+UNLOCK TABLES;
+

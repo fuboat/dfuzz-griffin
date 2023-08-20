@@ -1,0 +1,128 @@
+
+
+
+
+
+
+
+
+CREATE TABLE t1(a INT PRIMARY KEY) ENGINE=InnoDB;
+BEGIN;
+INSERT INTO t1 VALUES (42);
+
+let $restart_parameters = restart: 
+
+
+SELECT * FROM t1;
+
+INSERT INTO t1 VALUES (42);
+BEGIN;
+DELETE FROM t1;
+
+let $restart_parameters = restart: 
+
+
+SELECT * FROM t1;
+
+INSERT INTO t1 VALUES (123);
+
+let SEARCH_FILE= $MYSQLTEST_VARDIR/log/my_restart.err;
+let $args=
+let $recv_crash=$args 
+
+SET GLOBAL innodb_log_checkpoint_now = 1;
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Completed space ID check;
+
+
+
+
+
+
+let SEARCH_PATTERN= Starting to parse redo log at lsn = [0-9]+, whereas checkpoint_lsn = [0-9]+;
+
+
+
+
+
+
+let SEARCH_PATTERN= Apply batch completed;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Apply batch completed;
+
+let SEARCH_PATTERN= Upgrading redo log: .* LSN=[0-9]+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

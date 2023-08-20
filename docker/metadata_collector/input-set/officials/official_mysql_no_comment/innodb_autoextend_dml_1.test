@@ -1,0 +1,261 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT, c2 TEXT);
+
+
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t1%';
+
+
+
+
+
+let $row_count = 1;
+let $table_name = t1;
+
+
+select count(*) from t1;
+
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t1%';
+
+let $row_count = 1;
+let $table_name = t1;
+
+
+select count(*) from t1;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t1%';
+
+let $row_count = 1;
+let $table_name = t1;
+
+
+select count(*) from t1;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t1%';
+
+
+
+let $row_count = 7;
+let $table_name = t1;
+
+
+select count(*) from t1;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t1%';
+
+drop table t1;
+
+
+
+
+
+CREATE TABLE t2(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M;
+let $row_count = 10;
+let $table_name = t2;
+
+select count(*) from t2;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t2%';
+
+let $row_count = 10;
+let $table_name = t2;
+
+select count(*) from t2;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t2%';
+
+let $row_count = 1000;
+let $table_name = t2;
+
+select count(*) from t2;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t2%';
+
+let $row_count = 1000;
+let $table_name = t2;
+
+select count(*) from t2;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t2%';
+
+DROP TABLE t2;
+
+
+
+
+
+CREATE TABLE t3(c1 INT, c2 TEXT);
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t3%';
+
+let $row_count = 1;
+let $table_name = t3;
+
+SELECT COUNT(*) FROM t3;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t3%';
+
+ALTER TABLE t3 AUTOEXTEND_SIZE 4M;
+let $row_count = 1;
+let $table_name = t3;
+
+SELECT COUNT(*) FROM t3;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t3%';
+
+DROP TABLE t3;
+
+
+
+
+
+CREATE TABLE t4(c1 INT, c2 longblob) AUTOEXTEND_SIZE 8m;
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t4%';
+
+
+INSERT INTO t4 VALUES (1, repeat(1, 4 * 1024 * 1024));
+
+
+SET DEBUG="+d, fsp_crash_before_space_extend";
+
+INSERT INTO t4 VALUES (1, repeat(1, 4 * 1024 * 1024));
+
+
+
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+   WHERE NAME LIKE '%t4%';
+
+
+INSERT INTO t4 VALUES (1, repeat(1, 4 * 1024 * 1024));
+SELECT COUNT(*) FROM t4;
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+   WHERE NAME LIKE '%t4%';
+
+DROP TABLE t4;
+
+
+
+
+
+CREATE TABLE t5(c1 INT, c2 longblob) AUTOEXTEND_SIZE 8m;
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%t5%';
+
+
+INSERT INTO t5 VALUES (1, repeat(1, 4 * 1024 * 1024));
+
+SET DEBUG="+d, fsp_crash_before_space_extend";
+
+
+
+
+
+INSERT INTO t5 VALUES (1, repeat(1, 4 * 1024 * 1024));
+
+
+
+
+
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+   WHERE NAME LIKE '%t5%';
+
+
+INSERT INTO t5 VALUES (1, repeat(1, 4 * 1024 * 1024));
+SELECT COUNT(*) FROM t5;
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+   WHERE NAME LIKE '%t5%';
+
+DROP TABLE t5;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t6(id int, l longblob, v varchar(100)) AUTOEXTEND_SIZE 4m;
+
+delimiter |;
+CREATE PROCEDURE update_aes()
+BEGIN
+  DECLARE i INT DEFAULT 0;
+  WHILE i < 1000 DO
+    ALTER TABLE t6 AUTOEXTEND_SIZE=4m;
+    ALTER TABLE t6 AUTOEXTEND_SIZE=64m;
+    ALTER TABLE t6 AUTOEXTEND_SIZE=16m;
+    ALTER TABLE t6 AUTOEXTEND_SIZE=8m;
+    ALTER TABLE t6 AUTOEXTEND_SIZE=32m;
+    SET i = i + 1;
+  END WHILE;
+END |
+
+CREATE PROCEDURE insert_data()
+BEGIN
+  DECLARE i INT DEFAULT 0;
+  WHILE i < 10000 DO
+    INSERT INTO t6 (l) VALUES (repeat(2, 1024 * 16));
+    SET i = i + 1;
+  END WHILE;
+END |
+delimiter ;|
+
+
+connect (conn1, localhost, root,,);
+connect (conn2, localhost, root,,);
+
+
+
+
+
+
+
+
+CALL update_aes();
+
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM t6;
+
+DROP TABLE t6;
+
+DROP PROCEDURE insert_data;
+DROP PROCEDURE update_aes;

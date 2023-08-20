@@ -1,0 +1,119 @@
+
+
+
+
+
+
+
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET GLOBAL rpl_semi_sync_source_timeout= 6000000;
+
+
+
+
+
+
+
+
+
+SET GLOBAL rpl_semi_sync_source_wait_point= AFTER_COMMIT;
+
+
+
+SET GLOBAL rpl_semi_sync_source_timeout= 600000;
+
+
+
+
+
+while ($i < $n)
+{
+  
+  
+}
+
+
+
+
+
+
+SET GLOBAL debug= '+d,semi_sync_3-way_deadlock';
+SET DEBUG_SYNC= "before_process_commit_stage_queue WAIT_FOR signal.rotate_finished";
+
+
+
+
+
+while ($i < $n)
+{
+  
+  
+}
+
+
+
+
+
+
+
+
+while ($i < $n)
+{
+  
+  
+  
+  
+}
+
+
+
+
+SET DEBUG_SYNC= "before_rotate_binlog SIGNAL signal.rotate_finished";
+
+
+FLUSH LOGS;
+
+
+
+
+while ($i < $n)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+
+while ($i < $n)
+{
+  
+  
+}
+
+
+while ($i < $n)
+{
+  
+  
+}
+
+
+SET DEBUG_SYNC= 'RESET';
+SET @@GLOBAL.DEBUG= @debug_save;
+SET GLOBAL rpl_semi_sync_source_wait_point= AFTER_SYNC;
+
+
+
+

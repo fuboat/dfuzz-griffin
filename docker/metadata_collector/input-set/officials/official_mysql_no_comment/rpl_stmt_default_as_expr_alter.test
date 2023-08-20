@@ -1,0 +1,43 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('.statement is unsafe because it uses a system function that may return a different value on the slave.');
+
+
+CREATE TABLE t1 (z VARCHAR(36));
+
+ALTER TABLE t1 ADD COLUMN a char(36) DEFAULT (PI());
+ALTER TABLE t1 ADD COLUMN b char(36) DEFAULT (RAND());
+
+
+
+
+
+
+
+DROP TABLE t1;
+

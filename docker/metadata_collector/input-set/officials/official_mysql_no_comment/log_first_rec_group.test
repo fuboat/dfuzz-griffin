@@ -1,0 +1,214 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $debug_test = 0;
+
+
+
+
+
+let $pass = 0;
+
+while ($pass != 2) {
+
+  
+
+  
+  CREATE TABLE t (a INT NOT NULL, b INT NOT NULL AUTO_INCREMENT PRIMARY KEY) ENGINE = InnoDB;
+  INSERT INTO t (a) VALUES (100);
+
+  
+  SET GLOBAL innodb_monitor_enable = module_log;
+
+  
+
+  
+  let $log_fill_block_sql = INSERT INTO t(a) VALUES (101);
+  let $log_fill_block_and_crash = 0;
+  
+  let $start_lsn = $end_lsn;
+
+  
+  if ($pass == 0) {
+    SET AUTOCOMMIT = 0;
+    INSERT INTO t (a) VALUES(102);
+
+    if ($debug_test) {
+      
+      
+      
+    }
+  }
+
+  
+  SET GLOBAL innodb_page_cleaner_disabled_debug = 0;
+  SET GLOBAL innodb_checkpoint_disabled = 0;
+  SET GLOBAL innodb_log_checkpoint_now = 1;
+  SET GLOBAL innodb_page_cleaner_disabled_debug = 1;
+  SET GLOBAL innodb_checkpoint_disabled = 1;
+
+  if ($debug_test) {
+    
+    
+    
+    
+    
+  }
+
+  
+  INSERT INTO t (a) VALUES (103);
+  COMMIT;
+
+  
+  
+  if ($debug_test) {
+    
+    
+  }
+
+  
+  
+  
+
+  
+  SET GLOBAL DEBUG="+d,mtr_commit_crash";
+  
+  
+  INSERT INTO t (a) VALUES (105);
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+  SELECT * FROM t;
+  SELECT AUTO_INCREMENT FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 't';
+  
+  
+
+  if ($debug_test) {
+    
+    
+  }
+
+  DROP TABLE t;
+  inc $pass;
+}
+
+
+
+
+
+
+
+
+
+
+
+let $pass = 0;
+
+while ($pass != 4) {
+
+  
+
+  
+  CREATE TABLE t (a INT NOT NULL, b INT NOT NULL AUTO_INCREMENT PRIMARY KEY) ENGINE = InnoDB;
+  INSERT INTO t (a) VALUES (200);
+
+  
+  SET GLOBAL innodb_monitor_enable = module_log;
+
+  
+
+  
+  let $log_fill_block_sql = INSERT INTO t(a) VALUES (201);
+  let $log_fill_block_and_crash = 0;
+  
+
+  
+  let $insert_202 = 0;
+  if ($pass == 0) {
+    let $insert_202 = 1;
+  }
+  if ($pass == 2) {
+    let $insert_202 = 1;
+  }
+  if ($insert_202 == 1) {
+    SET AUTOCOMMIT = 0;
+    INSERT INTO t (a) VALUES (202);
+  }
+
+  
+  SET GLOBAL innodb_log_checkpoint_now = 1;
+  SET GLOBAL innodb_page_cleaner_disabled_debug = 1;
+  SET GLOBAL innodb_checkpoint_disabled = 1;
+
+  
+  let $crash_at_203 = 0;
+  if ($pass == 0) {
+    let $crash_at_203 = 1;
+  }
+  if ($pass == 1) {
+    let $crash_at_203 = 1;
+  }
+
+  
+  let $log_fill_block_and_crash = $crash_at_203;
+  let $log_fill_block_sql = INSERT INTO t(a) VALUES (203);
+  
+
+  
+  if ($crash_at_203 == 0) {
+    SET GLOBAL DEBUG = "+d,mtr_commit_crash";
+    
+    
+    INSERT INTO t (a) VALUES (204);
+  }
+
+  
+  
+
+  
+  
+  SELECT * FROM t;
+  SELECT AUTO_INCREMENT FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 't';
+  
+  
+
+  DROP TABLE t;
+  inc $pass;
+}
+
+
+
+
+
+
+
+

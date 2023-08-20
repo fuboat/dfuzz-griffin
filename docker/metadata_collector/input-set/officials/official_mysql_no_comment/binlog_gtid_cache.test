@@ -1,0 +1,30 @@
+
+
+
+
+
+
+
+
+
+
+
+SET sql_mode = 'NO_ENGINE_SUBSTITUTION';
+CREATE TABLE t (a VARCHAR(1000000)) ENGINE = InnoDB;
+BEGIN;
+ INSERT INTO t VALUES (REPEAT('a', 20000));
+ SAVEPOINT sp;
+ INSERT INTO t VALUES (REPEAT('a', 20000));
+ ROLLBACK TO sp;
+COMMIT;
+
+SET sql_mode = default;
+DROP TABLE t;
+
+
+
+SHOW BINLOG EVENTS;
+
+
+
+

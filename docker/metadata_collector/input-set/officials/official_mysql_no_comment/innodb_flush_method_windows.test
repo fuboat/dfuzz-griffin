@@ -1,0 +1,22 @@
+
+
+select @@innodb_flush_method;
+select @@innodb_use_native_aio;
+let $restart_parameters=restart: 
+
+select @@innodb_flush_method;
+select @@innodb_use_native_aio;
+
+create table t(a serial) engine=innodb;
+
+let $restart_parameters=restart: 
+
+select @@innodb_flush_method;
+select @@innodb_use_native_aio;
+
+insert into t values(0);
+
+let $restart_parameters=restart;
+
+
+drop table t;

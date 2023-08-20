@@ -1,0 +1,46 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (i INT AUTO_INCREMENT PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+SET @save_debug=@@debug;
+SET GLOBAL DEBUG='+d,die_if_autoinc_old_lock_style_used';
+
+
+
+INSERT INTO t VALUES (1);
+DROP TABLE t;
+
+
+
+
+
+
+
+SET GLOBAL DEBUG=@save_debug;
+

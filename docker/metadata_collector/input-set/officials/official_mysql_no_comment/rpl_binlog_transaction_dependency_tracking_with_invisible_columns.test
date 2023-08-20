@@ -1,0 +1,39 @@
+
+
+
+
+
+
+
+
+
+
+
+
+SET @saved_binlog_transaction_dependency_tracking =
+                    @@global.binlog_transaction_dependency_tracking;
+SET @@global.binlog_transaction_dependency_tracking = 'WRITESET';
+
+
+CREATE TABLE t (a INT NOT NULL,
+                b INT NOT NULL INVISIBLE,
+                UNIQUE KEY(b));
+
+INSERT INTO t SET a = 1, b = 1;
+
+UPDATE t SET b = 2;
+
+INSERT INTO t SET a = 3, b = 3;
+
+INSERT INTO t SET a = 1, b = 1;
+
+
+
+
+FLUSH LOGS;
+
+
+
+DROP TABLE t;
+SET @@global.binlog_transaction_dependency_tracking = @saved_binlog_transaction_dependency_tracking;
+

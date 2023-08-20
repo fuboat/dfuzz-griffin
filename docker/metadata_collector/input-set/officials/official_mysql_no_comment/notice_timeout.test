@@ -1,0 +1,94 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import assert_notices.macro;
+
+echo;
+echo 
+echo 
+
+
+  stmt: "select 1"
+}
+
+echo;
+echo 
+echo 
+
+repeat 10	%SESSION_ID%;
+newsession session_%SESSION_ID%	x_root;
+binsendoffset %RAW_STMT_EXECUTE% 0 4;
+endrepeat;
+
+echo;
+echo 
+echo 
+
+varlet %ER_IO_READ_ERROR% 1810;
+
+repeat 10	%SESSION_ID%;
+setsession session_%SESSION_ID%;
+callmacro Assert_notice_warning	ERROR	%ER_IO_READ_ERROR%;
+recvuntildisc show-received;
+endrepeat;
+
+EOF
+
+
+
+
+echo;
+echo 
+echo 
+
+echo;
+echo 
+echo 
+
+repeat 10	%SESSION_ID%;
+newsession session_%SESSION_ID%	-;
+
+recvtype Mysqlx.Notice.Frame type 5;
+endrepeat;
+
+
+echo;
+echo 
+echo 
+repeat 10	%SESSION_ID%;
+setsession session_%SESSION_ID%;
+recvuntildisc show-received;
+endrepeat;
+
+EOF
+
+
+SET GLOBAL mysqlx_read_timeout=5;
+
+
+
+
+
+
+SET GLOBAL mysqlx_read_timeout= DEFAULT;
+

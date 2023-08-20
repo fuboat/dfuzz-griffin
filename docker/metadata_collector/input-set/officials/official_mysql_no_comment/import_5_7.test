@@ -1,0 +1,31 @@
+
+
+
+
+
+
+
+
+
+
+
+create table t1 (a INT, b INT, c BLOB, PRIMARY KEY (a,b), d TEXT) CHARSET=latin1;
+
+ALTER TABLE t1 DISCARD TABLESPACE;
+
+
+
+
+ALTER TABLE t1 IMPORT TABLESPACE;
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

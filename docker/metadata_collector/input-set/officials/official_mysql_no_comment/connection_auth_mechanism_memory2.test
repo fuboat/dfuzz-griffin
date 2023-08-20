@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Try_to_login_all_xusers_using_memory	%RESULT%;
+EOF
+
+
+
+
+callmacro Login_all_xusers_using_plain_to_fill_the_cache;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+GRANT ALL ON *.* TO xuser_native@localhost;
+GRANT ALL ON *.* TO xuser_sha256@localhost;
+GRANT ALL ON *.* TO xuser_cache2@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST $memory_login_fail 2>&1;
+
+
+
+
+exec $MYSQLXTEST $plain_login_ok 2>&1;
+
+
+
+
+exec $MYSQLXTEST $memory_login_ok 2>&1;
+
+
+
+
+FLUSH PRIVILEGES;
+exec $MYSQLXTEST $memory_login_fail 2>&1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST $plain_login_ok 2>&1;
+
+
+
+
+exec $MYSQLXTEST $memory_login_ok 2>&1;
+
+
+
+
+
+
+

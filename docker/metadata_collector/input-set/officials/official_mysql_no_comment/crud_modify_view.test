@@ -1,0 +1,100 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.ModifyView {
+  collection { name: "xview" schema: "xtest" }
+  %OPTION%
+  stmt: {
+    collection { name: "xtable" schema: "xtest"}
+    projection {
+      alias: "%FIELD_ALIAS%"
+      source { type: IDENT identifier { name: "%FIELD%" } }
+    }
+    data_model: TABLE
+  }
+}
+
+
+SHOW CREATE VIEW xtest.xview
+
+
+
+
+Mysqlx.Crud.ModifyView {
+  collection { name: "xview" schema: "xtest" }
+  algorithm: TEMPTABLE
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.xtable (first INT, second JSON);
+CREATE USER xuser@localhost;
+CREATE VIEW xtest.xview AS SELECT first FROM xtest.xtable;
+SHOW CREATE VIEW xtest.xview;
+
+
+
+
+
+
+
+
+
+
+
+DROP USER xuser@localhost;

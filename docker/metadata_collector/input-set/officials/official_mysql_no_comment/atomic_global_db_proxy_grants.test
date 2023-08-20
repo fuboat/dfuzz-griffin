@@ -1,0 +1,344 @@
+
+
+
+
+
+
+
+
+
+
+CREATE USER userX, userY, userZ;
+
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+GRANT SUPER ON *.* TO userX, userY, userA;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+SELECT user, Super_priv FROM mysql.user WHERE user like 'user%';
+
+
+
+
+
+
+
+
+
+CREATE USER userW IDENTIFIED BY 'abcd';
+UPDATE mysql.user SET plugin="" WHERE user like 'userW';
+call mtr.add_suppression("User entry .* has an empty plugin value. The user will be ignored and no one can login with this user anymore.");
+
+FLUSH PRIVILEGES;
+
+
+
+
+GRANT SUPER ON *.* TO userX, userW, userY;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+SELECT user, Super_priv FROM mysql.user WHERE user like 'user%';
+
+
+
+
+
+
+
+UPDATE mysql.user SET plugin="caching_sha2_password" WHERE user like 'userW';
+FLUSH PRIVILEGES;
+
+
+
+
+
+CREATE USER userSUPER;
+GRANT SUPER ON *.* TO userSUPER WITH GRANT OPTION;
+
+
+connect(conn_userSUPER, localhost, userSUPER,,,,,);
+
+
+GRANT SUPER ON *.* TO userX, userY, userA , userB;
+
+
+disconnect conn_userSUPER;
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+SELECT user, Super_priv FROM mysql.user WHERE user like 'user%';
+
+
+
+
+
+
+
+GRANT SUPER ON *.* TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+SELECT user, Super_priv FROM mysql.user WHERE user like 'user%';
+
+
+
+
+DROP USER userW, userX, userY, userZ, userSUPER;
+
+
+
+
+
+
+
+
+
+CREATE USER userX, userY, userZ;
+
+
+
+
+
+GRANT INSERT ON mysql.* TO userX;
+
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+GRANT SELECT ON mysql.* TO userX, userY, userA;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+SELECT user, db, Insert_priv, Select_priv FROM mysql.db WHERE user like 'user%';
+
+
+
+
+
+
+
+
+
+CREATE USER userW IDENTIFIED BY 'abcd';
+UPDATE mysql.user SET plugin="" WHERE user like 'userW';
+call mtr.add_suppression("User entry .* has an empty plugin value. The user will be ignored and no one can login with this user anymore.");
+
+FLUSH PRIVILEGES;
+
+
+
+
+GRANT SELECT ON mysql.* TO userX, userW, userY;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+SELECT user, db, Insert_priv, Select_priv FROM mysql.db WHERE user like 'user%';
+
+
+
+
+
+
+
+
+UPDATE mysql.user SET plugin="caching_sha2_password" WHERE user like 'userW';
+FLUSH PRIVILEGES;
+
+
+
+CREATE USER userSELECT;
+GRANT SELECT ON mysql.* TO userSELECT WITH GRANT OPTION;
+
+
+
+connect(conn_userSELECT, localhost, userSELECT,,,,,);
+
+
+GRANT SELECT ON mysql.* TO userX, userY, userA , userB;
+
+
+disconnect conn_userSELECT;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+SELECT user, db, Insert_priv, Select_priv FROM mysql.db WHERE user like 'user%';
+
+
+
+
+
+
+
+GRANT SELECT ON mysql.* TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+SELECT user, db, Insert_priv, Select_priv FROM mysql.db WHERE user like 'user%';
+
+
+
+
+
+
+
+
+GRANT SUPER ON mysql.* TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+SELECT user, db, Insert_priv, Select_priv FROM mysql.db WHERE user like 'user%';
+
+
+
+
+
+
+DROP USER userW, userX, userY, userZ, userSELECT;
+
+
+
+
+
+
+
+
+
+CREATE USER userX, userY, userZ;
+CREATE USER proxied;
+
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+GRANT PROXY ON proxied TO userX, userY, userA;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+
+
+
+
+CREATE USER userW IDENTIFIED BY 'abcd';
+UPDATE mysql.user SET plugin="" WHERE user like 'userW';
+call mtr.add_suppression("User entry .* has an empty plugin value. The user will be ignored and no one can login with this user anymore.");
+
+FLUSH PRIVILEGES;
+
+
+
+
+GRANT PROXY ON proxied TO userX, userW, userY;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+
+
+UPDATE mysql.user SET plugin="caching_sha2_password" WHERE user like 'userW';
+FLUSH PRIVILEGES;
+
+
+
+
+
+CREATE USER userPROXY;
+connect(conn_userPROXY, localhost, userPROXY,,,,,);
+
+
+GRANT PROXY ON proxied TO userPROXY WITH GRANT OPTION;
+
+
+
+
+GRANT PROXY ON proxied TO userX, userY, userA, userB;
+
+
+disconnect conn_userPROXY;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+
+
+GRANT PROXY ON proxied TO userX, userY, userZ;
+
+
+SHOW GRANTS FOR userX;
+SHOW GRANTS FOR userY;
+SHOW GRANTS FOR userZ;
+
+
+
+
+
+DROP USER proxied, userW, userX, userY, userZ, userPROXY;
+
+
+
+
+
+
+
+
+

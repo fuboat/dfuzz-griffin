@@ -1,0 +1,140 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Unsafe statement written to the binary log");
+
+
+
+eval INSTALL PLUGIN rpl_semi_sync_source SONAME '$SEMISYNC_SOURCE_PLUGIN';
+
+eval INSTALL PLUGIN rpl_semi_sync_replica SONAME '$SEMISYNC_REPLICA_PLUGIN';
+
+CREATE TABLE rplvars (id INT PRIMARY KEY AUTO_INCREMENT, varname VARCHAR(64), varvalue VARCHAR(256));
+
+
+INSERT INTO rplvars (varname, varvalue)
+ SELECT * FROM performance_schema.global_variables
+ WHERE (VARIABLE_NAME LIKE '%binlog%' OR
+        VARIABLE_NAME LIKE '%gtid%' OR
+        VARIABLE_NAME LIKE '%log_bin%' OR
+        VARIABLE_NAME LIKE '%master%' OR
+        VARIABLE_NAME LIKE '%relay%' OR
+        VARIABLE_NAME LIKE '%replica%' OR
+        VARIABLE_NAME LIKE '%rpl%' OR
+        VARIABLE_NAME LIKE '%semi_sync%' OR
+        VARIABLE_NAME LIKE '%slave%' OR
+        VARIABLE_NAME LIKE '%source%') AND
+       (VARIABLE_NAME NOT IN ('innodb_api_enable_binlog',
+        'innodb_master_thread_disabled_debug', 'innodb_replication_delay'))
+       ORDER BY VARIABLE_NAME;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ( $varid <= $countvars )
+{
+  
+
+  
+  if (`SELECT '$varnames' IN ('binlog_row_event_max_size', 'binlog_gtid_simple_recovery', 'gtid_executed', 'gtid_next', 'gtid_owned', 'gtid_purged', 'log_bin', 'log_bin_basename', 'log_bin_index', 'log_replica_updates', 'log_slave_updates', 'relay_log', 'relay_log_basename', 'relay_log_index', 'relay_log_index', 'relay_log_info_file', 'relay_log_recovery', 'relay_log_space_limit', 'replica_load_tmpdir', 'slave_load_tmpdir', 'replica_skip_errors', 'slave_skip_errors', 'log_bin_use_v1_row_events', 'binlog_rotate_encryption_master_key_at_startup', 'skip_replica_start', 'skip_slave_start')`)
+  {
+    
+  }
+  
+
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ( $varid <= $countvars )
+{
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNINSTALL PLUGIN rpl_semi_sync_source;
+UNINSTALL PLUGIN rpl_semi_sync_replica;
+DROP TABLE rplvars;

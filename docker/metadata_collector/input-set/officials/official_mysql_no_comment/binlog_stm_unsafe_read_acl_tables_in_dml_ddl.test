@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT.');
+
+
+
+
+
+
+while($i <= 2)
+{
+  let isolation_level = `SELECT SUBSTRING_INDEX(SUBSTRING_INDEX($isolation_levels,',',$i),',',-1)`;
+  echo "Case 1.$i: Using $isolation_level";
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+
+  let $acl_tables='mysql.user, mysql.db, mysql.tables_priv, mysql.columns_priv, mysql.procs_priv, mysql.proxies_priv, mysql.global_grants, mysql.password_history, mysql.default_roles';
+
+
+  while($t <= 9)
+  {
+    let acl_table = `SELECT SUBSTRING_INDEX(SUBSTRING_INDEX($acl_tables,',',$t),',',-1)`;
+    
+
+    eval CREATE TABLE t1 AS SELECT * FROM $acl_table;
+    DELETE FROM t1;
+    eval INSERT INTO t1 SELECT * FROM $acl_table;
+    DROP TABLE t1;
+
+    eval ALTER TABLE $acl_table ADD COLUMN c1 INT, ALGORITHM=INPLACE;
+    eval ALTER TABLE $acl_table DROP COLUMN c1;
+    eval ALTER TABLE $acl_table ADD COLUMN c1 INT, ALGORITHM=COPY;
+    eval ALTER TABLE $acl_table DROP COLUMN c1;
+
+    eval CREATE TABLE t1 (f1 INT);
+    eval INSERT INTO t1 VALUES (10);
+    eval UPDATE t1 SET f1=20 WHERE EXISTS (SELECT * FROM $acl_table);
+    eval DELETE FROM t1 WHERE EXISTS (SELECT * FROM $acl_table);
+    DROP TABLE t1;
+
+    
+  }
+  
+}

@@ -1,0 +1,316 @@
+
+
+
+
+
+
+
+create schema xtest;
+
+
+
+
+
+
+varlet %BASE_SCHEMA% {"type": "object", "properties":
+  {"size": {"type": "number", "minimum": 0, "maximum": 1000}},
+  "required": ["size"]};
+
+
+
+
+
+
+
+
+
+
+
+
+recvmessage Mysqlx.Error {
+  severity: ERROR
+  code: 5180
+  msg: "Document is not valid according to the schema assigned to collection. The JSON document location \'
+  sql_state: "HY000"
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "test_coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: '{"_id": "one", "size": 34}'
+        }
+      }
+    }
+  }
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: '{"_id": "two", "size": 72}'
+        }
+      }
+    }
+  }
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: '{"_id": "x", "size": -2}'
+        }
+      }
+    }
+  }
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: '{"_id": "four", "size": 172}'
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "test_coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: '{"_id": "one", "size": 34}'
+        }
+      }
+    }
+  }
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: '{"_id": "x", "size": 1072}'
+        }
+      }
+    }
+  }
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: '{"_id": "y", "size": -2}'
+        }
+      }
+    }
+  }
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: '{"_id": "z", "size": 1072}'
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+callmacro Update_item test_coll
+	size
+	{type: V_SINT v_signed_int: 20}
+	{type: V_SINT v_signed_int: -20};
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "test_coll" schema: "xtest"}
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "size"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {type: V_SINT v_signed_int: 0}
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {type: MEMBER value: 'size'}
+    }
+    operation: ITEM_SET
+    value: {
+      type: LITERAL literal {type: V_SINT v_signed_int: -1}
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+varlet %SCHEMA% {"type": "object", "properties":
+  {"size": {"type": "number", "minimum": 25, "maximum": 1000}},
+  "required": ["size"]};
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "test_coll",
+  "options": {
+    "validation": {
+      "schema": %SCHEMA%,
+      "level": "strict"
+    }
+  }
+};
+
+
+
+
+
+
+
+varlet %SCHEMA% {"type": "object", "properties":
+  {"size": {"type": "number", "minimum": 100, "maximum": 1000}},
+  "required": ["size"]};
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "test_coll",
+  "options": {
+    "validation": {
+      "schema": %SCHEMA%,
+      "level": "strict"
+    }
+  }
+};
+
+
+
+
+
+EOF
+
+
+
+
+

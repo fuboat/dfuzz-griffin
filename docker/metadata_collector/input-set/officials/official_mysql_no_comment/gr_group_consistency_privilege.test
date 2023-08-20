@@ -1,0 +1,82 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER 'group_rpl_user' IDENTIFIED BY '';
+GRANT SYSTEM_VARIABLES_ADMIN ON *.* TO 'group_rpl_user';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_consistency= BEFORE_ON_PRIMARY_FAILOVER;
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= BEFORE_ON_PRIMARY_FAILOVER;
+
+
+
+
+
+
+
+GRANT GROUP_REPLICATION_ADMIN ON *.* TO 'group_rpl_user';
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_consistency= BEFORE_ON_PRIMARY_FAILOVER;
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_consistency= DEFAULT;
+
+
+DROP USER group_rpl_user;
+
+

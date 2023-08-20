@@ -1,0 +1,503 @@
+
+SELECT JSON_SCHEMA_VALID(NULL, NULL);
+SELECT JSON_SCHEMA_VALID('{}', NULL);
+SELECT JSON_SCHEMA_VALID(NULL, '{}');
+
+
+
+
+
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "latitude": {
+      "type": "number",
+      "minimum": 63
+    },
+    "longitude": {
+      "type": "number"
+    }
+  },
+  "required": ["latitude", "longitude"]
+}','{
+  "latitude": 63.444697,
+  "longitude": 10.445118
+}') AS should_be_valid;
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "latitude": {
+      "type": "number",
+      "minimum": 63
+    },
+    "longitude": {
+      "type": "number"
+    }
+  },
+  "required": ["latitude", "longitude"]
+}','{
+  "longitude": 10.445118
+}') AS should_be_invalid;
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "latitude": {
+      "type": "number",
+      "minimum": 63
+    },
+    "longitude": {
+      "type": "number"
+    }
+  },
+  "required": ["latitude", "longitude"]
+}','{
+  "latitude": 62,
+  "longitude": 10.445118
+}') AS should_be_invalid;
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "a_string": {
+      "type": "string",
+      "pattern": "[5-9]"
+    }
+  }
+}','{
+  "a_string": "8"
+}') AS should_be_valid;
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "a_string": {
+      "type": "string",
+      "pattern": "[5-9]"
+    }
+  }
+}','{
+  "a_string": "4"
+}') AS should_be_invalid;
+
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": { "$ref": "http://example.com" }
+}','
+{
+  "latitude": 63.444697
+}') AS invalid;
+
+
+SELECT JSON_SCHEMA_VALID(repeat('[', 100000), json_object());
+
+
+SELECT JSON_SCHEMA_VALID(json_object(), repeat('[', 100000));
+
+
+CREATE TABLE t1 (
+  geometry JSON,
+  CHECK(JSON_SCHEMA_VALID('{
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "required": ["latitude", "longitude"]
+    }', geometry)
+  )
+);
+
+INSERT INTO t1 VALUES ('{"latitude": 0, "longitude": 0}');
+INSERT INTO t1 VALUES ('{"latitude": -90, "longitude": -180}');
+INSERT INTO t1 VALUES ('{"latitude": 90, "longitude": 180}');
+
+SELECT geometry FROM t1;
+
+
+INSERT INTO t1  VALUES ('{"latitude": 0}'); 
+
+INSERT INTO t1 VALUES ('{"latitude": 181, "longitude": 0}'); 
+
+DROP TABLE t1;
+
+
+
+SELECT JSON_SCHEMA_VALID();
+
+
+SELECT JSON_SCHEMA_VALID(NULL);
+
+
+SELECT JSON_SCHEMA_VALID(NULL, NULL, NULL);
+
+
+SET @invalid_json = '{"foo": "bar"'; 
+SET @valid_json = '{}';
+
+SELECT JSON_SCHEMA_VALID(@valid_json, @valid_json) AS should_be_true;
+
+
+SELECT JSON_SCHEMA_VALID(@invalid_json, @valid_json);
+
+
+SELECT JSON_SCHEMA_VALID(@valid_json, @invalid_json);
+
+
+SELECT JSON_SCHEMA_VALID(@invalid_json, @invalid_json);
+
+
+
+SELECT JSON_SCHEMA_VALID('{"type":"string","pattern":"("}', '"abc"') AS should_be_true;
+
+SELECT JSON_SCHEMA_VALID('{"type":"string","pattern":"[asdf@123"}', '"abc"') AS should_be_true;
+
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "a_string": {
+      "type": "string",
+      "pattern": "[5-9]"
+    }
+  }
+}','{
+  "a_string": "a8"
+}') AS should_be_valid;
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "a_string": {
+      "type": "string",
+      "pattern": "^[5-9]"
+    }
+  }
+}','{
+  "a_string": "a8"
+}') AS should_be_invalid;
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "a_string": {
+      "type": "string",
+      "pattern": "[5-9]"
+    }
+  }
+}','{
+  "a_string": "8a"
+}') AS should_be_valid;
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "a_string": {
+      "type": "string",
+      "pattern": "[5-9]$"
+    }
+  }
+}','{
+  "a_string": "8a"
+}') AS should_be_invalid;
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "a_string": {
+      "type": "string",
+      "pattern": "^[5-9]$"
+    }
+  }
+}','{
+  "a_string": "8"
+}') AS should_be_valid;
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "a_string": {
+      "type": "string",
+      "pattern": "^[5-9]$"
+    }
+  }
+}','{
+  "a_string": "a8"
+}') AS should_be_invalid;
+
+SELECT JSON_SCHEMA_VALID('{
+  "type": "object",
+  "properties": {
+    "a_string": {
+      "type": "string",
+      "pattern": "^[5-9]$"
+    }
+  }
+}','{
+  "a_string": "8a"
+}') AS should_be_invalid;
+
+
+
+
+
+SELECT JSON_SCHEMA_VALID('[]', '{}');
+
+
+SELECT JSON_SCHEMA_VALID(CAST('test' AS JSON), '{}');
+
+SELECT JSON_SCHEMA_VALID('{"type":"object"}', '{');
+
+
+CREATE TABLE t1 (col1 JSON);
+INSERT INTO t1 VALUES ('{"latitude": 0, "longitude": 0}');
+INSERT INTO t1 VALUES ('{"latitude": -90, "longitude": -180}');
+INSERT INTO t1 VALUES (NULL);
+INSERT INTO t1 VALUES ('[]');
+INSERT INTO t1 VALUES ('{"latitude": 90, "longitude": 180}');
+
+
+SELECT JSON_SCHEMA_VALID(NULL, col1) FROM t1;
+
+
+SELECT JSON_SCHEMA_VALID('{"type":"object"}', col1) AS valid FROM t1;
+
+
+
+SELECT JSON_SCHEMA_VALID(JSON_DEPTH(col1), col1) FROM t1;
+
+SELECT JSON_SCHEMA_VALID('{"type":"object"}', JSON_DEPTH(col1)) FROM t1;
+
+SELECT JSON_SCHEMA_VALID(123, col1) FROM t1;
+
+DROP TABLE t1;
+
+
+CREATE TABLE t1 (col1 JSON);
+INSERT INTO t1 VALUES ('{"type":"object"}');
+INSERT INTO t1 VALUES ('{"type":"array"}');
+INSERT INTO t1 VALUES (NULL);
+INSERT INTO t1 VALUES ('{"type":"string"}');
+
+
+SELECT JSON_SCHEMA_VALID(col1, NULL) FROM t1;
+
+
+SELECT JSON_SCHEMA_VALID(col1, '[]') AS valid FROM t1;
+
+DROP TABLE t1;
+
+CREATE TABLE t1(s VARCHAR(100), d VARCHAR(100));
+
+INSERT INTO t1 VALUES('{"type":"object"}', '{');
+
+SELECT JSON_SCHEMA_VALID(s, d) FROM t1;
+
+UPDATE t1 SET s = '{', d = '{}';
+
+SELECT JSON_SCHEMA_VALID(s, d) FROM t1;
+DROP TABLE t1;
+
+
+
+PREPARE stmt FROM 'SELECT JSON_SCHEMA_VALID(?, ''{}'') FROM DUAL';
+SET @json_schema = '{"type":"object"}';
+SET @null = NULL;
+EXECUTE stmt USING @json_schema;
+EXECUTE stmt USING @null;
+EXECUTE stmt USING @json_schema;
+
+
+
+
+
+SELECT JSON_SCHEMA_VALID(CAST('NULL' AS JSON), CAST('NULL' AS JSON));
+
+
+
+SELECT JSON_SCHEMA_VALID(JSON_OBJECT(), 123);
+
+SELECT JSON_SCHEMA_VALID(JSON_OBJECT(), POINT(1, 1));
+
+SELECT JSON_SCHEMA_VALID(JSON_OBJECT(), true);
+
+
+SELECT JSON_SCHEMA_VALID(123, JSON_OBJECT());
+
+SELECT JSON_SCHEMA_VALID(POINT(1, 1), JSON_OBJECT());
+
+SELECT JSON_SCHEMA_VALID(true, JSON_OBJECT());
+
+
+
+
+
+
+CREATE TABLE t1 (pk INT PRIMARY KEY, j JSON);
+INSERT INTO t1 VALUES (1, '{"key": "foobar"}' );
+SELECT JSON_SCHEMA_VALID(j, j) FROM t1 WHERE pk = 1;
+SELECT JSON_SCHEMA_VALID(t2.j, t2.j)
+FROM t1, (SELECT * FROM t1 WHERE pk = 1) t2;
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t1 (id INT,
+  geometry JSON,
+  CHECK(JSON_SCHEMA_VALID('{
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "required": ["latitude", "longitude"]
+    }', geometry)
+  )
+);
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1, '{"latitude": 0}');
+SHOW WARNINGS;
+GET DIAGNOSTICS CONDITION 1 @p1 = MYSQL_ERRNO, @p2 = MESSAGE_TEXT;
+SELECT @p1, @p2;
+
+
+
+INSERT INTO t1 VALUES (1, '{"latitude": 181, "longitude": 0}');
+SHOW WARNINGS;
+GET DIAGNOSTICS CONDITION 1 @p1 = MYSQL_ERRNO, @p2 = MESSAGE_TEXT;
+SELECT @p1, @p2;
+
+
+
+
+INSERT INTO t1 VALUES (1, '{"latitude": 0, "longitude": 0}'),
+                      (2, '{"latitude": -90, "longitude": -180}'),
+                      (3, '{"latitude": 181, "longitude": 0}'),
+                      (4, '{"latitude": 90, "longitude": 180}');
+SHOW WARNINGS;
+GET DIAGNOSTICS CONDITION 1 @p1 = MYSQL_ERRNO, @p2 = MESSAGE_TEXT;
+SELECT @p1, @p2;
+
+INSERT INTO t1 VALUES (1, '{"latitude": 0, "longitude": 0}'),
+                      (2, '{"latitude": -90, "longitude": -180}'),
+                      (3, '{"latitude": 90, "longitude": 180}');
+
+
+
+UPDATE t1 SET geometry = '{"latitude": 90}';
+SHOW WARNINGS;
+GET DIAGNOSTICS CONDITION 1 @p1 = MYSQL_ERRNO, @p2 = MESSAGE_TEXT;
+SELECT @p1, @p2;
+
+
+
+UPDATE t1 SET geometry = '{"latitude": 181, "longitude": 0}';
+SHOW WARNINGS;
+GET DIAGNOSTICS CONDITION 1 @p1 = MYSQL_ERRNO, @p2 = MESSAGE_TEXT;
+SELECT @p1, @p2;
+
+
+
+
+UPDATE t1 SET geometry = IF (id = 3, '{"latitude": 181, "longitude": 0}',
+                                     '{"latitude": 90, "longitude": 0}');
+SHOW WARNINGS;
+GET DIAGNOSTICS CONDITION 1 @p1 = MYSQL_ERRNO, @p2 = MESSAGE_TEXT;
+SELECT @p1, @p2;
+DROP TABLE t1;
+
+
+
+CREATE TABLE t1 (id INT AUTO_INCREMENT PRIMARY KEY);
+INSERT INTO t1 VALUES (1), (2);
+ALTER TABLE t1 ADD COLUMN jcol1 JSON,
+               ADD COLUMN jcol2 JSON,
+               ADD CONSTRAINT CHECK (json_schema_valid('{
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                      "type": "integer"
+                      },
+                      "name": {
+                      "type": "string"
+                      },
+                      "price": {
+                      "type": "number",
+                      "minimum": 0,
+                      "exclusiveMinimum": true
+                      }
+                    },
+                    "required": ["id","name","price"]}',`jcol1`)),
+               ADD CONSTRAINT CHECK (json_schema_valid('{
+                    "type": "object",
+                    "properties": {
+                      "latitude": {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                      },
+                      "longitude": {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                      }
+                    },
+                    "required": ["latitude", "longitude"]}',`jcol2`));
+INSERT INTO t1 ( jcol1 ) VALUES ('{"id": 2, "name": "shiva", "price": 1 }');
+
+
+
+ALTER TABLE t1 ADD COLUMN jcol3 JSON,
+               ADD CONSTRAINT CHECK(json_schema_valid('{
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                      "type": "integer"
+                      },
+                      "$ref": "http://example.com"
+                    },
+                    "required": ["id","$ref"]}',`jcol3`));
+
+INSERT INTO t1 ( jcol3 ) VALUES ('{"id": 3, "$ref": "http://example.com"}');
+SHOW WARNINGS;
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t(j JSON, g GEOMETRY);
+
+PREPARE ps FROM 'SELECT * FROM t WHERE JSON_SCHEMA_VALID(j, g)';
+
+PREPARE ps FROM 'SELECT * FROM t WHERE JSON_SCHEMA_VALID(g, j)';
+DROP TABLE t;

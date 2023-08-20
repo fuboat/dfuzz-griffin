@@ -1,0 +1,55 @@
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_purge_threads);
+
+
+SELECT COUNT(@@innodb_purge_threads);
+
+
+
+SET @@GLOBAL.innodb_purge_threads=1;
+
+
+
+SELECT innodb_purge_threads;
+
+
+
+SELECT @@SESSION.innodb_purge_threads;
+
+
+SELECT @@GLOBAL.innodb_purge_threads = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_purge_threads';
+
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_purge_threads';
+
+
+
+SELECT @@innodb_purge_threads = @@GLOBAL.innodb_purge_threads;
+
+
+
+SELECT COUNT(@@local.innodb_purge_threads);
+
+
+
+SELECT COUNT(@@SESSION.innodb_purge_threads);
+
+
+
+
+SELECT VARIABLE_NAME, VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME = 'innodb_purge_threads';
+
+

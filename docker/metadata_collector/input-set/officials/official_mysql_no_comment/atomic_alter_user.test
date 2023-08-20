@@ -1,0 +1,159 @@
+
+
+
+
+
+
+CALL mtr.add_suppression('Following users were specified in ALTER USER IF EXISTS');
+
+
+
+
+
+CREATE USER userX, userY, userZ;
+
+
+SELECT user, authentication_string FROM mysql.user;
+
+
+ALTER USER userX IDENTIFIED BY 'abcd',
+           userY IDENTIFIED BY 'efgh',
+           userZ IDENTIFIED BY 'ijkl';
+
+
+
+
+
+
+
+
+
+
+
+
+ALTER USER userW IDENTIFIED BY 'haha',
+           userX IDENTIFIED BY '',
+           userV IDENTIFIED BY 'haha';
+
+
+
+
+
+
+
+
+
+
+
+DELETE FROM mysql.user WHERE user LIKE 'userX';
+
+
+
+
+ALTER USER userY IDENTIFIED BY '',
+           userX IDENTIFIED BY 'haha';
+
+
+
+
+
+
+
+
+FLUSH PRIVILEGES;
+
+
+
+
+
+
+
+
+
+
+
+ALTER USER root@localhost, userW PASSWORD EXPIRE;
+
+
+SELECT user FROM mysql.user;
+
+
+
+
+
+
+DROP USER userY, userZ;
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Following users were specified in ALTER USER IF NOT EXISTS but they do not exist.");
+
+CREATE USER userX, userY;
+
+
+
+ALTER USER IF EXISTS userW IDENTIFIED BY 'abcd',
+                     userX IDENTIFIED BY 'efgh',
+                     userY IDENTIFIED BY 'ijkl',
+                     userZ IDENTIFIED BY 'mnop';
+
+
+
+
+
+
+
+
+
+DELETE FROM mysql.user WHERE user LIKE 'userX';
+
+
+
+ALTER USER IF EXISTS userX IDENTIFIED BY 'abcd',
+                     userY IDENTIFIED BY '';
+
+
+
+
+FLUSH PRIVILEGES;
+
+
+
+GRANT ALL ON *.* TO userY;
+connect(conn_userY, localhost, userY,,,,,);
+connection conn_userY;
+
+ALTER USER IF EXISTS userY, userW PASSWORD EXPIRE;
+
+
+
+SELECT user FROM mysql.user;
+
+connection default;
+
+
+connection conn_userY;
+
+ALTER USER IF EXISTS userY IDENTIFIED BY 'abcd', userW IDENTIFIED BY 'haha';
+
+SELECT user FROM mysql.user;
+
+
+
+connection default;
+disconnect conn_userY;
+DROP USER userY;
+
+
+
+
+
+
+
+

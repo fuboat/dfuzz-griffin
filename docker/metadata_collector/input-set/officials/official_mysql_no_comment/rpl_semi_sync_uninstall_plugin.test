@@ -1,0 +1,180 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($old_names < 2) {
+  if ($old_names == 0) {
+    
+    
+    
+    
+  }
+  if ($old_names == 1) {
+    
+    
+    
+    
+  }
+  
+
+  
+
+  
+
+  
+  
+  
+
+  
+  
+  eval INSTALL PLUGIN rpl_semi_sync_$source SONAME '$source_plugin';
+
+  
+  
+  
+  eval INSTALL PLUGIN rpl_semi_sync_$replica SONAME '$replica_plugin';
+
+  
+  
+  
+  eval UNINSTALL PLUGIN rpl_semi_sync_$replica;
+  
+  eval UNINSTALL PLUGIN rpl_semi_sync_$source;
+
+  
+  CREATE TABLE t1(i int);
+  INSERT INTO t1 values (1);
+  DROP TABLE t1;
+  
+
+  
+  
+  
+
+  
+  
+
+  
+  
+  
+  eval call mtr.add_suppression("Plugin 'rpl_semi_sync_$replica' cannot be uninstalled now");
+  
+  eval UNINSTALL PLUGIN rpl_semi_sync_$replica;
+
+  
+  
+  
+  eval call mtr.add_suppression("Plugin 'rpl_semi_sync_$source' cannot be uninstalled now");
+  
+  eval UNINSTALL PLUGIN rpl_semi_sync_$source;
+
+  
+  CREATE TABLE t1(i int);
+  INSERT INTO t1 values (2);
+  DROP TABLE t1;
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+  eval SET GLOBAL rpl_semi_sync_$source$enabled = OFF;
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  eval UNINSTALL PLUGIN rpl_semi_sync_$source;
+
+  
+  
+  
+  
+
+  
+  
+  
+
+  
+  eval SET GLOBAL rpl_semi_sync_$replica$enabled = OFF;
+
+  
+  
+
+  
+  eval UNINSTALL PLUGIN rpl_semi_sync_$replica;
+
+  
+  
+  
+  
+  
+
+  
+  eval UNINSTALL PLUGIN rpl_semi_sync_$source;
+
+  
+  CREATE TABLE t1(i int);
+  INSERT INTO t1 values (3);
+  DROP TABLE t1;
+  
+
+  
+}
+
+
+source include/rpl_end.inc;

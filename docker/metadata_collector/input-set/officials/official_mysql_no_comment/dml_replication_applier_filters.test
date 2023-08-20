@@ -1,0 +1,39 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.replication_applier_filters
+  LIMIT 1;
+
+
+
+INSERT INTO performance_schema.replication_applier_filters
+  SET COUNTER=2;
+
+
+UPDATE performance_schema.replication_applier_filters
+  SET COUNTER=12 WHERE COUNTER=0;
+
+
+DELETE FROM performance_schema.replication_applier_filters
+  WHERE COUNTER=0;
+
+
+DELETE FROM performance_schema.replication_applier_filters;
+
+
+LOCK TABLES performance_schema.replication_applier_filters READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.replication_applier_filters WRITE;
+UNLOCK TABLES;

@@ -1,0 +1,42 @@
+
+
+
+
+
+
+
+CREATE SCHEMA xtest;
+USE xtest;
+CREATE TABLE xtable (nodoc JSON);
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+        literal {
+          type: V_STRING 
+          v_string {
+            value: '{"a":10, "b":20}'
+        }
+      }
+    }
+  }
+}
+
+
+
+EOF
+
+
+
+
+

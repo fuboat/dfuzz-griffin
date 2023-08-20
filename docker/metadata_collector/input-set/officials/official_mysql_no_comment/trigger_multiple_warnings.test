@@ -1,0 +1,59 @@
+
+
+
+
+
+
+
+
+import assert_messages.macro;
+
+echo 
+echo 
+echo 
+echo 
+
+
+echo;
+echo 
+echo 
+noquery_result;
+USE test;
+CREATE TABLE table_with_ints(i INTEGER);
+SET max_error_count=20000;
+
+
+
+varlet %FIELDS% %FIELDS%i/0,i/'s',;
+
+varlet %FIELDS% %FIELDS%i/0;
+
+
+echo;
+echo 
+echo 
+INSERT INTO table_with_ints(i) VALUES(1),(0),(1),(0);
+expectwarnings ER_DIVISION_BY_ZERO;
+SELECT 1/i FROM table_with_ints;
+
+callmacro Assert_received_messages	Mysqlx.Notice.Warning	2;
+
+
+echo;
+echo 
+echo 
+DELETE FROM table_with_ints WHERE TRUE;
+INSERT INTO table_with_ints(i) VALUES(1);
+expectwarnings ER_TRUNCATED_WRONG_VALUE,ER_DIVISION_BY_ZERO;
+varsub %FIELDS%;
+SELECT %FIELDS% FROM table_with_ints;
+callmacro Assert_received_messages	Mysqlx.Notice.Warning	15000;
+
+EOF
+
+
+
+
+DROP TABLE table_with_ints;
+
+

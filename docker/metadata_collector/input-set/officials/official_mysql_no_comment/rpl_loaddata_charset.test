@@ -1,0 +1,50 @@
+
+
+
+
+source include/master-slave.inc;
+
+
+
+
+
+connection master;
+create table t1 (a varchar(10) character set utf8);
+load data infile '../../std_data/loaddata6.dat' into table t1 CHARACTER SET latin1;
+set @@character_set_database=koi8r;
+load data infile '../../std_data/loaddata6.dat' into table t1;
+set @@character_set_database=latin1;
+load data infile '../../std_data/loaddata6.dat' into table t1;
+load data infile '../../std_data/loaddata6.dat' into table t1;
+load data infile '../../std_data/loaddata6.dat' into table t1;
+set @@character_set_database=koi8r;
+load data infile '../../std_data/loaddata6.dat' into table t1;
+set @@character_set_database=DEFAULT;
+load data infile '../../std_data/loaddata6.dat' into table t1 character set koi8r;
+
+select hex(a) from t1;
+
+
+
+select hex(a) from t1;
+connection master;
+drop table t1;
+
+
+
+
+
+
+
+
+
+echo 
+
+
+let $LOAD_LOCAL=1;
+source include/rpl_loaddata_charset.inc;
+
+
+let $LOAD_LOCAL=0;
+source include/rpl_loaddata_charset.inc;
+

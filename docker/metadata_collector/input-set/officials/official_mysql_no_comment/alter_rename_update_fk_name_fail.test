@@ -1,0 +1,61 @@
+
+
+
+
+
+
+
+
+create table parent (
+  pk int primary key,
+  id1 int unique,
+  id2 int unique
+) engine ndb;
+
+create table child (
+  pk int primary key,
+  ref1 int,
+  ref2 int,
+  foreign key ref1_idx(ref1) references parent (id1),
+  foreign key ref2_idx(ref2) references parent (id2)
+) engine ndb;
+
+
+
+
+
+
+set debug='+d,ndb_simulate_failure_after_table_rename';
+
+
+
+rename table child to child1;
+
+
+
+
+
+
+set debug='+d,ndb_simulate_failure_after_table_rename';
+
+
+
+alter table child rename to child1, algorithm = inplace;
+
+
+
+
+
+
+set debug='+d,ndb_simulate_failure_after_table_rename';
+
+
+
+alter table child rename to child1, algorithm = copy;
+
+
+
+
+
+
+drop table child, parent;

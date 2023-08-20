@@ -1,0 +1,25 @@
+
+
+
+
+select @@global.socket;
+
+select @@session.socket;
+
+show global variables like 'socket';
+
+show session variables like 'socket';
+
+
+select * from performance_schema.global_variables where variable_name='socket';
+
+select * from performance_schema.session_variables where variable_name='socket';
+
+
+
+
+
+
+set global socket=1;
+
+set session socket=1;

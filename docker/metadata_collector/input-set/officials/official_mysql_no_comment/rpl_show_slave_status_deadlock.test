@@ -1,0 +1,74 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (f INT) ENGINE= INNODB;
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (10);
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR Reached';
+FLUSH TABLES WITH READ LOCK;
+
+SET DEBUG_SYNC= 'now SIGNAL signal.commit_continue';
+
+
+let $wait_condition= SELECT COUNT(*) = 1 FROM information_schema.processlist
+                     WHERE state = "Waiting for commit lock";
+
+
+
+
+query_vertical SHOW SLAVE STATUS;
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+let $diff_tables= master:t1, slave:t1;
+source include/diff_tables.inc;
+
+
+DROP TABLE t1;
+
+
+

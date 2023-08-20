@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @default_sql_warnings = @@sql_warnings;
+
+
+
+
+
+CREATE TEMPORARY TABLE t1(a varchar(5), b varchar(20));
+
+
+
+
+
+
+
+
+SET @@sql_warnings = DEFAULT;
+
+INSERT IGNORE INTO t1 VALUES('abcdef', 'val1');
+
+
+
+
+
+
+SET @@sql_warnings = 0;
+
+INSERT IGNORE INTO t1 VALUES('abcdef', 'val1');
+
+
+
+
+
+
+SET @@sql_warnings = 1;
+
+INSERT IGNORE INTO t1 VALUES('abcdef', 'val1');
+
+
+
+
+
+
+
+
+
+
+connect (con_int1,localhost,root,,);
+
+
+connection con_int1;
+SELECT @@SESSION.sql_warnings;
+
+
+SET SESSION sql_warnings = FALSE;
+
+
+connect (con_int2,localhost,root,,);
+
+
+connection con_int2;
+SELECT @@SESSION.sql_warnings;
+
+
+SET SESSION sql_warnings = TRUE;
+
+
+connection con_int2;
+SELECT @@SESSION.sql_warnings;
+
+
+
+connection con_int1;
+SELECT @@SESSION.sql_warnings;
+
+
+
+connection default;
+
+
+disconnect con_int1;
+disconnect con_int2;
+
+
+
+
+
+
+DROP TABLE t1;
+
+SET @@sql_warnings = @default_sql_warnings;
+
+
+

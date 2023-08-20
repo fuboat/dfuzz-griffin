@@ -1,0 +1,227 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 5;
+SELECT @@GLOBAL.group_replication_member_expel_timeout;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 5;
+SELECT @@GLOBAL.group_replication_member_expel_timeout;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 5;
+SELECT @@GLOBAL.group_replication_member_expel_timeout;
+
+SET SESSION sql_log_bin = 0;
+call mtr.add_suppression("Member was expelled from the group due to network failures, changing member status to ERROR.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("\\[GCS\\] read failed");
+call mtr.add_suppression("\\[GCS\\] Unable to resolve peer address");
+SET SESSION sql_log_bin = 1;
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CREATE TABLE pid_table(pid_no INT);
+
+
+
+
+DROP TABLE pid_table;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+let $wait_condition=SELECT COUNT(*)=1 FROM performance_schema.replication_group_members where MEMBER_STATE="UNREACHABLE";
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+let $wait_condition=SELECT COUNT(*)=1 FROM performance_schema.replication_group_members where MEMBER_STATE="UNREACHABLE";
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members;
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members;
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (2);
+let $wait_condition=SELECT COUNT(*)=2 FROM t1;
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=1 FROM performance_schema.replication_group_members where MEMBER_STATE="ERROR";
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM t1;
+
+INSERT INTO t1 VALUES (3);
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

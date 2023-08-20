@@ -1,0 +1,160 @@
+
+
+
+
+
+
+
+
+
+set @@GLOBAL.ndb_replica_blob_write_batch_bytes = -1;
+show variables like 'ndb_replica_blob_write_batch_bytes';
+
+
+set @@GLOBAL.ndb_replica_blob_write_batch_bytes = 2 * 1024 * 1024 * 1024 + 1;
+show variables like 'ndb_replica_blob_write_batch_bytes';
+
+
+
+set @@SESSION.ndb_replica_blob_write_batch_bytes = 32768;
+
+set @@GLOBAL.ndb_replica_blob_write_batch_bytes = DEFAULT;
+show variables like 'ndb_replica_blob_write_batch_bytes';
+
+
+
+
+
+
+
+
+
+
+
+set global replica_allow_batching = ON;
+set ndb_blob_write_batch_bytes = DEFAULT;
+set ndb_blob_read_batch_bytes = DEFAULT;
+set @@GLOBAL.ndb_replica_blob_write_batch_bytes = 512;
+show global variables like 'ndb_replica_blob_write_batch_bytes';
+
+
+set global ndb_log_update_as_write = ON;
+
+create table t1 (a int primary key, b blob) engine=ndb;
+create table t2 (a int primary key, b blob) engine=ndb;
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+insert into t1 values
+  (1, repeat(x'62', 65024)),
+  (2, repeat(x'62', 65024)),
+  (3, repeat(x'62', 65024)),
+  (4, repeat(x'62', 65024)),
+  (5, repeat(x'62', 65024)),
+  (6, repeat(x'62', 65024)),
+  (7, repeat(x'62', 65024)),
+  (8, repeat(x'62', 65024));
+insert into t2 values
+  (1, repeat(x'63', 65024)),
+  (2, repeat(x'63', 65024)),
+  (3, repeat(x'63', 65024)),
+  (4, repeat(x'63', 65024)),
+  (5, repeat(x'63', 65024)),
+  (6, repeat(x'63', 65024)),
+  (7, repeat(x'63', 65024)),
+  (8, repeat(x'63', 65024));
+update t1 set b=repeat(x'63', 65024) where a in (1,2,3,4,5,6,7,8);
+update t2 set b=repeat(x'62', 65024) where a in (1,2,3,4,5,6,7,8);
+commit;
+
+
+
+
+
+SET @start_exec_count = @init_wait_exec_complete_count_slave;
+SET @start_pk_op_count = @init_pk_op_count_slave;
+
+
+SET @low_batch_exec_count = @init_wait_exec_complete_count_slave - @start_exec_count;
+SET @low_batch_pk_op_count = @init_pk_op_count_slave - @start_pk_op_count;
+
+
+delete from t1;
+delete from t2;
+
+
+
+
+
+
+set @@GLOBAL.ndb_replica_blob_write_batch_bytes = 4 * 1024 * 1024;
+show global variables like 'ndb_replica_blob_write_batch_bytes';
+
+
+
+
+
+
+
+
+begin;
+insert into t1 values
+  (1, repeat(x'62', 65024)),
+  (2, repeat(x'62', 65024)),
+  (3, repeat(x'62', 65024)),
+  (4, repeat(x'62', 65024)),
+  (5, repeat(x'62', 65024)),
+  (6, repeat(x'62', 65024)),
+  (7, repeat(x'62', 65024)),
+  (8, repeat(x'62', 65024));
+insert into t2 values
+  (1, repeat(x'63', 65024)),
+  (2, repeat(x'63', 65024)),
+  (3, repeat(x'63', 65024)),
+  (4, repeat(x'63', 65024)),
+  (5, repeat(x'63', 65024)),
+  (6, repeat(x'63', 65024)),
+  (7, repeat(x'63', 65024)),
+  (8, repeat(x'63', 65024));
+update t1 set b=repeat(x'63', 65024) where a in (1,2,3,4,5,6,7,8);
+update t2 set b=repeat(x'62', 65024) where a in (1,2,3,4,5,6,7,8);
+commit;
+
+
+
+
+SET @start_exec_count = @init_wait_exec_complete_count_slave;
+SET @start_pk_op_count = @init_pk_op_count_slave;
+
+
+SET @high_batch_exec_count = @init_wait_exec_complete_count_slave - @start_exec_count;
+SET @high_batch_pk_op_count = @init_pk_op_count_slave - @start_pk_op_count;
+
+
+
+
+SELECT @high_batch_exec_count < @low_batch_exec_count AS 'Large batch size execute calls are less';
+SELECT @high_batch_pk_op_count = @low_batch_pk_op_count AS 'Same PK ops';
+SELECT @low_batch_exec_count / @high_batch_exec_count >= 8 AS 'Factor of at least >= 8 for large batch';
+
+
+
+set @@GLOBAL.ndb_log_update_as_write = ON;
+drop table t1;
+drop table t2;
+
+
+set @@GLOBAL.ndb_replica_blob_write_batch_bytes = DEFAULT;
+set @@GLOBAL.replica_allow_batching = ON;
+
+

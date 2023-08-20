@@ -1,0 +1,60 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+eval SET @@SESSION.GTID_NEXT = '$uuid:2';
+BEGIN;
+
+
+
+CREATE TABLE t1 (a INT); 
+INSERT INTO t1 VALUES (1); 
+
+
+SELECT @@GLOBAL.GTID_EXECUTED, @@GLOBAL.GTID_OWNED;
+
+
+
+ROLLBACK;
+
+
+
+INSERT INTO t1 VALUES (1); 
+
+SELECT @@GLOBAL.GTID_EXECUTED, @@GLOBAL.GTID_OWNED;
+
+
+
+DROP TABLE t1;

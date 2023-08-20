@@ -1,0 +1,30 @@
+
+
+
+
+source include/have_log_bin.inc;
+source include/have_local_infile.inc;
+
+reset master;
+
+drop table if exists t1,t2;
+
+create table t1 (word varchar(20)) 
+create table t2 (word varchar(20)) 
+load data infile '../../std_data/words.dat' into table t1 
+insert into t2 values ("Ada");
+flush logs;
+select * from t2;
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+
+reset master;
+
+flush logs;
+select * from t2;
+
+
+drop table t1,t2;
+remove_file $MYSQLTEST_VARDIR/tmp/binlog_start_comment.binlog;
+remove_files_wildcard $MYSQLTEST_VARDIR/tmp SQL_LOAD_MB*;

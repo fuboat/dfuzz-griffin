@@ -1,0 +1,107 @@
+
+
+
+
+
+
+
+
+
+
+SET SESSION DEBUG='+d,thd_killed_injection';
+
+CREATE EVENT event1 ON SCHEDULE EVERY 1 YEAR DO SELECT 1;
+SET SESSION DEBUG='-d,thd_killed_injection';
+
+
+
+
+
+
+
+
+
+
+
+CREATE EVENT café ON SCHEDULE EVERY 2 YEAR DO SELECT 1;
+SET DEBUG_SYNC='after_acquiring_shared_lock_on_the_event SIGNAL locked WAIT_FOR continue';
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR locked';
+
+
+
+
+
+let $wait_condition= SELECT COUNT(*) > 0 FROM information_schema.processlist
+                     WHERE info LIKE 'ALTER EVENT%' AND
+                     state='Waiting for event metadata lock';
+source include/wait_condition.inc;
+SET DEBUG_SYNC='now SIGNAL continue';
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='after_acquiring_exclusive_lock_on_the_event SIGNAL locked WAIT_FOR continue';
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR locked';
+
+
+
+
+
+let $wait_condition= SELECT COUNT(*) > 0 FROM information_schema.processlist
+                     WHERE info LIKE 'SHOW CREATE EVENT%' AND
+                     state='Waiting for event metadata lock';
+source include/wait_condition.inc;
+SET DEBUG_SYNC='now SIGNAL continue';
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='RESET';
+DISCONNECT con1;
+DISCONNECT con2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@event_scheduler='DISABLED';
+
+
+
+
+

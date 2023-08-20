@@ -1,0 +1,233 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("On shutdown there was a timeout on the Group Replication recovery module termination. Check the log for more details");
+call mtr.add_suppression("Fatal error during the incremental recovery process of Group Replication. The server will leave the group.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("Error leaving the group");
+call mtr.add_suppression("All donors left. Aborting group replication incremental recovery.");
+call mtr.add_suppression("This member has more executed transactions *.*");
+call mtr.add_suppression("The member contains transactions not present in the group. It is only allowed to *.*");
+call mtr.add_suppression("The member is already leaving or joining a group.");
+call mtr.add_suppression("Skipping leave operation: member already left the group.");
+call mtr.add_suppression("Skipping leave operation: concurrent attempt to leave the group is on-going.");
+call mtr.add_suppression("Maximum number of retries when trying to connect to a donor reached. Aborting group replication incremental recovery.");
+call mtr.add_suppression("Transaction cannot be executed while Group Replication is stopping.");
+call mtr.add_suppression("Run function 'before_commit' in plugin 'group_replication' failed");
+call mtr.add_suppression("While leaving the group due to a stop, shutdown or failure there was a timeout receiving a view change. This can lead to a possible inconsistent state. Check the log for more details");
+call mtr.add_suppression("On shutdown there was a timeout on the Group Replication applier termination.");
+SET SESSION sql_log_bin= 1;
+
+CREATE TABLE t1 (a INT PRIMARY KEY AUTO_INCREMENT NOT NULL);
+SET @old_event_scheduler= @@global.event_scheduler;
+SET GLOBAL EVENT_SCHEDULER= ON;
+delimiter //;
+CREATE EVENT IF NOT EXISTS e1
+ ON SCHEDULE
+  EVERY 1 SECOND
+   STARTS CURRENT_TIMESTAMP + INTERVAL 1 SECOND
+   ENDS CURRENT_TIMESTAMP + INTERVAL 40 SECOND
+ ON COMPLETION PRESERVE
+ ENABLE
+ COMMENT 'Test with events'
+ DO
+ BEGIN
+  DECLARE v INTEGER;
+  DECLARE CONTINUE HANDLER FOR SQLEXCEPTION BEGIN END;
+
+  SET v=0;
+
+  WHILE v < 10
+  DO
+   INSERT INTO test.t1 values (NULL);
+   SET v = v+1;
+  END WHILE;
+END//
+
+delimiter ;//
+
+
+
+
+
+
+
+SET SESSION sql_log_bin = 0;
+call mtr.add_suppression("Slave SQL for channel 'group_replication_applier': Relay log read failure: Could not parse relay log event entry.*");
+call mtr.add_suppression("The applier thread execution was aborted. Unable to process more transactions, this member will now leave the group.");
+call mtr.add_suppression("Fatal error during execution on the Applier process of Group Replication. The server will now leave the group.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("Skipping leave operation: concurrent attempt to leave the group is on-going.");
+SET SESSION sql_log_bin = 1;
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("On shutdown there was a timeout on the Group Replication recovery module termination. Check the log for more details");
+call mtr.add_suppression("Slave SQL for channel 'group_replication_recovery': Could not execute Write_rows event on table test.t1; Duplicate entry.*");
+call mtr.add_suppression("Fatal error during the incremental recovery process of Group Replication. The server will leave the group.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("Error leaving the group");
+call mtr.add_suppression("All donors left. Aborting group replication incremental recovery.");
+call mtr.add_suppression("The member is already leaving or joining a group.");
+call mtr.add_suppression("Skipping leave operation: member already left the group.");
+call mtr.add_suppression("Skipping leave operation: concurrent attempt to leave the group is on-going.");
+SET SESSION sql_log_bin= 1;
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("On shutdown there was a timeout on the Group Replication recovery module termination. Check the log for more details");
+call mtr.add_suppression("Slave SQL for channel 'group_replication_recovery': Could not execute Write_rows event on table test.t1; Duplicate entry.*");
+call mtr.add_suppression("Fatal error during the incremental recovery process of Group Replication. The server will leave the group.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("Error leaving the group");
+call mtr.add_suppression("All donors left. Aborting group replication incremental recovery.");
+call mtr.add_suppression("The member is already leaving or joining a group.");
+call mtr.add_suppression("Skipping leave operation: member already left the group.");
+call mtr.add_suppression("Skipping leave operation: concurrent attempt to leave the group is on-going.");
+
+call mtr.add_suppression("While leaving the group due to a stop, shutdown or failure there was a timeout receiving a view change. This can lead to a possible inconsistent state. Check the log for more details");
+
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+
+
+
+
+
+STOP GROUP_REPLICATION;
+
+
+STOP GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @group_replication_recovery_reconnect_interval_save= @@GLOBAL.group_replication_recovery_reconnect_interval;
+SET GLOBAL group_replication_recovery_reconnect_interval= 1;
+SET @group_replication_components_stop_timeout_save = @@GLOBAL.group_replication_components_stop_timeout;
+SET GLOBAL group_replication_components_stop_timeout= 2;
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET @@GLOBAL.DEBUG='+d,force_sql_thread_error';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+SET @@GLOBAL.DEBUG='-d,force_sql_thread_error';
+SET DEBUG_SYNC= 'RESET';
+
+STOP GROUP_REPLICATION;
+
+
+
+
+ALTER EVENT e1 DISABLE;
+
+
+
+SET GLOBAL EVENT_SCHEDULER= @old_event_scheduler;
+
+DROP EVENT e1;
+DROP TABLE t1;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_recovery_reconnect_interval= @group_replication_recovery_reconnect_interval_save;
+SET GLOBAl group_replication_components_stop_timeout = @group_replication_components_stop_timeout_save;
+
+
+
+
+
+DROP EVENT IF EXISTS e1;
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+DROP EVENT IF EXISTS e1;
+DROP TABLE IF EXISTS t1;
+
+
+

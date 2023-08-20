@@ -1,0 +1,180 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1_rp_by_ldm
+  (a bigint, b bigint, c bigint, d bigint,
+   PRIMARY KEY (a,b,c,d))
+  ENGINE = NDB
+  COMMENT = "NDB_TABLE=PARTITION_BALANCE=FOR_RP_BY_LDM";
+
+
+
+
+
+SELECT TABLE_NAME, PARTITION_NAME, PARTITION_ORDINAL_POSITION, PARTITION_METHOD, NODEGROUP
+FROM INFORMATION_SCHEMA.PARTITIONS
+WHERE table_schema = 'test' AND table_name = 't1_rp_by_ldm'
+ORDER BY PARTITION_ORDINAL_POSITION;
+
+DROP TABLE t1_rp_by_ldm;
+
+
+
+CREATE TABLE t1_rp_by_node
+  (a bigint, b bigint, c bigint, d bigint,
+   PRIMARY KEY (a,b,c,d))
+  ENGINE = NDB
+  COMMENT = "NDB_TABLE=PARTITION_BALANCE=FOR_RP_BY_NODE";
+
+
+
+
+
+SELECT TABLE_NAME, PARTITION_NAME, PARTITION_ORDINAL_POSITION, PARTITION_METHOD, NODEGROUP
+FROM INFORMATION_SCHEMA.PARTITIONS
+WHERE table_schema = 'test' AND table_name = 't1_rp_by_node'
+ORDER BY PARTITION_ORDINAL_POSITION;
+
+DROP TABLE t1_rp_by_node;
+
+
+
+CREATE TABLE t1_ra_by_node
+  (a bigint, b bigint, c bigint, d bigint,
+   PRIMARY KEY (a,b,c,d))
+  ENGINE = NDB
+  COMMENT = "NDB_TABLE=PARTITION_BALANCE=FOR_RA_BY_NODE";
+
+
+
+
+
+SELECT TABLE_NAME, PARTITION_NAME, PARTITION_ORDINAL_POSITION, PARTITION_METHOD, NODEGROUP
+FROM INFORMATION_SCHEMA.PARTITIONS
+WHERE table_schema = 'test' AND table_name = 't1_ra_by_node'
+ORDER BY PARTITION_ORDINAL_POSITION;
+
+DROP TABLE t1_ra_by_node;
+
+
+
+CREATE TABLE t1_ra_by_ldm
+  (a bigint, b bigint, c bigint, d bigint,
+   PRIMARY KEY (a,b,c,d))
+  ENGINE = NDB
+  COMMENT = "NDB_TABLE=PARTITION_BALANCE=FOR_RA_BY_LDM_X_3";
+
+
+
+
+
+SELECT TABLE_NAME, PARTITION_NAME, PARTITION_ORDINAL_POSITION, PARTITION_METHOD, NODEGROUP
+FROM INFORMATION_SCHEMA.PARTITIONS
+WHERE table_schema = 'test' AND table_name = 't1_ra_by_ldm'
+ORDER BY PARTITION_ORDINAL_POSITION;
+
+
+
+
+
+ALTER TABLE t1_ra_by_ldm
+  COMMENT = "NDB_TABLE=PARTITION_BALANCE=FOR_RA_BY_LDM_X_2";
+
+
+
+
+
+SELECT TABLE_NAME, PARTITION_NAME, PARTITION_ORDINAL_POSITION, PARTITION_METHOD, NODEGROUP
+FROM INFORMATION_SCHEMA.PARTITIONS
+WHERE table_schema = 'test' AND table_name = 't1_ra_by_ldm'
+ORDER BY PARTITION_ORDINAL_POSITION;
+
+
+
+ALTER TABLE t1_ra_by_ldm
+  COMMENT = "NDB_TABLE=PARTITION_BALANCE=FOR_RA_BY_LDM";
+
+
+
+
+
+SELECT TABLE_NAME, PARTITION_NAME, PARTITION_ORDINAL_POSITION, PARTITION_METHOD, NODEGROUP
+FROM INFORMATION_SCHEMA.PARTITIONS
+WHERE table_schema = 'test' AND table_name = 't1_ra_by_ldm'
+ORDER BY PARTITION_ORDINAL_POSITION;
+
+
+
+ALTER TABLE t1_ra_by_ldm
+  COMMENT = "NDB_TABLE=PARTITION_BALANCE=FOR_RA_BY_LDM_X_4";
+
+
+
+
+
+SELECT TABLE_NAME, PARTITION_NAME, PARTITION_ORDINAL_POSITION, PARTITION_METHOD, NODEGROUP
+FROM INFORMATION_SCHEMA.PARTITIONS
+WHERE table_schema = 'test' AND table_name = 't1_ra_by_ldm'
+ORDER BY PARTITION_ORDINAL_POSITION;
+
+DROP TABLE t1_ra_by_ldm;
+
+
+
+CREATE TABLE t1_fully_replicated (
+  a char(10) NOT NULL PRIMARY KEY,
+  b int NOT NULL,
+  UNIQUE(a,b),
+  KEY(b, a))
+  ENGINE = NDB
+  COMMENT = 'NDB_TABLE=FULLY_REPLICATED=1';
+
+
+
+
+
+SELECT TABLE_NAME, PARTITION_NAME, PARTITION_ORDINAL_POSITION, PARTITION_METHOD, NODEGROUP
+FROM INFORMATION_SCHEMA.PARTITIONS
+WHERE table_schema = 'test' AND table_name = 't1_fully_replicated'
+ORDER BY PARTITION_ORDINAL_POSITION;
+
+DROP TABLE t1_fully_replicated;
+
+
+
+
+
+CREATE TABLE t1 (a int primary key) engine = NDB;
+
+
+
+
+select * from information_schema.partitions
+  where (table_schema, table_name) in (select table_schema, table_name from
+    information_schema.tables where engine="ndbcluster");
+
+
+
+
+
+
+select * from information_schema.partitions
+  where (table_schema, table_name) in (select table_schema, table_name from
+    information_schema.tables where engine="ndbcluster");
+
+
+
+
+
+
+DROP TABLE t1;

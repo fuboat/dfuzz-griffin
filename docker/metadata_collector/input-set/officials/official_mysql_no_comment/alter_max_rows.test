@@ -1,0 +1,192 @@
+
+let $t3_table_options = MAX_ROWS=333333;
+
+let $t2_table_options = COMMENT="NDB_TABLE=PARTITION_BALANCE=FOR_RP_BY_NODE";
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`select LOCATE("max_rows=", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't1'`)
+{
+  die t1 has MAX_ROWS set;
+}
+
+
+ALTER TABLE t1
+  algorithm=inplace,
+  max_rows=1111111;
+
+
+
+
+
+ALTER TABLE t1
+  algorithm=copy,
+  max_rows=1111111;
+
+if (!`select LOCATE("max_rows=", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't1'`)
+{
+  die t1 does not have MAX_ROWS set;
+}
+
+
+
+
+
+
+if (!`select LOCATE("max_rows=", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't3'`)
+{
+  die t3 does not have MAX_ROWS set;
+}
+
+ALTER TABLE t3
+  algorithm=inplace,
+  max_rows=4444444;
+
+if (!`select LOCATE("max_rows=4444444", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't3'`)
+{
+  die The value of MAX_ROWS for t3 did not change;
+}
+
+
+
+
+
+
+
+if (!`select LOCATE("max_rows=", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't3'`)
+{
+  die t3 does not have MAX_ROWS set;
+}
+
+ALTER TABLE t3
+  algorithm=copy,
+  max_rows=5555555;
+
+if (!`select LOCATE("max_rows=5555555", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't3'`)
+{
+  die The value of MAX_ROWS for t3 did not change;
+}
+
+
+
+
+
+
+ALTER TABLE t3
+  algorithm=copy,
+  max_rows=33333 ;
+ALTER TABLE t3
+  algorithm=inplace,
+  max_rows=33332 ;
+
+
+
+
+
+
+
+
+
+
+
+
+ALTER TABLE t3
+  algorithm=inplace,
+  reorganize partition;
+
+
+
+ALTER TABLE t3
+  algorithm=inplace,
+  max_rows=0;
+
+
+ALTER TABLE t3
+  algorithm=copy,
+  max_rows=0;
+
+
+if (`select LOCATE("MAX_ROWS=", CREATE_OPTIONS)
+       from information_schema.tables where
+         TABLE_SCHEMA='ndb_ddl_test' and TABLE_NAME = 't3'`)
+{
+  die MySQL Still reported a MAX_ROWS value for t3;
+}
+
+
+ALTER TABLE t3
+  algorithm=inplace,
+  reorganize partition;
+INSERT INTO t3 VALUES(37, "MySQL Cluster", '2015-12-15');
+SELECT b FROM t3 WHERE a > 10;
+DELETE FROM t3 WHERE a = 37;
+
+
+
+
+
+ALTER TABLE t3
+  algorithm=copy,
+  max_rows=444444444 ;
+
+ALTER TABLE t3
+  algorithm=inplace,
+  max_rows=0 ;
+ALTER TABLE t3
+  algorithm=copy,
+  max_rows=0 ;
+
+
+
+
+
+ALTER TABLE t3
+  algorithm=inplace,
+  reorganize partition;
+INSERT INTO t3 VALUES(37, "MySQL Cluster", '2015-12-15');
+SELECT b FROM t3 WHERE a > 10;
+DELETE FROM t3 WHERE a = 37;
+
+
+
+
+
+ALTER TABLE t2
+  algorithm=copy,
+  max_rows=33333;
+
+ALTER TABLE t2
+  algorithm=inplace,
+  max_rows=0;
+
+
+ALTER TABLE t2
+  algorithm=copy,
+  max_rows=0;
+
+
+
+
+

@@ -1,0 +1,105 @@
+
+
+
+
+
+SET @global_start_value = @@global.performance_schema_max_digest_sample_age;
+SELECT @global_start_value;
+
+
+
+
+
+SET @@global.performance_schema_max_digest_sample_age = 1;
+SET @@global.performance_schema_max_digest_sample_age = DEFAULT;
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+
+
+
+
+SET performance_schema_max_digest_sample_age = 1;
+SELECT @@performance_schema_max_digest_sample_age;
+
+
+SELECT local.performance_schema_max_digest_sample_age;
+
+SET global performance_schema_max_digest_sample_age = 1;
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+
+
+
+SET @@global.performance_schema_max_digest_sample_age = 1;
+SELECT @@global.performance_schema_max_digest_sample_age;
+SET @@global.performance_schema_max_digest_sample_age = 5000;
+SELECT @@global.performance_schema_max_digest_sample_age;
+SET @@global.performance_schema_max_digest_sample_age = 1048576;
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+
+
+
+SET @@global.performance_schema_max_digest_sample_age = 0;
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+
+SET @@global.performance_schema_max_digest_sample_age = "T";
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+SET @@global.performance_schema_max_digest_sample_age = 'Y';
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+SET @@global.performance_schema_max_digest_sample_age = ' ';
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+SET @@global.performance_schema_max_digest_sample_age = " ";
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+SET @@global.performance_schema_max_digest_sample_age = 1.1;
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+SET @@global.performance_schema_max_digest_sample_age = 1048577;
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+
+
+
+
+
+SELECT @@global.performance_schema_max_digest_sample_age =
+  VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='performance_schema_max_digest_sample_age';
+
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='performance_schema_max_digest_sample_age';
+
+
+
+
+
+
+
+SET @@global.performance_schema_max_digest_sample_age = OFF;
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+
+SET @@global.performance_schema_max_digest_sample_age = ON;
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+
+
+
+SET @@global.performance_schema_max_digest_sample_age = TRUE;
+SELECT @@global.performance_schema_max_digest_sample_age;
+SET @@global.performance_schema_max_digest_sample_age = FALSE;
+SELECT @@global.performance_schema_max_digest_sample_age;
+
+
+
+
+SET @@global.performance_schema_max_digest_sample_age = @global_start_value;
+SELECT @@global.performance_schema_max_digest_sample_age;
+

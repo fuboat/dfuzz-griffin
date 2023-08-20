@@ -1,0 +1,56 @@
+
+
+
+
+
+
+
+
+
+let $MYSQLD_SOCKET= `SELECT @@socket`;
+
+
+let $tmp_dir = $MYSQLTEST_VARDIR/tmp;
+let MYSQLD_DATADIR = $tmp_dir/log_invalid_file;
+let MYSQLD_ERROR_LOG = $tmp_dir/my_restart.err;
+let SEARCH_FILE = $MYSQLD_ERROR_LOG;
+
+
+
+
+perl;
+    require 'include/ib_redo_log_files.inc';
+    my $fpath = '';
+    my $max_checkpoint_lsn = 0;
+    for my $f (log_get_non_tmp_files()) {
+        $fpath = $f;
+        my $checkpoint_lsn = log_file_get_checkpoint_lsn($fpath);
+        if ($checkpoint_lsn > $max_checkpoint_lsn) {
+            $max_checkpoint_lsn = $checkpoint_lsn;
+        }
+    }
+    my $result_file_path = "$ENV{'MYSQLD_DATADIR'}/found.inc";
+    open my $fh, '>', $result_file_path or die "open failed: $!\n";
+    syswrite($fh, "let REDO_CHECKPOINT_LSN=$max_checkpoint_lsn;\n") > 0 or die "write failed: $!\n";
+    close $fh or die "close failed: $!\n";
+EOF
+
+
+
+
+
+let SEARCH_PATTERN = The latest found checkpoint is at lsn = $REDO_CHECKPOINT_LSN in redo log file;
+
+
+let SEARCH_PATTERN = innodb-unknown-param;
+
+
+
+
+
+
+let MYSQLD_ARGS=;
+let MYSQLD_DATADIR=;
+let MYSQLD_ERROR_LOG=;
+
+

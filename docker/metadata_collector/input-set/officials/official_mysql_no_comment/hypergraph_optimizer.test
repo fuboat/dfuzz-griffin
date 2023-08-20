@@ -1,0 +1,73 @@
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t(x VARCHAR(100), FULLTEXT KEY (x));
+INSERT INTO t VALUES ('abc'), ('xyz'), (NULL), ('abc abc'), ('abc xyz');
+ANALYZE TABLE t;
+
+
+
+
+
+SELECT a.x, MATCH (a.x) AGAINST ('abc') AS score_a,
+       b.x, MATCH (b.x) AGAINST ('xyz') AS score_b
+  FROM t a, t b WHERE a.x = b.x;
+
+
+SELECT x, MATCH (x) AGAINST ('abc') AS score FROM t
+  WHERE MATCH (x) AGAINST ('abc') > NULL;
+
+
+
+SELECT x, MATCH (x) AGAINST ('abc') AS score FROM t
+  WHERE MATCH (x) AGAINST ('abc')
+    AND MATCH (x) AGAINST ('abc') > 0.05;
+SELECT x, MATCH (x) AGAINST ('abc') AS score FROM t
+  WHERE MATCH (x) AGAINST ('abc') > 0.05
+    AND MATCH (x) AGAINST ('abc');
+
+
+
+
+
+
+SELECT x, MATCH (x) AGAINST ('abc') AS score FROM t GROUP BY x;
+
+SELECT x, MATCH (x) AGAINST ('abc') AS score FROM t GROUP BY x, score;
+
+SELECT MATCH (x) AGAINST ('abc') AS score FROM t GROUP BY score;
+
+SELECT x, MATCH (x) AGAINST ('abc')+1 AS score FROM t GROUP BY x;
+
+SELECT x, CONCAT(MATCH (x) AGAINST ('abc'), MAX(x)) AS score FROM t GROUP BY x;
+
+SELECT x FROM t GROUP BY x HAVING MATCH (x) AGAINST ('abc');
+
+SELECT x FROM t GROUP BY x HAVING MATCH (x) AGAINST ('abc') > 0;
+
+SELECT MATCH (x) AGAINST ('abc') AS score FROM t
+  GROUP BY score WITH ROLLUP HAVING score > 0;
+
+SELECT MATCH (x) AGAINST ('abc') AS score FROM t
+  GROUP BY score WITH ROLLUP HAVING score > 0 OR score IS NULL;
+
+SELECT MATCH (x) AGAINST ('abc') AS score, x FROM t
+  GROUP BY x WITH ROLLUP ORDER BY score, x;
+
+
+
+SELECT ANY_VALUE(x), MATCH (x) AGAINST ('abc') AS score
+  FROM t
+  WHERE x IN ('abc', 'abc abc', 'xyz')
+  GROUP BY score
+  ORDER BY score;
+
+DROP TABLE t;

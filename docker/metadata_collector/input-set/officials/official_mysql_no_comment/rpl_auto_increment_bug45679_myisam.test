@@ -1,0 +1,59 @@
+
+
+
+
+
+
+
+
+source include/master-slave.inc;
+source include/have_binlog_format_mixed.inc;
+source include/force_myisam_default.inc;
+source include/have_myisam.inc;
+
+
+call mtr.add_suppression('Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT.');
+
+
+create table tm (b int auto_increment, a int, primary key (a,b)) engine= myisam;
+
+set @@binlog_format=statement;
+
+insert into tm set b=null, a=1;
+show warnings;
+
+delimiter //;
+create function multi_part_pk_with_autoinc (arg int)
+returns int
+begin
+  insert into tm set b=null, a=arg;
+  return arg;
+end//
+delimiter ;//
+
+select multi_part_pk_with_autoinc (3);
+
+show warnings;
+
+set @@binlog_format=mixed;
+insert into tm set b=null, a=2;
+
+
+
+if (`select count(*) <> 3 from tm`)
+{
+  
+  select * from tm;
+  
+}
+
+
+
+
+
+drop table tm;
+drop function multi_part_pk_with_autoinc;
+
+
+
+

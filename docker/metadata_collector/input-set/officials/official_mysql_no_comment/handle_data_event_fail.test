@@ -1,0 +1,73 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("incident event has been written");
+call mtr.add_suppression("test.check_not_readonly");
+
+
+CREATE TABLE t1 (
+  a int primary key,
+  b blob,
+  c text
+) ENGINE = NDB;
+
+let $loop = 0;
+while($loop < 3)
+{
+  
+  RESET MASTER;
+
+  set @save_debug = @@global.debug;
+  set @@global.debug = '+d,ndb_event_fail_read_blob_parts';
+
+  
+  CREATE TABLE dummy (a int primary key) ENGINE = NDB;
+  DROP TABLE dummy;
+
+  if ($loop == 0)
+  {
+    
+    
+    eval INSERT INTO t1 VALUES (37, REPEAT("MySQL", 256),
+                                    REPEAT("Cluster", 1024));
+  }
+
+  if ($loop == 1)
+  {
+    
+    
+    eval UPDATE t1 SET b = REPEAT("NDB", 256*$loop),
+                       c = REPEAT("MySQL", 1024*$loop) WHERE a = 37;
+  }
+
+  if ($loop == 2)
+  {
+    
+    
+    
+    DELETE FROM t1 WHERE a = 37;
+  }
+
+  
+  
+
+  set @@global.debug = @save_debug;
+
+  
+  
+  
+
+  inc $loop;
+}
+
+DROP TABLE t1;

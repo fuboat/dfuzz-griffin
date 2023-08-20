@@ -1,0 +1,88 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("The repository is not configured properly. Please, fix this before using replication.");
+
+
+
+
+
+SELECT @@GLOBAL.master_info_repository;
+
+SELECT COUNT(@@GLOBAL.master_info_repository);
+
+
+
+SELECT COUNT(@@SESSION.master_info_repository);
+
+
+
+
+
+SET @@GLOBAL.master_info_repository= "FILE";
+
+SELECT @@GLOBAL.master_info_repository;
+
+
+
+
+
+
+
+SELECT @@GLOBAL.master_info_repository = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='master_info_repository';
+
+
+
+SELECT COUNT(@@GLOBAL.master_info_repository);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='master_info_repository';
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@master_info_repository);
+
+
+
+SELECT COUNT(@@local.master_info_repository);
+
+SELECT COUNT(@@GLOBAL.master_info_repository);
+
+
+
+
+
+
+
+SET @@GLOBAL.master_info_repository= "TABLE";

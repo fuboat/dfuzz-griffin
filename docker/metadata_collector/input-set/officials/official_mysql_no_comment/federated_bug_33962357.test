@@ -1,0 +1,77 @@
+
+
+
+
+
+
+
+source suite/federated/include/federated.inc;
+
+
+connection slave;
+
+DROP TABLE IF EXISTS federated.t1;
+
+
+CREATE TABLE federated.t1 (
+  a int
+  );
+INSERT INTO federated.t1 (a) VALUES (42);
+
+
+connection master;
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG='+d,bug33962357_simulate_null_cache';
+
+
+eval CREATE SERVER fedlink
+FOREIGN DATA WRAPPER mysql
+OPTIONS (
+  HOST '127.0.0.1',
+  PORT $SLAVE_MYPORT,
+  USER 'root',
+  PASSWORD '',
+  DATABASE 'federated');
+
+
+DROP TABLE IF EXISTS federated.t1;
+
+
+
+
+
+eval CREATE TABLE federated.t1 (
+    a int
+    ) ENGINE="FEDERATED"
+    CONNECTION='fedlink/t1';
+
+
+
+SELECT * FROM federated.t1;
+
+
+
+DROP TABLE IF EXISTS federated.t1;
+
+
+
+SET @@GLOBAL.DEBUG='+d,bug33962357_simulate_null_server';
+
+
+
+
+eval CREATE TABLE federated.t1 (
+    a int
+    ) ENGINE="FEDERATED"
+    CONNECTION='fedlink/t1';
+
+
+
+SELECT * FROM federated.t1;
+
+
+SET GLOBAL DEBUG= @debug_save;
+DROP SERVER fedlink;
+source suite/federated/include/federated_cleanup.inc;

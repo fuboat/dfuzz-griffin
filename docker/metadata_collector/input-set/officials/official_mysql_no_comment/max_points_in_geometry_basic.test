@@ -1,0 +1,164 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @session_start_value = @@session.max_points_in_geometry;
+SET @global_start_value = @@global.max_points_in_geometry;
+
+
+
+
+
+
+
+SET @@max_points_in_geometry = DEFAULT;
+SELECT @@max_points_in_geometry = 65536;
+
+
+
+
+
+
+SET @@global.max_points_in_geometry = 1000;
+select @@global.max_points_in_geometry = @@session.max_points_in_geometry;
+
+SET @@session.max_points_in_geometry = 1000;
+select @@global.max_points_in_geometry = @@session.max_points_in_geometry;
+
+
+
+
+
+
+SET @@max_points_in_geometry = 10;
+SELECT @@max_points_in_geometry, @@session.max_points_in_geometry,
+       @@max_points_in_geometry=@@session.max_points_in_geometry;
+
+SELECT @@max_points_in_geometry, @@global.max_points_in_geometry,
+       @@max_points_in_geometry=@@global.max_points_in_geometry;
+
+
+
+
+
+
+
+
+SET @@max_points_in_geometry = "1";
+
+
+SET @@max_points_in_geometry = " ";
+
+
+SET @@max_points_in_geometry = 'abc';
+
+
+SET @@max_points_in_geometry = NULL;
+
+SET @@max_points_in_geometry = 1;
+SELECT @@max_points_in_geometry;
+
+SET @@max_points_in_geometry = 67108865;
+SELECT @@max_points_in_geometry;
+
+
+
+
+
+
+
+SELECT @@max_points_in_geometry = VARIABLE_VALUE
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='max_points_in_geometry';
+
+
+
+
+
+
+
+SET @@max_points_in_geometry = OFF;
+
+
+SET @@max_points_in_geometry = ON;
+
+SET @@max_points_in_geometry = TRUE;
+SELECT @@max_points_in_geometry;
+
+SET @@max_points_in_geometry = FALSE;
+SELECT @@max_points_in_geometry;
+
+
+
+
+
+
+
+
+
+SET @@max_points_in_geometry = 123456;
+SELECT @@max_points_in_geometry = @@local.max_points_in_geometry and
+       @@max_points_in_geometry = @@session.max_points_in_geometry;
+SET @@max_points_in_geometry = 654321;
+SELECT @@max_points_in_geometry = @@local.max_points_in_geometry and
+       @@max_points_in_geometry = @@session.max_points_in_geometry;
+
+
+
+
+
+
+
+SET max_points_in_geometry = 100;
+SELECT @@max_points_in_geometry=100;
+
+SELECT local.max_points_in_geometry;
+
+SELECT session.max_points_in_geometry;
+
+SELECT max_points_in_geometry = @@session.max_points_in_geometry;
+
+
+
+
+
+SET @@max_points_in_geometry = @session_start_value;
+SET @@global.max_points_in_geometry = @global_start_value;
+
+
+
+
+

@@ -1,0 +1,74 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_adaptive_hash_index_parts);
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_adaptive_hash_index_parts=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_adaptive_hash_index_parts);
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_adaptive_hash_index_parts = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_adaptive_hash_index_parts';
+
+
+SELECT COUNT(@@GLOBAL.innodb_adaptive_hash_index_parts);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_adaptive_hash_index_parts';
+
+
+
+
+
+
+
+
+SELECT @@innodb_adaptive_hash_index_parts = @@GLOBAL.innodb_adaptive_hash_index_parts;
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_adaptive_hash_index_parts);
+
+
+
+SELECT COUNT(@@local.innodb_adaptive_hash_index_parts);
+
+
+
+SELECT COUNT(@@SESSION.innodb_adaptive_hash_index_parts);
+
+
+SELECT COUNT(@@GLOBAL.innodb_adaptive_hash_index_parts);
+
+
+
+SELECT innodb_adaptive_hash_index_parts;
+
+
+

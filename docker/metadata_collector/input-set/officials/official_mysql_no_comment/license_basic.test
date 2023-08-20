@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.license);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.license=1;
+
+
+SELECT COUNT(@@GLOBAL.license);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.license = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='license';
+
+
+
+SELECT COUNT(@@GLOBAL.license);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='license';
+
+
+
+
+
+
+
+
+
+SELECT @@license = @@GLOBAL.license;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@license);
+
+
+
+SELECT COUNT(@@local.license);
+
+
+
+SELECT COUNT(@@SESSION.license);
+
+
+SELECT COUNT(@@GLOBAL.license);
+
+
+
+SELECT license;
+
+
+

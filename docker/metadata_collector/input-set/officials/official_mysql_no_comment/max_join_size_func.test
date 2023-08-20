@@ -1,0 +1,128 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table if exists t1;
+
+
+
+
+
+
+
+CREATE TABLE t1
+(
+id INT NOT NULL auto_increment,
+PRIMARY KEY (id),
+name VARCHAR(30)
+);
+
+
+CREATE TABLE t2
+(
+id INT NOT NULL auto_increment,
+PRIMARY KEY (id),
+name VARCHAR(30)
+);
+
+
+
+
+
+
+INSERT INTO t1(name) VALUES('Record_1');
+INSERT INTO t1(name) VALUES('Record_2');
+INSERT INTO t1(name) VALUES('Record_3');
+INSERT INTO t1(name) VALUES('Record_4');
+INSERT INTO t1(name) VALUES('Record_5');
+
+INSERT INTO t2(name) VALUES('Record_1_1');
+INSERT INTO t2(name) VALUES('Record_2_1');
+INSERT INTO t2(name) VALUES('Record_3_1');
+INSERT INTO t2(name) VALUES('Record_4_1');
+INSERT INTO t2(name) VALUES('Record_5_1');
+
+
+
+
+
+
+
+
+
+SET @@session.max_join_size=10;
+
+
+SELECT * FROM t1 INNER JOIN t2 ON t1.id = t2.id;
+
+
+
+
+
+
+
+
+connect (test_con1, localhost, root,,);
+connection test_con1;
+
+
+SET @@session.max_join_size=2;
+
+
+
+SELECT * FROM t1 INNER JOIN t2 ON t1.id = t2.id;
+
+
+
+
+
+
+
+
+SET @@global.max_join_size=2;
+
+
+connect (test_con2, localhost, root,,);
+connection test_con2;
+
+
+SELECT @@global.max_join_size;
+
+
+
+SELECT * FROM t1 INNER JOIN t2 ON t1.id = t2.id;
+
+
+Drop table t1, t2;
+
+
+SET @@global.max_join_size = DEFAULT;
+SET @@session.max_join_size = DEFAULT;
+
+
+disconnect test_con1;
+disconnect test_con2;
+

@@ -1,0 +1,62 @@
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+
+DROP TABLE IF EXISTS federated.t1;
+
+
+CREATE TABLE federated.t1 (
+  a int
+  );
+
+
+connection master;
+
+
+DROP TABLE IF EXISTS federated.t1;
+
+
+
+eval CREATE TABLE federated.t1 (
+    a int
+    ) ENGINE="FEDERATED"
+    CONNECTION='mysql://root@127.0.0.1:$SLAVE_MYPORT/federated/t1';
+
+SELECT * FROM federated.t1;
+SET @debug_master_save= @@GLOBAL.DEBUG;
+
+
+
+SET @@GLOBAL.DEBUG='+d,bug33500956_simulate_out_of_order';
+SELECT * FROM federated.t1;
+
+
+SET @@GLOBAL.DEBUG='+d,bug33500956_simulate_write_error';
+SELECT * FROM federated.t1;
+
+
+SET @@GLOBAL.DEBUG='+d,bug33500956_simulate_write_interrupted';
+SELECT * FROM federated.t1;
+
+
+SET @@GLOBAL.DEBUG='+d,bug33500956_simulate_read_error';
+SELECT * FROM federated.t1;
+
+
+SET @@GLOBAL.DEBUG='+d,bug33500956_simulate_read_interrupted';
+SELECT * FROM federated.t1;
+
+
+SET @@GLOBAL.DEBUG= @debug_master_save;
+
+connection slave;
+

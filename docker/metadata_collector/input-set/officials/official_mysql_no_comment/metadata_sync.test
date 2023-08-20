@@ -1,0 +1,399 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE LOGFILE GROUP lg1
+  ADD UNDOFILE 'lg1_undofile.dat'
+  INITIAL_SIZE 1M
+  UNDO_BUFFER_SIZE = 1M
+  ENGINE NDB;
+
+CREATE TABLESPACE ts1
+  ADD DATAFILE 'ts1_datafile.dat'
+  USE LOGFILE GROUP lg1
+  INITIAL_SIZE 2M
+  ENGINE NDB;
+
+USE ndb_ddl_test;
+
+CREATE TABLE t10 (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB
+  TABLESPACE ts1
+  STORAGE DISK;
+
+INSERT INTO t10 VALUES(1, 'Poirot');
+
+CREATE DATABASE ndb_ddl_test3;
+USE ndb_ddl_test3;
+
+CREATE TABLE t1 (
+  a INT,
+  b INT,
+  PRIMARY KEY(a,b)
+) ENGINE NDB;
+
+CREATE TABLE t2(
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+
+
+
+
+
+
+CREATE DATABASE ndb_ddl_test4;
+USE ndb_ddl_test4;
+
+CREATE TABLE t1 (
+  a INT,
+  b INT,
+  PRIMARY KEY(a,b)
+) ENGINE NDB;
+
+CREATE TABLE t2(
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+CREATE DATABASE ndb_ddl_test5;
+USE ndb_ddl_test5;
+
+CREATE TABLE t1 (
+  a INT,
+  b INT,
+  PRIMARY KEY(a,b)
+) ENGINE NDB;
+
+USE ndb_ddl_test;
+
+
+
+while ($counter <= 10)
+{
+  let $tx=t$counter;
+  
+  
+}
+
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile.dat';
+DROP TABLESPACE ts1;
+DROP LOGFILE GROUP lg1
+  ENGINE NDB;
+
+
+USE ndb_ddl_test3;
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+
+
+
+
+
+
+SET @old_ndb_metadata_check = @@global.ndb_metadata_check;
+SET @old_ndb_metadata_check_interval = @@global.ndb_metadata_check_interval;
+
+
+
+
+
+
+
+SET SESSION ndb_metadata_check = 1;
+
+SET SESSION ndb_metadata_check_interval = 5;
+
+
+SET GLOBAL ndb_metadata_check_interval = 0;
+SET GLOBAL ndb_metadata_check = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check;
+SET GLOBAL ndb_metadata_check_interval = @old_ndb_metadata_check_interval;
+
+
+
+
+
+
+
+SELECT * FROM ndb_ddl_test.t6;
+
+SELECT * FROM ndb_ddl_test.t8;
+
+SELECT * FROM ndb_ddl_test.t10;
+ALTER TABLE ndb_ddl_test3.t1
+  ADD COLUMN c VARCHAR(255);
+INSERT INTO ndb_ddl_test3.t1 VALUES(1, 1, 'Use your little grey cells mon ami');
+SELECT * FROM ndb_ddl_test3.t1;
+
+SHOW CREATE TABLE ndb_ddl_test4.t1;
+
+SHOW CREATE TABLE ndb_ddl_test5.t1;
+
+
+CREATE TABLESPACE ts2
+  ADD DATAFILE 'ts2_datafile.dat'
+  USE LOGFILE GROUP lg1
+  INITIAL_SIZE 2M
+  ENGINE NDB;
+
+ALTER TABLESPACE ts1
+  ADD DATAFILE 'ts1_datafile2.dat';
+CREATE TABLE ndb_ddl_test4.t1 (
+  a INT PRIMARY KEY,
+  b INT
+) ENGINE NDB;
+INSERT INTO ndb_ddl_test4.t1 VALUES(1,1);
+SELECT * FROM ndb_ddl_test4.t1;
+
+
+DROP DATABASE ndb_ddl_test3;
+DROP DATABASE ndb_ddl_test4;
+DROP DATABASE ndb_ddl_test5;
+
+
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile.dat';
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile2.dat';
+DROP TABLESPACE ts1;
+ALTER TABLESPACE ts2
+  DROP DATAFILE 'ts2_datafile.dat';
+DROP TABLESPACE ts2;
+DROP LOGFILE GROUP lg1
+  ENGINE NDB;
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+USE db1;
+CREATE TABLE t1_ndb (
+  a INT PRIMARY KEY,
+  b INT
+) ENGINE NDB;
+CREATE TABLE t2_ndb (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+
+CREATE DATABASE db2;
+USE db2;
+CREATE TABLE t1_ndb (
+  a INT PRIMARY KEY,
+  b INT
+) ENGINE NDB;
+CREATE TABLE t2_ndb (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+
+CREATE DATABASE db3;
+USE db3;
+CREATE TABLE t1_innodb (
+  a INT PRIMARY KEY,
+  b INT
+);
+CREATE TABLE t2_innodb (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+);
+
+
+CREATE DATABASE db4;
+USE db4;
+CREATE TABLE t1_ndb (
+  a INT PRIMARY KEY,
+  b INT
+) ENGINE NDB;
+CREATE TABLE t2_ndb (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+CREATE TABLE t1_innodb (
+  a INT PRIMARY KEY,
+  b INT
+);
+CREATE TABLE t2_innodb (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+);
+
+
+
+
+
+
+
+DROP DATABASE db1;
+DROP DATABASE db4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check_interval = 0;
+SET GLOBAL ndb_metadata_check = true;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check;
+SET GLOBAL ndb_metadata_check_interval = @old_ndb_metadata_check_interval;
+
+
+
+
+
+
+
+SHOW DATABASES LIKE 'db%';
+USE db1;
+SHOW TABLES;
+SHOW CREATE TABLE t1_ndb;
+SHOW CREATE TABLE t2_ndb;
+USE db2;
+SHOW TABLES;
+USE db3;
+SHOW TABLES;
+USE db4;
+SHOW TABLES;
+SHOW CREATE TABLE t1_ndb;
+SHOW CREATE TABLE t2_ndb;
+
+
+DROP DATABASE db1;
+DROP DATABASE db2;
+DROP DATABASE db3;
+DROP DATABASE db4;
+
+
+
+
+
+
+
+
+
+CREATE DATABASE DB1;
+ALTER DATABASE DB1
+  CHARACTER SET latin1;
+USE DB1;
+CREATE TABLE t1(
+  id INT PRIMARY KEY
+) ENGINE NDB;
+INSERT INTO t1 VALUES (1),(2),(3),(4),(5);
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check = true;
+SET GLOBAL ndb_metadata_check_interval = 0;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check;
+SET GLOBAL ndb_metadata_check_interval = @old_ndb_metadata_check_interval;
+
+
+
+
+
+
+
+
+SHOW TABLES;
+
+SELECT * FROM t1;
+
+
+DROP DATABASE DB1;
+
+

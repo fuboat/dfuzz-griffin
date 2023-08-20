@@ -1,0 +1,176 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.BINLOG_ROWS_QUERY_LOG_EVENTS=1;
+use test;
+CREATE TABLE t1(a int, PRIMARY KEY (a));
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.BINLOG_ROWS_QUERY_LOG_EVENTS=1;
+use test;
+CREATE TABLE if not exists t1 (a int);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+Begin;
+INSERT INTO t1 VALUES (1);
+UPDATE t1 SET a= 2;
+DELETE FROM t1 WHERE a=2;
+Commit;
+
+
+
+Begin;
+INSERT INTO t1 VALUES (1);
+UPDATE t1 SET a= 2;
+DELETE FROM t1 WHERE a=2;
+Commit;
+
+
+
+
+
+
+
+
+
+while ($j)
+{
+  if($j == 2 )
+  {
+    
+    
+    
+  }
+  if($j == 1)
+  {
+    
+    
+    
+  }
+
+  
+  while($i)
+  {
+    if ($i == 3)
+    {
+      
+      
+    }
+    if ($i == 2)
+    {
+      
+      
+    }
+    if ($i == 1)
+    {
+      
+      
+    }
+
+    
+    SET debug_sync= 'now WAIT_FOR signal.rpl_row_apply_progress_updated';
+
+    
+
+    
+    
+    
+    
+    
+
+    
+    SET debug_sync= 'now SIGNAL signal.rpl_row_apply_process_next_row';
+
+    
+  }
+
+   
+}
+
+
+
+
+
+
+
+
+
+
+Drop table t1;
+
+
+
+
+
+
+
+
+Drop table if exists t1;
+
+
+
+
+
+
+
+

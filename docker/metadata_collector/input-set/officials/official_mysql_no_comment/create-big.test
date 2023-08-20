@@ -1,0 +1,665 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect (addconroot1, localhost, root,,);
+connect (addconroot2, localhost, root,,);
+connect (addconroot3, localhost, root,,);
+connection default;
+
+
+drop table if exists t1,t2,t3,t4,t5;
+
+set debug_sync='RESET';
+
+
+
+
+
+
+
+
+
+
+
+set debug_sync='create_table_select_before_create SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "create table t1 (j char(5))";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+
+connection default;
+show create table t1;
+drop table t1;
+
+
+set debug_sync='create_table_select_before_create SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "create table t1 select 'Test' as j";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+
+connection default;
+show create table t1;
+drop table t1;
+
+
+create table t3 (j char(5));
+set debug_sync='create_table_select_before_create SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "create table t1 like t3";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+
+connection default;
+show create table t1;
+drop table t1;
+
+
+set debug_sync='create_table_select_before_create SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "rename table t3 to t1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+
+connection default;
+show create table t1;
+drop table t1;
+
+
+set debug_sync='create_table_select_before_create SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "alter table t3 rename to t1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+
+connection default;
+show create table t1;
+drop table t1;
+
+
+set debug_sync='create_table_select_before_create SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "alter table t3 rename to t1, add k int";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+
+connection default;
+show create table t1;
+drop table t1,t3;
+
+
+
+set debug_sync='create_table_select_before_open SIGNAL parked WAIT_FOR go';
+connection default;
+
+
+set debug_sync='create_table_select_before_open SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "drop table t1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+
+
+set debug_sync='create_table_select_before_create SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "rename table t1 to t2";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+drop table t2;
+
+
+set debug_sync='create_table_select_before_create SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "select * from t1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+drop table t1;
+
+
+set debug_sync='create_table_select_before_create SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "insert into t1 values (2)";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+select * from t1;
+drop table t1;
+
+
+set @a:=0;
+set debug_sync='create_table_select_before_create SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "create trigger t1_bi before insert on t1 for each row set @a:=1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+select @a;
+drop table t1;
+
+
+set debug_sync='create_table_select_before_lock SIGNAL parked WAIT_FOR go';
+
+
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "drop table t1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+
+
+set debug_sync='create_table_select_before_lock SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "rename table t1 to t2";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+drop table t2;
+
+
+set debug_sync='create_table_select_before_lock SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "select * from t1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+drop table t1;
+
+
+set debug_sync='create_table_select_before_lock SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "insert into t1 values (2)";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+select * from t1;
+drop table t1;
+
+
+set @a:=0;
+set debug_sync='create_table_select_before_lock SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "create trigger t1_bi before insert on t1 for each row set @a:=1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+select @a;
+drop table t1;
+
+
+set debug_sync='create_table_select_before_lock SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "drop table t1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+
+
+create table t1 (i int);
+set @a:=0;
+set debug_sync='create_table_select_before_check_if_exists SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+create trigger t1_bi before insert on t1 for each row set @a:=1;
+connection default;
+
+connection default;
+select @a;
+select * from t1;
+drop table t1;
+
+
+
+
+
+
+
+
+
+
+
+
+drop table if exists t1,t2;
+
+set debug_sync='RESET';
+
+
+
+create table t1 (i int);
+set debug_sync='create_table_like_after_open SIGNAL parked WAIT_FOR go';
+
+reset master;
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+insert into t1 values (1);
+
+
+connection addconroot2;
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "drop table t1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+show create table t2;
+drop table t2;
+
+source include/show_binlog_events.inc;
+
+
+create table t1 (i int);
+set debug_sync='create_table_like_before_binlog SIGNAL parked WAIT_FOR go';
+reset master;
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "insert into t2 values (1)";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+
+connection addconroot1;
+
+connection default;
+drop table t2;
+set debug_sync='create_table_like_before_binlog SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "drop table t2";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+set debug_sync='create_table_like_before_binlog SIGNAL parked WAIT_FOR go';
+
+connection addconroot1;
+set debug_sync='now WAIT_FOR parked';
+
+connection addconroot2;
+let $wait_condition=
+    select count(*) = 1 from information_schema.processlist
+    where state = "Waiting for table metadata lock" and
+          info = "drop table t1";
+
+set debug_sync='now SIGNAL go';
+connection default;
+
+connection addconroot1;
+
+connection default;
+drop table t2;
+disconnect addconroot1;
+disconnect addconroot2;
+disconnect addconroot3;
+
+set debug_sync='RESET';
+source include/show_binlog_events.inc;
+
+
+
+
+
+
+
+
+
+
+
+let $colnum= 1016;
+let $str= c text;
+while ($colnum)
+{
+  let $str= c$colnum int, $str;
+  dec $colnum;
+}
+
+
+ALTER TABLE t1 ADD COLUMN too_much int;
+DROP TABLE t1;
+
+let $str= c1017 int, $str;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $colnum= 1016;
+let $str= c1017 ENUM('a');
+while ($colnum)
+{
+  let $str= c$colnum ENUM('a$colnum'), $str;
+  dec $colnum;
+}
+
+
+ALTER TABLE t1 ADD COLUMN too_much ENUM('a9999');
+DROP TABLE t1;
+
+let $str= $str, too_much ENUM('a9999');
+
+
+
+
+
+
+let $colnum= 1016;
+let $str= c1017 SET('a');
+while ($colnum)
+{
+  let $str= c$colnum SET('a$colnum'), $str;
+  dec $colnum;
+}
+
+
+ALTER TABLE t1 ADD COLUMN too_much SET('a9999');
+DROP TABLE t1;
+
+let $str= $str, too_much SET('a9999');
+
+
+
+
+
+
+let $elenum= 65534;
+let $str= col ENUM('a0';
+while ($elenum)
+{
+  let $str= $str, 'a$elenum';
+  dec $elenum;
+}
+
+
+INSERT INTO t1 values ('a0'), ('a1'), ('a2');
+SELECT * FROM t1;
+DROP TABLE t1;
+
+
+
+
+
+
+
+let $iter=25;
+let $str_250=;
+while ($iter)
+{
+  let $str_250=0123456789$str_250;
+  dec $iter;
+}
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,118 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE d1;
+CREATE DATABASE d2;
+CREATE DATABASE d3;
+CREATE DATABASE d4;
+
+CREATE TABLE d1.t1 (a int unique) ENGINE=INNODB;
+CREATE TABLE d2.t1 (a int unique) ENGINE=INNODB;
+CREATE TABLE d3.t1 (a int unique) ENGINE=INNODB;
+CREATE TABLE d4.t1 (a int unique) ENGINE=INNODB;
+
+
+STOP SLAVE SQL_THREAD;
+SET GLOBAL DEBUG='d,flush_after_reading_user_var_event';
+
+BEGIN;
+INSERT INTO d1.t1 VALUES (1); 
+INSERT INTO d2.t1 VALUES (2);
+INSERT INTO d3.t1 VALUES (3);
+
+
+INSERT INTO d1.t1 VALUES (4);
+INSERT INTO d2.t1 VALUES (5);
+INSERT INTO d3.t1 VALUES (6);
+INSERT INTO d4.t1 VALUES (7);
+
+
+
+BEGIN;
+INSERT INTO d1.t1 VALUES (1);
+SET @v= 100;
+INSERT INTO d1.t1 VALUES (@v);
+INSERT INTO d2.t1 VALUES (2);
+INSERT INTO d3.t1 VALUES (3);
+
+
+BEGIN;
+INSERT INTO d4.t1 VALUES (8);  
+
+COMMIT;
+
+
+SET DEBUG_SYNC='now WAIT_FOR Reached';
+FLUSH LOGS;
+
+SET DEBUG_SYNC= 'now SIGNAL signal.flush_complete_continue';
+
+
+COMMIT;
+INSERT INTO d4.t1 VALUES (9);
+
+
+
+START SLAVE SQL_THREAD;
+
+
+
+
+
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+DELETE FROM d1.t1 where a=1;
+DELETE FROM d2.t1 where a=2;
+DELETE FROM d3.t1 where a=3;
+
+
+
+
+
+
+
+
+
+
+
+let $i=4;
+while($i)
+{
+  
+  
+  
+}
+
+
+
+
+
+DROP DATABASE d1;
+DROP DATABASE d2;
+DROP DATABASE d3;
+DROP DATABASE d4;
+

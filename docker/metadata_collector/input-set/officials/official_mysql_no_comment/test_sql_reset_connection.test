@@ -1,0 +1,25 @@
+
+
+
+call mtr.add_suppression("This is a warning from test plugin");
+call mtr.add_suppression("This is an error from test plugin");
+
+
+
+
+
+eval INSTALL PLUGIN test_sql_reset_connection SONAME '$TEST_SQL_RESET_CONNECTION';
+
+
+UNINSTALL PLUGIN test_sql_reset_connection;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_sql_reset_connection.log;
+remove_file $MYSQLD_DATADIR/test_sql_reset_connection.log;
+
+
+
+

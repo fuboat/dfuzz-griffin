@@ -1,0 +1,30 @@
+
+
+select @@global.performance_schema_show_processlist into @save_processlist;
+set @@global.performance_schema_show_processlist = 'on';
+
+
+alter table performance_schema.processlist
+  add column foo integer;
+
+
+truncate table performance_schema.processlist;
+
+
+alter table performance_schema.processlist
+  add index test_index(info);
+
+
+create unique index test_index
+  on performance_schema.processlist(host);
+
+
+drop index `PRIMARY`
+  on performance_schema.processlist;
+
+CREATE TABLE test.create_select
+  AS SELECT * from performance_schema.processlist;
+
+DROP TABLE test.create_select;
+
+set @@global.performance_schema_show_processlist = @save_processlist;

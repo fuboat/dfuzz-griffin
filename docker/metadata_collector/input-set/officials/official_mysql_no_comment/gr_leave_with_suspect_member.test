@@ -1,0 +1,206 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("Timeout on wait for view after joining group");
+call mtr.add_suppression("The member is leaving a group without being on one");
+call mtr.add_suppression("The member has left the group but the new view will not be installed");
+set session sql_log_bin=1;
+
+
+
+
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 300;
+SELECT @@GLOBAL.group_replication_member_expel_timeout;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 300;
+SELECT @@GLOBAL.group_replication_member_expel_timeout;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 300;
+SELECT @@GLOBAL.group_replication_member_expel_timeout;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 300;
+SELECT @@GLOBAL.group_replication_member_expel_timeout;
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CREATE TABLE pid_table(pid_no INT);
+
+
+
+
+DROP TABLE pid_table;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+let $wait_condition=SELECT COUNT(*)=1 FROM performance_schema.replication_group_members where MEMBER_STATE="UNREACHABLE";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+let $wait_condition=SELECT COUNT(*)=1 FROM performance_schema.replication_group_members where MEMBER_STATE="UNREACHABLE";
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 0;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 0;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 0;
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=4 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+

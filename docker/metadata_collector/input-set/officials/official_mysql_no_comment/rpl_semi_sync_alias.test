@@ -1,0 +1,453 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT PRIMARY KEY AUTO_INCREMENT);
+
+
+
+
+
+
+
+let $messages =
+.*A message intended for a client cannot be sent there as no client-session is attached.*Got an error reading communication packets.*
+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  if ($source_name == master) {
+    
+    eval INSTALL PLUGIN rpl_semi_sync_master SONAME '$SEMISYNC_MASTER_PLUGIN';
+    
+    
+  }
+  if ($source_name == source) {
+    
+    eval INSTALL PLUGIN rpl_semi_sync_source SONAME '$SEMISYNC_SOURCE_PLUGIN';
+  }
+  
+  eval SET @@global.rpl_semi_sync_$source_name$_enabled_text = 1;
+
+  
+  
+  if ($replica_name == slave) {
+    
+    eval INSTALL PLUGIN rpl_semi_sync_slave SONAME '$SEMISYNC_SLAVE_PLUGIN';
+    
+    
+  }
+  if ($replica_name == replica) {
+    
+    eval INSTALL PLUGIN rpl_semi_sync_replica SONAME '$SEMISYNC_REPLICA_PLUGIN';
+  }
+  
+  eval SET @@global.rpl_semi_sync_$replica_name$_enabled_text = 1;
+END_OF_PROCEDURE
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  eval UNINSTALL PLUGIN rpl_semi_sync_$source_name;
+
+  
+  
+  
+  eval UNINSTALL PLUGIN rpl_semi_sync_$replica_name;
+END_OF_PROCEDURE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+
+  
+  
+
+  
+  
+  
+
+  INSERT INTO t1() VALUES ();
+
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+
+  
+  
+  
+
+  
+  
+
+  
+  
+  
+
+  
+END_OF_PROCEDURE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.rpl_semi_sync_source_enabled = 0;
+
+SET @@global.rpl_semi_sync_replica_enabled = 0;
+
+
+
+
+
+
+
+
+
+
+SET @@global.rpl_semi_sync_replica_enabled = 1;
+SET @@global.rpl_semi_sync_master_enabled = 0;
+
+SET @@global.rpl_semi_sync_source_enabled = 1;
+SET @@global.rpl_semi_sync_slave_enabled = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  eval INSTALL PLUGIN rpl_semi_sync_$plugin1 SONAME '$library1';
+  
+  if ($plugin1 == master) {
+    
+    
+  }
+  if ($plugin1 == slave) {
+    
+    
+  }
+  
+  
+  eval INSTALL PLUGIN rpl_semi_sync_$plugin2 SONAME '$library2';
+  
+  
+  
+  
+  
+  
+  
+  
+  eval UNINSTALL PLUGIN rpl_semi_sync_$plugin1;
+
+  
+  
+  
+  
+  
+  let $error_pattern =
+Cannot install the rpl_semi_sync_$plugin1 plugin when the rpl_semi_sync_$plugin2 plugin is installed.
+Plugin .rpl_semi_sync_$plugin1. init function returned error.
+Cannot install the rpl_semi_sync_$plugin2 plugin when the rpl_semi_sync_$plugin1 plugin is installed.
+Plugin .rpl_semi_sync_$plugin2. init function returned error.
+;
+  
+  
+  
+  
+
+  
+  
+  let $write_var = escape(\',
+    INSTALL PLUGIN rpl_semi_sync_$plugin1 SONAME '$library1';
+    INSTALL PLUGIN rpl_semi_sync_$plugin2 SONAME '$library2';
+  )||
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  if ($plugin1 == master) {
+    
+  }
+  if ($plugin1 == slave) {
+    
+  }
+  let $error_pattern = $error_pattern
+Plugin 'rpl_semi_sync_$plugin2' init function returned error.
+Cannot install the rpl_semi_sync_$plugin2 plugin when the rpl_semi_sync_$plugin1 plugin is installed.
+  ;
+  
+
+  eval UNINSTALL PLUGIN rpl_semi_sync_$plugin1;
+
+END_OF_PROCEDURE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $error_pattern =
+.rpl_semi_sync_master. is deprecated and will be removed in a future release. Please use rpl_semi_sync_source instead.
+.rpl_semi_sync_slave. is deprecated and will be removed in a future release. Please use rpl_semi_sync_replica instead.
+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+

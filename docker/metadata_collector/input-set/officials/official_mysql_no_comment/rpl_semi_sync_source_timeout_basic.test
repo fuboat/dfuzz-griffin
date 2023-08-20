@@ -1,0 +1,58 @@
+
+
+
+
+
+
+source include/have_semisync_plugin.inc;
+
+
+eval INSTALL PLUGIN rpl_semi_sync_source SONAME '$SEMISYNC_SOURCE_PLUGIN';
+select @@global.rpl_semi_sync_source_timeout;
+SET @start_global_value = @@global.rpl_semi_sync_source_timeout;
+
+
+select @@global.rpl_semi_sync_source_timeout between 1 and 100000; 
+
+select @@session.rpl_semi_sync_source_timeout;
+show global variables like 'rpl_semi_sync_source_timeout';
+show session variables like 'rpl_semi_sync_source_timeout';
+
+select * from performance_schema.global_variables where variable_name='rpl_semi_sync_source_timeout';
+select * from performance_schema.session_variables where variable_name='rpl_semi_sync_source_timeout';
+
+
+
+
+
+set global rpl_semi_sync_source_timeout=42;
+
+set session rpl_semi_sync_source_timeout=99;
+select @@global.rpl_semi_sync_source_timeout;
+
+select @@session.rpl_semi_sync_source_timeout;
+show global variables like 'rpl_semi_sync_source_timeout';
+show session variables like 'rpl_semi_sync_source_timeout';
+
+select * from performance_schema.global_variables where variable_name='rpl_semi_sync_source_timeout';
+select * from performance_schema.session_variables where variable_name='rpl_semi_sync_source_timeout';
+
+
+
+
+
+
+set global rpl_semi_sync_source_timeout=1.1;
+
+set global rpl_semi_sync_source_timeout=1e1;
+
+set global rpl_semi_sync_source_timeout="some text";
+
+
+
+
+
+SET @@global.rpl_semi_sync_source_timeout = @start_global_value;
+select @@global.rpl_semi_sync_source_timeout;
+UNINSTALL PLUGIN rpl_semi_sync_source;
+

@@ -1,0 +1,39 @@
+
+
+
+
+
+SET @mysqlx_max_connections_sav= @@global.mysqlx_max_connections;
+
+
+SET GLOBAL mysqlx_max_connections=150;
+show variables like 'mysqlx_max_connections';
+
+SET @@global.mysqlx_max_connections=500;
+show variables like 'mysqlx_max_connections';
+
+
+
+SET mysqlx_max_connections=150;
+
+SET @@local.mysqlx_max_connections=150;
+
+SET @@mysqlx_max_connections=150;
+
+SET @@session.mysqlx_max_connections=150;
+
+SET SESSION mysqlx_max_connections=150;
+
+
+SET GLOBAL mysqlx_max_connections=0;
+
+
+SET GLOBAL mysqlx_max_connections=-848;
+
+
+SET GLOBAL mysqlx_max_connections='%45*
+
+show variables like 'mysqlx_max_connections';
+SET @@global.mysqlx_max_connections=151;
+
+SET @@global.mysqlx_max_connections= @mysqlx_max_connections_sav;

@@ -1,0 +1,1260 @@
+
+
+
+
+
+
+
+
+
+
+connection server1;
+use test;
+
+create table test.synch(x int primary key auto_increment) engine=ndb;
+
+
+show create table test.synch;
+
+reset master;
+
+
+
+
+
+
+
+
+
+
+
+
+connection server1;
+create table test.t1 (a int primary key, b text, c text, d text) engine=ndb;
+
+insert into test.t1 values(0, "b", "c", "d");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+drop table test.t1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+create table test.t1 (a int primary key, b text, c text, d text) engine=ndb;
+
+insert into test.t1 values(0, "b", "c", "d");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+set @save_debug = @@global.debug;
+set global debug='-d'; 
+set global debug='+d,ndb_skip_drop_event';
+
+drop table test.t1;
+show warnings;
+
+
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+drop table test.t1;
+set global debug='+d'; 
+set global debug=@save_debug;
+
+
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+create table test.t1 (a int primary key, b text, c text, d text) engine=ndb;
+show warnings;
+
+insert into test.t1 values(0, "b", "c", "d");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+set global debug='-d'; 
+set global debug='+d,ndb_skip_drop_event';
+
+drop table test.t1;
+show warnings;
+
+
+
+
+drop table test.t1;
+set global debug='+d'; 
+set global debug=@save_debug;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+
+create table test.t1 (a int primary key, b text, c text, d text, e text) engine=ndb;
+show warnings;
+
+insert into test.t1 values(0, "b", "c", "d", "e");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+set global debug='-d'; 
+set global debug='+d,ndb_skip_drop_event';
+
+drop table test.t1;
+show warnings;
+
+
+
+
+drop table test.t1;
+set global debug='+d'; 
+set global debug=@save_debug;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+
+create table test.t1 (a int primary key, b text) engine=ndb;
+show warnings;
+
+insert into test.t1 values(0, "b");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+set global debug='-d'; 
+set global debug='+d,ndb_skip_drop_event';
+
+drop table test.t1;
+show warnings;
+
+
+
+
+drop table test.t1;
+set global debug='+d'; 
+set global debug=@save_debug;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+create table test.t1 (a int primary key, b int, c text) engine=ndb;
+show warnings;
+
+insert into test.t1 values(0, 1, "c");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+set global debug='-d'; 
+set global debug='+d,ndb_skip_drop_event';
+
+drop table test.t1;
+show warnings;
+
+
+
+
+drop table test.t1;
+set global debug='+d'; 
+set global debug=@save_debug;
+
+
+
+create table test.t1 (a int primary key, b text) engine=ndb;
+
+insert into test.t1 values(0, "b");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+drop table test.t1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+create table test.t1 (a int primary key, b text, c text, d text) engine=ndb;
+
+insert into test.t1 values(0, "b", "c", "d");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+set global debug='-d'; 
+set global debug='+d,ndb_skip_drop_event';
+
+drop table test.t1;
+show warnings;
+
+
+
+
+drop table test.t1;
+set global debug='+d'; 
+set global debug=@save_debug;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+create table test.filler1(a int) engine=ndb;
+
+create table test.t1 (a int primary key, b text, c text, d text) engine=ndb;
+show warnings;
+
+insert into test.t1 values(0, "b", "c", "d");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+drop table test.t1;
+create table test.t1 (a int primary key, b text, c text, d text) engine=ndb;
+show warnings;
+
+insert into test.t1 values(0, "b", "c", "d");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+set global debug='-d'; 
+set global debug='+d,ndb_skip_drop_event';
+
+drop table test.t1;
+show warnings;
+
+
+
+
+drop table test.t1;
+set global debug='+d'; 
+set global debug=@save_debug;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+drop table test.filler1;
+
+create table test.t1 (a int primary key, spacer int, b text, c text, d text) engine=ndb;
+show warnings;
+
+insert into test.t1 values(0, 1, "b", "c", "d");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+set global debug='-d'; 
+set global debug='+d,ndb_skip_drop_event';
+
+drop table test.t1;
+show warnings;
+
+
+
+
+drop table test.t1;
+set global debug='+d'; 
+set global debug=@save_debug;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+
+create table test.t1 (a int primary key, b varchar(2), c varchar(2), d varchar(2), e varchar(2)) engine=ndb;
+show warnings;
+
+insert into test.t1 values(0, "b", "c", "d", "e");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+set global debug='-d'; 
+set global debug='+d,ndb_skip_drop_event';
+
+drop table test.t1;
+show warnings;
+
+
+
+
+drop table test.t1;
+set global debug='+d'; 
+set global debug=@save_debug;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+
+create table test.t1 (a int primary key, b text, c text, d text, e text) engine=ndb;
+show warnings;
+
+insert into test.t1 values(0, "b", "c", "d", "e");
+
+connection server1;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld1:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server2;
+
+
+insert into test.synch values (null);
+
+
+
+
+
+
+show binlog events;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+select distinct "mysqld2:",txt from raw_binlog_rows where txt like "
+drop table raw_binlog_rows;
+
+reset master;
+
+connection server1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+drop table test.t1;
+
+if ($SHOW_DETAIL)
+{
+  
+  
+  
+}
+
+
+
+drop table test.synch;
+
+

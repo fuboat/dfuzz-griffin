@@ -1,0 +1,1334 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let MYSQLD_DATADIR=`SELECT @@datadir`;
+let $innodb_compression_level = `SELECT @@global.innodb_compression_level`;
+
+
+SET GLOBAL innodb_file_per_table=on;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+SET GLOBAL innodb_compression_level=0;
+
+
+
+
+
+
+
+let $block_size=1;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+SET GLOBAL innodb_file_per_table=on;
+SET GLOBAL innodb_compression_level=0;
+
+
+
+
+
+
+
+SET @comp_val=0;
+SET @uncomp_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=0;
+SET GLOBAL innodb_cmp_per_index_enabled=1;
+
+
+
+let $block_size=2;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+SET GLOBAL innodb_file_per_table=on;
+SET GLOBAL innodb_compression_level=0;
+
+
+
+
+
+
+
+SET @comp_val=0;
+SET @uncomp_val=2;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=0;
+SET GLOBAL innodb_cmp_per_index_enabled=1;
+
+
+
+let $block_size=4;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=0;
+SET GLOBAL innodb_cmp_per_index_enabled=1;
+
+
+
+let $block_size=8;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=0;
+SET GLOBAL innodb_cmp_per_index_enabled=1;
+
+
+
+let $block_size=16;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=0;
+SET GLOBAL innodb_cmp_per_index_enabled=1;
+
+
+SET GLOBAL innodb_file_per_table=on;
+SET GLOBAL innodb_compression_level=9;
+
+
+
+
+
+
+
+
+let $block_size=1;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+SET GLOBAL innodb_file_per_table=on;
+SET GLOBAL innodb_compression_level=9;
+
+
+
+
+
+
+
+
+SET @comp_val=0;
+SET @uncomp_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+let $block_size=2;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+SET GLOBAL innodb_file_per_table=on;
+SET GLOBAL innodb_compression_level=9;
+
+
+
+
+
+
+
+
+SET @comp_val=0;
+SET @uncomp_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+let $block_size=4;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+let $block_size=8;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+let $block_size=16;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+SET GLOBAL innodb_compression_level=default;
+
+
+
+let $block_size=1;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+SET GLOBAL innodb_compression_level=default;
+
+
+
+let $block_size=2;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+SET GLOBAL innodb_compression_level=default;
+
+
+
+let $block_size=4;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+SET GLOBAL innodb_compression_level=default;
+
+
+
+let $block_size=8;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+SET GLOBAL innodb_compression_level=default;
+
+
+
+let $block_size=16;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+SET GLOBAL innodb_compression_failure_threshold_pct=0;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+SELECT @@innodb_cmp_per_index_enabled;
+SELECT @@innodb_compression_failure_threshold_pct;
+SELECT @@innodb_file_per_table;
+SELECT @@innodb_compression_level;
+
+
+
+
+
+
+
+let $block_size=1;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+SET GLOBAL innodb_compression_failure_threshold_pct=0;
+SET GLOBAL innodb_file_per_table=on;
+
+
+
+
+
+
+
+
+SET @comp_val=0;
+SET @uncomp_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+let $block_size=2;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+let $block_size=4;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+let $block_size=8;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+let $block_size=16;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+SET GLOBAL innodb_file_per_table=on;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+SET GLOBAL innodb_compression_failure_threshold_pct=10;
+SET GLOBAL innodb_compression_level=Default;
+
+
+
+SELECT @@innodb_cmp_per_index_enabled;
+SELECT @@innodb_compression_failure_threshold_pct;
+SELECT @@innodb_file_per_table;
+SELECT @@innodb_compression_level;
+
+
+
+
+
+
+
+let $block_size=1;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+SET GLOBAL innodb_compression_failure_threshold_pct=10;
+SET GLOBAL innodb_file_per_table=on;
+SET GLOBAL innodb_compression_failure_threshold_pct=10;
+
+
+
+
+
+
+
+
+SET @comp_val=0;
+SET @uncomp_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+SET GLOBAL innodb_compression_failure_threshold_pct=10;
+
+
+
+let $block_size=2;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+
+
+
+
+
+SET @inl_val=2;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+let $block_size=4;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+SET GLOBAL innodb_compression_failure_threshold_pct=10;
+
+
+
+let $block_size=8;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=OFF;
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+let $block_size=16;
+
+
+
+SET @inl_val=1;
+
+
+
+
+let $i = 100;
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+
+
+
+
+
+SET @inl_val=1;
+
+
+DROP TABLE tab5;
+
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=0;
+SET GLOBAL innodb_cmp_per_index_enabled=1;
+
+SET GLOBAL innodb_file_per_table=ON;
+SET GLOBAL innodb_compression_level=default;
+SET GLOBAL innodb_compression_failure_threshold_pct=default;
+
+
+
+CREATE TABLE tab5(col_1 TINYBLOB, col_2 TINYTEXT,col_3 BLOB,
+col_4 TEXT,col_5 MEDIUMBLOB,col_6 MEDIUMTEXT,
+col_7 LONGBLOB,col_8 LONGTEXT,col_9 VARCHAR(255))
+ENGINE=INNODB ROW_FORMAT=COMPRESSED KEY_BLOCK_SIZE=1;
+
+CREATE INDEX idx1 ON tab5(col_1(10));
+
+
+SELECT database_name,table_name,index_name,compress_ops,compress_ops_ok
+FROM information_schema.innodb_cmp_per_index
+WHERE database_name='test' and table_name='tab5'
+ORDER BY index_name,table_name,database_name ;
+
+CREATE DATABASE sb;
+USE sb;
+
+
+CREATE TABLE tab5(col_1 TINYBLOB, col_2 TINYTEXT,col_3 BLOB,
+col_4 TEXT,col_5 MEDIUMBLOB,col_6 MEDIUMTEXT,
+col_7 LONGBLOB,col_8 LONGTEXT,col_9 VARCHAR(255))
+ENGINE=INNODB ROW_FORMAT=COMPRESSED KEY_BLOCK_SIZE=1;
+
+CREATE INDEX idx1 ON tab5(col_1(10));
+
+SELECT database_name,table_name,index_name,compress_ops,compress_ops_ok
+FROM information_schema.innodb_cmp_per_index
+WHERE database_name='sb' and table_name='tab5'
+ORDER BY index_name,table_name,database_name ;
+
+DROP TABLE tab5, test.tab5;
+DROP DATABASE sb;
+
+
+eval SET GLOBAL innodb_file_per_table=default;
+eval SET GLOBAL innodb_cmp_per_index_enabled=default;
+
+eval SET GLOBAL innodb_compression_level=$innodb_compression_level;
+
+eval SET GLOBAL innodb_compression_failure_threshold_pct=default;

@@ -1,0 +1,100 @@
+
+
+
+
+
+
+
+
+create table t_offset(a int primary key) engine=ndb;
+create table t_orig(id int PRIMARY KEY, d1 bigint, d2 int, key(d1), key(d2)) engine=ndb;
+
+
+
+
+insert into t_orig values (1,1,1), (2,1,1);
+
+let $TOTROWS=2000;
+let $ROWS=$TOTROWS;
+set @a:=1;
+set @b:=1;
+set @c:=@a+@b;
+
+while ($ROWS)
+{
+  
+  
+  
+  set @a:=@b % (2 << 32);
+  set @b:=@c % (2 << 32);
+  set @c:=@a+@b;
+  
+}
+
+
+
+
+
+
+analyze table test.t_orig;
+
+
+
+
+
+create table t_new(id int PRIMARY KEY, d1 bigint, d2 int, key(d1), key(d2)) engine=ndb;
+
+
+insert into t_new select * from t_orig;
+
+
+analyze table test.t_new;
+
+
+alter table t_orig reorganize partition;
+
+
+analyze table t_orig;
+analyze table t_new;
+
+
+
+
+
+
+
+let $ascending=1;
+let $nodes = 4;
+let $cnt = $nodes;
+while ($cnt)
+{
+  let $nid=$cnt;  
+  if ($ascending)
+  {
+    
+    
+    let $nid=query_get_value("select 1 + $nodes-$cnt as c", c, 1); 
+    
+    
+  }
+  
+  
+  
+  
+  
+  
+
+  
+  analyze table test.t_orig;
+  analyze table test.t_new;
+ 
+  
+}
+
+
+drop table t_offset,t_orig,t_new;
+
+
+
+
+

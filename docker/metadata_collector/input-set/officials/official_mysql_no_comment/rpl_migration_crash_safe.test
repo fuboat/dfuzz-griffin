@@ -1,0 +1,208 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR= `SELECT @@datadir`;
+
+let $exp_slave= 0;
+let $got_slave= `SELECT COUNT(*) FROM mysql.slave_relay_log_info`;
+if ($got_slave != $exp_slave)
+{
+  
+  
+}
+file_exists $MYSQLD_DATADIR/relay-log.info;
+
+
+
+
+
+CREATE TABLE test(id INTEGER NOT NULL PRIMARY KEY);
+INSERT INTO test VALUES (1), (2), (3);
+
+
+
+
+
+
+
+
+
+
+let $exp_slave= 1;
+let $got_slave= `SELECT COUNT(*) FROM mysql.slave_relay_log_info`;
+if ($got_slave != $exp_slave)
+{
+  
+  
+}
+
+file_exists $MYSQLD_DATADIR/relay-log.info;
+
+
+
+
+
+
+
+
+
+
+let $exp_slave= 0;
+let $got_slave= `SELECT COUNT(*) FROM mysql.slave_relay_log_info`;
+if ($got_slave != $exp_slave)
+{
+  
+  
+}
+file_exists $MYSQLD_DATADIR/relay-log.info;
+
+
+
+
+
+
+SET @@GLOBAL.relay_log_info_repository= "TABLE";
+
+let $exp_slave= 1;
+let $got_slave= `SELECT COUNT(*) FROM mysql.slave_relay_log_info`;
+if ($got_slave != $exp_slave)
+{
+  
+  
+}
+
+file_exists $MYSQLD_DATADIR/relay-log.info;
+
+
+
+
+
+
+SET @@GLOBAL.relay_log_info_repository= "FILE";
+
+let $exp_slave= 0;
+let $got_slave= `SELECT COUNT(*) FROM mysql.slave_relay_log_info`;
+if ($got_slave != $exp_slave)
+{
+  
+  
+}
+file_exists $MYSQLD_DATADIR/relay-log.info;
+
+
+
+
+
+
+SET @@GLOBAL.relay_log_info_repository= "FILE";
+
+let $exp_slave= 0;
+let $got_slave= `SELECT COUNT(*) FROM mysql.slave_relay_log_info`;
+if ($got_slave != $exp_slave)
+{
+  
+  
+}
+file_exists $MYSQLD_DATADIR/relay-log.info;
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.master_info_repository= "FILE";
+
+
+
+
+SET @@GLOBAL.relay_log_info_repository= "TABLE";
+
+
+SET @@GLOBAL.master_info_repository= "TABLE";
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE test;
+
+
+
+SET @@GLOBAL.master_info_repository= "TABLE";
+
+
+
+

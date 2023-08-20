@@ -1,0 +1,43 @@
+
+
+SET @start_global_value = @@global.optimizer_trace;
+SELECT @start_global_value;
+
+
+
+
+select @@global.optimizer_trace;
+select @@session.optimizer_trace;
+show global variables like 'optimizer_trace';
+show session variables like 'optimizer_trace';
+
+select * from performance_schema.global_variables where variable_name='optimizer_trace';
+select * from performance_schema.session_variables where variable_name='optimizer_trace';
+
+
+
+
+
+set global optimizer_trace=1;
+select @@global.optimizer_trace;
+set session optimizer_trace=1;
+select @@session.optimizer_trace;
+set global optimizer_trace=0;
+select @@global.optimizer_trace;
+set session optimizer_trace=0;
+select @@session.optimizer_trace;
+set session optimizer_trace=default;
+select @@session.optimizer_trace;
+
+
+
+
+
+set global optimizer_trace=1.1;
+
+set global optimizer_trace=1e1;
+
+set session optimizer_trace="foobar";
+
+SET @@global.optimizer_trace = @start_global_value;
+SELECT @@global.optimizer_trace;

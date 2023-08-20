@@ -1,0 +1,95 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LOCK TABLE t1 WRITE;
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+SET SESSION sql_log_bin = 0;
+call mtr.add_suppression("Could not enable the server read only mode and guarantee a safe recovery execution");
+SET SESSION sql_log_bin = 1;
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

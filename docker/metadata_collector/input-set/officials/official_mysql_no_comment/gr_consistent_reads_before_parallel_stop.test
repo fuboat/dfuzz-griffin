@@ -1,0 +1,91 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY);
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_hold_stop_before_leave_the_group';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= 'BEFORE';
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= 'EVENTUAL';
+SELECT * FROM t1;
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.resume_stop_before_leave_the_group";
+SET @@GLOBAL.DEBUG= '-d,group_replication_hold_stop_before_leave_the_group';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= DEFAULT;
+DROP TABLE t1;
+
+

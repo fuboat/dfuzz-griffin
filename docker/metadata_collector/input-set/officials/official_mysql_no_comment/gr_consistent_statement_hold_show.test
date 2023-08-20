@@ -1,0 +1,118 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+CREATE TABLE t2 (c1 INT NOT NULL PRIMARY KEY);
+
+USE test;
+delimiter $$;
+CREATE PROCEDURE procedure1()
+     BEGIN
+     end$$
+delimiter ;$$
+
+CREATE FUNCTION function1() RETURNS INT RETURN (SELECT COUNT(*) FROM t1);
+
+delimiter $$;
+CREATE EVENT event1
+ ON SCHEDULE AT CURRENT_TIMESTAMP + INTERVAL 1 SECOND
+ ON COMPLETION PRESERVE
+ DISABLE
+ DO
+ BEGIN
+END$$
+delimiter ;$$
+
+DELIMITER |;
+CREATE TRIGGER trigger1 BEFORE INSERT ON t1 FOR EACH ROW
+BEGIN
+  INSERT INTO t2 VALUES (NEW.c1);
+END|
+DELIMITER ;|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP PROCEDURE procedure1;
+DROP FUNCTION function1;
+DROP EVENT event1;
+DROP TRIGGER trigger1;
+DROP TABLE t2;
+DROP TABLE t1;
+
+

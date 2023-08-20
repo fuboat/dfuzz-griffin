@@ -1,0 +1,64 @@
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.mysqlx_ssl_ca);
+
+
+
+
+
+
+SET @@GLOBAL.mysqlx_ssl_ca=1;
+
+
+SELECT COUNT(@@GLOBAL.mysqlx_ssl_ca);
+
+
+
+
+
+SELECT @@GLOBAL.mysqlx_ssl_ca = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='mysqlx_ssl_ca';
+
+
+SELECT COUNT(@@GLOBAL.mysqlx_ssl_ca);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='mysqlx_ssl_ca';
+
+
+
+
+SELECT @@mysqlx_ssl_ca = @@GLOBAL.mysqlx_ssl_ca;
+
+
+
+
+
+SELECT COUNT(@@mysqlx_ssl_ca);
+
+
+SELECT COUNT(@@local.mysqlx_ssl_ca);
+
+
+
+SELECT COUNT(@@SESSION.mysqlx_ssl_ca);
+
+
+SELECT COUNT(@@GLOBAL.mysqlx_ssl_ca);
+
+
+SELECT mysqlx_ssl_ca;
+
+
+

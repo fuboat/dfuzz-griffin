@@ -1,0 +1,239 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("The slave coordinator and worker threads are stopped");
+
+SET @save.innodb_lock_wait_timeout=@@GLOBAL.innodb_lock_wait_timeout;
+eval SET @@global.innodb_lock_wait_timeout=$innodb_wait_timeout;
+SET @save.replica_transaction_retries= @@global.replica_transaction_retries;
+SET @@global.replica_transaction_retries= 0;
+SET @save_replica_preserve_commit_order= @@global.replica_preserve_commit_order;
+SET @save.max_relay_log_size= @@global.max_relay_log_size;
+
+
+
+SET GLOBAL replica_preserve_commit_order= OFF;
+
+
+
+
+
+
+
+
+
+
+
+while ($index)
+{
+  
+    eval CREATE DATABASE db$index;
+    eval CREATE TABLE db$index.t (a INT AUTO_INCREMENT PRIMARY KEY, b TEXT) ENGINE=innodb;
+  
+}
+
+
+
+
+
+
+CREATE TABLE t1m (a INT) ENGINE=myisam;
+
+if ($rpl_multi_source)
+{
+  
+}
+
+
+
+
+
+LOCK TABLES t1m WRITE;
+
+
+
+
+
+
+
+
+while ($iter)
+{
+  
+  while ($index)
+  {
+    
+      BEGIN;
+        eval INSERT INTO db$index.t values (NULL, REPEAT('a', FLOOR(RAND()*$trx_max_size)));
+    
+  }
+  
+  while ($index)
+  {
+    
+      COMMIT;
+      if (`SELECT  ($total_trx_cnt-$iter) % $trans_no_failure = FLOOR($trans_no_failure/2)`)
+     {
+	
+          INSERT INTO t1m SET a=1;
+     }
+    
+    
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+while ($iter)
+{
+  
+  
+  BEGIN;
+  while ($iter_err)
+  {
+    
+    
+    
+  }
+  
+  UNLOCK TABLES;
+  
+  
+  
+
+  
+  ROLLBACK;
+
+  
+  if ($iter > $fail_to_shutdown)
+  {
+    
+    if ($rpl_multi_source)
+    {
+      START SLAVE UNTIL SQL_AFTER_MTS_GAPS for channel 'channel_1';
+      
+    }
+    if (!$rpl_multi_source)
+    {
+      START SLAVE UNTIL SQL_AFTER_MTS_GAPS;
+    }
+    
+  }
+  if ($iter <= $fail_to_shutdown)
+  {
+    
+    
+    
+    
+    SET @save.innodb_lock_wait_timeout=@@GLOBAL.innodb_lock_wait_timeout;
+    eval SET @@global.innodb_lock_wait_timeout=$innodb_wait_timeout;
+    SET @save.replica_transaction_retries= @@global.replica_transaction_retries;
+    SET @@global.replica_transaction_retries= 0;
+    SET @save_replica_preserve_commit_order= @@global.replica_preserve_commit_order;
+    SET @@global.replica_preserve_commit_order=OFF;
+    SET @save.max_relay_log_size= @@global.max_relay_log_size;
+    SET @@global.max_relay_log_size=4096;
+    if ($rpl_multi_source)
+    {
+      START SLAVE UNTIL SQL_AFTER_MTS_GAPS for channel 'channel_1';
+      
+    }
+    if (!$rpl_multi_source)
+    {
+      START SLAVE UNTIL SQL_AFTER_MTS_GAPS;
+    }
+    
+  }
+  LOCK TABLES t1m WRITE;
+  if ($rpl_multi_source)
+  {
+    
+  }
+  
+
+  
+} 
+
+
+
+
+  UNLOCK TABLES;
+
+
+if ($rpl_multi_source)
+{
+  
+}
+
+
+
+
+
+
+
+DROP TABLE t1m;
+
+while ($index)
+{
+  
+  
+}
+
+
+SET @@global.innodb_lock_wait_timeout=@save.innodb_lock_wait_timeout;
+SET @@global.replica_transaction_retries= @save.replica_transaction_retries;
+SET @@global.max_relay_log_size= @save.max_relay_log_size;
+
+
+SET @@global.replica_preserve_commit_order= @save_replica_preserve_commit_order;
+

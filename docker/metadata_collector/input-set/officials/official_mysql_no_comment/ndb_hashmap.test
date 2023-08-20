@@ -1,0 +1,17 @@
+
+
+
+create table t1 (x int primary key) engine=ndbcluster;
+
+
+select fq_name from ndbinfo.dict_obj_info
+  where type = 24  and fq_name like '%HASHMAP%-7%';
+
+
+alter table t1 partition by key() partitions 7;
+
+
+select fq_name from ndbinfo.dict_obj_info
+  where type = 24  and fq_name like '%HASHMAP%-7%';
+
+drop table t1;

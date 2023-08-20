@@ -1,0 +1,35 @@
+
+
+INSERT INTO performance_schema.setup_actors
+VALUES ('localhost', 'foo', '%', 'YES', 'YES'),
+       ('localhost', 'bar', '%', 'NO', 'NO');
+
+
+UPDATE performance_schema.setup_instruments
+   SET ENABLED = 'NO'
+ WHERE NAME LIKE 'stage/innodb/%'
+       OR NAME LIKE 'statement/com/%'
+       OR NAME = 'idle';
+
+
+UPDATE performance_schema.setup_consumers
+   SET ENABLED = 'NO'
+ WHERE NAME LIKE '%\_history\_long';
+
+
+UPDATE performance_schema.threads SET INSTRUMENTED = 'NO' WHERE NAME LIKE 'thread/innodb/srv\_%';
+
+
+CALL sys.ps_setup_show_disabled(FALSE, FALSE);
+
+
+CALL sys.ps_setup_show_disabled(TRUE, FALSE);
+
+
+CALL sys.ps_setup_show_disabled(FALSE, TRUE);
+
+
+CALL sys.ps_setup_show_disabled(TRUE, TRUE);
+
+
+

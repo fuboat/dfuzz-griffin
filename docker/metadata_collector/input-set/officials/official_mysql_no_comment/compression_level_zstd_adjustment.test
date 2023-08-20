@@ -1,0 +1,79 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_zstd_default_compression_level=4;
+SET GLOBAL mysqlx_zstd_max_client_compression_level=22;
+exec $MYSQLXTEST -ux_root 
+    
+    -v%EXPECT_LEVEL%=4
+    
+
+
+SET GLOBAL mysqlx_zstd_default_compression_level=4;
+SET GLOBAL mysqlx_zstd_max_client_compression_level=22;
+exec $MYSQLXTEST -ux_root 
+    
+    
+    -v%EXPECT_LEVEL%=-131072
+    
+
+
+SET GLOBAL mysqlx_zstd_default_compression_level=4;
+SET GLOBAL mysqlx_zstd_max_client_compression_level=DEFAULT;
+exec $MYSQLXTEST -ux_root 
+    
+    
+     -v%EXPECT_LEVEL%=11
+    
+
+
+SET GLOBAL mysqlx_zstd_default_compression_level=4;
+SET GLOBAL mysqlx_zstd_max_client_compression_level=22;
+exec $MYSQLXTEST -ux_root 
+    
+    
+    -v%EXPECT_LEVEL%=22
+    
+
+
+SET GLOBAL mysqlx_zstd_default_compression_level=10;
+SET GLOBAL mysqlx_zstd_max_client_compression_level=5;
+exec $MYSQLXTEST -ux_root 
+    
+    -v%EXPECT_LEVEL%=5
+    
+
+
+SET GLOBAL mysqlx_zstd_default_compression_level=10;
+SET GLOBAL mysqlx_zstd_max_client_compression_level=5;
+exec $MYSQLXTEST -ux_root 
+    
+    
+    -v%EXPECT_LEVEL%=1
+    
+
+
+SET GLOBAL mysqlx_zstd_default_compression_level=10;
+SET GLOBAL mysqlx_zstd_max_client_compression_level=-1;
+exec $MYSQLXTEST -ux_root 
+    
+    
+    -v%EXPECT_LEVEL%=-1
+    
+
+
+SET GLOBAL mysqlx_zstd_max_client_compression_level=DEFAULT;
+SET GLOBAL mysqlx_zstd_default_compression_level=DEFAULT;
+SET GLOBAL mysqlx_compression_algorithms=DEFAULT;
+
+

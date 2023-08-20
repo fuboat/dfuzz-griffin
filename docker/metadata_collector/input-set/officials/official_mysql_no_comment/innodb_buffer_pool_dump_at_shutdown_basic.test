@@ -1,0 +1,43 @@
+
+
+
+
+
+call mtr.add_suppression("Plugin \'MEMORY\'");
+
+
+SET @orig = @@global.innodb_buffer_pool_dump_at_shutdown;
+SELECT @orig;
+
+
+SET GLOBAL innodb_buffer_pool_dump_at_shutdown = OFF;
+SELECT @@global.innodb_buffer_pool_dump_at_shutdown;
+SET GLOBAL innodb_buffer_pool_dump_at_shutdown = ON;
+SELECT @@global.innodb_buffer_pool_dump_at_shutdown;
+
+
+
+
+SET GLOBAL innodb_buffer_pool_dump_at_shutdown = 12.34;
+
+
+SET GLOBAL innodb_buffer_pool_dump_at_shutdown = "string";
+
+
+SET GLOBAL innodb_buffer_pool_dump_at_shutdown = 5;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_buffer_pool_dump_at_shutdown = default;

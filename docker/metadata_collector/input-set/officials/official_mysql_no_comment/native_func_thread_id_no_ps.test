@@ -1,0 +1,20 @@
+
+
+
+
+
+
+SELECT @@global.performance_schema AS 'Expect 0';
+
+
+
+SELECT connection_id() INTO @cid;
+
+
+
+
+SELECT ps_current_thread_id();
+
+
+SELECT ps_thread_id(@cid);
+

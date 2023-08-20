@@ -1,0 +1,22 @@
+
+
+
+alter table performance_schema.table_io_waits_summary_by_table
+  add column foo integer;
+
+truncate table performance_schema.table_io_waits_summary_by_table;
+
+
+ALTER TABLE performance_schema.table_io_waits_summary_by_table ADD INDEX test_index(TABLE_NAME);
+
+
+CREATE UNIQUE INDEX test_index ON performance_schema.table_io_waits_summary_by_table(TABLE_NAME);
+
+
+DROP INDEX `OBJECT`
+  ON performance_schema.table_io_waits_summary_by_table;
+
+CREATE TABLE test.create_select
+  AS SELECT * from performance_schema.table_io_waits_summary_by_table;
+
+DROP TABLE test.create_select;

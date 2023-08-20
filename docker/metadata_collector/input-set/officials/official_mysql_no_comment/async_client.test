@@ -1,0 +1,173 @@
+
+
+
+
+
+
+
+
+
+CREATE DATABASE wl11381;
+CREATE USER caching_sha2@localhost IDENTIFIED BY 'caching';
+GRANT ALL ON *.* TO caching_sha2@localhost;
+
+
+
+
+connect(caching_con1,localhost,caching_sha2,caching,wl11381,,,SSL);
+SELECT USER(), DATABASE();
+
+USE wl11381;
+CREATE TABLE t1(i INT, j VARCHAR(2048));
+INSERT INTO t1 VALUES(1,repeat('a',1000)),(2,repeat('def',600));
+
+
+SELECT * FROM t1;
+
+
+SET GLOBAL max_allowed_packet=4*1024;
+
+SELECT SPACE(@@global.max_allowed_packet);
+SET GLOBAL max_allowed_packet=default;
+
+connection default;
+disconnect caching_con1;
+
+
+
+
+connect(caching_con2,localhost,caching_sha2,caching1,wl11381,,,SSL);
+
+
+connect(caching_con3,localhost,caching_sha2,caching,wl11381,,,SSL);
+SELECT USER();
+SET @@SESSION.wait_timeout = 2;
+SELECT SLEEP(10);
+
+
+SELECT 1;
+
+connection default;
+disconnect caching_con3;
+
+
+
+ALTER USER caching_sha2@localhost ACCOUNT LOCK;
+
+
+
+
+
+connect(caching_con3,localhost,caching_sha2,caching,wl11381,,,SSL);
+
+connection default;
+
+
+ALTER USER caching_sha2@localhost ACCOUNT UNLOCK;
+
+
+
+connect(caching_con3,localhost,caching_sha2,caching,wl11381,,,SSL);
+SELECT "connect succeeded after account is unlocked";
+
+connection default;
+disconnect caching_con3;
+
+
+
+
+
+
+
+
+connect(caching_con4,localhost,caching_sha2,caching,wl11381,,,);
+SELECT USER();
+
+connection default;
+disconnect caching_con4;
+
+
+
+
+
+ALTER USER caching_sha2@localhost IDENTIFIED BY '';
+
+
+
+connect(caching_con5,localhost,caching_sha2,,wl11381,,,);
+SELECT USER();
+
+connection default;
+disconnect caching_con5;
+
+
+
+CREATE USER sha256@localhost IDENTIFIED WITH 'sha256_password' BY 'auth_string';
+
+
+
+
+
+connect(sha256_con1,localhost,sha256,auth_string,,,,SSL,sha256_password);
+SELECT USER();
+
+connection default;
+disconnect sha256_con1;
+
+
+
+ALTER USER sha256@localhost IDENTIFIED BY '';
+
+
+
+connect(sha256_con2,localhost,sha256,,,,,SSL,sha256_password);
+SELECT USER();
+
+connection default;
+disconnect sha256_con2;
+
+
+
+
+
+
+
+
+
+
+connect(sha256_con3,localhost,sha256,auth_string,,,,,sha256_password);
+
+
+
+CREATE USER native_user@localhost IDENTIFIED WITH 'mysql_native_password' BY 'native';
+
+
+
+
+
+connect(native_con1,localhost,native_user,native,,,,,mysql_native_password);
+SELECT USER();
+
+connection default;
+disconnect native_con1;
+
+
+
+ALTER USER native_user@localhost IDENTIFIED BY '';
+
+
+
+connect(native_con2,localhost,native_user,,,,,,mysql_native_password);
+SELECT USER();
+
+connection default;
+disconnect native_con2;
+
+
+
+DROP USER sha256@localhost, native_user@localhost, caching_sha2@localhost;
+DROP DATABASE wl11381;
+
+
+
+

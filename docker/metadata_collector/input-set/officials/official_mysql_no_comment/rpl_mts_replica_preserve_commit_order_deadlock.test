@@ -1,0 +1,330 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 INT PRIMARY KEY, c2 INT, INDEX(c2)) ENGINE = InnoDB;
+INSERT INTO t1 VALUES(1, NULL),(2, 2), (3, NULL), (4, 4), (5, NULL), (6, 6);
+
+
+
+SET @saved_replica_parallel_type = @@GLOBAL.replica_parallel_type;
+SET @saved_replica_parallel_workers = @@GLOBAL.replica_parallel_workers;
+SET @saved_replica_preserve_commit_order = @@GLOBAL.replica_preserve_commit_order;
+SET @saved_innodb_lock_wait_timeout = @@GLOBAL.innodb_lock_wait_timeout;
+SET @saved_replica_transaction_retries = @@GLOBAL.replica_transaction_retries;
+
+SET GLOBAL replica_transaction_retries = 2;
+SET GLOBAL replica_parallel_type = "LOGICAL_CLOCK";
+SET GLOBAL replica_parallel_workers = 3;
+SET GLOBAL replica_preserve_commit_order = ON;
+
+SET GLOBAL innodb_lock_wait_timeout = 1000;
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(10, 10);
+
+
+
+INSERT INTO t1 VALUES(11, NULL);
+DELETE FROM t1 WHERE c2 <= 3;
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(11, 11);
+
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+TRUNCATE t1;
+INSERT INTO t1 VALUES(1, NULL),(2, 2), (3, NULL), (4, 4), (5, NULL), (6, 6);
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(20, NULL);
+
+
+
+INSERT INTO t1 VALUES(21, NULL);
+
+BEGIN;
+INSERT INTO t1 VALUES(22, 22);
+DELETE FROM t1 WHERE c2 <= 3;
+INSERT INTO t1 VALUES(23, 23);
+INSERT INTO t1 VALUES(24, 24);
+INSERT INTO t1 VALUES(25, 25);
+COMMIT;
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(21, 21);
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(23, 23);
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+TRUNCATE t1;
+INSERT INTO t1 VALUES(1, NULL),(2, 2), (3, NULL), (4, 4), (5, NULL), (32, 32);
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(30, NULL);
+
+
+
+
+INSERT INTO t1 VALUES(31, NULL);
+INSERT INTO t1 VALUES(33, NULL);
+
+DELETE FROM t1 WHERE c2 <= 3;
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(31, 31);
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(33, 33);
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression(".*Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT.*");
+
+
+
+CREATE TABLE t2(database_name VARCHAR(200), table_name VARCHAR(200));
+INSERT INTO t2 SELECT database_name, table_name FROM mysql.innodb_table_stats;
+
+
+CALL mtr.add_suppression(".* Cannot save table statistics for table.*");
+LOCK TABLE t1 WRITE;
+
+
+
+
+TRUNCATE t2;
+
+
+
+ANALYZE TABLE t1;
+INSERT INTO t2 SELECT database_name, table_name FROM mysql.innodb_table_stats;
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+TRUNCATE t1;
+INSERT INTO t1 VALUES(1, NULL),(2, 2), (3, NULL), (4, 4), (5, NULL), (6, 6);
+
+
+
+
+INSERT INTO t1 VALUES(50, 50);
+
+
+
+
+INSERT INTO t1 VALUES(51, NULL);
+BEGIN;
+INSERT INTO t1 VALUES(52, 52);
+DELETE FROM t1 WHERE c2 <= 3;
+INSERT INTO t1 VALUES(53, 53);
+INSERT INTO t1 VALUES(54, 54);
+INSERT INTO t1 VALUES(55, 55);
+COMMIT;
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(51, 51);
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(53, 53);
+
+
+SET GLOBAL replica_preserve_commit_order = OFF;
+
+SET GLOBAL replica_transaction_retries = 0;
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1, t2;
+
+
+
+SET GLOBAL replica_transaction_retries = @saved_replica_transaction_retries;
+SET GLOBAL replica_parallel_type = @saved_replica_parallel_type;
+
+SET GLOBAL replica_parallel_workers = @saved_replica_parallel_workers;
+
+SET GLOBAL replica_preserve_commit_order = @saved_replica_preserve_commit_order;
+SET GLOBAL innodb_lock_wait_timeout = @saved_innodb_lock_wait_timeout;
+
+
+

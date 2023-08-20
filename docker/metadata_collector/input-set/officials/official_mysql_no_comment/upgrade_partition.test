@@ -1,0 +1,55 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $BUGDATADIR = $MYSQL_TMP_DIR/data57_partition;
+
+
+
+
+
+
+
+
+SELECT lower(t.name), lower(c.name) FROM
+  INFORMATION_SCHEMA.INNODB_COLUMNS c
+  JOIN INFORMATION_SCHEMA.INNODB_TABLES t
+  WHERE t.table_id=c.table_id AND t.name LIKE '%t1%'
+  ORDER BY t.name, c.name;
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters =;
+

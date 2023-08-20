@@ -1,0 +1,497 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $query_select = digest, max_timer_wait, last_seen, query_sample_text, query_sample_seen, query_sample_timer_wait;
+let $query_into_1 = @digest_1, @max_timer_wait_1, @last_seen_1, @query_sample_text_1, @query_sample_seen_1, @query_sample_timer_wait_1;
+let $query_into_2 = @digest_2, @max_timer_wait_2, @last_seen_2, @query_sample_text_2, @query_sample_seen_2, @query_sample_timer_wait_2;
+let $query_into_3 = @digest_3, @max_timer_wait_3, @last_seen_3, @query_sample_text_3, @query_sample_seen_3, @query_sample_timer_wait_3;
+let $query_from   = performance_schema.events_statements_summary_by_digest;
+let $query_where  = digest_text = "UPDATE `t1` SET `s1` = ?";
+
+let $query_sample_1 =
+SELECT $query_select
+  INTO $query_into_1
+FROM $query_from
+WHERE $query_where;
+
+let $query_sample_2 =
+SELECT $query_select
+  INTO $query_into_2
+FROM $query_from
+WHERE $query_where;
+
+let $query_sample_3 =
+SELECT $query_select
+  INTO $query_into_3
+FROM $query_from
+WHERE $query_where;
+
+let $query_debug_1 = SELECT $query_into_1;
+let $query_debug_2 = SELECT $query_into_2;
+let $query_debug_3 = SELECT $query_into_3;
+
+
+
+
+
+
+
+
+
+
+USE test;
+CREATE TABLE t1 (s1 INT);
+INSERT INTO t1 VALUES (100), (200), (300);
+
+
+
+let $max_age_save = `SELECT @@global.performance_schema_max_digest_sample_age`;
+SET @@global.performance_schema_max_digest_sample_age = 0;
+
+TRUNCATE performance_schema.events_statements_summary_by_digest;
+
+
+
+UPDATE t1 SET s1 = 400;
+
+
+
+eval $query_sample_1;
+
+
+
+
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+FLUSH TABLE test.t1;
+
+
+
+UPDATE t1 SET s1 = 500;
+
+
+
+eval $query_sample_2;
+
+
+
+
+TRUNCATE t1;
+INSERT INTO t1 VALUES (100), (200), (300);
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+
+
+
+UPDATE t1 SET s1 = 600;
+
+
+
+eval $query_sample_3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @digest_1 = @digest_2 AS 'Expect 1';
+
+SELECT @digest_2 = @digest_3 AS 'Expect 1';
+
+
+
+
+
+SELECT @max_timer_wait_1 < @max_timer_wait_2 AS 'Expect 1';
+
+if (`SELECT @max_timer_wait_1 >= @max_timer_wait_2`)
+{
+  
+  
+  eval $query_debug_1;
+  
+  eval $query_debug_2;
+}
+
+
+
+SELECT @max_timer_wait_3 = @max_timer_wait_2 AS 'Expect 1';
+
+
+
+
+
+SELECT @query_sample_text_1 AS 'Expect UPDATE t1 SET s1 = 400';
+
+
+SELECT @query_sample_text_2 AS 'Expect UPDATE t1 SET s1 = 500';
+
+
+SELECT @query_sample_text_3 AS 'Expect UPDATE t1 SET s1 = 500';
+
+
+
+
+
+
+SET @@global.performance_schema_max_digest_sample_age = 3;
+TRUNCATE performance_schema.events_statements_summary_by_digest;
+
+TRUNCATE t1;
+INSERT INTO t1 VALUES (100), (200), (300);
+
+
+
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+FLUSH TABLE test.t1;
+
+
+
+UPDATE t1 SET s1 = 700;
+
+
+
+sleep 10;
+
+
+
+
+eval $query_sample_1;
+
+
+
+TRUNCATE t1;
+INSERT INTO t1 VALUES (100), (200), (300);
+UPDATE t1 SET s1 = 800;
+
+
+
+eval $query_sample_2;
+
+
+
+
+SELECT @digest_1 = @digest_2 AS 'Expect 1';
+
+
+
+
+
+SELECT @max_timer_wait_1 = @max_timer_wait_2 AS 'Expect 1';
+SELECT @query_sample_timer_wait_1 > @query_sample_timer_wait_2 AS 'Expect 1';
+
+
+if (`SELECT @query_sample_timer_wait_1 <= @query_sample_timer_wait_2`)
+{
+  
+  
+  eval $query_debug_1;
+  
+  eval $query_debug_2;
+}
+
+
+
+
+SELECT @query_sample_text_1 AS 'Expect UPDATE t1 SET s1 = 700';
+
+
+SELECT @query_sample_text_2 AS 'Expect UPDATE t1 SET s1 = 800';
+
+
+
+
+
+
+
+
+SET @@global.performance_schema_max_digest_sample_age = 1000;
+
+
+TRUNCATE t1;
+INSERT INTO t1 VALUES (100), (200), (300);
+
+
+
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+FLUSH TABLE test.t1;
+TRUNCATE performance_schema.events_statements_summary_by_digest;
+
+
+
+UPDATE t1 SET s1 = 700;
+
+
+
+eval $query_sample_1;
+
+
+
+sleep 10;
+
+
+
+TRUNCATE t1;
+INSERT INTO t1 VALUES (100), (200), (300);
+
+UPDATE t1 SET s1 = 800;
+
+
+
+eval $query_sample_2;
+
+
+
+
+
+
+
+
+
+
+
+SELECT @digest_1 = @digest_2 AS 'Expect 1';
+
+
+
+
+
+SELECT @max_timer_wait_1 = @max_timer_wait_2 AS 'Expect 1 because query is not sampled';
+
+SELECT @query_sample_timer_wait_1 = @query_sample_timer_wait_2 AS 'Expect 1 because query is not sampled';
+
+SELECT @last_seen_1 < @last_seen_2 AS 'Expect 1 because a more recent query with same digest was queried';
+
+
+
+
+
+
+SELECT @query_sample_text_1 AS 'Expect UPDATE t1 SET s1 = 700';
+
+
+SELECT @query_sample_text_2 AS 'Expect UPDATE t1 SET s1 = 700';
+
+
+
+
+
+SET @@global.performance_schema_max_digest_sample_age = 10000;
+
+DROP TABLE IF EXISTS t1;
+
+CREATE TABLE t1 (s1 int);
+INSERT INTO t1 values (100),(200),(300);
+TRUNCATE performance_schema.events_statements_summary_by_digest;
+
+
+
+
+UPDATE t1 SET s1 = 400;
+
+eval $query_sample_1;
+
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+
+
+
+
+
+
+UPDATE t1 SET s1 = 500;
+
+eval $query_sample_2;
+
+
+
+
+
+
+
+SELECT @digest_1 = @digest_2 AS "check_digest";
+
+
+SELECT @max_timer_wait_1 < @max_timer_wait_2 AS "check_wait";
+
+
+SELECT @query_sample_text_1 AS "Expect UPDATE t1 SET s1 = 400";
+
+SELECT @query_sample_text_2 AS "Expect UPDATE t1 SET s1 = 500";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+CREATE TABLE t1 (s1 int);
+
+
+SET @@global.performance_schema_max_digest_sample_age = 2;
+TRUNCATE performance_schema.events_statements_summary_by_digest;
+TRUNCATE performance_schema.events_statements_history;
+
+INSERT INTO t1 VALUES (100), (200), (300);
+
+
+
+
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+FLUSH TABLE test.t1;
+
+
+
+
+UPDATE t1 SET s1 = 1000;
+
+
+
+eval $query_sample_1;
+
+
+
+
+
+
+
+sleep 10;
+
+
+
+
+TRUNCATE t1;
+INSERT INTO t1 VALUES (100), (200), (300);
+UPDATE t1 SET s1 = 1100;
+
+
+
+eval $query_sample_2;
+
+
+
+
+
+
+
+
+
+SELECT @max_timer_wait_1 = @max_timer_wait_2 AS 'Expect 1';
+
+
+
+SELECT @max_timer_wait_2 > @query_sample_timer_wait_2 AS 'Expect 1';
+
+
+
+
+
+SELECT COUNT(*) FROM performance_schema.events_statements_history
+  WHERE digest = @digest_2 AND timer_wait = @query_sample_timer_wait_2
+    AND sql_text = @query_sample_text_2;
+
+
+
+
+SELECT @query_sample_seen_2 = @last_seen_2 AS 'Expect 1';
+
+
+
+
+
+DROP TABLE t1;
+
+
+eval SET @@global.performance_schema_max_digest_sample_age = $max_age_save;

@@ -1,0 +1,180 @@
+
+
+
+
+
+
+
+let $tmpdir = $MYSQLTEST_VARDIR/tmp;
+
+let MYSQLD_DATADIR = $tmpdir/log_invalid_format;
+
+
+
+let MYSQLD_ERROR_LOG = $tmpdir/my_restart.err;
+let SEARCH_FILE = $MYSQLD_ERROR_LOG;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let IB_LOGFILE0_PATH = $MYSQLD_DATADIR/ib_logfile0;
+let IB_LOGFILE1_PATH = $MYSQLD_DATADIR/ib_logfile1;
+
+perl;
+sub create_empty_file {
+    my ($file_path, $file_size) = @_;
+    open my $fh, '>:raw', $file_path or die "open failed: $!\n";
+    syswrite $fh, "\0" x $file_size or die "print failed: $!\n";
+    close $fh or die "closed failed: $!\n";
+}
+create_empty_file($ENV{IB_LOGFILE0_PATH}, 4*1024*1024);
+create_empty_file($ENV{IB_LOGFILE1_PATH}, 4*1024*1024);
+EOF
+
+let $i = 1;
+while ($i <= 2) {
+    
+    
+    
+
+    
+
+    let SEARCH_PATTERN = Unsupported redo log format \(v0\);
+    
+    
+
+    let SEARCH_PATTERN = $PATTERN_UNKNOWN_PARAM;
+    
+    
+
+    inc $i;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $i = 1;
+while ($i <= 2) {
+    
+    
+    
+
+    
+
+    let SEARCH_PATTERN = Found redo log file.*
+    
+    
+
+    let SEARCH_PATTERN = $PATTERN_UNKNOWN_PARAM;
+    
+    
+
+    inc $i;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+sub log_update_file_format {
+    my ($file_path, $format) = @_;
+    open my $fh, '+<:raw', $file_path or die "open failed: $!\n";
+    seek $fh, 0, 0;
+    syswrite($fh, pack('N', $format), 4) > 0 or die "print failed: $!\n";
+    close $fh or die "closed failed: $!\n";
+}
+log_update_file_format($ENV{IB_LOGFILE0_PATH}, 4294967295);
+log_update_file_format($ENV{IB_LOGFILE1_PATH}, 4294967295);
+EOF
+
+let $i = 1;
+while ($i <= 2) {
+    
+    
+    
+
+    
+
+    let SEARCH_PATTERN = Found redo log file .*ib_logfile0 which has format \(v4294967295\) and is stored outside 
+    
+    
+
+    let SEARCH_PATTERN = $PATTERN_UNKNOWN_PARAM;
+    
+    
+
+    inc $i;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $i = 1;
+while ($i <= 2) {
+    
+    
+    
+
+    
+
+    let SEARCH_PATTERN = Unknown redo log format \(v4294967295\) in file.*
+    
+    
+
+    let SEARCH_PATTERN = $PATTERN_UNKNOWN_PARAM;
+    
+    
+
+    inc $i;
+}
+
+
+
+
+
+
+
+
+
+let MYSQLD_ARGS=;
+let MYSQLD_DATADIR=;
+let MYSQLD_ERROR_LOG=;
+let SEARCH_FILE=;
+let SEARCH_PATTERN=;

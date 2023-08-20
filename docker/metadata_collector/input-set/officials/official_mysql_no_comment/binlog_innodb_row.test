@@ -1,0 +1,79 @@
+
+
+
+source include/have_log_bin.inc;
+source include/have_binlog_format_row.inc;
+
+
+
+
+
+CREATE TABLE t1 (i int unique) ENGINE=innodb;
+reset master;
+
+
+
+begin;
+insert into t1 values (1),(2);
+
+
+update t1 set i = 3 where i < 3;
+commit;
+
+
+source include/show_binlog_events.inc;
+
+
+
+delete from t1;
+reset master;
+
+begin;
+insert into t1 values (1),(2);
+
+
+insert into t1 values (3),(4),(1),(2);
+commit;
+
+
+source include/show_binlog_events.inc;
+
+drop table t1;
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+CREATE TABLE t1 ( c1 int , primary key (c1)) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1), (2), (3);
+CREATE TEMPORARY TABLE IF NOT EXISTS  t2 LIKE t1;
+TRUNCATE TABLE t2;
+DROP TABLE t1;
+
+
+
+
+
+
+
+RESET MASTER;
+
+CREATE TEMPORARY TABLE t1 (c1 int) Engine=InnoDB;
+INSERT INTO t1 VALUES (1), (2), (3);
+TRUNCATE t1;
+DROP TEMPORARY TABLE t1;
+
+
+
+
+
+
+

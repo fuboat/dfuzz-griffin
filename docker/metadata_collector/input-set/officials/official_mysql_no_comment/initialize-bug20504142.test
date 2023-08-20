@@ -1,0 +1,143 @@
+
+
+
+let BASEDIR= `select @@basedir`;
+let DDIR=$MYSQL_TMP_DIR/installdb_test;
+let MYSQLD_LOG=$MYSQL_TMP_DIR/server.log;
+let extra_args=
+let BOOTSTRAP_SQL=$MYSQL_TMP_DIR/tiny_bootstrap.sql;
+let PASSWD_FILE=$MYSQL_TMP_DIR/password_file.txt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test;
+CREATE TABLE mysql.t1(a INT) ENGINE=innodb;
+INSERT INTO mysql.t1 VALUES (1);
+INSERT INTO mysql.t1 VALUES (2);
+EOF
+
+
+mkdir $DDIR;
+
+
+
+
+
+
+
+
+
+
+
+connect(root_con,localhost,root,,mysql);
+
+
+SELECT 1;
+
+
+
+
+
+
+
+
+connection default;
+disconnect root_con;
+
+
+remove_file $MYSQLD_LOG;
+
+
+remove_file $BOOTSTRAP_SQL;
+
+
+
+
+
+
+
+
+
+
+mkdir $DDIR;
+
+let $AFILE=$DDIR/afile;
+
+
+write_file $AFILE;
+some text
+EOF
+
+
+
+
+
+
+perl;
+   use strict;
+   my $mysqldir="$ENV{'DDIR'}/mysql";
+   if (opendir(my $dh, $mysqldir))
+   {
+     print "Data directory $mysqldir not empty\n";
+     closedir($dh);
+   }
+EOF
+
+
+remove_file $MYSQLD_LOG;
+
+
+
+
+
+
+
+
+
+
+write_file $DDIR;
+some text
+EOF
+
+
+
+
+
+
+remove_file $MYSQLD_LOG;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

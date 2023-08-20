@@ -1,0 +1,101 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  first DOUBLE,
+  gen_col TIME(1) GENERATED ALWAYS AS (`first`) VIRTUAL,
+  KEY (gen_col)
+) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_mode='TIME_TRUNCATE_FRACTIONAL';
+
+
+
+
+
+INSERT INTO t1 (first) VALUES(1.55);
+
+
+
+
+
+DELETE FROM t1 WHERE gen_col="00:00:01.5";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

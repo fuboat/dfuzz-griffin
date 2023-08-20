@@ -1,0 +1,99 @@
+
+
+
+
+
+
+
+create table t1 (a int) engine ndb;
+create logfile group lg_1
+  add undofile 'undo_1.log'
+  initial_size 1M
+  undo_buffer_size 2M
+  engine ndbcluster;
+create tablespace ts_1
+  add datafile 'data_1.dat'
+  use logfile group lg_1
+  initial_size 2M
+  engine ndbcluster;
+
+
+
+let $restart_parameters = restart: 
+let $mysqld_name=mysqld.1.1;
+
+
+
+
+
+create table t2 (a int) engine ndb;
+
+
+
+alter table t1 add index idx(a), algorithm = inplace;
+
+
+
+alter table t1 add index idx(a), algorithm = copy;
+
+
+
+rename table t1 to t2;
+
+
+
+drop table t1;
+
+
+
+create logfile group lg_2
+  add undofile 'undo_2.log'
+  initial_size 1M
+  undo_buffer_size 2M
+  engine ndbcluster;
+
+
+
+alter logfile group lg_1
+  add undofile 'undo_2.log'
+  initial_size 1M
+  engine ndbcluster;
+
+
+
+create tablespace ts_2
+  add datafile 'data_2.dat'
+  use logfile group lg_1
+  initial_size 2M
+  engine ndbcluster;
+
+
+
+alter tablespace ts_1
+  add datafile 'data_2.dat'
+  initial_size 2M
+  engine ndbcluster;
+
+
+create database test1;
+alter database test1 default charset latin1;
+drop database test1;
+
+
+
+drop database test;
+
+
+create table t1_innodb(a int) engine innodb;
+drop table t1_innodb;
+
+
+set GLOBAL debug="-d,ndb_simulate_upgrade_from_non_dd_version";
+create table t2 (a int) engine ndb;
+show create table t2;
+
+
+drop table t1, t2;
+alter tablespace ts_1 drop datafile 'data_1.dat';
+drop tablespace ts_1;
+drop logfile group lg_1 engine ndb;

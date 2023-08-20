@@ -1,0 +1,69 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1';
+
+
+SELECT innodb_redo_log_archive_start('label1');
+
+CREATE TABLE tab(c1 int , c2 text) ;
+
+INSERT INTO tab VALUES(1, 'test the wl');
+
+
+
+
+
+SELECT COUNT(*) FROM tab;
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label2:$IRLA_DIRECTORY_1';
+
+
+Do innodb_redo_log_archive_start("label2");
+
+
+
+
+INSERT INTO tab SELECT * FROM tab;
+
+INSERT INTO tab SELECT * FROM tab;
+
+
+DO innodb_redo_log_archive_stop();
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = '$saved_master_dirs';
+
+
+
+
+SELECT COUNT(*) FROM tab;
+
+
+DO innodb_redo_log_archive_stop();
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = '$saved_slave_dirs';
+
+
+
+
+DROP TABLE tab;
+
+
+
+
+
+

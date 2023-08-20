@@ -1,0 +1,227 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES ();
+SELECT * FROM t1;
+
+
+SELECT * FROM t1;
+
+SELECT * FROM t1;
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+
+
+SET SQL_LOG_BIN=1;
+
+
+SET SQL_LOG_BIN=0;
+
+
+SET SQL_LOG_BIN=1;
+
+INSERT INTO t1(c2) VALUES (1);
+SELECT * FROM t1;
+
+
+SELECT * FROM t1;
+
+SELECT * FROM t1;
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+
+
+SET SQL_LOG_BIN=1;
+
+
+SET SQL_LOG_BIN=0;
+
+
+SET SQL_LOG_BIN=1;
+
+INSERT INTO t1 VALUES (1,1);
+SELECT * FROM t1;
+
+
+SELECT * FROM t1;
+
+SELECT * FROM t1;
+
+
+UPDATE t1 SET c2=2 WHERE c1=1 AND c2=1;
+SELECT * FROM t1;
+
+
+SELECT * FROM t1;
+
+SELECT * FROM t1;
+
+
+DROP TABLE t1;
+
+
+
+
+
+if ($verbose)
+{
+  
+
+  
+}
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+
+
+SET SQL_LOG_BIN=1;
+
+
+SET SQL_LOG_BIN=0;
+
+
+SET SQL_LOG_BIN=1;
+
+INSERT INTO t1 VALUES (1,1,1);
+SELECT * FROM t1;
+
+
+SELECT * FROM t1;
+
+SELECT * FROM t1;
+
+
+UPDATE t1 SET c3=300 WHERE c2=1;
+SELECT * FROM t1;
+
+
+SELECT * FROM t1;
+
+SELECT * FROM t1;
+
+
+DROP TABLE t1;
+
+
+if ($verbose)
+{
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+
+
+
+
+if ($verbose)
+{
+  
+  
+}
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+
+
+SET SQL_LOG_BIN=1;
+
+
+SET SQL_LOG_BIN=0;
+
+
+SET SQL_LOG_BIN=1;
+
+INSERT INTO t1 VALUES (1,1);
+SELECT * FROM t1;
+
+
+SELECT * FROM t1;
+
+SELECT * FROM t1;
+
+
+UPDATE t1 SET c1=300 WHERE c2=1;
+SELECT * FROM t1;
+
+
+
+if ($lower_engine == ndb)
+{
+  if ($verbose)
+  {
+    
+    
+    
+    
+    
+  }
+}
+
+SET SQL_LOG_BIN=0;
+call mtr.add_suppression("Slave: Can\'t find record in \'t1\' Error_code: MY-001032");
+call mtr.add_suppression("Slave SQL for channel '': .*Could not execute Update_rows event on table test.t1; Can.t find record in .t1.* Error_code: MY-001032");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+
+SET SQL_LOG_BIN=1;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+

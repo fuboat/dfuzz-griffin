@@ -1,0 +1,269 @@
+
+
+
+
+
+
+
+
+call mtr.add_suppression('Slave can not handle replication events with the checksum that master is configured to log');
+call mtr.add_suppression('Replication event checksum verification failed');
+
+call mtr.add_suppression('Relay log write failure: could not queue event from master');
+call mtr.add_suppression('Event crc check failed! Most likely there is event corruption');
+call mtr.add_suppression('Slave SQL for channel \'\': Error initializing relay log position: I/O error reading event at position .*, Error_code: MY-013117');
+call mtr.add_suppression('Master is configured to log replication events with checksum, but will not send such events to slaves that cannot process');
+
+
+
+
+connection master;
+
+set @master_save_binlog_checksum= @@global.binlog_checksum;
+set @save_source_verify_checksum =  @@global.source_verify_checksum;
+
+select @@global.binlog_checksum as 'must be CRC32 because of the command line option';
+
+select @@session.binlog_checksum as 'no session var';
+
+select @@global.source_verify_checksum  as 'must be zero because of default';
+
+select @@session.source_verify_checksum  as 'no session var';
+
+connection slave;
+
+set @slave_save_binlog_checksum= @@global.binlog_checksum;
+set @save_replica_sql_verify_checksum = @@global.replica_sql_verify_checksum;
+
+select @@global.replica_sql_verify_checksum  as 'must be one because of default';
+
+select @@session.replica_sql_verify_checksum  as 'no session var';
+
+connection master;
+
+source include/show_binary_logs.inc;
+set @@global.binlog_checksum = NONE;
+
+source include/show_binary_logs.inc;
+
+set @@global.binlog_checksum = default;
+
+
+set @@global.binlog_checksum = CRC32;
+set @@global.binlog_checksum = CRC32; 
+
+set @@global.source_verify_checksum = 0;
+set @@global.source_verify_checksum = default;
+
+
+set @@global.binlog_checksum = ADLER32;
+
+set @@global.source_verify_checksum = 2; 
+
+connection slave;
+
+set @@global.replica_sql_verify_checksum = 0;
+set @@global.replica_sql_verify_checksum = default;
+
+set @@global.replica_sql_verify_checksum = 2; 
+
+
+
+
+
+
+
+connection master;
+
+set @@global.binlog_checksum = NONE;
+create table t1 (a int) engine=ndb;
+
+
+flush logs;
+flush logs;
+flush logs;
+
+sync_slave_with_master;
+
+
+flush logs;
+flush logs;
+flush logs;
+select count(*) as zero from t1;
+
+source include/stop_slave.inc;
+
+connection master;
+set @@global.binlog_checksum = CRC32;
+insert into t1 values (1) ;
+
+
+
+connection slave;
+set @@global.debug='d,simulate_replica_unaware_checksum';
+start slave;
+let $slave_io_errno= 13114; 
+
+
+
+source include/wait_for_slave_io_error.inc;
+
+select count(*) as zero from t1;
+
+
+
+
+
+
+
+set @@global.debug='';
+
+connection slave;
+source include/start_slave.inc;
+
+
+
+
+
+
+connection master;
+set @@global.source_verify_checksum = 1;
+set @@session.debug='d,simulate_checksum_test_failure';
+
+show binlog events;
+set @@session.debug='';
+set @@global.source_verify_checksum = default;
+
+
+sync_slave_with_master;
+
+connection slave;
+source include/stop_slave.inc;
+
+connection master;
+create table t2 (a int) engine=ndb;
+let $pos_master= query_get_value(SHOW MASTER STATUS, Position, 1);
+
+connection slave;
+
+
+
+set @@global.debug='d,simulate_checksum_test_failure';
+start slave io_thread;
+
+let $slave_io_errno= 13122, 13115;
+
+source include/wait_for_slave_io_error.inc;
+
+set @@global.debug='';
+
+
+start slave io_thread;
+
+
+
+
+
+set @@global.replica_sql_verify_checksum = 1;
+set @@global.debug='d,simulate_checksum_test_failure';
+start slave sql_thread;
+let $slave_sql_errno= 13117; 
+
+source include/wait_for_slave_sql_error.inc;
+
+
+set @@global.debug=''; 
+source include/start_slave.inc;
+
+connection master;
+sync_slave_with_master;
+
+
+select count(*) as 'must be zero' from t2;
+
+
+
+
+
+connection slave;
+stop slave;
+reset slave;
+reset master;
+
+
+set @@global.binlog_checksum= IF(floor((rand()*1000)%2), "CRC32", "NONE");
+flush logs;
+
+connection master;
+set @@global.binlog_checksum= CRC32;
+reset master;
+flush logs;
+create table t3 (a int, b char(5)) engine=ndb;
+
+connection slave;
+source include/start_slave.inc;
+
+connection master;
+sync_slave_with_master;
+
+
+select count(*) as 'must be zero' from t3;
+source include/stop_slave.inc;
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1',SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root';
+
+connection master;
+flush logs;
+reset master;
+insert into t3 value (1, @@global.binlog_checksum);
+
+connection slave;
+source include/start_slave.inc;
+flush logs;
+
+connection master;
+sync_slave_with_master;
+
+
+select count(*) as 'must be one' from t3;
+
+connection master;
+set @@global.binlog_checksum= IF(floor((rand()*1000)%2), "CRC32", "NONE");
+insert into t3 value (1, @@global.binlog_checksum);
+sync_slave_with_master;
+
+
+
+
+
+connection master;
+drop table t1, t2, t3;
+set @@global.binlog_checksum = @master_save_binlog_checksum;
+set @@global.source_verify_checksum = @save_source_verify_checksum;
+
+
+
+
+
+
+
+
+
+
+
+
+
+BINLOG '
+MfmqTA8BAAAAZwAAAGsAAAABAAQANS41LjctbTMtZGVidWctbG9nAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAx+apMEzgNAAgAEgAEBAQEEgAAVAAEGggAAAAICAgCAA==
+';
+
+
+
+
+sync_slave_with_master;
+set @@global.binlog_checksum = @slave_save_binlog_checksum;
+set @@global.replica_sql_verify_checksum = @save_replica_sql_verify_checksum;
+
+

@@ -1,0 +1,37 @@
+
+
+
+
+
+
+
+
+
+
+
+SET @@session.sql_mode = 'NO_ENGINE_SUBSTITUTION';
+
+
+let $engine_type= myisam;
+
+
+USE test;
+
+
+DROP DATABASE IF EXISTS test1;
+
+CREATE DATABASE test1;
+USE test1;
+
+USE test;
+
+let $message= Attention: The nesting level @max_level in Testcase 3.3.1.A6
+              (Complicated nested VIEWs) has to be limited to 20 because of
+              MyISAM(only) performance issues Bug
+
+SET @limit1 = 20;
+
+
+DROP DATABASE test1;
+DROP TABLE test.tb2;
+

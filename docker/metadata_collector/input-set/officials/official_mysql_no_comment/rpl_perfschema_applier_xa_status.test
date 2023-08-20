@@ -1,0 +1,87 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TRUNCATE TABLE performance_schema.events_transactions_current;
+
+
+
+
+CREATE TABLE t ( f INT) ENGINE=INNODB;
+
+
+XA START 'xatest';
+INSERT INTO t VALUES (10);
+XA END 'xatest';
+XA PREPARE 'xatest';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+XA RECOVER;
+
+if ($gtid_mode == ON)
+{
+  
+  
+  
+  
+  
+}
+
+
+
+XA COMMIT 'xatest';
+
+
+
+
+
+
+
+XA RECOVER;
+
+if ($gtid_mode == ON)
+{
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+
+
+
+
+DROP TABLE t;
+

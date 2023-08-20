@@ -1,0 +1,192 @@
+
+
+
+
+
+
+
+
+
+
+
+
+set @global_fully_replicated=@@global.ndb_fully_replicated;
+set @global_read_backup=@@global.ndb_read_backup;
+
+
+
+
+
+
+set global ndb_fully_replicated=1;
+set global ndb_read_backup=0;
+CREATE TABLE t (x int primary key)
+  ENGINE=ndbcluster;
+SHOW CREATE TABLE t;
+ALTER TABLE t ALGORITHM=copy, ADD COLUMN y int;
+SHOW CREATE TABLE t;
+DROP TABLE t;
+
+
+
+
+set global ndb_fully_replicated=1;
+set global ndb_read_backup=1;
+CREATE TABLE t (x int primary key)
+  ENGINE=ndbcluster comment="A comment";
+set global ndb_read_backup=0;
+
+ALTER TABLE t algorithm=copy, comment="NDB_TABLE=NOLOGGING=1";
+
+ALTER TABLE t algorithm=inplace, comment="NDB_TABLE=NOLOGGING=1";
+SHOW CREATE TABLE t;
+
+
+
+
+set global ndb_fully_replicated=0;
+
+ALTER TABLE t ALGORITHM=copy, comment="NDB_TABLE=NOLOGGING=0";
+DROP TABLE t;
+
+
+
+
+CREATE TABLE t (x int primary key)
+  ENGINE=ndbcluster comment="A comment";
+set session ndb_table_no_logging=1;
+
+ALTER TABLE t algorithm=copy, comment="NDB_TABLE=READ_BACKUP=1";
+set session ndb_table_no_logging=0;
+ALTER TABLE t algorithm=copy, comment="NDB_TABLE=READ_BACKUP=1";
+SHOW CREATE TABLE t;
+DROP TABLE t;
+
+
+
+CREATE TABLE t30 (col1 int PRIMARY KEY, col2 int)
+  ENGINE=ndb COMMENT="NDB_TABLE=NOLOGGING=1,READ_BACKUP=0";
+ALTER TABLE t30 ALGORITHM=inplace,
+  COMMENT="NDB_TABLE=FULLY_REPLICATED=0";
+ALTER TABLE t30 ALGORITHM=COPY,
+  COMMENT="NDB_TABLE=PARTITION_BALANCE=FOR_RA_BY_NODE";
+SHOW CREATE TABLE t30;
+
+
+
+
+
+
+ALTER TABLE t30 ALGORITHM=inplace, COMMENT="NDB_TABLE=FULLY_REPLICATED=1";
+
+ALTER TABLE t30 ALGORITHM=copy, COMMENT="NDB_TABLE=FULLY_REPLICATED=1";
+drop table t30;
+
+
+
+
+
+set global ndb_read_backup=0;
+CREATE TABLE t30 (col1 int PRIMARY KEY, col2 int) ENGINE=ndb
+COMMENT="NDB_TABLE=NOLOGGING=1";
+
+ALTER TABLE t30 ALGORITHM=copy, COMMENT="NDB_TABLE=FULLY_REPLICATED=1";
+
+SHOW CREATE TABLE t30;
+
+
+
+ALTER TABLE t30 algorithm=copy, comment="NDB_TABLE=READ_BACKUP=0";
+
+drop table t30;
+
+
+set global ndb_read_backup=1;
+
+
+
+CREATE TABLE t30 (col1 int PRIMARY KEY, col2 int)
+  ENGINE=ndb;
+
+ALTER TABLE t30 ALGORITHM=inplace, COMMENT="NDB_TABLE=NOLOGGING=1";
+ALTER TABLE t30 ALGORITHM=copy, COMMENT="NDB_TABLE=NOLOGGING=1";
+SHOW CREATE TABLE t30;
+
+
+
+
+ALTER TABLE t30 ALGORITHM=COPY,
+  COMMENT="NDB_TABLE=PARTITION_BALANCE=FOR_RA_BY_LDM";
+
+ALTER TABLE t30 ALGORITHM=COPY, COMMENT="NDB_TABLE=FULLY_REPLICATED=0";
+SHOW CREATE TABLE t30;
+
+
+drop table t30;
+
+
+
+
+set global ndb_fully_replicated=1;
+set global ndb_read_backup=1;
+
+CREATE TABLE t (x int primary key)
+  ENGINE=ndbcluster;
+SHOW CREATE TABLE t;
+ALTER TABLE t ALGORITHM=inplace, comment="A comment";
+
+SHOW CREATE TABLE t;
+
+
+
+ALTER TABLE t ALGORITHM=inplace, comment="NDB_TABLE=READ_BACKUP=1";
+SHOW CREATE TABLE t;
+DROP TABLE t;
+
+
+
+CREATE TABLE t (a int primary key)
+ COMMENT="NDB_TABLE=PARTITION_BALANCE=FOR_RP_BY_LDM" engine=ndb;
+ALTER TABLE t ALGORITHM=inplace,
+ COMMENT="NDB_TABLE=PARTITION_BALANCE=FOR_RP_BY_LDM";
+SHOW CREATE TABLE t;
+
+
+
+
+
+ALTER TABLE t ALGORITHM=inplace,
+ COMMENT="NDB_TABLE=PARTITION_BALANCE=FOR_RA_BY_LDM";
+ALTER TABLE t ALGORITHM=copy,
+ COMMENT="NDB_TABLE=PARTITION_BALANCE=FOR_RA_BY_LDM";
+DROP TABLE t;
+
+set global ndb_fully_replicated=@global_fully_replicated;
+set global ndb_read_backup=@global_read_backup;
+
+
+
+
+
+
+
+CREATE TABLE t1 (a int PRIMARY KEY) engine=ndbcluster
+  COMMENT="NDB_TABLE=NOLOGGING=1,READ_BACKUP=0";
+
+ALTER TABLE t1 ALGORITHM=inplace, COMMENT="NDB_TABLE=NOLOGGING=0";
+ALTER TABLE t1 COMMENT="NDB_TABLE=NOLOGGING=0";
+
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t1 (a int PRIMARY KEY) engine=ndbcluster
+  COMMENT="NDB_TABLE=PARTITION_BALANCE=unknown_part_bal";
+
+ALTER TABLE t1 ALGORITHM=inplace,
+  COMMENT="NDB_TABLE=PARTITION_BALANCE=unknown_part_bal";
+ALTER TABLE t1 ALGORITHM=copy,
+  COMMENT="NDB_TABLE=PARTITION_BALANCE=unknown_part_bal";
+DROP TABLE t1;

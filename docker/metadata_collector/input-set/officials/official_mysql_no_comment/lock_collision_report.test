@@ -1,0 +1,113 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (
+  id INT PRIMARY KEY
+) ENGINE=InnoDB;
+INSERT INTO t VALUES (10), (20), (30), (40), (50);
+
+
+
+
+
+
+
+
+
+
+
+while ($k != 0)
+{
+  
+    BEGIN;
+    SELECT id FROM t FORCE INDEX (PRIMARY) WHERE id = 20 FOR SHARE;
+    
+}
+
+
+
+
+
+  BEGIN;
+  
+  INSERT INTO t VALUES (60), (70), (80), (90), (100), (110), (120);
+  
+
+
+
+
+  SET DEBUG_SYNC = 'now WAIT_FOR reached_report_lock_collision';
+  SET DEBUG_SYNC = 'now SIGNAL continue_report_lock_collision';
+
+
+while ($k != $n_blockers)
+{
+  
+  
+    
+}
+
+
+
+
+while ($expected_reports != 0)
+{
+  
+  SET DEBUG_SYNC = 'now WAIT_FOR reached_report_lock_collision';
+  SET DEBUG_SYNC = 'now SIGNAL continue_report_lock_collision';
+  
+}
+while ($k != 0)
+{
+  
+  
+    
+    
+  
+  
+}
+
+
+
+  
+  ROLLBACK;
+
+
+
+DROP TABLE t;

@@ -1,0 +1,223 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE TABLE t1 (c1 INT NOT NULL AUTO_INCREMENT PRIMARY KEY, c2 INT);
+SET sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE TABLE t1 (c1 INT NOT NULL AUTO_INCREMENT PRIMARY KEY, c2 INT);
+SET sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+SET @group_replication_autorejoin_tries_save = @@GLOBAL.group_replication_autorejoin_tries;
+SET @group_replication_components_stop_timeout_save = @@GLOBAL.group_replication_components_stop_timeout;
+
+SET GLOBAL group_replication_autorejoin_tries = 3;
+SET GLOBAL group_replication_components_stop_timeout = 30;
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+call mtr.add_suppression('On shutdown there was a timeout on the Group Replication applier termination.');
+call mtr.add_suppression('Failed to stop the group replication applier thread.');
+call mtr.add_suppression('Member was expelled from the group due to network failures, changing member status to ERROR.');
+call mtr.add_suppression('The server was automatically set into read only mode after an error was detected.');
+call mtr.add_suppression('The group_replication_applier channel is still running, most likely it is waiting for a database/table lock*');
+call mtr.add_suppression('Unable to confirm whether the server has left the group or not.*');
+
+CREATE TABLE pid_table(pid_no INT PRIMARY KEY);
+
+
+
+
+DROP TABLE pid_table;
+
+CREATE TABLE t1 (c1 INT NOT NULL AUTO_INCREMENT PRIMARY KEY, c2 INT);
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL super_read_only= 1;
+FLUSH TABLES WITH READ LOCK;
+
+
+
+
+
+
+
+
+INSERT INTO test.t1 VALUES (1, 1);
+INSERT INTO test.t1 VALUES (2, 1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+SET GLOBAl group_replication_autorejoin_tries = @group_replication_autorejoin_tries_save;
+SET GLOBAl group_replication_components_stop_timeout = @group_replication_components_stop_timeout_save;
+
+

@@ -1,0 +1,38 @@
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Cannot save table statistics for table `test`\.`bug11933790`: Lock wait timeout");
+
+
+CREATE TABLE bug11933790 (c INT) ENGINE=INNODB STATS_PERSISTENT=1;
+
+
+ANALYZE TABLE bug11933790;
+
+SET autocommit=0;
+
+
+SELECT * FROM mysql.innodb_table_stats FOR UPDATE;
+
+
+
+
+
+
+
+
+
+ANALYZE TABLE bug11933790;
+
+
+
+
+
+COMMIT;
+
+DROP TABLE bug11933790;

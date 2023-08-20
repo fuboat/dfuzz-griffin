@@ -1,0 +1,86 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t2 (c2 TEXT) ENGINE=MYISAM;
+
+
+
+
+eval INSERT INTO t2 VALUES (REPEAT('123', $data_size));
+
+
+
+
+SET GLOBAL binlog_encryption=OFF;
+
+
+
+eval INSERT INTO t2 VALUES (REPEAT('off', $data_size));
+
+
+
+
+SET GLOBAL binlog_encryption=ON;
+
+
+
+eval INSERT INTO t2 VALUES (REPEAT('on1', $data_size));
+
+
+
+
+
+
+
+
+INSERT INTO t2 VALUES ("567");
+
+
+
+
+
+
+
+
+DROP TABLE t2;
+
+

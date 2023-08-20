@@ -1,0 +1,692 @@
+source include/not_valgrind.inc;
+source include/have_memcached_plugin.inc;
+source include/not_windows.inc;
+
+
+CALL mtr.add_suppression("daemon-memcached-w-batch-size': unsigned");
+CALL mtr.add_suppression("Could not obtain server's UPN to be used as target service name");
+CALL mtr.add_suppression("Warning: MySQL is trying to drop");
+
+
+
+SET @transaction_isolation= @@global.transaction_isolation;
+SET GLOBAL TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+
+
+source include/memcache_config.inc;
+
+
+INSERT INTO cache_policies VALUES("cache_policy", "innodb_only",
+				  "innodb_only", "innodb_only", "innodb_only");
+
+INSERT INTO config_options VALUES("separator", "|");
+
+
+INSERT INTO containers VALUES ("desc_t1", "test", "t1",
+			       "c1", "c2",  "c3", "c4", "c5", "PRIMARY");
+
+USE test;
+
+
+DROP TABLE IF EXISTS t1;
+
+CREATE TABLE t1        (c1 VARCHAR(32),
+			c2 VARCHAR(1024),
+			c3 INT, c4 BIGINT UNSIGNED, c5 INT, primary key(c1))
+ENGINE = INNODB;
+
+INSERT INTO t1 VALUES ('D', 'Darmstadt', 0, 0, 0);
+INSERT INTO t1 VALUES ('B', 'Berlin', 0, 0, 0);
+INSERT INTO t1 VALUES ('C', 'Cottbus', 0, 0 ,0);
+INSERT INTO t1 VALUES ('H', 'Hamburg', 0, 0, 0);
+
+
+
+
+
+
+SELECT c1,c2 FROM t1;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("E","Essen")) {
+  print "Ok.\n";
+}
+else {
+  print "Error: E|Essen is still existing.\n";
+}
+$memd->disconnect_all;
+EOF
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("E","Essen")) {
+  print "Ok.\n";
+}
+else {
+  print "Error: E|Essen is still existing.\n";
+}
+$memd->disconnect_all;
+EOF
+
+
+SELECT c1,c2 FROM t1;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+$val = $memd->get("E");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+
+SELECT c1,c2 FROM t1;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+$val = $memd->get("E");
+if ($val) { print "$val\n"; }
+$val = $memd->get("H");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+
+
+
+
+
+UNINSTALL PLUGIN daemon_memcached;
+
+use innodb_memcache;
+
+DELETE FROM containers;
+
+
+INSERT INTO containers VALUES ("desc_t2", "test", "t2",
+			       "c1", "c2",  "c3", "c4", "c5", "PRIMARY");
+
+USE test;
+
+
+DROP TABLE IF EXISTS t1;
+
+CREATE TABLE t2        (c1 VARCHAR(32),
+			c2 VARCHAR(1024),
+			c3 INT, c4 BIGINT UNSIGNED, c5 INT, primary key(c1))
+ENGINE = INNODB;
+
+INSERT INTO t2 VALUES ('D', 't2_Darmstadt', 0, 0, 0);
+INSERT INTO t2 VALUES ('B', 't2_Berlin', 0, 0, 0);
+INSERT INTO t2 VALUES ('C', 't2_Cottbus', 0, 0 ,0);
+INSERT INTO t2 VALUES ('H', 't2_Hamburg', 0, 0, 0);
+
+
+
+
+
+
+SELECT c1,c2 FROM t2;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("E","Essen")) {
+  print "Ok.\n";
+}
+else {
+  print "Error: E|Essen is still existing.\n";
+}
+
+$memd->disconnect_all;
+EOF
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("E","Essen")) {
+  print "Ok.\n";
+}
+else {
+  print "Error: E|Essen is still existing.\n";
+}
+$memd->disconnect_all;
+EOF
+
+
+SELECT c1,c2 FROM t2;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+$val = $memd->get("E");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+
+SELECT c1,c2 FROM t2;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+$val = $memd->get("E");
+if ($val) { print "$val\n"; }
+$val = $memd->get("H");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+
+
+
+
+
+UNINSTALL PLUGIN daemon_memcached;
+
+use innodb_memcache;
+
+DELETE FROM containers;
+
+
+INSERT INTO containers VALUES ("desc_t2", NULL, "t2",
+			       "c1", "c2",  "c3", "c4", "c5", "PRIMARY");
+
+
+INSERT INTO containers VALUES ("desc_t2", "test", "t2",
+			       NULL, "c2",  "c3", "c4", "c5", "PRIMARY");
+
+
+
+
+
+
+DELETE FROM containers;
+
+
+INSERT INTO containers VALUES ("desc_t2", "junk", "t2",
+			       "c1", "c2",  "c3", "c4", "c5", "PRIMARY");
+
+
+
+
+
+perl;
+use DBI;
+use Cache::Memcached;
+print "
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+$val = $memd->get("E");
+if ($val) { print "$val\n"; }
+$val = $memd->get("H");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+
+
+
+
+UNINSTALL PLUGIN daemon_memcached;
+
+DELETE FROM containers;
+
+
+INSERT INTO containers VALUES ("desc_t2", "test", "t2",
+			       "c1", "c2",  "c3", "c4", "c5", "PRIMARY");
+
+USE test;
+
+
+DROP TABLE IF EXISTS t2;
+
+CREATE TABLE t2        (c1 int,
+			c2 VARCHAR(1024),
+			c3 INT, c4 BIGINT UNSIGNED, c5 INT, primary key(c1))
+ENGINE = INNODB;
+
+INSERT INTO t2 VALUES (3, 't2_Hamburg', 0, 0, 0);
+
+
+
+
+
+perl;
+use DBI;
+use Cache::Memcached;
+print "
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+$val = $memd->get("3");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+
+
+
+
+use test;
+
+
+DROP TABLE IF EXISTS t2;
+
+CREATE TABLE t2        (c1 CHAR(10),
+			c2 VARCHAR(1024),
+			c3 INT, c4 INT,  c5 INT, primary key(c1));
+
+INSERT INTO t2 VALUES ('H', 't2_Hamburg', 0, 0, 0);
+
+UNINSTALL PLUGIN daemon_memcached;
+
+
+
+
+perl;
+use DBI;
+use Cache::Memcached;
+print "
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+$val = $memd->get("H");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+
+
+
+
+
+UNINSTALL PLUGIN daemon_memcached;
+
+use innodb_memcache;
+
+DELETE FROM containers;
+
+
+INSERT INTO containers VALUES ("desc_t2", "test", "t2",
+			       "c1", "c2",  "c3", "c4", "c5", "PRIMARY");
+
+USE test;
+
+
+DROP TABLE IF EXISTS t2;
+
+CREATE TABLE t2        (c1 VARCHAR(32),
+			c2 VARCHAR(1024),
+			c3 INT, c4 BIGINT UNSIGNED, c5 INT, primary key(c1))
+ENGINE = INNODB;
+
+
+
+
+
+
+SELECT c1,c2 FROM t2;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("E","Essen")) {
+  print "Ok.\n";
+}
+else {
+  print "Error: E|Essen is still existing.\n";
+}
+$memd->disconnect_all;
+EOF
+
+
+
+
+
+
+SELECT MAX(c4) INTO @baseline_cas_value FROM t2;
+
+
+SELECT c1, c2, c4-@baseline_cas_value as relative_cas FROM t2;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("G","Gossen")) {
+  print "Ok.\n";
+}
+else {
+  print "Error: G|Gossen is still existing.\n";
+}
+if ($memd->add("H","Hamburg")) {
+  print "Ok.\n";
+}
+else {
+  print "Error: H|Hamburg is still existing.\n";
+}
+$memd->disconnect_all;
+EOF
+
+
+SELECT c1, c2, c4-@baseline_cas_value as relative_cas FROM t2;
+
+
+
+
+
+
+
+SELECT c1,c2,c3,c4-@baseline_cas_value as relative_cas,c5 FROM test.t2;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("B","Berlin",1)) {
+  print "Ok.\n";
+}
+else {
+  print "Error: B|Berlin is still existing.\n";
+}
+$memd->disconnect_all;
+EOF
+
+
+select sleep(3);
+
+perl;
+use DBI;
+use Cache::Memcached;
+print "
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+$val = $memd->get("B");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("C","Cottbus", 100)) {
+  print "Ok.\n";
+}
+else {
+  print "Error: C|Cottbus is still existing.\n";
+}
+
+perl;
+use DBI;
+use Cache::Memcached;
+print "
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+$val = $memd->get("C");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("J","Jilin", 2592001)) {
+  print "Ok.\n";
+}
+else {
+  print "Error: J|Jilin is still existing.\n";
+}
+$memd->disconnect_all;
+EOF
+
+perl;
+use DBI;
+use Cache::Memcached;
+print "
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+$val = $memd->get("J");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+
+
+
+
+
+UNINSTALL PLUGIN daemon_memcached;
+
+use innodb_memcache;
+
+DELETE FROM containers;
+
+
+INSERT INTO containers VALUES ("desc_t2", "test", "t2",
+			       "c1", "c2",  "c3", "c4", "c5", "PRIMARY");
+
+USE test;
+
+
+DROP TABLE IF EXISTS t2;
+
+CREATE TABLE t2        (c1 VARCHAR(32),
+			c2 VARCHAR(1024),
+			c3 INT, c4 BIGINT UNSIGNED, c5 INT, primary key(c1))
+ENGINE = INNODB;
+
+INSERT INTO t2 VALUES ('D', 't2_Darmstadt', 0, 0, 0);
+INSERT INTO t2 VALUES ('B', 't2_Berlin', 0, 0, 0);
+INSERT INTO t2 VALUES ('C', 't2_Cottbus', 0, 0 ,0);
+INSERT INTO t2 VALUES ('H', 't2_Hamburg', 0, 0, 0);
+
+
+
+
+
+
+SELECT c1,c2 FROM t2;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("E","Essen")) {
+  print "Ok.\n";
+}
+else {
+  print "Error: E|Essen is still existing.\n";
+}
+
+$memd->disconnect_all;
+EOF
+
+connection default;
+
+
+delete from test.t2;
+alter table test.t2 modify c2 int;
+
+select c1, c2 from test.t2;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+if ($memd->add("E","Essen")) {
+  print "Ok.\n";
+}
+else {
+  print "Error: E|Essen is still existing.\n";
+}
+$val = $memd->get("B");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+
+SELECT c1,c2 FROM t2;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+$val = $memd->get("E");
+if ($val) { print "
+$memd->disconnect_all;
+EOF
+
+
+SELECT c1,c2 FROM t2;
+
+perl;
+use DBI;
+use Cache::Memcached;
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11250" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 20
+};
+print "
+$val = $memd->get("E");
+if ($val) { print "$val\n"; }
+$val = $memd->get("H");
+if ($val) { print "$val\n"; }
+$memd->disconnect_all;
+EOF
+
+connection default;
+UNINSTALL PLUGIN daemon_memcached;
+
+
+alter table test.t2 change c2 c_new int;
+
+show create table test.t2;
+
+
+
+
+
+
+
+DROP TABLE t2;
+
+UNINSTALL PLUGIN daemon_memcached;
+DROP DATABASE innodb_memcache;
+
+SET @@global.transaction_isolation= @transaction_isolation;

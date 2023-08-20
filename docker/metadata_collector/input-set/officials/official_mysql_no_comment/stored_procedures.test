@@ -1,0 +1,37 @@
+
+
+
+
+
+
+CREATE TABLE t1 ( a INTEGER, b CHAR(1) );
+INSERT INTO t1 VALUES ( 1, 'a' ), ( 2, 'b' ), ( 3, 'c' );
+
+
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT ?, ?, ?', 'SELECT ?, ?' );
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SELECT 1, 2, 3;
+
+DELIMITER //;
+
+CREATE PROCEDURE p1() SELECT 1, 2, 3//
+
+CREATE PROCEDURE p2()
+BEGIN
+  SELECT 1, 2, 3;
+  SELECT 4, 5, 6;
+END//
+
+DELIMITER ;//
+
+CALL p1();
+CALL p2();
+
+DROP PROCEDURE p1;
+DROP PROCEDURE p2;
+DROP TABLE t1;
+

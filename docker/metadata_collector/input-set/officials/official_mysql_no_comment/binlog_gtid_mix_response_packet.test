@@ -1,0 +1,62 @@
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+CREATE TABLE t1 (c1 INT) Engine=InnoDB;
+DROP TABLE t1;
+set session session_track_gtids='own_gtid';
+CREATE TABLE t1 (c1 INT) Engine=InnoDB;
+INSERT INTO t1 VALUES (1);
+set session session_track_gtids='all_gtids';
+SELECT * FROM t1;
+DROP TABLE t1;
+set session session_track_gtids='off';
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@server_uuid;
+
+SET SESSION SESSION_TRACK_GTIDS=OFF;
+SET SESSION GTID_NEXT='11111111-AAAA-2222-BBBB-000000000000:1';
+CREATE TABLE t1 (c1 INT) Engine=InnoDB;
+SET SESSION GTID_NEXT=AUTOMATIC;
+
+SET SESSION SESSION_TRACK_GTIDS=OWN_GTID;
+SET SESSION GTID_NEXT='11111111-AAAA-2222-BBBB-111111111111:1';
+CREATE TABLE t2 (c1 INT) Engine=InnoDB;
+SET SESSION GTID_NEXT=AUTOMATIC;
+
+SET SESSION SESSION_TRACK_GTIDS=ALL_GTIDS;
+CREATE TABLE t3 (c1 INT) Engine=InnoDB;
+
+DROP TABLE t1, t2, t3;
+
+
+
+
+RESET MASTER;
+
+
+
+
+

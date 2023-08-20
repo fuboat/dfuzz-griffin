@@ -1,0 +1,117 @@
+
+
+
+
+SELECT @@cte_max_recursion_depth;
+
+
+
+let $c=2;
+while ($c)
+{
+if ($c == 2)
+{
+  let $union=ALL;
+}
+if ($c == 1)
+{
+  let $union=DISTINCT;
+}
+dec $c;
+
+
+
+
+
+let $q=
+WITH RECURSIVE qn AS (
+SELECT 1 AS a UNION $union
+SELECT 1+a FROM qn WHERE a<@m)
+SELECT COUNT(*) FROM qn;
+
+SET @m = 1001;
+
+eval $q;
+
+SET @m = 1000;
+eval $q;
+
+SET cte_max_recursion_depth=10;
+
+SET @m = 11;
+
+eval $q;
+
+SET @m = 10;
+eval $q;
+
+set cte_max_recursion_depth=default;
+
+
+
+let $q=
+WITH RECURSIVE qn AS
+(SELECT 1 AS a, 0 AS b UNION $union
+SELECT 1+a, 1 FROM qn WHERE b IN (0,1) AND a<@m UNION $union
+SELECT 1+a, 2 FROM qn WHERE b IN (0,2) AND a<@m UNION $union
+SELECT 1+a, 3 FROM qn WHERE b IN (0,3) AND a<@m
+) SELECT COUNT(*) FROM qn;
+
+SET @m = 1001;
+
+eval $q;
+
+SET @m = 999;
+eval $q;
+
+
+
+
+
+
+
+
+
+
+SET cte_max_recursion_depth=10;
+
+SET @m = 11;
+
+eval $q;
+
+SET @m = 9;
+eval $q;
+
+SET cte_max_recursion_depth=DEFAULT;
+
+
+
+
+let $q=
+WITH RECURSIVE
+onetwo(b) AS (SELECT 1 UNION SELECT 2),
+qn AS (
+SELECT 1 AS a, 0 AS b UNION $union
+SELECT 1+a, onetwo.b FROM onetwo, qn WHERE a<@m)
+SELECT COUNT(*) FROM qn;
+
+SET cte_max_recursion_depth=10;
+
+SET @m = 11;
+
+eval $q;
+
+SET @m = 10;
+eval $q;
+
+SET cte_max_recursion_depth=default;
+
+}
+
+
+SET cte_max_recursion_depth=0;
+
+WITH RECURSIVE qn AS (
+SELECT 1 AS a UNION ALL
+SELECT 1+a FROM qn WHERE a<0)
+SELECT COUNT(*) FROM qn;

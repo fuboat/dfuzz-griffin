@@ -1,0 +1,118 @@
+
+
+
+
+
+
+
+
+
+SET DEFAULT_STORAGE_ENGINE=InnoDB;
+LET $MYSQLD_DATADIR = `select @@datadir`;
+LET $INNODB_PAGE_SIZE = `select @@innodb_page_size`;
+
+
+
+SHOW VARIABLES LIKE 'innodb_strict_mode';
+SHOW VARIABLES LIKE 'innodb_file_per_table';
+
+
+
+
+
+
+CREATE TABLESPACE s_1k ADD DATAFILE 's_1k.ibd' FILE_BLOCK_SIZE=1k;
+SHOW WARNINGS;
+
+CREATE TABLESPACE s_2k ADD DATAFILE 's_2k.ibd' FILE_BLOCK_SIZE=2k;
+SHOW WARNINGS;
+
+CREATE TABLESPACE s_4k ADD DATAFILE 's_4k.ibd' FILE_BLOCK_SIZE=4k;
+SHOW WARNINGS;
+
+CREATE TABLESPACE s_8k ADD DATAFILE 's_8k.ibd' FILE_BLOCK_SIZE=8k;
+SHOW WARNINGS;
+
+CREATE TABLESPACE s_16k ADD DATAFILE 's_16k.ibd' FILE_BLOCK_SIZE=16k;
+SHOW WARNINGS;
+
+CREATE TABLESPACE s_32k ADD DATAFILE 's_32k.ibd' FILE_BLOCK_SIZE=32k;
+SHOW WARNINGS;
+CREATE TABLESPACE s_64k ADD DATAFILE 's_64k.ibd' FILE_BLOCK_SIZE=64k;
+
+
+
+
+
+
+CREATE TABLE t_zip1k_in_64k (a int, b text) ROW_FORMAT=Compressed KEY_BLOCK_SIZE=1 TABLESPACE s_64k;
+SHOW WARNINGS;
+
+CREATE TABLE t_zip2k_in_64k (a int, b text) ROW_FORMAT=Compressed KEY_BLOCK_SIZE=2 TABLESPACE s_64k;
+SHOW WARNINGS;
+
+CREATE TABLE t_zip4k_in_64k (a int, b text) ROW_FORMAT=Compressed KEY_BLOCK_SIZE=4 TABLESPACE s_64k;
+SHOW WARNINGS;
+
+CREATE TABLE t_zip8k_in_64k (a int, b text) ROW_FORMAT=Compressed KEY_BLOCK_SIZE=8 TABLESPACE s_64k;
+SHOW WARNINGS;
+
+CREATE TABLE t_zip16k_in_64k (a int, b text) ROW_FORMAT=Compressed KEY_BLOCK_SIZE=16 TABLESPACE s_64k;
+SHOW WARNINGS;
+
+CREATE TABLE t_zip32k_in_64k (a int, b text) ROW_FORMAT=Compressed KEY_BLOCK_SIZE=32 TABLESPACE s_64k;
+SHOW WARNINGS;
+
+CREATE TABLE t_zip64k_in_64k (a int, b text) ROW_FORMAT=Compressed KEY_BLOCK_SIZE=32 TABLESPACE s_64k;
+SHOW WARNINGS;
+
+CREATE TABLE t_red_in_64k (a int, b text) ROW_FORMAT=redundant TABLESPACE s_64k;
+CREATE TABLE t_com_in_64k (a int, b text) ROW_FORMAT=compact TABLESPACE s_64k;
+CREATE TABLE t_dyn_in_64k (a int, b text) ROW_FORMAT=dynamic TABLESPACE s_64k;
+
+
+INSERT INTO t_red_in_64k VALUES (1,'a'),(2,'b'),(3,'c');
+INSERT INTO t_com_in_64k VALUES (1,'a'),(2,'b'),(3,'c');
+INSERT INTO t_dyn_in_64k VALUES (1,'a'),(2,'b'),(3,'c');
+
+
+
+
+
+
+
+
+DROP TABLESPACE s_64k;
+
+
+
+
+INSERT INTO t_red_in_64k VALUES (4,'d');
+INSERT INTO t_com_in_64k VALUES (4,'d');
+INSERT INTO t_dyn_in_64k VALUES (4,'d');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHECK TABLE t_red_in_64k;
+CHECK TABLE t_com_in_64k;
+CHECK TABLE t_dyn_in_64k;
+
+DROP TABLE t_red_in_64k;
+DROP TABLE t_com_in_64k;
+DROP TABLE t_dyn_in_64k;
+DROP TABLESPACE s_64k;

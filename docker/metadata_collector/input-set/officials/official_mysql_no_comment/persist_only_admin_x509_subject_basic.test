@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.persist_only_admin_x509_subject;
+
+SELECT @@SESSION.persist_only_admin_x509_subject;
+
+
+
+
+SET GLOBAL persist_only_admin_x509_subject = 'haha';
+
+SET SESSION persist_only_admin_x509_subject = 'haha';
+
+
+SELECT CHARSET(@@global.persist_only_admin_x509_subject);
+
+
+
+SET PERSIST_ONLY persist_only_admin_x509_subject = 'persist_only';
+
+
+
+
+SELECT @@GLOBAL.persist_only_admin_x509_subject;
+let $persist_only_admin_x509_subject_vars_result= ER_INCORRECT_GLOBAL_LOCAL_VAR;
+source ../inc/persist_only_admin_x509_subject_vars.inc;

@@ -1,0 +1,76 @@
+
+SET @start_global_value = @@session.gtid_next;
+SELECT @start_global_value;
+
+
+
+
+
+select @@global.gtid_next;
+select @@session.gtid_next;
+show global variables like 'gtid_next';
+show session variables like 'gtid_next';
+
+select * from performance_schema.global_variables where variable_name='gtid_next';
+select * from performance_schema.session_variables where variable_name='gtid_next';
+
+
+
+
+
+
+set global gtid_next = 1;
+set session gtid_next = "ANONYMOUS";
+select @@session.gtid_next;
+
+
+
+
+ROLLBACK;
+set session gtid_next=default;
+select @@session.gtid_next;
+
+
+
+
+ROLLBACK;
+
+set session gtid_next=NULL;
+select @@session.gtid_next;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT = 'ANONYMOUS';
+
+SET @@SESSION.GTID_NEXT = default;
+
+
+SELECT @@SESSION.GTID_NEXT;
+
+
+
+
+ROLLBACK;
+set session gtid_next = @start_global_value;
+select @@session.gtid_next;
+
+
+
+

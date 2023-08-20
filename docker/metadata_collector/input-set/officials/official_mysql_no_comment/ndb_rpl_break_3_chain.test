@@ -1,0 +1,121 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $CLUSTER1_SERVER_ID= `select @@server_id`;
+echo CLUSTER1_SERVER_ID: $CLUSTER1_SERVER_ID;
+
+
+
+show variables like 'server_id';
+
+
+
+show variables like 'server_id';
+
+
+
+
+use test;
+create table t1(a int primary key, b varchar(50)) engine=ndb;
+
+insert into t1 values (1,'Summertime');
+
+
+
+show variables like 'server_id';
+
+select * from mysql.ndb_apply_status order by server_id;
+select * from test.t1;
+
+
+
+show variables like 'server_id';
+
+select * from mysql.ndb_apply_status order by server_id;
+select * from test.t1;
+
+
+
+
+
+
+
+
+
+
+insert into test.t1 values (2, "The cotton is high");
+insert into test.t1 values (3, "Daddys rich");
+
+
+
+select * from test.t1 order by a;
+
+
+
+
+select * from test.t1 order by a;
+
+
+
+
+select * from mysql.ndb_apply_status order by server_id;
+
+
+
+eval select @binlog_file_name:=log_name from mysql.ndb_apply_status 
+            where server_id = $CLUSTER1_SERVER_ID;
+eval select @binlog_file_pos:=end_pos from mysql.ndb_apply_status
+            where server_id = $CLUSTER1_SERVER_ID;
+
+
+
+let $CLUSTER1_LOG_FILE= query_get_value('select @binlog_file_name as v', v, 1);
+let $CLUSTER1_LOG_POS= query_get_value('select @binlog_file_pos as v', v, 1);
+
+
+reset slave;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select * from test.t1 order by a;
+
+
+
+
+drop table test.t1;
+
+
+
+
+
+

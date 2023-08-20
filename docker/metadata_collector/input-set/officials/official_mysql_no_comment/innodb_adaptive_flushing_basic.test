@@ -1,0 +1,81 @@
+
+
+
+
+
+
+SET @start_global_value = @@global.innodb_adaptive_flushing;
+SELECT @start_global_value;
+
+
+
+
+
+select @@global.innodb_adaptive_flushing in (0, 1);
+select @@global.innodb_adaptive_flushing;
+
+select @@session.innodb_adaptive_flushing;
+show global variables like 'innodb_adaptive_flushing';
+show session variables like 'innodb_adaptive_flushing';
+
+select * from performance_schema.global_variables where variable_name='innodb_adaptive_flushing';
+select * from performance_schema.session_variables where variable_name='innodb_adaptive_flushing';
+
+
+
+
+
+set global innodb_adaptive_flushing='OFF';
+select @@global.innodb_adaptive_flushing;
+
+select * from performance_schema.global_variables where variable_name='innodb_adaptive_flushing';
+select * from performance_schema.session_variables where variable_name='innodb_adaptive_flushing';
+
+set @@global.innodb_adaptive_flushing=1;
+select @@global.innodb_adaptive_flushing;
+
+select * from performance_schema.global_variables where variable_name='innodb_adaptive_flushing';
+select * from performance_schema.session_variables where variable_name='innodb_adaptive_flushing';
+
+set global innodb_adaptive_flushing=0;
+select @@global.innodb_adaptive_flushing;
+
+select * from performance_schema.global_variables where variable_name='innodb_adaptive_flushing';
+select * from performance_schema.session_variables where variable_name='innodb_adaptive_flushing';
+
+set @@global.innodb_adaptive_flushing='ON';
+select @@global.innodb_adaptive_flushing;
+
+select * from performance_schema.global_variables where variable_name='innodb_adaptive_flushing';
+select * from performance_schema.session_variables where variable_name='innodb_adaptive_flushing';
+
+
+set session innodb_adaptive_flushing='OFF';
+
+set @@session.innodb_adaptive_flushing='ON';
+
+
+
+
+
+set global innodb_adaptive_flushing=1.1;
+
+set global innodb_adaptive_flushing=1e1;
+
+set global innodb_adaptive_flushing=2;
+
+set global innodb_adaptive_flushing=-3;
+select @@global.innodb_adaptive_flushing;
+
+select * from performance_schema.global_variables where variable_name='innodb_adaptive_flushing';
+select * from performance_schema.session_variables where variable_name='innodb_adaptive_flushing';
+
+
+set global innodb_adaptive_flushing='AUTO';
+
+
+
+
+
+SET @@global.innodb_adaptive_flushing = @start_global_value;
+SELECT @@global.innodb_adaptive_flushing;

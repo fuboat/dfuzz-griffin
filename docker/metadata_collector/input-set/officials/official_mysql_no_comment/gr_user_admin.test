@@ -1,0 +1,107 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+create user 'foo'@'fakehost';
+
+create user 'foo'@'fakehost', 'bar'@'fakehost';
+
+create user 'foo'@'fakehost', 'bar'@'fakehost';
+
+
+create user 'foo1'@'fakehost' IDENTIFIED BY 'foo1', 'foo2'@'fakehost'
+  IDENTIFIED WITH 'mysql_native_password' AS '*1111111111111111111111111111111111111111',
+  'foo3'@'fakehost';
+
+select Host,User from mysql.user where Host='fakehost';
+
+
+connection master;
+rename user 'foo'@'fakehost' to 'foofoo'@'fakehost';
+
+rename user 'not_exist_user1'@'fakehost' to 'foobar'@'fakehost', 'bar'@'fakehost' to 'barbar'@'fakehost';
+
+rename user 'not_exist_user1'@'fakehost' to 'foobar'@'fakehost', 'not_exist_user2'@'fakehost' to 'barfoo'@'fakehost';
+
+
+select Host,User from mysql.user where Host='fakehost';
+
+
+connection master;
+drop user 'foofoo'@'fakehost';
+drop user 'foo1'@'fakehost', 'foo2'@'fakehost', 'foo3'@'fakehost';
+
+drop user 'not_exist_user1'@'fakehost', 'barbar'@'fakehost';
+
+drop user 'not_exist_user1'@'fakehost', 'not_exist_user2'@'fakehost';
+
+
+select Host,User from mysql.user where Host='fakehost';
+
+
+
+
+
+
+connection master;
+CREATE USER must_change2@localhost IDENTIFIED BY 'aha';
+ALTER USER must_change2@localhost PASSWORD EXPIRE;
+
+select Host,User,password_expired from mysql.user where user='must_change2';
+
+connect(must_change_con_slave,localhost,must_change2,aha,test,$SLAVE_MYPORT,);
+connection must_change_con_slave;
+
+
+SELECT USER();
+connection master;
+disconnect must_change_con_slave;
+
+connect(must_change_con_master,localhost,must_change2,aha);
+connection must_change_con_master;
+
+SET PASSWORD = 'aha2';
+connection master;
+disconnect must_change_con_master;
+
+
+connection master;
+
+connect(must_change_con_slave,localhost,must_change2,aha2,test,$SLAVE_MYPORT,);
+connection must_change_con_slave;
+
+SELECT USER();
+connection master;
+disconnect must_change_con_slave;
+
+DROP USER must_change2@localhost;
+
+
+connection master;
+
+
+connection master;
+
+source include/show_binlog_events.inc;
+
+
+

@@ -1,0 +1,255 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @prev_size = @@innodb_buffer_pool_size;
+
+SET GLOBAL debug = "+d,ib_buf_pool_resize_complete_status_code";
+SET GLOBAL debug = "+d,ib_buf_pool_resize_start_status_code";
+SET GLOBAL debug = "+d,ib_buf_pool_resize_disable_ahi_status_code";
+SET GLOBAL debug = "+d,ib_buf_pool_resize_withdraw_blocks_status_code";
+SET GLOBAL debug = "+d,ib_buf_pool_resize_global_lock_status_code";
+SET GLOBAL debug = "+d,ib_buf_pool_resize_in_progress_status_code";
+SET GLOBAL debug = "+d,ib_buf_pool_resize_hash_status_code";
+SET GLOBAL debug = "+d,ib_buf_pool_resize_failed_status_code";
+
+
+
+
+
+SELECT variable_name, variable_value FROM
+  performance_schema.global_status WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status%';
+
+
+
+
+SET GLOBAL innodb_buffer_pool_size = @prev_size + 4 * 25165824;
+
+
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 1 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_code';
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 100 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_progress';
+
+
+SELECT variable_name, variable_value FROM
+  performance_schema.global_status WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status%';
+
+SET GLOBAL debug = "-d,ib_buf_pool_resize_start_status_code";
+
+
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 2 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_code';
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 100 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_progress';
+
+
+SELECT variable_name, variable_value FROM
+  performance_schema.global_status WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status%';
+
+SET GLOBAL debug = "-d,ib_buf_pool_resize_disable_ahi_status_code";
+
+
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 3 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_code';
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 100 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_progress';
+
+
+SELECT variable_name, variable_value FROM
+  performance_schema.global_status WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status%';
+
+SET GLOBAL debug = "-d,ib_buf_pool_resize_withdraw_blocks_status_code";
+
+
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 4 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_code';
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 100 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_progress';
+
+
+SELECT variable_name, variable_value FROM
+  performance_schema.global_status WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status%';
+
+SET GLOBAL debug = "-d,ib_buf_pool_resize_global_lock_status_code";
+
+
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 5 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_code';
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 100 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_progress';
+
+
+SELECT variable_name, variable_value FROM
+  performance_schema.global_status WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status%';
+
+SET GLOBAL debug = "-d,ib_buf_pool_resize_in_progress_status_code";
+
+
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 6 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_code';
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 100 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_progress';
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT SUBSTR(variable_value, 1, 31) = "Resizing also other hash tables"
+  FROM performance_schema.global_status WHERE LOWER(variable_name)
+  LIKE 'innodb_buffer_pool_resize_status';
+
+
+SELECT variable_name, variable_value FROM
+  performance_schema.global_status WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status%';
+
+SET GLOBAL debug = "-d,ib_buf_pool_resize_hash_status_code";
+
+
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 0 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_code';
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 100 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_progress';
+
+
+SELECT variable_name, variable_value FROM
+  performance_schema.global_status WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_%';
+
+SET GLOBAL debug = "-d,ib_buf_pool_resize_complete_status_code";
+
+
+
+
+LET $restart_parameters = restart: 
+  
+
+SET GLOBAL innodb_buffer_pool_size = @prev_size + 4 * 25165824;
+
+
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 7 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_code';
+
+
+LET $wait_timeout = 60;
+LET $wait_condition =
+  SELECT variable_value = 100 FROM performance_schema.global_status
+  WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status_progress';
+
+
+SELECT variable_name, variable_value FROM
+  performance_schema.global_status WHERE LOWER(variable_name) LIKE
+  'innodb_buffer_pool_resize_status%';
+
+SET GLOBAL debug = "-d,ib_buf_pool_resize_failed_status_code";
+
+
+
+
+
+SET GLOBAL debug = "-d,ib_buf_pool_resize_complete_status_code";
+SET GLOBAL debug = "-d,ib_buf_pool_resize_start_status_code";
+SET GLOBAL debug = "-d,ib_buf_pool_resize_disable_ahi_status_code";
+SET GLOBAL debug = "-d,ib_buf_pool_resize_withdraw_blocks_status_code";
+SET GLOBAL debug = "-d,ib_buf_pool_resize_global_lock_status_code";
+SET GLOBAL debug = "-d,ib_buf_pool_resize_in_progress_status_code";
+SET GLOBAL debug = "-d,ib_buf_pool_resize_hash_status_code";
+SET GLOBAL debug = "-d,ib_buf_pool_resize_failed_status_code";
+
+LET $restart_parameters = restart;
+
+

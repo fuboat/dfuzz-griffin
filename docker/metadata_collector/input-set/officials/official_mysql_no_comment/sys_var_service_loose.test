@@ -1,0 +1,14 @@
+
+
+call mtr.add_suppression("duplicate variable name");
+
+
+
+
+INSTALL COMPONENT "file://component_test_sys_var_service";
+
+
+SELECT @@test_component.str_sys_var;
+
+
+UNINSTALL COMPONENT "file://component_test_sys_var_service";

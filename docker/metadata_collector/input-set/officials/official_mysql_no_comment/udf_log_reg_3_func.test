@@ -1,0 +1,81 @@
+
+
+
+
+
+SET @old_general_log= @@global.general_log;
+SET @old_log_output= @@global.log_output;
+SET @old_general_log_file= @@global.general_log_file;
+SET global general_log= ON;
+SET global log_output='table';
+
+
+TRUNCATE TABLE mysql.general_log;
+
+
+
+INSTALL COMPONENT "file://component_udf_reg_3_func";
+
+
+
+SELECT myfunc_double();
+SELECT myfunc_double(1);
+SELECT myfunc_double(78654);
+SELECT myfunc_int();
+SELECT myfunc_int(5);
+SELECT myfunc_int('MySQL V8.0');
+
+CREATE TABLE t1(a INT, b INT);
+INSERT INTO t1 values (1,1),(2,2);
+SELECT myfunc_int(a AS attr_name) FROM t1;
+DROP TABLE t1;
+
+CREATE TABLE t1(sum int, price float(24));
+INSERT INTO t1 VALUES(100, 50.00), (100, 100.00);
+SELECT avgcost(sum, price) from t1;
+DELETE from t1;
+INSERT INTO t1 VALUES(100, 54.33), (200, 199.99);
+SELECT avgcost(sum, price) from t1;
+DROP TABLE t1;
+
+
+
+UNINSTALL COMPONENT "file://component_udf_reg_3_func";
+
+
+
+SELECT myfunc_double(1);
+
+SELECT myfunc_double(1);
+
+
+INSTALL COMPONENT "file://component_udf_reg_3_func";
+
+
+SELECT myfunc_double(78654);
+SELECT myfunc_int(5);
+
+
+INSTALL COMPONENT "file://component_udf_unreg_int_func";
+
+
+UNINSTALL COMPONENT "file://component_udf_unreg_int_func";
+
+
+SELECT myfunc_double(78654);
+
+SELECT myfunc_int(5);
+
+
+UNINSTALL COMPONENT "file://component_udf_reg_3_func";
+
+
+SET GLOBAL general_log = @old_general_log;
+SET GLOBAL log_output = @old_log_output;
+SET GLOBAL general_log_file = @old_general_log_file;
+
+
+select command_type,argument from mysql.general_log WHERE argument LIKE '%myfunc%';
+
+
+TRUNCATE TABLE mysql.general_log;

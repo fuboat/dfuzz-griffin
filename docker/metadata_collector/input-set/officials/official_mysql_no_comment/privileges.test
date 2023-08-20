@@ -1,0 +1,50 @@
+
+
+
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT "original"', 'SELECT "rewritten"' );
+
+CALL query_rewrite.flush_rewrite_rules();
+
+CREATE USER mysqluser1@localhost;
+
+
+
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern ) VALUES ( '' );
+
+INSERT INTO query_rewrite.rewrite_rules ( replacement ) VALUES ( '' );
+
+INSERT INTO query_rewrite.rewrite_rules ( enabled ) VALUES ( '' );
+
+INSERT INTO query_rewrite.rewrite_rules ( message ) VALUES ( '' );
+
+
+SELECT pattern FROM query_rewrite.rewrite_rules;
+
+SELECT replacement FROM query_rewrite.rewrite_rules;
+
+SELECT enabled FROM query_rewrite.rewrite_rules;
+
+SELECT message FROM query_rewrite.rewrite_rules;
+
+
+UPDATE query_rewrite.rewrite_rules SET pattern = '';
+
+UPDATE query_rewrite.rewrite_rules SET replacement = '';
+
+UPDATE query_rewrite.rewrite_rules SET enabled = '';
+
+UPDATE query_rewrite.rewrite_rules SET message = '';
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SELECT 'original';
+
+
+
+DROP USER mysqluser1@localhost;
+
+

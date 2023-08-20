@@ -1,0 +1,29 @@
+
+
+
+
+
+
+
+
+
+
+
+select @@global.innodb_version;
+
+select @@session.innodb_version;
+
+
+
+select VARIABLE_VALUE=@@global.innodb_version from performance_schema.global_variables where variable_name='innodb_version';
+select VARIABLE_VALUE=@@global.innodb_version from performance_schema.session_variables where variable_name='innodb_version';
+
+
+
+
+
+
+set global innodb_version=1;
+
+set session innodb_version=1;
+

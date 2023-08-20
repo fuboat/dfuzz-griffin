@@ -1,0 +1,127 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+source include/stop_slave.inc;
+set @save.replica_parallel_workers= @@global.replica_parallel_workers;
+set @@global.replica_parallel_workers= 4;
+set @save.replica_checkpoint_period= @@global.replica_checkpoint_period;
+set @@global.replica_checkpoint_period= 500; 
+
+set @save.replica_transaction_retries= @@global.replica_transaction_retries;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+
+
+
+call mtr.add_suppression('.*Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT.*');
+
+
+create table t1 (f1 int) engine=innodb;
+create table t2 (f1 int) engine=innodb;
+
+
+
+
+
+connection master;
+let $idle= 3;
+
+begin;
+  eval insert into t1 values (sleep($idle) + 1);
+commit;
+
+
+begin;
+  insert into t2 values (1);
+commit;
+
+
+
+
+source include/sync_slave_io_with_master.inc;
+
+connection slave1;
+lock table t2 write;  
+
+connection slave;
+
+let $count= 1;
+let $table= t1;
+source include/wait_until_rows_count.inc;
+
+
+
+
+
+
+
+let $slave_param= Seconds_Behind_Master;
+let $slave_param_comparison= >=; 
+let $slave_param_value= $idle;
+source include/wait_for_slave_param.inc;
+
+
+
+connection slave1;
+unlock tables;
+
+
+
+
+
+connection slave;
+let $slave_param= Seconds_Behind_Master;
+let $slave_param_comparison= =; 
+let $slave_param_value= 0;
+source include/wait_for_slave_param.inc;
+
+
+
+
+connection master;
+drop tables t1, t2;
+
+
+
+set @@global.replica_checkpoint_period= @save.replica_checkpoint_period;
+
+set @@global.replica_parallel_workers= @save.replica_parallel_workers;
+
+set @@global.replica_transaction_retries= @save.replica_transaction_retries;
+
+
+

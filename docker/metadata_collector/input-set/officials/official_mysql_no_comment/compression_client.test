@@ -1,0 +1,192 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute{
+  stmt: "SELECT 'First query'"
+}
+
+Mysqlx.Sql.StmtExecute{
+  stmt: "SELECT 'Second query'"
+}
+
+Mysqlx.Sql.StmtExecute{
+  stmt: "SELECT 'Last query'"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Expect.Open {
+    cond {
+        condition_key: 1
+    }
+}
+
+
+
+expecterror ER_PARSE_ERROR;
+SELECT invalid_syntax(-);
+
+
+callmacro Execute_compressed_queries	ER_X_EXPECT_NO_ERROR_FAILED;
+
+
+
+
+
+Mysqlx.Expect.Close {
+}
+recverror ER_X_EXPECT_NO_ERROR_FAILED;
+callmacro Execute_compressed_queries	0;
+
+EOF
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  -v%BLOCK_COMPRESSION%=SINGLE
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  -v%BLOCK_COMPRESSION%=SINGLE
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  -v%BLOCK_COMPRESSION%=MULTIPLE
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  -v%BLOCK_COMPRESSION%=MULTIPLE
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  -v%BLOCK_COMPRESSION%=GROUP
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  -v%BLOCK_COMPRESSION%=GROUP
+  
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  -v%BLOCK_COMPRESSION%=SINGLE
+  
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  -v%BLOCK_COMPRESSION%=MULTIPLE
+  
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  -v%BLOCK_COMPRESSION%=GROUP
+  
+
+
+
+

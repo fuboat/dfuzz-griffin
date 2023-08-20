@@ -1,0 +1,49 @@
+
+
+
+
+
+
+
+
+
+
+
+
+let $cnt = 3;
+while ($cnt <= 32)
+{
+  let $undo_space_name = undo_$cnt;
+  let $datafile = undo_$cnt.ibu;
+  eval CREATE UNDO TABLESPACE $undo_space_name ADD DATAFILE '$datafile';
+  inc $cnt;
+}
+
+
+
+
+let $cnt = 3;
+while ($cnt <= 32)
+{
+  let $undo_space_name = undo_$cnt;
+  eval ALTER UNDO TABLESPACE $undo_space_name SET INACTIVE; 
+  inc $cnt;
+}
+
+
+let $cnt = 3;
+while ($cnt <= 32)
+{
+  let $inactive_undo_space = undo_$cnt;
+  source include/wait_until_undo_space_is_empty.inc;
+  inc $cnt;
+}
+
+
+let $cnt = 3;
+while ($cnt <= 32)
+{
+  let $undo_space_name = undo_$cnt;
+  eval DROP UNDO TABLESPACE $undo_space_name; 
+  inc $cnt;
+}

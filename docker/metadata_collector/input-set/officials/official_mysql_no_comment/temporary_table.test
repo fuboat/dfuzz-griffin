@@ -1,0 +1,700 @@
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Tablespace innodb_temporary ran out of space. Please add another file or use 'autoextend' for the last file in setting innodb_temp_data_file_path.");
+call mtr.add_suppression("The table 't1' is full");
+call mtr.add_suppression("Skip re-populating collations and character sets tables in InnoDB read-only mode.");
+call mtr.add_suppression("Skip updating information_schema metadata in InnoDB read-only mode.");
+call mtr.add_suppression("Skipped updating resource group metadata in InnoDB read only mode.");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $MYSQL_TMP_DIR = `select @@tmpdir`;
+let $MYSQL_DATA_DIR = `select @@datadir`;
+let SEARCH_FILE = $MYSQLTEST_VARDIR/log/my_restart.err;
+let $args = 
+let crash = 
+let readonly = $args 
+let nameconflicts = $args 
+let rawdevice1 = $args 
+let rawdevice2 = $args 
+let sizeoftempfile1 = $args 
+let sizeoftempfile2 = $args 
+let notemptablespacefile = $args 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create temporary table t1 (i int, f float, c char(100)) engine=innodb;
+
+
+
+
+
+alter table t1 discard tablespace;
+
+alter table t1 import tablespace;
+
+
+drop table t1;
+
+
+
+
+
+
+create temporary table t1
+	(i int, f float, c char(100)) engine = innodb row_format=dynamic;
+show create table t1;
+
+
+
+
+
+alter table t1 discard tablespace;
+
+
+drop table t1;
+
+
+
+
+
+create temporary table t1
+	(keyc int, c1 char(100), c2 char(100),
+	 primary key(keyc)) engine = innodb;
+delimiter |;
+CREATE PROCEDURE populate_t1()
+BEGIN
+	DECLARE i INT DEFAULT 1;
+	while (i <= 20000) DO
+		insert into t1 values (i, 'a', 'b');
+		SET i = i + 1;
+	END WHILE;
+END|
+delimiter ;|
+set autocommit=0;
+select count(*) from t1;
+call populate_t1();
+select count(*) from t1;
+select * from t1 limit 10;
+set autocommit=1;
+truncate table t1;
+select count(*) from t1;
+
+drop procedure populate_t1;
+drop table t1;
+
+
+
+
+
+
+create temporary table t1 (keyc int, c1 char(100), c2 char(100)) engine = innodb;
+insert into t1 values (1, 'c', 'b');
+select * from t1;
+
+
+
+
+
+use test;
+
+select * from t1;
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+
+use test;
+show tables;
+
+create temporary table t1 (keyc int, c1 char(100), c2 char(100)) engine = innodb;
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN = innodb_temporary and innodb_system file names seem to be the same;
+
+
+
+
+let $restart_parameters = restart;
+
+
+show tables;
+create temporary table t1 (keyc int, c1 char(100), c2 char(100)) engine = innodb;
+drop table t1;
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+
+create temporary table t1
+	(keyc int, c1 char(250), c2 char(250), c3 char(250),
+	 primary key(keyc, c1, c2, c3)) engine = innodb charset latin1;
+delimiter |;
+CREATE PROCEDURE populate_t1()
+BEGIN
+	DECLARE i INT DEFAULT 1;
+	while (i <= 20000) DO
+		insert into t1 values (i, repeat('a', 250), repeat('b', 250), repeat('c', 250));
+		SET i = i + 1;
+	END WHILE;
+END|
+delimiter ;|
+set autocommit=0;
+select count(*) from t1;
+
+
+call populate_t1();
+
+drop procedure populate_t1;
+drop table t1;
+
+
+
+
+
+
+
+
+create temporary table t (
+	i int)
+	engine = innodb row_format = compressed;
+
+
+create temporary table t (
+	i int)
+	engine = innodb row_format = compressed key_block_size = 8;
+
+create temporary table t (
+	i int)
+	engine = innodb row_format = dynamic;
+
+show warnings;
+drop table t;
+
+set innodb_strict_mode = on;
+create temporary table t (
+	i int)
+	engine = innodb row_format = dynamic;
+
+show warnings;
+drop table t;
+set innodb_strict_mode = off;
+
+create temporary table t (
+	i int)
+	engine = innodb row_format = compressed key_block_size = 8;
+show warnings;
+set innodb_strict_mode = default;
+
+drop table t;
+
+create temporary table t (
+	i int)
+	engine = innodb row_format = compressed;
+
+
+
+
+create temporary table t (
+	i int)
+	engine = innodb row_format = dynamic;
+
+show warnings;
+drop table t;
+
+set innodb_strict_mode = on;
+create temporary table t (
+	i int)
+	engine = innodb row_format = dynamic;
+
+show warnings;
+drop table t;
+set innodb_strict_mode = off;
+
+create temporary table t (
+	i int)
+	engine = innodb row_format = dynamic key_block_size = 4;
+
+show warnings;
+drop table t;
+
+create temporary table t (
+	i int)
+	engine = innodb row_format = compact;
+
+show warnings;
+drop table t;
+
+create temporary table t (
+	i int)
+	engine = innodb key_block_size = 4;
+
+show warnings;
+drop table t;
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE t1(
+  i INT
+) ENGINE = InnoDB ROW_FORMAT = REDUNDANT;
+
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+
+CREATE TABLE space_id(
+  id INT UNSIGNED
+) ENGINE = InnoDB;
+INSERT INTO space_id SELECT space FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id;
+
+DROP TABLE t1;
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB KEY_BLOCK_SIZE = 4;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+DROP TABLE t1;
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = REDUNDANT;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+DROP TABLE t1;
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = COMPACT;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+DROP TABLE t1;
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB KEY_BLOCK_SIZE = 4;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+DROP TABLE t1;
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = COMPRESSED;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+DROP TABLE t1;
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = COMPRESSED KEY_BLOCK_SIZE = 8;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+DROP TABLE t1;
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = DYNAMIC KEY_BLOCK_SIZE = 8;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+DROP TABLE t1;
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = DYNAMIC;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+DROP TABLE t1;
+
+
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY
+) ENGINE = InnoDB ROW_FORMAT = REDUNDANT;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+
+ALTER TABLE t1 ROW_FORMAT = COMPRESSED;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+ALTER TABLE t1 KEY_BLOCK_SIZE = 4;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+ALTER TABLE t1 KEY_BLOCK_SIZE = 4 ROW_FORMAT = COMPRESSED;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+
+ALTER TABLE t1 ROW_FORMAT = DYNAMIC KEY_BLOCK_SIZE = 4;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+ALTER TABLE t1 ROW_FORMAT = DYNAMIC;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+
+DROP TABLE t1;
+
+
+set innodb_strict_mode = ON;
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB KEY_BLOCK_SIZE = 4;
+
+SHOW WARNINGS;
+
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB KEY_BLOCK_SIZE = 4, ROW_FORMAT = COMPACT;
+
+SHOW WARNINGS;
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = REDUNDANT;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+DROP TABLE t1;
+
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB KEY_BLOCK_SIZE = 4;
+
+SHOW WARNINGS;
+
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = COMPRESSED;
+
+SHOW WARNINGS;
+
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = COMPRESSED KEY_BLOCK_SIZE = 8;
+
+SHOW WARNINGS;
+
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = COMPRESSED KEY_BLOCK_SIZE = 7;
+
+SHOW WARNINGS;
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  c CHAR(10) NOT NULL
+) ENGINE = InnoDB ROW_FORMAT = DYNAMIC;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+DROP TABLE t1;
+
+
+CREATE TEMPORARY TABLE t1 (
+  i INT NOT NULL PRIMARY KEY
+) ENGINE = InnoDB ROW_FORMAT = REDUNDANT;
+SELECT count(*) AS `Expect 1` FROM information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 1` FROM space_id, information_schema.innodb_temp_table_info WHERE space_id.id = information_schema.innodb_temp_table_info.space;
+
+
+ALTER TABLE t1 ROW_FORMAT = COMPRESSED;
+
+SHOW WARNINGS;
+
+
+ALTER TABLE t1 KEY_BLOCK_SIZE = 4;
+
+SHOW WARNINGS;
+
+
+ALTER TABLE t1 ROW_FORMAT = DYNAMIC KEY_BLOCK_SIZE = 4;
+
+SHOW WARNINGS;
+
+ALTER TABLE t1 ROW_FORMAT = DYNAMIC;
+
+
+
+set innodb_strict_mode = OFF;
+
+ALTER TABLE t1 ROW_FORMAT = COMPRESSED;
+
+SHOW WARNINGS;
+
+set innodb_strict_mode = ON;
+
+ALTER TABLE t1 ROW_FORMAT = DYNAMIC;
+SHOW CREATE TABLE t1;
+
+set innodb_strict_mode = OFF;
+
+ALTER TABLE t1 ROW_FORMAT = COMPRESSED;
+
+SHOW WARNINGS;
+
+ALTER TABLE t1 KEY_BLOCK_SIZE = 8;
+
+SHOW WARNINGS;
+
+set innodb_strict_mode = ON;
+
+
+ALTER TABLE t1 ADD COLUMN j INT;
+
+SHOW WARNINGS;
+SHOW CREATE TABLE t1;
+
+set innodb_strict_mode = OFF;
+
+ALTER TABLE t1 KEY_BLOCK_SIZE = 0;
+SHOW CREATE TABLE t1;
+
+ALTER TABLE t1 ROW_FORMAT = DYNAMIC;
+
+set innodb_strict_mode = ON;
+ALTER TABLE t1 ADD COLUMN j INT;
+SHOW CREATE TABLE t1;
+
+DROP TABLE t1, space_id;
+
+set innodb_strict_mode = OFF;
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN = support raw device;
+
+
+
+
+
+
+let SEARCH_PATTERN = support raw device;
+
+
+
+let $restart_parameters = restart;
+
+
+show tables;
+create temporary table t1 (
+	keyc int, c1 char(100), c2 char(100)
+	) engine = innodb;
+drop table t1;
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN = Tablespace size must be at least;
+
+
+
+
+
+let SEARCH_PATTERN = Tablespace size must be at least;
+
+
+
+
+
+show tables;
+create temporary table t1 (
+	keyc int, c1 char(100), c2 char(100)
+	) engine = innodb;
+drop table t1;
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN = init function returned error;
+
+
+
+
+
+show tables;
+create temporary table t1 (
+	keyc int, c1 char(100), c2 char(100)
+	) engine = innodb;
+drop table t1;
+
+
+
+
+
+SHOW CREATE TABLE information_schema.innodb_temp_table_info;
+SELECT count(*) AS `Expect 0` FROM information_schema.innodb_temp_table_info;
+
+CREATE TEMPORARY TABLE t1 (
+  i int,
+  f float
+) ENGINE = InnoDB;
+
+CREATE TEMPORARY TABLE t2 (
+  i int,
+  f float
+) ENGINE = InnoDB;
+
+SELECT count(*) AS `Expect 2` FROM information_schema.innodb_temp_table_info;
+
+DROP TABLE t1, t2;

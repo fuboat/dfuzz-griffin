@@ -1,0 +1,118 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+call mtr.add_suppression("Failed to compress the gtid_executed table.");
+SET @debug_save= @@GLOBAL.DEBUG;
+
+SET @@GLOBAL.DEBUG= '+d, disable_gtid_background_persister';
+CREATE TABLE t1 (a INT) ENGINE=InnoDB;
+INSERT INTO t1 VALUES(1);
+
+
+SET @@GLOBAL.DEBUG= '+d, simulate_crash_on_compress_gtid_table';
+FLUSH LOGS;
+
+
+SET DEBUG_SYNC= 'now SIGNAL notified_thread_complete';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+FLUSH LOGS;
+
+SELECT * FROM mysql.gtid_executed;
+
+
+
+
+
+FLUSH LOGS;
+
+
+
+
+SELECT * FROM mysql.gtid_executed;
+
+SET @@GLOBAL.DEBUG= '+d, disable_gtid_background_persister';
+INSERT INTO t1 VALUES(2);
+SET @@GLOBAL.DEBUG= '+d, simulate_error_on_compress_gtid_table';
+FLUSH LOGS;
+
+SET DEBUG_SYNC='now WAIT_FOR compression_failed';
+SET @@GLOBAL.DEBUG= '-d, simulate_error_on_compress_gtid_table';
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM mysql.gtid_executed;
+
+
+
+
+
+INSERT INTO t1 VALUES(3);
+SET @@GLOBAL.DEBUG= '+d, fetch_compression_thread_stage_info';
+FLUSH LOGS;
+SET DEBUG_SYNC='now WAIT_FOR fetch_thread_stage';
+
+SET @@GLOBAL.DEBUG= '-d, fetch_compression_thread_stage_info';
+DROP TABLE t1;
+SET @@GLOBAL.DEBUG= '-d, disable_gtid_background_persister';
+
+
+
+
+
+call mtr.add_suppression("Failed to delete the row: .* from "
+                         "the gtid_executed table.");
+SET @@GLOBAL.DEBUG= '+d, simulate_error_on_delete_gtid_from_table';
+
+
+RESET MASTER;
+SET GLOBAL DEBUG= @debug_save;
+
+
+RESET MASTER;
+

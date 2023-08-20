@@ -1,0 +1,413 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+USE db1;
+CREATE TABLE t1 (word CHAR(20) NOT NULL);
+
+SET @@SESSION.binlog_format='statement';
+
+
+
+CHANGE REPLICATION FILTER replicate_ignore_table=(db1.t1);
+
+
+
+
+INSERT INTO t1 VALUES ('abz');
+UPDATE t1 SET word = 'luis';
+DELETE FROM t1;
+
+
+
+
+CHANGE REPLICATION FILTER replicate_ignore_table=();
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER=NULL;
+
+
+
+
+DROP DATABASE db1;
+USE test;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+USE db1;
+CREATE TABLE t1 (word CHAR(20) NOT NULL);
+
+SET @@SESSION.binlog_format='ROW';
+
+
+
+CHANGE REPLICATION FILTER replicate_ignore_table=(db1.t1);
+
+
+
+
+INSERT INTO t1 VALUES ('abz');
+UPDATE t1 SET word = 'luis';
+DELETE FROM t1;
+
+
+
+
+CHANGE REPLICATION FILTER replicate_ignore_table=();
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER=NULL;
+
+
+
+
+DROP DATABASE db1;
+USE test;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+ALTER TABLE t1 ADD COLUMN (c2 INT NOT NULL);
+DROP TABLE t1;
+
+
+
+
+SET @@SESSION.sql_require_primary_key = TRUE;
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+ALTER TABLE t1 ADD COLUMN (c2 INT NOT NULL);
+DROP TABLE t1;
+SET @@SESSION.sql_require_primary_key = FALSE;
+
+
+
+
+SET @@SESSION.default_table_encryption = TRUE;
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+ALTER TABLE t1 ADD COLUMN (c2 INT NOT NULL);
+DROP TABLE t1;
+SET @@SESSION.default_table_encryption = FALSE;
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER replicate_ignore_db=();
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER=NULL;
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+USE db1;
+CREATE TABLE t1 (word CHAR(20) NOT NULL);
+
+SET @@SESSION.binlog_format='statement';
+
+
+
+CHANGE REPLICATION FILTER replicate_ignore_table=(db1.t1);
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES ('abz');
+INSERT INTO t1 VALUES ('blah');
+SAVEPOINT sp;
+INSERT INTO t1 VALUES ('foo');
+ROLLBACK TO SAVEPOINT sp;
+INSERT INTO t1 VALUES ('bar');
+COMMIT;
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER replicate_ignore_table=();
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER=NULL;
+
+
+
+
+DROP DATABASE db1;
+USE test;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION binlog_format=STATEMENT;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+SET SESSION binlog_format=ROW;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+USE test;
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER=NULL;
+CHANGE REPLICATION FILTER REPLICATE_IGNORE_DB = ();
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE tload (c1 TEXT);
+
+
+
+
+
+
+
+
+SET SESSION binlog_format=STATEMENT;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+SET SESSION binlog_format=ROW;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER=NULL;
+CHANGE REPLICATION FILTER REPLICATE_IGNORE_TABLE = ();
+
+
+DROP TABLE tload;
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE tload (c1 TEXT);
+
+
+
+
+
+
+
+BEGIN;
+COMMIT;
+
+BEGIN;
+COMMIT;
+SET GTID_NEXT=AUTOMATIC;
+
+
+
+SET SESSION binlog_format=STATEMENT;
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+SET SESSION binlog_format=ROW;
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+SET GTID_NEXT=AUTOMATIC;
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER=NULL;
+
+
+
+
+DROP TABLE tload;
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,78 @@
+
+
+SET @start_global_value = @@global.innodb_log_flush_now;
+SELECT @start_global_value;
+
+
+
+
+select @@global.innodb_log_flush_now in (0, 1);
+select @@global.innodb_log_flush_now;
+
+select @@session.innodb_log_flush_now;
+show global variables like 'innodb_log_flush_now';
+show session variables like 'innodb_log_flush_now';
+
+select * from performance_schema.global_variables where variable_name='innodb_log_flush_now';
+select * from performance_schema.session_variables where variable_name='innodb_log_flush_now';
+
+
+
+
+
+set global innodb_log_flush_now=1;
+
+select @@global.innodb_log_flush_now;
+
+select * from performance_schema.global_variables where variable_name='innodb_log_flush_now';
+select * from performance_schema.session_variables where variable_name='innodb_log_flush_now';
+
+
+set @@global.innodb_log_flush_now=0;
+
+select @@global.innodb_log_flush_now;
+
+select * from performance_schema.global_variables where variable_name='innodb_log_flush_now';
+select * from performance_schema.session_variables where variable_name='innodb_log_flush_now';
+
+
+set global innodb_log_flush_now=ON;
+
+select @@global.innodb_log_flush_now;
+
+select * from performance_schema.global_variables where variable_name='innodb_log_flush_now';
+select * from performance_schema.session_variables where variable_name='innodb_log_flush_now';
+
+
+set global innodb_log_flush_now=OFF;
+
+select @@global.innodb_log_flush_now;
+
+select * from performance_schema.global_variables where variable_name='innodb_log_flush_now';
+select * from performance_schema.session_variables where variable_name='innodb_log_flush_now';
+
+
+
+set session innodb_log_flush_now='some';
+
+
+set @@session.innodb_log_flush_now='some';
+
+
+
+
+
+set global innodb_log_flush_now=1.1;
+
+set global innodb_log_flush_now='foo';
+
+set global innodb_log_flush_now=-2;
+
+set global innodb_log_flush_now=1e1;
+
+
+
+
+
+SET @@global.innodb_log_flush_now = @start_global_value;
+SELECT @@global.innodb_log_flush_now;

@@ -1,0 +1,25 @@
+
+
+
+
+
+show global variables like "performance_schema_max_file_classes";
+
+select count(*) > 0 from performance_schema.setup_instruments
+  where name like "wait/io/file/%";
+
+
+show global status like "performance_schema_file_classes_lost";
+
+
+show global variables like "performance_schema_max_file_instances";
+
+select count(*) from performance_schema.file_instances;
+
+
+
+select variable_value > 0 from performance_schema.global_status
+  where variable_name like 'PERFORMANCE_SCHEMA_FILE_INSTANCES_LOST';
+
+
+

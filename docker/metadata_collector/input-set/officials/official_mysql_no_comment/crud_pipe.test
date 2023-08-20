@@ -1,0 +1,169 @@
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS xplugintest;
+CREATE DATABASE xplugintest;
+USE xplugintest;
+CREATE TABLE test.counttest1 ( i INT );
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: " SELECT SLEEP (?) "
+  args {
+      type: SCALAR
+      scalar {
+        type: V_UINT
+        v_unsigned_int: 5
+      }
+  }
+}
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT (100+?) "
+  args {
+      type: SCALAR
+      scalar {
+        type: V_UINT
+        v_unsigned_int: 10
+      }
+  }
+}
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "\n{\n         \"_id\": \"1\",\n         \"name\": \"Omar Bras\", \"id\": \"1\"\n}"
+        }
+    }
+  }}
+  row {
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "\n{\n         \"_id\": \"2\",\n         \"name\": \"Omar Mex\", \"id\": \"2\"\n}"
+        }
+    }}
+  }
+}
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: " SELECT SLEEP (?) "
+  args {
+      type: SCALAR
+      scalar {
+        type: V_UINT
+        v_unsigned_int: 2
+      }
+  }
+}
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: " SELECT doc FROM xplugintest.table2"
+}
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: " DROP DATABASE xplugintest"
+}
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+perl;
+ my $dir = $ENV{'MYSQL_TMP_DIR'};
+ open ( OUTPUT, ">$dir/mysqlx-in.xpl") ;
+ $message = <<"END_MESSAGE";
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT (100+?) "
+  args {
+      type: SCALAR
+      scalar {
+        type: V_UINT
+        v_unsigned_int: -1
+      }
+  }
+}
+END_MESSAGE
+
+ for ($i=1;$i<=100;$i++) {
+    if ($i%20==0) {
+       print OUTPUT  "\nMysqlx.Sql.StmtExecute { \n stmt: \" SELECT SLEEP (1) \"\n}\n";
+       
+       print OUTPUT  "\nMysqlx.Sql.StmtExecute { \n stmt: \" SELECT * FROM INVALID_TABLE \"\n}\n";
+    }else{
+       $str = $message;
+       $replace = $i;
+       $find = -1;
+       $str =~ s/$find/$replace/g;
+       print OUTPUT "$str\n";
+     }
+ } 
+ for ($i=1;$i<=100;$i++) {
+   print OUTPUT "\n
+   if ($i%20==0) {
+      print OUTPUT "\n
+      print OUTPUT "\n
+   }
+ } 
+   print OUTPUT "\n
+   print OUTPUT "\nINSERT INTO test.counttest1 VALUES (1);\n";
+   print OUTPUT "\n
+ close(OUTPUT);
+EOF
+
+
+
+let $wait_timeout= 90;
+let $wait_condition= select count(*)=2 from test.counttest1;
+
+
+
+
+DROP TABLE test.counttest1;
+

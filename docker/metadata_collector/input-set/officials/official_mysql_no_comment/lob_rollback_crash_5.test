@@ -1,0 +1,47 @@
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 LONGBLOB) ENGINE=InnoDB;
+
+SHOW CREATE TABLE t1;
+
+SET @long_str_1 = REPEAT('abcdefghijklmnopqrstuvwxyz1234', 6006);
+
+
+SET @long_str_2 = REPEAT('1234abcdefghijklmnopqrstuvwxyz', 6006);
+
+INSERT INTO t1 (c1) VALUES (@long_str_1);
+
+SELECT SUBSTRING(c1, 1, 10) FROM t1;
+
+START TRANSACTION;
+
+UPDATE t1 SET c1 = @long_str_2;
+
+SELECT SUBSTRING(c1, 1, 10) FROM t1;
+SET DEBUG = '+d,crash_middle_of_lob_rollback_6';
+
+
+
+ROLLBACK;
+
+
+let SEARCH_FILE= $MYSQLTEST_VARDIR/log/mysqld.1.err;
+
+let SEARCH_PATTERN= Rolling back LOB for transaction \d+ undo number \d+ : current index length 0\.;
+
+
+
+
+
+SELECT SUBSTRING(c1, 1, 10) FROM t1 FOR UPDATE;
+DROP TABLE t1;
+
+
+

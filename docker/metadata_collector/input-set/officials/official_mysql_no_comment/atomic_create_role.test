@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+CREATE USER userX;
+CREATE ROLE roleX;
+
+
+
+
+
+CREATE ROLE userZ, roleZ, userX, roleX;
+
+
+SELECT user FROM mysql.user WHERE user LIKE 'user%';
+SELECT user FROM mysql.user WHERE user LIKE 'role%';
+
+
+
+
+
+
+
+
+
+CREATE ROLE roleZ, roleA;
+
+
+SELECT user FROM mysql.user WHERE user LIKE 'role%';
+
+
+
+
+DROP USER userX;
+DROP ROLE roleX, roleZ, roleA;
+
+
+
+
+
+
+
+
+CREATE ROLE roleX;
+
+
+
+
+CREATE ROLE IF NOT EXISTS roleX, roleY, roleZ;
+
+
+SELECT user FROM mysql.user WHERE user LIKE 'role%';
+
+
+
+
+
+
+
+CREATE ROLE IF NOT EXISTS roleX, roleY, roleZ;
+
+
+
+
+DROP ROLE roleX, roleY, roleZ;
+
+
+
+
+
+
+

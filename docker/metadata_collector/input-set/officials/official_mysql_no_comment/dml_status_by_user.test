@@ -1,0 +1,37 @@
+
+
+
+select * from performance_schema.status_by_user
+  where variable_name like 'bytes_%' limit 1;
+
+select * from performance_schema.status_by_user
+  where variable_name='FOO';
+
+
+
+insert into performance_schema.status_by_user
+  set user='USER', variable_name='FOO', variable_value='BAR';
+
+
+update performance_schema.status_by_user
+  set variable_name='FOO', variable_value='BAR';
+
+
+update performance_schema.status_by_user
+  set variable_name='FOO' where user <> 'USER';
+
+
+delete from performance_schema.status_by_user
+  where user <> 'USER';
+
+
+delete from performance_schema.status_by_user;
+
+
+LOCK TABLES performance_schema.status_by_user READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.status_by_user WRITE;
+UNLOCK TABLES;
+

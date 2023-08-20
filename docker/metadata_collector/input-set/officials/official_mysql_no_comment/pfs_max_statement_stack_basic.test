@@ -1,0 +1,60 @@
+
+
+
+
+select @@global.performance_schema_max_statement_stack;
+
+
+
+
+
+select @@global.performance_schema_max_statement_stack;
+
+
+select @@session.performance_schema_max_statement_stack;
+
+show global variables like 'performance_schema_max_statement_stack';
+
+show session variables like 'performance_schema_max_statement_stack';
+
+
+select * from performance_schema.global_variables
+  where variable_name='performance_schema_max_statement_stack';
+
+select * from performance_schema.session_variables
+  where variable_name='performance_schema_max_statement_stack';
+
+
+
+
+
+
+
+set global performance_schema_max_statement_stack=1;
+
+
+set session performance_schema_max_statement_stack=1;
+
+
+
+
+
+
+SELECT @@GLOBAL.performance_schema_max_statement_stack = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='performance_schema_max_statement_stack';
+
+
+select @@global.performance_schema_max_statement_stack;
+
+
+select * from performance_schema.global_variables
+  where variable_name='performance_schema_max_statement_stack';
+
+
+
+
+
+
+SELECT @@performance_schema_max_statement_stack = @@GLOBAL.performance_schema_max_statement_stack; 
+

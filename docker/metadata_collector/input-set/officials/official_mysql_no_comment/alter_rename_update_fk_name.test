@@ -1,0 +1,90 @@
+
+
+
+
+
+
+create table parent (
+  pk int primary key,
+  id1 int unique,
+  id2 int unique,
+  ref1 int,
+  ref2 int,
+  constraint fk_p1 foreign key ref1_idx(ref1) references parent (id1),
+  foreign key ref2_idx(ref2) references parent (id2)
+) engine ndb;
+
+create table child (
+  pk int primary key,
+  ref1 int,
+  ref2 int,
+  constraint fk_c1 foreign key ref1_idx(ref1) references parent (id1),
+  foreign key ref2_idx(ref2) references parent (id2)
+) engine ndb;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+rename table parent to parent1;
+
+
+
+
+
+
+
+
+alter table parent1 rename to parent2, algorithm = copy;
+
+
+
+
+
+
+
+
+alter table parent2 rename to parent3, algorithm = inplace;
+
+
+
+
+
+
+
+
+
+
+
+
+rename table child to child1;
+
+
+
+
+
+
+alter table child1 rename to child2, algorithm = copy;
+
+
+
+
+
+
+alter table child2 rename to child3, algorithm = inplace;
+
+
+
+
+
+
+drop table child3, parent3;

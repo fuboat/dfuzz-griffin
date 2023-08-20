@@ -1,0 +1,33 @@
+
+
+
+select * from performance_schema.innodb_redo_log_files;
+
+
+select * from performance_schema.innodb_redo_log_files
+  where file_name='foo';
+
+
+insert into performance_schema.innodb_redo_log_files
+  set file_name='
+      is_full='YES', consumer_level=0;
+
+
+update performance_schema.innodb_redo_log_files
+  set file_name='
+
+
+delete from performance_schema.innodb_redo_log_files;
+
+
+delete from performance_schema.innodb_redo_log_files
+  where file_name='
+
+
+LOCK TABLES performance_schema.innodb_redo_log_files READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.innodb_redo_log_files WRITE;
+UNLOCK TABLES;
+

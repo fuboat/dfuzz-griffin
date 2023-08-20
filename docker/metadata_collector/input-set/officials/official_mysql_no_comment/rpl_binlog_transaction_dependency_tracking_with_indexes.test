@@ -1,0 +1,316 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @save_replica_parallel_workers= @@GLOBAL.replica_parallel_workers;
+SET @@GLOBAL.replica_parallel_workers= 4;
+
+
+
+SET @save_binlog_transaction_dependency_tracking = @@GLOBAL.binlog_transaction_dependency_tracking;
+
+SET GLOBAL binlog_transaction_dependency_tracking = COMMIT_ORDER;
+SET GLOBAL binlog_transaction_dependency_tracking = WRITESET;
+
+
+
+
+
+
+
+while ($explicit_pk < 2)
+{
+
+  
+  
+  while ($nonnull < 2)
+  {
+
+    
+    
+    while ($unique < 2)
+    {
+
+      
+      
+      
+      while ($colcount < 3)
+      {
+
+        
+        
+        
+        if ($explicit_pk)
+        {
+          
+        }
+        if ($unique)
+        {
+          if ($nonnull)
+          {
+            
+          }
+        }
+
+        
+        
+        if ($explicit_pk == 0)
+        {
+          
+          
+        }
+        if ($explicit_pk == 1)
+        {
+          
+          
+        }
+        if ($nonnull == 0)
+        {
+          
+          
+        }
+        if ($nonnull == 1)
+        {
+          
+          
+        }
+        if ($unique == 0)
+        {
+          
+          
+        }
+        if ($unique == 1)
+        {
+          
+          
+        }
+        if ($colcount == 0)
+        {
+          
+          
+        }
+        if ($colcount == 1)
+        {
+          
+          
+        }
+        if ($colcount == 2)
+        {
+          
+          
+        }
+
+        
+        
+        
+
+        eval CREATE TABLE t1 ($first_column_def, b INT $not_null_def, c INT $not_null_def $second_index_def);
+        CREATE TABLE t2 (a INT PRIMARY KEY);
+
+        FLUSH LOGS;
+        
+
+        
+        INSERT INTO t1 VALUES (1, 1, 1);
+
+        
+        
+        
+
+        
+        BEGIN;
+        INSERT INTO t1 VALUES (2, 2, 2);
+        INSERT INTO t2 VALUES (1);
+        COMMIT;
+
+        
+        if ($pk)  { 
+        }
+        if (!$pk) { 
+        }
+        
+
+        
+        INSERT INTO t2 VALUES (3);
+        
+        DELETE FROM t1 WHERE a = 2;
+
+        
+        if ($pk)  { 
+        }
+        if (!$pk) { 
+        }
+        
+
+        
+        INSERT INTO t2 VALUES (5);
+        
+        UPDATE t1 SET b = 2, c = 2 WHERE a = 1;
+
+        
+        if ($pk) {
+          if ($unique)  { 
+          }
+          if (!$unique) { 
+          }
+        }
+        if (!$pk) { 
+        }
+        
+
+        if (!$nonnull)
+        {
+
+          
+          INSERT INTO t1 VALUES (3, NULL, 2);
+
+          
+          if ($pk)  { 
+          }
+          if (!$pk) { 
+          }
+          
+
+          
+          INSERT INTO t2 VALUES (8);
+          
+          INSERT INTO t1 VALUES (4, NULL, 2);
+
+          
+          if ($pk)  { 
+          }
+          if (!$pk) { 
+          }
+          
+
+          
+          INSERT INTO t2 VALUES (10);
+          
+          DELETE FROM t1 WHERE a = 3;
+
+          
+          if ($pk) {  
+          }
+          if (!$pk) { 
+          }
+          
+
+        }
+
+        DROP TABLE t1;
+        DROP TABLE t2;
+
+        
+       }
+       
+     }
+    
+  }
+  
+}
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_tracking= COMMIT_ORDER;
+SET @@GLOBAL.binlog_transaction_dependency_tracking= @save_binlog_transaction_dependency_tracking;
+
+
+
+SET @@GLOBAL.replica_parallel_workers= @save_replica_parallel_workers;
+
+
+

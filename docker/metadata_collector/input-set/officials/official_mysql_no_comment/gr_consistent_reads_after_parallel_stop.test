@@ -1,0 +1,135 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= 'AFTER';
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+CREATE TABLE t2 (c1 INT NOT NULL PRIMARY KEY);
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_wait_on_after_applier_prepare';
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES (1);
+INSERT INTO t2 VALUES (1);
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR signal.after_applier_prepare_waiting";
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_hold_stop_before_leave_the_group';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'now SIGNAL signal.after_applier_prepare_continue';
+SET @@GLOBAL.DEBUG= '-d,group_replication_wait_on_after_applier_prepare';
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.resume_stop_before_leave_the_group";
+SET @@GLOBAL.DEBUG= '-d,group_replication_hold_stop_before_leave_the_group';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= DEFAULT;
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+

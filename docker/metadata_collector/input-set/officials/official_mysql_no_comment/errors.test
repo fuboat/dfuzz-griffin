@@ -1,0 +1,283 @@
+
+
+
+
+
+
+SET sql_mode = 'PIPES_AS_CONCAT';
+CALL mtr.add_suppression("Plugin rewriter reported: " ||
+                         "'Some rules failed to load.'");
+
+CALL mtr.add_suppression("Plugin rewriter reported: " ||
+                         "'Wrong column count or names when loading rules.'");
+
+
+
+
+
+
+eval CREATE FUNCTION load_rewrite_rules RETURNS STRING SONAME '$REWRITER';
+
+
+SELECT load_rewrite_rules();
+DROP FUNCTION load_rewrite_rules;
+
+CREATE TABLE t1 ( c1 VARCHAR(10), c2 VARCHAR(10) );
+INSERT INTO t1 VALUES( 'abc', 'def' ), ( 'ghi', 'klm' ), ( 'nop', 'qrs' );
+
+CREATE TABLE t2( c1 VARCHAR(10) );
+INSERT INTO t2 VALUES ( 'tuv' ), ( 'wxy' );
+
+
+
+
+CREATE DATABASE query_rewrite;
+CREATE TABLE query_rewrite.rewrite_rules ( pattern INT, replacement INT );
+
+
+
+SELECT c1 FROM t1;
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+
+
+
+SELECT search_error_log( '[Error]', "%Plugin Rewriter reported: 'Wrong%" );
+SHOW STATUS LIKE 'Rewriter_number_reloads';
+
+
+
+
+
+CREATE DATABASE query_rewrite;
+CREATE TABLE query_rewrite.rewrite_rules ( enabled CHAR(1) DEFAULT 'Y' );
+
+
+
+
+
+SELECT search_error_log( '[Error]', "%Plugin Rewriter reported: 'Wrong%" );
+SHOW STATUS LIKE 'Rewriter_number_reloads';
+
+SELECT c1 FROM t1;
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+
+
+
+
+
+
+
+
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT c1 FROM test.t1 WHERE c1 = ?', 'SELECT c1 FROM test.t2 WHERE q c1 = ?' );
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+SELECT c1 FROM test.t1 WHERE c1 = 'abc';
+
+SELECT * FROM query_rewrite.rewrite_rules;
+
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT c1 FROM test.t1', 'SELECT * FROM test.t1' );
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+SELECT * FROM query_rewrite.rewrite_rules;
+
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT c1 FROM test.t1 WHERE dqdq c1 = ? OR c2 = ?',
+         'SELECT * FROM test.t1 WHERE c2 = ? OR c1 = ?' );
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+SELECT * FROM query_rewrite.rewrite_rules;
+
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT c1 FROM test.t1 WHERE c2 = ?', '' );
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+SELECT * FROM query_rewrite.rewrite_rules;
+
+DELETE FROM query_rewrite.rewrite_rules
+WHERE pattern = 'SELECT c1 FROM test.t1 WHERE c2 = ?';
+
+ALTER TABLE query_rewrite.rewrite_rules
+MODIFY COLUMN replacement VARCHAR(10000) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern )
+VALUES ( 'SELECT c1 FROM test.t1 WHERE c2 = ?' );
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+SELECT * FROM query_rewrite.rewrite_rules;
+
+DELETE FROM query_rewrite.rewrite_rules
+WHERE pattern = 'SELECT c1 FROM test.t1 WHERE c2 = ?';
+
+ALTER TABLE query_rewrite.rewrite_rules
+MODIFY COLUMN pattern VARCHAR(5000) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+
+INSERT INTO query_rewrite.rewrite_rules ( replacement )
+VALUES ( 'SELECT c1 FROM test.t1 WHERE c2 = ?' );
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+SELECT * FROM query_rewrite.rewrite_rules;
+
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES
+( 'SELECT * FROM test.t1 WHERE c1 = ?', 'SELECT * FROM test.t2 WHERE c2 = ? AND c1 = ?' );
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+SELECT * FROM test.t1 WHERE c1 = 'abc';
+
+SELECT * FROM query_rewrite.rewrite_rules;
+
+
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'SELECT "Fail, please", ?', 'SELECT 1 LIMIT ?' );
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SELECT * FROM query_rewrite.rewrite_rules;
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+SET @@global.rewriter_verbose = 2;
+
+
+SELECT 'Fail, please', 'a';
+
+
+SELECT c1 FROM test.t1;
+
+
+UPDATE query_rewrite.rewrite_rules
+SET replacement = 'SELECT c1 FROM test.t2 WHERE c1 = ?', enabled = 'YES'
+WHERE pattern = 'SELECT c1 FROM test.t1 WHERE c1 = ?';
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+
+SELECT c1 FROM test.t1 WHERE c1 = 'abc';
+SELECT c1 FROM test.t2 WHERE c1 = 'tuv';
+
+SELECT * FROM query_rewrite.rewrite_rules;
+
+
+SELECT c1 FROM test.t1;
+
+
+DELETE FROM query_rewrite.rewrite_rules WHERE pattern <> 'SELECT c1 FROM test.t1';
+DELETE FROM query_rewrite.rewrite_rules WHERE pattern IS NULL;
+DELETE FROM query_rewrite.rewrite_rules WHERE replacement IS NULL;
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+SHOW STATUS LIKE 'Rewriter_number_loaded_rules';
+SHOW STATUS LIKE 'Rewriter_number_reloads';
+
+
+SELECT c1 FROM t1 WHERE c1 = 'abc';
+
+
+SELECT c1 FROM test.t1;
+
+
+
+DELETE FROM query_rewrite.rewrite_rules;
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement )
+VALUES ( 'error', 'error' ),
+       ( 'select 1', 'select 2' );
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SELECT * FROM query_rewrite.rewrite_rules;
+
+SHOW STATUS LIKE 'Rewriter_reload_error';
+
+
+
+
+
+UPDATE performance_schema.setup_consumers
+SET enabled = 'NO'
+WHERE NAME = 'statements_digest';
+
+
+SELECT 1;
+
+PREPARE stmt1 FROM 'SELECT 1';
+EXECUTE stmt1;
+
+
+UPDATE performance_schema.setup_consumers
+SET enabled = 'YES'
+WHERE NAME = 'statements_digest';
+
+
+
+
+UNINSTALL PLUGIN rewriter;
+
+
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SELECT load_rewrite_rules();
+
+
+
+
+DROP TABLE t1, t2;

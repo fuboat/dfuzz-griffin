@@ -1,0 +1,114 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set @@SESSION.ndb_log_transaction_compression = ON;
+set @@GLOBAL.ndb_log_transaction_compression = ON;
+
+
+set @@SESSION.ndb_log_transaction_compression_level_zstd = 1;
+set @@GLOBAL.ndb_log_transaction_compression_level_zstd = 0;
+
+show variables like 'ndb_log_transaction_compression_level_zstd';
+set @@GLOBAL.ndb_log_transaction_compression_level_zstd = 23;
+
+show variables like 'ndb_log_transaction_compression_level_zstd';
+
+set @@GLOBAL.ndb_log_transaction_compression = DEFAULT;
+set @@GLOBAL.ndb_log_transaction_compression_level_zstd = DEFAULT;
+
+
+
+
+
+
+show variables like 'ndb_log_bin';
+show variables like 'ndb_log_transaction_compression';
+show variables like 'ndb_log_transaction_compression_level_zstd';
+
+
+create table t1 (a int) engine=ndb;
+insert into t1 values (1);
+insert into t1 select a+1 from t1;
+insert into t1 select a+2 from t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set global ndb_log_transaction_compression = ON;
+show global variables like 'ndb_log_transaction_compression';
+
+insert into t1 select a+4 from t1;
+
+
+
+show binlog events;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set global ndb_log_transaction_compression = OFF;
+show global variables like 'ndb_log_transaction_compression';
+
+insert into t1 select a+8 from t1;
+
+
+
+show binlog events;
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+TRUNCATE performance_schema.binary_log_transaction_compression_stats;
+drop table t1;
+

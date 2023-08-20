@@ -1,0 +1,26 @@
+
+
+
+
+
+
+
+
+
+create table t1(
+  a int primary key,
+  b int
+) engine=ndb;
+insert into t1 values (1,1);
+
+
+
+set global debug='+d,ndb_get_metadata_fail';
+
+
+
+alter table t1 add unique(b);
+
+set global debug='';
+
+drop table t1;

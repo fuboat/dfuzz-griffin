@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Cannot find a free slot for an undo log");
+
+set @old_innodb_trx_rseg_n_slots_debug = @@innodb_trx_rseg_n_slots_debug;
+set global innodb_trx_rseg_n_slots_debug = 5;
+
+
+set @old_innodb_rollback_segments = @@innodb_rollback_segments;
+set global innodb_rollback_segments=1;
+
+show variables like "max_connections";
+show variables like "innodb_thread_concurrency";
+show variables like "innodb_file_per_table";
+show variables like "innodb_rollback_segments";
+show variables like "innodb_trx_rseg_n_slots_debug";
+
+
+drop database if exists mysqltest;
+
+
+create database mysqltest;
+CREATE TABLE mysqltest.transtable (id int unsigned NOT NULL PRIMARY KEY, val int DEFAULT 0) ENGINE=InnoDB;
+
+
+
+
+
+let $c = 5;
+while ($c)
+{
+  eval INSERT INTO mysqltest.transtable (id) VALUES ($c);
+  dec $c;
+}
+
+let $c = 10;
+while ($c)
+{
+  
+  connect (con$c,localhost,root,,);
+  dec $c;
+}
+
+
+select count(*) from information_schema.processlist;
+
+
+
+
+
+
+
+
+
+
+let $c = 10;
+while ($c > 5)
+{
+  connection con$c;
+  START TRANSACTION;
+  eval INSERT INTO mysqltest.transtable (id) VALUES ($c);
+  dec $c;
+}
+
+while ($c)
+{
+  connection con$c;
+  START TRANSACTION;
+  eval UPDATE mysqltest.transtable SET val = 1 WHERE id = 6 - $c;
+  dec $c;
+}
+
+
+connection default;
+
+
+CREATE TABLE mysqltest.testtable (id int unsigned not null primary key) ENGINE=InnoDB;
+
+select count(*) from information_schema.processlist;
+
+
+let $c = 10;
+while ($c)
+{
+  connection con$c;
+  ROLLBACK;
+  dec $c;
+}
+
+
+connection default;
+select count(*) from information_schema.processlist;
+
+
+let $c = 10;
+while ($c)
+{
+  disconnect con$c;
+  dec $c;
+}
+
+
+
+
+
+drop database mysqltest;
+
+set global innodb_rollback_segments = @old_innodb_rollback_segments;
+
+
+set global innodb_trx_rseg_n_slots_debug = @old_innodb_trx_rseg_n_slots_debug;
+

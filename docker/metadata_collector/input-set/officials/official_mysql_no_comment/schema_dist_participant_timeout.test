@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select @@ndb_schema_dist_timeout;
+
+
+
+set @@ndb_schema_dist_timeout = 120;
+
+
+
+
+
+CREATE TABLE t1(
+  a int primary key
+) engine = NDB;
+
+
+connection mysqld6;
+set GLOBAL debug="+d,ndb_schema_op_start_timeout";
+
+
+connection mysqld1;
+call mtr.add_suppression("Schema dist coordinator detected timeout");
+
+
+
+ALTER TABLE t1 ALGORITHM=copy, ADD COLUMN b int;
+
+
+connection mysqld6;
+set GLOBAL debug="-d,ndb_schema_op_start_timeout";
+
+
+connection mysqld2;
+SELECT * FROM t1;
+
+DROP TABLE t1;

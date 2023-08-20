@@ -1,0 +1,119 @@
+
+
+
+
+
+
+
+
+
+
+select @@global.innodb_log_compressed_pages into @save_innodb_log_compressed_pages;
+SET @@global.innodb_log_compressed_pages=1;
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+
+
+SELECT * FROM information_schema.innodb_cmp_per_index_reset;
+
+
+
+
+SELECT * FROM information_schema.innodb_cmp_per_index;
+
+
+CREATE TABLE t (
+	a INT,
+	b VARCHAR(512),
+	c VARCHAR(16),
+	PRIMARY KEY (a),
+	INDEX (b(512)),
+	INDEX (c(16))
+) charset latin1 ENGINE=INNODB KEY_BLOCK_SIZE=2;
+
+SELECT
+database_name,
+table_name,
+index_name,
+compress_ops,
+compress_ops_ok,
+uncompress_ops
+FROM information_schema.innodb_cmp_per_index
+ORDER BY 1, 2, 3;
+
+
+BEGIN;
+
+let $i=128;
+while ($i)
+{
+	
+	dec $i;
+}
+
+COMMIT;
+
+ALTER TABLE t DROP INDEX c;
+
+CREATE USER 'tuser01'@'localhost' IDENTIFIED BY 'cDJvI9s_Uq';
+FLUSH PRIVILEGES;
+
+
+
+
+
+SELECT * FROM information_schema.innodb_cmp_per_index;
+
+
+
+
+DROP USER 'tuser01'@'localhost';
+
+SELECT
+database_name,
+table_name,
+index_name,
+CASE WHEN compress_ops=47 and @@innodb_compression_level IN (4,8,9) THEN 65
+ELSE compress_ops END as compress_ops,
+CASE WHEN compress_ops_ok=47 and @@innodb_compression_level IN (4,8,9) THEN 65
+ELSE compress_ops_ok END as compress_ops_ok,
+uncompress_ops
+FROM information_schema.innodb_cmp_per_index
+ORDER BY 1, 2, 3;
+
+SET GLOBAL innodb_log_compressed_pages=@save_innodb_log_compressed_pages;
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_cmp_per_index_enabled=ON;
+
+
+CREATE TABLE tmp_table SELECT * FROM t;
+
+SELECT
+database_name,
+table_name,
+index_name,
+compress_ops,
+compress_ops_ok,
+CASE WHEN uncompress_ops=6 and @@innodb_compression_level IN (4,8,9) THEN 9
+ELSE uncompress_ops END as uncompress_ops
+FROM information_schema.innodb_cmp_per_index
+ORDER BY 1, 2, 3;
+
+DROP TABLE tmp_table;
+
+
+
+DROP TABLE t;
+
+SET GLOBAL innodb_cmp_per_index_enabled=default;

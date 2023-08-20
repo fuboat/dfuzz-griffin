@@ -1,0 +1,246 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import kill_and_restart.macro;
+import assert_notices.macro;
+import assert_status_variable.macro;
+
+env %MYSQLADMIN% MYSQLADMIN;
+env %MASTER_MYPORT% MASTER_MYPORT;
+
+echo;
+echo 
+echo 
+callmacro Expect_restart_mysqld_instance	1;
+
+repeat 10	%SESSION_ID%;
+newsession session_%SESSION_ID%	x_root;
+endrepeat;
+
+
+echo;
+echo 
+echo 
+system %MYSQLADMIN% -P %MASTER_MYPORT% 
+
+varlet %ER_SERVER_SHUTDOWN% 1053;
+
+repeat 10	%SESSION_ID%;
+echo session_%SESSION_ID%;
+setsession session_%SESSION_ID%;
+callmacro Assert_notice_warning	ERROR	%ER_SERVER_SHUTDOWN%;
+recvuntildisc show-received keep-session;
+reconnect;
+
+
+setsession;
+callmacro Assert_notice_warning	ERROR	%ER_SERVER_SHUTDOWN%;
+recvuntildisc show-received keep-session;
+echo 
+reconnect;
+
+
+echo;
+echo 
+echo 
+
+callmacro Assert_status_variable	Mysqlx_notice_warning_sent	0;
+callmacro Assert_global_status_variable	Mysqlx_notice_warning_sent	0;
+
+echo;
+echo 
+echo 
+
+callmacro Assert_client_message_count Mysqlx.Notice.Warning	==	1;
+
+EOF
+
+
+import kill_and_restart.macro;
+import assert_notices.macro;
+import assert_status_variable.macro;
+
+env %MYSQLADMIN% MYSQLADMIN;
+env %MASTER_MYPORT% MASTER_MYPORT;
+
+echo;
+echo 
+echo 
+CREATE TABLE test.some_table(some_column int);
+
+
+DELIMITER //
+CREATE PROCEDURE test.loop_in_sp()
+BEGIN
+  REPEAT
+    SET @A=1;
+  UNTIL FALSE END REPEAT;
+END
+//
+DELIMITER ;
+
+
+newsession session_WRITE_LOCK	x_root;
+LOCK TABLE test.some_table WRITE;
+
+newsession session_READ_LOCK	x_root;
+stmtsql SELECT * FROM test.some_table;
+
+newsession session_SLEEP	x_root;
+stmtsql SELECT SLEEP(10000);
+
+newsession session_SP	x_root;
+stmtsql CALL test.loop_in_sp();
+
+setsession;
+quiet;
+wait_for 2	SELECT count(*) FROM information_schema.processlist WHERE (state like "Waiting%" or  state like "User sleep%") and user = "x_root";
+noquiet;
+
+echo;
+echo 
+echo 
+setsession;
+callmacro Expect_restart_mysqld_instance	1;
+system %MYSQLADMIN% -P %MASTER_MYPORT% 
+
+
+echo;
+echo 
+echo 
+varlet %ER_SERVER_SHUTDOWN% 1053;
+
+setsession session_WRITE_LOCK;
+callmacro Assert_notice_warning	ERROR	%ER_SERVER_SHUTDOWN%;
+recvuntildisc show-received keep-session;
+reconnect;
+
+
+echo;
+echo 
+echo 
+
+setsession session_READ_LOCK;
+expecterror ER_QUERY_INTERRUPTED,ER_SUCCESS;
+recvresult be-quiet;
+recvuntildisc show-received keep-session;
+reconnect;
+
+
+echo;
+echo 
+echo 
+
+setsession session_SLEEP;
+recvresult;
+callmacro Assert_notice_warning	ERROR	%ER_SERVER_SHUTDOWN%;
+recvuntildisc show-received keep-session;
+reconnect;
+
+
+echo;
+echo 
+echo 
+
+setsession session_SP;
+recvtype Mysqlx.Error code %ER_SERVER_SHUTDOWN%;
+callmacro Assert_notice_warning	ERROR	%ER_SERVER_SHUTDOWN%;
+recvuntildisc show-received keep-session;
+reconnect;
+
+EOF
+
+
+
+import kill_and_restart.macro;
+import assert_notices.macro;
+
+env %MYSQLADMIN% MYSQLADMIN;
+env %MASTER_MYPORT% MASTER_MYPORT;
+
+echo;
+echo 
+echo 
+
+echo;
+echo 
+echo 
+
+repeat 10	%SESSION_ID%;
+newsession session_%SESSION_ID%	-;
+
+recvtype Mysqlx.Notice.Frame type 5;
+endrepeat;
+
+
+echo;
+echo 
+echo 
+setsession;
+callmacro Expect_restart_mysqld_instance	1;
+system %MYSQLADMIN% -P %MASTER_MYPORT% 
+
+
+echo;
+echo 
+echo 
+
+repeat 10	%SESSION_ID%;
+setsession session_%SESSION_ID%;
+echo 
+recvuntildisc show-received keep-session;
+reconnect;
+endrepeat;
+
+setsession;
+varlet %ER_SERVER_SHUTDOWN% 1053;
+callmacro Assert_notice_warning	ERROR	%ER_SERVER_SHUTDOWN%;
+recvuntildisc show-received keep-session;
+echo 
+reconnect;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE test.some_table;
+DROP PROCEDURE test.loop_in_sp;
+

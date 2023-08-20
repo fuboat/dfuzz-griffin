@@ -1,0 +1,80 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL rpl_semi_sync_source_enabled = 1;
+SET GLOBAL rpl_semi_sync_source_timeout = 10000;
+
+
+
+
+eval INSTALL PLUGIN rpl_semi_sync_replica SONAME '$SEMISYNC_REPLICA_PLUGIN';
+SET GLOBAL rpl_semi_sync_replica_enabled = 1;
+
+
+
+CREATE DATABASE db1;
+USE db1;
+CREATE TABLE t1(id int, number int);
+CREATE TABLE t2 like t1;
+
+
+
+INSERT INTO t1 values (1, 2);
+INSERT INTO t2 values (2, 1);
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+DROP DATABASE db1;
+
+CALL mtr.add_suppression("Got an error reading communication packets*");
+
+
+
+SET GLOBAL rpl_semi_sync_replica_enabled = OFF;
+
+UNINSTALL PLUGIN rpl_semi_sync_replica;
+
+
+SET GLOBAL rpl_semi_sync_source_enabled = OFF;
+UNINSTALL PLUGIN rpl_semi_sync_source;
+
+
+
+

@@ -1,0 +1,374 @@
+
+
+
+
+
+reset master;
+
+reset master;
+
+
+
+
+
+
+
+
+
+create database mysqltest;
+
+
+
+use mysqltest;
+create table t1 (a int primary key) engine=ndb;
+
+
+create table t2 (a int primary key) engine=ndb;
+
+
+
+
+
+
+
+reset master;
+
+reset master;
+
+
+alter table t2 add column (b int);
+
+
+
+
+
+
+reset master;
+
+reset master;
+
+
+ALTER DATABASE mysqltest CHARACTER SET latin1;
+
+
+
+
+
+
+drop table mysqltest.t1;
+
+
+
+reset master;
+
+reset master;
+
+
+use test;
+insert into t2 values (1,2);
+drop database mysqltest;
+create table t1 (a int primary key) engine=ndb;
+
+
+
+
+
+drop table t2;
+
+
+
+reset master;
+
+reset master;
+
+
+CREATE LOGFILE GROUP lg1
+ADD UNDOFILE 'undofile.dat'
+INITIAL_SIZE 16M
+UNDO_BUFFER_SIZE = 1M
+ENGINE=NDB;
+
+ALTER LOGFILE GROUP lg1
+ADD UNDOFILE 'undofile02.dat'
+INITIAL_SIZE = 4M 
+ENGINE=NDB;
+
+CREATE TABLESPACE ts1
+ADD DATAFILE 'datafile.dat'
+USE LOGFILE GROUP lg1
+INITIAL_SIZE 12M
+ENGINE NDB;
+
+ALTER TABLESPACE ts1
+ADD DATAFILE 'datafile02.dat'
+INITIAL_SIZE = 4M;
+
+ALTER TABLESPACE ts1 
+DROP DATAFILE 'datafile.dat';
+
+ALTER TABLESPACE ts1
+DROP DATAFILE 'datafile02.dat';
+
+DROP TABLESPACE ts1;
+
+DROP LOGFILE GROUP lg1 
+ENGINE =NDB;
+
+
+
+
+drop table t1;
+
+
+
+
+
+
+reset master;
+show tables;
+
+reset master;
+show tables;
+
+
+create table t1 (a int key) engine=ndb;
+create table t2 (a int key) engine=ndb;
+create table t3 (a int key) engine=ndb;
+rename table t3 to t4, t2 to t3, t1 to t2, t4 to t1;
+
+
+
+drop table t1;
+drop table t2;
+drop table t3;
+
+
+
+
+
+
+reset master;
+show tables;
+
+reset master;
+show tables;
+
+
+create table t1 (a int key) engine=ndb;
+insert into t1 values(1);
+rename table t1 to t2;
+insert into t2 values(2);
+
+
+
+
+drop table t2;
+
+
+
+
+
+
+
+
+
+reset master;
+
+reset master;
+
+
+
+
+
+
+
+
+
+
+disable_query_log;
+if ($have_debug)
+{
+  
+  set @save_debug= @@global.debug;
+  set global debug='+d,ndb_binlog_injector_yield_before_schema_pollEvent';
+}
+enable_query_log;
+
+
+use test;
+
+
+
+let $i=5;
+while ($i)
+{
+  create database mysqltest;
+  create table t1 (a int primary key) engine=ndb;
+  insert into t1 values (1);
+  drop database mysqltest;
+  drop table t1;
+  dec $i;
+}
+
+create table dummy (dummyk int primary key) engine = ndb;
+
+
+disable_query_log;
+if ($have_debug)
+{
+  set global debug= @save_debug;
+}
+enable_query_log;
+
+
+
+
+drop table dummy;
+
+
+
+
+
+
+
+
+
+connection server1;
+
+
+
+CREATE TABLE progress(
+  cnt int, stop_flag int
+) ENGINE NDB;
+
+
+
+
+
+
+
+disable_query_log;
+delimiter %;
+create procedure p1()
+begin
+  declare done int default 0;
+  repeat
+    UPDATE progress set cnt=cnt+1;
+    COMMIT;
+    CREATE LOGFILE GROUP lg_1
+      ADD UNDOFILE 'undo_1.dat'
+      INITIAL_SIZE 4M
+      UNDO_BUFFER_SIZE 2M
+      ENGINE NDB;
+    UPDATE progress set cnt=cnt+1;
+    COMMIT;
+    DROP LOGFILE GROUP lg_1 ENGINE NDB;
+    SELECT stop_flag INTO done FROM progress;
+  until done end repeat;
+end%
+delimiter ;%
+enable_query_log;
+
+
+insert into progress value(0,0);
+
+
+send call p1();
+
+connection server2;
+let $1 = 4;
+while ($1)
+{
+  
+  
+  
+  call mtr.add_suppression("mysqld startup An incident event has been written");
+
+  
+  let $mysqld_name=mysqld.2.1;
+  
+
+  
+  let $initial_cnt = `select cnt from progress`;
+  let $progress_cnt = $initial_cnt;
+
+  let $max_wait = 10;
+  while ($progress_cnt == $initial_cnt)
+  {
+    sleep 1;
+    dec $max_wait;
+    if ($max_wait == 0)
+    {
+      die Schema distribution timed out without progress;
+    }
+    let $progress_cnt = `select cnt from progress`;
+  }
+  dec $1;
+}
+
+
+update progress set stop_flag=1;
+
+connection server1;
+
+
+reap;
+
+
+drop procedure p1;
+drop table progress;
+
+
+
+
+
+
+
+
+
+
+
+
+reset master;
+show tables;
+
+reset master;
+show tables;
+
+
+
+CREATE TABLE t1 (
+  a int,
+  b int
+) ENGINE NDB;
+
+INSERT INTO t1 VALUES (1, NULL);
+
+
+
+
+
+
+
+
+CREATE TABLE t2 (
+  a int,
+  b int not null
+) ENGINE NDB
+AS SELECT * FROM t1;
+
+
+
+SELECT * FROM t2;
+
+
+
+
+
+
+SELECT * FROM t2;
+
+
+
+
+DROP TABLE t1;

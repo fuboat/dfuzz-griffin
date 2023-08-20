@@ -1,0 +1,173 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Hostname .* does not resolve to");
+call mtr.add_suppression("IP address .* could not be resolved");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(a int primary key, b varchar(10));
+CREATE USER root@10.0.2.1;
+GRANT ALL ON *.* TO root@10.0.2.1;
+CREATE USER root@10.0.1.1;
+GRANT ALL ON *.* TO root@10.0.1.1;
+
+
+INSERT INTO t1 VALUES (1, 'abc');
+
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+SELECT network_namespace AS master_network_namespace FROM performance_schema.replication_connection_configuration;
+SELECT Network_namespace FROM mysql.slave_master_info;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (3, 'ghi');
+
+
+
+
+
+
+
+
+
+if ( `SELECT @@GLOBAL.GTID_MODE = "OFF"` )
+{
+ 
+}
+
+
+
+
+
+
+
+
+SELECT network_namespace AS master_network_namespace FROM performance_schema.replication_connection_configuration;
+SELECT Network_namespace FROM mysql.slave_master_info;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ( `SELECT @@GLOBAL.GTID_MODE = "OFF"` )
+{
+ 
+}
+
+
+
+
+
+
+INSERT INTO t1 VALUES (5, 'mno');
+
+
+
+SELECT network_namespace AS master_network_namespace FROM performance_schema.replication_connection_configuration;
+SELECT Network_namespace FROM mysql.slave_master_info;
+
+
+
+
+
+
+
+
+
+connection master;
+DROP USER root@10.0.2.1;
+DROP USER root@10.0.1.1;
+DROP TABLE t1;
+
+
+

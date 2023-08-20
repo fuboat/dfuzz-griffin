@@ -1,0 +1,122 @@
+
+
+
+
+
+
+drop table if exists test.t1;
+
+reset master;
+
+
+create table test.t1(a int);
+drop table test.t1;
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+
+
+
+
+select ID from INFORMATION_SCHEMA.PROCESSLIST
+  where COMMAND = "Binlog Dump"
+  into @master_dump_pid;
+
+select COMMAND, STATE
+  from INFORMATION_SCHEMA.PROCESSLIST
+  where ID = @master_dump_pid;
+
+
+select NAME, TYPE, PROCESSLIST_COMMAND, PROCESSLIST_STATE
+  from performance_schema.threads
+  where PROCESSLIST_ID = @master_dump_pid;
+
+select THREAD_ID from performance_schema.threads
+  where PROCESSLIST_ID = @master_dump_pid
+  into @master_dump_tid;
+
+
+select VARIABLE_NAME,
+  IF (VARIABLE_VALUE = @master_dump_pid, "same", "different") as 'test'
+  from performance_schema.variables_by_thread
+  where VARIABLE_NAME = 'pseudo_thread_id' and THREAD_ID = @master_dump_tid;
+
+
+select VARIABLE_NAME, VARIABLE_VALUE
+  from performance_schema.status_by_thread
+  where VARIABLE_NAME = 'Compression_level' and THREAD_ID = @master_dump_tid;
+
+sync_slave_with_master;
+
+
+
+
+select ID from INFORMATION_SCHEMA.PROCESSLIST
+  where STATE like "Waiting for source to send event%"
+  into @slave_io_pid;
+
+select COMMAND, STATE
+  from INFORMATION_SCHEMA.PROCESSLIST
+  where ID = @slave_io_pid;
+
+
+select NAME, TYPE, PROCESSLIST_COMMAND, PROCESSLIST_STATE
+  from performance_schema.threads
+  where PROCESSLIST_ID = @slave_io_pid;
+
+select THREAD_ID from performance_schema.threads
+  where PROCESSLIST_ID = @slave_io_pid
+  into @slave_io_tid;
+
+
+select VARIABLE_NAME,
+  IF (VARIABLE_VALUE = @slave_io_pid, "same", "different") as 'test'
+  from performance_schema.variables_by_thread
+  where VARIABLE_NAME = 'pseudo_thread_id' and THREAD_ID = @slave_io_tid;
+
+
+select VARIABLE_NAME, VARIABLE_VALUE
+  from performance_schema.status_by_thread
+  where VARIABLE_NAME = 'Compression_level' and THREAD_ID = @slave_io_tid;
+
+
+
+select ID from INFORMATION_SCHEMA.PROCESSLIST
+  where STATE like "Replica has read all relay log%"
+  into @slave_sql_pid;
+
+select COMMAND, STATE
+  from INFORMATION_SCHEMA.PROCESSLIST
+  where ID = @slave_sql_pid;
+
+
+select NAME, TYPE, PROCESSLIST_COMMAND, PROCESSLIST_STATE
+  from performance_schema.threads
+  where PROCESSLIST_ID = @slave_sql_pid;
+
+select THREAD_ID from performance_schema.threads
+  where PROCESSLIST_ID = @slave_sql_pid
+  into @slave_sql_tid;
+
+
+select VARIABLE_NAME,
+  IF (VARIABLE_VALUE = @slave_sql_pid, "same", "different") as 'test'
+  from performance_schema.variables_by_thread
+  where VARIABLE_NAME = 'pseudo_thread_id' and THREAD_ID = @slave_sql_tid;
+
+
+select VARIABLE_NAME, VARIABLE_VALUE
+  from performance_schema.status_by_thread
+  where VARIABLE_NAME = 'Compression_level' and THREAD_ID = @slave_sql_tid;
+
+
+

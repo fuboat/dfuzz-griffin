@@ -1,0 +1,152 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_max_prepared_stmt_count = @@global.max_prepared_stmt_count;
+
+
+
+
+
+
+
+SET GLOBAL max_prepared_stmt_count=2;
+
+
+PREPARE stmt  from "SELECT * FROM information_schema.CHARACTER_SETS C";
+PREPARE stmt1 from "SELECT * FROM information_schema.CHARACTER_SETS C";
+
+PREPARE stmt2 from "SELECT * FROM information_schema.CHARACTER_SETS C";
+
+
+SHOW STATUS like 'Prepared_stmt_count';
+
+
+
+
+
+
+
+
+SET GLOBAL max_prepared_stmt_count=0;
+
+
+PREPARE stmt3  from "SELECT * FROM information_schema.CHARACTER_SETS C";
+
+
+SHOW STATUS like 'Prepared_stmt_count';
+
+
+
+PREPARE stmt  from "SELECT * FROM information_schema.CHARACTER_SETS C";
+
+
+SHOW STATUS like 'Prepared_stmt_count';
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW STATUS like 'Prepared_stmt_count';
+SET GLOBAL max_prepared_stmt_count=4;
+PREPARE stmt from "SELECT * FROM information_schema.CHARACTER_SETS C";
+PREPARE stmt1 from "SELECT * FROM information_schema.CHARACTER_SETS C";
+PREPARE stmt2 from "SELECT * FROM information_schema.CHARACTER_SETS C";
+PREPARE stmt3 from "SELECT * FROM information_schema.CHARACTER_SETS C";
+
+SHOW STATUS LIKE 'Prepared_stmt_count';
+
+
+
+
+
+
+
+
+
+
+
+PREPARE stmt from "SELECT * FROM information_schema.CHARACTER_SETS C";
+PREPARE stmt1 from "SELECT * FROM information_schema.CHARACTER_SETS C";
+PREPARE stmt2 from "SELECT * FROM information_schema.CHARACTER_SETS C";
+
+
+SET GLOBAL max_prepared_stmt_count=3;
+
+
+
+PREPARE stmt5 from "SELECT * FROM information_schema.CHARACTER_SETS C";
+
+
+SHOW STATUS LIKE 'Prepared_stmt_count';
+
+
+
+
+
+
+
+
+SET GLOBAL max_prepared_stmt_count=3;
+
+
+
+DROP PROCEDURE  IF EXISTS  sp_checkstmts;
+
+DELIMITER //;
+
+CREATE PROCEDURE sp_checkstmts ()
+BEGIN
+PREPARE newstmt from "SELECT * FROM information_schema.CHARACTER_SETS C";
+END //
+
+DELIMITER ;//
+
+
+CALL sp_checkstmts();
+
+
+
+
+
+
+DROP PREPARE stmt;
+DROP PREPARE stmt1;
+DROP PREPARE stmt2;
+DROP PREPARE stmt3;
+
+DROP PROCEDURE sp_checkstmts;
+
+SET @@global.max_prepared_stmt_count = @global_max_prepared_stmt_count;

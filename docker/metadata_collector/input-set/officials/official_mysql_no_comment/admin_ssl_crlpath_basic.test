@@ -1,0 +1,74 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_crlpath);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.admin_ssl_crlpath=1;
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_crlpath);
+
+
+
+
+
+
+
+
+
+
+SELECT VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='admin_ssl_crlpath';
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_crlpath);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='admin_ssl_crlpath';
+
+
+
+
+
+
+
+
+SELECT @@admin_ssl_crlpath = @@GLOBAL.admin_ssl_crlpath;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@admin_ssl_crlpath);
+
+
+
+SELECT COUNT(@@local.admin_ssl_crlpath);
+
+
+
+SELECT COUNT(@@SESSION.admin_ssl_crlpath);
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_crlpath);
+
+
+
+SET admin_ssl_crlpath = @@GLOBAL.admin_ssl_crlpath;
+

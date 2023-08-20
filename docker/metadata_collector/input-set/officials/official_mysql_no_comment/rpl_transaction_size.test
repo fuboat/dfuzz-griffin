@@ -1,0 +1,197 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT AUTO_INCREMENT PRIMARY KEY, c2 LONGTEXT);
+
+
+while ($transactions)
+{
+  
+  BEGIN;
+  while ($inserts)
+  {
+    
+    
+    if ($transactions == 1)
+    {
+      if ($inserts == 1)
+      {
+        
+      }
+    }
+    
+    
+  }
+  COMMIT;
+  
+}
+
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t2 (c1 INT AUTO_INCREMENT PRIMARY KEY, c2 TEXT);
+
+
+while ($transactions)
+{
+  
+  
+  
+  BEGIN;
+  while ($inserts_before_savepoint)
+  {
+    
+    
+    
+  }
+  SAVEPOINT `a`;
+  while ($inserts_after_savepoint)
+  {
+    
+    
+    
+  }
+  ROLLBACK TO SAVEPOINT `a`;
+  while ($inserts_after_rollback)
+  {
+    
+    
+    
+  }
+  COMMIT;
+  
+}
+
+DROP TABLE t2;
+
+
+
+
+
+
+
+
+
+DELIMITER $$;
+CREATE PROCEDURE dml(X INT)
+     BEGIN
+     WHILE X>0 do
+     INSERT INTO t3 VALUES (X);
+     SET X=X-1;
+     END WHILE;
+     DROP TABLE t3;
+     END$$
+DELIMITER ;$$
+
+
+CREATE TABLE t3 (a int);
+CREATE DATABASE db1;
+CREATE TABLE db1.t4 (c1 INT AUTO_INCREMENT PRIMARY KEY, c2 TEXT);
+
+
+
+
+
+
+
+
+while ($transactions)
+{
+  
+  BEGIN;
+  while ($inserts)
+  {
+    
+    
+    
+  }
+  COMMIT;
+  
+}
+
+DROP DATABASE db1;
+
+
+
+DROP PROCEDURE dml;
+
+
+
+
+
+
+CREATE TABLE t5 (a int);
+CREATE TABLE t6 (a int);
+
+DELIMITER $$;
+
+CREATE TRIGGER tr_1 BEFORE INSERT ON t5 FOR EACH ROW
+BEGIN
+INSERT INTO t6 VALUES (1);
+END$$
+
+DELIMITER ;$$
+
+
+
+
+while ($transactions)
+{
+  
+  
+}
+
+
+DROP TABLE t5;
+DROP TABLE t6;
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,89 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO IGNORE_SERVER_IDS=(1,2,3);
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST='dummy', IGNORE_SERVER_IDS=(1) FOR CHANNEL 'ch1';
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION=0 FOR CHANNEL '';
+SET @@global.gtid_mode=ON_PERMISSIVE;
+SET @@global.gtid_mode=OFF_PERMISSIVE;
+SET @@global.gtid_mode=OFF;
+SET @@global.gtid_mode=OFF_PERMISSIVE;
+SET @@global.gtid_mode=ON_PERMISSIVE;
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION=1 FOR CHANNEL '';
+
+
+
+
+
+SET @@global.gtid_mode=ON;
+
+
+
+SET @@global.gtid_mode=ON;
+
+
+
+CHANGE REPLICATION SOURCE TO IGNORE_SERVER_IDS=() FOR CHANNEL '';
+
+
+RESET SLAVE ALL FOR CHANNEL 'ch1';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT);
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

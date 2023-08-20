@@ -1,0 +1,93 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+
+
+SET @restore_replica_net_timeout=@@global.replica_net_timeout;
+
+
+
+SET @@global.replica_net_timeout=20;
+
+
+
+
+
+
+
+
+
+
+
+let $wait_timeout= 60;
+let $show_statement= SHOW SLAVE HOSTS;
+let $field= Slave_UUID;
+let $condition= = '$server1_uuid';
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+
+
+
+
+
+let $wait_timeout= 60;
+let $wait_for_all= 1;
+let $show_statement= SHOW SLAVE HOSTS;
+let $field= Host;
+let $condition= = 'No such row';
+
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+
+
+
+
+
+SET @@global.replica_net_timeout=@restore_replica_net_timeout;
+DROP TABLE t1;
+
+

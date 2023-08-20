@@ -1,0 +1,52 @@
+SELECT COUNT(@@GLOBAL.innodb_doublewrite_batch_size);
+
+
+
+
+SET @@GLOBAL.innodb_doublewrite_batch_size=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_doublewrite_batch_size);
+
+
+
+
+SELECT @@GLOBAL.innodb_doublewrite_batch_size = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_doublewrite_batch_size';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_doublewrite_batch_size);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_doublewrite_batch_size';
+
+
+
+SELECT @@innodb_doublewrite_batch_size = @@GLOBAL.innodb_doublewrite_pages;
+
+
+
+SELECT COUNT(@@innodb_doublewrite_batch_size);
+
+
+
+SELECT COUNT(@@local.innodb_doublewrite_batch_size);
+
+
+
+SELECT COUNT(@@SESSION.innodb_doublewrite_batch_size);
+
+
+SELECT COUNT(@@GLOBAL.innodb_doublewrite_batch_size);
+
+
+
+SELECT innodb_doublewrite_batch_size;
+
+
+

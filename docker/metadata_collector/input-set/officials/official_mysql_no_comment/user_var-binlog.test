@@ -1,0 +1,26 @@
+
+
+
+
+
+create table t1 (a varchar(50));
+reset master;
+SET TIMESTAMP=10000;
+SET @`a b`='hello';
+INSERT INTO t1 VALUES(@`a b`);
+set @var1= "';aaa";
+SET @var2=char(ascii('a'));
+insert into t1 values (@var1),(@var2);
+source include/show_binlog_events.inc;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+flush logs;
+
+
+drop table t1;
+
+
+

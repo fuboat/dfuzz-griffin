@@ -1,0 +1,37 @@
+
+
+select @@global.performance_schema_show_processlist into @save_processlist;
+set @@global.performance_schema_show_processlist = 'on';
+
+
+select * from performance_schema.processlist
+  where user like 'event_scheduler';
+
+select * from performance_schema.processlist
+  where user = 'FOO';
+
+
+
+insert into performance_schema.processlist
+  values (12, 'foo', 'bar', 'test', null, 1000, 'state', 'info');
+
+
+update performance_schema.processlist
+  set id=12, user='foo';
+
+
+delete from performance_schema.processlist
+  where id <> 99;
+
+
+delete from performance_schema.processlist;
+
+
+LOCK TABLES performance_schema.processlist READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.processlist WRITE;
+UNLOCK TABLES;
+
+set @@global.performance_schema_show_processlist = @save_processlist;

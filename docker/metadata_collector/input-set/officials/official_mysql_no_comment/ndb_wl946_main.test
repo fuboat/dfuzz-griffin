@@ -1,0 +1,258 @@
+
+
+
+
+drop table if exists t1, t1sum;
+
+
+select @@session.time_zone;
+set time_zone = '+00:00';
+select @@session.time_zone;
+
+
+create table t1sum (
+  pk int primary key,
+  cnt int unsigned not null,
+  crc bigint unsigned
+) engine=myisam;
+
+
+
+
+
+
+
+
+show create table t1;
+
+
+
+
+
+insert into t1(a) values (0);
+select * from t1;
+delete from t1;
+
+
+load data local infile 'suite/ndb/data/wl946_main3.dat'
+  into table t1 fields terminated by ',' lines terminated by '\n';
+
+
+select count(*), sum(crc32(concat(a,b,c,d,e,f))) from t1;
+
+
+
+
+select * from t1 where b = '2011';
+select * from t1 where c = '2007-12-01';
+select * from t1 where d = '-13:38:50.785';
+select * from t1 where e = '8321-12-27 21:08:47.878';
+select * from t1 where f = '1979-12-28 20:02:06.999';
+
+
+
+alter table t1 engine=myisam;
+show create table t1;
+select count(*), sum(crc32(concat(a,b,c,d,e,f))) from t1;
+select * from t1 where b = '2011';
+select * from t1 where c = '2007-12-01';
+select * from t1 where d = '-13:38:50.785';
+select * from t1 where e = '8321-12-27 21:08:47.878';
+select * from t1 where f = '1979-12-28 20:02:06.999';
+
+
+
+drop table t1;
+
+
+
+
+
+
+show create table t1;
+
+
+
+
+
+insert into t1(a) values (0);
+select * from t1;
+delete from t1;
+
+
+load data local infile 'suite/ndb/data/wl946_main6.dat'
+  into table t1 fields terminated by ',' lines terminated by '\n';
+
+
+select count(*), sum(crc32(concat(a,b,c,d,e,f))) from t1;
+
+
+
+
+select * from t1 where b = '1984';
+select * from t1 where c = '2099-12-21';
+select * from t1 where d = '15:11:51.840792';
+select * from t1 where e = '1917-01-19 09:13:16.715589';
+select * from t1 where f = '2032-03-16 20:53:59.869710';
+
+
+
+alter table t1 engine=myisam;
+show create table t1;
+select count(*), sum(crc32(concat(a,b,c,d,e,f))) from t1;
+select * from t1 where b = '1984';
+select * from t1 where c = '2099-12-21';
+select * from t1 where d = '15:11:51.840792';
+select * from t1 where e = '1917-01-19 09:13:16.715589';
+select * from t1 where f = '2032-03-16 20:53:59.869710';
+
+
+
+drop table t1;
+
+
+
+
+
+
+
+
+show create table t1;
+
+
+
+
+
+load data local infile 'suite/ndb/data/wl946_main3.dat'
+  into table t1 fields terminated by ',' lines terminated by '\n';
+
+
+
+
+
+
+drop table t1;
+
+
+
+
+show create table t1;
+
+
+
+
+
+
+
+
+
+select count(*), sum(crc32(concat(a,b,c,d,e,f))) from t1;
+
+
+drop table t1;
+
+
+
+
+
+
+show create table t1;
+
+
+
+
+
+load data local infile 'suite/ndb/data/wl946_main6.dat'
+  into table t1 fields terminated by ',' lines terminated by '\n';
+
+
+
+
+
+
+drop table t1;
+
+
+
+
+show create table t1;
+
+
+
+
+
+
+
+
+
+select count(*), sum(crc32(concat(a,b,c,d,e,f))) from t1;
+
+
+
+
+if ($works)
+{
+select count(*), sum(crc32(concat(a,b,c,left(d,length(d)-3),left(e,length(e)-3),left(f,length(f)-3)))) from t1;
+}
+if (!$works)
+{
+
+drop table if exists t1tmp;
+
+create temporary table t1tmp (
+  x char(255)
+) engine=myisam;
+insert into t1tmp select concat(a,b,c,left(d,length(d)-3),left(e,length(e)-3),left(f,length(f)-3)) from t1;
+select count(*), sum(crc32(x)) from t1tmp;
+drop table t1tmp;
+}
+
+
+drop table t1;
+
+
+
+
+
+
+
+
+show create table t1;
+
+
+
+
+
+
+
+
+
+
+select count(*), sum(crc32(replace(concat(a,b,c,d,e,f),".000","."))) from t1;
+
+
+drop table t1;
+
+
+
+
+
+
+show create table t1;
+
+
+
+
+
+
+
+
+
+select count(*), sum(crc32(concat(a,b,c,d,e,f))) from t1;
+
+set time_zone = default;
+select @@session.time_zone;
+
+drop table t1, t1sum;
+
+

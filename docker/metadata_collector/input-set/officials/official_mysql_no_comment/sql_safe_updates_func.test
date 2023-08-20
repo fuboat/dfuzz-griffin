@@ -1,0 +1,201 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @default_sql_safe_updates = @@sql_safe_updates;
+
+
+
+
+
+CREATE TEMPORARY TABLE t1(a int PRIMARY KEY, b varchar(20));
+
+INSERT INTO t1 VALUES(1, 'val1');
+INSERT INTO t1 VALUES(2, 'val2');
+INSERT INTO t1 VALUES(3, 'val3');
+INSERT INTO t1 VALUES(4, 'val4');
+INSERT INTO t1 VALUES(5, 'val5');
+INSERT INTO t1 VALUES(6, 'val6');
+INSERT INTO t1 VALUES(7, 'val7');
+INSERT INTO t1 VALUES(8, 'val8');
+INSERT INTO t1 VALUES(9, 'val9');
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_safe_updates = ON;
+
+
+
+
+
+
+
+DELETE FROM t1;
+SELECT * FROM t1;
+
+PREPARE stmt FROM 'DELETE FROM t1;';
+
+
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+
+
+
+
+
+DELETE FROM t1 LIMIT 2;
+SELECT * FROM t1;
+
+
+
+
+
+
+
+DELETE FROM t1 WHERE b='val1';
+SELECT * FROM t1;
+
+
+
+
+
+
+DELETE FROM t1 WHERE a=3;
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+SET SESSION sql_safe_updates = OFF;
+
+
+
+
+
+
+DELETE FROM t1 WHERE b='val1';
+SELECT * FROM t1;
+
+
+
+
+
+
+DELETE FROM t1 WHERE a=5;
+SELECT * FROM t1;
+
+
+
+
+
+
+DELETE FROM t1 LIMIT 2;
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM t1;
+
+PREPARE stmt FROM 'DELETE FROM t1;';
+
+
+
+
+
+DEALLOCATE PREPARE stmt;
+
+
+
+
+
+
+
+
+connect (con_int1,localhost,root,,);
+
+
+connection con_int1;
+SELECT @@SESSION.sql_safe_updates;
+
+
+SET SESSION sql_safe_updates = FALSE;
+
+
+connect (con_int2,localhost,root,,);
+
+
+connection con_int2;
+SELECT @@SESSION.sql_safe_updates;
+
+
+SET SESSION sql_safe_updates = TRUE;
+
+
+connection con_int2;
+SELECT @@SESSION.sql_safe_updates;
+
+
+
+connection con_int1;
+SELECT @@SESSION.sql_safe_updates;
+
+
+
+connection default;
+
+
+disconnect con_int1;
+disconnect con_int2;
+
+
+
+
+
+
+SET SESSION sql_safe_updates = @default_sql_safe_updates;
+
+DROP TABLE t1;

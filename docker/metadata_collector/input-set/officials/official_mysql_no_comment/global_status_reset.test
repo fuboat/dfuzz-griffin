@@ -1,0 +1,32 @@
+
+
+
+
+
+
+SHOW SCHEMAS
+
+EOF
+
+
+
+SELECT mysqlx_reset_global_status_variables()
+
+EOF
+
+
+
+
+SHOW GLOBAL STATUS LIKE 'mysqlx%connections%';
+
+INSTALL COMPONENT "file://component_mysqlx_global_reset";
+
+SELECT mysqlx_reset_global_status_variables();
+
+SHOW GLOBAL STATUS LIKE 'mysqlx%connections%';
+
+
+
+
+UNINSTALL COMPONENT "file://component_mysqlx_global_reset";
+

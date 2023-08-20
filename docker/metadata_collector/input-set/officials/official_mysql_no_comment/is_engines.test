@@ -1,0 +1,125 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $engine_type       = InnoDB;
+let $other_engine_type = InnoDB;
+
+let $is_table = ENGINES;
+
+
+eval SHOW TABLES FROM information_schema LIKE '$is_table';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval DESCRIBE          information_schema.$is_table;
+eval SHOW CREATE TABLE information_schema.$is_table;
+eval SHOW COLUMNS FROM information_schema.$is_table;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+
+CREATE DATABASE db_datadict;
+
+eval
+CREATE TABLE db_datadict.t1 (f1 BIGINT)
+ENGINE = $engine_type;
+
+
+INSERT INTO information_schema.engines
+SELECT * FROM information_schema.engines;
+
+
+UPDATE information_schema.engines SET engine = '1234567';
+
+
+DELETE FROM information_schema.engines WHERE support IN ('DEFAULT','YES');
+
+TRUNCATE information_schema.engines;
+
+
+CREATE INDEX my_idx_on_engines ON information_schema.engines(engine);
+
+
+ALTER TABLE information_schema.engines DROP PRIMARY KEY;
+
+ALTER TABLE information_schema.engines ADD f1 INT;
+
+
+DROP TABLE information_schema.engines;
+
+
+ALTER TABLE information_schema.engines RENAME db_datadict.engines;
+
+ALTER TABLE information_schema.engines RENAME information_schema.xengines;
+
+
+DROP DATABASE db_datadict;
+

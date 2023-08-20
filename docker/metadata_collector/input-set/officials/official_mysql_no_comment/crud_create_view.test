@@ -1,0 +1,240 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.CreateView {
+  collection { name: "xxx" schema: "xtest" }
+  stmt: {
+    collection { name: "xtable" schema: "xtest" }
+    projection {
+      source { type: IDENT identifier { name: "first" } }
+    }
+    data_model: DOCUMENT
+  }
+}
+
+
+
+
+Mysqlx.Crud.CreateView {
+  collection { name: "%NAME%" schema: "xtest" }
+  %OPTION%
+  stmt: {
+    collection { name: "xtable" schema: "xtest" }
+    projection {
+      alias: "%FIELD_ALIAS%"
+      source { type: IDENT identifier { name: "%FIELD%" } }
+    }
+    data_model: TABLE
+  }
+}
+
+
+
+
+
+
+SHOW CREATE VIEW xtest.%NAME%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection { name: "xdoc" schema: "xtest" }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL literal {
+        type: V_STRING v_string { value: '{"_id":"one", "name":"Adam"}' }
+      }
+    }
+  }
+  row {
+    field {
+      type: LITERAL literal {
+        type: V_STRING v_string { value: '{"_id":"two", "name":"Barnaba"}' }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xdoc" schema: "xtest"}
+  data_model: DOCUMENT
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xdoc" schema: "xtest" }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR operator {
+      name: "=="
+      param {
+        type: IDENT identifier { document_path { type: MEMBER value: "_id" } }
+      }
+      param {
+        type: LITERAL literal { type: V_OCTETS v_octets { value: "one" } }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path { type: MEMBER value: "name" }
+    }
+    operation: ITEM_REPLACE
+    value {
+      type: LITERAL literal { type: V_STRING v_string { value: "Charles" } }
+    }
+  }
+}
+
+
+
+
+
+
+Mysqlx.Crud.Delete {
+  collection { name: "xdoc" schema: "xtest"}
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR operator {
+      name: "=="
+      param {
+        type: IDENT identifier { document_path { type: MEMBER value: "_id" } }
+      }
+      param {
+        type: LITERAL literal { type: V_OCTETS v_octets { value: "two" } }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xdoc" schema: "xtest" }
+  data_model: DOCUMENT
+  operation {
+    source {
+      document_path { type: MEMBER value: "" }
+    }
+    operation: ITEM_REPLACE
+    value {
+      type: LITERAL literal { type: V_STRING v_string { value: '{"_id":"three", "name":"David"}' } }
+    }
+  }
+}
+
+
+
+
+
+
+
+EOF
+
+
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.xtable (first INT, second JSON);
+CREATE USER xuser;
+
+
+
+
+
+
+
+
+
+
+
+DROP USER xuser;

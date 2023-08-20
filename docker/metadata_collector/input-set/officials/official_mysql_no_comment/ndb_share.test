@@ -1,0 +1,431 @@
+
+
+
+connect (server1,127.0.0.1,root,,test,$MYSQLD1_PORT,);
+connect (server2,127.0.0.1,root,,test,$MYSQLD2_PORT,);
+connect (server3,127.0.0.1,root,,test,$MYSQLD3_PORT,);
+connect (server4,127.0.0.1,root,,test,$MYSQLD4_PORT,);
+
+connection server1;
+show variables like 'log_bin';
+
+connection server2;
+show variables like 'log_bin';
+
+connection server3;
+show variables like 'log_bin';
+
+
+call mtr.add_suppression("You need to use 
+
+
+connection server4;
+show variables like 'log_bin';
+
+
+call mtr.add_suppression("You need to use 
+
+
+
+
+
+
+connection server1;
+create table t1 (a int) engine=ndbcluster;
+drop table t1;
+
+
+connection server3;
+create table t1 (a int) engine=ndbcluster;
+drop table t1;
+
+
+
+
+
+
+connection server1;
+create table t1 (a int) engine=ndbcluster;
+rename table t1 to t2;
+drop table t2;
+
+
+connection server2;
+create table t1 (a int) engine=ndbcluster;
+rename table t1 to t2;
+drop table t2;
+
+
+
+
+
+
+connection server1;
+create table t1 (a int) engine=ndbcluster;
+alter table t1 algorithm=copy, add column b int default 77;
+drop table t1;
+
+
+connection server2;
+create table t1 (a int) engine=ndbcluster;
+alter table t1 algorithm=copy, add column b int default 77;
+drop table t1;
+
+
+
+
+
+
+connection server1;
+create table t1 (a int primary key) engine=ndbcluster
+partition by list(a) (partition p0 values in (0));
+alter table t1 algorithm=copy, add partition (partition p1 values in (1));
+drop table t1;
+
+
+connection server2;
+create table t1 (a int primary key) engine=ndbcluster
+partition by list(a) (partition p0 values in (0));
+alter table t1 algorithm=copy, add partition (partition p1 values in (1));
+drop table t1;
+
+
+
+
+
+
+connection server1;
+create table t1 (a int primary key) engine=ndbcluster;
+alter table t1 algorithm=inplace, add column b int column_format dynamic;
+drop table t1;
+
+
+connection server2;
+create table t1 (a int primary key) engine=ndbcluster;
+alter table t1 algorithm=copy, add column b int column_format dynamic;
+drop table t1;
+
+
+
+
+
+
+connection server1;
+create table t1 (a int) engine=ndbcluster;
+create table t2 (a int) engine=ndbcluster;
+rename table t1 to tmp, t2 to t1, tmp to t2;
+drop table t1, t2;
+
+
+connection server2;
+create table t1 (a int) engine=ndbcluster;
+create table t2 (a int) engine=ndbcluster;
+rename table t1 to tmp, t2 to t1, tmp to t2;
+drop table t1, t2;
+
+
+
+
+
+
+connection server2;
+create table t1 (a int) engine=innodb;
+
+
+
+call mtr.add_suppression("Local table 'test.t1' .* shadows");
+call mtr.add_suppression("Failed to remove table definition");
+call mtr.add_suppression("Failed to update table definition");
+call mtr.add_suppression("Failed to rename table definition");
+call mtr.add_suppression("Distribution of CREATE TABLE");
+call mtr.add_suppression("Distribution of ALTER TABLE");
+
+
+connection server4;
+create table t1 (a int) engine=innodb;
+
+
+
+call mtr.add_suppression("Local table 'test.t1' .* shadows");
+call mtr.add_suppression("Failed to remove table definition");
+call mtr.add_suppression("Failed to update table definition");
+call mtr.add_suppression("Failed to rename table definition");
+call mtr.add_suppression("Distribution of CREATE TABLE");
+call mtr.add_suppression("Distribution of ALTER TABLE");
+
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+create table t1 (a int) engine = ndb;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+drop table t1;
+
+
+connection server3;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+create table t1 (a int) engine = ndb;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+drop table t1;
+
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+create table t1 (a int) engine = ndb;
+
+connection server2;
+drop table t1;
+select * from t1 ;
+
+connection server4;
+drop table t1;
+select * from t1 ;
+
+connection server1;
+drop table t1;
+
+
+
+
+
+
+connection server2;
+create table t1 (a int) engine=innodb;
+connection server4;
+create table t1 (a int) engine=innodb;
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+create table t1 (a int) engine = ndb;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+alter table t1 algorithm=copy, add column b int column_format dynamic;
+
+connection server2;
+drop table t1;
+select * from t1 ;
+
+connection server4;
+drop table t1;
+select * from t1 ;
+
+connection server1;
+drop table t1;
+
+
+
+
+
+
+connection server2;
+create table t1 (a int) engine=innodb;
+connection server4;
+create table t1 (a int) engine=innodb;
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+create table t1 (a int primary key) engine = ndb;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+alter table t1 algorithm=inplace, add column b int column_format dynamic;
+
+connection server2;
+drop table t1;
+select * from t1 ;
+
+connection server4;
+drop table t1;
+select * from t1 ;
+
+connection server1;
+drop table t1;
+
+
+
+
+
+
+connection server2;
+create table t1 (a int) engine=innodb;
+connection server4;
+create table t1 (a int) engine=innodb;
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+create table t1 (a int) engine = ndb;
+rename table t1 to t2;
+
+connection server2;
+select * from t2 ;
+
+connection server4;
+select * from t2 ;
+
+connection server1;
+drop table t2;
+
+
+connection server2;
+drop table t1;
+
+connection server4;
+drop table t1;
+
+
+
+
+
+
+let $1=5;
+while ($1)
+{
+  dec $1;
+  connection server1;
+  
+  connection server2;
+  
+  connection server3;
+  
+  connection server4;
+  
+  connection server1;
+  
+  connection server2;
+  
+  connection server3;
+  
+  connection server4;
+  
+  connection server1;
+  drop table t1;
+  
+}
+
+
+
+
+
+
+let $1=5;
+while ($1)
+{
+  dec $1;
+  connection server1;
+  create table t1 (a int) engine=ndbcluster;
+
+  connection server1;
+  
+  connection server2;
+  
+  connection server3;
+  
+  connection server4;
+  
+  connection server1;
+  
+  connection server2;
+  
+  connection server3;
+  
+  connection server4;
+  
+  
+}
+
+
+
+
+
+connection server1;
+create table t1 (a int) engine=ndbcluster;
+
+
+
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+
+connection server2;
+
+
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+
+connection server3;
+create table t2 (a int) engine=ndbcluster;
+
+
+
+
+
+
+
+connection server1;
+
+connection server2;
+
+connection server3;
+
+connection server4;
+
+
+connection server1;
+select * from t1 ;
+select * from t2 ;
+connection server2;
+select * from t1 ;
+select * from t2 ;
+connection server3;
+select * from t1 ;
+select * from t2 ;
+connection server4;
+select * from t1 ;
+select * from t2 ;
+
+connection server1;
+drop table t1, t2;
+
+
+
+
+
+connection server1;
+create table t1 (a int) engine=ndbcluster;
+
+connection server3;
+create table t2 (a int) engine=ndbcluster;
+
+
+
+
+
+
+
+connection server1;
+
+connection server2;
+
+connection server3;
+
+connection server4;
+
+
+connection server1;
+
+select * from t1 ;
+
+select * from t2 ;
+connection server2;
+
+select * from t1 ;
+
+select * from t2 ;
+connection server3;
+
+select * from t1 ;
+
+select * from t2 ;
+connection server4;
+
+select * from t1 ;
+
+select * from t2 ;
+
+
+

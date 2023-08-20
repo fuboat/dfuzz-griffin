@@ -1,0 +1,173 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+CREATE TABLE t1(a INT PRIMARY KEY);
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+connection master;
+
+INSERT INTO t1 VALUES (1);
+save_master_pos;
+SELECT * FROM t1;
+
+
+connection slave;
+
+
+
+
+
+if (`SELECT @@global.binlog_format != 'ROW' OR @@global.replica_exec_mode = 'STRICT'`) {
+  
+  
+  
+
+  let $slave_sql_errno= convert_error(ER_DUP_ENTRY);
+  source include/wait_for_slave_sql_error.inc;
+  
+  
+
+  call mtr.add_suppression("Slave SQL.*Duplicate entry .1. for key .t1.PRIMARY.* Error_code: MY-001062");
+  call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+
+  SELECT * FROM t1;
+
+  
+  DELETE FROM t1 WHERE a = 1;
+  START SLAVE SQL_THREAD;
+  source include/wait_for_slave_sql_to_start.inc;
+}
+
+
+sync_with_master;
+
+SELECT * FROM t1;
+
+
+
+
+
+
+connection master;
+DELETE FROM t1;
+INSERT INTO t1 VALUES (1);
+
+
+
+DELETE FROM t1 WHERE a = 1;
+
+
+
+connection master;
+DELETE FROM t1 WHERE a = 1;
+SELECT * FROM t1;
+save_master_pos;
+
+
+connection slave;
+
+
+
+
+
+
+if (`SELECT @@global.binlog_format = 'ROW' AND @@global.replica_exec_mode = 'STRICT'`) {
+  
+  call mtr.add_suppression("Slave SQL.*Can.t find record in .t1., Error_code: 1032");
+
+  let $slave_sql_errno= convert_error(ER_KEY_NOT_FOUND);
+  source include/wait_for_slave_sql_error.inc;
+  
+  
+
+  SELECT * FROM t1;
+
+  
+  INSERT INTO t1 VALUES (1);
+  START SLAVE SQL_THREAD;
+  source include/wait_for_slave_sql_to_start.inc;
+}
+
+
+
+
+sync_with_master;
+
+SELECT * FROM t1;
+
+
+
+
+
+connection master;
+DROP TABLE t1;
+
+
+

@@ -1,0 +1,123 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CALL mtr.add_suppression("Transaction isolation level \\(tx_isolation\\) is set to SERIALIZABLE, which is not compatible with Group Replication");
+SET SESSION sql_log_bin= 1;
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUE (1);
+CREATE TEMPORARY TABLE temp1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO temp1 VALUE (1);
+
+
+
+SET @transaction_isolation_orig = @@session.transaction_isolation;
+SET SESSION transaction_isolation='SERIALIZABLE';
+
+
+
+CREATE TABLE t2 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+INSERT INTO t1 VALUES (2);
+
+
+UPDATE t1 SET c1=c1+1;
+
+
+DELETE FROM t1;
+
+
+
+
+INSERT INTO temp1 VALUES (2);
+
+
+UPDATE temp1 SET c1=c1+1;
+
+
+DELETE FROM temp1;
+
+DELIMITER |;
+
+
+
+CREATE PROCEDURE dml_procedure()
+  BEGIN
+  INSERT INTO t1 VALUES (2);
+END |
+
+CREATE FUNCTION dml_function() RETURNS INTEGER MODIFIES SQL DATA
+  BEGIN
+  INSERT INTO t1 VALUES (2);
+  RETURN 1;
+END|
+
+DELIMITER ;|
+
+
+CALL dml_procedure();
+
+
+SELECT dml_function();
+
+
+START TRANSACTION;
+SET SESSION transaction_isolation='REPEATABLE-READ';
+
+
+
+
+INSERT INTO t1 VALUES (2);
+COMMIT;
+
+
+
+
+
+START TRANSACTION;
+SET SESSION transaction_isolation='SERIALIZABLE';
+
+
+
+
+INSERT INTO t1 VALUES (2);
+COMMIT;
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+DROP TABLE temp1;
+DROP PROCEDURE dml_procedure;
+DROP FUNCTION dml_function;
+SET SESSION transaction_isolation=@transaction_isolation_orig;
+
+

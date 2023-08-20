@@ -1,0 +1,40 @@
+
+
+
+
+
+
+SELECT * FROM performance_schema.replication_connection_status
+  LIMIT 1;
+
+SELECT * FROM performance_schema.replication_connection_status
+  WHERE received_transaction_set='FOO' OR last_error_message='BAR';
+
+
+
+INSERT INTO performance_schema.replication_connection_status
+  SET received_transaction_set='FOO', last_error_message='BAR',
+  thread_id=1, last_error_number=2;
+
+
+UPDATE performance_schema.replication_connection_status
+  SET last_error_number=12;
+
+
+UPDATE performance_schema.replication_connection_status
+  SET thread_id=12 WHERE received_transaction_set like "FOO";
+
+
+DELETE FROM performance_schema.replication_connection_status
+  WHERE last_error_number=1;
+
+
+DELETE FROM performance_schema.replication_connection_status;
+
+
+LOCK TABLES performance_schema.replication_connection_status READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.replication_connection_status WRITE;
+UNLOCK TABLES;

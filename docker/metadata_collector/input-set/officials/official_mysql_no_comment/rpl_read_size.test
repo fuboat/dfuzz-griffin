@@ -1,0 +1,107 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(i INT, t LONGTEXT);
+
+
+let $slave_rpl_read_size= `SELECT @@GLOBAL.rpl_read_size`;
+
+
+
+
+while ($case < 2)
+{
+  
+  
+  
+  INSERT INTO t1 VALUES (1, 'start');
+  
+
+  
+  
+
+  
+  
+   
+  
+
+  
+  
+  INSERT INTO t1 VALUES (1, lpad("foo", 7000, "bar"));
+  while ($counter < 10)
+  {
+    INSERT INTO t1 SELECT * FROM t1;
+    
+  }
+  TRUNCATE t1;
+  
+  
+  
+  
+  START SLAVE SQL_THREAD;
+  
+  
+
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+  eval SET @@GLOBAL.rpl_read_size= 1048576;
+
+  
+  
+  
+}
+
+
+
+
+eval SET @@GLOBAL.rpl_read_size= $slave_rpl_read_size;
+
+SET @@GLOBAL.rpl_read_size = 1048576;
+SELECT @@GLOBAL.rpl_read_size;
+
+FLUSH RELAY LOGS;
+
+
+INSERT INTO t1 VALUES (0, "");
+INSERT INTO t1 VALUES (1, lpad("foo", 7000, "bar"));
+
+
+
+
+
+
+
+
+
+
+eval SET @@GLOBAL.rpl_read_size= $slave_rpl_read_size;
+
+DROP TABLE t1;
+

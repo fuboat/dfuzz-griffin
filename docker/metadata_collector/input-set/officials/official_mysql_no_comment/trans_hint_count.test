@@ -1,0 +1,77 @@
+
+
+
+
+
+
+
+
+
+
+
+SHOW GLOBAL STATUS LIKE 'Ndb_trans_hint_count_session';
+
+SHOW SESSION STATUS LIKE 'Ndb_trans_hint_count_session';
+
+SHOW STATUS LIKE 'Ndb_trans_hint_count_session';
+SELECT VARIABLE_NAME FROM performance_schema.global_status
+  WHERE VARIABLE_NAME LIKE 'Ndb_trans_hint_count_session';
+SELECT VARIABLE_NAME FROM performance_schema.session_status
+  WHERE VARIABLE_NAME LIKE 'Ndb_trans_hint_count_session';
+
+
+let $initial_trans_hint =
+`SELECT VARIABLE_VALUE FROM performance_schema.session_status
+  WHERE VARIABLE_NAME LIKE 'Ndb_trans_hint_count_session'`;
+
+
+
+let $initial_trans_start =
+`SELECT VARIABLE_VALUE FROM performance_schema.session_status
+  WHERE VARIABLE_NAME LIKE 'Ndb_api_trans_start_count_session'`;
+
+
+CREATE TABLE t1 (
+  a int PRIMARY KEY
+) ENGINE = NDB;
+
+
+let $trans_hint =
+`SELECT VARIABLE_VALUE FROM performance_schema.session_status
+  WHERE VARIABLE_NAME LIKE 'Ndb_trans_hint_count_session'`;
+
+
+eval select $trans_hint - $initial_trans_hint as still_zero;
+
+
+INSERT INTO t1 VALUES (1);
+INSERT INTO t1 (a) VALUES (11);
+INSERT INTO t1 (a) VALUES (12), (37);
+SELECT * FROM t1 WHERE a = 1;
+REPLACE t1 (a) VALUES (12);
+SELECT * FROM t1 WHERE a = 12 ORDER BY a;
+DELETE FROM t1 WHERE a = 11;
+SELECT COUNT(*) FROM t1;
+DELETE FROM t1;
+
+
+let $trans_hint =
+`SELECT VARIABLE_VALUE FROM performance_schema.session_status
+  WHERE VARIABLE_NAME LIKE 'Ndb_trans_hint_count_session'`;
+
+
+eval select $trans_hint - $initial_trans_hint as seven_hinted_transactions;
+
+
+
+let $trans_start =
+`SELECT VARIABLE_VALUE FROM performance_schema.session_status
+  WHERE VARIABLE_NAME LIKE 'Ndb_api_trans_start_count_session'`;
+
+
+eval select $trans_start - $initial_trans_start as twelve_started_transactions;
+
+DROP TABLE t1;
+
+
+

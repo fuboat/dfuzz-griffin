@@ -1,0 +1,103 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+
+SET @@GLOBAL.DEBUG='+d,recovery_thread_start_wait';
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (i INT NOT NULL PRIMARY KEY);
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.recovery_continue";
+
+
+
+
+
+
+CREATE TABLE t1 (i INT NOT NULL PRIMARY KEY);
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+
+
+
+
+CREATE TABLE t2 (i INT NOT NULL PRIMARY KEY);
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+
+
+
+
+CREATE TABLE t2 (i INT NOT NULL PRIMARY KEY);
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+SET DEBUG_SYNC= 'RESET';
+
+

@@ -1,0 +1,84 @@
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@global.check_proxy_users;
+
+
+
+
+
+
+
+
+
+SELECT @@global.check_proxy_users;
+
+
+
+
+
+
+
+
+SELECT @@global.check_proxy_users;
+
+
+CALL mtr.add_suppression("option 'check_proxy_users': boolean value '-1' was not recognized. Set to OFF.");
+
+
+
+
+
+
+SELECT @@global.check_proxy_users;
+
+CALL mtr.add_suppression("option 'check_proxy_users': boolean value '43698' was not recognized. Set to OFF.");
+
+
+
+
+
+
+SELECT @@global.check_proxy_users;
+
+CALL mtr.add_suppression("option 'check_proxy_users': boolean value 'TEST' was not recognized. Set to OFF.");
+
+
+
+
+
+
+SELECT @@global.check_proxy_users;
+
+
+CALL mtr.add_suppression("option 'check_proxy_users': boolean value ''test'' was not recognized. Set to OFF.");
+
+
+
+
+
+
+SELECT @@global.check_proxy_users;
+
+
+CALL mtr.add_suppression("option 'check_proxy_users': boolean value '' was not recognized. Set to OFF.");
+
+
+
+
+
+
+SELECT @@global.check_proxy_users;
+
+
+let $restart_parameters = restart:;
+source include/restart_mysqld.inc;

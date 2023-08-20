@@ -1,0 +1,139 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  if ($message == '') {
+    
+  }
+  if ($expected_message == '') {
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  if ($expected_message == '') {
+    
+  }
+  START SLAVE IO_THREAD;
+  
+
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+
+  
+
+  
+  
+  
+EOF
+
+CHANGE REPLICATION SOURCE TO SOURCE_CONNECT_RETRY = 1, SOURCE_RETRY_COUNT = 1;
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER = 'foo';
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_PORT = 1;
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST = '999.999.999.999';
+
+
+
+
+
+
+
+RESET SLAVE;
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST = '127.0.0.1', SOURCE_PORT = $MASTER_MYPORT, SOURCE_USER = 'root';
+
+
+

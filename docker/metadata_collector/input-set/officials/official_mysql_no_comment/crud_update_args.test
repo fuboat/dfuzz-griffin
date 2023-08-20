@@ -1,0 +1,168 @@
+
+
+
+
+
+
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.xtable (value FLOAT);
+
+
+
+
+
+
+
+TRUNCATE TABLE xtest.xtable;
+INSERT INTO xtest.xtable VALUES (34.2),(23.1),(56.3),(45.4),(67.5);
+
+
+
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source { name: 'value' }
+    operation: SET
+    value: { type: PLACEHOLDER position: 0 }
+  }
+}
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source { name: 'value' }
+    operation: SET
+    value: { type: PLACEHOLDER position: 0 }
+  }
+  args { type: V_FLOAT v_float: 34.2 }
+}
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source { name: 'value' }
+    operation: SET
+    value: { type : LITERAL literal { type: V_FLOAT v_float: 11.1 } }
+  }
+  criteria {
+    type: OPERATOR
+    operator {
+       name: ">"
+       param { type: IDENT identifier { name: "value" } }
+       param { type: PLACEHOLDER position: 0 }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source { name: 'value' }
+    operation: SET
+    value: { type : LITERAL literal { type: V_FLOAT v_float: 11.2 } }
+  }
+  criteria {
+    type: OPERATOR
+    operator {
+       name: ">"
+       param { type: IDENT identifier { name: "value" } }
+       param { type: PLACEHOLDER position: 0 }
+    }
+  }
+  args { type: V_FLOAT v_float: 51.2 }
+}
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source { name: 'value' }
+    operation: SET
+    value: { type : LITERAL literal { type: V_FLOAT v_float: 11.1 } }
+  }
+  order { 
+    expr { type: PLACEHOLDER position: 0 } 
+    direction: DESC 
+  }
+}
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source { name: 'value' }
+    operation: SET
+    value: { type : LITERAL literal { type: V_FLOAT v_float: 11.2 } }
+  }
+  args { type: V_OCTETS v_octets {value:"none"} }
+  order { 
+    expr { type: PLACEHOLDER position: 0 } 
+    direction: DESC 
+  }
+  limit: {row_count: 2}
+}
+
+
+
+
+EOF
+
+
+
+
+

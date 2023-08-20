@@ -1,0 +1,153 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT) ENGINE = InnoDB;
+
+
+
+
+FLUSH BINARY LOGS;
+if (`SELECT @@GLOBAL.gtid_mode = "ON"`)
+{
+  
+  SET @gtid_set_before_insert = @@GLOBAL.gtid_executed;
+  
+}
+
+
+
+
+
+
+
+SET @save_debug = @@GLOBAL.debug;
+SET GLOBAL debug = "+d,set_commit_parent_100";
+
+
+
+
+
+
+
+
+
+
+
+while ($iteration <= 6)
+{
+  
+  LOCK TABLE t1 WRITE;
+
+  
+  
+  while ($row_count <= $iteration)
+  {
+    
+    
+    
+  }
+  
+
+  
+  
+  
+  let $wait_condition= SELECT count(*) = $iteration FROM INFORMATION_SCHEMA.PROCESSLIST WHERE State = 'Waiting for table metadata lock';
+  
+
+  UNLOCK TABLES;
+  
+  SET DEBUG_SYNC = 'RESET';
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+CREATE TABLE t1 (a INT, id INT AUTO_INCREMENT KEY) ENGINE = InnoDB;
+
+
+if (`SELECT @@GLOBAL.gtid_mode = "ON"`)
+{
+  
+  RESET MASTER;
+  SET @@global.gtid_purged= @gtid_set_before_insert;
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM t1 WHERE id <> a;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL debug = @save_debug;
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+SET GLOBAL replica_parallel_type = 'DATABASE';
+
+START SLAVE SQL_THREAD;
+
+SET GLOBAL replica_parallel_type = 'LOGICAL_CLOCK';
+
+
+

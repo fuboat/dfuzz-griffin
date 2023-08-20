@@ -1,0 +1,209 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if(!$page_compression) {
+
+
+SET DEBUG_SYNC = 'clone_file_copy SIGNAL set_encryption WAIT_FOR resume_clone';
+
+
+connect (con1,localhost,root,,);
+
+SET DEBUG_SYNC = 'now WAIT_FOR set_encryption';
+
+SHOW VARIABLES LIKE 'innodb_redo_log_encrypt';
+SET GLOBAL innodb_redo_log_encrypt = ON;
+SHOW VARIABLES LIKE 'innodb_redo_log_encrypt';
+
+SHOW VARIABLES LIKE 'innodb_undo_log_encrypt';
+SET GLOBAL innodb_undo_log_encrypt = ON;
+SHOW VARIABLES LIKE 'innodb_undo_log_encrypt';
+
+SET DEBUG_SYNC = 'now SIGNAL resume_clone';
+
+connection default;
+
+
+disconnect con1;
+
+SET GLOBAL innodb_redo_log_encrypt = OFF;
+SET GLOBAL innodb_undo_log_encrypt = OFF;
+}
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+if(!$page_compression) {
+
+CREATE TABLE t1(col1 INT PRIMARY KEY, col2 int, col3 varchar(64), col4 BLOB)
+ROW_FORMAT = COMPRESSED ENCRYPTION = "Y";
+
+
+CREATE TABLESPACE tbs1 ADD DATAFILE 'tbs1_data1.ibd' ENCRYPTION="Y";
+CREATE TABLE t2(col1 INT PRIMARY KEY, col2 int, col3 varchar(64), col4 BLOB)
+ENCRYPTION="Y" TABLESPACE = tbs1;
+
+SET GLOBAL innodb_redo_log_encrypt = ON;
+SHOW VARIABLES LIKE 'innodb_redo_log_encrypt';
+
+SET GLOBAL innodb_undo_log_encrypt = ON;
+SHOW VARIABLES LIKE 'innodb_undo_log_encrypt';
+}
+
+if($page_compression) {
+
+
+
+CREATE TABLE t1(col1 INT PRIMARY KEY, col2 int, col3 varchar(64), col4 BLOB)
+COMPRESSION = "LZ4"  ENCRYPTION = "Y";
+
+
+
+CREATE TABLESPACE tbs1 ADD DATAFILE 'tbs1_data1.ibd' ENCRYPTION="Y";
+
+
+
+
+CREATE TABLE t2(col1 INT PRIMARY KEY, col2 int, col3 varchar(64), col4 BLOB)
+COMPRESSION = "ZLIB";
+
+}
+
+
+
+
+call execute_dml(0, 0, 200, 200, 100, 0);
+
+
+SHOW CREATE TABLE t1;
+
+SELECT count(*) from t1;
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t1 ORDER BY col1 LIMIT 10;
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t1 ORDER BY col1 DESC LIMIT 10;
+
+SHOW CREATE TABLE t2;
+SELECT count(*) from t2;
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t2 ORDER BY col1 LIMIT 10;
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t2 ORDER BY col1 DESC LIMIT 10;
+
+
+SET GLOBAL innodb_buf_flush_list_now = 1;
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t1;
+SELECT count(*) from t1;
+SELECT col1, col3, SUBSTRING(col4, 1000, 32) FROM t1 ORDER BY col1 LIMIT 10;
+SELECT col1, col3, SUBSTRING(col4, 1000, 32) FROM t1 ORDER BY col1 DESC LIMIT 10;
+
+SHOW CREATE TABLE t2;
+SELECT count(*) from t2;
+SELECT col1, col3, SUBSTRING(col4, 1000, 32) FROM t2 ORDER BY col1 LIMIT 10;
+SELECT col1, col3, SUBSTRING(col4, 1000, 32) FROM t2 ORDER BY col1 DESC LIMIT 10;
+
+
+call execute_dml(3, 0, 1, 1, 1, 0);
+call execute_dml(0, 0, 200, 200, 100, 0);
+
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t1 ORDER BY col1 LIMIT 10;
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t1 ORDER BY col1 DESC LIMIT 10;
+
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t2 ORDER BY col1 LIMIT 10;
+
+
+
+
+
+
+
+SET GLOBAL innodb_redo_log_encrypt = ON;
+SET GLOBAL innodb_undo_log_encrypt = ON;
+
+
+SET DEBUG_SYNC = 'clone_file_copy SIGNAL start_dml1 WAIT_FOR resume_clone1';
+SET DEBUG_SYNC = 'clone_page_copy SIGNAL start_dml2 WAIT_FOR resume_clone2';
+
+
+
+connect (con1,localhost,root,,);
+SET DEBUG_SYNC = 'now WAIT_FOR start_dml1';
+START TRANSACTION;
+CALL execute_dml(1, 0, 200, 500, 100, 1);
+COMMIT;
+
+SET GLOBAL innodb_buf_flush_list_now = 1;
+SET DEBUG_SYNC = 'now SIGNAL resume_clone1';
+
+SET DEBUG_SYNC = 'now WAIT_FOR start_dml2';
+START TRANSACTION;
+CALL execute_dml(1, 0, 200, 500, 100, 1);
+COMMIT;
+SET DEBUG_SYNC = 'now SIGNAL resume_clone2';
+
+connection default;
+
+
+
+disconnect con1;
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t1;
+SELECT count(*) from t1;
+SELECT col1, col3, SUBSTRING(col4, 1000, 32) FROM t1 ORDER BY col1 LIMIT 10;
+SELECT col1, col3, SUBSTRING(col4, 1000, 32) FROM t1 ORDER BY col1 DESC LIMIT 10;
+
+SHOW CREATE TABLE t2;
+SELECT count(*) from t2;
+SELECT col1, col3, SUBSTRING(col4, 1000, 32) FROM t2 ORDER BY col1 LIMIT 10;
+SELECT col1, col3, SUBSTRING(col4, 1000, 32) FROM t2 ORDER BY col1 DESC LIMIT 10;
+
+
+call execute_dml(3, 0, 1, 1, 1, 0);
+call execute_dml(0, 0, 200, 200, 100, 0);
+
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t1 ORDER BY col1 LIMIT 10;
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t1 ORDER BY col1 DESC LIMIT 10;
+
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t2 ORDER BY col1 LIMIT 10;
+SELECT col1, col2, col3, SUBSTRING(col4, 1000, 32) FROM t2 ORDER BY col1 DESC LIMIT 10;
+
+
+
+
+
+
+
+
+DROP TABLESPACE tbs1;
+UNINSTALL PLUGIN clone;
+UNINSTALL PLUGIN keyring_file;
+SET DEBUG_SYNC = 'RESET';
+
+

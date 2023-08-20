@@ -1,0 +1,58 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Recovery from master pos*");
+CALL mtr.add_suppression("Slave SQL.*Duplicate entry.* Error_code: MY-001062");
+CALL mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+
+
+
+
+
+
+while ($loop_count)
+{
+  
+  eval CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION=$auto_position;
+  SET @@global.replica_parallel_workers=4;
+  
+
+  
+
+  if ($auto_position == 0)
+  {
+    
+  }
+
+  
+  
+}
+
+
+

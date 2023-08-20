@@ -1,0 +1,102 @@
+
+
+
+
+
+
+
+use test;
+create table t1 (a varchar(1024)) engine=ndb max_rows=100000000;
+insert into t1 values (repeat('I', 1024));
+
+
+insert into t1 select * from t1;
+
+
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+
+
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+
+
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+insert into t1 select * from t1;
+
+
+
+create temporary table t1_8192(a varchar(1024));
+insert into t1_8192 select * from t1 limit 8192;
+
+
+
+insert into t1 select * from t1_8192;
+
+insert into t1 select * from t1_8192;
+
+insert into t1 select * from t1_8192;
+
+
+
+
+
+let $mysql_errno= 0;
+let $counter= 100;
+while (!$mysql_errno)
+{
+  
+  insert into t1 select * from t1_8192;
+
+  if (!$mysql_errno)
+  {
+    if (!$counter)
+    {
+      die Failed waiting for redo log full;
+    }
+    dec $counter;
+
+    
+    
+    
+    delete from t1 limit 8192;
+  }
+}
+
+
+
+
+
+
+
+
+let $mysql_errno= 1;
+let $counter= 600;
+while ($mysql_errno)
+{
+  
+  insert into t1 select * from t1_8192;
+
+  if ($mysql_errno)
+  {
+    if (!$counter)
+    {
+      die Failed waiting for redo log having space;
+    }
+    dec $counter;
+    
+  }
+}
+
+
+
+
+  
+drop table t1;
+drop table t1_8192;

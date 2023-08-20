@@ -1,0 +1,47 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @save.replica_parallel_workers= @@global.replica_parallel_workers;
+
+
+SET GLOBAL replica_parallel_workers= 0;
+START SLAVE;
+
+
+
+STOP SLAVE;
+SET GLOBAL replica_parallel_workers = 2;
+START SLAVE;
+
+
+
+STOP SLAVE;
+
+SET @@global.replica_parallel_workers= @save.replica_parallel_workers;
+
+START SLAVE;
+
+
+

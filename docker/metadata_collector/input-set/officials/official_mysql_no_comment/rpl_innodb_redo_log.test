@@ -1,0 +1,126 @@
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is disabled. All data could be lost in case of a server crash");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is enabled. Data is now safe and can be recovered in case of a server crash.");
+
+
+
+
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name = 'innodb_redo_log_enabled';
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+
+CREATE TABLE tab1(c1 int,c2 text);
+INSERT INTO tab1 VALUES(1,'Test');
+
+
+
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name = 'innodb_redo_log_enabled';
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+
+SELECT * FROM tab1;
+
+
+
+
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1';
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name = 'innodb_redo_log_enabled';
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+
+
+SELECT innodb_redo_log_archive_start('label1');
+
+
+CREATE TABLE tab2(c1 int,c2 text);
+INSERT INTO tab2 VALUES(1,'Test');
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name = 'innodb_redo_log_enabled';
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label2:$IRLA_DIRECTORY_1';
+
+
+SELECT * FROM tab1;
+SELECT * FROM tab2;
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name = 'innodb_redo_log_enabled';
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+
+
+DO innodb_redo_log_archive_start("label2");
+
+
+
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name = 'innodb_redo_log_enabled';
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+
+
+DROP TABLE tab1;
+DROP TABLE tab2;
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name = 'innodb_redo_log_enabled';
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = '$saved_master_dirs';
+
+
+
+
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name = 'innodb_redo_log_enabled';
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = '$saved_master_dirs';
+
+
+
+
+

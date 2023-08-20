@@ -1,0 +1,79 @@
+
+
+
+
+
+
+source include/have_debug.inc;
+source include/have_debug_sync.inc;
+source include/master-slave.inc;
+
+connection slave;
+
+SET DEBUG_SYNC= 'RESET';
+source include/stop_slave.inc;
+
+
+
+
+
+
+
+
+select rcs.SERVICE_STATE as Slave_IO_Running, ras.SERVICE_STATE as Slave_SQL_Running from performance_schema.replication_applier_status ras, performance_schema.replication_connection_status rcs;
+
+
+
+
+start slave io_thread;
+
+
+
+
+
+
+
+
+
+
+select rcs.SERVICE_STATE as Slave_IO_Running, ras.SERVICE_STATE as Slave_SQL_Running from performance_schema.replication_applier_status ras, performance_schema.replication_connection_status rcs;
+
+
+
+
+SET DEBUG_SYNC='now SIGNAL signal.io_thread_let_running'; 
+let $slave_param= Slave_IO_Running;
+let $slave_param_value= YES;
+source include/wait_for_slave_param.inc;
+
+
+
+select rcs.SERVICE_STATE as Slave_IO_Running, ras.SERVICE_STATE as Slave_SQL_Running from performance_schema.replication_applier_status ras, performance_schema.replication_connection_status rcs;
+
+
+
+
+start slave sql_thread;
+source include/wait_for_slave_sql_to_start.inc;
+
+
+
+select rcs.SERVICE_STATE as Slave_IO_Running, ras.SERVICE_STATE as Slave_SQL_Running from performance_schema.replication_applier_status ras, performance_schema.replication_connection_status rcs;
+
+
+
+connection master;
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+
+

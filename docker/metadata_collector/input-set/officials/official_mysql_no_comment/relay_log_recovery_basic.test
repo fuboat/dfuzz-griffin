@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+
+
+
+select @@global.relay_log_recovery;
+
+select @@session.relay_log_recovery;
+show global variables like 'relay_log_recovery';
+show session variables like 'relay_log_recovery';
+
+select * from performance_schema.global_variables where variable_name='relay_log_recovery';
+select * from performance_schema.session_variables where variable_name='relay_log_recovery';
+
+
+
+
+
+
+set global relay_log_recovery=1;
+select @@global.relay_log_recovery;
+
+select * from performance_schema.global_variables where variable_name='relay_log_recovery';
+select * from performance_schema.session_variables where variable_name='relay_log_recovery';
+
+
+

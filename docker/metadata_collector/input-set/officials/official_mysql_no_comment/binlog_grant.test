@@ -1,0 +1,106 @@
+
+
+
+
+source include/have_log_bin.inc;
+
+connection default;
+
+reset master;
+
+
+set @saved_binlog_format = @@global.binlog_format;
+create user mysqltest_1@localhost;
+show grants for mysqltest_1@localhost;
+
+connect (plain,localhost,mysqltest_1,,test);
+connect (root,localhost,root,,test);
+
+
+
+
+
+
+connection root;
+
+set session sql_log_bin = 1;
+
+connection plain;
+
+
+set session sql_log_bin = 1;
+
+
+
+
+
+
+
+connection root;
+
+set global binlog_format = 'row';
+set session binlog_format = 'row';
+
+connection plain;
+
+
+set global binlog_format = 'row';
+
+set session binlog_format = 'row';
+
+
+disconnect plain;
+disconnect root;
+
+connection default;
+set global binlog_format = @saved_binlog_format;
+drop user mysqltest_1@localhost;
+
+
+
+
+CREATE USER 'mysqltest_1'@'localhost';
+GRANT REPLICATION CLIENT ON *.* TO 'mysqltest_1'@'localhost';
+
+
+
+
+
+
+SHOW MASTER LOGS;
+SHOW BINARY LOGS;
+
+
+
+
+connection default;
+DROP USER 'mysqltest_1'@'localhost';
+
+
+
+
+
+
+
+let $binlog_start= query_get_value(SHOW MASTER STATUS, Position, 1);
+CREATE USER b31869146@localhost;
+CREATE DATABASE b31869146_db;
+CREATE TABLE b31869146_db.t1 (a INT);
+GRANT SELECT,GRANT OPTION ON *.* TO b31869146@localhost AS 'root'@'localhost' WITH ROLE NONE;
+GRANT SELECT,GRANT OPTION ON b31869146_db.* TO b31869146@localhost;
+GRANT SELECT,GRANT OPTION ON b31869146_db.t1 TO b31869146@localhost;
+GRANT SELECT (a),GRANT OPTION ON b31869146_db.t1 TO b31869146@localhost;
+GRANT SELECT ON *.* TO b31869146@localhost WITH GRANT OPTION AS 'root'@'localhost' WITH ROLE NONE;
+GRANT SELECT ON b31869146_db.* TO b31869146@localhost WITH GRANT OPTION;
+GRANT SELECT ON b31869146_db.t1 TO b31869146@localhost WITH GRANT OPTION;
+GRANT SELECT (a) ON b31869146_db.t1 TO b31869146@localhost WITH GRANT OPTION;
+
+
+
+source include/show_binlog_events.inc;
+
+
+DROP USER b31869146@localhost;
+DROP DATABASE b31869146_db;
+
+

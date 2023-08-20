@@ -1,0 +1,103 @@
+
+
+
+CREATE USER 'user_tcp'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON *.* TO 'user_tcp'@'127.0.0.1';
+CREATE USER 'user_ssl'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON *.* TO 'user_ssl'@'127.0.0.1';
+CREATE USER 'user_requiressl'@'localhost' REQUIRE SSL;
+GRANT ALL PRIVILEGES ON *.* TO 'user_requiressl'@'localhost';
+
+
+connect(sock_con1,localhost,root,,,,,);
+connection default;
+disconnect sock_con1;
+
+
+
+
+connect(sock_con2,localhost,user_requiressl,,,,,);
+
+connect(sock_con3,localhost,user_requiressl,,,,,SSL);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.require_secure_transport = ON;
+
+
+connect(sock_con4,localhost,root,,,,,);
+connection default;
+disconnect sock_con4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(sock_con5,localhost,root,,,,,);
+connection default;
+disconnect sock_con5;
+
+
+
+connect(sock_con6,localhost,user_requiressl,,,,,);
+connection default;
+
+
+connect(sock_con7,localhost,user_requiressl,,,,,SSL);
+connection default;
+
+
+
+DROP USER 'user_tcp'@'127.0.0.1', 'user_ssl'@'127.0.0.1', 'user_requiressl'@'localhost';
+SET @@global.require_secure_transport = OFF;
+
+
+
+
+

@@ -1,0 +1,127 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE VIEW xtest.view_a AS SELECT * FROM xtest.coll_a;
+CREATE VIEW xtest.view_b AS SELECT doc FROM xtest.coll_a;
+
+
+
+
+SHOW CREATE VIEW xtest.view_a;
+SHOW CREATE VIEW xtest.view_b;
+
+
+
+
+Mysqlx.Crud.CreateView {
+  collection { name: "view_c" schema: "xtest" }
+  algorithm: TEMPTABLE
+  stmt: {
+    collection { name: "view_a" schema: "xtest" }
+    data_model: TABLE
+    projection {
+      source { type: IDENT identifier { name: "doc" } }
+    }
+  }
+}
+
+
+
+SHOW CREATE VIEW xtest.view_c;
+
+
+
+
+Mysqlx.Crud.ModifyView {
+  collection { name: "view_c" schema: "xtest" }
+  check: CASCADED
+  stmt: {
+    collection { name: "view_a" schema: "xtest"}
+    data_model: TABLE
+    projection {
+      source { type: IDENT identifier { name: "doc" } }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.CreateView {
+  collection { name: "view_d" schema: "xtest" }
+  stmt: {
+    collection { name: "tab_a" schema: "xtest" }
+    data_model: TABLE
+    projection {
+      alias: "doc"
+      source { type: IDENT identifier { name: "second" } }
+    }
+  }
+}
+
+
+SELECT * FROM xtest.view_d;
+
+Mysqlx.Crud.Find {
+  collection { name: "view_d" schema: "xtest"}
+  data_model: DOCUMENT
+}
+
+
+
+
+
+ALTER TABLE xtest.tab_a DROP second;
+
+Mysqlx.Crud.Find {
+  collection { name: "view_d" schema: "xtest"}
+  data_model: DOCUMENT
+}
+
+
+
+
+
+Mysqlx.Crud.CreateView {
+  collection { name: "view_e" schema: "xtest" }
+  stmt: {
+    collection { name: "tab_a" schema: "xtest" }
+    data_model: TABLE
+  }
+}
+
+
+
+
+
+
+
+
+SELECT table_name,check_option,is_updatable,definer,security_type,view_definition
+FROM information_schema.views WHERE table_schema = 'xtest';
+
+EOF
+
+
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.tab_a (first INT, second JSON);
+INSERT INTO xtest.tab_a (first, second) VALUES (1, '{"_id":"one", "name":"Adam"}' );
+CREATE USER xuser;
+
+
+
+
+DROP USER xuser;
+

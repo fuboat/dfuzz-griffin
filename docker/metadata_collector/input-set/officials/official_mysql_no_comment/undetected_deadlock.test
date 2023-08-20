@@ -1,0 +1,154 @@
+
+
+
+
+
+
+
+
+SET @innodb_lock_wait_timeout_saved = @@global.innodb_lock_wait_timeout;
+
+
+SET @@global.innodb_lock_wait_timeout = 20;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  CREATE TABLE t1 (id INT NOT NULL PRIMARY KEY, val VARCHAR(200));
+  INSERT INTO t1 (id,val) VALUES (1, "a"),     (3, "c"), (4, "d");
+
+  
+  
+  
+    CALL register_connection("con1");
+    BEGIN;
+
+  
+    CALL register_connection("con2");
+    BEGIN;
+
+  
+    CALL register_connection("con3");
+    BEGIN;
+
+  
+  
+    SELECT * FROM t1 WHERE id=2 FOR UPDATE;
+
+  
+    CALL show_locks();
+
+  
+  
+    SELECT * FROM t1 WHERE id=4 FOR UPDATE;
+
+  
+    CALL show_locks();
+
+  
+  
+  
+    SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con2_will_wait';
+    
+
+  
+    SET DEBUG_SYNC = 'now WAIT_FOR con2_will_wait';
+    CALL show_locks();
+
+  
+  
+    SELECT * FROM t1 WHERE id=2 FOR UPDATE;
+
+  
+    CALL show_locks();
+
+  
+  
+    SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con3_will_wait';
+    
+
+  
+    SET DEBUG_SYNC = 'now WAIT_FOR con3_will_wait';
+    CALL show_locks();
+
+  
+  
+  
+    UPDATE t1 SET val="cccccccccccccccc" WHERE id=3;
+
+  
+  
+  
+    COMMIT;
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+    
+    ROLLBACK;
+
+  
+    
+    
+    ROLLBACK;
+
+
+
+  
+  
+  
+  
+
+  DROP TABLE t1;
+
+
+
+
+
+
+SET @@global.innodb_lock_wait_timeout = @innodb_lock_wait_timeout_saved ;

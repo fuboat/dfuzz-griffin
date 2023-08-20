@@ -1,0 +1,29 @@
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+
+
+
+
+eval INSTALL PLUGIN test_session_attach SONAME '$TEST_SESSION_ATTACH';
+
+
+eval CREATE FUNCTION execute_test RETURNS INTEGER
+  SONAME '$TEST_SESSION_ATTACH';
+
+
+
+
+select execute_test();
+
+
+
+
+DROP FUNCTION execute_test;
+UNINSTALL PLUGIN test_session_attach;
+
+
+
+
+cat_file $MYSQLD_DATADIR/test_session_attach.log;
+remove_file $MYSQLD_DATADIR/test_session_attach.log;

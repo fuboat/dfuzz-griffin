@@ -1,0 +1,110 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Error while sending message in the group replication incremental recovery process.");
+call mtr.add_suppression("Error while sending stats message");
+SET SESSION sql_log_bin= 1;
+
+ SET @debug_save= @@GLOBAL.DEBUG;
+
+
+SET @@GLOBAL.DEBUG='d,recovery_thread_start_wait_num_of_members';
+
+
+
+
+
+
+
+
+
+
+
+
+
+STOP GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.recovery_continue";
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

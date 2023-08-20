@@ -1,0 +1,296 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Unable to initialize the group communication engine");
+call mtr.add_suppression("Error on group communication engine initialization");
+call mtr.add_suppression("Error on group communication engine start");
+call mtr.add_suppression("Invalid hostname or IP address \\(.*\\) assigned to the parameter local_node!");
+call mtr.add_suppression("\\[GCS\\] Unable to join the group: peers not configured.");
+call mtr.add_suppression("\\[GCS\\] Timeout while waiting for the group communication engine to exit!");
+call mtr.add_suppression("\\[GCS\\] The member has failed to gracefully leave the group.");
+call mtr.add_suppression("\\[GCS\\] None of the provided peer address is valid.");
+call mtr.add_suppression("\\[GCS\\] read failed");
+call mtr.add_suppression("\\[GCS\\] Invalid hostname or IP address.*");
+call mtr.add_suppression("\\[GCS\\] The group_name, peer_nodes, local_node,");
+SET SESSION sql_log_bin= 1;
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Unable to initialize the group communication engine");
+call mtr.add_suppression("Error on group communication engine initialization");
+call mtr.add_suppression("Peer address .* is not valid.");
+call mtr.add_suppression("\\[GCS\\] The group_name, peer_nodes, local_node or bootstrap_group parameters were not specified.");
+call mtr.add_suppression("\\[GCS\\] Timeout while waiting for the group communication engine to exit!");
+call mtr.add_suppression("\\[GCS\\] The member has failed to gracefully leave the group.");
+call mtr.add_suppression("\\[GCS\\] None of the provided peer address is valid.");
+call mtr.add_suppression("\\[GCS\\] read failed");
+call mtr.add_suppression("\\[GCS\\] The group_name, peer_nodes, local_node,");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @local_address= @@GLOBAL.group_replication_local_address;
+SET @group_seeds= @@GLOBAL.group_replication_group_seeds;
+
+
+SET @local_address= @@GLOBAL.group_replication_local_address;
+SET @group_seeds= @@GLOBAL.group_replication_group_seeds;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group= NULL;
+
+
+SET GLOBAL group_replication_bootstrap_group= "a";
+
+
+SET GLOBAL group_replication_bootstrap_group= 1.2;
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group= 1;
+SET GLOBAL group_replication_local_address= "";
+SET GLOBAL group_replication_group_seeds= "";
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group= 0;
+SET GLOBAL group_replication_local_address= "ola";
+SET GLOBAL group_replication_group_seeds= "";
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group= 0;
+SET GLOBAL group_replication_local_address= @local_address;
+SET GLOBAL group_replication_group_seeds= "";
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group= 1;
+SET GLOBAL group_replication_local_address= "";
+SET GLOBAL group_replication_group_seeds= @group_seeds;
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group= 1;
+SET GLOBAL group_replication_local_address= @local_address;
+SET GLOBAL group_replication_group_seeds= "";
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER='root', SOURCE_PASSWORD='' FOR CHANNEL 'group_replication_recovery';
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group= 0;
+SET GLOBAL group_replication_local_address= @local_address;
+SET GLOBAL group_replication_group_seeds= "ola";
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group= 0;
+SET GLOBAL group_replication_local_address= @local_address;
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group= 0;
+SET GLOBAL group_replication_local_address= NULL;
+SET GLOBAL group_replication_group_seeds= NULL;
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group= 0;
+SET GLOBAL group_replication_local_address= @local_address;
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER='root', SOURCE_PASSWORD='' FOR CHANNEL 'group_replication_recovery';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_group_seeds= @group_seeds;
+

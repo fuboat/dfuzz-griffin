@@ -1,0 +1,181 @@
+
+
+
+source include/set_privilege_checks_user_as_system_user.inc;
+source include/master-slave.inc;
+
+drop table if exists t1,v1;
+drop view if exists t1,v1;
+
+
+
+
+
+
+
+connection master;
+create table t1 (a int);
+insert into t1 values (1);
+create view v1 as select a from t1;
+insert into v1 values (2);
+select * from v1 order by a;
+
+
+select * from v1 order by a;
+connection master;
+update v1 set a=3 where a=1;
+select * from v1 order by a;
+
+select * from v1 order by a;
+connection master;
+delete from v1 where a=2;
+select * from v1 order by a;
+
+select * from v1 order by a;
+connection master;
+
+alter view v1 as select a as b from t1;
+
+select * from v1 order by 1;
+connection master;
+drop view v1;
+
+
+
+select * from v1 order by a;
+connection master;
+drop table t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+DROP VIEW IF EXISTS v1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c INT);
+
+;
+
+
+
+
+INSERT INTO t1 VALUES(1);
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+
+
+DROP VIEW v1;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+connection master;
+create table t1(a int, b int);
+insert into t1 values (1, 1), (1, 2), (1, 3);
+create view  v1(a, b) as select a, sum(b) from t1 group by a;
+
+
+explain v1;
+show create table v1;
+select * from v1;
+
+connection master;
+drop table t1;
+drop view v1;
+
+
+
+
+
+
+connection master;
+CREATE TABLE t1(a INT);
+CREATE VIEW v1 AS SELECT * FROM t1;
+
+CREATE VIEW v1 AS SELECT * FROM t1;
+DROP VIEW v1;
+DROP TABLE t1;
+
+
+
+
+
+connection master;
+CREATE TABLE t1 (a INT);
+
+
+
+
+;
+SHOW CREATE VIEW v1;
+
+SHOW CREATE VIEW v1;
+connection master;
+DROP VIEW v1;
+DROP TABLE t1;
+
+
+
+

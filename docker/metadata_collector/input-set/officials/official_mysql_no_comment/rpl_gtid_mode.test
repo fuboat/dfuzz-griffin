@@ -1,0 +1,698 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Slave I/O for channel '': The replication receiver thread cannot start");
+call mtr.add_suppression("Slave I/O for channel '': The slave IO thread stops");
+call mtr.add_suppression("Slave I/O for channel '': Got fatal error 1236 from master when reading data from binary log: 'Cannot replicate GTID-transaction when @@GLOBAL.GTID_MODE = OFF");
+call mtr.add_suppression("Slave I/O for channel '': Cannot replicate GTID-transaction when @@GLOBAL.GTID_MODE = OFF");
+call mtr.add_suppression("GTID_LOG_EVENT or ANONYMOUS_GTID_LOG_EVENT is not expected in an event stream after a GTID_LOG_EVENT or an ANONYMOUS_GTID_LOG_EVENT.");
+call mtr.add_suppression("An unexpected event sequence was detected by the IO thread while queuing the event received from master");
+call mtr.add_suppression("Detected misconfiguration: replication channel '' was configured with AUTO_POSITION = 1, but the server was started with 
+call mtr.add_suppression("Slave I/O for channel '': Relay log write failure: could not queue event from master");
+call mtr.add_suppression("Got fatal error 1236 from master when reading data from binary log: 'Cannot replicate anonymous transaction when @@GLOBAL.GTID_MODE = ON");
+call mtr.add_suppression("Slave I/O for channel '': Cannot replicate anonymous transaction when @@GLOBAL.GTID_MODE = ON");
+call mtr.add_suppression("Slave I/O for channel '': Cannot replicate anonymous transaction when AUTO_POSITION = 1");
+call mtr.add_suppression("Got fatal error 1236 from master when reading data from binary log: 'Cannot replicate anonymous transaction when AUTO_POSITION = 1,");
+call mtr.add_suppression("Slave I/O for channel '': The master uses an unknown GTID_MODE 'on_something'. Treating it as 'ON'.");
+call mtr.add_suppression("Slave I/O for channel '': The master uses an unknown GTID_MODE 'off_something'. Treating it as 'OFF'.");
+call mtr.add_suppression("Could not open .* for logging.*. Turning logging off for the whole duration of the MySQL server process.");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = ON;
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = ON;
+
+
+
+
+
+while ($master_gtid_mode <= 3)
+{
+  
+  
+  
+
+  
+  while ($slave_gtid_mode <= 3)
+  {
+    
+    
+    
+
+    
+
+    
+    
+    if ($slave_gtid_mode == 0)
+    {
+      if ($master_gtid_mode >= 2)
+      {
+        
+      }
+    }
+    if ($slave_gtid_mode == 3)
+    {
+      if ($master_gtid_mode <= 1)
+      {
+        
+      }
+    }
+
+    START SLAVE IO_THREAD;
+    if ($gtid_modes_compatible)
+    {
+      
+      
+    }
+    if (!$gtid_modes_compatible)
+    {
+      
+      
+    }
+
+    
+    if ($slave_gtid_mode == 0)
+    {
+      
+      CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION = 1;
+      CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION = 0;
+    }
+
+    if ($slave_gtid_mode != 0)
+    {
+      CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION = 1;
+      START SLAVE IO_THREAD;
+      if ($master_gtid_mode != 3)
+      {
+        
+        
+      }
+      if ($master_gtid_mode == 3)
+      {
+        
+        
+      }
+      CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION = 0;
+    }
+
+    
+  }
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a int);
+
+
+
+
+
+
+START SLAVE IO_THREAD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+RESET MASTER;
+
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t2(a int);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 1;
+
+
+
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = ON;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START SLAVE IO_THREAD;
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t3(a int);
+
+
+
+
+
+
+START SLAVE IO_THREAD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t4(a int);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t4;
+RESET MASTER;
+
+
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t5(a int);  
+
+
+
+
+
+
+
+
+INSERT INTO t5 VALUES(2);
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT = 'ANONYMOUS';
+INSERT INTO t5 VALUES(1);  
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 1;
+START SLAVE IO_THREAD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = ON;
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 0;
+
+
+
+
+
+
+DROP TABLE t5;
+RESET MASTER;
+
+
+DROP TABLE t5;
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @debug_saved= @@GLOBAL.DEBUG;
+
+SET GLOBAL DEBUG= "+d,skip_sender_anon_autoposition_error";
+
+
+
+
+
+
+
+CREATE TABLE t6(a int);  
+
+
+
+
+
+
+
+
+INSERT INTO t6 VALUES(2);
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT = 'ANONYMOUS';
+INSERT INTO t6 VALUES(1);  
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 1;
+START SLAVE IO_THREAD;
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 0;
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_saved;
+SET DEBUG_SYNC= 'RESET';
+DROP TABLE t6;
+RESET MASTER;
+
+
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Could not open * for logging");
+
+
+
+
+SET @debug_saved= @@GLOBAL.DEBUG;
+SET GLOBAL DEBUG= "+d,fault_injection_new_file_rotate_event";
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+SET @@GLOBAL.GTID_MODE= OFF_PERMISSIVE;
+
+
+SET @@GLOBAL.GTID_MODE= OFF;
+SET @@GLOBAL.DEBUG= @debug_saved;
+
+
+
+
+
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = ON;
+
+
+
+
+
+
+
+SET GTID_NEXT='ANONYMOUS';
+CREATE TABLE t7(a int);
+
+
+
+
+
+
+
+INSERT INTO t7 values (1);
+
+SET GTID_NEXT='AUTOMATIC';
+DROP TABLE t7;
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+SET @@GLOBAL.DEBUG= '+d,simulate_source_has_unknown_gtid_mode';
+START SLAVE IO_THREAD;
+
+
+
+SET @@GLOBAL.DEBUG= @debug_saved;
+
+SET @@GLOBAL.GTID_MODE = OFF_PERMISSIVE;
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION = 1;
+
+SET @@GLOBAL.GTID_MODE = OFF;
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION = 0;
+SET @@GLOBAL.GTID_MODE = OFF;
+
+
+
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = OFF;
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = OFF;
+
+
+
+

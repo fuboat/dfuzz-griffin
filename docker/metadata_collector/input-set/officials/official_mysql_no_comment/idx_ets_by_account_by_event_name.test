@@ -1,0 +1,26 @@
+
+
+
+let $select_column = COUNT_STAR;
+let $table = performance_schema.events_transactions_summary_by_account_by_event_name;
+
+create user foo@localhost;
+grant ALL on *.* to foo@localhost;
+connect(con, localhost, foo,,);
+
+
+
+
+
+let $column_count = 3;
+let $col1 = HOST;
+let $col2 = USER;
+let $col3 = EVENT_NAME;
+let $col1_act = "localhost";
+let $col2_act = "foo";
+let $col3_act = "transaction";
+
+
+
+
+drop user foo@localhost;

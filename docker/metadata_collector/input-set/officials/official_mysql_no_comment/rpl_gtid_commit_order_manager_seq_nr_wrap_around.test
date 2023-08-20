@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $sysvars_to_save = [
+  "GLOBAL.replica_preserve_commit_order"
+];
+
+SET @@GLOBAL.replica_preserve_commit_order = 1;
+
+
+
+CREATE TABLE t (a INT PRIMARY KEY);
+
+
+
+
+
+
+
+
+
+
+let $transactions_to_exec = [
+  "INSERT INTO t VALUES (1)",
+  "INSERT INTO t VALUES (2)",
+  "INSERT INTO t VALUES (3)",
+  "INSERT INTO t VALUES (4)",
+  "INSERT INTO t VALUES (5)"
+];
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+

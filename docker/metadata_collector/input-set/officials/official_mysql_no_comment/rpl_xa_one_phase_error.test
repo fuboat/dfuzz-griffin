@@ -1,0 +1,40 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Unsafe statement written to the binary log using statement format');
+
+CREATE TABLE t1 ( id int(11) NOT NULL AUTO_INCREMENT, PRIMARY KEY (id)) ENGINE=InnoDB;
+XA START 'xatest';
+
+DELETE FROM t1 where id=1;
+XA END 'xatest';
+XA COMMIT 'xatest' ONE PHASE;
+
+
+
+
+
+
+DROP TABLE t1;
+

@@ -1,0 +1,58 @@
+
+
+
+
+
+
+
+
+create table test.parent(a int primary key, b int) engine=ndb;
+create table test.child(b int primary key, c int) engine=ndb;
+
+insert into test.parent values
+  (1,2),(2,3),(3,4),(4,5),(5,5),(6,7),(7,8),(8,9);
+insert into test.child values
+  (1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(7,7),(8,8),(9,9);
+
+
+
+create temporary table counters_at_startup
+  select * from ndbinfo.counters
+  where block_name="DBSPJ";
+
+disable_result_log;
+disable_query_log;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $1=150;
+while ($1)
+{
+  select * from parent join child using(b);
+  dec $1;
+}
+
+enable_result_log;
+
+
+
+select "Skewed SPJ load", cnt.counter_name, min(cnt.val-old.val), max(cnt.val-old.val) from 
+  ndbinfo.counters cnt join counters_at_startup old
+    using (node_id,block_name,block_instance,counter_name)
+  where block_name="DBSPJ" and counter_name = "TABLE_SCANS_RECEIVED"
+  GROUP BY counter_name
+  having max(cnt.val-old.val) - min(cnt.val-old.val) > 1;
+  
+drop table counters_at_startup;
+drop table parent,child;
+enable_query_log;

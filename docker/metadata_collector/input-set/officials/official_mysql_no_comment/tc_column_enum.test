@@ -1,0 +1,15 @@
+
+let $ENGINE=`select variable_value from performance_schema.global_variables where variable_name='DEFAULT_STORAGE_ENGINE'`;
+
+
+
+DROP TABLE IF EXISTS t6;
+
+CREATE TABLE t6(c1 ENUM('a','b','c') NULL);
+SHOW TABLES;
+
+SHOW CREATE TABLE t6; DROP TABLE t6; SHOW TABLES;
+CREATE TABLE t6(c1 ENUM('a','b','c') NOT NULL);
+SHOW TABLES;
+
+SHOW CREATE TABLE t6; DROP TABLE t6; SHOW TABLES;

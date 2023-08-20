@@ -1,0 +1,57 @@
+
+
+
+
+show variables like 'log_bin';
+
+reset master;
+
+use test;
+create table stuff (a int) engine=ndb;
+
+
+insert into stuff values (1);
+flush logs;
+
+
+insert into stuff values (1);
+flush logs;
+
+
+insert into stuff values (1);
+flush logs;
+
+
+insert into stuff values (1);
+flush logs;
+
+
+insert into stuff values (1);
+flush logs;
+
+
+
+
+
+
+
+call mtr.add_suppression("mysqld startup An incident event has been written");
+
+
+
+
+let $mysqld_name=mysqld.1.1;
+
+
+
+
+
+
+
+
+
+
+
+drop table stuff;
+reset master;
+

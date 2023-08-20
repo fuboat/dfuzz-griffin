@@ -1,0 +1,25 @@
+
+
+
+
+source include/master-slave.inc;
+
+connection slave;
+
+select * from performance_schema.global_variables where variable_name like 'report_host';
+select * from performance_schema.global_variables where variable_name like 'report_port';
+select * from performance_schema.global_variables where variable_name like 'report_user';
+select * from performance_schema.global_variables where variable_name like 'report_password';
+
+query_vertical show global variables like 'report_host';
+query_vertical show global variables like 'report_port';
+query_vertical show global variables like 'report_user';
+query_vertical show global variables like 'report_password';
+
+
+error ER_INCORRECT_GLOBAL_LOCAL_VAR;
+set @@global.report_host='my.new.address.net';
+
+
+
+

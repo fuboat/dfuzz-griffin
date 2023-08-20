@@ -1,0 +1,55 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Run function 'before_commit' in plugin");
+SET SESSION sql_log_bin= 1;
+
+SET @debug_saved= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= '+d,force_error_on_before_commit_listener';
+
+SET gtid_next='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:1';
+
+
+COMMIT;
+
+SET @@GLOBAL.DEBUG= @debug_saved;
+
+ROLLBACK;
+SET gtid_next='automatic';
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,force_negative_certification_outcome';
+
+SET gtid_next='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:2';
+
+
+COMMIT;
+
+SET @@GLOBAL.DEBUG= @debug_saved;
+
+ROLLBACK;
+SET gtid_next='automatic';
+
+
+
+
+
+

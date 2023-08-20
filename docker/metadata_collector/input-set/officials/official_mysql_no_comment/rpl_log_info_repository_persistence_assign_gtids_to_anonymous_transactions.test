@@ -1,0 +1,440 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  if ($rl_info_filename == '')
+  {
+    
+  }
+  if ($assign_gtids_to_anonymous_transactions_type == '')
+  {
+    
+  }
+  if ($assign_gtids_to_anonymous_transactions_file_value == '')
+  {
+    
+  }
+
+  
+  
+  
+
+  
+  
+  
+  
+
+  if ($assign_gtids_to_anonymous_transactions_value != '')
+  {
+    
+    
+    
+    
+  }
+  CREATE TABLE relay_log_file_content (line_content TEXT);
+  
+  
+
+  
+  
+  
+  
+  DROP TABLE relay_log_file_content;
+
+END_OF_PROCEDURE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = LOCAL;
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+ALTER TABLE mysql.slave_relay_log_info DROP COLUMN Assign_gtids_to_anonymous_transactions_type;
+ALTER TABLE mysql.slave_relay_log_info DROP COLUMN Assign_gtids_to_anonymous_transactions_value;
+UPDATE mysql.slave_relay_log_info SET Number_of_lines = 12;
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=12 FOR CHANNEL "ch1" ;
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER="root" FOR CHANNEL "group_replication_recovery";
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=12, PRIVILEGE_CHECKS_USER = 'root'@'localhost' FOR CHANNEL "";
+
+
+ALTER TABLE mysql.slave_relay_log_info DROP COLUMN Assign_gtids_to_anonymous_transactions_type;
+ALTER TABLE mysql.slave_relay_log_info DROP COLUMN Assign_gtids_to_anonymous_transactions_value;
+UPDATE mysql.slave_relay_log_info SET Number_of_lines = 12;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL "ch1";
+RESET SLAVE ALL FOR CHANNEL "group_replication_recovery";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = LOCAL;
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa";
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE ALL;
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Error reading relay log configuration.");
+CALL mtr.add_suppression("Slave: Failed to initialize the master info structure for channel ''; its record may still be present in 'mysql.slave_master_info' table*");
+CALL mtr.add_suppression("Failed to create or recover replication info repositories.");
+CALL mtr.add_suppression("Slave SQL for channel '': Slave failed to initialize relay log info structure from the repository,*");
+CALL mtr.add_suppression("Using ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS implies limitations on the replication topology*");
+CALL mtr.add_suppression("If you intend to use GTID_MODE = ON everywhere*");
+CALL mtr.add_suppression("Variable 'assign_gtids_to_anonymous_transactions_value'");
+CALL mtr.add_suppression("Variable 'ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS' can't be set to the value of");
+
+
+
+
+
+
+
+
+
+
+
+

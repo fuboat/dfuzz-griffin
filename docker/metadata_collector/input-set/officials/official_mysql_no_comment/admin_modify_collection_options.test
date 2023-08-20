@@ -1,0 +1,483 @@
+
+
+
+
+
+
+
+create schema xtest;
+
+
+
+
+
+
+
+
+stmtadmin create_collection	{"schema": "xtest", "name": "%NAME%", "options": {
+  "validation": {
+    "schema": {"description": "base"}
+  }
+}};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "coll", "options": {
+  "validation": {}
+}};
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "coll", "options": {
+  "validation": {
+    "foo": "bar", "baz": ""
+  }
+}};
+
+
+
+
+
+
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "coll", "options": {
+  "validation": {
+    "foo": "bar", "level": "off"
+  }
+}};
+
+
+
+
+
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "coll", "options": {
+  "foo": { "x": "y" } }};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "test_coll", "options": {
+  "validation": {
+    "schema": ""
+  }
+}};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "test_coll",
+  "options": {
+    "validation": {
+      "schema": "{\"description\": \"test\"}", "level": "off"
+    }
+  }
+};
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "test_coll",
+  "options": {
+    "validation": {
+      "schema": {"description": "test"},
+      "level": "strict"
+    }
+  }
+};
+
+
+
+
+
+
+
+
+
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "test_coll",
+  "options": {
+    "validation": {
+      "schema": {"description": "test"},
+      "level": "bad"
+    }
+  }
+};
+
+
+
+
+
+
+varlet %STR% {"type": "object",
+ "properties": {
+   "latitude": {"type": "number", "minimum": -90, "maximum": 90}},
+ "required": ["latitude", "longitude"]};
+
+
+callmacro Insert_value_to_collection test_coll
+	'{"_id": "one", "latitude":3312}';
+
+
+callmacro Insert_value_to_collection test_coll
+	'{"_id": "two", "latitude":45, "longitude":54}';
+
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Insert_value_to_collection
+	test_coll
+	'{"_id": "three", "latitude": 10, "longitude": 11}';
+
+
+callmacro Insert_value_to_collection	test_coll
+	'{"_id": "four", "latitude": 521}';
+
+
+callmacro Update_item test_coll
+	latitude
+	{type: V_SINT v_signed_int: 10}
+	{type: V_SINT v_signed_int: 23};
+
+
+callmacro Update_item test_coll
+	latitude
+	{type: V_SINT v_signed_int: 23}
+	{type: V_DOUBLE v_double: 1000};
+
+
+
+
+
+
+
+varlet %STR% {"type": "object",
+ "properties": {
+ "latitude": {"type": "number", "minimum": -90, "maximum": 90}},
+ "required": ["latitude", "longitude"]};
+
+
+callmacro Insert_value_to_collection test_coll
+	'{"_id": "one", "latitude":80, "longitude":70}';
+
+callmacro Insert_value_to_collection test_coll
+	'{"_id": "two", "latitude":45, "longitude":54}';
+
+
+
+varlet %STR%  "type": "object", "properties": {
+ "latitude": {"type": "number", "maximum": 50}},
+ "required": ["latitude"];
+
+
+
+
+
+
+callmacro Update_item test_coll
+	latitude
+	{type: V_SINT v_signed_int: 80}
+	{type: V_DOUBLE v_double: 41.1};
+
+
+
+
+
+
+
+callmacro Insert_value_to_collection	test_coll
+	'{"_id": "three", "latitude":30}';
+
+
+callmacro Insert_value_to_collection	test_coll
+	'{"_id": "four", "latitude":60}';
+
+
+callmacro Update_item test_coll
+	latitude
+	{type: V_SINT v_signed_int: 30}
+	{type: V_SINT v_signed_int: 31};
+
+
+callmacro Update_item test_coll
+	latitude
+	{type: V_SINT v_signed_int: 31}
+	{type: V_SINT v_signed_int: 131};
+
+
+
+
+
+
+
+varlet %STR% {"type": "object",
+ "properties": {
+   "latitude": {"type": "number", "minimum": -90, "maximum": 90}},
+ "required": ["latitude", "longitude"]};
+
+
+
+callmacro Insert_value_to_collection	test_coll
+	'{"_id": "one", "latitude":100}';
+
+
+callmacro Insert_value_to_collection	test_coll
+	'{"_id": "two", "latitude":45, "longitude":54}';
+
+
+
+varlet %STR%  "type": "object", "properties": {
+   "latitude": {"type": "number", "maximum": 150}},
+ "required": ["latitude"];
+stmtadmin modify_collection_options	{"schema": "xtest", "name": "test_coll",
+  "options": {
+    "validation": {
+      "schema": {%STR%},
+      "level": "strict"
+    }
+  }
+};
+
+
+
+callmacro Insert_value_to_collection	test_coll
+	'{"_id": "three", "latitude":122}';
+
+
+callmacro Insert_value_to_collection	test_coll
+	'{"_id": "four", "latitude":154}';
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin modify_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": { "validation": { "level": "off"}}};
+
+
+
+stmtadmin modify_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": { "validation": { "level": "foo"}}};
+
+
+
+stmtadmin modify_collection_options
+	{"schema": "xtest", "name": "test_coll", "options": { "validation": { "level": "off"}}};
+
+
+
+
+
+
+EOF
+
+
+
+
+

@@ -1,0 +1,188 @@
+
+
+
+
+
+
+
+call mtr.add_suppression("Plugin mysqlx reported: .Error parsing message of type 17:");
+call mtr.add_suppression("Plugin mysqlx reported: .Setup of socket: '' failed, the socket file path is empty");
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT id,user,command,state FROM information_schema.processlist ORDER BY id;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+use test;
+create table complexq (age int, name varchar(100));
+insert into complexq values (50, 'blabla');
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "complexq"
+    schema: "test"
+  }
+  data_model: TABLE
+  projection {
+    source {
+      type: IDENT
+      identifier {
+        name: "age"
+      }
+    }
+    alias: "age_group"
+  }
+  projection {
+    source {
+      type: FUNC_CALL
+      function_call {
+        name {
+          name: "count"
+        }
+        param {
+          type: IDENT
+          identifier {
+            name: "name"
+          }
+        }
+      }
+    }
+    alias: "cnt"
+  }
+  grouping {
+    type: IDENT
+    identifier {
+      name: "age_group"
+    }
+  }
+}
+
+
+
+drop table complexq;
+
+EOF
+
+
+
+
+
+
+
+
+select schema();
+
+EOF
+
+
+
+
+create user expired@localhost;
+alter user expired@localhost password expire;
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    stmt: "set password='a'"
+}
+
+
+
+
+EOF
+
+
+
+
+drop user expired@localhost;
+
+
+
+
+
+
+
+
+INSTALL PLUGIN mysqlx SONAME 'mysqlx.so';
+
+
+
+UNINSTALL PLUGIN mysqlx;
+
+
+
+INSTALL PLUGIN mysqlx SONAME 'mysqlx.so';
+
+
+
+UNINSTALL PLUGIN mysqlx;
+
+
+
+INSTALL PLUGIN mysqlx SONAME 'mysqlx.so';
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+

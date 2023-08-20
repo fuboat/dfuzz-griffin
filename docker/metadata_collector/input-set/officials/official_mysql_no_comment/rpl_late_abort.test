@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG="+d,dbug_set_high_prio_sql_thread";
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (0);
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+SELECT c1 FROM t1 WHERE c1=0 FOR UPDATE;
+SET DEBUG_SYNC='trx_commit_for_mysql_checks_for_aborted WAIT_FOR waiting1';
+
+
+
+
+
+
+
+
+
+
+UPDATE t1 SET c1=1 WHERE c1=0;
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now SIGNAL waiting1';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+SET GLOBAL DEBUG="-d,dbug_set_high_prio_sql_thread";
+
+
+

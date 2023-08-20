@@ -1,0 +1,402 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let MYSQLD_BASEDIR= `SELECT @@basedir`;
+let MYSQLD_DATADIR= `SELECT @@datadir`;
+let SEARCH_FILE= $MYSQLTEST_VARDIR/log/my_restart.err;
+
+SET GLOBAL innodb_file_per_table=on;
+
+SHOW variables like '%innodb_checksum_algorithm%';
+
+CREATE TABLE t1(c1 INT PRIMARY KEY,c2 VARCHAR(20)) COMPRESSION="none", ENGINE=InnoDB;
+INSERT INTO t1 VALUES(1, 'Innochecksum InnoDB');
+INSERT INTO t1 VALUES(2, 'Innochecksum CRC32');
+
+
+
+
+
+
+perl;
+use strict;
+use warnings;
+my $innochecksum = $ENV{'INNOCHECKSUM'};
+my $mysqltest_vardir= $ENV{'MYSQLTEST_VARDIR'};
+my $mysqld_datadir= $ENV{'MYSQLD_DATADIR'};
+exec("cat $mysqld_datadir/test/t1.ibd | $innochecksum 
+EOF
+
+perl;
+use strict;
+use warnings;
+use File::Copy;
+my $dir = $ENV{'MYSQLTEST_VARDIR'};
+my $file= 'mtrchecksum.log';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $! ;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $! ;
+while(<IN_FILE>) {
+ 
+ $_=~ s/\d+/
+ $_=~ s/crc
+ $_=~ s/Filename =.+/Filename = -/g;
+ print OUT_FILE $_;
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+EOF
+
+
+cat_file $MYSQLTEST_VARDIR/tmp/mtrchecksum.log;
+
+
+
+perl;
+use strict;
+use warnings;
+my $innochecksum = $ENV{'INNOCHECKSUM'};
+my $mysqltest_vardir= $ENV{'MYSQLTEST_VARDIR'};
+my $mysqld_datadir= $ENV{'MYSQLD_DATADIR'};
+exec("cat $mysqld_datadir/test/t1.ibd | $innochecksum 
+EOF
+
+perl;
+use strict;
+use warnings;
+use File::Copy;
+my $dir = $ENV{'MYSQLTEST_VARDIR'};
+my $file= 'mtrchecksum.log';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $! ;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $! ;
+while(<IN_FILE>) {
+ 
+ $_=~ s/\d+/
+ $_=~ s/crc
+ $_=~ s/Filename =.+/Filename = -/g;
+ $_=~ s/file .+ =/file - =/g;
+ print OUT_FILE $_;
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+EOF
+
+
+cat_file $MYSQLTEST_VARDIR/tmp/mtrchecksum.log;
+
+
+
+
+let t1_IBD = $MYSQLD_DATADIR/test/t1.ibd;
+
+
+
+perl;
+use strict;
+use warnings;
+my $innochecksum = $ENV{'INNOCHECKSUM'};
+my $mysqltest_vardir= $ENV{'MYSQLTEST_VARDIR'};
+my $mysqld_datadir= $ENV{'MYSQLD_DATADIR'};
+exec("cat $mysqld_datadir/test/t1.ibd | $innochecksum 
+EOF
+
+perl;
+use strict;
+use warnings;
+use File::Copy;
+my $dir = $ENV{'MYSQLTEST_VARDIR'};
+my $file= 'mtrchecksum.log';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $!;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $!;
+while(<IN_FILE>) {
+ 
+ $_=~ s/\d+/
+ $_=~ s/crc
+ $_=~ s/Filename =.+/Filename = -/g;
+ $_=~ s/file .+ =/file t1.ibd =/g;
+ print OUT_FILE $_;
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+EOF
+
+cat_file $MYSQLTEST_VARDIR/tmp/mtrchecksum.log;
+
+
+
+
+
+perl;
+use strict;
+use warnings;
+use File::Copy;
+my $dir = $ENV{'MYSQLTEST_VARDIR'};
+my $file= 'mtrchecksum.log';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $!;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $!;
+while(<IN_FILE>) {
+ 
+ $_=~ s/\d+/
+ $_=~ s/crc
+ $_=~ s/Filename =.+/Filename = a.ibd/g;
+ $_=~ s/file .+ =/file t1.ibd =/g;
+ print OUT_FILE $_;
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+EOF
+
+
+cat_file $MYSQLTEST_VARDIR/tmp/mtrchecksum.log;
+
+
+
+
+
+
+
+
+
+
+select * from t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+use strict;
+use warnings;
+my $innochecksum = $ENV{'INNOCHECKSUM'};
+my $vardir= $ENV{'MYSQLTEST_VARDIR'};
+my $mysqld_datadir= $ENV{'MYSQLD_DATADIR'};
+exec("cat $mysqld_datadir/test/t1.ibd | $innochecksum -v -S 
+EOF
+
+perl;
+use strict;
+use warnings;
+use File::Copy;
+my $dir = $ENV{'MYSQLTEST_VARDIR'};
+my $file= 'mtrchecksum.log';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $!;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $!;
+while(<IN_FILE>) {
+ 
+ $_=~ s/\d+/
+ $_=~ s/crc
+ $_=~ s/Filename =.+/Filename = -/g;
+ $_=~ s/file .+ =/file - =/g;;
+ print OUT_FILE $_;
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+
+$file= 'veroutput';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $!;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $!;
+while(<IN_FILE>) {
+  unless ($_=~ /^debug.*$/) {
+    
+    $_=~ s/\d+/
+    $_=~ s/log(\s+)(.*log)/log$1mtrchecksum.log/g;
+    print OUT_FILE $_;
+  }
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+EOF
+
+cat_file $MYSQLTEST_VARDIR/tmp/veroutput;
+
+
+
+cat_file $MYSQLTEST_VARDIR/tmp/mtrchecksum.log;
+
+
+
+
+
+perl;
+use strict;
+use warnings;
+use File::Copy;
+my $dir = $ENV{'MYSQLTEST_VARDIR'};
+my $file= 'mtrchecksum.log';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $!;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $!;
+while(<IN_FILE>) {
+ 
+ $_=~ s/\d+/
+ $_=~ s/crc
+ $_=~ s/Filename =.+/Filename = a.ibd/g;
+ $_=~ s/file .+ =/file t1.ibd =/g;
+ print OUT_FILE $_;
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+EOF
+
+
+cat_file $MYSQLTEST_VARDIR/tmp/mtrchecksum.log;
+
+
+
+
+
+
+
+
+
+
+select * from t1;
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+use strict;
+use warnings;
+my $innochecksum = $ENV{'INNOCHECKSUM'};
+my $mysqltest_vardir= $ENV{'MYSQLTEST_VARDIR'};
+my $mysqld_datadir= $ENV{'MYSQLD_DATADIR'};
+exec("cat $mysqld_datadir/test/t1.ibd | $innochecksum 
+EOF
+
+perl;
+use strict;
+use warnings;
+use File::Copy;
+my $dir = $ENV{'MYSQLTEST_VARDIR'};
+my $file= 'mtrchecksum.log';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $!;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $!;
+while(<IN_FILE>) {
+ 
+ $_=~ s/\d+/
+ $_=~ s/crc
+ $_=~ s/Filename =.+/Filename = -/g;
+ $_=~ s/file .+ =/file - =/g;
+ print OUT_FILE $_;
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+EOF
+
+cat_file $MYSQLTEST_VARDIR/tmp/mtrchecksum.log;
+
+
+
+
+
+perl;
+use strict;
+use warnings;
+use File::Copy;
+my $dir = $ENV{'MYSQLTEST_VARDIR'};
+my $file= 'mtrchecksum.log';
+
+open IN_FILE,"<", "$dir/tmp/$file" or die $!;
+open OUT_FILE, ">", "$dir/tmp/tmpfile" or die $!;
+while(<IN_FILE>) {
+ 
+ $_=~ s/\d+/
+ $_=~ s/crc
+ $_=~ s/Filename =.+/Filename = a.ibd/g;
+ $_=~ s/file .+ =/file t1.ibd =/g;
+ print OUT_FILE $_;
+}
+close(IN_FILE);
+close(OUT_FILE);
+
+move ("$dir/tmp/tmpfile", "$dir/tmp/$file");
+EOF
+
+
+cat_file $MYSQLTEST_VARDIR/tmp/mtrchecksum.log;
+
+
+
+
+
+
+
+
+
+
+select * from t1;
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN=Error: Unable to lock file:: $MYSQLD_DATADIR/test/t1.ibd;
+
+
+let SEARCH_PATTERN=fcntl: Resource temporarily unavailable;
+
+
+
+
+
+DROP TABLE t1;

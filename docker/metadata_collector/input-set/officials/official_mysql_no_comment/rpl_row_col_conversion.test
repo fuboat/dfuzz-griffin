@@ -1,0 +1,58 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/have_binlog_format_row.inc;
+source include/master-slave.inc;
+
+
+
+
+
+
+
+SET @saved_global_replica_type_conversions = @@global.REPLICA_TYPE_CONVERSIONS;
+SET @@global.REPLICA_TYPE_CONVERSIONS='ALL_NON_LOSSY';
+
+
+CREATE TABLE t1 (col MEDIUMTEXT);
+
+
+
+
+DROP TABLE t1;
+CREATE TABLE t1 (col LONGTEXT);
+
+
+INSERT INTO t1(col) VALUES (REPEAT('a',65534)), (REPEAT('b',65535)), (REPEAT('c',65536)), (REPEAT('d',100000));
+
+
+
+
+
+
+
+
+
+SET @@global.REPLICA_TYPE_CONVERSIONS = @saved_global_replica_type_conversions;
+
+
+DROP TABLE t1;
+
+source include/rpl_end.inc;
+

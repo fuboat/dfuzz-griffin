@@ -1,0 +1,53 @@
+
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+show variables like 'relay_log%';
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT KEY) ENGINE= MyISAM;
+let $wait_binlog_event= CREATE TABLE t1;
+
+
+
+
+connection server_1;
+INSERT INTO t1 VALUE(1);
+FLUSH LOGS;
+
+
+
+INSERT INTO t1 VALUE(2);
+let $slave_param_value= query_get_value(SHOW MASTER STATUS, Position, 1);
+
+
+
+
+
+
+
+
+
+
+
+
+connection server_1;
+DROP TABLE t1;
+
+
+
+
+

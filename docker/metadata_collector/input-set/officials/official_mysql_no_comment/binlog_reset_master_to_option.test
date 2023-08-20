@@ -1,0 +1,139 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Next log extension.* Remaining log filename extensions.");
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+RESET MASTER TO 1234;
+
+
+
+file_exists $MYSQLD_DATADIR/binlog.000001;
+
+
+
+
+
+
+
+
+RESET MASTER TO 1.023;
+
+
+
+RESET MASTER TO -123;
+
+
+
+RESET MASTER TO 2000000000;
+
+
+
+
+
+RESET MASTER TO 2000000001;
+
+
+
+RESET MASTER TO 5000000000;
+
+
+
+RESET MASTER TO 20000000000000000000;
+
+
+
+RESET MASTER TO 0;
+
+
+
+RESET MASTER TO q;
+
+RESET MASTER TO "qwe";
+
+
+
+RESET MASTER TO @;
+
+
+CREATE USER user1@localhost IDENTIFIED BY 'pass1';
+connect (conn_user1,localhost,user1,pass1,);
+
+RESET MASTER TO 100;
+
+
+
+GRANT RELOAD ON *.* TO 'user1'@'localhost';
+
+connect (conn_user,localhost,user1,pass1,);
+RESET MASTER TO 100;
+
+
+
+
+
+
+
+
+
+RESET MASTER TO 0xF;
+
+
+
+
+RESET MASTER TO 0x0;
+
+RESET MASTER TO 0xFFFF;
+
+
+
+
+RESET MASTER TO 0x7FFFFFFF;
+
+
+
+CREATE FUNCTION f1(a int) RETURNS INT RETURN (a+10);
+
+RESET MASTER TO f1(3);
+
+
+
+RESET MASTER TO 2000000000;
+FLUSH BINARY LOGS;
+FLUSH BINARY LOGS;
+
+
+
+
+
+
+
+
+DROP USER 'user1'@'localhost';
+DROP FUNCTION f1;
+RESET MASTER;
+file_exists $MYSQLD_DATADIR/binlog.000001;

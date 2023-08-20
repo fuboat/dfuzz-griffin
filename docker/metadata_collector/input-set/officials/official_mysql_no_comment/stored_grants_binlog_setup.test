@@ -1,0 +1,66 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $show_statement= SHOW PROCESSLIST;
+let $field= State;
+
+
+
+
+disable_query_log;
+set @save_debug= @@global.debug;
+set global debug =  "+d,ndb_binlog_setup_slow";
+CREATE USER mcm0765@localhost;
+
+
+
+
+exec $NDB_DROP_TABLE -d mysql ndb_apply_status >> $NDB_TOOLS_OUTPUT;
+let $condition= = 'Waiting for ndbcluster to start';
+source include/wait_show_condition.inc;
+
+
+
+
+enable_query_log ONCE;
+GRANT NDB_STORED_USER ON *.* TO mcm0765@localhost;
+SHOW WARNINGS;
+
+
+
+
+let $condition= = 'Waiting for event from ndbcluster';
+source include/wait_show_condition.inc;
+
+
+
+
+disable_result_log;
+SHOW GRANTS FOR mcm0765@localhost;
+
+
+
+GRANT NDB_STORED_USER ON *.* TO mcm0765@localhost;
+
+
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+call mtr.add_suppression("NDB: Failed to distribute");
+DROP USER mcm0765@localhost;
+set global debug= @save_debug;
+remove_file $NDB_TOOLS_OUTPUT;
+

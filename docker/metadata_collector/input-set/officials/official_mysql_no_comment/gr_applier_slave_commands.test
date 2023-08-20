@@ -1,0 +1,262 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=10 FOR CHANNEL "group_replication_applier";
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_CONNECTION_AUTO_FAILOVER=1 FOR CHANNEL "group_replication_applier";
+
+
+
+
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER='user' FOR CHANNEL "group_replication_applier";
+
+
+
+
+START SLAVE IO_THREAD FOR CHANNEL 'group_replication_applier';
+
+
+
+
+STOP SLAVE IO_THREAD FOR CHANNEL 'group_replication_applier';
+
+
+
+
+START SLAVE IO_THREAD UNTIL SOURCE_LOG_FILE = 'server-binary-log.000001', SOURCE_LOG_POS = 781 FOR CHANNEL 'group_replication_applier';
+
+
+
+
+START SLAVE FOR CHANNEL 'group_replication_applier';
+
+
+
+
+STOP SLAVE FOR CHANNEL 'group_replication_applier';
+
+
+
+
+SHOW SLAVE STATUS FOR CHANNEL 'group_replication_applier';
+
+
+
+
+START REPLICA SQL_THREAD FOR CHANNEL "group_replication_applier";
+
+
+
+
+STOP REPLICA SQL_THREAD FOR CHANNEL "group_replication_applier";
+
+
+
+START SLAVE SQL_THREAD UNTIL SQL_BEFORE_GTIDS='11111111-1111-1111-1111-111111111111:1-23' FOR CHANNEL 'group_replication_applier';
+
+
+
+START SLAVE SQL_THREAD UNTIL RELAY_LOG_FILE = 'server-relay-log-group_replication_applier.000002', RELAY_LOG_POS = 10000 FOR CHANNEL 'group_replication_applier';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=10 FOR CHANNEL "group_replication_applier";
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_CONNECTION_AUTO_FAILOVER=1 FOR CHANNEL "group_replication_applier";
+
+
+
+SET SESSION sql_log_bin= 0;
+CREATE USER gr_applier_slave_user;
+SET SESSION sql_log_bin= 1;
+
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER='gr_applier_slave_user' FOR CHANNEL "group_replication_applier";
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER=NULL FOR CHANNEL "group_replication_applier";
+
+SET SESSION sql_log_bin= 0;
+DROP USER gr_applier_slave_user;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+START SLAVE IO_THREAD FOR CHANNEL 'group_replication_applier';
+
+
+
+
+STOP SLAVE IO_THREAD FOR CHANNEL 'group_replication_applier';
+
+
+
+
+START SLAVE FOR CHANNEL 'group_replication_applier';
+
+
+
+
+STOP SLAVE FOR CHANNEL 'group_replication_applier';
+
+
+
+
+SHOW SLAVE STATUS FOR CHANNEL 'group_replication_applier';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL "group_replication_applier";
+
+
+RESET SLAVE FOR CHANNEL "group_replication_applier";
+
+
+
+
+RESET SLAVE FOR CHANNEL "group_replication_applier";
+
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL "group_replication_applier";
+
+
+
+
+
+
+RESET SLAVE FOR CHANNEL "group_replication_applier";
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL "group_replication_applier";
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL "group_replication_applier";
+
+
+RESET SLAVE FOR CHANNEL "group_replication_applier";
+
+

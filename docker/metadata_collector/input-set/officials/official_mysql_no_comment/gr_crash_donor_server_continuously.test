@@ -1,0 +1,192 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin=0;
+
+call mtr.add_suppression("\\[Warning\\] \\[[^]]*\\] Database page corruption or a failed file read of page");
+
+SET SESSION sql_log_bin=1;
+
+
+
+
+SET sql_log_bin=0;
+CREATE TABLE t1(a int primary key);
+SET sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE TABLE t1(a int primary key);
+SET sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+delimiter $$;
+CREATE PROCEDURE dml_operations()
+     BEGIN
+     declare x INT;
+     set x=1;
+     while x<600 do
+     insert into t1 values (x);
+     update t1 set a=x+600 where a=x;
+     delete from t1 where a<650;
+     set x=x+1;
+     end  while;
+     end$$
+delimiter ;$$
+
+
+
+call dml_operations();
+
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE TABLE t1(a int primary key);
+SET sql_log_bin=1;
+LOCK TABLES t1 READ;
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Plugin group_replication reported: 'There was an error when connecting to the donor server.*");
+call mtr.add_suppression("For details please check performance_schema.replication_connection_status table and error log messages of Slave I/O for channel group_replication_recovery.");
+call mtr.add_suppression("Slave I/O for channel 'group_replication_recovery': Master command COM_REGISTER_SLAVE failed: failed registering on master, reconnecting to try again.*");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+while($count<6)
+{
+  
+  
+  
+  let $donor_id= 1;
+  let $other_id= 2;
+
+  if(`SELECT COUNT(*)=1 FROM performance_schema.replication_connection_status WHERE channel_name='group_replication_recovery' AND service_state='ON' AND source_uuid='$server2_uuid'`)
+  {
+    let $donor_id= 2;
+    let $other_id= 1;
+  }
+
+  
+  
+  UNLOCK TABLES;
+
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+  LOCK TABLES t1 READ;
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+}
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+drop table t1;
+drop procedure dml_operations;
+
+

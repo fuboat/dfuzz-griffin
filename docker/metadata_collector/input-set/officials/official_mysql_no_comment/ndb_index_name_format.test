@@ -1,0 +1,139 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+delimiter $;
+CREATE PROCEDURE show_index_names(table_name varchar(255))
+BEGIN
+  DECLARE ndb_table_id INT DEFAULT -1;
+  
+  SELECT id FROM ndbinfo.dict_obj_info
+    WHERE fq_name = table_name
+      INTO ndb_table_id;
+  
+  SELECT REPLACE(fq_name, ndb_table_id, '<table_id>') as index_name
+    FROM ndbinfo.dict_obj_info
+      WHERE parent_obj_id = ndb_table_id ORDER BY index_name;
+END$
+delimiter ;$
+
+
+
+CREATE TABLE t1_new(
+  a int PRIMARY KEY,
+  b varchar(255) NOT NULL,
+  c int,
+  index b_index (b),
+  unique index c_unique (c)
+) ENGINE = NDB;
+
+
+call show_index_names('test/def/t1_new');
+
+DROP TABLE t1_new;
+
+
+
+set debug='+d,ndb_index_old_name_format';
+CREATE TABLE t1_old(
+  a int PRIMARY KEY,
+  b varchar(255) NOT NULL,
+  c int,
+  d int DEFAULT NULL,
+  index b_index (b),
+  unique index c_unique (c)
+) ENGINE = NDB;
+CREATE TABLE t2_old(
+  a int PRIMARY KEY,
+  b varchar(255) NOT NULL,
+  c int,
+  d int DEFAULT NULL,
+  index b_index (b),
+  unique index c_unique (c)
+) ENGINE = NDB;
+CREATE TABLE t3_old(
+  a int PRIMARY KEY,
+  b varchar(255) NOT NULL,
+  c int,
+  index b_index (b),
+  unique index c_unique (c)
+) ENGINE = NDB;
+
+set debug = '-d,ndb_index_old_name_format';
+
+
+DROP TABLE t3_old;
+
+
+call show_index_names('test/def/t1_old');
+
+
+INSERT INTO t1_old VALUES (1, "MySQL Server with NDB", 2, 89);
+INSERT INTO t1_old (a, b, c) VALUES (11, "Barrier effect", 3);
+INSERT INTO t1_old (a, b, c) VALUES
+  (12, "The third row", 4),
+  (37, "And of course number 37", 7);
+SELECT * FROM t1_old WHERE a = 1;
+UPDATE t1_old SET b = CONCAT(b, " test") WHERE a = 1;
+SELECT * FROM t1_old WHERE a = 1;
+REPLACE t1_old (a, b, c) VALUES (12, "Another layer", 10);
+SELECT * FROM t1_old WHERE a = 12 ORDER BY a;
+DELETE FROM t1_old WHERE a = 11;
+SELECT COUNT(*) FROM t1_old;
+SELECT b FROM t1_old WHERE b LIKE "MySQL%";
+DELETE FROM t1_old ORDER BY b DESC;
+
+
+CREATE INDEX another_b_index ON t1_old (b,c);
+call show_index_names('test/def/t1_old');
+
+
+
+RENAME TABLE t1_old TO t1_old_renamed;
+
+call show_index_names('test/def/t1_old_renamed');
+
+RENAME TABLE t1_old_renamed TO t1_old;
+
+
+
+CREATE DATABASE test2;
+RENAME TABLE t1_old TO test2.t1_old_other_db;
+
+call show_index_names('test2/def/t1_old_other_db');
+
+DROP TABLE test2.t1_old_other_db;
+DROP DATABASE test2;
+
+
+
+ALTER TABLE t2_old ALGORITHM=inplace, ADD COLUMN e INT DEFAULT NULL;
+call show_index_names('test/def/t2_old');
+
+
+
+ALTER TABLE t2_old FORCE;
+
+call show_index_names('test/def/t2_old');
+
+DROP TABLE t2_old;
+DROP PROCEDURE show_index_names;
+
+

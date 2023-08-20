@@ -1,0 +1,152 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER u1@localhost;
+
+GRANT ALL ON db1.* TO u1@localhost;
+connect (con1, localhost, u1);
+SELECT CURRENT_USER();
+SHOW GRANTS FOR CURRENT_USER();
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL require_row_format=true;
+
+
+SET PERSIST require_row_format=true;
+
+
+SET PERSIST_ONLY require_row_format=true;
+
+
+
+
+SET SESSION require_row_format=false;
+
+
+SET SESSION require_row_format=true;
+
+
+
+SET SESSION require_row_format=false;
+
+
+
+SET SESSION require_row_format=DEFAULT;
+
+
+
+
+connection default;
+GRANT SESSION_VARIABLES_ADMIN ON *.* TO u1@localhost;
+connection con1;
+SELECT CURRENT_USER();
+SHOW GRANTS FOR CURRENT_USER();
+
+
+SET SESSION require_row_format=false;
+
+
+SET SESSION require_row_format=true;
+
+SET SESSION require_row_format=DEFAULT;
+
+
+
+
+connection default;
+REVOKE SESSION_VARIABLES_ADMIN ON *.* FROM u1@localhost;
+GRANT SYSTEM_VARIABLES_ADMIN ON *.* TO u1@localhost;
+connection con1;
+SELECT CURRENT_USER();
+SHOW GRANTS FOR CURRENT_USER();
+
+
+SET SESSION require_row_format=true;
+
+
+SET SESSION require_row_format=false;
+
+
+SET SESSION require_row_format=true;
+
+
+
+
+connection default;
+disconnect con1;
+REVOKE SESSION_VARIABLES_ADMIN ON *.* FROM u1@localhost;
+GRANT SUPER ON *.* TO u1@localhost;
+connect (con1, localhost, u1);
+SELECT CURRENT_USER();
+SHOW GRANTS FOR CURRENT_USER();
+
+SET SESSION require_row_format=true;
+SELECT @@SESSION.require_row_format = true;
+
+SET SESSION require_row_format=false;
+SELECT @@SESSION.require_row_format = false;
+
+SET SESSION require_row_format=true;
+SELECT @@SESSION.require_row_format = true;
+
+
+
+
+
+SET SESSION require_row_format = -1;
+
+
+SET SESSION require_row_format = 100000000000;
+
+
+SET SESSION require_row_format = 10000.01;
+
+
+SET SESSION require_row_format = 'test';
+
+
+SET SESSION require_row_format = '';
+
+
+
+
+connection default;
+disconnect con1;
+
+DROP USER u1@localhost;
+
+SET SESSION require_row_format=default;

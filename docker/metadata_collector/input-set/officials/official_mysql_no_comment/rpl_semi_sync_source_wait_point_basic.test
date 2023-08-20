@@ -1,0 +1,90 @@
+
+
+
+
+
+
+
+
+source include/have_semisync_plugin.inc;
+
+
+
+
+
+
+
+eval INSTALL PLUGIN rpl_semi_sync_source SONAME '$SEMISYNC_SOURCE_PLUGIN';
+
+
+
+
+SELECT @@GLOBAL.rpl_semi_sync_source_wait_point;
+
+SHOW GLOBAL VARIABLES LIKE 'rpl_semi_sync_source_wait_point';
+
+
+SELECT * FROM performance_schema.global_variables WHERE
+  VARIABLE_NAME = 'rpl_semi_sync_source_wait_point';
+
+
+
+
+
+
+SELECT @@SESSION.rpl_semi_sync_source_wait_point;
+
+SHOW SESSION VARIABLES LIKE 'rpl_semi_sync_source_wait_point';
+
+
+SELECT * FROM performance_schema.session_variables WHERE
+  VARIABLE_NAME ='rpl_semi_sync_source_wait_point';
+
+
+
+
+
+SET GLOBAL rpl_semi_sync_source_wait_point = AFTER_COMMIT;
+SELECT @@GLOBAL.rpl_semi_sync_source_wait_point;
+
+SET GLOBAL rpl_semi_sync_source_wait_point = AFTER_SYNC;
+SELECT @@GLOBAL.rpl_semi_sync_source_wait_point;
+
+
+SET GLOBAL rpl_semi_sync_source_wait_point = 1;
+SELECT @@GLOBAL.rpl_semi_sync_source_wait_point;
+
+
+SET GLOBAL rpl_semi_sync_source_wait_point = 0;
+SELECT @@GLOBAL.rpl_semi_sync_source_wait_point;
+
+
+SET SESSION rpl_semi_sync_source_wait_point = AFTER_COMMIT;
+SHOW SESSION VARIABLES LIKE 'rpl_semi_sync_source_wait_point';
+
+
+
+
+
+SET GLOBAL rpl_semi_sync_source_wait_point = 2;
+
+
+SET GLOBAL rpl_semi_sync_source_wait_point = blabla;
+
+
+SET GLOBAL rpl_semi_sync_source_wait_point = "blabla";
+
+
+SET GLOBAL rpl_semi_sync_source_wait_point = "";
+
+
+SET GLOBAL rpl_semi_sync_source_wait_point = NULL;
+
+
+SET GLOBAL rpl_semi_sync_source_wait_point = 0.1;
+
+
+
+
+UNINSTALL PLUGIN rpl_semi_sync_source;
+

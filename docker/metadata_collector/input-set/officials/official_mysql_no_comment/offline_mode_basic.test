@@ -1,0 +1,76 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@global.offline_mode;
+
+SELECT @@session.offline_mode;
+
+
+
+SET @@global.offline_mode= 'true';
+
+
+
+SET @@global.offline_mode= 100;
+
+
+
+SET @@global.offline_mode= WRONGVALUE;
+
+
+
+
+SELECT * FROM performance_schema.global_variables WHERE VARIABLE_NAME LIKE 'offline_mode';
+
+
+
+SET @global_saved_tmp =  @@global.offline_mode;
+
+
+
+SET @@global.offline_mode = 0;
+SELECT @@global.offline_mode;
+
+SET @@global.offline_mode = TrUe;
+SELECT @@global.offline_mode;
+
+SET @@global.offline_mode = FaLsE;
+SELECT @@global.offline_mode;
+
+
+
+connect (con1,"127.0.0.1",root,,test,$MASTER_MYPORT,);
+
+
+SELECT @@global.offline_mode;
+
+
+
+connection default;
+
+SELECT @@global.offline_mode;
+
+
+
+SET @@global.offline_mode = DEFAULT;
+
+
+
+SELECT @@global.offline_mode;
+
+
+
+SET @@global.offline_mode = @global_saved_tmp;
+
+
+

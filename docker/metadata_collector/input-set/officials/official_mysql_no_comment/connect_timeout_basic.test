@@ -1,0 +1,160 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.connect_timeout;
+SELECT @start_value;
+
+
+
+
+
+
+SET @@global.connect_timeout = 100;
+SET @@global.connect_timeout = DEFAULT;
+SELECT @@global.connect_timeout;
+
+
+
+
+
+
+
+SET @@global.connect_timeout = @start_value;
+SELECT @@global.connect_timeout = 5;
+
+
+
+
+
+
+
+SET @@global.connect_timeout = 2;
+SELECT @@global.connect_timeout;
+SET @@global.connect_timeout = 10000;
+SELECT @@global.connect_timeout;
+SET @@global.connect_timeout = 21221204;
+SELECT @@global.connect_timeout;
+SET @@global.connect_timeout = 31536000;
+SELECT @@global.connect_timeout;
+
+
+
+
+
+
+
+SET @@global.connect_timeout = 1;
+SELECT @@global.connect_timeout;
+SET @@global.connect_timeout = -1024;
+SELECT @@global.connect_timeout;
+SET @@global.connect_timeout = 31536001;
+SELECT @@global.connect_timeout;
+SET @@global.connect_timeout = 42949672950;
+SELECT @@global.connect_timeout;
+
+SET @@global.connect_timeout = 21221204.10;
+
+SET @@global.connect_timeout = ON;
+
+
+
+
+
+
+
+
+SET @@session.connect_timeout = 0;
+
+SELECT @@session.connect_timeout;
+
+
+
+
+
+
+
+
+SELECT @@global.connect_timeout = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='connect_timeout';
+
+
+
+
+
+
+
+SET @@global.connect_timeout = TRUE;
+SELECT @@global.connect_timeout;
+SET @@global.connect_timeout = FALSE;
+SELECT @@global.connect_timeout;
+
+
+
+
+
+
+
+SET @@global.connect_timeout = 5;
+SELECT @@connect_timeout = @@global.connect_timeout;
+
+
+
+
+
+
+
+SET connect_timeout = 1;
+
+SET global.connect_timeout = 1;
+
+SELECT global.connect_timeout;
+
+SELECT connect_timeout;
+
+SELECT @@session.connect_timeout;
+
+
+
+
+
+SET @@global.connect_timeout = @start_value;
+SELECT @@global.connect_timeout;
+
+
+
+
+
+

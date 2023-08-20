@@ -1,0 +1,309 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let IS_PS=`SELECT $PS_PROTOCOL=1`;
+
+
+
+
+
+
+
+SET @save_sqlf=@@global.slow_query_log_file;
+
+
+eval SET GLOBAL slow_query_log_file= '$MYSQL_TMP_DIR/my_slow.log';
+
+SET timestamp=10;
+SELECT unix_timestamp(), sleep(2);
+
+let SLOW_LOG= `SELECT @@global.slow_query_log_file`;
+
+
+   use strict;
+
+   my $file= $ENV{'SLOW_LOG'} or die("slow log not set");
+   my $result=0;
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     $result++ if ($line =~ /SET timestamp=10;/);
+   }
+   close(FILE);
+
+   if($result != 1) {
+     print "[ FAIL ] timestamp not found\n";
+   }
+   else {
+     print "[ PASS ] timestamp found\n";
+   }
+
+EOF
+
+SET @@global.slow_query_log_file=@save_sqlf;
+
+
+
+
+
+
+
+
+
+
+SET @old_slow_query_log_file= @@global.slow_query_log_file;
+SET @old_log_output         = @@global.log_output;
+
+
+eval SET GLOBAL slow_query_log_file= '$MYSQL_TMP_DIR/my_slow.log';
+
+
+SET @main_thd_id=CONNECTION_ID();
+
+
+SET GLOBAL log_output=        'TABLE,FILE';
+SET GLOBAL slow_query_log=    1;
+
+SET SESSION long_query_time=  0;
+
+
+
+
+
+
+
+connect (con1, localhost, root,,);
+
+
+TRUNCATE mysql.slow_log;
+
+
+
+SET SESSION long_query_time= 0;
+SELECT @@log_output,@@slow_query_log,@@long_query_time;
+
+
+
+
+
+
+let $wait_condition= SELECT COUNT(processlist_info) FROM performance_schema.threads WHERE processlist_state="User sleep";
+
+
+
+
+
+SELECT "Connx" AS kill_type,
+       IF(thread_id=@main_thd_id,"KILLER","killee") AS thread,
+       sql_text AS query
+  FROM mysql.slow_log
+ WHERE INSTR(sql_text,"SLEEP(10")>0
+ ORDER BY start_time;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect (con1, localhost, root,,);
+
+
+TRUNCATE mysql.slow_log;
+
+
+
+SET SESSION long_query_time= 0;
+SELECT @@log_output,@@slow_query_log,@@long_query_time;
+
+
+
+
+
+
+let $wait_condition= SELECT COUNT(processlist_info) FROM performance_schema.threads WHERE processlist_state="User sleep" AND processlist_info LIKE "%KILL QUERY: should be logged%";
+
+
+
+
+
+let $wait_condition= SELECT COUNT(sql_text)=1 FROM mysql.slow_log WHERE sql_text LIKE "% KILL QUERY: should be logged %";
+
+
+
+SELECT "Query" AS kill_type,
+       IF(thread_id=@main_thd_id,"KILLER","killee") AS thread,
+       sql_text AS query
+  FROM mysql.slow_log
+ WHERE INSTR(sql_text,"SLEEP(10")>0
+ ORDER BY start_time;
+
+
+
+
+SELECT "con1 is still here.";
+
+
+
+
+
+
+
+let SLOW_LOG= `SELECT @@global.slow_query_log_file`;
+
+
+   use strict;
+
+   my $file= $ENV{'SLOW_LOG'} or die("slow log not set");
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     if ($line =~ /SELECT SLEEP\(10/) {
+       print "F>".$line; }
+   }
+   close(FILE);
+EOF
+
+SET @@global.slow_query_log_file= @old_slow_query_log_file;
+SET @@global.log_output         = @old_log_output;
+TRUNCATE TABLE mysql.general_log;
+TRUNCATE TABLE mysql.slow_log;
+
+
+
+
+
+
+
+
+
+
+SET @save_sqlf=@@global.slow_query_log_file;
+SET @save_sql=@@global.slow_query_log;
+SET @save_lo=@@global.log_output;
+SET @save_lqt=@@session.long_query_time;
+
+
+eval SET GLOBAL slow_query_log_file= '$MYSQL_TMP_DIR/slow33732907.log';
+SET @@global.slow_query_log=1;
+SET @@global.log_output='file,table';
+SET @@session.long_query_time=0;
+
+let SLOW_LOG= `SELECT @@global.slow_query_log_file`;
+
+SET @my_start=CURRENT_TIMESTAMP(6);
+
+
+
+CREATE USER 'duplicate_user'@'%' IDENTIFIED BY 'mypassword';
+
+
+CREATE USER 'duplicate_user'@'%' IDENTIFIED BY 'mypassword';
+
+
+
+
+
+
+
+CREATE USER ‘bad_characters’@’%’ IDENTIFIED BY 'mypassword';
+
+
+SELECT COUNT(argument)/@protdiv
+  FROM mysql.general_log
+ WHERE INSTR(argument,"CREATE USER")=1
+   AND INSTR(argument," IDENTIFIED BY <secret>")>0
+   AND event_time>=@my_start
+ ORDER BY event_time;
+
+SELECT COUNT(argument)/@protdiv
+  FROM mysql.general_log
+ WHERE INSTR(argument,"CREATE USER")=1
+   AND INSTR(argument," IDENTIFIED BY <secret>")=0
+   AND event_time>=@my_start
+ ORDER BY event_time;
+
+
+SELECT COUNT(sql_text)/@protdiv
+  FROM mysql.slow_log
+ WHERE INSTR(sql_text,"CREATE USER")=1
+   AND INSTR(sql_text," IDENTIFIED BY <secret>")>0
+   AND start_time>=@my_start
+ ORDER BY start_time;
+
+SELECT COUNT(sql_text)/@protdiv
+  FROM mysql.slow_log
+ WHERE INSTR(sql_text,"CREATE USER")=1
+   AND INSTR(sql_text," IDENTIFIED BY <secret>")=0
+   AND start_time>=@my_start
+ ORDER BY start_time;
+
+SET @@global.slow_query_log_file=@save_sqlf;
+SET @@global.slow_query_log=@save_sql;
+SET @@global.log_output=@save_lo;
+SET @@session.long_query_time=@save_lqt;
+
+DROP USER 'duplicate_user'@'%';
+
+
+
+   use strict;
+
+   my $obfs = 0;
+   my $nono = 0;
+   my $file= $ENV{'SLOW_LOG'} or die("slow log not set");
+   my $protdiv= $ENV{'IS_PS'}+1;
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     $obfs++ if(($line =~ /CREATE USER /)&& ($line =~ / IDENTIFIED BY <secret>/));
+     $nono++ if(($line =~ /CREATE USER /)&&!($line =~ / IDENTIFIED BY <secret>/));
+   }
+   print "slow file     obfuscated statements>".($obfs/$protdiv)."\n";
+   print "slow file non-obfuscated statements>".($nono/$protdiv)."\n";
+   close(FILE);
+EOF
+
+
+TRUNCATE mysql.slow_log;
+TRUNCATE mysql.general_log;
+
+
+
+

@@ -1,0 +1,102 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+create user unpriv@localhost;
+set password for unpriv@localhost = 'x';
+grant connection_admin on *.* to unpriv@localhost;
+create role sys_user_role;
+grant system_user on *.* to sys_user_role;
+grant sys_user_role to unpriv@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set role sys_user_role;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop schema if exists xtest;
+drop user unpriv@localhost;
+drop role sys_user_role;
+
+EOF
+
+
+
+
+
+

@@ -1,0 +1,342 @@
+
+
+
+
+
+
+
+CREATE SCHEMA xtest DEFAULT CHARSET 'utf8mb4';
+
+
+
+
+
+
+
+
+
+INSERT INTO xtest.xcoll (doc) VALUES
+('{"_id": 1, "age": 1, "name": "foo"}'),
+('{"_id": 2, "age": 2, "name": "bar"}'),
+('{"_id": 3, "age": 3, "name": "baz", "date": {"day": 20, "month": "Apr"}} '),
+('{"_id": 4, "age": 7, "name": "foo"}'),
+('{"_id": 5, "age": 17, "name": "buz"}');
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xcoll" schema: "xtest" }
+  data_model: DOCUMENT
+  projection {
+    alias: "name"
+    source {
+      type: IDENT
+      identifier {
+        document_path {
+          type: MEMBER
+          value: "name"
+        }
+      }
+    }
+  }
+  grouping {
+    type: IDENT
+    identifier {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xcoll" schema: "xtest" }
+  data_model: DOCUMENT
+  projection {
+    alias: "name"
+    source {
+      type: IDENT
+      identifier {
+        document_path {
+          type: MEMBER
+          value: "name"
+        }
+      }
+    }
+  }
+  projection {
+    alias: "count"
+    source {
+      type: FUNC_CALL
+      function_call {
+        name {
+          name: "count"
+        }
+        param {
+          type: OPERATOR operator {
+            name: "*"
+          }
+        }
+      }
+    }
+  }
+  grouping {
+      type: IDENT
+      identifier {
+        document_path {
+          type: MEMBER
+          value: "name"
+        }
+      }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xcoll" schema: "xtest" }
+  data_model: DOCUMENT
+  projection {
+    alias: "name"
+    source {
+      type: IDENT
+      identifier {
+        document_path {
+          type: MEMBER
+          value: "name"
+        }
+      }
+    }
+  }
+  projection {
+    alias: "age"
+    source {
+      type: IDENT
+      identifier {
+        document_path {
+          type: MEMBER
+          value: "age"
+        }
+      }
+    }
+  }
+  projection {
+    alias: "count"
+    source {
+      type: FUNC_CALL
+      function_call {
+        name {
+          name: "count"
+        }
+        param {
+          type: OPERATOR operator {
+            name: "*"
+          }
+        }
+      }
+    }
+  }
+  grouping {
+    type: IDENT
+    identifier {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+  }
+  grouping {
+    type: IDENT
+    identifier {
+      document_path {
+        type: MEMBER
+        value: "age"
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xcoll" schema: "xtest" }
+  data_model: DOCUMENT
+  grouping {
+    type: IDENT
+    identifier {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xcoll" schema: "xtest" }
+  data_model: DOCUMENT
+  projection {
+    alias: "name"
+    source {
+      type: IDENT
+      identifier {
+        document_path {
+          type: MEMBER
+          value: "name"
+        }
+      }
+    }
+  }
+  projection {
+    alias: "count"
+    source {
+      type: FUNC_CALL
+      function_call {
+        name {
+          name: "count"
+        }
+        param {
+          type: OPERATOR operator {
+            name: "*"
+          }
+        }
+      }
+    }
+  }
+  grouping {
+    type: IDENT
+    identifier {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+  }
+  grouping_criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "count"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_UINT
+          v_unsigned_int: 1
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xcoll" schema: "xtest" }
+  data_model: DOCUMENT
+  projection {
+    source {
+      type: IDENT
+      identifier {
+        document_path {
+          type: MEMBER
+          value: "name"
+        }
+      }
+    }
+    alias: "my_name"
+  }
+  projection {
+    source {
+      type: FUNC_CALL
+      function_call {
+        name {
+          name: "max"
+        }
+        param {
+          type: IDENT
+          identifier {
+            document_path {
+              type: MEMBER
+              value: "age"
+            }
+          }
+        }
+      }
+    }
+    alias: "my_age"
+  }
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "my_age"
+      }
+    }
+  }
+  grouping {
+    type: IDENT
+    identifier {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+  }
+  grouping_criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: FUNC_CALL
+        function_call {
+          name {
+            name: "max"
+          }
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "age"
+              }
+            }
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_UINT
+          v_unsigned_int: 5
+        }
+      }
+    }
+  }
+}
+
+EOF
+
+
+
+
+
+
+
+
+
+

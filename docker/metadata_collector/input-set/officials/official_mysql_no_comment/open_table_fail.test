@@ -1,0 +1,23 @@
+
+
+
+
+
+
+
+
+CREATE TABLE t1(
+  id INT PRIMARY KEY,
+  val INT
+) ENGINE=ndbcluster;
+
+set @save_debug = @@session.debug;
+
+SET SESSION debug="+d,ndb_share_acquire_fail1";
+
+SELECT * FROM t1;
+SHOW WARNINGS;
+SET SESSION debug=@save_debug;
+
+
+DROP TABLE t1;

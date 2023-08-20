@@ -1,0 +1,153 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression('Attempting backtrace');
+call mtr.add_suppression("Recovery from master pos [0-9]+ and file [a-zA-Z-]*\.*[0-9]* for channel ''*");
+call mtr.add_suppression("Relay log recovery on channel with GTID_ONLY=1*");
+call mtr.add_suppression("Binlog has bad magic number;  It's not a binary log file that can be used by this version of MySQL");
+CREATE TABLE t1(a INT, PRIMARY KEY(a)) engine=innodb;
+
+insert into t1(a) values(1);
+insert into t1(a) values(2);
+insert into t1(a) values(3);
+
+
+
+
+
+
+
+connection slave;
+let $MYSQLD_SLAVE_DATADIR= `select @@datadir`;
+
+
+
+
+connection master;
+insert into t1(a) values(4);
+insert into t1(a) values(5);
+insert into t1(a) values(6);
+
+
+connection slave;
+
+
+let $file= query_get_value("SHOW SLAVE STATUS", Relay_Log_File, 1);
+
+
+perl;
+$file= $ENV{'FILE_TO_CORRUPT'};
+open(FILE, ">$file") || die "Unable to open $file.";
+truncate(FILE,0);
+print FILE "failure";
+close ($file);
+EOF
+
+
+SET SESSION debug="+d,crash_before_rotate_relaylog";
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+connection master;
+
+
+let $diff_tables=master:t1,slave:t1;
+source include/diff_tables.inc;
+
+
+
+
+
+connection slave;
+
+
+connection master;
+FLUSH LOGS;
+
+insert into t1(a) values(7);
+insert into t1(a) values(8);
+insert into t1(a) values(9);
+
+connection slave;
+let MYSQLD_SLAVE_DATADIR=`select @@datadir`;
+
+
+use strict;
+use warnings;
+my $src= "$ENV{'MYSQLD_SLAVE_DATADIR'}/master.backup";
+my $dst= "$ENV{'MYSQLD_SLAVE_DATADIR'}/master.info";
+open(FILE, "<", $src) or die;
+my @content= <FILE>;
+close FILE;
+open(FILE, ">", $dst) or die;
+binmode FILE;
+print FILE @content;
+close FILE;
+EOF
+
+
+SET SESSION debug="+d,crash_before_rotate_relaylog";
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+connection master;
+
+
+let $diff_tables=master:t1,slave:t1;
+source include/diff_tables.inc;
+
+
+
+
+
+connection master;
+drop table t1;
+
+
+
+

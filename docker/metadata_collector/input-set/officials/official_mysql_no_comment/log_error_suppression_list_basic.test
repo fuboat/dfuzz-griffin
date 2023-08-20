@@ -1,0 +1,193 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@global.log_error_suppression_list INTO @old_sl;
+
+
+SET @@global.log_error_suppression_list="";
+
+
+SET @@global.log_error_suppression_list=NULL;
+
+
+SET @@global.log_error_suppression_list="1234";
+SET @@global.log_error_suppression_list=DEFAULT;
+SELECT @@global.log_error_suppression_list;
+
+SET @@global.log_error_suppression_list="10000";
+SET @@global.log_error_suppression_list="MY-10000";
+SET @@global.log_error_suppression_list="MY-010000";
+
+SET @@global.log_error_suppression_list="10000,10001,MY-10002";
+
+
+SET @@global.log_error_suppression_list="-10000,10001,MY-10002";
+SHOW WARNINGS;
+
+
+SET @@global.log_error_suppression_list="10000,-10001,MY-10002";
+SHOW WARNINGS;
+
+
+SET @@global.log_error_suppression_list="10000,10001,-MY-10002";
+SHOW WARNINGS;
+
+
+SET @@global.log_error_suppression_list=",10000,10001,MY-10002";
+SHOW WARNINGS;
+
+
+SET @@global.log_error_suppression_list="10000,,10001,MY-10002";
+SHOW WARNINGS;
+
+
+SET @@global.log_error_suppression_list="10000,10001,MY-10002,";
+SHOW WARNINGS;
+
+
+SET @@global.log_error_suppression_list=",";
+SHOW WARNINGS;
+
+
+SET @@global.log_error_suppression_list="10000 10001";
+SHOW WARNINGS;
+
+
+SET @@global.log_error_suppression_list= CONCAT(REPEAT("10000,", 2), "11111");
+
+SET @@global.log_error_suppression_list= CONCAT(REPEAT("ER_PARSER_TRACE,",508),"ER_PARSER_TRACE");
+
+SET @@global.log_error_suppression_list= CONCAT(REPEAT("ER_PARSER_TRACE,",509),"ER_PARSER_TRACE");
+SET @@global.log_error_suppression_list= CONCAT(REPEAT("10000,", 508), "11111");
+
+SET @@global.log_error_suppression_list= CONCAT(REPEAT("10000,", 509), "11111");
+
+
+
+SET @@global.log_error_suppression_list='10000.123';
+
+SET @@global.log_error_suppression_list='MY-10000
+
+
+SET @@global.log_error_suppression_list='31';
+SET @@global.log_error_suppression_list='MY-31';
+
+
+
+SET @@global.log_error_suppression_list='999';
+
+SET @@global.log_error_suppression_list='MY-999';
+
+
+SET @save_log_services=@@global.log_error_services;
+SET GLOBAL log_error_services="log_sink_internal";
+
+SET @@global.log_error_suppression_list='25000';
+SET GLOBAL log_error_services=@save_log_services;
+
+
+
+SET SESSION log_error_suppression_list='10000';
+SELECT @@log_error_suppression_list;
+
+
+SET @@log_error_suppression_list='10000';
+SELECT @@log_error_suppression_list;
+
+
+SET GLOBAL log_error_suppression_list="10000,10001,10002";
+SHOW VARIABLES LIKE 'log%suppress%';
+SELECT * FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME = 'log_error_suppression_list';
+
+SELECT * FROM performance_schema.variables_info
+  WHERE VARIABLE_NAME = 'log_error_suppression_list';
+
+
+
+SET GLOBAL log_error_suppression_list=10000;
+SELECT @@global.log_error_suppression_list;
+
+SET GLOBAL log_error_suppression_list=ER_PARSER_TRACE;
+SELECT @@global.log_error_suppression_list;
+
+
+SET GLOBAL log_error_suppression_list=ER_PARSER_TRACE,ER_SERVER_SHUTDOWN_INFO;
+SELECT @@global.log_error_suppression_list;
+
+SET GLOBAL log_error_suppression_list=`10000,10001,10002`;
+SELECT @@global.log_error_suppression_list;
+
+SET GLOBAL log_error_suppression_list='ER_PARSER_TRACE, ER_SERVER_TEST_MESSAGE';
+SELECT @@global.log_error_suppression_list;
+
+SET GLOBAL log_error_suppression_list=" ER_PARSER_TRACE  ,  10001  ,  ER_SERVER_TEST_MESSAGE ";
+SELECT @@global.log_error_suppression_list;
+
+
+SET GLOBAL log_error_suppression_list=12345.124;
+
+
+SET GLOBAL log_error_suppression_list='12345.124';
+
+
+SET GLOBAL log_error_suppression_list='12345e5';
+
+
+SET GLOBAL log_error_suppression_list=abcd;
+
+
+SET GLOBAL log_error_suppression_list='abcd';
+
+
+SET GLOBAL log_error_suppression_list=',';
+
+
+SET GLOBAL log_error_suppression_list=',10000,';
+
+
+SET GLOBAL log_error_suppression_list='10000,';
+
+
+SET GLOBAL log_error_suppression_list=',10000';
+
+
+SET GLOBAL log_error_suppression_list='10000,,10001';
+
+
+SET GLOBAL log_error_suppression_list="'10000'";
+
+
+SET GLOBAL log_error_suppression_list=CONCAT("'",CONCAT('10000',"'"));
+
+SET GLOBAL log_error_suppression_list='0000000000000010000';
+SELECT @@global.log_error_suppression_list;
+
+SET GLOBAL log_error_suppression_list='MY-010000';
+SELECT @@global.log_error_suppression_list;
+
+SET GLOBAL log_error_suppression_list='MY-000010000';
+SELECT @@global.log_error_suppression_list;
+
+SET GLOBAL log_error_suppression_list='MY-010000';
+SELECT @@global.log_error_suppression_list;
+
+
+SET GLOBAL log_error_suppression_list="MY-0100000";
+
+
+SET @@global.log_error_suppression_list=@old_sl;

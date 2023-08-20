@@ -1,0 +1,250 @@
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Statement is unsafe because it uses a system function that may return a different value on the slave");
+
+
+
+
+SET GLOBAL DEBUG ='+d,set_commit_parent_100';
+
+
+
+
+
+
+
+SET GLOBAL replica_parallel_type=LOGICAL_CLOCK;
+
+
+
+
+
+
+
+
+
+
+FLUSH LOGS; 
+
+create database db1;
+create database db2;
+create database db3;
+create database db4;
+
+
+FLUSH LOGS; 
+
+
+
+CREATE TABLE db1.t (a int) engine=innodb;
+CREATE TEMPORARY TABLE db1.t_temp (a int) engine=innodb;
+
+
+CREATE TABLE db2.t (a int) engine=myisam;
+CREATE TEMPORARY TABLE db2.t_temp (a int) engine=innodb;
+
+
+
+SET GLOBAL DEBUG ='-d,set_commit_parent_100';
+
+
+CREATE TABLE db3.t engine=innodb select 100*RAND() as a;
+CREATE TEMPORARY TABLE db3.t_temp (a int) engine=innodb;
+
+
+SET @VAR=100;
+
+CREATE TABLE db4.t engine=myisam select @VAR as a;
+CREATE TEMPORARY TABLE db4.t_temp (a int) engine=innodb;
+
+SET GLOBAL DEBUG ='+d,set_commit_parent_100';
+
+FLUSH LOGS; 
+
+
+
+TRUNCATE db3.t;
+
+
+FLUSH LOGS; 
+
+
+
+ INSERT INTO db2.t values (1),(2),(3);
+
+ INSERT INTO db4.t values (1),(2),(3);
+
+
+
+
+
+
+
+FLUSH LOGS;
+
+
+
+INSERT INTO db1.t_temp values (1),(2),(3);
+
+
+INSERT INTO db2.t_temp values (1),(2),(3);
+
+
+INSERT INTO db3.t_temp values (1),(2),(3);
+
+
+INSERT INTO db4.t_temp values (1),(2),(3);
+
+
+FLUSH LOGS; 
+
+
+
+BEGIN;
+INSERT INTO db1.t values (1),(2),(3);
+INSERT INTO db1.t values (1),(2),(3);
+UPDATE db1.t SET db1.t.a= 2 WHERE db1.t.a > 2;
+COMMIT;
+
+
+BEGIN;
+INSERT INTO db3.t values (1),(2),(3);
+INSERT INTO db3.t values (1),(2),(3);
+UPDATE db3.t SET db3.t.a= 2 WHERE db3.t.a > 2;
+COMMIT;
+
+
+FLUSH LOGS; 
+
+
+
+BEGIN;
+INSERT INTO db2.t values (1),(2),(3);
+INSERT INTO db3.t values (1),(2),(3);
+UPDATE db3.t SET db3.t.a= 2 WHERE db3.t.a > 2;
+COMMIT;
+
+
+BEGIN;
+INSERT INTO db1.t values (1),(2),(3);
+INSERT INTO db4.t values (1),(2),(3);
+UPDATE db1.t SET db1.t.a= 2 WHERE db1.t.a > 2;
+COMMIT;
+
+SET GLOBAL DEBUG ='-d,set_commit_parent_100';
+
+
+DROP TABLE db1.t_temp;
+
+
+DROP TABLE db2.t_temp;
+
+
+DROP TABLE db3.t_temp;
+
+
+DROP TABLE db4.t_temp;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL replica_parallel_type='DATABASE';
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+DROP DATABASE db1;
+DROP DATABASE db2;
+DROP DATABASE db3;
+DROP DATABASE db4;
+
+
+SET GLOBAL replica_parallel_type='LOGICAL_CLOCK';
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+DROP DATABASE db1;
+DROP DATABASE db2;
+DROP DATABASE db3;
+DROP DATABASE db4;
+
+
+SET GLOBAL replica_parallel_type='DATABASE';
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL REPLICA_PARALLEL_TYPE=DEFAULT;
+
+
+
+
+DROP DATABASE db1;
+DROP DATABASE db2;
+DROP DATABASE db3;
+DROP DATABASE db4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

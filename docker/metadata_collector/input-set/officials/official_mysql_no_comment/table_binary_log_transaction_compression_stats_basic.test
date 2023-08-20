@@ -1,0 +1,195 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+while($i < 3)
+{
+  
+  
+
+  
+  if ($i == 1)
+  {
+    
+    
+    
+    SET SESSION binlog_transaction_compression = ON;
+    
+  }
+
+  
+  if ($i == 2)
+  {
+    
+    
+    
+
+    SET SESSION binlog_transaction_compression = OFF;
+    
+  }
+
+  
+  while($j < 5)
+  {
+    if ($j == 1)
+    {
+      
+      CREATE TABLE t1 (c1 INT UNSIGNED PRIMARY KEY, c2 LONGTEXT);
+
+      
+
+      if (`SELECT '$compression_type' = 'NONE'`)
+      {
+        
+        
+        
+      }
+      if (`SELECT '$compression_type' <> 'NONE'`)
+      {
+        
+        
+        
+      }
+    }
+
+    if ($j == 2)
+    {
+      
+      
+
+      if (`SELECT '$compression_type' <> 'NONE'`)
+      {
+        
+        
+        
+      }
+    }
+
+    if ($j == 3)
+    {
+      
+      UPDATE t1 SET c2 = 'a' WHERE c1 = 2;
+
+      
+    }
+
+    if ($j == 4)
+    {
+      
+      DROP TABLE t1;
+
+      
+      
+    }
+
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+
+    if (`SELECT $j IN (2, 3) OR '$compression_type' = 'NONE' `)
+    {
+
+      
+      
+      
+      
+
+      
+      
+      
+      
+
+      
+      
+      
+      
+
+      
+      
+      
+      
+
+      
+      
+      
+      
+      
+
+      
+      
+
+    }
+    
+  }
+
+  
+  
+
+  
+  
+  
+  
+
+  RESET MASTER;
+  
+
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

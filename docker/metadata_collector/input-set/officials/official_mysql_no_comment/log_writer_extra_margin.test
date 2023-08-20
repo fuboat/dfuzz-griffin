@@ -1,0 +1,204 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_redo_log_capacity INTO @orig_redo_log_capacity;
+SELECT @@innodb_flush_log_at_trx_commit INTO @orig_flush_log_at_trx_commit;
+
+SET GLOBAL innodb_flush_log_at_trx_commit = 0;
+
+
+
+CREATE TABLE t (a INT PRIMARY KEY, b INT) ENGINE=InnoDB;
+INSERT INTO t(a,b) VALUES (1,0);
+
+
+
+
+
+SET GLOBAL DEBUG = '+d,log_free_check_skip';
+
+
+SET GLOBAL DEBUG = '+d,syncpoint_log_writer_entered_extra_margin';
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR reached_log_writer_entered_extra_margin';
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/mysqld.1.err;
+let SEARCH_PATTERN=\[Warning\] \[[^]]*\] \[[^]]*\] Redo log is running out of free space, pausing user threads;
+
+
+SET GLOBAL innodb_flush_log_at_trx_commit = 2;
+
+
+SET GLOBAL DEBUG = '+d,syncpoint_log_writer_ran_out_space';
+
+
+SET GLOBAL DEBUG = '-d,syncpoint_log_writer_entered_extra_margin';
+SET DEBUG_SYNC = 'now SIGNAL continue_log_writer_entered_extra_margin WAIT_FOR reached_log_writer_ran_out_space';
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/mysqld.1.err;
+let SEARCH_PATTERN=\[ERROR\] \[[^]]*\] \[[^]]*\] Out of space in the redo log. Checkpoint LSN:;
+
+
+
+SET GLOBAL DEBUG = '-d,syncpoint_log_writer_ran_out_space';
+SET DEBUG_SYNC = 'now SIGNAL continue_log_writer_ran_out_space';
+
+SET GLOBAL innodb_flush_log_at_trx_commit = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG = '-d,log_free_check_skip';
+
+
+SET GLOBAL innodb_redo_log_capacity = @@innodb_redo_log_capacity + 1048576;
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/mysqld.1.err;
+let SEARCH_PATTERN=\[Note\] \[[^]]*\] \[[^]]*\] Redo log reclaimed some free space, resuming user threads;
+
+
+
+SET GLOBAL DEBUG = '+d,syncpoint_log_writer_exited_extra_margin';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR reached_log_writer_exited_extra_margin';
+SET GLOBAL DEBUG = '-d,syncpoint_log_writer_exited_extra_margin';
+SET DEBUG_SYNC = 'now SIGNAL continue_log_writer_exited_extra_margin';
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/mysqld.1.err;
+let SEARCH_PATTERN=\[Note\] \[[^]]*\] \[[^]]*\] Redo log reclaimed some free space, resuming user threads;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UPDATE t SET b=2 WHERE a=1;
+SELECT * FROM t;
+
+
+
+SET GLOBAL innodb_redo_log_capacity = @orig_redo_log_capacity;
+
+
+let $wait_timeout= 600;
+let $wait_condition =
+  SELECT variable_value = 'OK'
+  FROM performance_schema.global_status
+  WHERE variable_name = 'Innodb_redo_log_resize_status';
+
+
+
+DROP TABLE t;
+
+
+SET GLOBAL innodb_flush_log_at_trx_commit = @orig_flush_log_at_trx_commit;
+
+SET DEBUG_SYNC = 'RESET';
+
+

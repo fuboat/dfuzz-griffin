@@ -1,0 +1,732 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($server_number <= 3)
+{
+  
+  
+  eval SET GLOBAL GTID_PURGED = '$uuida:1-3,$uuidb:1-3,$uuidf:1-1234567890';
+  
+}
+
+
+
+
+CALL mtr.add_suppression('You need to use 
+CALL mtr.add_suppression('You need to use 
+
+
+CALL mtr.add_suppression('Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT. Statement is unsafe because it uses a system function that may return a different value on the slave.');
+
+
+
+
+
+
+if (!$group_replication_plugin_installed)
+{
+  
+  CREATE TABLE dummy(a INT);
+  DROP TABLE dummy;
+  
+  
+}
+
+CREATE TABLE t1 (a INT);
+
+
+
+
+
+
+
+
+
+
+SELECT WAIT_FOR_EXECUTED_GTID_SET(NULL, 5);
+
+SELECT WAIT_FOR_EXECUTED_GTID_SET(NULL, NULL);
+
+SELECT WAIT_FOR_EXECUTED_GTID_SET(NULL);
+
+set @null = NULL;
+
+SELECT WAIT_FOR_EXECUTED_GTID_SET(@null, @null);
+
+
+SELECT WAIT_FOR_EXECUTED_GTID_SET(5, NULL);
+
+
+
+SELECT WAIT_FOR_EXECUTED_GTID_SET('Incorrect_value');
+
+
+SELECT WAIT_FOR_EXECUTED_GTID_SET('Incorrect_value', 5);
+
+
+
+SELECT WAIT_FOR_EXECUTED_GTID_SET();
+
+
+SELECT WAIT_FOR_EXECUTED_GTID_SET('NULL', 5, 5);
+
+
+
+eval SET @@SESSION.GTID_NEXT = '$uuidc:1';
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidb:1');
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidc:1');
+
+ROLLBACK;
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidc:1', 1);
+
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+
+
+eval INSERT INTO t1 VALUES (WAIT_FOR_EXECUTED_GTID_SET('$uuida:1'));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:1');
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:9999');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:9999');
+
+
+
+
+
+
+
+
+eval KILL $thread_id;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:9999');
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT WAIT_FOR_EXECUTED_GTID_SET('');
+SELECT WAIT_FOR_EXECUTED_GTID_SET('', 999999);
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:1');
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:1', 999999);
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:1-3');
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:1-3', 999999);
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:1-3,$uuidb:1-3');
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:1-3,$uuidb:1-3', 999999);
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidf:1-1234567890');
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidf:1-1234567890', 999999);
+
+
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidc:1', 999999);
+
+
+
+
+
+
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidc:1');
+
+
+
+
+
+
+
+
+
+
+
+eval SET GTID_NEXT = '$uuidc:1';
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidc:1', 999999);
+
+
+
+
+
+
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidc:1');
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+eval SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidc:1', 999999);
+
+
+
+SET GTID_NEXT = 'ANONYMOUS';
+INSERT INTO t1 VALUES (1);
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidc:1');
+
+
+
+SET GTID_NEXT = 'ANONYMOUS';
+INSERT INTO t1 VALUES (1);
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidc:1', 1);
+
+
+
+eval SET GTID_NEXT = '$uuidc:1';
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuidc:1', 1);
+
+
+
+ROLLBACK;
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+while ($it <= 4)
+{
+  if ($it == 1)
+  {
+    
+    
+    
+    
+  }
+  if ($it == 2)
+  {
+    
+    
+    
+    
+  }
+  if ($it == 3)
+  {
+    
+    
+    
+    
+  }
+  if ($it == 4)
+  {
+    
+    
+    
+    
+  }
+
+  
+
+  
+  
+  
+  
+  
+  
+  eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$gtid');
+
+  
+  
+  
+
+  
+  
+  eval SET GTID_NEXT = '$gtid';
+  COMMIT;
+  SET GTID_NEXT = 'AUTOMATIC';
+
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$gtid_1,$gtid_2');
+
+  
+  
+  
+
+  
+  
+  eval SET GTID_NEXT = '$gtid_1';
+  COMMIT;
+  SET GTID_NEXT = 'AUTOMATIC';
+
+  
+  
+  
+  
+  
+
+  
+  
+  eval SET GTID_NEXT = '$gtid_2';
+  COMMIT;
+  SET GTID_NEXT = 'AUTOMATIC';
+
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$gtid_1,$gtid_2');
+
+  
+  
+  
+
+  
+  
+  eval SET GTID_NEXT = '$gtid_1';
+  COMMIT;
+  SET GTID_NEXT = 'AUTOMATIC';
+
+  
+  
+  
+  
+  
+
+  
+  
+  eval SET GTID_NEXT = '$gtid_2';
+  COMMIT;
+  SET GTID_NEXT = 'AUTOMATIC';
+
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+
+  
+  
+  
+  
+  eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuid_1:1,$gtid_1,$gtid_2');
+
+  
+  
+  
+
+  
+  
+  eval SET GTID_NEXT = '$gtid_1';
+  COMMIT;
+  SET GTID_NEXT = 'AUTOMATIC';
+
+  
+  
+  
+  
+  
+
+  
+  
+  eval SET GTID_NEXT = '$gtid_2';
+  COMMIT;
+  SET GTID_NEXT = 'AUTOMATIC';
+
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$gtid_1,$uuidb:1-3');
+
+  
+  
+  
+
+  
+  
+  eval SET GTID_NEXT = '$gtid_1';
+  COMMIT;
+  SET GTID_NEXT = 'AUTOMATIC';
+
+  
+  
+  
+  
+  
+
+  
+
+  if ($it != 1)
+  {
+    
+
+    
+    
+    
+    
+    eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuid:1');
+
+    
+    
+    
+
+    
+    
+    eval SET GTID_NEXT = '$uuid:1';
+    COMMIT;
+    SET GTID_NEXT = 'AUTOMATIC';
+
+    
+    
+    
+    
+    
+  }
+
+  
+}
+
+
+
+DROP TABLE t1;
+
+
+RESET MASTER;
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:1-1234567890');
+
+
+
+
+eval SET GLOBAL GTID_PURGED = '$uuida:1-1234567890';
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:1,$uuidb:1,$uuidc:1');
+
+
+
+
+eval SET GLOBAL GTID_PURGED = '$uuida:1';
+
+eval SET GTID_NEXT = '$uuidb:1';
+COMMIT;
+SET GTID_NEXT = 'AUTOMATIC';
+
+RESET MASTER;
+
+eval SET SESSION GTID_NEXT = '$uuidc:1';
+COMMIT;
+SET GTID_NEXT = 'AUTOMATIC';
+
+eval SET SESSION GTID_NEXT = '$uuida:1';
+COMMIT;
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+eval SET SESSION GTID_NEXT = '$uuidb:1';
+COMMIT;
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+

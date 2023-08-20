@@ -1,0 +1,348 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+SET SESSION binlog_transaction_compression = ON;
+
+
+SET GLOBAL binlog_transaction_compression = ON;
+
+
+
+
+
+while($i > 0)
+{
+  if ($i == 4)
+  {
+    CREATE TABLE t1 (c1 INT UNSIGNED PRIMARY KEY, c2 LONGTEXT);
+    
+  }
+
+  if ($i == 3)
+  {
+    CREATE TABLE t1 (c1 INT UNSIGNED PRIMARY KEY, c2 LONGTEXT);
+    RESET MASTER;
+    
+    
+    
+  }
+
+  if ($i == 2)
+  {
+    CREATE TABLE t1 (c1 INT UNSIGNED PRIMARY KEY, c2 LONGTEXT);
+    
+    RESET MASTER;
+    
+    
+    
+  }
+
+  if ($i == 1)
+  {
+    CREATE TABLE t1 (c1 INT UNSIGNED PRIMARY KEY, c2 LONGTEXT);
+    
+    
+    RESET MASTER;
+    
+    DELETE FROM t1;
+    
+  }
+
+  
+  
+  
+  
+  
+
+  if ($i != 4)
+  {
+    
+    
+  }
+
+  if ($i == 4)
+  {
+    
+    
+  }
+
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+
+  FLUSH LOGS;
+
+  
+  
+
+  
+  if ($i == 4)
+  {
+    DROP TABLE t1;
+  }
+
+  if ($i == 3)
+  {
+    DELETE FROM t1;
+  }
+
+  if ($i == 2)
+  {
+    DELETE FROM t1;
+    
+  }
+
+  if ($i == 1)
+  {
+    DELETE FROM t1;
+    
+    
+  }
+
+  
+  RESET MASTER;
+
+  
+  
+  
+
+  
+  
+  
+
+  
+
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+
+
+  
+  if ($i != 4)
+  {
+    
+    
+    
+
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+  }
+
+  DROP TABLE t1;
+  RESET MASTER;
+  
+  
+
+  
+}
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+SET SESSION binlog_transaction_compression = ON;
+
+CREATE TABLE t1 (c1 INT);
+INSERT INTO t1 VALUES (1);
+DROP TABLE t1;
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+SET SESSION binlog_transaction_compression = ON;
+
+
+SET GLOBAL binlog_transaction_compression = OFF;
+
+CREATE TABLE t1 (c1 INT);
+INSERT INTO t1 VALUES (1);
+FLUSH LOGS;
+
+
+DROP TABLE t1;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+RESET MASTER;
+
+
+
+
+
+
+
+while ($i>0)
+{
+  RESET MASTER;
+  
+
+
+  if ($i == 2)
+  {
+    
+    
+  }
+
+  if ($i == 1)
+  {
+    
+    
+  }
+
+  
+
+  SET SESSION SQL_LOG_BIN=0;
+  CREATE TABLE t1 (c1 INT);
+  INSERT INTO t1 VALUES (1);
+  DROP TABLE t1;
+  SET SESSION SQL_LOG_BIN=1;
+
+  
+  
+  
+  
+  
+
+  
+}
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+

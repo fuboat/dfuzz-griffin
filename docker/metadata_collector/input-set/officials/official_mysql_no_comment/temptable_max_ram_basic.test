@@ -1,0 +1,33 @@
+
+
+SELECT @@global.temptable_max_ram;
+
+
+SELECT @@session.temptable_max_ram;
+
+SET @@global.temptable_max_ram = 5666777;
+SELECT @@global.temptable_max_ram;
+
+
+SET @@global.temptable_max_ram = -5666777;
+SELECT @@global.temptable_max_ram;
+
+
+SET @@global.temptable_max_ram = -1;
+SELECT @@global.temptable_max_ram;
+
+SET @@global.temptable_max_ram = 0;
+SELECT @@global.temptable_max_ram;
+
+SET @@global.temptable_max_ram = 1;
+SELECT @@global.temptable_max_ram;
+
+SET @@global.temptable_max_ram = default;
+
+
+SET @@global.temptable_max_ram = NULL;
+SELECT @@global.temptable_max_ram;
+
+
+SET @@global.temptable_max_ram = 'foo';
+SELECT @@global.temptable_max_ram;

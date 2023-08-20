@@ -1,0 +1,56 @@
+
+
+
+
+
+
+
+source include/set_privilege_checks_user_as_system_user.inc;
+let $rpl_privilege_checks_user_grant_option = 1;
+source include/master-slave.inc;
+
+
+
+connection master;
+create user 'user_foo'@'%' identified by 'user_foopass';
+grant select on *.* to 'user_foo'@'%';
+revoke select on *.* from 'user_foo'@'%';
+select select_priv from mysql.user where user='user_foo' ;
+
+
+
+create user 'user_foo'@'%' identified by 'user_foopass';
+grant select on *.* to 'user_foo'@'%';
+revoke select on *.* from 'user_foo'@'%';
+select select_priv from mysql.user where user='user_foo' ;
+
+
+
+
+
+grant select on *.* to 'user_foo'@'%';
+select select_priv from mysql.user where user='user_foo' ;
+
+connection master;
+revoke select on *.* from 'user_foo';
+select select_priv from mysql.user where user='user_foo' ;
+
+
+
+select select_priv from mysql.user where user='user_foo' ;
+
+
+
+connection slave;
+
+revoke select on *.* FROM 'user_foo';
+
+
+connection master;
+delete from mysql.user where user="user_foo";
+
+
+
+
+delete from mysql.user where user="user_foo";
+

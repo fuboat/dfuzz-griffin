@@ -1,0 +1,74 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_capath);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.admin_ssl_capath=1;
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_capath);
+
+
+
+
+
+
+
+
+
+
+SELECT VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='admin_ssl_capath';
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_capath);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='admin_ssl_capath';
+
+
+
+
+
+
+
+
+SELECT @@admin_ssl_capath = @@GLOBAL.admin_ssl_capath;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@admin_ssl_capath);
+
+
+
+SELECT COUNT(@@local.admin_ssl_capath);
+
+
+
+SELECT COUNT(@@SESSION.admin_ssl_capath);
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_capath);
+
+
+
+SET admin_ssl_capath = @@GLOBAL.admin_ssl_capath;
+

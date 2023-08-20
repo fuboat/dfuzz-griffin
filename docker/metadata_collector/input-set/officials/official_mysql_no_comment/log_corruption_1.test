@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+
+let $tmp_dir = $MYSQLTEST_VARDIR/tmp;
+let MYSQLD_DATADIR = $tmp_dir/log_corruption_1;
+let MYSQLD_ERROR_LOG = $tmp_dir/my_restart.err;
+let SEARCH_FILE = $MYSQLD_ERROR_LOG;
+let $INNODB_PAGE_SIZE = `select @@innodb_page_size`;
+
+
+
+let restart_parameters = restart: 
+
+
+
+
+
+
+CREATE TABLE t (a INT AUTO_INCREMENT PRIMARY KEY, b INT, INDEX b_idx(b))
+ENGINE = InnoDB STATS_PERSISTENT = 0;
+INSERT INTO t VALUES(1,1);
+
+CHECK TABLE t;
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_log_checkpoint_now = ON;
+
+
+SET GLOBAL innodb_checkpoint_disabled = ON;
+
+
+
+SET SESSION DEBUG = "+d,log_corruption_crash_1";
+SET SESSION DEBUG = "+d,dict_set_index_corrupted";
+
+
+
+CHECK TABLE t;
+
+
+
+
+
+let SEARCH_PATTERN = $PATTERN_CORRUPT_LOG_RECORD;
+
+
+
+CHECK TABLE t;
+ALTER TABLE t DROP INDEX b_idx;
+
+CHECK TABLE t;
+ALTER TABLE t ADD INDEX b_idx (b);
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_log_checkpoint_now = ON;
+
+
+SET GLOBAL innodb_checkpoint_disabled = ON;
+
+
+
+SET SESSION DEBUG = "+d,log_corruption_crash_1";
+SET SESSION DEBUG = "+d,log_corruption_1"; 
+SET SESSION DEBUG = "+d,dict_set_clust_index_corrupted";
+
+
+
+CHECK TABLE t;
+
+
+
+
+
+
+let SEARCH_PATTERN = $PATTERN_CORRUPT_LOG_RECORD;
+
+
+
+let SEARCH_PATTERN = Hex dump starting .* bytes before and ending .* bytes after the corrupted record;
+
+
+
+let SEARCH_PATTERN = $PATTERN_UNKNOWN_PARAM;
+
+
+
+
+
+
+
+
+
+
+let MYSQLD_ARGS=;
+let MYSQLD_DATADIR=;
+let MYSQLD_ERROR_LOG=;
+let SEARCH_FILE=;
+let SEARCH_PATTERN=;
+
+let restart_parameters = restart:;
+
+

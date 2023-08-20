@@ -1,0 +1,297 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @old_sql_mode_master= @@session.sql_mode;
+SET @@session.sql_mode= (select replace(@@session.sql_mode,'NO_BACKSLASH_ESCAPES',''));
+
+
+SET @old_sql_mode_slave= @@session.sql_mode;
+SET @@session.sql_mode= (select replace(@@session.sql_mode,'NO_BACKSLASH_ESCAPES',''));
+
+
+SET GLOBAL DEBUG= '+d,force_hash_string_with_quote';
+CREATE USER 'user1'@'localhost' IDENTIFIED WITH sha256_password BY 'auth_string1';
+
+
+SET PASSWORD FOR 'user1'@'localhost' = 'auth_secret';
+
+
+
+if (`SELECT @@session.binlog_transaction_compression = TRUE`)
+{
+  
+}
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG= '-d,force_hash_string_with_quote';
+
+
+
+
+
+
+
+SET PASSWORD FOR 'user1'@'localhost' = 'auth_secret1';
+
+
+SELECT USER();
+disconnect con1;
+
+
+
+
+SET GLOBAL DEBUG= '+d,force_hash_string_with_quote';
+SET @@session.sql_mode= 'NO_BACKSLASH_ESCAPES';
+
+SET @@session.sql_mode= 'NO_BACKSLASH_ESCAPES';
+
+
+
+SET PASSWORD FOR 'user1'@'localhost' = 'auth_secret';
+
+
+
+if (`SELECT @@session.binlog_transaction_compression = TRUE`)
+{
+  
+}
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG= '-d,force_hash_string_with_quote';
+
+
+
+
+
+
+SET PASSWORD FOR 'user1'@'localhost' = 'auth_secret2';
+
+
+SELECT USER();
+disconnect con1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER '11544_u1'@'localhost' PASSWORD REQUIRE CURRENT OPTIONAL;
+ALTER USER '11544_u1'@'localhost' PASSWORD REQUIRE CURRENT DEFAULT;
+ALTER USER '11544_u1'@'localhost' PASSWORD REQUIRE CURRENT;
+SET PASSWORD FOR '11544_u1'@'localhost'='haha';
+ALTER USER '11544_u1'@'localhost' IDENTIFIED BY 'hehe';
+
+connect(11544_u1_con_master, localhost, 11544_u1, hehe,,,,SSL);
+connection 11544_u1_con_master;
+
+
+
+
+SET PASSWORD ='ahaha';
+
+SET PASSWORD FOR '11544_u1'@'localhost'='ahaha';
+
+ALTER USER user() IDENTIFIED BY 'ahaha';
+
+ALTER USER '11544_u1'@'localhost' IDENTIFIED BY 'ahaha';
+
+SET PASSWORD='ahaha' REPLACE 'xyz';
+
+SET PASSWORD FOR '11544_u1'@'localhost'='ahaha' REPLACE 'xyz';
+
+ALTER USER user() IDENTIFIED BY 'ahaha' REPLACE 'xyz';
+
+ALTER USER '11544_u1'@'localhost' IDENTIFIED BY 'ahaha' REPLACE 'xyz';
+
+
+
+SET PASSWORD='ahaha' REPLACE 'hehe';
+SET PASSWORD FOR '11544_u1'@'localhost'='hehe' REPLACE 'ahaha';
+ALTER USER user() IDENTIFIED BY 'ahaha' REPLACE 'hehe';
+ALTER USER '11544_u1'@'localhost' IDENTIFIED BY 'hehe' REPLACE 'ahaha';
+
+disconnect 11544_u1_con_master;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(11544_u1_con_slave, localhost, 11544_u1, hehe,,,,SSL);
+SELECT USER();
+
+
+DROP USER '11544_u1'@'localhost';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT CURRENT_USER();
+
+
+
+
+
+
+
+
+
+SELECT CURRENT_USER();
+
+
+
+
+
+
+
+
+
+SELECT CURRENT_USER();
+
+
+
+DROP USER u1@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER u1@localhost IDENTIFIED BY 'foo' ATTRIBUTE '{"trackingId": "12345"}';
+CREATE USER u2@localhost COMMENT 'This is account is used by my private LAMP project';
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.USER_ATTRIBUTES WHERE USER = 'u1' OR USER = 'u2';
+
+
+
+ALTER USER u1@localhost COMMENT 'TODO: Delete this user';
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.USER_ATTRIBUTES WHERE USER = 'u1';
+
+
+
+
+
+
+
+
+
+
+
+
+ALTER USER u2@localhost ATTRIBUTE '{ "code": "red" }';
+ALTER USER u2@localhost COMMENT 'Change of mind';
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.USER_ATTRIBUTES WHERE USER = 'u2';
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP USER u1@localhost;
+DROP USER u2@localhost;
+
+
+
+
+
+
+
+
+
+
+SET @@session.sql_mode= @old_sql_mode_slave;
+
+SET @@session.sql_mode= @old_sql_mode_master;
+
+
+DROP USER 'user1'@'localhost';
+
+

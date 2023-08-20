@@ -1,0 +1,57 @@
+
+
+
+
+
+call mtr.add_suppression("Maximum number of authentication attempts reached, login failed");
+call mtr.add_suppression("Access denied for user .*");
+
+
+
+
+
+
+
+SELECT user, plugin FROM mysql.user WHERE user = REPLACE(USER(), '@localhost', '');
+SHOW STATUS LIKE 'Mysqlx_ssl_active';
+
+EOF
+
+CREATE USER xuser_native@localhost
+            IDENTIFIED WITH 'mysql_native_password' BY 'native';
+CREATE USER xuser_sha256@localhost
+            IDENTIFIED WITH 'sha256_password' BY 'sha256';
+GRANT ALL ON *.* TO xuser_native@localhost;
+GRANT ALL ON *.* TO xuser_sha256@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP USER xuser_native@localhost, xuser_sha256@localhost;
+
+

@@ -1,0 +1,86 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+
+
+
+
+
+XA START '1';
+INSERT INTO t1 VALUES(1);
+
+INSERT INTO mysql.gtid_executed VALUES("aaaaaaaa-aaaa-aaaa-aaaa-bug
+XA END '1';
+XA PREPARE '1';
+XA COMMIT '1';
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+XA START '1';
+INSERT INTO t1 VALUES(2);
+
+UPDATE mysql.gtid_executed SET source_uuid = "aaaaaaaa-aaaa-aaaa-aaaa-bug
+XA END '1';
+XA PREPARE '1';
+XA COMMIT '1';
+
+
+
+
+
+
+
+
+
+
+
+
+
+XA START '1';
+INSERT INTO t1 VALUES(3);
+
+DELETE FROM mysql.gtid_executed WHERE source_uuid = '$master_uuid';
+XA END '1';
+XA PREPARE '1';
+XA COMMIT '1';
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;

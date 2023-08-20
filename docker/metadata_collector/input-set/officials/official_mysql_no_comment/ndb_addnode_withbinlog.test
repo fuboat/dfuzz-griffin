@@ -1,0 +1,51 @@
+
+
+
+
+
+
+create table background_noise (a int primary key, b varchar(100)) engine=ndb;
+insert into background_noise values
+(1, repeat("BJC",33)),
+(2, repeat("BJC",33)),
+(3, repeat("BJC",33)),
+(4, repeat("BJC",33)),
+(5, repeat("BJC",33)),
+(6, repeat("BJC",33)),
+(7, repeat("BJC",33)),
+(8, repeat("BJC",33)),
+(9, repeat("BJC",33)),
+(10, repeat("BJC",33));
+
+delimiter %;
+create procedure busy(iterations int)
+begin
+  set @i=0;
+  repeat
+    update test.background_noise set b=repeat("SSSG", 25);
+    update test.background_noise set b=repeat("YSFMMOT", 9);
+    set @i = @i + 1;
+  until @i = iterations
+  end repeat;
+end%
+
+delimiter ;%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE background_noise;
+DROP PROCEDURE busy;
+
+

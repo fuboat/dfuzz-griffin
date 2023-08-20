@@ -1,0 +1,267 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+
+
+
+
+
+
+
+
+
+connection server1;
+
+
+
+
+connection server2;
+
+
+
+
+
+
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+
+connection server1;
+reset master;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+disable_query_log;
+if ($have_debug)
+{
+  set @save_debug= @@global.debug;
+  set global debug='+d,ndb_binlog_slow_failure_handling';
+}
+enable_query_log;
+
+reset master;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+disable_query_log;
+if ($have_debug)
+{
+  set global debug= @save_debug;
+}
+enable_query_log;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+disable_query_log;
+if ($have_debug)
+{
+  connection server2;
+  set @save_debug= @@global.debug;
+  set global debug='+d,ndb_binlog_setup_incomplete';
+  connection server1;
+}
+enable_query_log;
+
+
+
+
+
+connection server1;
+
+
+
+
+connection server2;
+
+
+
+
+connection server1;
+
+
+
+
+sleep 2;
+
+connection server1;
+
+
+create table t1 (a int primary key) engine=ndb;
+drop table t1;
+
+disable_query_log;
+if ($have_debug)
+{
+  connection server2;
+  set global debug= @save_debug;
+  connection server1;
+}
+enable_query_log;
+
+connection server2;
+
+
+
+
+
+
+
+
+
+
+
+disable_query_log;
+if ($have_debug)
+{
+  connection server2;
+  set @save_debug= @@global.debug;
+  set global debug='+d,ndb_binlog_setup_slow';
+  connection server1;
+}
+enable_query_log;
+
+
+
+
+
+connection server1;
+
+
+
+
+connection server2;
+
+
+
+
+connection server1;
+
+
+
+connection server1;
+
+
+create table t1 (a int primary key) engine=ndb;
+drop table t1;
+
+disable_query_log;
+if ($have_debug)
+{
+  connection server2;
+  set global debug= @save_debug;
+  connection server1;
+}
+enable_query_log;
+
+connection server2;
+
+
+

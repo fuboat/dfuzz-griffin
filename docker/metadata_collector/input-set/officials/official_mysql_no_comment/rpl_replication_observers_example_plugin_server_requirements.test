@@ -1,0 +1,31 @@
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+SET @debug_saved= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= '+d,validate_replication_observers_plugin_server_requirements';
+
+ROLLBACK;
+
+SET @@GLOBAL.DEBUG= @debug_saved;
+
+
+
+
+
+
+
+
+
+
+

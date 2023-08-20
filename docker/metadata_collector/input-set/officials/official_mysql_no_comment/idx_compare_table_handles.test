@@ -1,0 +1,84 @@
+
+
+
+
+
+let $table = "table_handles";
+let $target_type  = TABLE;
+let $target_schema = test;
+let $target_name  = t1;
+
+
+
+
+
+
+
+
+
+
+
+
+LOCK TABLE t1 READ;
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=
+  select count(*) = 1 from performance_schema.events_waits_current
+  where event_name = 'wait/lock/metadata/sql/mdl'
+  and object_name = 't1';
+
+
+
+
+eval SELECT object_instance_begin, owner_event_id
+  INTO @object_instance_begin, @target_event_id
+  FROM performance_schema.table_handles
+  WHERE external_lock = 'READ EXTERNAL'
+    AND owner_thread_id = $con1_thread_id
+  LIMIT 1;
+
+
+
+
+
+
+
+let $key_group = 12;
+
+
+
+
+let $key_group = 10;
+
+
+
+
+
+eval SET @target_thread_id = $con1_thread_id;
+
+let $key_group = 1.1;
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+

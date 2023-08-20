@@ -1,0 +1,319 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $MYSQLD_OLD_DATADIR = `select @@datadir`;
+
+CREATE TABLE tab(c1 int);
+
+INSERT INTO tab VALUES(10);
+
+
+
+
+
+
+
+
+
+
+
+let $innodb_dirs='$MYSQL_TMP_DIR/datadir1;$MYSQL_TMP_DIR/undo_files;$MYSQL_TMP_DIR/part0;$MYSQL_TMP_DIR/part1;$MYSQL_TMP_DIR/part2;$MYSQL_TMP_DIR/part3';
+
+
+
+
+
+SELECT @@datadir;
+
+
+SELECT @@innodb_undo_directory;
+
+
+SELECT @@innodb_data_home_dir;
+
+
+SELECT @@innodb_log_group_home_dir;
+
+SELECT @@innodb_data_file_path;
+
+SELECT @@innodb_undo_tablespaces;
+
+
+SHOW CREATE TABLE tab3;
+
+
+SHOW CREATE TABLE purchase;
+
+
+
+SELECT TABLESPACE_NAME,FILE_TYPE,TABLE_NAME,ENGINE FROM INFORMATION_SCHEMA.FILES;
+
+
+
+
+
+
+
+
+
+
+SELECT @@datadir;
+
+
+SELECT @@innodb_undo_directory;
+
+
+SELECT @@innodb_data_home_dir;
+
+
+SELECT @@innodb_log_group_home_dir;
+
+SELECT @@innodb_data_file_path;
+
+SELECT @@innodb_undo_tablespaces;
+
+
+SHOW CREATE TABLE tab3;
+
+SHOW CREATE TABLE tab4;
+
+
+SHOW CREATE TABLE purchase;
+
+
+SELECT * FROM tab1;
+
+SELECT * FROM tab2;
+
+SELECT * FROM tab3;
+
+DELETE FROM tab1;
+
+DELETE FROM tab2;
+
+DELETE FROM tab3;
+
+DELETE FROM tab4;
+
+DELETE FROM purchase;
+
+
+ALTER TABLE tab3 ADD COLUMN c3 VARCHAR(15);
+
+ALTER TABLE tab4 ADD COLUMN c3 VARCHAR(15);
+
+INSERT INTO tab1 VALUES(1, 'VISH');
+
+INSERT INTO tab2 VALUES(2, 'VISH');
+
+INSERT INTO tab3 VALUES (100,'VISWANATH',100,'Test1');
+
+INSERT INTO tab3 VALUES (300,'VISWANATH',100,'Test2');
+
+INSERT INTO tab4 VALUES(2, 'VISH', 'NATH');
+
+INSERT INTO purchase VALUES(1,'1980-05-31');
+INSERT INTO purchase VALUES(2,'1999-05-31');
+INSERT INTO purchase VALUES(3,'1998-05-31');
+INSERT INTO purchase VALUES(4,'1979-05-31');
+INSERT INTO purchase VALUES(5,'1978-05-31');
+INSERT INTO purchase VALUES(6,'1997-05-31');
+
+SELECT * FROM tab1;
+
+SELECT * FROM tab2;
+
+SELECT * FROM tab3;
+
+SELECT * FROM tab4;
+
+SELECT * FROM purchase;
+
+
+
+
+
+
+
+
+
+
+
+
+let $innodb_dirs='$MYSQL_TMP_DIR/db1/../datadir1;$MYSQL_TMP_DIR/db1/../undo_files;$MYSQL_TMP_DIR/db1/../part0;$MYSQL_TMP_DIR/db1/../part1;$MYSQL_TMP_DIR/part2;$MYSQL_TMP_DIR/part3';
+
+
+
+
+
+SELECT @@datadir;
+
+
+SELECT @@innodb_undo_directory;
+
+
+SELECT @@innodb_data_home_dir;
+
+
+SELECT @@innodb_log_group_home_dir;
+
+SELECT @@innodb_data_file_path;
+
+SELECT @@innodb_undo_tablespaces;
+
+
+SHOW CREATE TABLE tab3;
+
+
+SHOW CREATE TABLE purchase;
+
+SHOW CREATE TABLE tab4;
+
+
+
+
+
+
+
+
+
+
+SELECT @@datadir;
+
+
+SELECT @@innodb_undo_directory;
+
+
+SELECT @@innodb_data_home_dir;
+
+
+SELECT @@innodb_log_group_home_dir;
+
+SELECT @@innodb_data_file_path;
+
+SELECT @@innodb_undo_tablespaces;
+
+
+SHOW CREATE TABLE tab3;
+
+
+SHOW CREATE TABLE purchase;
+
+SHOW CREATE TABLE tab4;
+
+
+DELETE FROM tab1;
+
+DELETE FROM tab2;
+
+DELETE FROM tab3;
+
+DELETE FROM tab4;
+
+DELETE FROM purchase;
+
+
+ALTER TABLE tab3 ADD COLUMN c4 VARCHAR(15);
+
+ALTER TABLE tab4 DROP COLUMN c3;
+
+INSERT INTO tab1 VALUES(1, 'VISH');
+
+INSERT INTO tab2 VALUES(2, 'VISH');
+
+INSERT INTO tab3 VALUES (100,'VISWANATH',100,'Test1','Check1');
+
+INSERT INTO tab3 VALUES (300,'VISWANATH',100,'Test2','Check2');
+
+INSERT INTO tab4 VALUES(2, 'VISH');
+
+INSERT INTO purchase VALUES(1,'1980-05-31');
+INSERT INTO purchase VALUES(2,'1999-05-31');
+INSERT INTO purchase VALUES(3,'1998-05-31');
+INSERT INTO purchase VALUES(4,'1979-05-31');
+INSERT INTO purchase VALUES(5,'1978-05-31');
+INSERT INTO purchase VALUES(6,'1997-05-31');
+
+SELECT * FROM tab1;
+
+SELECT * FROM tab2;
+
+SELECT * FROM tab3;
+
+SELECT * FROM tab4;
+
+
+DROP TABLE tab1;
+
+DROP TABLE tab2;
+
+DROP TABLE tab3;
+
+DROP TABLE tab4;
+
+DROP TABLE purchase;
+
+DROP TABLESPACE ts2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@datadir;
+
+SELECT * FROM tab;
+
+DROP TABLE tab;

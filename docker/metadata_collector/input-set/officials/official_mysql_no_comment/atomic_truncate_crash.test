@@ -1,0 +1,62 @@
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression(".*Could not find a valid tablespace file for");
+
+CREATE TABLE t2 (a INT);
+
+INSERT INTO t2 VALUES(10);
+INSERT INTO t2 VALUES(11);
+
+SET SESSION DEBUG = "+d,ib_truncate_crash_after_rename";
+
+
+TRUNCATE TABLE t2;
+
+
+
+SELECT * FROM t2;
+
+SET SESSION DEBUG = "+d,ib_truncate_crash_after_drop_old_table";
+
+
+TRUNCATE TABLE t2;
+
+
+
+SELECT * FROM t2;
+
+SET SESSION DEBUG = "+d,ib_truncate_crash_after_create_new_table";
+
+
+TRUNCATE TABLE t2;
+
+
+
+SELECT * FROM t2;
+
+SET SESSION DEBUG = "+d,ib_truncate_crash_after_innodb_complete";
+
+
+TRUNCATE TABLE t2;
+
+
+
+SELECT * FROM t2;
+
+SET SESSION DEBUG = "+d,ib_truncate_rollback_test";
+
+TRUNCATE TABLE t2;
+SELECT * FROM t2;
+
+DROP TABLE t2;
+

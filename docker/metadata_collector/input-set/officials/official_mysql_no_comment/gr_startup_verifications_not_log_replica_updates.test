@@ -1,0 +1,36 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("LOG_REPLICA_UPDATES should be ON for Group Replication");
+call mtr.add_suppression("replica_preserve_commit_order is not supported unless both log_bin and log_replica_updates are enabled.");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+

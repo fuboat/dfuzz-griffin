@@ -1,0 +1,96 @@
+
+
+
+
+
+
+LET $MYSQLD_DATADIR = `select @@datadir`;
+LET $INNODB_PAGE_SIZE = `select @@innodb_page_size`;
+SET default_storage_engine=InnoDB;
+
+CREATE TABLE t1 (a INT);
+CREATE TABLESPACE ts1 ADD DATAFILE 'ts1.ibd';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LET $restart_parameters = restart:
+
+
+
+SHOW VARIABLES LIKE 'innodb_directories';
+
+
+
+
+eval CREATE TABLE t2 (a INT) DATA DIRECTORY='$MYSQL_TMP_DIR/other_dir';
+
+eval CREATE TABLESPACE ts2 ADD DATAFILE '$MYSQL_TMP_DIR/other_dir/ts2.ibd';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/mysqld.1.err;
+let SEARCH_PATTERN=Directory '.*' will not be scanned because it is a hidden directory;
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+DROP TABLESPACE ts1;
+DROP TABLESPACE ts2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+

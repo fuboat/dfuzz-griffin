@@ -1,0 +1,86 @@
+
+
+
+
+
+create table t1(pk int not null primary key, i int) engine = ndb;
+
+
+
+
+let $1=1000;
+disable_query_log;
+while ($1)
+{
+ eval insert into t1 values($1, $1);
+ dec $1;
+}
+enable_query_log;
+
+
+
+
+select count(*) from t1;
+
+
+
+
+ 
+let $allow_rpl_inited=1;
+
+
+
+
+call mtr.add_suppression("mysqld startup An incident event has been written");
+
+let $mysqld_name=mysqld.1.1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $binlog_file=master-bin.000002;
+
+
+
+
+
+start slave;
+
+
+
+
+
+
+
+
+
+
+let $status_items= Slave_IO_Running, Slave_SQL_Running, Last_Errno, Last_Error;	
+
+
+
+
+insert into t1 values (1001, 1001);
+
+
+
+
+
+select count(*) from t1;
+
+
+drop table t1;
+
+
+

@@ -1,0 +1,111 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin=0;
+call mtr.add_suppression("Server id not set, will not start slave for channel 'group_replication_applier'");
+call mtr.add_suppression("Error while starting the group replication applier thread");
+call mtr.add_suppression("Unable to initialize the Group Replication applier module.");
+SET SESSION sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+SET GLOBAL super_read_only = 1;
+
+SET GLOBAL server_id=0;
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL read_only = 1;
+
+SET GLOBAL server_id=0;
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL read_only = 0;
+
+SET GLOBAL server_id=0;
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,30 @@
+
+
+
+
+
+let $table = "socket_summary_by_instance";
+let $target_name = wait/io/socket/sql/client_connection;
+let $name_column = EVENT_NAME;
+
+
+
+
+
+
+
+
+eval SELECT object_instance_begin INTO @object_instance_begin
+  FROM performance_schema.socket_summary_by_instance
+  WHERE event_name = '$target_name' LIMIT 1;
+
+
+
+let $key_group = 12;
+
+
+
+let $key_group = 13;
+
+
+

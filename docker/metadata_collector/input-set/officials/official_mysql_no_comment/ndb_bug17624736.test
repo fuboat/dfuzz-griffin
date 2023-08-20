@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+
+call mtr.add_suppression("NDB: Failed to setup PRIMARY index of ndb_sql_metadata");
+call mtr.add_suppression("NDB: stored grants: not initialized.");
+call mtr.add_suppression("NDB: stored grants: failed to apply stored grants.");
+
+
+
+
+connect(mysqld2,127.0.0.1,root,,test,$MASTER_MYPORT1);
+connection mysqld2;
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+
+call mtr.add_suppression("NDB: Failed to setup PRIMARY index of ndb_sql_metadata");
+call mtr.add_suppression("NDB: stored grants: not initialized.");
+call mtr.add_suppression("NDB: stored grants: failed to apply stored grants.");
+
+
+connection default;
+
+
+
+CREATE VIEW ndb_objects AS
+  SELECT
+    t.type_name as type,
+    
+    SUBSTRING_INDEX(i.fq_name, "/", -1) AS name
+  FROM ndbinfo.dict_obj_info AS i
+  JOIN ndbinfo.dict_obj_types AS t ON i.type = t.type_id;
+
+let $qry =
+select type,name from ndb_objects
+where (type like '%Index%' or type like '%Foreign key def%')
+and (name like '%t1%' or name like '%t2%')
+order by name;
+
+let $cre1 =
+create table t1 (
+  a int not null,
+  b int not null,
+  unique key t1x1 (b) using hash,
+  primary key using hash (a)
+) engine=ndb;
+
+let $cre2 =
+create table t2 (
+  a int not null,
+  b int not null,
+  key t2x1 (b),
+  primary key using hash (a),
+  constraint t2fk1 foreign key (b) references t1 (b)
+) engine=ndb;
+
+
+
+
+
+
+
+
+insert into t1 values (1,10),(2,20),(3,30),(4,40),(5,50);
+insert into t2 values (1,10),(2,10),(3,30),(4,50),(5,50);
+
+select * from t1 where b = 10 order by a;
+select * from t2 where b = 10 order by a;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table t2, t1;
+
+
+
+
+
+
+
+
+
+
+
+select * from t1 where b = 10 order by a;
+select * from t2 where b = 10 order by a;
+
+drop table t2, t1;
+
+
+
+
+DROP VIEW ndb_objects;

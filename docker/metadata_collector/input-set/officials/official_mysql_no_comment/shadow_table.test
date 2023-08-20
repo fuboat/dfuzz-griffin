@@ -1,0 +1,253 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table ndb_ddl_test.shadow1 (
+  in_other_engine int primary key
+) engine = InnoDB;
+insert into ndb_ddl_test.shadow1 values(100);
+
+
+
+call mtr.add_suppression("Local table .* shadows the NDB table");
+call mtr.add_suppression("Failed to remove table definition");
+call mtr.add_suppression("Failed to update table definition");
+call mtr.add_suppression("Failed to rename table definition");
+call mtr.add_suppression("Removing the renamed table");
+call mtr.add_suppression("NDB: Distribution of CREATE TABLE");
+call mtr.add_suppression("NDB: Distribution of TRUNCATE TABLE");
+call mtr.add_suppression("NDB: Distribution of ALTER TABLE");
+
+
+
+
+
+
+
+show create table ndb_ddl_test.shadow1;
+
+
+
+create table ndb_ddl_test.shadow1 (
+  in_NDB_engine int primary key
+) engine = NDB;
+
+
+
+
+select column_name from
+  information_schema.columns
+     where TABLE_SCHEMA = 'ndb_ddl_test' and TABLE_NAME = 'shadow1';
+
+
+
+
+
+
+
+truncate table ndb_ddl_test.shadow1;
+
+
+
+
+select column_name from
+  information_schema.columns
+     where TABLE_SCHEMA = 'ndb_ddl_test' and TABLE_NAME = 'shadow1';
+
+
+select count(*) = 1 from ndb_ddl_test.shadow1;
+
+
+
+
+
+
+alter table ndb_ddl_test.shadow1 algorithm=copy,
+  add column added_by_copying_alter int;
+
+
+
+
+
+select column_name from
+  information_schema.columns
+     where TABLE_SCHEMA = 'ndb_ddl_test' and TABLE_NAME = 'shadow1';
+
+
+
+
+
+
+alter table ndb_ddl_test.shadow1 algorithm=inplace,
+  add column added_by_inplace_alter int default NULL column_format DYNAMIC;
+
+
+
+
+
+select column_name from
+  information_schema.columns
+     where TABLE_SCHEMA = 'ndb_ddl_test' and TABLE_NAME = 'shadow1';
+
+
+
+
+
+
+drop table ndb_ddl_test.shadow1;
+
+
+
+
+
+rename table ndb_ddl_test.t1 to ndb_ddl_test.shadow1;
+
+
+
+
+
+select column_name from
+  information_schema.columns
+     where TABLE_SCHEMA = 'ndb_ddl_test' and TABLE_NAME = 'shadow1';
+
+
+select column_name from
+  information_schema.columns
+     where TABLE_SCHEMA = 'ndb_ddl_test' and TABLE_NAME = 't1';
+
+
+create table ndb_ddl_test.shadow2 (
+  in_other_engine int primary key
+) engine = InnoDB;
+insert into ndb_ddl_test.shadow2 values(100);
+
+
+
+
+
+
+rename table ndb_ddl_test.shadow1 to ndb_ddl_test.shadow2;
+
+
+rename table ndb_ddl_test.shadow2 to ndb_ddl_test.t1;
+
+
+
+
+select column_name from
+  information_schema.columns
+     where TABLE_SCHEMA = 'ndb_ddl_test' and TABLE_NAME = 'shadow1';
+
+
+select count(*) = 1 from ndb_ddl_test.shadow1;
+
+
+drop table ndb_ddl_test.shadow1;
+
+
+drop table ndb_ddl_test.shadow2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table ndb_ddl_test2.shadow_in_db (
+  in_other_engine int primary key
+) engine = InnoDB;
+
+
+
+
+
+create table ndb_ddl_test2.table_in_ndb (
+  in_NDB_engine int primary key
+) engine = NDB;
+
+
+
+
+show create table ndb_ddl_test2.shadow_in_db;
+
+
+
+
+drop database ndb_ddl_test2;
+
+
+
+use ndb_ddl_test2;
+
+
+
+
+use ndb_ddl_test2;
+
+
+
+show create table ndb_ddl_test2.table_in_ndb;
+
+
+drop table ndb_ddl_test2.shadow_in_db;
+
+
+drop database ndb_ddl_test2;
+
+
+
+
+
+create database ndb_ddl_test2;
+
+
+
+
+
+
+
+
+USE ndb_ddl_test;
+
+CREATE TABLE abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz12 (
+  id INT PRIMARY KEY
+) ENGINE InnoDB;
+
+USE ndb_ddl_test;
+
+
+
+CREATE TABLE abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz12 (
+ id INT PRIMARY KEY
+ ) ENGINE NDB;
+
+DROP TABLE abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz12;
+
+
+DROP TABLE abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz12;
+
+
+
+
+

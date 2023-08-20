@@ -1,0 +1,217 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Failed to set up SSL because of the following SSL library error");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Changing innodb_extend_and_initialize not supported on this platform.");
+call mtr.add_suppression("Failed to initialize TLS for channel: mysql_main");
+
+let $total_global_vars=`SELECT COUNT(*) FROM performance_schema.global_variables where variable_name NOT LIKE 'ndb_%' AND variable_name NOT LIKE 'debug_%'`;
+let $total_persistent_vars=449;
+
+
+
+
+
+
+
+CREATE TABLE global_vars (id INT PRIMARY KEY AUTO_INCREMENT, var_name VARCHAR(64), var_value VARCHAR(1024));
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO global_vars (var_name, var_value) SELECT * FROM
+performance_schema.global_variables WHERE variable_name NOT IN
+('innodb_monitor_enable',
+'innodb_monitor_disable',
+'innodb_monitor_reset',
+'innodb_monitor_reset_all',
+'rbr_exec_mode');
+
+
+
+
+
+
+while($var_id <= $count_vars)
+{
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE all_vars (id INT PRIMARY KEY AUTO_INCREMENT, var_name VARCHAR(64), var_value VARCHAR(1024));
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO all_vars (var_name, var_value)
+SELECT * FROM performance_schema.global_variables
+WHERE variable_name NOT IN
+('rbr_exec_mode')
+AND variable_name NOT LIKE 'ndb_%'
+AND variable_name NOT LIKE 'debug_%'
+ORDER BY variable_name;
+
+
+
+
+
+
+
+
+
+
+
+
+while($var_id <= $count_vars)
+{
+  
+  
+  
+  
+}
+
+
+SET PERSIST innodb_monitor_enable="latch";
+SET PERSIST innodb_monitor_disable="latch";
+SET PERSIST innodb_monitor_reset="latch";
+SET PERSIST innodb_monitor_reset_all="latch";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+while ( $var_id <= $count_vars )
+{
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE all_vars;
+DROP TABLE global_vars;
+
+
+

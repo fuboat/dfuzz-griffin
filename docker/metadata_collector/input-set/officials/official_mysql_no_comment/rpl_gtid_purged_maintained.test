@@ -1,0 +1,198 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT) ENGINE = InnoDB;
+
+
+
+
+
+
+
+
+
+
+while ($corruption_mode <= $corruption_mode_count)
+{
+  
+  
+
+  
+
+  
+  
+  
+  while ($restart_i <= $restart_count)
+  {
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    while ($flush_i <= $flush_count)
+    {
+      
+      FLUSH LOGS;
+      
+      
+      while ($transaction_i <= $transaction_count)
+      {
+        
+        eval INSERT INTO t1 VALUES ($gno);
+        
+      }
+      FLUSH LOGS;
+
+      
+      
+
+      
+      
+      
+
+      
+      
+      
+
+      
+      
+
+      
+      
+      
+
+      
+      
+      
+
+      
+    }
+
+    
+  }
+  FLUSH LOGS;
+
+  
+  
+
+  
+  
+  
+
+  
+  
+  while ($restart_i <= $restart_count)
+  {
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+
+    
+    while ($flush_i <= $flush_count)
+    {
+      
+      
+      
+      
+      
+      
+
+      
+      
+      
+      while ($transaction_i <= $transaction_count)
+      {
+        
+        
+      }
+
+      
+      
+      
+      
+
+      
+    }
+
+    
+  }
+
+  
+}
+
+
+
+DROP TABLE t1;
+

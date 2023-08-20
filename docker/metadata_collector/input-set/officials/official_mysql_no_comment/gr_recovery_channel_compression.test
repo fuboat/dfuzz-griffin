@@ -1,0 +1,147 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Invalid compression level found while reading master info repository. Resetting level to default.");
+call mtr.add_suppression("Plugin group_replication reported: 'Error while creating the group replication recovery channel with donor .*");
+call mtr.add_suppression("Plugin group_replication reported: 'Error when configuring the asynchronous recovery channel connection to the donor.");
+call mtr.add_suppression("Plugin group_replication reported: 'Maximum number of retries when trying to connect to a donor reached. Aborting group replication incremental recovery.");
+call mtr.add_suppression("Plugin group_replication reported: 'Fatal error during the incremental recovery process of Group Replication. The server will leave the group.");
+call mtr.add_suppression("Plugin group_replication reported: 'Skipping leave operation: concurrent attempt to leave the group is on-going.");
+SET SESSION sql_log_bin= 1;
+
+CREATE TABLE t1 (c1 INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= 1;
+
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= 1.0;
+
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= "foo";
+
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= "ZLIB";
+
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= "ZSTD";
+
+
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= "bar";
+
+
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= 1.0;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= "zlib";
+
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= 0;
+
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= 23;
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= "zstd";
+
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= 0;
+
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= 23;
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= "uncompressed";
+
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= 0;
+
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= 23;
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= DEFAULT;
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= DEFAULT;
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= "zlib";
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= DEFAULT;
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= DEFAULT;
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= "zstd";
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= "zstd";
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= 1;
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_recovery_compression_algorithms= "zstd";
+SET @@GLOBAL.group_replication_recovery_zstd_compression_level= 22;
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+

@@ -1,0 +1,69 @@
+
+
+
+
+
+
+
+
+SET @@session.histogram_generation_max_mem_size = DEFAULT;
+SELECT @@session.histogram_generation_max_mem_size;
+
+
+
+
+SET @@session.histogram_generation_max_mem_size = 20000000;
+SELECT @@session.histogram_generation_max_mem_size;
+
+
+
+
+
+SET @@session.histogram_generation_max_mem_size = 0;
+SELECT @@session.histogram_generation_max_mem_size;
+
+
+
+
+SET @@session.histogram_generation_max_mem_size= 'NOT_CHAR_TYPE';
+
+SET @@session.histogram_generation_max_mem_size = -10;
+
+
+SET @@session.histogram_generation_max_mem_size = 0.5;
+
+
+
+
+SET @@session.histogram_generation_max_mem_size = DEFAULT;
+SELECT * FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='histogram_generation_max_mem_size';
+
+
+
+
+SET @@session.histogram_generation_max_mem_size = TRUE;
+SELECT @@session.histogram_generation_max_mem_size;
+
+SET @@session.histogram_generation_max_mem_size = FALSE;
+SELECT @@session.histogram_generation_max_mem_size;
+
+
+
+SET @@session.histogram_generation_max_mem_size = DEFAULT;
+SELECT @@session.histogram_generation_max_mem_size;
+
+
+
+CREATE USER non_root@localhost IDENTIFIED BY '';
+connect (user1,localhost,non_root,,test,,);
+connection user1;
+
+
+SET @@session.histogram_generation_max_mem_size = 450000000;
+
+connection default;
+disconnect user1;
+DROP USER non_root@localhost;
+
+

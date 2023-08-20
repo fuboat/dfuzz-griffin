@@ -1,0 +1,130 @@
+
+
+
+
+
+
+
+
+CREATE USER userX, userY, userZ;
+
+CREATE ROLE 'administrator', 'qa', 'developer', 'manager';
+
+GRANT 'administrator', 'qa', 'developer', 'manager' to userX, userY, userZ;
+
+SELECT COUNT(*) FROM mysql.user;
+
+SELECT COUNT(*) FROM mysql.default_roles;
+
+
+
+
+
+
+
+
+
+SET DEFAULT ROLE 'administrator', 'qa' to userX, invalidUser;
+
+
+
+SELECT * FROM mysql.default_roles;
+
+
+
+
+
+
+
+
+
+
+SET DEFAULT ROLE administrator, qa to userX, userY;
+
+
+
+SELECT * FROM mysql.default_roles;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEFAULT ROLE ALL to userY, userZ, invalidUser;
+
+
+
+SELECT * FROM mysql.default_roles;
+
+
+
+
+
+
+
+
+
+
+SET DEFAULT ROLE ALL to userX, userY, userZ;
+
+
+
+SELECT * FROM mysql.default_roles;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEFAULT ROLE NONE to userY, invalidUser;
+
+
+
+SELECT * FROM mysql.default_roles;
+
+
+
+
+
+
+
+
+SET DEFAULT ROLE NONE to userX, userY, userZ;
+
+
+
+SELECT * FROM mysql.default_roles;
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP ROLE 'administrator', 'qa', 'developer', 'manager';
+
+DROP USER userX, userY, userZ;
+
+
+

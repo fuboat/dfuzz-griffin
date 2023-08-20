@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_force_recovery);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_force_recovery=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_force_recovery);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_force_recovery = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_force_recovery';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_force_recovery);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_force_recovery';
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_force_recovery = @@GLOBAL.innodb_force_recovery;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_force_recovery);
+
+
+
+SELECT COUNT(@@local.innodb_force_recovery);
+
+
+
+SELECT COUNT(@@SESSION.innodb_force_recovery);
+
+
+SELECT COUNT(@@GLOBAL.innodb_force_recovery);
+
+
+
+SELECT innodb_force_recovery;
+
+
+

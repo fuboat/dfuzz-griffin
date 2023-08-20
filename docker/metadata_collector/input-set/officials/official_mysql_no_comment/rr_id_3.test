@@ -1,0 +1,31 @@
+
+
+
+
+
+
+
+SET autocommit = 0;
+START TRANSACTION;
+
+
+let $error= 0;
+
+
+eval INSERT INTO t1 (`id`, `int1`, `connection_id`, `is_uncommitted`)
+             VALUES (3, 3, CONNECTION_ID(), 1);
+
+
+
+if(!$error)
+{
+    
+    
+    
+    DELETE FROM t1 WHERE `pk` = (SELECT @@last_insert_id) AND `id` = 3;
+
+    
+    
+}
+
+COMMIT;

@@ -1,0 +1,329 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET default_storage_engine=InnoDB;
+
+
+
+LET $MYSQLD_DATADIR=`select @@datadir`;
+LET $UNDO_DIR=$MYSQL_TMP_DIR/undo_dir;
+LET $KNOWN_DIR=$MYSQL_TMP_DIR/known_dir;
+LET $UNKNOWN_DIR=$MYSQL_TMP_DIR/unknown_dir;
+LET $INNODB_PAGE_SIZE=`select @@innodb_page_size`;
+
+
+
+
+
+
+
+
+
+
+eval CREATE TABLE t1(c1 INT) DATA DIRECTORY='$KNOWN_DIR';
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+eval CREATE TABLE bad_1 (c1 INT) DATA DIRECTORY='$UNKNOWN_DIR';
+
+SHOW WARNINGS;
+
+
+
+
+CREATE DATABASE data;
+USE data;
+
+
+eval CREATE TABLE bad_2 (c1 INT) DATA DIRECTORY='$MYSQLTEST_VARDIR/mysqld.1';
+
+SHOW WARNINGS;
+USE test;
+DROP DATABASE data;
+
+
+
+
+
+
+eval CREATE TABLE bad_3 (c1 INT) DATA DIRECTORY='$UNDO_DIR';
+
+SHOW WARNINGS;
+
+
+
+
+
+eval CREATE TABLESPACE ts1 ADD DATAFILE '$KNOWN_DIR/ts1.ibd';
+
+
+
+
+
+
+eval CREATE TABLESPACE bad_4 ADD DATAFILE '$UNKNOWN_DIR/bad_4.ibd';
+
+SHOW WARNINGS;
+
+
+
+
+
+
+eval CREATE TABLESPACE bad_5 ADD DATAFILE '$UNDO_DIR/bad_5.ibd';
+
+SHOW WARNINGS;
+
+
+
+
+
+
+
+eval CREATE TABLESPACE bad_6 ADD DATAFILE 'general/bad_6.ibd';
+
+SHOW WARNINGS;
+
+
+
+
+
+
+eval CREATE UNDO TABLESPACE undo_003 ADD DATAFILE '$UNDO_DIR/undo_003.ibu';
+
+
+
+
+
+
+eval CREATE UNDO TABLESPACE undo_004 ADD DATAFILE '$KNOWN_DIR/undo_004.ibu';
+
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES
+WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+
+
+
+
+
+eval CREATE UNDO TABLESPACE bad_7 ADD DATAFILE '$UNKNOWN_DIR/bad_7.ibu';
+
+SHOW WARNINGS;
+
+
+
+
+
+eval CREATE TABLE tp1(c1 INT)
+       PARTITION BY HASH(c1) (
+         PARTITION p1  DATA DIRECTORY='$KNOWN_DIR',
+         PARTITION p2  DATA DIRECTORY='$KNOWN_DIR',
+         PARTITION p3  DATA DIRECTORY='$KNOWN_DIR');
+
+SHOW CREATE TABLE tp1;
+
+
+
+
+
+
+eval CREATE TABLE bad_8(c1 INT)
+       PARTITION BY HASH(c1) (
+         PARTITION p1  DATA DIRECTORY='$KNOWN_DIR',
+         PARTITION p2  DATA DIRECTORY='$UNKNOWN_DIR',
+         PARTITION p3  DATA DIRECTORY='$KNOWN_DIR');
+
+SHOW WARNINGS;
+
+
+
+
+
+
+eval CREATE TABLE bad_9(c1 INT)
+       PARTITION BY HASH(c1) (
+         PARTITION p1  DATA DIRECTORY='$KNOWN_DIR',
+         PARTITION p2  DATA DIRECTORY='$UNDO_DIR',
+         PARTITION p3  DATA DIRECTORY='$KNOWN_DIR');
+
+SHOW WARNINGS;
+
+
+
+
+
+eval CREATE TABLE tp3(c1 INT, c2 INT)
+       PARTITION BY RANGE(c1) SUBPARTITION BY HASH(c2) (
+         PARTITION p1 VALUES LESS THAN (10) (
+	   SUBPARTITION s1 DATA DIRECTORY='$KNOWN_DIR',
+	   SUBPARTITION s2 DATA DIRECTORY='$KNOWN_DIR'),
+	 PARTITION p2 VALUES LESS THAN (20) (
+	   SUBPARTITION s3 DATA DIRECTORY='$KNOWN_DIR',
+	   SUBPARTITION s4 DATA DIRECTORY='$KNOWN_DIR'));
+
+SHOW CREATE TABLE tp3;
+
+
+
+
+
+
+eval CREATE TABLE bad_10(c1 INT, c2 INT)
+       PARTITION BY RANGE(c1) SUBPARTITION BY HASH(c2) (
+         PARTITION p1 VALUES LESS THAN (10) (
+	   SUBPARTITION s1 DATA DIRECTORY='$KNOWN_DIR',
+	   SUBPARTITION s2 DATA DIRECTORY='$KNOWN_DIR'),
+	 PARTITION p2 VALUES LESS THAN (20) (
+	   SUBPARTITION s3 DATA DIRECTORY='$UNKNOWN_DIR',
+	   SUBPARTITION s4 DATA DIRECTORY='$KNOWN_DIR'));
+
+SHOW WARNINGS;
+
+
+
+
+
+
+eval CREATE TABLE bad_11(c1 INT, c2 INT)
+       PARTITION BY RANGE(c1) SUBPARTITION BY HASH(c2) (
+         PARTITION p1 VALUES LESS THAN (10) (
+	   SUBPARTITION s1 DATA DIRECTORY='$KNOWN_DIR',
+	   SUBPARTITION s2 DATA DIRECTORY='$KNOWN_DIR'),
+	 PARTITION p2 VALUES LESS THAN (20) (
+	   SUBPARTITION s3 DATA DIRECTORY='$UNDO_DIR',
+	   SUBPARTITION s4 DATA DIRECTORY='$KNOWN_DIR'));
+
+SHOW WARNINGS;
+
+
+
+
+
+
+eval ALTER TABLE tp3 ADD PARTITION (
+       PARTITION p3 VALUES LESS THAN (30) (
+         SUBPARTITION s5 DATA DIRECTORY '$KNOWN_DIR',
+	 SUBPARTITION s6 DATA DIRECTORY '$UNKNOWN_DIR'));
+
+SHOW WARNINGS;
+
+
+
+
+
+eval ALTER TABLE tp3 ADD PARTITION (
+       PARTITION p3 VALUES LESS THAN (30) (
+         SUBPARTITION s5 DATA DIRECTORY '$KNOWN_DIR',
+	 SUBPARTITION s6 DATA DIRECTORY '$KNOWN_DIR'));
+
+SHOW CREATE TABLE tp3;
+
+
+
+
+
+
+eval ALTER TABLE tp3 REORGANIZE PARTITION p3 INTO (
+       PARTITION p3 VALUES LESS THAN(40) (
+         SUBPARTITION s5 DATA DIRECTORY '$UNKNOWN_DIR',
+	 SUBPARTITION s6 DATA DIRECTORY '$KNOWN_DIR'));
+
+SHOW WARNINGS;
+
+
+
+
+
+SHOW CREATE TABLE t1;
+
+SHOW CREATE TABLE tp1;
+
+SHOW CREATE TABLE tp3;
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/mysqld.1.err;
+
+let SEARCH_PATTERN=Cannot create a tablespace for table test/bad_1 because the directory is not a valid location. The DATA DIRECTORY location must be in a known directory;
+
+let SEARCH_PATTERN=Cannot create a tablespace for table data/bad_2 because the directory is not a valid location. The DATA DIRECTORY location cannot be the datadir;
+
+let SEARCH_PATTERN=Cannot create a tablespace for table test/bad_3 because the directory is not a valid location. The DATA DIRECTORY location cannot be the undo directory;
+
+let SEARCH_PATTERN=Cannot create tablespace bad_4 because the directory is not a valid location. The DATAFILE location must be in a known directory;
+
+let SEARCH_PATTERN=Cannot create tablespace bad_5 because the directory is not a valid location. The DATAFILE location cannot be the undo directory;
+
+let SEARCH_PATTERN=Cannot create tablespace bad_6 because the directory is not a valid location. The DATAFILE location cannot be under the datadir;
+
+let SEARCH_PATTERN=Cannot create tablespace bad_7 because the directory is not a valid location. The UNDO DATAFILE location must be in a known directory;
+
+let SEARCH_PATTERN=Cannot create a tablespace for table test/bad_8.*p2 because the directory is not a valid location. The DATA DIRECTORY location must be in a known directory;
+
+let SEARCH_PATTERN=Cannot create a tablespace for table test/bad_9.*p2 because the directory is not a valid location. The DATA DIRECTORY location cannot be the undo directory;
+
+let SEARCH_PATTERN=Cannot create a tablespace for table test/bad_10.*p2.*s3 because the directory is not a valid location. The DATA DIRECTORY location must be in a known directory;
+
+let SEARCH_PATTERN=Cannot create a tablespace for table test/bad_11.*p2.*s3 because the directory is not a valid location. The DATA DIRECTORY location cannot be the undo directory;
+
+let SEARCH_PATTERN=Cannot create a tablespace for table test/tp3.*p3.*s6 because the directory is not a valid location. The DATA DIRECTORY location must be in a known directory;
+
+let SEARCH_PATTERN=Cannot create a tablespace for table test/tp3.*p3.*s5
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE tp1;
+DROP TABLE tp3;
+DROP TABLESPACE ts1;
+
+ALTER UNDO TABLESPACE undo_003 SET INACTIVE;
+ALTER UNDO TABLESPACE undo_004 SET INACTIVE;
+let $inactive_undo_space = undo_003;
+source include/wait_until_undo_space_is_empty.inc;
+let $inactive_undo_space = undo_004;
+source include/wait_until_undo_space_is_empty.inc;
+DROP UNDO TABLESPACE undo_003;
+DROP UNDO TABLESPACE undo_004;
+
+
+
+
+
+call mtr.add_suppression("Cannot create a tablespace for table .* because the directory is not a valid location. The DATA DIRECTORY location cannot be the undo directory");
+call mtr.add_suppression("Cannot create a tablespace for table .* because the directory is not a valid location. The DATA DIRECTORY location must be in a known directory");
+call mtr.add_suppression("Cannot create a tablespace for table .* because the directory is not a valid location. The DATA DIRECTORY location cannot be the datadir");
+call mtr.add_suppression("Cannot create tablespace .* because the directory is not a valid location. The DATAFILE location cannot be the undo directory");
+call mtr.add_suppression("Cannot create tablespace .* because the directory is not a valid location. The DATAFILE location cannot be under the datadir");
+call mtr.add_suppression("Cannot create tablespace .* because the directory is not a valid location. The DATAFILE location must be in a known directory");
+call mtr.add_suppression("Cannot create tablespace .* because the directory is not a valid location. The UNDO DATAFILE location must be in a known directory");
+call mtr.add_suppression("MySQL is freeing a thd though trx->n_mysql_tables_in_use is 0 and trx->mysql_n_tables_locked is 1.");
+call mtr.add_suppression("The directory for tablespace .* does not exist or is incorrect");
+
+

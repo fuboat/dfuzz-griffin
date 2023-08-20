@@ -1,0 +1,101 @@
+
+
+
+
+
+
+
+connection server1;
+let $wait_condition = select count(*) = 4
+                      from ndbinfo.transporters
+                      where remote_node_id = 7 and status='CONNECTED';
+
+
+
+connection server2;
+
+
+
+
+call mtr.add_suppression("mysqld startup An incident event has been written");
+
+let $start_time = `select now()`;
+let $mysqld_name=mysqld.2.1;
+
+let $mysqld_restart_time_full_cluster= `select timestampdiff(second, '$start_time', now())`;
+
+
+
+connection server1;
+let $wait_condition = select count(*) = 4
+                      from ndbinfo.transporters
+                      where remote_node_id = 7 and status='CONNECTED';
+
+
+
+
+
+
+
+
+
+
+
+let $mysqld_restart_time_partial_cluster_limit =
+  `select $mysqld_restart_time_full_cluster + (@@ndb_wait_connected / 2)`;
+
+
+
+
+
+
+
+connection server1;
+let $wait_condition = select count(*) = 2
+                      from ndbinfo.transporters
+                      where remote_node_id = 7 and status='CONNECTED';
+
+
+
+connection server2;
+let $start_time = `select now()`;
+let $mysqld_name=mysqld.2.1;
+
+let $mysqld_restart_time_partial_cluster= `select timestampdiff(second, '$start_time', now())`;
+
+
+if (`select $mysqld_restart_time_partial_cluster >= $mysqld_restart_time_partial_cluster_limit`)
+{
+  select * from ndbinfo.transporters;
+  select now();
+  echo mysqld_restart_time_full_cluster: $mysqld_restart_time_full_cluster;
+  echo mysqld_restart_time_partial_cluster: $mysqld_restart_time_partial_cluster;
+  echo mysqld_restart_time_partial_cluster_limit: $mysqld_restart_time_partial_cluster_limit;
+  select @@ndb_wait_connected;
+  
+}
+
+
+connection server1;
+let $wait_condition = select count(*) = 2
+                      from ndbinfo.transporters
+                      where remote_node_id = 7 and status='CONNECTED';
+
+
+
+
+
+
+
+
+connection server1;
+let $wait_condition = select count(*) = 4
+                      from ndbinfo.transporters
+                      where remote_node_id = 7 and status='CONNECTED';
+
+
+
+let $wait_timeout = 6;
+
+
+

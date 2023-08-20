@@ -1,0 +1,182 @@
+
+
+
+connect(con1, localhost, root,,);
+connect(con2, localhost, root,,);
+
+
+
+
+
+
+CREATE TABLE test.t1 (a int primary key, b int) engine=ndb;
+INSERT INTO test.t1 values (101,101), (202,202);
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+SELECT * FROM test.t1 where a=101 FOR UPDATE; 
+UPDATE test.t1 SET b=101 where a=101; 
+DELETE FROM test.t1 where a=101; 
+COMMIT; 
+
+
+
+
+let $i= 100;
+while ($i)
+{
+  eval INSERT INTO test.t1 values ($i, $i);
+  dec $i;
+}
+
+
+drop table test.t1;
+
+
+
+
+
+
+
+
+
+CREATE TABLE test.t1 (a int primary key, b int) engine=ndb;
+INSERT INTO test.t1 values (101,101), (202,202);
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+SELECT * FROM test.t1 where a=101 FOR UPDATE; 
+DELETE FROM test.t1 where a=101; 
+INSERT INTO test.t1 values (101,102); 
+UPDATE test.t1 SET b=101 where a=101; 
+DELETE FROM test.t1 where a=101; 
+COMMIT; 
+
+
+
+
+let $i= 100;
+while ($i)
+{
+  eval INSERT INTO test.t1 values ($i, $i);
+  dec $i;
+}
+
+
+drop table test.t1;
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE test.t1 (a int primary key, b int) engine=ndb;
+INSERT INTO test.t1 values (101,101), (202,202);
+
+
+
+
+
+delimiter %;
+create procedure work(total int)
+begin
+  set @x = 0;
+  repeat
+    select * from test.t1 where a=101;
+    set @x = @x + 1;
+  until @x = total
+  end repeat;
+end%
+
+delimiter ;%
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+SELECT * FROM test.t1 where a=101 FOR UPDATE; 
+DELETE FROM test.t1 where a=101; 
+INSERT INTO test.t1 values (101,102); 
+UPDATE test.t1 SET b=101 where a=101; 
+DELETE FROM test.t1 where a=101; 
+COMMIT; 
+
+
+
+
+
+
+
+drop procedure work;
+
+drop table test.t1;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE test.t1 (a int primary key, b int) engine=ndb;
+INSERT INTO test.t1 values (101,101), (202,202);
+
+
+
+BEGIN;
+SELECT * FROM test.t1 where a=101 FOR UPDATE; 
+DELETE FROM test.t1 where a=101; 
+INSERT INTO test.t1 values (101,102); 
+UPDATE test.t1 SET b=101 where a=101; 
+DELETE FROM test.t1 where a=101; 
+INSERT INTO test.t1 values (101,102); 
+ROLLBACK; 
+
+let $i= 100;
+while ($i)
+{
+  eval INSERT INTO test.t1 values ($i, $i);
+  dec $i;
+}
+
+
+drop table test.t1;
+
+
+
+

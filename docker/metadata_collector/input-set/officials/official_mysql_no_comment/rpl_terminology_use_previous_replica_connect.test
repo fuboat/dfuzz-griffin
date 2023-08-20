@@ -1,0 +1,129 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $messages =
+Master command COM_REGISTER_SLAVE failed: failed
+Master command COM_BINLOG_DUMP failed: failed
+Failed on request_dump.. for channel
+;
+
+
+let $reconnect_conditions = [
+  "failed_registration",
+  "failed_binlog_dump",
+  "failed_event_read"
+];
+let $reconnect_stages = [
+  "replica_waiting_to_reconnect",
+  "replica_reconnecting"
+];
+
+
+
+
+
+
+while ($terminology_use_previous < 2) {
+  
+  
+
+  eval SET @@session.terminology_use_previous = $terminology_use_previous;
+  
+  
+  while (!$json_condition_done) {
+    
+    
+    while (!$json_stage_done) {
+      
+      
+      
+      
+      
+      
+      
+      
+
+      
+      START REPLICA IO_THREAD;
+      
+      
+
+      
+      SELECT STATE FROM INFORMATION_SCHEMA.PROCESSLIST WHERE STATE LIKE '%connect%after a failed%';
+
+      SELECT STATE FROM performance_schema.processlist WHERE STATE LIKE '%connect%after a failed%';
+
+      SELECT PROCESSLIST_STATE FROM performance_schema.threads WHERE PROCESSLIST_STATE LIKE '%connect%after a failed%';
+
+      
+      
+
+      
+      
+      
+      
+      
+
+      
+      
+      
+      eval KILL $thread_id;
+      
+
+      
+    }
+    
+  }
+  
+}
+
+
+
+
+SET @@session.terminology_use_previous = NONE;
+
+
+
+

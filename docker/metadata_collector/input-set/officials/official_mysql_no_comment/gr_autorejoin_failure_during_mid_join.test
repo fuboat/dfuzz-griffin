@@ -1,0 +1,129 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin = 0;
+call mtr.add_suppression("Member was expelled from the group due to network failures, changing member status to ERROR.");
+call mtr.add_suppression("Started auto-rejoin procedure attempt*");
+call mtr.add_suppression("Auto-rejoin procedure attempt*");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("Unable to confirm whether the server has left the group or not. Check performance_schema.replication_group_members to check group membership information.");
+call mtr.add_suppression("Timeout while waiting for a view change event during the leave step before a auto-rejoin attempt.");
+call mtr.add_suppression("Timeout while waiting for a view change event during the auto-rejoin procedure");
+call mtr.add_suppression("Error while sending message in the group replication incremental recovery process.");
+SET sql_log_bin = 1;
+
+
+
+SET @debug_saved = @@GLOBAL.DEBUG;
+SET @group_replication_autorejoin_tries_saved = @@GLOBAL.group_replication_autorejoin_tries;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_autorejoin_tries = 1;
+SET @@GLOBAL.DEBUG='+d,group_replication_skip_wait_for_view_modification';
+SET @@GLOBAL.DEBUG='+d,group_replication_force_view_modification_timeout';
+SET @@GLOBAL.DEBUG='+d,group_replication_autorejoin_allow_join_to_change_state';
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.group_replication_autorejoin_allow_join_to_change_state_resume";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG = @debug_saved;
+
+
+
+
+SET @@GLOBAL.group_replication_autorejoin_tries = @group_replication_autorejoin_tries_saved;
+
+
+

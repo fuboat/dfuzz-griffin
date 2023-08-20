@@ -1,0 +1,35 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $max_identifier =
+  abcdefghijklmnopqrstuvxyzabcdefghijklmnopqrstuvxyzabcdefghijklm;
+eval select LENGTH('$max_identifier');
+
+eval CREATE DATABASE $max_identifier;
+eval use $max_identifier;
+
+eval CREATE TABLE $max_identifier (
+  a int primary key
+) engine = NDB;
+SHOW WARNINGS;
+
+eval DROP DATABASE $max_identifier;
+

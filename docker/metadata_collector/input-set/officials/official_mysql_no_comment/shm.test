@@ -1,0 +1,42 @@
+
+
+
+
+
+
+
+let $shm_name= query_get_value("SHOW GLOBAL VARIABLES LIKE 'shared_memory_base_name'", Value, 1);
+
+
+connect(shm_con,localhost,root,,,,$shm_name,SHM);
+
+
+
+
+connection default;
+disconnect shm_con;
+
+
+
+
+
+
+
+
+
+
+let $stmt= `SELECT REPEAT('a', 2048)`;
+
+SET @max_allowed_packet= @@global.max_allowed_packet;
+SET @net_buffer_length= @@global.net_buffer_length;
+
+SET GLOBAL max_allowed_packet= 1024;
+SET GLOBAL net_buffer_length= 1024;
+
+
+
+
+SET GLOBAL max_allowed_packet= @max_allowed_packet;
+SET GLOBAL net_buffer_length= @net_buffer_length;
+
+

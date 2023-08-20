@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.hostname);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.hostname=1;
+
+
+SELECT COUNT(@@GLOBAL.hostname);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.hostname = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='hostname';
+
+
+
+SELECT COUNT(@@GLOBAL.hostname);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='hostname';
+
+
+
+
+
+
+
+
+
+SELECT @@hostname = @@GLOBAL.hostname;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@hostname);
+
+
+
+SELECT COUNT(@@local.hostname);
+
+
+
+SELECT COUNT(@@SESSION.hostname);
+
+
+SELECT COUNT(@@GLOBAL.hostname);
+
+
+
+SELECT hostname;
+
+
+

@@ -1,0 +1,273 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_start_value = @@global.collation_connection;
+SELECT @global_start_value;
+
+SET @session_start_value = @@collation_connection;
+SELECT @session_start_value;
+
+SET @session_start_value = @@local.collation_connection;
+SELECT @session_start_value;
+
+SET @session_start_value = @@session.collation_connection;
+SELECT @session_start_value;
+
+
+
+
+
+
+
+SELECT collation_connection;
+
+SET collation_connection=utf8_unicode_ci;
+SELECT @@session.collation_connection;
+
+
+SET global.collation_connection=utf8_unicode_ci;
+
+SET session collation_connection=utf8_unicode_ci;
+
+
+SELECT session collation_connection;
+
+SET global collation_connection=utf8_unicode_ci;
+
+SELECT global collation_connection;
+
+
+
+
+
+SET @@collation_connection = latin1_bin;
+SET @@collation_connection = DEFAULT;
+SELECT @@collation_connection AS DEFAULT_VALUE;
+
+SET @@global.collation_connection = latin1_bin;
+SET @@global.collation_connection = DEFAULT;
+SELECT @@global.collation_connection;
+
+
+
+
+
+SET @@session.collation_connection = utf8_polish_ci;
+SELECT @@session.collation_connection;
+SET @@global.collation_connection = latin7_general_ci;
+SELECT @@global.collation_connection;
+SELECT @@session.collation_connection AS res_is_utf8_polish_ci;
+
+SET @@session.collation_connection = latin7_bin;
+SELECT @@session.collation_connection;
+SELECT @@global.collation_connection AS res_is_latin7_general_ci;
+
+SELECT @@global.collation_connection=@@session.collation_connection 
+AS res_is_false;
+
+
+
+
+
+
+SELECT @@collation_connection = @@session.collation_connection AS res;
+SELECT @@collation_connection = @@local.collation_connection AS res;
+
+
+
+
+
+
+SET @@collation_connection = latin7_general_ci + latin7_general_cs;
+
+
+
+
+
+
+let $collation_variable = @@session.collation_connection;
+
+
+
+
+
+
+
+
+let $collation_variable = @@global.collation_connection;
+
+
+
+
+
+
+
+
+SET @@collation_connection = LATIN7_GENERAL_CS;
+SELECT @@collation_connection;
+SET @@collation_connection = latin7_general_cs;
+SELECT @@collation_connection;
+
+SET @@global.collation_connection = Latin7_GeneRal_cS;
+SELECT @@global.collation_connection;
+
+
+
+
+
+
+SET @@collation_connection = 1;
+SELECT @@collation_connection;
+SET @@collation_connection = 2;
+SELECT @@collation_connection;
+SET @@collation_connection = 3;
+SELECT @@collation_connection;
+SET @@collation_connection = 99;
+SELECT @@collation_connection;
+
+SET @@collation_connection = 100;
+
+SET @@global.collation_connection = 1;
+SELECT @@global.collation_connection;
+SET @@global.collation_connection = 2;
+SELECT @@global.collation_connection;
+SET @@global.collation_connection = 3;
+SELECT @@global.collation_connection;
+SET @@global.collation_connection = 99;
+SELECT @@global.collation_connection;
+
+SET @@global.collation_connection = 100;
+
+SET @total_collations = (SELECT count(*) FROM INFORMATION_SCHEMA.COLLATIONS);
+SELECT @total_collations > 120;
+
+
+
+
+
+
+SET @@collation_connection = latin7_binary;
+
+SET @@collation_connection = 'eucjpms_japanese_cs';
+
+SET @@collation_connection = 0;
+
+SET @@collation_connection = 1.01;
+
+SET @@collation_connection = -1;
+
+SET @@collation_connection = '';
+
+SET @@collation_connection = ' eucjpms_bin';
+SET @@collation_connection = true;
+SELECT @@collation_connection AS res_with_true;
+
+
+SET @@collation_connection = ON;
+
+SET @@collation_connection = repeat('e', 256);
+
+SET @@collation_connection = repeat('e', 1024);
+
+
+
+
+
+
+SET @@global.collation_connection = latin7_binary;
+
+SET @@global.collation_connection = 'eucjpms_japanese_cs';
+
+SET @@global.collation_connection = 0;
+
+SET @@global.collation_connection = 1.1;
+
+SET @@global.collation_connection = -1;
+
+SET @@global.collation_connection = "";
+
+SET @@global.collation_connection = ' eucjpms_bin';
+
+SET @@global.collation_connection = true;
+
+
+SET @@global.collation_connection = ON;
+
+SET @@global.collation_connection = repeat('e', 256);
+
+SET @@global.collation_connection = repeat('e', 1024);
+
+
+
+
+
+
+SELECT @@global.collation_connection =
+ (SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='collation_connection') AS res;
+
+SET @@global.collation_connection = 1;
+SELECT @@global.collation_connection;
+
+SELECT @@global.collation_connection =
+ (SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='collation_connection') AS res;
+
+
+
+
+
+
+
+SELECT @@collation_connection =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='collation_connection') AS res;
+SELECT @@local.collation_connection =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='collation_connection') AS res;
+SELECT @@session.collation_connection =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='collation_connection') AS res;
+
+
+
+
+
+SET @@global.collation_connection = @global_start_value;
+SELECT @@global.collation_connection;
+SET @@session.collation_connection = @session_start_value;
+SELECT @@session.collation_connection;
+
+
+
+

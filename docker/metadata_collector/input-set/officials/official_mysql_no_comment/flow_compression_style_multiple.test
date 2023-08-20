@@ -1,0 +1,635 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtsql SELECT phrase FROM xtbl WHERE prio < 0;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+stmtsql SELECT phrase FROM xtbl LIMIT 1;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+stmtsql SELECT phrase FROM xtbl LIMIT 4;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+stmtsql SELECT phrase, prio FROM xtbl LIMIT 4;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+stmtsql CALL two_resultsets();
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+    type: LITERAL
+    literal {
+      type: V_STRING
+      v_string {
+        value: "{\"some_field\":\"ok\"}"
+      }
+    }}
+  }
+}
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+    type: LITERAL
+    literal {
+      type: V_STRING
+      v_string {
+        value: "{\"ints\":1}"
+      }
+    }}
+  }
+  row {
+    field {
+    type: LITERAL
+    literal {
+      type: V_STRING
+      v_string {
+        value: "{\"ints\":2}"
+      }
+    }}
+  }
+  row {
+    field {
+    type: LITERAL
+    literal {
+      type: V_STRING
+      v_string {
+        value: "{\"ints\":3}"
+      }
+    }}
+  }
+  row {
+    field {
+    type: LITERAL
+    literal {
+      type: V_STRING
+      v_string {
+        value: "{\"ints\":4}"
+      }
+    }}
+  }
+}
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          document_path{type:MEMBER value:"not_existing_member"}
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value: "non-existing-value"}
+        }
+      }
+    }
+  }
+}
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  limit { row_count:4 }
+}
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          document_path{type:MEMBER value:"not_existing_member"}
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value: "non-existing-value"}
+        }
+      }
+    }
+  }
+  operation{
+    operation:ITEM_SET
+    source{document_path { type: MEMBER value: 'foo' }}
+    value{
+      type: LITERAL
+      literal{ type: V_NULL }
+    }
+  }
+}
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+
+  operation{
+    operation:ITEM_SET
+    source{document_path { type: MEMBER value: 'foo2' }}
+    value{
+      type: LITERAL
+      literal{ type: V_NULL }
+    }
+  }
+}
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+Mysqlx.Crud.Delete {
+  collection {
+    name: "coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          document_path{type:MEMBER value:"not_existing_member"}
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value: "non-existing-value"}
+        }
+      }
+    }
+  }
+}
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+Mysqlx.Crud.Delete {
+  collection {
+    name: "coll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          document_path{type:MEMBER value:"prio"}
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_SINT
+          v_signed_int: 1
+        }
+      }
+    }
+  }
+}
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 1
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "call out_param_no_select(10, ?)"
+    }
+  }
+}
+recvok;
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "@my_var"
+      }
+    }
+  }
+}
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message Mysqlx.Sql.StmtExecuteOk;
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 2
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "SELECT phrase FROM xtbl"
+    }
+  }
+}
+recvok;
+
+Mysqlx.Cursor.Open {
+  cursor_id: 2
+  stmt {
+    type: PREPARE_EXECUTE
+    prepare_execute {
+      stmt_id: 2
+    }
+  }
+  fetch_rows:1
+}
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+EOF
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  
+  
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  
+  
+
+
+
+

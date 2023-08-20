@@ -1,0 +1,30 @@
+
+
+
+
+
+
+
+set optimizer_switch='index_condition_pushdown=on,mrr=on,mrr_cost_based=on';
+
+
+
+if (`select locate('semijoin', @@optimizer_switch) > 0`) 
+{
+  set optimizer_switch='semijoin=off';
+}
+if (`select locate('materialization', @@optimizer_switch) > 0`) 
+{
+  set optimizer_switch='materialization=off';
+}
+
+
+set @save_storage_engine= @@default_storage_engine;
+set default_storage_engine=InnoDB;
+
+
+
+
+set default_storage_engine= @save_storage_engine;
+set optimizer_switch=default;
+

@@ -1,0 +1,178 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin = 0;
+call mtr.add_suppression("Slave SQL for channel 'group_replication_applier': Error 'Table 't1'*");
+call mtr.add_suppression("Slave SQL for channel 'group_replication_applier': Worker [0-9] failed executing transaction*");
+call mtr.add_suppression("Error writing relay log configuration.");
+call mtr.add_suppression("Error reading relay log event for channel.*");
+call mtr.add_suppression("Slave SQL for channel 'group_replication_applier': ... The slave coordinator and worker threads are stopped,*");
+call mtr.add_suppression("Slave: Table 't1' already exists Error_code:*");
+call mtr.add_suppression("The applier thread execution was aborted. Unable to process more transactions, this member will now leave the group.");
+call mtr.add_suppression("Fatal error during execution on the Applier process of Group Replication. The server will now leave the group.");
+call mtr.add_suppression("Unable to confirm whether the server has left the group or not. Check performance_schema.replication_group_members to check group membership information.");
+call mtr.add_suppression("There was a previous plugin error while the member joined the group. The member will now exit the group.");
+SET sql_log_bin = 1;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT PRIMARY KEY);
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET @@GLOBAL.DEBUG='+d,force_sql_thread_error';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+SET @@GLOBAL.DEBUG='-d,force_sql_thread_error';
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin = 0;
+CREATE TABLE t1 (a INT PRIMARY KEY);
+SET SESSION sql_log_bin = 1;
+
+SET @saved_exit_state_action = @@GLOBAL.group_replication_exit_state_action;
+SET @@GLOBAL.group_replication_exit_state_action = OFFLINE_MODE;
+
+SET @debug_saved = @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG='+d,group_replication_before_joining_the_group';
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR signal.group_join_waiting";
+
+
+
+
+
+
+SET DEBUG_SYNC = "now SIGNAL signal.continue_group_join";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+SET @@GLOBAL.DEBUG = @debug_saved;
+SET DEBUG_SYNC= 'RESET';
+SET SESSION sql_log_bin = 0;
+DROP TABLE t1;
+SET SESSION sql_log_bin = 1;
+SET @@GLOBAL.group_replication_exit_state_action = @saved_exit_state_action;
+
+

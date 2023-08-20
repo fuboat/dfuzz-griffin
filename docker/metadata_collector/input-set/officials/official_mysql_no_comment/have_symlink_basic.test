@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.have_symlink);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.have_symlink=1;
+
+
+SELECT COUNT(@@GLOBAL.have_symlink);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.have_symlink = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='have_symlink';
+
+
+
+SELECT COUNT(@@GLOBAL.have_symlink);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='have_symlink';
+
+
+
+
+
+
+
+
+
+SELECT @@have_symlink = @@GLOBAL.have_symlink;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@have_symlink);
+
+
+
+SELECT COUNT(@@local.have_symlink);
+
+
+
+SELECT COUNT(@@SESSION.have_symlink);
+
+
+SELECT COUNT(@@GLOBAL.have_symlink);
+
+
+
+SELECT have_symlink;
+
+
+

@@ -1,0 +1,200 @@
+
+
+
+
+
+
+
+
+
+
+
+
+let $oblf=`select @@SESSION.BINLOG_FORMAT`;
+let $otfc=`select @@log_bin_trust_function_creators`;
+
+create function fn16456_1() returns int  return 1;
+
+set global log_bin_trust_function_creators=0;
+
+
+
+
+
+set binlog_format=STATEMENT;
+
+delimiter |;
+
+create function fn16456()
+       returns int
+begin
+       return unix_timestamp();
+end|
+delimiter ;|
+
+
+alter function fn16456_1 comment "fails" contains SQL;
+
+alter function fn16456_1 MODIFIES SQL DATA;
+drop function fn16456_1;
+
+
+
+
+
+set global log_bin_trust_function_creators=1;
+
+delimiter |;
+create function fn16456()
+       returns int
+begin
+       return unix_timestamp();
+end|
+delimiter ;|
+
+set global log_bin_trust_function_creators=0;
+
+
+
+
+
+set binlog_format='ROW';
+
+
+select fn16456();
+
+
+
+
+
+set binlog_format=STATEMENT;
+
+
+select fn16456();
+
+
+
+
+
+drop function fn16456;
+
+
+
+
+
+set global log_bin_trust_function_creators=0;
+
+delimiter |;
+create function fn16456()
+       returns int deterministic
+begin
+       return unix_timestamp();
+end|
+delimiter ;|
+
+
+
+
+
+set binlog_format='ROW';
+
+
+select fn16456();
+
+
+
+
+
+set binlog_format=STATEMENT;
+
+
+select fn16456();
+
+
+
+
+
+drop function fn16456;
+
+
+
+
+set global log_bin_trust_function_creators=0;
+
+delimiter |;
+create function fn16456()
+       returns int no sql
+begin
+       return unix_timestamp();
+end|
+delimiter ;|
+
+
+
+
+
+set binlog_format='ROW';
+
+
+select fn16456();
+
+
+
+
+
+set binlog_format=STATEMENT;
+
+
+select fn16456();
+
+
+
+
+drop function fn16456;
+
+
+
+
+
+set global log_bin_trust_function_creators=0;
+
+delimiter |;
+create function fn16456()
+       returns int reads sql data
+begin
+       return unix_timestamp();
+end|
+delimiter ;|
+
+
+
+
+
+set binlog_format='ROW';
+
+
+select fn16456();
+
+
+
+
+
+set binlog_format=STATEMENT;
+
+
+select fn16456();
+
+
+
+
+
+drop function fn16456;
+
+
+
+
+
+
+eval set binlog_format=$oblf;
+eval set global log_bin_trust_function_creators=$otfc;
+

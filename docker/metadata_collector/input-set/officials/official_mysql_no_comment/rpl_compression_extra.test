@@ -1,0 +1,77 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT);
+CREATE TABLE t2 (c1 INT);
+
+
+
+
+LOCK TABLE t2 READ, performance_schema.threads READ;
+
+
+BEGIN;
+INSERT INTO t1 VALUES (1);
+INSERT INTO t2 VALUES (1);
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1, t2;
+
+
+
+
+
+

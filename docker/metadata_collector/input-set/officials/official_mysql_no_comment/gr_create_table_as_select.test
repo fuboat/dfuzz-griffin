@@ -1,0 +1,86 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Plugin group_replication reported: 'Table t5 does not have any PRIMARY KEY. This is not compatible with Group Replication.'");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+CREATE TABLE t2 (c1 INT NOT NULL PRIMARY KEY) AS SELECT * FROM t1;
+INSERT INTO t2 VALUES (1);
+
+
+
+
+
+
+
+CREATE TABLE t3 (c1 INT NOT NULL PRIMARY KEY);
+INSERT INTO t3 VALUES (1);
+CREATE TABLE t4 (c1 INT NOT NULL PRIMARY KEY) AS SELECT * FROM t3;
+INSERT INTO t4 VALUES (2);
+
+
+
+
+
+
+CREATE TABLE t5 (c1 INT NOT NULL) AS SELECT * FROM t3;
+
+CREATE TABLE t5 (c1 INT NOT NULL) AS SELECT * FROM t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+DROP TABLE t3;
+DROP TABLE t4;
+DROP TABLE t5;
+
+

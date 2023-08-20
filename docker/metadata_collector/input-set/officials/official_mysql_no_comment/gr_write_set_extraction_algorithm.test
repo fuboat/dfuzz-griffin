@@ -1,0 +1,92 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @binlog_transaction_dependency_tracking_save= @@GLOBAL.binlog_transaction_dependency_tracking;
+SET GLOBAL binlog_transaction_dependency_tracking= COMMIT_ORDER;
+SET @transaction_write_set_extraction_save= @@GLOBAL.transaction_write_set_extraction;
+
+
+
+
+
+SET @binlog_transaction_dependency_tracking_save= @@GLOBAL.binlog_transaction_dependency_tracking;
+SET GLOBAL binlog_transaction_dependency_tracking= COMMIT_ORDER;
+SET @transaction_write_set_extraction_save= @@GLOBAL.transaction_write_set_extraction;
+
+
+
+
+
+
+SET GLOBAL transaction_write_set_extraction='MURMUR32';
+
+
+
+
+
+
+
+
+
+SET SESSION transaction_write_set_extraction=OFF;
+
+
+SET SESSION transaction_write_set_extraction='XXHASH64';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL transaction_write_set_extraction='XXHASH64';
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL transaction_write_set_extraction= @transaction_write_set_extraction_save;
+SET GLOBAL binlog_transaction_dependency_tracking= @binlog_transaction_dependency_tracking_save;
+
+
+
+
+SET GLOBAL transaction_write_set_extraction= @transaction_write_set_extraction_save;
+SET GLOBAL binlog_transaction_dependency_tracking= @binlog_transaction_dependency_tracking_save;
+
+

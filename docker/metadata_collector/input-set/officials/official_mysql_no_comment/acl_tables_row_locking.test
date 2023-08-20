@@ -1,0 +1,699 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (f1 INT);
+DELIMITER //;
+CREATE PROCEDURE proc1() BEGIN SELECT * FROM t1; END //
+DELIMITER ;//
+
+CREATE USER u1;
+GRANT SELECT ON mysql.* TO u1;
+GRANT SELECT ON performance_schema.* TO u1;
+GRANT LOCK TABLES  ON *.* TO u1;
+GRANT RELOAD ON *.* TO u1;
+
+CREATE USER writer1;
+GRANT SELECT, INSERT, UPDATE, DELETE ON mysql.* TO writer1;
+GRANT SELECT ON performance_schema.* TO writer1;
+GRANT CREATE, DROP ON *.* TO writer1;
+GRANT CREATE USER ON *.* TO writer1;
+
+CREATE USER writer2;
+GRANT SELECT, INSERT, UPDATE, DELETE ON mysql.* TO writer2;
+GRANT SELECT ON performance_schema.* TO writer2;
+GRANT CREATE, DROP ON *.* TO writer2;
+GRANT CREATE USER ON *.* TO writer2;
+GRANT SYSTEM_VARIABLES_ADMIN ON *.* TO writer2;
+GRANT REFERENCES ON mysql.user TO writer2;
+
+
+
+CREATE USER u2 PASSWORD HISTORY 3;
+GRANT SELECT ON test.* TO u2;
+GRANT SELECT ON test.t1 TO u2;
+GRANT SELECT (f1) ON test.t1 TO u2;
+GRANT EXECUTE ON PROCEDURE test.proc1 TO u2;
+GRANT PROXY ON writer1 TO u2;
+GRANT BACKUP_ADMIN ON *.* to u2;
+GRANT writer1 TO u2;
+SET DEFAULT ROLE writer1 TO u2;
+ALTER USER u2 IDENTIFIED BY 'newpass1';
+
+
+SELECT User FROM mysql.user WHERE User='u2';
+SELECT User FROM mysql.db WHERE User='u2';
+SELECT User FROM mysql.tables_priv WHERE User='u2';
+SELECT User FROM mysql.columns_priv WHERE User='u2';
+SELECT User FROM mysql.procs_priv WHERE User='u2';
+SELECT User FROM mysql.proxies_priv WHERE User='u2';
+SELECT User FROM mysql.global_grants WHERE User='u2';
+SELECT User FROM mysql.password_history WHERE User='u2';
+SELECT User FROM mysql.default_roles WHERE User='u2';
+SELECT To_user FROM mysql.role_edges WHERE To_user='u2';
+
+
+
+CREATE TABLE user_bk AS SELECT * FROM mysql.user WHERE User='u2';
+UPDATE user_bk SET user='u2x' WHERE user LIKE 'u2';
+CREATE TABLE user_copy AS SELECT * FROM mysql.user LIMIT 0;
+
+let query_row_locks= SELECT CONCAT(OBJECT_SCHEMA,'.',OBJECT_NAME)
+  tab,INDEX_NAME,LOCK_MODE, 'Acquired row lock on u2/u2x' AS Has_lock
+  FROM performance_schema.data_locks
+  WHERE LOCK_TYPE='RECORD' AND
+  (LOCATE('u2',LOCK_DATA)>0 OR LOCATE('u2x',LOCK_DATA)>0);
+
+
+let $c=1;
+let $isolation_levels=
+  "SERIALIZABLE,REPEATABLE READ,READ COMMITTED,READ UNCOMMITTED";
+let get_next_isolation=
+  SELECT SUBSTRING_INDEX(SUBSTRING_INDEX($isolation_levels,',',\$c),',',-1);
+
+delimiter |;
+CREATE PROCEDURE proc2 ()
+BEGIN
+  UPDATE mysql.user SET user='u2x' WHERE User='u2';
+END|
+CREATE FUNCTION func1 () RETURNS INTEGER
+BEGIN
+  UPDATE user_copy SET User='u2x'
+    WHERE User IN (SELECT User FROM mysql.user WHERE User='u2');
+  RETURN 0;
+END|
+delimiter ;|
+GRANT EXECUTE ON PROCEDURE test.proc2 TO writer2;
+GRANT EXECUTE ON FUNCTION test.func1 TO writer2;
+
+
+
+
+
+
+let $original_optimizer_switch=`SELECT @@global.optimizer_switch`;
+SET GLOBAL optimizer_switch = "skip_scan=off";
+
+
+connect(read_con,localhost,u1,,);
+connect(update_con1,localhost,writer1,,);
+connect(update_con2,localhost,writer2,,);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $c=1;
+while($c <= 4)
+{
+  let isolation_level = `$get_next_isolation`;
+
+  
+  
+  
+  
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  eval SELECT User FROM mysql.user WHERE User='u2';
+
+  connection update_con1;
+  
+
+  connection read_con;
+  COMMIT;
+  connection default;
+
+  
+  
+  
+  
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  eval SELECT HIGH_PRIORITY User FROM mysql.user WHERE User='u2';
+
+  connection update_con1;
+  
+
+  connection read_con;
+  COMMIT;
+
+  connection default;
+
+  
+  
+  
+  
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  set autocommit=0;
+  eval SELECT User FROM mysql.user WHERE User='u2';
+
+  connection update_con1;
+  
+
+  connection read_con;
+  COMMIT;
+  set autocommit=default;
+
+  
+  
+  
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  eval DO (SELECT User FROM mysql.user WHERE User='u2');
+ 
+  connection update_con1;
+  
+ 
+  connection read_con;
+  COMMIT;
+ 
+  
+  
+  
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  SET @u2_host = (SELECT Host FROM mysql.user WHERE User='u2');
+ 
+  connection update_con1;
+  
+ 
+  connection read_con;
+  COMMIT;
+
+  
+  
+  
+  connection update_con2;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  INSERT INTO user_copy SELECT * FROM mysql.user WHERE User='u2';
+
+  connection update_con1;
+  
+
+  connection update_con2;
+  COMMIT;
+
+
+  
+  
+  
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  UPDATE user_copy SET User='u2x'
+    WHERE User IN (SELECT User FROM mysql.user WHERE User='u2');
+
+  connection update_con1;
+  
+
+  connection read_con;
+  COMMIT;
+
+
+  
+  
+  
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  UPDATE t1, user_copy SET user_copy.Host='instance1'
+    WHERE EXISTS (SELECT User FROM mysql.user WHERE User='u2');
+
+  connection update_con1;
+  
+
+  connection read_con;
+  COMMIT;
+
+
+  
+  
+  
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  DELETE FROM user_copy
+    WHERE EXISTS (SELECT User FROM mysql.user WHERE User='u2');
+
+  connection update_con1;
+  
+
+  connection read_con;
+  COMMIT;
+
+
+  
+  
+  
+  connection update_con1;
+  INSERT INTO user_copy SELECT * FROM mysql.user WHERE User='u2';
+
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  DELETE user_copy FROM user_copy JOIN (SELECT * FROM user_copy) tuser_copy
+    WHERE EXISTS (SELECT User FROM mysql.user WHERE User='u2');
+
+  connection update_con1;
+  
+
+  connection read_con;
+  COMMIT;
+
+
+  
+  
+  
+  connection update_con2;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  
+  SET SESSION DEBUG_SYNC='create_select_after_write_rows_event SIGNAL parked WAIT_FOR go';
+  
+  connection default;
+  SET DEBUG_SYNC= 'now WAIT_FOR parked';
+
+  connection update_con1;
+  
+
+  connection default;
+  SET DEBUG_SYNC= 'now SIGNAL go';
+  connection update_con2;
+  
+  SET SESSION DEBUG_SYNC=RESET;
+  COMMIT;
+
+  connection default;
+  SET SESSION DEBUG_SYNC=RESET;
+  DROP TABLE tmp;
+
+
+  
+  
+  
+  connection default;
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  LOCK TABLE mysql.user READ;
+
+  connection update_con1;
+  SET SESSION lock_wait_timeout=1;
+  SET SESSION innodb_lock_wait_timeout=1;
+  
+  
+  INSERT INTO mysql.user SELECT * FROM user_bk;
+  
+  REPLACE INTO mysql.user SELECT * FROM user_bk;
+  
+  UPDATE mysql.user SET user='u2x' WHERE user LIKE 'u2';
+  
+  DELETE FROM mysql.user WHERE User='u2';
+
+  connection read_con;
+  UNLOCK TABLES;
+
+
+  
+  
+  
+  connection read_con;
+  SELECT User FROM mysql.user WHERE User='u2';
+  FLUSH TABLES WITH READ LOCK;
+
+  connection update_con1;
+  
+  INSERT INTO mysql.user SELECT * FROM user_bk;
+  
+  REPLACE INTO mysql.user SELECT * FROM user_bk;
+  
+  UPDATE mysql.user SET user='u2x' WHERE user LIKE 'u2';
+  
+  DELETE FROM mysql.user WHERE User='u2';
+
+  connection read_con;
+  UNLOCK TABLES;
+
+  
+  
+  
+  
+  connection default;
+  
+  connection update_con2;
+
+  
+  
+  
+  connection default;
+  INSERT INTO user_copy SELECT * FROM mysql.user WHERE User='u2';
+
+  connection update_con2;
+  
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  CALL proc2();
+
+  
+  eval $query_row_locks;
+
+  connection update_con1;
+  
+  
+  INSERT INTO mysql.user SELECT * FROM user_bk;
+  
+  REPLACE INTO mysql.user SELECT * FROM user_bk;
+  
+  UPDATE mysql.user SET user='u2x' WHERE user LIKE 'u2';
+  
+  DELETE FROM mysql.user WHERE User='u2';
+
+  connection update_con2;
+  ROLLBACK;
+
+  connection default;
+  
+  connection update_con2;
+
+  
+  connection update_con2;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  SELECT func1();
+
+  connection update_con1;
+  
+
+  connection update_con2;
+  ROLLBACK;
+
+
+  
+  
+  
+  
+  connection update_con2;
+
+  CREATE TABLE fk_to_acl_table
+    (Host char(255) CHARACTER SET ASCII DEFAULT '' NOT NULL,
+     User char(32) COLLATE utf8_bin DEFAULT '' NOT NULL,
+     address CHAR(255),
+     FOREIGN KEY (Host, User) REFERENCES mysql.user(Host,User));
+  UPDATE user_bk SET user='u2' WHERE user LIKE 'u2x';
+
+  ALTER TABLE fk_to_acl_table MODIFY COLUMN address char(200),
+        ALGORITHM=COPY;
+
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  INSERT INTO fk_to_acl_table VALUES ('%', 'u2', '2nd cross, 1st main, downtown');
+  
+  eval $query_row_locks;
+
+  connection update_con1;
+  
+  
+  REPLACE INTO mysql.user SELECT * FROM user_bk;
+  
+  UPDATE mysql.user SET user='u2x' WHERE user LIKE 'u2';
+  
+  DELETE FROM mysql.user WHERE User='u2';
+
+  connection update_con2;
+  ROLLBACK;
+  
+  connection default;
+  UPDATE user_bk SET user='u2x' WHERE user LIKE 'u2';
+  DROP TABLE fk_to_acl_table;
+
+  connection default;
+  
+  connection update_con2;
+
+  
+  
+  
+  
+  connection update_con2;
+  UPDATE user_bk SET user='u2' WHERE user LIKE 'u2x';
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  UPDATE mysql.user u, user_copy SET u.User='u2x' WHERE u.User LIKE 'u2';
+
+  
+  eval $query_row_locks;
+
+  connection update_con1;
+  
+  
+  REPLACE INTO mysql.user SELECT * FROM user_bk;
+  
+  UPDATE mysql.user SET user='u2x' WHERE user LIKE 'u2';
+  
+  DELETE FROM mysql.user WHERE User='u2';
+
+  connection update_con2;
+  ROLLBACK;
+
+  connection default;
+  
+  connection update_con2;
+
+  
+  
+  
+  
+  
+  connection update_con2;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  UPDATE mysql.user u1, user_copy u2 SET u2.User='u2x' WHERE u2.User LIKE 'u2';
+
+  
+  eval $query_row_locks;
+
+  connection update_con1;
+  
+  
+  REPLACE INTO mysql.user SELECT * FROM user_bk;
+  
+  UPDATE mysql.user SET user='u2x' WHERE user LIKE 'u2';
+  
+  DELETE FROM mysql.user WHERE User='u2';
+
+  connection update_con2;
+  ROLLBACK;
+
+
+  
+  
+  
+  
+  connection update_con2;
+  UPDATE user_bk SET user='u2' WHERE user LIKE 'u2x';
+  SELECT User FROM mysql.user WHERE User='u2';
+  SELECT User FROM user_copy;
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  DELETE u, cu FROM mysql.user u JOIN user_copy cu WHERE u.User LIKE 'u2';
+
+  
+  eval $query_row_locks;
+
+  connection update_con1;
+  
+  
+  REPLACE INTO mysql.user SELECT * FROM user_bk;
+  
+  UPDATE mysql.user SET user='u2x' WHERE user LIKE 'u2';
+  
+  DELETE FROM mysql.user WHERE User='u2';
+
+  connection update_con2;
+  ROLLBACK;
+  UPDATE user_bk SET user='u2x' WHERE user LIKE 'u2';
+
+  
+  
+  
+  connection update_con2;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  DELETE u1 FROM user_copy u1 JOIN mysql.user u2 ON u2.User = u1.User;
+
+  eval $query_row_locks;
+
+  
+  connection update_con1;
+  
+
+  connection update_con2;
+  ROLLBACK;
+
+  
+  
+  
+  connection update_con2;
+  INSERT INTO user_copy SELECT * FROM mysql.user WHERE User='u2';
+
+  CREATE TABLE tmp1 (f1 INT);
+  DELIMITER |;
+  CREATE TRIGGER read_trig1 BEFORE INSERT ON tmp1 FOR EACH ROW
+  BEGIN
+    UPDATE user_copy SET User='u2x'
+      WHERE User IN (SELECT User FROM mysql.user WHERE User='u2');
+  END|
+  CREATE TRIGGER update_trig1 BEFORE UPDATE ON tmp1 FOR EACH ROW
+  BEGIN
+    UPDATE mysql.user SET user='u2x' WHERE User='u2';
+  END|
+  DELIMITER ;|
+
+  connection default;
+  
+  connection update_con2;
+
+  
+  connection update_con2;
+  SELECT User FROM mysql.user WHERE User='u2';
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  INSERT INTO tmp1 VALUES (20);
+
+  
+  connection update_con1;
+  
+
+  connection update_con2;
+  COMMIT;
+
+  connection default;
+  
+  connection update_con2;
+
+  
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+  START TRANSACTION;
+  UPDATE tmp1 SET f1=30;
+
+  
+  eval $query_row_locks;
+
+  connection update_con1;
+  
+  
+  INSERT INTO mysql.user SELECT * FROM user_bk;
+  
+  REPLACE INTO mysql.user SELECT * FROM user_bk;
+  
+  UPDATE mysql.user SET user='u2x' WHERE user LIKE 'u2';
+  
+  DELETE FROM mysql.user WHERE User='u2';
+
+  SET SESSION lock_wait_timeout=default;
+  SET SESSION innodb_lock_wait_timeout=default;
+
+  connection update_con2;
+  ROLLBACK;
+  DROP TABLE tmp1;
+  DELETE FROM user_copy;
+
+  inc $c;
+}
+
+
+
+connection default;
+disconnect read_con;
+disconnect update_con1;
+disconnect update_con2;
+DROP PROCEDURE proc1;
+DROP PROCEDURE proc2;
+DROP FUNCTION func1;
+DROP USER u1;
+DROP USER u2;
+DROP USER writer1;
+DROP USER writer2;
+DROP TABLE t1;
+DROP TABLE user_copy;
+
+DROP TABLE user_bk;
+
+
+eval SET GLOBAL optimizer_switch = "$original_optimizer_switch";
+

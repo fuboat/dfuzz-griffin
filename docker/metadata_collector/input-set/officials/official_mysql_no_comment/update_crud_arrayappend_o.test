@@ -1,0 +1,939 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create user updateitemremove@localhost identified by 'updateitemremove';
+grant all on *.* to updateitemremove@localhost;
+CREATE SCHEMA mysqlxcoll;
+
+
+
+
+
+
+
+
+
+
+
+ SET SQL_SAFE_UPDATES = 0;
+USE mysqlxcoll;
+INSERT INTO maincoll (doc) values ('{"_id": "1", "name": "Victor", "last_name": "Otero","amount": 4.99}');
+INSERT INTO maincoll (doc) values ('{"_id": "2", "name": "Gonzalo", "last_name": "Chrystens","amount": 120.57}');
+INSERT INTO maincoll (doc) values ('{"_id": "3", "name": "Abraham", "last_name": "Vega","amount": 74.56}');
+INSERT INTO maincoll (doc) values ('{"_id": "4", "name": "Jennifer", "last_name": "Leon","amount": 387.14}');
+INSERT INTO maincoll (doc) values ('{"_id": "5", "name": "Jhonny", "last_name": "Test","amount": 125.45}');
+INSERT INTO maincoll (doc) values ('{"_id": "6","name":null}');
+INSERT INTO maincoll (doc) values ('{"_id": "7"}');
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"VictorArrayAppend\""
+        }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">"
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"ExtraName_>\""
+        }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<"
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"ExtraName_<\""
+        }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "<="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "last_name"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"ExtraLastName_<=\""
+        }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: ">="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"4"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "last_name"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "\"ExtraLastName_>=\""
+        }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "amount"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+        type: V_UINT
+        v_unsigned_int: 10
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"4"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "amount"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+       type: V_DOUBLE
+       v_double: 156.59874665
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"4"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "amount"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+       type: V_FLOAT
+       v_float: 78445.5
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"4"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "amount"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+       type: V_NULL
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+delete from maincoll where _id in (6,7);
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"0"}
+        }
+      }
+    }
+  }
+  limit {
+    row_count: 1
+  }
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "_id"
+      }
+    }
+    direction: DESC
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "amount"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+       type: V_DOUBLE
+       v_double: 1234.56
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"0"}
+        }
+      }
+    }
+  }
+  limit {
+    row_count: 2
+  }
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "_id"
+      }
+    }
+    direction: ASC
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "amount"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+       type: V_DOUBLE
+       v_double: 9876.543
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"3"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "amount"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+       type: V_STRING
+        v_string {
+          value: "\"notanumber\""
+        }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"5"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+       type: V_UINT
+        v_unsigned_int: 536
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+START TRANSACTION;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+          literal {
+            type: V_OCTETS
+            v_octets {value:"5"}
+          }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+        literal {
+        type: V_STRING
+         v_string{
+         	value: "\"Iam_rollback\""
+         }
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+ROLLBACK;
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+          literal {
+            type: V_OCTETS
+            v_octets {value:"5"}
+          }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+        literal {
+         type: V_STRING
+         v_string{
+         	value: "\"Iam_rollback\""
+         }
+      }
+    }
+  }
+}
+
+
+
+COMMIT;
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "notadocmember"
+      }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: LITERAL
+      literal {
+        type: V_UINT
+        v_unsigned_int: 10
+      }
+    }
+  }
+}
+
+
+
+select doc from maincoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"1"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "notadocmember"
+      }
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_UINT
+        v_unsigned_int: 10
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+DROP USER updateitemremove@localhost;
+SET SQL_SAFE_UPDATES = 1;
+
+EOF
+
+
+
+
+DROP SCHEMA if EXISTS mysqlxcoll;
+
+

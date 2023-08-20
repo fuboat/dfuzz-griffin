@@ -1,0 +1,112 @@
+
+
+
+
+
+
+
+perl;
+use strict;
+use Symbol;
+my $vardir = $ENV{MYSQLTEST_VARDIR}
+  or die "need MYSQLTEST_VARDIR";
+my $file = "$vardir/tmp/t1.csv";
+my $fh = gensym();
+open($fh, ">:raw", $file)
+  or die "$file: open for write failed: $!";
+for (my $i = 0; $i < 400000; $i++) {
+  print $fh $i, "\t", int(rand(1000)), "\n";
+}
+close($fh)
+  or "$file: close after write failed: $!";
+exit(0);
+EOF
+
+perl;
+use strict;
+use Symbol;
+my $vardir = $ENV{MYSQLTEST_VARDIR}
+  or die "need MYSQLTEST_VARDIR";
+my $file = "$vardir/tmp/t2.csv";
+my $fh = gensym();
+open($fh, ">:raw", $file)
+  or die "$file: open for write failed: $!";
+for (my $i = 0; $i < 400000; $i++) {
+  print $fh 10*$i, "\n";
+}
+close($fh)
+  or "$file: close after write failed: $!";
+exit(0);
+EOF
+
+create table t1 (
+  a int not null,
+  b int not null,
+  primary key using hash (a)
+) engine ndb;
+
+create table t1ver like t1;
+
+create table t2 (
+  b int not null,
+  
+  key (b)
+) engine ndb;
+
+create table t2ver like t2;
+
+
+
+
+
+
+eval load data infile '$MYSQLTEST_VARDIR/tmp/t1.csv'
+into table t1ver
+lines terminated by '\n';
+
+
+
+eval load data infile '$MYSQLTEST_VARDIR/tmp/t2.csv'
+into table t2ver
+lines terminated by '\n';
+
+
+
+
+exec $NDB_MGM
+     -e "2 dump 9999 5000 15000" >> $NDB_TOOLS_OUTPUT 2>&1;
+
+
+
+exec $NDB_IMPORT 
+     
+     test
+     $MYSQLTEST_VARDIR/tmp/t1.csv
+     $MYSQLTEST_VARDIR/tmp/t2.csv >> $NDB_TOOLS_OUTPUT 2>&1;
+
+
+
+
+
+
+
+
+
+
+select count(*) from t1;
+select count(*) from t1ver;
+select count(*) from t1 x, t1ver y
+where x.a = y.a and x.b = y.b;
+
+select count(*) from t2;
+select count(*) from t2ver;
+select count(*) from t2 x, t2ver y
+where x.b = y.b;
+
+drop table t1, t1ver, t2, t2ver;
+
+
+
+
+
+

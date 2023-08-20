@@ -1,0 +1,54 @@
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* You need to use 
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1';
+
+
+
+
+
+
+SET @@session.debug = '+d,redo_log_archive_bad_alloc';
+
+DO innodb_redo_log_archive_start('label1');
+SET @@session.debug = '-d,redo_log_archive_bad_alloc';
+
+
+
+
+
+
+
+
+SET @@global.debug = '+d,innodb_redo_log_archive_start_timeout';
+SET @@session.debug = '+d,innodb_redo_log_archive_start_timeout';
+
+DO innodb_redo_log_archive_start('label1');
+SET @@session.debug = '-d,innodb_redo_log_archive_start_timeout';
+SET @@global.debug = '-d,innodb_redo_log_archive_start_timeout';
+
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = '$saved_dirs';

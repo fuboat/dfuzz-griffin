@@ -1,0 +1,112 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT, b blob, PRIMARY KEY(b(512)));
+
+
+DROP TABLE t1;
+
+
+
+DROP TABLE t1; 
+
+
+
+
+let $slave_sql_errno=1051; 
+call mtr.add_suppression("Slave SQL for channel '': .*Error .Unknown table .test.t1.. on query.* Error_code: MY-001051");
+call mtr.add_suppression("Unknown table .test.t1. Error_code: MY-001051");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE  t1 (a INT, b blob, PRIMARY KEY(b(512)));
+
+
+
+
+
+
+let $slave_param= Last_SQL_Errno;
+let $slave_param_comparison= =; 
+let $slave_param_value= 0;
+let $slave_error_message= Failed while waiting for replica to clear the SQL error after starting;
+source include/wait_for_slave_param.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $slave_param= Last_IO_Errno;
+let $slave_param_comparison= =; 
+let $slave_param_value= 0;
+let $slave_error_message= Failed while waiting for replica to clear the IO error after starting;
+source include/wait_for_slave_param.inc;
+
+

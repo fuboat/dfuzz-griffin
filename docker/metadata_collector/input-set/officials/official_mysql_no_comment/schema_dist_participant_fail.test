@@ -1,0 +1,38 @@
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(
+  a int primary key
+) engine = NDB;
+
+
+connection mysqld6;
+set GLOBAL debug="+d,ndb_schema_op_start_crash";
+
+
+
+
+connection mysqld1;
+
+ALTER TABLE t1 ALGORITHM=copy, ADD COLUMN b int;
+
+
+connection mysqld2;
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+connection mysqld6;
+
+
+

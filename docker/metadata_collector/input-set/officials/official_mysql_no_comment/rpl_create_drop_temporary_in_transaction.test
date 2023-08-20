@@ -1,0 +1,353 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+CREATE TEMPORARY TABLE temp1 (i INT);
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+DROP TEMPORARY TABLE temp1;
+COMMIT;
+
+
+
+CREATE TABLE t1 (c1 INT);
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES (1);
+CREATE TEMPORARY TABLE temp1 (i INT);
+INSERT INTO temp1 VALUES (1);
+INSERT INTO t1 VALUES (2);
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES (3);
+INSERT INTO temp1 VALUES (2);
+DROP TEMPORARY TABLE temp1;
+INSERT INTO t1 VALUES (4);
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+CREATE TEMPORARY TABLE temp1 (i INT);
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+DROP TEMPORARY TABLE temp1;
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES (5);
+CREATE TEMPORARY TABLE temp1 (i INT);
+INSERT INTO temp1 VALUES (1);
+INSERT INTO t1 VALUES (6);
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES (7);
+INSERT INTO temp1 VALUES (2);
+DROP TEMPORARY TABLE temp1;
+INSERT INTO t1 VALUES (8);
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+delimiter //;
+CREATE PROCEDURE sp1 ()
+BEGIN
+  CREATE TEMPORARY TABLE temp1 (i INT);
+END//
+delimiter ;//
+
+delimiter //;
+CREATE PROCEDURE sp2 ()
+BEGIN
+  DROP TEMPORARY TABLE temp1;
+END//
+delimiter ;//
+
+delimiter //;
+CREATE PROCEDURE sp3 ()
+BEGIN
+  INSERT INTO t1 VALUES (9);
+  CREATE TEMPORARY TABLE temp1 (i INT);
+  INSERT INTO temp1 VALUES (1);
+END//
+delimiter ;//
+
+delimiter //;
+CREATE PROCEDURE sp4 ()
+BEGIN
+  INSERT INTO t1 VALUES (10);
+  INSERT INTO temp1 VALUES (2);
+  DROP TEMPORARY TABLE temp1;
+END//
+delimiter ;//
+
+
+
+
+
+
+START TRANSACTION;
+CALL sp1();
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START TRANSACTION;
+CALL sp2();
+COMMIT;
+
+
+
+
+
+
+
+
+START TRANSACTION;
+CALL sp3();
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START TRANSACTION;
+CALL sp4();
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START TRANSACTION;
+CALL sp1();
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START TRANSACTION;
+CALL sp2();
+ROLLBACK;
+
+
+
+
+
+
+
+
+START TRANSACTION;
+CALL sp3();
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START TRANSACTION;
+CALL sp4();
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP PROCEDURE sp1;
+DROP PROCEDURE sp2;
+DROP PROCEDURE sp3;
+DROP PROCEDURE sp4;
+
+

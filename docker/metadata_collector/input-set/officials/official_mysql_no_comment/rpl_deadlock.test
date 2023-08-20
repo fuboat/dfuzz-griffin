@@ -1,0 +1,210 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+eval CREATE TABLE t1 (a INT NOT NULL, KEY(a)) ENGINE=$engine_type;
+eval CREATE TABLE t2 (a INT) ENGINE=$engine_type;
+eval CREATE TABLE t3 (a INT NOT NULL, KEY(a)) ENGINE=$engine_type;
+sync_slave_with_master;
+
+SHOW CREATE TABLE t1;
+SHOW CREATE TABLE t2;
+SHOW CREATE TABLE t3;
+SELECT @@GLOBAL.replica_transaction_retries;
+SELECT @@GLOBAL.innodb_lock_wait_timeout;
+
+
+connection master;
+
+let $master_pos_begin= query_get_value(SHOW MASTER STATUS, Position, 1);
+BEGIN;
+INSERT INTO t1 VALUES (1);
+
+INSERT INTO t2 VALUES (2), (2), (2), (2), (2), (2), (2), (2), (2), (2);
+INSERT INTO t3 VALUES (3);
+COMMIT;
+save_master_pos;
+
+
+
+
+
+
+connection slave;
+BEGIN;
+SELECT * FROM t1 FOR UPDATE;
+
+let $count_transactions_retries= query_get_value(
+"select count_transactions_retries from 
+performance_schema.replication_applier_status",count_transactions_retries, 1);
+
+
+
+
+let $status_col= count_transactions_retries;
+let $status_col_value= $count_transactions_retries;
+let $table=replication_applier_status;
+let $status_col_comparsion= >;
+
+SELECT COUNT(*) FROM t2;
+COMMIT;
+
+
+
+
+
+
+
+
+
+source include/check_slave_is_running.inc;
+sync_with_master;
+
+
+SELECT * FROM t1;
+SELECT * FROM t3;
+
+
+
+
+
+
+connection slave;
+
+DELETE FROM t2;
+
+RESET MASTER;
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_LOG_POS=$master_pos_begin;
+BEGIN;
+
+SELECT * FROM t1 FOR UPDATE;
+
+
+START SLAVE;
+
+let $slave_sql_errno= 1205;
+
+SELECT COUNT(*) FROM t2;
+COMMIT;
+
+sync_with_master;
+
+SELECT * FROM t1;
+SELECT * FROM t3;
+
+source include/check_slave_is_running.inc;
+
+
+
+
+
+
+
+connection slave;
+SET @my_max_relay_log_size= @@global.max_relay_log_size;
+SET global max_relay_log_size=0;
+
+DELETE FROM t2;
+
+RESET MASTER;
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_LOG_POS=$master_pos_begin; 
+BEGIN;
+
+SELECT * FROM t1 FOR UPDATE;
+
+
+START SLAVE;
+
+let $slave_sql_errno= 1205;
+
+SELECT COUNT(*) FROM t2;
+COMMIT;
+
+sync_with_master;
+
+SELECT * FROM t1;
+SELECT * FROM t3;
+
+source include/check_slave_is_running.inc;
+
+
+
+
+
+
+
+
+connection master;
+
+
+
+delete from t1;
+delete from t2;
+delete from t3;
+
+sync_slave_with_master;
+
+
+delete from t1;
+delete from t2;
+delete from t3;
+
+
+set @save.replica_transaction_retries= @@global.replica_transaction_retries;
+set @@global.replica_transaction_retries= 0;
+source include/stop_slave.inc;
+
+connection master;
+
+BEGIN;
+INSERT INTO t1 VALUES (1);
+
+INSERT INTO t2 VALUES (2), (2), (2), (2), (2), (2), (2), (2), (2), (2);
+INSERT INTO t3 VALUES (3);
+COMMIT;
+
+connection slave;
+BEGIN;
+SELECT count(*) as zero FROM t1 FOR UPDATE;
+
+
+START SLAVE;
+
+
+
+
+let $slave_sql_errno= 1205; 
+let $show_slave_sql_error= 0;
+source include/wait_for_slave_sql_error.inc;
+
+rollback;
+
+set @@global.replica_transaction_retries= @save.replica_transaction_retries;
+source include/start_slave.inc;
+
+
+connection master;
+DROP TABLE t1,t2,t3;
+sync_slave_with_master;
+SET global max_relay_log_size= @my_max_relay_log_size;
+CALL mtr.add_suppression(".*worker thread retried transaction.*");
+CALL mtr.add_suppression(".*The slave coordinator and worker threads are stopped.*");
+
+

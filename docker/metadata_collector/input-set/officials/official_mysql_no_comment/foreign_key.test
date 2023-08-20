@@ -1,0 +1,687 @@
+
+
+
+
+
+create table t1 (f1 int primary key) engine=InnoDB;
+
+create table t2 (f1 int primary key,
+constraint c1 foreign key (f1) references t1(f1),
+constraint c1 foreign key (f1) references t1(f1)) engine=InnoDB;
+create table t2 (f1 int primary key,
+   constraint c1 foreign key (f1) references t1(f1)) engine=innodb;
+
+
+alter table t2 add constraint c1 foreign key (f1) references t1(f1);
+
+set foreign_key_checks = 0;
+
+alter table t2 add constraint c1 foreign key (f1) references t1(f1);
+
+drop table t2, t1;
+
+
+
+
+
+
+set foreign_key_checks = 1;
+show variables like 'foreign_key_checks';
+
+CREATE TABLE t1
+(a INT NOT NULL,
+ b INT NOT NULL,
+ INDEX idx(a)) ENGINE=InnoDB;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE CASCADE ON UPDATE CASCADE)
+ ENGINE=InnoDB;
+
+show create table t1;
+show create table t2;
+
+INSERT INTO t1 VALUES (1, 80);
+INSERT INTO t1 VALUES (2, 81);
+INSERT INTO t1 VALUES (3, 82);
+INSERT INTO t1 VALUES (4, 83);
+INSERT INTO t1 VALUES (5, 84);
+
+INSERT INTO t2 VALUES (51, 1);
+INSERT INTO t2 VALUES (52, 2);
+INSERT INTO t2 VALUES (53, 3);
+INSERT INTO t2 VALUES (54, 4);
+INSERT INTO t2 VALUES (55, 5);
+
+SELECT a, b FROM t1 ORDER BY a;
+SELECT a, b FROM t2 ORDER BY a;
+
+
+INSERT INTO t2 VALUES (56, 6);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t2, t1;
+
+
+
+
+
+
+
+
+let $SAVED_foreign_key_checks= `SELECT @@foreign_key_checks`;
+set @@foreign_key_checks=0;
+
+CREATE TABLE t1(a CHAR(100), b GEOMETRY NOT NULL SRID 0) ENGINE InnoDB;
+
+
+
+ALTER TABLE t1 ADD CONSTRAINT fi_b FOREIGN KEY(b) REFERENCES ti2(b);
+
+
+ALTER TABLE t1 ADD FULLTEXT INDEX(a), ADD SPATIAL INDEX(b);
+
+
+
+ALTER TABLE t1 ADD CONSTRAINT fi_a FOREIGN KEY(a) REFERENCES ti2(a);
+ANALYZE TABLE t1;
+SHOW INDEXES FROM t1;
+
+
+
+
+
+ALTER TABLE t1 ADD CONSTRAINT fi_b FOREIGN KEY(b) REFERENCES ti2(b);
+
+DROP TABLE t1;
+eval set @@foreign_key_checks= $SAVED_foreign_key_checks;
+
+
+
+
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY);
+CREATE TABLE t2 (c1 INT PRIMARY KEY, FOREIGN KEY (c1) REFERENCES t1(c1));
+
+INSERT INTO t1 VALUES (1);
+INSERT INTO t2 VALUES (1);
+
+SELECT unique_constraint_name FROM information_schema.referential_constraints
+WHERE table_name = 't2';
+
+
+
+SELECT unique_constraint_name FROM information_schema.referential_constraints
+WHERE table_name = 't2';
+
+SELECT * FROM t1;
+
+SELECT unique_constraint_name FROM information_schema.referential_constraints
+WHERE table_name = 't2';
+
+DROP TABLE t2;
+DROP TABLE t1;
+
+
+
+
+
+
+SET foreign_key_checks=0;
+
+CREATE TABLE child_table (c1 INT PRIMARY KEY,
+                          FOREIGN KEY (c1) REFERENCES parent_table(c1));
+
+CREATE TABLE parent_table (c1 INT PRIMARY KEY);
+
+SET foreign_key_checks=1;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN WHERE
+ID='test/child_table_ibfk_1';
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN_COLS WHERE
+ID='test/child_table_ibfk_1';
+
+
+DROP TABLE parent_table;
+DROP TABLE child_table;
+DROP TABLE parent_table;
+
+
+
+
+
+SELECT @@foreign_key_checks;
+
+CREATE TABLE t1 (
+  pk int(11) NOT NULL AUTO_INCREMENT,
+  unique1 int(11) DEFAULT NULL,
+  unique2 int(11) DEFAULT NULL,
+  two int(11) DEFAULT NULL,
+  four int(11) DEFAULT NULL,
+  ten int(11) DEFAULT NULL,
+  twenty int(11) DEFAULT NULL,
+  forty int(11) DEFAULT NULL,
+  sixty int(11) DEFAULT NULL,
+  eighty int(11) DEFAULT NULL,
+  tenPercent int(11) DEFAULT NULL,
+  twentyPercent int(11) DEFAULT NULL,
+  fiftyPercent int(11) DEFAULT NULL,
+  unique1gc int(11) GENERATED ALWAYS AS ((unique1 + unique2)) VIRTUAL,
+  unique2gc int(11) GENERATED ALWAYS AS ((unique1 * unique2)) VIRTUAL,
+  twogc int(11) GENERATED ALWAYS AS (((two * two) + 1)) VIRTUAL,
+  fourgc int(11) GENERATED ALWAYS AS (((four + four) - 1)) VIRTUAL,
+  tengc int(11) GENERATED ALWAYS AS ((twogc + ten)) VIRTUAL,
+  twentygc int(11) GENERATED ALWAYS AS ((((twenty * twogc) * unique1) % 20)) VIRTUAL,
+  fortygc int(11) GENERATED ALWAYS AS (forty) VIRTUAL,
+  sixtygc int(11) GENERATED ALWAYS AS (sixty) VIRTUAL,
+  eightygc int(11) GENERATED ALWAYS AS ((((eighty - twentygc) - ten) - two)) VIRTUAL,
+  PRIMARY KEY (pk),
+  KEY allkey(unique1,unique2,two,four,ten,twenty,forty,sixty,eighty,tenPercent,twentyPercent,fiftyPercent),
+  KEY kugc1 (unique1gc),
+  KEY kugc2 (unique2gc),
+  KEY kumixgc1 (unique1gc,unique2gc),
+  KEY kgc1 (twogc,fourgc),
+  KEY kgc2 (fourgc,tengc),
+  KEY kgc3 (tengc,twentygc),
+  KEY kgc4 (twentygc,fortygc),
+  KEY kgc5 (fortygc,sixtygc),
+  KEY kgc6 (sixtygc,eightygc),
+  KEY allkeygc(unique1gc,unique2gc,twogc,fourgc,tengc,twentygc,fortygc,sixtygc,eightygc)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+CREATE TABLE t2_fk (
+  pk int(11) NOT NULL,
+  sixty int(11) DEFAULT NULL,
+  PRIMARY KEY (pk),
+  CONSTRAINT fk6 FOREIGN KEY (sixty) REFERENCES t1(sixty)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+DROP TABLE t1;
+
+
+
+
+
+
+CREATE TABLE parent (
+    id INT NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE=INNODB;
+
+CREATE TABLE child (
+    id INT,
+    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+INT,
+    INDEX par_ind
+(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx),
+    CONSTRAINT
+`xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
+FOREIGN
+KEY (xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)
+        REFERENCES parent(id)
+        ON DELETE CASCADE
+) ENGINE=INNODB;
+
+DROP TABLE child;
+DROP TABLE parent;
+
+
+
+
+CREATE TABLE parent (
+    id INT NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE=INNODB;
+
+
+CREATE TABLE child (
+    id INT,
+    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+INT,
+    INDEX par_ind
+(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx),
+    CONSTRAINT
+`xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
+FOREIGN
+KEY (xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)
+        REFERENCES parent(id)
+        ON DELETE CASCADE
+) ENGINE=INNODB;
+
+DROP TABLE parent;
+
+
+CREATE TABLE t1
+(a INT NOT NULL,
+ b INT NOT NULL,
+ INDEX idx(a)) ENGINE=InnoDB;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a))
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE CASCADE)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE SET NULL)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE NO ACTION)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON UPDATE CASCADE)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON UPDATE SET NULL)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON UPDATE NO ACTION)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE CASCADE ON UPDATE CASCADE)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE CASCADE ON UPDATE SET NULL)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE CASCADE ON UPDATE NO ACTION)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE CASCADE ON UPDATE RESTRICT)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE SET NULL ON UPDATE CASCADE)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE SET NULL ON UPDATE SET NULL)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE SET NULL ON UPDATE NO ACTION)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE SET NULL ON UPDATE RESTRICT)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE NO ACTION ON UPDATE CASCADE)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE NO ACTION ON UPDATE SET NULL)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE NO ACTION ON UPDATE NO ACTION)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE NO ACTION ON UPDATE RESTRICT)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE RESTRICT ON UPDATE CASCADE)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE RESTRICT ON UPDATE SET NULL)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE RESTRICT ON UPDATE NO ACTION)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+
+CREATE TABLE t2
+(a INT KEY,
+ b INT,
+ INDEX ind(b),
+ FOREIGN KEY (b) REFERENCES t1(a) ON DELETE RESTRICT ON UPDATE RESTRICT)
+ ENGINE=InnoDB;
+
+SELECT * FROM INFORMATION_SCHEMA.INNODB_FOREIGN;
+DROP TABLE t2;
+
+DROP TABLE t1;
+
+
+
+
+
+
+CREATE TABLE t1 (a INT NOT NULL, b INT NOT NULL, INDEX idx(a)) ENGINE=InnoDB;
+CREATE TABLE t2 (a INT KEY, b INT, INDEX ind(b), FOREIGN KEY (b) REFERENCES t1(a) ON DELETE CASCADE ON UPDATE CASCADE) ENGINE=InnoDB;
+
+ALTER TABLE t1 CHANGE a id INT;
+CHECK TABLE t1;
+CHECK TABLE t2;
+
+DROP TABLE t1, t2;
+
+CREATE TABLE t1 (a INT NOT NULL, b INT NOT NULL, INDEX idx(a)) ENGINE=InnoDB;
+CREATE TABLE t2 (a INT KEY, b INT, INDEX ind(b), FOREIGN KEY (b) REFERENCES t1(a) ON DELETE CASCADE ON UPDATE CASCADE) ENGINE=InnoDB;
+
+ALTER TABLE t1 CHANGE a id INT NOT NULL;
+CHECK TABLE t1;
+CHECK TABLE t2;
+
+DROP TABLE t1, t2;
+
+
+
+
+CREATE TABLE t1(pk INT PRIMARY KEY);
+CREATE TABLE `......................................`
+  (fk INT, FOREIGN KEY(fk) REFERENCES t1(pk));
+SHOW CREATE TABLE `......................................`;
+SELECT id, for_name, ref_name FROM information_schema.innodb_foreign WHERE id LIKE 'test%';
+DROP TABLES `......................................`, t1;
+
+
+
+
+
+
+CREATE TABLE `emails` (
+`id` int unsigned NOT NULL AUTO_INCREMENT,
+PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+ROW_FORMAT=DYNAMIC;
+
+CREATE TABLE `email_stats` (
+`id` bigint unsigned NOT NULL AUTO_INCREMENT,
+`email_id` int unsigned DEFAULT NULL,
+`date_sent` datetime NOT NULL,
+`generated_sent_date` date GENERATED ALWAYS AS
+(concat(year(`date_sent`),'-',lpad(month(`date_sent`),2,'0'),
+'-',lpad(dayofmonth(`date_sent`),2,'0'))) VIRTUAL,
+PRIMARY KEY (`id`),
+KEY `IDX_ES1` (`email_id`),
+KEY `mautic_generated_sent_date_email_id`
+(`generated_sent_date`,`email_id`),
+CONSTRAINT `FK_EA1` FOREIGN KEY (`email_id`) REFERENCES
+`emails` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+ROW_FORMAT=DYNAMIC;
+
+INSERT INTO `emails` VALUES (1);
+INSERT INTO `email_stats` (`id`, `email_id`,  `date_sent`) VALUES
+(1,1,'2020-10-22 13:32:41');
+SELECT * FROM `email_stats`;
+DELETE FROM `emails`;
+DELETE FROM `email_stats`;
+
+
+DROP TABLE `email_stats`;
+DROP TABLE `emails`;
+
+
+CREATE TABLE `emails` (
+`id` int unsigned NOT NULL AUTO_INCREMENT,
+PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+ROW_FORMAT=DYNAMIC;
+
+CREATE TABLE `email_stats` (
+`id` bigint unsigned NOT NULL AUTO_INCREMENT,
+`email_id` int unsigned DEFAULT NULL,
+`date_sent` datetime NOT NULL,
+`generated_sent_date` date GENERATED ALWAYS AS
+(concat(year(`date_sent`),'-',lpad(month(`date_sent`),2,'0'),
+'-',lpad(dayofmonth(`date_sent`),2,'0'))) VIRTUAL,
+PRIMARY KEY (`id`),
+KEY `IDX_ES1` (`email_id`),
+KEY `mautic_generated_sent_date_email_id`
+(`generated_sent_date`,`email_id`),
+CONSTRAINT `FK_EA1` FOREIGN KEY (`email_id`) REFERENCES
+`emails` (`id`) ON DELETE SET NULL ON UPDATE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+ROW_FORMAT=DYNAMIC;
+INSERT INTO `emails` VALUES (1);
+INSERT INTO `email_stats` (`id`, `email_id`,  `date_sent`) VALUES
+(1,1,'2020-10-22 13:32:41');
+UPDATE `emails` SET `id` = 2 where `id` = 1;
+SELECT id FROM `email_stats` WHERE `generated_sent_date` IS NULL;
+SELECT * FROM `email_stats`;
+UPDATE `email_stats` SET `email_id`=2
+WHERE DATE(`generated_sent_date`) = '2020-10-22';
+SELECT * FROM `email_stats`;
+
+
+DROP TABLE `email_stats`;
+DROP TABLE `emails`;
+
+
+CREATE TABLE `emails` (
+`id` int unsigned NOT NULL AUTO_INCREMENT,
+PRIMARY KEY (`id`)
+) ENGINE=INNODB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+ROW_FORMAT=DYNAMIC;
+CREATE TABLE `email_stats` (
+`id` bigint unsigned NOT NULL AUTO_INCREMENT,
+`email_id` int unsigned DEFAULT NULL,
+`date_sent` datetime NOT NULL,
+`generated_sent_email` varchar(20) GENERATED ALWAYS AS
+(CONCAT(YEAR(`date_sent`),'-', COALESCE(`email_id`, ' '))) VIRTUAL,
+PRIMARY KEY (`id`),
+KEY `idx_es1` (`email_id`),
+KEY `mautic_generated_sent_date_email`
+(`generated_sent_email`,`email_id`),
+CONSTRAINT `fk_ea1` FOREIGN KEY (`email_id`) REFERENCES
+`emails` (`id`) ON DELETE SET NULL
+) ENGINE=INNODB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+ROW_FORMAT=DYNAMIC;
+INSERT INTO `emails` VALUES (1);
+INSERT INTO `email_stats` (`id`, `email_id`,  `date_sent`) VALUES
+(1,1,'2020-10-22 13:32:41');
+SELECT * FROM `email_stats`;
+SELECT `date_sent` FROM `email_stats` WHERE `generated_sent_email` = '2020-1';
+DELETE FROM `emails`;
+SELECT * FROM `email_stats`;
+SELECT `date_sent` FROM `email_stats` WHERE `generated_sent_email` = '2020-';
+
+
+DROP TABLE `email_stats`;
+DROP TABLE `emails`;
+
+
+CREATE TABLE `emails` (
+`id` int unsigned NOT NULL AUTO_INCREMENT,
+PRIMARY KEY (`id`)
+) ENGINE=INNODB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+ROW_FORMAT=DYNAMIC;
+CREATE TABLE `email_stats` (
+`id` bigint unsigned NOT NULL AUTO_INCREMENT,
+`email_id` int unsigned DEFAULT NULL,
+`date_sent` datetime NOT NULL,
+`generated_sent_email` varchar(20) GENERATED ALWAYS AS
+(CONCAT(YEAR(`date_sent`),'-', COALESCE(`email_id`, ' '))) VIRTUAL,
+PRIMARY KEY (`id`),
+KEY `idx_es1` (`email_id`),
+KEY `mautic_generated_sent_date_email`
+(`generated_sent_email`,`email_id`),
+CONSTRAINT `fk_ea1` FOREIGN KEY (`email_id`) REFERENCES
+`emails` (`id`) ON UPDATE SET NULL
+) ENGINE=INNODB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+ROW_FORMAT=DYNAMIC;
+INSERT INTO `emails` VALUES (1);
+INSERT INTO `email_stats` (`id`, `email_id`,  `date_sent`) VALUES
+(1,1,'2020-10-22 13:32:41');
+SELECT * FROM `email_stats`;
+SELECT `date_sent` FROM `email_stats` WHERE `generated_sent_email` = '2020-1';
+UPDATE `emails` SET `id` = 2 WHERE `id` = 1;
+SELECT * FROM `email_stats`;
+SELECT `date_sent` FROM `email_stats` WHERE `generated_sent_email` = '2020-';
+
+
+DROP TABLE `email_stats`;
+DROP TABLE `emails`;

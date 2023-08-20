@@ -1,0 +1,45 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(
+  a INT PRIMARY KEY,
+  b INT UNIQUE KEY
+)ENGINE = NDB;
+
+INSERT INTO t1 VALUES (1,10), (2,20), (3,30), (4,40);
+
+
+SELECT count(*) FROM ndbinfo.dict_obj_info WHERE REGEXP_LIKE(fq_name, '
+
+SET debug='+d,ndb_simulate_alter_failure_rename1,ndb_simulate_failure_during_rollback';
+
+
+ALTER TABLE t1 ALGORITHM=COPY;
+
+
+SELECT count(*) FROM ndbinfo.dict_obj_info WHERE REGEXP_LIKE(fq_name, '
+
+
+ALTER TABLE t1 ALGORITHM=COPY;
+
+
+SELECT a, b FROM t1 ORDER BY a;
+
+
+DROP TABLE t1;

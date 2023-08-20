@@ -1,0 +1,337 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 1
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: 'BLA BLA'
+    }
+  }
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 1
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 2
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: 'SELECT * FROM xtest.xtable'
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 2
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 2
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Alice%"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 2
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 3
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: 'SELECT * FROM xtest.xtable WHERE phrase LIKE ?'
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Alice%"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Bob%"
+      }
+    }
+  }
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "123"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 3
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 4
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: 'INSERT INTO xtest.xtable (phrase) VALUES(?)'
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 4
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Christina has a hamster"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 4
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 5
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: 'UPDATE xtest.xtable SET phrase = ? ORDER BY phrase LIMIT 1'
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 5
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "David has a parot"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 5
+}
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 6
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: 'DELETE FROM xtest.xtable WHERE phrase LIKE ?'
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 6
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Bob%"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 6
+}
+
+
+
+EOF
+
+
+CREATE SCHEMA IF NOT EXISTS xtest;
+USE xtest;
+CREATE TABLE xtable (phrase VARCHAR(30));
+INSERT INTO xtable (phrase) VALUES ('Alice has a cat');
+INSERT INTO xtable (phrase) VALUES ('Bob has a dog');
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+
+
+
+

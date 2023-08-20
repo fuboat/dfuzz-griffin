@@ -1,0 +1,36 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+let SERVER_CHARSET= `select @@character_set_server`;
+let SERVER_COLLATION= `select @@collation_server`;
+
+exec $MYSQLXTEST
+  -ux_root 
+  -v%EXPECT_CHARSET%=$SERVER_CHARSET
+  -v%EXPECT_COLLATION%=$SERVER_COLLATION
+  
+
+
+
+

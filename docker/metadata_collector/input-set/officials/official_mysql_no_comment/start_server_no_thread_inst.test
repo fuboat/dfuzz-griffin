@@ -1,0 +1,26 @@
+
+
+
+
+
+show global variables like "performance_schema_max_thread_classes";
+
+
+
+
+
+
+show global status like "performance_schema_thread_classes_lost";
+
+
+show global variables like "performance_schema_max_thread_instances";
+
+select count(*) from performance_schema.threads;
+
+
+
+select variable_value > 0 from performance_schema.global_status
+  where variable_name like 'PERFORMANCE_SCHEMA_THREAD_INSTANCES_LOST';
+
+
+

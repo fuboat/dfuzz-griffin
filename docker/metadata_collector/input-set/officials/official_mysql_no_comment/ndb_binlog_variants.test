@@ -1,0 +1,501 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(mysqld1,127.0.0.1,root,,test,$MASTER_MYPORT);
+connect(mysqld2,127.0.0.1,root,,test,$MASTER_MYPORT1);
+connect(mysqld3,127.0.0.1,root,,test,$MASTER_MYPORT2);
+connect(mysqld4,127.0.0.1,root,,test,$MASTER_MYPORT3);
+connect(mysqld5,127.0.0.1,root,,test,$MASTER_MYPORT4);
+connect(mysqld6,127.0.0.1,root,,test,$MASTER_MYPORT5);
+
+connection mysqld1;
+
+
+create table ab(a1 int, a2 int, a3 int, a4 int, a5 int, primary key(a2,a5)) engine = ndb;
+create table ba(ks int primary key, st int, lp int) engine = ndb;
+
+
+
+
+source suite/ndb_rpl/t/wait_schema_logging.inc;
+
+
+
+source suite/ndb_rpl/t/wait_schema_logging.inc;
+
+
+
+source suite/ndb_rpl/t/wait_schema_logging.inc;
+
+
+
+source suite/ndb_rpl/t/wait_schema_logging.inc;
+
+
+
+source suite/ndb_rpl/t/wait_schema_logging.inc;
+
+
+connection mysqld1;
+reset master;
+connection mysqld2;
+reset master;
+connection mysqld3;
+reset master;
+connection mysqld4;
+reset master;
+connection mysqld5;
+reset master;
+connection mysqld6;
+reset master;
+
+
+connection mysqld1;
+
+
+insert into ab values (1,1,1,1,1), (2,2,2,2,2), (3,3,3,3,3), (4,4,4,4,4);
+update ab set a3=111 where a2=1;
+update ab set a1=222, a4=222 where a2=2;
+
+insert into ba values (1, 1, 1), (2,2,2), (3,3,3), (4,4,4);
+update ba set lp=40 where ks=4; 
+delete from ba where ks=2;      
+
+
+
+create table stream_marker(a int) engine=ndb;
+drop table stream_marker;
+
+
+
+
+
+connection mysqld1;
+
+flush logs;
+connection mysqld2;
+
+flush logs;
+connection mysqld3;
+
+flush logs;
+connection mysqld4;
+
+flush logs;
+connection mysqld5;
+
+flush logs;
+connection mysqld6;
+
+flush logs;
+
+
+delete from ba;
+
+
+
+
+
+
+
+
+connection mysqld1;
+
+show variables like 'ndb_log_update%';
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+select * from ab order by a2,a4;
+delete from ab;
+select * from ba order by ks;
+delete from ba;
+
+connection mysqld2;
+
+show variables like 'ndb_log_update%';
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+select * from ab order by a2,a4;
+delete from ab;
+select * from ba order by ks;
+delete from ba;
+
+connection mysqld3;
+
+show variables like 'ndb_log_update%';
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+select * from ab order by a2,a4;
+delete from ab;
+select * from ba order by ks;
+delete from ba;
+
+connection mysqld4;
+
+show variables like 'ndb_log_update%';
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+select * from ab order by a2,a4;
+delete from ab;
+select * from ba order by ks;
+delete from ba;
+
+connection mysqld5;
+
+show variables like 'ndb_log_update%';
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+select * from ab order by a2,a4;
+delete from ab;
+select * from ba order by ks;
+delete from ba;
+
+connection mysqld6;
+
+show variables like 'ndb_log_update%';
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+select * from ab order by a2,a4;
+delete from ab;
+select * from ba order by ks;
+delete from ba;
+
+drop table ab;
+drop table ba;
+
+flush logs;
+
+
+connection mysqld1;
+CREATE TABLE mysql.ndb_replication
+  (db VARBINARY(63),
+   table_name VARBINARY(63),
+   server_id INT UNSIGNED,
+   binlog_type INT UNSIGNED,
+   conflict_fn VARBINARY(128),
+   PRIMARY KEY USING HASH (db,table_name,server_id))
+  ENGINE=NDB PARTITION BY KEY(db,table_name);
+
+insert into mysql.ndb_replication values("test", "t1", 0, 6, NULL);
+insert into mysql.ndb_replication values("test", "t2", 0, 7, NULL);
+insert into mysql.ndb_replication values("test", "t3", 0, 8, NULL);
+insert into mysql.ndb_replication values("test", "t4", 0, 9, NULL);
+
+create table t1(a1 int, a2 int, a3 int, a4 int, a5 int, primary key(a2,a5)) engine=ndb;
+create table t2(a1 int, a2 int, a3 int, a4 int, a5 int, primary key(a2,a5)) engine=ndb;
+create table t3(a1 int, a2 int, a3 int, a4 int, a5 int, primary key(a2,a5)) engine=ndb;
+create table t4(a1 int, a2 int, a3 int, a4 int, a5 int, primary key(a2,a5)) engine=ndb;
+
+
+reset master;
+
+
+
+insert into t1 values (1,1,1,1,1), (2,2,2,2,2), (3,3,3,3,3), (4,4,4,4,4);
+insert into t2 values (1,1,1,1,1), (2,2,2,2,2), (3,3,3,3,3), (4,4,4,4,4);
+insert into t3 values (1,1,1,1,1), (2,2,2,2,2), (3,3,3,3,3), (4,4,4,4,4);
+insert into t4 values (1,1,1,1,1), (2,2,2,2,2), (3,3,3,3,3), (4,4,4,4,4);
+update t1 set a3=111 where a2=1;
+update t1 set a1=222, a4=222 where a2=2;
+update t2 set a3=111 where a2=1;
+update t2 set a1=222, a4=222 where a2=2;
+update t3 set a3=111 where a2=1;
+update t3 set a1=222, a4=222 where a2=2;
+update t4 set a3=111 where a2=1;
+update t4 set a1=222, a4=222 where a2=2;
+
+
+
+create table stream_marker(a int) engine=ndb;
+drop table stream_marker;
+
+
+
+
+connection mysqld1;
+
+flush logs;
+
+
+
+
+delete from t1;
+delete from t2;
+delete from t3;
+delete from t4;
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+select * from t1 order by a2,a5;
+select * from t2 order by a2,a5;
+select * from t3 order by a2,a5;
+select * from t4 order by a2,a5;
+
+drop table t1, t2, t3, t4;
+drop table mysql.ndb_replication;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection mysqld1;
+reset master;
+show variables like 'ndb_log_update%';
+
+create table bah (tst int primary key, cvy int, sqs int, unique(sqs)) engine=ndb;
+
+insert into bah values (1,1,1);
+
+
+
+create table dummy (a int primary key) engine=ndb;
+
+
+
+
+
+
+update bah set cvy= 2 where tst=1;
+
+select * from bah order by tst;
+
+
+
+drop table dummy;
+flush logs;
+
+
+drop table bah;
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+select * from bah order by tst;
+
+drop table bah;
+
+
+
+
+
+connection mysqld1;
+reset master;
+show variables like '%log_update%';
+
+CREATE TABLE `t1` (
+   `charId` varchar(60) NOT NULL,
+   `enumId` enum('A','B','C') NOT NULL,
+   `val` bigint(20) NOT NULL,
+   `version` int(11) NOT NULL,
+   PRIMARY KEY (`charId`,`enumId`)
+  ) ENGINE=ndbcluster DEFAULT CHARSET=latin1;
+
+INSERT INTO t1 VALUES ('', 'A', 0, 1);
+
+
+
+create table stream_marker(a int) engine=ndb;
+drop table stream_marker;
+
+
+
+
+
+FLUSH LOGS;
+
+UPDATE t1 SET val = val + 1 WHERE charId = '';
+
+
+
+create table stream_marker(a int) engine=ndb;
+drop table stream_marker;
+
+
+
+
+
+
+FLUSH LOGS;
+
+DELETE FROM t1 WHERE charId = '';
+
+
+
+create table stream_marker(a int) engine=ndb;
+drop table stream_marker;
+
+
+
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+
+select * from t1;
+
+drop table t1;
+
+
+
+
+
+
+connection mysqld1;
+reset master;
+show variables like '%log_update%';
+
+create table t1 (pk int not null primary key, name varchar(256)) engine = ndb;
+
+
+
+create table stream_marker(a int) engine=ndb;
+drop table stream_marker;
+
+
+
+
+
+
+FLUSH LOGS;
+
+insert into t1 values (0, "zero"),(1,"one"),(2,"two"),(3,"three"),(4,"four"),(5,"five"),(6,"six"),(7,"seven"),(8,"eight"),(9,"nine");
+select * from t1 order by pk;
+
+update t1 set name = "even" where pk in (0,2,4,6,8);
+update t1 set name = "odd" where pk in (1,3,5,7,9);
+
+delete from t1 where name = "odd";
+
+select * from t1 order by pk;
+
+
+
+create table stream_marker(a int) engine=ndb;
+drop table stream_marker;
+
+
+
+
+
+
+FLUSH LOGS;
+
+truncate t1;
+insert into t1 values (0, "zero"),(1,"one"),(2,"two"),(3,"three"),(4,"four"),(5,"five"),(6,"six"),(7,"seven"),(8,"eight"),(9,"nine");
+select * from t1 order by pk;
+
+
+
+create table stream_marker(a int) engine=ndb;
+drop table stream_marker;
+
+
+
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+select * from t1 order by pk;
+
+drop table t1;
+
+

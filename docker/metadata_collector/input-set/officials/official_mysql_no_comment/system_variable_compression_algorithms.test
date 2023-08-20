@@ -1,0 +1,235 @@
+
+
+
+
+
+
+
+
+
+Mysqlx.Connection.CapabilitiesGet {
+}
+
+EOF
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "compression"
+      value {
+        type: OBJECT
+        obj {
+          fld {
+            key: "algorithm"
+            value {
+              type: SCALAR
+              scalar {
+                type: V_STRING
+                v_string {
+                  value: "%VALUE%"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+EOF
+
+
+
+
+
+
+
+SET GLOBAL Mysqlx_compression_algorithms = DEFAULT;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=lz4_message -v%RESULT%=Mysqlx.Ok;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=deflate_stream -v%RESULT%=Mysqlx.Ok;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=zstd_stream -v%RESULT%=Mysqlx.Ok;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=wrong_name -v%RESULT%=Mysqlx.Error;
+
+
+
+
+
+SET GLOBAL Mysqlx_compression_algorithms = deflate_stream;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=lz4_message -v%RESULT%=Mysqlx.Error;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=deflate_stream -v%RESULT%=Mysqlx.Ok;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=zstd_stream -v%RESULT%=Mysqlx.Error;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=wrong_name -v%RESULT%=Mysqlx.Error;
+
+
+
+
+
+SET GLOBAL Mysqlx_compression_algorithms = lz4_message;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=lz4_message -v%RESULT%=Mysqlx.Ok;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=deflate_stream -v%RESULT%=Mysqlx.Error;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=zstd_stream -v%RESULT%=Mysqlx.Error;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=wrong_name -v%RESULT%=Mysqlx.Error;
+
+
+
+
+
+SET GLOBAL Mysqlx_compression_algorithms = zstd_stream;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=lz4_message -v%RESULT%=Mysqlx.Error;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=deflate_stream -v%RESULT%=Mysqlx.Error;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=zstd_stream -v%RESULT%=Mysqlx.Ok;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=wrong_name -v%RESULT%=Mysqlx.Error;
+
+
+
+
+
+SET GLOBAL Mysqlx_compression_algorithms = '';
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=lz4_message -v%RESULT%=Mysqlx.Error;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=deflate_stream -v%RESULT%=Mysqlx.Error;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=zstd_stream -v%RESULT%=Mysqlx.Error;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=wrong_name -v%RESULT%=Mysqlx.Error;
+
+
+
+
+
+SET GLOBAL Mysqlx_compression_algorithms = 'deflate_stream,lz4_message,zstd_stream';
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=lz4_message -v%RESULT%=Mysqlx.Ok;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=deflate_stream -v%RESULT%=Mysqlx.Ok;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=zstd_stream -v%RESULT%=Mysqlx.Ok;
+
+exec $MYSQLXTEST
+  -u x_root 
+  
+  -v%VALUE%=wrong_name -v%RESULT%=Mysqlx.Error;
+
+
+SET GLOBAL Mysqlx_compression_algorithms = DEFAULT;
+

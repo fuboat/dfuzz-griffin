@@ -1,0 +1,35 @@
+
+
+
+select * from performance_schema.events_errors_summary_by_user_by_error limit 1;
+
+select * from performance_schema.events_errors_summary_by_user_by_error;
+
+
+
+insert into performance_schema.events_errors_summary_by_user_by_error
+  set user='BAR', sum_error_raised=1;
+
+
+update performance_schema.events_errors_summary_by_user_by_error
+  set sum_error_raised=12;
+
+
+update performance_schema.events_errors_summary_by_user_by_error
+  set sum_error_raised=12 where error_name like "FOO";
+
+
+delete from performance_schema.events_errors_summary_by_user_by_error
+  where sum_error_raised=1;
+
+
+delete from performance_schema.events_errors_summary_by_user_by_error;
+
+
+LOCK TABLES performance_schema.events_errors_summary_by_user_by_error READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.events_errors_summary_by_user_by_error WRITE;
+UNLOCK TABLES;
+

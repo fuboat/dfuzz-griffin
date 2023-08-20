@@ -1,0 +1,258 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT @@server_id <> 0`) {
+  
+  
+}
+
+if ($tmp) {
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+if (!$tmp) {
+  
+  
+  query_vertical
+  SHOW REPLICA STATUS;
+}
+
+
+
+if ($NDB_BACKUP_DIR)
+{
+  
+  
+  let $backup_dir = $NDB_BACKUP_DIR/BACKUP;
+  echo Checking that $backup_dir directory does not exist;
+  
+  file_exists $backup_dir;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($proceed_with_check_of_files) {
+  
+  
+  
+  
+  
+  
+  SET @sql_log_bin_save = @@sql_log_bin;
+  SET SESSION sql_log_bin = 0;
+  
+  SET SESSION sql_require_primary_key = 0;
+  SET SESSION sql_generate_invisible_primary_key = 0;
+
+  USE test;
+
+  
+  
+
+  
+  
+  CREATE TEMPORARY TABLE file_tbl (filename varchar(1024));
+
+  if ($mysql_errno == 0) {
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+EOF
+
+
+if ($MTR_PARALLEL > 1) {
+  
+
+EOF
+
+}
+
+
+EOF
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    if ($debug_condition_check == 1) {
+      
+    }
+
+    
+
+    if ($debug_condition_check == 1) {
+      
+    }
+
+    SELECT  filename FROM file_tbl
+      WHERE filename NOT LIKE 'check-mysqld_%'
+      AND filename NOT LIKE 'mysql%.sock%'
+      AND filename NOT LIKE 'file_list_%.flist'
+      AND filename NOT LIKE 'mysqld%.expect'
+      AND filename NOT LIKE 'bootstrap.log'
+      AND filename NOT LIKE 'test_%.log';
+
+    DROP TABLE test.file_tbl;
+    
+  }
+
+  SET @@sql_log_bin = @sql_log_bin_save;
+}
+
+
+
+CALL mtr.check_testcase();

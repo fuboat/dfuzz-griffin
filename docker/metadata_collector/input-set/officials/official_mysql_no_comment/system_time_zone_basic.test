@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.system_time_zone);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.system_time_zone=1;
+
+
+SELECT COUNT(@@GLOBAL.system_time_zone);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.system_time_zone = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='system_time_zone';
+
+
+
+SELECT COUNT(@@GLOBAL.system_time_zone);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='system_time_zone';
+
+
+
+
+
+
+
+
+
+SELECT @@system_time_zone = @@GLOBAL.system_time_zone;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@system_time_zone);
+
+
+
+SELECT COUNT(@@local.system_time_zone);
+
+
+
+SELECT COUNT(@@SESSION.system_time_zone);
+
+
+SELECT COUNT(@@GLOBAL.system_time_zone);
+
+
+
+SELECT system_time_zone;
+
+
+

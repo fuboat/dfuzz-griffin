@@ -1,0 +1,548 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("MYSQL_BIN_LOG::add_log_to_index failed to copy index file to crash safe index file.");
+call mtr.add_suppression("Disk is full writing *");
+call mtr.add_suppression("Retry in 60 secs. *");
+call mtr.add_suppression("Error writing file*");
+call mtr.add_suppression("Could not open .*");
+call mtr.add_suppression("Could not use .*");
+call mtr.add_suppression("The server was unable to create a new log file *");
+call mtr.add_suppression("An error occurred during flush stage of the commit");
+call mtr.add_suppression("An error occurred during sync stage of the commit");
+call mtr.add_suppression("Either disk is full or file system is read only");
+call mtr.add_suppression("Can't open file:*");
+call mtr.add_suppression("Can't generate a unique log-filename*");
+call mtr.add_suppression("Attempting backtrace. You can use the following information to find out");
+let $old=`select @@debug`;
+
+
+
+RESET MASTER;
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+let $INDEX=$MYSQLD_DATADIR/binlog.index;
+
+
+SET GLOBAL binlog_error_action= ABORT_SERVER;
+
+
+
+flush logs;
+
+
+
+
+
+
+
+
+SET SESSION debug="+d,fault_injection_updating_index";
+SET GLOBAL binlog_error_action= ABORT_SERVER;
+
+
+flush logs;
+
+
+
+
+
+
+
+SET SESSION debug="+d,simulate_disk_full_on_open_binlog";
+SET GLOBAL binlog_error_action= ABORT_SERVER;
+
+
+flush logs;
+
+
+
+
+
+SET SESSION debug="+d,fault_injection_init_name";
+SET GLOBAL binlog_error_action= ABORT_SERVER;
+
+
+flush logs;
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+
+flush logs;
+CREATE TABLE t1 ( f int );
+SHOW TABLES;
+DROP TABLE t1;
+
+
+
+
+
+
+SET SESSION debug="+d,fault_injection_updating_index";
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+flush logs;
+CREATE TABLE t2 (f int );
+SHOW TABLES;
+DROP TABLE t2;
+SET SESSION debug="-d,fault_injection_updating_index";
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+SET SESSION debug="+d,simulate_disk_full_on_open_binlog";
+
+
+
+flush logs;
+SET SESSION debug="-d,simulate_disk_full_on_open_binlog";
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+SET SESSION debug="+d,fault_injection_init_name";
+
+
+flush logs;
+CREATE TABLE t2 (f int );
+SHOW TABLES;
+DROP TABLE t2;
+SET SESSION debug="-d,fault_injection_init_name";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+CREATE TABLE t1 (a INT) ENGINE=InnoDB;
+SET SESSION debug='+d,error_unique_log_filename';
+
+FLUSH LOGS;
+DROP TABLE t1;
+eval SET SESSION debug="$debug_save";
+
+
+SHOW BINARY LOGS;
+
+
+
+
+
+CREATE TABLE t1 (a INT) ENGINE=InnoDB;
+SET GLOBAL binlog_error_action=ABORT_SERVER;
+SET SESSION debug='+d,error_unique_log_filename';
+
+
+FLUSH LOGS;
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+CREATE TABLE t1(i INT);
+
+SET SESSION debug = "+d,simulate_error_during_flush_cache_to_file";
+SET GLOBAL binlog_error_action = ABORT_SERVER;
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+SET SESSION debug ="+d,simulate_error_during_flush_cache_to_file";
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL sync_binlog = 1;
+CREATE TABLE t1(i INT);
+SET SESSION debug = "+d,simulate_error_during_sync_binlog_file";
+SET GLOBAL binlog_error_action = ABORT_SERVER;
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+DELETE FROM t1;
+RESET MASTER;
+
+
+SET SESSION debug = "+d,simulate_error_during_sync_binlog_file";
+SET GLOBAL binlog_error_action = IGNORE_ERROR;
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+DROP table t1;
+SET SESSION debug = "-d,simulate_error_during_sync_binlog_file";
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(i INT);
+
+SET SESSION debug = "+d,simulate_do_write_cache_failure";
+SET GLOBAL binlog_error_action = ABORT_SERVER;
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+SET SESSION debug = "+d,simulate_do_write_cache_failure";
+SET GLOBAL binlog_error_action = IGNORE_ERROR;
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+DROP table t1;
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action = IGNORE_ERROR;
+SET GLOBAL sync_binlog = 1;
+CREATE TABLE t1(i INT);
+CREATE TABLE t2(i INT);
+connect(con1,localhost,root,,);
+connect(con2,localhost,root,,);
+
+
+SET DEBUG_SYNC = "bgc_before_flush_stage SIGNAL about_to_enter_flush_stage WAIT_FOR binlog_closed";
+
+
+
+SET DEBUG_SYNC = "now wait_for about_to_enter_flush_stage";
+
+
+SET DEBUG_SYNC = "after_binlog_closed_due_to_error SIGNAL binlog_closed";
+SET SESSION debug = "+d,simulate_error_during_sync_binlog_file";
+
+
+
+
+
+
+
+
+
+
+
+
+DROP table t1, t2;
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action = IGNORE_ERROR;
+SET GLOBAL sync_binlog = 1;
+CREATE TABLE t1(i INT);
+CREATE TABLE t2(i INT);
+connect(con1,localhost,root,,);
+connect(con2,localhost,root,,);
+
+
+SET DEBUG_SYNC = "before_binlog_closed_due_to_error SIGNAL binlog_about_to_be_closed WAIT_FOR in_the_middle_of_flush_stage";
+SET SESSION debug = "+d,simulate_error_during_sync_binlog_file";
+
+
+
+SET DEBUG_SYNC = "now wait_for binlog_about_to_be_closed";
+
+
+SET DEBUG_SYNC = "waiting_in_the_middle_of_flush_stage SIGNAL in_the_middle_of_flush_stage";
+
+
+
+
+
+
+
+
+
+
+
+
+DROP table t1, t2;
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action = IGNORE_ERROR;
+SET GLOBAL sync_binlog = 1;
+CREATE TABLE t1(i INT);
+CREATE TABLE t2(i INT);
+connect(con1,localhost,root,,);
+connect(con2,localhost,root,,);
+
+
+SET DEBUG_SYNC = "before_binlog_closed_due_to_error SIGNAL binlog_about_to_be_closed WAIT_FOR another_group_encountered_flush_error";
+SET SESSION debug = "+d,simulate_error_during_sync_binlog_file";
+
+
+
+SET DEBUG_SYNC = "now wait_for binlog_about_to_be_closed";
+
+
+SET DEBUG_SYNC = "before_binlog_closed_due_to_error SIGNAL another_group_encountered_flush_error";
+SET SESSION debug ="+d,simulate_error_during_flush_cache_to_file";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP table t1, t2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+FLUSH LOGS;
+
+
+
+SET @@GLOBAL.binlog_encryption=OFF;
+RESET MASTER;
+UNINSTALL PLUGIN keyring_file;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+FLUSH LOGS;
+
+
+
+SET @@GLOBAL.binlog_encryption=OFF;
+RESET MASTER;
+UNINSTALL PLUGIN keyring_file;
+
+
+

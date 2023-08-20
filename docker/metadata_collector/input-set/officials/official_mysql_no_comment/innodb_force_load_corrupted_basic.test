@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_force_load_corrupted);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_force_load_corrupted=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_force_load_corrupted);
+
+
+
+
+
+
+
+
+
+
+
+SELECT IF(@@GLOBAL.innodb_force_load_corrupted, "ON", "OFF") = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_force_load_corrupted';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_force_load_corrupted);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_force_load_corrupted';
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_force_load_corrupted = @@GLOBAL.innodb_force_load_corrupted;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_force_load_corrupted);
+
+
+
+SELECT COUNT(@@local.innodb_force_load_corrupted);
+
+
+
+SELECT COUNT(@@SESSION.innodb_force_load_corrupted);
+
+
+SELECT COUNT(@@GLOBAL.innodb_force_load_corrupted);
+
+
+
+SELECT innodb_force_load_corrupted;
+
+
+

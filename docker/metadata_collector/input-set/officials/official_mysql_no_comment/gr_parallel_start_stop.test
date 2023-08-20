@@ -1,0 +1,95 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,group_replication_wait_on_start';
+
+
+
+
+
+
+SET DEBUG_SYNC='now wait_for signal.start_waiting';
+
+
+START GROUP_REPLICATION;
+
+
+STOP GROUP_REPLICATION;
+SET DEBUG_SYNC='now signal signal.start_continue';
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,group_replication_hold_stop_before_leave_the_group';
+
+
+
+
+
+
+SET DEBUG_SYNC='now wait_for signal.stopping_before_leave_the_group';
+
+
+START GROUP_REPLICATION;
+
+
+STOP GROUP_REPLICATION;
+
+SET DEBUG_SYNC='now signal signal.resume_stop_before_leave_the_group';
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save;
+
+

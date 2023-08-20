@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.DropView {
+  collection { name: "xview" schema: "xtest" }
+  %OPTION%
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.xtable (first INT, second JSON);
+CREATE VIEW xtest.xview AS SELECT first FROM xtest.xtable;
+SHOW CREATE VIEW xtest.xview;
+
+
+
+
+
+
+
+
+

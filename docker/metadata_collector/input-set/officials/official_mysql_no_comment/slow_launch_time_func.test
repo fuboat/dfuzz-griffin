@@ -1,0 +1,106 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_slow_launch_time = @@GLOBAL.slow_launch_time;
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.slow_launch_time=0;
+SELECT @@GLOBAL.slow_launch_time;
+
+let $value_before=
+   query_get_value(show status like 'slow_launch_threads', Value, 1);
+
+CONNECT (conn1,localhost,root,,);
+
+SELECT 1;
+let $value_after=
+   query_get_value(show status like 'slow_launch_threads', Value, 1);
+if (!`SELECT $value_after = $value_before + 1`)
+{
+   
+   
+   
+   SELECT @@GLOBAL.slow_launch_time;
+   echo Number of slow_launch_threads before new connect: $value_before;
+   echo Number of slow_launch_threads after new connect: $value_after;
+}
+disconnect conn1;
+source include/wait_until_disconnected.inc;
+
+connection default;
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.slow_launch_time= 10000;
+SELECT @@GLOBAL.slow_launch_time;
+
+let $value_before=
+   query_get_value(show status like 'slow_launch_threads', Value, 1);
+
+CONNECT (conn2,localhost,root,,);
+SELECT 1;
+let $value_after=
+   query_get_value(show status like 'slow_launch_threads', Value, 1);
+if ($value_after != $value_before)
+{
+   
+   
+   
+   SELECT @@GLOBAL.slow_launch_time;
+   echo Number of slow_launch_threads before new connect: $value_before;
+   echo Number of slow_launch_threads after new connect: $value_after;
+}
+
+
+
+
+
+
+connection default;
+disconnect conn2;
+SET @@GLOBAL.slow_launch_time = @global_slow_launch_time;

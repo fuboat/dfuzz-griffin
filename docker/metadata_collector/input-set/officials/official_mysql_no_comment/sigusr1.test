@@ -1,0 +1,231 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let MYSQLD_PIDFILE= `SELECT @@pid_file;`;
+
+
+
+
+
+  use strict;
+  use warnings;
+  my $filename = $ENV{"MYSQLD_PIDFILE"} or die("pidfile not set");
+  my $pid;
+  my $wait_cnt=60;
+  open(FILE, "$filename") or die "cannot open file $filename";
+  while(<FILE>) {
+        $pid = $_;
+  }
+  close(FILE);
+  rename $ENV{"MYSQLD_LOG"}, $ENV{"MYSQLD_LOG"}.".1";
+  kill 'USR1', $pid or die "could not kill $pid: $!";
+  while (! -e $ENV{"MYSQLD_LOG"}) {
+        if($wait_cnt==0) { die "timedout waiting for general_log to be flushed"; }
+        sleep 1;
+        $wait_cnt
+  }
+EOF
+
+
+
+
+
+
+
+
+
+
+SET @@global.slow_query_log=1;
+let MYSQLD_PIDFILE= `SELECT @@pid_file;`;
+
+SELECT 1;
+
+
+
+
+
+  use strict;
+  use warnings;
+  my $filename = $ENV{"MYSQLD_PIDFILE"} or die("pidfile not set");
+  my $pid;
+  my $wait_cnt=60;
+  open(FILE, "$filename") or die "cannot open file $filename";
+  while(<FILE>) {
+        $pid = $_;
+  }
+  close(FILE);
+  rename $ENV{"MYSQLD_LOG_SLOW"}, $ENV{"MYSQLD_LOG_SLOW"}.".1";
+  kill 'USR1', $pid or die "could not kill $pid: $!";
+  while (! -e $ENV{"MYSQLD_LOG_SLOW"}) {
+        if($wait_cnt==0) { die "timedout waiting for general_log to be flushed"; }
+        sleep 1;
+        $wait_cnt
+  }
+EOF
+
+
+
+
+
+
+
+
+
+
+let MYSQLD_PIDFILE= `SELECT @@pid_file;`;
+SET @@global.log_output='TABLE';
+
+SELECT 1;
+
+  use strict;
+  use warnings;
+  my $filename = $ENV{"MYSQLD_PIDFILE"} or die("pidfile not set");
+  my $pid;
+  open(FILE, "$filename") or die "cannot open file $filename";
+  while(<FILE>) {
+        $pid = $_;
+  }
+  close(FILE);
+  kill 'USR1', $pid or die "could not kill $pid: $!";
+EOF
+
+
+
+
+let MYSQLD_PIDFILE= `SELECT @@pid_file;`;
+SET @@global.log_output='NONE';
+
+SELECT 1;
+
+  use strict;
+  use warnings;
+  my $filename = $ENV{"MYSQLD_PIDFILE"} or die("pidfile not set");
+  my $pid;
+  open(FILE, "$filename") or die "cannot open file $filename";
+  while(<FILE>) {
+        $pid = $_;
+  }
+  close(FILE);
+  kill 'USR1', $pid or die "could not kill $pid: $!";
+EOF
+
+
+
+SET @@global.slow_query_log=0;
+
+
+
+
+
+SET @@global.general_log=1;
+SET @@global.log_output='FILE';
+let MYSQLD_PIDFILE= `SELECT @@pid_file;`;
+
+SELECT 1;
+
+
+
+
+
+  use strict;
+  use warnings;
+  my $filename = $ENV{"MYSQLD_PIDFILE"} or die("pidfile not set");
+  my $pid;
+  my $wait_cnt=60;
+  open(FILE, "$filename") or die "cannot open file $filename";
+  while(<FILE>) {
+        $pid = $_;
+  }
+  close(FILE);
+  rename $ENV{"MYSQLD_LOG_GENERAL"}, $ENV{"MYSQLD_LOG_GENERAL"}.".1";
+  kill 'USR1', $pid or die "could not kill $pid: $!";
+  while (! -e $ENV{"MYSQLD_LOG_GENERAL"}) {
+        if($wait_cnt==0) { die "timedout waiting for general_log to be flushed"; }
+        sleep 1;
+        $wait_cnt
+  }
+EOF
+
+
+
+
+
+
+
+
+
+
+SET @@global.log_output='TABLE';
+
+SELECT 1;
+
+  use strict;
+  use warnings;
+  my $filename = $ENV{"MYSQLD_PIDFILE"} or die("pidfile not set");
+  my $pid;
+  open(FILE, "$filename") or die "cannot open file $filename";
+  while(<FILE>) {
+        $pid = $_;
+  }
+  close(FILE);
+  kill 'USR1', $pid or die "could not kill $pid: $!";
+EOF
+
+
+
+
+let MYSQLD_PIDFILE= `SELECT @@pid_file;`;
+SET @@global.log_output='NONE';
+
+SELECT 1;
+
+  use strict;
+  use warnings;
+  my $filename = $ENV{"MYSQLD_PIDFILE"} or die("pidfile not set");
+  my $pid;
+  open(FILE, "$filename") or die "cannot open file $filename";
+  while(<FILE>) {
+        $pid = $_;
+  }
+  close(FILE);
+  kill 'USR1', $pid or die "could not kill $pid: $!";
+EOF
+
+
+SET @@global.general_log=0;
+TRUNCATE TABLE mysql.general_log;
+TRUNCATE TABLE mysql.slow_log;
+
+
+
+
+
+
+
+
+

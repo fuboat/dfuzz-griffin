@@ -1,0 +1,18 @@
+
+
+
+DESC sys.sys_config;
+
+SELECT variable, value, set_by FROM sys.sys_config;
+
+
+UPDATE sys.sys_config SET value = 128 WHERE variable = 'statement_truncate_len';
+
+SELECT variable, value, set_by FROM sys.sys_config;
+
+
+INSERT INTO sys.sys_config (variable, value) VALUES ('foo', 'bar');
+
+SELECT variable, value, set_by FROM sys.sys_config;
+
+

@@ -1,0 +1,308 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Found 2 prepared XA transactions");
+CALL mtr.add_suppression("Statement is unsafe because it is being used inside a XA transaction");
+CREATE VIEW v_processlist  as SELECT * FROM performance_schema.threads where type = 'FOREGROUND';
+
+CREATE DATABASE d1;
+CREATE DATABASE d2;
+
+CREATE TABLE d1.t (a INT) ENGINE=innodb;
+CREATE TABLE d2.t (a INT) ENGINE=innodb;
+
+connect (master_conn1, 127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+SET @@session.binlog_format= statement;
+XA START '1-stmt';
+INSERT INTO d1.t VALUES (1);
+XA END '1-stmt';
+XA PREPARE '1-stmt';
+
+
+
+
+
+
+
+connect (master_conn2, 127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+SET @@session.binlog_format= 'row';
+XA START '1-row';
+INSERT INTO d2.t VALUES (1);
+XA END '1-row';
+XA PREPARE '1-row';
+
+
+
+
+
+
+
+XA START '2';
+INSERT INTO d1.t VALUES (2);
+XA END '2';
+XA PREPARE '2';
+XA COMMIT '2';
+
+XA COMMIT '1-row';
+XA COMMIT '1-stmt';
+source include/show_binlog_events.inc;
+
+
+
+
+
+
+
+
+
+
+connect (master2, 127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+SET @@session.binlog_format= statement;
+XA START '3-stmt';
+INSERT INTO d1.t VALUES (3);
+XA END '3-stmt';
+XA PREPARE '3-stmt';
+
+
+connect (master2, 127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+SET @@session.binlog_format= 'row';
+XA START '3-row';
+INSERT INTO d2.t VALUES (4);
+XA END '3-row';
+XA PREPARE '3-row';
+
+
+
+
+
+
+
+connect (master2, 127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+XA START '4';
+SELECT * FROM d1.t;
+XA END '4';
+XA PREPARE '4';
+
+
+
+
+
+
+
+
+while($i > 0)
+{
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+   
+
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+while($i > 0)
+{
+  
+  if (`SELECT $i % 2`)
+  {
+    
+  }
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+XA RECOVER;
+XA COMMIT '3-stmt';
+XA ROLLBACK '3-row';
+
+
+
+
+
+
+
+
+
+connect (master_conn1, 127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+
+XA START '';
+INSERT INTO d1.t VALUES (4);
+XA END '';
+XA PREPARE '';
+
+
+
+
+
+
+
+
+connect (master_conn2, 127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+
+
+
+
+       INSERT INTO d1.t VALUES (64);
+
+
+
+
+
+
+
+
+
+
+connect (master_conn3, 127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+
+
+
+
+       INSERT INTO d1.t VALUES (0);
+
+
+
+
+
+
+
+
+
+
+
+
+connect (master_conn4, 127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+
+
+
+
+
+
+
+
+       INSERT INTO d1.t VALUES (0);
+
+
+
+
+
+
+
+
+
+
+
+
+       XA COMMIT '';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while($i > 0)
+{
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DELETE FROM d1.t;
+DELETE FROM d2.t;
+DROP TABLE d1.t, d2.t;
+DROP DATABASE d1;
+DROP DATABASE d2;
+DROP VIEW v_processlist;
+
+
+
+

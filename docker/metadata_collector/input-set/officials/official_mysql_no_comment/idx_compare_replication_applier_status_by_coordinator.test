@@ -1,0 +1,58 @@
+
+
+
+
+
+
+
+
+
+
+SET @old_replica_parallel_workers= @@global.replica_parallel_workers;
+SET GLOBAL replica_parallel_workers= 4;
+
+
+
+
+
+select count(*) from performance_schema.replication_applier_status_by_coordinator;
+
+select THREAD_ID
+  into @coordinator_thread_id
+  from performance_schema.replication_applier_status_by_coordinator
+  limit 1;
+
+
+select NAME from performance_schema.threads
+  where THREAD_ID = @coordinator_thread_id;
+
+
+
+set @pfs_columns = "CHANNEL_NAME, THREAD_ID, SERVICE_STATE";
+let $table = "replication_applier_status_by_coordinator";
+let $key_group = 18;
+let $target_channel_name = '';
+
+
+
+
+
+
+let $key_group = 14;
+let $id_column = THREAD_ID;
+SET @target_id = @coordinator_thread_id;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL replica_parallel_workers= @old_replica_parallel_workers;
+
+
+
+

@@ -1,0 +1,67 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @old_binlog_rows_query_log_events= @@session.binlog_rows_query_log_events;
+SET @@session.binlog_rows_query_log_events=ON;
+
+
+
+CREATE TABLE t1(a INT);
+
+
+
+
+
+SET @old_debug= @@global.debug;
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(1);
+
+
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR deleted_rows_query_ev";
+
+SET DEBUG_SYNC = "now SIGNAL go_ahead";
+
+
+
+
+SET GLOBAL debug= @old_debug;
+
+DROP TABLE t1;
+SET @@session.binlog_rows_query_log_events= @old_binlog_rows_query_log_events;
+

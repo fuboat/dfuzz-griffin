@@ -1,0 +1,43 @@
+
+
+
+
+
+
+show variables like 'collation_server';
+
+
+
+
+
+
+
+
+
+
+
+
+show variables like "%character_set_ser%";
+
+DROP TABLE IF EXISTS t1;
+
+
+CREATE TABLE `t1` ( `nid` int(11) NOT NULL default '0',
+                    `nom` char(4) default NULL,
+                    `prenom` char(4) default NULL,
+                    PRIMARY KEY  (`nid`))
+    ENGINE=ndbcluster;
+
+INSERT INTO t1 VALUES(1,"XYZ1","ABC1");
+select * from t1 order by nid;
+
+sync_slave_with_master;
+
+connection slave;
+select * from t1 order by nid;
+
+
+connection master;
+DROP TABLE t1;
+sync_slave_with_master;
+

@@ -1,0 +1,91 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT PRIMARY KEY);
+INSERT INTO t1 (a) VALUES (10),(20);
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 (a) values (30);
+UPDATE t1 set a= 1 where a= 10;
+DELETE FROM t1 WHERE a= 20;
+UPDATE t1 set a= 3 where a= 30;
+COMMIT;
+
+
+
+
+ALTER TABLE t1 add column b varchar(10) DEFAULT 'empty';
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 (a,b) values (2, 'two');
+UPDATE t1 set b= 'one' WHERE a= 1;
+UPDATE t1 set b= 'three' WHERE a=3;
+
+
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+COMMIT;
+
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

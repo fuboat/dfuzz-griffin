@@ -1,0 +1,59 @@
+
+
+
+
+show grants;
+
+create user 'pfs_user_5'@localhost;
+grant usage on *.* to 'pfs_user_5'@localhost with GRANT OPTION;
+
+
+
+grant SELECT(thread_id, event_id) on performance_schema.events_waits_current
+  to 'pfs_user_5'@localhost;
+
+grant UPDATE(enabled) on performance_schema.setup_instruments
+  to 'pfs_user_5'@localhost;
+
+flush privileges;
+
+connect (con1, localhost, pfs_user_5, , );
+
+
+
+
+
+
+
+select thread_id from performance_schema.events_waits_current;
+
+select thread_id, event_id from performance_schema.events_waits_current;
+
+update performance_schema.setup_instruments set enabled='YES';
+
+
+
+
+
+
+select event_name from performance_schema.events_waits_current;
+
+
+select thread_id, event_id, event_name
+  from performance_schema.events_waits_current;
+
+
+update performance_schema.setup_instruments set name='illegal';
+
+
+update performance_schema.setup_instruments set timed='NO';
+
+
+
+
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'pfs_user_5'@localhost;
+DROP USER 'pfs_user_5'@localhost;
+flush privileges;
+UPDATE performance_schema.setup_instruments SET enabled = 'YES', timed = 'YES';
+

@@ -1,0 +1,21 @@
+
+
+
+
+
+update performance_schema.setup_instruments
+  set enabled='NO' where name='wait/lock/table/sql/handler';
+
+
+update performance_schema.setup_consumers
+  set enabled='NO' where name='thread_instrumentation';
+
+
+
+
+delete from performance_schema.setup_objects
+  where object_name='t2';
+
+
+
+

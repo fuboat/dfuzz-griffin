@@ -1,0 +1,156 @@
+
+CALL mtr.add_suppression("Incorrect information in file");
+
+if (`select @@log_bin`)
+{
+  die This test is designed to run with 
+}
+
+CREATE TABLE t1(a int primary key, b varchar(255), c int) engine=ndb;
+
+select * from t1;
+insert into t1 values (1, "row 1", 2);
+
+connect(con1, localhost, root,,);
+connect(con2, localhost, root,,);
+connect(con3, localhost, root,,);
+
+connection con1;
+select * from t1;
+connection con2;
+select * from t1;
+connection con3;
+select * from t1;
+
+
+
+
+
+
+let $counter = 500;
+
+
+while($mysql_errno != 1296)
+{
+  sleep 1;
+  
+  select * from t1;
+  if (!$counter)
+    {
+      die Timeout while waiting for MySQL Server to disconnect from cluster;
+    }
+    dec $counter;
+}
+
+
+
+
+connection con1;
+
+select * from t1;
+
+connection con2;
+
+select * from t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection default;
+
+
+
+
+connection con1;
+select a,b,c from t1;
+
+connection con2;
+select * from t1;
+
+connection con3;
+select * from t1;
+
+
+
+
+source include/ndb_not_readonly.inc;
+
+
+insert into t1 values (2, "row 1", 37);
+
+
+drop table t1;
+
+
+
+
+
+connection default;
+create table t1(a int, b varchar(10), c date) engine=ndb;
+delimiter //;
+CREATE TRIGGER trg1 BEFORE UPDATE ON t1 FOR EACH ROW BEGIN
+   SET new.c = '1901-01-01 01:01:01';
+End //
+delimiter ;//
+
+insert into t1 values (1, "row 1", NULL),(2, "row 2", NULL);
+select * from t1 order by a;
+
+create table t2(a int, b varchar(10), c date) engine=myisam;
+delimiter //;
+CREATE TRIGGER trg2 BEFORE UPDATE ON t2 FOR EACH ROW BEGIN
+   SET new.c = '1901-01-01 01:01:01';
+End //
+delimiter ;//
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection default;
+
+
+
+create table t1(a int, b varchar(10), c date) engine=ndb;
+delimiter //;
+CREATE TRIGGER trg1 BEFORE UPDATE ON t1 FOR EACH ROW BEGIN
+   SET new.c = '1902-02-02 02:02:02';
+End //
+delimiter ;//
+
+insert into t1 values (1, "row 1", NULL),(2, "row 2", NULL);
+select * from t1 order by a;
+
+
+
+create table t2(a int, b varchar(10), c date) engine=myisam;
+drop table t2;
+create table t2(a int, b varchar(10), c date) engine=myisam;
+delimiter //;
+CREATE TRIGGER trg2 BEFORE UPDATE ON t2 FOR EACH ROW BEGIN
+   SET new.c = '1901-01-01 01:01:01';
+End //
+delimiter ;//
+
+
+drop table t1, t2;
+

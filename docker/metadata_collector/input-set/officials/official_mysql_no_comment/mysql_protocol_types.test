@@ -1,0 +1,163 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TRUNCATE TABLE mysql.general_log;
+
+
+
+SET @old_log_output=    @@global.log_output;
+SET @old_general_log=         @@global.general_log;
+SET @old_general_log_file=    @@global.general_log_file;
+
+let $general_file_on = $MYSQLTEST_VARDIR/log/general_connection_protocols.log;
+
+eval SET GLOBAL general_log_file = '$general_file_on';
+SET GLOBAL log_output =       'FILE,TABLE';
+SET GLOBAL general_log=       'ON';
+
+
+
+CREATE USER 'user_tcp'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON *.* TO 'user_tcp'@'127.0.0.1';
+CREATE USER 'user_ssl'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON *.* TO 'user_ssl'@'127.0.0.1';
+
+
+
+connect(socket_con1,localhost,root);
+
+connection default;
+disconnect socket_con1;
+
+
+connect(socket_con2,localhost,root,,,$MASTER_MYPORT);
+
+connection default;
+disconnect socket_con2;
+
+
+connect(socket_con3,localhost,root,,,,$MASTER_MYSOCK);
+
+connection default;
+disconnect socket_con3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(tcp_con1,127.0.0.1,user_tcp);
+
+connection default;
+disconnect tcp_con1;
+
+
+connect(tcp_con2,127.0.0.1,user_tcp,,,,$MASTER_MYSOCK);
+
+connection default;
+disconnect tcp_con2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(ssl_con2,127.0.0.1,user_ssl,,,,,SSL);
+
+connection default;
+disconnect ssl_con2;
+
+
+
+connect(ssl_con3,127.0.0.1,user_tcp,,,$MASTER_MYPORT,,SSL);
+
+connection default;
+disconnect ssl_con3;
+
+
+
+connect(ssl_con4,127.0.0.1,user_ssl,,,$MASTER_MYPORT,$MASTER_MYSOCK,SSL);
+
+connection default;
+disconnect ssl_con4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE test_log (argument TEXT);
+
+eval LOAD DATA LOCAL INFILE '$general_file_on'
+INTO TABLE test_log FIELDS TERMINATED BY '\n' LINES TERMINATED BY '\n';
+
+
+
+SELECT argument FROM mysql.general_log where command_type='connect' and user_host not like '%mysql.session%';
+
+
+
+DROP table test_log;
+
+SET GLOBAL general_log_file=  @old_general_log_file;
+SET GLOBAL general_log=       @old_general_log;
+SET GLOBAL log_output=        @old_log_output;
+
+
+
+DROP USER 'user_tcp'@'127.0.0.1', 'user_ssl'@'127.0.0.1';
+TRUNCATE TABLE mysql.general_log;
+

@@ -1,0 +1,53 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t(i INT, d DATE, c VARCHAR(60) CHARSET latin1) ENGINE=innodb;
+
+set @@cte_max_recursion_depth = 100000;
+INSERT INTO t
+   WITH RECURSIVE cte AS (
+      SELECT 0 AS i, '2022-04-30' AS d, 'abracadabra' as c
+      UNION
+      SELECT 1 AS i, '2022-04-30' AS d, 'rabarbra' as c
+      UNION
+      SELECT i+2, d, c FROM cte
+      WHERE i+2 < 65536
+   )
+   SELECT i,d,c FROM cte;
+
+set @@cte_max_recursion_depth = default;
+
+
+INSERT INTO t select i, d, c FROM  t;
+
+SELECT COUNT(*) FROM t;
+
+let $query = SELECT COUNT(*) FROM (SELECT i,d,c FROM t INTERSECT SELECT i,d,c FROM t) derived;
+
+let $query = SELECT COUNT(*) FROM (SELECT i,d,c FROM t EXCEPT SELECT i,d,c FROM t) derived;
+
+
+DROP TABLE t;
+

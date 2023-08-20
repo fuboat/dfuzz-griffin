@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.version_comment);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.version_comment=1;
+
+
+SELECT COUNT(@@GLOBAL.version_comment);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.version_comment = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='version_comment';
+
+
+
+SELECT COUNT(@@GLOBAL.version_comment);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='version_comment';
+
+
+
+
+
+
+
+
+
+SELECT @@version_comment = @@GLOBAL.version_comment;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@version_comment);
+
+
+
+SELECT COUNT(@@local.version_comment);
+
+
+
+SELECT COUNT(@@SESSION.version_comment);
+
+
+SELECT COUNT(@@GLOBAL.version_comment);
+
+
+
+SELECT version_comment;
+
+
+

@@ -1,0 +1,168 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+echo 
+Mysqlx.Prepare.Prepare {
+  stmt_id: 1
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 1"
+    }
+  }
+}
+echo 
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+}
+echo 
+
+echo 
+
+
+
+echo 
+Mysqlx.Prepare.Prepare {
+  stmt_id: 2
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 2"
+    }
+  }
+}
+echo 
+Mysqlx.Prepare.Execute {
+  stmt_id: 2
+}
+echo 
+Mysqlx.Cursor.Open {
+  cursor_id: 2
+  stmt {
+    type: PREPARE_EXECUTE
+    prepare_execute {
+      stmt_id: 2
+    }
+  }
+}
+echo 
+
+echo 
+
+echo 
+
+
+
+echo 
+Mysqlx.Prepare.Prepare {
+  stmt_id: 3
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 3"
+    }
+  }
+}
+echo 
+Mysqlx.Prepare.Prepare {
+  stmt_id: 4
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 4"
+    }
+  }
+}
+echo 
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+}
+echo 
+Mysqlx.Prepare.Execute {
+  stmt_id: 4
+}
+echo 
+
+echo 
+
+echo 
+
+echo 
+
+
+
+echo 
+Mysqlx.Prepare.Prepare {
+  stmt_id: 5
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 5"
+    }
+  }
+}
+echo 
+Mysqlx.Prepare.Prepare {
+  stmt_id: 6
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 6"
+    }
+  }
+}
+echo 
+Mysqlx.Prepare.Execute {
+  stmt_id: 5
+}
+echo 
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 5
+}
+echo 
+Mysqlx.Prepare.Execute {
+  stmt_id: 6
+}
+echo 
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 6
+}
+echo 
+
+echo 
+
+echo 
+
+echo 
+
+echo 
+
+echo 
+
+
+EOF
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+
+
+

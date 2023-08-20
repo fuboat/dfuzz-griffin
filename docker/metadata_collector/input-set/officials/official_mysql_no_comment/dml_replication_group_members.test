@@ -1,0 +1,36 @@
+
+
+
+SELECT * FROM performance_schema.replication_group_members
+  LIMIT 1;
+
+SELECT * FROM performance_schema.replication_group_members
+  WHERE channel_name='FOO';
+
+
+
+INSERT INTO performance_schema.replication_group_members
+  SET channel_name='FOO', member_id=1;
+
+
+UPDATE performance_schema.replication_group_members
+  SET member_id=12;
+
+
+UPDATE performance_schema.replication_group_members
+  SET member_id=12 WHERE channel_name LIKE "FOO";
+
+
+DELETE FROM performance_schema.replication_group_members
+  WHERE member_id=1;
+
+
+DELETE FROM performance_schema.replication_group_members;
+
+
+LOCK TABLES performance_schema.replication_group_members READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.replication_group_members WRITE;
+UNLOCK TABLES;

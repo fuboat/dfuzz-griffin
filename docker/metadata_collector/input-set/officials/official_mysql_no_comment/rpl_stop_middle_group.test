@@ -1,0 +1,173 @@
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+
+create table tm (a int auto_increment primary key) engine=myisam;
+create table ti (a int auto_increment primary key) engine=innodb;
+
+sync_slave_with_master;
+set @@global.debug="+d,stop_replica_middle_group";
+
+connection master;
+
+begin;
+insert into ti set a=null;
+insert into tm set a=null; 
+commit;
+
+connection slave;
+call mtr.add_suppression("Slave SQL.*Request to stop slave SQL Thread received while applying a group that has non-transactional changes; waiting for completion of the group");
+call mtr.add_suppression("Slave SQL.*Slave SQL Thread stopped with incomplete event group having non-transactional changes");
+call mtr.add_suppression("Slave SQL.*The slave coordinator and worker threads are stopped.*");
+
+
+
+
+source include/wait_for_slave_sql_to_stop.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set @@global.debug="-d,stop_replica_middle_group";
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/start_slave.inc;
+
+connection master;
+
+truncate table tm; 
+truncate table ti;
+
+
+sync_slave_with_master;
+
+set @@global.debug="+d,stop_replica_middle_group";
+set @@global.debug="+d,incomplete_group_in_relay_log";
+
+connection master;
+
+begin;
+insert into ti set a=null;
+insert into tm set a=null;
+commit;
+
+connection slave;
+
+
+
+
+let $slave_sql_errno= 13117,1756; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set @@global.debug="-d,stop_replica_middle_group";
+set @@global.debug="-d,incomplete_group_in_relay_log";
+
+
+
+
+
+
+
+truncate table tm;
+source include/start_slave.inc;
+
+connection master;
+
+
+sync_slave_with_master;
+set @@global.debug="+d,stop_replica_middle_group";
+set @@global.debug="+d,incomplete_group_in_relay_log";
+
+connection master;
+update tm as t1, ti as t2 set t1.a=t1.a * 2, t2.a=t2.a * 2;
+
+connection slave;
+
+
+
+
+
+
+let $slave_sql_errno= 13117,1756; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set @@global.debug="-d,stop_replica_middle_group";
+set @@global.debug="-d,incomplete_group_in_relay_log";
+
+
+
+
+
+
+
+
+
+connection master;
+drop table tm, ti;
+

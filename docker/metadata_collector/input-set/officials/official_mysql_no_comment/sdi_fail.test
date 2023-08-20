@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+call mtr.add_suppression("sdi_delete failed: tablespace_id:");
+call mtr.add_suppression("Cannot save table statistics for table");
+call mtr.add_suppression("\\[Error\\] \\[[^]]*\\] \\[[^]]*\\] Couldn't insert entry in ddl log for ddl.");
+
+
+create table t1(c1 int primary key, c2 char(1), c3 int unsigned);
+show create table t1;
+
+SET DEBUG='+d,ib_create_table_fail_too_many_trx';
+
+
+ALTER TABLE t1 ADD INDEX (c2), ADD INDEX (c3);
+
+SET DEBUG='-d,ib_create_table_fail_too_many_trx';
+
+drop table t1;
+

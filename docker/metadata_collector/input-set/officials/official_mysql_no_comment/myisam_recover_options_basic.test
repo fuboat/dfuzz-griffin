@@ -1,0 +1,20 @@
+
+
+
+select @@global.myisam_recover_options;
+
+select @@session.myisam_recover_options;
+show global variables like 'myisam_recover_options';
+show session variables like 'myisam_recover_options';
+
+select * from performance_schema.global_variables where variable_name='myisam_recover_options';
+select * from performance_schema.session_variables where variable_name='myisam_recover_options';
+
+
+
+
+
+
+set global myisam_recover_options=1;
+
+set session myisam_recover_options=1;

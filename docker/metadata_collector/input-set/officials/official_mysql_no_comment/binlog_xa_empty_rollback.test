@@ -1,0 +1,385 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT= 'AUTOMATIC';
+
+
+
+XA START 'trx';
+XA END 'trx';
+
+
+
+XA ROLLBACK 'trx';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT= 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:1';
+
+
+
+XA START 'trx';
+XA END 'trx';
+
+
+
+XA ROLLBACK 'trx';
+SET @@SESSION.GTID_NEXT= 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT= 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:2';
+
+
+
+XA START 'trx';
+XA END 'trx';
+
+
+
+XA COMMIT 'trx' ONE PHASE;
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT= 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:3';
+
+
+
+XA START 'trx';
+XA END 'trx';
+
+
+
+XA ROLLBACK 'trx';
+SET @@SESSION.GTID_NEXT= 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT= 'AUTOMATIC';
+
+
+
+XA START 'trx';
+XA END 'trx';
+
+
+
+XA COMMIT 'trx' ONE PHASE;
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT= 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:4';
+
+
+
+XA START 'trx';
+XA END 'trx';
+
+
+
+XA ROLLBACK 'trx';
+SET @@SESSION.GTID_NEXT= 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT= 'AUTOMATIC';
+
+
+
+XA START 'trx';
+XA END 'trx';
+
+
+
+XA PREPARE 'trx';
+XA COMMIT 'trx';
+
+
+
+
+
+
+SET @@SESSION.GTID_NEXT= 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:5';
+
+
+
+XA START 'trx';
+XA END 'trx';
+
+
+
+XA ROLLBACK 'trx';
+SET @@SESSION.GTID_NEXT= 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (a INT);
+
+
+
+
+SET @@SESSION.GTID_NEXT= 'AUTOMATIC';
+
+
+
+
+XA START 'trx';
+
+
+
+
+INSERT INTO t VALUES (1), (2), (3);
+
+
+
+
+XA END 'trx';
+
+
+
+
+XA PREPARE 'trx';
+
+
+
+
+XA ROLLBACK 'trx';
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT @@session.binlog_transaction_compression`)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+DROP TABLE t;

@@ -1,0 +1,131 @@
+
+
+
+call mtr.add_suppression("\\[Error\\] .*MY-\\d+.* Encryption can't find master key, please check the keyring plugin is loaded.");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Can't set undo log tablespace to be encrypted.");
+
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Can't rotate encryption on undo tablespace");
+
+
+let $MYSQLD_BASEDIR= `select @@basedir`;
+let $START_PAGE_SIZE= `select @@innodb_page_size`;
+let $LOG_CAPACITY= `select @@innodb_redo_log_capacity`;
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR = $MYSQL_TMP_DIR/datadir/data;
+
+
+let $MYSQLD_UNDO_DATADIR = $MYSQL_TMP_DIR/innodb_undo_data_dir;
+
+
+let $MYSQLD_HOME_DATA_DIR = $MYSQL_TMP_DIR/innodb_data_home_dir;
+
+let BOOTSTRAP_SQL=$MYSQL_TMP_DIR/boot.sql;
+
+
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test;
+EOF
+
+
+
+
+
+
+
+
+let NEW_CMD = $MYSQLD 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let NEW_CMD = $MYSQLD 
+
+
+
+
+
+let SEARCH_FILE= $MYSQLD_UNDO_DATADIR/undo_001;
+let SEARCH_PATTERN= lCC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval INSTALL PLUGIN keyring_file SONAME '$KEYRING_PLUGIN';
+
+SET GLOBAL innodb_undo_log_encrypt = ON;
+
+CREATE TABLE tab1(c1 INT, c2 VARCHAR(30));
+START TRANSACTION;
+INSERT INTO tab1 VALUES (100,REPEAT('a',5)),(200,REPEAT('b',5));
+SELECT * FROM tab1;
+COMMIT;
+SET GLOBAL innodb_undo_log_encrypt = OFF;
+START TRANSACTION;
+INSERT INTO tab1 VALUES (300,REPEAT('a',5)),(400,REPEAT('b',5));
+COMMIT;
+SELECT * FROM tab1;
+
+
+UNINSTALL PLUGIN keyring_file;
+
+
+DROP TABLE tab1;
+
+
+
+
+
+let SEARCH_FILE= $MYSQLD_UNDO_DATADIR/undo_001;
+let SEARCH_PATTERN= lCC;
+
+
+let SEARCH_FILE= $MYSQLD_UNDO_DATADIR/undo_002;
+let SEARCH_PATTERN= lCC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

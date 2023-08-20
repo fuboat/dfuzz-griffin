@@ -1,0 +1,110 @@
+
+
+
+
+
+
+call mtr.add_suppression("option 'mysqlx-port-open-timeout': value -1 adjusted to 0");
+call mtr.add_suppression("option 'mysqlx-port-open-timeout': unsigned value 10000 adjusted to 120");
+call mtr.add_suppression("option 'mysqlx-port-open-timeout': unsigned value 2147483648 adjusted to 120");
+call mtr.add_suppression("option 'mysqlx-port-open-timeout': unsigned value 1024 adjusted to 120");
+call mtr.add_suppression("Parsing options for plugin 'mysqlx' failed");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.Mysqlx_port_open_timeout=1;
+
+
+SET @@GLOBAL.Mysqlx_port_open_timeout="1.0.1.0";
+
+
+SELECT COUNT(@@local.Mysqlx_port_open_timeout);
+
+
+SELECT COUNT(@@SESSION.Mysqlx_port_open_timeout);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.Mysqlx_port_open_timeout=1;
+
+
+SET @@GLOBAL.Mysqlx_port_open_timeout="1.0.1.0";
+
+
+SELECT COUNT(@@local.Mysqlx_port_open_timeout);
+
+
+SELECT COUNT(@@SESSION.Mysqlx_port_open_timeout);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

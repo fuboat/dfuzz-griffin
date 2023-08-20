@@ -1,0 +1,45 @@
+
+
+
+
+
+let $table = "events_waits_summary_by_instance";
+let $target_name = wait/synch/mutex/mysys/THR_LOCK::mutex;
+let $name_column = EVENT_NAME;
+
+
+
+
+
+
+
+
+eval SELECT object_instance_begin INTO @object_instance_begin
+  FROM performance_schema.events_waits_summary_by_instance
+  WHERE event_name = '$target_name' LIMIT 1;
+
+
+
+let $key_group = 12;
+
+
+
+
+let $key_group = 13;
+
+let $target_name = wait/synch/mutex/mysys/THR_LOCK::mutex;
+
+
+let $target_name = wait/synch/cond/sql/COND_thd_list;
+
+
+let $target_name = wait/synch/prlock/sql/MDL_lock::rwlock;
+
+
+let $target_name = wait/io/socket/sql/client_connection;
+
+
+let $target_name = wait/io/file/mysys/charset;
+
+
+

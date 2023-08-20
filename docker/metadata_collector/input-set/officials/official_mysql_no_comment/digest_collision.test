@@ -1,0 +1,74 @@
+
+
+
+
+SET sql_mode = concat ( @@sql_mode, ',PIPES_AS_CONCAT' );
+
+
+
+CREATE TABLE t1 ( a VARCHAR(10) );
+
+
+
+
+
+SET @query_term = 'SELECT * FROM test.t1 WHERE a = "digest_collision.test"';
+SET @a_union_branch = ' UNION ' || @query_term;
+SET @tail1 = 'UNION SELECT 1';
+SET @tail2 = 'UNION SELECT 2';
+
+SELECT character_maximum_length INTO @max_pattern_length
+FROM information_schema.columns
+WHERE table_name = 'rewrite_rules'
+AND column_name = 'pattern';
+
+SET @no_unions_that_fit =
+  floor(
+    ( @max_pattern_length - char_length(@query_term) - char_length(@tail1) ) /
+    char_length(@a_union_branch));
+
+SELECT @query_term, @a_union_branch, @max_pattern_length, @no_unions_that_fit;
+
+SET @pattern1 = @query_term || repeat( @a_union_branch, @no_unions_that_fit);
+
+SET @pattern2 = concat ( @pattern1, @tail1 );
+
+SET @nonmatching_query = concat ( @pattern1, @tail2 );
+
+INSERT INTO query_rewrite.rewrite_rules ( pattern, replacement  )
+VALUES ( @pattern1, 'SELECT "Rewrite rule 
+       ( @pattern2, 'SELECT "Rewrite rule 
+
+CALL query_rewrite.flush_rewrite_rules();
+
+SELECT group_concat(replacement) =
+  'SELECT "Rewrite rule 
+AS digests_indeed_collide
+FROM query_rewrite.rewrite_rules
+GROUP BY pattern_digest;
+
+SELECT char_length(pattern) FROM query_rewrite.rewrite_rules;
+
+PREPARE pattern1_stmt FROM @pattern1;
+EXECUTE pattern1_stmt;
+
+PREPARE pattern2_stmt FROM @pattern2;
+EXECUTE pattern2_stmt;
+
+SET @@global.rewriter_verbose = 2;
+
+PREPARE nonmatching_stmt FROM @nonmatching_query;
+EXECUTE nonmatching_stmt;
+
+SET @@global.rewriter_verbose = DEFAULT;
+
+
+
+SELECT search_error_log( '[Note]', '%Plugin Rewriter reported: ''Statement "SELECT * FROM test.t1 ' ||
+                           'WHERE a = "digest_collision.test"%' );
+
+DROP TABLE t1;
+
+
+
+SET sql_mode = DEFAULT;

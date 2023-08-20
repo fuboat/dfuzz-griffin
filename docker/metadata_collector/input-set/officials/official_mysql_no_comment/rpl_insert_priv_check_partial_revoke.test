@@ -1,0 +1,96 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@session.sql_log_bin = OFF;
+CREATE TABLE t(c INT);
+SET @@session.sql_log_bin = ON;
+INSERT INTO t VALUES(10);
+
+
+
+
+
+
+SET GLOBAL partial_revokes = ON;
+
+CALL mtr.add_suppression(".*command denied to user.");
+CALL mtr.add_suppression(".*The slave coordinator and worker threads are stopped.*");
+CREATE TABLE t(c INT);
+
+
+GRANT INSERT ON *.* TO 'u1'@'localhost';
+
+SHOW GRANTS FOR 'u1'@'localhost';
+
+
+START SLAVE;
+
+
+
+
+STOP SLAVE;
+
+
+
+START SLAVE;
+
+
+
+REVOKE INSERT ON *.* FROM 'u1'@'localhost';
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+SET @@session.sql_log_bin = OFF;
+DROP TABLE t;
+SET @@session.sql_log_bin = ON;
+
+
+

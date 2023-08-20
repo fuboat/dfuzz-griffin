@@ -1,0 +1,572 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP SCHEMA IF EXISTS xtest;
+CREATE SCHEMA xtest;
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: OBJECT object {
+        fld {
+          key: "_id"
+          value {
+            type: LITERAL literal { type: V_OCTETS v_octets {value:"1"} }
+          }
+        }
+        fld {
+          key: "first"
+          value { type: LITERAL literal { type: V_OCTETS v_octets {value:"ten"} } }
+        }
+        fld {
+          key: "second"
+          value { type: LITERAL literal { type: V_OCTETS v_octets {value:"twenty"} } }
+        }
+        fld {
+          key: "third"
+          value { type: LITERAL literal { type: V_OCTETS v_octets {value:"thirty"} } }
+        }
+        fld {
+          key: "units"
+          value {
+            type: ARRAY array {
+              value {type: LITERAL literal { type: V_SINT v_signed_int: 1 } }
+              value {type: LITERAL literal { type: V_SINT v_signed_int: 2 } }
+              value {type: LITERAL literal { type: V_SINT v_signed_int: 3 } }
+              value {type: LITERAL literal { type: V_SINT v_signed_int: 4 } }
+              value {type: LITERAL literal { type: V_SINT v_signed_int: 5 } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+SELECT doc FROM xtest.xcoll;
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: OBJECT object {
+        fld {
+          key: "_id"
+          value {
+            type: LITERAL literal { type: V_OCTETS v_octets {value:"2"} }
+          }
+        }
+        fld {
+          key: "first"
+          value { type: LITERAL literal { type: V_STRING v_string {value: "ten again" } } }
+        }
+        fld {
+          key: "second"
+          value { type: LITERAL literal  { type: V_STRING v_string {value: "twenty again" } } }
+        }
+        fld {
+          key: "third"
+          value { type: LITERAL literal  { type: V_STRING v_string {value: "thirty again" } } }
+        }
+        fld {
+          key: "units"
+          value {
+            type: ARRAY array {
+              value {type: LITERAL literal { type: V_SINT v_signed_int: 1 } }
+              value {type: LITERAL literal { type: V_UINT v_unsigned_int: 2 } }
+              value {type: LITERAL literal { type: V_DOUBLE v_double: 3.13 } }
+              value {type: LITERAL literal { type: V_FLOAT v_float: 4.34 } }
+              value {type: LITERAL literal { type: V_BOOL v_bool: true } }
+              value {type: LITERAL literal { type: V_NULL } }
+              value {type: LITERAL literal { type: V_STRING v_string{ value: "extrainfo" } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+SELECT doc FROM xtest.xcoll;
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  projection {
+    source {
+      type: OBJECT object {
+        fld {
+          key: "dozens"
+          value {
+            type: ARRAY array {
+              value { type: IDENT identifier { document_path { type: MEMBER value: "first" } } }
+              value { type: IDENT identifier { document_path { type: MEMBER value: "second" } } }
+              value { type: IDENT identifier { document_path { type: MEMBER value: "third" } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  projection {
+    source {
+      type: OBJECT object {
+        fld {
+          key: "UnitArray"
+          value {
+            type: ARRAY array {
+              value { type: IDENT identifier { document_path { type: MEMBER value: "units" } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  projection {
+    source {
+      type: OBJECT object {
+        fld {
+          key: "UnitArray"
+          value {
+            type: ARRAY array {
+              value { type: IDENT identifier { document_path { type: MEMBER value: "notavailable" } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  projection {
+    alias: "dozens"
+    source {
+      type: ARRAY array {
+        value { type: IDENT identifier { document_path { type: MEMBER value: "first" } } }
+        value { type: IDENT identifier { document_path { type: MEMBER value: "second" } } }
+        value { type: IDENT identifier { document_path { type: MEMBER value: "third" } } }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  projection {
+  	 alias: "UnitArray"
+    source {
+      type: ARRAY array {
+      value { type: IDENT identifier { document_path { type: MEMBER value: "units" } } }
+          }
+      }
+   }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  projection {
+  	 alias: "UnitArray_Null"
+    source {
+      type: ARRAY array {
+      value { type: IDENT identifier { document_path { type: MEMBER value: "notavailable" } } }
+          }
+      }
+   }
+}
+
+
+
+use xtest;
+select doc from xcoll;
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  projection {
+    alias: "numbers"
+    source {
+      type: ARRAY array {
+        value { type: IDENT identifier { document_path { type: MEMBER value: "first" } } }
+        value {
+          type: ARRAY array {
+            value {
+              type: IDENT identifier {
+                document_path { type: MEMBER value: "units" }
+                document_path { type: ARRAY_INDEX index: 0 }
+              }
+            }
+            value {
+              type: IDENT identifier {
+                document_path { type: MEMBER value: "units" }
+                document_path { type: ARRAY_INDEX index: 2 }
+              }
+            }
+          }
+        }
+        value { type: IDENT identifier { document_path { type: MEMBER value: "second" } } }
+      }
+    }
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  projection {
+    alias: "Array_SubArray_Null"
+    source {
+      type: ARRAY array {
+        value {
+          type: ARRAY array {
+            value {
+              type: IDENT identifier {
+                document_path { type: MEMBER value: "units" }
+                document_path { type: ARRAY_INDEX index: 1 }
+              }
+            }
+            value {
+              type: IDENT identifier {
+                document_path { type: MEMBER value: "units" }
+                document_path { type: ARRAY_INDEX index: 5 }
+              }
+            }
+          }
+        }
+        value {
+          type: ARRAY array {
+            value {
+              type: IDENT identifier {
+                document_path { type: MEMBER value: "units" }
+                document_path { type: ARRAY_INDEX index: 2 }
+              }
+            }
+            value {
+              type: IDENT identifier {
+                document_path { type: MEMBER value: "units" }
+                document_path { type: ARRAY_INDEX index: 5 }
+              }
+            }
+          }
+        }
+        value {
+          type: ARRAY array {
+            value {
+              type: IDENT identifier {
+                document_path { type: MEMBER value: "units" }
+                document_path { type: ARRAY_INDEX index: 3 }
+              }
+            }
+            value {
+              type: IDENT identifier {
+                document_path { type: MEMBER value: "units" }
+                document_path { type: ARRAY_INDEX index: 5 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  operation {
+    source {
+      document_path { type: MEMBER value: "dozens" }
+    }
+    operation: ITEM_SET
+    value {
+      type: ARRAY array {
+        value { type: IDENT identifier { document_path { type: MEMBER value: "first" } } }
+        value { type: IDENT identifier { document_path { type: MEMBER value: "second" } } }
+        value { type: IDENT identifier { document_path { type: MEMBER value: "third" } } }
+      }
+    }
+  }
+}
+
+
+
+
+SELECT doc FROM xtest.xcoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  operation {
+    source {
+      document_path { type: MEMBER value: "NewArray" }
+    }
+    operation: ITEM_SET
+    value {
+      type: ARRAY array {
+        value { type: IDENT identifier { document_path { type: MEMBER value: "units" } } }
+        value { type: IDENT identifier { document_path { type: MEMBER value: "dozens" } } }
+        value { type: IDENT identifier { document_path { type: MEMBER value: "first" } } }
+      }
+    }
+  }
+}
+
+
+
+
+SELECT doc FROM xtest.xcoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  operation {
+    source {
+      document_path { type: MEMBER value: "second" }
+    }
+    operation: ITEM_REPLACE
+    value {
+      type: ARRAY array {
+        value { type: IDENT identifier { document_path { type: MEMBER value: "units" } } }
+        value { type: IDENT identifier { document_path { type: MEMBER value: "dozens" } } }
+        value { type: IDENT identifier { document_path { type: MEMBER value: "first" } } }
+      }
+    }
+  }
+}
+
+
+
+
+SELECT doc FROM xtest.xcoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  operation {
+    source {
+      document_path { type: MEMBER value: "second" }
+    }
+    operation: ARRAY_APPEND
+    value {
+      type: ARRAY array {
+        value { type: IDENT identifier { document_path { type: MEMBER value: "units" } } }
+      }
+    }
+  }
+}
+
+
+
+
+SELECT doc FROM xtest.xcoll;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+   criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS
+          v_octets {value:"2"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path { type: MEMBER value: "second" }
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value {
+      type: ARRAY array {
+        value { type: IDENT identifier { document_path { type: MEMBER value: "units" } } }
+      }
+    }
+  }
+}
+
+
+
+
+SELECT doc FROM xtest.xcoll;
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xcoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  projection {
+    source {
+      type: ARRAY array { }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+drop schema if exists xtest;
+
+EOF
+
+
+
+
+
+

@@ -1,0 +1,74 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_ca);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.admin_ssl_ca=1;
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_ca);
+
+
+
+
+
+
+
+
+
+
+SELECT VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='admin_ssl_ca';
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_ca);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='admin_ssl_ca';
+
+
+
+
+
+
+
+
+SELECT @@admin_ssl_ca = @@GLOBAL.admin_ssl_ca;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@admin_ssl_ca);
+
+
+
+SELECT COUNT(@@local.admin_ssl_ca);
+
+
+
+SELECT COUNT(@@SESSION.admin_ssl_ca);
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_ca);
+
+
+
+SET admin_ssl_ca = @@GLOBAL.admin_ssl_ca;
+

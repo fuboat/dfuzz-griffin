@@ -1,0 +1,24 @@
+
+
+
+let $select_column = COUNT_STAR;
+let $table = performance_schema.events_stages_summary_by_host_by_event_name;
+
+create user foo@localhost;
+grant ALL on *.* to foo@localhost;
+connect(con, localhost, foo,,);
+
+
+
+
+
+let $column_count = 2;
+let $col1 = HOST;
+let $col2 = EVENT_NAME;
+let $col1_act = "localhost";
+let $col2_act = "stage/sql/executing";
+
+
+
+
+drop user foo@localhost;

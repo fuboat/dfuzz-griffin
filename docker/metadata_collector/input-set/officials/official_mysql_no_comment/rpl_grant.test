@@ -1,0 +1,263 @@
+
+
+
+let $rpl_privilege_checks_user_grant_option = 1;
+source include/set_privilege_checks_user_as_system_user.inc;
+source include/master-slave.inc;
+
+
+connection master;
+
+CREATE USER dummy@localhost;
+CREATE USER dummy1@localhost, dummy2@localhost;
+
+SELECT user, host FROM mysql.user WHERE user like 'dummy%';
+SELECT COUNT(*) FROM mysql.user WHERE user like 'dummy%';
+
+
+SELECT user,host FROM mysql.user WHERE user like 'dummy%';
+SELECT COUNT(*) FROM mysql.user WHERE user like 'dummy%';
+
+
+connection master;
+
+
+error ER_CANNOT_USER;
+DROP USER nonexisting@localhost;
+
+
+error ER_CANNOT_USER;
+DROP USER nonexisting@localhost, dummy@localhost;
+
+
+DROP USER dummy@localhost, dummy1@localhost, dummy2@localhost;
+
+SELECT user, host FROM mysql.user WHERE user like 'dummy%';
+SELECT COUNT(*) FROM mysql.user WHERE user like 'dummy%';
+
+
+SELECT user,host FROM mysql.user WHERE user like 'dummy%';
+SELECT COUNT(*) FROM mysql.user WHERE user like 'dummy%';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 ( c1 INT, c2 INT, c3 INT );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DELIMITER |;
+CREATE PROCEDURE b54866_p() BEGIN SELECT 1; END|
+CREATE FUNCTION b54866_f() RETURNS INT BEGIN RETURN 1; END|
+DELIMITER ;|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+REVOKE EXECUTE ON PROCEDURE b54866_p FROM 'fake_user'@'localhost';
+
+REVOKE EXECUTE ON FUNCTION b54866_f FROM 'fake_user'@'localhost';
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'fake_user'@'localhost';
+
+
+
+
+
+
+DROP PROCEDURE b54866_p;
+DROP FUNCTION b54866_f;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER foo IDENTIFIED WITH 'my_plugin';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+  use strict;
+  my $outf= $ENV{'OUTF'} or die "OUTF not set";
+  open(FILE, "$outf") or die("Unable to open $outf: $!\n");
+  my $count = () = grep(/create user 'foo'/gi,<FILE>);
+  print "- Occurrences: $count\n";
+  close(FILE);
+EOF
+
+
+
+

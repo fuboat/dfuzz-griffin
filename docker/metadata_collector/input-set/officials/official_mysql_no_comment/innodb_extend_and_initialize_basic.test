@@ -1,0 +1,158 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* ignoring option '
+
+
+
+
+
+
+
+
+
+SET @start_global_value = @@global.innodb_extend_and_initialize;
+
+
+SET @start_session_value = @@session.innodb_extend_and_initialize;
+
+
+
+
+
+SELECT @@global.innodb_extend_and_initialize;
+
+
+
+
+
+SET @@global.innodb_extend_and_initialize = DEFAULT;
+SELECT @@global.innodb_extend_and_initialize;
+
+
+SET @@session.innodb_extend_and_initialize = DEFAULT;
+
+
+
+
+
+
+SET @@global.innodb_extend_and_initialize = 10;
+
+
+SET @@global.innodb_extend_and_initialize = 'abc';
+
+SELECT @@global.innodb_extend_and_initialize;
+
+
+
+
+
+SET @@global.innodb_extend_and_initialize = false;
+SELECT @@global.innodb_extend_and_initialize;
+
+SET @@global.innodb_extend_and_initialize = true;
+SELECT @@global.innodb_extend_and_initialize;
+
+SET @@global.innodb_extend_and_initialize = OFF;
+SELECT @@global.innodb_extend_and_initialize;
+
+SET @@global.innodb_extend_and_initialize = ON;
+SELECT @@global.innodb_extend_and_initialize;
+
+SET @@global.innodb_extend_and_initialize = 0;
+SELECT @@global.innodb_extend_and_initialize;
+
+SET @@global.innodb_extend_and_initialize = 1;
+SELECT @@global.innodb_extend_and_initialize;
+
+
+
+
+
+SET @@global.innodb_extend_and_initialize = @start_global_value;
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+SELECT @@global.innodb_extend_and_initialize;
+
+let $restart_parameters = restart: 
+
+SELECT @@global.innodb_extend_and_initialize;
+
+
+let $restart_parameters = restart: 
+
+SELECT @@global.innodb_extend_and_initialize;
+
+let $restart_parameters = restart: 
+
+SELECT @@global.innodb_extend_and_initialize;
+
+let $restart_parameters = restart: 
+
+SELECT @@global.innodb_extend_and_initialize;
+
+let $restart_parameters = restart: 
+
+SELECT @@global.innodb_extend_and_initialize;
+
+let $restart_parameters = restart: 
+
+SELECT @@global.innodb_extend_and_initialize;
+
+SET @@global.innodb_extend_and_initialize = on;
+SELECT @@global.innodb_extend_and_initialize;
+
+let $restart_parameters = restart: 
+
+SELECT @@global.innodb_extend_and_initialize;
+
+let $restart_parameters = restart:;
+
+SELECT @@global.innodb_extend_and_initialize;
+SET PERSIST innodb_extend_and_initialize = FALSE;
+
+let $restart_parameters = restart:;
+
+SELECT @@global.innodb_extend_and_initialize;
+SET PERSIST innodb_extend_and_initialize = DEFAULT;
+
+let $restart_parameters = restart:;
+
+RESET PERSIST;
+
+
+
+

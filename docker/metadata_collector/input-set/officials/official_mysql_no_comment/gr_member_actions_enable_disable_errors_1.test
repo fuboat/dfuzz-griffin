@@ -1,0 +1,203 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_enable_member_action();
+
+
+SELECT group_replication_disable_member_action();
+
+
+SELECT group_replication_enable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION", 42);
+
+
+SELECT group_replication_disable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION", 42);
+
+
+SELECT group_replication_enable_member_action(42, "AFTER_PRIMARY_ELECTION");
+
+
+SELECT group_replication_disable_member_action(42, "AFTER_PRIMARY_ELECTION");
+
+
+SELECT group_replication_enable_member_action("mysql_disable_super_read_only_if_primary", 42);
+
+
+SELECT group_replication_disable_member_action("mysql_disable_super_read_only_if_primary", 42);
+
+
+
+
+
+
+
+
+SET GLOBAL super_read_only= 1;
+
+
+SELECT group_replication_enable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION");
+
+
+SELECT group_replication_disable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION");
+
+SET GLOBAL read_only= 0;
+
+
+
+
+
+
+
+
+SELECT group_replication_enable_member_action("buh", "AFTER_PRIMARY_ELECTION");
+
+
+SELECT group_replication_disable_member_action("buh", "AFTER_PRIMARY_ELECTION");
+
+
+
+
+
+
+
+
+
+SELECT group_replication_enable_member_action("mysql_disable_super_read_only_if_primary", "COFFEE");
+
+
+SELECT group_replication_disable_member_action("mysql_disable_super_read_only_if_primary", "COFFEE");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL super_read_only= 0;
+
+
+SELECT group_replication_enable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION");
+
+
+SELECT group_replication_disable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION");
+
+SET GLOBAL super_read_only= 1;
+
+
+
+
+
+
+
+
+
+SET GLOBAL super_read_only= 1;
+
+
+SELECT group_replication_enable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION");
+
+
+SELECT group_replication_disable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION");
+
+SET GLOBAL super_read_only= 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,383 @@
+
+
+
+
+
+
+
+
+
+
+use test;
+create table test.t1 (a int primary key, content varchar(1000)) engine=ndb;
+
+
+
+reset master;
+
+
+
+
+call mtr.add_suppression("NDB Replica: At SQL thread start applying epoch .*");
+
+
+STOP REPLICA;
+CHANGE REPLICATION SOURCE TO SOURCE_LOG_POS=4;
+START REPLICA;
+
+
+
+
+
+
+select @init_lower_warn_count:=count(1) from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select @init_lower_err_count:=count(1) from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select @init_repeat_err_count:=count(1) from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select @init_skipped_err_count:=count(1) from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+
+
+
+
+
+
+while($i)
+{
+  eval insert into test.t1 values ($i, repeat('B', 1000));
+  
+  
+  show binlog events;
+  
+  
+  
+}
+
+
+select count(1) > 1 from 
+  (select distinct epoch from mysql.ndb_binlog_index) as logged_epochs;
+
+
+
+
+
+
+
+
+select count(1) - @init_lower_warn_count as lower_warn_count from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select count(1) - @init_lower_err_count as lower_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select count(1) - @init_repeat_err_count as repeat_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select count(1) - @init_skipped_err_count as skipped_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+STOP REPLICA;
+CHANGE REPLICATION SOURCE to SOURCE_LOG_POS=4;
+START REPLICA;
+
+
+
+
+
+
+
+
+
+select count(1) - @init_lower_warn_count as lower_warn_count from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select count(1) - @init_lower_err_count as lower_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select count(1) - @init_repeat_err_count as repeat_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select count(1) - @init_skipped_err_count as skipped_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+
+STOP REPLICA;
+CHANGE REPLICATION SOURCE to SOURCE_LOG_POS=4;
+START REPLICA;
+
+
+
+
+
+
+
+
+
+select count(1) - @init_lower_warn_count as lower_warn_count from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select count(1) - @init_lower_err_count as lower_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select count(1) - @init_repeat_err_count as repeat_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select count(1) - @init_skipped_err_count as skipped_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+
+
+STOP REPLICA;
+RESET REPLICA;
+
+
+
+
+
+
+
+
+
+
+
+
+select count(1) - @init_lower_warn_count as lower_warn_count from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select count(1) - @init_lower_err_count as lower_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select count(1) - @init_repeat_err_count as repeat_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select count(1) - @init_skipped_err_count as skipped_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Binlog injector cycling gcis .*");
+
+set @old_debug = @@global.debug;
+set global debug="";
+set global debug="+d,ndb_binlog_injector_cycle_gcis";
+show variables like 'debug';
+
+
+
+while($i)
+{
+  eval insert into test.t1 values ($i + 6, repeat('E', 1000));
+  
+  
+  show binlog events;
+  
+  
+  
+}
+
+
+
+call mtr.add_suppression("NDB Replica: SQL thread stopped as applying epoch .*");
+call mtr.add_suppression("Slave SQL for channel '': Could not execute .* HA_ERR_ROWS_EVENT_APPLY; .*");
+call mtr.add_suppression("Slave: Got error 173 .*");
+
+
+
+
+
+
+
+
+
+
+select count(1) - @init_lower_warn_count as lower_warn_count from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select count(1) - @init_lower_err_count as lower_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select count(1) - @init_repeat_err_count as repeat_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select count(1) - @init_skipped_err_count as skipped_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+
+
+
+
+set global debug = @old_debug;
+
+reset master;
+
+
+START REPLICA SQL_THREAD UNTIL SQL_AFTER_MTS_GAPS;
+sleep 1.5;
+STOP REPLICA;
+CHANGE REPLICATION SOURCE to SOURCE_LOG_POS=4;
+START REPLICA;
+
+
+insert into test.t1 values (13, repeat('A', 1000));
+
+
+
+
+
+
+
+
+
+select count(1) - @init_lower_warn_count as lower_warn_count from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select count(1) - @init_lower_err_count as lower_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select count(1) - @init_repeat_err_count as repeat_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select count(1) - @init_skipped_err_count as skipped_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+
+
+delete from test.t1;
+
+
+
+
+
+call mtr.add_suppression("Binlog injector repeating gcis .*");
+
+set @old_debug = @@global.debug;
+set global debug="";
+set global debug="+d,ndb_binlog_injector_repeat_gcis";
+show variables like 'debug';
+
+
+
+while($i)
+{
+  eval insert into test.t1 values ($i, repeat('E', 1000));
+  
+  
+  show binlog events;
+  
+  
+  
+}
+
+
+
+call mtr.add_suppression("NDB Replica: SQL thread stopped as attempted to reapply already committed epoch .*");
+call mtr.add_suppression("Slave SQL for channel '': Worker 1 failed executing .* HA_ERR_ROWS_EVENT_APPLY; .*");
+call mtr.add_suppression(".*The slave coordinator and worker threads are stopped.*MY-001756");
+
+
+
+
+
+
+
+
+
+
+
+select count(1) - @init_lower_warn_count as lower_warn_count from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select count(1) - @init_lower_err_count as lower_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select count(1) - @init_repeat_err_count as repeat_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select count(1) - @init_skipped_err_count as skipped_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+
+
+
+set global debug = @old_debug;
+
+reset master;
+
+
+START REPLICA SQL_THREAD UNTIL SQL_AFTER_MTS_GAPS;
+sleep 1.5;
+STOP REPLICA;
+CHANGE REPLICATION SOURCE to SOURCE_LOG_POS=4;
+START REPLICA;
+
+
+insert into test.t1 values (13, repeat('A', 1000));
+
+
+
+
+
+
+
+
+select count(1) - @init_lower_warn_count as lower_warn_count from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select count(1) - @init_lower_err_count as lower_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select count(1) - @init_repeat_err_count as repeat_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select count(1) - @init_skipped_err_count as skipped_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+
+
+delete from test.t1;
+
+
+
+
+
+
+set @old_debug = @@global.debug;
+set global debug="";
+set global debug="+d,ndb_replica_fail_marking_epoch_committed";
+show variables like 'debug';
+
+
+
+
+
+while($i)
+{
+  eval insert into test.t1 values ($i, repeat('E', 1000));
+  
+  
+  show binlog events;
+  
+  
+  
+}
+
+
+
+call mtr.add_suppression("NDB Replica: SQL thread stopped as attempting to apply new epoch .*");
+call mtr.add_suppression("Slave SQL for channel '': Could not execute .* HA_ERR_ROWS_EVENT_APPLY; .*");
+call mtr.add_suppression("Slave: Got error 173 .*");
+
+
+
+
+
+
+
+
+
+
+
+select count(1) - @init_lower_warn_count as lower_warn_count from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select count(1) - @init_lower_err_count as lower_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select count(1) - @init_repeat_err_count as repeat_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select count(1) - @init_skipped_err_count as skipped_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+
+
+
+
+set global debug = @old_debug;
+
+
+
+reset master;
+
+
+START REPLICA SQL_THREAD UNTIL SQL_AFTER_MTS_GAPS;
+sleep 1.5;
+STOP REPLICA;
+CHANGE REPLICATION SOURCE to SOURCE_LOG_POS=4;
+START REPLICA;
+
+
+insert into test.t1 values (13, repeat('A', 1000));
+
+
+
+
+
+
+
+
+select count(1) - @init_lower_warn_count as lower_warn_count from test.server_error_log where line like '%Ndb Replica%lower than previously applied%Check replica positioning%';
+select count(1) - @init_lower_err_count as lower_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%lower than previously applied%';
+select count(1) - @init_repeat_err_count as repeat_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%reapply already committed epoch%';
+select count(1) - @init_skipped_err_count as skipped_err_count from test.server_error_log where line like '%Ndb Replica%SQL thread stopped%has not been committed%';
+
+
+
+drop table test.server_error_log;
+
+
+drop table test.t1;
+
+
+

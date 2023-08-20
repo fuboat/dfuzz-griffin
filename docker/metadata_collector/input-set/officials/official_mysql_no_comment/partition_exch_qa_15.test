@@ -1,0 +1,29 @@
+
+
+
+
+let $engine_table= InnoDB;
+let $engine_part= InnoDB;
+let $engine_subpart= InnoDB;
+
+use test;
+
+
+
+
+
+
+
+
+
+CREATE TABLE t_11 (a INT, b VARCHAR(55), 
+             FOREIGN KEY (a) REFERENCES t_10 (a) ON DELETE CASCADE)
+             ENGINE= InnoDB;
+
+
+ALTER TABLE tp EXCHANGE PARTITION p0 WITH TABLE t_11;
+
+DROP TABLE IF EXISTS t_11;
+
+
+

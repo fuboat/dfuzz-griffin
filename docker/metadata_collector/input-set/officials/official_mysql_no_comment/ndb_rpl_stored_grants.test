@@ -1,0 +1,321 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection default;
+echo;
+echo [Server A];
+CREATE DATABASE auth_test_db;
+USE auth_test_db;
+CREATE TABLE t1 (pk INT PRIMARY KEY, a INT) engine = ndb;
+
+
+
+
+
+
+
+
+
+connection default;
+echo;
+echo Test 1:;
+echo [Server A];
+CREATE USER 'ndb_u1'@'localhost' IDENTIFIED by 'pass1';
+GRANT SELECT ON t1 TO 'ndb_u1'@'localhost';
+GRANT NDB_STORED_USER ON *.* to 'ndb_u1'@'localhost';
+INSERT INTO t1 VALUES(1,1);
+
+
+
+sync_slave_with_master C;
+
+connect(C_test_user,127.0.0.1,ndb_u1,pass1,auth_test_db,$MYSQL_C_PORT,);
+connection C_test_user;
+echo [Connected to server C as ndb_u1];
+SELECT * FROM t1 ORDER BY pk;
+disconnect C_test_user;
+
+connect(D_test_user,127.0.0.1,ndb_u1,pass1,auth_test_db,$MYSQL_D_PORT,);
+connection D_test_user;
+echo [Connected to server D as ndb_u1];
+SELECT * FROM t1 ORDER BY pk;
+disconnect D_test_user;
+
+connection C;
+echo;
+echo [Test 1C: Server C binlog events];
+
+SHOW VARIABLES LIKE 'log_replica_updates';
+
+
+connect(D_root,127.0.0.1,root,,,$MYSQL_D_PORT,);
+connection D_root;
+echo;
+echo [Test 1D: Server D binlog events];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(B_root,127.0.0.1,root,,auth_test_db,$MYSQL_B_PORT,);
+connection B_root;
+echo;
+echo Test 2:;
+echo [Server B];
+CREATE USER 'ndb_u2'@'localhost' IDENTIFIED by 'pass2';
+GRANT NDB_STORED_USER ON *.* to 'ndb_u2'@'localhost';
+GRANT SELECT ON t1 TO 'ndb_u2'@'localhost';
+INSERT INTO t1 VALUES(2,2);
+let $wait_timeout= 1;
+
+
+connect(A_test_user,127.0.0.1,ndb_u2,pass2,auth_test_db,$MYSQL_A_PORT,);
+connection A_test_user;
+echo [Connected to Server A as ndb_u2];
+SELECT * FROM t1 ORDER BY pk;
+disconnect A_test_user;
+
+connection default;
+sync_slave_with_master C;
+
+connect(C_test_user,127.0.0.1,ndb_u2,pass2,auth_test_db,$MYSQL_C_PORT,);
+connection C_test_user;
+echo [Connected to Server C as ndb_u2];
+SELECT * FROM t1 ORDER BY pk;
+disconnect C_test_user;
+
+connect(D_test_user,127.0.0.1,ndb_u2,pass2,auth_test_db,$MYSQL_D_PORT,);
+connection D_test_user;
+echo [Connected to Server D as ndb_u2];
+SELECT * FROM t1 ORDER BY pk;
+disconnect D_test_user;
+
+
+
+
+
+
+connection default;
+echo;
+echo Test 3:;
+echo [Server A];
+CREATE USER 'local_user_1'@'localhost' IDENTIFIED BY 'local1';
+sync_slave_with_master C;
+
+connect(C_test_user,127.0.0.1,local_user_1,local1,test,$MYSQL_C_PORT,);
+connection C_test_user;
+echo [Connected to Server C as local_user_1];
+disconnect C_test_user;
+
+connection D_root;
+echo [Server D];
+error ER_CANNOT_USER;
+SHOW CREATE USER local_user_1@localhost;
+
+
+
+
+
+connection B_root;
+echo;
+echo Test 4:;
+echo [Server B];
+CREATE USER local_user_2@b;
+
+connection default;
+echo [Server A];
+sync_slave_with_master C;
+
+connect(C_root,127.0.0.1,root,,test,$MYSQL_C_PORT,);
+connection C_root;
+echo [Server C];
+error ER_CANNOT_USER;
+SHOW CREATE USER local_user_2@b;
+
+
+
+
+
+
+connection default;
+echo;
+echo Test 5:;
+echo [Server A];
+SET sql_log_bin=0;
+CREATE USER 'ndb_u5'@'localhost' IDENTIFIED by 'pass5';
+GRANT NDB_STORED_USER ON *.* to 'ndb_u5'@'localhost';
+GRANT SELECT ON t1 TO 'ndb_u5'@'localhost';
+INSERT INTO t1 VALUES(3,3);
+SET sql_log_bin=1;
+sync_slave_with_master C;
+
+connect(A_u5,127.0.0.1,ndb_u5,pass5,auth_test_db,$MYSQL_A_PORT,);
+disconnect A_u5;
+
+connect(B_u5,127.0.0.1,ndb_u5,pass5,auth_test_db,$MYSQL_B_PORT,);
+disconnect B_u5;
+
+disable_query_log;
+error ER_ACCESS_DENIED_ERROR;
+connect(should_fail,127.0.0.1,ndb_u5,pass5,auth_test_db,$MYSQL_C_PORT,);
+enable_query_log;
+
+
+
+
+connection B_root;
+echo;
+echo Test 6:;
+echo [Server B];
+SET sql_log_bin=0;
+CREATE USER 'ndb_u6'@'localhost' IDENTIFIED by 'pass6';
+GRANT NDB_STORED_USER ON *.* to 'ndb_u6'@'localhost';
+GRANT SELECT ON t1 TO 'ndb_u6'@'localhost';
+INSERT INTO t1 VALUES(4,4);
+SET sql_log_bin=1;
+
+connection default;
+sync_slave_with_master C;
+
+connect(A_u6,127.0.0.1,ndb_u6,pass6,auth_test_db,$MYSQL_A_PORT,);
+disconnect A_u6;
+
+connect(B_u6,127.0.0.1,ndb_u6,pass6,auth_test_db,$MYSQL_B_PORT,);
+disconnect B_u6;
+
+disable_query_log;
+error ER_ACCESS_DENIED_ERROR;
+connect(should_fail,127.0.0.1,ndb_u6,pass6,auth_test_db,$MYSQL_C_PORT,);
+enable_query_log;
+
+
+
+
+
+
+connection default;
+echo;
+echo Test 7:;
+echo [Server A];
+echo Creating user u7 with random password;
+let $u7pass=`SELECT concat(char(floor(rand() * 56) + 35 USING latin1),
+                           char(floor(rand() * 56) + 35 USING latin1),
+                           char(floor(rand() * 56) + 35 USING latin1),
+                           char(floor(rand() * 56) + 35 USING latin1),
+                           char(floor(rand() * 56) + 35 USING latin1),
+                           char(floor(rand() * 56) + 35 USING latin1),
+                           char(floor(rand() * 56) + 35 USING latin1),
+                           char(floor(rand() * 56) + 35 USING latin1),
+                           char(floor(rand() * 56) + 35 USING latin1)) as p`;
+disable_query_log ONCE;
+eval create user 'u7'@'127.%'
+  identified with caching_sha2_password by "$u7pass"
+  with max_user_connections 10;
+GRANT SELECT ON t1 TO 'u7'@'127.%';
+sync_slave_with_master C;
+
+connect(C_u7,127.0.0.1,u7,$u7pass,auth_test_db,$MYSQL_C_PORT,);
+connection C_u7;
+echo [Server C];
+select current_user(), @@server_id;
+disconnect C_u7;
+
+connection default;
+echo [Server A];
+GRANT ndb_stored_user on *.* to u7@'127.%';
+select current_user(), @@server_id;
+
+connect(B_u7,127.0.0.1,u7,$u7pass,auth_test_db,$MYSQL_B_PORT,);
+connection B_u7;
+echo [Server B];
+select current_user(), @@server_id;
+disconnect B_u7;
+
+
+
+connection default;
+echo;
+echo Cleanup:;
+SET sql_log_bin=1;
+drop user local_user_1@localhost;
+drop user ndb_u1@localhost;
+drop user ndb_u2@localhost;
+drop user if exists ndb_u5@localhost;
+drop user if exists ndb_u6@localhost;
+drop user if exists u7@'127.%';
+drop table t1;
+drop database auth_test_db;
+sync_slave_with_master C;
+
+connection B_root;
+drop user local_user_2@b;
+
+connection D_root;
+FLUSH BINARY LOGS;   
+
+

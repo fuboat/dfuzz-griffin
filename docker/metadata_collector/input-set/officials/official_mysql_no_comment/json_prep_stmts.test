@@ -1,0 +1,217 @@
+
+
+
+create table t1(j json);
+
+set @int=123;
+set @dec=3.14;
+set @flt=3.14E1;
+set @intstr='123';
+set @quotint='"123"';
+set @decstr='3.14';
+set @fltstr='3.14E1';
+set @strstr='xyz';
+set @quotstr='"xyz"';
+set @ts='2010-12-01 18:44:25';
+set @null=null;
+set @json='{"int" : 123, "dec" : 3.14, "flt" : 3.14E1, "str" : "xyz", "array" : [1, 2, 4]}'; 
+
+
+
+
+
+prepare ps_insert from 'insert into t1 values (?)';
+prepare ps_insert_cast from 'insert into t1 values (cast(? as json))';
+
+
+
+
+
+
+
+execute ps_insert_cast using @int;
+prepare ps_insert from 'insert into t1 values (?)';
+
+execute ps_insert using @int;
+
+
+
+
+execute ps_insert_cast using @dec;
+prepare ps_insert from 'insert into t1 values (?)';
+
+execute ps_insert using @dec;
+
+
+
+
+execute ps_insert_cast using @flt;
+prepare ps_insert from 'insert into t1 values (?)';
+
+execute ps_insert using @flt;
+
+
+
+
+execute ps_insert_cast using @intstr;
+prepare ps_insert from 'insert into t1 values (?)';
+execute ps_insert using @intstr;
+
+
+
+
+execute ps_insert_cast using @decstr;
+prepare ps_insert from 'insert into t1 values (?)';
+execute ps_insert using @decstr;
+
+
+
+
+execute ps_insert_cast using @fltstr;
+prepare ps_insert from 'insert into t1 values (?)';
+execute ps_insert using @fltstr;
+
+
+
+
+
+execute ps_insert_cast using @strstr;
+prepare ps_insert from 'insert into t1 values (?)';
+
+execute ps_insert using @strstr;
+
+
+
+
+execute ps_insert_cast using @quotstr;
+prepare ps_insert from 'insert into t1 values (?)';
+execute ps_insert using @quotstr;
+
+
+
+
+
+execute ps_insert_cast using @ts;
+prepare ps_insert from 'insert into t1 values (?)';
+
+execute ps_insert using @ts;
+
+
+
+execute ps_insert_cast using @null;
+prepare ps_insert from 'insert into t1 values (?)';
+execute ps_insert using @null;
+
+
+
+execute ps_insert_cast using @json;
+prepare ps_insert from 'insert into t1 values (?)';
+execute ps_insert using @json;
+
+DEALLOCATE PREPARE ps_insert_cast;
+DEALLOCATE PREPARE ps_insert;
+
+SELECT * FROM t1;
+
+
+
+
+prepare ps_get_int from "select * from t1 where json_extract(j, '$.int') = ?";
+prepare ps_get_dec from "select * from t1 where json_extract(j, '$.dec') = ?";
+prepare ps_get_flt from "select * from t1 where json_extract(j, '$.flt') = ?";
+prepare ps_get_str from "select * from t1 where json_extract(j, '$.str') = ?";
+
+execute ps_get_int using @int;
+execute ps_get_int using @intstr;
+execute ps_get_dec using @dec;
+
+execute ps_get_dec using @decstr;
+execute ps_get_flt using @flt;
+execute ps_get_flt using @fltstr;
+execute ps_get_str using @strstr;
+execute ps_get_str using @quotstr;
+
+DEALLOCATE PREPARE ps_get_int;
+DEALLOCATE PREPARE ps_get_flt;
+DEALLOCATE PREPARE ps_get_dec;
+DEALLOCATE PREPARE ps_get_str;
+
+
+
+prepare ps_get_int from "select * from t1 where j->'$.int' = ?";
+prepare ps_get_dec from "select * from t1 where j->'$.dec' = ?";
+prepare ps_get_flt from "select * from t1 where j->'$.flt' = ?";
+prepare ps_get_str from "select * from t1 where j->'$.str' = ?";
+
+execute ps_get_int using @int;
+execute ps_get_int using @intstr;
+execute ps_get_dec using @dec;
+execute ps_get_dec using @decstr;
+execute ps_get_flt using @flt;
+execute ps_get_flt using @fltstr;
+execute ps_get_str using @intstr;
+execute ps_get_str using @strstr;
+execute ps_get_str using @quotstr;
+
+DEALLOCATE PREPARE ps_get_int;
+DEALLOCATE PREPARE ps_get_flt;
+DEALLOCATE PREPARE ps_get_dec;
+DEALLOCATE PREPARE ps_get_str;
+
+
+
+
+
+
+prepare ps_get_int from "select * from t1 where j->>'$.int' = ?";
+prepare ps_get_dec from "select * from t1 where j->>'$.dec' = ?";
+prepare ps_get_flt from "select * from t1 where j->>'$.flt' = ?";
+prepare ps_get_str from "select * from t1 where j->>'$.str' = ?";
+
+execute ps_get_int using @int;
+execute ps_get_int using @intstr;
+execute ps_get_dec using @dec;
+execute ps_get_dec using @decstr;
+execute ps_get_flt using @flt;
+execute ps_get_flt using @fltstr;
+execute ps_get_str using @strstr;
+execute ps_get_str using @quotstr;
+
+DEALLOCATE PREPARE ps_get_int;
+DEALLOCATE PREPARE ps_get_flt;
+DEALLOCATE PREPARE ps_get_dec;
+DEALLOCATE PREPARE ps_get_str;
+
+DROP TABLE t1;
+
+
+
+PREPARE ps FROM 'SELECT CAST(? AS JSON)';
+EXECUTE ps USING @undefined_variable;
+SET @var = '{"a" : 1}';
+EXECUTE ps USING @var;
+EXECUTE ps USING @undefined_variable;
+DEALLOCATE PREPARE ps;
+
+
+
+CREATE TABLE t(a INTEGER);
+INSERT INTO t VALUES (0),(1),(2);
+PREPARE s FROM 'SELECT * FROM t WHERE JSON_LENGTH(?, a BETWEEN ? AND ?)';
+EXECUTE s USING @undefined_variable, @undefined_variable, @undefined_variable;
+DEALLOCATE PREPARE s;
+DROP TABLE t;
+
+
+
+
+
+PREPARE ps FROM 'SELECT CAST(''"123"'' AS JSON) = JSON_EXTRACT(?, ''$'')';
+EXECUTE ps USING @intstr;
+EXECUTE ps USING @quotint;
+DEALLOCATE PREPARE ps;
+
+PREPARE ps FROM 'SELECT CAST(''"123"'' AS JSON) IN (?, ?)';
+EXECUTE ps USING @intstr, @intstr;
+EXECUTE ps USING @quotint, @quotint;
+DEALLOCATE PREPARE ps;

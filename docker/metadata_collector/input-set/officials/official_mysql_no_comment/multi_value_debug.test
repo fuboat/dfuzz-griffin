@@ -1,0 +1,600 @@
+
+
+
+
+
+
+CREATE TABLE t1 (id INT NOT NULL KEY AUTO_INCREMENT, f1 JSON);
+CREATE INDEX i1 ON t1((CAST(f1->"$[*]" AS DECIMAL(4,2) ARRAY)));
+CREATE INDEX i2 ON t1((CAST(f1->"$[*]" AS CHAR(10) ARRAY)));
+
+
+set debug = '+d, row_ins_sec_index_entry_lock_wait';
+INSERT INTO t1(f1) VALUES(CAST('["11.11", "22.22", "33.33", "44.44", "55.55", "66.66", "77.77", "88.88", "99.99"]' AS JSON));
+
+SELECT * FROM t1;
+SELECT * FROM t1 WHERE 11.11 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 22.22 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 33.33 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 44.44 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 55.55 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 66.66 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 77.77 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 88.88 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 99.99 MEMBER OF (f1->'$[*]');
+
+TRUNCATE TABLE t1;
+
+
+INSERT INTO t1(f1) VALUES(CAST('["13.33","13.21"]' AS JSON));
+INSERT INTO t1(f1) VALUES(CAST('["15.67","18.55"]' AS JSON));
+
+SELECT * FROM t1 WHERE 13.33 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 13.21 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 15.67 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 18.55 MEMBER OF (f1->'$[*]');
+
+SELECT * FROM t1 WHERE "13.33" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "13.21" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "15.67" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "18.55" MEMBER OF (f1->'$[*]');
+
+set debug = '+d, row_upd_sec_index_entry_lock_wait';
+DELETE FROM t1;
+
+SELECT * FROM t1 WHERE 13.33 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 13.21 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 15.67 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 18.55 MEMBER OF (f1->'$[*]');
+
+SELECT * FROM t1 WHERE "13.33" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "13.21" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "15.67" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "18.55" MEMBER OF (f1->'$[*]');
+
+
+INSERT INTO t1(f1) VALUES(CAST('["13.33","13.21","13.45"]' AS JSON));
+INSERT INTO t1(f1) VALUES(CAST('["15.67","18.55","19.32"]' AS JSON));
+
+set debug = '-d, row_upd_sec_index_entry_lock_wait';
+set debug = '+d, delete_one_multi_sec_index_entry_lock_wait';
+UPDATE t1 SET f1 = CAST('["98.76","87.65","76.54"]' AS JSON) WHERE 13.33 MEMBER OF (f1->'$[*]');
+
+SELECT * FROM t1;
+
+SELECT * FROM t1 WHERE 98.76 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 87.65 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 76.54 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 15.67 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 18.55 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 19.32 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 13.45 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 13.21 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 13.33 MEMBER OF (f1->'$[*]');
+
+SELECT * FROM t1 WHERE "98.76" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "87.65" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "76.54" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "15.67" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "18.55" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "19.32" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "13.45" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "13.21" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "13.33" MEMBER OF (f1->'$[*]');
+
+UPDATE t1 SET f1 = CAST('["11.11","22.22","33.33"]' AS JSON) WHERE "18.55" MEMBER OF (f1->'$[*]');
+
+SELECT * FROM t1;
+
+SELECT * FROM t1 WHERE 98.76 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 87.65 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 76.54 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 11.11 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 22.22 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 33.33 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 19.32 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 15.67 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 18.55 MEMBER OF (f1->'$[*]');
+
+SELECT * FROM t1 WHERE "98.76" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "87.65" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "76.54" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "11.11" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "22.22" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "33.33" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "19.32" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "15.67" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "18.55" MEMBER OF (f1->'$[*]');
+
+CHECK TABLE t1;
+
+DELETE FROM t1;
+
+
+INSERT INTO t1(f1) VALUES(CAST('["13.33","13.21","13.45"]' AS JSON));
+INSERT INTO t1(f1) VALUES(CAST('["15.67","18.55","19.32"]' AS JSON));
+
+set debug = '-d, delete_one_multi_sec_index_entry_lock_wait';
+set debug = '+d, row_ins_sec_index_entry_lock_wait';
+UPDATE t1 SET f1 = CAST('["98.76","87.65","76.54"]' AS JSON) WHERE 13.33 MEMBER OF (f1->'$[*]');
+
+SELECT * FROM t1;
+
+SELECT * FROM t1 WHERE 98.76 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 87.65 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 76.54 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 15.67 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 18.55 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 19.32 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 13.45 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 13.21 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 13.33 MEMBER OF (f1->'$[*]');
+
+SELECT * FROM t1 WHERE "98.76" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "87.65" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "76.54" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "15.67" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "18.55" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "19.32" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "13.45" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "13.21" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "13.33" MEMBER OF (f1->'$[*]');
+
+UPDATE t1 SET f1 = CAST('["11.11","22.22","33.33"]' AS JSON) WHERE "18.55" MEMBER OF (f1->'$[*]');
+
+SELECT * FROM t1;
+
+SELECT * FROM t1 WHERE 98.76 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 87.65 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 76.54 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 11.11 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 22.22 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 33.33 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 19.32 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 15.67 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 18.55 MEMBER OF (f1->'$[*]');
+
+SELECT * FROM t1 WHERE "98.76" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "87.65" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "76.54" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "11.11" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "22.22" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "33.33" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "19.32" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "15.67" MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE "18.55" MEMBER OF (f1->'$[*]');
+
+set debug = '-d, row_ins_sec_index_entry_lock_wait';
+
+CHECK TABLE t1;
+
+DELETE FROM t1;
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+CREATE TABLE t1(id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, f1 JSON);
+
+INSERT INTO t1(f1) VALUES (CAST('[1,3]' AS JSON));
+INSERT INTO t1(f1) VALUES (CAST('[1,3,9,8]' AS JSON));
+INSERT INTO t1(f1) VALUES (CAST('[1,3,9,8,10,11,20,30]' AS JSON));
+
+SET DEBUG='+d, ddl_add_multi_value';
+
+CREATE INDEX idx1 ON t1((CAST(f1->"$[*]" AS UNSIGNED ARRAY)));
+
+SELECT * FROM t1 WHERE 9 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 11 MEMBER OF (f1->'$[*]');
+SELECT * FROM t1 WHERE 30 MEMBER OF (f1->'$[*]');
+
+SET DEBUG='-d, ddl_add_multi_value';
+
+CHECK TABLE t1;
+DROP TABLE t1;
+
+
+
+
+CREATE TABLE t1(j JSON);
+
+INSERT INTO t1 VALUES ('["test"]'), ('[]'), ('null');
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+connection default;
+
+SET DEBUG_SYNC='innodb_commit_inplace_alter_table_enter SIGNAL rolling_back WAIT_FOR drop_created';
+
+
+connection conn1;
+SET DEBUG_SYNC='now WAIT_FOR rolling_back';
+SET DEBUG_SYNC='row_search_for_mysql_before_return SIGNAL scanning WAIT_FOR continue_scan';
+
+
+connection conn2;
+SET DEBUG_SYNC='now WAIT_FOR scanning';
+SET DEBUG_SYNC='now SIGNAL drop_created';
+
+connection default;
+
+
+
+connection conn2;
+SET DEBUG_SYNC='now SIGNAL continue_scan';
+
+connection conn1;
+
+
+disconnect conn1;
+disconnect conn2;
+
+connection default;
+
+INSERT INTO t1 VALUES ('["Hello"]');
+
+CHECK TABLE t1;
+
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t1 (
+  i INT NOT NULL PRIMARY KEY,
+  j JSON DEFAULT (CAST('["HelloWorld"]' AS JSON)),
+  KEY mv_idx_binary (( CAST(j->'$[*]' AS BINARY(10) ARRAY) )) );
+
+INSERT INTO t1 VALUES(1, CAST('["HelloWorld", "Hello"]' AS JSON));
+INSERT INTO t1 VALUES(2, CAST('["HelloMySQL", "Hello"]' AS JSON));
+
+SELECT * FROM t1 WHERE "HelloMySQL" MEMBER OF (j->'$[*]');
+SELECT * FROM t1 WHERE "Hello" MEMBER OF (j->'$[*]');
+
+SET GLOBAL innodb_purge_stop_now = ON;
+DELETE FROM t1;
+
+START TRANSACTION;
+INSERT INTO t1 VALUES(1, CAST('["HelloMySQL", "Hello"]' AS JSON));
+SELECT * FROM t1 WHERE "HelloMySQL" MEMBER OF (j->'$[*]');
+SELECT * FROM t1 WHERE "Hello" MEMBER OF (j->'$[*]');
+ROLLBACK;
+
+SET GLOBAL innodb_purge_run_now=ON;
+
+SELECT * FROM t1 WHERE "HelloMySQL" MEMBER OF (j->'$[*]');
+SELECT * FROM t1 WHERE "Hello" MEMBER OF (j->'$[*]');
+
+CHECK TABLE t1;
+
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t1 (id INT NOT NULL KEY AUTO_INCREMENT, f1 JSON, f2 JSON, f3 JSON, f4 JSON , f5 JSON, f6 JSON,
+KEY mv_idx_binary (( CAST(f1->'$[*]' AS CHAR(10) ARRAY) )),
+KEY mv_idx_binary1 (( CAST(f2->'$[*]' AS CHAR(10) ARRAY) )),
+KEY mv_idx_binary2 (( CAST(f3->'$[*]' AS CHAR(10) ARRAY) )),
+KEY mv_idx_binary3 (( CAST(f4->'$[*]' AS CHAR(10) ARRAY) )),
+KEY mv_idx_binary4 (( CAST(f5->'$[*]' AS CHAR(10) ARRAY) )),
+KEY mv_idx_binary5 (( CAST(f6->'$[*]' AS CHAR(10) ARRAY) )));
+
+INSERT INTO t1 VALUES(1, CAST('["HelloWorld", "Hello"]' AS JSON), CAST('["HelloWorld", "Hello"]' AS JSON), CAST('["HelloWorld", "Hello"]' AS JSON), CAST('["HelloWorld", "Hello"]' AS JSON), CAST('["HelloWorld", "Hello"]' AS JSON), CAST('["HelloWorld", "Hello"]' AS JSON));
+
+SET GLOBAL innodb_purge_stop_now = ON;
+DELETE FROM t1;
+
+INSERT INTO t1 VALUES(1, CAST('["Helloworl", "hell"]' AS JSON), CAST('["Helloworl", "hell"]' AS JSON), CAST('["helloworl", "hell"]' AS JSON), CAST('["helloworl", "hell"]' AS JSON), CAST('["helloworl", "well"]' AS JSON), CAST('["helloworl", "hell"]' AS JSON));
+
+CHECK TABLE t1;
+
+DELETE FROM t1;
+
+CHECK TABLE t1;
+
+DROP TABLE t1;
+
+SET GLOBAL innodb_purge_run_now=ON;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE IF NOT EXISTS t1 (
+           i INT NOT NULL PRIMARY KEY,
+           j JSON DEFAULT (CAST('["100"]' AS JSON)),
+           UNIQUE KEY mv_idx_binary (( CAST(j->'$[*]' AS UNSIGNED ARRAY) )) );
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+connection default;
+
+INSERT INTO t1 VALUES(1, CAST('["90"]' AS JSON));
+
+connection conn2;
+START TRANSACTION;
+INSERT INTO t1 VALUES(2, CAST('["100"]' AS JSON));
+
+connection default;
+START TRANSACTION;
+SET DEBUG_SYNC='lock_rec_convert_impl_to_expl SIGNAL converting WAIT_FOR go';
+
+
+connection conn2;
+SET DEBUG_SYNC='now WAIT_FOR converting';
+COMMIT;
+SET DEBUG_SYNC='now SIGNAL go';
+
+connection default;
+
+
+
+connection conn1;
+START TRANSACTION;
+SET DEBUG_SYNC='row_update_for_mysql_error SIGNAL del_fail WAIT_FOR delete_go';
+
+
+connection default;
+SET DEBUG_SYNC='now WAIT_FOR del_fail';
+
+INSERT INTO t1 VALUES(4, CAST('["100"]' AS JSON));
+SET DEBUG_SYNC='now SIGNAL delete_go';
+COMMIT;
+
+connection conn1;
+
+COMMIT;
+
+disconnect conn1;
+disconnect conn2;
+
+connection default;
+
+CHECK TABLE t1;
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+
+
+
+CREATE TABLE t1 (a INT, b INT, f JSON,
+  KEY mv_idx_binary ((( CAST(f->'$[*]' AS BINARY(10) ARRAY ))))
+) ENGINE=InnoDB;
+
+INSERT INTO t1 (a,b,f) VALUES(1, 1, '["foobar"]');
+
+connect (con1,localhost,root,,);
+
+CREATE TABLE t0 (a INT) ENGINE=InnoDB;
+BEGIN; SELECT * FROM t0;
+
+connection default;
+
+UPDATE t1 SET f = NULL;
+
+ALTER TABLE t1 DROP INDEX mv_idx_binary, ALGORITHM=INPLACE;
+
+connection con1;
+
+COMMIT;
+UPDATE t1 SET a = 1;
+
+connection default;
+
+
+set global innodb_purge_run_now=ON;
+sleep 1;
+
+CHECK TABLE t1;
+SELECT * FROM t1;
+
+connection con1;
+disconnect con1;
+
+connection default;
+
+DROP TABLE t0, t1;
+
+
+
+
+
+CREATE TABLE t1(a INT PRIMARY KEY, b INT, f1 JSON) ENGINE=InnoDB;
+CREATE INDEX i1 ON t1((CAST(f1->"$[*]" AS CHAR(10) ARRAY)));
+
+INSERT INTO t1 VALUES(1, 1, CAST('["1111", "2222"]' AS JSON));
+INSERT INTO t1 VALUES(2, 2, CAST('["11111", "2222", "22222", "3333"]' AS JSON));
+INSERT INTO t1 VALUES(3, 3, CAST('["1111", "2222", "22222", "3333", "444"]' AS JSON));
+INSERT INTO t1 VALUES(4, 4, CAST('["22222", "3333", "444", "5555"]' AS JSON));
+
+SET DEBUG_SYNC='row_log_table_apply1_before SIGNAL before_apply WAIT_FOR apply';
+
+
+connect (con1,localhost,root,,);
+connection con1;
+
+
+SET DEBUG_SYNC='now WAIT_FOR before_apply';
+INSERT INTO t1 VALUES(5, 5, CAST('["2222", "5555"]' AS JSON));
+DELETE FROM t1 WHERE "444" MEMBER OF (f1->"$[*]");
+INSERT INTO t1 VALUES(6, 6, CAST('["1111", "444"]' AS JSON));
+UPDATE t1 SET f1 = CAST('["11111", "2222"]' AS JSON) WHERE a = 1;
+UPDATE t1 SET f1 = CAST('["11111", "22222", "33333", "44444"]' AS JSON) WHERE a = 3;
+UPDATE t1 SET f1 = CAST('["2222", "5555", "6666"]' AS JSON) WHERE a = 5;
+SET DEBUG_SYNC='now SIGNAL apply';
+
+connection default;
+
+
+reap;
+
+CHECK TABLE t1;
+
+SELECT * FROM t1;
+SELECT * FROM t1 WHERE "1111" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "5555" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "444" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "11111" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "22222" MEMBER OF (f1->"$[*]");
+
+
+SET DEBUG_SYNC='row_log_table_apply1_before SIGNAL before_apply_1 WAIT_FOR apply_1';
+
+
+connection con1;
+SET DEBUG_SYNC='now WAIT_FOR before_apply_1';
+INSERT INTO t1 VALUES(7, 7, CAST('["6666", "1111"]' AS JSON));
+DELETE FROM t1 WHERE "22222" MEMBER OF (f1->"$[*]");
+INSERT INTO t1 VALUES(8, 8, CAST('["1111", "3333", "444", "6666"]' AS JSON));
+UPDATE t1 SET f1 = CAST('["5555", "2222", "6666", "777"]' AS JSON) WHERE a = 5;
+UPDATE t1 SET f1 = CAST('["666", "777", "6666", "7777"]' AS JSON) WHERE a = 6;
+SET DEBUG_SYNC='now SIGNAL apply_1';
+
+connection default;
+
+
+reap;
+
+disconnect con1;
+
+CHECK TABLE t1;
+
+SELECT * FROM t1;
+SELECT * FROM t1 WHERE "1111" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "5555" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "444" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "11111" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "22222" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "666" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "6666" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "777" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "7777" MEMBER OF (f1->"$[*]");
+SELECT * FROM t1 WHERE "3333" MEMBER OF (f1->"$[*]");
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE `t1` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `j1` JSON DEFAULT (CAST(_utf8mb4'[5,-1,0]' AS JSON)),
+  `j2` JSON DEFAULT (CAST(_utf8mb4'[9,8,0,1]' AS JSON)),
+  `j3` JSON DEFAULT (CAST(_utf8mb4'["foobar"]' AS JSON)),
+  `j4` JSON DEFAULT (CAST(_utf8mb4'["HelloWorld"]' AS JSON)),
+  `j5` JSON DEFAULT (CAST(_utf8mb4'["HelloMySQL"]' AS JSON)),
+  PRIMARY KEY (`id`),
+  KEY `mv_idx_binary` ((JSON_LENGTH(`j3`)), (CAST(JSON_EXTRACT(`j4`,_utf8mb4'$[*]') AS BINARY(10) ARRAY)), (JSON_DEPTH(`j2`)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+INSERT INTO t1 VALUES(0, CAST(_utf8mb4'[5,-1,0]' AS JSON), CAST(_utf8mb4'[9,8,0,1]' AS JSON), CAST(_utf8mb4'["foobar"]' AS JSON), CAST(_utf8mb4'["HelloWorld"]' AS JSON), CAST(_utf8mb4'["HelloMySQL"]' AS JSON));
+
+
+INSERT INTO t1 VALUES(0, CAST(_utf8mb4'[5,-1,0]' AS JSON), CAST(_utf8mb4'[9,8,0,1]' AS JSON), CAST(_utf8mb4'["foobar"]' AS JSON), CAST(_utf8mb4'["HelloWorld"]' AS JSON), '[]');
+
+SELECT * FROM t1;
+
+
+connect (conn1,localhost,root,,);
+connect (conn2,localhost,root,,);
+
+connection default;
+
+SET DEBUG_SYNC='innodb_commit_inplace_alter_table_enter SIGNAL rollback WAIT_FOR try_drop';
+
+
+connection conn1;
+SET DEBUG_SYNC='now WAIT_FOR rollback';
+SET DEBUG_SYNC='row_search_for_mysql_before_return SIGNAL scanning WAIT_FOR continue';
+
+
+connection conn2;
+SET DEBUG_SYNC='now WAIT_FOR scanning';
+SET DEBUG_SYNC='now SIGNAL try_drop';
+
+connection default;
+
+
+
+connection conn2;
+SET DEBUG_SYNC='now SIGNAL continue';
+
+connection conn1;
+
+
+
+
+connection default;
+
+SET DEBUG_SYNC='innodb_inplace_alter_table_enter SIGNAL inplace_done WAIT_FOR upgrade_lock';
+
+
+connection conn1;
+
+SET DEBUG_SYNC='now WAIT_FOR inplace_done';
+SET DEBUG_SYNC='innodb_row_upd_clust_step_enter SIGNAL upgrade_lock';
+
+
+
+
+
+connection default;
+
+
+disconnect conn1;
+disconnect conn2;
+
+connection default;
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+set debug = 'd:t';
+CREATE TABLE t1 (f1 JSON, id VARCHAR(64) AS (f1->"$[0]") STORED NOT NULL PRIMARY KEY);
+CREATE INDEX i1 ON t1((CAST(f1->"$[*]" AS UNSIGNED ARRAY)));
+ANALYZE TABLE t1;
+SELECT * FROM t1 WHERE JSON_OVERLAPS(f1->'$[*]', '[4,3,7]') ORDER BY id;
+DROP TABLE t1;
+set debug = default;
+

@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.mysqlx_ssl_cert);
+
+
+
+
+SET @@GLOBAL.mysqlx_ssl_cert=1;
+
+
+
+
+
+SELECT @@GLOBAL.mysqlx_ssl_cert = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='mysqlx_ssl_cert';
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='mysqlx_ssl_cert';
+
+
+
+
+
+SELECT @@mysqlx_ssl_cert = @@GLOBAL.mysqlx_ssl_cert;
+
+
+
+SELECT COUNT(@@mysqlx_ssl_cert);
+
+
+SELECT COUNT(@@local.mysqlx_ssl_cert);
+
+
+
+SELECT COUNT(@@SESSION.mysqlx_ssl_cert);
+
+
+SELECT COUNT(@@GLOBAL.mysqlx_ssl_cert);
+
+
+SELECT mysqlx_ssl_cert;
+
+

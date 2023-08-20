@@ -1,0 +1,271 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin=0;
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+CREATE TABLE t2 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+SET SESSION sql_log_bin=1;
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+SET SESSION sql_log_bin=0;
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+CREATE TABLE t2 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+SET SESSION sql_log_bin=1;
+
+
+
+
+
+
+
+SET @configured_rec_policy= @@GLOBAL.group_replication_recovery_complete_at;
+SET GLOBAL group_replication_recovery_complete_at= "transactions_certified";
+
+
+
+LOCK TABLE t1 READ;
+
+
+
+LOCK TABLE t2 READ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t2 VALUES (1);
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+TRUNCATE TABLE t1;
+TRUNCATE TABLE t2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_recovery_complete_at= "transactions_applied";
+
+
+
+
+
+
+
+
+
+
+LOCK TABLE t1 READ;
+
+
+
+
+LOCK TABLE t2 READ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t2 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+SET GLOBAL group_replication_recovery_complete_at= @configured_rec_policy;
+
+

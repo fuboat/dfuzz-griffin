@@ -1,0 +1,127 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("You need to use 
+CALL mtr.add_suppression("The transaction owned GTID is already in the gtid_executed table");
+
+SET @save_replica_parallel_workers= @@global.replica_parallel_workers;
+SET @save_replica_parallel_type= @@global.replica_parallel_type;
+SET @save_replica_preserve_commit_order= @@global.replica_preserve_commit_order;
+SET GLOBAL replica_parallel_type = 'LOGICAL_CLOCK';
+
+SET GLOBAL replica_preserve_commit_order= ON;
+
+
+
+
+SET @save_binlog_transaction_dependency_tracking= @@global.binlog_transaction_dependency_tracking;
+SET @@global.binlog_transaction_dependency_tracking = COMMIT_ORDER;
+
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY) ENGINE = InnoDB;
+CREATE TABLE t2 (c1 INT PRIMARY KEY) ENGINE = InnoDB;
+
+
+CREATE TABLE commands (a INT AUTO_INCREMENT PRIMARY KEY, b VARCHAR(100));
+
+
+LOAD DATA INFILE '../../std_data/alter_table.csv' INTO TABLE commands(b);
+
+
+
+
+
+
+while($j <= $counter)
+{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking=@save_binlog_transaction_dependency_tracking;
+DROP TABLE t1,t2,commands;
+
+
+
+
+
+SET GLOBAL replica_parallel_type=@save_replica_parallel_type;
+
+SET GLOBAL replica_parallel_workers=@save_replica_parallel_workers;
+
+SET GLOBAL replica_preserve_commit_order=@save_replica_preserve_commit_order;
+
+
+

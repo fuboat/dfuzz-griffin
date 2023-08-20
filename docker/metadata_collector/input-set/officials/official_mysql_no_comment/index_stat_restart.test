@@ -1,0 +1,77 @@
+
+
+
+set @is_enable_default = @@global.ndb_index_stat_enable;
+
+set @is_enable = 1;
+source index_stat_enable.inc;
+
+create table t1 (
+  a int primary key,
+  b int,
+  c int,
+  key t1x1 (b),
+  key t1x2 (c)
+) engine=ndb
+  partition by key (a) partitions 1;
+
+insert into t1 values (1,1,1),(2,1,1),(3,2,1),(4,2,1);
+analyze table t1;
+
+
+select count(*) from t1 where b = 1;
+select count(*) from t1 where c = 1;
+show status like 'ndb_index_stat_cache%';
+
+
+
+
+
+
+
+
+
+
+
+
+
+set global ndb_dbg_check_shares=1;
+
+
+drop table if exists t1;
+
+create table t1 (
+  a int primary key,
+  b int,
+  c int,
+  key t1x1 (b),
+  key t1x2 (c)
+) engine=ndb
+  partition by key (a) partitions 1;
+
+insert into t1 values (1,1,1),(2,1,1),(3,2,1),(4,2,1);
+analyze table t1;
+
+
+select count(*) from t1 where b = 1;
+select count(*) from t1 where c = 1;
+show status like 'ndb_index_stat_cache%';
+
+drop table t1;
+
+set @is_enable = @is_enable_default;
+source index_stat_enable.inc;
+
+
+
+
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+
+
+
+connect(mysqld2,127.0.0.1,root,,test,$MASTER_MYPORT1);
+connection mysqld2;
+
+call mtr.add_suppression("cluster disconnect An incident event has been written");
+

@@ -1,0 +1,18 @@
+SET @old_log_error_verbosity= @@global.log_error_verbosity;
+
+SET GLOBAL log_error_verbosity=DEFAULT;
+SELECT @@global.log_error_verbosity;
+
+
+SET GLOBAL log_error_verbosity=0;
+SELECT @@global.log_error_verbosity;
+
+
+SET GLOBAL log_error_verbosity=4;
+SELECT @@global.log_error_verbosity;
+
+
+
+SET SESSION log_error_verbosity=DEFAULT;
+
+SET GLOBAL log_error_verbosity = @old_log_error_verbosity;

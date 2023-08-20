@@ -1,0 +1,243 @@
+
+
+
+
+
+
+
+
+let $MYSQLD_SOCKET= `SELECT @@socket`;
+let $MYSQLD_PORT= `SELECT @@port`;
+let $MTR_DATADIR= `SELECT @@datadir`;
+let $PLUGIN_DIR= `SELECT @@plugin_dir`;
+
+
+
+
+
+
+
+
+let MYSQLD_LOG= $MYSQL_TMP_DIR/server.log;
+let MYSQLD_OUT= $MYSQL_TMP_DIR/server.out;
+let DDIR=       $MYSQL_TMP_DIR/basedir_test;
+let SHUTDOWN_SQL= $MYSQL_TMP_DIR/shutdown.sql;
+
+
+let BDIR= $PWD;
+
+let DEFARGS= 
+
+let INIT_FILE_ARGS= $DEFARGS 
+let INIT_FILE_ARGS_D= 
+
+write_file $SHUTDOWN_SQL;
+  SHUTDOWN;
+EOF
+
+
+
+
+
+
+
+
+
+
+  use strict;
+  my $mysqld_log= $ENV{'MYSQLD_LOG'};
+  open(MYSQLD_LOG, $mysqld_log) || die "Failed to open '$mysqld_log': $!";
+  print "
+  while(<MYSQLD_LOG>)
+  {
+    if (/ERROR/) { print; }
+  }
+  close(MYSQLD_LOG);
+EOF
+
+
+
+
+
+  use strict;
+  my $bdir= $ENV{'BDIR'};
+  my $mysqld_log= $ENV{'MYSQLD_LOG'};
+
+  chdir $bdir;
+   
+  my $binary= $ENV{'MYSQLD'};
+  $binary =~ s|$bdir/||;
+
+  my $init_file_args= $ENV{'INIT_FILE_ARGS'};
+  (system("$binary $init_file_args") == 0) ||
+    die "system failed on '$binary $init_file_args': $!";
+
+  open(MYSQLD_LOG, $ENV{'MYSQLD_LOG'}) ||
+    die "Failed to open '$mysqld_log': $!";
+  print "
+  while(<MYSQLD_LOG>)
+  {
+    if (/ERROR/) { print; }
+  }
+  close(MYSQLD_LOG);
+EOF
+
+
+
+
+
+  use strict;
+  use File::Basename;
+  my $bdir= $ENV{'BDIR'};
+  chdir $bdir;
+   
+  my $bindir= dirname($ENV{'MYSQLD'});
+  $ENV{'PATH'}="$bindir:$ENV{'PATH'}";
+
+  my $init_file_args= $ENV{'INIT_FILE_ARGS'};
+  my $binary= $ENV{'MYSQLD'};
+  $binary =~ s|$bdir/||;
+  (system("$binary $init_file_args") == 0) ||
+    die "system failed on 'mysqld $init_file_args': $!";
+
+  my $mysqld_log= $ENV{'MYSQLD_LOG'};
+
+  open(MYSQLD_LOG, $mysqld_log) || die "Failed to open '$mysqld_log': $!";
+  print "
+  while(<MYSQLD_LOG>)
+  {
+    if (/ERROR/) { print; }
+  }
+  close(MYSQLD_LOG);
+
+EOF
+
+
+
+
+
+
+
+
+
+
+  use strict;
+  my $mysqld_out= $ENV{'MYSQLD_OUT'};
+  open(MYSQLD_OUT, $mysqld_out) || die "Failed to open '$mysqld_out': $!";
+  my $found_expected_error= 0;
+  while(<MYSQLD_OUT>)
+  {
+    if (/\[ERROR\] \[[^]]*\] \[[^]]*\] Could not open .+ for error logging/)
+    {
+      print "
+      $found_expected_error= 1;
+    }
+  }
+  if (!$found_expected_error) {
+    seek(MYSQLD_OUT, 0, 0) || die "Failed to rewind FH for '$mysqld_out': $!";
+    while(<MYSQLD_OUT>) { print; }
+  }
+  close(MYSQLD_OUT);
+EOF
+
+
+
+
+
+
+
+
+
+  use strict;
+  my $mysqld_out= $ENV{'MYSQLD_OUT'};
+  open(MYSQLD_OUT, $mysqld_out) || die "Failed to open '$mysqld_out': $!";
+  my $found_expected_errors= 0;
+  while(<MYSQLD_OUT>)
+  {
+    if (/\[ERROR\] \[[^]]*\] \[[^]]*\] Could not open .+ for error logging/)
+    {
+      print "
+      ++$found_expected_errors;
+    }
+    if (/\[ERROR\] \[[^]]*\] \[[^]]*\] Failed to start mysqld daemon\. Check mysqld error log\./)
+    {
+      print "
+      ++$found_expected_errors;
+    }
+  }
+  if ($found_expected_errors < 2) {
+      seek(MYSQLD_OUT, 0, 0) || die "Failed to rewind FH for '$mysqld_out': $!";
+  }
+  close(MYSQLD_OUT);
+EOF
+
+
+
+
+
+
+  use strict;
+  use File::Basename;
+  my $mysqld= $ENV{'MYSQLD'};
+  my $mysql_tmp_dir= $ENV{'MYSQL_TMP_DIR'};
+  my $init_file_args_d= $ENV{'INIT_FILE_ARGS_D'};
+  my $mysqld_out= $ENV{'MYSQLD_OUT'};
+
+  chdir($mysql_tmp_dir) || die "
+  (system("$mysqld $init_file_args_d >$mysqld_out 2>&1") == 0) ||
+    die "system failed on '$mysqld $init_file_args_d': $!";
+
+  my $mysqld_log= $ENV{'MYSQLD_LOG'};
+  open(MYSQLD_LOG, $mysqld_log) || die "Failed to open '$mysqld_log': $!";
+  print "
+  while(<MYSQLD_LOG>)
+  {
+    if (/ERROR/) { print; }
+  }
+  close(MYSQLD_LOG);
+
+  open(MYSQLD_OUT, $mysqld_out) || die "Failed to open '$mysqld_out': $!";
+  print "
+  print "
+  while(<MYSQLD_OUT>)
+  {
+    if (!(/initializing of server has completed/) &&
+        !(/Invalid systemd notify socket, cannot send:/)) {
+      print;
+    }
+  }
+  close(MYSQLD_OUT);
+EOF
+
+
+
+
+
+
+
+SHOW DATABASES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

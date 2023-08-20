@@ -1,0 +1,144 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = ON;
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = ON;
+
+SET GLOBAL GTID_MODE = OFF_PERMISSIVE;
+
+
+while ($i < 3)
+{
+  
+  
+  
+  SET GLOBAL GTID_MODE = OFF_PERMISSIVE;
+  SET GLOBAL GTID_MODE = ON_PERMISSIVE;
+  SET GLOBAL GTID_MODE = ON;
+
+  
+  if ($i < 2)
+  {
+    
+    
+
+    
+    
+    eval SELECT WAIT_UNTIL_SQL_THREAD_AFTER_GTIDS('$uuida:1$i') * 0;
+
+    
+    
+    
+  }
+  if ($i > 0)
+  {
+    
+    
+
+    SET @@SESSION.DEBUG_SYNC = 'begin_wait_for_executed_gtid_set SIGNAL reached_wait_function';
+    
+    eval SELECT WAIT_FOR_EXECUTED_GTID_SET('$uuida:2$i');
+
+    
+    
+    
+    
+
+    SET @@SESSION.DEBUG_SYNC = 'now WAIT_FOR reached_wait_function';
+  }
+
+  
+  
+  SET GLOBAL GTID_MODE = ON;
+  SET GLOBAL GTID_MODE = ON_PERMISSIVE;
+  SET GLOBAL GTID_MODE = ON_PERMISSIVE;
+  SET GLOBAL GTID_MODE = OFF_PERMISSIVE;
+  SET GLOBAL GTID_MODE = OFF_PERMISSIVE;
+
+  
+  SET GLOBAL GTID_MODE = OFF;
+
+  
+  if ($i < 2)
+  {
+    
+    eval SET GTID_NEXT = '$uuida:1$i';
+    COMMIT;
+    SET GTID_NEXT = 'AUTOMATIC';
+    
+
+    
+    
+  }
+
+  
+  
+  if ($i == 1)
+  {
+    
+    SET GLOBAL GTID_MODE = OFF;
+  }
+
+  if ($i > 0)
+  {
+    eval SET GTID_NEXT = '$uuida:2$i';
+    COMMIT;
+    SET GTID_NEXT = 'AUTOMATIC';
+
+    
+    
+  }
+
+  
+  SET GLOBAL GTID_MODE = OFF;
+
+  
+}
+
+
+SET GLOBAL GTID_MODE = OFF;
+
+
+
+
+
+
+
+
+eval SELECT WAIT_FOR_EXECUTED_GTID_SET('master_uuid', 1);
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = OFF;
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = OFF;
+
+
+

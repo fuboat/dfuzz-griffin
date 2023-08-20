@@ -1,0 +1,95 @@
+
+
+
+
+
+
+
+
+
+DELIMITER ~~;
+CREATE PROCEDURE insert_n(start int, end int)
+BEGIN
+    DECLARE i INT DEFAULT start;
+    WHILE i <= end do
+        INSERT INTO t1 VALUES (1, 2, 3) ON DUPLICATE KEY UPDATE c = i;
+        SET i = i + 1;
+    END WHILE;
+END~~
+
+CREATE FUNCTION num_pages_get()
+RETURNS INT
+BEGIN
+    DECLARE ret INT;
+    SELECT number_pages_get FROM information_schema.innodb_buffer_pool_stats INTO ret;
+    RETURN ret;
+END~~
+DELIMITER ;~~
+
+
+SET GLOBAL innodb_purge_stop_now = ON;
+SET GLOBAL innodb_dict_stats_disabled_debug = ON;
+SET GLOBAL innodb_checkpoint_disabled = ON;
+
+
+
+
+CREATE TABLE t1 (a INT, b INT, c INT, PRIMARY KEY(a,b), KEY (b,c));
+BEGIN;
+SELECT * FROM t1;
+
+
+
+
+connect (con2, localhost, root,,);
+connection con2;
+INSERT INTO t1 VALUES (1, 2, 3) ON DUPLICATE KEY UPDATE c = NULL;
+
+
+connect (con3, localhost, root,,);
+connection con3;
+
+
+connection con2;
+reap;
+connection con3;
+reap;
+INSERT INTO t1 VALUES (1, 2, 1) ON DUPLICATE KEY UPDATE c = NULL;
+
+connection default;
+
+
+
+
+
+SET @num_pages_1 = num_pages_get();
+SELECT * FROM t1 force index (b);
+SET @num_pages_2= num_pages_get();
+
+SELECT @num_pages_2 - @num_pages_1 < 500;
+
+
+
+
+SELECT * FROM t1;
+SELECT * FROM t1 force index (b);
+COMMIT;
+SELECT * FROM t1 force index (b);
+SELECT * FROM t1;
+CHECK TABLE t1;
+
+
+
+
+disconnect con2;
+disconnect con3;
+DROP TABLE t1;
+DROP PROCEDURE insert_n;
+DROP FUNCTION num_pages_get;
+
+SET GLOBAL innodb_purge_stop_now = default;
+
+SET GLOBAL innodb_purge_run_now = ON;
+SET GLOBAL innodb_dict_stats_disabled_debug = default;
+SET GLOBAL innodb_checkpoint_disabled = default;
+

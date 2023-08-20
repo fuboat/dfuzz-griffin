@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG ='+d,set_commit_parent_150';
+
+
+
+
+
+SET @slave_preserver_commit_order_saved= @@GLOBAL.REPLICA_PRESERVE_COMMIT_ORDER;
+
+
+
+
+
+
+
+
+CREATE DATABASE db2;
+CREATE TABLE db2.t (a int) engine=myisam;
+
+
+SET GLOBAL DEBUG ='-d,set_commit_parent_150';
+SET GLOBAL DEBUG ='+d,set_commit_parent_100';
+
+
+ INSERT INTO db2.t values (1),(2),(3);
+
+
+
+SET GLOBAL replica_parallel_type='DATABASE';
+
+SET GLOBAL replica_preserve_commit_order=0;
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG ='-d,set_commit_parent_100';
+SET GLOBAL DEBUG ='+d,set_commit_parent_150';
+
+
+ INSERT INTO db2.t values (1),(2),(3);
+
+
+
+SET GLOBAL replica_parallel_type='LOGICAL_CLOCK';
+
+SET GLOBAL replica_preserve_commit_order=1;
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG ='-d,set_commit_parent_150';
+SET GLOBAL DEBUG ='+d,set_commit_parent_100';
+
+
+ INSERT INTO db2.t values (1),(2),(3);
+
+
+
+SET GLOBAL replica_parallel_type='DATABASE';
+
+SET GLOBAL replica_preserve_commit_order=0;
+
+
+
+
+
+
+
+
+
+DROP DATABASE db2;
+
+
+
+
+
+
+
+
+SET GLOBAL replica_preserve_commit_order=@slave_preserver_commit_order_saved;
+
+
+
+
+
+
+

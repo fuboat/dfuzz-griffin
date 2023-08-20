@@ -1,0 +1,177 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.local_infile;
+SELECT @start_value;
+
+
+
+
+
+
+SET @@global.local_infile = 0;
+SET @@global.local_infile = DEFAULT;
+SELECT @@global.local_infile;
+
+
+
+
+
+
+SET @@global.local_infile = DEFAULT;
+SELECT @@global.local_infile = 1;
+
+
+
+
+
+
+
+SET @@global.local_infile = 0;
+SELECT @@global.local_infile;
+SET @@global.local_infile = 1;
+SELECT @@global.local_infile;
+
+
+
+
+
+
+
+SET @@global.local_infile = -1;
+
+SET @@global.local_infile = 2;
+
+SET @@global.local_infile = 100;
+
+SET @@global.local_infile = TRUEF;
+
+SET @@global.local_infile = TRUE_F;
+
+SET @@global.local_infile = FALSE0;
+
+SET @@global.local_infile = OON;
+
+SET @@global.local_infile = ONN;
+
+SET @@global.local_infile = OOFF;
+
+SET @@global.local_infile = 0FF;
+
+SET @@global.local_infile = ' ';
+
+SET @@global.local_infile = " ";
+
+
+
+
+
+
+
+
+SET @@session.local_infile = 1;
+
+SELECT @@session.local_infile = 1;
+
+
+
+
+
+
+
+
+SELECT IF(@@global.local_infile, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='local_infile';
+
+
+
+
+
+
+
+
+SET @@global.local_infile = OFF;
+SELECT @@global.local_infile;
+SET @@global.local_infile = ON;
+SELECT @@global.local_infile;
+
+
+
+
+
+
+SET @@global.local_infile = TRUE;
+SELECT @@global.local_infile;
+SET @@global.local_infile = FALSE;
+SELECT @@global.local_infile;
+
+
+
+
+
+
+SET @@global.local_infile = 1;
+SELECT @@local_infile = @@global.local_infile;
+
+
+
+
+
+
+
+
+SET local_infile = 1;
+SELECT @@local_infile;
+
+SET global.local_infile = 1;
+
+SELECT global.local_infile;
+
+SELECT local_infile;
+
+SELECT @@session.local_infile;
+
+
+
+
+
+SET @@global.local_infile = @start_value;
+SELECT @@global.local_infile;
+
+
+
+

@@ -1,0 +1,160 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (!$autocommit_opt)
+{
+    
+}
+
+
+CREATE TABLE t1(a INT);
+INSERT INTO t1 VALUES(1);
+DROP TABLE t1;
+
+
+
+
+
+SET GLOBAL super_read_only= 1;
+
+SHOW VARIABLES like '%autocommit%';
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=(test);
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=();
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_CONNECT_RETRY=20;
+CHANGE REPLICATION SOURCE TO SOURCE_HOST='dummy' FOR CHANNEL 'aaa';
+
+
+
+
+
+RESET SLAVE FOR CHANNEL 'aaa';
+RESET SLAVE ALL FOR CHANNEL 'aaa';
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+FLUSH BINARY LOGS;
+
+
+
+
+if ( `SELECT @@GLOBAL.GTID_MODE = "ON"` )
+{
+    
+    
+    
+}
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,840 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Slave: Can\'t find record in \'t\' Error_code: MY-001032");
+call mtr.add_suppression("Slave SQL for channel '': .*Could not execute Update_rows event on table test.t; Can.t find record in .t.* Error_code: MY-001032");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+
+
+
+
+SHOW VARIABLES LIKE 'binlog_row_image';
+
+
+
+SET @old_binlog_row_image= @@binlog_row_image;
+
+SET @old_binlog_row_image= @@binlog_row_image;
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (c1 int, c2 int, c3 blob, primary key(c1));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+SET @img_types= 'MINIMAL NOBLOB FULL';
+while (`SELECT HEX(@img_types) != HEX('')`)
+{
+  
+  let $img_type= `SELECT SUBSTRING_INDEX(@img_types, ' ', 1)`;
+  
+  
+
+  SET @index_types= 'UK-NOT-NULL PK UK K NONE';
+  while (`SELECT HEX(@index_types) != HEX('')`)
+  {
+    
+    let $index_type= `SELECT SUBSTRING_INDEX(@index_types, ' ', 1)`;
+    
+
+    
+
+    
+    
+
+    
+    
+
+    if (`SELECT HEX('$index_type') = HEX('NONE')`)
+    {
+      CREATE TABLE t (c1 int, c2 int, c3 blob);
+    }
+
+    if (`SELECT HEX('$index_type') = HEX('K')`)
+    {
+      CREATE TABLE t (c1 int, c2 int, c3 blob, key(c1));
+    }
+
+    if (`SELECT HEX('$index_type') = HEX('UK')`)
+    {
+      CREATE TABLE t (c1 int, c2 int, c3 blob, unique key(c1));
+    }
+
+    if (`SELECT HEX('$index_type') = HEX('PK')`)
+    {
+      CREATE TABLE t (c1 int, c2 int, c3 blob, primary key(c1));
+    }
+
+    if (`SELECT HEX('$index_type') = HEX('UK-NOT-NULL')`)
+    {
+      CREATE TABLE t (c1 int NOT NULL, c2 int, c3 blob, unique key(c1));
+    }
+
+    
+    
+
+    
+
+    
+    
+    
+    
+
+    
+    if (`SELECT @@binlog_row_image = "FULL" or @@binlog_row_image = "NOBLOB"`)
+    {
+      
+    }
+    if  (`SELECT @@binlog_row_image = "MINIMAL"`)
+    {
+      
+    }
+    
+    
+
+    
+    if (`SELECT @@binlog_row_image = "FULL"`)
+    {
+      
+    } 
+    if  (`SELECT @@binlog_row_image = "NOBLOB"`)
+    { 
+      
+    }
+    if  (`SELECT @@binlog_row_image = "MINIMAL"`)
+    { 
+      
+    }
+    
+    
+
+    
+    if (`SELECT @@binlog_row_image = "FULL" OR (SELECT '$index_type' IN ('NONE', 'K', 'UK'))`)
+    {
+      
+    }
+
+    
+    if (`SELECT @@binlog_row_image = "NOBLOB" AND (SELECT '$index_type' IN ('PK', 'UK-NOT-NULL'))`)
+    {
+      
+    }
+
+    if (`SELECT @@binlog_row_image = "MINIMAL" AND (SELECT '$index_type' IN ('PK', 'UK-NOT-NULL'))`)
+    {
+      
+    }
+
+    if (`SELECT @@binlog_row_image = "FULL"`)
+    {
+      
+    }
+
+    if (`SELECT @@binlog_row_image = "NOBLOB"`)
+    {
+      
+    }
+
+    if (`SELECT @@binlog_row_image = "MINIMAL"`)
+    {
+      
+    }
+    
+    
+    
+    
+    
+
+    
+    
+    if (`SELECT @@binlog_row_image = "FULL" OR (SELECT '$index_type' IN ('NONE', 'K', 'UK'))`)
+    {
+      
+    }
+
+    
+    if (`SELECT @@binlog_row_image = "NOBLOB" AND (SELECT '$index_type' IN ('PK', 'UK-NOT-NULL'))`)
+    {
+      
+    }
+
+    if (`SELECT @@binlog_row_image = "MINIMAL" AND (SELECT '$index_type' IN ('PK', 'UK-NOT-NULL'))`)
+    {
+      
+    }
+    
+    
+
+    DROP TABLE t;
+
+    
+
+    
+    
+    
+    
+
+  }
+
+  
+  
+  
+  
+}
+
+
+
+
+
+
+SET @img_types= 'MINIMAL NOBLOB FULL';
+while (`SELECT HEX(@img_types) != HEX('')`)
+{
+  
+  let $img_type= `SELECT SUBSTRING_INDEX(@img_types, ' ', 1)`;
+  
+  
+
+  
+
+  
+  
+
+  
+  
+  
+  
+
+  
+  SET SQL_LOG_BIN=0;
+  CREATE TABLE t (a INT);
+  SET SQL_LOG_BIN=1;
+
+  
+  SET SQL_LOG_BIN=0;
+  CREATE TABLE t (a INT, b INT DEFAULT 1000);
+  SET SQL_LOG_BIN=1;
+
+  
+  INSERT INTO t VALUES (1);
+  
+  
+
+  
+  
+  
+  if (`SELECT @@binlog_row_image = "NOBLOB" OR (SELECT @@binlog_row_image = "FULL")`)
+  {
+    
+  }
+  if (`SELECT @@binlog_row_image = "MINIMAL"`)
+  {
+    
+  }
+  
+
+  
+  DROP TABLE IF EXISTS t;
+  
+
+  
+
+  
+  if (`SELECT @@binlog_row_image = "MINIMAL"`)
+  {
+    
+  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    SET SQL_LOG_BIN=0;
+    CREATE TABLE t (c1 INT PRIMARY KEY, c2 INT DEFAULT 100, c3 INT);
+    SET SQL_LOG_BIN=1;
+
+    
+    SET SQL_LOG_BIN=0;
+    CREATE TABLE t (c1 INT NOT NULL UNIQUE KEY, c2 INT DEFAULT 100, c3 INT, c4 INT, PRIMARY KEY(c2,c3));
+
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+
+    
+    DROP TABLE t;
+    
+
+    
+  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    CREATE TABLE t (c1 INT NOT NULL, c2 INT NOT NULL, KEY (c1));
+    INSERT INTO t VALUES (30,40);
+
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    DROP TABLE t;
+    
+  }
+
+  if (`SELECT @@binlog_row_image = "NOBLOB"`)
+  {
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    SET SQL_LOG_BIN=0;
+    CREATE TABLE t (c1 INT, c2 BLOB, c3 INT DEFAULT 1000, c4 BLOB NOT NULL, c5 INT, UNIQUE KEY(c4(512)), PRIMARY KEy(c1, c2(512)));
+    SET SQL_LOG_BIN=1;
+
+    
+    SET SQL_LOG_BIN=0;
+    CREATE TABLE t (c1 INT PRIMARY KEY, c2 BLOB, c3 INT DEFAULT 1000, c4 BLOB, c5 INT);
+    SET SQL_LOG_BIN=1;
+
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    DROP TABLE t;
+    
+
+  }
+
+  
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (c1 int, c2 int, c3 blob, primary key(c1,c3(512)));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (c1 int, c2 int, c3 blob, primary key(c1,c2));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (c1 int NOT NULL AUTO_INCREMENT, c2 int, c3 blob, primary key(c1,c2));
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+CREATE TABLE t (c1 int NOT NULL AUTO_INCREMENT, c2 int, c3 blob, primary key(c1,c2));
+SET SQL_LOG_BIN=1;
+
+
+CREATE TABLE t (c1 int, c2 int, primary key(c1));
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+CREATE TABLE t (c1 int, c2 int);
+SET SQL_LOG_BIN=1;
+
+
+CREATE TABLE t (c1 int, c2 int, c3 int DEFAULT 2005);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM t;
+
+SELECT * FROM t;
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+CREATE TABLE t (c1 int NOT NULL, c2 int, c3 int, primary key(c1, c3), unique key(c1));
+SET SQL_LOG_BIN=1;
+
+
+CREATE TABLE t (c1 int NOT NULL, c2 int, unique key(c1));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM t;
+
+SELECT * FROM t;
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+CREATE TABLE t (c1 int NOT NULL, c2 int, c3 int, primary key(c1));
+SET SQL_LOG_BIN=1;
+
+
+CREATE TABLE t (c1 int NOT NULL, c2 int, c3 int, c4 blob, unique key(c1));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+CREATE TABLE t (c1 int NOT NULL, c2 int, c3 int, primary key(c1));
+SET SQL_LOG_BIN=1;
+
+
+CREATE TABLE t (c1 int NOT NULL, c2 int, c3 int, c4 blob, unique key(c1));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+CREATE TABLE t (c1 int NOT NULL, c2 int, c3 int, primary key(c3));
+SET SQL_LOG_BIN=1;
+
+
+CREATE TABLE t (c1 int NOT NULL, c2 int, primary key(c1));
+
+
+
+INSERT INTO t VALUES (1,2,3);
+UPDATE t SET c2=4 WHERE c2=2;
+DROP TABLE t;
+
+
+
+let $slave_sql_errno= 1032;
+source include/wait_for_slave_sql_error.inc;
+DROP TABLE t;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET REPLICA;
+
+
+
+
+
+CREATE TABLE t1(id INT PRIMARY KEY, a INT) ENGINE = INNODB;
+
+
+
+
+
+
+
+
+
+
+EXPLAIN UPDATE t1 SET a=a+1 WHERE id < 2;
+
+
+
+
+
+
+
+
+
+
+EXPLAIN UPDATE t1 SET a=a+1 WHERE id < 2;
+
+
+
+
+
+
+
+
+
+EXPLAIN UPDATE t1 SET a=a+1 WHERE id < 2;
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+SET GLOBAL binlog_row_image= @old_binlog_row_image;
+SET SESSION binlog_row_image= @old_binlog_row_image;
+
+SET GLOBAL binlog_row_image= @old_binlog_row_image;
+SET SESSION binlog_row_image= @old_binlog_row_image;
+
+

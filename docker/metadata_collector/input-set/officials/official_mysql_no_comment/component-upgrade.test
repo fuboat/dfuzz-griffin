@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Table 'mysql.component' doesn't exis");
+CALL mtr.add_suppression("The mysql.component table is missing or has an incorrect definition.");
+
+
+DROP TABLE mysql.component;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSTALL COMPONENT "file://component_example_component1";
+
+SELECT COUNT(*) FROM mysql.component;
+UNINSTALL COMPONENT "file://component_example_component1";
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,314 @@
+
+
+
+
+
+set new=on;
+
+select version();
+
+
+
+
+
+
+
+
+
+
+
+while ($c)
+{
+  
+  
+}
+
+
+
+
+
+
+
+
+
+while (`SELECT $MTR_NDB_DATA_USAGE_PERCENTAGE < $fill_percentage`)
+{
+  
+  
+  while ($c)
+  {
+    
+    
+  }
+  
+
+  
+  
+  while ($batch_size)
+  {
+    
+    
+    
+    while ($c)
+    {
+      
+      
+    }
+    
+    
+    
+  }
+  
+
+  
+
+  
+  
+  
+  
+  
+}
+
+
+
+SELECT COUNT(*) AS 'Rows inserted into manycol table' FROM manycol;
+
+
+
+
+
+
+
+CREATE TABLE empty (pri int(11) NOT NULL) ENGINE=NDB;
+
+
+
+
+
+
+
+
+
+CREATE TABLE types (
+  pri int(11) NOT NULL,
+  ti TINYINT,
+  si SMALLINT,
+  mi MEDIUMINT,
+  bi BIGINT,
+  ft FLOAT(20),
+  tt FLOAT(40),
+  du DOUBLE,
+  nu NUMERIC(10, 5),
+  bt BIT(16),
+  da DATE,
+  tm TIME,
+  dt DATETIME,
+  ts TIMESTAMP,
+  ye YEAR,
+  ch CHAR(2),
+  bn BINARY,
+  vc VARCHAR(10),
+  vb VARBINARY(10),
+  en ENUM('one', 'two', 'three'),
+  se SET('one', 'two', 'three'),
+  PRIMARY KEY (pri)
+) ENGINE=NDB DEFAULT CHARSET=utf8 PARTITION BY HASH (pri);
+
+
+
+
+
+
+
+while (`SELECT $MTR_NDB_DATA_USAGE_PERCENTAGE < $fill_percentage`)
+{
+  
+
+  
+  
+  while ($batch_size)
+  {
+    
+    
+    
+    
+  }
+  
+
+  
+
+  
+  
+  
+  
+  
+}
+
+
+
+SELECT COUNT(*) AS 'Rows inserted into types table' FROM types;
+
+
+
+
+
+
+
+
+
+
+CREATE UNIQUE INDEX types_ints ON types (pri, ti, si, mi, bi);
+
+
+
+CREATE UNIQUE INDEX types_dec ON types (ft, tt, du, nu, pri);
+
+
+
+CREATE UNIQUE INDEX types_date ON types (ts, da, tm, dt, pri);
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE blobs (pri int(11) NOT NULL, data1 TEXT, data2 TEXT, PRIMARY KEY (pri)) ENGINE=NDB DEFAULT CHARSET=utf8 PARTITION BY HASH (pri);
+
+
+
+
+
+
+while (`SELECT $MTR_NDB_DATA_USAGE_PERCENTAGE < $fill_percentage`)
+{
+  
+
+  
+  
+  while ($batch_size)
+  {
+    
+    
+    
+    
+  }
+  
+
+  
+  
+  
+  
+  
+  
+}
+
+
+
+SELECT COUNT(*) AS 'Rows inserted into blobs table' FROM blobs;
+
+
+
+
+
+
+
+
+
+
+
+
+
+while (`SELECT $MTR_NDB_DATA_USAGE_PERCENTAGE < $fill_percentage AND $MTR_NDB_INDEX_USAGE_PERCENTAGE < $fill_percentage AND $table_id < 1500`)
+{
+  
+  
+  
+
+  
+  
+  
+  while ($i)
+  {
+    
+    let $separator= ;
+    
+    while($batch)
+    {
+      
+      
+      
+    }
+    
+    
+  }
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+}
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($t)
+{
+  
+  
+  
+}
+
+
+DROP TABLE blobs;
+DROP TABLE types;
+DROP TABLE manycol;
+DROP TABLE empty;
+
+
+
+exit;
+

@@ -1,0 +1,46 @@
+
+
+use ndbinfo;
+
+
+
+
+
+
+
+connect(mysqld1,127.0.0.1,root,,test,$MASTER_MYPORT1);
+
+create table test.t1 (a int primary key, b int) engine=ndb;
+
+insert into test.t1 values (1,1), (2,2);
+
+
+
+
+begin;
+select * from test.t1 where a=1 for update;
+
+
+
+begin;
+select * from test.t1 where a=2 for update;
+
+
+
+
+select count(1) from ndbinfo.cluster_locks;
+select count(1) from ndbinfo.server_locks;
+
+
+select count(1) from ndbinfo.cluster_locks;
+select count(1) from ndbinfo.server_locks;
+
+
+
+rollback;
+
+
+rollback;
+
+drop table test.t1;
+

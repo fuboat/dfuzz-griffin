@@ -1,0 +1,80 @@
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (0);
+INSERT INTO t1 VALUES (10);
+
+
+
+
+
+
+
+
+UPDATE t1 SET c1=1 WHERE c1=0;
+
+
+
+
+
+UPDATE t1 SET c1=12 WHERE c1=10;
+
+
+
+
+let $con1_id=`SELECT CONNECTION_ID()`;
+
+
+
+
+
+
+
+
+eval SET @con1_id = $con1_id;
+
+
+let $wait_timeout = 10;
+let $wait_condition= SELECT COUNT(*) = 1 FROM information_schema.processlist
+WHERE id = @con1_id AND INFO = 'UPDATE t1 SET c1=11 WHERE c1=10'
+AND STATE = 'updating';
+
+
+
+
+UPDATE t1 SET c1=2 WHERE c1=0;
+
+
+
+
+
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

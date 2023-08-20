@@ -1,0 +1,60 @@
+
+
+
+
+
+
+
+
+
+let $mysqld_name=mysqld.1.1;
+
+
+let MYSQLD_PIDFILE= `SELECT @@pid_file;`;
+
+
+
+
+
+
+CREATE TABLE t1 (a int PRIMARY KEY) ENGINE = NDB;
+SELECT * FROM t1;
+
+
+
+
+
+  use strict;
+  use warnings;
+  my $filename = $ENV{"MYSQLD_PIDFILE"} or die("pidfile not set");
+  my $pid;
+  my $wait_cnt=60;
+  open(FILE, "$filename") or die "cannot open file $filename";
+  while(<FILE>) {
+        $pid = $_;
+  }
+  close(FILE);
+  rename $ENV{"MYSQLD_LOG"}, $ENV{"MYSQLD_LOG"}.".1";
+  kill 'HUP', $pid or die "could not kill $pid: $!";
+  while (! -e $ENV{"MYSQLD_LOG"}) {
+        if($wait_cnt==0) { die "timedout waiting for error log to be flushed"; }
+        sleep 1;
+        $wait_cnt
+  }
+EOF
+
+
+
+
+
+DROP TABLE t1;
+
+call mtr.add_suppression("mysqld startup An incident event has been written");
+
+
+
+
+
+
+
+

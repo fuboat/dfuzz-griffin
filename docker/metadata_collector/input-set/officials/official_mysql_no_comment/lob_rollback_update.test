@@ -1,0 +1,51 @@
+
+
+
+CREATE TABLE `t1` (
+  `a` int NOT NULL,
+  `b` text,
+  `c` text,
+  PRIMARY KEY (`a`)
+) ENGINE=InnoDB;
+
+
+
+
+let $i= 0;
+while ($i < 125)
+{
+  if ($i == 23)
+  {
+    eval INSERT INTO `t1` VALUES($i, repeat("a",32768),repeat("b",32768));
+  }
+
+  if ($i != 23)
+  {
+    eval INSERT INTO `t1` VALUES($i, repeat("a",49152),repeat("b",49152));
+  }
+  inc $i;
+}
+
+
+connect(conn1,localhost,root,,);
+connection default;
+
+SET global innodb_purge_stop_now=ON;
+DELETE FROM t1 WHERE a = 24;
+
+connection conn1;
+BEGIN;
+INSERT INTO `t1` VALUES(24, repeat("c",49152),repeat("d",49152));
+
+
+SET global innodb_purge_run_now=ON;
+
+
+
+ROLLBACK;
+
+connection default;
+disconnect conn1;
+DROP TABLE t1;
+
+

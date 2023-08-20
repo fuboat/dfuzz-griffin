@@ -1,0 +1,59 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY);
+
+LOCK TABLES t1 READ, performance_schema.threads READ;
+
+
+INSERT INTO t1 (c1) VALUES (1);
+
+
+
+
+let $wait_condition=
+SELECT COUNT(*) = 1
+  FROM performance_schema.threads
+  WHERE THREAD_ID IN
+    (SELECT THREAD_ID
+      FROM performance_schema.replication_applier_status_by_worker)
+  AND PROCESSLIST_STATE = "Waiting for table metadata lock";
+
+
+UNLOCK TABLES;
+
+
+
+
+
+let $wait_condition=
+SELECT COUNT(*) = $num_workers
+  FROM performance_schema.threads
+  WHERE THREAD_ID IN
+    (SELECT THREAD_ID
+      FROM performance_schema.replication_applier_status_by_worker)
+  AND PROCESSLIST_STATE LIKE "%";
+
+
+
+
+
+DROP TABLE t1;
+

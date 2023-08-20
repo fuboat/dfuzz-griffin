@@ -1,0 +1,85 @@
+
+
+let $NDB_SAVED_BACKUPS=$MYSQL_TEST_DIR/suite/ndb/backups;
+
+
+
+
+
+select * from t0 order by id;
+select * from t1 order by val;
+select * from t2 order by id;
+select * from t3 order by id;
+select * from t4 order by id;
+select id, sha1(val) from t5 order by id;
+select * from t6 order by id;
+select * from t7 order by id;
+select id, sha1(val) from t8 order by id;
+select count(*) from t9;
+
+show create table t4;
+insert into t4 (id) values (-1);
+select * from t4 where id = -1;
+
+drop tables t0,t1,t2,t3,t4,t5,t6,t7,t8,t9;
+flush tables;
+
+
+
+
+
+select * from t0 order by id;
+select * from t1 order by val;
+select * from t2 order by id;
+select * from t3 order by id;
+select * from t4 order by id;
+select id, sha1(val) from t5 order by id;
+select * from t6 order by id;
+select * from t7 order by id;
+select id, sha1(val) from t8 order by id;
+select count(*) from t9;
+
+drop tables t0,t1,t2,t3,t4,t5,t6,t7,t8,t9;
+flush tables;
+
+
+
+
+
+select * from t0 order by id;
+select * from t1 order by val;
+select * from t2 order by id;
+select * from t3 order by id;
+select * from t4 order by id;
+select id, sha1(val) from t5 order by id;
+select * from t6 order by id;
+select * from t7 order by id;
+select id, sha1(val) from t8 order by id;
+select count(*) from t9;
+
+show create table t4;
+insert into t4 (id) values (-1);
+select * from t4 where id = -1;
+
+drop tables t0,t1,t2,t3,t4,t5,t6,t7,t8,t9;
+flush tables;
+
+
+
+
+
+select * from t0 order by id;
+select * from t1 order by val;
+select * from t2 order by id;
+select * from t3 order by id;
+select * from t4 order by id;
+select id, sha1(val) from t5 order by id;
+select * from t6 order by id;
+select * from t7 order by id;
+select id, sha1(val) from t8 order by id;
+select count(*) from t9;
+
+drop tables t0,t1,t2,t3,t4,t5,t6,t7,t8,t9;
+flush tables;
+
+remove_file $NDB_TOOLS_OUTPUT;

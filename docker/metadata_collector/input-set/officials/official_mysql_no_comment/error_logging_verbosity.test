@@ -1,0 +1,223 @@
+
+
+
+
+
+
+
+CALL mtr.add_suppression("option 'log_error_verbosity'");
+CALL mtr.add_suppression("
+
+SET @old_log_error_verbosity= @@global.log_error_verbosity;
+SET @old_log_timestamps     = @@global.log_timestamps;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@global.log_error_verbosity;
+
+
+
+
+SET GLOBAL log_error_verbosity=DEFAULT;
+SELECT @@global.log_error_verbosity;
+
+
+
+
+SET GLOBAL log_error_verbosity=0;
+SELECT @@global.log_error_verbosity;
+
+
+
+
+SET GLOBAL log_error_verbosity=4;
+SELECT @@global.log_error_verbosity;
+
+
+
+
+
+
+
+
+SET SESSION log_error_verbosity=DEFAULT;
+
+
+
+
+
+
+CREATE USER mysqltest_1;
+
+connect(user1,localhost,mysqltest_1,,*NO-ONE*);
+connection user1;
+
+
+SET GLOBAL log_error_verbosity=1;
+
+SET GLOBAL log_timestamps=SYSTEM;
+disconnect user1;
+
+
+connection default;
+
+DROP USER mysqltest_1;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL  init_connect='wombat;';
+
+CREATE USER mysqltest_yeslog;
+CREATE USER mysqltest_nolog;
+
+
+
+SET GLOBAL  log_error_verbosity=2;
+
+connect(user2,localhost,mysqltest_yeslog,,*NO-ONE*);
+connection default;
+
+
+SET GLOBAL  log_error_verbosity=1;
+
+connect(user3,localhost,mysqltest_nolog,,*NO-ONE*);
+
+connection user2;
+disconnect user2;
+
+connection user3;
+disconnect user3;
+
+
+connection default;
+DROP USER mysqltest_yeslog;
+DROP USER mysqltest_nolog;
+
+SET GLOBAL  init_connect='';
+
+
+
+SET GLOBAL  log_error_verbosity=2;
+
+
+connect(user1,localhost,mysqltest_2_nolog,,*NO-ONE*);
+
+SET GLOBAL  log_error_verbosity=3;
+
+
+connect(user1,localhost,mysqltest_3_yeslog,,*NO-ONE*);
+
+SET GLOBAL  log_error_verbosity=DEFAULT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT      @@global.log_timestamps;
+
+SET GLOBAL  log_timestamps=UTC;
+SELECT      @@global.log_timestamps;
+SET GLOBAL  log_timestamps=SYSTEM;
+SELECT      @@global.log_timestamps;
+
+SET GLOBAL  log_timestamps=DEFAULT;
+SELECT      @@global.log_timestamps;
+
+
+
+
+
+
+
+
+
+
+
+let GREP_FILE=$MYSQLTEST_VARDIR/tmp/wl6661_log.err;
+let GREP_PATTERN=Access denied;
+
+
+
+
+  use strict;
+  my $file= $ENV{'GREP_FILE'} or die("grep file not set");
+  my $pattern= $ENV{'GREP_PATTERN'} or die("pattern is not set");
+  open(FILE, "$file") or die("Unable to open $file: $!");
+  while (<FILE>) {
+    my $line = $_;
+    if ($line =~ /$pattern/) {
+      print "$line\n";
+    }
+  }
+  close(FILE);
+
+  rename $file, "$file~";
+
+  open(FILE, ">", "$file") or die("Unable to open file: $!");
+  close(FILE);
+EOF
+
+
+
+SET GLOBAL log_error_verbosity = @old_log_error_verbosity;
+SET GLOBAL log_timestamps      = @old_log_timestamps;
+
+
+FLUSH LOGS;
+
+
+
+

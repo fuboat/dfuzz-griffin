@@ -1,0 +1,249 @@
+
+
+
+
+
+
+
+
+
+
+delimiter //;
+
+CREATE PROCEDURE handleError() 
+BEGIN
+  DECLARE no_such_table CONDITION FOR 1146;
+  DECLARE CONTINUE HANDLER FOR no_such_table select 1;
+  INSERT INTO test.no_table values (1);
+END//
+
+CREATE PROCEDURE signalError() 
+BEGIN
+  DECLARE mycond CONDITION FOR SQLSTATE '42S02';
+  SIGNAL mycond SET MESSAGE_TEXT = 'An error occurred';
+END//
+
+CREATE PROCEDURE bigError()
+BEGIN
+   SIGNAL SQLSTATE "HY000" SET MYSQL_ERRNO = 40000, MESSAGE_TEXT = "A big error number";
+END//
+
+delimiter ;//
+
+truncate  performance_schema.events_errors_summary_by_thread_by_error;
+truncate  performance_schema.events_errors_summary_by_user_by_error;
+truncate  performance_schema.events_errors_summary_by_host_by_error;
+truncate  performance_schema.events_errors_summary_by_account_by_error;
+truncate  performance_schema.events_errors_summary_global_by_error;
+
+
+
+
+
+
+
+
+
+
+
+
+create user user1@localhost;
+grant ALL on *.* to user1@localhost;
+
+
+
+
+create user user2@localhost;
+grant ALL on *.* to user2@localhost;
+
+
+
+
+
+
+
+connect(con1, localhost, user1,,);
+let $con1_thread_id = `SELECT THREAD_ID FROM performance_schema.threads WHERE
+       PROCESSLIST_ID = connection_id()`;
+
+
+use bad_db;
+
+
+SELECT * from test.no_table;
+
+
+
+call signalError();
+
+call bigError();
+
+
+
+
+connect(con2, localhost, user2,,);
+let $con2_thread_id = `SELECT THREAD_ID FROM performance_schema.threads WHERE
+       PROCESSLIST_ID = connection_id()`;
+
+
+SELECT * from test.no_table;
+
+I dont know the syntax;
+
+
+call handleError();
+
+
+
+
+
+
+
+
+
+
+
+
+eval SELECT ERROR_NUMBER, ERROR_NAME, SQL_STATE, SUM_ERROR_RAISED, SUM_ERROR_HANDLED from performance_schema.events_errors_summary_by_thread_by_error where (SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0) AND THREAD_ID = $con1_thread_id;
+eval SELECT ERROR_NUMBER, ERROR_NAME, SQL_STATE, SUM_ERROR_RAISED, SUM_ERROR_HANDLED from performance_schema.events_errors_summary_by_thread_by_error where (SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0) AND THREAD_ID = $con2_thread_id;
+
+
+
+
+SELECT USER, ERROR_NUMBER, ERROR_NAME, SQL_STATE, SUM_ERROR_RAISED, SUM_ERROR_HANDLED from performance_schema.events_errors_summary_by_user_by_error where SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0;
+
+
+SELECT HOST, ERROR_NUMBER, ERROR_NAME, SQL_STATE, SUM_ERROR_RAISED, SUM_ERROR_HANDLED from performance_schema.events_errors_summary_by_host_by_error where SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0;
+
+
+SELECT USER, HOST, ERROR_NUMBER, ERROR_NAME, SQL_STATE, SUM_ERROR_RAISED, SUM_ERROR_HANDLED from performance_schema.events_errors_summary_by_account_by_error where SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0;
+
+
+SELECT ERROR_NUMBER, ERROR_NAME, SQL_STATE, SUM_ERROR_RAISED, SUM_ERROR_HANDLED from performance_schema.events_errors_summary_global_by_error where SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0;
+
+
+
+
+
+TRUNCATE performance_schema.events_errors_summary_by_thread_by_error;
+TRUNCATE performance_schema.events_errors_summary_by_user_by_error;
+TRUNCATE performance_schema.events_errors_summary_by_host_by_error;
+TRUNCATE performance_schema.events_errors_summary_by_account_by_error;
+TRUNCATE performance_schema.events_errors_summary_global_by_error;
+
+SELECT * from performance_schema.events_errors_summary_by_thread_by_error where SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0;
+SELECT * from performance_schema.events_errors_summary_by_user_by_error where SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0;
+SELECT * from performance_schema.events_errors_summary_by_host_by_error where SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0;
+SELECT * from performance_schema.events_errors_summary_by_account_by_error where SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0;
+SELECT * from performance_schema.events_errors_summary_global_by_error where SUM_ERROR_HANDLED>0 OR SUM_ERROR_RAISED>0;
+
+
+
+
+
+
+
+
+drop procedure handleError;
+drop procedure signalError;
+drop procedure bigError;
+drop user user1@localhost;
+drop user user2@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select distinct ERROR_NUMBER, ERROR_NAME
+  from performance_schema.events_errors_summary_by_thread_by_error
+  where ERROR_NAME in (
+    'ER_HASHCHK',
+    'ER_NO',
+    'ER_YES',
+    'ER_CANT_CREATE_FILE',
+    'WARN_NAMED_PIPE_ACCESS_EVERYONE',
+    'ER_FILE_CORRUPT',
+    'ER_AUDIT_LOG_UDF_READ_INVALID_MAX_ARRAY_LENGTH_ARG_VALUE',
+    'ER_UNSUPPORT_COMPRESSED_TEMPORARY_TABLE',
+    'ER_DA_UDF_INVALID_RETURN_TYPE_TO_SET_CHARSET',
+    'ER_PARSER_TRACE',
+    'ER_GR_ELECTED_PRIMARY_GTID_INFORMATION')
+  order by ERROR_NUMBER;
+
+select distinct ERROR_NUMBER, ERROR_NAME
+  from performance_schema.events_errors_summary_by_account_by_error
+  where ERROR_NAME in (
+    'ER_HASHCHK',
+    'ER_NO',
+    'ER_YES',
+    'ER_CANT_CREATE_FILE',
+    'WARN_NAMED_PIPE_ACCESS_EVERYONE',
+    'ER_FILE_CORRUPT',
+    'ER_AUDIT_LOG_UDF_READ_INVALID_MAX_ARRAY_LENGTH_ARG_VALUE',
+    'ER_UNSUPPORT_COMPRESSED_TEMPORARY_TABLE',
+    'ER_DA_UDF_INVALID_RETURN_TYPE_TO_SET_CHARSET',
+    'ER_PARSER_TRACE',
+    'ER_GR_ELECTED_PRIMARY_GTID_INFORMATION')
+  order by ERROR_NUMBER;
+
+select distinct ERROR_NUMBER, ERROR_NAME
+  from performance_schema.events_errors_summary_by_user_by_error
+  where ERROR_NAME in (
+    'ER_HASHCHK',
+    'ER_NO',
+    'ER_YES',
+    'ER_CANT_CREATE_FILE',
+    'WARN_NAMED_PIPE_ACCESS_EVERYONE',
+    'ER_FILE_CORRUPT',
+    'ER_AUDIT_LOG_UDF_READ_INVALID_MAX_ARRAY_LENGTH_ARG_VALUE',
+    'ER_UNSUPPORT_COMPRESSED_TEMPORARY_TABLE',
+    'ER_DA_UDF_INVALID_RETURN_TYPE_TO_SET_CHARSET',
+    'ER_PARSER_TRACE',
+    'ER_GR_ELECTED_PRIMARY_GTID_INFORMATION')
+  order by ERROR_NUMBER;
+
+select distinct ERROR_NUMBER, ERROR_NAME
+  from performance_schema.events_errors_summary_by_host_by_error
+  where ERROR_NAME in (
+    'ER_HASHCHK',
+    'ER_NO',
+    'ER_YES',
+    'ER_CANT_CREATE_FILE',
+    'WARN_NAMED_PIPE_ACCESS_EVERYONE',
+    'ER_FILE_CORRUPT',
+    'ER_AUDIT_LOG_UDF_READ_INVALID_MAX_ARRAY_LENGTH_ARG_VALUE',
+    'ER_UNSUPPORT_COMPRESSED_TEMPORARY_TABLE',
+    'ER_DA_UDF_INVALID_RETURN_TYPE_TO_SET_CHARSET',
+    'ER_PARSER_TRACE',
+    'ER_GR_ELECTED_PRIMARY_GTID_INFORMATION')
+  order by ERROR_NUMBER;
+
+select distinct ERROR_NUMBER, ERROR_NAME
+  from performance_schema.events_errors_summary_global_by_error
+  where ERROR_NAME in (
+    'ER_HASHCHK',
+    'ER_NO',
+    'ER_YES',
+    'ER_CANT_CREATE_FILE',
+    'WARN_NAMED_PIPE_ACCESS_EVERYONE',
+    'ER_FILE_CORRUPT',
+    'ER_AUDIT_LOG_UDF_READ_INVALID_MAX_ARRAY_LENGTH_ARG_VALUE',
+    'ER_UNSUPPORT_COMPRESSED_TEMPORARY_TABLE',
+    'ER_DA_UDF_INVALID_RETURN_TYPE_TO_SET_CHARSET',
+    'ER_PARSER_TRACE',
+    'ER_GR_ELECTED_PRIMARY_GTID_INFORMATION')
+  order by ERROR_NUMBER;
+

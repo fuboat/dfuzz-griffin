@@ -1,0 +1,45 @@
+
+
+
+
+let $engine_table= MYISAM;
+let $engine_part= InnoDB;
+let $engine_subpart= InnoDB;
+
+use test;
+
+
+
+
+
+
+SELECT * FROM t_10;
+
+SELECT * FROM t_100;
+
+SELECT * FROM t_1000;
+
+SELECT * FROM tp;
+
+SELECT * FROM tsp;
+
+SELECT * FROM tsp_00;
+
+SELECT * FROM tsp_01;
+
+SELECT * FROM tsp_02;
+
+SELECT * FROM tsp_03;
+
+SELECT * FROM tsp_04;
+
+
+
+
+
+ALTER TABLE tp EXCHANGE PARTITION p0 WITH TABLE t_10;
+
+ALTER TABLE tsp EXCHANGE PARTITION sp00 WITH TABLE tsp_00;
+
+
+

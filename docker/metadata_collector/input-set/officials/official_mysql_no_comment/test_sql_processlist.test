@@ -1,0 +1,32 @@
+
+
+
+SELECT * FROM information_schema.processlist WHERE command LIKE 'query';
+
+
+
+
+
+
+eval INSTALL PLUGIN test_sql_processlist SONAME '$TEST_SQL_PROCESSLIST';
+let $wait_condition=SELECT count(*)>0 FROM information_schema.plugins WHERE plugin_name like 'test_sql_processlist';
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_sql_processlist.log;
+remove_file $MYSQLD_DATADIR/test_sql_processlist.log;
+
+
+
+
+UNINSTALL PLUGIN test_sql_processlist;
+let $wait_condition=SELECT count(*)=0 FROM information_schema.plugins WHERE plugin_name like 'test_sql_processlist';
+
+
+
+
+SELECT * FROM information_schema.processlist WHERE command LIKE 'query';
+

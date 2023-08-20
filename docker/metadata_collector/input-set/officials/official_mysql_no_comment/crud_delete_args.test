@@ -1,0 +1,112 @@
+
+
+
+
+
+
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.xtable (value FLOAT);
+
+
+
+
+
+
+
+TRUNCATE TABLE xtest.xtable;
+INSERT INTO xtest.xtable VALUES (34.2),(23.1),(56.3),(45.4),(67.5);
+
+
+
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Delete {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+       name: ">"
+       param { type: IDENT identifier { name: "value" } }
+       param { type: PLACEHOLDER position: 0 }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Delete {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+       name: ">"
+       param { type: IDENT identifier { name: "value" } }
+       param { type: PLACEHOLDER position: 0 }
+    }
+  }
+  args { type: V_FLOAT v_float: 51.1 }
+}
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Delete {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  order { 
+    expr { type: PLACEHOLDER position: 0 } 
+    direction: DESC 
+  }
+}
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Delete {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  args { type: V_OCTETS v_octets {value:"none"} }
+  order { 
+    expr { type: PLACEHOLDER position: 0 } 
+    direction: DESC 
+  }
+  limit: {row_count: 2}
+}
+
+
+
+
+EOF
+
+
+
+
+

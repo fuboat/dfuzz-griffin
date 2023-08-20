@@ -1,0 +1,41 @@
+
+
+
+
+
+
+
+
+
+SET autocommit = 0;
+START TRANSACTION;
+eval SET @conn_id = CONNECTION_ID(), @thread_id = 0;
+
+
+UPDATE t1 SET `int1` = `int1` - 4, 
+              `id` = 4,
+              `is_consistent` = 0,
+              `connection_id` = @conn_id,
+              `thread_id` = @thread_id
+    WHERE `pk` = 4;
+
+
+
+
+
+if (!$error)
+{
+    
+    
+    
+    UPDATE t1 SET `int1_key` = `int1_key` + 4,
+                  `is_consistent` = 1,
+                  `connection_id` = @conn_id,
+                  `thread_id` = @thread_id
+        WHERE `pk` = 4;
+
+    
+    
+}
+
+COMMIT;

@@ -1,0 +1,498 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xtable" schema: "xtest" }
+  data_model: TABLE
+  projection {
+    alias: "overlaps"
+    source {
+      type: OPERATOR operator {
+        name: "overlaps"
+        param { %PARAM0% }
+        param { %PARAM1% }
+      }
+    }
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xtable" schema: "xtest" }
+  data_model: TABLE
+  projection {
+    alias: "%OPERATOR%"
+    source {
+      type: OPERATOR operator {
+        name: "%OPERATOR%"
+        param { %PARAM0% }
+        param { %PARAM1% }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xtable" schema: "xtest" }
+  data_model: TABLE
+  projection {
+    alias: "overlaps"
+    source {
+      type: OPERATOR operator {
+        name: "overlaps"
+        %PARAMS%
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.xtable (doc JSON);
+INSERT INTO xtest.xtable (doc) VALUES
+  ('{"array_10":[10],
+     "array_40":[40],
+     "array_10_20_30":[10,20,30],
+     "array_red":["red"],
+     "array_banana":["banana"],
+     "array_true_true":[true, true],
+     "array_false":[false],
+     "array_red_green_pear":["red","green","pear"],
+     "numeric_10":{"ten":10},
+     "numeric_40":{"forty":40},
+     "red":"red"}');
+
+
+
+
+

@@ -1,0 +1,58 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set GLOBAL debug="+d,ndb_bi_sleep_before_gsl";
+
+
+
+call mtr.add_suppression("Schema dist client detected timeout");
+
+
+
+
+
+let $counter = 50;
+let $success = 0;
+while (!$success)
+{
+  
+  CREATE TABLE t1 (a int primary key) engine = NDB;
+  INSERT INTO t1 VALUES(1);
+  
+  if (!$mysql_errno)
+  {
+    let $success = 1;
+  }
+  
+  if ($mysql_errno)
+  {
+    if (!$counter)
+    {
+      die Timeout while waiting for table ndb_schema_result to create;
+    }
+    dec $counter;
+    
+  }
+}
+
+
+
+set GLOBAL debug="-d,ndb_bi_sleep_before_gsl";
+DROP TABLE t1;
+
+
+
+
+
+

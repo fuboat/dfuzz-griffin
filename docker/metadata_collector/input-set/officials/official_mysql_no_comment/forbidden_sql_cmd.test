@@ -1,0 +1,76 @@
+
+
+
+
+
+
+
+
+
+
+DROP SCHEMA IF EXISTS xtest;
+CREATE SCHEMA xtest;
+USE xtest;
+
+DROP PROCEDURE IF EXISTS xtest.uninstall_plugin;
+DROP PROCEDURE IF EXISTS xtest.install_plugin;
+DROP PROCEDURE IF EXISTS xtest.shutdown_server;
+
+DELIMITER //
+CREATE PROCEDURE xtest.uninstall_plugin()
+BEGIN
+UNINSTALL PLUGIN `mysqlx`;
+END
+//
+
+CREATE PROCEDURE xtest.install_plugin()
+BEGIN
+INSTALL PLUGIN `mysqlx` SONAME "$MYSQLXPLUGIN";
+END
+//
+
+CREATE PROCEDURE xtest.shutdown_server()
+BEGIN
+SHUTDOWN;
+END
+//
+DELIMITER ;
+
+
+
+
+UNINSTALL PLUGIN `mysqlx`;
+
+
+
+INSTALL PLUGIN `mysqlx` SONAME "$MYSQLXPLUGIN";
+
+
+
+SHUTDOWN;
+
+
+
+
+CALL xtest.uninstall_plugin();
+
+
+
+CALL xtest.install_plugin();
+
+
+
+CALL xtest.shutdown_server();
+
+
+
+
+DROP SCHEMA IF EXISTS xtest;
+
+EOF
+
+
+
+
+
+

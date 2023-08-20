@@ -1,0 +1,206 @@
+call mtr.add_suppression("Message of size .* received, exceeding the limit of");
+
+
+
+
+USE `test`;
+SET GLOBAL Mysqlx_max_allowed_packet=1024;
+CREATE TABLE IF NOT EXISTS `first_table`(`column_name` INTEGER DEFAULT 0 NOT NULL);
+
+
+
+USE test;
+
+
+
+
+
+LOCK TABLES `first_table` WRITE;
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt:"LOCK TABLES `first_table` READ;"
+  namespace: "sql"
+}
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt:"SELECT 1 as `First query` ;"
+  namespace: "sql"
+}
+Mysqlx.Sql.StmtExecute {
+  stmt:"SELECT 2 as `Second query`;"
+  namespace: "sql"
+}
+Mysqlx.Sql.StmtExecute {
+  stmt:"SELECT 3 as `Third query`;"
+  namespace: "sql"
+}
+Mysqlx.Sql.StmtExecute {
+  stmt:"SELECT 4 as `Fourth query`;"
+  namespace: "sql"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  stmt:"SELECT 1 as `First query`;"
+  namespace: "sql"
+}
+
+  stmt:"SELECT 2 as `Second query`;"
+  namespace: "sql"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL Mysqlx_max_allowed_packet=%I2%;
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_max_allowed_packet=1048597;
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+        stmt: "SELECT 1; "
+}
+
+EOF
+
+
+
+exec $MYSQLXTEST
+  -u x_root 
+  -v%MACRO_LOCK%=Do_nothing
+  -v%MACRO_UNLOCK%=Do_nothing
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL Mysqlx_max_allowed_packet=DEFAULT;
+DROP TABLE `first_table`;
+

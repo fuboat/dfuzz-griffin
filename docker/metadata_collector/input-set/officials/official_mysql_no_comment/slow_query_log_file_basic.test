@@ -1,0 +1,75 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.slow_query_log_file;
+
+
+
+
+
+
+SET @@global.slow_query_log_file = DEFAULT;
+SET @a=concat(left(@@hostname, instr(concat(@@hostname, '.'), '.')-1), '-slow.log');
+SELECT RIGHT(@@global.slow_query_log_file, length(@a)) = @a;
+
+
+
+
+
+
+
+
+SET @@global.slow_query_log_file = mytest.log;
+
+SET @@global.slow_query_log_file = 12;
+
+
+
+
+
+
+
+SELECT @@global.slow_query_log_file = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='slow_query_log_file';
+
+
+SET @@global.slow_query_log_file= @start_value;
+
+
+
+

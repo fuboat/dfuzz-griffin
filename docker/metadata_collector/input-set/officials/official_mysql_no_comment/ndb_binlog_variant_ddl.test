@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+
+
+connect(mysqld1,127.0.0.1,root,,test,$MASTER_MYPORT);
+connect(mysqld2,127.0.0.1,root,,test,$MASTER_MYPORT1);
+connect(mysqld3,127.0.0.1,root,,test,$MASTER_MYPORT2);
+connect(mysqld4,127.0.0.1,root,,test,$MASTER_MYPORT3);
+
+connection mysqld1;
+show variables like '%log_update%';
+
+connection mysqld2;
+show variables like '%log_update%';
+
+connection mysqld3;
+show variables like '%log_update%';
+
+connection mysqld4;
+show variables like '%log_update%';
+
+connection mysqld1;
+let $i=100;
+while ($i)
+{
+  eval create table t1(a int) engine=ndb;
+  eval drop table t1;
+  dec $i;
+}
+
+
+
+connection mysqld1;
+
+drop table t1;
+
+connection mysqld2;
+
+drop table t1;
+
+connection mysqld3;
+
+drop table t1;
+
+connection mysqld4;
+
+drop table t1;

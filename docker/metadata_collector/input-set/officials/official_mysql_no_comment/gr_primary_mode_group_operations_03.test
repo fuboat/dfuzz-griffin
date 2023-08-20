@@ -1,0 +1,252 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_switch_to_single_primary_mode("not an uuid");
+
+
+
+SELECT group_replication_switch_to_single_primary_mode("aaaaaaaa-bbbb-aaaa-aaaa-aaaaaaaaaaaa");
+
+
+
+SELECT group_replication_switch_to_single_primary_mode(NULL);
+
+
+
+SELECT group_replication_set_as_primary("");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_set_as_primary("not an uuid");
+
+
+
+SELECT group_replication_set_as_primary("aaaaaaaa-bbbb-aaaa-aaaa-aaaaaaaaaaaa");
+
+
+
+SELECT group_replication_set_as_primary(NULL);
+
+
+
+SELECT group_replication_set_as_primary("");
+
+
+
+SELECT group_replication_set_as_primary();
+
+
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode("extra", "arguments");
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode("not an uuid");
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode("aaaaaaaa-bbbb-aaaa-aaaa-aaaaaaaaaaaa");
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode(NULL);
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode("");
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode("$server1_uuid");
+
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode();
+
+
+
+
+CREATE TABLE test.t1 (a INT PRIMARY KEY NOT NULL AUTO_INCREMENT, b CHAR(36));
+
+INSERT INTO test.t1 VALUES (1, "Not a valid uuid");                     
+INSERT INTO test.t1 VALUES (2, "aaaaaaaa-bbbb-aaaa-aaaa-aaaaaaaaaaaa"); 
+INSERT INTO test.t1 VALUES (3, NULL);                                   
+INSERT INTO test.t1 VALUES (4, "");                                     
+
+
+
+
+
+
+
+
+
+SELECT group_replication_switch_to_single_primary_mode(b) FROM test.t1 WHERE a=1;
+
+
+
+SELECT group_replication_switch_to_single_primary_mode(b) FROM test.t1 WHERE a=2;
+
+
+
+SELECT group_replication_switch_to_single_primary_mode(b) FROM test.t1 WHERE a=3;
+
+
+
+SELECT group_replication_switch_to_single_primary_mode(b) FROM test.t1 WHERE a=4;
+
+
+SELECT group_replication_switch_to_single_primary_mode(b) FROM test.t1 WHERE a=5;
+
+
+SELECT group_replication_switch_to_single_primary_mode(b) FROM test.t1 WHERE a=6;
+
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode(b) FROM test.t1 ORDER BY a LIMIT 1;
+
+
+
+
+
+
+SELECT group_replication_set_as_primary(b) FROM test.t1 WHERE a=1;
+
+
+
+SELECT group_replication_set_as_primary(b) FROM test.t1 WHERE a=2;
+
+
+
+SELECT group_replication_set_as_primary(b) FROM test.t1 WHERE a=3;
+
+
+
+SELECT group_replication_set_as_primary(b) FROM test.t1 WHERE a=4;
+
+
+SELECT group_replication_set_as_primary(b) FROM test.t1 WHERE a=5;
+
+
+
+SELECT group_replication_set_as_primary(b) FROM test.t1 WHERE a=6;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE test.t1;
+
+
+
+
+
+

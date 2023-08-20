@@ -1,0 +1,86 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @exit_state_action_saved = @@GLOBAL.group_replication_exit_state_action;
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_exit_state_action = default;
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_exit_state_action = "OFFLINE_MODE";
+
+
+
+SET GLOBAL group_replication_exit_state_action = "ABORT_SERVER";
+
+
+
+SET GLOBAL group_replication_exit_state_action = "READ_ONLY";
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_exit_state_action = 42;
+
+SET GLOBAL group_replication_exit_state_action = on;
+
+SET GLOBAL group_replication_exit_state_action = "abort";
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_exit_state_action = @exit_state_action_saved;
+

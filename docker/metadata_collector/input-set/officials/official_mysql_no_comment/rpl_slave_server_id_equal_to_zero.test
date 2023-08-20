@@ -1,0 +1,167 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Server id not set, will not start slave');
+CALL mtr.add_suppression('Slave is not configured or failed to initialize properly');
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.server_id= 0;
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_LOG_POS=4;
+
+
+
+START SLAVE FOR CHANNEL 'any_channel';
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_LOG_POS=4, SOURCE_HOST='127.0.0.1' FOR CHANNEL 'any_channel';
+
+
+
+START SLAVE FOR CHANNEL 'any_channel';
+
+
+
+
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL 'any_channel';
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_LOG_POS=4;
+
+
+
+START SLAVE FOR CHANNEL 'any_channel';
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_LOG_POS=4 FOR CHANNEL 'any_channel';
+
+
+
+
+
+
+START SLAVE;
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_LOG_POS=4;
+
+
+
+START SLAVE FOR CHANNEL 'any_channel';
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_LOG_POS=4 FOR CHANNEL 'any_channel';
+
+
+SET PERSIST server_id=2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+

@@ -1,0 +1,131 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+CREATE TABLE t1 (f1 INT);
+INSERT INTO t1 VALUES (33);
+DELIMITER //;
+CREATE PROCEDURE proc1() BEGIN SELECT * FROM t1; END //
+CREATE FUNCTION func1 () RETURNS INTEGER
+BEGIN
+  DECLARE HostVar VARCHAR(400);
+  SELECT Host INTO HostVar FROM mysql.user WHERE User='u2';
+  RETURN 1;
+END //
+DELIMITER ;//
+
+
+CREATE USER u1 PASSWORD HISTORY 3;
+CREATE USER u2 PASSWORD HISTORY 3;
+
+
+GRANT u2 TO u1;
+
+
+SET DEFAULT ROLE u2 TO u1;
+
+
+GRANT SELECT (f1) ON test.t1 TO u1;
+
+
+GRANT EXECUTE ON PROCEDURE test.proc1 TO u1;
+
+
+SET @old_sql_mode := @@sql_mode ;
+
+
+
+SET @new_sql_mode := @old_sql_mode ;
+SET @new_sql_mode := TRIM(BOTH ',' FROM
+                          REPLACE(CONCAT(',',@new_sql_mode,','),',NO_ZERO_DATE,'
+                                  ,','));
+SET @new_sql_mode := TRIM(BOTH ',' FROM
+                          REPLACE(CONCAT(',',@new_sql_mode,','),',NO_ZERO_IN_DATE,',','));
+SET @@sql_mode := @new_sql_mode ;
+
+
+
+
+
+while($i <= 4)
+{
+  let isolation_level = `SELECT SUBSTRING_INDEX(SUBSTRING_INDEX($isolation_levels,',',$i),',',-1)`;
+  echo "Case 1.$i: Using $isolation_level";
+  eval SET SESSION TRANSACTION ISOLATION LEVEL $isolation_level;
+
+  
+  
+
+  
+  while($t <= 9)
+  {
+    let acl_table = `SELECT SUBSTRING_INDEX(SUBSTRING_INDEX($acl_tables,',',$t),',',-1)`;
+    
+    let tmp_table_name= `SELECT REPLACE('$acl_table','.','_')`;
+
+    
+    eval CREATE TABLE $tmp_table_name AS SELECT * FROM $acl_table;
+    
+    
+    eval DELETE FROM $tmp_table_name;
+
+    
+    eval INSERT INTO $tmp_table_name SELECT * FROM $acl_table;
+    
+    
+    eval DROP TABLE $tmp_table_name;
+
+    eval CREATE TABLE tmp (f1 INT);
+    eval INSERT INTO tmp VALUES (10);
+
+    
+    eval UPDATE tmp SET f1=20 WHERE EXISTS (SELECT * FROM $acl_table);
+    
+    
+
+    
+    eval UPDATE tmp SET f1=22 WHERE EXISTS (SELECT * FROM t1 WHERE func1() = 1);
+    
+    
+
+    
+    eval DELETE FROM tmp WHERE EXISTS (SELECT * FROM $acl_table);
+    
+    
+    DROP TABLE tmp;
+
+    
+  }
+  
+}
+
+DROP PROCEDURE proc1;
+DROP FUNCTION func1;
+DROP USER u1;
+DROP USER u2;
+DROP TABLE t1;
+SET @@sql_mode := @old_sql_mode ;

@@ -1,0 +1,146 @@
+
+
+
+
+
+SELECT format_bytes(NULL);
+
+SELECT format_bytes(0);
+
+SELECT format_bytes(1);
+
+SELECT format_bytes(1023);
+
+SELECT format_bytes(1024);
+
+SELECT format_bytes(1025);
+
+SELECT format_bytes(1024 * 1024 - 200);
+
+SELECT format_bytes(1024 * 1024 - 1);
+
+SELECT format_bytes(1024 * 1024);
+
+SELECT format_bytes(1024 * 1024 + 1);
+
+SELECT format_bytes(1024 * 1024 + 200);
+
+SELECT format_bytes(1024 * 1024 * 1024 - 1);
+
+SELECT format_bytes(1024 * 1024 * 1024);
+
+SELECT format_bytes(1024 * 1024 * 1024 + 1);
+
+SELECT format_bytes(1024 * 1024 * 1024 * 1024 - 1);
+
+SELECT format_bytes(1024 * 1024 * 1024 * 1024);
+
+SELECT format_bytes(1024 * 1024 * 1024 * 1024 + 1);
+
+SELECT format_bytes(1024 * 1024 * 1024 * 1024 * 1024 - 1);
+
+SELECT format_bytes(1024 * 1024 * 1024 * 1024 * 1024);
+
+SELECT format_bytes(1024 * 1024 * 1024 * 1024 * 1024 + 1);
+
+SELECT format_bytes(power(2, 63));
+
+
+
+SELECT format_bytes(1152921504606846976-1);
+
+SELECT format_bytes(x'1000000000000000'-1);
+
+
+SELECT format_bytes(1180591620717411434000);
+
+
+
+SELECT format_bytes(1024 * 1024 * -1);
+
+
+
+SELECT format_bytes(118059162071741143500099);
+
+SELECT format_bytes(-118059162071741143500099);
+
+SELECT format_bytes(pow(2,400));
+
+
+
+SELECT format_bytes((pow(2, 63) - 1) * 2 + 1);
+
+
+
+SELECT format_bytes("foo");
+
+SELECT format_bytes("");
+
+SELECT format_bytes("118059162071741143500099");
+
+SELECT format_bytes("-118059162071741143500099");
+
+
+SELECT format_bytes("40000 * 2000");
+
+SELECT format_bytes("40000 foo 2000");
+
+
+USE test;
+
+CREATE TABLE memory_counts (id VARCHAR(10), bytes BIGINT UNSIGNED DEFAULT NULL) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+
+INSERT INTO memory_counts VALUES ('Bytes', 512);
+INSERT INTO memory_counts VALUES ('10 KiB', 10 * 1024);
+INSERT INTO memory_counts VALUES ('20 MiB', 20 * pow(1024,2));
+
+SELECT sum(bytes), format_bytes(sum(bytes)) FROM memory_counts;
+
+
+INSERT INTO memory_counts VALUES ('30 GiB', 30 * pow(1024,3));
+
+SELECT sum(bytes), format_bytes(sum(bytes)) FROM memory_counts;
+
+
+INSERT INTO memory_counts VALUES ('40 TiB', 40 * pow(1024,4));
+
+SELECT sum(bytes), format_bytes(sum(bytes)) FROM memory_counts;
+
+
+INSERT INTO memory_counts VALUES ('50 PiB', 50 * pow(1024,5));
+
+SELECT sum(bytes), format_bytes(sum(bytes)) FROM memory_counts;
+
+
+INSERT INTO memory_counts VALUES ('1 EiB', pow(1024,6));
+
+SELECT id, format_bytes(bytes), bytes FROM memory_counts;
+
+SELECT sum(bytes), format_bytes(sum(bytes)) FROM memory_counts;
+
+SELECT avg(bytes), format_bytes(avg(bytes)) FROM memory_counts;
+
+SELECT max(bytes), format_bytes(max(bytes)) FROM memory_counts;
+
+SELECT min(bytes), format_bytes(min(bytes)) FROM memory_counts;
+
+DROP TABLE memory_counts;
+
+
+
+
+SELECT mybytes,
+       FORMAT_BYTES(mybytes) AS PS_BYTES,
+       sys.format_bytes(mybytes) AS SYS_BYTES
+  FROM (SELECT 1234 AS mybytes
+        UNION ALL
+        SELECT 1234567890
+        UNION ALL
+        SELECT NULL
+        UNION ALL
+        SELECT 1234
+        UNION ALL
+        SELECT 1234567890
+       ) t;
+

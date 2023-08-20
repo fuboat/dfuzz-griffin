@@ -1,0 +1,44 @@
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_max_purge_lag_delay;
+
+
+SET @@GLOBAL.innodb_max_purge_lag_delay=1;
+
+SELECT COUNT(@@GLOBAL.innodb_max_purge_lag_delay);
+
+
+
+SELECT VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_max_purge_lag_delay';
+
+
+
+SELECT @@innodb_max_purge_lag_delay = @@GLOBAL.innodb_max_purge_lag_delay;
+
+
+SELECT COUNT(@@innodb_max_purge_lag_delay);
+
+
+
+SELECT COUNT(@@local.innodb_max_purge_lag_delay);
+
+
+
+SELECT COUNT(@@SESSION.innodb_max_purge_lag_delay);
+
+
+
+SELECT innodb_max_purge_lag_delay;
+
+set global innodb_max_purge_lag_delay = -1;
+set global innodb_max_purge_lag_delay = 1000000;
+set global innodb_max_purge_lag_delay = 10000000;
+set global innodb_max_purge_lag_delay = 100000000;
+set global innodb_max_purge_lag_delay = 100000001;
+set global innodb_max_purge_lag_delay = 0;

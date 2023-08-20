@@ -1,0 +1,244 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT NOT NULL, b VARCHAR(10)) ENGINE=MyISAM;
+CREATE TABLE t2 LIKE t1;
+CREATE TABLE t3 LIKE t1;
+
+DELIMITER |;
+CREATE TRIGGER tr1 BEFORE UPDATE ON t1
+  FOR EACH ROW BEGIN
+    UPDATE t2 SET b='YY' WHERE a=NEW.a;
+  END|
+CREATE TRIGGER tr2 AFTER UPDATE ON t1
+  FOR EACH ROW BEGIN
+    UPDATE t3 SET b='ZZ' WHERE a=NEW.a;
+  END|
+DELIMITER ;|
+
+
+
+
+
+
+
+
+INSERT INTO t3 VALUES(1, 'AA');
+INSERT INTO t2 VALUES(1, 'AA');
+INSERT INTO t1 VALUES(1, 'AA');
+
+
+RENAME TABLE t3 TO t3_bak;
+
+
+UPDATE t1 SET b = 'XX' WHERE a = 1;
+SELECT * FROM t1 ORDER BY a;
+SELECT * FROM t2 ORDER BY a;
+SELECT * FROM t3 ORDER BY a;
+
+
+call mtr.add_suppression("Slave SQL.*Table .test.t3. doesn.t exist.*, Error_code: MY-001146");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+
+
+
+
+
+
+
+let $slave_sql_errno= query_get_value(SHOW SLAVE STATUS, Last_SQL_Errno, 1);
+if (`select $slave_sql_errno != 1146 and $slave_sql_errno != 1593`)
+{
+    
+    
+}
+
+SHOW TABLES LIKE 't%';
+if (`SELECT @@BINLOG_FORMAT = 'ROW'`) {
+
+  SELECT * FROM t1 ORDER BY a;
+
+  SELECT * FROM t2 ORDER BY a;
+}
+if (!`SELECT @@BINLOG_FORMAT = 'ROW'`) {
+
+  SELECT * FROM t1 ORDER BY a;
+
+  SELECT * FROM t2 ORDER BY a;
+}
+
+
+RENAME TABLE t3_bak TO t3;
+
+
+
+TRUNCATE t1;
+TRUNCATE t2;
+TRUNCATE t3;
+
+
+
+
+
+
+
+
+
+ALTER TABLE t1 ADD PRIMARY KEY (a);
+ALTER TABLE t2 ADD PRIMARY KEY (a);
+ALTER TABLE t3 ADD PRIMARY KEY (a);
+
+RENAME TABLE t3 TO t3_bak;
+
+if (`select @@GLOBAL.binlog_transaction_dependency_tracking = 'WRITESET'`)
+{
+  
+  SET @saved_replica_preserve_commit_order= @@GLOBAL.replica_preserve_commit_order;
+  STOP REPLICA SQL_THREAD;
+  
+  
+  
+  
+  SET GLOBAL replica_preserve_commit_order= ON;
+  START REPLICA SQL_THREAD;
+  
+}
+
+
+INSERT INTO t3 VALUES(2, 'B');
+INSERT INTO t2 VALUES(2, 'B');
+INSERT INTO t1 VALUES(2, 'B');
+UPDATE t1 SET b = 'X' WHERE a = 2;
+
+
+
+
+
+
+
+
+
+let $slave_sql_errno= query_get_value(SHOW SLAVE STATUS, Last_SQL_Errno, 1);
+if (`select $slave_sql_errno != 1146 and $slave_sql_errno != 1593`)
+{
+    
+    
+}
+
+
+SELECT * FROM t1 ORDER BY a;
+SELECT * FROM t2 ORDER BY a;
+SELECT * FROM t3 ORDER BY a;
+
+
+SHOW TABLES LIKE 't%';
+SELECT * FROM t1 ORDER BY a;
+SELECT * FROM t2 ORDER BY a;
+
+if (`select @@GLOBAL.binlog_transaction_dependency_tracking = 'WRITESET'`)
+{
+  
+  SET GLOBAL replica_preserve_commit_order= @saved_replica_preserve_commit_order;
+  
+}
+
+
+RENAME TABLE t3_bak TO t3;
+
+
+
+
+
+TRUNCATE t1;
+TRUNCATE t2;
+TRUNCATE t3;
+
+
+
+
+
+
+
+
+
+ALTER TABLE t1 ENGINE=InnoDB;
+ALTER TABLE t2 ENGINE=InnoDB;
+ALTER TABLE t3 ENGINE=InnoDB;
+
+
+
+RENAME TABLE t3 TO t3_bak;
+
+
+BEGIN;
+INSERT INTO t1 VALUES (3, 'C'), (4, 'D');
+INSERT INTO t2 VALUES (3, 'C'), (4, 'D');
+INSERT INTO t3 VALUES (3, 'C'), (4, 'D');
+COMMIT;
+
+
+
+
+
+
+
+
+
+let $slave_sql_errno= query_get_value(SHOW SLAVE STATUS, Last_SQL_Errno, 1);
+if (`select $slave_sql_errno != 1146 and $slave_sql_errno != 1593`)
+{
+    
+    
+}
+
+
+
+SELECT * FROM t1 ORDER BY a;
+SELECT * FROM t2 ORDER BY a;
+SELECT * FROM t3 ORDER BY a;
+
+
+SHOW TABLES LIKE 't%';
+SELECT * FROM t1 ORDER BY a;
+SELECT * FROM t2 ORDER BY a;
+
+source include/stop_slave_io.inc;
+RENAME TABLE t3_bak TO t3;
+source include/start_slave.inc;
+
+
+
+
+DROP TABLE t1,t2,t3;
+
+
+
+

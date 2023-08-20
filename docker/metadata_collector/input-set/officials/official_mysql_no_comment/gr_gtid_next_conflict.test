@@ -1,0 +1,91 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set sql_log_bin=0;
+call mtr.add_suppression("The requested GTID .* was already used, the transaction will rollback");
+set sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+set sql_log_bin=0;
+call mtr.add_suppression("The requested GTID .* was already used, the transaction will rollback");
+set sql_log_bin=1;
+
+CREATE TABLE t1(a INT PRIMARY KEY);
+
+
+
+
+
+
+
+
+
+
+
+set GTID_NEXT='c3b5927f-2a51-11e7-94b3-0010e0734796:4';
+BEGIN;
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+COMMIT;
+set GTID_NEXT='automatic';
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+

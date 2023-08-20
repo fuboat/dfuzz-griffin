@@ -1,0 +1,127 @@
+
+
+
+
+
+
+
+
+
+
+USE mysql;
+CREATE TABLE mtr__acl_test_table (i int not null primary key, j int)
+  ENGINE=ndb;
+
+
+
+call mtr.add_suppression("Local table 'mysql.mtr__acl_test_table' .* shadows");
+call mtr.add_suppression("Failed to remove table definition");
+
+
+
+INSERT INTO mtr__acl_test_table values(1,2);
+INSERT INTO mtr__acl_test_table values(2,3);
+INSERT INTO mtr__acl_test_table values(3,4);
+
+
+
+
+ALTER TABLE mtr__acl_test_table ENGINE=InnoDB;
+
+
+SELECT * FROM mtr__acl_test_table ORDER BY i;
+
+
+SELECT engine FROM INFORMATION_SCHEMA.TABLES
+  WHERE table_name='mtr__acl_test_table';
+
+
+
+
+
+USE mysql;
+SELECT engine FROM INFORMATION_SCHEMA.TABLES
+  WHERE table_name='mtr__acl_test_table';
+
+
+SELECT * FROM mtr__acl_test_table ORDER BY i;
+
+
+INSERT INTO mtr__acl_test_table values(4,5);
+
+
+
+
+SELECT * FROM mtr__acl_test_table ORDER BY i;
+
+
+
+SELECT engine FROM INFORMATION_SCHEMA.TABLES
+  WHERE table_name='mtr__acl_test_table';
+ALTER TABLE mysql.mtr__acl_test_table ENGINE=InnoDB;
+
+
+
+call mtr.add_suppression("Local table 'mysql.mtr__acl_test_table' .* shadows");
+call mtr.add_suppression("Failed to remove table definition");
+
+
+
+
+
+
+
+DROP TABLE mysql.mtr__acl_test_table;
+
+
+
+SELECT engine FROM INFORMATION_SCHEMA.TABLES
+  WHERE table_name='mtr__acl_test_table';
+
+
+
+
+SELECT COUNT(*) FROM mtr__acl_test_table;
+
+
+DROP TABLE mtr__acl_test_table;
+
+
+
+DROP TABLE mysql.mtr__acl_test_table;
+
+
+
+
+
+
+
+
+CREATE TABLE mtr__acl_test_table_2 (i int not null primary key, j int)
+  ENGINE=ndb;
+
+
+INSERT INTO mtr__acl_test_table_2 values(1,2);
+INSERT INTO mtr__acl_test_table_2 values(2,3);
+INSERT INTO mtr__acl_test_table_2 values(3,4);
+
+
+
+ALTER TABLE mtr__acl_test_table_2 ENGINE=InnoDB;
+
+SELECT * FROM mtr__acl_test_table_2 ORDER BY i;
+
+
+SELECT engine FROM INFORMATION_SCHEMA.TABLES
+  WHERE table_name='mtr__acl_test_table_2';
+
+
+
+SELECT count(*) FROM INFORMATION_SCHEMA.TABLES
+  WHERE table_name='mtr__acl_test_table_2';
+
+
+
+DROP TABLE mtr__acl_test_table_2;
+
+

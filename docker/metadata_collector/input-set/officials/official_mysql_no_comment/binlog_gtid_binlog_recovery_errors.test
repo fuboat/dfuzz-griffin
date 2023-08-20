@@ -1,0 +1,512 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $messages = .*Found invalid event sequence while recovering from binary log file.*
+.*Found.*prepared XA transactions.*
+.*Can.t init tc log.*
+.*Aborting.*;
+
+
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY);
+RESET MASTER;
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+XA START 'x';
+INSERT INTO t1 VALUES (1);
+XA END 'x';
+XA PREPARE 'x';
+
+
+
+
+
+
+
+
+
+
+
+XA START 'x';
+INSERT INTO t1 VALUES (1);
+XA END 'x';
+XA PREPARE 'x';
+
+XA START 'y';
+INSERT INTO t1 VALUES (2);
+XA END 'y';
+XA PREPARE 'y';
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES (1);
+INSERT INTO t1 VALUES (2);
+COMMIT;
+
+XA START 'x';
+INSERT INTO t1 VALUES (3);
+XA END 'x';
+XA PREPARE 'x';
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE tmp1 (i INT) ENGINE=MyISAM;
+
+SET @@SESSION.binlog_format = STATEMENT;
+BEGIN;
+INSERT INTO tmp1 (SELECT c1 FROM t1);
+COMMIT;
+SET @@SESSION.binlog_format = ROW;
+
+
+
+
+
+
+
+
+
+
+
+delimiter |;
+CREATE FUNCTION func1 () RETURNS INT
+BEGIN
+  CREATE TEMPORARY TABLE tmp1(i INT) ENGINE=MyISAM;
+  DROP TEMPORARY TABLE IF EXISTS tmp1;
+  RETURN 0;
+END|
+delimiter ;|
+
+SET @@SESSION.binlog_format = STATEMENT;
+BEGIN;
+SELECT func1();
+ROLLBACK;
+SET @@SESSION.binlog_format = ROW;
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+CREATE TABLE tmp1 (i INT);
+INSERT INTO tmp1 (SELECT c1 FROM t1);
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+CREATE TABLE tmp1 (i INT);
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+XA START 'x';
+INSERT INTO t1 VALUES (2);
+XA END 'x';
+XA PREPARE 'x';
+XA COMMIT 'x' ;
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+XA START 'x';
+INSERT INTO t1 VALUES (2);
+XA END 'x';
+XA PREPARE 'x';
+XA COMMIT 'x' ;
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+XA START 'x';
+INSERT INTO t1 VALUES (2);
+XA END 'x';
+XA PREPARE 'x';
+XA COMMIT 'x' ;
+
+XA START 'x';
+INSERT INTO t1 VALUES (3);
+XA END 'x';
+XA PREPARE 'x';
+XA COMMIT 'x' ;
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+XA START 'x';
+INSERT INTO t1 VALUES (2);
+XA END 'x';
+XA PREPARE 'x';
+XA ROLLBACK 'x' ;
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+XA START 'x';
+INSERT INTO t1 VALUES (2);
+XA END 'x';
+XA PREPARE 'x';
+XA ROLLBACK 'x' ;
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+XA START 'x';
+INSERT INTO t1 VALUES (2);
+XA END 'x';
+XA PREPARE 'x';
+XA COMMIT 'x' ;
+
+XA START 'x';
+INSERT INTO t1 VALUES (3);
+XA END 'x';
+XA PREPARE 'x';
+XA ROLLBACK 'x' ;
+
+
+
+
+
+
+
+DROP TABLE t1;

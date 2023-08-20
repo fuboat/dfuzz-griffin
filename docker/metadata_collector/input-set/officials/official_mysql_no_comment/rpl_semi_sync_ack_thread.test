@@ -1,0 +1,260 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Semi-sync master failed on net_flush().*");
+
+
+
+
+
+
+
+
+SET GLOBAL rpl_semi_sync_source_enabled= ON;
+SET GLOBAL rpl_semi_sync_source_enabled= ON;
+SET GLOBAL rpl_semi_sync_source_enabled= OFF;
+SET GLOBAL rpl_semi_sync_source_enabled= OFF;
+
+
+
+
+
+CREATE TABLE t1(c1 INT) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+SET GLOBAL rpl_semi_sync_source_enabled= ON;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL rpl_semi_sync_source_enabled= OFF;
+INSERT INTO t1 VALUES(0);
+SET GLOBAL rpl_semi_sync_source_enabled= ON;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT name, type, processlist_state FROM performance_schema.threads
+  WHERE name LIKE "%Ack_receiver";
+
+
+
+
+
+
+SET @save_debug = @@GLOBAL.debug;
+SET GLOBAL debug = '+d,rpl_semisync_simulate_select_error';
+
+
+
+
+
+INSERT INTO t1 VALUES(1);
+
+SET GLOBAL debug = @save_debug;
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Timeout waiting for reply of binlog.*");
+INSERT INTO t1 VALUES(1);
+
+
+
+
+
+
+
+
+SELECT name, type, processlist_state FROM performance_schema.threads
+  WHERE name LIKE "%Ack_receiver";
+
+
+
+
+SET GLOBAL rpl_semi_sync_source_enabled= OFF;
+
+
+
+
+
+
+
+
+SET @save_debug = @@GLOBAL.debug;
+CALL mtr.add_suppression("Failed to start semi-sync ACK receiver thread.*");
+CALL mtr.add_suppression("Failed to register slave to semi-sync ACK receiver thread.*");
+CALL mtr.add_suppression("Failed to stop ack receiver thread on my_thread_join.*");
+CALL mtr.add_suppression("Run function 'transmit_start' .* failed");
+
+SET GLOBAL rpl_semi_sync_source_trace_level = 255;
+
+
+
+SET GLOBAL debug = '+d,rpl_semisync_simulate_create_thread_failure';
+SET GLOBAL rpl_semi_sync_source_enabled= ON;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL debug= @save_debug;
+SET GLOBAL rpl_semi_sync_source_enabled= ON;
+
+SET GLOBAL debug= '+d,rpl_semisync_simulate_thread_join_failure';
+SET GLOBAL rpl_semi_sync_source_enabled= OFF;
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL debug= '-d,rpl_semisync_simulate_thread_join_failure';
+SET GLOBAL debug= '+d,rpl_semisync_simulate_add_replica_failure';
+SET GLOBAL rpl_semi_sync_source_enabled= ON;
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_RETRY_COUNT = 1, SOURCE_CONNECT_RETRY = 5;
+
+
+
+SET @save_debug= @@GLOBAL.debug;
+SET GLOBAL debug= '+d,dbug.before_get_SOURCE_UUID';
+
+
+
+SET GLOBAL debug= @save_debug;
+SET debug_sync= 'now SIGNAL signal.get_source_uuid';
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_RETRY_COUNT = $save_retry_count,
+                      SOURCE_CONNECT_RETRY = $save_retry_time;
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+SET GLOBAL debug= @save_debug;
+
+

@@ -1,0 +1,68 @@
+
+
+
+
+let $using_innodb = `select (engine = 'InnoDB') from information_schema.tables
+                        where table_name = 'ndb_binlog_index'` ;
+
+
+if (!$using_innodb)
+{
+  die The mysql.ndb_binlog_index is not in Innodb;
+}
+
+connection server2;
+
+disable_query_log;
+disable_result_log;
+RENAME TABLE mysql.ndb_binlog_index TO mysql.ndb_binlog_index_bkp;
+CREATE TABLE mysql.ndb_binlog_index ENGINE='MyISAM' AS SELECT * FROM mysql.ndb_binlog_index_bkp;
+ALTER TABLE mysql.ndb_binlog_index ADD PRIMARY KEY (epoch, orig_server_id, orig_epoch);
+enable_query_log;
+enable_result_log;
+
+call mtr.add_suppression("Can't create database 'performance_schema'; database exists");
+
+
+
+
+
+
+
+connection server1;
+
+disable_query_log;
+disable_result_log;
+RENAME TABLE mysql.ndb_binlog_index TO mysql.ndb_binlog_index_bkp;
+CREATE TABLE mysql.ndb_binlog_index ENGINE='MyISAM' AS SELECT * FROM mysql.ndb_binlog_index_bkp;
+ALTER TABLE mysql.ndb_binlog_index ADD PRIMARY KEY (epoch, orig_server_id, orig_epoch);
+enable_query_log;
+enable_result_log;
+
+call mtr.add_suppression("Can't create database 'performance_schema'; database exists");
+
+
+
+
+disconnect default;
+
+
+
+connect (default,127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+
+connection server2;
+disable_query_log;
+disable_result_log;
+DROP TABLE mysql.ndb_binlog_index;
+RENAME TABLE mysql.ndb_binlog_index_bkp TO mysql.ndb_binlog_index;
+enable_query_log;
+enable_result_log;
+
+connection server1;
+disable_query_log;
+disable_result_log;
+DROP TABLE mysql.ndb_binlog_index;
+RENAME TABLE mysql.ndb_binlog_index_bkp TO mysql.ndb_binlog_index;
+enable_query_log;
+enable_result_log;

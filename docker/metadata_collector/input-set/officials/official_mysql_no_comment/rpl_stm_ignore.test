@@ -1,0 +1,89 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+echo "Test case1";
+
+CREATE DATABASE db_a;
+CREATE DATABASE db_b;
+
+FLUSH LOCAL RELAY LOGS;
+
+
+USE db_b;
+CREATE VIEW view_b AS SELECT NULL;
+
+
+
+
+CREATE VIEW view_b AS SELECT NULL;
+
+
+
+
+
+
+
+
+
+EXPLAIN view_b;
+
+
+DROP DATABASE db_a;
+DROP DATABASE db_b;
+
+
+
+
+echo "Test case2";
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db_a;
+CREATE DATABASE db_b;
+
+
+
+USE db_b;
+CREATE TABLE t2 (f INT PRIMARY KEY) ENGINE=MYISAM;
+INSERT INTO t2 VALUES (1);
+INSERT INTO t2 VALUES (2);
+INSERT INTO t2 VALUES (3);
+INSERT INTO t2 VALUES (5);
+
+
+
+
+UPDATE t2 SET f=f+2 WHERE f>=2;
+
+
+
+DROP DATABASE db_a;
+DROP DATABASE db_b;
+
+

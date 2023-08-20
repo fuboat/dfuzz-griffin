@@ -1,0 +1,93 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT);
+INSERT INTO t1 (c1) VALUES (1);
+
+
+
+
+
+
+
+
+FLUSH LOGS;
+FLUSH LOGS;
+INSERT INTO t1 (c1) VALUES (2);
+
+
+call mtr.add_suppression("File '.*slave-relay-bin.");
+call mtr.add_suppression("Could not open log file");
+call mtr.add_suppression("Failed to open the relay log");
+call mtr.add_suppression("Slave failed to initialize relay log info structure");
+call mtr.add_suppression("Could not find target log file mentioned in relay log info in the index file");
+call mtr.add_suppression("Failed to initialize the relay-log-info structure");
+call mtr.add_suppression("Failed to initialize the master info structure");
+call mtr.add_suppression("Failed to create or recover replication info repositories");
+call mtr.add_suppression("listed in the index, but failed to stat");
+call mtr.add_suppression("Error counting relay log space");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START SLAVE;
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+
+RESET MASTER;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

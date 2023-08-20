@@ -1,0 +1,298 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT PRIMARY KEY);
+INSERT INTO t1 values (1);
+INSERT INTO t1 values (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET PERSIST group_replication_start_on_boot= ON;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_clone_threshold= 1;
+
+
+SET @@GLOBAL.DEBUG= '+d,force_sql_thread_error';
+SET @@GLOBAL.DEBUG='+d,gr_clone_before_applier_stop';
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now SIGNAL applier_stopped';
+SET @@GLOBAL.DEBUG='-d,gr_clone_before_applier_stop';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,force_sql_thread_error';
+SET DEBUG_SYNC= 'RESET';
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,gr_clone_wait';
+
+START GROUP_REPLICATION;
+
+SET DEBUG_SYNC = 'now WAIT_FOR gr_clone_paused';
+SET @@GLOBAL.DEBUG='-d,gr_clone_wait';
+
+
+
+
+
+SET DEBUG_SYNC = 'now SIGNAL gr_clone_continue';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+UNINSTALL PLUGIN clone;
+INSERT INTO t1 values (3);
+INSERT INTO t1 values (4);
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET @@GLOBAL.DEBUG='+d,force_sql_thread_error';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+SET @@GLOBAL.DEBUG='-d,force_sql_thread_error';
+
+
+
+
+
+
+INSERT INTO t1 values (5);
+INSERT INTO t1 values (6);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,gr_run_clone_query_fail_once';
+SET GLOBAL group_replication_clone_threshold= 1;
+START GROUP_REPLICATION;
+
+SET DEBUG_SYNC = 'now WAIT_FOR signal.run_clone_query_waiting';
+SET @@GLOBAL.DEBUG='-d,gr_run_clone_query_fail_once';
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now SIGNAL signal.run_clone_query_continue';
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+set session sql_log_bin=0;
+call mtr.add_suppression("Timeout while waiting for the group communication engine to exit!");
+call mtr.add_suppression("The member has failed to gracefully leave the group.");
+set session sql_log_bin=1;
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("Slave SQL for channel 'group_replication_applier': Relay log read failure: *.*");
+call mtr.add_suppression("The applier thread execution was aborted. *.*");
+call mtr.add_suppression("Error running query, slave SQL thread aborted. *");
+call mtr.add_suppression("Fatal error during execution on the Applier process of Group Replication. The server will now leave the group.");
+call mtr.add_suppression("Skipping leave operation: concurrent attempt to leave the group is on-going.");
+call mtr.add_suppression("Unable to confirm whether the server has left the group or not. Check performance_schema.replication_group_members to check group membership information.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+call mtr.add_suppression("Unable to initialize the Group Replication applier module.");
+call mtr.add_suppression("There was a previous plugin error while the member joined the group. The member will now exit the group.");
+call mtr.add_suppression("This member will start distributed recovery using clone. It is due to the number of missing transactions being higher than the configured threshold of 1.");
+call mtr.add_suppression("Clone removing all user data for provisioning: *");
+call mtr.add_suppression("Internal query: CLONE INSTANCE FROM *");
+call mtr.add_suppression("There was an issue when cloning from another server: *");
+call mtr.add_suppression("Due to some issue on the previous step distributed recovery is now executing: Incremental Recovery.");
+call mtr.add_suppression("Timeout while waiting for the group communication engine to be ready!");
+call mtr.add_suppression("The group communication engine is not ready for the member to join. .*");
+call mtr.add_suppression("The member was unable to join the group.*");
+call mtr.add_suppression("There was an issue when configuring the remote cloning process: The plugin was not able to stop the group_replication_applier channel.");
+set session sql_log_bin=1;
+
+RESET PERSIST group_replication_group_name;
+RESET PERSIST group_replication_local_address;
+RESET PERSIST group_replication_group_seeds;
+RESET PERSIST group_replication_start_on_boot;
+RESET PERSIST IF EXISTS group_replication_communication_stack;
+
+
+

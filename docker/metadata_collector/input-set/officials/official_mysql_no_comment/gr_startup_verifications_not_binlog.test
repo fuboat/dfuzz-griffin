@@ -1,0 +1,43 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT @@have_dynamic_loading != 'YES'`) {
+  
+}
+
+if (!`select count(*) from information_schema.plugins where PLUGIN_NAME like 'group_replication'`)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+call mtr.add_suppression("Binlog must be enabled for Group Replication");
+call mtr.add_suppression("You need to use 
+call mtr.add_suppression("replica_preserve_commit_order is not supported unless both log_bin and log_replica_updates are enabled.");

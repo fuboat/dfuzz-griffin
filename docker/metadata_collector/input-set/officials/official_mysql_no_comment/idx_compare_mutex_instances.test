@@ -1,0 +1,82 @@
+
+
+
+
+
+let $table = "mutex_instances";
+let $name_column = NAME;
+let $target_name = wait/synch/mutex/sql/MDL_wait::LOCK_wait_status;
+let $id_column = LOCKED_BY_THREAD_ID;
+
+
+
+
+
+
+
+
+
+
+
+
+LOCK TABLE t1 READ;
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=
+  select count(*) = 1 from performance_schema.events_waits_current
+  where event_name = 'wait/lock/metadata/sql/mdl'
+  and object_name = 't1';
+
+
+
+
+eval SELECT object_instance_begin, locked_by_thread_id
+  INTO @object_instance_begin, @target_id
+  FROM performance_schema.mutex_instances
+  WHERE name = 'wait/synch/mutex/sql/MDL_wait::LOCK_wait_status'
+  AND locked_by_thread_id IS NOT NULL LIMIT 1;
+
+UPDATE performance_schema.threads SET instrumented = 'NO';
+
+
+
+
+
+
+
+let $key_group = 12;
+
+
+
+
+let $key_group = 13;
+
+
+
+
+let $key_group = 14;
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+

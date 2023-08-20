@@ -1,0 +1,36 @@
+
+
+
+let $select_column = END_EVENT_ID;
+let $table = performance_schema.events_statements_history;
+
+select connection_id() into @conid;
+
+let $tid = `select thread_id from performance_schema.threads
+            where PROCESSLIST_ID = @conid`;
+
+truncate table performance_schema.events_statements_history;
+
+select 1;
+
+
+connect(con1,127.0.0.1,root,,);
+
+
+
+
+
+select EVENT_ID from performance_schema.events_statements_history where THREAD_ID = @tid_default limit 1 into @eid_default;
+
+
+
+
+
+
+let $column_count = 2;
+let $col1 = THREAD_ID;
+let $col2 = EVENT_ID;
+let $col1_act = @tid_default;
+let $col2_act = @eid_default;
+
+

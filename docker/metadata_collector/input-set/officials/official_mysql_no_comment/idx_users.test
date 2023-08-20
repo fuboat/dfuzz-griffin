@@ -1,0 +1,22 @@
+
+
+
+let $select_column = TOTAL_CONNECTIONS;
+let $table = performance_schema.users;
+
+create user foo@localhost;
+grant ALL on *.* to foo@localhost;
+connect(con, localhost, foo,,);
+
+
+
+
+
+let $column_count = 1;
+let $col1 = USER;
+let $col1_act = "foo";
+
+
+
+
+drop user foo@localhost;

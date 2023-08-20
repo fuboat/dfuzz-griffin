@@ -1,0 +1,208 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @save_binlog_transaction_dependency_tracking = @@GLOBAL.binlog_transaction_dependency_tracking;
+
+
+
+
+while ($referential_action < 4)
+{
+  
+  
+  while ($dependency_tracking < 2)
+  {
+    
+    if ($referential_action == 0)
+    {
+      
+      
+    }
+    if ($referential_action == 1)
+    {
+      
+      
+    }
+    if ($referential_action == 2)
+    {
+      
+      
+    }
+    if ($referential_action == 3)
+    {
+      
+      
+    }
+
+    
+    if ($dependency_tracking == 0)
+    {
+      SET GLOBAL binlog_transaction_dependency_tracking = WRITESET;
+      
+    }
+    if ($dependency_tracking == 1)
+    {
+      SET GLOBAL binlog_transaction_dependency_tracking = WRITESET_SESSION;
+      
+    }
+
+    
+    
+    SELECT @@binlog_transaction_dependency_tracking;
+
+    
+    CREATE TABLE parent1 (a INT NOT NULL PRIMARY KEY, b VARCHAR(50));
+    CREATE TABLE parent2 (a INT NOT NULL PRIMARY KEY, b VARCHAR(50));
+    CREATE TABLE t1 (a INT PRIMARY KEY);
+    
+    
+    INSERT INTO parent1 VALUES (1, 1), (2, 2);
+    INSERT INTO parent2 VALUES (1, 1), (2, 2);
+    FLUSH LOGS;
+
+    
+    
+    
+    INSERT INTO child1 VALUES (1, 1);
+
+    
+    
+    INSERT INTO child2 VALUES (1, 1);
+
+    
+    
+    UPDATE child1 SET a = 2;
+
+    
+    
+    UPDATE child2 SET a = 2;
+
+    
+    
+    DELETE FROM child1;
+
+    
+    
+    DELETE FROM child2;
+
+    
+    
+    
+    INSERT INTO t1 VALUES (1);
+
+    
+    
+    INSERT INTO parent1 VALUES (3, 3);
+
+    
+    
+    INSERT INTO t1 VALUES (2);
+
+    
+    
+    
+    BEGIN;
+    INSERT INTO t1 VALUES (3);
+    INSERT INTO child1 VALUES (1, 1);
+    
+    
+    BEGIN;
+    INSERT INTO parent1 VALUEs (4, 4);
+    INSERT INTO child2 VALUES (1, 1);
+    
+    
+    BEGIN;
+    INSERT INTO t1 VALUES (4);
+    
+    
+    COMMIT;
+    
+    COMMIT;
+    
+    COMMIT;
+
+    
+    
+    INSERT INTO t1 VALUES (5);
+
+    
+    
+    
+    UPDATE parent1 SET a=5 WHERE a=1;
+
+    
+    
+    
+    DELETE FROM parent2 WHERE a=1;
+
+    
+    
+    DROP TABLE child2, parent2, child1, parent1, t1;
+
+    
+    FLUSH LOGS;
+
+    
+    
+    
+    if ($referential_action >= 2)
+    {
+      
+      
+    }
+    
+
+    
+    
+
+    
+    
+  }
+  
+}
+
+
+
+
+SET @@GLOBAL.binlog_transaction_dependency_tracking= @save_binlog_transaction_dependency_tracking;
+
+

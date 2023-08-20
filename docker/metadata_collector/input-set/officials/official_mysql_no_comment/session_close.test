@@ -1,0 +1,74 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'srv_session_close WAIT_FOR listing_x_root';
+EOF
+
+
+
+
+
+
+SET DEBUG_SYNC= 'fill_proc_list_with_x_root SIGNAL listing_x_root WAIT_FOR continue_fill_proc';
+
+
+
+
+
+
+
+
+
+
+
+send SELECT user from information_schema.processlist order by user;
+
+
+
+
+
+
+
+let $wait_condition=
+  select count(*) from performance_schema.events_waits_current
+       where EVENT_NAME like 'wait/synch/mutex/sql/LOCK_thd_remove';
+
+
+
+SET DEBUG_SYNC= 'now SIGNAL continue_fill_proc';
+
+
+
+
+
+
+reap;
+
+
+
+
+
+
+

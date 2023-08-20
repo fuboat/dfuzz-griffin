@@ -1,0 +1,213 @@
+
+
+
+
+
+create table parent (
+  a int primary key,
+  b int not null,
+  c int not null,
+  unique(b) using hash,
+  index(c)) engine = ndb;
+
+create table child (
+  a int primary key,
+  b int not null,
+  c int not null,
+  unique(b) using hash,
+  index(c)) engine = ndb;
+
+
+
+alter table child add constraint fk1 foreign key (a) references parent(a);
+alter table child add constraint fk2 foreign key (b) references parent(a);
+alter table child add constraint fk3 foreign key (c) references parent(a);
+
+
+show create table child;
+
+
+
+
+alter table child add constraint fk4 foreign key (a) references parent(b);
+alter table child add constraint fk5 foreign key (b) references parent(b);
+alter table child add constraint fk6 foreign key (c) references parent(b);
+
+
+show create table child;
+
+
+
+
+
+
+
+alter table child algorithm=copy, add constraint fk7 foreign key (a) references parent(c);
+
+alter table child algorithm=copy, add constraint fk8 foreign key (a) references parent(c);
+
+alter table child algorithm=copy, add constraint fk9 foreign key (a) references parent(c);
+
+
+alter table child algorithm=inplace, add constraint fk7 foreign key (a) references parent(c);
+
+alter table child algorithm=inplace, add constraint fk8 foreign key (a) references parent(c);
+
+alter table child algorithm=inplace, add constraint fk9 foreign key (a) references parent(c);
+
+drop table child, parent;
+
+
+
+
+create table parent (
+  a int primary key,
+  b int not null,
+  c int not null,
+  unique(b) using hash,
+  index(c)) engine = ndb;
+
+create table child (
+  a int not null,
+  b int not null,
+  c int not null,
+  primary key (a),
+  unique key (b) using hash,
+  key (c),
+  constraint fk1 foreign key(a) references parent (a),
+  constraint fk2 foreign key(b) references parent (a),
+  constraint fk3 foreign key(c) references parent (a),
+  constraint fk4 foreign key(a) references parent (b),
+  constraint fk5 foreign key(b) references parent (b),
+  constraint fk6 foreign key(c) references parent (b)
+) engine=ndbcluster;
+
+
+show create table child;
+
+drop table child, parent;
+
+
+
+
+
+
+
+
+
+create table parent(
+  id int unique key
+) engine ndb;
+
+create table child(
+  ref int
+) engine ndb;
+
+insert into parent values(1), (2), (3);
+insert into child  values(1), (2), (3);
+
+
+show create table parent;
+
+
+alter table child add constraint fk1 foreign key (ref) references parent(id);
+
+
+
+alter table parent engine = innodb;
+
+show create table parent;
+
+
+truncate table child;
+
+alter table parent engine = innodb;
+
+show create table parent;
+
+
+alter table child drop foreign key fk1;
+
+
+alter table parent engine = innodb;
+
+show create table parent;
+
+
+drop table parent, child;
+
+
+
+
+
+
+create table parent (
+  a int unique,
+  b int,
+  c int,
+  key b_key(b),
+  key c_key(c),
+  constraint fk_p1 foreign key (b) references parent(a)
+) engine ndb;
+
+create table child (
+  a int,
+  b int,
+  key a_key(a),
+  key b_key(b),
+  constraint fk_c1 foreign key (a) references parent(a)
+) engine ndb;
+
+
+
+alter table parent add constraint fk_p1 foreign key (c) references parent(a);
+show warnings;
+
+
+alter table child add constraint fk_c1 foreign key (b) references parent(a);
+show warnings;
+
+
+
+create table test_fail (
+  a int,
+  b int,
+  key a_key(a),
+  key b_key(b),
+  constraint fk_t1 foreign key (a) references parent(a),
+  constraint fk_t1 foreign key (b) references parent(a)
+) engine ndb;
+show warnings;
+
+
+alter table parent add constraint fk_p2 foreign key (b) references parent(a);
+alter table parent add constraint fk_p3 foreign key (c) references parent(a);
+alter table child  add constraint fk_c2 foreign key (b) references parent(a);
+
+
+show create table parent;
+show create table child;
+
+
+drop table child, parent;
+
+
+
+
+
+
+
+create table test(
+  a int,
+  foreign key fk1(a) references bogus_table(a)
+) engine ndb;
+
+
+create table test (
+  a int unique,
+  b int,
+  foreign key fk1(b) references test(a)
+) engine ndb;
+
+
+drop table test;

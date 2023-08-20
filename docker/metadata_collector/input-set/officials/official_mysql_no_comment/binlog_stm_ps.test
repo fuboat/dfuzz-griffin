@@ -1,0 +1,32 @@
+
+
+
+
+
+disable_query_log;
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+enable_query_log;
+
+
+reset master; 
+
+
+
+drop table if exists t1;
+
+reset master;
+
+
+
+
+create table t1 (a int); 
+prepare s from "insert into t1 values (@a),(?)";
+set @a=98; execute s using @a;
+prepare s from "insert into t1 values (?)";
+set @a=99; execute s using @a;
+prepare s from "insert into t1 select 100 limit ?";
+set @a=100; execute s using @a;
+
+source include/show_binlog_events.inc;
+
+drop table t1;

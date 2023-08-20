@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Record has both instant and version bit set");
+call mtr.add_suppression("Apparent corruption in space .* page .* index `GEN_CLUST_INDEX`");
+call mtr.add_suppression("In page .* of index `GEN_CLUST_INDEX` of table");
+
+
+
+
+
+
+
+
+
+let $DATADIR = $MYSQL_TMP_DIR/data;
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t1;
+
+CHECK TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters =;
+

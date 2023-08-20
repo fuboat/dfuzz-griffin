@@ -1,0 +1,167 @@
+
+source include/master-slave.inc;
+
+
+
+
+
+
+connection master;
+SET SQL_LOG_BIN= 0;
+create user replssl@localhost require ssl;
+grant replication slave on *.* to replssl@localhost;
+SET SQL_LOG_BIN= 1;
+create table t1 (t int);
+
+
+
+
+stop slave;
+
+
+CHANGE REPLICATION SOURCE to SOURCE_USER='replssl',SOURCE_PASSWORD='';
+start slave;
+
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_SSL=1 , SOURCE_SSL_CA ='$MYSQL_TEST_DIR/std_data/cacert.pem', SOURCE_SSL_CERT='$MYSQL_TEST_DIR/std_data/client-cert.pem', SOURCE_SSL_KEY='$MYSQL_TEST_DIR/std_data/client-key.pem', SOURCE_TLS_VERSION='TLSv1.2';
+start slave;
+
+
+
+connection master;
+insert into t1 values (1);
+
+
+
+select * from t1;
+
+
+let $status_items= Master_SSL_Allowed, Master_SSL_CA_Path, Master_SSL_CA_File, Master_SSL_Cert, Master_SSL_Key, Master_TLS_Version;
+source include/show_slave_status.inc;
+source include/check_slave_is_running.inc;
+
+
+stop slave;
+
+
+CHANGE REPLICATION SOURCE to SOURCE_USER='root',SOURCE_PASSWORD='', SOURCE_SSL=0;
+start slave;
+
+connection master;
+SET SQL_LOG_BIN= 0;
+drop user replssl@localhost;
+SET SQL_LOG_BIN= 1;
+drop table t1;
+
+
+source include/show_slave_status.inc;
+source include/check_slave_is_running.inc;
+
+
+
+connection slave;
+stop slave;
+
+
+
+eval CHANGE REPLICATION SOURCE to
+ SOURCE_HOST="localhost",
+ SOURCE_SSL=1 ,
+ SOURCE_SSL_CA ='$MYSQL_TEST_DIR/std_data/cacert.pem',
+ SOURCE_SSL_CERT='$MYSQL_TEST_DIR/std_data/client-cert.pem',
+ SOURCE_SSL_KEY='$MYSQL_TEST_DIR/std_data/client-key.pem',
+ SOURCE_SSL_VERIFY_SERVER_CERT=1;
+start slave;
+
+
+connection master;
+create table t1 (t int);
+insert into t1 values (1);
+
+
+
+echo on slave;
+
+select * from t1;
+
+
+source include/show_slave_status.inc;
+
+
+
+
+connection master;
+drop table t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO
+ SOURCE_HOST="127.0.0.1",
+ SOURCE_SSL_CA ='',
+ SOURCE_SSL_CERT='',
+ SOURCE_SSL_KEY='',
+ SOURCE_SSL_VERIFY_SERVER_CERT=0,
+ SOURCE_SSL=0,
+ SOURCE_TLS_VERSION='';
+
+
+

@@ -1,0 +1,440 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Error parsing message of type 12: args");
+call mtr.add_suppression("Error handling message: args");
+
+
+
+
+
+DROP DATABASE IF EXISTS xplugintest;
+DROP DATABASE IF EXISTS xplugintest_1;
+CREATE DATABASE xplugintest;
+CREATE DATABASE xplugintest_1;
+USE xplugintest;
+CREATE TABLE table1 ( _id INT , doc JSON ) ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW TABLES;
+SHOW CREATE TABLE table1;
+SHOW CREATE TABLE table2;
+SHOW CREATE TABLE xplugintest_1.table2;
+
+INSERT INTO table2 (doc) VALUES ('{"a":1,"_id":[100,200]}');
+SELECT * FROM table2;
+
+ALTER TABLE table2 ADD COLUMN col1 INT ;
+SELECT * FROM table2;
+SHOW CREATE TABLE table1;
+SHOW CREATE TABLE table2;
+
+
+INSERT INTO table2 (doc,col1) VALUES ('{"a":2,"_id":[300,400]}',300);
+SELECT * FROM table2;
+
+
+
+
+
+INSERT INTO table2 (doc,col1) VALUES ('{"a":3,"b":[400,400]}',400);
+SELECT * FROM table2;
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "{\"a\":3,\"b\":[500,500]}"
+        }
+      }
+    }
+  }
+}
+
+
+
+SELECT * FROM table2;
+ALTER TABLE table2 DROP COLUMN _id;
+INSERT INTO table2 (doc,col1) VALUES ('{"a":4,"b":[400,400]}',400);
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "{\"a\":5,\"b\":[500,500]}"
+        }
+      }
+    }
+  }
+}
+
+
+SELECT * FROM table2;
+SHOW CREATE TABLE table2;
+
+
+
+
+
+DROP TABLE table2;
+
+
+
+
+
+
+
+SHOW CREATE TABLE table2;
+CREATE TABLE table2_tmp ( col1 INT);
+
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE table2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  namespace: "sql"
+  stmt: "create table xplugintest.table_sql ( doc JSON ) "
+}
+
+
+
+SHOW CREATE TABLE xplugintest.table_sql;
+INSERT INTO xplugintest.table_sql (doc) VALUES ('{"_id":"200"}');
+SELECT * FROM xplugintest.table_sql;
+DROP TABLE xplugintest.table_sql;
+
+EOF
+
+
+
+
+
+
+
+
+
+CREATE USER 'user1'@'localhost' identified by '';
+GRANT USAGE ON *.* TO 'user1'@'localhost';
+CREATE DATABASE xplugintest_user_access;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE xplugintest_user_access.table1;
+
+EOF
+
+
+
+
+
+
+
+SHOW CREATE TABLE xplugintest_user_access.table1;
+DROP USER 'user1'@'localhost';
+DROP DATABASE xplugintest_user_access;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  namespace: "Invalid"
+  stmt: "create_collection"
+  args { 
+    type: OBJECT obj {
+      fld {
+        key:'schema'
+        value{type:SCALAR scalar{type:V_STRING v_string{value:'xplugintest'}}}
+        } 
+      fld {
+        key:'name'
+        value{type:SCALAR scalar{type:V_STRING v_string{value:'table2'}}}
+      } 
+    }
+  }
+}
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS xplugintest;
+DROP DATABASE IF EXISTS xplugintest_1;
+
+EOF
+
+
+
+
+
+
+
+perl;
+ my $dir = $ENV{'MYSQL_TMP_DIR'};
+ open ( OUTPUT, ">$dir/mysqlx-in.xpl") ;
+ $message = <<"END_MESSAGE";
+
+END_MESSAGE
+
+ print OUTPUT "
+ print OUTPUT "CREATE DATABASE IF NOT EXISTS xplugintest;\n";
+ print OUTPUT "USE xplugintest;\n";
+ print OUTPUT "CREATE TABLE IF NOT EXISTS test_table ( col1 INT );\n";
+
+ print OUTPUT "
+ for ($i=1;$i<=30;$i++) {
+    if ($i%5 == 0) {
+       print OUTPUT "
+       print OUTPUT "
+       print OUTPUT "
+    }else {
+       $str = $message;
+       $replace = "tab_".$i;
+       $find = "table_name";
+       $str =~ s/$find/$replace/g;
+       print OUTPUT "$str\n";
+       print OUTPUT "
+       print OUTPUT "
+    }
+ }
+ print OUTPUT "
+ print OUTPUT "INSERT INTO xplugintest.test_table VALUES (1);\n";
+ print OUTPUT "
+ close (OUTPUT);
+EOF
+
+
+let $wait_condition= select count(*)=2 from xplugintest.test_table;
+
+DROP DATABASE xplugintest;
+
+
+
+
+
+perl;
+ my $dir = $ENV{'MYSQL_TMP_DIR'};
+ open ( OUTPUT, ">$dir/mysqlx-in.xpl") ;
+ $message = <<"END_MESSAGE";
+
+END_MESSAGE
+
+ print OUTPUT "
+ print OUTPUT "CREATE DATABASE IF NOT EXISTS xplugintest;\n";
+ print OUTPUT "USE xplugintest;\n";
+ print OUTPUT "CREATE TABLE IF NOT EXISTS test_table ( col1 INT );\n";
+
+ print OUTPUT "
+ for ($i=1;$i<=30;$i++) {
+    if ($i%5 == 0) {
+       print OUTPUT "
+       print OUTPUT "
+       print OUTPUT "
+    }else {
+       $str = $message;
+       $replace = "tab_".$i;
+       $find = "table_name";
+       $str =~ s/$find/$replace/g;
+       print OUTPUT "$str\n";
+       print OUTPUT "
+       print OUTPUT "
+    }
+ }
+ print OUTPUT "
+ print OUTPUT "INSERT INTO xplugintest.test_table VALUES (1);\n";
+ print OUTPUT "
+ close (OUTPUT);
+EOF
+
+
+let $wait_condition= select count(*)=2 from xplugintest.test_table;
+
+
+
+DROP DATABASE xplugintest;
+

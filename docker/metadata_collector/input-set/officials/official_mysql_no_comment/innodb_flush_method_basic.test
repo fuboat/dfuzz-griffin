@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_flush_method IN ('fsync', 'unbuffered');
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_flush_method=1;
+
+
+SELECT @@GLOBAL.innodb_flush_method IN ('fsync', 'unbuffered');
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_flush_method = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_flush_method';
+
+
+
+SELECT @@GLOBAL.innodb_flush_method IN ('fsync', 'unbuffered');
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_flush_method';
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_flush_method = @@GLOBAL.innodb_flush_method;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_flush_method);
+
+
+
+SELECT COUNT(@@local.innodb_flush_method);
+
+
+
+SELECT COUNT(@@SESSION.innodb_flush_method);
+
+
+SELECT COUNT(@@GLOBAL.innodb_flush_method);
+
+
+
+SELECT innodb_flush_method;
+
+
+

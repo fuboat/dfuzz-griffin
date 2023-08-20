@@ -1,0 +1,48 @@
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+create table t1 (a int key, b int) engine ndb;
+create table t2 (a int key, b int) engine ndb;
+
+insert into t1 values (0,0),(1,1),(2,2);
+insert into t2 select * from t1;
+
+
+begin;
+set transaction_allow_batching=1;
+update t1 set b=0 where a=2;
+commit;
+
+select * from t1 order by a;
+
+
+
+
+
+begin;
+set transaction_allow_batching=1;
+insert into t1 values (10,10);
+insert into t2 values (10,10);
+commit;
+
+select * from t1 order by a;
+
+
+
+
+
+begin;
+set transaction_allow_batching=0;
+insert into t1 values (11,11);
+insert into t2 values (11,11);
+commit;
+
+select * from t1 order by a;
+
+
+drop table t1, t2;

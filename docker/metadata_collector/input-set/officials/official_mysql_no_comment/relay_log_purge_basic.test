@@ -1,0 +1,167 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.relay_log_purge;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@global.relay_log_purge = FALSE;
+SET @@global.relay_log_purge = DEFAULT;
+SELECT @@global.relay_log_purge;
+
+
+
+
+
+
+
+SET @@global.relay_log_purge = @start_value;
+SELECT @@global.relay_log_purge = TRUE;
+
+
+
+
+
+
+
+SET @@global.relay_log_purge = ON;
+SELECT @@global.relay_log_purge;
+SET @@global.relay_log_purge = OFF;
+SELECT @@global.relay_log_purge;
+SET @@global.relay_log_purge = 0;
+SELECT @@global.relay_log_purge;
+SET @@global.relay_log_purge = 1;
+SELECT @@global.relay_log_purge;
+SET @@global.relay_log_purge = TRUE;
+SELECT @@global.relay_log_purge;
+SET @@global.relay_log_purge = FALSE;
+SELECT @@global.relay_log_purge;
+
+
+
+
+
+
+
+SET @@global.relay_log_purge = 2;
+
+SET @@global.relay_log_purge = -1;
+
+SET @@global.relay_log_purge = TRUEF;
+
+SET @@global.relay_log_purge = TRUE_F;
+
+SET @@global.relay_log_purge = FALSE0;
+
+SET @@global.relay_log_purge = OON;
+
+SET @@global.relay_log_purge = ONN;
+
+SET @@global.relay_log_purge = OOFF;
+
+SET @@global.relay_log_purge = 0FF;
+
+SET @@global.relay_log_purge = ' ';
+
+SET @@global.relay_log_purge = " ";
+
+SET @@global.relay_log_purge = '';
+
+
+
+
+
+
+
+
+SET @@session.relay_log_purge = 1;
+
+SELECT @@session.relay_log_purge;
+
+
+
+
+
+
+
+
+SELECT IF(@@global.relay_log_purge, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='relay_log_purge';
+
+
+
+
+
+
+
+SET @@global.relay_log_purge = 1;
+SELECT @@relay_log_purge = @@global.relay_log_purge;
+
+
+
+
+
+
+
+
+SET relay_log_purge = 1;
+
+SET global.relay_log_purge = 1;
+
+SELECT global.relay_log_purge;
+
+SELECT relay_log_purge;
+
+SELECT @@session.relay_log_purge;
+
+
+
+
+
+
+SET @@global.relay_log_purge = @start_value;
+SELECT @@global.relay_log_purge;
+
+
+
+
+

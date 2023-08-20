@@ -1,0 +1,111 @@
+source include/master-slave.inc;
+
+
+
+create database temp_db;
+use temp_db; 
+show create schema temp_db;
+
+sync_slave_with_master;
+
+
+show create schema temp_db;
+
+
+
+
+alter database collate latin1_bin;
+show create schema temp_db;
+
+sync_slave_with_master;
+
+
+show create schema temp_db;
+
+
+
+
+create table temp_db.t(i int);
+alter schema temp_db read only=1;
+
+insert into temp_db.t values(1);
+show create schema temp_db;
+
+sync_slave_with_master;
+
+
+
+insert into temp_db.t values(2);
+show create schema temp_db;
+
+
+alter schema temp_db read only=0;
+insert into temp_db.t values(1);
+show create schema temp_db;
+
+sync_slave_with_master;
+
+
+show create schema temp_db;
+insert into temp_db.t values(2);
+select * from temp_db.t;
+show create schema temp_db;
+
+
+
+
+drop table temp_db.t;
+create table temp_db.t(i int);
+set sql_log_bin = 0;
+alter schema temp_db read only=1;
+set sql_log_bin = 1;
+show create schema temp_db;
+
+insert into temp_db.t values(1);
+
+sync_slave_with_master;
+
+
+show create schema temp_db;
+insert into temp_db.t values(2);
+select * from temp_db.t;
+
+
+set sql_log_bin = 0;
+alter schema temp_db read only=0;
+set sql_log_bin = 1;
+alter schema temp_db read only=1 collate utf8mb4_0900_ai_ci;
+show create schema temp_db;
+
+sync_slave_with_master;
+
+
+select * from temp_db.t;
+show create schema temp_db;
+
+
+
+
+set sql_log_bin = 0;
+alter schema temp_db read only=0;
+set sql_log_bin = 1;
+alter schema temp_db collate latin1_bin;
+show create schema temp_db;
+
+drop table temp_db.t;
+create table temp_db.t(i int);
+insert into temp_db.t values(1);
+
+sync_slave_with_master;
+
+
+show create schema temp_db;
+
+insert into temp_db.t values(2);
+select * from temp_db.t;
+
+
+
+drop database temp_db;
+
+

@@ -1,0 +1,80 @@
+
+
+
+
+
+
+SET @saved_binlog_format= @@GLOBAL.binlog_format;
+CREATE TABLE cases (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  statements TEXT NOT NULL
+);
+INSERT INTO cases (statements) VALUES
+("SELECT id FROM t1 WHERE val = 'a' INTO @v1"),
+("SELECT id FROM t1 WHERE val = 'a' FOR SHARE INTO @v1"),
+("SELECT id FROM t1 WHERE val = 'a' FOR UPDATE INTO @v1"),
+("UPDATE t1 SET val='A' WHERE val = 'a'"),
+("INSERT INTO t1 SELECT id+100,val FROM t2"),
+("INSERT INTO t1 ( id, val ) SELECT 2, id FROM t1 WHERE val = 'a'"),
+("REPLACE INTO t1 ( id, val ) SELECT 2, id FROM t1 WHERE val = 'a'"),
+("INSERT INTO t1 VALUES (30, 'b');
+  UPDATE t2 SET val='c' WHERE val IN (SELECT val FROM t1 where id = 30)"),
+("INSERT INTO t1 VALUES (2, 'A');
+  SELECT val FROM t1 WHERE id = 10 INTO @v1");
+
+
+
+while ($binlog_formats)
+{
+  
+  
+  
+  
+
+  
+  
+  while($case_id <= $cases_cnt)
+  {
+    
+	
+    
+    
+  }
+}
+
+
+
+
+
+TRUNCATE TABLE cases;
+INSERT INTO cases (statements) VALUES
+("INSERT INTO t2 SELECT id+100,val FROM t1"),
+("CREATE TEMPORARY TABLE t3 SELECT id FROM t1;
+  DROP TEMPORARY TABLE t3");
+
+
+while ($binlog_formats)
+{
+  
+  
+  
+  
+
+  
+  
+  
+  while($case_id <= $cases_cnt)
+  {
+    
+    
+    
+    
+  }
+}
+
+
+DROP TABLE cases;
+SET GLOBAL BINLOG_FORMAT=@saved_binlog_format;
+
+RESET MASTER;
+

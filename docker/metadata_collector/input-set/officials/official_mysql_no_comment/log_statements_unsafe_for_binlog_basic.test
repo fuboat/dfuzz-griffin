@@ -1,0 +1,110 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value= @@global.log_statements_unsafe_for_binlog;
+
+
+
+
+SET @@global.log_statements_unsafe_for_binlog= DEFAULT;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+SET @@global.log_statements_unsafe_for_binlog= TRUE;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+SET @@global.log_statements_unsafe_for_binlog= true;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+SET @@global.log_statements_unsafe_for_binlog= 0;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+SET @@global.log_statements_unsafe_for_binlog= 1;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+SET @goodvar= TRUE;
+SET @@global.log_statements_unsafe_for_binlog= @goodvar;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+SET GLOBAL log_statements_unsafe_for_binlog= DEFAULT;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+SET GLOBAL log_statements_unsafe_for_binlog= ON;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+SET GLOBAL log_statements_unsafe_for_binlog= OFF;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+SET GLOBAL log_statements_unsafe_for_binlog= -0;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+
+SET GLOBAL log_statements_unsafe_for_binlog= 0.00;
+
+SET GLOBAL log_statements_unsafe_for_binlog= +0;
+SELECT @@global.log_statements_unsafe_for_binlog;
+
+
+
+
+
+
+SET @@global.log_statements_unsafe_for_binlog= 'DEFAULT';
+
+
+SET @@global.log_statements_unsafe_for_binlog= 'true';
+
+
+SET @@global.log_statements_unsafe_for_binlog= BLABLA;
+
+
+SET @@global.log_statements_unsafe_for_binlog= 25;
+
+
+SET GLOBAL log_statements_unsafe_for_binlog= -1;
+
+SET @badvar= 'true';
+
+SET @@global.log_statements_unsafe_for_binlog= @badvar;
+
+
+SET GLOBAL log_statements_unsafe_for_binlog= 'DEFAULT';
+
+
+SET log_statements_unsafe_for_binlog= TRUE;
+
+
+SET SESSION log_statements_unsafe_for_binlog= TRUE;
+
+
+SET @@session.log_statements_unsafe_for_binlog= TRUE;
+
+
+SET LOCAL log_statements_unsafe_for_binlog= TRUE;
+
+
+SET @@global log_statements_unsafe_for_binlog= TRUE;
+
+
+SET @@SESSION log_statements_unsafe_for_binlog= TRUE;
+
+SET @@global.log_statements_unsafe_for_binlog= @start_value;
+

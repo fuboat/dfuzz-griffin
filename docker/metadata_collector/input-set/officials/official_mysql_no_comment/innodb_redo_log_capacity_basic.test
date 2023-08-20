@@ -1,0 +1,116 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition =
+  SELECT variable_value = 'OK'
+  FROM performance_schema.global_status
+  WHERE variable_name = 'Innodb_redo_log_resize_status';
+
+SET @start_log_capacity = @@GLOBAL.innodb_redo_log_capacity;
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_redo_log_capacity);
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_redo_log_capacity=15728640;
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_redo_log_capacity);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_redo_log_capacity = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_redo_log_capacity';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_redo_log_capacity);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_redo_log_capacity';
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_redo_log_capacity = @@GLOBAL.innodb_redo_log_capacity;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_redo_log_capacity);
+
+
+
+SELECT COUNT(@@local.innodb_redo_log_capacity);
+
+
+
+SELECT COUNT(@@SESSION.innodb_redo_log_capacity);
+
+
+SELECT COUNT(@@GLOBAL.innodb_redo_log_capacity);
+
+
+
+SELECT innodb_redo_log_capacity;
+
+SET @@GLOBAL.innodb_redo_log_capacity = @start_log_capacity;
+
+
+let MYSQLD_DATADIR=`SELECT @@datadir`;
+let MYSQLD_IB_REDO_LOG_PHYSICAL_CAPACITY = `SELECT @@innodb_redo_log_capacity`;
+

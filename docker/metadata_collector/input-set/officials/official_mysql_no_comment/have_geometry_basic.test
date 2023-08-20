@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.have_geometry);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.have_geometry=1;
+
+
+SELECT COUNT(@@GLOBAL.have_geometry);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.have_geometry = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='have_geometry';
+
+
+
+SELECT COUNT(@@GLOBAL.have_geometry);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='have_geometry';
+
+
+
+
+
+
+
+
+
+SELECT @@have_geometry = @@GLOBAL.have_geometry;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@have_geometry);
+
+
+
+SELECT COUNT(@@local.have_geometry);
+
+
+
+SELECT COUNT(@@SESSION.have_geometry);
+
+
+SELECT COUNT(@@GLOBAL.have_geometry);
+
+
+
+SELECT have_geometry;
+
+
+

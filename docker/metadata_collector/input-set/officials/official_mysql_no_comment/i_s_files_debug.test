@@ -1,0 +1,25 @@
+
+
+
+
+
+
+
+CREATE TABLE t1 (i INT);
+
+BEGIN;
+INSERT INTO t1 (SELECT COUNT(*) FROM information_schema.tables);
+
+
+
+
+
+
+
+
+
+connection default;
+commit;
+DROP TABLE t1;
+DROP TABLE t2;
+

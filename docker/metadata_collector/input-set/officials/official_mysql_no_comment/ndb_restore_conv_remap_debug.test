@@ -1,0 +1,170 @@
+
+
+
+
+
+
+
+
+
+while ($backup_type)
+{
+  
+  create table t1 (a int auto_increment primary key, b int, c text) engine=ndb;
+
+  insert into t1 (b,c) values 
+    (1, repeat('B', 2000)),
+    (2, repeat('J', 3000)),
+    (3, repeat('C', 3500)),
+    (4, repeat('T', 3300)),
+    (5, repeat('S', 1234)),
+    (6, repeat('G', 3333));
+
+  select a, b, length(c), sha1(c) from t1 order by a;
+
+  
+  
+
+  if ($backup_type == 1)
+  {
+    
+  }
+
+  
+
+  
+  insert into t1 (b,c) values
+    (7, repeat('D', 999));
+
+  
+  insert into t1 (a,b,c) values (1000, 1000, repeat('MU', 444));
+
+  delete from t1 where b=4;
+
+  
+  update t1 set a=1010 where a=2;
+
+  
+  
+  begin;
+    
+    
+    insert into t1 (a,b,c) values (500, 500, repeat('AR', 1000));
+    update t1 set c=repeat('AG', 3000) where a=500;
+
+    
+    insert into t1 (a,b,c) values (501, 501, repeat('AR', 1000));
+    update t1 set b=5010 where a=501;
+  commit;
+
+  begin;
+    
+    
+    insert into t1 (a,b,c) values (502, 502, repeat('AR', 1500));
+    update t1 set c=repeat('AG', 2000) where a=502;
+    delete from t1 where a=502;
+
+    
+    insert into t1 (a,b,c) values (503, 503, repeat('AR', 1500));
+    update t1 set b=5030 where a=503;
+    delete from t1 where a=503;
+  commit;
+
+  begin;  
+    
+    
+    insert into t1 (a,b,c) values (504, 504, repeat('AR', 2000));
+    update t1 set c=repeat('AG', 2500) where a=504;
+    delete from t1 where a=504;
+    insert into t1 (a,b,c) values (504, 5040, repeat('ON', 2500));
+
+    
+    insert into t1 (a,b,c) values (505, 505, repeat('AR', 2000));
+    update t1 set b=5050 where a=505;
+    delete from t1 where a=505;
+    insert into t1 (a,b,c) values (505, 50500, repeat('ON', 2000));
+  commit;
+
+  
+  
+  insert into t1 (a,b,c) values (510, 510, repeat('ON', 1500));
+  insert into t1 (a,b,c) values (511, 511, repeat('AG', 2000));
+  insert into t1 (a,b,c) values (512, 512, repeat('AR', 2500));
+  insert into t1 (a,b,c) values (513, 513, repeat('TR', 2500));
+  insert into t1 (a,b,c) values (514, 514, repeat('IZ', 2500));
+  insert into t1 (a,b,c) values (515, 515, repeat('EA', 2500));
+
+
+  begin;
+    
+    
+    update t1 set c=repeat('AG', 2700) where a=510;
+    delete from t1 where a=510;
+
+    
+    update t1 set b=5110 where a=511;
+    delete from t1 where a=511;
+  commit;
+
+  begin;
+    
+    
+    update t1 set c=repeat('TR', 1300) where a=512;
+    delete from t1 where a=512;
+    insert into t1 (a,b,c) values (512, 5120, repeat('IZ', 2499));
+
+    
+    update t1 set b=5130 where a=513;
+    delete from t1 where a=513;
+    insert into t1 (a,b,c) values (513, 51300, repeat('ON', 1788));
+  commit;
+
+  begin;
+    
+    
+    update t1 set c=repeat('ON', 1234) where a=514;
+    delete from t1 where a=514;
+    insert into t1 (a,b,c) values (514, 5140, repeat('EA', 1111));
+    update t1 set c=repeat('AG', 3000) where a=514;
+
+    
+    update t1 set b=5150 where a=515;
+    delete from t1 where a=515;
+    insert into t1 (a,b,c) values (515, 51500, repeat('TR', 2222));
+    update t1 set b=515000 where a=515;
+  commit;
+
+  select a, b, length(c), sha1(c) from t1 order by a;
+  show create table t1;
+
+  
+  
+
+  drop table test.t1;
+
+  
+
+  create table t1 (a int auto_increment primary key, b int, c text) engine=ndb;
+
+  
+  
+  
+  
+
+  select a, b, length(c), sha1(c) from t1 order by a;
+
+  
+  
+  
+  
+  
+  show create table t1;
+
+  drop table test.t1;
+
+  
+}
+
+
+
+

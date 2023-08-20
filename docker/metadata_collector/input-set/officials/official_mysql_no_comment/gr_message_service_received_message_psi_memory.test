@@ -1,0 +1,128 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.setup_instruments WHERE NAME LIKE 'memory/group_rpl/message_service_received_message';
+
+
+
+
+SELECT EVENT_NAME FROM performance_schema.memory_summary_global_by_event_name WHERE EVENT_NAME LIKE 'memory/group_rpl/message_service_received_message';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_message_service_hold_messages';
+
+
+
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR signal.group_replication_message_service_hold_messages_reached";
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_message_service_delete_messages';
+SET @@GLOBAL.DEBUG= '-d,group_replication_message_service_hold_messages';
+SET DEBUG_SYNC= "now SIGNAL signal.notification_continue";
+SET DEBUG_SYNC= "now WAIT_FOR signal.group_replication_message_service_delete_messages_reached";
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,group_replication_message_service_delete_messages';
+SET DEBUG_SYNC= "now SIGNAL signal.group_replication_message_service_delete_messages_continue";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.setup_instruments WHERE NAME LIKE 'memory/group_rpl/message_service_received_message';
+
+
+
+
+SELECT EVENT_NAME, CURRENT_NUMBER_OF_BYTES_USED FROM performance_schema.memory_summary_global_by_event_name WHERE EVENT_NAME LIKE 'memory/group_rpl/message_service_received_message';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

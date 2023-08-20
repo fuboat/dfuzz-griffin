@@ -1,0 +1,113 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table if exists t1;
+
+
+
+
+
+
+
+CREATE TABLE t1
+(
+id INT NOT NULL auto_increment,
+PRIMARY KEY (id),
+name VARCHAR(30)
+);
+
+
+
+
+
+
+
+SET @@session.insert_id = 100;
+SELECT @@session.insert_id;
+
+
+INSERT into t1(name) values('Record_1');
+INSERT into t1(name) values('Record_2');	
+
+
+SELECT * from t1 order by name;
+SELECT @@session.insert_id;
+
+INSERT into t1(name) values('Record_3');
+
+
+
+
+
+
+
+
+
+connect (test_con1, localhost, root,,);
+connection test_con1;
+
+
+SET @@session.insert_id = 50;
+SELECT @@session.insert_id;
+
+
+INSERT into t1(name) values('Record_4');
+INSERT into t1(name) values('Record_5');	
+INSERT into t1(name) values('Record_6');
+
+SELECT * from t1 order by name;
+
+
+
+
+
+
+
+
+
+
+connect (test_con2, localhost, root,,);
+connection test_con2;
+
+
+SET @@session.insert_id = 25;
+
+
+INSERT into t1(name) values('Record_7');
+INSERT into t1(name) values('Record_8');
+
+
+SELECT * from t1 order by name;
+
+
+
+drop table t1;
+
+
+disconnect test_con1;
+disconnect test_con2;
+
+
+
+
+

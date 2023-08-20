@@ -1,0 +1,47 @@
+
+
+
+
+
+
+
+
+let $select_column = COUNT(*);
+let $table = performance_schema.file_summary_by_instance;
+
+select OBJECT_INSTANCE_BEGIN from performance_schema.file_summary_by_instance limit 1
+  into @oib;
+select FILE_NAME from performance_schema.file_summary_by_instance limit 1
+  into @fname;
+select EVENT_NAME from performance_schema.file_summary_by_instance limit 1
+  into @ename;
+
+
+
+
+
+let $column_count = 1;
+let $col1 = OBJECT_INSTANCE_BEGIN;
+let $col1_act = @oib;
+
+
+
+
+
+
+
+let $column_count = 1;
+let $col1 = FILE_NAME;
+let $col1_act = @fname;
+
+
+
+
+
+
+
+let $column_count = 1;
+let $col1 = EVENT_NAME;
+let $col1_act = @ename;
+
+

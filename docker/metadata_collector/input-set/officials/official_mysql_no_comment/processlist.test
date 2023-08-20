@@ -1,0 +1,198 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select @@global.performance_schema_show_processlist into @save_processlist;
+
+
+create user user1@localhost, user2@localhost,
+            user3@localhost, user4@localhost;
+
+grant ALL on *.* to user1@localhost;
+grant ALL on *.* to user2@localhost;
+grant ALL on *.* to user3@localhost;
+grant ALL on *.* to user4@localhost;
+
+flush privileges;
+
+
+use test;
+create table test.t1 (s1 int, s2 int, s3 int, s4 int);
+
+
+
+connect (con0, localhost, root, , );
+
+insert into test.t1 values(1, 1, 1, 1);
+insert into test.t1 values(2, 2, 2, 2);
+insert into test.t1 values(3, 3, 3, 3);
+insert into test.t1 values(4, 4, 4, 4);
+
+
+
+lock tables t1 read;
+
+
+
+connect (con1, localhost, user1, , );
+
+
+
+
+connect (con2, localhost, user2, , );
+
+
+
+
+connect (con3, localhost, user3, , );
+
+
+
+
+connect (con4, localhost, user4, , );
+
+
+
+
+
+
+
+
+let $wait_condition = select count(*) >= 4 from information_schema.processlist
+                      where state like '%metadata%';
+
+
+
+
+
+
+let $pfs_spl = on;
+
+
+
+
+
+
+
+let $pfs_spl = off;
+
+
+
+
+
+
+
+
+let $pfs_spl = on;
+
+
+
+
+
+SET DEBUG_SYNC='pfs_show_processlist_performance_schema SIGNAL pfs_processlist_pfs WAIT_FOR continue';
+
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR pfs_processlist_pfs';
+SET DEBUG_SYNC='now SIGNAL continue';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $pfs_spl = off;
+
+
+
+
+
+SET DEBUG_SYNC='RESET';
+SET DEBUG_SYNC='pfs_show_processlist_legacy SIGNAL pfs_processlist_legacy WAIT_FOR continue';
+
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR pfs_processlist_legacy';
+SET DEBUG_SYNC='now SIGNAL continue';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+unlock tables;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table test.t1;
+drop user user1@localhost;
+drop user user2@localhost;
+drop user user3@localhost;
+drop user user4@localhost;
+
+set @@global.performance_schema_show_processlist = @save_processlist;

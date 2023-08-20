@@ -1,0 +1,166 @@
+
+
+
+
+
+
+
+
+
+
+
+connect(con1, localhost, user0, foo, test);
+
+
+SELECT
+  USER,           
+  HOST,           
+  GRANTEE,        
+  GRANTEE_HOST,   
+  ROLE_NAME,      
+  ROLE_HOST,      
+  IS_GRANTABLE,   
+  IS_DEFAULT,     
+  IS_MANDATORY    
+FROM INFORMATION_SCHEMA.APPLICABLE_ROLES;
+SELECT * FROM INFORMATION_SCHEMA.ADMINISTRABLE_ROLE_AUTHORIZATIONS;
+
+disconnect con1;
+connection default;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL mandatory_roles = 'task2';
+
+
+
+
+
+
+
+
+SET GLOBAL mandatory_roles = 'hr_access';
+
+
+
+
+
+
+
+SET GLOBAL activate_all_roles_on_login=on;
+
+
+
+
+SET GLOBAL activate_all_roles_on_login=off;
+
+SET GLOBAL mandatory_roles = default;
+
+
+
+
+SET DEFAULT ROLE hr_access TO lead_user2;
+
+
+
+
+
+
+SET DEFAULT ROLE NONE TO lead_user1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection default;
+
+INSERT INTO mysql.role_edges (FROM_USER,FROM_HOST,TO_USER,TO_HOST)
+  VALUES('project_lead','%','updater','%');
+FLUSH PRIVILEGES;
+
+
+
+
+
+
+
+
+REVOKE project_lead FROM updater;
+
+
+
+
+
+CREATE USER u1 IDENTIFIED BY 'foo';
+CREATE ROLE r1;
+GRANT r1 to u1;
+GRANT SELECT ON test.* TO u1;
+
+SET GLOBAL mandatory_roles='r1';
+GRANT r1 TO u1 WITH ADMIN OPTION;
+SET GLOBAL activate_all_roles_on_login = 'ON';
+
+connect(con1, localhost, u1, foo, test);
+
+SELECT * FROM INFORMATION_SCHEMA.APPLICABLE_ROLES;
+
+connection default;
+disconnect con1;
+SET GLOBAL mandatory_roles=default;
+SET GLOBAL activate_all_roles_on_login=default;
+DROP USER u1;
+DROP ROLE r1;
+
+
+

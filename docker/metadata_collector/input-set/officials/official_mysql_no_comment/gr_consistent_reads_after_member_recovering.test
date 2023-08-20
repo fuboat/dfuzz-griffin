@@ -1,0 +1,141 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+SET SESSION sql_log_bin= 1;
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+SET SESSION sql_log_bin= 1;
+
+LOCK table t1 READ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

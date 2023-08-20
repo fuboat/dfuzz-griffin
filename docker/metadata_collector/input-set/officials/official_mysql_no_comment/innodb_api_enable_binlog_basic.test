@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_enable_binlog);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_api_enable_binlog=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_enable_binlog);
+
+
+
+
+
+
+
+
+
+
+
+SELECT IF(@@GLOBAL.innodb_api_enable_binlog, 'ON', 'OFF') = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_api_enable_binlog';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_enable_binlog);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_api_enable_binlog';
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_api_enable_binlog = @@GLOBAL.innodb_api_enable_binlog;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_api_enable_binlog);
+
+
+
+SELECT COUNT(@@local.innodb_api_enable_binlog);
+
+
+
+SELECT COUNT(@@SESSION.innodb_api_enable_binlog);
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_enable_binlog);
+
+
+
+SELECT innodb_api_enable_binlog;
+
+
+

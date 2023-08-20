@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Timeout on wait for view after joining group");
+call mtr.add_suppression("Error. Leaving a group without being on one.");
+SET SESSION sql_log_bin= 1;
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG='+d,group_replication_inject_gcs_join_error';
+
+
+
+
+
+START GROUP_REPLICATION;
+
+SET @@GLOBAL.DEBUG= @debug_saved;
+

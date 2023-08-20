@@ -1,0 +1,13 @@
+
+
+
+eval INSTALL PLUGIN test_sql_stmt SONAME '$TEST_SQL_STMT';
+
+UNINSTALL PLUGIN test_sql_stmt;
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_sql_stmt.log;
+remove_file $MYSQLD_DATADIR/test_sql_stmt.log;
+
+

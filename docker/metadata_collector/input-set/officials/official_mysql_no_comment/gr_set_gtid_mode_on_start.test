@@ -1,0 +1,64 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= 'd,group_replication_wait_on_start';
+
+
+
+
+
+
+SET GLOBAL GROUP_REPLICATION_BOOTSTRAP_GROUP=1;
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR signal.start_waiting";
+
+
+SET GLOBAL GTID_MODE=ON;
+
+
+
+
+SET DEBUG_SYNC= 'now SIGNAL signal.start_continue';
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save;
+

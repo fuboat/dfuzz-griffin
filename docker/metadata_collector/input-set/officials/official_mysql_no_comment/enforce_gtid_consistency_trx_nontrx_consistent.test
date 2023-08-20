@@ -1,0 +1,130 @@
+
+
+
+
+
+CREATE TABLE myisam1 (a INT) ENGINE = MyISAM;
+CREATE TABLE myisam2 (a INT) ENGINE = MyISAM;
+CREATE TABLE innodb (a INT) ENGINE = InnoDB;
+
+
+
+
+
+
+
+if ($gtid_next != 'GTID')
+{
+  
+  
+  
+
+  
+}
+
+
+CREATE TRIGGER trig BEFORE INSERT ON myisam1 FOR EACH ROW INSERT INTO myisam2 VALUES (1);
+
+
+DROP TRIGGER trig;
+
+
+if ($gtid_next != 'GTID')
+{
+  
+  
+  
+
+  
+  
+  
+  
+}
+
+
+
+
+
+
+
+SET SESSION BINLOG_FORMAT = MIXED;
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE tmp_myisam1 (a INT) ENGINE = MyISAM;
+
+
+
+DROP TEMPORARY TABLE tmp_myisam1;
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE tmp_myisam1 (a INT) ENGINE = MyISAM;
+CREATE TEMPORARY TABLE tmp_myisam2 (a INT) ENGINE = MyISAM;
+
+
+
+DROP TRIGGER trig;
+DROP TEMPORARY TABLE tmp_myisam1, tmp_myisam2;
+
+SET BINLOG_FORMAT = 'ROW';
+CREATE TEMPORARY TABLE tmp_myisam1 (a INT) ENGINE = MyISAM;
+CREATE TEMPORARY TABLE tmp_myisam2 (a INT) ENGINE = MyISAM;
+
+
+
+
+
+
+
+
+
+
+DROP TRIGGER trig;
+
+
+
+
+DROP TEMPORARY TABLE tmp_myisam1, tmp_myisam2;
+
+
+eval SET BINLOG_FORMAT = '$binlog_format';
+
+CREATE TEMPORARY TABLE tmp_myisam1 (a INT) ENGINE = MyISAM;
+CREATE TEMPORARY TABLE tmp_myisam2 (a INT) ENGINE = MyISAM;
+
+
+
+SET SQL_LOG_BIN = 0;
+
+
+
+
+
+DROP TRIGGER trig;
+
+
+
+
+
+
+
+
+
+
+
+DROP TRIGGER trig;
+
+SET SQL_LOG_BIN = 1;
+
+DROP TABLE myisam1, myisam2, tmp_myisam1, tmp_myisam2, innodb;

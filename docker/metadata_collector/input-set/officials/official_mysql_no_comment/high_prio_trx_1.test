@@ -1,0 +1,51 @@
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (0);
+
+
+
+
+
+
+
+START TRANSACTION;
+UPDATE t1 SET c1=1 WHERE c1=0;
+
+
+
+
+
+UPDATE t1 SET c1=2 WHERE c1=0;
+COMMIT;
+
+
+
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

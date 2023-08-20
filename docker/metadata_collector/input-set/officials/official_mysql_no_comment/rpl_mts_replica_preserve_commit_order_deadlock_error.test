@@ -1,0 +1,215 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 INT PRIMARY KEY, c2 INT, INDEX(c2)) ENGINE = InnoDB;
+CREATE TABLE t2(c1 INT PRIMARY KEY) ENGINE = InnoDB;
+
+
+
+
+
+
+
+
+
+SET @saved_replica_preserve_commit_order = @@GLOBAL.replica_preserve_commit_order;
+SET GLOBAL replica_preserve_commit_order = ON;
+
+
+
+
+
+SET @saved_innodb_lock_wait_timeout = @@GLOBAL.innodb_lock_wait_timeout;
+SET GLOBAL innodb_lock_wait_timeout = 300;
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Worker .* failed executing transaction");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped");
+
+
+
+
+connect(slave2,127.0.0.1,root,,test,$SLAVE_MYPORT,);
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(1, 1),(2, 2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(3, 1);
+
+
+
+
+BEGIN;
+DELETE FROM t1 WHERE c2 <= 1;
+INSERT INTO t2 values(1);
+COMMIT;
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(3, 3);
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t2 VALUES(1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+SET debug_sync = "now WAIT_FOR reported_deadlock";
+
+
+
+
+
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+DROP TABLE t1, t2;
+
+
+
+
+SET GLOBAL replica_preserve_commit_order = @saved_replica_preserve_commit_order;
+SET GLOBAL innodb_lock_wait_timeout = @saved_innodb_lock_wait_timeout;
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1, t2;
+
+
+

@@ -1,0 +1,209 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.setup_instruments
+  WHERE NAME LIKE "%/conn_delay/%"
+  ORDER BY NAME;
+
+
+CREATE USER u1@localhost IDENTIFIED BY 'abcd';
+CREATE USER u2@localhost IDENTIFIED BY 'abcd';
+CREATE USER u3@localhost IDENTIFIED BY 'abcd';
+
+
+SET @saved_connections_threshold = @@global.connection_control_failed_connections_threshold;
+
+
+SET @@global.connection_control_failed_connections_threshold = 100;
+
+
+let $USE_AUTH_PLUGIN= 0;
+
+
+
+
+
+
+
+connect(fail_con_u1, localhost, u1,,,,,SSL);
+
+
+connect(fail_con_u1, localhost, u1,haha,,,,SSL);
+
+
+connect(fail_con_u2, localhost, u2,efgh,,,,SSL);
+
+
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts;
+
+
+
+connect(fail_con_u3, localhost, u3,,,,,SSL);
+
+
+connect(fail_con_u2, localhost, u2,haha,,,,SSL);
+
+
+connect(fail_con_u3, localhost, u3,efgh,,,,SSL);
+
+
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts;
+
+
+
+connect(fail_con_u2, localhost, u2,,,,,SSL);
+
+
+connect(fail_con_u1, localhost, u1,haha,,,,SSL);
+
+
+connect(fail_con_u3, localhost, u3,efgh,,,,SSL);
+
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts;
+
+
+
+connect(fail_con_u2, localhost, u2,,,,,SSL);
+
+
+connect(fail_con_u1, localhost, u1,haha,,,,SSL);
+
+
+connect(fail_con_u3, localhost, u3,efgh,,,,SSL);
+
+
+
+connect(fail_con_u1, localhost, u1,haha,,,,SSL);
+
+
+connect(fail_con_u3, localhost, u3,efgh,,,,SSL);
+
+
+
+connect(fail_con_u1, localhost, u1,haha,,,,SSL);
+
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts
+  WHERE USERHOST = '\'u1\'@\'localhost\'';
+  
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts
+  WHERE USERHOST LIKE '%u2%';
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts
+  WHERE FAILED_ATTEMPTS > 4;
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts
+  WHERE FAILED_ATTEMPTS > 5;
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts
+  WHERE FAILED_ATTEMPTS < 5;
+  
+connect(con_u1, localhost, u1,abcd,,,,SSL);
+connect(con_u2, localhost, u2,abcd,,,,SSL);
+connection default;
+
+
+
+CREATE USER viewer@localhost IDENTIFIED BY 'abcd';
+GRANT CONNECTION_ADMIN ON *.* TO viewer@localhost;
+connect(con_viewer, localhost, viewer,abcd,,,,SSL);
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts;
+connection default;
+disconnect con_viewer;
+DROP USER viewer@localhost;
+
+connect(con_u3, localhost, u3,abcd,,,,SSL);
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts;
+
+connection default;
+
+
+
+
+connect(fail_con_u1, localhost, u1,,,,,SSL);
+
+
+connect(fail_con_u3, localhost, u3,haha,,,,SSL);
+
+
+connect(fail_con_u2, localhost, u2,efgh,,,,SSL);
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts;
+
+
+
+connect(fail_con_u4, localhost, u4,,,,,SSL);
+
+
+connect(fail_con_u5, localhost, u5,haha,,,,SSL);
+
+
+connect(fail_con_u6, localhost, u6,efgh,,,,SSL);
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.connection_control_failed_login_attempts;
+
+
+
+
+
+
+
+connection default;
+
+
+SET @@global.connection_control_failed_connections_threshold = @saved_connections_threshold;
+
+
+DROP USER u1@localhost;
+DROP USER u2@localhost;
+DROP USER u3@localhost;
+
+
+
+
+
+
+
+
+

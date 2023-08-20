@@ -1,0 +1,44 @@
+
+
+
+select * from performance_schema.events_stages_history
+  where event_name like 'stage/%' limit 1;
+
+select * from performance_schema.events_stages_history
+  where event_name='FOO';
+
+select * from performance_schema.events_stages_history
+  where event_name like 'stage/%' order by timer_wait limit 1;
+
+select * from performance_schema.events_stages_history
+  where event_name like 'stage/%' order by timer_wait desc limit 1;
+
+
+
+insert into performance_schema.events_stages_history
+  set thread_id='1', event_id=1,
+  event_name='FOO', timer_start=1, timer_end=2, timer_wait=3;
+
+
+update performance_schema.events_stages_history
+  set timer_start=12;
+
+
+update performance_schema.events_stages_history
+  set timer_start=12 where thread_id=0;
+
+
+delete from performance_schema.events_stages_history
+  where thread_id=1;
+
+
+delete from performance_schema.events_stages_history;
+
+
+LOCK TABLES performance_schema.events_stages_history READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.events_stages_history WRITE;
+UNLOCK TABLES;
+

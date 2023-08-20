@@ -1,0 +1,46 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("santa.claus.ipv4.example.com");
+
+
+
+
+
+connect (con1,"127.0.0.1",root,,test,$MASTER_MYPORT,);
+select "Con1 is alive";
+select current_user();
+disconnect con1;
+
+
+set global debug= "+d,vio_peer_addr_fake_ipv4,getnameinfo_fake_ipv4,getaddrinfo_fake_bad_ipv4";
+
+
+
+connect (con2,"127.0.0.1",root,,test,$MASTER_MYPORT,);
+
+
+
+
+
+
+
+connect (con3,"127.0.0.1",root,,test,$MASTER_MYPORT,);
+
+
+
+
+
+set global debug= default;
+

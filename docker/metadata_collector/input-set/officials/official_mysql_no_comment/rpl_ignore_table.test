@@ -1,0 +1,191 @@
+
+source include/set_privilege_checks_user_as_system_user.inc;
+let $rpl_privilege_checks_user_grant_option = 1;
+source include/master-slave.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+
+CREATE TABLE test.t4 (a int);
+CREATE TABLE test.t1 (a int);
+
+
+UPDATE test.t4 NATURAL JOIN test.t1 SET t1.a=5;
+
+
+sync_slave_with_master;
+SELECT * FROM t4;
+
+
+connection master;
+DROP TABLE t1;
+DROP TABLE t4;
+
+sync_slave_with_master;
+
+
+
+
+
+
+
+
+
+
+connection master;
+create table test.t1(a int);
+create table test.t4(a int);
+
+CREATE USER mysqltest1@localhost;
+
+GRANT SELECT ON test.t1 TO mysqltest1@localhost;
+
+
+CREATE USER mysqltest2@localhost;
+GRANT INSERT ON test.t4 TO mysqltest2@localhost;
+GRANT select, update, insert, references on t1
+  to mysqltest2@localhost;
+
+
+CREATE USER mysqltest3@localhost;
+GRANT SELECT ON test.* TO mysqltest3@localhost;
+GRANT INSERT ON test.t4 TO mysqltest3@localhost;
+GRANT select(a), update(a), insert(a), references(a) on t4
+  to mysqltest3@localhost;
+
+
+create database mysqltest2;
+create table mysqltest2.t2 (id int);
+
+CREATE USER mysqltest4@localhost IDENTIFIED BY 'pass';
+GRANT SELECT ON mysqltest2.t2 TO mysqltest4@localhost;
+
+
+insert ignore into mysql.user (user, host) values ("mysqltest5", "somehost");
+
+
+CREATE USER mysqltest6@localhost;
+GRANT SELECT ON *.* TO mysqltest6@localhost;
+GRANT INSERT ON *.* TO mysqltest6@localhost;
+GRANT INSERT ON test.* TO mysqltest6@localhost;
+GRANT INSERT ON test.t1 TO mysqltest6@localhost;
+
+
+show grants for mysqltest1@localhost;
+
+show grants for mysqltest2@localhost;
+
+show grants for mysqltest3@localhost;
+
+show grants for mysqltest4@localhost;
+
+show grants for mysqltest6@localhost;
+
+flush privileges;
+show grants for mysqltest5@somehost;
+
+
+sync_slave_with_master;
+
+
+
+
+show grants for mysqltest2@localhost;
+show grants for mysqltest3@localhost;
+show grants for mysqltest4@localhost;
+show grants for mysqltest5@somehost;
+show grants for mysqltest6@localhost;
+
+
+show grants for mysqltest1@localhost;
+
+
+connection master;
+REVOKE SELECT ON test.t1 FROM mysqltest1@localhost;
+REVOKE SELECT ON mysqltest2.t2 FROM mysqltest4@localhost;
+REVOKE select(a) on t4
+ from mysqltest3@localhost;
+
+show grants for mysqltest1@localhost;
+show grants for mysqltest3@localhost;
+show grants for mysqltest4@localhost;
+
+sync_slave_with_master;
+
+
+
+show grants for mysqltest1@localhost;
+show grants for mysqltest3@localhost;
+show grants for mysqltest4@localhost;
+
+
+
+
+
+
+
+set global replica_exec_mode='IDEMPOTENT';
+call mtr.add_suppression("Slave SQL.*Could not execute Delete_rows event on table mysql.* Error_code: 1032");
+
+connection master;
+drop table t1, mysqltest2.t2;
+drop table t4;
+drop database mysqltest2;
+delete from mysql.user where user like "mysqltest%";
+delete from mysql.db where user like "mysqltest%";
+
+
+
+
+delete from mysql.columns_priv where user like "mysqltest%";
+
+sync_slave_with_master;
+
+
+
+
+delete from mysql.tables_priv where user like "mysqltest%";
+
+connection master;
+
+
+delete from mysql.tables_priv where user like "mysqltest%";
+
+
+
+
+
+connection master;
+
+DROP TABLE IF EXISTS t5;
+
+CREATE TABLE t5 (
+ word varchar(50) collate utf8_unicode_ci NOT NULL default ''
+) DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+SET @@session.character_set_client=33,@@session.collation_connection=192;
+CREATE TEMPORARY TABLE tmptbl504451f4258$1 (id INT NOT NULL) ENGINE=MEMORY;
+INSERT INTO t5 (word)  VALUES ('TEST’');
+SELECT HEX(word) FROM t5;
+sync_slave_with_master;
+set @@global.replica_exec_mode= default; 
+connection slave;
+SELECT HEX(word) FROM t5;
+
+SELECT * FROM tmptbl504451f4258$1;
+connection master;
+DROP TABLE t5;
+sync_slave_with_master;
+
+
+

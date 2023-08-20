@@ -1,0 +1,103 @@
+SET @start_global_value = @@global.innodb_spin_wait_pause_multiplier;
+SELECT @start_global_value;
+
+
+
+
+
+select @@global.innodb_spin_wait_pause_multiplier >=0;
+select @@global.innodb_spin_wait_pause_multiplier;
+
+select @@session.innodb_spin_wait_pause_multiplier;
+show global variables like 'innodb_spin_wait_pause_multiplier';
+show session variables like 'innodb_spin_wait_pause_multiplier';
+
+select * from performance_schema.global_variables where variable_name='innodb_spin_wait_pause_multiplier';
+select * from performance_schema.session_variables where variable_name='innodb_spin_wait_pause_multiplier';
+
+
+
+
+
+set global innodb_spin_wait_pause_multiplier=10;
+select @@global.innodb_spin_wait_pause_multiplier;
+
+select * from performance_schema.global_variables where variable_name='innodb_spin_wait_pause_multiplier';
+select * from performance_schema.session_variables where variable_name='innodb_spin_wait_pause_multiplier';
+
+
+set session innodb_spin_wait_pause_multiplier=1;
+
+
+
+
+set global innodb_spin_wait_pause_multiplier=DEFAULT;
+select @@global.innodb_spin_wait_pause_multiplier;
+
+
+
+
+set global innodb_spin_wait_pause_multiplier=0;
+select @@global.innodb_spin_wait_pause_multiplier;
+set global innodb_spin_wait_pause_multiplier=3;
+select @@global.innodb_spin_wait_pause_multiplier;
+set global innodb_spin_wait_pause_multiplier=100;
+select @@global.innodb_spin_wait_pause_multiplier;
+
+
+
+set global innodb_spin_wait_pause_multiplier=101;
+select @@global.innodb_spin_wait_pause_multiplier;
+set global innodb_spin_wait_pause_multiplier=65535;
+select @@global.innodb_spin_wait_pause_multiplier;
+set global innodb_spin_wait_pause_multiplier=4294967295;
+select @@global.innodb_spin_wait_pause_multiplier;
+
+
+
+
+
+set global innodb_spin_wait_pause_multiplier=1.1;
+
+set global innodb_spin_wait_pause_multiplier=1e1;
+
+set global innodb_spin_wait_pause_multiplier="foo";
+
+set global innodb_spin_wait_pause_multiplier=' ';
+select @@global.innodb_spin_wait_pause_multiplier;
+
+set global innodb_spin_wait_pause_multiplier=" ";
+select @@global.innodb_spin_wait_pause_multiplier;
+set global innodb_spin_wait_pause_multiplier=-7;
+select @@global.innodb_spin_wait_pause_multiplier;
+set global innodb_spin_wait_pause_multiplier=-1024;
+select @@global.innodb_spin_wait_pause_multiplier;
+
+select * from performance_schema.global_variables where variable_name='innodb_spin_wait_pause_multiplier';
+
+
+
+
+
+
+
+
+SET @@global.innodb_spin_wait_pause_multiplier = 4294967296;
+
+SELECT @@global.innodb_spin_wait_pause_multiplier IN (4294967296,4294967295);
+
+
+SET @@global.innodb_spin_wait_pause_multiplier = 12345678901;
+
+SELECT @@global.innodb_spin_wait_pause_multiplier IN (12345678901,4294967295);
+
+
+SET @@global.innodb_spin_wait_pause_multiplier = 18446744073709551615;
+
+SELECT @@global.innodb_spin_wait_pause_multiplier IN (18446744073709551615,4294967295);
+
+
+
+
+SET @@global.innodb_spin_wait_pause_multiplier = @start_global_value;
+SELECT @@global.innodb_spin_wait_pause_multiplier;

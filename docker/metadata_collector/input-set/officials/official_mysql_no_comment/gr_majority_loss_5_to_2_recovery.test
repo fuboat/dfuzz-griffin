@@ -1,0 +1,412 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("There was an error when connecting to the donor server.*");
+call mtr.add_suppression("For details please check performance_schema.replication_connection_status table and error log messages of Slave I/O for channel group_replication_recovery.");
+call mtr.add_suppression("Slave I/O for channel 'group_replication_recovery': Master command COM_REGISTER_SLAVE failed: Access denied for user 'recovery_user'.*");
+call mtr.add_suppression("Slave I/O for channel 'group_replication_recovery': Master command COM_REGISTER_SLAVE failed: failed registering on master, reconnecting to try again.*");
+call mtr.add_suppression("Slave I/O thread couldn't register on master");
+call mtr.add_suppression("The member lost contact with a majority of the members in the group. Until the network is restored.*");
+call mtr.add_suppression("The member resumed contact with a majority of the members in the group.*");
+SET SESSION sql_log_bin= 1;
+
+SET @group_replication_recovery_reconnect_interval_saved= @@GLOBAL.group_replication_recovery_reconnect_interval;
+SET GLOBAL group_replication_recovery_reconnect_interval= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while($i>2)
+{
+  if ($i == 5)
+  {
+    
+  }
+
+  if ($i == 4)
+  {
+    
+  }
+
+  if ($i == 3)
+  {
+    
+  }
+
+  
+  
+  
+  
+  
+}
+
+
+
+
+
+
+while($i>2)
+{
+  if ($i == 5)
+  {
+    
+  }
+
+  if ($i == 4)
+  {
+    
+  }
+
+  if ($i == 3)
+  {
+    
+  }
+
+  
+  
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+FLUSH PRIVILEGES;
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_recovery_reconnect_interval= @group_replication_recovery_reconnect_interval_saved;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+FLUSH PRIVILEGES;
+
+DROP TABLE t1;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+FLUSH PRIVILEGES;
+
+DROP TABLE t1;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+DROP TABLE t1;
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+SET SESSION sql_log_bin= 0;
+DROP TABLE t1;
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("The member lost contact with a majority of the members in the group. Until the network is restored.*");
+call mtr.add_suppression("The member resumed contact with a majority of the members in the group.*");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+SET SESSION sql_log_bin= 0;
+DROP TABLE t1;
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+

@@ -1,0 +1,56 @@
+
+
+
+
+
+
+
+
+
+create temporary table spj_counts_at_startup 
+       select counter_name, sum(val) as val 
+       from ndbinfo.counters 
+       where block_name='DBSPJ' 
+       group by counter_name;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $cmd = $RUN_RQG -g spj_test.yy -t 600;
+
+
+
+
+
+drop database spj_innodb;
+drop database spj_ndb;
+
+
+create temporary table spj_counts_at_end
+       select counter_name, sum(val) as val
+       from ndbinfo.counters 
+       where block_name='DBSPJ' 
+       group by counter_name;
+
+select spj_counts_at_end.counter_name, 
+       spj_counts_at_end.val - spj_counts_at_startup.val
+from spj_counts_at_startup, spj_counts_at_end
+where spj_counts_at_startup.counter_name = spj_counts_at_end.counter_name;
+
+
+exit;

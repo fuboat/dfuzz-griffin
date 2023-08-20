@@ -1,0 +1,402 @@
+
+
+
+
+
+
+
+
+
+
+DROP SCHEMA IF EXISTS xtest;
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.xtable (xfield JSON);
+
+
+
+
+TRUNCATE TABLE xtest.xtable;
+INSERT INTO xtest.xtable VALUES('{"first":1.0, "second": "two"}');
+SELECT * FROM xtest.xtable;
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+    }
+    operation: SET
+    value: {
+      type: LITERAL literal {type: V_OCTETS v_octets {value:'{"first":1.1, "second": "two.1"}'}}
+    }
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+
+
+TRUNCATE TABLE xtest.xtable;
+INSERT INTO xtest.xtable VALUES('{"first":1.0, "second": "two"}');
+SELECT * FROM xtest.xtable;
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+      document_path {type: MEMBER value: 'first'}
+    }
+    operation: ITEM_SET
+    value: {
+      type: LITERAL literal {type: V_DOUBLE v_double: 1.1}
+    }
+  }
+  operation {
+    source {
+      name: 'xfield'
+      document_path {type: MEMBER value: 'second'}
+    }
+    operation: ITEM_SET
+    value: {
+      type: LITERAL literal {type: V_OCTETS v_octets {value:"two.1"}}
+    }
+  }
+  operation {
+    source {
+      name: 'xfield'
+      document_path {type: MEMBER value: 'third'}
+    }
+    operation: ITEM_SET
+    value: {
+      type: LITERAL literal {type: V_DOUBLE v_double: 3.1}
+    }
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+
+
+TRUNCATE TABLE xtest.xtable;
+INSERT INTO xtest.xtable VALUES('{"first":1.0, "second": "two"}');
+SELECT * FROM xtest.xtable;
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+      document_path {type: MEMBER value: 'first'}
+    }
+    operation: ITEM_REMOVE
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+
+
+TRUNCATE TABLE xtest.xtable;
+INSERT INTO xtest.xtable VALUES('{"first":1.0, "second": "two"}');
+SELECT * FROM xtest.xtable;
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+      document_path {type: MEMBER value: 'first'}
+    }
+    operation: ITEM_REPLACE
+    value: {
+      type: LITERAL literal {type: V_DOUBLE v_double: 1.1}
+    }
+  }
+  operation {
+    source {
+      name: 'xfield'
+      document_path {type: MEMBER value: 'third'}
+    }
+    operation: ITEM_REPLACE
+    value: {
+      type: LITERAL literal {type: V_OCTETS v_octets {value:"three.1"}}
+    }
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+
+
+TRUNCATE TABLE xtest.xtable;
+INSERT INTO xtest.xtable VALUES('{"first":1.0, "second": "two"}');
+SELECT * FROM xtest.xtable;
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+    }
+    operation: ITEM_MERGE
+    value: {
+      type: LITERAL literal {type: V_OCTETS v_octets {value:'{"third":3.0, "fourth": "four"}'}}
+    }
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+
+
+TRUNCATE TABLE xtest.xtable;
+INSERT INTO xtest.xtable VALUES('{"first":1.0, "second": ["two"]}');
+SELECT * FROM xtest.xtable;
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+      document_path {type: MEMBER value: 'second'}
+      document_path {type: ARRAY_INDEX index: 0}
+    }
+    operation: ARRAY_INSERT
+    value: {
+      type: LITERAL literal {type: V_OCTETS v_octets {value:'two.1'}}
+    }
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+
+
+TRUNCATE TABLE xtest.xtable;
+INSERT INTO xtest.xtable VALUES('{"first":1.0, "second": "two"}');
+SELECT * FROM xtest.xtable;
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+      document_path {type: MEMBER value: 'second'}
+    }
+    operation: ARRAY_APPEND
+    value: {
+      type: LITERAL literal {type: V_OCTETS v_octets {value:'two.1'}}
+    }
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+
+
+TRUNCATE TABLE xtest.xtable;
+INSERT INTO xtest.xtable VALUES('{"first":1.0, "second": "two"}');
+SELECT * FROM xtest.xtable;
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+      document_path {type: MEMBER value: 'second'}
+    }
+    operation: SET
+    value: {
+      type: LITERAL literal {type: V_OCTETS v_octets {value:'{"first":1.1}'}}
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: ''
+    }
+    operation: SET
+    value: {
+      type: LITERAL literal {type: V_OCTETS v_octets {value:'{"first":1.1}'}}
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+    }
+    operation: ITEM_SET
+    value: {
+      type: LITERAL literal {type: V_DOUBLE v_double: 1.1}
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+    }
+    operation: ITEM_REMOVE
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+    }
+    operation: ITEM_REPLACE
+    value: {
+      type: LITERAL literal {type: V_DOUBLE v_double: 1.1}
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+    }
+    operation: ARRAY_INSERT
+    value: {
+      type: LITERAL literal {type: V_DOUBLE v_double: 1.1}
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection { name: "xtable" schema: "xtest"}
+  data_model: TABLE
+  operation {
+    source {
+      name: 'xfield'
+    }
+    operation: ARRAY_APPEND
+    value: {
+      type: LITERAL literal {type: V_DOUBLE v_double: 1.1}
+    }
+  }
+}
+
+
+
+
+
+
+DROP SCHEMA IF EXISTS xtest;
+
+EOF
+
+
+
+
+

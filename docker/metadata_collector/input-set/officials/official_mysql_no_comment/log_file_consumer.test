@@ -1,0 +1,76 @@
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (a INT) ENGINE=InnoDB;
+
+
+SET GLOBAL innodb_log_checkpoint_now = ON;
+
+SET GLOBAL DEBUG = '+d,log_force_consumption';
+
+SET GLOBAL DEBUG = '+d,syncpoint_log_before_waiting_for_next_file';
+
+
+let err_msg=Redo log writer is waiting for a new redo log file;
+
+
+SET GLOBAL DEBUG = '+d,syncpoint_log_before_file_consume';
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR reached_log_before_file_consume';
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR reached_log_before_waiting_for_next_file';
+
+SET GLOBAL DEBUG = '-d,syncpoint_log_before_waiting_for_next_file';
+
+
+SET DEBUG_SYNC = 'now SIGNAL continue_log_before_waiting_for_next_file';
+
+
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/mysqld.1.err;
+
+let SEARCH_PATTERN=$err_msg;
+
+
+
+
+SET GLOBAL DEBUG = '+d,syncpoint_log_after_file_produced';
+
+SET GLOBAL DEBUG = '-d,syncpoint_log_before_file_consume';
+
+SET DEBUG_SYNC = 'now SIGNAL continue_log_before_file_consume';
+SET DEBUG_SYNC = 'now WAIT_FOR reached_log_after_file_produced';
+
+SET GLOBAL DEBUG = '-d,syncpoint_log_after_file_produced';
+SET DEBUG_SYNC = 'now SIGNAL continue_log_after_file_produced';
+
+
+INSERT INTO t(a) VALUES(42);
+
+
+
+
+SELECT * FROM t;
+
+
+SET DEBUG_SYNC = 'RESET';
+DROP TABLE t;
+

@@ -1,0 +1,82 @@
+
+
+
+
+
+
+
+
+connect (con1, localhost, user1, , );
+
+
+drop function if exists test.f1;
+drop procedure if exists test.p1;
+
+
+delimiter $$;
+
+create function test.f1() returns int
+begin
+  call test.p1();
+  return 1;
+end
+$$
+
+delimiter ;$$
+
+create procedure test.p1()
+begin end;
+
+begin;
+
+
+select test.f1();
+
+connect (con2, localhost, user2, , );
+
+
+
+drop procedure test.p1;
+
+
+
+
+let $wait_condition=
+  select count(*) = 1 from performance_schema.threads
+  where `TYPE`='FOREGROUND' and PROCESSLIST_USER like 'user1'
+  and PROCESSLIST_COMMAND = 'Sleep';
+
+
+
+let $wait_condition=
+  select count(*) = 1 from performance_schema.threads
+  where `TYPE`='FOREGROUND' and PROCESSLIST_USER like 'user2'
+  and PROCESSLIST_STATE = 'Waiting for stored procedure metadata lock';
+
+
+call dump_one_thread('user1');
+call dump_one_thread('user2');
+
+
+select test.f1();
+commit;
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=
+  select count(*) = 0 from performance_schema.threads
+  where `TYPE`='FOREGROUND' and PROCESSLIST_USER like 'user%';
+
+
+drop function test.f1;
+
+
+

@@ -1,0 +1,109 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+delimiter //;
+CREATE FUNCTION create_temp_table() RETURNS INT DETERMINISTIC
+BEGIN
+CREATE TEMPORARY TABLE temp1 (i INT);
+return 1;
+END//
+delimiter ;//
+
+delimiter //;
+CREATE FUNCTION drop_temp_table() RETURNS INT DETERMINISTIC
+BEGIN
+DROP TEMPORARY TABLE temp1;
+return 2;
+END//
+delimiter ;//
+
+
+
+
+
+
+
+START TRANSACTION;
+SELECT create_temp_table();
+ROLLBACK;
+START TRANSACTION;
+SELECT drop_temp_table();
+ROLLBACK;
+START TRANSACTION;
+SELECT create_temp_table();
+ROLLBACK;
+START TRANSACTION;
+SELECT drop_temp_table();
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+SELECT create_temp_table();
+SELECT drop_temp_table();
+SELECT create_temp_table();
+SELECT drop_temp_table();
+
+
+
+
+
+
+
+
+
+
+
+START TRANSACTION;
+SELECT create_temp_table();
+COMMIT;
+START TRANSACTION;
+SELECT drop_temp_table();
+COMMIT;
+START TRANSACTION;
+SELECT create_temp_table();
+COMMIT;
+START TRANSACTION;
+SELECT drop_temp_table();
+COMMIT;
+
+
+
+
+
+
+DROP FUNCTION create_temp_table;
+DROP FUNCTION drop_temp_table;
+

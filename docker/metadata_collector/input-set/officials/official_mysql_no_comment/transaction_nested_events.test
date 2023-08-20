@@ -1,0 +1,408 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION AUTOCOMMIT= 1;
+
+USE test;
+DROP DATABASE IF EXISTS db;
+
+
+
+CREATE DATABASE db;
+CREATE TABLE db.t1 (s1 int, s2 varchar(64)) ENGINE=INNODB;
+CREATE TABLE db.nt1 (s1 int, s2 varchar(64)) ENGINE=MYISAM;
+CREATE PROCEDURE db.tp_update() UPDATE t1 SET s1 = s1 + 1;
+CREATE PROCEDURE db.tp_start() START TRANSACTION;
+CREATE PROCEDURE db.tp_rollback() ROLLBACK;
+CREATE PROCEDURE db.tp_commit() COMMIT;
+DELIMITER |;
+CREATE FUNCTION db.fn_add(x INT, y INT) RETURNS INT
+BEGIN
+  INSERT INTO t1 VALUES (x, "INSERT x"),(y, "INSERT y");
+RETURN x+y;
+END |
+DELIMITER ;|
+
+
+
+
+
+
+SELECT * FROM db.t1;
+SELECT * FROM db.nt1;
+SHOW CREATE PROCEDURE db.tp_update;
+SHOW CREATE PROCEDURE db.tp_start;
+SHOW CREATE PROCEDURE db.tp_rollback;
+SHOW CREATE PROCEDURE db.tp_commit;
+SHOW CREATE FUNCTION db.fn_add;
+
+
+
+
+
+connect(con1, localhost, root,,);
+USE db;
+SET SESSION AUTOCOMMIT = 1;
+eval $get_thread_id;
+let $con1_thread_id= `SELECT @my_thread_id`;
+
+
+
+eval SET @con1_thread_id= $con1_thread_id;
+
+
+
+
+UPDATE performance_schema.threads SET instrumented = 'NO' WHERE processlist_id = CONNECTION_ID();
+
+
+eval SET @all_threads= 0;
+
+
+
+UPDATE performance_schema.setup_instruments SET enabled='NO', timed='NO';
+UPDATE performance_schema.setup_instruments SET enabled='YES'
+  WHERE name LIKE ('statement/%') OR name = 'transaction';
+
+
+
+CALL test.clear_history();
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (210, "INSERT 210");
+INSERT INTO t1 VALUES (211, "INSERT 211");
+INSERT INTO t1 VALUES (212, "INSERT 212");
+UPDATE t1 SET s1 = s1 + 1 WHERE s1 = 212;
+
+
+
+
+
+
+
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (220, "INSERT 220"), (221, "INSERT 221");
+UPDATE t1 SET s2 = "UPDATE 221" WHERE s1 = 221;
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (310, "INSERT 310");
+INSERT INTO t1 VALUES (311, "INSERT 311");
+INSERT INTO t1 VALUES (312, "INSERT 312");
+INSERT INTO t1 VALUES (313, "INSERT 313");
+CALL tp_update();
+COMMIT;
+
+
+
+
+
+
+
+
+
+CALL tp_start();
+INSERT INTO t1 VALUES (320, "INSERT 320"),(321, "INSERT 321");
+INSERT INTO t1 VALUES (322, "INSERT 322"),(323, "INSERT 323");
+UPDATE t1 SET s1 = s1 + 1 WHERE s1 > 320;
+
+SELECT * FROM t1 ORDER BY s1;
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (330, "INSERT 330"),(331, "INSERT 331");
+INSERT INTO t1 VALUES (332, "INSERT 332"),(333, "INSERT 333");
+DELETE FROM t1 WHERE s1 > 331;
+CALL tp_commit();
+
+SELECT * FROM t1 ORDER BY s1;
+
+
+
+START TRANSACTION;
+UPDATE t1 SET s1 = s1*2 WHERE s1 > 331;
+CALL tp_rollback();
+
+SELECT * FROM t1 ORDER BY s1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL test.clear_history();
+
+
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (410, "INSERT 410");
+INSERT INTO t1 VALUES (411, "INSERT 411");
+INSERT INTO t1 VALUES (412, "INSERT 412");
+DELETE FROM t1 WHERE s1 > 410;
+
+SELECT * FROM t1 ORDER BY s1;
+
+SELECT fn_add(413, 414);
+COMMIT;
+
+SELECT * FROM t1 ORDER BY s1;
+
+
+
+
+
+
+
+
+START TRANSACTION;
+SELECT fn_add(415, 416);
+
+ROLLBACK;
+
+SELECT * FROM t1 ORDER BY s1;
+
+
+
+
+
+
+
+
+DELIMITER |;
+
+CREATE FUNCTION fn_err1() RETURNS VARCHAR(10) BEGIN START TRANSACTION ; RETURN invalid ; END|
+DELIMITER ;|
+
+
+
+
+SELECT COUNT(*) FROM performance_schema.events_transactions_history;
+
+
+
+
+
+
+SELECT fn_err1();
+
+
+
+
+SELECT COUNT(*) FROM performance_schema.events_transactions_history;
+
+
+
+DELIMITER |;
+
+CREATE FUNCTION fn_err2() RETURNS VARCHAR(10) BEGIN COMMIT; RETURN invalid ; END|
+DELIMITER ;|
+
+
+
+
+START TRANSACTION;
+DELETE FROM t1 WHERE s1 > 320;
+
+SELECT fn_err2();
+
+
+
+
+SELECT COUNT(*) FROM performance_schema.events_transactions_history;
+
+
+
+CALL test.clear_history();
+
+
+
+
+
+
+
+
+
+
+
+DELIMITER |;
+CREATE TRIGGER trigger_before_update BEFORE UPDATE ON t1
+FOR EACH ROW
+BEGIN
+  IF OLD.s1 >= 505 THEN
+    SIGNAL sqlstate '45001' SET message_text = "FORCE ERROR";
+  END IF;
+END;|
+DELIMITER ;|
+
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+CALL test.clear_history();
+
+
+
+
+
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (500, "INSERT 500");
+INSERT INTO t1 VALUES (501, "INSERT 501");
+INSERT INTO t1 VALUES (502, "INSERT 502");
+INSERT INTO t1 VALUES (503, "INSERT 503");
+INSERT INTO t1 VALUES (504, "INSERT 504");
+INSERT INTO t1 VALUES (505, "INSERT 505");
+
+SELECT * FROM t1 ORDER BY s1;
+
+
+
+
+UPDATE t1 SET s1 = s1 * 2 WHERE s1 >= 500;
+
+
+
+SELECT * FROM t1 ORDER BY s1;
+COMMIT;
+
+DROP TRIGGER trigger_before_update;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DELIMITER |;
+CREATE EVENT trx_event ON SCHEDULE AT CURRENT_TIMESTAMP + INTERVAL 5 SECOND DO
+BEGIN
+  START TRANSACTION;
+  INSERT INTO t1 VALUES (600, "INSERT 600");
+  INSERT INTO t1 VALUES (601, "INSERT 601");
+  INSERT INTO t1 VALUES (602, "INSERT 602");
+  COMMIT;
+  START TRANSACTION;
+  UPDATE t1 SET s1 = s1 + 1, s2 = 'THIS SHOULD NOT BE HERE';
+  ROLLBACK;
+  START TRANSACTION;
+  INSERT INTO t1 VALUES (699, "INSERT 699");
+  COMMIT;
+END;|
+DELIMITER ;|
+
+
+
+
+CALL test.clear_history();
+
+
+
+
+let $wait_condition= SELECT COUNT(*) = 4 FROM t1;
+
+
+
+
+SELECT * FROM t1 ORDER BY s1;
+
+
+
+eval SET @all_threads= 1;
+
+eval SET @all_threads= 0;
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE db;
+UPDATE performance_schema.setup_instruments SET enabled='YES', timed='YES';
+
+
+
+
+

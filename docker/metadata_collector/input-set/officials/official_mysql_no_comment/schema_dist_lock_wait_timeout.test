@@ -1,0 +1,36 @@
+
+
+
+
+
+
+
+
+
+
+
+let $save_lock_wait_timeout = `select @@ndb_schema_dist_lock_wait_timeout`;
+
+
+select @@ndb_schema_dist_lock_wait_timeout;
+
+
+set @@global.ndb_schema_dist_lock_wait_timeout = 1;
+select @@ndb_schema_dist_lock_wait_timeout;
+
+
+
+set @@session.ndb_schema_dist_lock_wait_timeout = 1;
+
+set @@ndb_schema_dist_lock_wait_timeout = 1;
+
+
+set @@global.ndb_schema_dist_lock_wait_timeout = 0;
+select @@ndb_schema_dist_lock_wait_timeout;
+
+
+set @@global.ndb_schema_dist_lock_wait_timeout = 1200;
+select @@ndb_schema_dist_lock_wait_timeout;
+
+
+eval set @@global.ndb_schema_dist_lock_wait_timeout = $save_lock_wait_timeout;

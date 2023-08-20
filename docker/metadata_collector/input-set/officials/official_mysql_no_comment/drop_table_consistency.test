@@ -1,0 +1,136 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  a int PRIMARY KEY,
+  b varchar(255)
+) ENGINE NDB;
+
+
+while ($counter <= 6)
+{
+  
+  
+  SHOW TABLES;
+  
+}
+
+
+
+
+
+SHOW CREATE TABLE t1;
+SHOW WARNINGS;
+DROP TABLE t1;
+
+
+while ($counter <= 6)
+{
+
+  
+  
+  SHOW TABLES;
+  
+}
+
+
+let $check_event_dbname = test;
+let $check_event_tabname = t1;
+
+
+
+
+CREATE TABLE t1 (
+  a int,
+  b varchar(255)
+) ENGINE NDB;
+
+
+while ($counter <= 6)
+{
+  
+  
+  SHOW TABLES;
+  
+}
+
+
+
+
+
+call mtr.add_suppression("Incorrect information in file");
+
+SHOW CREATE TABLE t1;
+SHOW WARNINGS;
+DROP TABLE t1;
+
+
+while ($counter <= 6)
+{
+
+  
+  
+  SHOW TABLES;
+  
+}
+
+
+
+CREATE DATABASE ndb_ddl_test3;
+USE ndb_ddl_test3;
+CREATE TABLE t1 (
+  a int PRIMARY KEY,
+  b varchar(255)
+) ENGINE NDB;
+CREATE TABLE t2 (
+  a int PRIMARY KEY,
+  b varchar(255)
+) ENGINE NDB;
+
+
+
+while ($counter <= 6)
+{
+  
+  
+  SHOW TABLES IN ndb_ddl_test3;
+  
+}
+
+
+
+
+
+DROP DATABASE ndb_ddl_test3;
+
+
+let $check_event_dbname = ndb_ddl_test3;
+let $check_event_tabname = t1;
+
+let $check_event_dbname = ndb_ddl_test3;
+let $check_event_tabname = t2;
+
+
+
+
+
+CREATE DATABASE ndb_ddl_test3;
+USE ndb_ddl_test3;
+CREATE TABLE t1 (
+  a int PRIMARY KEY,
+  b varchar(255)
+) ENGINE NDB;
+DROP DATABASE ndb_ddl_test3;
+
+

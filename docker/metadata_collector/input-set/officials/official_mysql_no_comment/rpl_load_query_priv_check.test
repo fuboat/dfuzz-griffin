@@ -1,0 +1,193 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($grant_to == '')
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.sql_log_bin = OFF;
+CREATE TABLE t1 (word CHAR(20) NOT NULL);
+SET @@SESSION.sql_log_bin = ON;
+
+
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
+
+
+
+CALL mtr.add_suppression("The PRIVILEGE_CHECKS_USER for channel '' would need FILE");
+CALL mtr.add_suppression(".*The slave coordinator and worker threads are stopped.*");
+CREATE TABLE t1(word CHAR(20) NOT NULL);
+
+START SLAVE;
+
+
+
+
+START SLAVE;
+
+
+
+
+STOP SLAVE;
+
+
+SET @@GLOBAL.DEBUG = "+d,skip_the_priv_check_in_begin_load";
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO  SOURCE_USER='root', SOURCE_PORT=$MASTER_MYPORT, SOURCE_HOST='127.0.0.1', PRIVILEGE_CHECKS_USER = $applier_user, SOURCE_LOG_POS= $master_log_pos_1;
+
+START SLAVE;
+SET DEBUG_SYNC= "now WAIT_FOR skipped_the_priv_check_in_begin_load";
+
+
+
+SET @@GLOBAL.DEBUG = "-d,skip_the_priv_check_in_begin_load";
+STOP SLAVE;
+
+
+
+eval CHANGE REPLICATION SOURCE TO  SOURCE_USER='root', SOURCE_PORT=$MASTER_MYPORT, SOURCE_HOST='127.0.0.1', PRIVILEGE_CHECKS_USER = $applier_user, SOURCE_LOG_POS= $master_log_pos_1;
+START SLAVE;
+
+DROP TABLE t1;
+STOP SLAVE;
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.sql_log_bin = OFF;
+DROP TABLE t1;
+CREATE TABLE t1 (c1 INT NOT NULL, PRIMARY KEY (c1)) ENGINE = MyISAM;
+
+
+INSERT INTO t1 VALUES (1);
+
+SET @@SESSION.sql_log_bin = ON;
+
+
+
+
+1
+EOF
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL, PRIMARY KEY (c1)) ENGINE = MyISAM;
+
+
+
+
+START SLAVE;
+
+
+
+
+
+START SLAVE;
+
+
+
+
+STOP SLAVE;
+
+
+SET @@GLOBAL.DEBUG = "+d,skip_the_priv_check_in_begin_load";
+
+
+
+eval CHANGE REPLICATION SOURCE TO  SOURCE_USER='root', SOURCE_PORT=$MASTER_MYPORT, SOURCE_HOST='127.0.0.1', PRIVILEGE_CHECKS_USER = $applier_user, SOURCE_LOG_POS= $master_log_pos_1;
+
+START SLAVE;
+SET DEBUG_SYNC = "now WAIT_FOR skipped_the_priv_check_in_begin_load";
+
+
+
+SET @@GLOBAL.DEBUG = "-d,skip_the_priv_check_in_begin_load";
+STOP SLAVE;
+
+
+eval CHANGE REPLICATION SOURCE TO  SOURCE_USER='root', SOURCE_PORT=$MASTER_MYPORT, SOURCE_HOST='127.0.0.1', PRIVILEGE_CHECKS_USER = $applier_user, SOURCE_LOG_POS= $master_log_pos_1;
+
+START SLAVE;
+
+DROP TABLE t1;
+STOP SLAVE;
+connection master;
+DROP TABLE t1;
+
+
+
+
+
+

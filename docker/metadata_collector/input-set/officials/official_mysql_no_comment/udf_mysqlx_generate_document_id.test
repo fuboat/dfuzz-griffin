@@ -1,0 +1,198 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set auto_increment_offset = 16;
+set auto_increment_increment = 8;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DELIMITER ||;
+CREATE PROCEDURE my_procedure(IN offset INT, IN increment INT)
+BEGIN
+  SELECT mysqlx_generate_document_id(offset, increment) AS document_id;
+END ||
+DELIMITER ;||
+
+CALL my_procedure(16, 8);
+
+EOF
+
+
+
+
+CREATE SCHEMA xtest;
+USE xtest;
+CREATE TABLE util(f INT);
+
+INSERT INTO util(f) VALUES(1),(2),(3),(4),(5);
+
+
+SELECT mysqlx_generate_document_id() FROM util;
+
+
+SELECT mysqlx_generate_document_id(16) FROM util;
+
+
+SELECT mysqlx_generate_document_id(16, 8) FROM util;
+
+
+SELECT mysqlx_generate_document_id(16, 8, 0) FROM util;
+
+
+SELECT mysqlx_generate_document_id(16, 8, 1) FROM util;
+
+set auto_increment_offset = 16;
+set auto_increment_increment = 8;
+
+
+SELECT mysqlx_generate_document_id(@@auto_increment_offset, @@auto_increment_increment) FROM util;
+
+DO mysqlx_generate_document_id();
+
+
+CALL mysqlx_generate_document_id();
+
+
+DO mysqlx_generate_document_id('abc');
+
+
+DO mysqlx_generate_document_id(NULL);
+
+
+DO mysqlx_generate_document_id(123.45);
+
+
+DO mysqlx_generate_document_id(1, 'abc');
+
+
+DO mysqlx_generate_document_id(1, NULL);
+
+
+DO mysqlx_generate_document_id(1, 123.45);
+
+
+DO mysqlx_generate_document_id(1, 1, 'abc');
+
+
+DO mysqlx_generate_document_id(1, 1, NULL);
+
+
+DO mysqlx_generate_document_id(1, 1, 123.45);
+
+
+DO mysqlx_generate_document_id(1, 1, 1, 1);
+
+
+DO mysqlx_generate_document_id(1, 1, 1, 1, 1);
+
+
+DELIMITER ||;
+CREATE PROCEDURE my_procedure(IN offset INT, IN increment INT)
+BEGIN
+  SELECT mysqlx_generate_document_id(offset, increment) AS document_id;
+END ||
+DELIMITER ;||
+
+
+CALL my_procedure(16, 8);
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+SET @doc = '{"a":1}';
+SELECT JSON_INSERT(@doc, '$.a', CONVERT(mysqlx_generate_document_id(1,1,JSON_CONTAINS_PATH(@doc, 'one', '$.a')) USING utf8mb4)) as doc;
+
+SELECT JSON_INSERT(@doc, '$.b', CONVERT(mysqlx_generate_document_id(1,1,JSON_CONTAINS_PATH(@doc, 'one', '$.b')) USING utf8mb4)) as doc;
+
+
+
+
+set auto_increment_increment = DEFAULT;
+set auto_increment_offset = DEFAULT;

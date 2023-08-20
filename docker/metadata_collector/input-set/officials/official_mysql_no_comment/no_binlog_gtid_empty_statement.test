@@ -1,0 +1,61 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE test;
+
+
+
+CREATE TABLE t1 (c1 INT);
+
+;
+
+INSERT INTO t1 VALUES (1);
+
+;
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+SET GTID_NEXT='AUTOMATIC';
+RESET MASTER;
+
+
+
+CREATE TABLE t2 (c1 INT);
+
+;
+
+INSERT INTO t2 VALUES (1);
+
+;
+
+DROP TABLE t2;
+
+
+SET GTID_NEXT='AUTOMATIC';
+
+
+

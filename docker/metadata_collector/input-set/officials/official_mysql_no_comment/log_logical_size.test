@@ -1,0 +1,73 @@
+
+
+
+CREATE TABLE t (a INT PRIMARY KEY, b CHAR(100));
+
+
+SET GLOBAL innodb_dict_stats_disabled_debug = 1;
+SET GLOBAL innodb_master_thread_disabled_debug = 1;
+
+
+SET GLOBAL innodb_log_checkpoint_now = 1;
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t(a,b) VALUES (1, REPEAT('x',100)), (2, REPEAT('x',100)), (3, REPEAT('x',100)),
+                          (4, REPEAT('x',100)), (5, REPEAT('x',100)), (6, REPEAT('x',100));
+UPDATE t SET b = REPEAT('y',100);
+
+
+SET GLOBAL DEBUG = '+d,syncpoint_log_status_variables_updated';
+SET DEBUG_SYNC = 'now WAIT_FOR reached_log_status_variables_updated';
+SET GLOBAL DEBUG = '-d,syncpoint_log_status_variables_updated';
+SET DEBUG_SYNC = 'now SIGNAL continue_log_status_variables_updated';
+
+
+
+
+
+
+
+
+UPDATE t SET b = REPEAT('z',100) WHERE a=1;
+
+
+SET GLOBAL DEBUG = '+d,syncpoint_log_status_variables_updated';
+SET DEBUG_SYNC = 'now WAIT_FOR reached_log_status_variables_updated';
+SET GLOBAL DEBUG = '-d,syncpoint_log_status_variables_updated';
+SET DEBUG_SYNC = 'now SIGNAL continue_log_status_variables_updated';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_log_checkpoint_now = 1;
+
+
+
+
+
+
+
+SET GLOBAL innodb_dict_stats_disabled_debug = 0;
+SET GLOBAL innodb_master_thread_disabled_debug = 0;
+
+
+DROP TABLE t;

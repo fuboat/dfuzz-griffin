@@ -1,0 +1,137 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+
+create view coord_wait_list as
+       SELECT id from Information_Schema.processlist
+              where state like 'Waiting for Replica Worker%';
+
+
+
+let $workers= 4;
+
+source include/stop_slave.inc;
+set @save.replica_parallel_workers= @@global.replica_parallel_workers;
+eval set @@global.replica_parallel_workers= $workers;
+
+
+
+
+
+connection slave;
+
+create view worker_wait_list as
+       SELECT id from Information_Schema.processlist
+              where state like 'Waiting for an event from Coordinator';
+
+source include/stop_slave.inc;
+
+
+let $mts_max_q_size=1024;
+set @save_replica_pending_jobs_size_max = @@global.replica_pending_jobs_size_max;
+eval set @@global.replica_pending_jobs_size_max= $mts_max_q_size;
+
+source include/start_slave.inc;
+
+let $count= $workers;
+let $table= worker_wait_list;
+source include/wait_until_rows_count.inc;
+
+
+
+
+
+
+
+
+connection master;
+create database d0;
+create table d0.t0 (a int auto_increment primary key, b text null) engine=innodb;
+
+
+
+
+begin;
+insert into d0.t0 set a= 1;
+
+
+
+let $i_loop= 10;
+
+connection master;
+
+begin;
+
+  eval insert into d0.t0 set a= 1, b=  REPEAT('b', 1);
+
+while ($i_loop)
+{
+  eval insert into d0.t0 set       b=  REPEAT('b', 1);
+  eval insert into d0.t0 set       b=  REPEAT('b', 1);
+  eval insert into d0.t0 set       b=  REPEAT('b', 1);
+  eval insert into d0.t0 set       b=  REPEAT('b', 1);
+  eval insert into d0.t0 set       b=  REPEAT('b', 1);
+  eval insert into d0.t0 set       b=  REPEAT('b', 1);
+  eval insert into d0.t0 set       b=  REPEAT('b', 2* $mts_max_q_size/3);
+  dec $i_loop;
+}
+
+commit;
+
+let $d0_t0_count=`select count(*) from d0.t0`;
+
+connection slave;
+
+
+
+let $count= 1;
+let $table= coord_wait_list;
+source include/wait_until_rows_count.inc;
+
+rollback;
+
+let $count= $d0_t0_count;
+let $table= d0.t0;
+source include/wait_until_rows_count.inc;
+
+
+set @@global.replica_pending_jobs_size_max= @save_replica_pending_jobs_size_max;
+
+
+
+
+
+
+connection master;
+
+drop database d0;
+
+
+
+
+drop view coord_wait_list;
+drop view worker_wait_list;
+
+set @@global.replica_parallel_workers= @save.replica_parallel_workers;
+
+
+

@@ -1,0 +1,181 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET PERSIST log_error_services="log_filter_internal,log_sink_internal,log_sink_json";
+SET PERSIST log_error_suppression_list="ER_BASEDIR_SET_TO,ER_DD_INIT_FAILED";
+
+
+
+
+
+
+SELECT "[ PASS ] Server has restarted.";
+
+
+
+
+   use strict;
+   use JSON;
+   my $file_trad= $ENV{'LOG_FILE_TRAD'};
+   my $file_json= $ENV{'LOG_FILE_JSON'};
+   my $file_conv= $ENV{'LOG_FILE_JSON_TO_TRAD'};
+
+   
+   open(FILET,"$file_trad") or die("Unable to open $file_trad $!\n");
+   my @log_lines_trad=<FILET>;
+   close(FILET);
+
+   print "[ PASS ] Successfully read traditional log file.\n";
+
+
+
+   
+   open(FILEJ,"$file_json") or die("Unable to open $file_json $!\n");
+   my @log_lines_json=<FILEJ>;
+   close(FILEJ);
+
+   print "[ PASS ] Successfully read JSON log file.\n";
+
+   
+   
+   
+   open(my $outfh,">",$file_conv) or
+     die("Unable to open file '$file_conv' for writing $!\n");
+
+   
+
+   
+   my $string = "[\n".join("", @log_lines_json)."\n]";
+   $string =~ s/\}\n\{/\},\n\{/g ;
+
+   
+   my $success=1;
+   my $parsed_json = decode_json $string;
+
+   unless ( $parsed_json )
+   {
+     print "[ FAIL ] Error while parsing the error log as a JSON document:".
+           "\n$@\n";
+     $success=0;
+   }
+
+   if($success)
+   {
+     print "[ PASS ] Error log successfully parsed as a JSON document.\n";
+
+     my $line_count=0;
+     for my $item( sort { $a->{time} cmp $b->{time} } @$parsed_json ) {
+        my $errcode_formatted= sprintf("%06d", $item->{'err_code'});
+
+        
+        
+        
+        if ($errcode_formatted =~ $ENV{'SUPPRESSED_ERRCODE1'} or
+            $errcode_formatted =~ $ENV{'SUPPRESSED_ERRCODE2'}) {
+          print "[ FAIL ] Error message with error code suppressed using ".
+              "
+        }
+        my $thread_id= defined $item->{'thread'} ? $item->{'thread'} : 0;
+        my $label= ($item->{'label'} =~ "Error") ? uc $item->{'label'}
+                                                 : $item->{'label'};
+        my $msg= $item->{'msg'};
+        
+        $msg =~ s/\n/ /g;
+
+        print $outfh $item->{'time'}." ".$thread_id." "."[".$label."] [MY-".
+              $errcode_formatted."] [".$item->{'subsystem'}."] ".$msg . "\n";
+
+        $line_count++;
+     }
+     if ($line_count == 0) {
+       print "[ FAIL ] No lines were converted from JSON to trad.\n";
+     }
+     else {
+       print "[ PASS ] Lines were converted from JSON to trad.\n";
+     }
+   }
+   else {
+     print "[ FAIL ] Error log could not be parsed as a JSON document.\n";
+   }
+   close($outfh);
+ EOF
+
+
+
+   use strict;
+   use File::Compare;
+
+   my $file_trad= $ENV{'LOG_FILE_TRAD'};
+   my $file_conv= $ENV{'LOG_FILE_JSON_TO_TRAD'};
+
+   my $compare = compare($file_conv, $file_trad);
+
+   if ($compare == 0) {
+     print "[ PASS ] Traditional log and JSON-converted-to-trad log are the same.\n";
+   }
+   else {
+     print "[ FAIL ] Traditional log and JSON-converted-to-trad log are NOT the same.\n";
+
+     $/ = undef;
+     my $contents;
+
+     print "\n
+     open my $fh, '<', $file_conv or die("Unable to open $file_conv $!\n");
+     $contents = <$fh>;
+     close $fh;
+     print $contents;
+
+     print "\n
+     open my $fh, '<', $file_trad or die("Unable to open $file_trad $!\n");
+     $contents = <$fh>;
+     close $fh;
+     print $contents;
+
+     print "
+   }
+ EOF
+
+
+RESET PERSIST log_error_services;
+RESET PERSIST log_error_suppression_list;
+SET GLOBAL log_error_services=DEFAULT;
+SET GLOBAL log_error_suppression_list=DEFAULT;
+
+

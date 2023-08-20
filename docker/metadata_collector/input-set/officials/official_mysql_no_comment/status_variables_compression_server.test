@@ -1,0 +1,124 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+use performance_schema;
+
+SELECT (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_sent') ,
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'Mysqlx_bytes_sent_compressed_payload'),
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'Mysqlx_bytes_sent_uncompressed_frame')
+       INTO @send1,@send_comp1,@send_uncomp1;
+
+stmtsql SHOW STATUS LIKE 'Mysqlx_%';
+recvresult be-quiet;
+
+SELECT (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_sent') ,
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'Mysqlx_bytes_sent_compressed_payload'),
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'Mysqlx_bytes_sent_uncompressed_frame')
+       INTO @send2,@send_comp2,@send_uncomp2;
+
+stmtsql SHOW STATUS LIKE 'Mysqlx_%';
+recvresult be-quiet;
+
+SELECT (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_sent') ,
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'Mysqlx_bytes_sent_compressed_payload'),
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'Mysqlx_bytes_sent_uncompressed_frame')
+       INTO @send3,@send_comp3,@send_uncomp3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import assert_select.macro;
+
+callmacro Assert_select0	1	SELECT @send3 > 0;
+callmacro Assert_select0	1	SELECT @send2 > 0;
+callmacro Assert_select0	1	SELECT @send1 > 0;
+
+callmacro Assert_select0	1	SELECT @send_uncomp3 > 0;
+callmacro Assert_select0	1	SELECT @send_uncomp2 > 0;
+callmacro Assert_select0	1	SELECT @send_uncomp3 > 0+@send_uncomp2;
+
+callmacro Assert_select0	1	SELECT @send_comp3 > 0;
+callmacro Assert_select0	1	SELECT @send_comp2 > 0;
+
+callmacro Assert_select0	1	SELECT @send_comp3 > 0+@send_comp2;
+
+
+
+
+
+
+
+
+EOF
+
+echo 
+exec $MYSQLXTEST
+  
+  
+  
+  
+  -ux_root 
+
+echo 
+exec $MYSQLXTEST
+  
+  
+  
+  
+  -ux_root 
+
+echo 
+exec $MYSQLXTEST
+  
+  
+  
+  
+  -ux_root 
+
+
+

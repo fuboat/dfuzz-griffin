@@ -1,0 +1,74 @@
+
+
+
+
+
+
+
+call mtr.add_suppression("Plugin \'MEMORY\'");
+
+let $error_log= $MYSQLTEST_VARDIR/log/my_restart.err;
+
+
+let SEARCH_FILE= $error_log;
+
+let $restart_file= $MYSQLTEST_VARDIR/tmp/mysqld.1.expect;
+
+
+
+
+
+
+
+let SEARCH_PATTERN= \[ERROR\] \[[^]]*\] \[[^]]*\] unknown variable 'performance-schema-enabled=maybe';
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= \[ERROR\] \[[^]]*\] \[[^]]*\] unknown variable 'performance-schema-max_=12';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= \[ERROR\] \[[^]]*\] \[[^]]*\] unknown option '
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= \[ERROR\] \[[^]]*\] \[[^]]*\] Failed to set datadir to \'.*bad_option_h_param;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

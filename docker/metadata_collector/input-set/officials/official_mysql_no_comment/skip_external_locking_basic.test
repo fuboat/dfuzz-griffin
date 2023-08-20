@@ -1,0 +1,20 @@
+
+
+
+select @@global.skip_external_locking;
+
+select @@session.skip_external_locking;
+show global variables like 'skip_external_locking';
+show session variables like 'skip_external_locking';
+
+select * from performance_schema.global_variables where variable_name='skip_external_locking';
+select * from performance_schema.session_variables where variable_name='skip_external_locking';
+
+
+
+
+
+
+set global skip_external_locking=1;
+
+set session skip_external_locking=1;

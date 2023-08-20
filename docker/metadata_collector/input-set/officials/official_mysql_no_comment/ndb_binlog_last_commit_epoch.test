@@ -1,0 +1,65 @@
+
+
+
+
+reset master;
+select count(1) from mysql.ndb_binlog_index;
+
+
+use test;
+create table test.t1 (a int primary key, b varchar(1000), c text) engine=ndb;
+
+
+
+insert into test.t1 values (1, repeat("B", 1000), repeat("E", 500));
+
+
+
+
+begin;
+select count(1) from test.t1 where a=1 for update;
+commit;
+
+
+
+
+begin;
+select count(1) from test.t1 where a=1 lock in share mode;
+commit;
+
+
+
+
+begin;
+select count(1) from test.t1 where a=1;
+commit;
+
+
+
+
+update test.t1 set b=repeat("E", 1000), c=repeat("A", 5000) where a=1;
+
+
+
+
+delete from test.t1 where a=1;
+
+
+
+
+
+
+let $server_epoch= query_get_value(select @init_server_epoch as e, e, 1);
+let $session_epoch= query_get_value(select @init_session_epoch as e, e, 1);
+connect('ExtraConn', '127.0.0.1', 'root',,,$MASTER_MYPORT);
+
+let $new_server_epoch= query_get_value(select @init_server_epoch as e, e, 1);
+let $new_session_epoch= query_get_value(select @init_session_epoch as e, e, 1);
+
+
+eval select $new_server_epoch >= $server_epoch as server_epoch_preserved;
+eval select $new_session_epoch < $session_epoch as session_epoch_reset;
+
+
+drop table test.t1;
+

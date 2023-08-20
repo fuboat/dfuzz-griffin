@@ -1,0 +1,77 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Resizing redo log");
+call mtr.add_suppression("Starting to delete and rewrite");
+call mtr.add_suppression("New redo log files created");
+
+
+perl;
+my $filetodelete = "$ENV{'MYSQLTEST_VARDIR'}/log/my_restart.err";
+while (-e $filetodelete) {
+  unlink $filetodelete;
+  sleep 1;
+}
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.ssl_fips_mode = 'ON';
+
+
+let $error_log = $MYSQLTEST_VARDIR/log/my_restart.err;
+
+
+let SEARCH_FILE = $error_log;
+let $restart_file = $MYSQLTEST_VARDIR/tmp/mysqld.1.expect;
+
+
+
+
+
+let SEARCH_PATTERN = (FIPS_mode_set:fips mode not supported|FIPS_module_mode_set:fingerprint does not match|SSL fips mode error:);
+
+
+
+
+
+
+
+

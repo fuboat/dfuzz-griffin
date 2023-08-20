@@ -1,0 +1,69 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("\\[GCS\\] Error connecting to all peers. Member join failed. Local port:*");
+call mtr.add_suppression("\\[GCS\\] The member was unable to join the group.*");
+call mtr.add_suppression("Timeout on wait for view after joining group");
+SET SESSION sql_log_bin= 1;
+
+SET @local_address_save= @@GLOBAL.group_replication_local_address;
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+SET @@GLOBAL.group_replication_local_address= @local_address_save;
+
+
+
+
+
+
+
+

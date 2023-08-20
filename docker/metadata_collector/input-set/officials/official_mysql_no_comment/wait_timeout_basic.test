@@ -1,0 +1,238 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_global_value = @@global.wait_timeout;
+SET @start_session_value = @@session.wait_timeout;
+
+
+
+
+
+
+SET @@global.wait_timeout = 100;
+SET @@global.wait_timeout = DEFAULT;
+SELECT @@global.wait_timeout;
+
+SET @@session.wait_timeout = 200;
+SET @@session.wait_timeout = DEFAULT;
+SELECT @@session.wait_timeout;
+
+
+
+
+
+
+
+SET @@global.wait_timeout = DEFAULT;
+SELECT @@global.wait_timeout = @default_wait_timeout;
+
+SET @@session.wait_timeout = DEFAULT;
+SELECT @@session.wait_timeout = @default_wait_timeout;
+
+
+
+
+
+
+
+
+
+SET @@global.wait_timeout= 1;
+SELECT @@global.wait_timeout;
+
+SET @@global.wait_timeout = 60020;
+SELECT @@global.wait_timeout;
+
+
+SET @@global.wait_timeout = 31536000;
+SELECT @@global.wait_timeout = @max_wait_timeout;
+
+
+
+
+
+
+
+
+
+SET @@session.wait_timeout =6000;
+SELECT @@session.wait_timeout;
+
+
+
+
+
+
+
+
+
+
+SET @@global.wait_timeout = 0;
+SELECT @@global.wait_timeout;
+SET @@global.wait_timeout = -1024;
+SELECT @@global.wait_timeout;
+SET @@global.wait_timeout = 123456789031;
+SELECT @@global.wait_timeout;
+SET @@global.wait_timeout = 31536003;
+SELECT @@global.wait_timeout;
+
+SET @@global.wait_timeout = ' ';
+SELECT @@global.wait_timeout;
+
+
+SET @@global.wait_timeout = ON;
+
+
+SET @@global.wait_timeout = OFF;
+
+SET @@global.wait_timeout = True;
+SELECT @@global.wait_timeout;
+
+SET @@global.wait_timeout = False;
+SELECT @@global.wait_timeout;
+
+SET @@global.wait_timeout = 65530.34;
+SELECT @@global.wait_timeout;
+
+
+SET @@global.wait_timeout ="Test";
+
+
+
+SET @@session.wait_timeout = ON;
+
+
+
+SET @@session.wait_timeout = OFF;
+
+SET @@session.wait_timeout = True;
+SELECT @@session.wait_timeout;
+
+SET @@session.wait_timeout = False;
+SELECT @@session.wait_timeout;
+
+
+
+SET @@session.wait_timeout = "Test";
+
+SET @@session.wait_timeout = 65530.34;
+SELECT @@session.wait_timeout;
+
+SET @@session.wait_timeout = 'test';
+SET @@session.wait_timeout = 0;
+SELECT @@session.wait_timeout;
+
+
+
+SELECT @@session.wait_timeout = @max_wait_timeout;
+
+SELECT @@session.wait_timeout;
+
+SET @@session.wait_timeout = ' ';
+SELECT @@session.wait_timeout;
+
+
+
+
+
+
+
+
+SELECT @@global.wait_timeout = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='wait_timeout';
+
+
+
+
+
+
+
+
+SELECT @@session.wait_timeout = VARIABLE_VALUE 
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='wait_timeout';
+
+
+
+
+
+
+
+SET @@global.wait_timeout = 30000;
+SET @@global.wait_timeout = 40000;
+SELECT @@wait_timeout = @@global.wait_timeout;
+
+
+
+
+
+
+
+SET @@wait_timeout = 100;
+SELECT @@wait_timeout = @@local.wait_timeout;
+SELECT @@local.wait_timeout = @@session.wait_timeout;
+
+
+
+
+
+
+SET wait_timeout = 1027;
+SELECT @@wait_timeout;
+
+
+
+SELECT local.wait_timeout;
+
+
+SELECT session.wait_timeout;
+
+
+SELECT wait_timeout = @@session.wait_timeout;
+
+
+
+
+
+
+SET @@global.wait_timeout = @start_global_value;
+SET @@session.wait_timeout = @start_session_value;
+
+
+
+

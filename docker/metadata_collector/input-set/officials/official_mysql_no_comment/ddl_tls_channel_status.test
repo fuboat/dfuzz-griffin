@@ -1,0 +1,21 @@
+
+ALTER TABLE performance_schema.tls_channel_status
+  ADD COLUMN foo INTEGER;
+
+
+TRUNCATE TABLE performance_schema.tls_channel_status;
+
+
+ALTER TABLE performance_schema.tls_channel_status ADD INDEX test_index(KEY_ID);
+
+
+CREATE UNIQUE INDEX test_index ON performance_schema.tls_channel_status(KEY_ID);
+
+
+DROP INDEX `PRIMARY`
+  ON performance_schema.tls_channel_status;
+
+CREATE TABLE test.create_select
+  AS SELECT * from performance_schema.tls_channel_status;
+
+DROP TABLE test.create_select;

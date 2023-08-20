@@ -1,0 +1,79 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $clusterA_port=$MASTER_MYPORT;
+let $clusterB_port=$SLAVE_MYPORT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_applier_conflict_role="PRIMARY";
+
+
+
+SET GLOBAL ndb_applier_conflict_role="SECONDARY";
+
+
+
+let $CONFLICT_ALG=NDB\$EPOCH2;
+let $SECONDARY_CONFLICT_ALG=\"NDB\$EPOCH2()\";
+
+
+
+
+
+SET GLOBAL ndb_applier_conflict_role="NONE";
+SET GLOBAL ndb_applier_conflict_role="SECONDARY";
+
+
+SET GLOBAL ndb_applier_conflict_role="NONE";
+SET GLOBAL ndb_applier_conflict_role="PRIMARY";
+
+
+
+let $SWITCH_CLUSTER_ROLES=1;
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_applier_conflict_role="NONE";
+
+
+SET GLOBAL ndb_applier_conflict_role="NONE";
+

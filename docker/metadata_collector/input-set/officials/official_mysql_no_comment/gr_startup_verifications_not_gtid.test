@@ -1,0 +1,44 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT @@have_dynamic_loading != 'YES'`) {
+  
+}
+
+if (!`select count(*) from information_schema.plugins where PLUGIN_NAME like 'group_replication'`)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+call mtr.add_suppression("Gtid mode should be ON for Group Replication");
+

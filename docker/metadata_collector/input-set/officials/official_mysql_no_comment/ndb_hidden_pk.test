@@ -1,0 +1,142 @@
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  attr1 INT
+) ENGINE=ndbcluster;
+
+insert into t1 values (0), (1), (2), (3), (4), (1), (1), (1), (2), (2), (2), (3), (3), (3), (NULL), (NULL), (NULL);
+
+
+select * from t1 order by attr1;
+
+
+select * from t1 where attr1 = 1;
+
+
+select * from t1 where attr1 IS NULL;
+
+
+select * from t1 where attr1 = 4;
+
+
+select * from t1 where attr1 = 1000;
+
+
+update t1 set attr1=7 where attr1=4;
+select * from t1 order by attr1;
+
+
+
+update t1 set attr1=10 where attr1=1;
+select * from t1 order by attr1;
+
+
+update t1 set attr1=20 where attr1 IS NULL;
+select * from t1 order by attr1;
+
+
+update t1 set attr1=NULL where attr1=20;
+select * from t1 order by attr1;
+
+
+delete from t1 where attr1=0;
+select * from t1 order by attr1;
+
+
+
+delete from t1 where attr1 IS NULL;
+select * from t1 order by attr1;
+
+
+drop table t1;
+
+
+
+CREATE TABLE t1 (
+  b blob
+) ENGINE=ndbcluster;
+
+insert into t1 values (NULL), (NULL), ('Something'), (''), (REPEAT('Lots', 2000));
+
+
+select * from t1 order by b;
+
+
+select * from t1 where b IS NULL;
+
+
+select * from t1 where b='Something';
+
+
+select count(*) from t1 where b=REPEAT('Lots', 2000);
+
+
+select * from t1 where b='Imaginary';
+
+drop table t1;
+
+
+
+
+CREATE TABLE t1 (
+  a int,
+  b int, 
+  UNIQUE(a)
+) ENGINE=NDBCLUSTER;
+
+
+insert into t1 values (NULL, NULL), (NULL, NULL), (NULL, 1), (1, 1), (2, 2), (3, 3);
+
+
+select * from t1 order by a, b;
+
+
+select * from t1 where a IS NULL order by b;
+
+
+select * from t1 where a=2;
+
+
+select * from t1 where a=10;
+
+
+update t1 set b=12 where a=12;
+select * from t1 order by a, b;
+
+
+update t1 set b=4 where a=3;
+select * from t1 order by a, b;
+
+
+update t1 set b=2 where a=1;
+select * from t1 order by a, b;
+
+
+update t1 set b=14 where a IS NULL;
+select * from t1 order by a,b;
+
+
+
+
+delete from t1 where a = 999;
+select * from t1 order by a, b;
+
+
+delete from t1 where a=3;
+select * from t1 order by a, b;
+
+
+delete from t1 where a IS NULL;
+select * from t1 order by a, b;
+
+drop table t1;

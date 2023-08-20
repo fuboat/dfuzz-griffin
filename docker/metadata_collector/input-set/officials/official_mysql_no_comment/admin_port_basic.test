@@ -1,0 +1,65 @@
+
+CALL mtr.add_suppression("Failed to initialize TLS for channel: mysql_admin");
+CALL mtr.add_suppression("Failed to set up SSL because of the following SSL library error");
+
+
+
+
+
+
+select @@global.admin_port;
+
+select @@session.admin_port;
+
+show global variables like 'admin_port';
+
+show session variables like 'admin_port';
+
+
+select * from performance_schema.global_variables where variable_name='admin_port';
+
+select * from performance_schema.session_variables where variable_name='admin_port';
+
+select variable_name, min_value, max_value from performance_schema.variables_info where variable_name='admin_port';
+
+
+
+
+
+
+set global admin_port=1000;
+
+set session admin_port=1000;
+
+set persist admin_port=1000;
+
+
+
+
+
+
+
+
+
+
+select * from performance_schema.global_variables where variable_name='admin_port';
+
+select * from performance_schema.session_variables where variable_name='admin_port';
+
+
+
+
+
+call mtr.add_suppression("Warning.* option 'admin_port': unsigned value 66000 adjusted to 65535");
+SELECT @@admin_port;
+
+
+
+call mtr.add_suppression("Warning.* option 'admin_port': value -1 adjusted to 0");
+SELECT @@admin_port;
+
+
+
+
+
+

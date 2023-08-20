@@ -1,0 +1,143 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @save = @@global.group_concat_max_len;
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+
+CREATE TABLE t1
+(
+id INT NOT NULL AUTO_INCREMENT,
+PRIMARY KEY (id),
+rollno INT NOT NULL,
+name VARCHAR(30)
+);
+
+
+
+
+
+
+
+
+SET @@global.group_concat_max_len = 4;
+
+
+INSERT INTO t1(rollno, name) VALUES(1, 'Record_1');
+INSERT INTO t1(rollno, name) VALUES(2, 'Record_2');
+INSERT INTO t1(rollno, name) VALUES(1, 'Record_3');
+INSERT INTO t1(rollno, name) VALUES(3, 'Record_4');
+INSERT INTO t1(rollno, name) VALUES(1, 'Record_5');
+INSERT INTO t1(rollno, name) VALUES(3, 'Record_6');
+INSERT INTO t1(rollno, name) VALUES(4, 'Record_7');
+INSERT INTO t1(rollno, name) VALUES(4, 'Record_8');
+
+
+
+SELECT * FROM t1 ORDER BY id;
+
+
+connect (test_con1,localhost,root,,);
+connect (test_con2,localhost,root,,);
+
+
+
+
+
+
+
+
+connection test_con1;
+
+
+
+
+SELECT id, rollno, GROUP_CONCAT(name) FROM t1 GROUP BY rollno;
+
+
+
+
+SET @@session.group_concat_max_len = 10;
+SELECT id, rollno, GROUP_CONCAT(name) FROM t1 GROUP BY rollno;
+
+
+
+
+
+
+
+connection test_con2;
+
+
+
+
+SELECT @@session.group_concat_max_len = 4;
+
+
+
+SET @@session.group_concat_max_len = 20;
+
+
+
+SELECT id, rollno, GROUP_CONCAT(name) FROM t1 GROUP BY rollno;
+
+
+
+
+
+
+
+
+
+
+SET @@session.group_concat_max_len = 26;
+
+
+SELECT id, rollno, GROUP_CONCAT(name) FROM t1 GROUP BY rollno;
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+disconnect test_con2;
+disconnect test_con1;
+
+connection default;
+
+SET @@global.group_concat_max_len = @save;
+

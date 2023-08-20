@@ -1,0 +1,33 @@
+
+
+
+select * from performance_schema.performance_timers;
+
+
+select * from performance_schema.performance_timers
+  where timer_name='CYCLE';
+
+
+insert into performance_schema.performance_timers
+  set timer_name='FOO', timer_frequency=1,
+  timer_resolution=2, timer_overhead=3;
+
+
+update performance_schema.performance_timers
+  set timer_frequency=12 where timer_name='CYCLE';
+
+
+delete from performance_schema.performance_timers;
+
+
+delete from performance_schema.performance_timers
+  where timer_name='CYCLE';
+
+
+LOCK TABLES performance_schema.performance_timers READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.performance_timers WRITE;
+UNLOCK TABLES;
+

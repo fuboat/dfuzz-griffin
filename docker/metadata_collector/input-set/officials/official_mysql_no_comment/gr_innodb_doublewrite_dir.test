@@ -1,0 +1,188 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+SET sql_log_bin = 0;
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is disabled. All data could be lost in case of a server crash");
+SET sql_log_bin = 1;
+
+
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+CREATE TABLE test.tab ( c1 int primary key, c2 TEXT);
+INSERT INTO test.tab VALUES(1, 'Test wl
+
+SELECT @@innodb_doublewrite_dir;
+
+SELECT @@innodb_doublewrite_files;
+
+SELECT @@innodb_doublewrite_pages;
+
+SELECT @@innodb_doublewrite_batch_size;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+SET sql_log_bin = 0;
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is disabled. All data could be lost in case of a server crash");
+SET sql_log_bin = 1;
+
+
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+SELECT @@innodb_doublewrite_dir;
+
+SELECT @@innodb_doublewrite_files;
+
+SELECT @@innodb_doublewrite_pages;
+
+SELECT @@innodb_doublewrite_batch_size;
+
+
+
+
+
+
+
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+SELECT * FROM test.tab;
+
+SELECT @@innodb_doublewrite_dir;
+
+SELECT @@innodb_doublewrite_files;
+
+SELECT @@innodb_doublewrite_pages;
+
+SELECT @@innodb_doublewrite_batch_size;
+
+
+SET GLOBAL innodb_doublewrite_dir=$MYSQL_TMP_DIR/"
+
+
+SET GLOBAL innodb_doublewrite_files=1;
+
+
+SET GLOBAL innodb_doublewrite_pages=10;
+
+
+SET GLOBAL innodb_doublewrite_batch_size=1;
+
+
+
+
+
+
+
+
+
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+
+SET sql_log_bin = 0;
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is enabled. Data is now safe and can be recovered in case of a server crash.");
+SET sql_log_bin = 1;
+
+
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+SELECT * FROM test.tab;
+
+
+SET GLOBAL innodb_doublewrite_dir=$MYSQL_TMP_DIR/"
+
+
+SET GLOBAL innodb_doublewrite_files=1;
+
+
+SET GLOBAL innodb_doublewrite_pages=10;
+
+
+SET GLOBAL innodb_doublewrite_batch_size=1;
+
+
+
+
+
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+
+SET sql_log_bin = 0;
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is enabled. Data is now safe and can be recovered in case of a server crash.");
+SET sql_log_bin = 1;
+
+
+SHOW GLOBAL STATUS LIKE 'innodb_redo_log_enabled';
+
+
+
+DROP TABLE test.tab;
+
+
+
+STOP GROUP_REPLICATION;
+
+

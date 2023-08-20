@@ -1,0 +1,32 @@
+
+
+
+
+
+select @@global.max_digest_length;
+
+
+select @@session.max_digest_length;
+
+show global variables like 'max_digest_length';
+
+show session variables like 'max_digest_length';
+
+
+select * from performance_schema.global_variables
+  where variable_name='max_digest_length';
+
+select * from performance_schema.session_variables
+  where variable_name='max_digest_length';
+
+
+
+
+
+
+
+set global max_digest_length=1;
+
+
+set session max_digest_length=1;
+

@@ -1,0 +1,12 @@
+
+
+
+
+
+
+
+let NDBAPITEST_NAME=testSystemRestart;
+let NDBAPITEST_ARGS=-nMTR_AddNodesAndRestart2 -l1 
+let NDBAPITEST_CLEANUP_QUERY=DROP DATABASE TEST_DB;
+call mtr.add_suppression("Node failure caused abort of transaction");
+

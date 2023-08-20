@@ -1,0 +1,186 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.max_relay_log_size;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@global.max_relay_log_size = 5000;
+SET @@global.max_relay_log_size = DEFAULT;
+SELECT @@global.max_relay_log_size;
+
+
+
+
+
+
+
+SET @@global.max_relay_log_size = @start_value;
+SELECT @@global.max_relay_log_size = 1024;
+
+
+
+
+
+
+SET @@global.max_relay_log_size = 0;
+SELECT @@global.max_relay_log_size;
+SET @@global.max_relay_log_size = 1;
+SELECT @@global.max_relay_log_size;
+SET @@global.max_relay_log_size = 1073741824;
+SELECT @@global.max_relay_log_size;
+SET @@global.max_relay_log_size = 1073741823;
+SELECT @@global.max_relay_log_size;
+SET @@global.max_relay_log_size = 65535;
+SELECT @@global.max_relay_log_size;
+
+
+
+
+
+
+SET @@global.max_relay_log_size = -1;
+SELECT @@global.max_relay_log_size;
+SET @@global.max_relay_log_size = 100000000000;
+SELECT @@global.max_relay_log_size;
+
+SET @@global.max_relay_log_size = 10000.01;
+SELECT @@global.max_relay_log_size;
+SET @@global.max_relay_log_size = -1024;
+SELECT @@global.max_relay_log_size;
+SET @@global.max_relay_log_size = 1073741825;
+SELECT @@global.max_relay_log_size;
+SET @@global.max_relay_log_size = 10737418241;
+SELECT @@global.max_relay_log_size;
+
+
+SET @@global.max_relay_log_size = ON;
+SELECT @@global.max_relay_log_size;
+
+SET @@global.max_relay_log_size = 'test';
+SELECT @@global.max_relay_log_size;
+
+SET @@global.max_relay_log_size = ' ';
+SELECT @@global.max_relay_log_size;
+
+
+
+
+
+
+
+
+SET @@session.max_relay_log_size = 4096;
+
+SELECT @@session.max_relay_log_size;
+
+
+
+
+
+
+
+
+SELECT @@global.max_relay_log_size = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='max_relay_log_size';
+
+SELECT @@max_relay_log_size = VARIABLE_VALUE 
+FROM performance_schema.session_variables 
+WHERE VARIABLE_NAME='max_relay_log_size';
+
+
+
+
+
+
+
+
+SET @@global.max_relay_log_size = TRUE;
+SELECT @@global.max_relay_log_size;
+SET @@global.max_relay_log_size = FALSE;
+SELECT @@global.max_relay_log_size;
+
+
+
+
+
+
+
+SET @@global.max_relay_log_size = 5000;
+SELECT @@max_relay_log_size = @@global.max_relay_log_size;
+
+
+
+
+
+
+
+
+SET max_relay_log_size = 6000;
+SELECT @@max_relay_log_size;
+
+SET local.max_relay_log_size = 7000;
+
+SELECT local.max_relay_log_size;
+
+SET global.max_relay_log_size = 8000;
+
+SELECT global.max_relay_log_size;
+
+SELECT max_relay_log_size;
+
+SELECT @@session.max_relay_log_size;
+
+
+
+
+
+
+SET @@global.max_relay_log_size = @start_value;
+SELECT @@global.max_relay_log_size;
+
+
+
+
+
+

@@ -1,0 +1,163 @@
+
+
+
+
+
+
+
+
+
+assert_eq 1	1;
+assert_eq A	A;
+assert_eq Abbc	Abbc;
+echo ok;
+
+
+
+
+assert_ne 1	2;
+assert_ne A	B;
+assert_ne Abbc	Abbd;
+echo ok;
+
+
+
+
+assert_gt 6000000000	2;
+assert_gt 6000000000	2000000000;
+assert_gt -10	-20;
+assert_gt 10	-20;
+echo ok;
+
+
+
+
+assert_ge 6000000000	2;
+assert_ge 6000000000	6000000000;
+assert_ge 6000000000	2000000000;
+assert_ge -10	-20;
+assert_ge -10	-10;
+assert_ge 10	-20;
+assert_ge 10	10;
+echo ok;
+
+
+
+
+assert 1	==	1;
+assert A	==	A;
+assert Abbc	==	Abbc;
+echo ok;
+
+
+
+
+assert 1	!=	2;
+assert A	!=	B;
+assert Abbc	!=	Abbd;
+echo ok;
+
+
+
+
+assert 6000000000	>	2;
+assert 6000000000	>	2000000000;
+assert -10	>	-20;
+assert 10	>	-20;
+echo ok;
+
+
+
+
+assert 6000000000	>=	2;
+assert 6000000000	>=	6000000000;
+assert 6000000000	>=	2000000000;
+assert -10	>=	-20;
+assert -10	>=	-10;
+assert 10	>=	-20;
+assert 10	>=	10;
+echo ok;
+
+
+
+
+assert 2	<	6000000000;
+assert 2000000000	<	6000000000;
+assert -20	<	-10;
+assert -20	<	10;
+echo ok;
+
+
+
+
+assert 2	<=	6000000000;
+assert 6000000000	<=	6000000000;
+assert 2000000000	<=	6000000000;
+assert -20	<=	-10;
+assert -10	<=	-10;
+assert -20	<=	10;
+assert 10	<=	10;
+echo ok;
+
+
+
+
+varlet %abbc_P2% Abbc;
+varlet %abbd_P2% Abbd;
+varlet %2_P2% 2;
+varlet %6000000000_P2% 6000000000;
+
+assert Abbc	==	%abbc_P2%;
+assert Abbc	!=	%abbd_P2%;
+assert 6000000000	>	%2_P2%;
+assert 6000000000	>=	%2_P2%;
+assert 6000000000	>=	%6000000000_P2%;
+assert 2	<	%6000000000_P2%;
+assert 2	<=	%6000000000_P2%;
+echo ok;
+
+
+
+
+varlet %Abbc_P1% Abbc;
+varlet %2_P1% 2;
+varlet %6000000000_P1% 6000000000;
+
+assert %Abbc_P1%	==	Abbc;
+assert %Abbc_P1%	!=	Abbd;
+assert %6000000000_P1%	>	2;
+assert %6000000000_P1%	>=	2;
+assert %6000000000_P1%	>=	6000000000;
+assert %2_P1%	<	6000000000;
+assert %2_P1%	<=	6000000000;
+echo ok;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+
+
+
+

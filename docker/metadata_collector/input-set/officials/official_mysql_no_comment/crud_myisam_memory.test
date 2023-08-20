@@ -1,0 +1,427 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_global_value = @@global.default_storage_engine;
+SELECT @start_global_value;
+SET @@global.default_storage_engine = myisam;
+
+
+
+
+
+DROP DATABASE IF EXISTS xplugintest;
+CREATE DATABASE xplugintest;
+USE xplugintest;
+
+CREATE TABLE `table1` (
+  `doc` VARCHAR(100) DEFAULT NULL,
+  `_id` INT AUTO_INCREMENT PRIMARY KEY
+) ENGINE=memory;
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "\n{\n         \"_id\": \"1\",\n         \"name\": \"Omar Bras\", \"id\": \"1\"\n}"
+        }
+    }
+  }}
+  row {
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "\n{\n         \"_id\": \"2\",\n         \"name\": \"Omar Mex\", \"id\": \"2\"\n}"
+        }
+    }}
+  }
+}
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table1"
+    schema: "xplugintest"
+  }
+  data_model: TABLE
+  projection {
+    name: "_id"
+  }
+  projection {
+    name: "doc"
+  }
+
+  row {
+    field {
+      type: LITERAL
+      literal {
+          type: V_SINT
+          v_signed_int: 10
+      }
+    }
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "Omar Bras"
+        }
+    }
+  }}
+  row {
+    field {
+      type: LITERAL
+      literal {
+          type: V_SINT
+          v_signed_int: 11
+      }
+    }
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "Omar Mex"
+        }
+    }}
+  }
+
+}
+
+
+SELECT * FROM xplugintest.table2;
+SELECT * FROM xplugintest.table1;
+
+
+
+
+
+
+
+SHOW CREATE TABLE xplugintest.table2;
+SHOW CREATE TABLE xplugintest.table1;
+SELECT * FROM xplugintest.table2;
+SELECT * FROM xplugintest.table1;
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+           name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+               type: V_SINT
+               v_signed_int: 2
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "name"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+          type: V_STRING
+          v_string {
+            value: "\"Omar Argentina\""
+          }
+      }
+    }
+  }
+
+
+}
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "table1"
+    schema: "xplugintest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+               type: V_SINT
+               v_signed_int: 10
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      name: "doc"
+    }
+    operation: SET
+    value {
+      type: LITERAL
+      literal {
+          type: V_STRING
+          v_string {
+            value: "Omar Argentina"
+          }
+      }
+    }
+  }
+
+
+}
+
+
+
+
+SHOW CREATE TABLE xplugintest.table2;
+SHOW CREATE TABLE xplugintest.table1;
+SELECT JSON_EXTRACT(doc,'$.name') FROM xplugintest.table2;
+SELECT * FROM xplugintest.table2;
+SELECT * FROM xplugintest.table1;
+
+
+
+Mysqlx.Crud.Delete {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT identifier { name: "_id" }
+      }
+      param {
+        type: LITERAL
+        literal {
+                type: V_SINT
+                v_signed_int: 2
+              }
+         }
+      }
+   }
+}
+
+
+
+
+Mysqlx.Crud.Delete {
+  collection {
+    name: "table1"
+    schema: "xplugintest"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+                type: V_SINT
+                v_signed_int: 11
+         }
+      }
+    }
+  }
+}
+
+
+
+
+SELECT JSON_EXTRACT(doc,'$.name') FROM xplugintest.table2;
+SELECT * FROM xplugintest.table2;
+SELECT * FROM xplugintest.table1;
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "\n{\n         \"_id\": \"3\",\n         \"name\": \"Omar Peru\", \"id\": \"3\"\n}"
+        }
+    }
+  }}
+}
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table1"
+    schema: "xplugintest"
+  }
+  projection {
+    name: "_id"
+  }
+  projection {
+    name: "doc"
+  }
+  data_model: TABLE
+  row {
+    field {
+      type: LITERAL
+      literal {
+          type: V_SINT
+          v_signed_int: 12
+      }
+    }
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "Omar Peru"
+        }
+    }
+  }
+ }
+}
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table2"
+    schema: "xplugintest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "\n{\n         \"_id\": \"1\",\n         \"name\": \"Omar Colombia\", \"id\": \"3\"\n}"
+        }
+    }
+  }}
+}
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "table1"
+    schema: "xplugintest"
+  }
+  projection {
+    name: "_id"
+  }
+  projection {
+    name: "doc"
+  }
+  data_model: TABLE
+  row {
+    field {
+      type: LITERAL
+      literal {
+          type: V_SINT
+          v_signed_int: 10
+        }
+    }
+    field {
+    type: LITERAL
+    literal {
+        type: V_STRING
+        v_string {
+          value: "Omar Colombia"
+        }
+    }
+  }}
+}
+
+
+
+
+SELECT * FROM xplugintest.table2;
+SELECT * FROM xplugintest.table1;
+
+
+EOF
+
+
+
+
+DROP DATABASE IF EXISTS xplugintest;
+SET @@global.default_storage_engine = @start_global_value;
+SELECT @@global.default_storage_engine;
+

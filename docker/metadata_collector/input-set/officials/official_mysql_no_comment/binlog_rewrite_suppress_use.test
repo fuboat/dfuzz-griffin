@@ -1,0 +1,61 @@
+
+
+
+
+
+
+
+
+RESET MASTER;
+CREATE DATABASE db1;
+USE db1;
+CREATE TABLE t1 (i INT);
+
+
+INSERT INTO t1 VALUES(1);
+INSERT INTO t1 VALUES(2);
+UPDATE t1 SET i= i+1;
+DELETE FROM t1 WHERE i=2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db2;
+DROP DATABASE db1;
+
+
+RESET MASTER;
+
+
+SELECT * FROM db2.t1;
+
+DROP DATABASE db1;
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE db1;
+DROP DATABASE db2;

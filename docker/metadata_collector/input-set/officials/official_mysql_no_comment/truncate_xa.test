@@ -1,0 +1,229 @@
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a SERIAL, b INT, c TEXT);
+
+
+
+
+INSERT INTO t1(b, c) VALUES (0,"zero");
+
+
+CREATE UNDO TABLESPACE undo_003 ADD DATAFILE 'undo_003.ibu';
+CREATE UNDO TABLESPACE undo_004 ADD DATAFILE 'undo_004.ibu';
+
+
+ALTER UNDO TABLESPACE innodb_undo_001 SET INACTIVE;
+let $inactive_undo_space = innodb_undo_001;
+source include/wait_until_undo_space_is_empty.inc;
+ALTER UNDO TABLESPACE innodb_undo_002 SET INACTIVE;
+let $inactive_undo_space = innodb_undo_002;
+source include/wait_until_undo_space_is_empty.inc;
+
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+
+
+XA START 'x1';
+INSERT INTO t1(b, c) VALUES (1,"one");
+SELECT * FROM t1;
+XA END 'x1';
+XA PREPARE 'x1';
+
+
+
+XA START 'x2';
+INSERT INTO t1(b, c) VALUES (2,"two");
+SELECT * FROM t1;
+XA END 'x2';
+XA PREPARE 'x2';
+
+
+
+SELECT * FROM t1;
+
+ALTER UNDO TABLESPACE innodb_undo_001 SET ACTIVE;
+ALTER UNDO TABLESPACE innodb_undo_002 SET ACTIVE;
+ALTER UNDO TABLESPACE undo_003 SET INACTIVE;
+ALTER UNDO TABLESPACE undo_004 SET INACTIVE;
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+
+
+XA COMMIT 'x1';
+
+
+
+XA ROLLBACK 'x2';
+
+
+
+SELECT * FROM t1;
+
+let $inactive_undo_space = undo_003;
+source include/wait_until_undo_space_is_empty.inc;
+let $inactive_undo_space = undo_004;
+source include/wait_until_undo_space_is_empty.inc;
+
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+DELETE FROM t1;
+
+
+
+
+INSERT INTO t1(b, c) VALUES (0,"zero");
+
+
+ALTER UNDO TABLESPACE undo_003 SET ACTIVE;
+ALTER UNDO TABLESPACE undo_004 SET ACTIVE;
+
+
+ALTER UNDO TABLESPACE innodb_undo_001 SET INACTIVE;
+let $inactive_undo_space = innodb_undo_001;
+source include/wait_until_undo_space_is_empty.inc;
+ALTER UNDO TABLESPACE innodb_undo_002 SET INACTIVE;
+let $inactive_undo_space = innodb_undo_002;
+source include/wait_until_undo_space_is_empty.inc;
+
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+
+
+XA START 'x1';
+INSERT INTO t1(b, c) VALUES (1,"one");
+SELECT * FROM t1;
+XA END 'x1';
+XA PREPARE 'x1';
+
+
+
+XA START 'x2';
+INSERT INTO t1(b, c) VALUES (2,"two");
+SELECT * FROM t1;
+XA END 'x2';
+XA PREPARE 'x2';
+
+
+
+
+
+ALTER UNDO TABLESPACE innodb_undo_001 SET ACTIVE;
+ALTER UNDO TABLESPACE innodb_undo_002 SET ACTIVE;
+ALTER UNDO TABLESPACE undo_003 SET INACTIVE;
+ALTER UNDO TABLESPACE undo_004 SET INACTIVE;
+SELECT * FROM t1;
+
+SELECT SLEEP(1);
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+
+
+
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+XA COMMIT 'x1';
+XA ROLLBACK 'x2';
+SELECT * FROM t1;
+
+let $inactive_undo_space = undo_003;
+source include/wait_until_undo_space_is_empty.inc;
+let $inactive_undo_space = undo_004;
+source include/wait_until_undo_space_is_empty.inc;
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+DELETE FROM t1;
+
+
+
+
+INSERT INTO t1(b, c) VALUES (0,"zero");
+
+
+ALTER UNDO TABLESPACE undo_003 SET ACTIVE;
+ALTER UNDO TABLESPACE undo_004 SET ACTIVE;
+
+
+ALTER UNDO TABLESPACE innodb_undo_001 SET INACTIVE;
+let $inactive_undo_space = innodb_undo_001;
+source include/wait_until_undo_space_is_empty.inc;
+ALTER UNDO TABLESPACE innodb_undo_002 SET INACTIVE;
+let $inactive_undo_space = innodb_undo_002;
+source include/wait_until_undo_space_is_empty.inc;
+
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+
+
+XA START 'x3';
+INSERT INTO t1(b, c) VALUES (1,"one");
+SELECT * FROM t1;
+XA END 'x3';
+XA PREPARE 'x3';
+
+
+
+XA START 'x4';
+INSERT INTO t1(b, c) VALUES (2,"two");
+SELECT * FROM t1;
+XA END 'x4';
+XA PREPARE 'x4';
+
+
+
+
+
+ALTER UNDO TABLESPACE innodb_undo_001 SET ACTIVE;
+ALTER UNDO TABLESPACE innodb_undo_002 SET ACTIVE;
+ALTER UNDO TABLESPACE undo_003 SET INACTIVE;
+ALTER UNDO TABLESPACE undo_004 SET INACTIVE;
+SELECT * FROM t1;
+SELECT SLEEP(1);
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+
+
+
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+XA COMMIT 'x3';
+XA ROLLBACK 'x4';
+SELECT * FROM t1;
+
+let $inactive_undo_space = undo_003;
+source include/wait_until_undo_space_is_empty.inc;
+let $inactive_undo_space = undo_004;
+source include/wait_until_undo_space_is_empty.inc;
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+DELETE FROM t1;
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+SELECT NAME, SPACE_TYPE, STATE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES
+       WHERE SPACE_TYPE = 'Undo' ORDER BY NAME;
+
+DROP UNDO TABLESPACE undo_003;
+DROP UNDO TABLESPACE undo_004;
+
+
+call mtr.add_suppression('Found 2 prepared XA transactions');
+
+

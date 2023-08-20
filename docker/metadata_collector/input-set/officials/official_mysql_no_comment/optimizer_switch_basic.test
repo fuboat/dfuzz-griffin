@@ -1,0 +1,87 @@
+
+
+
+
+
+SET @start_global_value = @@global.optimizer_switch;
+SELECT @start_global_value;
+
+
+
+
+
+select @@global.optimizer_switch;
+
+select @@session.optimizer_switch;
+
+show global variables like 'optimizer_switch';
+
+show session variables like 'optimizer_switch';
+
+
+select * from performance_schema.global_variables where variable_name='optimizer_switch';
+
+select * from performance_schema.session_variables where variable_name='optimizer_switch';
+
+
+
+
+
+set global optimizer_switch=10;
+set session optimizer_switch=5;
+
+select @@global.optimizer_switch;
+
+select @@session.optimizer_switch;
+set global optimizer_switch="index_merge_sort_union=on";
+set session optimizer_switch="index_merge=off";
+
+select @@global.optimizer_switch;
+
+select @@session.optimizer_switch;
+
+show global variables like 'optimizer_switch';
+
+show session variables like 'optimizer_switch';
+
+
+select * from performance_schema.global_variables where variable_name='optimizer_switch';
+
+select * from performance_schema.session_variables where variable_name='optimizer_switch';
+
+set session optimizer_switch="default";
+
+select @@session.optimizer_switch;
+
+
+
+
+
+set global optimizer_switch=1.1;
+
+set global optimizer_switch=1e1;
+
+set session optimizer_switch="index_merge";
+
+set session optimizer_switch="foobar";
+
+
+
+
+
+set global optimizer_switch = 'def'; 
+
+set global optimizer_switch = 'e';
+
+
+
+
+
+
+set optimizer_switch ='b';
+
+
+set optimizer_switch = 0x6400ec62;
+
+SET @@global.optimizer_switch = @start_global_value;
+SELECT @@global.optimizer_switch;

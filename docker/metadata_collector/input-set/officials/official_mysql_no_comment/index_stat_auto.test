@@ -1,0 +1,273 @@
+
+
+
+
+
+
+
+
+create table t1 (
+  a1 int unsigned not null,
+  b1 int unsigned not null,
+  c1 int unsigned not null,
+  primary key (a1),
+  index b1x (b1),
+  index c1x (c1)
+) engine=ndb comment="NDB_TABLE=PARTITION_BALANCE=FOR_RP_BY_LDM";
+
+create table t2 (
+  a2 int unsigned not null,
+  b2 int unsigned not null,
+  c2 int unsigned not null,
+  primary key (a2),
+  index b2x (b2),
+  index c2x (c2)
+) engine=ndb comment="NDB_TABLE=PARTITION_BALANCE=FOR_RP_BY_LDM";
+
+
+
+
+
+set @is_enable = 0;
+
+
+
+
+
+
+let $i = 1000;
+while ($i)
+{
+  dec $i;
+  eval insert into t1 values ($i, $i % 100, $i % 10);
+}
+
+set @is_enable = 1;
+
+
+
+
+set @is_enable = 0;
+
+
+
+let $i = 1000;
+while ($i)
+{
+  dec $i;
+  eval insert into t2 values ($i, $i % 10, $i % 100);
+}
+
+
+set @is_enable = 1;
+
+
+
+
+
+
+
+
+
+explain select * from t1
+  where b1 = 5 and c1 = 5;
+
+
+
+explain select * from t2
+  where b2 = 5 and c2 = 5;
+
+
+
+
+
+explain select * from t1, t2
+  where c1 = c2 and b1 = 5 and b2 = 5;
+
+
+
+explain select * from t1, t2
+  where b1 = b2 and c1 = 5 and c2 = 5;
+
+
+
+
+
+explain select * from t1, t2
+  where c1 = c2;
+
+
+explain select * from t1, t2
+  where b1 = b2;
+
+
+
+
+
+
+
+
+explain select distinct (a1) from t1;
+
+
+
+explain select distinct (b1) from t1;
+
+
+
+explain select distinct (c1) from t1;
+
+
+drop table t1, t2;
+
+
+
+
+
+create table t1 (a1 int, b1 int, primary key(b1), key(a1)) engine=ndbcluster partition by key() partitions 1;
+create table t2 (b2 int, c2 int, primary key(b2,c2)) engine=ndbcluster partition by key() partitions 1;
+set @is_enable = 0;
+
+
+
+let $i = 100;
+while ($i)
+{
+  eval insert into t1 (a1,b1) values ($i,$i);
+  dec $i;
+}
+
+
+set @is_enable = 1;
+
+
+
+
+
+set @is_enable = 0;
+
+
+
+let $i = 100;
+while ($i)
+{
+  eval insert into t2 (b2,c2) values ($i mod 2, $i div 2);
+  dec $i;
+}
+
+
+
+set @is_enable = 1;
+
+
+
+
+
+
+explain select * from t1, t2 where b2 = b1 and a1 = 1;
+
+drop table t1, t2;
+
+
+
+CREATE TABLE t1(
+  K INT NOT NULL AUTO_INCREMENT,
+  I INT,
+  J INT,
+  L INT,
+  PRIMARY KEY(K),
+  KEY(I,J),
+  KEY(L)
+) ENGINE=ndbcluster
+  partition by key (K) partitions 1;
+
+set @is_enable = 0;
+
+
+
+INSERT INTO t1(I,J,L) VALUES
+(1,1,1),(2,2,2),(3,3,3),(4,4,4),(5,5,5),
+(6,6,6),(7,7,7),(8,8,8),(9,9,9),(0,0,0);
+
+INSERT INTO t1(I,J,L) SELECT I,1,I FROM t1;
+INSERT INTO t1(I,J,L) SELECT I,2,I FROM t1;
+INSERT INTO t1(I,J,L) SELECT I,3,I FROM t1;
+INSERT INTO t1(I,J,L) SELECT I,4,I FROM t1;
+INSERT INTO t1(I,J,L) SELECT I,5,I FROM t1;
+INSERT INTO t1(I,J,L) SELECT I,6,I FROM t1;
+INSERT INTO t1(I,J,L) SELECT I,7,I FROM t1;
+INSERT INTO t1(I,J,L) SELECT I,8,I FROM t1;
+
+set @is_enable = 1;
+
+
+
+
+
+select i, count(*) from t1 group by 1 order by 1;
+select l, count(*) from t1 group by 1 order by 1;
+
+explain SELECT count(*) as Count FROM t1 WHERE I = 5;
+SELECT count(*) as Count FROM t1 WHERE I = 5;
+
+
+explain SELECT count(*) as Count FROM t1 WHERE L = 5;
+SELECT count(*) as Count FROM t1 WHERE L = 5;
+
+drop table t1;
+
+
+
+
+
+
+create table t1(
+  a int auto_increment primary key,
+  b varchar(3053),
+  c varchar(3056),
+  d varchar(3072),
+  col1 varchar(762) not null,
+  col2 varchar(762) not null,
+  col3 varchar(762) not null,
+  col4 varchar(762) not null
+) engine ndb charset latin1;
+
+
+
+insert into t1 (b, c, d, col1, col2, col3, col4)
+  values (repeat('a', 3051), repeat('b', 3056), repeat('c', 3072),
+          repeat('d', 762), repeat('e', 762), repeat('f', 762), repeat('g', 762));
+insert into t1 (b, c, d, col1, col2, col3, col4)
+  values (repeat('h', 3051), repeat('i', 3056), repeat('j', 3072),
+          repeat('k', 762), repeat('l', 762), repeat('m', 762), repeat('n', 762));
+let $i = 5;
+while ($i)
+{
+  eval insert into t1 (b, c, d, col1, col2, col3, col4)
+    select b, c, d, col1, col2, col3, col4 from t1;
+  dec $i;
+}
+
+
+
+create index idxb on t1(b); 
+
+drop index idxb on t1;
+
+
+
+create index idxc on t1(c); 
+
+
+
+
+create index idxd on t1(d); 
+
+
+
+create index idxcol on t1(col1, col2, col3, col4);
+
+drop index idxcol on t1;
+
+
+drop table t1;

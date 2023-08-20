@@ -1,0 +1,85 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL mandatory_roles = 'hr_access';
+
+
+
+
+SET GLOBAL activate_all_roles_on_login=on;
+
+
+
+SET GLOBAL activate_all_roles_on_login=off;
+
+SET GLOBAL mandatory_roles = default;
+
+
+
+
+SET DEFAULT ROLE hr_access TO lead_user2;
+
+
+
+SET DEFAULT ROLE NONE TO lead_user1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection default;
+
+INSERT INTO mysql.role_edges (FROM_USER,FROM_HOST,TO_USER,TO_HOST)
+  VALUES('project_lead','%','updater','%');
+FLUSH PRIVILEGES;
+
+
+
+
+
+REVOKE project_lead FROM updater;
+
+
+

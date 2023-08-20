@@ -1,0 +1,151 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_start_value = @@global.innodb_autoextend_increment ;
+
+
+
+
+
+
+SET @@global.innodb_autoextend_increment  = 0;
+SET @@global.innodb_autoextend_increment  = DEFAULT;
+SELECT @@global.innodb_autoextend_increment ;
+
+
+
+
+
+
+
+SET innodb_autoextend_increment  = 1;
+SELECT @@innodb_autoextend_increment ;
+
+
+SELECT local.innodb_autoextend_increment ;
+
+SET global innodb_autoextend_increment  = 0;
+SELECT @@global.innodb_autoextend_increment ;
+
+
+
+
+
+
+
+SET @@global.innodb_autoextend_increment  = 1;
+SELECT @@global.innodb_autoextend_increment ;
+SET @@global.innodb_autoextend_increment  = 1000;
+SELECT @@global.innodb_autoextend_increment ;
+
+
+
+
+
+
+
+SET @@global.innodb_autoextend_increment  = -1;
+SELECT @@global.innodb_autoextend_increment;
+
+
+SET @@global.innodb_autoextend_increment  = "T";
+SELECT @@global.innodb_autoextend_increment;
+
+
+SET @@global.innodb_autoextend_increment  = "Y";
+SELECT @@global.innodb_autoextend_increment;
+
+SET @@global.innodb_autoextend_increment  = 1001;
+SELECT @@global.innodb_autoextend_increment;
+
+
+SET @@global.innodb_autoextend_increment  = 2000 ;
+SELECT @@global.innodb_autoextend_increment;
+
+
+
+
+
+
+
+SELECT @@global.innodb_autoextend_increment  = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_autoextend_increment';
+
+SELECT @@global.innodb_autoextend_increment ;
+
+SELECT VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_autoextend_increment';
+
+
+
+
+
+
+
+
+
+SET @@global.innodb_autoextend_increment  = OFF;
+SELECT @@global.innodb_autoextend_increment ;
+
+
+SET @@global.innodb_autoextend_increment  = ON;
+SELECT @@global.innodb_autoextend_increment ;
+
+
+
+
+
+
+
+SET @@global.innodb_autoextend_increment  = TRUE;
+SELECT @@global.innodb_autoextend_increment ;
+SET @@global.innodb_autoextend_increment  = FALSE;
+SELECT @@global.innodb_autoextend_increment ;
+
+
+
+
+
+
+SET @@global.innodb_autoextend_increment  = @global_start_value;
+
+
+
+
+

@@ -1,0 +1,325 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+use test;
+
+DROP TABLE IF EXISTS t1;
+DROP TEMPORARY TABLE IF EXISTS tmp_digests_ini;
+DROP VIEW IF EXISTS view_digests;
+
+
+
+CREATE TABLE t1 (id INT PRIMARY KEY, val int);
+
+
+
+connect (con1,localhost,root,,);
+connection con1;
+use test;
+
+
+
+
+connection default;
+
+
+eval UPDATE performance_schema.threads SET INSTRUMENTED = IF(THREAD_ID = $con1_thread_id, 'YES', 'NO');
+CALL sys.ps_setup_enable_consumer('events_statements_history_long');
+CALL sys.ps_truncate_all_tables(FALSE);
+
+
+
+
+
+
+connection con1;
+INSERT INTO t1 VALUES (1, 0);
+connection default;
+
+
+
+
+connection con1;
+UPDATE t1 SET val = 1 WHERE id = 1;
+connection default;
+
+
+
+
+connection con1;
+SELECT t1a.* FROM t1 AS t1a LEFT OUTER JOIN (SELECT * FROM t1 AS t1b1 INNER JOIN t1 AS t1b2 USING (id, val)) AS t1b ON t1b.id > t1a.id ORDER BY t1a.val, t1a.id;
+connection default;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL sys.statement_performance_analyzer('create_tmp', 'test.tmp_digests_ini', NULL);
+CALL sys.statement_performance_analyzer('snapshot', NULL, NULL);
+CALL sys.statement_performance_analyzer('save', 'test.tmp_digests_ini', NULL);
+
+
+DO SLEEP(1.2);
+
+
+connection con1;
+INSERT INTO t1 VALUES (2, 0);
+UPDATE t1 SET val = 1 WHERE id = 2;
+SELECT t1a.* FROM t1 AS t1a LEFT OUTER JOIN (SELECT * FROM t1 AS t1b1 INNER JOIN t1 AS t1b2 USING (id, val)) AS t1b ON t1b.id > t1a.id ORDER BY t1a.val, t1a.id;
+disconnect con1;
+
+
+connection default;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL sys.statement_performance_analyzer('snapshot', NULL, NULL);
+
+
+
+
+SELECT DIGEST, COUNT_STAR FROM performance_schema.events_statements_summary_by_digest;
+
+
+
+
+
+CALL sys.statement_performance_analyzer('overall', NULL, 'with_runtimes_in_95th_percentile');
+CALL sys.statement_performance_analyzer('delta', 'test.tmp_digests_ini', 'with_runtimes_in_95th_percentile');
+
+
+
+
+
+
+CALL sys.statement_performance_analyzer('overall', NULL, 'analysis');
+
+
+
+CALL sys.statement_performance_analyzer('delta', 'test.tmp_digests_ini', 'analysis');
+
+
+CALL sys.statement_performance_analyzer('overall', NULL, 'with_errors_or_warnings');
+CALL sys.statement_performance_analyzer('delta', 'test.tmp_digests_ini', 'with_errors_or_warnings');
+
+
+CALL sys.statement_performance_analyzer('overall', NULL, 'with_full_table_scans');
+
+CALL sys.statement_performance_analyzer('delta', 'test.tmp_digests_ini', 'with_full_table_scans');
+
+
+CALL sys.statement_performance_analyzer('overall', NULL, 'with_sorting');
+
+CALL sys.statement_performance_analyzer('delta', 'test.tmp_digests_ini', 'with_sorting');
+
+
+CALL sys.statement_performance_analyzer('overall', NULL, 'with_temp_tables');
+
+CALL sys.statement_performance_analyzer('delta', 'test.tmp_digests_ini', 'with_temp_tables');
+
+
+
+CREATE VIEW test.view_digests AS
+SELECT sys.format_statement(DIGEST_TEXT) AS query,
+       SCHEMA_NAME AS db,
+       COUNT_STAR AS exec_count,
+       format_pico_time(SUM_TIMER_WAIT) AS total_latency,
+       format_pico_time(AVG_TIMER_WAIT) AS avg_latency,
+       ROUND(IFNULL(SUM_ROWS_SENT / NULLIF(COUNT_STAR, 0), 0)) AS rows_sent_avg,
+       ROUND(IFNULL(SUM_ROWS_EXAMINED / NULLIF(COUNT_STAR, 0), 0)) AS rows_examined_avg,
+       ROUND(IFNULL(SUM_ROWS_AFFECTED / NULLIF(COUNT_STAR, 0), 0)) AS rows_affected_avg,
+       DIGEST AS digest
+  FROM performance_schema.events_statements_summary_by_digest
+ ORDER BY SUBSTRING(query, 1, 6);
+SET @sys.statement_performance_analyzer.view = 'test.view_digests';
+
+CALL sys.statement_performance_analyzer('overall', NULL, 'custom');
+
+CALL sys.statement_performance_analyzer('delta', 'test.tmp_digests_ini', 'custom');
+
+
+SET @sys.statement_performance_analyzer.limit = 2;
+
+CALL sys.statement_performance_analyzer('overall', NULL, 'custom');
+
+
+
+
+
+
+SET SESSION sql_mode = '';
+
+
+
+CALL sys.statement_performance_analyzer('do magic', NULL, NULL);
+
+
+
+
+SET SESSION sql_mode = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+
+
+
+CALL sys.statement_performance_analyzer('do magic', NULL, NULL);
+
+
+CALL sys.statement_performance_analyzer('create_tmp', 'sys.tmp_digests', NULL);
+
+CALL sys.statement_performance_analyzer('create_tmp', 'sys.tmp_digests_delta', NULL);
+
+CALL sys.statement_performance_analyzer('create_tmp', 'tmp_digests', NULL);
+
+CALL sys.statement_performance_analyzer('create_tmp', 'test.tmp_digests', NULL);
+CREATE TABLE test.tmp_unsupported LIKE test.tmp_digests_ini;
+
+
+CALL sys.statement_performance_analyzer('create_tmp', 'test.tmp_digests_ini', NULL);
+
+
+CALL sys.statement_performance_analyzer('create_table', 'test.tmp_digests_ini', NULL);
+
+CALL sys.statement_performance_analyzer('create_table', 'test.tmp_unsupported', NULL);
+
+ALTER TABLE test.tmp_unsupported ADD COLUMN myvar int DEFAULT 0;
+
+CALL sys.statement_performance_analyzer('save', 'test.tmp_unsupported', NULL);
+
+
+CALL sys.statement_performance_analyzer('snapshot', 'test.new_table', NULL);
+
+CALL sys.statement_performance_analyzer('overall', 'test.new_table', 'analysis');
+
+
+CALL sys.statement_performance_analyzer('delta', 'test.new_table', 'analysis');
+
+CALL sys.statement_performance_analyzer('save', 'test.new_table', NULL);
+
+SET @sys.statement_performance_analyzer.view = NULL;
+DELETE FROM sys.sys_config WHERE variable = 'statement_performance_analyzer.view';
+
+CALL sys.statement_performance_analyzer('overall', NULL, 'custom');
+
+SET @sys.statement_performance_analyzer.view = 'test.tmp_unsupported';
+
+CALL sys.statement_performance_analyzer('overall', NULL, 'custom');
+
+
+
+
+CALL sys.table_exists('sys', 'tmp_digests', @exists);
+SELECT @exists;
+CALL sys.table_exists('sys', 'tmp_digests_delta', @exists);
+SELECT @exists;
+CALL sys.statement_performance_analyzer('cleanup', NULL, NULL);
+
+
+DROP TEMPORARY TABLE sys.tmp_digests;
+
+DROP TEMPORARY TABLE sys.tmp_digests_delta;
+
+
+
+CALL sys.statement_performance_analyzer('delta', 'test.tmp_digests_ini', 'analysis');
+
+
+DROP TEMPORARY TABLE sys.tmp_digests_delta;
+
+
+SET @identifier := REPEAT('a', 65);
+
+CALL sys.statement_performance_analyzer('snapshot', CONCAT(@identifier, '.', @identifier), NULL);
+
+
+DROP TEMPORARY TABLE test.tmp_digests_ini;
+DROP TEMPORARY TABLE test.tmp_digests;
+DROP TABLE test.tmp_unsupported;
+DROP TABLE test.t1;
+DROP VIEW view_digests;
+SET @identifier := NULL;
+
+SET SESSION sql_mode = @@global.sql_mode;
+SET @sys.statement_performance_analyzer.limit = NULL;
+SET @sys.statement_performance_analyzer.view = NULL;
+
+
+

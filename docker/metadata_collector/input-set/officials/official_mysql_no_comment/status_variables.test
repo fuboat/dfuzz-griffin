@@ -1,0 +1,149 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER u1@localhost IDENTIFIED BY 'abcd';
+CREATE USER u2@localhost IDENTIFIED BY 'abcd';
+CREATE USER u3@localhost IDENTIFIED BY 'abcd';
+
+
+SET @saved_connections_threshold = @@global.connection_control_failed_connections_threshold;
+SET @saved_max_delay= @@global.connection_control_max_connection_delay;
+
+
+SET @@global.connection_control_failed_connections_threshold = 1;
+
+SET @@global.connection_control_max_connection_delay = 1000;
+
+
+let $USE_AUTH_PLUGIN= 0;
+
+
+
+
+
+
+
+connect(fail_con_u1, localhost, u1,,,,,);
+
+
+connect(fail_con_u3, localhost, u3,haha,,,,);
+
+
+connect(fail_con_u2, localhost, u2,efgh,,,,);
+
+
+SHOW STATUS LIKE 'Connection_control_delay_generated';
+
+
+
+connect(fail_con_u1, localhost, u1,,,,,);
+
+
+connect(fail_con_u2, localhost, u2,haha,,,,);
+
+
+connect(fail_con_u3, localhost, u3,efgh,,,,);
+
+
+
+connect(fail_con_u2, localhost, u2,,,,,);
+
+
+connect(fail_con_u1, localhost, u1,haha,,,,);
+
+
+connect(fail_con_u3, localhost, u3,efgh,,,,);
+
+
+SHOW STATUS LIKE 'Connection_control_delay_generated';
+
+
+
+connect(fail_con_u2, localhost, u2,,,,,);
+
+
+connect(fail_con_u1, localhost, u1,haha,,,,);
+
+
+connect(fail_con_u3, localhost, u3,efgh,,,,);
+
+
+SHOW STATUS LIKE 'Connection_control_delay_generated';
+
+connect(con_u1, localhost, u1,abcd,,,,);
+connect(con_u2, localhost, u2,abcd,,,,);
+connect(con_u3, localhost, u3,abcd,,,,);
+connection default;
+
+
+
+
+
+
+SHOW STATUS LIKE 'Connection_control_delay_generated';
+
+
+SET @@global.connection_control_failed_connections_threshold = 1;
+
+
+
+connect(fail_con_u1, localhost, u1,,,,,);
+
+
+connect(fail_con_u3, localhost, u3,haha,,,,);
+
+
+connect(fail_con_u2, localhost, u2,efgh,,,,);
+
+
+
+connect(fail_con_u1, localhost, u1,,,,,);
+
+
+connect(fail_con_u3, localhost, u3,haha,,,,);
+
+
+connect(fail_con_u2, localhost, u2,efgh,,,,);
+
+
+SHOW STATUS LIKE 'Connection_control_delay_generated';
+
+
+
+
+
+
+
+connection default;
+
+
+SET @@global.connection_control_max_connection_delay= @saved_max_delay;
+SET @@global.connection_control_failed_connections_threshold = @saved_connections_threshold;
+
+
+DROP USER u1@localhost;
+DROP USER u2@localhost;
+DROP USER u3@localhost;
+
+
+
+
+
+
+
+
+

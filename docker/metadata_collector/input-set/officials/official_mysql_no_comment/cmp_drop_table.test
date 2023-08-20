@@ -1,0 +1,55 @@
+
+let $per_table=`select @@innodb_file_per_table`;
+
+
+
+set global innodb_file_per_table=on;
+ 
+create table t1(a text) engine=innodb key_block_size=8;
+
+
+
+
+
+while ($i)
+{
+  insert into t1 values(repeat('abcdefghijklmnopqrstuvwxyz',100));
+  dec $i;
+}
+
+
+
+
+
+drop table t1;
+
+
+
+
+
+
+
+create table t2(a text) engine=innodb;
+
+
+
+
+while ($i)
+{
+  insert into t2 values(repeat('abcdefghijklmnopqrstuvwxyz',1000));
+  dec $i;
+}
+
+
+
+
+
+
+drop table t2;
+
+
+
+
+
+
+eval set global innodb_file_per_table=$per_table;

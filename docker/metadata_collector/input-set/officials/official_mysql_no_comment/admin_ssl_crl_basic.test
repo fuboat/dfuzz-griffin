@@ -1,0 +1,74 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_crl);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.admin_ssl_crl=1;
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_crl);
+
+
+
+
+
+
+
+
+
+
+SELECT VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='admin_ssl_crl';
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_crl);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='admin_ssl_crl';
+
+
+
+
+
+
+
+
+SELECT @@admin_ssl_crl = @@GLOBAL.admin_ssl_crl;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@admin_ssl_crl);
+
+
+
+SELECT COUNT(@@local.admin_ssl_crl);
+
+
+
+SELECT COUNT(@@SESSION.admin_ssl_crl);
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_crl);
+
+
+
+SET admin_ssl_crl = @@GLOBAL.admin_ssl_crl;
+

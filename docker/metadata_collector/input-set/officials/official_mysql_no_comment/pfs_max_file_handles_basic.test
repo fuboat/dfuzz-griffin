@@ -1,0 +1,32 @@
+
+
+
+
+
+select @@global.performance_schema_max_file_handles;
+
+
+select @@session.performance_schema_max_file_handles;
+
+show global variables like 'performance_schema_max_file_handles';
+
+show session variables like 'performance_schema_max_file_handles';
+
+
+select * from performance_schema.global_variables
+  where variable_name='performance_schema_max_file_handles';
+
+select * from performance_schema.session_variables
+  where variable_name='performance_schema_max_file_handles';
+
+
+
+
+
+
+
+set global performance_schema_max_file_handles=1;
+
+
+set session performance_schema_max_file_handles=1;
+

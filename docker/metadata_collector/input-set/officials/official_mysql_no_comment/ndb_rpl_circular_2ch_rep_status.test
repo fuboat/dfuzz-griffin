@@ -1,0 +1,324 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+select count(1) from mysql.ndb_apply_status;
+
+
+
+select variable_name, variable_value from performance_schema.global_status
+  where variable_name='Ndb_slave_max_replicated_epoch';
+
+
+select variable_name, variable_value from performance_schema.global_status
+  where variable_name='Ndb_slave_max_replicated_epoch';
+
+
+
+
+use test;
+create table t1 (a int primary key, b varchar(100)) engine=ndb;
+insert into t1 values (1, "Venice");
+
+
+
+
+
+
+
+
+insert into t1 values (2, "Death");
+
+
+
+
+
+
+
+select server_id from mysql.ndb_apply_status order by server_id;
+
+
+select variable_name, variable_value from performance_schema.global_status
+  where variable_name='Ndb_slave_max_replicated_epoch';
+
+
+
+
+
+
+
+select
+    count(1)
+  from
+    performance_schema.global_status,
+    mysql.ndb_apply_status
+  where
+    server_id = 1
+    and
+    variable_name='Ndb_slave_max_replicated_epoch'
+    and
+    variable_value = epoch;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+flush logs;
+let $cluster_a_master_log_file = query_get_value("SHOW MASTER STATUS", "File", 1);
+let $cluster_a_master_log_pos = query_get_value("SHOW MASTER STATUS", "Position", 1);
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_LOG_FILE="$cluster_a_master_log_file", SOURCE_LOG_POS=$cluster_a_master_log_pos;
+
+
+
+
+
+
+
+flush logs;
+let $cluster_b_master_log_file = query_get_value("SHOW MASTER STATUS", "File", 1);
+let $cluster_b_master_log_pos = query_get_value("SHOW MASTER STATUS", "Position", 1);
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_LOG_FILE="$cluster_b_master_log_file", SOURCE_LOG_POS=$cluster_b_master_log_pos;
+
+
+
+
+
+select variable_name, variable_value from performance_schema.global_status
+  where variable_name='Ndb_slave_max_replicated_epoch';
+
+
+
+
+select
+    count(1)
+  from
+    performance_schema.global_status,
+    mysql.ndb_apply_status
+  where
+    server_id = 1
+    and
+    variable_name='Ndb_slave_max_replicated_epoch'
+    and
+    variable_value = epoch;
+
+
+
+
+
+
+
+
+
+
+
+insert into test.t1 values (3, "From the Sea");
+
+
+
+
+
+
+
+select server_id from mysql.ndb_apply_status order by server_id;
+select
+    count(1)
+  from
+    performance_schema.global_status,
+    mysql.ndb_apply_status
+  where
+    server_id = 1
+    and
+    variable_name='Ndb_slave_max_replicated_epoch'
+    and
+    variable_value = epoch into @result;
+select @result;
+
+
+
+
+
+
+
+if (!$res)
+{
+  
+  
+  
+  show variables like 'server_id';
+  show status like 'Ndb_slave_max_replicated_epoch';
+  select * from mysql.ndb_apply_status order by server_id;
+  select * from mysql.ndb_binlog_index;
+  SHOW SLAVE STATUS;
+  SHOW BINARY LOGS;
+  SHOW BINLOG EVENTS IN 'master-bin.000001';
+
+  let $MYSQLD_DATADIR= `select @@datadir;`;
+  
+
+  
+  show variables like 'server_id';
+  show status like 'Ndb_slave_max_replicated_epoch';
+  select * from mysql.ndb_apply_status order by server_id;
+  select * from mysql.ndb_binlog_index;
+  SHOW SLAVE STATUS;
+  SHOW BINARY LOGS;
+  SHOW BINLOG EVENTS IN 'master-bin.000001';
+  SHOW BINLOG EVENTS IN 'master-bin.000002';
+  let $MYSQLD_DATADIR= `select @@datadir;`;
+  
+  
+  
+  show variables like 'server_id';
+  show status like 'Ndb_slave_max_replicated_epoch';
+  select * from mysql.ndb_apply_status order by server_id;
+  select * from mysql.ndb_binlog_index;
+  SHOW SLAVE STATUS;
+  SHOW BINARY LOGS;
+  SHOW BINLOG EVENTS IN 'master-bin.000001';
+  SHOW BINLOG EVENTS IN 'master-bin.000002';
+  let $MYSQLD_DATADIR= `select @@datadir;`;
+  
+  
+  
+  show variables like 'server_id';
+  show status like 'Ndb_slave_max_replicated_epoch';
+  select * from mysql.ndb_apply_status order by server_id;
+  select * from mysql.ndb_binlog_index;
+  SHOW SLAVE STATUS;
+  SHOW BINARY LOGS;
+  SHOW BINLOG EVENTS IN 'master-bin.000001';
+
+  let $MYSQLD_DATADIR= `select @@datadir;`;
+  
+
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+insert into test.t1 values (4, "Brooke");
+
+
+
+
+
+
+
+insert into test.t1 values (5, "Rupert");
+
+
+
+
+
+
+
+
+select server_id from mysql.ndb_apply_status order by server_id;
+select
+    count(1)
+  from
+    performance_schema.global_status,
+    mysql.ndb_apply_status
+  where
+    server_id = 3
+    and
+    variable_name='Ndb_slave_max_replicated_epoch'
+    and
+    variable_value = epoch;
+
+let $max_epoch = query_get_value("select max(epoch) as epoch from mysql.ndb_apply_status where server_id in (1,3)","epoch", 1);
+
+
+
+eval select server_id as local_server_with_max_epoch from mysql.ndb_apply_status where epoch=$max_epoch and server_id in (1,3);
+
+
+
+
+
+drop table t1;
+
+
+
+

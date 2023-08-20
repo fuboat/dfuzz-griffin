@@ -1,0 +1,256 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+CALL mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+
+
+
+
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  RESET MASTER;
+
+  
+
+END_OF_PROCEDURE
+
+
+
+
+CREATE TABLE t1 (c01 BIT);
+
+INSERT INTO t1 VALUES (0);
+
+DROP TABLE t1;
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE tload (c1 TEXT);
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+
+
+
+DROP TABLE tload;
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(i INT) ENGINE=InnoDB;
+
+
+
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (Rand());
+
+DROP TABLE t1;
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t2 (j INT PRIMARY KEY AUTO_INCREMENT);
+
+INSERT INTO t2 VALUES();
+
+DROP TABLE t2;
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE t1 (k INT PRIMARY KEY);
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TEMPORARY TABLE t1;
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,64 @@
+
+
+
+
+
+let BASEDIR= `select @@basedir`;
+let DDIR=$MYSQL_TMP_DIR/installdb_test;
+let MYSQLD_LOG=$MYSQL_TMP_DIR/server.log;
+let extra_args=
+let BOOTSTRAP_SQL=$MYSQL_TMP_DIR/tiny_bootstrap.sql;
+let $MYSQLD_SOCKET= `SELECT @@socket`;
+let $MYSQLD_PORT= `SELECT @@port`;
+
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+connect(root_con,localhost,root,,mysql);
+
+DROP TABLE mysql.user;
+connection default;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection default;
+disconnect root_con;
+
+
+remove_file $MYSQLD_LOG;
+
+
+remove_file $BOOTSTRAP_SQL;
+
+
+
+
+
+
+
+
+
+
+

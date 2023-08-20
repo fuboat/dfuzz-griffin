@@ -1,0 +1,326 @@
+
+
+
+source include/add_anonymous_users.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+save_master_pos;
+connection slave;
+
+
+call mtr.add_suppression("Slave: Can\'t find record in \'user\' Error_code: 1032");
+
+sync_with_master;
+reset master;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+
+
+CALL mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+
+CREATE TEMPORARY TABLE t1 (a char(1));
+INSERT INTO t1 VALUES ('a');
+
+
+
+
+
+
+source include/stop_slave.inc;
+
+
+source include/start_slave.inc;
+
+connection master;
+INSERT INTO t1 VALUES ('b');
+
+
+
+
+connection master;
+DROP TABLE t1;
+
+
+connection master;
+
+connect (con1,localhost,root,,);
+connect (con2,localhost,root,,);
+
+
+
+connect (con3,localhost,zedjzlcsjhd,,);
+
+
+
+
+connection con3;
+SET @save_select_limit=@@session.sql_select_limit;
+
+SET @@session.sql_select_limit=10, @@session.pseudo_thread_id=100;
+SELECT @@session.sql_select_limit = @save_select_limit; 
+
+
+SET @@session.sql_select_limit=10, @@session.sql_log_bin=0;
+SELECT @@session.sql_select_limit = @save_select_limit; 
+
+connection con2;
+SET @save_conn_id= connection_id();
+SET @@session.pseudo_thread_id=100;
+SET @@session.pseudo_thread_id=connection_id();
+SET @@session.pseudo_thread_id=@save_conn_id;
+SET @@session.sql_log_bin=0;
+SET @@session.sql_log_bin=1;
+
+connection con3;
+let $VERSION=`select version()`;
+
+create table t1(f int);
+create table t2(f int);
+insert into t1 values (1),(2),(3),(4),(5),(6),(7),(8),(9),(10);
+
+SELECT COUNT(*) FROM t1;
+
+connection con1;
+create temporary table t3(f int);
+insert into t3 select * from t1 where f<6;
+let $wait_condition= SELECT COUNT(*) = 5 FROM t3;
+
+
+connection con2;
+create temporary table t3(f int);
+
+connection con1;
+insert into t2 select count(*) from t3;
+let $wait_condition= SELECT COUNT(*) = 1 FROM t2;
+
+
+connection con2;
+insert into t3 select * from t1 where f>=4;
+let $wait_condition= SELECT COUNT(*) = 7 FROM t3;
+
+
+connection con1;
+drop temporary table t3;
+
+connection con2;
+insert into t2 select count(*) from t3;
+drop temporary table t3;
+
+select * from t2 ORDER BY f;
+
+
+
+
+
+
+drop table t1, t2;
+
+use test;
+SET TIMESTAMP=1040323920;
+create table t1(f int);
+SET TIMESTAMP=1040323931;
+create table t2(f int);
+SET TIMESTAMP=1040323938;
+insert into t1 values (1),(2),(3),(4),(5),(6),(7),(8),(9),(10);
+
+SET TIMESTAMP=1040323945;
+SET @@session.pseudo_thread_id=1;
+create temporary table t3(f int);
+SET TIMESTAMP=1040323952;
+SET @@session.pseudo_thread_id=1;
+insert into t3 select * from t1 where f<6;
+SET TIMESTAMP=1040324145;
+SET @@session.pseudo_thread_id=2;
+create temporary table t3(f int);
+SET TIMESTAMP=1040324186;
+SET @@session.pseudo_thread_id=1;
+insert into t2 select count(*) from t3;
+SET TIMESTAMP=1040324200;
+SET @@session.pseudo_thread_id=2;
+insert into t3 select * from t1 where f>=4;
+SET TIMESTAMP=1040324211;
+SET @@session.pseudo_thread_id=1;
+drop temporary table t3;
+SET TIMESTAMP=1040324219;
+SET @@session.pseudo_thread_id=2;
+insert into t2 select count(*) from t3;
+SET TIMESTAMP=1040324224;
+SET @@session.pseudo_thread_id=2;
+drop temporary table t3;
+
+select * from t2 ORDER BY f;
+drop table t1,t2;
+
+
+
+
+create temporary table t3 (f int);
+
+
+
+
+
+
+
+
+
+connection master;
+create temporary table t4 (f int);
+create table t5 (f int);
+
+
+
+
+
+
+
+stop slave;  
+
+
+connection master;
+insert into t5 select * from t4;
+save_master_pos;
+
+connection slave;
+start slave;
+sync_with_master;
+select * from t5 ;
+
+connection master;
+drop temporary table t4;
+drop table t5;
+
+
+
+
+
+
+
+connection con1;
+set @@session.pseudo_thread_id=100;
+create temporary table t101 (id int);
+create temporary table t102 (id int);
+set @@session.pseudo_thread_id=200;
+create temporary table t201 (id int);
+create temporary table `t``201` (id int);
+
+create temporary table `
+set @@session.pseudo_thread_id=300;
+create temporary table t301 (id int);
+create temporary table t302 (id int);
+create temporary table `
+disconnect con1;
+
+
+connection master;
+create table t1(f int);
+insert into t1 values (1);
+
+
+
+select * from t1 ;
+
+connection master; 
+drop table t1;
+
+
+
+
+
+create table t1 (a int);
+set names latin1;
+create temporary table `\E4\F6\FC\C4\D6\DC` (a int);
+insert into `\E4\F6\FC\C4\D6\DC` values (1);
+insert into t1 select * from `\E4\F6\FC\C4\D6\DC`
+EOF
+
+
+
+
+select * from t1;
+
+connection master; 
+drop table t1;
+
+
+
+
+
+
+
+
+
+
+
+
+source include/delete_anonymous_users.inc;
+
+source include/delete_anonymous_users.inc;
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+
+FLUSH PRIVILEGES;
+CREATE USER user43748@127.0.0.1 IDENTIFIED BY 'meow';
+GRANT PROCESS ON *.* TO user43748@127.0.0.1;
+
+
+connect (cont43748,127.0.0.1,user43748,meow,test,$SLAVE_MYPORT,);
+connection cont43748;
+
+SELECT id INTO @id FROM information_schema.processlist WHERE user='system user' LIMIT 1;
+
+
+KILL @id;
+
+disconnect cont43748;
+
+
+connection slave;
+
+DROP USER user43748@127.0.0.1;
+
+
+
+
+

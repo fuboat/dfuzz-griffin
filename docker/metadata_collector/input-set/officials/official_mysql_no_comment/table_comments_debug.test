@@ -1,0 +1,27 @@
+
+
+
+
+
+
+CREATE TABLE t1 (
+  a int PRIMARY KEY
+) ENGINE = NDB;
+
+SET GLOBAL DEBUG="+d,ndb_append_create_info_unsync";
+SHOW CREATE TABLE t1;
+SET GLOBAL DEBUG="-d,ndb_append_create_info_unsync";
+DROP TABLE t1;
+
+
+
+
+CREATE TABLE t1 (
+  a int PRIMARY KEY
+) ENGINE = NDB;
+
+SET GLOBAL DEBUG="+d,ndb_append_create_info_unparse";
+SHOW CREATE TABLE t1;
+SET GLOBAL DEBUG="-d,ndb_append_create_info_unparse";
+DROP TABLE t1;
+

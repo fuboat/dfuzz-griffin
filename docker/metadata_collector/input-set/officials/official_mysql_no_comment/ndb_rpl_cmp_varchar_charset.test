@@ -1,0 +1,79 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table t1
+    (id varchar(50) NOT NULL,
+     str varchar(50) NOT NULL,
+     pad int DEFAULT 1,
+     primary key (`id`,`str`))
+engine = ndb default charset=latin1;
+
+
+insert into t1(id, str) values ("1","one                   ");
+
+
+
+
+select "'one' IS EQUAL 'one  ...'" from dual where "one" = "one      ";
+select concat("<<<",str,">>>") from t1 where str = "one" and id="1";
+select concat("<<<",str,">>>") from t1 where str = "one";
+
+
+
+
+
+
+select concat("<<<",str,">>>") from t1 where str = "one" and id="1";
+select concat("<<<",str,">>>") from t1 where str = "one";
+
+
+
+
+
+
+
+
+
+
+
+
+update t1 set str="one" where id="1";
+select concat("<<<",str,">>>") from t1;
+
+
+
+
+
+select concat("<<<",str,">>>") from t1;
+
+
+
+
+update t1 set str="one                   " where id="1";
+select concat("<<<",str,">>>") from t1;
+
+
+
+
+
+select concat("<<<",str,">>>") from t1;
+
+
+drop table t1;
+
+

@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1_trans (n INT NOT NULL PRIMARY KEY) ENGINE=INNODB;
+
+
+
+call mtr.add_suppression("You need to use 
+
+CREATE TABLE t2_trans (a INT) ENGINE=INNODB;
+INSERT INTO t1_trans VALUES (1);
+INSERT INTO t1_trans VALUES (2);
+
+
+
+CREATE TABLE t2_trans (a INT);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1_trans VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1_trans VALUES (2);
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1_trans, t2_trans;
+
+
+

@@ -1,0 +1,71 @@
+
+
+
+
+
+
+
+
+
+
+select * from performance_schema.setup_threads;
+
+
+select * from performance_schema.setup_threads
+  order by name limit 12;
+
+
+select * from performance_schema.setup_threads
+  where enabled='YES';
+
+
+
+insert into performance_schema.setup_threads
+  set name='FOO', enabled='YES', history='YES';
+
+
+update performance_schema.setup_threads
+  set name='FOO';
+
+
+update performance_schema.setup_threads
+  set properties='user';
+
+
+update performance_schema.setup_threads
+  set volatility=666;
+
+
+update performance_schema.setup_threads
+  set documentation='Bar';
+
+update performance_schema.setup_threads
+  set enabled='NO';
+
+update performance_schema.setup_threads
+  set history='NO';
+
+update performance_schema.setup_threads
+  set enabled='YES', history='YES';
+
+
+delete from performance_schema.setup_threads;
+
+
+delete from performance_schema.setup_threads
+  where name like 'thread/%';
+
+LOCK TABLES performance_schema.setup_threads READ;
+UNLOCK TABLES;
+
+LOCK TABLES performance_schema.setup_threads WRITE;
+UNLOCK TABLES;
+
+UPDATE performance_schema.setup_threads SET history='NO'
+ORDER BY RAND();
+
+
+
+update performance_schema.setup_threads
+  set enabled='YES', history='YES';
+

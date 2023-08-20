@@ -1,0 +1,220 @@
+
+
+
+
+
+
+
+call mtr.add_suppression("File '.*tablespaces.open..*' size is 0 bytes. Must be at least 12 bytes");
+
+
+call mtr.add_suppression("Tablespace size stored in header is [0-9]* pages, but the sum of data file sizes is [0-9]* pages");
+
+
+let BASEDIR= `select @@basedir`;
+let DATADIR= $MYSQLTEST_VARDIR/tmp/mydatadir;
+let BOOTSTRAP_SQL=$MYSQLTEST_VARDIR/tmp/create_test_db;
+
+write_file $BOOTSTRAP_SQL;
+  CREATE SCHEMA test;
+EOF
+
+
+
+
+
+
+
+let OLD_IBDATA= `select @@innodb_data_file_path`;
+let NEW_IBDATA_PREFIX= `select replace(@@innodb_data_file_path, 'ibdata1:12M:autoextend', 'ibdata1:12M')`;
+
+let NEW_CNF= $MYSQLTEST_VARDIR/tmp/new-my.cnf;
+
+if ($OLD_IBDATA == $NEW_IBDATA_PREFIX)
+{
+  
+}
+
+let NEW_CNF_VARS = $MYSQLTEST_VARDIR/tmp/config.txt;
+
+perl;
+my $cmd = $ENV{MYSQLD_CMD};
+my $cnf = $cmd;
+my $new_cnf = $ENV{NEW_CNF};
+$cnf =~ s/.*
+$cmd =~ s/
+
+$ENV{NEW_IBDATA_PREFIX} =~ s/:[0-9]+[MG]$//;
+my @files = split(';', $ENV{NEW_IBDATA_PREFIX});
+my $file = $ENV{DATADIR} . '/' . $files[$
+
+my $size = (stat($file))[7] || die "cannot stat $file";
+
+open(FILE, ">$ENV{NEW_CNF_VARS}") || die "cannot open $ENV{NEW_CNF_VARS}";
+print FILE "let NEW_CMD= $cmd;\n";
+close(FILE);
+
+my $path = "$ENV{NEW_IBDATA_PREFIX}:" . ($size / 1048576) . "M;foo:1M";
+
+open(CNF, "<$cnf") || die "cannot read $cnf";
+my @rec= <CNF>;
+close(CNF);
+
+open(NEW_CNF, ">$new_cnf") || die "cannot write $new_cnf";
+foreach (@rec){
+   print NEW_CNF;
+   if($_ =~ /\[mysqld\]/){
+     print NEW_CNF "innodb_data_file_path=$path;\n";
+   }
+}
+close(NEW_CNF);
+EOF
+
+
+
+
+CREATE TABLE t1(a INT PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+let SEARCH_FILE= $MYSQLTEST_VARDIR/log/my_restart.err;
+let $old_mysqld=$MYSQLD_CMD 
+
+
+
+
+
+
+SHOW TABLES;
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= \[ERROR\] \[[^]]*\] \[[^]]*\] unknown option '
+
+
+
+
+
+perl;
+die unless open(FILE, ">$ENV{DATADIR}/foo");
+print FILE "\0" x 1048576;
+close(FILE);
+EOF
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+SHOW TABLES;
+
+
+let SEARCH_FILE= $MYSQLTEST_VARDIR/log/my_restart.err;
+
+
+
+
+
+let SEARCH_PATTERN= \[ERROR\] \[[^]]*\] \[[^]]*\] unknown option '
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE t (a SERIAL) ENGINE=InnoDB;
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+SELECT count>0 FROM information_schema.innodb_metrics
+WHERE name='log_write_requests';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_data_file_path;
+SELECT FILE_NAME FROM INFORMATION_SCHEMA.FILES
+  WHERE TABLESPACE_NAME='innodb_system';
+
+
+
+
+
+
+
+
+SELECT @@innodb_data_file_path;
+SELECT FILE_NAME FROM INFORMATION_SCHEMA.FILES
+  WHERE TABLESPACE_NAME='innodb_system';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

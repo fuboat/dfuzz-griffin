@@ -1,0 +1,40 @@
+
+SET @orig = @@global.windowing_use_high_precision;
+SELECT @orig;
+
+
+SET GLOBAL windowing_use_high_precision = FALSE;
+SELECT @@global.windowing_use_high_precision;
+SET GLOBAL windowing_use_high_precision = TRUE;
+SELECT @@global.windowing_use_high_precision;
+
+
+
+SET GLOBAL windowing_use_high_precision = 12.34;
+
+
+SET GLOBAL windowing_use_high_precision = "foobar";
+
+
+SET GLOBAL windowing_use_high_precision = 5;
+
+
+
+CREATE TABLE td(d DOUBLE);
+INSERT INTO td VALUES (1.7976931348623157E+307);
+INSERT INTO td VALUES (1);
+
+SELECT d, SUM(d) OVER (ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) FROM td;
+
+EXPLAIN FORMAT=JSON
+SELECT d, SUM(d) OVER (ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) FROM td;
+
+
+SET SESSION windowing_use_high_precision=FALSE;
+SELECT d, SUM(d) OVER (ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) FROM td;
+
+EXPLAIN FORMAT=JSON
+SELECT d, SUM(d) OVER (ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) FROM td;
+SET SESSION windowing_use_high_precision=TRUE; 
+
+DROP TABLE td;

@@ -1,0 +1,25 @@
+
+
+
+select @@global.large_page_size = 1;
+
+select @@session.large_page_size;
+
+show global variables like 'large_page_size';
+
+show session variables like 'large_page_size';
+
+
+select * from performance_schema.global_variables where variable_name='large_page_size';
+
+select * from performance_schema.session_variables where variable_name='large_page_size';
+
+
+
+
+
+
+set global large_page_size=1;
+
+set session large_page_size=1;
+

@@ -1,0 +1,332 @@
+
+
+
+
+
+
+CREATE TABLE test.defs(
+                       a int primary key,
+                       b blob,
+                       bm mediumblob,
+                       bl longblob,
+                       t text,
+                       tm mediumtext,
+                       tl longtext,
+                       j json) engine=ndb;
+
+
+SELECT inline_size, part_size FROM ndbinfo.blobs WHERE table_name = 'defs';
+
+DROP TABLE test.defs;
+
+
+CREATE TABLE test.shortinline(
+                       a int primary key,
+                       b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=10",
+                       bm mediumblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=10",
+                       bl longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=10",
+                       t text comment "NDB_COLUMN=BLOB_INLINE_SIZE=10",
+                       tm mediumtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=10",
+                       tl longtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=10",
+                       j json comment "NDB_COLUMN=BLOB_INLINE_SIZE=10") engine=ndb;
+
+
+SELECT inline_size, part_size FROM ndbinfo.blobs WHERE table_name = 'shortinline';
+
+
+INSERT INTO test.shortinline VALUES (
+                       1,
+                       repeat('J',60000),
+                       repeat('J',60000),
+                       repeat('J',60000),
+                       repeat(_utf32 0x1F47E,15000),
+                       repeat(_utf32 0x1F47E,60000),
+                       repeat(_utf32 0x1F47E,60000),
+                       "{\"f\": \"12\"}");
+
+SELECT a, sha1(b), sha1(bm), sha1(bl), sha1(t), sha1(tm), sha1(tl), sha1(j) FROM test.shortinline;
+DROP TABLE test.shortinline;
+
+
+CREATE TABLE test.longinline(
+                       a int primary key,
+                       b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=3000",
+                       bm mediumblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=3000",
+                       bl longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=3000",
+                       t text comment "NDB_COLUMN=BLOB_INLINE_SIZE=3000",
+                       tm mediumtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=3000",
+                       tl longtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=3000",
+                       j json comment "NDB_COLUMN=BLOB_INLINE_SIZE=6000") engine=ndb;
+
+
+SELECT inline_size, part_size FROM ndbinfo.blobs WHERE table_name = 'longinline';
+
+
+INSERT INTO test.longinline values (
+                       1,
+                       repeat('J',60000),
+                       repeat('J',60000),
+                       repeat('J',60000),
+                       repeat(_utf32 0x1F47E,15000),
+                       repeat(_utf32 0x1F47E,60000),
+                       repeat(_utf32 0x1F47E,60000),
+                       "{\"f\": \"12\"}");
+
+SELECT a, sha1(b), sha1(bm), sha1(bl), sha1(t), sha1(tm), sha1(tl), sha1(j) FROM test.longinline;
+DROP TABLE test.longinline;
+
+
+CREATE TABLE test.mixedinline(
+                       a int primary key,
+                       b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=20000",
+                       bm mediumblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=25",
+                       bl longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=288",
+                       t text,
+                       tm mediumtext comment "Random other comment",
+                       tl longtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=233",
+                       j json) engine=ndb;
+
+
+SELECT inline_size, part_size FROM ndbinfo.blobs WHERE table_name = 'mixedinline';
+
+
+INSERT INTO test.mixedinline VALUES (
+                       1,
+                       repeat('J',60000),
+                       repeat('J',60000),
+                       repeat('J',60000),
+                       repeat(_utf32 0x1F47E,15000),
+                       repeat(_utf32 0x1F47E,60000),
+                       repeat(_utf32 0x1F47E,60000),
+                       "{\"f\": \"12\"}");
+
+SELECT a, sha1(b), sha1(bm), sha1(bl), sha1(t), sha1(tm), sha1(tl), sha1(j) FROM test.mixedinline;
+
+DROP TABLE test.mixedinline;
+
+
+CREATE TABLE test.withmaxparts(
+                       a int primary key,
+                       b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=20000,MAX_BLOB_PART_SIZE=1",
+                       bm mediumblob comment "NDB_COLUMN=MAX_BLOB_PART_SIZE=1,BLOB_INLINE_SIZE=320",
+                       bl longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=320",
+                       t text comment "NDB_COLUMN=BLOB_INLINE_SIZE=320,MAX_BLOB_PART_SIZE",
+                       tm mediumtext comment "NDB_COLUMN=MAX_BLOB_PART_SIZE=0",
+                       tl longtext comment "NDB_COLUMN=MAX_BLOB_PART_SIZE=1",
+                       j json comment "NDB_COLUMN=BLOB_INLINE_SIZE=8192") engine=ndb;
+
+
+SELECT inline_size, part_size FROM ndbinfo.blobs WHERE table_name = 'withmaxparts';
+
+
+INSERT INTO test.withmaxparts VALUES (
+                       1,
+                       repeat('J',60000),
+                       repeat('J',60000),
+                       repeat('J',60000),
+                       repeat(_utf32 0x1F47E,15000),
+                       repeat(_utf32 0x1F47E,60000),
+                       repeat(_utf32 0x1F47E,60000),
+                       "{\"f\": \"12\"}");
+
+SELECT a, sha1(b), sha1(bm), sha1(bl), sha1(t), sha1(tm), sha1(tl), sha1(j) FROM test.withmaxparts;
+
+DROP TABLE test.withmaxparts;
+
+
+
+CREATE TABLE test.zerolen(
+                      a int primary key,
+                      b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=0") engine=ndb;
+CREATE TABLE test.neglen(
+                      a int primary key,
+                      b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=-20") engine=ndb;
+CREATE TABLE test.badchar(
+                      a int primary key,
+                      b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=ten") engine=ndb;
+
+
+SELECT inline_size FROM ndbinfo.blobs WHERE table_name = 'zerolen';
+SELECT inline_size FROM ndbinfo.blobs WHERE table_name = 'neglen';
+SELECT inline_size FROM ndbinfo.blobs WHERE table_name = 'badchar';
+
+DROP TABLE test.zerolen;
+DROP TABLE test.neglen;
+DROP TABLE test.badchar;
+
+
+CREATE TABLE test.badlen(
+                      a int primary key,
+                      b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=40000") engine=ndb;
+SHOW WARNINGS;
+
+
+CREATE TABLE test.maxlen(
+                      a int primary key,
+                      b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=29981") engine=ndb;
+SHOW WARNINGS;
+
+
+CREATE TABLE test.maxlen(
+                      a int primary key,
+                      b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=29980") engine=ndb;
+
+SELECT inline_size FROM ndbinfo.blobs WHERE table_name = 'maxlen';
+
+DROP TABLE test.maxlen;
+
+
+
+
+
+CREATE TABLE test.inline(
+                        a int primary key,
+                        b longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=10",
+                        t longtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=10",
+                        j json comment "NDB_COLUMN=BLOB_INLINE_SIZE=10") engine=ndb;
+
+
+SELECT inline_size, part_size FROM ndbinfo.blobs WHERE table_name = 'inline';
+
+
+ALTER TABLE test.inline
+                        drop column b,
+                        drop column t,
+                        drop column j,
+                        add column bl longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=512",
+                        add column tl longtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=512",
+                        add column js json comment "NDB_COLUMN=BLOB_INLINE_SIZE=8192";
+
+
+SELECT inline_size FROM ndbinfo.blobs WHERE table_name = 'inline';
+
+
+SHOW CREATE TABLE test.inline;
+
+
+
+ALTER TABLE test.inline ALGORITHM=inplace,
+                        change column bl b longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=512",
+                        change column tl t longtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=512",
+                        change column js j json comment "NDB_COLUMN=BLOB_INLINE_SIZE=8192";
+
+
+ALTER TABLE test.inline ALGORITHM=inplace,
+                        add column c char(32);
+
+
+
+ALTER TABLE test.inline ALGORITHM=inplace,
+                        change column b b longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=1000";
+SHOW WARNINGS;
+
+
+
+ALTER TABLE test.inline ALGORITHM=inplace,
+                        change column b b longblob;
+SHOW WARNINGS;
+
+
+
+ALTER TABLE test.inline ALGORITHM=inplace,
+                        change column b b longblob comment "randomNDB_COLUMN=BLOB_INLINE_SIZE=1000";
+SHOW WARNINGS;
+
+ALTER TABLE test.inline ALGORITHM=inplace,
+                        change column b b longblob comment "NDB_COLUMNrandom= BLOB_INLINE_SIZE=1000";
+SHOW WARNINGS;
+
+
+ALTER TABLE test.inline algorithm=copy,
+                        change column b b longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=1000",
+                        change column t t longtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=1000",
+                        change column j j json comment "NDB_COLUMN=BLOB_INLINE_SIZE=10000";
+
+
+SELECT inline_size FROM ndbinfo.blobs WHERE table_name = 'inline';
+
+
+ALTER TABLE test.inline algorithm=copy,
+                        change column b b longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=10",
+                        change column t t longtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=10",
+                        change column j j json comment "NDB_COLUMN=BLOB_INLINE_SIZE=25";
+
+
+SELECT inline_size FROM ndbinfo.blobs WHERE table_name = 'inline';
+
+
+
+ALTER TABLE test.inline algorithm=copy,
+                        change column b b longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=27949",
+                        change column t t longtext comment "NDB_COLUMM_BLOB_INLINE_SIZE=1000",
+                        change column j j json comment "NDB_COLUMN=BLOB_INLINE_SIZE=27949";
+SHOW WARNINGS;
+
+
+ALTER TABLE test.inline change column b b longblob comment "randomNDB_COLUMN=BLOB_INLINE_SIZE=15";
+
+
+SELECT inline_size FROM ndbinfo.blobs WHERE table_name = 'inline';
+
+
+
+ALTER TABLE test.inline change column b b longblob comment "NDB_COLUMN=randomBLOB_INLINE_SIZE=25";
+SHOW WARNINGS LIMIT 2;
+
+DROP TABLE test.inline;
+
+
+
+
+
+CREATE TABLE test.withmaxparts(
+                       a int primary key,
+                       b blob comment "NDB_COLUMN=BLOB_INLINE_SIZE=20000,MAX_BLOB_PART_SIZE=1",
+                       bm mediumblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=320",
+                       bl longblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=320",
+                       t text comment "NDB_COLUMN=BLOB_INLINE_SIZE=320",
+                       tm mediumtext comment "irrelevant",
+                       tl longtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=320",
+                       j json comment "NDB_COLUMN=BLOB_INLINE_SIZE=8192") engine=ndb;
+
+INSERT INTO test.withmaxparts VALUES (
+                       1,
+                       repeat('J',60000),
+                       repeat('J',60000),
+                       repeat('J',60000),
+                       repeat(_utf32 0x1F47E,15000),
+                       repeat(_utf32 0x1F47E,60000),
+                       repeat(_utf32 0x1F47E,60000),
+                       "{\"f\": \"12\"}");
+
+SELECT a, sha1(b), sha1(bm), sha1(bl), sha1(t), sha1(tm), sha1(tl), sha1(j) FROM test.withmaxparts;
+
+
+
+
+DROP TABLE test.withmaxparts;
+
+
+CREATE TABLE test.withmaxparts(
+                       a int primary key,
+                       b blob,
+                       bm mediumblob comment "NDB_COLUMN=BLOB_INLINE_SIZE=6000,MAX_BLOB_PART_SIZE=1",
+                       bl longblob,
+                       t text comment "NDB_COLUMN=BLOB_INLINE_SIZE=10000,MAX_BLOB_PART_SIZE",
+                       tm mediumtext comment "NDB_COLUMN=BLOB_INLINE_SIZE=3000",
+                       tl longtext,
+                       j json comment "irrelevant") engine=ndb;
+
+
+
+
+
+SELECT a, sha1(b), sha1(bm), sha1(bl), sha1(t), sha1(tm), sha1(tl), sha1(j) FROM test.withmaxparts;
+
+
+SELECT inline_size FROM ndbinfo.blobs WHERE table_name = 'withmaxparts';
+
+DROP TABLE test.withmaxparts;
+
+
+

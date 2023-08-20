@@ -1,0 +1,58 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.ENGINES WHERE ENGINE='EXAMPLE';
+
+let $before_pos = query_get_value("SHOW MASTER STATUS", Position, 1);
+
+INSTALL PLUGIN example SONAME 'ha_example.so';
+
+let $after_pos = query_get_value("SHOW MASTER STATUS", Position, 1);
+
+
+
+eval SELECT $after_pos - $before_pos AS Delta;
+
+
+SELECT * FROM INFORMATION_SCHEMA.ENGINES WHERE ENGINE='EXAMPLE';
+
+
+
+    
+    connection slave;
+    SELECT * FROM INFORMATION_SCHEMA.ENGINES WHERE ENGINE='EXAMPLE';
+
+
+connection master;
+
+let $before_pos = query_get_value("SHOW MASTER STATUS", Position, 1);
+UNINSTALL PLUGIN example;
+
+let $after_pos = query_get_value("SHOW MASTER STATUS", Position, 1);
+
+
+
+eval SELECT $after_pos - $before_pos AS Delta;
+
+
+SELECT * FROM INFORMATION_SCHEMA.ENGINES WHERE ENGINE='EXAMPLE';
+
+
+
+
+
+

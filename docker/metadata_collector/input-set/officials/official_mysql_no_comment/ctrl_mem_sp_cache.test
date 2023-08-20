@@ -1,0 +1,68 @@
+
+UPDATE performance_schema.setup_instruments
+  SET FLAGS = '';
+
+UPDATE performance_schema.setup_instruments
+  SET FLAGS = 'controlled'
+  WHERE NAME IN ('memory/sql/THD::sp_cache');
+
+SELECT * FROM performance_schema.setup_instruments
+  WHERE FLAGS = 'controlled';
+
+
+
+
+
+delimiter $$;
+CREATE PROCEDURE test.proc_1() BEGIN
+  SELECT "P1";
+END
+$$
+delimiter ;$$
+
+
+
+delimiter $$;
+CREATE PROCEDURE test.proc_2a()
+BEGIN
+  SELECT "P2A";
+END
+$$
+
+CREATE PROCEDURE test.proc_2b()
+BEGIN
+  SELECT "P2B";
+END
+$$
+delimiter ;$$
+
+
+
+
+
+CALL test.proc_1();
+
+
+
+CALL test.proc_2a();
+CALL test.proc_2b();
+
+
+
+
+
+CALL test.proc_1();
+
+
+
+CALL test.proc_2a();
+CALL test.proc_2b();
+
+
+
+
+
+DROP PROCEDURE test.proc_1;
+DROP PROCEDURE test.proc_2a;
+DROP PROCEDURE test.proc_2b;
+

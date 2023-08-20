@@ -1,0 +1,97 @@
+
+
+
+
+
+
+
+let MYSQLD_DATADIR= `select @@datadir`;
+
+let $error_log= $MYSQLTEST_VARDIR/tmp/my_restart.err;
+
+
+
+let $MYSQLD_CMD_11 = `select REPLACE("$MYSQLD_CMD",
+                                     "defaults-group-suffix=.1",
+                                     "defaults-group-suffix=.1.1")`;
+let $args= 
+
+
+
+
+
+
+let $args = 
+
+
+
+
+call mtr.add_suppression("mysqld startup An incident event has been written");
+
+
+let $restart_file= $MYSQLTEST_VARDIR/tmp/mysqld.1.1.expect;
+
+
+
+
+
+
+let SEARCH_PATTERN= Found empty nodeid;
+let SEARCH_FILE= $error_log;
+
+
+
+
+
+let SEARCH_PATTERN= Found empty nodeid;
+let SEARCH_FILE= $error_log;
+
+
+
+
+
+let SEARCH_PATTERN= Could not parse;
+let SEARCH_FILE= $error_log;
+
+
+
+
+
+let SEARCH_PATTERN= Invalid nodeid 0;
+let SEARCH_FILE= $error_log;
+
+
+
+
+
+let SEARCH_PATTERN= Invalid nodeid 256;
+let SEARCH_FILE= $error_log;
+
+
+
+
+
+let SEARCH_PATTERN= Found duplicate nodeid 1;
+let SEARCH_FILE= $error_log;
+
+
+
+
+
+
+let SEARCH_PATTERN= The size of the cluster connection pool must be;
+let SEARCH_FILE= $error_log;
+
+
+
+
+
+let SEARCH_PATTERN= The nodeid specified by 
+let SEARCH_FILE= $error_log;
+
+
+
+
+
+
+

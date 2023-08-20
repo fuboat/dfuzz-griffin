@@ -1,0 +1,435 @@
+
+
+
+
+
+
+
+
+connect(con1, localhost, root,,);
+
+connect(con2, localhost, root,,);
+
+connect(mon, localhost, root,,);
+
+
+
+
+
+
+
+update performance_schema.setup_objects
+  set ENABLED = "YES", TIMED = "YES"
+  where OBJECT_TYPE = "TABLE" and OBJECT_SCHEMA = "performance_schema";
+
+FLUSH TABLES;
+
+select * from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%";
+
+
+describe performance_schema.pfs_example_employee_name;
+
+
+show create table performance_schema.pfs_example_employee_name;
+
+
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+
+
+
+
+select name from mysql.plugin
+  where name like 'pfs_example_%';
+
+select TABLE_SCHEMA, TABLE_NAME, ENGINE, VERSION, TABLE_COMMENT
+  from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%"
+  order by table_name;
+
+describe performance_schema.pfs_example_employee_name;
+
+show create table performance_schema.pfs_example_employee_name;
+
+select * from performance_schema.pfs_example_employee_name;
+
+
+let $con1_thread_id= `select THREAD_ID from performance_schema.threads
+  where PROCESSLIST_ID = connection_id()`;
+
+echo "===== In con1 : Issue query";
+select * from performance_schema.pfs_example_employee_name;
+
+
+let $con2_thread_id= `select THREAD_ID from performance_schema.threads
+  where PROCESSLIST_ID = connection_id()`;
+
+echo "===== In con2 : Starting transaction";
+begin;
+select * from performance_schema.pfs_example_employee_name;
+
+
+let $con_default_thread_id= `select THREAD_ID from performance_schema.threads
+  where PROCESSLIST_ID = connection_id()`;
+
+
+
+
+
+echo "===== In default : Sending UNINSTALL";
+
+UNINSTALL PLUGIN pfs_example_plugin_employee;
+
+
+
+
+let $wait_condition=  select count(*) = 1
+  from performance_schema.metadata_locks
+  where
+  OBJECT_TYPE='TABLE' and
+  OBJECT_SCHEMA='performance_schema' and
+  OBJECT_NAME="pfs_example_employee_name" and
+  LOCK_TYPE='EXCLUSIVE' and
+  LOCK_DURATION='TRANSACTION' and
+  LOCK_STATUS='PENDING' and
+  OWNER_THREAD_ID=$con_default_thread_id;
+
+
+
+echo "===== Check table lock status ";
+select OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME,
+  OWNER_THREAD_ID, INTERNAL_LOCK, EXTERNAL_LOCK
+  from performance_schema.table_handles
+  where OBJECT_NAME like "pfs_example_%";
+
+echo "===== Check Thread Status for default connection ";
+eval select NAME, PROCESSLIST_COMMAND, PROCESSLIST_STATE, PROCESSLIST_INFO
+  from performance_schema.threads
+  where NAME = "thread/sql/one_connection"
+  and PROCESSLIST_INFO like "UNINSTALL %" and
+  THREAD_ID = $con_default_thread_id;
+
+echo "===== Check metadata lock status ";
+eval select OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME,
+  LOCK_TYPE, LOCK_DURATION, LOCK_STATUS
+  from performance_schema.metadata_locks
+  where OBJECT_NAME like "pfs_example_%"
+  and (OWNER_THREAD_ID = $con_default_thread_id
+       OR OWNER_THREAD_ID = $con1_thread_id
+       OR OWNER_THREAD_ID = $con2_thread_id)
+  order by LOCK_STATUS, LOCK_TYPE;
+
+
+select name from mysql.plugin
+  where name like 'pfs_example_%';
+
+
+
+echo "===== In con1 : Send a query. About to block";
+
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+echo "===== In con2 : Still alive. Issue a query.";
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+
+let $wait_condition=  select count(*) = 1
+  from performance_schema.metadata_locks
+  where
+  OBJECT_TYPE='TABLE' and
+  OBJECT_SCHEMA='performance_schema' and
+  OBJECT_NAME="pfs_example_employee_name" and
+  LOCK_TYPE='SHARED_READ' and
+  LOCK_DURATION='TRANSACTION' and
+  LOCK_STATUS='PENDING' and
+  OWNER_THREAD_ID=$con1_thread_id;
+
+
+
+echo "===== Check table lock status ";
+select OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME,
+  OWNER_THREAD_ID, INTERNAL_LOCK, EXTERNAL_LOCK
+  from performance_schema.table_handles
+  where OBJECT_NAME like "pfs_example_%";
+
+echo "===== Check Thread Status for default connection ";
+eval select NAME, PROCESSLIST_COMMAND, PROCESSLIST_STATE, PROCESSLIST_INFO
+  from performance_schema.threads
+  where NAME = "thread/sql/one_connection"
+  and PROCESSLIST_INFO like "UNINSTALL %" and
+  THREAD_ID = $con_default_thread_id;
+
+echo "===== Check metadata lock status ";
+eval select OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME,
+  LOCK_TYPE, LOCK_DURATION, LOCK_STATUS
+  from performance_schema.metadata_locks
+  where OBJECT_NAME like "pfs_example_%"
+  and (OWNER_THREAD_ID = $con_default_thread_id
+       OR OWNER_THREAD_ID = $con1_thread_id
+       OR OWNER_THREAD_ID = $con2_thread_id)
+  order by LOCK_STATUS;
+
+
+
+
+echo "===== In con2 : Closing transaction";
+commit;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select name from mysql.plugin
+  where name like 'pfs_example_%';
+
+select * from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%";
+
+
+describe performance_schema.pfs_example_employee_name;
+
+
+show create table performance_schema.pfs_example_employee_name;
+
+
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+
+
+
+
+select name from mysql.plugin
+  where name like 'pfs_example_%';
+
+select TABLE_SCHEMA, TABLE_NAME, ENGINE, VERSION, TABLE_COMMENT
+  from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%"
+  order by table_name;
+
+describe performance_schema.pfs_example_employee_name;
+
+show create table performance_schema.pfs_example_employee_name;
+
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+echo "===== In con1 : Issue query.";
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+echo "===== In con2 : Start transaction.";
+begin;
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+
+
+
+
+echo "===== In default : Sending UNINSTALL";
+
+UNINSTALL PLUGIN pfs_example_plugin_employee;
+
+
+
+
+let $wait_condition=  select count(*) = 1
+  from performance_schema.metadata_locks
+  where
+  OBJECT_TYPE='TABLE' and
+  OBJECT_SCHEMA='performance_schema' and
+  OBJECT_NAME="pfs_example_employee_name" and
+  LOCK_TYPE='EXCLUSIVE' and
+  LOCK_DURATION='TRANSACTION' and
+  LOCK_STATUS='PENDING' and
+  OWNER_THREAD_ID=$con_default_thread_id;
+
+
+
+echo "===== Check table lock status ";
+select OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME,
+  OWNER_THREAD_ID, INTERNAL_LOCK, EXTERNAL_LOCK
+  from performance_schema.table_handles
+  where OBJECT_NAME like "pfs_example_%";
+
+echo "===== Check Thread Status for default connection ";
+eval select NAME, PROCESSLIST_COMMAND, PROCESSLIST_STATE, PROCESSLIST_INFO
+  from performance_schema.threads
+  where NAME = "thread/sql/one_connection"
+  and PROCESSLIST_INFO like "UNINSTALL %" and
+  THREAD_ID = $con_default_thread_id;
+
+echo "===== Check metadata lock status ";
+eval select OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME,
+  LOCK_TYPE, LOCK_DURATION, LOCK_STATUS
+  from performance_schema.metadata_locks
+  where OBJECT_NAME like "pfs_example_%"
+  and (OWNER_THREAD_ID = $con_default_thread_id
+       OR OWNER_THREAD_ID = $con1_thread_id
+       OR OWNER_THREAD_ID = $con2_thread_id)
+  order by LOCK_STATUS;
+
+
+select name from mysql.plugin
+  where name like 'pfs_example_%';
+
+
+
+echo "===== In con1 : Send query. About to block";
+
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+echo "===== In con2 : Still alive. Issue query.";
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+
+let $wait_condition=  select count(*) = 1
+  from performance_schema.metadata_locks
+  where
+  OBJECT_TYPE='TABLE' and
+  OBJECT_SCHEMA='performance_schema' and
+  OBJECT_NAME="pfs_example_employee_name" and
+  LOCK_TYPE='SHARED_READ' and
+  LOCK_DURATION='TRANSACTION' and
+  LOCK_STATUS='PENDING' and
+  OWNER_THREAD_ID=$con1_thread_id;
+
+
+
+echo "===== Check table lock status ";
+select OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME,
+  OWNER_THREAD_ID, INTERNAL_LOCK, EXTERNAL_LOCK
+  from performance_schema.table_handles
+  where OBJECT_NAME like "pfs_example_%";
+
+echo "===== Check Thread Status for default connection ";
+eval select NAME, PROCESSLIST_COMMAND, PROCESSLIST_STATE, PROCESSLIST_INFO
+  from performance_schema.threads
+  where NAME = "thread/sql/one_connection"
+  and PROCESSLIST_INFO like "UNINSTALL %" and
+  THREAD_ID = $con_default_thread_id;
+
+echo "===== Check metadata lock status ";
+eval select OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME,
+  LOCK_TYPE, LOCK_DURATION, LOCK_STATUS
+  from performance_schema.metadata_locks
+  where OBJECT_NAME like "pfs_example_%"
+  and (OWNER_THREAD_ID = $con_default_thread_id
+       OR OWNER_THREAD_ID = $con1_thread_id
+       OR OWNER_THREAD_ID = $con2_thread_id)
+  order by LOCK_STATUS;
+
+
+
+
+
+eval select PROCESSLIST_ID into @pid
+  from performance_schema.threads
+  where NAME = "thread/sql/one_connection"
+  and PROCESSLIST_INFO like "UNINSTALL %" and
+  THREAD_ID = $con_default_thread_id;
+
+
+kill query @pid;
+
+
+let $wait_condition=  select count(*) = 0
+  from performance_schema.threads
+  where NAME = "thread/sql/one_connection"
+  and PROCESSLIST_INFO like "UNINSTALL %" and
+  THREAD_ID = $con_default_thread_id;
+
+
+
+
+echo "===== In con2 : Closing transaction";
+commit;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+show errors;
+
+select name from mysql.plugin
+  where name like 'pfs_example_%';
+
+select TABLE_SCHEMA, TABLE_NAME, ENGINE, VERSION, TABLE_COMMENT
+  from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%"
+  order by table_name;
+
+describe performance_schema.pfs_example_employee_name;
+
+show create table performance_schema.pfs_example_employee_name;
+
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+
+
+UNINSTALL PLUGIN pfs_example_plugin_employee;
+
+select * from INFORMATION_SCHEMA.tables
+  where TABLE_NAME like "pfs_example_%";
+
+
+describe performance_schema.pfs_example_employee_name;
+
+
+show create table performance_schema.pfs_example_employee_name;
+
+
+select * from performance_schema.pfs_example_employee_name;
+
+
+
+
+
+update performance_schema.setup_objects
+  set ENABLED = "NO", TIMED = "NO"
+  where OBJECT_TYPE = "TABLE" and OBJECT_SCHEMA = "performance_schema";
+
+FLUSH TABLES;
+
+
+
+

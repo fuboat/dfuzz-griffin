@@ -1,0 +1,37 @@
+
+
+
+select * from performance_schema.status_by_host
+  where variable_name like 'bytes_%' limit 1;
+
+select * from performance_schema.status_by_host
+  where variable_name='FOO';
+
+
+
+insert into performance_schema.status_by_host
+  set host='HOST', variable_name='FOO', variable_value='BAR';
+
+
+update performance_schema.status_by_host
+  set variable_name='FOO', variable_value='BAR';
+
+
+update performance_schema.status_by_host
+  set variable_name='FOO' where host <> 'HOST';
+
+
+delete from performance_schema.status_by_host
+  where host <> 'HOST';
+
+
+delete from performance_schema.status_by_host;
+
+
+LOCK TABLES performance_schema.status_by_host READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.status_by_host WRITE;
+UNLOCK TABLES;
+

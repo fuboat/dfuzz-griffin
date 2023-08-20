@@ -1,0 +1,178 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("The function 'group_replication_set_as_primary' failed. There is a slave channel running in the group's current primary member.");
+set session sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("The function 'group_replication_set_as_primary' failed. There is a slave channel running in the group's current primary member.");
+set session sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 int primary key);
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_wait_on_observer_trans';
+
+
+
+
+INSERT INTO t1 values(1);
+
+
+
+
+SET DEBUG_SYNC= "now wait_for signal.group_replication_wait_on_observer_trans_waiting";
+
+
+SET @@GLOBAL.DEBUG= '-d,group_replication_wait_on_observer_trans';
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.group_replication_wait_on_observer_trans_continue";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_wait_on_observer_trans';
+
+
+
+
+INSERT INTO t1 values(2);
+
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR signal.group_replication_wait_on_observer_trans_waiting";
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.group_replication_wait_on_observer_trans_continue";
+SET @@GLOBAL.DEBUG= '-d,group_replication_wait_on_observer_trans';
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

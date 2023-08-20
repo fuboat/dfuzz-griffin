@@ -1,0 +1,262 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DELETE FROM mysql.user WHERE User LIKE 'mysqltest_%';
+DELETE FROM mysql.db WHERE User LIKE 'mysqltest_%';
+DELETE FROM mysql.tables_priv WHERE User LIKE 'mysqltest_%';
+DELETE FROM mysql.columns_priv WHERE User LIKE 'mysqltest_%';
+FLUSH PRIVILEGES;
+
+
+DROP DATABASE IF EXISTS mysqltest_db1;
+
+
+CREATE DATABASE mysqltest_db1;
+
+CREATE USER mysqltest_dfn@localhost;
+CREATE USER mysqltest_inv@localhost;
+
+GRANT CREATE, TRIGGER ON mysqltest_db1.* TO mysqltest_dfn@localhost;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(num_value INT);
+CREATE TABLE t2(user_str TEXT);
+
+CREATE TRIGGER wl2818_trg1 BEFORE INSERT ON t1 FOR EACH ROW INSERT INTO t2 VALUES(CURRENT_USER());
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE patch (a blob);
+let $MYSQLD_DATADIR = `select @@datadir`;
+eval LOAD DATA LOCAL INFILE '$MYSQLD_DATADIR/mysqltest_db1/t1.TRG' INTO TABLE patch;
+
+
+eval SELECT SUBSTRING_INDEX(a,'definers=',1) INTO OUTFILE
+ '$MYSQLD_DATADIR/mysqltest_db1/t1.TRG' 
+FROM patch;
+DROP TABLE patch;
+
+
+
+
+
+
+
+
+
+CREATE TRIGGER wl2818_trg2 AFTER INSERT ON t1
+  FOR EACH ROW
+    INSERT INTO t2 VALUES(CURRENT_USER());
+
+
+
+SELECT trigger_name, definer FROM INFORMATION_SCHEMA.TRIGGERS ORDER BY trigger_name;
+
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.TRIGGERS ORDER BY trigger_name;
+
+
+DROP TRIGGER wl2818_trg1;
+DROP TRIGGER wl2818_trg2;
+disconnect wl2818_definer_con;
+connection default;
+use mysqltest_db1;
+DROP TABLE t1;
+DROP TABLE t2;
+DROP USER mysqltest_dfn@localhost;
+DROP USER mysqltest_inv@localhost;
+DROP DATABASE mysqltest_db1;
+USE test;
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR=`SELECT @@datadir`;
+
+
+DROP TABLE IF EXISTS t1, t2, t3;
+
+
+CREATE TABLE t1 ( a INT );
+CREATE TABLE t2 ( a INT );
+CREATE TABLE t3 ( a INT );
+INSERT INTO t1 VALUES (1), (2), (3);
+INSERT INTO t2 VALUES (1), (2), (3);
+INSERT INTO t3 VALUES (1), (2), (3);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TYPE=TRIGGERNAME
+trigger_table=t1
+EOF
+
+
+TYPE=TRIGGERNAME
+trigger_table=t1
+EOF
+
+
+TYPE=TRIGGERNAME
+trigger_table=t1
+EOF
+
+
+TYPE=TRIGGERNAME
+trigger_table=t1
+EOF
+
+
+TYPE=TRIGGERNAME
+trigger_table=t1
+EOF
+
+
+TYPE=TRIGGERS
+triggers='CREATE DEFINER=`root`@`localhost` TRIGGER tr11 BEFORE INSERT ON t1 FOR EACH ROW DELETE FROM t3' 'CREATE DEFINER=`root`@`localhost` TRIGGER tr12 AFTER INSERT ON t1 FOR EACH ROW DELETE FROM t3' 'CREATE DEFINER=`root`@`localhost` TRIGGER tr13 BEFORE DELETE ON t1 FOR EACH ROW DELETE FROM t1 a USING t1 a' 'CREATE DEFINER=`root`@`localhost` TRIGGER tr14 AFTER DELETE ON t1 FOR EACH ROW DELETE FROM non_existing_table' 'CREATE DEFINER=`root`@`localhost` TRIGGER tr15 BEFORE UPDATE ON t1 FOR EACH ROW DELETE FROM non_existing_table a USING non_existing_table a'
+sql_modes=0 0 0 0 0
+definers='root@localhost' 'root@localhost' 'root@localhost' 'root@localhost' 'root@localhost'
+EOF
+
+
+TYPE=TRIGGERS
+triggers='Not allowed syntax here, and trigger name cant be extracted either.'
+sql_modes=0
+definers='root@localhost'
+EOF
+
+FLUSH TABLE t1;
+FLUSH TABLE t2;
+
+
+
+
+
+
+
+CREATE DEFINER=`root`@`localhost` TRIGGER tr11 BEFORE INSERT ON t1 FOR EACH ROW SET @a=1;
+CREATE DEFINER=`root`@`localhost` TRIGGER tr12 AFTER INSERT ON t1 FOR EACH ROW SET @a=1;
+CREATE DEFINER=`root`@`localhost` TRIGGER tr13 BEFORE DELETE ON t1 FOR EACH ROW SET @a=1;
+CREATE DEFINER=`root`@`localhost` TRIGGER tr14 AFTER DELETE ON t1 FOR EACH ROW SET @a=1;
+CREATE DEFINER=`root`@`localhost` TRIGGER tr15 BEFORE UPDATE ON t1 FOR EACH ROW SET @a=1;
+
+SET SESSION debug= '+d,skip_dd_table_access_check';
+UPDATE mysql.triggers SET action_statement = 'DELETE FROM t1 a USING t1 a',
+  action_statement_utf8 = 'DELETE FROM t1 a USING t1 a'
+  WHERE name = 'tr13';
+UPDATE mysql.triggers SET action_statement = 'DELETE FROM non_existing_table',
+  action_statement_utf8 = 'DELETE FROM non_existing_table'
+  WHERE name = 'tr14';
+UPDATE mysql.triggers SET action_statement = 'DELETE FROM non_existing_table a USING non_existing_table a',
+  action_statement_utf8= 'DELETE FROM non_existing_table a USING non_existing_table a'
+  WHERE name = 'tr15';
+COMMIT;
+
+SHOW TRIGGERS;
+SET SESSION debug= '-d,skip_dd_table_access_check';
+
+
+
+
+
+
+
+CREATE TRIGGER tr16 AFTER UPDATE ON t1 FOR EACH ROW INSERT INTO t1 VALUES (1);
+
+SHOW TRIGGERS;
+
+INSERT INTO t1 VALUES (1);
+
+DELETE FROM t1;
+
+UPDATE t1 SET a = 1 WHERE a = 1;
+SELECT * FROM t1;
+
+SHOW TRIGGERS;
+
+DROP TRIGGER tr13;
+
+
+INSERT INTO t1 VALUES (1);
+
+DELETE FROM t1;
+
+UPDATE t1 SET a = 1 WHERE a = 1;
+
+DROP TRIGGER tr11;
+DROP TRIGGER tr12;
+DROP TRIGGER tr14;
+DROP TRIGGER tr15;
+
+
+SHOW TRIGGERS;
+
+DROP TABLE t1;
+DROP TABLE t2;
+DROP TABLE t3;

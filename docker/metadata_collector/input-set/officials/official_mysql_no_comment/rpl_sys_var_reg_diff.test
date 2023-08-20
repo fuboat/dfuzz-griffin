@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+call mtr.add_suppression("duplicate variable name");
+
+INSTALL COMPONENT "file://component_test_sys_var_service";
+
+SELECT VARIABLE_NAME, MIN_VALUE, MAX_VALUE FROM performance_schema.variables_info
+       WHERE VARIABLE_NAME LIKE '%component%'
+       ORDER BY VARIABLE_NAME;
+
+
+SELECT @@test_component.int_sys_var;
+SELECT @@global.test_component.int_sys_var;
+SELECT @@global.test_component.bool_sys_var;
+SELECT @@test_component.int_sys_var, @@test_component.bool_sys_var;
+
+SET test_component.bool_sys_var=1;
+SET GLOBAL test_component.int_sys_var=7;
+
+
+SET GLOBAL test_component.int_sys_var=1234567;
+SELECT @@test_component.int_sys_var;
+
+
+SET GLOBAL test_component.int_sys_var=-1;
+SELECT @@test_component.int_sys_var;
+
+SET GLOBAL test_component.int_sys_var=1.25;
+
+SET GLOBAL test_component.int_sys_var="hello";
+SET GLOBAL test_component.int_sys_var=123, test_component.bool_sys_var=0;
+SELECT @@test_component.int_sys_var, @@test_component.bool_sys_var;
+
+SET SESSION test_component.int_sys_var=123;
+
+
+SELECT @@test_component.enum_sys_var;
+SET GLOBAL test_component.enum_sys_var="LOW";
+SELECT @@test_component.enum_sys_var;
+
+
+SELECT @@test_component.str_sys_var;
+SET GLOBAL test_component.str_sys_var="dictionary.txt";
+SELECT @@test_component.str_sys_var;
+SET GLOBAL test_component.str_sys_var=default;
+SELECT @@test_component.str_sys_var;
+
+
+SELECT @@test_component.uint_sys_var;
+SET GLOBAL test_component.uint_sys_var=12345678;
+SELECT @@test_component.uint_sys_var;
+SET GLOBAL test_component.uint_sys_var=default;
+SELECT @@test_component.uint_sys_var;
+
+
+SELECT @@test_component.long_sys_var;
+SET GLOBAL test_component.long_sys_var=1234567890;
+SELECT @@test_component.long_sys_var;
+SET GLOBAL test_component.long_sys_var=default;
+SELECT @@test_component.long_sys_var;
+
+
+SELECT @@test_component.ulong_sys_var;
+SET GLOBAL test_component.ulong_sys_var=1234567890;
+SELECT @@test_component.ulong_sys_var;
+SET GLOBAL test_component.ulong_sys_var=default;
+SELECT @@test_component.ulong_sys_var;
+
+
+SELECT @@test_component.longlong_sys_var;
+SET GLOBAL test_component.longlong_sys_var=1234567890;
+SELECT @@test_component.longlong_sys_var;
+SET GLOBAL test_component.longlong_sys_var=default;
+SELECT @@test_component.longlong_sys_var;
+
+
+SELECT @@test_component.ulonglong_sys_var;
+SET GLOBAL test_component.ulonglong_sys_var=1234567890;
+SELECT @@test_component.ulonglong_sys_var;
+SET GLOBAL test_component.ulonglong_sys_var=default;
+SELECT @@test_component.ulonglong_sys_var;
+
+
+SET PERSIST test_component.int_sys_var=7;
+SELECT @@test_component.int_sys_var;
+SELECT * FROM performance_schema.persisted_variables;
+RESET PERSIST `test_component.int_sys_var`;
+SELECT * FROM performance_schema.persisted_variables;
+
+
+sync_slave_with_master;
+
+
+connection slave;
+INSTALL COMPONENT "file://component_test_sys_var_service_str";
+
+SELECT VARIABLE_NAME, MIN_VALUE, MAX_VALUE FROM performance_schema.variables_info
+       WHERE VARIABLE_NAME LIKE '%component%'
+       ORDER BY VARIABLE_NAME;
+
+
+SET GLOBAL test_component_int.int_sys_var=7;
+SET GLOBAL test_component_str.str_sys_var="salve.txt";
+
+SELECT @@test_component_int.int_sys_var;
+SELECT @@test_component_str.str_sys_var;
+
+UNINSTALL COMPONENT "file://component_test_sys_var_service_str";
+
+
+connection master;
+UNINSTALL COMPONENT "file://component_test_sys_var_service";
+
+sync_slave_with_master;
+

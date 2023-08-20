@@ -1,0 +1,170 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let GREP_START=`SELECT DATE_FORMAT(CONVERT_TZ(SYSDATE(6),'SYSTEM','UTC'),'%Y%m%d%H%i%s%f');`;
+
+SET @orig_log_error_verbosity= @@GLOBAL.log_error_verbosity;
+SET @@global.log_error_verbosity=3;
+
+let $log_error_= `SELECT @@GLOBAL.log_error`;
+if($log_error_ == "stderr")
+{
+  let $log_error_ = $MYSQLTEST_VARDIR/log/mysqld.1.err;
+}
+FLUSH LOGS;
+
+
+
+SET @@session.debug="+d,parser_stmt_to_error_log";
+
+
+
+SET @@session.debug="+d,log_error_normalize";
+
+SELECT @@global.log_error_services;
+
+
+
+
+
+
+SELECT "*** SWITCHING ERROR LOG TO JSON ***";
+INSTALL COMPONENT "file://component_log_sink_json";
+SET @@global.log_error_services="log_filter_internal; log_sink_json;";
+
+
+
+SET @@global.log_error_services=";log_sink_internal";
+SHOW WARNINGS;
+
+
+
+SET @@global.log_error_services="log_sink_internal; log_filter_internal";
+SHOW WARNINGS;
+
+
+
+SET @@global.log_error_services="log_filter_internal;,log_sink_internal";
+SHOW WARNINGS;
+
+
+
+SET @@global.log_error_services="log_filter_internal log_sink_internal";
+SHOW WARNINGS;
+
+
+
+
+replace_regex /(.* ').*\\(comp.*)\..*\' \(errno: .*/\1\2'/ /(.* ').*\/(comp.*)\..*\' \(errno: .*/\1\2'/;
+
+SET @@global.log_error_services="azundris";
+replace_regex /(.* ').*\\(comp.*)\..*\' \(errno: .*/\1\2'/ /(.* ').*\/(comp.*)\..*\' \(errno: .*/\1\2'/;
+SHOW WARNINGS;
+
+
+
+replace_regex /(.* ').*\\(comp.*)\..*\' \(errno: .*/\1\2'/ /(.* ').*\/(comp.*)\..*\' \(errno: .*/\1\2'/;
+
+SET @@global.log_error_services="log_sink_buffer";
+replace_regex /(.* ').*\\(comp.*)\..*\' \(errno: .*/\1\2'/ /(.* ').*\/(comp.*)\..*\' \(errno: .*/\1\2'/;
+SHOW WARNINGS;
+
+SELECT "logging as JSON";
+SET @@global.log_error_services="log_filter_internal, log_sink_internal,";
+UNINSTALL COMPONENT "file://component_log_sink_json";
+
+
+SELECT "*** SWITCHING ERROR LOG TO TRAD AND JSON ***";
+INSTALL COMPONENT "file://component_log_sink_json";
+SET @@global.log_error_services="log_filter_internal, log_sink_internal, log_sink_json";
+SELECT "logging as traditional MySQL error log and as JSON";
+SET @@global.log_error_services="log_filter_internal; log_sink_internal";
+UNINSTALL COMPONENT "file://component_log_sink_json";
+
+
+
+
+SELECT "*** TRYING TO LOG THINGS FROM EXTERNAL SERVICE ***";
+
+INSTALL COMPONENT "file://component_log_sink_json";
+INSTALL COMPONENT "file://component_log_sink_test";
+SET @@global.log_error_services="log_filter_internal; log_sink_test; log_sink_json";
+SELECT "logging as traditional MySQL error log and as JSON";
+
+
+
+SET @@global.log_error_filter_rules= DEFAULT;
+
+FLUSH ERROR LOGS;
+
+
+UNINSTALL COMPONENT "file://component_log_sink_test";
+
+SET @@global.log_error_services="log_filter_internal; log_sink_internal";
+
+UNINSTALL COMPONENT "file://component_log_sink_test";
+UNINSTALL COMPONENT "file://component_log_sink_json";
+
+
+
+
+SET @@session.debug="-d,parser_stmt_to_error_log";
+SET @@session.debug="-d,log_error_normalize";
+SET @@global.log_error_verbosity= @orig_log_error_verbosity;
+
+
+
+FLUSH ERROR LOGS;
+
+
+
+
+
+
+
+
+let GREP_FILE=$log_error_;
+
+perl;
+   use strict;
+   use File::stat;
+   my $file= $ENV{'GREP_FILE'} or die("grep file not set");
+   my $pattern="^20";
+   my $stime= $ENV{'GREP_START'};
+
+   open(FILE, "$file") or die("Unable to open $file: $!");
+   while (<FILE>) {
+     my $line = $_;
+     my $ts = 0;
+
+     if ($stime == 0) {
+       print "$line";
+     }
+     elsif (($line =~ /$pattern/) and not ($line =~ /redo log/)) {
+       $line =~ /([0-9][0-9][0-9][0-9])-([0-9][0-9])-([0-9][0-9])T([0-9][0-9]):([0-9][0-9]):([0-9][0-9])\.([0-9][0-9][0-9][0-9][0-9][0-9])[-+Z][0-9:]* *[0-9]* *?(\[.*)/;
+       $ts=$1.$2.$3.$4.$5.$6.$7;
+       if ($ts >= $stime) {
+         $stime= 0;
+       }
+     }
+   }
+   close(FILE);
+EOF
+
+
+
+
+

@@ -1,0 +1,751 @@
+
+
+
+
+
+source include/have_binlog_format_mixed.inc;
+
+
+source include/master-slave.inc;
+
+
+
+
+drop database if exists mysqltest1;
+
+create database mysqltest1;
+use mysqltest1;
+eval create table t1 (a varchar(100)) engine=$DEFAULT_ENGINE;
+sync_slave_with_master;
+use mysqltest1;
+
+
+
+
+
+
+connection master;
+
+delimiter |;
+
+
+
+
+
+
+create procedure foo()
+begin
+  declare b int;
+  set b = 8;
+  insert into t1 values (b);
+  insert into t1 values (unix_timestamp());
+end|
+delimiter ;|
+
+
+
+
+
+select * from information_schema.routines where routine_schema='mysqltest1' and routine_name='foo';
+sync_slave_with_master;
+
+
+
+
+select * from information_schema.routines where routine_schema='mysqltest1' and routine_name='foo';
+
+connection master;
+
+set timestamp=1000000000;
+call foo();
+select * from t1;
+sync_slave_with_master;
+select * from t1;
+
+
+
+connection master;
+delete from t1;
+create procedure foo2()
+  select * from mysqltest1.t1;
+call foo2();
+
+
+alter procedure foo2 contains sql;
+
+
+set timestamp = DEFAULT;
+
+
+
+drop table t1;
+eval create table t1 (a int) engine=$DEFAULT_ENGINE;
+create table t2 like t1;
+
+create procedure foo3()
+  deterministic
+  insert into t1 values (15);
+
+
+create user "zedjzlcsjhd"@127.0.0.1;
+grant CREATE ROUTINE, EXECUTE on mysqltest1.* to "zedjzlcsjhd"@127.0.0.1;
+grant SELECT on mysqltest1.t1 to "zedjzlcsjhd"@127.0.0.1;
+grant SELECT, INSERT on mysqltest1.t2 to "zedjzlcsjhd"@127.0.0.1;
+
+
+
+
+
+
+
+SELECT 1;
+
+connect (con1,127.0.0.1,zedjzlcsjhd,,mysqltest1,$MASTER_MYPORT,);
+connection con1;
+
+
+delimiter |;
+create procedure foo4()
+  deterministic
+  begin
+  insert into t2 values(3);
+  insert into t1 values (5);
+  end|
+
+delimiter ;|
+
+
+
+
+call foo4(); 
+
+connection master;
+call foo3(); 
+show warnings;
+
+
+call foo4(); 
+
+
+alter procedure foo4 sql security invoker;
+call foo4(); 
+show warnings;
+
+
+
+
+select * from t1;
+select * from t2;
+sync_slave_with_master;
+select * from t1;
+select * from t2;
+
+
+connection master;
+delete from t2;
+alter table t2 add unique (a);
+
+drop procedure foo4;
+delimiter |;
+create procedure foo4()
+  deterministic
+  begin
+  insert into t2 values(20),(20);
+  end|
+
+delimiter ;|
+
+
+call foo4();
+show warnings;
+
+select * from t2;
+sync_slave_with_master;
+
+select * from t2;
+
+
+
+
+
+select * from information_schema.routines where routine_schema='mysqltest1' and routine_name='foo4';
+connection master;
+drop procedure foo4;
+select * from information_schema.routines where routine_schema='mysqltest1' and routine_name='foo4';
+sync_slave_with_master;
+select * from information_schema.routines where routine_schema='mysqltest1' and routine_name='foo4';
+
+
+
+connection master;
+drop procedure foo;
+drop procedure foo2;
+drop procedure foo3;
+
+delimiter |;
+
+
+create function fn1(x int)
+       returns int
+begin
+       insert into t1 values (x);
+       return x+2;
+end|
+create function fn1(x int)
+       returns int
+       deterministic
+begin
+       insert into t1 values (x);
+       return x+2;
+end|
+
+delimiter ;|
+delete t1,t2 from t1,t2;
+select fn1(20);
+insert into t2 values(fn1(21));
+select * from t1;
+select * from t2;
+sync_slave_with_master;
+select * from t1;
+select * from t2;
+
+connection master;
+delimiter |;
+
+drop function fn1;
+
+create function fn1()
+       returns int
+       no sql
+begin
+       return unix_timestamp();
+end|
+
+delimiter ;|
+
+
+alter function fn1 contains sql;
+
+delete from t1;
+set timestamp=1000000000;
+insert into t1 values(fn1()); 
+
+connection con1;
+
+delimiter |;
+
+
+create function fn2()
+       returns int
+       no sql
+begin
+       return unix_timestamp();
+end|
+delimiter ;|
+connection master;
+set @old_log_bin_trust_function_creators= @@global.log_bin_trust_function_creators;
+set global log_bin_trust_function_creators=0;
+set global log_bin_trust_function_creators=1;
+
+connection slave;
+set @old_log_bin_trust_function_creators= @@global.log_bin_trust_function_creators;
+set global log_bin_trust_function_creators=1;
+
+connection con1;
+
+delimiter |;
+create function fn2()
+       returns int
+       no sql
+begin
+       return unix_timestamp();
+end|
+delimiter ;|
+
+connection master;
+
+
+
+
+
+delimiter |;
+create function fn3()
+       returns int
+       not deterministic
+       reads sql data
+begin
+  return 0;
+end|
+delimiter ;|
+
+select fn3();
+
+
+select * from information_schema.routines where routine_schema='mysqltest1';
+select * from t1;
+
+sync_slave_with_master;
+use mysqltest1;
+select * from t1;
+
+
+select * from information_schema.routines where routine_schema='mysqltest1';
+
+
+connection master;
+delete from t2;
+SET sql_mode = 'NO_ENGINE_SUBSTITUTION';
+alter table t2 add unique (a);
+SET sql_mode = default;
+drop function fn1;
+
+delimiter |;
+create function fn1(x int)
+       returns int
+begin
+  insert into t2 values(x),(x);
+  return 10;
+end|
+
+delimiter ;|
+
+
+do fn1(100);
+
+
+select fn1(20);
+
+select * from t2;
+sync_slave_with_master;
+
+
+select * from t2;
+
+
+
+connection con1;
+
+
+
+create trigger trg before insert on t1 for each row set new.a= 10;
+
+connection master;
+delete from t1;
+
+
+
+
+
+create trigger trg before insert on t1 for each row set new.a= 10;
+insert into t1 values (1);
+select * from t1;
+sync_slave_with_master;
+select * from t1;
+
+connection master;
+delete from t1;
+drop trigger trg;
+insert into t1 values (1);
+select * from t1;
+sync_slave_with_master;
+select * from t1;
+
+
+
+
+
+
+
+
+
+connection master;
+create procedure foo()
+  not deterministic
+  reads sql data
+  select * from t1;
+sync_slave_with_master;
+
+call foo();
+connection master;
+drop procedure foo;
+sync_slave_with_master;
+
+
+
+connection master;
+drop function fn1;
+drop database mysqltest1;
+drop user "zedjzlcsjhd"@127.0.0.1;
+use test;
+sync_slave_with_master;
+use test;
+
+
+
+
+
+connection master;
+
+drop function if exists f1;
+
+delimiter |;
+create function f1() returns int reads sql data
+begin
+  declare var integer;
+  declare c cursor for select a from v1;
+  open c;
+  fetch c into var;
+  close c;
+  return var;
+end|
+delimiter ;|
+create view v1 as select 1 as a;
+eval create table t1 (a int) engine=$DEFAULT_ENGINE;
+insert into t1 (a) values (f1());
+select * from t1;
+drop view v1;
+drop function f1;
+sync_slave_with_master;
+connection slave;
+select * from t1;
+
+
+
+
+
+
+
+
+connection master;
+
+
+DROP PROCEDURE IF EXISTS p1;
+DROP TABLE IF EXISTS t1;
+
+
+
+
+eval CREATE TABLE t1(col VARCHAR(10)) engine=$DEFAULT_ENGINE;
+
+CREATE PROCEDURE p1(arg VARCHAR(10))
+  INSERT INTO t1 VALUES(arg);
+
+CALL p1('test');
+
+SELECT * FROM t1;
+
+sync_slave_with_master;
+SELECT * FROM t1;
+
+
+connection master;
+DROP PROCEDURE p1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP PROCEDURE IF EXISTS p1;
+DROP FUNCTION IF EXISTS f1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;
+
+;
+
+
+
+
+SHOW CREATE PROCEDURE p1;
+SHOW CREATE FUNCTION f1;
+
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE PROCEDURE p1;
+SHOW CREATE FUNCTION f1;
+
+
+
+
+
+
+
+
+
+
+DROP PROCEDURE p1;
+DROP FUNCTION f1;
+
+
+
+
+
+
+connection master;
+drop table t1;
+sync_slave_with_master;
+
+
+
+
+
+connection master;
+
+drop database if exists mysqltest;
+drop database if exists mysqltest2;
+
+create database mysqltest;
+create database mysqltest2;
+use mysqltest2;
+eval create table t ( t integer ) engine=$DEFAULT_ENGINE;
+create procedure mysqltest.test() begin end;
+insert into t values ( 1 );
+
+create procedure `\\`.test() begin end;
+
+
+
+
+
+
+connection master;
+delimiter |;
+create function f1 () returns int
+begin
+  insert into t values (1);
+  return 0;
+end|
+delimiter ;|
+sync_slave_with_master;
+
+connection master;
+use mysqltest;
+set @a:= mysqltest2.f1();
+sync_slave_with_master;
+connection master;
+
+
+
+
+
+
+
+
+
+
+connection slave;
+set @@global.log_bin_trust_function_creators= @old_log_bin_trust_function_creators;
+connection master;
+set @@global.log_bin_trust_function_creators= @old_log_bin_trust_function_creators;
+
+
+drop database mysqltest;
+drop database mysqltest2;
+sync_slave_with_master;
+
+
+
+
+connection master;
+use test;
+delimiter |;
+
+
+begin
+	select 1;
+end|
+
+use mysql|
+create procedure test.` mysqltestbug36570_p2`()`label`:
+begin
+	select a;
+end|
+
+
+	returns int
+	
+begin
+	return 3;
+end|
+use test|
+
+delimiter ;|
+
+
+show procedure status like '%mysqltestbug36570%';
+show create procedure ` mysqltestbug36570_p2`;
+
+sync_slave_with_master;
+connection slave;
+
+
+show procedure status like '%mysqltestbug36570%';
+show create procedure ` mysqltestbug36570_p2`;
+call ` mysqltestbug36570_p2`(42);
+
+
+show function status like '%mysqltestbug36570%';
+
+connection master;
+flush logs;
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+use test;
+drop procedure mysqltestbug36570_p1;
+drop procedure ` mysqltestbug36570_p2`;
+drop function mysqltestbug36570_f1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection default;
+
+drop table if exists t1, t2;
+drop function if exists t1;
+
+eval create table t1 (a int) engine=$DEFAULT_ENGINE;
+eval create table t2 (a int) engine=$DEFAULT_ENGINE as select 1 as a;
+create function f1() returns int deterministic return (select max(a) from t2);
+lock table t2 write;
+
+connection master;
+
+
+connection master1;
+
+let $wait_condition=select count(*)=1 from information_schema.processlist
+where state='Waiting for table metadata lock' and
+      info='insert into t1 (a) values (f1())';
+
+
+
+
+connection default;
+
+let $wait_condition=select count(*)=1 from information_schema.processlist
+where state='Waiting for stored function metadata lock' and info='drop function f1';
+
+
+unlock tables;
+
+connection master;
+
+
+
+connection master1;
+
+
+
+connection master;
+select * from t1;
+sync_slave_with_master;
+connection slave;
+select * from  t1;
+
+connection master;
+drop table t1, t2;
+
+drop function f1;
+
+
+
+
+
+
+
+eval create table t1 (c1 int) engine=$DEFAULT_ENGINE;
+insert into t1 (c1) values
+(1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+
+create procedure p1(p1 integer)
+  delete from t1 limit p1; 
+
+set @save_binlog_format=@@session.binlog_format;
+set @@session.binlog_format=STATEMENT;
+
+
+call p1(NULL);
+call p1(0);
+call p1(1);
+call p1(2);
+call p1(3);
+
+
+select * from t1;
+sync_slave_with_master;
+connection slave;
+select * from t1;
+connection master;
+
+call p1(-1);
+
+select * from t1;
+sync_slave_with_master;
+connection slave;
+select * from t1;
+connection master;
+
+
+set @@session.binlog_format=@save_binlog_format;
+drop table t1;
+drop procedure p1;
+
+
+
+
+
+sync_slave_with_master;
+

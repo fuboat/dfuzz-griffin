@@ -1,0 +1,284 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+echo 
+quiet;
+noquery_result;
+callmacro Assert_select0	1	SELECT VARIABLE_VALUE %OP% %VAL% FROM performance_schema.session_status WHERE VARIABLE_NAME LIKE '%VNAME%';
+noquiet;
+query_result;
+
+
+
+quiet;
+noquery_result;
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "compression"
+      value {
+        type: OBJECT
+        obj {
+          fld {
+            key: "%KEY1%"
+            value {
+              type: SCALAR
+              scalar {
+                type: V_STRING
+                v_string {
+                  value: "%VALUE1%"
+                }
+              }
+            }
+          }
+          fld {
+            key: "%KEY2%"
+            value {
+              type: SCALAR
+              scalar {
+                type: V_SINT
+                v_signed_int: %VALUE2%
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+noquiet;
+query_result;
+
+
+
+quiet;
+noquery_result;
+
+
+
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "compression"
+      value {
+        type: OBJECT
+        obj {
+          fld {
+            key: "%KEY1%"
+            value {
+              type: SCALAR
+              scalar {
+                type: V_STRING
+                v_string {
+                  value: "%VALUE1%"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+noquiet;
+query_result;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+newsession s1.1	-;
+callmacro Verify_its_xprotocol_connection;
+callmacro Set_commpresion_capabilities_1	algorithm	lz4_message	Mysqlx.Ok;
+callmacro Set_commpresion_capabilities_1	algorithm	deflate_stream	Mysqlx.Ok;
+enable_compression deflate_stream;
+login x_root;
+
+
+SELECT 1;
+
+callmacro Assert_session_status_is	Mysqlx_bytes_sent_compressed_payload	>	0;
+callmacro Assert_session_status_is	Mysqlx_bytes_received_compressed_payload	=	0;
+
+
+
+
+
+newsession s1.2	-;
+callmacro Verify_its_xprotocol_connection;
+callmacro Set_commpresion_capabilities_1	algorithm	lz4_message	Mysqlx.Ok;
+callmacro Set_commpresion_capabilities_1	algorithm	deflate_stream	Mysqlx.Ok;
+enable_compression deflate_stream;
+login x_root;
+
+Mysqlx.Sql.StmtExecute {
+ stmt: "SELECT 1;"
+}
+
+recvresult;
+
+callmacro Assert_session_status_is	Mysqlx_bytes_received_compressed_payload	>	0;
+
+
+
+
+
+newsession s1.3	-;
+callmacro Verify_its_xprotocol_connection;
+callmacro Set_commpresion_capabilities_2	algorithm	lz4_message	server_combine_mixed_messages	1	Mysqlx.Ok;
+callmacro Set_commpresion_capabilities_2	algorithm	lz4_message	server_combine_mixed_messages	0	Mysqlx.Ok;
+enable_compression lz4_message;
+login x_root;
+stmtsql SELECT 1,2,3;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+callmacro Assert_session_status_is	Mysqlx_bytes_sent_compressed_payload	>	0;
+callmacro Assert_session_status_is	Mysqlx_bytes_received_compressed_payload	=	0;
+
+Mysqlx.Sql.StmtExecute {
+ stmt: "SELECT 1;"
+}
+
+recvresult;
+
+
+
+
+
+newsession s1.4	-;
+callmacro Verify_its_xprotocol_connection;
+callmacro Set_commpresion_capabilities_2	algorithm	lz4_message	server_max_combine_messages	10	Mysqlx.Ok;
+callmacro Set_commpresion_capabilities_2	algorithm	lz4_message	server_max_combine_messages	3	Mysqlx.Ok;
+enable_compression lz4_message;
+login x_root;
+stmtsql SELECT 1,2,3;
+
+callmacro Assert_frame	COMPRESSION;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+Mysqlx.Sql.StmtExecute {
+ stmt: "SELECT 1;"
+}
+
+recvresult;
+callmacro Assert_session_status_is	Mysqlx_bytes_received_compressed_payload	>	0;
+
+
+
+
+
+
+newsession s1.5	-;
+callmacro Verify_its_xprotocol_connection;
+callmacro Set_commpresion_capabilities_2	algorithm	lz4_message	server_max_combine_messages	1	Mysqlx.Ok;
+callmacro Set_commpresion_capabilities_2	algorithm	lz4_message	server_combine_mixed_messages	1	Mysqlx.Ok;
+enable_compression lz4_message;
+login x_root;
+stmtsql SELECT 1,2,3;
+
+callmacro Assert_frame	COMPRESSION;
+callmacro Assert_message	Mysqlx.Sql.StmtExecuteOk;
+
+
+Mysqlx.Sql.StmtExecute {
+ stmt: "SELECT 1;"
+}
+
+recvresult;
+callmacro Assert_session_status_is	Mysqlx_bytes_received_compressed_payload	>	0;
+
+
+
+
+
+
+newsession s2.1	-;
+callmacro Verify_its_xprotocol_connection;
+callmacro Set_commpresion_capabilities_1	algorithm	lz4_message	Mysqlx.Ok;
+enable_compression lz4_message;
+
+Mysqlx.Connection.CapabilitiesGet {
+}
+
+recverror ER_X_FRAME_COMPRESSION_DISABLED;
+callmacro Wait_until_disconnect;
+
+
+
+
+
+newsession s2.2	-;
+callmacro Verify_its_xprotocol_connection;
+callmacro Set_commpresion_capabilities_1	algorithm	lz4_message	Mysqlx.Ok;
+enable_compression lz4_message;
+login x_root;
+callmacro Assert_session_status_is	Mysqlx_bytes_sent_compressed_payload	=	0;
+callmacro Assert_session_status_is	Mysqlx_bytes_received_compressed_payload	=	0;
+
+EOF
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+
+
+

@@ -1,0 +1,170 @@
+
+
+
+
+
+let $max_workers= 4;
+
+
+SET @save_replica_parallel_workers= @@replica_parallel_workers;
+SET @save_default_storage_engine=@@global.default_storage_engine;
+SET @@global.default_storage_engine='innodb';
+
+eval SET GLOBAL replica_parallel_workers= $max_workers;
+
+
+
+
+call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+call mtr.add_suppression("Request to stop slave SQL Thread received while applying a group that has non-transactional changes");
+
+
+
+
+
+SET @save_default_storage_engine=@@global.default_storage_engine;
+SET @@global.default_storage_engine='innodb';
+SET @@session.default_storage_engine='innodb';
+
+call mtr.add_suppression('.*Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT.*');
+
+let $i= 10;
+let $slave_status= 0;
+while ($i) {
+  eval CREATE DATABASE test_$i;
+  eval CREATE TABLE test_$i.t1 (a INT NOT NULL PRIMARY KEY, b VARCHAR(20), c BLOB, d INT NOT NULL DEFAULT 0);
+  dec $i;
+}
+
+
+
+
+
+
+
+let $slave_status= 0;
+let $trx= 0;
+let $alter= 0;
+let $i= 200; 
+
+if ($small_test)
+{
+  
+  let $i=50;
+}
+if (`select @@binlog_format like "STATEMENT"`) {
+   
+   let $i=50;
+}
+while ($i) {
+  if (`SELECT 10*RAND() > 8`) {
+    if ($trx) {
+      COMMIT;
+      let $trx= 0;
+    }
+  }  
+  if (`SELECT 10*RAND() > 8`) {
+    if (!$trx) {
+      BEGIN;
+      let $trx= 1;
+    }
+  }  
+  let $db= `SELECT FLOOR(10*RAND())+1`;
+  let $k= 10;
+  while ($k) {
+    eval INSERT INTO test_$k.t1 VALUES ($i, 'test', NULL, 0);
+    dec $k;
+  }
+  let $k= 10;
+  while ($k) {
+    eval UPDATE test_$k.t1 SET d=a WHERE a = FLOOR(1000*RAND());
+    dec $k;
+  }
+  eval DELETE FROM test_$db.t1 WHERE a = FLOOR(1000*RAND());
+  if (`SELECT 10*RAND() > 5`) {
+    eval UPDATE test_$db.t1 SET c=REPEAT('a', 1000) WHERE a < $i;
+  }  
+  if ($trx) {
+    if (`SELECT 10*RAND() > 8`) {
+      let $k= 10;
+      while ($k) {
+
+	
+	
+	
+
+        eval CREATE TABLE test_$k.t0  (a INT NOT NULL PRIMARY KEY, b VARCHAR(20), c BLOB, d INT NOT NULL DEFAULT 0);
+	eval INSERT INTO test_$k.t0 SELECT * FROM test_$k.t1;
+        dec $k;
+      }
+      let $k= 10;
+      while ($k) {
+        eval DROP TABLE test_$k.t1;
+        dec $k;
+      }
+      let $k= 10;
+      while ($k) {
+        eval RENAME TABLE test_$k.t0 TO test_$k.t1 ;
+        dec $k;
+      }
+    }
+ }
+  if (`SELECT 10*RAND() > 9`) {
+    
+    FLUSH LOGS;
+    
+  }
+  if (`SELECT 100*RAND() > 95`) {
+    if ($slave_status) {
+      
+      let $workers= $max_workers;
+      if (`SELECT 10*RAND() > 5`) {
+        let $workers= 0;
+      }
+      eval SET GLOBAL replica_parallel_workers= $workers;
+      START SLAVE;
+      
+      let $slave_status= 0;
+    }
+  }
+  if (`SELECT 100*RAND() > 95`) {
+    if (!$slave_status)
+    {
+      
+      STOP SLAVE;
+      
+      let $slave_status= 1;
+    }
+  }
+  dec $i;
+}
+
+
+
+
+
+
+
+
+
+
+
+let $i= 10;
+while ($i) {
+  eval DROP DATABASE test_$i;
+  dec $i;
+}
+
+SET @@global.default_storage_engine= @save_default_storage_engine;
+
+
+SET @@global.default_storage_engine= @save_default_storage_engine;
+
+SET GLOBAL replica_parallel_workers= @save_replica_parallel_workers;
+
+
+
+
+
+
+

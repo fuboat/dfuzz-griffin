@@ -1,0 +1,83 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION binlog_transaction_compression = ON;
+CREATE TABLE t1(c1 INT PRIMARY KEY, data TEXT(30000));
+CREATE TABLE t2(c1 INT PRIMARY KEY, data TEXT(30000));
+
+RESET MASTER;
+
+BEGIN;
+INSERT INTO t1 VALUES (1, REPEAT ('a', 1000));
+INSERT INTO t2 VALUES (1, REPEAT ('b', 1000));
+COMMIT;
+
+
+
+
+
+
+while ($i < 11)
+{
+  
+  if ($i == 5) { let $evt_expected = Query; }
+  if ($i == 6) { let $evt_expected = Table_map; }
+  if ($i == 7) { let $evt_expected = Write_rows; }
+  if ($i == 8) { let $evt_expected = Table_map; }
+  if ($i == 9) { let $evt_expected = Write_rows; }
+  if ($i == 10) { let $evt_expected = Xid; }
+
+  
+  
+  
+  
+
+  
+}
+
+DROP TABLE IF EXISTS t1, t2;
+
+
+RESET MASTER;
+
+
+
+
+
+
+SET SESSION binlog_transaction_compression = ON;
+CREATE TABLE t1(c1 INT PRIMARY KEY, data TEXT(30000));
+
+BEGIN;
+INSERT INTO t1 VALUES (1, REPEAT ('1', 1000));
+COMMIT;
+
+SET @@binlog_transaction_compression_level_zstd = 10;
+
+BEGIN;
+INSERT INTO t1 VALUES (2, REPEAT ('2', 1000));
+COMMIT;
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+RESET MASTER;

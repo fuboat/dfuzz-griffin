@@ -1,0 +1,529 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Assert_select
+	count
+	1
+	SELECT count(*) as count FROM xtest.xcol WHERE doc->>'$.pupil' LIKE %PATTERN%;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 1
+  stmt: {
+    type: INSERT
+    insert: {
+      collection { name: "xcol" schema: "nonexistent" }
+      data_model: DOCUMENT
+      row {
+        field {
+          type: LITERAL literal {
+            type: V_STRING v_string {
+              value: '{"pupil":"Alice", "pet":"cat"}'
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 1
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 2
+  stmt: {
+    type: INSERT
+    insert: {
+      collection { name: "xcol" schema: "xtest" }
+      data_model: DOCUMENT
+      row {
+        field {
+          type: LITERAL literal {
+            type: V_STRING v_string {
+              value: '{"pupil":"Alice", "pet":"cat"}'
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 2
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 2
+}
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 3
+  stmt: {
+    type: INSERT
+    insert: {
+      collection { name: "xcol" schema: "xtest" }
+      data_model: DOCUMENT
+      row {
+        field {
+          type: PLACEHOLDER position: 0
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: '{"pupil":"Bob", "pet":"dog"}'
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: '{"pupil":"Christina", "pet":"hamster"}'
+      }
+    }
+  }
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: '{"pupil":"Charlie"}'
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 3
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 4
+  stmt: {
+    type: INSERT
+    insert: {
+      collection { name: "xcol" schema: "xtest" }
+      data_model: DOCUMENT
+      row {
+        field {
+          type: PLACEHOLDER position: 0
+        }
+      }
+      row {
+        field {
+          type: PLACEHOLDER position: 1
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 4
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: '{"pupil":"David", "pet":"parot"}'
+      }
+    }
+  }
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: '{"_id":"abc123", "pupil":"Eva", "pet":"fish"}'
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 4
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 5
+  stmt: {
+    type: INSERT
+    insert: {
+      collection { name: "xcol" schema: "xtest" }
+      data_model: DOCUMENT
+      row {
+        field {
+          type: OBJECT object {
+            fld {
+              key: "pupil"
+              value {
+                type: PLACEHOLDER position: 0
+              }
+            }
+            fld {
+              key: "pet"
+              value {
+                type: PLACEHOLDER position: 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 5
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Felix"
+      }
+    }
+  }
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "lizard"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 5
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 6
+  stmt: {
+    type: INSERT
+    insert: {
+      collection { name: "xcol" schema: "xtest" }
+      data_model: DOCUMENT
+      row {
+        field {
+          type: OBJECT object {
+            fld {
+              key: "_id"
+              value {
+                type: PLACEHOLDER position: 0
+              }
+            }
+            fld {
+              key: "pet"
+              value {
+                type: LITERAL literal {type: V_STRING v_string{ value: "dog"}}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 6
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Felix"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 6
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 7
+  stmt: {
+    type: INSERT
+    insert: {
+      collection { name: "xcol" schema: "xtest" }
+      data_model: DOCUMENT
+      upsert: true
+      row {
+        field {
+          type: OBJECT object {
+            fld {
+              key: "type"
+              value {
+                type: PLACEHOLDER position: 0
+              }
+            }
+            fld {
+              key: "_id"
+              value {
+                type: LITERAL literal {type: V_STRING v_string{ value: "animal"}}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 7
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Dog"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 7
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Cat"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 7
+}
+
+
+
+
+EOF
+
+
+CREATE SCHEMA IF NOT EXISTS xtest;
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+
+
+
+
+

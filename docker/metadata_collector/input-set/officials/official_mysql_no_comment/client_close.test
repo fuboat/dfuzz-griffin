@@ -1,0 +1,424 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression('Message of size 4294967040 received, exceeding the limit of 1048576');
+
+call mtr.add_suppression("Plugin \'InnoDB\'");
+
+select sleep(1);
+
+SELECT `user`,`host`,`db`,`command`,`state`,`info` FROM INFORMATION_SCHEMA.PROCESSLIST WHERE `state` != 'cleaning up' ORDER BY user ASC;
+
+
+
+
+
+
+
+
+
+Mysqlx.Connection.Close {
+}
+
+
+
+
+
+
+delimiter //;
+create procedure test.get_stuck()
+begin
+    declare i int;
+    declare x int;
+    set i = 1;
+    while i < 1000 do
+        set i = i + 1;
+        set x = sleep(0.5);
+    end while;
+end//;
+delimiter ;
+
+show global status like 'mysqlx_connections_%';
+
+
+
+
+
+
+
+
+select sleep(%SLEEP%);
+show global status like 'mysqlx_connections_%';
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    stmt: "select sleep(%SLEEP%)"
+}
+
+
+
+
+
+
+
+show global status like 'mysqlx_connections_%';
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    stmt: "show variables"
+}
+
+
+
+
+
+
+show global status like 'mysqlx_connections_%';
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    stmt: "select sleep(%SLEEP%)"
+}
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 1"
+}
+
+
+
+
+
+show global status like 'mysqlx_connections_%';
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 6"
+}
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 1"
+}
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 1"
+}
+
+
+
+
+select sleep(%SLEEP%);
+show global status like 'mysqlx_connections_%';
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 2"
+}
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 3"
+}
+Mysqlx.Connection.Close {
+}
+
+
+
+
+
+
+
+select 4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    stmt: "call test.get_stuck()"
+}
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 1"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select 1;
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Connection.CapabilitiesGet {
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "invalid"
+}
+
+
+
+
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "invalid"
+}
+
+
+
+
+
+
+
+
+
+Mysqlx.Session.AuthenticateStart {
+    mech_name: "MYSQL41"
+}
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 1"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Connection.CapabilitiesGet {
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+stmt:"SELECT %VALUE% as `Column`;"
+namespace: "sql"
+}
+
+Mysqlx.Connection.Close {
+}
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+select sleep(10);
+
+show global status like 'mysqlx_sessions';
+show global status like 'mysqlx_connections_%';
+
+SELECT `user`,`host`,`db`,`command`,`state`,`info` FROM INFORMATION_SCHEMA.PROCESSLIST WHERE `state` != 'cleaning up' ORDER BY user ASC;
+drop procedure test.get_stuck;
+
+
+

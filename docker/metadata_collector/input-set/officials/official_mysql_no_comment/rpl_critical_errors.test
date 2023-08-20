@@ -1,0 +1,69 @@
+
+
+
+
+
+
+
+source include/force_myisam_default.inc;
+source include/have_myisam.inc;
+
+
+
+disable_testcase BUG
+
+
+source include/master-slave.inc;
+
+connection master;
+CREATE TABLE t1 (data LONGBLOB) ENGINE=MYISAM;
+CREATE TABLE t2 (data LONGBLOB) ENGINE=MYISAM;
+
+INSERT INTO t1 (data) VALUES (repeat('a',1024*1024));
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+
+
+connection master;
+send INSERT INTO t2 SELECT * FROM t1;
+
+connection master1;
+
+
+
+let $wait_condition= SELECT COUNT(*) > 1000 FROM t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+KILL QUERY 2;
+
+connection slave;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM t2;
+
+
+enable_testcase;

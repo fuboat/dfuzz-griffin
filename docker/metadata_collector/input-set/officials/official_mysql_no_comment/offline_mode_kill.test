@@ -1,0 +1,139 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @original_offline_mode = @@global.offline_mode;
+
+
+
+
+
+
+create user regular@localhost identified by 'regular';
+grant SYSTEM_VARIABLES_ADMIN on *.* to regular@localhost;
+
+
+
+create user power@localhost identified by 'power';
+grant SYSTEM_USER, SYSTEM_VARIABLES_ADMIN on *.* to power@localhost;
+
+
+
+create user super@localhost identified by 'super';
+grant SYSTEM_VARIABLES_ADMIN, CONNECTION_ADMIN on *.* to super@localhost;
+
+
+
+create user sysadmin@localhost identified by 'sysadmin';
+grant SYSTEM_VARIABLES_ADMIN, CONNECTION_ADMIN, SYSTEM_USER on *.* to sysadmin@localhost;
+
+
+flush privileges;
+
+
+connect (con_power, localhost, power, power, );
+
+
+connect (con_regular, localhost, regular, regular, );
+
+
+connect (con_super, localhost, super, super, );
+
+
+connect (con_sysadmin, localhost, sysadmin, sysadmin, );
+
+
+
+
+
+
+connect (con_super1, localhost, super, super, );
+
+
+connection con_super;
+
+
+SET GLOBAL OFFLINE_MODE=ON;
+
+
+connection con_regular;
+
+SELECT USER();
+
+
+connection con_power;
+SELECT USER();
+
+
+connection con_super;
+SELECT USER();
+
+
+connection con_super1;
+SELECT USER();
+
+
+connection con_sysadmin;
+SELECT USER();
+
+
+
+
+
+
+connection con_super;
+
+
+SET GLOBAL OFFLINE_MODE=OFF;
+
+
+connect (con_regular1, localhost, regular, regular, );
+
+
+connection con_sysadmin;
+
+
+SET GLOBAL OFFLINE_MODE=ON;
+
+
+SELECT USER();
+
+
+connection con_regular1;
+
+SELECT USER();
+
+
+connection con_power;
+
+SELECT USER();
+
+
+connection con_super;
+SELECT USER();
+
+
+
+
+
+connection default;
+disconnect con_super;
+disconnect con_super1;
+disconnect con_regular;
+disconnect con_regular1;
+disconnect con_power;
+disconnect con_sysadmin;
+DROP USER regular@localhost;
+DROP USER power@localhost;
+DROP USER super@localhost;
+DROP USER sysadmin@localhost;
+SET @@global.offline_mode = @original_offline_mode;

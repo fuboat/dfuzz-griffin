@@ -1,0 +1,109 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+
+
+
+
+
+
+
+
+
+CREATE TABLE table1(a int primary key);
+
+INSERT INTO table1 values (1),(2);
+
+
+
+
+
+
+
+
+
+connect(server1_1,localhost,root,,test,$SERVER_MYPORT_1,$SERVER_MYSOCK_1);
+
+
+
+
+
+SET @@GLOBAL.DEBUG='d,transaction_write_set_savepoint_block_before_release';
+
+
+BEGIN;
+INSERT INTO table1 VALUES (3);
+SAVEPOINT s1;
+UPDATE table1 SET a= -1 where a=1;
+SAVEPOINT s2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET GLOBAL group_replication_force_members= "$member2_group_replication_local_address";
+
+
+
+
+
+
+
+let $wait_condition= SELECT COUNT(*)=2 FROM performance_schema.replication_group_members where member_state= "ONLINE";
+
+
+
+
+
+
+
+
+DROP TABLE table1;
+SET @@GLOBAL.DEBUG=@debug_save;
+
+

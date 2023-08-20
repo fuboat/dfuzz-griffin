@@ -1,0 +1,517 @@
+
+
+
+
+
+let $LOG_VERBOSE= `select @@global.log_error_verbosity`;
+SET @@global.log_error_verbosity=3;
+
+
+
+
+
+
+
+DESC performance_schema.error_log;
+
+
+
+
+
+
+
+
+SET @@session.time_zone=@@global.log_timestamps;
+
+
+
+
+SELECT VARIABLE_NAME
+  FROM performance_schema.global_status
+ WHERE VARIABLE_NAME LIKE "Error_log_%";
+
+
+
+SELECT @@global.log_error;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116" ORDER BY logged DESC LIMIT 1;
+
+
+
+
+
+SELECT COUNT(logged)
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116" ORDER BY logged;
+
+
+
+
+SELECT COUNT(*) INTO @count_select
+  FROM performance_schema.error_log
+ WHERE logged>=@startup
+ ORDER BY logged;
+
+SELECT VARIABLE_VALUE INTO @count_status
+  FROM performance_schema.global_status
+ WHERE VARIABLE_NAME LIKE "Error_log_buffered_events";
+
+
+
+SELECT prio,error_code,subsystem,data
+  FROM performance_schema.error_log
+ WHERE data="InnoDB initialization has ended.";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT prio,error_code,subsystem
+  FROM performance_schema.error_log
+ WHERE logged>=@startup
+   AND error_code NOT IN("MY-011243", "MY-011240", "MY-011245", "MY-010931",
+                         "MY-010949", "MY-010747", "MY-013546", "MY-010051",
+                         "MY-011946", "MY-012922", "MY-011810", "MY-012932",
+                         "MY-011952", "MY-011323", "MY-010902", "MY-000000",
+                         "MY-012937", "MY-012366", "MY-000067", "MY-010159",
+                         "MY-013602", "MY-010069", "MY-013595", "MY-010108",
+                         "MY-012363", "MY-011953", "MY-013623", "MY-013711",
+                         "MY-013880", "MY-013881", "MY-013882", "MY-013883",
+                         "MY-013884", "MY-013908", "MY-013930")
+ ORDER BY logged, error_code;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT prio,error_code,subsystem,data
+  FROM performance_schema.error_log
+ WHERE logged>=@startup
+   AND prio!="Note"
+   AND error_code NOT IN("MY-011323", "MY-010075", "MY-010068", "MY-010069",
+                         "MY-010931", "MY-010116", "MY-011810", "MY-000000",
+                         "MY-000067", "MY-010159", "MY-013595", "MY-013602",
+                         "MY-010108", "MY-012363", "MY-013711", "MY-013908",
+                         "MY-013930" )
+ ORDER BY logged;
+
+
+
+
+SELECT COUNT(*)>0
+  FROM performance_schema.error_log
+ WHERE logged>=@startup
+   AND prio NOT IN("System", "Warning", "Error");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@session.time_zone=@@global.log_timestamps;
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116" ORDER BY logged DESC LIMIT 1;
+
+SELECT LEFT(logged,19), error_code, subsystem, data
+  FROM performance_schema.error_log
+ WHERE logged<@startup AND error_code="MY-999999";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@session.time_zone=@@global.log_timestamps;
+
+
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116" ORDER BY logged DESC LIMIT 1;
+
+
+
+
+SELECT logged=@startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116" ORDER BY logged DESC LIMIT 1;
+
+
+
+SELECT prio,error_code,subsystem,JSON_EXTRACT(data,'$.err_symbol')
+  FROM performance_schema.error_log
+ WHERE logged>=@startup
+   AND LEFT(data,1)='{'
+   AND JSON_EXTRACT(data,'$.err_symbol')="ER_STARTING_AS"
+ ORDER BY logged;
+
+
+
+
+
+
+
+
+
+SELECT logged, prio, error_code, subsystem, data
+  FROM performance_schema.error_log
+ WHERE logged<@startup
+   AND JSON_EXTRACT(data,'$.Azundris')="was here"
+ ORDER BY logged;
+
+
+
+SELECT logged>"2020-02-24 12:34:56.123456", prio, error_code, subsystem, data
+  FROM performance_schema.error_log
+ WHERE logged<@startup
+   AND JSON_EXTRACT(data,'$.Azundris')="auto-generate timestamp"
+ ORDER BY logged;
+
+
+
+SET GLOBAL log_error_services= DEFAULT;
+DELETE FROM mysql.component
+      WHERE component_urn="file://component_log_sink_json";
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+ ORDER BY logged DESC LIMIT 1;
+
+
+
+SELECT COUNT(*)=0
+  FROM performance_schema.error_log
+ WHERE logged>=@startup AND prio NOT IN("Error","System");
+
+
+
+
+
+
+
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+ ORDER BY logged DESC LIMIT 1;
+
+
+
+SELECT COUNT(*)=0
+  FROM performance_schema.error_log
+ WHERE logged>=@startup AND prio NOT IN("Warning", "Error", "System");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+ ORDER BY logged DESC LIMIT 1;
+
+
+
+SELECT COUNT(*)=0
+  FROM performance_schema.error_log
+ WHERE logged>=@startup AND prio NOT IN("Error", "System");
+
+
+
+
+
+
+
+
+
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+ ORDER BY logged DESC LIMIT 1;
+
+
+
+SELECT COUNT(*)>0
+  FROM performance_schema.error_log
+ WHERE logged>=@startup AND prio NOT IN("Error", "System");
+
+
+
+
+
+
+
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+ ORDER BY logged DESC LIMIT 1;
+
+
+
+SELECT COUNT(*)>0
+  FROM performance_schema.error_log
+ WHERE logged>=@startup AND prio NOT IN("Note");
+
+
+
+
+
+
+
+
+
+SELECT @@global.log_error_suppression_list;
+
+
+
+SELECT @@global.log_error;
+SELECT error_code
+  FROM performance_schema.error_log
+ WHERE error_code IN("MY-013595","MY-010069","MY-011810","MY-010116")
+   AND prio<>"System";
+
+
+
+
+
+INSTALL COMPONENT "file://component_log_filter_dragnet";
+
+SET PERSIST dragnet.log_error_filter_rules='IF ERR_CODE == ER_SERVER_STARTUP_MSG THEN drop.';
+UNINSTALL COMPONENT "file://component_log_filter_dragnet";
+
+
+
+
+
+
+
+
+SELECT @@global.dragnet.log_error_filter_rules;
+
+
+SELECT COUNT(logged)
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+ ORDER BY logged DESC LIMIT 1;
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+ ORDER BY logged DESC LIMIT 1;
+
+
+SELECT IF(COUNT(*)<>0, "failed: not filtered", "success: filtered")
+  FROM performance_schema.error_log
+ WHERE logged>=@startup AND ERROR_CODE = "MY-010931";
+SELECT *
+  FROM performance_schema.error_log
+ WHERE logged>=@startup AND ERROR_CODE = "MY-010931";
+
+RESET PERSIST `dragnet.log_error_filter_rules`;
+SET @@global.log_error_services=DEFAULT;
+
+
+
+
+SET PERSIST log_error_verbosity=1;
+SET PERSIST log_error_suppression_list="MY-013595,MY-010069,MY-011810,MY-010116";
+SET PERSIST log_error_services="log_filter_internal; log_sink_json";
+
+
+
+
+
+
+SELECT logged INTO @startup
+  FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+ ORDER BY logged DESC LIMIT 1;
+
+
+SELECT COUNT(*)=0 FROM performance_schema.error_log
+ WHERE logged>=@startup AND prio NOT IN("Error","System");
+
+
+SELECT COUNT(*)=0
+  FROM performance_schema.error_log
+ WHERE error_code IN("MY-013595","MY-010069","MY-011810","MY-010116")
+   AND logged>=@startup AND prio<>"System";
+
+
+SELECT prio,error_code,subsystem,JSON_EXTRACT(data,'$.err_symbol')
+  FROM performance_schema.error_log
+ WHERE logged>=@startup
+   AND LEFT(data,1)='{'
+   AND JSON_EXTRACT(data,'$.err_symbol')="ER_STARTING_AS"
+ ORDER BY logged;
+
+RESET PERSIST log_error_verbosity;
+RESET PERSIST log_error_suppression_list;
+RESET PERSIST log_error_services;
+SET @@global.log_error_services=DEFAULT;
+
+
+
+
+
+RENAME TABLE performance_schema.error_log to performance_schema.error_log_new;
+
+
+DROP TABLE IF EXISTS performance_schema.error_log;
+
+
+
+
+
+
+
+
+SET @@global.log_error_suppression_list=DEFAULT;
+eval SET @@global.log_error_verbosity=$LOG_VERBOSE;
+
+
+
+
+
+
+
+
+
+
+

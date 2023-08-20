@@ -1,0 +1,82 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("A group replication applier handler, marked *.*");
+call mtr.add_suppression("Cannot start the group replication applier as *.*");
+call mtr.add_suppression("On shutdown there was a timeout on the group replication applier *.*");
+call mtr.add_suppression("The member is leaving a group without being on one");
+set session sql_log_bin=1;
+
+SET @group_replication_components_stop_timeout_save = @@GLOBAL.group_replication_components_stop_timeout;
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+SET GLOBAL debug= 'd,double_unique_handler';
+
+
+
+
+START GROUP_REPLICATION;
+
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= 'd,applier_thd_timeout';
+
+
+
+STOP GROUP_REPLICATION;
+
+
+
+START GROUP_REPLICATION;
+
+SET DEBUG_SYNC= "now SIGNAL signal.applier_continue";
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+SET GLOBAl group_replication_components_stop_timeout = @group_replication_components_stop_timeout_save;
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save;
+

@@ -1,0 +1,331 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = ON;
+
+CREATE TABLE statements (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  comment VARCHAR(100) NOT NULL,
+  connection INT,
+  statement VARCHAR(1000),
+  gtid_next VARCHAR(100) NOT NULL,
+  gtid_owned VARCHAR(100) NOT NULL,
+  anonymous_count INT NOT NULL,
+  sync_point VARCHAR(100) NOT NULL,
+  error VARCHAR(100) NOT NULL
+) ENGINE = InnoDB;
+
+INSERT INTO statements
+(comment, connection, statement, gtid_next, gtid_owned, anonymous_count,
+ sync_point, error)
+VALUES
+
+
+('Nothing should be owned by default.',
+ 1, '',                              'AUTOMATIC', '',          0,  '',  ''),
+
+('Set gtid_next (automatic->anonymous) acquires ownership.',
+ 1, 'SET GTID_NEXT="ANONYMOUS"',     'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+
+('Implicit commit releases ownership.',
+ 1, 'CREATE TABLE t1 (a INT)',       'ANONYMOUS', '',          0,  '',  ''),
+
+('Implicitly committing statement re-acquires ownership.',
+ 1, 'CREATE TABLE t2 (a INT)',       '',          '',          1,  '->before_execute_sql_command',  ''),
+
+('Implicitly committing statement releases ownership at the end.',
+ 1, '
+
+('Set gtid_next (anonymous->anonymous) acquires ownership.',
+ 1, 'SET GTID_NEXT="ANONYMOUS"',     'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+
+('Nothing special happens with ownership while inside a transaction.',
+ 1, 'BEGIN',                         'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+('',
+ 1, 'INSERT INTO t1 VALUES (1)',     'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+
+('Commit releases ownership.',
+ 1, 'COMMIT',                        'ANONYMOUS', '',          0,  '',  ''),
+
+('Begin acquires ownership.',
+ 1, 'BEGIN',                         'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+
+('Commit releases ownership even if nothing executed.',
+ 1, 'COMMIT',                        'ANONYMOUS', '',          0,  '',  ''),
+
+('Rollback releases ownership.',
+ 1, 'BEGIN',                         'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+
+('',
+ 1, 'ROLLBACK',                      'ANONYMOUS', '',          0,  '',  ''),
+
+('Implicit commit in transaction releases ownership.',
+ 1, 'BEGIN',                         'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+
+('',
+ 1, 'INSERT INTO t1 VALUES (1)',     'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+
+('',
+ 1, 'DROP TABLE t2',                 'ANONYMOUS', '',          0,  '->after_implicit_pre_commit', ''),
+
+('',
+ 1, '
+
+('Autocommit transaction acquires ownership.',
+ 1, 'INSERT INTO t1 VALUES (1)',     '',          '',          1,  '->before_execute_sql_command', ''),
+
+('Autocommit transaction releases ownership at end.',
+ 1, '
+
+('SET does not acquire ownership.',
+ 1, 'SET AUTOCOMMIT = 0',            'ANONYMOUS', '',          0,  '',  ''),
+
+('Non-autocommitted DML acquires ownership.',
+ 1, 'INSERT INTO t1 VALUES (1)',     'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+('',
+ 1, 'INSERT INTO t1 VALUES (1)',     'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+('',
+ 1, 'ROLLBACK',                      'ANONYMOUS', '',          0,  '',  ''),
+
+('Client disconnect releases ownership.',
+ 1, 'BEGIN',                         'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+('',
+ 1, 'reconnect',                     'AUTOMATIC', '',          0,  '',  ''),
+
+('Ongoing_anonymous_transaction_count > 1 when there are concurrent transactions.',
+ 1, 'SET GTID_NEXT="ANONYMOUS"',     'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+('',
+ 2, '',                              'AUTOMATIC', '',          1,  '',  ''),
+('',
+ 2, 'SET GTID_NEXT="ANONYMOUS"',     'ANONYMOUS', 'ANONYMOUS', 2,  '',  ''),
+('',
+ 3, '',                              'AUTOMATIC', '',          2,  '',  ''),
+('',
+ 3, 'SET GTID_NEXT="ANONYMOUS"',     'ANONYMOUS', 'ANONYMOUS', 3,  '',  ''),
+('',
+ 2, 'reconnect',                     'AUTOMATIC', '',          2,  '',  ''),
+('',
+ 1, 'COMMIT',                        'ANONYMOUS', '',          1,  '',  ''),
+('',
+ 3, 'ROLLBACK',                      'ANONYMOUS', '',          0,  '',  ''),
+
+('Set gtid_next (anonymous->automatic) works.',
+ 1, 'SET GTID_NEXT="AUTOMATIC"',     'AUTOMATIC', '',          0,  '',  ''),
+
+('Set gtid_next (automatic->automatic) works.',
+ 1, 'SET GTID_NEXT="AUTOMATIC"',     'AUTOMATIC', '',          0,  '',  ''),
+
+('Can set gtid_mode!=on when Ongoing_anonymous_transaction_count > 0.',
+ 2, 'SET GTID_NEXT="ANONYMOUS"',     'ANONYMOUS', 'ANONYMOUS', 1,  '',  ''),
+('',
+ 1, 'SET GLOBAL GTID_MODE="OFF_PERMISSIVE"','AUTOMATIC', '',   1,  '',  ''),
+('',
+ 1, 'SET GLOBAL GTID_MODE="ON_PERMISSIVE"', 'AUTOMATIC', '',   1,  '',  ''),
+('',
+ 1, 'SET GLOBAL GTID_MODE="ON_PERMISSIVE"', 'AUTOMATIC', '',   1,  '',  ''),
+('',
+ 1, 'SET GLOBAL GTID_MODE="OFF_PERMISSIVE"','AUTOMATIC', '',   1,  '',  ''),
+('',
+ 1, 'SET GLOBAL GTID_MODE="OFF_PERMISSIVE"','AUTOMATIC', '',   1,  '',  ''),
+('',
+ 1, 'SET GLOBAL GTID_MODE="OFF"',    'AUTOMATIC', '',          1,  '',  ''),
+('',
+ 1, 'SET GLOBAL GTID_MODE="OFF"',    'AUTOMATIC', '',          1,  '',  ''),
+('',
+ 2, 'ROLLBACK',                      'ANONYMOUS', '',          0,  '',  '');
+
+
+
+
+
+
+while ($statement_number < $statement_count)
+{
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  if ($comment != '')
+  {
+    
+  }
+  
+
+  
+  
+
+  if ($statement == 'reconnect')
+  {
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+    
+
+    
+  }
+
+  if ($sync_point != '')
+  {
+    
+    
+    
+    if ($sync_point_to != '')
+    {
+      
+      
+      
+      
+    }
+    if ($sync_point_from != '')
+    {
+      
+      
+      
+      
+    }
+  }
+
+  if ($sync_point == '')
+  {
+    if ($statement != '')
+    {
+      
+      
+      
+      
+      
+
+      eval $statement;
+    }
+  }
+
+  
+  
+  
+  if ($CURRENT_CONNECTION == $connection)
+  {
+    
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+  }
+
+  
+  
+  
+
+  
+}
+
+
+SET GTID_NEXT = 'ANONYMOUS';
+
+SET GLOBAL GTID_MODE = 'OFF_PERMISSIVE';
+SET GLOBAL GTID_MODE = 'ON_PERMISSIVE';
+
+
+ROLLBACK;
+
+SET GLOBAL GTID_MODE = 'ON';
+
+SELECT @@GLOBAL.GTID_MODE;
+
+SET GTID_NEXT = 'ANONYMOUS';
+
+
+
+
+SET GLOBAL GTID_MODE = 'ON_PERMISSIVE';
+SET GLOBAL GTID_MODE = 'OFF_PERMISSIVE';
+SET GLOBAL GTID_MODE = 'OFF';
+DROP TABLE statements;
+DROP TABLE t1;
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = OFF;
+
+

@@ -1,0 +1,41 @@
+
+
+
+
+CREATE TABLE not_replicated (col1 INT);
+CREATE TABLE replicated (col1 INT);
+INSERT INTO not_replicated VALUES (1), (2);
+INSERT INTO replicated VALUES (1), (2);
+
+ANALYZE NO_WRITE_TO_BINLOG TABLE not_replicated
+UPDATE HISTOGRAM ON col1 WITH 1024 BUCKETS;
+
+
+ANALYZE TABLE replicated UPDATE HISTOGRAM ON col1 WITH 1024 BUCKETS;
+
+
+SELECT schema_name, table_name, column_name,
+       JSON_REMOVE(histogram, '$."last-updated"')
+FROM information_schema.COLUMN_STATISTICS;
+
+
+
+
+
+SELECT schema_name, table_name, column_name,
+       JSON_REMOVE(histogram, '$."last-updated"')
+FROM information_schema.COLUMN_STATISTICS;
+
+
+DROP TABLE replicated, not_replicated;
+
+
+
+
+
+
+CREATE TABLE foo (col1 INT);
+ANALYZE TABLE foo UPDATE HISTOGRAM ON meh WITH 10 BUCKETS;
+DROP TABLE foo;
+
+

@@ -1,0 +1,261 @@
+
+
+
+
+
+
+CREATE TABLE t1 (a int, b int, PRIMARY KEY  (a,b)) ENGINE=InnoDB;
+
+INSERT INTO t1 (a,b) VALUES (1070109,99);
+
+CREATE TABLE t2 (b int, a int, PRIMARY KEY (b)) ENGINE=InnoDB;
+
+INSERT INTO t2 (b,a) VALUES (7,1070109);
+
+SELECT * FROM t1;
+
+BEGIN;
+
+SELECT b FROM t2 WHERE b=7 FOR UPDATE;
+
+CONNECT (addconroot, localhost, root,,);
+CONNECTION addconroot;
+
+BEGIN;
+
+
+SELECT b FROM t2 WHERE b=7 FOR UPDATE;
+
+
+INSERT INTO t1 (a) VALUES ((SELECT a FROM t2 WHERE b=7));
+
+
+UPDATE t1 SET a='7000000' WHERE a=(SELECT a FROM t2 WHERE b=7);
+
+
+DELETE FROM t1 WHERE a=(SELECT a FROM t2 WHERE b=7);
+
+SELECT * FROM t1;
+
+CONNECTION default;
+DISCONNECT addconroot;
+
+DROP TABLE t2, t1;
+
+
+
+
+
+
+
+
+drop table if exists t1;
+
+create table t1 (a int primary key auto_increment,
+                 b int, index(b)) engine=innodb;
+insert into t1 (b) values (1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+set autocommit=0;
+begin;
+select * from t1 where b=5 for update;
+connect (con1, localhost, root,,);
+connection con1;
+
+insert ignore into t1 (b) select a as b from t1;
+connection default;
+
+
+disconnect con1;
+commit;
+set autocommit=default;
+drop table t1;
+
+
+
+
+
+connect (con1,localhost,root,,);
+create table t1(id int primary key,v int)engine=innodb;
+insert into t1 values (1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(7,7);
+create table t2 like t1;
+
+
+begin;
+update t1 set v=id*2 where id=1;
+
+
+begin;
+update t1 set v=id*2 where id=2;
+
+
+
+update t1 set v=id*2 where id=2;
+
+
+
+insert ignore into t2 select * from t1 where id=1; 
+rollback;
+
+
+rollback;
+
+
+disconnect con1;
+drop table t1, t2;
+
+
+
+
+
+
+
+
+set @@session.transaction_isolation="read-committed";
+
+
+
+
+create table t1 (a int primary key, b int) engine=innodb stats_persistent=0;
+
+
+
+insert into t1 values (1,1), (2,null), (3,1), (4,1),
+                      (5,1), (6,1), (7,1), (8,1), (9,1), (10,1),
+                      (11,1), (12,1), (13,1), (14,1), (15,1),
+                      (16,1), (17,1), (18,1), (19,1), (20,1);
+
+
+
+
+
+explain
+select 1 from t1 natural join (select 2 as a, 1 as b union all
+                               select 2 as a, 2 as b) as t2 for update;
+
+
+
+
+
+select 1 from t1 natural join (select 2 as a, 1 as b union all
+                               select 2 as a, 2 as b) as t2 for update;
+commit;
+
+
+
+
+
+
+
+
+
+
+begin;
+select 1 from t1 natural join (select 2 as a, 1 as b union all
+                               select 2 as a, 2 as b) as t2 for update;
+connect (con1,localhost,root,,);
+
+
+connection con1;
+
+
+begin;
+
+
+
+delete from t1 where a in (1,3,4);
+
+delete from t1 where a in (5,6,7);
+
+delete from t1 where a in (8,9,10);
+
+delete from t1 where a in (11,12,13);
+
+delete from t1 where a in (14,15,16);
+
+delete from t1 where a in (17,18);
+
+delete from t1 where a in (19,20);
+
+
+
+
+
+
+
+delete from t1;
+rollback;
+
+
+connection default;
+
+
+select * from t1;
+commit;
+
+
+
+
+
+
+
+
+
+
+begin;
+delete t1.* from t1 natural join (select 2 as a, 2 as b union all
+                                  select 0 as a, 0 as b) as t2;
+
+select * from t1;
+
+
+connection con1;
+begin;
+
+
+
+                      
+delete from t1;
+
+rollback;
+select * from t1;
+commit;
+
+
+connection default;
+rollback;
+begin;
+
+
+
+
+
+
+
+
+
+
+explain
+select 1 from t1 natural join (select 3 as a, 2 as b union all
+                               select 3 as a, 1 as b) as t2 for update;
+
+
+select 1 from t1 natural join (select 3 as a, 2 as b union all
+                               select 3 as a, 1 as b) as t2 for update;
+
+connection con1;
+
+
+
+
+
+delete from t1 where a=3;
+
+connection default;
+commit;
+
+disconnect con1;
+set @@session.transaction_isolation=default;
+drop table t1;
+
+
+
+

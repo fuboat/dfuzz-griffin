@@ -1,0 +1,67 @@
+
+
+
+
+create table t1 (
+  a1 int not null,
+  primary key using hash (a1)
+) engine ndb;
+
+create table t2 (
+  a2 int not null,
+  b2 int not null,
+  primary key using hash (a2),
+  key t2x1 (b2),
+  
+  foreign key t2fk1 (b2) references t1 (a1) on delete cascade
+) engine ndb;
+
+
+
+
+
+
+let $i=1024;
+while ($i)
+{
+  eval insert into t1 values ($i);
+  eval insert into t2 values ($i,$i);
+  dec $i;
+}
+
+
+begin;
+delete from t1;
+rollback;
+select count(*) from t1;
+select count(*) from t2;
+
+delete from t1;
+select count(*) from t1;
+select count(*) from t2;
+
+
+
+
+
+
+let $i=256;
+let $s=0;
+while ($i)
+{
+  eval insert into t1 values ($i);
+  eval insert into t2 values ($i,$i);
+  let $s=$s,$i;
+  dec $i;
+}
+
+
+
+select count(*) from t1;
+select count(*) from t2;
+
+
+select count(*) from t1;
+select count(*) from t2;
+
+drop table t2, t1;

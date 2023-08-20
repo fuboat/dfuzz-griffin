@@ -1,0 +1,69 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $have_debug_dedicated = `SELECT * FROM performance_schema.global_variables where VARIABLE_NAME LIKE "%debug_sys_mem_size%"`;
+if (!$have_debug_dedicated) {
+  
+}
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Resizing redo log");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Starting to delete and rewrite redo log files.");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* New redo log files created");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Option innodb_dedicated_server is ignored ");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* No argument was provided to 
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* option 'innodb-buffer-pool-size': signed value");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $debug_sys_mem_size=1;
+
+
+
+let $debug_sys_mem_size=4;
+
+
+
+let $debug_sys_mem_size=16;
+
+
+
+let $debug_sys_mem_size=200;
+

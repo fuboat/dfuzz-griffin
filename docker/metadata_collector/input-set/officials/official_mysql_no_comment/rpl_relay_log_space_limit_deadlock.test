@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (i INT);
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,rpl_set_relay_log_limits';
+SET @@GLOBAL.DEBUG= '+d,rpl_before_forced_rotate';
+
+
+
+SET @@GLOBAL.replica_checkpoint_period= 1;
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,rpl_set_relay_log_limits';
+SET DEBUG_SYNC= 'now SIGNAL signal.rpl_before_forced_rotate_continue';
+SET @@GLOBAL.DEBUG= '-d,rpl_before_forced_rotate';
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

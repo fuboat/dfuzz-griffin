@@ -1,0 +1,67 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+KILL QUERY %ID%;
+
+
+
+
+SELECT '"Second" session must work' AS state;
+
+
+SELECT 'Default session must work' AS state;
+
+
+
+
+
+
+
+
+
+sleep 3;
+
+
+
+
+KILL QUERY %ID%;
+
+
+
+SELECT '"third" session must work' AS state;
+
+EOF
+
+CREATE TABLE data(b INT);
+INSERT INTO data(b) VALUES (1),(2),(3);
+
+
+
+
+
+DROP TABLE data;
+

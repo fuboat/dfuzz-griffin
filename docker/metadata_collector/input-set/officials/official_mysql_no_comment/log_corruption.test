@@ -1,0 +1,339 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $tmp_dir = $MYSQLTEST_VARDIR/tmp;
+let $saved_datadir = $tmp_dir/saved_datadir;
+
+let CORRUPTION_INFO_FILE = $tmp_dir/corruption.inc;
+let MYSQLD_DATADIR = $tmp_dir/log_corruption;
+let MYSQLD_ERROR_LOG = $tmp_dir/my_restart.err;
+let SEARCH_FILE = $MYSQLD_ERROR_LOG;
+let $INNODB_PAGE_SIZE = `select @@innodb_page_size`;
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+
+
+
+
+SET GLOBAL innodb_log_checkpoint_now = ON;
+
+
+SET GLOBAL innodb_checkpoint_disabled = ON;
+
+
+
+
+
+
+
+CREATE TABLE t (a INT) ENGINE=InnoDB;
+INSERT INTO t(a) VALUES(42);
+
+
+
+let $restart_parameters = restart:;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+write_file $CORRUPTION_INFO_FILE;
+EOF
+
+perl;
+require 'include/ib_redo_log_files.inc';
+
+
+my ($max_checkpoint_file, $max_checkpoint_lsn) = log_get_newest_checkpoint();
+$max_checkpoint_file ne '' or die "Did not find checkpoint!\n";
+
+
+my $file_start_lsn = log_file_get_start_lsn($max_checkpoint_file);
+
+
+my $checkpoint_offset = log_file_get_offset_for_lsn($file_start_lsn, $max_checkpoint_lsn);
+
+
+
+my $block_offset = log_file_get_block_offset($checkpoint_offset) + 512;
+
+open my $fh, '+<:raw', $max_checkpoint_file or die "open failed: $!\n";
+
+for (1..1024) {
+    if ($block_offset >= -s $max_checkpoint_file) {
+        last;
+    }
+    seek $fh, $block_offset + 6, 0;
+    read $fh, my $packed_first_rec_group, 2 or die "read failed: $!\n";
+    my $first_rec_group = unpack('S>', $packed_first_rec_group);
+    if ($first_rec_group != 0) {
+        
+        
+        seek $fh, $block_offset + $first_rec_group, 0;
+        read $fh, my $packed_corrupted_byte, 1 or die "read failed: $!\n";
+        my $corrupted_byte = unpack('C', $packed_corrupted_byte);
+        
+        seek $fh, $block_offset + $first_rec_group, 0;
+        syswrite($fh, pack('C', 0), 1) == 1 or die "write failed: $!\n";
+
+        
+        
+        my $corrupted_offset = $block_offset + $first_rec_group;
+        my $lsn = log_file_get_lsn_for_offset($file_start_lsn, $corrupted_offset);
+        my $scanned_lsn = log_file_get_lsn_for_offset($file_start_lsn, $block_offset);
+        my $corrupted_block = log_file_get_block_no($lsn);
+        my $file_id = log_file_get_id($max_checkpoint_file);
+        open my $out_fh, '>', $ENV{CORRUPTION_INFO_FILE} or die "open failed: $!\n";
+        
+        
+        print $out_fh "let RECOVERED_LSN = $lsn;\n"
+            and print $out_fh "let SCANNED_LSN = $scanned_lsn;\n"
+            and print $out_fh "let CORRUPTED_LOG_FILE_ID = $file_id;\n"
+            and print $out_fh "let CORRUPTED_BLOCK_OFFSET = $block_offset;\n"
+            and print $out_fh "let CORRUPTED_OFFSET = $corrupted_offset;\n"
+            and print $out_fh "let CORRUPTED_REC_TYPE = $corrupted_byte;\n"
+            and print $out_fh "let CORRUPTED_LOG_BLOCK = $corrupted_block;\n"
+            or die "print failed: $!\n";
+        close $out_fh or die "close failed: $!\n";
+        last;
+    }
+    $block_offset += 512;
+}
+close $fh or die "close failed: $!\n";
+EOF
+
+let RECOVERED_LSN = 0;
+
+if ($RECOVERED_LSN == 0) {
+    
+}
+
+
+
+
+
+
+
+let SEARCH_PATTERN = $PATTERN_CORRUPT_LOG_RECORD;
+
+
+
+let SEARCH_PATTERN = Log record type 0, page .*:.*. Log parsing proceeded successfully up to $RECOVERED_LSN;
+
+
+
+
+let SEARCH_PATTERN = $PATTERN_APPLY_BATCH_COMPLETED;
+
+
+
+let SEARCH_PATTERN = $PATTERN_UNKNOWN_PARAM;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let CORRUPTED_LOG_FILE = $MYSQLD_DATADIR/
+
+
+perl;
+    open my $fh, "+<:raw", $ENV{CORRUPTED_LOG_FILE} or die "open failed: $!\n";
+    seek $fh, $ENV{CORRUPTED_OFFSET}, 0;
+    syswrite($fh, pack('C', $ENV{CORRUPTED_REC_TYPE}), 1) == 1 or die "syswrite failed\n";
+    close $fh or die "close failed: $!\n";
+EOF
+
+
+
+
+
+
+
+let SEARCH_PATTERN = $PATTERN_DATABASE_NOT_CLEAN;
+
+
+
+let SEARCH_PATTERN = $PATTERN_STARTING_CRASH_RECOVERY;
+
+
+
+let SEARCH_PATTERN = $PATTERN_APPLYING_BATCH;
+
+
+
+let SEARCH_PATTERN = $PATTERN_APPLY_BATCH_COMPLETED;
+
+
+
+let SEARCH_PATTERN = $PATTERN_UNKNOWN_PARAM;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+    open my $fh, "+<:raw", $ENV{CORRUPTED_LOG_FILE} or die "open $ENV{CORRUPTED_LOG_FILE} failed: $!\n";
+    my $offset = $ENV{CORRUPTED_BLOCK_OFFSET} + 508;
+    seek $fh, $offset, 0;
+    read $fh, my $packed_checksum, 4 or die "read failed: $!\n";
+    seek $fh, $offset, 0;
+    syswrite($fh, pack('L>', unpack('L>', $packed_checksum) ^ 1), 4) == 4 or die "write failed: $!\n";
+    close $fh or die "close failed: $!\n";
+EOF
+
+
+
+
+
+
+let SEARCH_PATTERN = Log block $CORRUPTED_LOG_BLOCK at lsn $SCANNED_LSN has valid header, but checksum field contains .*, should be .*;
+
+
+
+
+let SEARCH_PATTERN = $PATTERN_RECOVERY_UP_TO $SCANNED_LSN;
+
+
+
+
+let SEARCH_PATTERN = $PATTERN_UNKNOWN_PARAM;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+    open my $fh, "+<:raw", $ENV{CORRUPTED_LOG_FILE} or die "open failed: $!\n";
+    seek $fh, $ENV{CORRUPTED_BLOCK_OFFSET}, 0;
+    read $fh, my $packed_block_no, 4 or die "read failed: $!\n";
+    my $block_no = unpack('L>', $packed_block_no) + 42;
+    seek $fh, $ENV{CORRUPTED_BLOCK_OFFSET}, 0;
+    syswrite($fh, pack('L>', $block_no), 4) == 4 or die "write failed: $!\n";
+    close $fh or die "close failed: $!\n";
+EOF
+
+
+
+
+
+
+
+let SEARCH_PATTERN = $PATTERN_DATABASE_NOT_CLEAN;
+
+
+
+let SEARCH_PATTERN = $PATTERN_STARTING_CRASH_RECOVERY;
+
+
+
+let SEARCH_PATTERN = $PATTERN_RECOVERY_UP_TO $SCANNED_LSN;
+
+
+
+
+let SEARCH_PATTERN = $PATTERN_APPLYING_BATCH;
+
+
+
+let SEARCH_PATTERN = $PATTERN_APPLY_BATCH_COMPLETED;
+
+
+
+let SEARCH_PATTERN = $PATTERN_UNKNOWN_PARAM;
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_FILE=;
+let SEARCH_PATTERN=;
+let MYSQLD_ERROR_LOG=;
+let MYSQLD_DATADIR=;
+let RECOVERED_LSN=;
+let SCANNED_LSN=;
+let CORRUPTED_LOG_FILE_ID=;
+let CORRUPTED_LOG_FILE=;
+let CORRUPTED_BLOCK_OFFSET=;
+let CORRUPTED_OFFSET=;
+let CORRUPTED_REC_TYPE=;
+let CORRUPTED_LOG_BLOCK=;
+let CORRUPTION_INFO_FILE=;
+
+
+

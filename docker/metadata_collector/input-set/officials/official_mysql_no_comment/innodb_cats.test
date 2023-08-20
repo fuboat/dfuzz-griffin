@@ -1,0 +1,723 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t0 (
+  id INT PRIMARY KEY,
+  trx_mysql_thread_id BIGINT
+) ENGINE=InnoDB;
+
+
+
+
+
+
+while ($i<=4) {
+  eval
+    CREATE TABLE t$i (
+      id INT PRIMARY KEY
+    ) ENGINE=InnoDB;
+
+  
+
+  
+}
+
+
+
+  INSERT INTO t0 VALUES (1, CONNECTION_ID());
+  BEGIN;
+  SELECT * FROM t1 FOR UPDATE;
+
+
+
+while ($i<10) {
+  
+  
+
+  
+    
+    if ($i>2) {
+      
+    }
+    BEGIN;
+    if ($i==4) {
+      SELECT * FROM t2 FOR UPDATE;
+    }
+    if ($i==5) {
+      SELECT * FROM t3 FOR UPDATE;
+    }
+    if ($i==6) {
+      SELECT * FROM t4 FOR UPDATE;
+    }
+    
+    if ($i<7) {
+      
+    }
+    if ($i==7) {
+      
+    }
+    if ($i==8) {
+      
+    }
+    if ($i>=9) {
+      
+    }
+}
+
+
+
+  SET DEBUG_SYNC = 'now WAIT_FOR will_wait_c10';
+
+  
+  
+  let $wait_condition=
+    SELECT COUNT(*) = 9
+    FROM t0
+    JOIN INFORMATION_SCHEMA.INNODB_TRX USING (trx_mysql_thread_id)
+    WHERE trx_schedule_weight > 0;
+  
+
+  SELECT t0.id, trx_state, trx_schedule_weight
+      FROM t0
+      JOIN INFORMATION_SCHEMA.INNODB_TRX USING (trx_mysql_thread_id)
+      ORDER BY t0.id;
+
+
+
+  COMMIT;
+
+
+
+  
+  COMMIT;
+
+  
+  COMMIT;
+
+  
+  COMMIT;
+
+  
+  COMMIT;
+
+  
+  COMMIT;
+
+
+
+while ($i<=10) {
+  
+    
+    COMMIT;
+  
+}
+
+
+
+
+while ($i<=10) {
+  
+  
+}
+
+
+while ($i<=4) {
+  
+  
+}
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+
+    CREATE TABLE t1 (
+      id INT PRIMARY KEY,
+      val INT NOT NULL
+    ) ENGINE=InnoDB;
+
+
+    INSERT INTO t1 (id, val) VALUES (1,1), (3,3), (5,5);
+
+  
+    SET @innodb_lock_wait_timeout_saved = @@global.innodb_lock_wait_timeout;
+
+  
+    SET @@global.innodb_lock_wait_timeout = 100000;
+
+  
+    
+      
+      SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+      BEGIN;
+      
+      INSERT INTO t1 (id, val)
+        VALUES (100, 100), (200, 200), (300, 300), (400, 400), (500, 500);
+      
+      SELECT * FROM t1 WHERE id = 2 FOR UPDATE;
+
+  
+    
+      
+      SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+      BEGIN;
+      
+      SELECT * FROM t1 WHERE id = 4 FOR UPDATE;
+      
+      UPDATE t1 SET val = 200 WHERE id = 3;
+      
+      
+      
+      
+      SET DEBUG_SYNC =
+        'lock_wait_has_finished_waiting WAIT_FOR victim_can_rollback';
+      
+      
+      
+
+  
+    
+      
+      SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+      BEGIN;
+      
+      
+      
+      
+      
+      
+      
+      
+      SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL seer_will_wait';
+      
+      
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    
+      
+      
+      
+      
+      
+      SET DEBUG_SYNC = 'now WAIT_FOR seer_will_wait';
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL too_big_to_fail_will_wait';
+      
+
+  
+    
+      
+      SET DEBUG_SYNC = 'now WAIT_FOR too_big_to_fail_will_wait';
+      
+      
+      
+      
+      let $x_locks_count = `SELECT COUNT(*)
+        FROM performance_schema.data_locks
+        WHERE object_name = 't1'
+          AND lock_type = 'RECORD'
+          AND lock_mode = 'X,REC_NOT_GAP'
+          AND lock_data = 3
+          AND lock_status = 'GRANTED'`;
+      
+      
+      
+      
+      
+      
+      
+      
+      if($x_locks_count == 1)
+      {
+        SET DEBUG_SYNC = 'now SIGNAL victim_can_rollback';
+      }
+
+
+  
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      SELECT * FROM t1 WHERE id = 3 FOR UPDATE;
+      
+      SET DEBUG_SYNC = 'now SIGNAL victim_can_rollback';
+      COMMIT;
+
+  
+    
+      
+      
+      
+      ROLLBACK;
+
+  
+    
+      
+      
+      ROLLBACK;
+
+  
+  
+    
+      
+      SELECT * FROM t1;
+
+  
+    
+    
+    
+    
+
+    DROP TABLE t1;
+    SET DEBUG_SYNC = 'RESET';
+    SET @@global.innodb_lock_wait_timeout = @innodb_lock_wait_timeout_saved;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+  
+
+    CREATE TABLE t1 (
+      id INT PRIMARY KEY
+    ) ENGINE=InnoDB;
+
+  
+  
+  
+    
+    
+    while($i < $N) {
+      
+      
+    }
+
+  
+    SET @innodb_lock_wait_timeout_saved = @@global.innodb_lock_wait_timeout;
+
+  
+    SET @@global.innodb_lock_wait_timeout = 100000;
+
+  
+    
+      
+      SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+      BEGIN;
+      
+      INSERT INTO t1 (id) VALUES (-100), (-200), (-300), (-400), (-500);
+      
+
+    
+      
+      
+      
+
+
+  
+
+  
+  
+  while($i < $N) {
+    
+      
+      BEGIN;
+      
+      
+
+    
+      
+      SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL too_big_to_fail_waits';
+      
+      
+
+    
+      let $wait_condition=
+        SELECT COUNT(*) = 1 FROM INFORMATION_SCHEMA.INNODB_TRX
+        WHERE trx_mysql_thread_id=@too_big_to_fail_id
+        AND trx_schedule_weight > 0;
+      
+
+      SELECT trx_state, trx_schedule_weight
+      FROM INFORMATION_SCHEMA.INNODB_TRX
+      WHERE trx_mysql_thread_id=@too_big_to_fail_id;
+
+    
+      
+      SET DEBUG_SYNC = 'now WAIT_FOR too_big_to_fail_waits';
+      
+      
+      
+      SELECT * FROM t1 WHERE id = -100 FOR UPDATE;
+      
+      
+
+    
+      
+      
+
+    
+  }
+
+
+  
+  
+    ROLLBACK;
+  
+    SET GLOBAL DEBUG = '-d,lock_update_trx_age_check_age_limit';
+    DROP TABLE t1;
+    SET DEBUG_SYNC = 'RESET';
+    SET @@global.innodb_lock_wait_timeout = @innodb_lock_wait_timeout_saved;
+  
+  
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+
+    CREATE TABLE t1 (
+      id INT PRIMARY KEY
+    ) ENGINE=InnoDB;
+
+    INSERT INTO t1 (id) VALUES (0),(1);
+
+  
+    SET @innodb_lock_wait_timeout_saved = @@global.innodb_lock_wait_timeout;
+
+  
+    SET @@global.innodb_lock_wait_timeout = 100000;
+
+  
+    
+      
+      BEGIN;
+      
+      SELECT * FROM t1 WHERE id = 0 FOR SHARE;
+
+  
+    
+      
+
+    
+      
+      
+      
+
+  
+    
+
+
+  
+  
+  
+  
+  
+  
+  while($i < $N) {
+  
+    
+      
+      BEGIN;
+      
+      INSERT INTO t1 (id) VALUES (-100), (-200), (-300), (-400), (-500);
+      
+      SELECT * FROM t1 WHERE id = 0 FOR SHARE;
+
+    
+      
+      BEGIN;
+      
+      SELECT * FROM t1 WHERE id = 1 FOR UPDATE;
+
+    
+      
+      SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL too_big_to_fail_waits';
+      
+      
+
+    
+      let $wait_condition=
+        SELECT COUNT(*) = 1 FROM INFORMATION_SCHEMA.INNODB_TRX
+        WHERE trx_mysql_thread_id=@too_big_to_fail_id
+        AND trx_schedule_weight > 0;
+      
+
+      SELECT trx_state, trx_schedule_weight
+      FROM INFORMATION_SCHEMA.INNODB_TRX
+      WHERE trx_mysql_thread_id=@too_big_to_fail_id;
+
+    
+      
+      SET DEBUG_SYNC = 'now WAIT_FOR too_big_to_fail_waits';
+      
+      
+      
+      SELECT * FROM t1 WHERE id = 0 FOR UPDATE;
+      
+      
+
+    
+      
+      
+      
+      ROLLBACK;
+
+    
+  }
+
+
+  
+  
+    ROLLBACK;
+  
+    SET GLOBAL DEBUG = '-d,lock_update_trx_age_check_age_limit';
+    DROP TABLE t1;
+    SET DEBUG_SYNC = 'RESET';
+    SET @@global.innodb_lock_wait_timeout = @innodb_lock_wait_timeout_saved;
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+  
+
+    CREATE TABLE t1 (
+      id INT PRIMARY KEY,
+      p GEOMETRY NOT NULL SRID 0,
+      SPATIAL KEY p_idx(p)
+    ) ENGINE=InnoDB;
+
+    INSERT INTO t1 (id, p) VALUES
+      (1,POINT(1,1)),
+      (2,POINT(2,2)),
+      (3,POINT(3,3)),
+      (4,POINT(4,4));
+
+  
+    SET @innodb_lock_wait_timeout_saved = @@global.innodb_lock_wait_timeout;
+
+  
+    SET @@global.innodb_lock_wait_timeout = 10;
+
+
+  
+    
+    
+
+
+          
+
+    
+
+      
+        
+
+        USE test;
+        BEGIN;
+        SELECT id
+          FROM t1
+          WHERE MBRContains(
+            ST_GeomFromText('Polygon((2 2, 2 4, 4 4, 4 2, 2 2))'),
+            p
+          )
+          FOR UPDATE;
+
+    
+    
+
+      
+        
+        USE test;
+        BEGIN;
+        SET DEBUG_SYNC =
+          'lock_wait_will_wait SIGNAL inserting_thread_waits';
+
+        
+
+    
+
+      
+        
+        SET DEBUG_SYNC = 'now WAIT_FOR inserting_thread_waits';
+        COMMIT;
+
+    
+
+      
+        
+        
+        
+        
+        
+        ROLLBACK;
+
+
+  
+    
+    
+    
+
+    DROP TABLE t1;
+    SET DEBUG_SYNC = 'RESET';
+    SET @@global.innodb_lock_wait_timeout = @innodb_lock_wait_timeout_saved;
+
+
+
+
+
+

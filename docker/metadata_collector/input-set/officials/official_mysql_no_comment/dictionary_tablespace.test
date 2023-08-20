@@ -1,0 +1,136 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET debug='+d,skip_dd_table_access_check';
+let $OUTFILE1 = $MYSQLTEST_VARDIR/tmp/mysql_schema.out;
+
+
+eval SELECT tables1.name, mysql.tablespaces.name INTO OUTFILE '$OUTFILE1' FROM
+  (SELECT * FROM mysql.tables WHERE schema_id IN
+    (SELECT id FROM mysql.schemata WHERE name='mysql')) AS tables1 LEFT JOIN
+  mysql.tablespaces ON tables1.tablespace_id = tablespaces.id
+  WHERE tables1.name NOT IN ('ndb_binlog_index') ORDER BY tables1.name;
+
+
+
+
+let $OUTFILE2 = $MYSQLTEST_VARDIR/tmp/mysql_tablespace.out;
+
+eval SELECT name INTO OUTFILE '$OUTFILE2' FROM mysql.tables WHERE
+  tablespace_id IN (SELECT id FROM mysql.tablespaces WHERE name='mysql') AND
+  name NOT IN ('ndb_binlog_index')
+  ORDER BY name ASC;
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Resizing redo log from");
+call mtr.add_suppression("Redo log has been requested to resize");
+call mtr.add_suppression("Upgrading redo log");
+call mtr.add_suppression("Starting to delete and rewrite redo log files");
+call mtr.add_suppression("New redo log files created");
+call mtr.add_suppression("You need to use 
+call mtr.add_suppression("Creating routine without parsing routine body");
+call mtr.add_suppression("Storage engine '.*' does not support system tables. \\[mysql.*\\]");
+call mtr.add_suppression("Table 'mysql.component' doesn't exist");
+call mtr.add_suppression("is expected to be transactional");
+call mtr.add_suppression("table is missing or has an incorrect definition");
+call mtr.add_suppression("ACL DDLs will not work unless mysql_upgrade is executed");
+call mtr.add_suppression(".* Native table .* has the wrong structure");
+call mtr.add_suppression("Column count of mysql.* is wrong");
+call mtr.add_suppression("The privilege system failed to initialize correctly.*");
+call mtr.add_suppression(".*The system table mysql.global_grants is missing.*");
+call mtr.add_suppression("ACL table mysql.[a-z_]* missing. Some operations may fail.");
+call mtr.add_suppression("Info table is not ready to be used. Table 'mysql.slave_master_info' cannot be opened");
+call mtr.add_suppression("Error in checking mysql.slave_master_info repository info type of TABLE");
+call mtr.add_suppression("Error creating master info: Error checking repositories.");
+call mtr.add_suppression("Slave: Failed to initialize the master info structure for channel");
+call mtr.add_suppression("Failed to create or recover replication info repositories.");
+call mtr.add_suppression("Plugin mysqlx reported: 'Unable to use user mysql.session");
+call mtr.add_suppression("Plugin mysqlx reported: 'Unable to switch context");
+
+
+let $MYSQLD_DATADIR1 = $MYSQL_TMP_DIR/data57_partition;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE partitions.t1;
+
+
+
+
+
+SET debug='+d,skip_dd_table_access_check';
+let $OUTFILE3 = $MYSQLTEST_VARDIR/tmp/mysql_schema_upgrade.out;
+
+
+eval SELECT tables1.name, mysql.tablespaces.name INTO OUTFILE '$OUTFILE3' FROM
+  (SELECT * FROM mysql.tables WHERE schema_id IN
+    (SELECT id FROM mysql.schemata WHERE name='mysql')) AS tables1 LEFT JOIN
+  mysql.tablespaces ON tables1.tablespace_id = tablespaces.id
+  WHERE tables1.name NOT IN ('ndb_binlog_index') ORDER BY tables1.name;
+
+
+
+let $OUTFILE4 = $MYSQLTEST_VARDIR/tmp/mysql_tablespace_upgrade.out;
+
+eval SELECT name INTO OUTFILE '$OUTFILE4' FROM mysql.tables WHERE
+  tablespace_id IN (SELECT id FROM mysql.tablespaces WHERE name='mysql') AND
+  name NOT IN ('ndb_binlog_index')
+  ORDER BY name ASC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

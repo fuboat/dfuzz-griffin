@@ -1,0 +1,154 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR "mysql.session"@localhost;
+REVOKE SESSION_VARIABLES_ADMIN ON *.* FROM "mysql.session"@localhost;
+
+
+
+
+
+
+
+
+SHOW GRANTS FOR "mysql.session"@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: ;
+
+
+
+
+
+
+
+
+CREATE USER u1,u2;
+GRANT CREATE USER ON *.* TO u1;
+GRANT SYSTEM_VARIABLES_ADMIN ON *.* TO u2;
+
+SHOW GRANTS FOR u1;
+
+SHOW GRANTS FOR u2;
+
+
+REVOKE PASSWORDLESS_USER_ADMIN, AUTHENTICATION_POLICY_ADMIN ON *.* FROM root@localhost;
+
+
+
+
+
+
+SHOW GRANTS FOR u1;
+
+SHOW GRANTS FOR u2;
+
+SHOW GRANTS FOR root@localhost;
+
+DROP USER u1,u2;
+
+
+
+
+
+CREATE USER u34068378;
+GRANT SYSTEM_VARIABLES_ADMIN ON *.* TO u34068378;
+
+SHOW GRANTS for u34068378;
+
+
+REVOKE SENSITIVE_VARIABLES_OBSERVER ON *.* FROM root@localhost;
+
+
+
+
+
+
+SHOW GRANTS for u34068378;
+SHOW GRANTS for root@localhost;
+
+
+DROP USER u34068378;
+
+
+

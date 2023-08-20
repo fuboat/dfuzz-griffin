@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE `db1`;
+
+USE `db1`;
+
+CREATE TABLE `t0` (`ID` bigint(20) primary key) ENGINE=MyISAM;
+
+CREATE TABLE `t1` (`ID` bigint(20) primary key) ENGINE=InnoDB;
+
+CREATE TABLE `t2` (`ID` bigint(20) primary key) ENGINE=InnoDB;
+
+
+
+
+
+
+SET SESSION DEBUG='+d,rm_table_no_locks_abort_after_atomic_tables';
+
+DROP TABLE `t0`, `t1`, `t2`;
+SET SESSION DEBUG='-d,rm_table_no_locks_abort_after_atomic_tables';
+
+
+
+
+
+
+
+
+DROP DATABASE `db1`;
+
+

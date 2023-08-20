@@ -1,0 +1,293 @@
+
+
+
+
+
+
+
+
+
+
+DROP SCHEMA IF EXISTS xtest;
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.xtable (xfield JSON);
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  projection { name: "xfield" }
+  data_model: TABLE
+  row {
+    field {
+      type: OBJECT object {
+        fld {
+          key: "_id"
+          value {
+            type: LITERAL literal { type: V_OCTETS v_octets {value:"1"} }
+          }
+        }
+        fld {
+          key: "first_name"
+          value {
+            type: LITERAL literal { type: V_OCTETS v_octets {value:"John"} }
+          }
+        }
+        fld {
+          key: "last_name"
+          value {
+            type: LITERAL literal { type: V_OCTETS v_octets {value:"Snow"} }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  projection {
+    alias: "result"
+    source {
+      type: OBJECT object {
+        fld {
+          key: "name"
+          value {
+            type: FUNC_CALL function_call {
+              name {
+                name: "concat"
+              }
+              param {
+                type: IDENT identifier {
+                name: "xfield"
+                document_path {
+                    type: MEMBER
+                    value: "first_name"
+                  }
+                }
+              }
+              param {
+                type: LITERAL literal { type: V_OCTETS v_octets {value:" "} }
+              }
+              param {
+                type: IDENT identifier {
+                  name: "xfield"
+                  document_path {
+                    type: MEMBER value: "last_name"
+                  }
+                }
+              }
+            }
+          }
+        }
+        fld {
+          key: "number"
+          value {
+            type: OPERATOR operator {
+              name: "+"
+              param {
+                type: LITERAL literal {type: V_SINT v_signed_int: 1}
+              }
+              param {
+                type: LITERAL literal { type: V_SINT v_signed_int: 1}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  projection {
+    alias: "result"
+    source {
+      type: OBJECT object {
+        fld {
+          key: "name"
+          value {
+            type: FUNC_CALL function_call {
+              name {
+                name: "concat"
+              }
+              param {
+                type: IDENT identifier {
+                name: "xfield"
+                document_path {
+                    type: MEMBER
+                    value: "first_name"
+                  }
+                }
+              }
+              param {
+                type: LITERAL literal { type: V_OCTETS v_octets {value:" "} }
+              }
+              param {
+                type: IDENT identifier {
+                name: "xfield"
+                document_path {
+                    type: MEMBER
+                    value: "last_name"
+                  }
+                }
+              }
+            }
+          }
+        }
+        fld {
+          key: "detail"
+          value {
+            type: OBJECT object {
+              fld {
+                key: "first"
+                value {
+                  type: IDENT identifier {
+                    name: "xfield"
+                    document_path { type: MEMBER value: "first_name" }
+                  }
+                }
+              }
+              fld {
+                key: "last"
+                value {
+                  type: IDENT identifier {
+                    name: "xfield"
+                    document_path { type: MEMBER value: "last_name" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  operation {
+    source {
+      name: "xfield"
+      document_path { type: MEMBER value: "occupation" }
+    }
+    operation: ITEM_SET
+    value {
+      type: OBJECT object {
+        fld {
+          key: "location"
+          value {
+            type: LITERAL literal { type: V_OCTETS v_octets {value:"the wall"} }
+          }
+        }
+        fld {
+          key: "title"
+          value {
+            type: LITERAL literal { type: V_OCTETS v_octets {value:"lord commander"} }
+          }
+        }
+      }
+    }
+  }
+}
+  
+
+
+
+
+SELECT * FROM xtest.xtable;
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  projection {
+    alias: "result"
+    source {
+      type: OBJECT object {
+      }
+    }
+  }
+}
+  
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "xtable"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  projection {
+    alias: "result"
+    source {
+      type: OBJECT object {
+        fld {
+          key: ""
+          value {
+            type: IDENT identifier {
+              name: "xfield"
+              document_path { type: MEMBER value: "first_name" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+  
+
+
+
+
+
+drop schema if exists xtest;
+
+EOF
+
+
+
+
+

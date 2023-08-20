@@ -1,0 +1,181 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("There are per-channel replication filter.s. configured for channel '' which does not exist. The filter.s. have been discarded.");
+call mtr.add_suppression("There are per-channel replication filter.s. configured for channel 'channel_3_2' which does not exist. The filter.s. have been discarded.");
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST='localhost', SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root' for CHANNEL '';
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST='localhost', SOURCE_PORT=$SERVER_MYPORT_3, SOURCE_USER='root' for CHANNEL 'channel_3_2';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+use db1;
+CREATE TABLE t1(a int primary key);
+INSERT INTO t1 values(23);
+
+CREATE TABLE t2(a int primary key);
+INSERT INTO t2 values(23);
+
+CREATE DATABASE db2;
+use db2;
+CREATE TABLE t1(a int primary key);
+INSERT INTO t1 values(23);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db3;
+use db3;
+CREATE TABLE t1(a int primary key);
+INSERT INTO t1 values(23);
+
+CREATE TABLE t2(a int primary key);
+INSERT INTO t2 values(23);
+
+CREATE DATABASE db4;
+use db4;
+CREATE TABLE t1(a int primary key);
+INSERT INTO t1 values(23);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE db1;
+DROP DATABASE db2;
+
+
+
+
+
+
+
+
+DROP DATABASE db3;
+DROP DATABASE db4;
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL '';
+RESET SLAVE ALL FOR CHANNEL 'channel_3_2';
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST='localhost', SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root' for CHANNEL 'channel_1';
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST='localhost', SOURCE_PORT=$SERVER_MYPORT_3, SOURCE_USER='root' for CHANNEL 'channel_3';
+
+
+
+
+

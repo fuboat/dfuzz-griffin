@@ -1,0 +1,49 @@
+
+
+
+
+
+
+source include/xplugin_wait_for_interfaces.inc;
+
+
+
+
+
+let $expected_extension= so;
+if(`SELECT CONVERT(@@version_compile_os USING latin1)
+           IN ("Win32","Win64","Windows")`)
+{
+   let $expected_extension= dll;
+}
+
+eval INSTALL PLUGIN null_audit SONAME 'adt_null.$expected_extension';
+
+
+SHOW STATUS LIKE 'audit_null_connection%';
+
+
+
+
+
+eval INSTALL PLUGIN test_session_in_thd SONAME '$TEST_SESSION_IN_THD';
+
+
+
+
+UNINSTALL PLUGIN test_session_in_thd;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_session_in_thd.log;
+remove_file $MYSQLD_DATADIR/test_session_in_thd.log;
+
+
+SHOW STATUS LIKE 'audit_null_connection%';
+
+
+
+
+UNINSTALL PLUGIN null_audit;

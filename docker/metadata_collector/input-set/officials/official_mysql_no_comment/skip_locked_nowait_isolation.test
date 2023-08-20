@@ -1,0 +1,35 @@
+
+
+
+
+
+
+
+
+connect (con1,localhost,root,,);
+SET SESSION innodb_lock_wait_timeout=1;
+
+connection default;
+SET SESSION innodb_lock_wait_timeout=1;
+
+let $trx_isolation_level = READ UNCOMMITTED;
+let $for_share = FOR SHARE;
+
+
+let $trx_isolation_level = READ COMMITTED;
+let $for_share = FOR SHARE;
+
+
+let $trx_isolation_level = REPEATABLE READ;
+let $for_share = FOR SHARE;
+
+
+let $trx_isolation_level = SERIALIZABLE;
+
+let $for_share =;
+
+
+connection default;
+disconnect con1;
+
+

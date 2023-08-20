@@ -1,0 +1,172 @@
+SET @file_per_table=@@global.innodb_file_per_table;
+
+CREATE TABLESPACE table_level ADD DATAFILE 'table.ibd';
+CREATE TABLESPACE partition_level ADD DATAFILE 'partition.ibd';
+CREATE TABLESPACE subpartition_level ADD DATAFILE 'subpartition.ibd';
+
+
+
+
+
+CREATE TABLE subpartitioned(a int auto_increment primary key)
+TABLESPACE table_level
+PARTITION BY RANGE (a)
+SUBPARTITION BY HASH (a) SUBPARTITIONS 2
+(PARTITION p0 VALUES LESS THAN (0) TABLESPACE partition_level
+ (SUBPARTITION sp0 TABLESPACE subpartition_level,
+  SUBPARTITION sp1),
+ PARTITION p1 VALUES LESS THAN (16)
+ (SUBPARTITION sp2,
+  SUBPARTITION sp3 TABLESPACE innodb_file_per_table),
+ PARTITION p2 VALUES LESS THAN (256) TABLESPACE innodb_file_per_table
+ (SUBPARTITION sp4 TABLESPACE subpartition_level,
+  SUBPARTITION sp5));
+
+
+
+SHOW CREATE TABLE subpartitioned;
+
+
+
+ALTER TABLE subpartitioned ADD PARTITION (PARTITION p3 VALUES LESS THAN (65536) (SUBPARTITION sp6 TABLESPACE innodb_file_per_table, SUBPARTITION sp7 TABLESPACE innodb_system));
+
+SHOW CREATE TABLE subpartitioned;
+
+ALTER TABLE subpartitioned REORGANIZE PARTITION p3 INTO (PARTITION p3 VALUES LESS THAN(65536) (SUBPARTITION sp6, SUBPARTITION sp7 TABLESPACE subpartition_level));
+
+SHOW CREATE TABLE subpartitioned;
+
+ALTER TABLE subpartitioned DROP PARTITION p3;
+
+SHOW CREATE TABLE subpartitioned;
+
+DROP TABLE subpartitioned;
+
+CREATE TABLE partitioned(a int auto_increment primary key)
+TABLESPACE table_level
+PARTITION BY RANGE (a)
+(PARTITION p0 VALUES LESS THAN (0) TABLESPACE partition_level,
+ PARTITION p1 VALUES LESS THAN (16),
+ PARTITION p2 VALUES LESS THAN (256) TABLESPACE innodb_file_per_table);
+
+
+SHOW CREATE TABLE partitioned;
+
+DROP TABLE partitioned;
+
+SET GLOBAL innodb_file_per_table=ON;
+
+eval CREATE TABLE subpartitioned(a int auto_increment primary key)
+DATA DIRECTORY '$MYSQL_TMP_DIR/table'
+PARTITION BY RANGE (a)
+SUBPARTITION BY HASH (a) SUBPARTITIONS 2
+(PARTITION p0 VALUES LESS THAN (0) DATA DIRECTORY '$MYSQL_TMP_DIR/partition'
+ (SUBPARTITION sp0 DATA DIRECTORY '$MYSQL_TMP_DIR/subpartition',
+  SUBPARTITION sp1),
+ PARTITION p1 VALUES LESS THAN (16)
+ TABLESPACE innodb_file_per_table DATA DIRECTORY '$MYSQL_TMP_DIR/partition'
+ (SUBPARTITION sp2,
+  SUBPARTITION sp3 DATA DIRECTORY '$MYSQL_TMP_DIR/subpartition'),
+ PARTITION p2 VALUES LESS THAN (256)
+ (SUBPARTITION sp4 DATA DIRECTORY '$MYSQL_TMP_DIR/subpartition',
+  SUBPARTITION sp5));
+
+
+
+
+SHOW CREATE TABLE subpartitioned;
+
+DROP TABLE subpartitioned;
+
+SET GLOBAL innodb_file_per_table=OFF;
+SET innodb_strict_mode=OFF;
+
+eval CREATE TABLE subpartitioned(a int auto_increment primary key)
+DATA DIRECTORY '$MYSQL_TMP_DIR/table'
+PARTITION BY RANGE (a)
+SUBPARTITION BY HASH (a) SUBPARTITIONS 2
+(PARTITION p0 VALUES LESS THAN (0) DATA DIRECTORY '$MYSQL_TMP_DIR/partition'
+ (SUBPARTITION sp0 DATA DIRECTORY '$MYSQL_TMP_DIR/subpartition',
+  SUBPARTITION sp1),
+ PARTITION p1 VALUES LESS THAN (16)
+ TABLESPACE innodb_file_per_table DATA DIRECTORY '$MYSQL_TMP_DIR/partition'
+ (SUBPARTITION sp2,
+  SUBPARTITION sp3 DATA DIRECTORY '$MYSQL_TMP_DIR/subpartition'),
+ PARTITION p2 VALUES LESS THAN (256)
+ (SUBPARTITION sp4 DATA DIRECTORY '$MYSQL_TMP_DIR/subpartition',
+  SUBPARTITION sp5));
+SET innodb_strict_mode=ON;
+
+
+
+
+SHOW CREATE TABLE subpartitioned;
+
+
+SET GLOBAL innodb_file_per_table=ON;
+
+
+eval ALTER TABLE subpartitioned ADD PARTITION (PARTITION p3 VALUES LESS THAN (65536) TABLESPACE innodb_file_per_table DATA DIRECTORY '$MYSQL_TMP_DIR/partition' (SUBPARTITION sp6, SUBPARTITION sp7));
+
+
+SHOW CREATE TABLE subpartitioned;
+
+
+eval ALTER TABLE subpartitioned REORGANIZE PARTITION p3 INTO (PARTITION p3 VALUES LESS THAN(65536) (SUBPARTITION sp6, SUBPARTITION sp7 DATA DIRECTORY '$MYSQL_TMP_DIR/subpartition'));
+
+
+SHOW CREATE TABLE subpartitioned;
+
+
+ALTER TABLE subpartitioned DROP PARTITION p3;
+
+
+SHOW CREATE TABLE subpartitioned;
+
+DROP TABLE subpartitioned;
+
+
+eval CREATE TABLE partitioned(a int auto_increment primary key)
+DATA DIRECTORY '$MYSQL_TMP_DIR/table'
+PARTITION BY RANGE (a)
+(PARTITION p0 VALUES LESS THAN (0) TABLESPACE innodb_file_per_table,
+ PARTITION p1 VALUES LESS THAN (16)
+ TABLESPACE innodb_file_per_table DATA DIRECTORY '$MYSQL_TMP_DIR/partition',
+ PARTITION p2 VALUES LESS THAN (256));
+
+
+
+SHOW CREATE TABLE partitioned;
+
+DROP TABLE partitioned;
+
+SET GLOBAL innodb_file_per_table=OFF;
+SET innodb_strict_mode=OFF;
+
+eval CREATE TABLE partitioned(a int auto_increment primary key)
+DATA DIRECTORY '$MYSQL_TMP_DIR/table'
+PARTITION BY RANGE (a)
+(PARTITION p0 VALUES LESS THAN (0) TABLESPACE innodb_file_per_table,
+ PARTITION p1 VALUES LESS THAN (16)
+ TABLESPACE innodb_file_per_table DATA DIRECTORY '$MYSQL_TMP_DIR/partition',
+ PARTITION p2 VALUES LESS THAN (256));
+SET innodb_strict_mode=ON;
+
+
+
+SHOW CREATE TABLE partitioned;
+
+DROP TABLE partitioned;
+
+
+
+
+
+
+
+
+DROP TABLESPACE table_level;
+DROP TABLESPACE partition_level;
+DROP TABLESPACE subpartition_level;
+
+SET GLOBAL innodb_file_per_table=@file_per_table;

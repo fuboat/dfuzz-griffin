@@ -1,0 +1,185 @@
+
+
+
+
+
+
+
+let $num_tables = `select count(*) from information_schema.tables
+                     where TABLE_SCHEMA = 'ndb_ddl_test'`;
+if (!$num_tables)
+{
+  die Could not figure out number of tables in ndb_ddl_test database;
+}
+
+
+let $counter = 1;
+while ($counter <= $num_tables)
+{
+  
+  let $tx=t$counter;
+
+  
+  let $table_id = `SELECT id FROM test.ndbinfo_dict_obj_info
+                   WHERE fq_name = 'ndb_ddl_test/def/$tx'`;
+
+  
+  
+  
+  eval ALTER TABLE $tx ALGORITHM=inplace, ADD INDEX a_idx1(a);
+
+  
+  let $new_table_id = `SELECT id FROM test.ndbinfo_dict_obj_info
+                       WHERE fq_name = 'ndb_ddl_test/def/$tx'`;
+  if ($table_id != $new_table_id)
+  {
+    die The table was not altered inplace, its table id changed;
+  }
+
+  
+  let $tx_count = `SELECT count(*) from $tx`;
+  if ($tx_count != 5)
+  {
+    echo Wrong number of rows, expected 5 got $tx_count;
+    die Wrong number of rows in altered table;
+  }
+
+  if ($counter == 6)
+  {
+    
+    
+    
+  }
+
+  
+  eval SELECT a FROM $tx WHERE a = 1;
+
+
+  
+  
+  
+  eval ALTER TABLE $tx ALGORITHM=inplace, DROP INDEX a_idx1;
+
+  
+  let $new_table_id = `SELECT id FROM test.ndbinfo_dict_obj_info
+                     WHERE fq_name = 'ndb_ddl_test/def/$tx'`;
+  if ($table_id != $new_table_id)
+  {
+    die The table was not altered inplace, its table id changed;
+  }
+
+  
+  let $tx_count = `SELECT count(*) from $tx`;
+  if ($tx_count != 5)
+  {
+    echo Wrong number of rows, expected 5 got $tx_count;
+    die Wrong number of rows in altered table;
+  }
+
+  if ($counter == 6)
+  {
+    
+    
+    
+  }
+
+  
+  eval SELECT a FROM $tx WHERE a = 4;
+
+
+  
+  
+  
+  let $skip_inplace_add_column = 0;
+  if (`select FIND_IN_SET('$tx', 't6,t8,t9')`)
+  {
+    
+    let $skip_inplace_add_column = 1;
+
+    
+    eval ALTER TABLE $tx ALGORITHM=inplace,
+           ADD COLUMN m VARCHAR(255) DEFAULT NULL;
+  }
+
+  if (!$skip_inplace_add_column)
+  {
+    eval ALTER TABLE $tx ALGORITHM=inplace,
+           ADD COLUMN m VARCHAR(255) COLUMN_FORMAT DYNAMIC DEFAULT NULL;
+
+    
+    let $new_table_id = `SELECT id FROM test.ndbinfo_dict_obj_info
+                         WHERE fq_name = 'ndb_ddl_test/def/$tx'`;
+    if ($table_id != $new_table_id)
+    {
+      die The table was not altered inplace, its table id changed;
+    }
+
+    
+    let $tx_count = `SELECT count(*) from $tx`;
+    if ($tx_count != 5)
+    {
+      echo Wrong number of rows, expected 5 got $tx_count;
+      die Wrong number of rows in altered table;
+    }
+
+    
+    eval UPDATE $tx SET m = CONCAT("row-", a);
+    eval SELECT m FROM $tx WHERE a = 3;
+
+    
+    
+    eval ALTER TABLE $tx ALGORITHM=inplace,
+           ADD COLUMN t TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+    
+    
+    eval ALTER TABLE $tx ALGORITHM=inplace,
+           ADD COLUMN ai INT NOT NULL UNIQUE AUTO_INCREMENT;
+  }
+
+
+  
+  
+  
+  let $skip_inplace_rename_column = 0;
+  if (`select FIND_IN_SET('$tx', 't1,t2,t3,t4,t5,t6')`)
+  {
+    
+    let $skip_inplace_rename_column = 1;
+
+    
+    eval ALTER TABLE $tx ALGORITHM=inplace,
+           RENAME COLUMN b TO b_new;
+  }
+
+  if (!$skip_inplace_rename_column)
+  {
+    eval ALTER TABLE $tx ALGORITHM=inplace,
+       RENAME COLUMN b TO b_new;
+    
+    let $new_table_id = `SELECT id FROM test.ndbinfo_dict_obj_info
+                         WHERE fq_name = 'ndb_ddl_test/def/$tx'`;
+    if ($table_id != $new_table_id)
+    {
+      die The table was not altered inplace, its table id changed;
+    }
+
+    
+    eval SELECT b_new FROM $tx WHERE a = 4;
+
+    eval ALTER TABLE $tx ALGORITHM=inplace,
+       RENAME COLUMN b_new TO b;
+    
+    let $new_table_id = `SELECT id FROM test.ndbinfo_dict_obj_info
+                         WHERE fq_name = 'ndb_ddl_test/def/$tx'`;
+    if ($table_id != $new_table_id)
+    {
+      die The table was not altered inplace, its table id changed;
+    }
+  }
+
+  inc $counter;
+}
+
+
+
+

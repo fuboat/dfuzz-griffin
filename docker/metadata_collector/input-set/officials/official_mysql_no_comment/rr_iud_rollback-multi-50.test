@@ -1,0 +1,94 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET autocommit = 0;
+
+START TRANSACTION;
+
+
+let $conn_id= `SELECT CONNECTION_ID()`;
+
+
+
+
+
+
+
+
+
+
+eval UPDATE t1 SET `int1` = 50, 
+                   `int1_key` = `int1_key` + 50, 
+                   `int2` = `int2` - 50,
+                   `id` = 50,
+                   `is_consistent` = 0,
+                   `is_uncommitted` = 1,
+                   `connection_id` = $conn_id
+    WHERE `pk` > 500 AND `pk` < 550;
+
+
+
+eval UPDATE t1 SET `int2_key` = 50,
+                   `id` = 50,
+                   `is_consistent` = 0,
+                   `is_uncommitted` = 1,
+                   `connection_id` = $conn_id
+    WHERE `pk` > 525 AND `pk` < 550;
+
+
+
+
+let $updates= 25;
+while ($updates)
+{
+    
+    eval UPDATE t1 SET `int2_key` = 50, 
+                       `id` = 50,
+                       `is_consistent` = 0,
+                       `is_uncommitted` = 1,
+                       `connection_id` = $conn_id
+             WHERE `pk` = (SELECT 526 - $updates);
+    dec $updates;
+}
+
+
+ROLLBACK;
+
+
+START TRANSACTION;
+
+
+
+
+eval INSERT INTO t1 (`id`, `int1`, `int1_key`, `int1_unique`, `connection_id`)
+        VALUES (50, 505050, -505050, 505050, $conn_id);
+
+
+eval INSERT INTO t1 (`id`, `int2`, `int2_key`, `int2_unique`, `connection_id`)
+        VALUES (50, -505050, 505050, -505050, $conn_id);
+
+
+
+
+DELETE FROM t1 WHERE `pk` BETWEEN 449 AND 540;
+
+
+
+
+ROLLBACK;
+

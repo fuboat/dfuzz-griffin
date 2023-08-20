@@ -1,0 +1,145 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_stmt_cache_size = 4096;
+SET GLOBAL max_binlog_stmt_cache_size = 4096;
+
+CREATE TABLE t1(c1 INT PRIMARY KEY, data TEXT(30000)) ENGINE=MyIsam;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action = IGNORE_ERROR;
+
+
+
+eval INSERT INTO t1 (c1, data)
+     VALUES (1, CONCAT($data, $data, $data, $data, $data, $data));
+
+
+
+
+SHOW BINARY LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_stmt_cache_size = 4096;
+SET GLOBAL max_binlog_stmt_cache_size = 4096;
+
+
+
+
+
+SET GLOBAL binlog_error_action = ABORT_SERVER;
+
+
+
+
+
+eval INSERT INTO t1 (c1, data)
+     VALUES (2, CONCAT($data, $data, $data, $data, $data, $data));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Attempting backtrace. You can use the following information to find out*");
+CALL mtr.add_suppression("ERROR.*Could not create IO cache while writing an incident event to the binary log.*");
+
+
+
+DROP TABLE t1;
+
+

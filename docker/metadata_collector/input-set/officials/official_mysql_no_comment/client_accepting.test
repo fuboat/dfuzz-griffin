@@ -1,0 +1,72 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import debug_point.macro;
+import connection.macro;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Add_debug_point	GLOBAL	xsync_gr_notice_bug;
+DO emit_member_role_change("VIEW-ID");
+
+
+
+
+
+
+newsession X2	-;
+
+
+
+
+
+setsession;
+
+callmacro Remove_debug_point	GLOBAL	xsync_gr_notice_bug;
+
+
+setsession X2;
+callmacro Verify_its_xprotocol_connection;
+login x_root	;
+EOF
+
+
+
+INSTALL COMPONENT "file://component_mysqlx_global_reset";
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+UNINSTALL COMPONENT "file://component_mysqlx_global_reset";
+
+
+
+
+
+

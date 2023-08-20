@@ -1,0 +1,59 @@
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.stored_program_cache;
+SELECT @start_value;
+
+
+SET @@global.stored_program_cache  = DEFAULT;
+SELECT @@global.stored_program_cache;
+
+
+SELECT @@global.stored_program_cache  = 256;
+
+
+SET @@global.stored_program_cache  = 512;
+SELECT @@global.stored_program_cache;
+
+
+SET @@global.stored_program_cache  = -1;
+SELECT @@global.stored_program_cache;
+
+SET @@global.stored_program_cache =100000000000;
+SELECT @@global.stored_program_cache;
+
+SET @@global.stored_program_cache = 0;
+SELECT @@global.stored_program_cache;
+
+
+SET @@global.stored_program_cache = 10000.01;
+
+
+SET @@global.stored_program_cache = ON;
+
+SET @@global.stored_program_cache= 'test';
+
+
+SET @@global.stored_program_cache = '';
+
+
+
+
+SET @@session.stored_program_cache = 0;
+
+
+
+SET @@global.stored_program_cache = 512;
+SELECT @@stored_program_cache = @@global.stored_program_cache;
+
+
+
+SET @@global.stored_program_cache = @start_value;
+SELECT @@global.stored_program_cache;

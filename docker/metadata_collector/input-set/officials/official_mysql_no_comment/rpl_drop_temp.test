@@ -1,0 +1,115 @@
+
+
+
+
+
+
+
+source include/master-slave.inc;
+source include/have_myisam.inc;
+source include/have_binlog_format_mixed_or_statement.inc;
+
+
+create database if not exists mysqltest;
+
+
+connect (con_temp,127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+connection con_temp;
+use mysqltest;
+create temporary table mysqltest.t1 (n int)ENGINE=MyISAM;
+create temporary table mysqltest.t2 (n int)ENGINE=MyISAM;
+
+disconnect con_temp;
+
+
+connection master;
+if (`SELECT @@SESSION.binlog_format = 'STATEMENT'`)
+{
+  
+  
+}
+sync_slave_with_master;
+connection slave;
+show status like 'Replica_open_temp_tables';
+
+connection master;
+drop database mysqltest;
+sync_slave_with_master;
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+DROP TEMPORARY TABLE IF EXISTS tmp1;
+CREATE TEMPORARY TABLE t1 ( a int );
+
+DROP TEMPORARY TABLE t1, t2;
+
+DROP TEMPORARY TABLE tmp2;
+sync_slave_with_master;
+
+
+connection master;
+DROP TEMPORARY TABLE t1;
+sync_slave_with_master;
+
+
+
+
+
+
+connection slave;
+stop slave;
+wait_for_slave_to_stop;
+
+
+connection master;
+CREATE TEMPORARY TABLE tmp3 (a int);
+DROP TEMPORARY TABLE tmp3;
+
+connection slave;
+START SLAVE;
+
+connection master;
+sync_slave_with_master;
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 ( i INT );
+
+SHOW STATUS LIKE 'Replica_open_temp_tables';
+
+
+CREATE TEMPORARY TABLE ttmp1 ( i INT );
+
+
+
+if (`SELECT @@SESSION.binlog_format = 'STATEMENT'`)
+{
+  
+  
+}
+
+SHOW STATUS LIKE 'Replica_open_temp_tables';
+
+
+
+DROP TABLE t1;
+
+
+

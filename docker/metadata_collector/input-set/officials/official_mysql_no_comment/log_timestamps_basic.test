@@ -1,0 +1,24 @@
+SET @old_log_timestamps     = @@global.log_timestamps;
+
+
+SET GLOBAL  log_timestamps=UTC;
+SELECT      @@global.log_timestamps;
+SET GLOBAL  log_timestamps=SYSTEM;
+SELECT      @@global.log_timestamps;
+
+
+
+SET SESSION log_timestamps=UTC;
+
+
+
+SET GLOBAL  log_timestamps=ON;
+
+SET GLOBAL  log_timestamps=2;
+
+
+
+SET GLOBAL  log_timestamps=DEFAULT;
+SELECT      @@global.log_timestamps;
+
+SET GLOBAL log_timestamps      = @old_log_timestamps;

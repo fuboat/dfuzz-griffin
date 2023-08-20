@@ -1,0 +1,145 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE ROLE r1, r2, r3;
+CREATE USER u1@localhost;
+GRANT r1 TO r2;
+GRANT r2 TO u1@localhost;
+GRANT r3 TO u1@localhost;
+ALTER USER u1@localhost DEFAULT ROLE ALL;
+
+
+
+
+
+
+
+
+SELECT * FROM mysql.default_roles;
+SELECT * FROM mysql.role_edges;
+
+REVOKE r3 FROM u1@localhost;
+GRANT r1 TO u1@localhost;
+ALTER USER u1@localhost DEFAULT ROLE r1;
+
+SELECT * FROM mysql.default_roles;
+SELECT * FROM mysql.role_edges;
+
+ALTER USER u1@localhost DEFAULT ROLE NONE;
+
+SELECT * FROM mysql.default_roles;
+SELECT * FROM mysql.role_edges;
+
+REVOKE r1 FROM r2;
+
+SELECT * FROM mysql.default_roles;
+SELECT * FROM mysql.role_edges;
+
+
+
+
+set sql_log_bin=0;
+call mtr.add_suppression(".*Slave I/O for channel '': Master command COM_REGISTER_SLAVE failed.*");
+call mtr.add_suppression(".*Slave I/O thread couldn't register on master");
+set sql_log_bin=1;
+
+
+
+CREATE ROLE r4;
+GRANT REPLICATION SLAVE ON *.* TO r4;
+GRANT r4 to u1@localhost;
+SELECT * FROM mysql.default_roles;
+SELECT * FROM mysql.role_edges;
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER='u1';
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+ALTER USER u1@localhost DEFAULT ROLE ALL;
+SELECT * FROM mysql.default_roles;
+SELECT * FROM mysql.role_edges;
+
+
+START SLAVE IO_THREAD;
+
+
+
+
+
+
+
+CREATE USER u2@localhost DEFAULT ROLE r1, r2;
+CREATE USER u3@localhost DEFAULT ROLE r1;
+
+SHOW GRANTS FOR u2@localhost;
+
+SHOW GRANTS FOR u3@localhost;
+
+
+SHOW GRANTS FOR u2@localhost;
+SHOW GRANTS FOR u3@localhost;
+
+SHOW CREATE USER u2@localhost;
+SHOW CREATE USER u3@localhost;
+
+
+ALTER USER u2@localhost DEFAULT ROLE NONE;
+SHOW GRANTS FOR u3@localhost;
+ALTER USER u2@localhost DEFAULT ROLE r1;
+GRANT r2 TO u3@localhost;
+ALTER USER u3@localhost DEFAULT ROLE ALL;
+SHOW GRANTS FOR u3@localhost;
+ALTER USER u3@localhost DEFAULT ROLE r2;
+
+SHOW GRANTS FOR u2@localhost;
+SHOW GRANTS FOR u3@localhost;
+
+
+
+SHOW GRANTS FOR u2@localhost;
+SHOW GRANTS FOR u3@localhost;
+
+SHOW CREATE USER u2@localhost;
+SHOW CREATE USER u3@localhost;
+
+
+
+
+
+DROP ROLE r1, r2, r3,r4;
+DROP USER u1@localhost, u2@localhost, u3@localhost;
+
+SELECT * FROM mysql.default_roles;
+SELECT * FROM mysql.role_edges;
+
+source include/show_binlog_events.inc;
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER='root';
+
+
+

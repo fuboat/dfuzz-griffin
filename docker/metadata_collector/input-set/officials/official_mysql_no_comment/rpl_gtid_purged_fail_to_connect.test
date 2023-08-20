@@ -1,0 +1,166 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT) ENGINE = InnoDB;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+FLUSH LOGS;
+
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION = 1;
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+SET @saved_debug= @@GLOBAL.DEBUG;
+SET GLOBAL DEBUG= '+d,simulate_long_missing_gtids';
+
+START SLAVE;
+
+
+
+
+
+SET GLOBAL DEBUG= @saved_debug;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_LOG_FILE = '$master_file', SOURCE_LOG_POS = $master_pos, SOURCE_AUTO_POSITION = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Cannot replicate to server.*server has purged required binary logs.*");
+
+
+
+CALL mtr.add_suppression("Got fatal error 1236 from master.*Replicate the missing transactions from elsewhere");
+
+
+
+
+
+RESET MASTER;
+RESET SLAVE;
+
+RESET MASTER;
+
+
+
+DROP TABLE t1;
+
+

@@ -1,0 +1,413 @@
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xtable" schema: "xtest" }
+  data_model: TABLE
+  projection {
+    alias: "cont_in"
+    source {
+      type: OPERATOR operator {
+        name: "cont_in"
+        param { %PARAM0% }
+        param { %PARAM1% }
+      }
+    }
+  }
+  projection {
+    alias: "not_cont_in"
+    source {
+      type: OPERATOR operator {
+        name: "not_cont_in"
+        param { %PARAM0% }
+        param { %PARAM1% }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection { name: "xtable" schema: "xtest" }
+  data_model: TABLE
+  projection {
+    alias: "cont_in"
+    source {
+      type: OPERATOR operator {
+        name: "cont_in"
+        %PARAMS%
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+EOF
+
+CREATE SCHEMA xtest;
+CREATE TABLE xtest.xtable (doc JSON);
+INSERT INTO xtest.xtable (doc) VALUES
+  ('{"scalar_10":10,
+     "scalar_40":40,
+     "scalar_red":"red",
+     "scalar_banana":"banana",
+     "scalar_true":true,
+     "array_10_20_30":[10,20,30],
+     "array_red_green_pear":["red","green","pear"],
+     "array_true_false":[true, false],
+     "object_scalar_10":{"scalar_10":10},
+     "object_scalar_red":{"scalar_red":"red"}}');
+
+
+
+
+

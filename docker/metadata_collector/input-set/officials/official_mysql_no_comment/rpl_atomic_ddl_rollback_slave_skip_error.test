@@ -1,0 +1,65 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT CONVERT(@@VERSION_COMPILE_OS USING latin1) IN ('Win32', 'Win64', 'Windows')`)
+{
+    
+}
+if (`SELECT CONVERT(@@VERSION_COMPILE_OS USING latin1) NOT IN ('Win32', 'Win64', 'Windows')`)
+{
+    
+}
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP VIEW v1;
+
+
+
+RESET SLAVE;
+
+

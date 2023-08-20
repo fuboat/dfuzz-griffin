@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set GLOBAL debug="+d,ndb_schema_dist_coord_abort_active";
+
+
+
+
+CREATE TABLE t1(
+  a int primary key
+) engine = NDB;
+
+
+set GLOBAL debug="-d,ndb_schema_dist_coord_abort_active";
+
+
+
+
+DROP TABLE t1;
+
+
+
+set GLOBAL debug="+d,ndb_schema_dist_coord_fail_all";
+
+
+
+
+CREATE TABLE t1(
+  a int primary key
+) engine = NDB;
+
+
+set GLOBAL debug="-d,ndb_schema_dist_coord_fail_all";
+
+
+
+
+DROP TABLE t1;

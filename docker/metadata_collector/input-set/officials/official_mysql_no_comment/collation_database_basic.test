@@ -1,0 +1,274 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_start_value = @@global.collation_database;
+SELECT @global_start_value;
+
+SET @session_start_value = @@collation_database;
+SELECT @session_start_value;
+
+SET @session_start_value = @@local.collation_database;
+SELECT @session_start_value;
+
+SET @session_start_value = @@session.collation_database;
+SELECT @session_start_value;
+
+
+
+
+
+
+
+SELECT collation_database;
+
+SET collation_database=utf8_unicode_ci;
+SELECT @@session.collation_database;
+
+
+SET global.collation_database=utf8_unicode_ci;
+
+SET session collation_database=utf8_unicode_ci;
+
+
+SELECT session collation_database;
+
+SET global collation_database=utf8_unicode_ci;
+
+SELECT global collation_database;
+
+
+
+
+
+SET @@collation_database = latin1_bin;
+SET @@collation_database = DEFAULT;
+SELECT DEFAULT_COLLATION_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME=DATABASE();
+SELECT @@collation_database AS DEFAULT_VALUE;
+
+SET @@global.collation_database = latin1_bin;
+SET @@global.collation_database = DEFAULT;
+SELECT @@global.collation_database;
+
+
+
+
+
+SET @@session.collation_database = utf8_polish_ci;
+SELECT @@session.collation_database;
+SET @@global.collation_database = latin7_general_ci;
+SELECT @@global.collation_database;
+SELECT @@session.collation_database AS res_is_utf8_polish_ci;
+
+SET @@session.collation_database = latin7_bin;
+SELECT @@session.collation_database;
+SELECT @@global.collation_database AS res_is_latin7_general_ci;
+
+SELECT @@global.collation_database=@@session.collation_database AS res_is_false;
+
+
+
+
+
+
+SELECT @@collation_database = @@session.collation_database AS res;
+SELECT @@collation_database = @@local.collation_database AS res;
+
+
+
+
+
+
+SET @@collation_database = latin7_general_ci + latin7_general_cs;
+
+
+
+
+
+
+let $collation_variable = @@session.collation_database;
+
+
+
+
+
+
+
+
+let $collation_variable = @@global.collation_database;
+
+
+
+
+
+
+
+
+SET @@collation_database = LATIN7_GENERAL_CS;
+SELECT @@collation_database;
+SET @@collation_database = latin7_general_cs;
+SELECT @@collation_database;
+
+SET @@global.collation_database = Latin7_GeneRal_cS;
+SELECT @@global.collation_database;
+
+
+
+
+
+SET @@collation_database = 1;
+SELECT @@collation_database;
+SET @@collation_database = 2;
+SELECT @@collation_database;
+SET @@collation_database = 3;
+SELECT @@collation_database;
+SET @@collation_database = 99;
+SELECT @@collation_database;
+
+SET @@collation_database = 100;
+
+SET @@global.collation_database = 1;
+SELECT @@global.collation_database;
+SET @@global.collation_database = 2;
+SELECT @@global.collation_database;
+SET @@global.collation_database = 3;
+SELECT @@global.collation_database;
+SET @@global.collation_database = 99;
+SELECT @@global.collation_database;
+
+SET @@global.collation_database = 100;
+
+SET @total_collations = (SELECT count(*) FROM INFORMATION_SCHEMA.COLLATIONS);
+SELECT @total_collations > 120;
+
+
+
+
+
+
+
+SET @@collation_database = latin7_binary;
+
+SET @@collation_database = 'eucjpms_japanese_cs';
+
+SET @@collation_database = 0;
+
+SET @@collation_database = 1.01;
+
+SET @@collation_database = -1;
+
+SET @@collation_database = '';
+
+SET @@collation_database = ' eucjpms_bin';
+SET @@collation_database = true;
+SELECT @@collation_database AS res_with_true;
+
+
+SET @@collation_database = ON;
+
+SET @@collation_database = repeat('e', 256);
+
+SET @@collation_database = repeat('e', 1024);
+
+
+
+
+
+
+SET @@global.collation_database = latin7_binary;
+
+SET @@global.collation_database = 'eucjpms_japanese_cs';
+
+SET @@global.collation_database = 0;
+
+SET @@global.collation_database = 1.1;
+
+SET @@global.collation_database = -1;
+
+SET @@global.collation_database = "";
+
+SET @@global.collation_database = ' eucjpms_bin';
+
+SET @@global.collation_database = true;
+
+
+SET @@global.collation_database = ON;
+
+SET @@global.collation_database = repeat('e', 256);
+
+SET @@global.collation_database = repeat('e', 1024);
+
+
+
+
+
+
+SELECT @@global.collation_database =
+ (SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='collation_database') AS res;
+
+SET @@global.collation_database = 1;
+SELECT @@global.collation_database;
+
+SELECT @@global.collation_database =
+ (SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='collation_database') AS res;
+
+
+
+
+
+
+
+SELECT @@collation_database =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='collation_database') AS res;
+SELECT @@local.collation_database =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='collation_database') AS res;
+SELECT @@session.collation_database =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='collation_database') AS res;
+
+
+
+
+
+SET @@global.collation_database = @global_start_value;
+SELECT @@global.collation_database;
+SET @@session.collation_database = @session_start_value;
+SELECT @@session.collation_database;
+
+
+
+

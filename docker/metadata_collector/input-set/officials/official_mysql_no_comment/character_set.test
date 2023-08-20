@@ -1,0 +1,41 @@
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.character_set_client = utf8mb4;
+
+SELECT * FROM mydb.mytable WHERE mycol = 'xxx';
+
+
+CALL query_rewrite.flush_rewrite_rules();
+SELECT * FROM mydb.mytable WHERE mycol = 'xxx';
+
+
+
+
+SET @@global.character_set_client = latin1;
+SELECT * FROM mydb.mytable WHERE mycol = 'xxx';
+
+
+CALL query_rewrite.flush_rewrite_rules();
+SELECT * FROM mydb.mytable WHERE mycol = 'xxx';
+
+SET @@global.character_set_client = DEFAULT;
+
+
+
+
+
+SET @@session.character_set_client = utf8mb4;
+
+SET @@session.character_set_client = DEFAULT;
+
+

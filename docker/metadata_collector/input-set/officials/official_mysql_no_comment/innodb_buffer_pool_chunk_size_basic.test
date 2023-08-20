@@ -1,0 +1,74 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_buffer_pool_chunk_size);
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_buffer_pool_chunk_size=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_buffer_pool_chunk_size);
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_buffer_pool_chunk_size = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_buffer_pool_chunk_size';
+
+
+SELECT COUNT(@@GLOBAL.innodb_buffer_pool_chunk_size);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_buffer_pool_chunk_size';
+
+
+
+
+
+
+
+
+SELECT @@innodb_buffer_pool_chunk_size = @@GLOBAL.innodb_buffer_pool_chunk_size;
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_buffer_pool_chunk_size);
+
+
+
+SELECT COUNT(@@local.innodb_buffer_pool_chunk_size);
+
+
+
+SELECT COUNT(@@SESSION.innodb_buffer_pool_chunk_size);
+
+
+SELECT COUNT(@@GLOBAL.innodb_buffer_pool_chunk_size);
+
+
+
+SELECT innodb_buffer_pool_chunk_size;
+
+
+

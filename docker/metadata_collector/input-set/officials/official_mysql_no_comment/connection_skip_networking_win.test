@@ -1,0 +1,48 @@
+
+
+
+
+
+
+
+ 
+create user nonblank@localhost identified by 'nonblank';
+
+
+
+select user(),current_user(),@@bind_address;
+
+EOF
+
+
+
+
+
+connect (master,localhost,root,,,,,PIPE);
+let $restart_parameters = restart: 
+let $restart_parameters_restore = 
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ call mtr.add_suppression("Plugin mysqlx reported: .All I/O interfaces are disabled, X Protocol won't be accessible");
+
+
+let $restart_parameters = restart: $restart_parameters_restore;
+
+
+
+
+
+drop user nonblank@localhost;
+

@@ -1,0 +1,48 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= 'BEFORE';
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+
+SET @@SESSION.group_replication_consistency= 'AFTER';
+CREATE TABLE t2 (c1 INT NOT NULL PRIMARY KEY);
+
+SET @@SESSION.group_replication_consistency= 'BEFORE_AND_AFTER';
+CREATE TABLE t3 (c1 INT NOT NULL PRIMARY KEY);
+
+SET @@SESSION.group_replication_consistency= DEFAULT;
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+DROP TABLE t3;
+
+

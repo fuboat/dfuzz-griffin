@@ -1,0 +1,142 @@
+
+USE test;
+
+CREATE TABLE gis_geometries (fid INTEGER NOT NULL PRIMARY KEY, g GEOMETRY);
+
+
+
+INSERT INTO gis_geometries VALUES
+  (119,ST_GEOMFROMTEXT('POINT(0 179)', 4326)),
+  (120,ST_GEOMFROMTEXT('POINT(0 -179)', 4326));
+
+
+
+
+SELECT count(ST_ASTEXT(g) != 'NULL') FROM gis_geometries;
+
+
+
+SET @pt_lat_minus_91 = x'E6100000010100000000000000000000000000000000C056C0';
+
+SET @pt_lat_plus_91 = x'E6100000010100000000000000000000000000000000C05640';
+
+SET @pt_long_minus_181 = x'E610000001010000000000000000A066C00000000000000000';
+
+SET @pt_long_plus_181 = x'E610000001010000000000000000A066400000000000000000';
+
+
+SET @p_square = ST_BUFFER_STRATEGY('point_square');
+SET @p_circle = ST_BUFFER_STRATEGY('point_circle', 42);
+SET @e_flat = ST_BUFFER_STRATEGY('end_flat');
+SET @e_round = ST_BUFFER_STRATEGY('end_round', 42);
+SET @j_miter = ST_BUFFER_STRATEGY('join_miter', 3.3);
+SET @j_round = ST_BUFFER_STRATEGY('join_round', 42);
+
+SET @geo_pt = ST_GEOMFROMTEXT('POINT(0 0)', 4326);
+SET @cart_pt = ST_GEOMFROMTEXT('POINT(0 0)');
+SET @cart_ls = ST_GEOMFROMTEXT('LINESTRING(0 0, 1 1, 2 0)');
+SET @cart_py = ST_GEOMFROMTEXT('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))');
+SET @cart_mpt = ST_GEOMFROMTEXT('MULTIPOINT((0 0), (2 2))');
+SET @cart_mls = ST_GEOMFROMTEXT('MULTILINESTRING((0 0, 1 1, 2 0), (3 0, 4 1, 5 0))');
+SET @cart_mpy = ST_GEOMFROMTEXT('MULTIPOLYGON(((0 0, 0 1, 1 1, 1 0, 0 0)), ((3 0, 3 1, 4 1, 4 0, 3 0)))');
+SET @cart_gc = ST_GEOMFROMTEXT('GEOMETRYCOLLECTION(POINT(0 0), LINESTRING(0 0, 1 1, 2 0), POLYGON((0 0, 0 1, 1 1, 1 0, 0 0)))');
+
+
+
+
+
+
+SELECT ST_ASTEXT(ST_BUFFER(@cart_pt, 2, ST_BUFFER_STRATEGY('point_square')));
+SELECT ST_ASTEXT(ST_BUFFER(ST_GEOMFROMTEXT('POINT(0 0)'), 2, @p_square));
+
+
+SELECT ST_ASTEXT(ST_BUFFER(g, 200000)) FROM gis_geometries WHERE fid=119;
+
+SELECT ST_ASTEXT(ST_BUFFER(g, 200000)) FROM gis_geometries WHERE fid=120;
+DROP TABLE gis_geometries;
+
+
+
+
+
+
+SELECT ST_ASTEXT(ST_BUFFER(ST_GEOMFROMTEXT('GEOMETRYCOLLECTION()'), 20));
+SELECT ST_ASTEXT(ST_BUFFER(NULL, 1));
+
+
+
+DO ST_ASTEXT(ST_BUFFER(@cart_pt, 1, @e_flat));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_pt, 1, @j_round));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_pt, -1));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_ls, 2, @p_square));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_ls, -2));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_py, 3, @p_square));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_py, 3, @e_flat));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_mpt, 4, @e_flat));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_mpt, 4, @j_round));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_mpt, -4));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_mls, 5, @p_square));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_mls, -5));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_mpy, 6, @p_square));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_mpy, 6, @e_flat));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_gc, -7));
+
+DO ST_ASTEXT(ST_BUFFER(@geo_pt, 2000, @p_square));
+
+DO ST_ASTEXT(ST_BUFFER(@geo_pt, 2000, @e_flat));
+
+DO ST_ASTEXT(ST_BUFFER(@geo_pt, 2000, @j_round));
+
+DO ST_ASTEXT(ST_BUFFER(@geo_pt, -2000));
+
+
+
+DO ST_ASTEXT(ST_BUFFER(@cart_pt, 1, @p_square, @p_circle));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_pt, 1, @p_circle, @p_square));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_ls, 2, @e_flat, @e_round));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_ls, 2, @e_round, @e_flat));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_py, 2, @j_miter, @j_round));
+
+DO ST_ASTEXT(ST_BUFFER(@cart_py, 2, @j_round, @j_miter));
+
+
+
+DO ST_ASTEXT(ST_BUFFER(@cart_pt, 2, 2));
+
+
+DO ST_ASTEXT(ST_BUFFER(ST_GEOMFROMTEXT('POINT(12,34 0)'), 1));
+
+
+DO ST_ASTEXT(ST_BUFFER(ST_GEOMFROMTEXT('LINESTRING(0 0, 2 0, 2 2, 2 0, 1 1)', 4326), 100));
+
+
+DO ST_BUFFER(@pt_lat_minus_91, 20000);
+
+DO ST_BUFFER(@pt_lat_plus_91, 20000);
+
+DO ST_BUFFER(@pt_long_minus_181, 20000);
+
+DO ST_BUFFER(@pt_long_plus_181, 20000);
+
+
+
+DO ST_BUFFER(x'0A000000010100000000000000000000000000000000000000', 10);
+

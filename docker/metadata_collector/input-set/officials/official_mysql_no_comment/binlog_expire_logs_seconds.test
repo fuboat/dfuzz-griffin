@@ -1,0 +1,158 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("The option expire_logs_days cannot be used together*");
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_expire_logs_seconds= 0;
+SET GLOBAL expire_logs_days= 0;
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+SET GLOBAL binlog_expire_logs_seconds= 30;
+SET GLOBAL expire_logs_days= 0;
+
+
+
+
+FLUSH LOGS;
+
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+RESET MASTER;
+
+
+SET GLOBAL binlog_expire_logs_seconds= 3600;
+SET GLOBAL expire_logs_days= 0;
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_expire_logs_seconds= 0;
+SET GLOBAL expire_logs_days= 1;
+
+
+
+
+
+
+
+
+RESET MASTER;
+SET GLOBAL binlog_expire_logs_seconds=2147483648;
+
+FLUSH LOGS;
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_expire_logs_seconds=4294967295;
+
+FLUSH LOGS;
+
+RESET MASTER;
+
+
+
+
+
+let $current_time=`SELECT UNIX_TIMESTAMP()`;
+
+
+
+FLUSH LOGS;
+
+RESET MASTER;
+
+
+
+
+
+FLUSH LOGS;
+
+RESET MASTER;
+
+
+
+
+
+FLUSH LOGS;
+
+RESET MASTER;
+
+
+
+

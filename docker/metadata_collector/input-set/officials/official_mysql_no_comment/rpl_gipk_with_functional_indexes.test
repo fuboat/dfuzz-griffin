@@ -1,0 +1,189 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (f1 BIGINT UNSIGNED, f2 TEXT, INDEX ((f1*1)));
+
+CREATE TABLE t2 (f1 CHAR(25), f2 INT);
+
+CREATE TABLE t3 (f1 INT, f2 CHAR(25), f3 BIGINT, INDEX ((f1+2)));
+
+
+
+
+SET SESSION sql_generate_invisible_primary_key = ON;
+
+
+CREATE TABLE t1 (f1 BIGINT UNSIGNED, f2 TEXT);
+CREATE TABLE t2 (f1 CHAR(25), f2 INT, INDEX ((f1+1)));
+CREATE TABLE t3 (f1 INT, f2 CHAR(25), INDEX ((f1+2)));
+
+
+SET SESSION sql_generate_invisible_primary_key = OFF;
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1, '1');
+
+INSERT INTO t2 VALUES ('2', 2);
+
+INSERT INTO t3 VALUES (3, '3');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = GENERATE;
+
+
+
+
+CREATE TABLE t4 (f1 INT UNSIGNED, INDEX idx1 ((f1*1)));
+
+CREATE TABLE t5 (f1 VARCHAR(20), f2 TINYINT);
+
+CREATE TABLE t6 (f1 BIGINT UNSIGNED);
+
+
+
+DROP INDEX `idx1` ON t4;
+
+ALTER TABLE t5 ADD INDEX ((f2 * 40) DESC);
+
+ALTER TABLE t6 ADD INDEX ((f1 + 30) DESC);
+
+ALTER TABLE t6 ADD f3 INT;
+
+
+
+
+
+
+
+
+INSERT INTO t4 VALUES (40);
+
+INSERT INTO t5 VALUES ('text', 5);
+
+INSERT INTO t6 VALUES (6);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+DROP TABLE t3;
+DROP TABLE t4;
+DROP TABLE t5;
+DROP TABLE t6;
+
+

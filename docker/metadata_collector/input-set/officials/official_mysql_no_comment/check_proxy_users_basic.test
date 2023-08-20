@@ -1,0 +1,160 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.check_proxy_users;
+SELECT @start_value;
+
+
+
+
+
+
+SET @@global.check_proxy_users = 1;
+SET @@global.check_proxy_users = DEFAULT;
+SELECT @@global.check_proxy_users;
+
+
+
+
+
+SET @@global.check_proxy_users = @start_value;
+SELECT @@global.check_proxy_users = 0;
+
+
+
+
+
+
+SET @@global.check_proxy_users = 0;
+SELECT @@global.check_proxy_users;
+SET @@global.check_proxy_users = 1;
+SELECT @@global.check_proxy_users;
+SET @@global.check_proxy_users = TRUE;
+SELECT @@global.check_proxy_users;
+SET @@global.check_proxy_users = FALSE;
+SELECT @@global.check_proxy_users;
+SET @@global.check_proxy_users = ON;
+SELECT @@global.check_proxy_users;
+SET @@global.check_proxy_users = OFF;
+SELECT @@global.check_proxy_users;
+
+
+
+
+
+
+
+SET @@global.check_proxy_users = -1;
+SELECT @@global.check_proxy_users;
+
+SET @@global.check_proxy_users = 4294967296;
+SELECT @@global.check_proxy_users;
+
+SET @@global.check_proxy_users = 10240022115;
+SELECT @@global.check_proxy_users;
+
+SET @@global.check_proxy_users = 10000.01;
+SELECT @@global.check_proxy_users;
+
+SET @@global.check_proxy_users = -1024;
+SELECT @@global.check_proxy_users;
+
+SET @@global.check_proxy_users = 42949672950;
+SELECT @@global.check_proxy_users;
+
+
+SET @@global.check_proxy_users = 'test';
+SELECT @@global.check_proxy_users;
+
+
+
+
+
+
+
+SET @@session.check_proxy_users = 0;
+SELECT @@check_proxy_users;
+
+
+
+
+
+
+SELECT IF(@@global.check_proxy_users, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='check_proxy_users';
+
+SELECT IF(@@check_proxy_users, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.session_variables 
+WHERE VARIABLE_NAME='check_proxy_users';
+
+
+
+
+
+
+SET @@global.check_proxy_users = 1;
+SELECT @@check_proxy_users = @@global.check_proxy_users;
+
+
+
+
+
+
+
+SET check_proxy_users = 1;
+SELECT @@check_proxy_users;
+
+SET local.check_proxy_users = 1;
+
+SELECT local.check_proxy_users;
+
+SET global.check_proxy_users = 1;
+
+SELECT global.check_proxy_users;
+
+SELECT check_proxy_users;
+
+SELECT @@session.check_proxy_users;
+
+
+
+
+
+SET @@global.check_proxy_users = @start_value;
+SELECT @@global.check_proxy_users;
+
+
+
+

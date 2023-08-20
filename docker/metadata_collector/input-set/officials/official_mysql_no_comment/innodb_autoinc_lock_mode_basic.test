@@ -1,0 +1,92 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_start_value = @@global.innodb_autoinc_lock_mode;
+SELECT @global_start_value;
+
+
+
+
+
+
+
+
+
+
+SET @@global.innodb_autoinc_lock_mode = 0;
+
+SET @@global.innodb_autoinc_lock_mode = DEFAULT;
+SELECT @@global.innodb_autoinc_lock_mode;
+
+
+
+
+
+
+
+SELECT @@innodb_autoinc_lock_mode;
+
+
+
+SELECT local.innodb_autoinc_lock_mode;
+
+
+
+SELECT @@global.innodb_autoinc_lock_mode;
+
+
+
+
+
+
+
+
+
+SELECT @@global.innodb_autoinc_lock_mode = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_autoinc_lock_mode';
+
+SELECT @@global.innodb_autoinc_lock_mode;
+
+SELECT VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_autoinc_lock_mode';
+
+
+
+
+
+

@@ -1,0 +1,108 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_message_cache_size= -200;
+
+
+SET GLOBAL group_replication_message_cache_size= 5.5;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_message_cache_size= -100000000000000000;
+
+
+SET GLOBAL group_replication_message_cache_size= 0.5;
+
+
+
+
+
+
+
+SET GLOBAL group_replication_message_cache_size= 9223372036854775808;
+
+
+
+
+SET GLOBAL group_replication_message_cache_size= 18446744073709551615;
+
+
+
+
+
+
+SET GLOBAL group_replication_message_cache_size= 18446744073709551616;
+
+
+SET GLOBAL group_replication_message_cache_size= 2147483648;
+
+
+
+
+
+
+
+
+
+
+CREATE user 'group_rpl_user'@localhost;
+grant ALL on *.* to 'group_rpl_user'@localhost;
+
+revoke SUPER, SYSTEM_VARIABLES_ADMIN on *.* from 'group_rpl_user'@localhost;
+
+
+
+
+
+SET GLOBAL group_replication_message_cache_size= default;
+
+
+grant SYSTEM_VARIABLES_ADMIN on *.* to 'group_rpl_user'@localhost;
+
+
+SET GLOBAL group_replication_message_cache_size= default;
+
+
+
+
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'group_rpl_user'@localhost;
+DROP USER 'group_rpl_user'@localhost;
+flush privileges;
+

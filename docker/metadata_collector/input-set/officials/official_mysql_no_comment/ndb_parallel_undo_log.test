@@ -1,0 +1,264 @@
+
+
+
+
+
+
+
+CREATE LOGFILE GROUP lg_1
+    ADD UNDOFILE 'undo_1.log'
+    INITIAL_SIZE 16M
+    UNDO_BUFFER_SIZE 2M
+    ENGINE NDBCLUSTER;
+
+ALTER LOGFILE GROUP lg_1
+    ADD UNDOFILE 'undo_2.log'
+    INITIAL_SIZE 12M
+    ENGINE NDBCLUSTER;
+
+CREATE TABLESPACE ts_1
+    ADD DATAFILE 'data_1.dat'
+    USE LOGFILE GROUP lg_1
+    INITIAL_SIZE 32M
+    ENGINE NDBCLUSTER;
+
+ALTER TABLESPACE ts_1
+    ADD DATAFILE 'data_2.dat'
+    INITIAL_SIZE 48M;
+
+CREATE TABLE dt_1 (
+  member_id INT
+)
+TABLESPACE ts_1 STORAGE DISK
+ENGINE NDBCLUSTER;
+
+let $inserts = 1000;
+
+
+
+
+while($inserts > 0)
+{
+  let $inserted_ok = 0;
+  
+  while(!$inserted_ok)
+  {
+    
+    INSERT INTO dt_1 VALUES
+    (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),
+    (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),
+    (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),
+    (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),
+    (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),
+    (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),
+    (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),
+    (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),
+    (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),
+    (1),(2),(3),(4),(5),(6),(7),(8),(9),(10);
+    if (!$mysql_errno)
+    {
+      
+      let $inserted_ok = 1;
+    }
+  }
+  dec $inserts;
+}
+
+
+SELECT COUNT(*) AS "Records inserted into dt_1" FROM dt_1;
+
+CREATE TABLE dt_2 (
+  member_id INT
+)
+TABLESPACE ts_1 STORAGE DISK
+ENGINE NDBCLUSTER;
+
+
+
+
+
+let $deleted_ok = 0;
+let $retries = 10;
+
+
+while(!$deleted_ok)
+{
+  
+  DELETE FROM dt_1 WHERE member_id = 2;
+  if (!$mysql_errno)
+  {
+    
+    let $deleted_ok = 1;
+  }
+
+  if ($mysql_errno)
+  {
+    
+    dec $retries;
+    if (!$retries)
+    {
+      
+    }
+    
+  }
+}
+
+
+SELECT COUNT(*) AS "Records in dt_1 after delete" FROM dt_1;
+
+
+if (`SELECT COUNT(*) FROM dt_1 WHERE member_id = 2`)
+{
+  die failed to delete all records with member_id = 2 from dt_1;
+}
+
+
+
+
+
+let $updated_ok = 0
+let $retries = 10;
+
+
+while(!$updated_ok)
+{
+  
+  UPDATE dt_1 SET member_id = 6 WHERE member_id = 5;
+  if (!$mysql_errno)
+  {
+    
+    let $updated_ok = 1;
+  }
+
+  if ($mysql_errno)
+  {
+    
+    dec $retries;
+    if (!$retries)
+    {
+      
+    }
+    
+  }
+}
+
+
+SELECT COUNT(*) AS "Records in dt_1 after update" FROM dt_1;
+
+
+if (`SELECT COUNT(*) FROM dt_1 WHERE member_id = 5`)
+{
+  die failed to update all records with member_id = 5 in dt_1;
+}
+
+
+
+
+
+DROP TABLE dt_2;
+
+
+SELECT COUNT(*) AS "Number of rows before node restart" FROM dt_1;
+
+
+
+
+
+
+
+
+sleep 10;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*) AS "Number of rows after node restart" FROM dt_1;
+
+
+INSERT INTO dt_1 VALUES (2),(3),(4),(5);
+SELECT COUNT(*) as "Number of rows after four more rows inserted" FROM dt_1;
+
+
+
+
+
+let $deleted_ok = 0;
+let $retries = 10;
+
+
+while(!$deleted_ok)
+{
+  
+  DELETE FROM dt_1 WHERE member_id = 1;
+  if (!$mysql_errno)
+  {
+    
+    let $deleted_ok = 1;
+  }
+
+  if ($mysql_errno)
+  {
+    
+    dec $retries;
+    if (!$retries)
+    {
+      
+    }
+    
+  }
+}
+
+
+SELECT COUNT(*) AS "Records in dt_1 after second delete" FROM dt_1;
+
+
+if (`SELECT COUNT(*) FROM dt_1 WHERE member_id = 1`)
+{
+  die failed to delete all records with member_id = 1 from dt_1;
+}
+
+
+
+
+SELECT * FROM dt_2;
+
+
+DROP TABLE dt_1;
+
+ALTER TABLESPACE ts_1
+DROP DATAFILE 'data_2.dat';
+
+ALTER TABLESPACE ts_1
+DROP DATAFILE 'data_1.dat';
+
+DROP TABLESPACE ts_1;
+
+DROP LOGFILE GROUP lg_1
+ENGINE NDBCLUSTER;
+
+

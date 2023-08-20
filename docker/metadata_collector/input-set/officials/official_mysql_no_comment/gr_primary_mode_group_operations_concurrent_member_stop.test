@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL read_only= 0;
+
+SET GLOBAL group_replication_enforce_update_everywhere_checks= FALSE;
+SET GLOBAL group_replication_single_primary_mode= TRUE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL read_only= 0;
+
+SET GLOBAL group_replication_single_primary_mode= FALSE;
+SET GLOBAL group_replication_enforce_update_everywhere_checks= TRUE;
+
+set session sql_log_bin=0;
+call mtr.add_suppression("Error while executing a group configuration operation: This operation was locally aborted and for that reason terminated");
+call mtr.add_suppression("Error while executing a group configuration operation: Mode switched to multi-primary successfully. This information is local, the operation coordinator is terminating and no status is known about other members termination.");
+
+set session sql_log_bin=1;
+
+
+
+

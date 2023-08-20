@@ -1,0 +1,154 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'COMMIT_ORDER';
+SET GLOBAL transaction_write_set_extraction= 'XXHASH64';
+
+
+
+
+SELECT COUNT(@@GLOBAL.binlog_transaction_dependency_tracking);
+
+
+SELECT COUNT(@@SESSION.binlog_transaction_dependency_tracking);
+
+
+SELECT VARIABLE_NAME FROM performance_schema.global_variables WHERE VARIABLE_NAME='binlog_transaction_dependency_tracking';
+SELECT VARIABLE_NAME FROM performance_schema.session_variables WHERE variable_name='binlog_transaction_dependency_tracking';
+
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'COMMIT_ORDER';
+
+
+
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'COMMIT_ORDER';
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 0;
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'WRITESET';
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 1;
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'WRITESET_SESSION';
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 2;
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= DEFAULT;
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= NULL;
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= '';
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 1.0;
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'GARBAGE';
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= ON;
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= OFF;
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 3;
+
+
+SELECT @@global.binlog_transaction_dependency_tracking;
+
+
+
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'WRITESET';
+
+SET GLOBAL transaction_write_set_extraction= OFF;
+
+SET GLOBAL transaction_write_set_extraction= MURMUR32;
+
+SELECT @@global.transaction_write_set_extraction;
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'WRITESET_SESSION';
+
+SET GLOBAL transaction_write_set_extraction= OFF;
+
+SET GLOBAL transaction_write_set_extraction= MURMUR32;
+
+SELECT @@global.transaction_write_set_extraction;
+
+
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'COMMIT_ORDER';
+SET GLOBAL transaction_write_set_extraction= OFF;
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'WRITESET';
+
+SET GLOBAL binlog_transaction_dependency_tracking= 'WRITESET_SESSION';
+
+SELECT @@global.binlog_transaction_dependency_tracking;
+
+SET GLOBAL transaction_write_set_extraction= XXHASH64;
+
+
+
+
+
+

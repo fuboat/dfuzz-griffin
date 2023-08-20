@@ -1,0 +1,241 @@
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 CHAR(15), c2 CHAR(15), c3 INT, PRIMARY KEY (c3)) ENGINE = NDB ;
+
+
+
+
+sync_slave_with_master;
+
+STOP REPLICA;
+
+RESET MASTER;
+
+RESET REPLICA;
+START REPLICA;
+
+
+INSERT INTO t1 VALUES ("row1","will go away",1);
+SELECT * FROM t1 ORDER BY c3;
+
+
+sync_slave_with_master;
+SELECT MAX(epoch) FROM mysql.ndb_apply_status into @the_epoch;
+
+SELECT @the_epoch;
+let $the_epoch= `select @the_epoch` ;
+SELECT * FROM t1 ORDER BY c3;
+
+
+connection master;
+
+
+eval SELECT @the_pos:=Position,
+   @the_file:=SUBSTRING_INDEX(REPLACE(FILE,'\\\\','/'), '/', -1)
+   FROM mysql.ndb_binlog_index WHERE epoch = $the_epoch ;
+let $the_pos= `SELECT @the_pos` ;
+let $the_file= `SELECT @the_file` ;
+let $the_epoch=`SELECT MAX(epoch) FROM mysql.ndb_apply_status`;
+
+
+
+
+INSERT INTO t1 VALUES ("row2","will go away",2),("row3","will change",3),("row4","D",4);
+DELETE FROM t1 WHERE c3 = 1;
+UPDATE t1 SET c2="should go away" WHERE c3 = 2;
+UPDATE t1 SET c2="C" WHERE c3 = 3;
+DELETE FROM t1 WHERE c3 = 2;
+
+SELECT * FROM t1 ORDER BY c3;
+
+
+
+SELECT * FROM t1 ORDER BY c3;
+
+source include/check_slave_is_running.inc;
+
+
+STOP REPLICA;
+
+
+eval CHANGE REPLICATION SOURCE TO
+  SOURCE_LOG_FILE = '$the_file',
+  SOURCE_LOG_POS = $the_pos ;
+
+
+
+source include/check_slave_no_error.inc;
+
+
+call mtr.add_suppression("NDB Replica: At SQL thread start applying epoch .*");
+
+
+
+
+
+
+
+START REPLICA;
+
+
+SELECT * FROM t1 ORDER BY c3;
+
+SELECT * FROM t1 ORDER BY c3;
+
+STOP REPLICA;
+
+
+
+
+
+DROP TABLE t1;
+RESET master;
+
+DROP TABLE t1;
+RESET REPLICA;
+
+START REPLICA;
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 CHAR(15) NOT NULL, c2 CHAR(15) NOT NULL, c3 INT NOT NULL, PRIMARY KEY (c3)) ENGINE = NDB ;
+INSERT INTO t1 VALUES ("row1","remove on slave",1);
+
+
+
+DELETE FROM t1;
+
+
+BEGIN;
+UPDATE t1 SET c2="does not exist" WHERE c3=1;
+INSERT INTO t1 VALUES ("row2","new on slave",2);
+COMMIT;
+
+
+
+SELECT * FROM t1;
+source include/check_slave_is_running.inc;
+
+connection master;
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+
+
+
+STOP REPLICA;
+
+RESET MASTER;
+
+RESET REPLICA;
+START REPLICA;
+
+
+
+
+
+create table t1(a int primary key) engine=ndb;
+
+
+begin;
+insert into t1 values (1), (2), (3);
+commit;
+
+
+
+SELECT MAX(epoch) FROM mysql.ndb_apply_status into @first_epoch;
+
+SELECT @first_epoch;
+let $first_epoch= `select @first_epoch` ;
+
+
+select * from t1 ORDER by a;
+
+
+connection master;
+
+
+eval SELECT @the_pos:=next_position,
+   @the_file:=SUBSTRING_INDEX(REPLACE(next_file,'\\\\','/'), '/', -1)
+   FROM mysql.ndb_binlog_index WHERE epoch = $first_epoch ;
+let $the_pos= `SELECT @the_pos` ;
+let $the_file= `SELECT @the_file` ;
+
+
+
+
+create table t2 (a int primary key) engine=ndb;
+
+begin;
+insert into t2 values (1), (2), (3);
+commit;
+
+
+
+
+source include/check_slave_is_running.inc;
+
+
+STOP REPLICA;
+
+
+
+eval CHANGE REPLICATION SOURCE TO
+  SOURCE_LOG_FILE = '$the_file',
+  SOURCE_LOG_POS = $the_pos;
+
+
+
+
+source include/check_slave_no_error.inc;
+
+
+
+call mtr.add_suppression("Table \'t2\' already exists.*");
+call mtr.add_suppression("Worker 1 failed executing transaction.*");
+
+START REPLICA;
+
+
+
+
+
+
+SELECT LAST_ERROR_MESSAGE
+  FROM performance_schema.replication_applier_status_by_worker
+    WHERE LAST_ERROR_NUMBER=1050 AND channel_name = '';
+
+STOP REPLICA;
+
+
+
+RESET MASTER;
+
+
+RESET REPLICA;
+START REPLICA;
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+
+

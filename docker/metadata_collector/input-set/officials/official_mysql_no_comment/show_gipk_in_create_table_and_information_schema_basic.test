@@ -1,0 +1,111 @@
+
+
+
+
+
+
+
+
+SET @saved_global_show_gipk_in_create_table_and_information_schema =
+       @@global.show_gipk_in_create_table_and_information_schema;
+SET @saved_session_show_gipk_in_create_table_and_information_schema =
+       @@session.show_gipk_in_create_table_and_information_schema;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let var_name = show_gipk_in_create_table_and_information_schema;
+let $json_array = [
+  { "scope": "SESSION", "ps_table": "session_variables" },
+  { "scope": "GLOBAL", "ps_table": "global_variables" },
+  { "scope": "PERSIST", "ps_table": "persisted_variables" },
+  { "scope": "PERSIST_ONLY", "ps_table": "persisted_variables" }
+];
+
+
+while (!$json_varscope_done) {
+  
+  
+  
+  let $json_array = [
+    { "value_to_set": "0", "expected_result": "OFF" },
+    { "value_to_set": "OFF", "expected_result": "OFF" },
+    { "value_to_set": "FALSE", "expected_result": "OFF" },
+    { "value_to_set": "DEFAULT", "expected_result": "ON" },
+    { "value_to_set": "ON", "expected_result": "ON" },
+    { "value_to_set": "TRUE", "expected_result": "ON" },
+    { "value_to_set": "1", "expected_result": "ON" }
+  ];
+
+  
+  while (!$json_values_done) {
+    
+    
+
+    
+    
+    
+
+    
+  }
+
+  
+}
+
+
+
+
+
+
+CREATE USER user1;
+
+
+
+
+SET GLOBAL show_gipk_in_create_table_and_information_schema = ON;
+
+
+
+GRANT SYSTEM_VARIABLES_ADMIN ON *.* TO user1@'%';
+
+SET GLOBAL show_gipk_in_create_table_and_information_schema=ON;
+SET SESSION show_gipk_in_create_table_and_information_schema=ON;
+
+
+
+REVOKE SYSTEM_VARIABLES_ADMIN ON *.* FROM user1@'%';
+
+SET SESSION show_gipk_in_create_table_and_information_schema = ON;
+
+
+DROP USER user1;
+
+
+
+
+
+RESET PERSIST;
+
+SET GLOBAL show_gipk_in_create_table_and_information_schema =
+             @saved_global_show_gipk_in_create_table_and_information_schema;
+SET SESSION show_gipk_in_create_table_and_information_schema =
+              @saved_session_show_gipk_in_create_table_and_information_schema;
+
+
+
+

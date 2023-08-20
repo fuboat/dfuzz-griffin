@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_open_files);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_open_files=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_open_files);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_open_files = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_open_files';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_open_files);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_open_files';
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_open_files = @@GLOBAL.innodb_open_files;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_open_files);
+
+
+
+SELECT COUNT(@@local.innodb_open_files);
+
+
+
+SELECT COUNT(@@SESSION.innodb_open_files);
+
+
+SELECT COUNT(@@GLOBAL.innodb_open_files);
+
+
+
+SELECT innodb_open_files;
+
+
+

@@ -1,0 +1,53 @@
+
+
+
+select * from performance_schema.table_io_waits_summary_by_index_usage
+  limit 1;
+
+select * from performance_schema.table_io_waits_summary_by_index_usage
+  where object_name='FOO';
+
+
+
+insert into performance_schema.table_io_waits_summary_by_index_usage
+  set object_type='TABLE', object_name='FOO', object_schema='BAR',
+  count_star=1, sum_timer_wait=2, min_timer_wait=3,
+  avg_timer_wait=4, max_timer_wait=5;
+
+
+update performance_schema.table_io_waits_summary_by_index_usage
+  set count_star=12;
+
+
+update performance_schema.table_io_waits_summary_by_index_usage
+  set count_star=12 where object_name like "FOO";
+
+
+delete from performance_schema.table_io_waits_summary_by_index_usage
+  where count_star=1;
+
+
+delete from performance_schema.table_io_waits_summary_by_index_usage;
+
+
+LOCK TABLES performance_schema.table_io_waits_summary_by_index_usage READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.table_io_waits_summary_by_index_usage WRITE;
+UNLOCK TABLES;
+
+
+
+
+
+
+CREATE TABLE test.t1(fld1 INT);
+LOCK TABLE test.t1 WRITE;
+ALTER TABLE test.t1 OPTIMIZE PARTITION ALL;
+SELECT object_name FROM performance_schema.table_io_waits_summary_by_index_usage
+WHERE object_schema= 'test';
+
+
+UNLOCK TABLES;
+DROP TABLE test.t1;

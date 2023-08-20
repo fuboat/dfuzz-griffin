@@ -1,0 +1,329 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+SET GTID_NEXT= 'AUTOMATIC';
+
+
+INSERT INTO t1 VALUES (0);
+SET GTID_NEXT= 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @server1_debug_save= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= '+d,debug.wait_after_set_snapshot_version_on_transaction_context_log_event';
+
+
+
+
+UPDATE t1 SET c1=3 WHERE c1=0;
+SET GTID_NEXT= 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UPDATE t1 SET c1=2 WHERE c1=0;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_saved;
+SET DEBUG_SYNC= 'now SIGNAL signal.resume_after_set_snapshot_version_on_transaction_context_log_event';
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Slave SQL for channel '': Error in Xid_log_event: Commit could not be completed, 'Plugin instructed the server to rollback the current transaction.', Error_code:.*");
+call mtr.add_suppression("Slave: Plugin instructed the server to rollback the current transaction. Error_code:.*");
+call mtr.add_suppression("Slave SQL for channel '': Worker.* failed executing transaction");
+call mtr.add_suppression(".*The slave coordinator and worker threads are stopped.*");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+COMMIT;
+SET GTID_NEXT= 'AUTOMATIC';
+
+
+
+
+
+
+INSERT INTO t1 VALUES (4);
+SET GTID_NEXT= 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION=0 FOR CHANNEL "";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+

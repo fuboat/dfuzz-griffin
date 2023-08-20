@@ -1,0 +1,82 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @save_max_binlog_size=@@global.max_binlog_size;
+SET GLOBAL max_binlog_size=4096;
+RESET MASTER;
+
+
+
+
+CREATE TABLE t1(i varchar(4096));
+XA START 'xa1';
+INSERT INTO t1 VALUES (REPEAT('a', 4096));
+XA END 'xa1';
+
+
+
+
+
+XA PREPARE 'xa1';
+
+
+
+
+XA COMMIT 'xa1';
+
+
+
+
+
+
+
+
+
+
+RENAME TABLE t1 TO t2;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1,t2;
+SET GLOBAL max_binlog_size=@save_max_binlog_size;
+
+

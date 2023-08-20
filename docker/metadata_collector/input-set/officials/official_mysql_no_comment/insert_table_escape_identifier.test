@@ -1,0 +1,45 @@
+
+
+
+
+
+
+create schema xtest default charset='utf8mb4';
+
+
+
+
+
+use xtest;
+create table ` .'"````\\` (` .'"````\\` int);
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: " .\'\"``\\\\"
+    schema: "xtest"
+  }
+  data_model: TABLE
+  projection {
+    name: " .\'\"``\\\\"
+    alias: " .\'\"``\\\\"
+  }
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_SINT
+        v_signed_int: 1
+      }
+    }
+  }
+}
+
+
+
+EOF
+
+
+
+
+

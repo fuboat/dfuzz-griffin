@@ -1,0 +1,186 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($end_type < 3) {
+
+  if ($end_type == 0) {
+    
+    
+    
+    
+  }
+  if ($end_type == 1) {
+    
+    
+    
+    
+  }
+  if ($end_type == 2) {
+    
+    
+    
+    
+  }
+
+  SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+  XA START 'trx1';
+  CREATE TEMPORARY TABLE temp_table_1 (a INT);
+  XA END 'trx1';
+
+  if ($end_type == 0) {
+    XA PREPARE 'trx1';
+    SET @@SESSION.GTID_NEXT = 'ANONYMOUS';
+  }
+  if ($end_type == 1) {
+    XA PREPARE 'trx1';
+    SET @@SESSION.GTID_NEXT = 'ANONYMOUS';
+  }
+  if ($end_type == 2) {
+    XA COMMIT 'trx1' ONE PHASE;
+    SET @@SESSION.GTID_NEXT = 'ANONYMOUS';
+  }
+
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  if ($end_type == 0) {
+    XA COMMIT 'trx1';
+  }
+  if ($end_type == 1) {
+    XA ROLLBACK 'trx1';
+  }
+  DROP TEMPORARY TABLE IF EXISTS temp_table_1;
+
+  
+}
+
+
+
+
+
+
+
+
+
+while ($end_type < 3) {
+
+  if ($end_type == 0) {
+    
+    
+    
+    
+  }
+  if ($end_type == 1) {
+    
+    
+    
+    
+  }
+  if ($end_type == 2) {
+    
+    
+    
+    
+  }
+
+  SET @@SESSION.GTID_NEXT = 'ANONYMOUS';
+
+  XA START 'trx1';
+  CREATE TEMPORARY TABLE temp_table_1 (a INT);
+  XA END 'trx1';
+
+  if ($end_type == 0) {
+    XA PREPARE 'trx1';
+    SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+  }
+  if ($end_type == 1) {
+    XA PREPARE 'trx1';
+    SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+  }
+  if ($end_type == 2) {
+    XA COMMIT 'trx1' ONE PHASE;
+    SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+  }
+
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  if ($end_type == 0) {
+    XA COMMIT 'trx1';
+  }
+  if ($end_type == 1) {
+    XA ROLLBACK 'trx1';
+  }
+  DROP TEMPORARY TABLE IF EXISTS temp_table_1;
+
+  
+}

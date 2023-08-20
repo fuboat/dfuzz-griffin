@@ -1,0 +1,103 @@
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (
+  pk int NOT NULL,
+  col_int int NOT NULL,
+  PRIMARY KEY (`pk`)
+) ENGINE=ndbcluster;
+
+INSERT INTO t VALUES
+ (19, 4),                             
+ (12, 36),                            
+ (5, 47),                             
+ (7, 23),                            
+ (3, 7),                              
+ (9, 16),                             
+ (21, 48),                            
+ (22, 10),                            
+ (10, 27),                            
+ (14, 17),                            
+ (11, 4),                             
+ (18, 6),                             
+ (20, 39),                            
+ (1, 32),                             
+ (15, 49),                            
+ (13, 18),                            
+ (25, 21),                            
+ (6, 6),                              
+ (23, 3),                             
+ (2, 16),                             
+ (17, 13),                            
+ (16, 0),                             
+ (4, 2),                              
+ (24, 23),                            
+ (8, 7);
+
+
+
+
+
+
+
+
+
+
+
+
+let $query=
+SELECT
+STRAIGHT_JOIN count(*)
+FROM 
+  t AS t1, t AS t2, t as t3, t as t4
+  JOIN t as t5 ON t5.pk = t4.col_int
+;
+
+eval EXPLAIN $query;
+eval EXPLAIN FORMAT=TREE $query;
+
+set join_buffer_size = 128;
+
+eval $query;
+
+set join_buffer_size = 1024;
+
+eval $query;
+
+set join_buffer_size = 2048;
+
+eval $query;
+
+set join_buffer_size = 4096;
+
+eval $query;
+
+set join_buffer_size = 16000;
+
+eval $query;
+
+set join_buffer_size = 64000;
+
+eval $query;
+
+set join_buffer_size = 256000;
+
+eval $query;
+
+set join_buffer_size = 1024000;
+
+eval $query;
+
+
+set join_buffer_size = default;
+
+DROP TABLE t;

@@ -1,0 +1,55 @@
+
+
+
+select * from performance_schema.threads
+  where name like 'Thread/%' limit 1;
+
+select * from performance_schema.threads
+  where name='FOO';
+
+
+
+insert into performance_schema.threads
+  set name='FOO', thread_id=1, processlist_id=2;
+
+
+update performance_schema.threads
+  set thread_id=12;
+
+
+update performance_schema.threads
+  set thread_id=12 where PROCESSLIST_ID=connection_id();
+
+update performance_schema.threads
+  set instrumented= 'NO' where PROCESSLIST_ID=connection_id();
+
+select instrumented from performance_schema.threads
+  where PROCESSLIST_ID=connection_id();
+
+update performance_schema.threads
+  set instrumented= 'YES' where PROCESSLIST_ID=connection_id();
+
+select instrumented from performance_schema.threads
+  where PROCESSLIST_ID=connection_id();
+
+
+update performance_schema.threads
+  set resource_group = 'FOO' where PROCESSLIST_ID=connection_id();
+ 
+
+update performance_schema.threads
+  set execution_engine='SECONDARY';
+
+
+delete from performance_schema.threads
+  where id=1;
+
+
+delete from performance_schema.threads;
+
+LOCK TABLES performance_schema.threads READ;
+UNLOCK TABLES;
+
+LOCK TABLES performance_schema.threads WRITE;
+UNLOCK TABLES;
+

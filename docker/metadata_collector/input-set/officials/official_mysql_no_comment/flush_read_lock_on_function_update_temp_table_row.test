@@ -1,0 +1,110 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create temporary table t1_temp(i int);
+create procedure p2(i int) begin end;
+delimiter |;
+create function f2_temp() returns int
+begin
+  insert into t1_temp values (1);
+  return 0;
+end|
+delimiter ;|
+
+connect (con1,localhost,root,,);
+connect (con2,localhost,root,,);
+connection default;
+
+let $con_aux1=con1;
+let $con_aux2=con2;
+let $cleanup_stmt2= ;
+let $skip_3rd_check= ;
+
+
+
+
+
+let $statement= call p2(f2_temp());
+let $cleanup_stmt1= ;
+
+
+
+
+let $skip_3rd_check= 1;
+
+let $skip_3rd_check= ;
+
+
+
+
+
+let $statement= do f2_temp();
+let $cleanup_stmt= delete from t1_temp limit 1;
+
+
+
+
+
+
+let $statement= select f2_temp();
+let $cleanup_stmt= delete from t1_temp limit 1;
+
+
+
+
+
+
+let $statement= set @a:= f2_temp();
+let $cleanup_stmt= delete from t1_temp limit 1;
+
+
+
+
+let $skip_3rd_check= 1;
+
+let $skip_3rd_check= ;
+
+
+
+
+drop procedure p2;
+drop function f2_temp;
+drop temporary tables t1_temp;
+disconnect con1;
+disconnect con2;
+
+
+
+

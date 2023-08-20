@@ -1,0 +1,48 @@
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Following users were specified in CREATE USER IF NOT EXISTS");
+call mtr.add_suppression("Following users were specified in ALTER USER IF EXISTS");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+CREATE USER u1@localhost;
+CREATE USER IF NOT EXISTS u1@localhost, u2@localhost;
+ALTER USER IF EXISTS u1@localhost ACCOUNT LOCK;
+DROP USER u1@localhost;
+DROP USER IF EXISTS u2@localhost;
+
+
+
+
+
+
+CREATE USER IF NOT EXISTS b21807286@localhost IDENTIFIED BY 'haha';
+CREATE USER IF NOT EXISTS b21807286@localhost IDENTIFIED BY 'haha2';
+ALTER USER IF EXISTS b21807286@localhost IDENTIFIED BY 'haha3';
+ALTER USER IF EXISTS b21807286_not_exists@localhost IDENTIFIED BY 'haha4';
+DROP USER b21807286@localhost;
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Following users were specified in CREATE USER IF NOT EXISTS");
+call mtr.add_suppression("Following users were specified in ALTER USER IF EXISTS");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+

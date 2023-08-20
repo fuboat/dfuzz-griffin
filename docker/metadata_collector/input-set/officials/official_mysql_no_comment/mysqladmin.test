@@ -1,0 +1,169 @@
+
+
+
+
+
+
+
+
+
+
+
+
+[client]
+database=db1
+EOF
+
+
+
+
+
+remove_file $MYSQLTEST_VARDIR/tmp/bug10608.cnf;
+
+
+
+
+[client]
+loose-database=db2
+EOF
+
+
+
+
+remove_file $MYSQLTEST_VARDIR/tmp/bug10608.cnf;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+[client]
+host = 127.0.0.1
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[client]
+host = 127.0.0.1
+EOF
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER testadmin_user1;
+FLUSH PRIVILEGES;
+
+
+DROP USER testadmin_user1;
+
+
+
+CREATE USER tester@localhost IDENTIFIED WITH caching_sha2_password BY 'abcd';
+
+
+DROP USER tester@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $file = $MYSQLTEST_VARDIR/tmp/b32092739.out;
+write_file $file;
+!includedir /nonexistent
+EOF
+let $file2 = $MYSQLTEST_VARDIR/tmp/b32092739_file.out;
+write_file $file2;
+!include /nonexistent
+EOF
+
+
+
+exec $MYSQLADMIN 
+
+
+
+
+exec $MYSQLADMIN 
+remove_file $file;
+remove_file $file2;
+
+
+

@@ -1,0 +1,71 @@
+
+
+
+
+
+
+call mtr.add_suppression(' Failed to find tablespace for table `mysql`\..* in the cache');
+call mtr.add_suppression(' Failed to find tablespace for table `test`\.`t1` in the cache');
+call mtr.add_suppression(' Allocated tablespace [0-9]+, old maximum was [0-9]+');
+call mtr.add_suppression("Skip re-populating collations and character sets tables in InnoDB read-only mode.");
+call mtr.add_suppression("Skip updating information_schema metadata in InnoDB read-only mode.");
+call mtr.add_suppression("Skipped updating resource group metadata in InnoDB read only mode.");
+call mtr.add_suppression("Unable to use user mysql.session account when connecting the server for internal plugin requests");
+
+
+
+let $restart_parameters = restart: 
+
+
+SELECT @@innodb_force_recovery;
+
+
+let $restart_parameters = restart;
+
+
+SELECT @@innodb_force_recovery;
+
+
+
+
+CREATE TABLE t1(c1 INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
+BEGIN;
+INSERT INTO t1 VALUES(1), (2), (3), (4);
+
+
+
+connect (con1, localhost, root);
+CREATE TABLE t2(c2 INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
+DROP TABLE t2;
+disconnect con1;
+connection default;
+
+
+let $restart_parameters = restart: 
+
+
+SELECT @@innodb_force_recovery;
+
+SELECT COUNT(*) IN (0,4) yes FROM t1;
+
+
+let $restart_parameters = restart: 
+
+
+SELECT @@innodb_force_recovery;
+
+SELECT COUNT(*) IN (0,4) yes FROM t1;
+
+
+
+
+
+
+let $restart_parameters = restart;
+
+
+SELECT @@innodb_force_recovery;
+
+SELECT COUNT(*) IN (0,4) yes FROM t1;
+
+DROP TABLE t1;

@@ -1,0 +1,57 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $BUGDATADIR = $MYSQL_TMP_DIR/data80021_autoextend_size;
+
+
+
+
+
+
+
+
+SELECT lower(name), file_size, autoextend_size from
+  INFORMATION_SCHEMA.INNODB_TABLESPACES where name like '%t%';
+
+
+
+ALTER TABLE t5 AUTOEXTEND_SIZE 4M;
+ALTER TABLESPACE ts1 AUTOEXTEND_SIZE 4M;
+
+
+SELECT lower(name), file_size, autoextend_size from
+  INFORMATION_SCHEMA.INNODB_TABLESPACES where name like '%t%';
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters =;
+

@@ -1,0 +1,1050 @@
+
+
+
+
+
+
+  SET @innodb_lock_wait_timeout_saved = @@global.innodb_lock_wait_timeout;
+
+
+  SET @@global.innodb_lock_wait_timeout = 100000;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE v1=1 FOR SHARE;
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=1;
+
+
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  ROLLBACK;
+
+
+  
+  ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  UPDATE t1 SET c1=55 WHERE id=1;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE v1=1 FOR SHARE;
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=1;
+
+
+  SELECT 1 FROM t1 WHERE v1=1 FOR UPDATE;
+  ROLLBACK;
+
+
+  ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  DELETE FROM t1 WHERE id=1;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=2;
+  UPDATE t1 SET c2=42 WHERE id=2;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE v1=2 FOR SHARE;
+  COMMIT;
+
+
+  COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+  UPDATE t1 SET c1=10 WHERE id=2;
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+
+
+  BEGIN;
+  UPDATE t1 SET c1=10 WHERE id=2;
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE v1=2 FOR SHARE;
+  COMMIT;
+
+
+  COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE c1=1 FOR SHARE;
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=1;
+
+
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  ROLLBACK;
+
+
+  
+  ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  UPDATE t1 SET c1=55 WHERE id=1;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE c1=1 FOR SHARE;
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=1;
+
+
+  SELECT 1 FROM t1 WHERE c1=1 FOR UPDATE;
+  ROLLBACK;
+
+
+  ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  DELETE FROM t1 WHERE id=1;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=2;
+  UPDATE t1 SET c2=42 WHERE id=2;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE c1=2 FOR SHARE;
+  COMMIT;
+
+
+  COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+  UPDATE t1 SET c1=10 WHERE id=2;
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+
+
+  BEGIN;
+  UPDATE t1 SET c1=10 WHERE id=2;
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE c1=2 FOR SHARE;
+  COMMIT;
+
+
+  COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE v1=1 FOR SHARE;
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=1;
+
+
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  ROLLBACK;
+
+
+  
+  ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  UPDATE t1 SET c1=55 WHERE id=1;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE v1=1 FOR SHARE;
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=1;
+
+
+  SELECT 1 FROM t1 WHERE v1=1 FOR UPDATE;
+  ROLLBACK;
+
+
+  ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  UPDATE t1 SET c1=55 WHERE id=1;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE v1=1 FOR SHARE;
+
+
+  BEGIN;
+  UPDATE t1 SET c3=13 WHERE id=1;
+  UPDATE t1 SET c2=13 WHERE id=1;
+
+
+  SELECT 1 FROM t1 WHERE v1=1 FOR UPDATE;
+  ROLLBACK;
+
+
+  ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  DELETE FROM t1 WHERE id=1;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=2;
+  UPDATE t1 SET c2=42 WHERE id=2;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE v1=2 FOR SHARE;
+  COMMIT;
+
+
+  COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+
+
+  BEGIN;
+  UPDATE t1 SET c3=13 WHERE id=2;
+  UPDATE t1 SET c2=42 WHERE id=2;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE v1=2 FOR SHARE;
+  COMMIT;
+
+
+  COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+  UPDATE t1 SET c1=10 WHERE id=2;
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+
+
+  BEGIN;
+  UPDATE t1 SET c1=10 WHERE id=2;
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL c1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR c1_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  INSERT INTO t1 (id,c1,c2) VALUES (2,2,2);
+
+
+  BEGIN;
+  UPDATE t1 SET c2=13 WHERE id=2;
+
+
+  BEGIN;
+  SELECT 1 FROM t1 WHERE v1=2 FOR SHARE;
+  COMMIT;
+
+
+  COMMIT;
+
+
+
+
+
+
+
+
+
+SET @@global.innodb_lock_wait_timeout = @innodb_lock_wait_timeout_saved;

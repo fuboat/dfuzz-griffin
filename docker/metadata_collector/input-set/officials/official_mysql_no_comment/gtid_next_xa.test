@@ -1,0 +1,131 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($gtid1 != none)
+{
+  eval SET GTID_NEXT= '$gtid1';
+}
+
+eval XA START '$xid';
+eval INSERT INTO t1 VALUES($xid);
+eval XA END '$xid';
+if (!$one_phase)
+{
+  eval XA PREPARE '$xid';
+
+
+  
+  
+  
+
+  
+
+  
+  
+  
+
+  
+  
+  
+
+  
+
+  
+if ($gtid2 != none)
+{
+  eval SET GTID_NEXT= '$gtid2';
+}
+
+if ($error)
+{
+  
+  
+  
+
+  
+  eval XA $commit '$xid';
+
+  
+
+  
+  
+  
+
+  
+  
+  
+
+  
+
+  SET GTID_NEXT = 'AUTOMATIC';
+}
+}
+
+if ($commit == ROLLBACK)
+{
+   
+   
+}
+eval XA $commit '$xid' $one_phase;
+
+
+
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+SET GTID_NEXT = 'AUTOMATIC';

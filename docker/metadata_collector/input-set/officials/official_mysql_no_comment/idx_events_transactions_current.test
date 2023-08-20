@@ -1,0 +1,56 @@
+
+
+
+
+
+
+
+
+let $select_column = END_EVENT_ID;
+let $table = performance_schema.events_transactions_current;
+
+create user foo@localhost;
+grant ALL on *.* to foo@localhost;
+
+truncate table performance_schema.events_transactions_current;
+
+
+connect(con1,localhost,foo,,);
+
+
+
+
+select connection_id() into @conid;
+
+let $tid = `select thread_id from performance_schema.threads
+             where PROCESSLIST_ID = @conid`;
+
+start transaction;
+
+
+
+
+
+
+
+
+select EVENT_ID from performance_schema.events_transactions_current where THREAD_ID = @tid and EVENT_NAME= 'transaction' into @eid;
+
+
+
+
+
+
+let $column_count = 2;
+let $col1 = THREAD_ID;
+let $col2 = EVENT_ID;
+let $col1_act = @tid;
+let $col2_act = @eid;
+
+
+
+commit;
+
+
+
+drop user foo@localhost;

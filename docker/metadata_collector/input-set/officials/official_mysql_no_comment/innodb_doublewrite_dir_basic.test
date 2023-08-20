@@ -1,0 +1,21 @@
+
+
+
+
+
+select @@global.innodb_doublewrite_dir;
+
+select @@session.innodb_doublewrite_dir;
+show global variables like 'innodb_doublewrite_dir';
+show session variables like 'innodb_doublewrite_dir';
+
+select * from performance_schema.global_variables where variable_name='innodb_doublewrite_dir';
+select * from performance_schema.session_variables where variable_name='innodb_doublewrite_dir';
+
+
+
+
+set global innodb_doublewrite_dir='a;b;c';
+
+set session innodb_doublewrite_dir=1;
+

@@ -1,0 +1,44 @@
+
+
+call mtr.add_suppression("The table 't1' is full");
+
+create table t1(x int primary key) engine=ndbcluster;
+
+
+
+
+
+
+
+
+
+set ndb_use_transactions=0;
+
+
+
+
+
+
+
+
+insert into t1 values (0), (1);
+set @n=1;
+while (!$mysql_errno)
+{
+  set @n= 2 * @n;
+
+  insert into t1 select @n + x from t1;
+}
+show warnings;
+
+
+
+
+
+
+
+
+delete from t1;
+
+drop table t1;
+

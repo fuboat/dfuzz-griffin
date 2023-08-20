@@ -1,0 +1,138 @@
+
+
+
+
+
+call mtr.add_suppression("\\[Error\\] .*MY-\\d+.* Function 'keyring_file' already exists");
+call mtr.add_suppression("\\[Error\\] .*MY-\\d+.* Couldn't load plugin named 'keyring_file' with soname 'keyring_file.so'.");
+call mtr.add_suppression("\\[Error\\] .*MY-\\d+.* Can't generate new master key, please check the keyring is loaded.");
+call mtr.add_suppression("\\[Error\\] .*MY-\\d+.* Encryption can't find master key, please check the keyring is loaded.");
+call mtr.add_suppression("Error 'Can't find master key from keyring, please check in the server log if a keyring is loaded and initialized successfully.");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Slave: Can't find master key from keyring, please check in the server log if a keyring is loaded and initialized successfully.");
+call mtr.add_suppression("\\[Error\\] .*MY-\\d+.* Can't generate new master key for tablespace encryption, please check the keyring is loaded.");
+call mtr.add_suppression("The slave coordinator and worker threads are stopped");
+
+
+
+
+
+
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+
+
+CREATE TABLE t1(c1 INT PRIMARY KEY, c2 char(20)) ENCRYPTION="Y" ENGINE = InnoDB;
+INSERT INTO t1 VALUES(0, "aaaaa");
+INSERT INTO t1 VALUES(1, "bbbbb");
+INSERT INTO t1 VALUES(2, "ccccc");
+SELECT * FROM t1;
+
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+
+CREATE TABLE t2(c1 INT PRIMARY KEY, c2 char(20)) ENCRYPTION="Y" ENGINE = InnoDB;
+INSERT INTO t2 SELECT * FROM t1;
+SELECT COUNT(*) FROM t2;
+
+
+
+
+
+
+
+
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM t2;
+SELECT * FROM t1;
+
+
+
+
+
+
+
+CREATE TABLE t3(c1 INT PRIMARY KEY, c2 char(20)) ENCRYPTION="Y" ENGINE = InnoDB;
+INSERT INTO t3 VALUES(0, "aaaaa");
+
+
+
+
+SELECT * FROM t3;
+SELECT COUNT(*) FROM t2;
+SELECT * FROM t1;
+
+
+
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+
+
+
+
+
+UNINSTALL PLUGIN keyring_file;
+
+query_vertical SELECT PLUGIN_NAME,PLUGIN_VERSION,PLUGIN_STATUS
+FROM INFORMATION_SCHEMA.PLUGINS WHERE plugin_name='keyring_file';
+
+
+
+
+CREATE TABLE t4(c1 INT PRIMARY KEY, c2 char(20)) ENCRYPTION="Y" ENGINE = InnoDB;
+INSERT INTO t4 VALUES(1, "rpltest");
+
+
+
+START SLAVE SQL_THREAD;
+
+
+
+
+eval INSTALL PLUGIN keyring_file SONAME '$KEYRING_PLUGIN';
+
+eval SET @@global.keyring_file_data='$MYSQL_TMP_DIR/keyring_slave/keyring_slave';
+query_vertical SELECT PLUGIN_NAME,PLUGIN_VERSION,PLUGIN_STATUS
+FROM INFORMATION_SCHEMA.PLUGINS WHERE plugin_name='keyring_file';
+
+
+
+SELECT * FROM t4;
+
+
+
+
+UNINSTALL PLUGIN keyring_file;
+
+query_vertical SELECT PLUGIN_NAME,PLUGIN_VERSION,PLUGIN_STATUS
+FROM INFORMATION_SCHEMA.PLUGINS WHERE plugin_name='keyring_file';
+SELECT * FROM t1;
+
+
+
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+
+
+
+eval INSTALL PLUGIN keyring_file SONAME '$KEYRING_PLUGIN';
+
+
+DROP TABLE t1,t2,t3,t4;
+
+
+
+
+
+
+
+
+

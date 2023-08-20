@@ -1,0 +1,298 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] \\[MY-013674\\] \\[InnoDB\\] Decrypting a page in doublewrite file failed: space_id=");
+call mtr.add_suppression("\\[Warning\\] \\[MY-013675\\] \\[InnoDB\\] Encryption key missing: space_id=");
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+SET debug='+d,skip_dd_table_access_check';
+
+
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION debug= '+d,alter_encrypt_tablespace_page_10';
+
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+
+
+SET debug='+d,skip_dd_table_access_check';
+
+
+let $wait_condition = SELECT ENCRYPTION = 'Y'
+        FROM INFORMATION_SCHEMA.INNODB_TABLESPACES
+        WHERE NAME='mysql';
+
+
+
+set global innodb_buf_flush_list_now = 1;
+
+
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+
+
+let $restart_parameters = restart: 
+
+SET debug='+d,skip_dd_table_access_check';
+
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+
+
+
+
+SET SESSION debug= '+d,alter_encrypt_tablespace_page_10';
+
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+
+
+SET debug='+d,skip_dd_table_access_check';
+
+
+let $wait_condition = SELECT ENCRYPTION = 'N'
+        FROM INFORMATION_SCHEMA.INNODB_TABLESPACES
+        WHERE NAME='mysql';
+
+
+
+set global innodb_buf_flush_list_now = 1;
+
+
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+
+
+let $restart_parameters = restart:;
+
+SET debug='+d,skip_dd_table_access_check';
+
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+SET debug='+d,skip_dd_table_access_check';
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+SET SESSION debug="+d,alter_encrypt_tablespace_crash_before_processing";
+
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+
+
+SET debug='+d,skip_dd_table_access_check';
+
+
+let $wait_condition = select count(*) = 0
+        from performance_schema.events_stages_current
+        where EVENT_NAME='stage/innodb/alter tablespace (encryption)';
+
+
+
+
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+
+SET SESSION debug="-d,alter_encrypt_tablespace_crash_before_processing";
+SET SESSION debug="+d,alter_encrypt_tablespace_crash_after_processing";
+
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+
+
+SET debug='+d,skip_dd_table_access_check';
+
+
+let $wait_condition = select count(*) = 0
+        from performance_schema.events_stages_current
+        where EVENT_NAME='stage/innodb/alter tablespace (encryption)';
+
+
+
+
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+SET debug='+d,skip_dd_table_access_check';
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+SET SESSION debug="+d,ib_crash_during_rotation_for_encryption";
+
+
+
+
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+
+
+
+SET debug='+d,skip_dd_table_access_check';
+
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+SET SESSION debug="-d,ib_crash_during_rotation_for_encryption";
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+
+
+
+
+CREATE DATABASE priv_test;
+CREATE USER myuser@'localhost';
+GRANT ALL ON priv_test.* TO myuser@'localhost';
+
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+
+
+
+
+
+
+
+GRANT CREATE TABLESPACE ON mysql.* TO myuser@'localhost';
+GRANT CREATE TABLESPACE ON *.* TO myuser@'localhost';
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+
+
+
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+
+
+
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+
+
+DROP DATABASE priv_test;
+DROP USER myuser@localhost;
+
+
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+
+SELECT NAME,OPTIONS FROM mysql.tablespaces WHERE NAME='mysql';
+remove_file $MYSQL_TMP_DIR/mysecret_keyring;
+
+
+
+
+let $restart_parameters = restart: ;
+

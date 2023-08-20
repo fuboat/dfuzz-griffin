@@ -1,0 +1,22 @@
+
+
+
+alter table performance_schema.setup_instruments add column foo integer;
+
+
+truncate table performance_schema.setup_instruments;
+
+
+ALTER TABLE performance_schema.setup_instruments ADD INDEX test_index(NAME);
+
+
+CREATE UNIQUE INDEX test_index ON performance_schema.setup_instruments(NAME);
+
+
+DROP INDEX `PRIMARY`
+  ON performance_schema.setup_instruments;
+
+CREATE TABLE test.create_select
+  AS SELECT * from performance_schema.setup_instruments;
+
+DROP TABLE test.create_select;

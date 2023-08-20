@@ -1,0 +1,551 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL GROUP_REPLICATION_GROUP_NAME = 'aaaaaaaa-cccc-aaaa-aaaa-aaaaaaaaaaaa';
+SET GLOBAL GROUP_REPLICATION_BOOTSTRAP_GROUP=1;
+START GROUP_REPLICATION;
+SET GLOBAL GROUP_REPLICATION_BOOTSTRAP_GROUP=0;
+
+EOF
+
+
+
+
+SET GLOBAL GROUP_REPLICATION_GROUP_NAME = 'aaaaaaaa-cccc-aaaa-aaaa-aaaaaaaaaaaa';
+CHANGE REPLICATION SOURCE TO SOURCE_USER='root' FOR CHANNEL 'group_replication_recovery';
+START GROUP_REPLICATION;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+	collection {
+		name: "T1"
+		schema: "test"
+	}
+	data_model: TABLE
+	projection {
+		name: "C1"
+	}
+	projection {
+		name: "C2"
+	}
+	row {
+		field {
+			type: LITERAL
+			literal {
+				type: V_SINT
+				v_signed_int: %VALUE1%
+			}
+		}
+		field {
+			type: LITERAL
+			literal {
+				type: V_SINT
+				v_signed_int: %VALUE2%
+			}
+		}
+	}
+}
+
+
+
+
+Mysqlx.Crud.Insert {
+	collection {
+		name: "T2"
+		schema: "test"
+	}
+	data_model: TABLE
+	projection {
+		name: "C1"
+	}
+	projection {
+		name: "C2"
+	}
+	row {
+		field {
+			type: LITERAL
+			literal {
+				type: V_STRING
+				v_string {
+					value: "%VALUE1%"
+				}
+			}
+		}
+		field {
+			type: LITERAL
+			literal {
+				type: V_SINT
+				v_signed_int: %VALUE2%
+			}
+		}
+	}
+}
+
+
+
+
+Mysqlx.Crud.Insert {
+	collection {
+		name: "T3"
+		schema: "test"
+	}
+	data_model: TABLE
+	projection {
+		name: "C1"
+	}
+	projection {
+		name: "C2"
+	}
+	row {
+		field {
+			type: LITERAL
+			literal {
+				type: V_SINT
+				v_signed_int: %VALUE1%
+			}
+		}
+		field {
+			type: LITERAL
+			literal {
+				type:V_STRING
+				 v_string {
+				 value: "%VALUE1%"
+				}
+			}
+		}
+	}
+}
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+	collection {
+		name: "T1"
+		schema: "test"
+	}
+	data_model: TABLE
+	operation {
+		source {
+			name: "c1"
+		}
+		operation: SET
+		value {
+			type: OPERATOR
+			operator {
+				name: "+"
+				param {
+					type: IDENT
+					identifier {
+						name: "c1"
+					}
+				}
+				param {
+					type: LITERAL
+					literal {
+						type: V_UINT
+						v_unsigned_int: 10
+					}
+				}
+			}
+		}
+	}
+}
+
+Mysqlx.Crud.Delete {
+	collection {
+		name: "T1"
+		schema: "test"
+	}
+	data_model: TABLE
+	criteria {
+		type: OPERATOR
+		operator {
+			name: "=="
+			param {
+				type: IDENT
+				identifier {
+					name: "C2"
+				}
+			}
+			param {
+				type: LITERAL
+				literal {
+					type: V_UINT
+					v_unsigned_int: 0
+				}
+			}
+		}
+	}
+}
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+	collection {
+		name: "T2"
+		schema: "test"
+	}
+	data_model: TABLE
+	operation {
+		source {
+			name: "C2"
+		}
+		operation: SET
+		value {
+			type: OPERATOR
+			operator {
+				name: "+"
+				param {
+					type: IDENT
+					identifier {
+						name: "C2"
+					}
+				}
+				param {
+					type: LITERAL
+					literal {
+						type: V_UINT
+						v_unsigned_int: 27
+					}
+				}
+			}
+		}
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Delete {
+	collection {
+		name: "T2"
+		schema: "test"
+	}
+	data_model: TABLE
+	criteria {
+		type: OPERATOR
+		operator {
+			name: "=="
+			param {
+				type: IDENT
+				identifier {
+					name: "C1"
+				}
+			}
+			param {
+				type: LITERAL
+				literal {
+					type: V_OCTETS
+					v_octets {
+						value: "ABC"
+					}
+				}
+			}
+		}
+	}
+}
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Delete {
+	collection {
+		name: "T1"
+		schema: "test"
+	}
+	data_model: TABLE
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+	collection {
+		name: "T2"
+		schema: "test"
+	}
+	data_model: TABLE
+	criteria {
+		type: OPERATOR
+		operator {
+			name: "=="
+			param {
+				type: IDENT
+				identifier {
+					name: "C1"
+				}
+			}
+			param {
+				type: LITERAL
+				literal {
+					type: V_OCTETS
+					v_octets {
+						value: "XYZ"
+					}
+				}
+			}
+		}
+	}
+	operation {
+		source {
+			name: "C1"
+		}
+		operation: SET
+		value {
+			type: LITERAL
+			literal {
+				type: V_STRING
+				v_string {
+					value: "ABC"
+				}
+			}
+		}
+	}
+}
+
+
+
+
+
+
+Mysqlx.Crud.Delete {
+	collection {
+		name: "T3"
+		schema: "test"
+	}
+	data_model: TABLE
+	criteria {
+		type: OPERATOR
+		operator {
+			name: ">"
+			param {
+				type: IDENT
+				identifier {
+					name: "C1"
+				}
+			}
+			param {
+				type: LITERAL
+				literal {
+					type: V_UINT
+						v_unsigned_int: 0
+				}
+			}
+		}
+	}
+}
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

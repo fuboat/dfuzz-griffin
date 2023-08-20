@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.have_dynamic_loading);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.have_dynamic_loading=1;
+
+
+SELECT COUNT(@@GLOBAL.have_dynamic_loading);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.have_dynamic_loading = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='have_dynamic_loading';
+
+
+
+SELECT COUNT(@@GLOBAL.have_dynamic_loading);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='have_dynamic_loading';
+
+
+
+
+
+
+
+
+
+SELECT @@have_dynamic_loading = @@GLOBAL.have_dynamic_loading;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@have_dynamic_loading);
+
+
+
+SELECT COUNT(@@local.have_dynamic_loading);
+
+
+
+SELECT COUNT(@@SESSION.have_dynamic_loading);
+
+
+SELECT COUNT(@@GLOBAL.have_dynamic_loading);
+
+
+
+SELECT have_dynamic_loading;
+
+
+

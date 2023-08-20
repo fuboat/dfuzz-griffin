@@ -1,0 +1,81 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,group_replication_get_group_member_stats_plugin_running_lock_acquired';
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR signal.reached_get_group_member_stats_plugin_running_lock_acquired";
+SET @@GLOBAL.DEBUG='-d,group_replication_get_group_member_stats_plugin_running_lock_acquired';
+
+
+
+
+
+
+SET @group_replication_member_weight_saved= @@GLOBAL.group_replication_member_weight;
+SET @@GLOBAL.group_replication_member_weight= 100;
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.resume_get_group_member_stats_plugin_running_lock_acquired";
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_member_weight= @group_replication_member_weight_saved;
+
+SET DEBUG_SYNC= 'RESET';
+

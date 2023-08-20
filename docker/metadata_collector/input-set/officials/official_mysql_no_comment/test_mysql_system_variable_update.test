@@ -1,0 +1,516 @@
+
+
+
+
+
+
+call mtr.add_suppression("Setting session values for system variables only makes sense in a user session");
+call mtr.add_suppression("duplicate variable name");
+
+
+
+if ($have_64bit_machine) {
+  
+}
+if (!$have_64bit_machine) {
+  
+}
+
+
+eval SET @ui_max = $maxint;
+
+
+INSTALL COMPONENT "file://component_test_mysql_system_variable_set";
+INSTALL COMPONENT "file://component_test_sys_var_service";
+
+
+SET @orig_connection_memory_limit = @@GLOBAL.connection_memory_limit;
+SET @orig_lc_messages = @@GLOBAL.lc_messages;
+
+
+SELECT @@global.super_read_only;
+
+
+
+SELECT test_set_system_variable_string(0, NULL, "the_meaning_of_life", "42", "GLOBAL");
+
+
+
+SELECT test_set_system_variable_string(1, NULL, "the_meaning_of_life", "42", "GLOBAL");
+
+
+SELECT test_set_system_variable_string(0, NULL, "", "42", "GLOBAL");
+
+
+
+SELECT test_set_system_variable_string(0, NULL, "super_read_only", "gizmo", "GLOBAL");
+
+
+SELECT @@global.super_read_only;
+
+
+SELECT test_set_system_variable_string(0, NULL, "super_read_only", "on", "GLOBAL");
+
+
+SELECT @@global.super_read_only;
+
+
+SELECT test_set_system_variable_string(1, NULL, "super_read_only", "off", "GLOBAL");
+
+
+SELECT @@global.super_read_only;
+
+
+SELECT * FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='super_read_only';
+
+
+SELECT test_set_system_variable_string(0, NULL, "super_read_only", "off", "PERSIST");
+
+
+SELECT VARIABLE_VALUE,@@global.super_read_only
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='super_read_only';
+
+
+RESET PERSIST super_read_only;
+
+
+SELECT test_set_system_variable_string(0, NULL, "super_read_only", "on", "PERSIST_ONLY");
+
+
+SELECT VARIABLE_VALUE,@@global.super_read_only
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='super_read_only';
+
+
+RESET PERSIST super_read_only;
+
+
+SELECT @@test_component.str_sys_var;
+
+
+SELECT test_set_system_variable_string(0, "test_component", "str_sys_var", "Sample text", "GLOBAL");
+
+
+SELECT @@test_component.str_sys_var;
+
+
+SELECT @@global.super_read_only;
+
+
+
+SELECT test_set_system_variable_string(0, NULL, "super_read_only", "on", NULL);
+
+
+SELECT @@global.super_read_only;
+
+
+
+SELECT test_set_system_variable_string(1, NULL, "super_read_only", "off", "SESSION");
+
+
+SELECT @@global.super_read_only;
+
+
+
+SELECT test_set_system_variable_string(1, NULL, "super_read_only", "off", "PERSIST_ONLY");
+
+
+SELECT VARIABLE_VALUE,@@global.super_read_only
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='super_read_only';
+
+
+SELECT test_set_system_variable_string(1, NULL, "super_read_only", "off", "PERSIST");
+
+
+RESET PERSIST super_read_only;
+
+
+
+
+
+
+
+
+
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "the_meaning_of_life", 42, "GLOBAL");
+
+
+
+SELECT test_set_system_variable_signed_integer(1, NULL, "the_meaning_of_life", 42, "GLOBAL");
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "", 42, "GLOBAL");
+
+
+SET @@global.connection_memory_limit = 16777216;
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "connection_memory_limit", 33333333, "GLOBAL");
+
+
+SELECT @@global.connection_memory_limit;
+
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "connection_memory_limit", @ui_max, "GLOBAL");
+
+
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "admin_port", 10000, "GLOBAL");
+
+
+SELECT @@global.block_encryption_mode;
+
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "block_encryption_mode", 10000, "GLOBAL");
+
+
+SELECT @@global.block_encryption_mode;
+
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "init_connect", 42, "GLOBAL");
+
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "super_read_only", 10000, "GLOBAL");
+
+
+SELECT @@global.super_read_only;
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "super_read_only", 0, "GLOBAL");
+
+
+SELECT @@global.super_read_only;
+
+
+SELECT * FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "connection_memory_limit", 44444444, "PERSIST");
+
+
+SELECT VARIABLE_VALUE,@@global.connection_memory_limit
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+RESET PERSIST connection_memory_limit;
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "connection_memory_limit", 55555555, "PERSIST_ONLY");
+
+
+SELECT VARIABLE_VALUE,@@global.connection_memory_limit
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+RESET PERSIST connection_memory_limit;
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "connection_memory_limit", 77777777, NULL);
+
+
+SELECT @@global.connection_memory_limit;
+
+
+SET @@session.connection_memory_limit=55555555;
+
+
+SELECT test_set_system_variable_signed_integer(1, NULL, "connection_memory_limit", 88888888, "SESSION");
+
+
+SELECT @@session.connection_memory_limit;
+
+
+SELECT test_set_system_variable_signed_integer(0, NULL, "connection_memory_limit", 99999999, "SESSION");
+
+
+SELECT @@session.connection_memory_limit;
+
+
+SELECT @@test_component.int_sys_var;
+
+
+SELECT test_set_system_variable_signed_integer(0, "test_component", "int_sys_var", 1024, "GLOBAL");
+
+
+SELECT @@test_component.int_sys_var;
+
+
+
+SELECT test_set_system_variable_signed_integer(1, NULL, "connection_memory_limit", 5000000, "PERSIST_ONLY");
+
+
+SELECT VARIABLE_VALUE,@@global.connection_memory_limit
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+SELECT test_set_system_variable_signed_integer(1, NULL, "connection_memory_limit", 5000000, "PERSIST");
+
+
+RESET PERSIST connection_memory_limit;
+
+
+
+
+
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "the_meaning_of_life", 42, "GLOBAL");
+
+
+
+SELECT test_set_system_variable_unsigned_integer(1, NULL, "the_meaning_of_life", 42, "GLOBAL");
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "", 42, "GLOBAL");
+
+
+SELECT @@global.connection_memory_limit;
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "connection_memory_limit", @ui_max, "GLOBAL");
+
+
+SELECT @@global.connection_memory_limit = @ui_max;
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "connection_memory_limit", 33333333, "GLOBAL");
+
+
+SELECT @@global.connection_memory_limit;
+
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "connection_memory_limit", -100000, "GLOBAL");
+
+
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "admin_port", 10000, "GLOBAL");
+
+
+SELECT @@global.block_encryption_mode;
+
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "block_encryption_mode", 10000, "GLOBAL");
+
+
+SELECT @@global.block_encryption_mode;
+
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "init_connect", 42, "GLOBAL");
+
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "super_read_only", 10000, "GLOBAL");
+
+
+SELECT @@global.super_read_only;
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "super_read_only", 1, "GLOBAL");
+
+
+SELECT @@global.super_read_only;
+
+
+SELECT * FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "connection_memory_limit", 44444444, "PERSIST");
+
+
+SELECT VARIABLE_VALUE,@@global.connection_memory_limit
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+RESET PERSIST connection_memory_limit;
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "connection_memory_limit", 55555555, "PERSIST_ONLY");
+
+
+SELECT VARIABLE_VALUE,@@global.connection_memory_limit
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+RESET PERSIST connection_memory_limit;
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "connection_memory_limit", 77777777, NULL);
+
+
+SELECT @@global.connection_memory_limit;
+
+
+SET @@session.connection_memory_limit=55555555;
+
+
+SELECT test_set_system_variable_unsigned_integer(1, NULL, "connection_memory_limit", 88888888, "SESSION");
+
+
+SELECT @@session.connection_memory_limit;
+
+
+SELECT test_set_system_variable_unsigned_integer(0, NULL, "connection_memory_limit", 99999999, "SESSION");
+
+
+SELECT @@session.connection_memory_limit;
+
+
+SELECT @@test_component.uint_sys_var;
+
+
+SELECT test_set_system_variable_unsigned_integer(0, "test_component", "uint_sys_var", 100000, "GLOBAL");
+
+
+SELECT @@test_component.uint_sys_var;
+
+
+
+SELECT test_set_system_variable_unsigned_integer(1, NULL, "connection_memory_limit", 6000000, "PERSIST_ONLY");
+
+
+SELECT VARIABLE_VALUE,@@global.connection_memory_limit
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+SELECT test_set_system_variable_unsigned_integer(1, NULL, "connection_memory_limit", 6000000, "PERSIST");
+
+
+RESET PERSIST connection_memory_limit;
+
+
+
+
+
+
+
+SELECT test_set_system_variable_default(0, NULL, "the_meaning_of_life", "GLOBAL");
+
+
+
+SELECT test_set_system_variable_default(1, NULL, "the_meaning_of_life", "GLOBAL");
+
+
+SELECT test_set_system_variable_default(0, NULL, "", "GLOBAL");
+
+
+
+SELECT test_set_system_variable_default(0, NULL, "admin_port", "GLOBAL");
+
+
+SELECT test_set_system_variable_default(0, NULL, "connection_memory_limit", "GLOBAL");
+
+
+SELECT @@global.connection_memory_limit=@ui_max;
+
+
+SET @@global.lc_messages = "en_GB";
+
+
+SELECT test_set_system_variable_default(0, NULL, "lc_messages", "GLOBAL");
+
+
+SELECT @@global.lc_messages;
+
+
+SELECT test_set_system_variable_default(0, NULL, "super_read_only", "GLOBAL");
+
+
+SELECT @@global.super_read_only;
+
+
+SET @@session.connection_memory_limit=9999999;
+
+
+SELECT test_set_system_variable_default(1, NULL, "connection_memory_limit", "SESSION");
+
+
+SELECT @@session.connection_memory_limit;
+
+
+SELECT test_set_system_variable_default(0, NULL, "connection_memory_limit", "SESSION");
+
+
+SELECT @@session.connection_memory_limit=@ui_max;
+
+
+SET @@global.connection_memory_limit=16777216;
+
+
+SELECT * FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+SELECT test_set_system_variable_default(0, NULL, "connection_memory_limit", "PERSIST");
+
+
+SELECT VARIABLE_VALUE=@ui_max,@@global.connection_memory_limit=@ui_max
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+RESET PERSIST connection_memory_limit;
+
+
+SET @@global.connection_memory_limit=16777216;
+
+
+SELECT test_set_system_variable_default(0, NULL, "connection_memory_limit", "PERSIST_ONLY");
+
+
+SELECT VARIABLE_VALUE=@ui_max,@@global.connection_memory_limit
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+RESET PERSIST connection_memory_limit;
+
+
+SELECT @@test_component.uint_sys_var;
+
+
+SELECT test_set_system_variable_default(0, "test_component", "uint_sys_var", "GLOBAL");
+
+
+SELECT @@test_component.uint_sys_var;
+
+
+
+SET @@global.connection_memory_limit=16777216;
+
+
+SELECT test_set_system_variable_default(1, NULL, "connection_memory_limit", "PERSIST_ONLY");
+
+
+SELECT VARIABLE_VALUE=@ui_max,@@global.connection_memory_limit
+  FROM performance_schema.persisted_variables WHERE VARIABLE_NAME='connection_memory_limit';
+
+
+SELECT test_set_system_variable_default(1, NULL, "connection_memory_limit", "PERSIST");
+
+
+RESET PERSIST connection_memory_limit;
+
+
+SET @@GLOBAL.connection_memory_limit = @orig_connection_memory_limit;
+SET @@GLOBAL.lc_messages = @orig_lc_messages;
+SET GLOBAL read_only = DEFAULT;
+RESET PERSIST;
+UNINSTALL COMPONENT "file://component_test_mysql_system_variable_set";
+UNINSTALL COMPONENT "file://component_test_sys_var_service";
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+remove_file $MYSQLD_DATADIR/test_component_sys_var_service.log;
+
+
+remove_file $MYSQLD_DATADIR/mysqld-auto.cnf;
+
+
+

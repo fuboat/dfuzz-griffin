@@ -1,0 +1,27 @@
+
+
+
+alter table performance_schema.events_stages_current add column foo integer;
+
+truncate table performance_schema.events_stages_current;
+
+
+ALTER TABLE performance_schema.events_stages_current ADD INDEX test_index(EVENT_ID);
+
+
+CREATE UNIQUE INDEX test_index ON performance_schema.events_stages_current(EVENT_ID);
+
+
+
+
+select * from information_schema.columns where TABLE_NAME = 'events_stages_current' and column_name in ('WORK_COMPLETED','WORK_ESTIMATED')
+and table_schema='performance_schema';
+
+
+DROP INDEX `PRIMARY`
+  ON performance_schema.events_stages_current;
+
+CREATE TABLE test.create_select
+  AS SELECT * from performance_schema.events_stages_current;
+
+DROP TABLE test.create_select;

@@ -1,0 +1,184 @@
+
+
+
+
+
+
+
+
+
+
+
+SET DEFAULT_STORAGE_ENGINE=InnoDB;
+
+SET GLOBAL innodb_file_per_table = ON;
+SHOW VARIABLES LIKE 'innodb_file_per_table';
+
+
+
+SET SESSION innodb_strict_mode = OFF;
+SHOW VARIABLES LIKE 'innodb_strict_mode';
+
+CREATE TABLESPACE s_def ADD DATAFILE 's_def.ibd';
+CREATE TABLESPACE s_zip ADD DATAFILE 's_zip.ibd' FILE_BLOCK_SIZE=2k;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+SET GLOBAL innodb_file_per_table=OFF;
+
+
+DROP TABLE t1;
+SET GLOBAL innodb_file_per_table=default;
+
+
+CREATE TEMPORARY TABLE t1 (a VARCHAR(200), b TEXT, FULLTEXT(a,b))
+TABLESPACE=innodb_temporary ROW_FORMAT=compact;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TRUNCATE TABLE t1;
+
+
+
+
+TRUNCATE TABLE t1;
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+CREATE TABLE t1 (a VARCHAR(200), b TEXT, FULLTEXT (a,b)) TABLESPACE=s_def;
+FLUSH TABLES t1 FOR EXPORT;
+UNLOCK TABLES;
+DROP TABLE t1;
+
+
+
+
+CREATE TABLE t1 (
+        id INT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
+        title VARCHAR(200)
+        ) ENGINE=InnoDB;
+
+
+ALTER TABLE t1 ADD FULLTEXT INDEX (title), TABLESPACE=s_def;
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLESPACE s_def;
+DROP TABLESPACE s_zip;
+
+SET GLOBAL innodb_file_per_table = default;

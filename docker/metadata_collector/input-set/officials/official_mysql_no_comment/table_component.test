@@ -1,0 +1,255 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+show tables in performance_schema
+  where Tables_in_performance_schema like "%pfs_example%";
+
+
+select TABLE_SCHEMA, TABLE_NAME, TABLE_TYPE, ENGINE
+  from information_schema.tables
+  where TABLE_NAME like "pfs_example%" AND
+        TABLE_SCHEMA= "performance_schema";
+
+
+
+
+
+
+
+
+select * from performance_schema.pfs_example_continent;
+select * from performance_schema.pfs_example_country;
+
+
+
+
+
+insert into performance_schema.pfs_example_continent
+  values ("bar3");
+
+insert into performance_schema.pfs_example_country
+  values ("foo3", "bar3", 2016, 100, 3.33);
+
+select * from performance_schema.pfs_example_continent;
+select * from performance_schema.pfs_example_country;
+
+
+
+
+select performance_schema.pfs_example_continent.NAME as CONTINENT_NAME,
+       performance_schema.pfs_example_country.NAME as COUNTRY_NAME,
+       YEAR, POPULATION, GROWTH_FACTOR
+  from performance_schema.pfs_example_continent,
+      performance_schema.pfs_example_country
+  where pfs_example_country.CONTINENT=pfs_example_continent.NAME;
+
+
+
+
+
+update performance_schema.pfs_example_continent
+  set NAME="bar3"
+  where NAME="bar1";
+
+update performance_schema.pfs_example_country
+  set GROWTH_FACTOR=8.88
+  where NAME="foo1";
+
+select * from performance_schema.pfs_example_continent;
+select * from performance_schema.pfs_example_country;
+
+
+
+
+select performance_schema.pfs_example_continent.NAME as CONTINENT_NAME,
+       performance_schema.pfs_example_country.NAME as COUNTRY_NAME,
+       YEAR, POPULATION, GROWTH_FACTOR
+  from performance_schema.pfs_example_continent,
+      performance_schema.pfs_example_country
+  where pfs_example_country.CONTINENT=pfs_example_continent.NAME;
+
+
+
+
+
+explain select * from performance_schema.pfs_example_continent
+  where NAME="bar1";
+
+
+
+
+
+update performance_schema.setup_consumers set ENABLED='YES';
+update performance_schema.setup_instruments set ENABLED='YES', TIMED='YES';
+
+insert into performance_schema.setup_objects values
+  ('TABLE', "performance_schema", "pfs_example_country", 'YES', 'YES');
+
+
+
+select * from performance_schema.pfs_example_country;
+
+truncate table performance_schema.table_io_waits_summary_by_table;
+truncate table performance_schema.table_io_waits_summary_by_index_usage;
+
+
+select COUNT_STAR, COUNT_FETCH, COUNT_INSERT, COUNT_UPDATE, COUNT_DELETE
+  from performance_schema.table_io_waits_summary_by_table
+  where OBJECT_NAME="pfs_example_country";
+
+
+select INDEX_NAME, COUNT_STAR, COUNT_FETCH, COUNT_INSERT, COUNT_UPDATE, COUNT_DELETE
+  from performance_schema.table_io_waits_summary_by_index_usage
+  where OBJECT_NAME="pfs_example_country";
+
+
+insert into performance_schema.pfs_example_country
+  values ("foo4", "bar4", 2016, 100, 4.44);
+
+
+select COUNT_STAR, COUNT_FETCH, COUNT_INSERT, COUNT_UPDATE, COUNT_DELETE
+  from performance_schema.table_io_waits_summary_by_table
+  where OBJECT_NAME="pfs_example_country";
+
+
+select INDEX_NAME, COUNT_STAR, COUNT_FETCH, COUNT_INSERT, COUNT_UPDATE, COUNT_DELETE
+  from performance_schema.table_io_waits_summary_by_index_usage
+  where OBJECT_NAME="pfs_example_country";
+
+
+update performance_schema.pfs_example_country
+  set GROWTH_FACTOR=5.55
+  where NAME="foo4" and CONTINENT="bar4";
+
+
+select COUNT_STAR, COUNT_FETCH, COUNT_INSERT, COUNT_UPDATE, COUNT_DELETE
+  from performance_schema.table_io_waits_summary_by_table
+  where OBJECT_NAME="pfs_example_country";
+
+
+select INDEX_NAME, COUNT_STAR, COUNT_FETCH, COUNT_INSERT, COUNT_UPDATE, COUNT_DELETE
+  from performance_schema.table_io_waits_summary_by_index_usage
+  where OBJECT_NAME="pfs_example_country";
+
+
+update performance_schema.pfs_example_country
+  set GROWTH_FACTOR=6.66
+  where NAME="foo4" and CONTINENT="bar4";
+
+
+select COUNT_STAR, COUNT_FETCH, COUNT_INSERT, COUNT_UPDATE, COUNT_DELETE
+  from performance_schema.table_io_waits_summary_by_table
+  where OBJECT_NAME="pfs_example_country";
+
+
+select INDEX_NAME, COUNT_STAR, COUNT_FETCH, COUNT_INSERT, COUNT_UPDATE, COUNT_DELETE
+  from performance_schema.table_io_waits_summary_by_index_usage
+  where OBJECT_NAME="pfs_example_country";
+
+
+delete from performance_schema.pfs_example_country
+  where NAME="foo4" and CONTINENT="bar4";
+
+
+select COUNT_STAR, COUNT_FETCH, COUNT_INSERT, COUNT_UPDATE, COUNT_DELETE
+  from performance_schema.table_io_waits_summary_by_table
+  where OBJECT_NAME="pfs_example_country";
+
+
+select INDEX_NAME, COUNT_STAR, COUNT_FETCH, COUNT_INSERT, COUNT_UPDATE, COUNT_DELETE
+  from performance_schema.table_io_waits_summary_by_index_usage
+  where OBJECT_NAME="pfs_example_country";
+
+delete from performance_schema.setup_objects
+  where OBJECT_NAME="pfs_example_country";
+
+
+
+
+
+
+
+
+
+
+
+INSERT into performance_schema.pfs_example_country values
+  ("Home", "Europe", 2022, 1, 1),
+  ("Home", "America", 2022, 2, 2),
+  ("Canada", "America", 2022, 3, 3);
+
+
+
+SELECT * FROM performance_schema.pfs_example_country
+  WHERE NAME = 'nowhere';
+
+SELECT * FROM performance_schema.pfs_example_country
+  FORCE INDEX(name)
+  WHERE NAME = 'nowhere';
+
+
+
+SELECT * FROM performance_schema.pfs_example_country
+  WHERE NAME = 'Canada';
+
+SELECT * FROM performance_schema.pfs_example_country
+  FORCE INDEX(name)
+  WHERE NAME = 'Canada';
+
+
+
+SELECT * FROM performance_schema.pfs_example_country
+  WHERE NAME = 'Home'
+  ORDER BY CONTINENT;
+
+SELECT * FROM performance_schema.pfs_example_country
+  FORCE INDEX(name)
+  WHERE NAME = 'Home'
+  ORDER BY CONTINENT;
+
+
+
+
+
+
+
+
+select * from performance_schema.pfs_example_continent;
+
+select * from performance_schema.pfs_example_country;
+
+
+show tables in performance_schema
+     where Tables_in_performance_schema like "%pfs_example%";
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/pfs_example_component_population.log;
+remove_file $MYSQLD_DATADIR/pfs_example_component_population.log;

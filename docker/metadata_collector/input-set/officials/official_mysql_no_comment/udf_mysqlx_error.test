@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DELIMITER ||
+CREATE PROCEDURE my_procedure(IN nr_error INT)
+BEGIN
+  SELECT 1;
+  SELECT MYSQLX_ERROR(nr_error);
+  SELECT 2;
+END ||
+DELIMITER ;
+
+CALL my_procedure(5018);
+
+EOF
+
+
+
+
+SELECT MYSQLX_ERROR(5018);
+
+
+DO MYSQLX_ERROR(5018);
+
+
+CALL MYSQLX_ERROR(5018);
+
+
+DO MYSQLX_ERROR(5018, 5017);
+
+
+DO MYSQLX_ERROR('abc');
+
+
+DO MYSQLX_ERROR(NULL);
+
+
+DO MYSQLX_ERROR(123.45);
+
+DELIMITER ||;
+CREATE PROCEDURE my_procedure(IN nr_error INT)
+BEGIN
+  SELECT 1;
+  DO MYSQLX_ERROR(nr_error);
+  SELECT 2;
+END ||
+DELIMITER ;||
+
+
+CALL my_procedure(5018);
+DROP PROCEDURE my_procedure;
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+
+
+DROP PROCEDURE my_procedure;

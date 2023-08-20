@@ -1,0 +1,158 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+CREATE TABLE t1(n INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+INSERT INTO t1 VALUES (1),(2),(3),(4);
+
+let $master_pos_drop_t1= query_get_value(SHOW MASTER STATUS, Position, 1);
+let $master_log_file= query_get_value(SHOW MASTER STATUS, File, 1);
+DROP TABLE t1;
+
+save_master_pos;
+
+
+let $master_pos_create_t2= query_get_value(SHOW MASTER STATUS, Position, 1);
+CREATE TABLE t2(n INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+
+INSERT INTO t2 VALUES (1),(2);
+
+let $master_pos_insert1_t2= query_get_value(SHOW MASTER STATUS, Position, 1);
+INSERT INTO t2 VALUES (3),(4);
+DROP TABLE t2;
+
+let $master_pos_drop_t2= query_get_value(SHOW MASTER STATUS, Position, 1);
+
+
+
+
+
+RESET SLAVE;
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_USER='root', SOURCE_CONNECT_RETRY=1, SOURCE_HOST='127.0.0.1', SOURCE_PORT=$MASTER_MYPORT;
+
+
+
+
+connection slave;
+
+eval START SLAVE UNTIL SOURCE_LOG_FILE='$master_log_file', SOURCE_LOG_POS=$master_pos_drop_t1;
+
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+START SLAVE UNTIL SOURCE_LOG_FILE='master-no-such-bin.000001', SOURCE_LOG_POS=291;
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+START SLAVE;
+
+connection master;
+
+
+
+
+echo START SLAVE SQL_THREAD UNTIL SOURCE_LOG_FILE='$master_log_file', SOURCE_LOG_POS=master_pos_create_t2;
+
+eval START SLAVE SQL_THREAD UNTIL SOURCE_LOG_FILE='$master_log_file', SOURCE_LOG_POS=$master_pos_create_t2;
+
+let $slave_param= Until_Log_Pos;
+let $slave_param_value= $master_pos_create_t2;
+
+
+
+
+
+
+
+
+
+
+START SLAVE UNTIL SOURCE_LOG_FILE='master-bin', SOURCE_LOG_POS=561;
+
+
+START SLAVE UNTIL SOURCE_LOG_FILE='master-bin.000001', SOURCE_LOG_POS=561, RELAY_LOG_POS=12;
+
+START SLAVE UNTIL SOURCE_LOG_FILE='master-bin.000001';
+
+START SLAVE UNTIL RELAY_LOG_FILE='slave-relay-bin.000009';
+
+
+START SLAVE UNTIL RELAY_LOG_FILE='slave-relay-bin.000002', SOURCE_LOG_POS=561;
+
+
+START SLAVE UNTIL SOURCE_LOG_FILE='master-bin.000001', SOURCE_LOG_POS=740;
+
+
+RESET SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+INSERT INTO t1 VALUES (2);
+
+INSERT INTO t1 VALUES (3);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

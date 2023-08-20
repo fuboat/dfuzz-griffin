@@ -1,0 +1,114 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+use performance_schema;
+
+SELECT (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_received') ,
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_received_compressed_payload'),
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_received_uncompressed_frame')
+       INTO @received1,@received_comp1,@received_uncomp1;
+
+varlet %COMMENT1% abcd efghi jklm noprs tuwx yz;
+varlet %COMMENT2% 123 456 790 11 12 13 14 15 16;
+varlet %COMMENT% ;
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT 1  %COMMENT%"
+  namespace: "sql"
+}
+
+recvresult be-quiet;
+
+SELECT (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_received') ,
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_received_compressed_payload'),
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_received_uncompressed_frame')
+       INTO @received2,@received_comp2,@received_uncomp2;
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT 2  %COMMENT%"
+  namespace: "sql"
+}
+
+recvresult be-quiet;
+
+SELECT (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_received') ,
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_received_compressed_payload'),
+       (select VARIABLE_VALUE from session_status WHERE VARIABLE_NAME like 'mysqlx_bytes_received_uncompressed_frame')
+       INTO @received3,@received_comp3,@received_uncomp3;
+
+import assert_select.macro;
+
+callmacro Assert_select0	1	SELECT @received3 > 0;
+callmacro Assert_select0	1	SELECT @received2 > 0;
+callmacro Assert_select0	1	SELECT @received1 > 0;
+
+callmacro Assert_select0	1	SELECT @received_uncomp3 > 0;
+callmacro Assert_select0	1	SELECT @received_uncomp2 > 0;
+callmacro Assert_select0	1	SELECT @received_uncomp3 > @received_uncomp2;
+
+callmacro Assert_select0	1	SELECT @received_comp3 > 0;
+callmacro Assert_select0	1	SELECT @received_comp2 > 0;
+
+
+callmacro Assert_select0	1	SELECT @received_comp3 > 0+@received_comp2;
+
+callmacro Assert_select0	1	SELECT (@received_comp2 - @received_comp1) >= (@received_comp3 - @received_comp2);
+
+EOF
+
+
+echo 
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+
+echo 
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+
+echo 
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+
+
+

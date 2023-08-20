@@ -1,0 +1,271 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 INT PRIMARY KEY, c2 INT, INDEX(c2)) ENGINE = InnoDB;
+INSERT INTO t1 VALUES(1, NULL),(2, 2), (3, NULL), (4, 4), (5, NULL), (6, 6);
+
+
+
+SET @saved_replica_parallel_type = @@GLOBAL.replica_parallel_type;
+SET @saved_replica_parallel_workers = @@GLOBAL.replica_parallel_workers;
+SET @saved_replica_preserve_commit_order = @@GLOBAL.replica_preserve_commit_order;
+SET @saved_innodb_lock_wait_timeout = @@GLOBAL.innodb_lock_wait_timeout;
+SET @saved_replica_transaction_retries = @@GLOBAL.replica_transaction_retries;
+
+SET GLOBAL replica_transaction_retries = 0;
+SET GLOBAL replica_parallel_type = "LOGICAL_CLOCK";
+SET GLOBAL replica_parallel_workers = 8;
+SET GLOBAL replica_preserve_commit_order = ON;
+
+SET GLOBAL innodb_lock_wait_timeout = 1000;
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(10, 10);
+
+
+
+INSERT INTO t1 VALUES(11, NULL); 
+DELETE FROM t1 WHERE c2 <= 3;    
+INSERT INTO t1 VALUES(21, 21);   
+INSERT INTO t1 VALUES(22, 22);   
+INSERT INTO t1 VALUES(23, 23);   
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(11, 11);
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Worker .* failed executing transaction.*");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TRUNCATE t1;
+INSERT INTO t1 VALUES(1, NULL),(2, 2), (3, NULL), (4, 4), (5, NULL), (6, 6);
+
+
+
+
+INSERT INTO t1 VALUES(20, NULL);
+
+
+
+INSERT INTO t1 VALUES(21, NULL);  
+
+BEGIN;                            
+INSERT INTO t1 VALUES(22, 22);
+DELETE FROM t1 WHERE c2 <= 3;
+INSERT INTO t1 VALUES(23, 23);
+INSERT INTO t1 VALUES(24, NULL);
+INSERT INTO t1 VALUES(25, 25);
+COMMIT;
+
+INSERT INTO t1 VALUES(26, 26);    
+INSERT INTO t1 VALUES(27, 27);    
+INSERT INTO t1 VALUES(28, 28);    
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(21, 21);
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(23, 23);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+CALL mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state.");
+
+
+SET GLOBAL replica_transaction_retries = @saved_replica_transaction_retries;
+SET GLOBAL replica_parallel_type = @saved_replica_parallel_type;
+
+SET GLOBAL replica_parallel_workers = @saved_replica_parallel_workers;
+
+SET GLOBAL replica_preserve_commit_order = @saved_replica_preserve_commit_order;
+SET GLOBAL innodb_lock_wait_timeout = @saved_innodb_lock_wait_timeout;
+
+
+

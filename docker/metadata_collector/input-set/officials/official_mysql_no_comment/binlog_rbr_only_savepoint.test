@@ -1,0 +1,98 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+CREATE TABLE t1 (c1 INT AUTO_INCREMENT PRIMARY KEY, c2 TEXT, c3 INT DEFAULT 0);
+
+
+
+
+while ($transactions)
+{
+  
+  
+  
+  
+
+  BEGIN;
+
+  while ($inserts_before_savepoint)
+  {
+    
+    
+    
+    if ($insert_rbr)
+    {
+      
+    }
+    if (!$insert_rbr)
+    {
+      
+      
+    }
+    
+  }
+
+  SAVEPOINT `a`;
+
+  while ($inserts_after_savepoint)
+  {
+    
+    
+    if ($insert_rbr)
+    {
+      
+    }
+    if (!$insert_rbr)
+    {
+      
+    }
+    
+  }
+
+  ROLLBACK TO SAVEPOINT `a`;
+
+  while ($inserts_after_rollback)
+  {
+    
+    
+    if ($insert_rbr)
+    {
+      
+    }
+    if (!$insert_rbr)
+    {
+      
+      
+    }
+    
+  }
+
+  COMMIT;
+
+  
+  
+}
+
+
+
+
+
+
+
+
+DROP TABLE t1;

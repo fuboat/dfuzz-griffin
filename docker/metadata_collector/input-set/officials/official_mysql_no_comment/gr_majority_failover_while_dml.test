@@ -1,0 +1,125 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(a int primary key);
+
+
+
+
+delimiter $$;
+CREATE PROCEDURE dml_operations()
+     BEGIN
+     declare x INT;
+     set x=1;
+     while x<300 do
+     insert into t1 values (x);
+     update t1 set a=x+300 where a=x;
+     delete from t1 where a<310;
+     set x=x+1;
+     end  while;
+     end$$
+delimiter ;$$
+
+
+
+
+
+
+
+
+
+set sql_log_bin=0;
+call mtr.add_suppression(".*Slave SQL for channel 'group_replication_applier': ... The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state*");
+call mtr.add_suppression("Error in Log_event::read_log_event()");
+set sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition= SELECT COUNT(*)=1 FROM performance_schema.replication_group_members where member_state= "UNREACHABLE";
+
+
+
+eval SET @@GLOBAL.group_replication_force_members= "$local_address_server1";
+
+
+let $wait_condition= SELECT COUNT(*)=1 FROM performance_schema.replication_group_members;
+
+
+
+
+
+
+
+
+
+
+
+reap;
+
+
+
+
+
+
+
+
+
+
+drop table t1;
+drop procedure dml_operations;
+

@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (word CHAR(20) NOT NULL);
+
+
+
+
+CREATE USER u1;
+GRANT replication_applier ON *.* TO u1;
+GRANT session_variables_admin ON *.* TO u1;
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER='u1';
+
+
+
+
+
+COMMIT;
+SET @@SESSION.GTID_NEXT='AUTOMATIC';
+
+
+
+SET @@SESSION.binlog_format='statement';
+
+
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
+SET @@SESSION.GTID_NEXT='AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER=NULL;
+DROP USER 'u1';
+
+
+DROP TABLE t1;
+
+
+
+
+

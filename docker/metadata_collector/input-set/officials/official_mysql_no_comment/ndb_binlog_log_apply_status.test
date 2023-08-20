@@ -1,0 +1,57 @@
+
+
+
+create table test.t1(a int primary key) engine=ndb;
+
+set global ndb_log_apply_status=Off;
+show variables like '%ndb_log_apply_status%';
+
+reset slave;
+reset master;
+
+select * from mysql.ndb_apply_status;
+
+
+begin;
+insert into mysql.ndb_apply_status values (555, 12345, 'binlog.000001', 20, 30);
+insert into mysql.ndb_apply_status values (666, 67890, 'binlog.000001', 50, 60);
+replace into test.t1 values (1); 
+commit;
+
+
+
+
+
+show binlog events;
+
+
+let $Binlog_condition= like '%binlog.000001%';
+
+
+set global ndb_log_apply_status=On;
+show variables like '%ndb_log_apply_status%';
+
+reset slave;
+reset master;
+
+select * from mysql.ndb_apply_status;
+
+
+begin;
+insert into mysql.ndb_apply_status values (555, 12345, 'binlog.000001', 20, 30);
+insert into mysql.ndb_apply_status values (666, 67890, 'binlog.000001', 50, 60);
+replace into test.t1 values (1); 
+commit;
+
+
+
+
+
+show binlog events;
+
+
+let $Binlog_condition= like '%binlog.000001%';
+
+
+set global ndb_log_apply_status=Off;
+drop table test.t1;

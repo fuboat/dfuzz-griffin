@@ -1,0 +1,92 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (`SELECT LOWER(VARIABLE_VALUE)='off' FROM performance_schema.global_status
+    WHERE LOWER(variable_name) = 'innodb_have_atomic_builtins'`) {
+	
+}
+
+
+SELECT @@GLOBAL.innodb_adaptive_max_sleep_delay;
+
+
+
+SET @@GLOBAL.innodb_adaptive_max_sleep_delay=100;
+
+
+SET @@GLOBAL.innodb_adaptive_max_sleep_delay=0;
+SELECT @@GLOBAL.innodb_adaptive_max_sleep_delay;
+SET @@GLOBAL.innodb_adaptive_max_sleep_delay=100000;
+SELECT @@GLOBAL.innodb_adaptive_max_sleep_delay;
+SET @@GLOBAL.innodb_adaptive_max_sleep_delay=1000000;
+SELECT @@GLOBAL.innodb_adaptive_max_sleep_delay;
+
+
+SET @@GLOBAL.innodb_adaptive_max_sleep_delay=1000001;
+SELECT @@GLOBAL.innodb_adaptive_max_sleep_delay;
+
+
+SET @@GLOBAL.innodb_adaptive_max_sleep_delay=4294967295;
+SELECT @@GLOBAL.innodb_adaptive_max_sleep_delay;
+
+
+SET @@GLOBAL.innodb_adaptive_max_sleep_delay=-1;
+SELECT @@GLOBAL.innodb_adaptive_max_sleep_delay;
+
+
+SET @@GLOBAL.innodb_adaptive_max_sleep_delay=-1024;
+SELECT @@GLOBAL.innodb_adaptive_max_sleep_delay;
+
+
+SELECT COUNT(@@GLOBAL.innodb_adaptive_max_sleep_delay);
+
+
+
+
+SELECT VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_adaptive_max_sleep_delay';
+
+
+
+
+
+SELECT @@innodb_adaptive_max_sleep_delay = @@GLOBAL.innodb_adaptive_max_sleep_delay;
+
+
+
+
+SELECT COUNT(@@innodb_adaptive_max_sleep_delay);
+
+
+
+SELECT COUNT(@@local.innodb_adaptive_max_sleep_delay);
+
+
+
+SELECT COUNT(@@SESSION.innodb_adaptive_max_sleep_delay);
+
+
+
+SELECT innodb_adaptive_max_sleep_delay;
+
+
+SET @@GLOBAL.innodb_adaptive_max_sleep_delay=150000;

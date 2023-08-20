@@ -1,0 +1,166 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_lock_wait_timeout = 2;
+
+SET GLOBAL slave_rows_search_algorithms = 'INDEX_SCAN,HASH_SCAN';
+
+CALL mtr.add_suppression("Slave SQL for channel.*Consider raising the value of the replica_transaction_retries variable.*");
+CALL mtr.add_suppression("Slave SQL for channel.*The slave coordinator and worker threads are stopped.*");
+
+
+
+
+
+
+
+
+
+
+
+while ($i < 5) {
+
+  
+  
+  
+  if ($i == 0){
+    CREATE TABLE t1 (a INT PRIMARY KEY, b INT) ENGINE=innodb;
+  }
+  if ($i == 1){
+    CREATE TABLE t1 (a INT, b INT, key(a)) ENGINE=innodb;
+  }
+  if ($i == 2){
+    CREATE TABLE t1 (a INT, b INT, KEY(a), KEY(b)) ENGINE=innodb;
+    INSERT INTO t1 VALUES (10, 10), (10, 20), (10, 30), (20, 10), (20, 20);
+  }
+  if ($i > 2){
+    CREATE TABLE t1 (a INT, b INT) ENGINE=innodb;
+  }
+  if ($i != 2){
+    INSERT INTO t1 VALUES (10, 10), (20, 20);
+  }
+  
+
+  
+  
+  
+
+  
+  
+  
+  BEGIN;
+  DELETE FROM t1;
+  COMMIT;
+
+  
+  
+  
+  if ($i == 4)
+  {
+    
+    SET GLOBAL slave_rows_search_algorithms = 'TABLE_SCAN';
+    
+  }
+
+  BEGIN;
+  SELECT * FROM t1 WHERE b = 20 FOR UPDATE;
+  
+  let $count_transactions_retries= query_get_value(
+  "select count_transactions_retries from
+  performance_schema.replication_applier_status",count_transactions_retries, 1);
+
+  
+  
+  
+  
+  
+  
+  
+  
+  let $status_col= count_transactions_retries;
+  let $status_col_value= $count_transactions_retries;
+  let $table=replication_applier_status;
+  let $status_col_comparsion= >;
+  
+  
+  
+  COMMIT;
+
+  SHOW STATUS LIKE 'Replica_rows_last_search_algorithm_used';
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  DROP TABLE t1;
+  
+  
+}
+
+
+
+
+
+eval SET GLOBAL innodb_lock_wait_timeout = $saved_innodb_lock_wait_timeout;
+
+
+eval SET GLOBAL slave_rows_search_algorithms = "$saved_slave_rows_search_algorithms";
+
+
+

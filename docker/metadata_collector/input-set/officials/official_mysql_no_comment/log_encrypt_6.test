@@ -1,0 +1,149 @@
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("keyring_file initialization failure. Please check if the keyring_file_data points to readable keyring file or keyring file can be created in the specified location. The keyring_file will stay unusable until correct path to the keyring file gets provided");
+call mtr.add_suppression("Error while loading keyring content. The keyring might be malformed");
+call mtr.add_suppression("\\[Error\\] .*MY-\\d+.* Encryption can't find masterkey, please check the keyring is loaded.");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Failed to find tablespace for table `\.\.*`\.`\.\.*` in the cache.");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* If you are installing InnoDB, remember that you must create directories yourself, InnoDB does not create them.");
+call mtr.add_suppression (" New redo log files created");
+
+
+let $old_innodb_file_per_table = `SELECT @@innodb_file_per_table`;
+let $old_innodb_redo_log_encrypt = `SELECT @@innodb_redo_log_encrypt`;
+let $START_PAGE_SIZE= `select @@innodb_page_size`;
+let $LOG_CAPACITY= `select @@innodb_redo_log_capacity`;
+let $MYSQLD_BASEDIR= `select @@basedir`;
+
+
+
+let $MYSQLD_DATADIR1 = $MYSQL_TMP_DIR/log_encrypt_dir1;
+
+let BOOTSTRAP_SQL=$MYSQL_TMP_DIR/boot.sql;
+
+
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test;
+EOF
+
+
+
+let NEW_CMD = $MYSQLD 
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS tde_db;
+CREATE DATABASE tde_db;
+USE tde_db;
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_redo_log_encrypt = 1;
+SELECT @@global.innodb_redo_log_encrypt ;
+
+SELECT @@global.innodb_redo_log_encrypt ;
+CREATE TABLE tde_db.t1 (a BIGINT PRIMARY KEY, b LONGBLOB) ENGINE=InnoDB;
+INSERT INTO t1 (a, b) VALUES (1, REPEAT('a', 6*512*512));
+SELECT a,LEFT(b,10) FROM tde_db.t1;
+CREATE TABLE tde_db.t2 (a BIGINT PRIMARY KEY, b LONGBLOB)
+                        ENCRYPTION='Y' ENGINE=InnoDB;
+INSERT INTO t2 (a, b) VALUES (1, REPEAT('a', 6*512*512));
+SELECT a,LEFT(b,10) FROM tde_db.t2;
+SELECT @@global.innodb_redo_log_encrypt ;
+CREATE TABLE tde_db.t3 (a BIGINT PRIMARY KEY, b LONGBLOB) ENGINE=InnoDB;
+INSERT INTO t3 (a, b) VALUES (1, REPEAT('a', 6*512*512));
+SELECT a,LEFT(b,10) FROM tde_db.t3;
+CREATE TABLE tde_db.t4 (a BIGINT PRIMARY KEY, b LONGBLOB)
+                        ENCRYPTION='Y' ENGINE=InnoDB;
+INSERT INTO t4 (a, b) VALUES (1, REPEAT('a', 6*512*512));
+SELECT a,LEFT(b,10) FROM tde_db.t4;
+
+SELECT @@global.innodb_redo_log_encrypt ;
+CREATE TABLE tde_db.t5 (a BIGINT PRIMARY KEY, b LONGBLOB) ENGINE=InnoDB;
+INSERT INTO t5 (a, b) VALUES (1, REPEAT('a', 6*512*512));
+SELECT a,LEFT(b,10) FROM tde_db.t5;
+CREATE TABLE tde_db.t6 (a BIGINT PRIMARY KEY, b LONGBLOB)
+                        ENCRYPTION='Y' ENGINE=InnoDB;
+INSERT INTO t6 (a, b) VALUES (1, REPEAT('a', 6*512*512));
+SELECT a,LEFT(b,10) FROM tde_db.t6;
+
+UNINSTALL PLUGIN keyring_file;
+DROP DATABASE tde_db;
+
+
+
+
+
+
+let NEW_CMD = $MYSQLD 
+
+
+
+
+
+let SEARCH_FILE= $MYSQL_TMP_DIR/wl9290.err;
+let SEARCH_PATTERN=  Redo log was encrypted, but keyring is not loaded;
+
+let SEARCH_PATTERN= Aborting;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

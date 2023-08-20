@@ -1,0 +1,32 @@
+
+
+
+
+
+let $table = "cond_instances";
+let $target_name = wait/synch/cond/sql/COND_thr_lock;
+let $name_column = NAME;
+
+
+
+
+
+
+
+
+eval SELECT object_instance_begin INTO @object_instance_begin
+  FROM performance_schema.cond_instances
+  WHERE name = '$target_name' LIMIT 1;
+
+
+
+
+let $key_group = 12;
+
+
+
+
+let $key_group = 13;
+
+
+

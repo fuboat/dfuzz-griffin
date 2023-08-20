@@ -1,0 +1,151 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_read_io_threads);
+
+SELECT COUNT(@@GLOBAL.innodb_write_io_threads);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_read_io_threads=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_read_io_threads);
+
+
+
+SET @@GLOBAL.innodb_write_io_threads=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_write_io_threads);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_read_io_threads = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_read_io_threads';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_read_io_threads);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_read_io_threads';
+
+
+
+
+SELECT @@GLOBAL.innodb_write_io_threads = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_write_io_threads';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_write_io_threads);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_write_io_threads';
+
+
+
+
+
+
+
+
+SELECT @@innodb_read_io_threads = @@GLOBAL.innodb_read_io_threads;
+
+
+SELECT @@innodb_write_io_threads = @@GLOBAL.innodb_write_io_threads;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_read_io_threads);
+
+
+
+SELECT COUNT(@@local.innodb_read_io_threads);
+
+
+
+SELECT COUNT(@@SESSION.innodb_read_io_threads);
+
+
+SELECT COUNT(@@GLOBAL.innodb_read_io_threads);
+
+
+
+SELECT innodb_read_io_threads;
+
+
+SELECT COUNT(@@innodb_write_io_threads);
+
+
+
+SELECT COUNT(@@local.innodb_write_io_threads);
+
+
+
+SELECT COUNT(@@SESSION.innodb_write_io_threads);
+
+
+SELECT COUNT(@@GLOBAL.innodb_write_io_threads);
+
+
+
+SELECT innodb_write_io_threads;
+
+
+

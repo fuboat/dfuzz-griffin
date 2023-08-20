@@ -1,0 +1,109 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @old_binlog_row_image= @@binlog_row_image;
+
+
+
+
+
+
+
+SET @@session.binlog_row_image = 'MINIMAL';
+
+
+SET GLOBAL BINLOG_TRANSACTION_DEPENDENCY_TRACKING = WRITESET;
+
+
+
+CREATE TABLE t( a tinyint unsigned primary key, b tinyint, c int, d bigint,
+f char(10), g char(255), h text, i longtext, unique key(g,f),
+unique key(f,c), key(c,d,b), key(i(10),f(10),b)) ENGINE=InnoDB;
+
+drop procedure if exists p;
+delimiter |;
+create procedure p(p_i bigint)
+begin
+  declare v_i bigint default 0;
+  repeat
+    replace into t values(
+    floor(rand()*5),floor(rand()*5),floor(rand()*5),floor(rand()*5),
+    floor(rand()*5),floor(rand()*5),floor(rand()*5),floor(rand()*5)
+    ),
+    (
+    floor(rand()*5),floor(rand()*5),floor(rand()*5),floor(rand()*5),
+    floor(rand()*5),floor(rand()*5),floor(rand()*5),floor(rand()*5)
+    );
+    set v_i=v_i+1;
+  until v_i > p_i end repeat;
+end|
+delimiter ;|
+
+
+
+
+
+call p(1000);
+
+
+
+
+
+
+
+SET SESSION binlog_row_image= @old_binlog_row_image;
+
+
+
+
+
+CALL mtr.add_suppression("Worker .* failed executing transaction.*");
+
+
+
+DROP TABLE t;
+DROP PROCEDURE p;
+
+

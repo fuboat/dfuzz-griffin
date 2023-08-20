@@ -1,0 +1,880 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER user1;
+query_vertical SELECT host,user,plugin
+FROM mysql.user WHERE user = 'user1';
+
+
+
+CREATE USER user3@%;
+
+
+
+CREATE USER user3@localhost BY 'auth_string' WITH 'mysql_native_password';
+
+CREATE USER "user2"@'%';
+query_vertical SELECT host,user,plugin
+FROM mysql.user WHERE user='user2';
+
+
+CREATE USER u1@localhost;
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='u1';
+
+CREATE USER u2@localhost IDENTIFIED BY 'auth_string' ACCOUNT LOCK;
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='u2';
+
+
+
+CREATE USER user5@localhost IDENTIFIED  AS 'auth_string';
+
+CREATE USER u3@localhost IDENTIFIED WITH 'mysql_native_password';
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='u3';
+
+CREATE USER u4@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string';
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='u4';
+
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+
+CREATE USER user4@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string';
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='user4';
+
+CREATE USER user6@localhost IDENTIFIED WITH 'mysql_native_password';
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='user6';
+
+CREATE USER user7@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string
+                            PASSWORD EXPIRE NEVER ACCOUNT UNLOCK;
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='user7';
+
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+CREATE USER user8@localhost IDENTIFIED WITH 'mysql_native_password'
+                            AS '*67092806AE91BFB6BE72DE6C7BE2B7CCA8CFA9DF';
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='user8';
+
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+
+CREATE USER tu1@localhost IDENTIFIED WITH 'mysql_native_password';
+query_vertical SELECT user,plugin,password_expired,
+password_expired  FROM mysql.user WHERE USER='tu1';
+
+CREATE USER tu2@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_@13*';
+query_vertical SELECT user,plugin,
+password_expired FROM mysql.user WHERE USER='tu2';
+
+
+CREATE USER tu3@localhost IDENTIFIED WITH 'mysql_native_password' BY '%auth_O0s-tring';
+query_vertical SELECT user,plugin,password_expired
+FROM mysql.user WHERE USER='tu3';
+
+
+
+CREATE USER u5@localhost REQUIRE SSL;
+query_vertical SELECT user,plugin,ssl_type
+FROM mysql.user WHERE USER='u5';
+
+CREATE USER u6@localhost IDENTIFIED BY 'auth_string' REQUIRE X509;
+query_vertical SELECT user,plugin,ssl_type
+FROM mysql.user WHERE USER='u6';
+
+CREATE USER tu4@localhost IDENTIFIED WITH 'mysql_native_password' BY 'djgsj743$' REQUIRE SSL;
+query_vertical SELECT user,plugin,ssl_type FROM mysql.user WHERE USER='tu4';
+
+CREATE USER tu5@localhost IDENTIFIED WITH 'mysql_native_password' BY 'dwh@
+query_vertical SELECT user,plugin,ssl_type FROM mysql.user WHERE USER='tu5';
+
+CREATE USER u7@localhost IDENTIFIED WITH 'mysql_native_password'
+            REQUIRE CIPHER 'cipher';
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject FROM mysql.user WHERE USER='u7';
+
+CREATE USER u8@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE ISSUER '/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA';
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject FROM mysql.user WHERE USER='u8';
+
+
+CREATE USER u9@localhost REQUIRE SUBJECT 'sub';
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject FROM mysql.user WHERE USER='u9';
+
+CREATE USER u10@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string
+            REQUIRE CIPHER "DHE-RSA-AES256-SHA" AND
+            SUBJECT "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client"
+            ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA";
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject FROM mysql.user WHERE USER='u10';
+
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+CREATE USER tu6@localhost IDENTIFIED WITH 'mysql_native_password' BY '
+            REQUIRE CIPHER "DHE-RSA-AES256-SHA" AND
+            SUBJECT "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client"
+            ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA"
+            WITH MAX_QUERIES_PER_HOUR 2 MAX_USER_CONNECTIONS 2;
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,x509_issuer,
+x509_subject,max_questions,max_user_connections FROM mysql.user WHERE USER='tu6';
+
+
+CREATE USER u11@localhost WITH MAX_QUERIES_PER_HOUR 2;
+query_vertical SELECT user,plugin,max_questions
+FROM mysql.user WHERE USER='u11';
+
+CREATE USER u12@localhost IDENTIFIED BY 'auth_string'  WITH MAX_QUERIES_PER_HOUR 2;
+query_vertical SELECT user,plugin,max_questions
+FROM mysql.user WHERE USER='u12';
+
+CREATE USER u13@localhost IDENTIFIED WITH 'mysql_native_password'
+            WITH MAX_CONNECTIONS_PER_HOUR 2;
+query_vertical SELECT user,plugin,max_connections
+FROM mysql.user WHERE USER='u13';
+
+CREATE USER u14@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            WITH MAX_USER_CONNECTIONS 2 ACCOUNT LOCK;
+query_vertical SELECT user,plugin,max_user_connections
+FROM mysql.user WHERE USER='u14';
+
+CREATE USER u15@localhost,
+            u16@localhost IDENTIFIED BY 'auth_string',
+            u17@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string';
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='u15';
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='u16';
+query_vertical SELECT user,plugin FROM mysql.user WHERE USER='u17';
+CREATE USER u18@localhost,
+            u19@localhost IDENTIFIED BY 'auth_string',
+            u20@localhost IDENTIFIED WITH 'mysql_native_password',
+            u21@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string',
+            u22@localhost IDENTIFIED WITH 'mysql_native_password',
+            u23@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_&string'
+            REQUIRE SUBJECT '/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client'
+            WITH MAX_QUERIES_PER_HOUR 2 MAX_USER_CONNECTIONS 2 ACCOUNT UNLOCK;
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject,max_questions,max_user_connections FROM mysql.user WHERE USER='u18';
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject,max_questions,max_user_connections FROM mysql.user WHERE USER='u19';
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject,max_questions,max_user_connections FROM mysql.user WHERE USER='u20';
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject,max_questions,max_user_connections FROM mysql.user WHERE USER='u22';
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject,max_questions,max_user_connections FROM mysql.user WHERE USER='u23';
+
+DROP USER tu1@localhost,tu2@localhost,tu3@localhost,tu4@localhost,tu5@localhost,
+          tu6@localhost,user1@'%',user2@'%',user4@localhost,user6@localhost,
+          user7@localhost,user8@localhost, u1@localhost,u2@localhost,u3@localhost,
+          u4@localhost,u5@localhost,u6@localhost, u7@localhost, u8@localhost,
+          u9@localhost, u10@localhost,u11@localhost, u12@localhost,u13@localhost,
+          u14@localhost,u15@localhost,u16@localhost,u17@localhost,u18@localhost,
+          u19@localhost, u20@localhost,u21@localhost,u22@localhost,u23@localhost;
+
+
+
+CREATE USER u1@localhost;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime
+FROM mysql.user WHERE USER='u1';
+
+
+ALTER USER u1@localhost;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime
+FROM mysql.user WHERE USER='u1';
+
+CREATE USER u2@localhost IDENTIFIED BY 'password_string';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u2';
+ALTER USER u2@localhost IDENTIFIED BY 'new_auth_string';
+
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u2';
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+CREATE USER u3@localhost IDENTIFIED WITH 'mysql_native_password' ACCOUNT LOCK;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u3';
+
+ALTER USER u3@localhost IDENTIFIED WITH 'mysql_native_password'
+                        AS '*67092806AE91BFB6BE72DE6C7BE2B7CCA8CFA9DF'
+                        PASSWORD EXPIRE NEVER ACCOUNT UNLOCK;
+
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u3';
+
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+ALTER USER u3@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u3';
+
+ALTER USER u3@localhost
+           REQUIRE SUBJECT '/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client'
+           WITH MAX_QUERIES_PER_HOUR 2 MAX_USER_CONNECTIONS 2
+           PASSWORD EXPIRE NEVER;
+
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u3';
+
+CREATE USER u4@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            ACCOUNT LOCK PASSWORD EXPIRE DEFAULT;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u4';
+ALTER USER u4@localhost IDENTIFIED WITH 'mysql_native_password'
+           BY 'auth_string' ACCOUNT UNLOCK;
+
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u4';
+
+CREATE USER u5@localhost REQUIRE SSL;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u5';
+
+ALTER USER u5@localhost IDENTIFIED WITH 'mysql_native_password';
+
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u5';
+
+
+
+SET PASSWORD='new_auth_string';
+SELECT USER();
+connection default;
+disconnect con1;
+
+CREATE USER u6@localhost IDENTIFIED BY 'auth_string' REQUIRE X509 ACCOUNT UNLOCK ACCOUNT LOCK PASSWORD EXPIRE INTERVAL 80 DAY;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u6';
+ALTER USER u6@localhost IDENTIFIED WITH 'mysql_native_password' BY 'new_auth_string' REQUIRE SSL ACCOUNT UNLOCK;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u6';
+
+CREATE USER u7@localhost IDENTIFIED WITH 'mysql_native_password'
+            BY 'auth_string' REQUIRE CIPHER 'DHE-RSA-AES256-SHA';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u7';
+ALTER USER u7@localhost IDENTIFIED WITH 'mysql_native_password' BY 'new_auth_string'
+            REQUIRE ISSUER '/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA' ACCOUNT UNLOCK;
+
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u7';
+
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+CREATE USER u8@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE ISSUER '/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u8';
+ALTER USER u8@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE CIPHER "DHE-RSA-AES256-SHA";
+
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u8';
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+CREATE USER tu1@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE ISSUER 'issuer';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='tu1';
+ALTER USER tu1@localhost IDENTIFIED WITH 'mysql_native_password'
+            REQUIRE CIPHER "DHE-RSA-AES256-SHA";
+
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='tu1';
+
+CREATE USER u9@localhost REQUIRE SUBJECT 'sub';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u9';
+ALTER USER u9@localhost REQUIRE ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA";
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u9';
+
+ALTER USER u9@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string77hg'
+                        REQUIRE ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA";
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u9';
+
+CREATE USER u10@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE CIPHER "DHE-RSA-AES256-SHA" AND
+            SUBJECT "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client"
+            ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA";
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u10';
+ALTER USER u10@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE SSL;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u10';
+
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+CREATE USER u11@localhost WITH MAX_QUERIES_PER_HOUR 2;
+
+query_vertical SELECT user,max_questions FROM mysql.user WHERE USER='u11';
+ALTER USER u11@localhost WITH MAX_QUERIES_PER_HOUR 6;
+
+query_vertical SELECT user,max_questions FROM mysql.user WHERE USER='u11';
+
+CREATE USER u12@localhost IDENTIFIED BY 'auth_string'
+                          WITH MAX_QUERIES_PER_HOUR 2;
+
+query_vertical SELECT user,max_questions FROM mysql.user WHERE USER='u12';
+ALTER USER u12@localhost IDENTIFIED WITH 'mysql_native_password'
+                         WITH MAX_QUERIES_PER_HOUR 8;
+
+query_vertical SELECT user,max_questions FROM mysql.user WHERE USER='u12';
+
+ALTER USER u12@localhost IDENTIFIED WITH 'mysql_native_password'
+                         WITH MAX_QUERIES_PER_HOUR 1000;
+
+query_vertical SELECT user,max_questions FROM mysql.user WHERE USER='u12';
+
+CREATE USER u13@localhost IDENTIFIED WITH 'mysql_native_password'
+                          WITH MAX_CONNECTIONS_PER_HOUR 2;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u13';
+ALTER USER u13@localhost PASSWORD EXPIRE;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u13';
+
+CREATE USER u14@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            WITH MAX_USER_CONNECTIONS 2;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u14';
+ALTER USER u14@localhost WITH MAX_USER_CONNECTIONS 12
+                         PASSWORD EXPIRE INTERVAL 365 DAY;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u14';
+
+CREATE USER tu2@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            WITH MAX_USER_CONNECTIONS 2 ;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,max_questions,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='tu2';
+ALTER USER tu2@localhost WITH MAX_USER_CONNECTIONS 12 MAX_QUERIES_PER_HOUR 543
+                         PASSWORD EXPIRE INTERVAL 365 DAY;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,max_questions,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='tu2';
+
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+CREATE USER u15@localhost,
+            u16@localhost IDENTIFIED WITH 'mysql_native_password',
+            u17@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u15';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u16';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u17';
+ALTER USER u15@localhost IDENTIFIED WITH 'mysql_native_password',
+           u16@localhost,
+           u17@localhost IDENTIFIED BY 'new_auth_string'
+           PASSWORD EXPIRE DEFAULT;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u15';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u16';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u17';
+
+CREATE USER u18@localhost,
+            u19@localhost IDENTIFIED BY 'auth_string',
+            u20@localhost IDENTIFIED WITH 'mysql_native_password',
+            u21@localhost IDENTIFIED WITH 'mysql_native_password' BY '!Y_TOdh6)',
+            u22@localhost IDENTIFIED WITH 'mysql_native_password',
+            u23@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_&string'
+            REQUIRE SUBJECT '/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client'
+            WITH MAX_QUERIES_PER_HOUR 2 MAX_USER_CONNECTIONS 2;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u18';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u19';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u20';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u21';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u22';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u23';
+
+ALTER USER u18@localhost, u19@localhost,
+           u20@localhost, u21@localhost,
+           u22@localhost, u23@localhost
+           REQUIRE SUBJECT '/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client'
+           WITH MAX_QUERIES_PER_HOUR 2 MAX_USER_CONNECTIONS 2
+           PASSWORD EXPIRE NEVER;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u18';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u19';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u20';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u21';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u22';
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,max_user_connections,
+max_questions,password_last_changed,password_lifetime FROM mysql.user
+WHERE USER='u23';
+
+DROP USER tu1@localhost,tu2@localhost,u1@localhost, u2@localhost, u3@localhost,
+          u4@localhost,u5@localhost,u6@localhost, u7@localhost, u8@localhost,
+          u9@localhost,u10@localhost,u11@localhost,u12@localhost,u13@localhost,
+          u14@localhost,u15@localhost,u16@localhost,u17@localhost,u18@localhost,
+          u19@localhost,u20@localhost,u21@localhost,u22@localhost,u23@localhost;
+
+
+
+CREATE USER u1@localhost IDENTIFIED BY 'abc';
+
+SELECT USER();
+connection default;
+ALTER USER u1@localhost PASSWORD EXPIRE;
+disconnect con1;
+
+
+
+SELECT USER();
+SET PASSWORD = 'def';
+
+disconnect con1;
+
+
+
+SELECT USER();
+connection default;
+ALTER USER u1@localhost PASSWORD EXPIRE;
+disconnect con1;
+
+
+
+SELECT USER();
+
+
+
+ALTER USER IDENTIFIED BY 'npwd';
+ALTER USER USER() IDENTIFIED BY 'abc';
+
+disconnect con1;
+
+
+SELECT USER();
+connection default;
+ALTER USER u1@localhost PASSWORD EXPIRE;
+disconnect con1;
+
+
+
+SELECT USER();
+connection default;
+ALTER USER u1@localhost IDENTIFIED BY 'def';
+disconnect con1;
+
+
+SELECT USER();
+connection default;
+DROP USER u1@localhost;
+disconnect con1;
+
+
+
+CREATE USER u1@localhost, u2@localhost IDENTIFIED BY 'abc';
+GRANT ALL ON *.* TO u2@localhost;
+
+
+
+ALTER USER USER() IDENTIFIED WITH 'sha256_password';
+
+ALTER USER USER() IDENTIFIED BY 'def', u2@localhost PASSWORD EXPIRE;
+
+ALTER USER USER() IDENTIFIED BY 'def' PASSWORD EXPIRE;
+
+ALTER USER ;
+ALTER USER u2@localhost IDENTIFIED BY 'auth_string' PASSWORD EXPIRE INTERVAL 45 DAY;
+
+query_vertical SELECT user,ssl_type,ssl_cipher,x509_issuer,x509_subject,
+plugin,password_expired,
+password_last_changed,password_lifetime FROM mysql.user WHERE USER='u2';
+connection default;
+disconnect con1;
+DROP USER u1@localhost, u2@localhost;
+
+
+
+CREATE USER u1@localhost;
+SHOW CREATE USER u1@localhost;
+
+CREATE USER u2@localhost IDENTIFIED BY 'auth_string';
+
+SHOW CREATE USER u2@localhost;
+
+DROP USER u2@localhost;
+CREATE USER 'u2'@'localhost' IDENTIFIED WITH 'mysql_native_password'
+            AS '*67092806AE91BFB6BE72DE6C7BE2B7CCA8CFA9DF' REQUIRE NONE;
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+
+CREATE USER u3@localhost IDENTIFIED WITH 'mysql_native_password';
+SHOW CREATE USER u3@localhost;
+
+CREATE USER u4@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string';
+
+SHOW CREATE USER u4@localhost;
+
+CREATE USER user1@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string';
+
+SHOW CREATE USER user1@localhost;
+
+
+
+CREATE USER user2@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string';
+
+SHOW CREATE USER user2@localhost;
+
+CREATE USER u5@localhost REQUIRE SSL;
+SHOW CREATE USER u5@localhost;
+
+CREATE USER u6@localhost IDENTIFIED BY 'auth_string' REQUIRE X509;
+
+SHOW CREATE USER u6@localhost;
+
+CREATE USER u7@localhost IDENTIFIED WITH 'mysql_native_password'
+            REQUIRE CIPHER 'cipher';
+SHOW CREATE USER u7@localhost;
+
+CREATE USER u8@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE ISSUER 'issuer';
+
+SHOW CREATE USER u8@localhost;
+
+CREATE USER u9@localhost REQUIRE SUBJECT 'sub';
+SHOW CREATE USER u9@localhost;
+
+CREATE USER u10@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE CIPHER "DHE-RSA-AES256-SHA" AND
+            SUBJECT "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client"
+            ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA";
+
+SHOW CREATE USER u10@localhost;
+
+CREATE USER u11@localhost WITH MAX_QUERIES_PER_HOUR 2;
+SHOW CREATE USER u11@localhost;
+
+CREATE USER u12@localhost IDENTIFIED BY 'auth_string'  WITH MAX_QUERIES_PER_HOUR 2;
+
+SHOW CREATE USER u12@localhost;
+
+CREATE USER u13@localhost IDENTIFIED WITH 'mysql_native_password'
+            WITH MAX_CONNECTIONS_PER_HOUR 2;
+SHOW CREATE USER u13@localhost;
+
+CREATE USER u14@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            WITH MAX_USER_CONNECTIONS 2;
+
+SHOW CREATE USER u14@localhost;
+
+CREATE USER u15@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE SUBJECT '/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client'
+            ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA"
+            CIPHER 'cipher' WITH MAX_QUERIES_PER_HOUR 2 MAX_USER_CONNECTIONS 2;
+
+SHOW CREATE USER u15@localhost;
+
+DROP USER user1@localhost,u1@localhost,u2@localhost,u3@localhost,u4@localhost,
+          u5@localhost,u6@localhost, u7@localhost, u8@localhost,u9@localhost,
+          u10@localhost,u11@localhost,u12@localhost,u13@localhost,u14@localhost,
+          u15@localhost;
+
+
+
+CREATE USER user1@localhost IDENTIFIED WITH 'mysql_native_password'
+            AS '*67092806AE91BFB6BE72DE6C7BE2B7CCA8CFA9DF'
+            REQUIRE SUBJECT '/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client'
+            ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA"
+            WITH MAX_CONNECTIONS_PER_HOUR 1000 MAX_USER_CONNECTIONS 20
+                 MAX_QUERIES_PER_HOUR 60 MAX_UPDATES_PER_HOUR 100;
+
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject,max_user_connections,
+max_questions,max_updates,max_connections FROM mysql.user
+WHERE USER='user1';
+
+
+GRANT SELECT ON *.* TO user1@localhost;
+GRANT SELECT,INSERT,UPDATE ON mysql.* TO user1@localhost;
+
+
+SHOW GRANTS FOR user1@localhost;
+
+REVOKE INSERT,UPDATE ON mysql.* FROM user1@localhost;
+
+SHOW GRANTS FOR user1@localhost;
+
+
+GRANT SELECT,INSERT,UPDATE ON *.* TO user2@localhost;
+ALTER USER user2@localhost IDENTIFIED BY 'admin'
+      REQUIRE SUBJECT '/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client'
+      ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA"
+      WITH MAX_CONNECTIONS_PER_HOUR 1000 MAX_USER_CONNECTIONS 20
+           MAX_QUERIES_PER_HOUR 60 MAX_UPDATES_PER_HOUR 100;
+
+query_vertical SELECT user,plugin,ssl_type,ssl_cipher,
+x509_issuer,x509_subject,max_user_connections,
+max_questions,max_updates,max_connections FROM mysql.user WHERE USER='user2';
+
+CREATE USER user3@localhost IDENTIFIED BY 'auth_string';
+
+
+DROP USER user1@localhost,user2@localhost,user3@localhost;
+
+
+
+
+CREATE USER user1@localhost IDENTIFIED BY 'auth_string';
+CREATE USER user2@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string1';
+
+SET PASSWORD FOR user1@localhost='auth_xyz@';
+SET PASSWORD FOR user2@localhost='gd636@gj';
+
+
+CREATE USER user4@localhost;
+ALTER USER user4@localhost PASSWORD EXPIRE;
+SET PASSWORD FOR user4@localhost='';
+
+CREATE USER user3@localhost IDENTIFIED  BY 'auth_string';
+CREATE USER user5@localhost IDENTIFIED WITH 'mysql_native_password' BY 'auth_string1';
+
+SET PASSWORD FOR user3@localhost='auth_abc';
+GRANT SELECT ON *.* TO user3@localhost;
+
+
+SELECT USER();
+SET PASSWORD='auth_xyz';
+query_vertical SELECT user,plugin,ssl_type,password_expired,
+password_lifetime FROM mysql.user WHERE user='user3';
+connection default;
+disconnect con1;
+
+
+SET PASSWORD FOR user4@localhost='auth_xyz';
+query_vertical SELECT user,plugin,ssl_type,password_expired,
+password_lifetime FROM mysql.user WHERE user='user4';
+
+SET PASSWORD FOR user5@localhost='auth_dhsga5';
+query_vertical SELECT user,plugin,ssl_type,password_expired,
+password_lifetime FROM mysql.user WHERE user='user5';
+
+
+CREATE USER user6@localhost IDENTIFIED BY 'auth_string';
+query_vertical SELECT user,plugin,password_expired
+FROM mysql.user WHERE USER='user6';
+
+ALTER USER user6@localhost IDENTIFIED WITH 'mysql_native_password';
+query_vertical SELECT user,plugin,password_expired
+FROM mysql.user WHERE USER='user6';
+
+SET PASSWORD FOR user6@localhost='plaintext_password';
+query_vertical SELECT user,plugin
+FROM mysql.user WHERE USER='user6';
+
+
+
+SELECT USER();
+connection default;
+disconnect con1;
+
+
+
+DROP USER user1@localhost,user2@localhost,user3@localhost,
+          user4@localhost,user5@localhost,user6@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+

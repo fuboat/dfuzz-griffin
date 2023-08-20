@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+select @@global.lock_order_debug_missing_unlock;
+
+
+select @@session.lock_order_debug_missing_unlock;
+
+show global variables like 'lock_order_debug_missing_unlock';
+
+show session variables like 'lock_order_debug_missing_unlock';
+
+select * from performance_schema.global_variables
+  where variable_name='lock_order_debug_missing_unlock';
+
+select * from performance_schema.session_variables
+  where variable_name='lock_order_debug_missing_unlock';
+
+
+
+
+
+
+set global lock_order_debug_missing_unlock=1;
+
+
+set session lock_order_debug_missing_unlock=1;
+

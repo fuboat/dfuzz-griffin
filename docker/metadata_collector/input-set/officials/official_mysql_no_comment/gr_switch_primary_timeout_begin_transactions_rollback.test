@@ -1,0 +1,240 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 int primary key);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_block_primary_action_validation';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 values(1);
+
+
+CREATE TABLE t2(c1 int primary key);
+
+
+CREATE TABLE t1(c1 int primary key);
+
+
+SELECT c1 FROM t1;
+
+
+DO group_replication_enable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION");
+
+
+SELECT group_replication_enable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION");
+
+
+
+
+
+DO SLEEP(1);
+
+SELECT SLEEP(1);
+
+SELECT COUNT(*) from performance_schema.replication_group_members;
+
+SELECT COUNT(*)=0 FROM INFORMATION_SCHEMA.PROCESSLIST WHERE STATE='debug sync point: now';
+
+SELECT COUNT(*)=1 FROM sys.version;
+
+
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.primary_action_continue";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 values(1);
+
+
+CREATE TABLE t2(c1 int primary key);
+
+
+CREATE TABLE t1(c1 int primary key);
+
+
+SELECT c1 FROM t1;
+
+
+DO group_replication_enable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION");
+
+
+SELECT group_replication_enable_member_action("mysql_disable_super_read_only_if_primary", "AFTER_PRIMARY_ELECTION");
+
+
+
+
+DO SLEEP(1);
+
+SELECT SLEEP(1);
+
+SELECT COUNT(*) from performance_schema.replication_group_members;
+
+SELECT COUNT(*)=0 FROM INFORMATION_SCHEMA.PROCESSLIST WHERE STATE='debug sync point: now';
+
+SELECT COUNT(*)=1 FROM sys.version;
+
+
+
+
+SET DEBUG_SYNC= "now SIGNAL signal.primary_action_continue";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+SET @@GLOBAL.DEBUG= '-d,group_replication_block_primary_action_validation';
+
+

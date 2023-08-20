@@ -1,0 +1,252 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER 'user_1'@'localhost' identified by 'pass_1';
+CREATE USER 'user_2'@'localhost' identified by 'pass_2';
+CREATE USER 'user_3'@'localhost' identified by 'pass_3';
+
+
+
+
+
+
+
+
+die "Please install the Expect module ." unless(eval{require Expect});
+
+use strict;
+require Expect;
+
+
+my @texp;
+my $i;
+my $n;
+
+
+sub initial_commands
+{
+   $texp[$i] = new Expect();
+   $texp[$i]->raw_pty(1);
+   my $user = "user_$_[0]";
+   my $login_path = "login_path_$_[0]";
+   my $host = "localhost";
+   $texp[$i]->spawn("$ENV{MYSQL_CONFIG_EDITOR} set 
+}
+
+$i=1;
+print "\n";
+system("echo Invoking mysql_config_editor for user1 with correct password");
+$n = 1;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("pass_1\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user2 with correct password");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("pass_2\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user3 with correct password");
+$n = 3;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("pass_3\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user3 with wrong password");
+$n = 3;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("pass_4\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user2 and not changing the password");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("pass_5\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("N\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo invoking mysql_config_editor for user2 and changing the password to wrong value");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("pass_5\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user2 and changing the password to wrong value");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user2 and changing the password to wrong value");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send(" \n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user2 and changing the password to wrong value");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("1234\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user2 and changing the password to wrong value");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("abc123def456\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo invoking mysql_config_editor for user2 and changing the password to wrong value");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("asdasdasjiouuwqjeqwejkklqwelkqwjeqwkjelkqwjeqwkljeqwkljdklas\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user2 and changing the password to wrong value");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("NULL\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user2 and changing the password to wrong value");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("ABCud134*1
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+system("echo Invoking mysql_config_editor for user2 and changing the password to correct value");
+$n = 2;
+initial_commands($n);
+$texp[$i]->expect(1,' -re ',[ 'Enter password:' => sub {
+$texp[$i]->send("pass_2\n");}]);
+$texp[$i]->expect(1,' -re ',[ 'any other key for No' => sub {
+$texp[$i]->send("y\n");}]);
+$texp[$i]->soft_close();
+print "\n";
+system("$ENV{MYSQL} 
+print "\n";
+$i++;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP USER 'user_1'@'localhost';
+DROP USER 'user_2'@'localhost';
+DROP USER 'user_3'@'localhost';
+

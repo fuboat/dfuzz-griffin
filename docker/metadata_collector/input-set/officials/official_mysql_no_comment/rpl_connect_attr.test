@@ -1,0 +1,66 @@
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+ 
+
+ 
+
+ 
+
+
+ 
+
+
+eval SELECT ATTR_NAME, ATTR_VALUE FROM performance_schema.session_connect_attrs
+   WHERE PROCESSLIST_ID = $thread_id AND
+   ATTR_NAME IN ('program_name', '_client_replication_channel_name', '_client_role');
+ 
+
+ 
+
+
+
+
+
+
+ 
+
+
+perl;
+  my $mysqlbinlog= $ENV{'MYSQL_BINLOG'};
+  my $port= $ENV{'MASTER_MYPORT'};
+  my $binlog_file= $ENV{'BINLOG_FILE'};
+  system("$mysqlbinlog 
+EOF
+ 
+
+
+
+ 
+
+
+ 
+
+
+eval SELECT ATTR_NAME, ATTR_VALUE FROM performance_schema.session_connect_attrs
+   WHERE PROCESSLIST_ID = $thread_id AND
+   ATTR_NAME IN ('program_name', '_client_replication_channel_name', '_client_role');
+ 
+
+
+eval KILL $thread_id;
+ 
+
+

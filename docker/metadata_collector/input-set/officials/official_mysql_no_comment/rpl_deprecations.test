@@ -1,0 +1,191 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.master_info_repository="TABLE";
+SET @@global.master_info_repository="FILE";
+SET @@global.master_info_repository="TABLE";
+
+
+SET @@global.relay_log_info_repository="TABLE";
+SET @@global.relay_log_info_repository="FILE";
+SET @@global.relay_log_info_repository="TABLE";
+
+
+SELECT @@global.log_bin_use_v1_row_events;
+SET @@global.log_bin_use_v1_row_events = TRUE;
+SELECT @@global.relay_log_info_file;
+
+SELECT @@global.slave_rows_search_algorithms;
+
+
+SET GLOBAL binlog_transaction_dependency_tracking = COMMIT_ORDER;
+SET @@global.transaction_write_set_extraction='XXHASH64';
+SET @@global.transaction_write_set_extraction='MURMUR32';
+SET @@session.transaction_write_set_extraction='XXHASH64';
+SET @@session.transaction_write_set_extraction='MURMUR32';
+
+
+SET GLOBAL replica_parallel_type='LOGICAL_CLOCK';
+SET GLOBAL replica_parallel_type='DATABASE';
+
+
+SET GLOBAL replica_parallel_workers=0;
+SET GLOBAL replica_parallel_workers=1;
+
+
+let $messages =
+.* is deprecated and will be removed in a future release.*
+;
+
+
+
+let $messages =
+The syntax '
+;
+
+
+
+let $messages =
+The syntax '
+;
+
+
+
+let $messages =
+The syntax 'log_slave_updates' is deprecated and will be removed in a future release. Please use log_replica_updates instead.
+;
+
+
+
+
+while($i > 0) {
+  if ($i == 2) {
+    
+  }
+
+  if ($i == 1)
+  {
+    
+    SET PERSIST_ONLY relay_log_info_repository='FILE';
+    SET PERSIST_ONLY master_info_repository='TABLE';
+    SET PERSIST_ONLY transaction_write_set_extraction='MURMUR32';
+    SET PERSIST_ONLY transaction_write_set_extraction='XXHASH64';
+    SET PERSIST_ONLY replica_parallel_type='DATABASE';
+    SET PERSIST_ONLY replica_parallel_type='LOGICAL_CLOCK';
+
+    
+    
+    SET PERSIST_ONLY replica_parallel_workers=0;
+
+    
+    SET PERSIST relay_log_info_repository='FILE';
+    SET PERSIST master_info_repository='TABLE';
+    SET PERSIST slave_rows_search_algorithms=TABLE_SCAN;
+    SET PERSIST binlog_transaction_dependency_tracking = COMMIT_ORDER;
+    SET PERSIST transaction_write_set_extraction='MURMUR32';
+    SET PERSIST transaction_write_set_extraction='XXHASH64';
+    SET PERSIST replica_parallel_type='DATABASE';
+    SET PERSIST replica_parallel_type='LOGICAL_CLOCK';
+    SET PERSIST replica_parallel_workers=0;
+
+    
+    SET PERSIST_ONLY log_bin_use_v1_row_events = TRUE;
+    
+    
+
+    
+    
+  }
+
+  
+  
+  
+  
+
+  if($i==2)
+  {
+    
+    let $error_pattern = The syntax '
+    The syntax '
+    The syntax '
+    The syntax '
+    The syntax '
+    The syntax '
+    The syntax '
+    The syntax '
+    The syntax '
+    The syntax '
+    The syntax '
+    ;
+    
+  }
+
+  if ($i==1)
+  {
+    
+    let $error_pattern = The syntax '
+    The syntax '
+    The syntax '
+    The syntax '
+    '@@relay_log_info_repository' is deprecated and will be removed in a future release.
+    '@@master_info_repository' is deprecated and will be removed in a future release.
+    '@@slave_rows_search_algorithms' is deprecated and will be removed in a future release.
+    '@@transaction_write_set_extraction' is deprecated and will be removed in a future release.
+    ;
+    
+  }
+  
+}
+
+
+
+let $messages =
+The syntax '
+;
+
+
+
+let $messages =
+The syntax '
+;
+
+
+
+RESET PERSIST;
+
+
+
+
+
+
+
+
+

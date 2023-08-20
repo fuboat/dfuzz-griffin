@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let MYSQLD_DATADIR = `select @@datadir`;
+
+SELECT @@GLOBAL.innodb_undo_tablespaces >= 2;
+let $undo_tablespaces=`SELECT @@GLOBAL.innodb_undo_tablespaces`;
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Expected to open 127 undo tablespaces but found 0. Will create the rest");
+
+
+SET GLOBAL innodb_undo_tablespaces=2;
+SELECT @@innodb_undo_tablespaces;
+
+
+SET GLOBAL innodb_undo_tablespaces=1;
+
+SELECT @@innodb_undo_tablespaces;
+
+
+SET GLOBAL innodb_undo_tablespaces=0;
+
+SELECT @@innodb_undo_tablespaces;
+
+
+SET GLOBAL innodb_undo_tablespaces=-1;
+
+SELECT @@innodb_undo_tablespaces;
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_undo_tablespaces);
+
+
+
+
+
+
+
+
+
+eval SELECT VARIABLE_VALUE-$undo_tablespaces DIFFERENCE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_undo_tablespaces';
+
+
+
+
+
+
+
+
+SELECT @@innodb_undo_tablespaces = @@GLOBAL.innodb_undo_tablespaces;
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_undo_tablespaces);
+
+
+
+SELECT COUNT(@@local.innodb_undo_tablespaces);
+
+
+
+SELECT COUNT(@@SESSION.innodb_undo_tablespaces);
+
+
+SELECT COUNT(@@GLOBAL.innodb_undo_tablespaces);
+
+
+
+SELECT innodb_undo_tablespaces;
+

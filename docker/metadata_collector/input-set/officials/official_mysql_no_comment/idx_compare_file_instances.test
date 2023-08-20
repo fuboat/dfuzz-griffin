@@ -1,0 +1,35 @@
+
+
+
+
+
+let $table = "file_instances";
+let $target_name = wait/io/file/sql/ERRMSG;
+
+
+
+
+
+
+
+
+eval SELECT file_name INTO @file_name
+  FROM performance_schema.file_instances
+  WHERE event_name = '$target_name' LIMIT 1;
+
+
+
+
+let $key_group = 13.1;
+let $name_column = FILE_NAME;
+SET @target_name = @file_name;
+
+
+
+
+let $key_group = 13;
+let $name_column = EVENT_NAME;
+let $target_name = wait/io/file/sql/ERRMSG;
+
+
+

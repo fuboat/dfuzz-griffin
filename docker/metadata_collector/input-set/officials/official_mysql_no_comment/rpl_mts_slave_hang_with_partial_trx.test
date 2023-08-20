@@ -1,0 +1,84 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @save_debug=@@global.debug;
+SET GLOBAL DEBUG= "+d,stop_io_after_reading_write_rows_log_event";
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE=InnoDB;
+
+BEGIN;
+INSERT INTO t1 (c1) VALUES (1);
+COMMIT;
+
+BEGIN;
+INSERT INTO t1 (c1) VALUES (2);
+COMMIT;
+
+
+
+
+
+
+SET GLOBAL DEBUG= @save_debug;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+

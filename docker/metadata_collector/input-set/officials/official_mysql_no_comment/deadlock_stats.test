@@ -1,0 +1,83 @@
+
+
+
+
+
+
+
+CREATE TABLE t(a INT PRIMARY KEY, b INT) ENGINE=InnoDB;
+INSERT INTO t VALUES (2,1), (1,2);
+
+
+
+SELECT `count` INTO @deadlocks_before_test
+  FROM INFORMATION_SCHEMA.INNODB_METRICS
+  WHERE NAME="lock_deadlocks";
+
+
+  BEGIN;
+  SELECT b FROM t WHERE a=1 FOR UPDATE;
+
+
+  BEGIN;
+  
+  INSERT INTO t VALUES (3,3), (4,4), (5,5);
+  SELECT b FROM t WHERE a=2 FOR UPDATE;
+
+
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL con1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR con1_will_wait';
+  SELECT b FROM t WHERE a=1 FOR UPDATE;
+  ROLLBACK;
+
+
+  
+  
+
+
+
+
+
+SELECT `count` - @deadlocks_before_test AS deadlocks_during_test
+  FROM INFORMATION_SCHEMA.INNODB_METRICS
+  WHERE NAME="lock_deadlocks";
+
+
+
+SELECT `count` INTO @deadlocks_before_test
+  FROM INFORMATION_SCHEMA.INNODB_METRICS
+  WHERE NAME="lock_deadlocks";
+
+
+  BEGIN;
+  SELECT b FROM t WHERE a=1 FOR UPDATE;
+
+
+  BEGIN;
+  SELECT b FROM t WHERE a=2 FOR UPDATE;
+
+
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL con1_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR con1_will_wait';
+  
+  SELECT b FROM t WHERE a=1 FOR UPDATE;
+
+
+  
+  ROLLBACK;
+
+
+
+
+
+SELECT `count` - @deadlocks_before_test AS deadlocks_during_test
+  FROM INFORMATION_SCHEMA.INNODB_METRICS
+  WHERE NAME="lock_deadlocks";
+
+DROP TABLE t;

@@ -1,0 +1,41 @@
+
+
+
+
+
+
+
+CREATE TABLE t1(f1 INT PRIMARY KEY AUTO_INCREMENT, f2 INT, f3 CHAR, f4 TEXT)
+ENGINE=InnoDB;
+
+
+while ($inserts)
+{
+  INSERT INTO t1(f2,f3,f4) VALUES(mod(floor(rand() * 100000),99969),
+  char(65 + mod(floor(rand() * 27),26)),
+  repeat(char(65 + mod(floor(rand() * 27),26)),
+  mod(floor(rand() * 200),+100) + 1));
+  
+}
+
+
+DELETE FROM t1 WHERE f1%2=0;
+
+FLUSH TABLES t1 FOR EXPORT;
+
+
+
+UNLOCK TABLES;
+DROP TABLE t1;
+CREATE TABLE t1(f1 INT PRIMARY KEY AUTO_INCREMENT, f2 INT, f3 CHAR, f4 TEXT)
+ENGINE=InnoDB;
+ALTER TABLE t1 DISCARD TABLESPACE;
+
+
+
+SET SESSION debug="+d,ib_import_page_corrupt";
+
+ALTER TABLE t1 IMPORT TABLESPACE;
+SET SESSION debug="-d,ib_import_page_corrupt";
+DROP TABLE t1;
+

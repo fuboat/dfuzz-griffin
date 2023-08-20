@@ -1,0 +1,58 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @saved_super_read_only= @@GLOBAL.super_read_only;
+SET @saved_read_only= @@GLOBAL.read_only;
+SET GLOBAL super_read_only = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+
+SET GLOBAL super_read_only= @saved_super_read_only;
+SET GLOBAL read_only= @saved_read_only;
+

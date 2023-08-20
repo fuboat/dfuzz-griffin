@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE IF NOT EXISTS realdb;
+
+DROP TABLE IF EXISTS realdb.t0;
+DROP TABLE IF EXISTS federated.t0;
+
+
+
+
+
+CREATE TABLE realdb.t0 (a text, b text) ENGINE=MYISAM;
+
+
+
+
+CREATE TABLE federated.t0 (a text, b text) ENGINE=FEDERATED
+    CONNECTION='mysql://root@127.0.0.1:63333/realdb/t0';
+
+
+
+
+
+
+
+SET SESSION information_schema_stats_expiry=0;
+
+SELECT TABLE_SCHEMA, TABLE_NAME, TABLE_TYPE, ENGINE, ROW_FORMAT, TABLE_ROWS, DATA_LENGTH, TABLE_COMMENT
+  FROM INFORMATION_SCHEMA.TABLES
+  WHERE TABLE_SCHEMA = 'realdb' OR TABLE_SCHEMA = 'federated'
+  ORDER BY TABLE_SCHEMA, TABLE_NAME;
+
+
+
+SHOW WARNINGS;
+
+
+
+
+USE realdb;
+CREATE TABLE t1 (c1 int) ENGINE=MYISAM;
+
+
+
+let $MYSQLD_DATADIR= `SELECT @@datadir`;
+
+
+
+
+
+
+SELECT TABLE_SCHEMA, TABLE_NAME, TABLE_TYPE, ENGINE, ROW_FORMAT, TABLE_ROWS, DATA_LENGTH, TABLE_COMMENT
+       FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 't1';
+
+SHOW WARNINGS;
+
+
+
+
+DROP TABLE IF EXISTS realdb.t0;
+DROP TABLE IF EXISTS federated.t0;
+DROP DATABASE realdb;
+SET SESSION information_schema_stats_expiry=default;
+
+
+

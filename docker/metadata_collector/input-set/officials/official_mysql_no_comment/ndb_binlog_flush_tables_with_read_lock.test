@@ -1,0 +1,197 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+reset master;
+
+
+reset master;
+
+
+
+
+
+use test;
+
+create table test.ndbt1 (a int primary key, b int) engine=ndb;
+create table test.myisamt3s1 (a int primary key, b int) engine=myisam;
+
+
+create table test.myisamt3s2 (a int primary key, b int) engine=myisam;
+
+
+
+insert into ndbt1 values (1,1);
+
+
+
+reset master;
+
+
+
+
+reset master;
+
+
+
+
+
+insert into test.myisamt3s1 values (3,3);
+FLUSH TABLES WITH READ LOCK;
+
+
+
+
+
+
+
+
+use test;
+insert into ndbt1 values (4,4);
+
+
+
+
+
+insert into myisamt3s2 values (5,5);
+
+
+
+
+
+
+
+
+
+
+
+
+
+unlock tables;
+
+
+
+
+insert into ndbt1 values (6,6);
+
+
+
+
+
+
+
+reset master;
+
+
+reset master;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table ndbt2 (a int primary key, b varchar(100)) engine=ndb;
+
+
+
+
+let $not_proven = 1;
+let $server1_has_insert = 0;
+let $server2_has_insert = 0;
+
+while ($not_proven)
+{
+  
+  let $SERVER1_DATADIR= `select @@datadir;`;
+  delete from test.ndbt2;
+  reset master;
+
+  
+  let $SERVER2_DATADIR= `select @@datadir;`;
+  delete from test.ndbt2;
+  reset master;
+
+  
+
+  insert into test.ndbt2 values (123, "A most unlikely sequence if I may say so");
+  flush tables with read lock;
+
+  
+  
+
+  
+  
+  set sql_log_bin=0;
+
+  create table raw_binlog_rows_server1 (txt varchar(1000));
+  create table raw_binlog_rows_server2 (txt varchar(1000));
+
+  
+  
+  
+  
+
+
+  let $server1_has_insert = `select @s1_has_ins:=count(1) > 0 from raw_binlog_rows_server1 where txt like '%A most unlikely sequence if I may say so%'`;
+  let $server2_has_insert = `select @s2_has_ins:=count(1) > 0 from raw_binlog_rows_server2 where txt like '%A most unlikely sequence if I may say so%'`;
+  
+  
+  select @proven:= (@s1_has_ins = 0 and @s2_has_ins != 0);
+  let $not_proven = `select @proven = 0`;  
+
+  drop table raw_binlog_rows_server1;
+  drop table raw_binlog_rows_server2;
+
+  set sql_log_bin=1;
+
+  
+  unlock tables;
+}
+
+
+
+
+
+
+
+
+
+
+drop table ndbt1;
+drop table ndbt2;
+drop table myisamt3s1;
+
+
+drop table myisamt3s2;
+
+

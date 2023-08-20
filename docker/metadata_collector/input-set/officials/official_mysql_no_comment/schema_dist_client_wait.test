@@ -1,0 +1,84 @@
+
+
+
+set @save_debug= @@global.debug;
+
+
+
+
+
+
+
+
+
+
+
+
+set global debug='+d,ndb_delay_schema_obj_release_after_coord_complete';
+
+
+CREATE DATABASE IF NOT EXISTS tmp_db;
+CREATE DATABASE IF NOT EXISTS tmp_db;
+
+
+set global debug= @save_debug;
+DROP DATABASE IF EXISTS tmp_db;
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT) ENGINE NDB;
+
+
+set global debug="+d,ndb_schema_op_start_timeout";
+
+call mtr.add_suppression("Schema dist client detected timeout");
+call mtr.add_suppression("Failed to distribute");
+
+ALTER TABLE t1 ADD b INT;
+
+
+set global debug="-d,ndb_schema_op_start_timeout";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set global debug="+d,ndb_stale_event_with_schema_obj";
+
+call mtr.add_suppression("Schema dist client detected timeout");
+call mtr.add_suppression("Failed to distribute");
+
+ALTER TABLE t1 ADD i INT;
+
+set global debug="-d,ndb_stale_event_with_schema_obj";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;

@@ -1,0 +1,432 @@
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* You need to use 
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is disabled. All data could be lost in case of a server crash");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is enabled. Data is now safe and can be recovered in case of a server crash.");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DO innodb_redo_log_archive_start();
+
+DO innodb_redo_log_archive_start(NULL);
+
+DO innodb_redo_log_archive_start(1);
+
+DO innodb_redo_log_archive_start('', 1);
+
+DO innodb_redo_log_archive_start('', '', '');
+
+DO innodb_redo_log_archive_stop(NULL);
+
+DO innodb_redo_log_archive_stop(1);
+
+DO innodb_redo_log_archive_stop('');
+
+
+
+
+
+CREATE USER mysqltest_u1@localhost;
+
+
+
+DO innodb_redo_log_archive_start('label1');
+
+DO innodb_redo_log_archive_stop();
+
+
+
+DROP USER mysqltest_u1@localhost;
+
+
+
+
+
+SET @@global.innodb_redo_log_archive_dirs = NULL;
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+
+
+SET @@global.innodb_redo_log_archive_dirs = '';
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1';
+
+DO innodb_redo_log_archive_start('no-such-label');
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1';
+
+DO innodb_redo_log_archive_start('label1', 'tmp/tmp');
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1';
+
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1';
+
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = '1:$MYSQLD_DATADIR/xxx;2:$INNODB_DATA_HOME_DIR/xxx;3:$INNODB_DIRECTORIES;4:$INNODB_LOG_GROUP_HOME_DIR;5:$INNODB_TEMP_TABLESPACES_DIR;6:$EXT_DIR/tmp;7:$INNODB_TMPDIR/xxx;8:$INNODB_UNDO_DIRECTORY;9:$SECURE_FILE_PRIV/xxx';
+
+
+
+
+
+DO innodb_redo_log_archive_start('1');
+
+
+
+DO innodb_redo_log_archive_start('2');
+
+
+
+DO innodb_redo_log_archive_start('3');
+
+
+
+DO innodb_redo_log_archive_start('4');
+
+
+
+DO innodb_redo_log_archive_start('5');
+
+
+
+DO innodb_redo_log_archive_start('6');
+
+
+
+DO innodb_redo_log_archive_start('7');
+
+
+
+DO innodb_redo_log_archive_start('8');
+
+
+
+DO innodb_redo_log_archive_start('9');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1;label2:$IRLA_DIRECTORY_2';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+DO innodb_redo_log_archive_start('label1');
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+
+
+DO innodb_redo_log_archive_start('label2');
+
+
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+DO innodb_redo_log_archive_stop();
+
+
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+
+EOF
+
+
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+
+
+
+
+
+WHILE($i > 0) {
+  DO innodb_redo_log_archive_start("label1");
+  DO innodb_redo_log_archive_stop();
+  
+  
+}
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1');
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+DO innodb_redo_log_archive_start('label1');
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = '$saved_dirs';

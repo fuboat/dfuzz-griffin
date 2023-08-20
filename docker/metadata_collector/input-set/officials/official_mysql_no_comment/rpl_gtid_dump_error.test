@@ -1,0 +1,46 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 INT);
+
+
+SET debug_sync = "bgc_after_sync_stage_before_commit_stage SIGNAL synced WAIT_FOR continue";
+
+
+
+
+SET debug_sync = "now WAIT_FOR synced";
+
+
+
+
+
+
+
+
+SET debug_sync = "now SIGNAL continue";
+
+
+
+INSERT INTO t1 VALUES(2);
+DROP TABLE t1;
+
+

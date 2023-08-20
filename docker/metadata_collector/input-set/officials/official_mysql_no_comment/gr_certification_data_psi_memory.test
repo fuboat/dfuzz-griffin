@@ -1,0 +1,111 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.setup_instruments WHERE NAME LIKE 'memory/group_rpl/certification_data';
+
+
+
+SELECT EVENT_NAME FROM performance_schema.memory_summary_global_by_event_name WHERE EVENT_NAME LIKE 'memory/group_rpl/certification_data';
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 INT PRIMARY KEY) ENGINE=innodb;
+SET @@GLOBAL.DEBUG= '+d,group_replication_certification_handler_set_transaction_context';
+
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR signal.group_replication_certification_handler_set_transaction_context_reached";
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_certification_handler_reset_transaction_context';
+SET @@GLOBAL.DEBUG= '-d,group_replication_certification_handler_set_transaction_context';
+SET DEBUG_SYNC= "now SIGNAL signal.group_replication_certification_handler_set_transaction_context_continue";
+SET DEBUG_SYNC= "now WAIT_FOR signal.group_replication_certification_handler_reset_transaction_context_reached";
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,group_replication_certification_handler_reset_transaction_context';
+SET DEBUG_SYNC= "now SIGNAL signal.group_replication_certification_handler_reset_transaction_context_continue";
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.setup_instruments WHERE NAME LIKE 'memory/group_rpl/certification_data';
+
+
+
+
+SELECT EVENT_NAME, CURRENT_NUMBER_OF_BYTES_USED FROM performance_schema.memory_summary_global_by_event_name WHERE EVENT_NAME LIKE 'memory/group_rpl/certification_data';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

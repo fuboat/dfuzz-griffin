@@ -1,0 +1,188 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.concurrent_insert;
+SELECT @start_value;
+
+
+
+
+
+
+SET @@global.concurrent_insert = 0;
+SET @@global.concurrent_insert = DEFAULT;
+SELECT @@global.concurrent_insert;
+
+
+
+
+
+
+SET @@global.concurrent_insert = DEFAULT;
+SELECT @@global.concurrent_insert = 1;
+
+
+
+
+
+
+
+SET @@global.concurrent_insert = 0;
+SELECT @@global.concurrent_insert;
+SET @@global.concurrent_insert = 1;
+SELECT @@global.concurrent_insert;
+SET @@global.concurrent_insert = 2;
+SELECT @@global.concurrent_insert;
+
+SET @@global.concurrent_insert = NEVER;
+SELECT @@global.concurrent_insert;
+SET @@global.concurrent_insert = AUTO;
+SELECT @@global.concurrent_insert;
+SET @@global.concurrent_insert = ALWAYS;
+SELECT @@global.concurrent_insert;
+
+
+
+
+
+
+
+SET @@global.concurrent_insert = -1;
+
+SET @@global.concurrent_insert = 100;
+
+SET @@global.concurrent_insert = TRUEF;
+
+SET @@global.concurrent_insert = TRUE_F;
+
+SET @@global.concurrent_insert = FALSE0;
+
+SET @@global.concurrent_insert = OON;
+
+SET @@global.concurrent_insert = ONN;
+
+SET @@global.concurrent_insert = OOFF;
+
+SET @@global.concurrent_insert = 0FF;
+
+SET @@global.concurrent_insert = ' ';
+
+SET @@global.concurrent_insert = " ";
+
+SET @@global.concurrent_insert = '';
+
+
+
+
+
+
+
+
+SET @@session.concurrent_insert = 1;
+
+SELECT @@session.concurrent_insert = 1;
+
+
+
+
+
+
+
+
+SELECT @@global.concurrent_insert = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='concurrent_insert';
+
+
+
+
+
+
+
+
+
+SET @@global.concurrent_insert = OFF;
+
+SET @@global.concurrent_insert = ON;
+
+
+
+
+
+
+
+SET @@global.concurrent_insert = TRUE;
+SELECT @@global.concurrent_insert;
+SET @@global.concurrent_insert = FALSE;
+SELECT @@global.concurrent_insert;
+
+
+
+
+
+
+SET @@global.concurrent_insert = 1;
+SELECT @@concurrent_insert = @@global.concurrent_insert;
+
+
+
+
+
+
+
+
+SET concurrent_insert = 1;
+SELECT @@concurrent_insert;
+
+SET global.concurrent_insert = 1;
+
+SELECT global.concurrent_insert;
+
+SELECT concurrent_insert;
+
+SELECT @@session.concurrent_insert;
+
+
+
+
+
+SET @@global.concurrent_insert = @start_value;
+SELECT @@global.concurrent_insert;
+
+
+
+
+

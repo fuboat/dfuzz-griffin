@@ -1,0 +1,75 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1, t2;
+
+
+SET @start_max_connections = @@global.max_connections;
+SET @@global.max_connections = 2500;
+
+
+
+
+
+connect (ssl_con,localhost,root,,,,,SSL);
+
+create table t1 (a int);
+
+disconnect ssl_con;
+
+
+
+
+
+let $count= 2000;
+while ($count)
+{
+  connect (ssl_con,localhost,root,,,,,SSL);
+
+  eval insert into t1 values ($count);
+  dec $count;
+
+  
+  
+  
+  
+  
+  send select * from t1;
+
+  
+  send_quit ssl_con;
+
+  
+  connect (ssl_con2,localhost,root,,,,,SSL);
+
+  
+  disconnect ssl_con2;
+  disconnect ssl_con;
+}
+
+
+
+connect (ssl_con,localhost,root,,,,,SSL);
+
+drop table t1;
+connection default;
+disconnect ssl_con;
+
+SET @@global.max_connections = @start_max_connections;
+
+
+
+
+
+

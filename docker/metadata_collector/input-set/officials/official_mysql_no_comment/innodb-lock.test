@@ -1,0 +1,205 @@
+
+
+
+
+
+set global innodb_table_locks=1;
+
+select @@innodb_table_locks;
+
+
+
+
+
+connect (con1,localhost,root,,);
+connect (con2,localhost,root,,);
+
+
+drop table if exists t1;
+
+
+
+
+
+
+set @@innodb_table_locks=1;
+
+connection con1;
+create table t1 (id integer, x integer) engine=INNODB;
+insert into t1 values(0, 0);
+set autocommit=0;
+SELECT * from t1 where id = 0 FOR UPDATE;
+
+connection con2;
+set autocommit=0;
+
+
+
+lock table t1 write;
+
+
+connection con1;
+update t1 set x=1 where id = 0;
+select * from t1;
+commit;
+
+connection con2;
+reap;
+update t1 set x=2 where id = 0;
+commit;
+unlock tables;
+
+connection con1;
+select * from t1;
+commit;
+
+drop table t1;
+
+
+
+
+
+
+
+
+
+
+
+
+set @@innodb_table_locks=0;
+
+create table t1 (id integer primary key, x integer) engine=INNODB;
+insert into t1 values(0, 0),(1,1),(2,2);
+commit;
+SELECT * from t1 where id = 0 FOR UPDATE;
+
+
+connection con2;
+set autocommit=0;
+set @@innodb_table_locks=0;
+
+
+
+
+
+
+
+
+connection con1;
+
+let $wait_condition=
+  select count(*) = 1 from information_schema.processlist
+  where state = "Waiting for table metadata lock" and
+        info = "lock table t1 write";
+
+
+update t1 set x=1 where id = 0;
+select * from t1;
+
+commit;
+
+
+connection con2;
+
+
+unlock tables;
+
+
+connection con1;
+
+select * from t1 where id = 0 for update;
+
+
+connection con2;
+
+
+
+
+
+
+
+connection con1;
+
+let $wait_condition=
+  select count(*) = 1 from information_schema.processlist
+  where state = "Waiting for table metadata lock" and
+        info = "lock table t1 read";
+
+
+update t1 set x=2 where id = 0;
+select * from t1;
+
+commit;
+
+
+connection con2;
+
+
+unlock tables;
+
+
+connection default;
+
+drop table t1;
+
+
+
+
+
+
+
+
+
+connection default;
+CREATE TABLE t1 (a INT PRIMARY KEY, b INT NOT NULL) ENGINE=InnoDB;
+
+INSERT INTO t1 VALUES(3,1);
+
+BEGIN;
+
+INSERT IGNORE INTO t1 VALUES(3,14);
+
+connection con1;
+BEGIN;
+
+INSERT IGNORE INTO t1 VALUES(3,23);
+
+SELECT * FROM t1 FOR UPDATE;
+
+connection con2;
+
+let $wait_condition=
+  select count(*) = 1 from information_schema.processlist
+  where state = 'executing' and
+        info = 'SELECT * FROM t1 FOR UPDATE';
+
+
+connection default;
+COMMIT;
+connection con1;
+reap;
+COMMIT;
+disconnect con1;
+disconnect con2;
+
+connection default;
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t1(C TEXT CHARACTER SET UJIS) ENGINE=INNODB;
+LOCK TABLES t1 WRITE,t1 AS t0 READ,t1 AS t2 READ;
+FLUSH TABLE t1;
+
+LOCK TABLES t1 READ,t1 AS t0 WRITE,t1 AS t2 READ;
+FLUSH TABLE t1;
+
+LOCK TABLES t1 READ,t1 AS t0 READ,t1 AS t2 READ;
+
+FLUSH TABLE t1;
+UNLOCK TABLES;
+FLUSH TABLE t1;
+
+DROP TABLE t1;

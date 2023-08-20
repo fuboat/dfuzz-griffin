@@ -1,0 +1,68 @@
+
+
+
+
+
+
+source include/have_semisync_plugin.inc;
+
+
+eval INSTALL PLUGIN rpl_semi_sync_source SONAME '$SEMISYNC_SOURCE_PLUGIN';
+select @@global.rpl_semi_sync_source_trace_level;
+SET @start_global_value = @@global.rpl_semi_sync_source_trace_level;
+
+select @@global.rpl_semi_sync_source_trace_level in (1,16,32,64); 
+
+select @@session.rpl_semi_sync_source_trace_level;
+show global variables like 'rpl_semi_sync_source_trace_level';
+show session variables like 'rpl_semi_sync_source_trace_level';
+
+select * from performance_schema.global_variables where variable_name='rpl_semi_sync_source_trace_level';
+select * from performance_schema.session_variables where variable_name='rpl_semi_sync_source_trace_level';
+
+
+
+
+
+set global rpl_semi_sync_source_trace_level=16;
+
+set session rpl_semi_sync_source_trace_level=99;
+select @@global.rpl_semi_sync_source_trace_level;
+
+select @@session.rpl_semi_sync_source_trace_level;
+show global variables like 'rpl_semi_sync_source_trace_level';
+show session variables like 'rpl_semi_sync_source_trace_level';
+
+select * from performance_schema.global_variables where variable_name='rpl_semi_sync_source_trace_level';
+select * from performance_schema.session_variables where variable_name='rpl_semi_sync_source_trace_level';
+
+
+
+set global rpl_semi_sync_source_trace_level=42;
+select @@global.rpl_semi_sync_source_trace_level;
+
+select @@session.rpl_semi_sync_source_trace_level;
+show global variables like 'rpl_semi_sync_source_trace_level';
+show session variables like 'rpl_semi_sync_source_trace_level';
+
+select * from performance_schema.global_variables where variable_name='rpl_semi_sync_source_trace_level';
+select * from performance_schema.session_variables where variable_name='rpl_semi_sync_source_trace_level';
+
+
+
+
+
+
+set global rpl_semi_sync_source_trace_level=1.1;
+
+set global rpl_semi_sync_source_trace_level=1e1;
+
+set global rpl_semi_sync_source_trace_level="some text";
+
+
+
+
+SET @@global.rpl_semi_sync_source_trace_level = @start_global_value;
+select @@global.rpl_semi_sync_source_trace_level;
+UNINSTALL PLUGIN rpl_semi_sync_source;
+

@@ -1,0 +1,74 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart:
+
+
+
+SET SESSION debug= '+d,ddl_btree_build_insert_return_interrupt';
+
+
+
+
+
+
+
+DELIMITER |;
+CREATE PROCEDURE populate_t1()
+BEGIN
+        DECLARE i int DEFAULT 1;
+
+        START TRANSACTION;
+        WHILE (i <= 10000) DO
+                INSERT INTO t1 VALUES (i, i, CONCAT('a', i));
+                SET i = i + 1;
+        END WHILE;
+        COMMIT;
+END|
+DELIMITER ;|
+
+
+CREATE TABLE t1(class INT, id INT, title VARCHAR(100)) encryption='N';
+
+
+CALL populate_t1();
+
+
+
+CREATE TABLESPACE encrypt_ts ADD DATAFILE 'encrypt_ts.ibd' encryption='N';
+
+
+ALTER TABLE t1 TABLESPACE=encrypt_ts, ALGORITHM=INPLACE;
+
+ALTER TABLESPACE encrypt_ts ENCRYPTION='Y';
+
+
+
+
+let $restart_parameters = restart:
+
+
+
+ALTER TABLESPACE encrypt_ts ENCRYPTION='N';
+
+
+
+
+DROP TABLE t1;
+DROP TABLESPACE encrypt_ts;
+DROP PROCEDURE populate_t1;
+
+
+
+let $restart_parameters = restart: ;
+

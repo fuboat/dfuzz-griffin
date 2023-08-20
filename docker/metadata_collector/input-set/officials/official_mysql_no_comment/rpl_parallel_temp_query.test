@@ -1,0 +1,204 @@
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression('Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT.');
+
+let $temp_tables= 16;
+let $workers= 4;
+
+connection slave;
+
+flush status; 
+
+
+source include/stop_slave.inc;
+set @save.replica_parallel_workers= @@global.replica_parallel_workers;
+eval set @@global.replica_parallel_workers= $workers;
+
+source include/start_slave.inc;
+
+
+
+
+
+connection master;
+
+let $n= `select round($workers/2)`;
+let $n1= `select $n`;
+while ($n)
+{
+  eval create database d$n1;
+  eval use d$n1;
+  eval create table d$n1.t1 (a int auto_increment primary key, b int) engine=innodb;
+  let $i= $temp_tables;
+
+
+  while($i)
+  {
+    let $temp_rows= `select round(rand()*$temp_tables) + 1`;
+    let $k= $temp_rows;
+    
+    eval create temporary table d$n1.tt_$i (a int auto_increment primary key);
+    while($k)
+    {
+	eval insert into tt_$i values (null);
+	dec $k;
+    }
+    dec $i;
+  }
+
+
+  let $j= `select floor(rand()*$temp_tables) + 1`;
+
+  eval insert into d$n1.t1 (b) select count(*) from tt_$j;
+  dec $n;
+  dec $n1;
+}
+
+connection master1;
+
+let $n= `select round($workers/2)`;
+let $n1= `select 2*$n`;
+while ($n)
+{
+  eval create database d$n1;
+  eval use d$n1;
+  eval create table d$n1.t1 (a int auto_increment primary key, b int) engine=innodb;
+  let $i= $temp_tables;
+
+
+  while($i)
+  {
+    let $temp_rows= `select round(rand()*$temp_tables) + 1`;
+    let $k= $temp_rows;
+    
+    eval create temporary table tt_$i (a int auto_increment primary key);
+    while($k)
+    {
+	eval insert into tt_$i values (null);
+	dec $k;
+    }
+    dec $i;
+  }
+
+
+  let $j= `select floor(rand()*$temp_tables) + 1`;
+
+  eval insert into d$n1.t1 (b) select count(*) from tt_$j;
+  dec $n;
+  dec $n1;
+}
+
+
+
+if (`select variable_value - $workers*$temp_tables as must_be_zero from performance_schema.global_status where variable_name like 'Replica_open_temp_tables'`)
+{
+   
+   
+   
+   
+}
+
+
+
+
+
+let $n = $workers;
+while($n)
+{
+  let $diff_tables=master:d$n.t1, slave:d$n.t1;
+  source include/diff_tables.inc;
+
+  dec $n;
+}
+
+
+
+
+
+
+
+connection master;
+let $n= `select round($workers/2)`;
+let $n1= `select $n`;
+while($n)
+{
+  eval use d$n1;
+  let $i= $temp_tables;
+
+
+  while($i)
+  {
+    eval drop temporary table tt_$i;
+    dec $i;
+  }
+
+  dec $n;
+  dec $n1;
+}
+
+let $n= `select round($workers/2)`;
+let $n1= `select $n`;
+while ($n)
+{
+  eval drop database d$n1;
+  dec $n;
+  dec $n1;
+}
+
+connection master1;
+
+let $n= `select round($workers/2)`;
+let $n1= `select 2*$n`;
+while ($n)
+{
+  eval use d$n1;
+  let $i= $temp_tables;
+
+  while($i)
+  {
+    eval drop temporary table tt_$i;
+    dec $i;
+  }
+
+  dec $n;
+  dec $n1;
+}
+
+
+
+
+connection master1;
+disconnect master1;
+
+
+
+
+
+connection master;
+
+let $n= `select round($workers/2)`;
+let $n1= `select 2*$n`;
+while ($n)
+{
+  eval drop database d$n1;
+  dec $n;
+  dec $n1;
+}
+
+
+source include/stop_slave.inc;
+
+
+set @@global.replica_parallel_workers= @save.replica_parallel_workers;
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 0;
+
+

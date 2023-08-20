@@ -1,0 +1,159 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @old_sql_notes= @@GLOBAL.SQL_NOTES;
+SET GLOBAL SQL_NOTES= 0;
+SET SESSION SQL_NOTES= 0;
+
+CALL mtr.add_suppression('Statement violates GTID consistency:');
+CALL mtr.add_suppression('Unsafe statement written to the binary log');
+
+
+
+
+
+
+
+
+
+
+
+while ($enforce_gtid_consistency < 3)
+{
+  eval SET GLOBAL ENFORCE_GTID_CONSISTENCY = $enforce_gtid_consistency;
+  
+
+  
+  
+  SET GLOBAL GTID_MODE = OFF_PERMISSIVE;
+  SET GLOBAL GTID_MODE = ON_PERMISSIVE;
+  if ($enforce_gtid_consistency != 1)
+  {
+    
+  }
+  if ($enforce_gtid_consistency == 1)
+  {
+    
+    SET GLOBAL GTID_MODE = ON;
+  }
+  while ($gtid_mode >= 0)
+  {
+    eval SET GLOBAL GTID_MODE = $gtid_mode;
+    
+
+    
+    
+    
+    if ($gtid_mode >= 2)
+    {
+      
+    }
+    
+
+    if ($gtid_mode < 3)
+    {
+      
+      
+      
+      
+    }
+    if ($gtid_mode > 0)
+    {
+      
+      
+      
+      
+    }
+
+    
+  }
+
+  
+}
+
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = OFF;
+SET GLOBAL SQL_NOTES = @old_sql_notes;
+
+

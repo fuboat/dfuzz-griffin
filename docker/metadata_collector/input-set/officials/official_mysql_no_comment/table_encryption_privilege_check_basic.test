@@ -1,0 +1,158 @@
+
+
+
+
+
+CREATE USER u1@localhost;
+GRANT ALL ON db1.* TO u1@localhost;
+connect (con1, localhost, u1);
+SELECT CURRENT_USER();
+SHOW GRANTS FOR CURRENT_USER();
+
+
+
+
+
+
+
+
+
+
+SET SESSION table_encryption_privilege_check=true;
+
+
+SET GLOBAL table_encryption_privilege_check=true;
+
+
+SET PERSIST table_encryption_privilege_check=true;
+
+
+SET PERSIST_ONLY table_encryption_privilege_check=true;
+
+
+
+
+
+connection default;
+GRANT TABLE_ENCRYPTION_ADMIN ON *.* TO u1@localhost;
+connection con1;
+SELECT CURRENT_USER();
+SHOW GRANTS FOR CURRENT_USER();
+
+
+
+
+
+
+SET GLOBAL table_encryption_privilege_check=true;
+
+
+SET PERSIST table_encryption_privilege_check=true;
+
+
+SET PERSIST_ONLY table_encryption_privilege_check=true;
+
+
+
+
+
+connection default;
+REVOKE TABLE_ENCRYPTION_ADMIN ON *.* FROM u1@localhost;
+GRANT SYSTEM_VARIABLES_ADMIN ON *.* TO u1@localhost;
+connection con1;
+SELECT CURRENT_USER();
+SHOW GRANTS FOR CURRENT_USER();
+
+
+
+
+
+
+SET GLOBAL table_encryption_privilege_check=true;
+
+
+SET PERSIST table_encryption_privilege_check=true;
+
+
+SET PERSIST_ONLY table_encryption_privilege_check=true;
+
+
+
+
+
+
+connection default;
+GRANT TABLE_ENCRYPTION_ADMIN ON *.* TO u1@localhost;
+connection con1;
+SELECT CURRENT_USER();
+SHOW GRANTS FOR CURRENT_USER();
+
+
+
+
+
+
+SET GLOBAL table_encryption_privilege_check=true;
+
+
+SET PERSIST table_encryption_privilege_check=true;
+
+
+SET PERSIST_ONLY table_encryption_privilege_check=true;
+
+
+
+
+
+
+connection default;
+GRANT PERSIST_RO_VARIABLES_ADMIN ON *.* TO u1@localhost;
+connection con1;
+SELECT CURRENT_USER();
+SHOW GRANTS FOR CURRENT_USER();
+
+
+
+
+
+
+SET GLOBAL table_encryption_privilege_check=true;
+
+
+SET PERSIST table_encryption_privilege_check=true;
+
+SET PERSIST_ONLY table_encryption_privilege_check=true;
+SELECT @@global.table_encryption_privilege_check = false;
+
+
+
+
+
+connection default;
+disconnect con1;
+REVOKE TABLE_ENCRYPTION_ADMIN, SYSTEM_VARIABLES_ADMIN,
+       PERSIST_RO_VARIABLES_ADMIN ON *.* FROM u1@localhost;
+GRANT SUPER ON *.* TO u1@localhost;
+connect (con1, localhost, u1);
+SELECT CURRENT_USER();
+SHOW GRANTS FOR CURRENT_USER();
+
+
+
+
+
+SET GLOBAL table_encryption_privilege_check=false;
+SELECT @@global.table_encryption_privilege_check = false;
+
+SET PERSIST table_encryption_privilege_check=true;
+SELECT @@global.table_encryption_privilege_check = true;
+
+
+SET PERSIST_ONLY table_encryption_privilege_check=true;
+
+connection default;
+disconnect con1;
+REVOKE SUPER ON *.* FROM u1@localhost;
+DROP USER u1@localhost;
+RESET PERSIST;
+SET GLOBAL table_encryption_privilege_check=default;

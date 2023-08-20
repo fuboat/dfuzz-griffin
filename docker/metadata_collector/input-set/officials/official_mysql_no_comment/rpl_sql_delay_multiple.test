@@ -1,0 +1,88 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/start_slave.inc;
+
+
+
+
+
+source include/start_slave.inc;
+
+
+
+
+CREATE TABLE t1 (a INT);
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+UPDATE t1 SET a=2;
+
+
+
+DELETE FROM t1 WHERE a=2;
+
+
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (1);
+INSERT INTO t1 VALUES (2);
+INSERT INTO t1 VALUES (3);
+COMMIT;
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_DELAY= 0;
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_DELAY= 0;
+
+
+

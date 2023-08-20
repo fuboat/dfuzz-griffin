@@ -1,0 +1,65 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select case when @@version like "5.7.30%" then '5730'
+            when @@version like "8.0.20%" then '8020'
+            else 'none' end as VERSION into @current_server_version;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($IS_57)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters =;
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\].* Tablespace .*, name '.*', file '.*' is missing");
+call mtr.add_suppression("\\[Warning\\].* Tablespace for table `.*`\\.`.*` /\\* Partition `.*` \\*/ is set as discarded");

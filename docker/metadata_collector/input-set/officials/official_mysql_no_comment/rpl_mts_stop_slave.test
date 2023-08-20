@@ -1,0 +1,122 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @save.innodb_lock_wait_timeout= @@global.innodb_lock_wait_timeout;
+
+
+
+
+
+CREATE DATABASE d1;
+CREATE DATABASE d2;
+CREATE TABLE d1.t (a INT PRIMARY KEY, name text) ENGINE=INNODB;
+CREATE TABLE d2.t (a INT PRIMARY KEY, name text) ENGINE=INNODB;
+
+
+
+
+BEGIN;
+INSERT INTO d2.t VALUES (2, 'Slave local'); 
+INSERT INTO d1.t VALUES (3, 'Slave local'); 
+
+
+INSERT INTO d1.t VALUES (1, 'T1');
+INSERT INTO d2.t VALUES (1, 'T2');
+INSERT INTO d2.t VALUES (2, 'T3'); 
+INSERT INTO d2.t VALUES (3, 'T4'); 
+INSERT INTO d1.t VALUES (2, 'T5');
+INSERT INTO d1.t VALUES (3, 'T6');
+INSERT INTO d2.t VALUES (4, 'T7'); 
+INSERT INTO d2.t VALUES (5, 'T8'); 
+INSERT INTO d1.t VALUES (4, 'T9'); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM d2.t;
+SELECT * FROM d1.t;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.innodb_lock_wait_timeout= @save.innodb_lock_wait_timeout;
+
+DROP DATABASE d1;
+DROP DATABASE d2;
+
+
+

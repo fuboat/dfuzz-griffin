@@ -1,0 +1,102 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/have_debug.inc;
+source include/master-slave.inc;
+
+connection slave;
+
+
+stop slave;
+
+reset slave;
+
+
+
+
+connection slave;
+
+
+
+
+
+
+
+start slave;
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Failed during slave.* thread initialization");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+
+reset slave;
+
+SET GLOBAL init_replica= "garbage";
+
+start slave;
+
+
+
+
+
+
+
+
+SET GLOBAL init_replica= "";
+
+
+
+RESET SLAVE;
+
+

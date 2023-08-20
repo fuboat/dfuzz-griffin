@@ -1,0 +1,173 @@
+
+
+
+
+SET GLOBAL innodb_log_checkpoint_now = 1;
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/mysqld.1.err;
+
+
+SELECT variable_name, variable_value FROM performance_schema.global_status
+WHERE variable_name = 'Innodb_redo_log_capacity_resized';
+
+
+SET GLOBAL innodb_redo_log_capacity = 100*1024*1024;
+
+let SEARCH_PATTERN=User has set innodb_redo_log_capacity to 100M;
+
+let SEARCH_PATTERN=Redo log has been resized to 100M;
+
+
+
+SELECT variable_name, variable_value FROM performance_schema.global_status
+WHERE variable_name = 'Innodb_redo_log_capacity_resized';
+
+
+
+
+
+
+
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+
+let $wait_timeout= 600;
+let $wait_condition =
+  SELECT variable_value >= 10*1024*1024
+  FROM performance_schema.global_status
+  WHERE variable_name = 'Innodb_redo_log_logical_size';
+
+
+
+SET GLOBAL innodb_redo_log_capacity = 9*1024*1024;
+
+let SEARCH_PATTERN=User has set innodb_redo_log_capacity to 9M;
+
+let SEARCH_PATTERN=Redo log has been requested to resize from 100M to 9M;
+
+
+let SEARCH_PATTERN=Redo log has been resized to 9M;
+
+
+
+SET GLOBAL innodb_redo_log_capacity = 102*1024*1024;
+let SEARCH_PATTERN=User has set innodb_redo_log_capacity to 102M;
+
+let SEARCH_PATTERN=Redo log resize has been cancelled;
+
+let SEARCH_PATTERN=Redo log has been resized to 102M;
+
+
+
+SET GLOBAL innodb_redo_log_capacity = 8*1024*1024;
+let SEARCH_PATTERN=User has set innodb_redo_log_capacity to 8M;
+
+let SEARCH_PATTERN=Redo log has been requested to resize from 102M to 8M;
+
+
+let SEARCH_PATTERN=Redo log has been resized to 8M;
+
+
+SET GLOBAL innodb_checkpoint_disabled = 0;
+
+
+let $wait_timeout= 600;
+let $wait_condition =
+  SELECT variable_value = 'OK'
+  FROM performance_schema.global_status
+  WHERE variable_name = 'Innodb_redo_log_resize_status';
+
+
+let SEARCH_PATTERN=Redo log has been resized to 8M;
+
+
+
+SELECT variable_name, variable_value FROM performance_schema.global_status
+WHERE variable_name = 'Innodb_redo_log_capacity_resized';
+
+let MYSQLD_DATADIR = `SELECT @@datadir`;
+let MYSQLD_IB_REDO_LOG_PHYSICAL_CAPACITY = 8388608;
+
+
+
+
+
+
+SELECT variable_name, variable_value FROM performance_schema.global_status
+WHERE variable_name = 'Innodb_redo_log_capacity_resized';
+
+
+SET GLOBAL innodb_redo_log_capacity = 500*1024*1024;
+
+
+SELECT variable_name, variable_value FROM performance_schema.global_status
+WHERE variable_name = 'Innodb_redo_log_capacity_resized';
+
+
+
+
+
+
+
+let $wait_timeout= 600;
+let $wait_condition =
+  SELECT variable_value >= 10*1024*1024
+  FROM performance_schema.global_status
+  WHERE variable_name = 'Innodb_redo_log_physical_size';
+
+
+
+
+
+
+
+SELECT variable_name, variable_value FROM performance_schema.global_status
+WHERE variable_name = 'Innodb_redo_log_capacity_resized';
+
+
+SET GLOBAL innodb_redo_log_capacity = 8*1024*1024;
+
+
+let $wait_timeout= 60000;
+let $wait_condition =
+  SELECT variable_value = 'OK'
+  FROM performance_schema.global_status
+  WHERE variable_name = 'Innodb_redo_log_resize_status';
+
+
+
+SELECT variable_name, variable_value FROM performance_schema.global_status
+WHERE variable_name = 'Innodb_redo_log_capacity_resized';
+
+let MYSQLD_DATADIR = `SELECT @@datadir`;
+let MYSQLD_IB_REDO_LOG_PHYSICAL_CAPACITY = 8388608;
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_redo_log_capacity = 1024*1024*1024;
+
+
+SELECT variable_name, variable_value FROM performance_schema.global_status
+WHERE variable_name = 'Innodb_redo_log_capacity_resized';
+
+
+let $wait_timeout= 600;
+let $wait_condition =
+  SELECT variable_value >= 20*1024*1024
+  FROM performance_schema.global_status
+  WHERE variable_name = 'Innodb_redo_log_physical_size';
+
+
+
+
+
+
+let SEARCH_PATTERN=Redo log has been requested to resize from .* to .*M;
+
+
+

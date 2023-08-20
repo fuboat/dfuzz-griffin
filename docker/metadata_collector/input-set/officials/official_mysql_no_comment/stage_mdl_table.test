@@ -1,0 +1,72 @@
+
+
+
+
+
+
+
+
+connect (con1, localhost, user1, , );
+
+
+select INSTRUMENTED, HISTORY
+  from performance_schema.threads
+  where PROCESSLIST_ID = connection_id();
+
+begin;
+insert into test.t1 values (1), (2), (3);
+commit;
+
+begin;
+select * from test.t1 for update;
+
+connect (con2, localhost, user2, , );
+
+
+select INSTRUMENTED, HISTORY
+  from performance_schema.threads
+  where PROCESSLIST_ID = connection_id();
+
+
+
+alter table test.t1 add column (b int);
+
+
+
+
+let $wait_condition=
+  select count(*) = 1 from performance_schema.threads
+  where `TYPE`='FOREGROUND' and PROCESSLIST_USER like 'user1'
+  and PROCESSLIST_COMMAND = 'Sleep';
+
+
+
+let $wait_condition=
+  select count(*) = 1 from performance_schema.threads
+  where `TYPE`='FOREGROUND' and PROCESSLIST_USER like 'user2'
+  and PROCESSLIST_STATE = 'Waiting for table metadata lock';
+
+
+call dump_one_thread('user1');
+call dump_one_thread('user2');
+
+
+commit;
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=
+  select count(*) = 0 from performance_schema.threads
+  where `TYPE`='FOREGROUND' and PROCESSLIST_USER like 'user%';
+
+
+
+

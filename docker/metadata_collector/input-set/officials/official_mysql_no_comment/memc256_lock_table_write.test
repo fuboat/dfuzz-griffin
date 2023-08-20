@@ -1,0 +1,173 @@
+source include/not_valgrind.inc;
+source include/have_memcached_plugin.inc;
+source include/not_windows.inc;
+
+
+
+
+
+CALL mtr.add_suppression("daemon-memcached-w-batch-size': unsigned");
+CALL mtr.add_suppression("Could not obtain server's UPN to be used as target service name");
+CALL mtr.add_suppression("Warning: MySQL is trying to drop");
+
+
+
+SET @old_innodb_api_trx_level = @@global.innodb_api_trx_level;
+
+
+
+source include/memcache_config.inc;
+
+
+INSERT INTO cache_policies VALUES("cache_policy", "innodb_only",
+				  "innodb_only", "innodb_only", "innodb_only");
+
+INSERT INTO config_options VALUES("separator", "|");
+
+
+INSERT INTO containers VALUES ("desc_t1", "test", "t1",
+			       "c1", "c2",  "c3", "c4", "c5", "PRIMARY");
+
+
+
+
+
+while($innodb_api_trx_level < 4)
+{
+
+
+
+
+
+
+
+USE test;
+
+
+DROP TABLE IF EXISTS t1;
+
+CREATE TABLE t1        (c1 VARCHAR(32),
+			c2 VARCHAR(1024),
+			c3 INT, c4 BIGINT UNSIGNED, c5 INT, primary key(c1))
+ENGINE = INNODB;
+
+INSERT INTO t1 VALUES ('D', 'Darmstadt', 0, 0, 0);
+INSERT INTO t1 VALUES ('B', 'Berlin', 0, 0, 0);
+INSERT INTO t1 VALUES ('C', 'Cottbus', 0, 0 ,0);
+INSERT INTO t1 VALUES ('H', 'Hamburg', 0, 0, 0);
+
+
+
+
+
+SET autocommit=0;
+LOCK TABLES t1 WRITE;
+
+perl;
+
+use DBI;
+use Cache::Memcached;
+use Time::HiRes qw(time);
+use POSIX qw(strftime);
+
+$| = 1;
+
+
+my $memd = new Cache::Memcached {
+  'servers' => [ "127.0.0.1:11256" ],
+  'connect_timeout' => 20,
+  'select_timeout' => 5
+};
+
+
+
+$key="D";
+print "Get $key...\n";
+$val = $memd->get($key);
+print "Get has returned $val\n";
+
+
+$val="new value";
+
+print "Set $key to $val\n";
+my $set_res=$memd->set($key,$val);
+print "Set returned $set_res\n";
+
+print "Get $key...\n";
+$val = $memd->get($key);
+print "Get has returned $val\n";
+
+$memd->disconnect_all;
+EOF
+
+
+
+
+
+
+  
+  
+  
+  
+  SELECT lock_mode,lock_status FROM performance_schema.data_locks
+  WHERE object_schema='test' AND object_name='t1' AND lock_type='TABLE';
+
+  
+  
+  SELECT lock_type,lock_duration,lock_status FROM performance_schema.metadata_locks
+  WHERE object_schema='test' AND object_name='t1' AND object_type='TABLE';
+
+
+SELECT c2 FROM t1 WHERE c1='D';
+
+COMMIT;
+SET autocommit=1;
+
+
+
+
+
+
+
+
+SELECT c2 FROM t1 WHERE c1='D';
+
+  
+  
+  SELECT lock_mode,lock_status FROM performance_schema.data_locks
+  WHERE object_schema='test' AND object_name='t1' AND lock_type='TABLE';
+  
+  
+  SELECT lock_type,lock_duration,lock_status FROM performance_schema.metadata_locks
+  WHERE object_schema='test' AND object_name='t1' AND object_type='TABLE';
+
+
+UNLOCK TABLES;
+
+
+  
+  
+  SELECT lock_mode,lock_status FROM performance_schema.data_locks
+  WHERE object_schema='test' AND object_name='t1' AND lock_type='TABLE';
+  
+  
+  SELECT lock_type,lock_duration,lock_status FROM performance_schema.metadata_locks
+  WHERE object_schema='test' AND object_name='t1' AND object_type='TABLE';
+
+  SELECT c2 FROM t1 WHERE c1='D';
+
+
+
+UNINSTALL PLUGIN daemon_memcached;
+
+DROP TABLE t1;
+
+}
+
+
+DROP DATABASE innodb_memcache;
+
+SET @@global.innodb_api_trx_level = @old_innodb_api_trx_level;
+
+
+

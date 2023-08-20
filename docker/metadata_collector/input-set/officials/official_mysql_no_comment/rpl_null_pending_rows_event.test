@@ -1,0 +1,118 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  if ($error_number == '')
+  {
+    
+  }
+  if ($statement == '')
+  {
+    
+  }
+  if ($error_number != 0)
+  {
+    SET DEBUG = '+d, simulate_null_pending_rows_event';
+  }
+  
+  while($t != 0)
+  {
+    if ($statement == INSERT)
+    {
+      
+      
+    }
+    if ($statement == UPDATE)
+    {
+      
+      
+    }
+    if ($statement == DELETE)
+    {
+      
+      
+    }
+    
+  }
+  if ($error_number != 0)
+  {
+    SET DEBUG = '-d, simulate_null_pending_rows_event';
+  }
+
+PROCEDURE
+
+
+
+
+
+CREATE TABLE t1 (id INT, p INT);
+CREATE TABLE t2 (id INT, p INT);
+CREATE INDEX i ON t2 (id);
+ALTER TABLE t2 PARTITION BY KEY (id) PARTITIONS 100;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+

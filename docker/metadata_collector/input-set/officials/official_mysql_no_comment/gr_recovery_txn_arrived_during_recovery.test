@@ -1,0 +1,162 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_consistency= 'AFTER';
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_consistency= 'AFTER';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+INSERT INTO t1 VALUES (2);
+INSERT INTO t1 VALUES (3);
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,recovery_thread_wait_after_wait_for_applier_module_recovery';
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR signal.recovery_thread_wait_after_wait_for_applier_module_recovery";
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_before_commit_hook_wait';
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (4);
+
+
+
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR signal.group_replication_before_commit_hook_wait_reached";
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,recovery_thread_wait_after_wait_for_applier_module_recovery';
+SET DEBUG_SYNC= "now SIGNAL signal.recovery_thread_resume_after_wait_for_applier_module_recovery";
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,group_replication_before_commit_hook_wait';
+SET DEBUG_SYNC= "now SIGNAL continue_commit";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+
+
+
+
+
+DROP TABLE t1;
+
+

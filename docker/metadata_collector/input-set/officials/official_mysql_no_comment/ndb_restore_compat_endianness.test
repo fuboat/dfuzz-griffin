@@ -1,0 +1,220 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @old_ndb_metadata_check_mysqld2 = @@global.ndb_metadata_check;
+SET GLOBAL ndb_metadata_check = false;
+
+SET @old_ndb_metadata_check_mysqld1 = @@global.ndb_metadata_check;
+SET GLOBAL ndb_metadata_check = false;
+
+
+
+call mtr.add_suppression("NDB: Table upgrade required");
+call mtr.add_suppression("NDB: Failed to create entry in DD for table");
+call mtr.add_suppression("NDB: Failed to install table");
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t_num;
+
+
+
+
+SHOW CREATE TABLE t_datetime;
+SHOW WARNINGS;
+SHOW CREATE TABLE t_string_1;
+SHOW CREATE TABLE t_string_2;
+SHOW CREATE TABLE t_gis;
+
+SELECT * FROM t_datetime;
+SHOW WARNINGS;
+SELECT t_pk,hex(t_bit),t_tinyint,t_bool,t_smallint,t_mediumint,t_int,t_bigint,t_float,t_double,t_decimal FROM t_num;
+SELECT t_pk,t_char,t_varchar,hex(t_binary),hex(t_varbinary) FROM t_string_1;
+SELECT * FROM t_string_2;
+SELECT ST_AsText(t_point), ST_AsText(t_linestring),ST_AsText(t_polygon) FROM t_gis ORDER by t_pk;
+SELECT ST_AsText(t_multipoint), ST_AsText(t_multilinestring),ST_AsText(t_multipolygon) FROM t_gis ORDER by t_pk;
+SELECT ST_AsText(t_geometrycollection), ST_AsText(t_geometry) FROM t_gis ORDER by t_pk;
+
+
+DROP TABLE t_num,t_string_1,t_string_2,t_gis;
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t_num;
+
+SHOW CREATE TABLE t_datetime;
+SHOW WARNINGS;
+SHOW CREATE TABLE t_string_1;
+SHOW CREATE TABLE t_string_2;
+SHOW CREATE TABLE t_gis;
+
+SELECT * FROM t_datetime;
+SHOW WARNINGS;
+SELECT t_pk,hex(t_bit),t_tinyint,t_bool,t_smallint,t_mediumint,t_int,t_bigint,t_float,t_double,t_decimal FROM t_num;
+SELECT t_pk,t_char,t_varchar,hex(t_binary),hex(t_varbinary) FROM t_string_1;
+SELECT * FROM t_string_2;
+SELECT ST_AsText(t_point), ST_AsText(t_linestring),ST_AsText(t_polygon) FROM t_gis ORDER by t_pk;
+SELECT ST_AsText(t_multipoint), ST_AsText(t_multilinestring),ST_AsText(t_multipolygon) FROM t_gis ORDER by t_pk;
+SELECT ST_AsText(t_geometrycollection), ST_AsText(t_geometry) FROM t_gis ORDER by t_pk;
+
+DROP TABLE t_num,t_string_1,t_string_2,t_gis;
+
+
+
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check_mysqld2;
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check_mysqld1;
+
+

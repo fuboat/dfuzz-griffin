@@ -1,0 +1,181 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($i <= $servers)
+{
+  
+  
+}
+
+
+
+
+
+CREATE TABLE t (a int);
+
+
+
+
+while ($i <= $servers)
+{
+  
+  
+
+  SET GLOBAL replication_optimize_for_static_plugin_config = 1;
+  SET GLOBAL replication_sender_observe_commit_only = 1;
+
+  if ($i == 2)
+  {
+    SHOW VARIABLES LIKE 'rpl_semi_sync_source_enabled';
+    CALL mtr.add_suppression("Semi-sync master failed on net_flush.*");
+    CALL mtr.add_suppression(".* Timeout waiting for reply of binlog .*");
+    
+  }
+  if ($i != 2)
+  {
+    SHOW VARIABLES LIKE 'rpl_semi_sync_replica_enabled';
+    CALL mtr.add_suppression("Semi-sync slave net_flush.*");
+    
+  }
+  
+}
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL replication_optimize_for_static_plugin_config = 1,
+           replication_sender_observe_commit_only = 1;
+SET GLOBAL replication_optimize_for_static_plugin_config = 0,
+           replication_sender_observe_commit_only = 0;
+
+
+
+
+
+while ($i > 1)
+{
+  
+  
+
+  
+  SET GLOBAL replication_optimize_for_static_plugin_config = 0,
+             replication_sender_observe_commit_only = 0;
+  
+
+  
+  SET GLOBAL replication_optimize_for_static_plugin_config = 1,
+             replication_sender_observe_commit_only = 1;
+  
+
+  
+
+  SET GLOBAL replication_optimize_for_static_plugin_config = 0,
+             replication_sender_observe_commit_only = 0;
+  SET GLOBAL replication_optimize_for_static_plugin_config = 1,
+             replication_sender_observe_commit_only = 1;
+  SET GLOBAL replication_optimize_for_static_plugin_config = 0,
+             replication_sender_observe_commit_only = 0;
+  
+  
+
+  SET GLOBAL replication_optimize_for_static_plugin_config = 0,
+             replication_sender_observe_commit_only = 0;
+  SET GLOBAL replication_optimize_for_static_plugin_config = 1,
+             replication_sender_observe_commit_only = 1;
+
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($i > 1)
+{
+  
+  
+
+  SET GLOBAL replication_optimize_for_static_plugin_config = 0;
+  SET GLOBAL replication_sender_observe_commit_only = 0;
+
+  if ( $i == 2)
+  {
+    
+  }
+  if ($i != 2)
+  {
+    
+  }
+
+  
+}
+
+
+
+DROP TABLE t;
+

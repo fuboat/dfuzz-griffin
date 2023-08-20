@@ -1,0 +1,155 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET autocommit = 0;
+START TRANSACTION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @pk:=`pk`,
+       @unique1:=`int1_unique`,
+       @unique2:=`int2_unique`
+    FROM t1 WHERE `pk` MOD 5 = 4 AND `pk` > 900 AND `is_consistent` = 1 LIMIT 1 FOR UPDATE;
+
+
+
+
+
+
+
+
+DELETE FROM t1 WHERE `pk` = @pk;
+
+
+
+
+
+
+
+if(!$error)
+{
+    
+    
+    
+
+    
+    
+    INSERT INTO t1 (`pk`, `id`, `int1`, `int1_key`, `int1_unique`,
+                    `int2`, `int2_key`, `int2_unique`,
+                    `for_update`, `connection_id`, `thread_id`, `is_uncommitted`, `is_consistent`)
+            VALUES (@pk, 900, 900, -900, @unique1,
+                    -(@unique1+@unique2), 0, @unique2,
+                    0, CONNECTION_ID(), 0, 0, 1);
+                    
+    
+    
+}
+
+COMMIT;
+
+
+
+
+
+START TRANSACTION;
+
+
+
+
+
+
+
+
+
+SELECT @pk:=`pk`,
+       @unique1:=`int1_unique`,
+       @unique2:=`int2_unique`
+    FROM t1 WHERE `pk` MOD 5 = 4 AND `pk` > 901 AND `is_consistent` = 1 LIMIT 1 FOR UPDATE;
+
+
+
+
+
+
+
+
+DELETE FROM t1 WHERE `pk` = @pk;
+
+
+
+
+
+if(!$error)
+{
+    
+    
+    
+    
+    
+    INSERT INTO t1 (`pk`, `id`, `int1`, `int1_key`, `int1_unique`,
+                    `int2`, `int2_key`, `int2_unique`,
+                    `for_update`, `connection_id`, `thread_id`, `is_uncommitted`, `is_consistent`)
+            VALUES (NULL, 901, 901, -901, @unique1,
+                    -(@unique1+@unique2), 0, @unique2,
+                    0, CONNECTION_ID(), 0, 0, 1);
+    
+    
+}
+COMMIT;
+
+
+
+
+
+START TRANSACTION;
+
+
+
+
+
+
+
+
+
+
+
+
+DELETE FROM t1 WHERE `pk` > 902 AND `pk` MOD 5 = 3 AND `is_consistent` = 1 LIMIT 2;
+
+
+COMMIT;
+

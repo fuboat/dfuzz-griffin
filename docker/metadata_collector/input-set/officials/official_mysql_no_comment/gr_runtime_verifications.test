@@ -1,0 +1,267 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Table .* does not use the InnoDB storage engine. This is not compatible with Group Replication.");
+SET SESSION sql_log_bin= 1;
+
+
+CREATE TABLE t1 (c1 char(50)) ENGINE=InnoDB;
+
+
+CREATE TABLE t2 (c1 char(50) NOT NULL PRIMARY KEY) ENGINE=MyISAM;
+
+
+CREATE TABLE t3 (c1 char(50)) ENGINE=MyISAM;
+
+
+CREATE TABLE t4 (c1 char(50) NOT NULL PRIMARY KEY) ENGINE=Blackhole;
+
+
+CREATE TABLE tn (cn char(50) NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+
+
+CREATE TABLE t5 (c1 char(50) NOT NULL PRIMARY KEY, FOREIGN KEY (c1) REFERENCES tn(cn) ON UPDATE CASCADE) ENGINE = InnoDB;
+
+
+CREATE TABLE t6 (c1 char(50) NOT NULL PRIMARY KEY, FOREIGN KEY (c1) REFERENCES
+                 tn(cn) ON UPDATE CASCADE ON DELETE RESTRICT) ENGINE = InnoDB;
+
+
+CREATE TABLE t7 (c1 char(50) NOT NULL PRIMARY KEY, FOREIGN KEY (c1) REFERENCES tn(cn) ON DELETE CASCADE) ENGINE = InnoDB;
+
+
+CREATE TABLE t8 (c1 char(50) NOT NULL PRIMARY KEY, FOREIGN KEY (c1) REFERENCES
+                 tn(cn) ON DELETE CASCADE ON UPDATE RESTRICT) ENGINE = InnoDB;
+
+
+CREATE TABLE t9 (c1 char(50), c2 char(50) NOT NULL PRIMARY KEY, FOREIGN KEY (c1) REFERENCES
+                 tn(cn) ON DELETE SET NULL) ENGINE = InnoDB;
+
+
+CREATE TABLE t10 (c1 char(50), c2 char(50) NOT NULL PRIMARY KEY, FOREIGN KEY (c1) REFERENCES
+                 tn(cn) ON UPDATE SET NULL) ENGINE = InnoDB;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($wrong_tables_count)
+{
+   
+   if ($wrong_tables_count >= 9)
+   {
+     
+     
+   }
+   if ($wrong_tables_count < 9)
+   {
+     
+     
+   }
+
+  
+  
+  
+
+  
+  
+  
+
+  
+  if ($wrong_tables_count >= 9)
+  {
+    
+    
+  }
+  if ($wrong_tables_count < 9)
+  {
+    
+    
+  }
+
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+
+  
+}
+
+
+
+
+
+
+
+
+
+
+SET SESSION binlog_format= STATEMENT;
+
+
+INSERT INTO tn VALUES ('a');
+
+
+
+
+
+
+
+
+SET SESSION transaction_write_set_extraction=OFF;
+
+INSERT INTO tn VALUES ('hash');
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 char(50)) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1, tn;
+
+call mtr.add_suppression("Table.*is not transactional. This is not compatible with Group Replication");
+call mtr.add_suppression("Table.*does not have any PRIMARY KEY. This is not compatible with Group Replication.");
+call mtr.add_suppression("Table.*has a foreign key with 'CASCADE', 'SET NULL' or 'SET DEFAULT' clause. This is not compatible with Group Replication.");
+call mtr.add_suppression("Binlog format should be ROW for Group Replication");
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+
+

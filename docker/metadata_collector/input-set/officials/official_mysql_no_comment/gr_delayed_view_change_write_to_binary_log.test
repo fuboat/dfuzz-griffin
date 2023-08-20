@@ -1,0 +1,128 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,recovery_thread_start_wait';
+
+
+SET GLOBAL group_replication_bootstrap_group= 1;
+
+
+
+SET DEBUG_SYNC= "now WAIT_FOR signal.recovery_waiting";
+
+
+
+SET GLOBAL group_replication_bootstrap_group= 0;
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,recovery_thread_start_wait';
+SET DEBUG_SYNC= "now SIGNAL signal.recovery_continue";
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,group_replication_before_message_broadcast';
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='-d,group_replication_before_message_broadcast';
+SET DEBUG_SYNC='now SIGNAL waiting';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+DROP TABLE t1;
+

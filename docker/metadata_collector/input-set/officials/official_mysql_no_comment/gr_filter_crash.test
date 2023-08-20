@@ -1,0 +1,86 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(c1 INT NOT NULL PRIMARY KEY);
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin=0;
+call mtr.add_suppression("Timeout while waiting for the group communication engine to exit!");
+call mtr.add_suppression("The member has failed to gracefully leave the group.");
+call mtr.add_suppression("read failed");
+SET SESSION sql_log_bin=1;
+
+INSERT INTO t1 VALUES(1);
+
+
+SET @@GLOBAL.DEBUG='+d,block_applier_updates';
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW SLAVE STATUS FOR CHANNEL "group_replication_recovery";
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+SET DEBUG_SYNC = "now WAIT_FOR applier_read_blocked";
+SET @@GLOBAL.DEBUG='-d,block_applier_updates';
+SET DEBUG_SYNC = "now SIGNAL resume_applier_read";
+
+
+SET DEBUG_SYNC= 'RESET';
+
+DROP TABLE t1;
+

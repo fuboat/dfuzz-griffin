@@ -1,0 +1,23 @@
+
+
+
+
+
+
+
+
+
+
+
+
+select TABLE_SCHEMA, TABLE_NAME from information_schema.tables
+  where TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'ndb_apply_status';
+
+
+
+
+
+select ORDINAL_POSITION, COLUMN_NAME, COLUMN_TYPE, CHARACTER_SET_NAME,
+       COLUMN_DEFAULT, IS_NULLABLE from information_schema.columns
+  where TABLE_SCHEMA = 'mysql' and TABLE_NAME = 'ndb_apply_status'
+  order by ORDINAL_POSITION;

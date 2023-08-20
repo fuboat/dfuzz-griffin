@@ -1,0 +1,68 @@
+
+
+
+
+
+
+let $orig_redo_log_capacity = `SELECT @@innodb_redo_log_capacity`;
+
+
+SET GLOBAL innodb_log_checkpoint_now = ON;
+
+SET GLOBAL DEBUG="+d,log_force_consumption";
+
+
+let MYSQLD_DATADIR=`SELECT @@datadir`;
+let MYSQLD_IB_REDO_LOG_NON_TMP_FILES_COUNT_MAX = 1;
+
+
+
+SET GLOBAL innodb_checkpoint_disabled = ON;
+
+CREATE TABLE t (a INT) ENGINE=InnoDB;
+
+
+
+
+
+
+
+let $i = 0;
+while ($i < 4) {
+   
+   SELECT @@innodb_redo_log_capacity;
+
+   let $wait_timeout= 60;
+   let $wait_condition=
+     SELECT 0.75*@@innodb_redo_log_capacity/1024/1024 <= variable_value
+     FROM performance_schema.global_status WHERE variable_name = 'Innodb_redo_log_physical_size';
+   
+
+   
+   SET GLOBAL innodb_redo_log_capacity = @@innodb_redo_log_capacity * 2;
+   inc $i;
+}
+
+
+INSERT INTO t(a) VALUES(42);
+
+
+SET GLOBAL innodb_checkpoint_disabled = OFF;
+
+
+
+
+let $wait_timeout= 60;
+let $wait_condition=
+  SELECT variable_value <= @@innodb_redo_log_capacity/1024/1024
+  FROM performance_schema.global_status WHERE variable_name = 'Innodb_redo_log_physical_size';
+
+
+
+
+
+SELECT * FROM t;
+
+
+DROP TABLE t;
+

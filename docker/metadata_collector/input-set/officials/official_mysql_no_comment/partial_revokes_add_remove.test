@@ -1,0 +1,167 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("one or more privileges granted through");
+CALL mtr.add_suppression("these are not valid database privileges");
+CALL mtr.add_suppression("corresponding global privilege(s) are not granted");
+
+let $saved_partial_revokes = `SELECT @@global.partial_revokes`;
+
+SET GLOBAL partial_revokes= ON;
+
+
+
+
+
+
+
+
+CREATE USER foo;
+
+GRANT INSERT ON *.* to foo;
+REVOKE INSERT ON mysql.* FROM foo;
+
+SET @@global.partial_revokes = OFF;
+
+GRANT INSERT ON mysql.* to foo;
+SET @@global.partial_revokes = OFF;
+
+
+SET @@global.partial_revokes = ON;
+REVOKE INSERT ON mysql.* FROM foo;
+
+SET @@global.partial_revokes = OFF;
+DROP USER foo;
+SHOW VARIABLES LIKE 'partial_revokes';
+SET @@global.partial_revokes = OFF;
+
+SET @@global.partial_revokes = ON;
+CREATE USER foo;
+GRANT INSERT ON *.* to foo;
+REVOKE INSERT ON mysql.* FROM foo;
+
+
+
+
+
+
+
+
+perl;
+my $filetodelete = "$ENV{'MYSQLTEST_VARDIR'}/log/mysqld.1.err";
+while (-e $filetodelete) {
+  unlink $filetodelete;
+  sleep 1;
+}
+EOF
+
+
+
+
+
+
+
+
+
+SHOW VARIABLES LIKE 'partial_revokes';
+SHOW GRANTS FOR foo;
+DROP USER foo;
+
+
+SET GLOBAL partial_revokes = OFF;
+
+
+CREATE USER bar;
+GRANT SELECT ON *.* TO bar;
+UPDATE mysql.user SET user_attributes = '{"Restrictions": [{"Database": "mysql", "Privileges": ["SELECT"]}]}' WHERE USER = 'bar';
+FLUSH PRIVILEGES;
+SHOW VARIABLES LIKE 'partial_revokes';
+SHOW GRANTS FOR bar;
+
+
+SELECT *  FROM mysql.user;
+
+
+DROP USER bar;
+
+
+
+
+CREATE USER baz;
+SET PERSIST partial_revokes = OFF;
+GRANT SELECT ON *.* TO baz;
+UPDATE mysql.user SET user_attributes = '{"Restrictions": [{"Database": "mysql", "Privileges": ["SELECT"]}]}' WHERE USER = 'baz';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW VARIABLES LIKE 'partial_revokes';
+SHOW GRANTS FOR baz;
+DROP USER baz;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL partial_revokes = ON;
+
+
+
+
+
+
+
+SET PERSIST partial_revokes = ON;
+
+
+
+
+
+RESET PERSIST;
+
+
+
+
+
+
+
+
+eval SET GLOBAL partial_revokes = $saved_partial_revokes;
+
+
+
+
+call mtr.add_suppression(".*At least one partial revoke .* Turning ON the system variable .*");

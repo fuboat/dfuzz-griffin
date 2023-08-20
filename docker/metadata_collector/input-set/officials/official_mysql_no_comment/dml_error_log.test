@@ -1,0 +1,46 @@
+
+
+SELECT * FROM performance_schema.error_log
+  LIMIT 1;
+
+SELECT * FROM performance_schema.error_log
+ WHERE error_code="MY-010116"
+    OR data LIKE "% starting as process %"
+ LIMIT 1;
+
+
+
+
+INSERT INTO performance_schema.error_log
+   SET logged=0,thread_id=0,prio="System",error_code="MY-123456",
+       subsystem="Server",data="This is a test. One that should fail.";
+
+
+
+
+
+
+UPDATE performance_schema.error_log
+   SET subsystem='Server';
+
+
+UPDATE performance_schema.error_log
+   SET subsystem='Server' WHERE prio!='System';
+
+
+
+DELETE FROM performance_schema.error_log
+  WHERE subsystem='Server';
+
+
+DELETE FROM performance_schema.error_log;
+
+
+
+
+LOCK TABLES performance_schema.error_log READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.error_log WRITE;
+UNLOCK TABLES;

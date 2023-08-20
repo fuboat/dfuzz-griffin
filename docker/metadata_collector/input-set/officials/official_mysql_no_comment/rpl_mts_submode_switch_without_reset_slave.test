@@ -1,0 +1,98 @@
+
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG ='+d,set_commit_parent_150';
+
+
+
+
+
+SET @saved_rpco= @@GLOBAL.replica_preserve_commit_order;
+
+SET GLOBAL replica_preserve_commit_order=OFF;
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+CREATE TABLE db1.t (a int) engine=innodb;
+
+
+SET GLOBAL DEBUG ='-d,set_commit_parent_150';
+SET GLOBAL DEBUG ='+d,set_commit_parent_100';
+
+
+ INSERT INTO db1.t values (1),(2),(3);
+
+
+
+SET GLOBAL replica_parallel_type='DATABASE';
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG ='-d,set_commit_parent_100';
+SET GLOBAL DEBUG ='+d,set_commit_parent_150';
+
+
+ INSERT INTO db1.t values (1),(2),(3);
+
+
+
+SET GLOBAL replica_parallel_type='LOGICAL_CLOCK';
+
+
+
+
+
+
+
+
+SET GLOBAL DEBUG ='-d,set_commit_parent_150';
+SET GLOBAL DEBUG ='+d,set_commit_parent_100';
+
+
+ INSERT INTO db1.t values (1),(2),(3);
+
+
+
+SET GLOBAL replica_parallel_type='DATABASE';
+
+
+
+
+
+
+
+
+
+DROP DATABASE db1;
+
+
+
+
+
+
+
+
+SET GLOBAL replica_preserve_commit_order=@saved_rpco;
+
+
+
+
+
+
+

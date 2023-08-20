@@ -1,0 +1,108 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  if ($statement == '') {
+    
+  }
+
+  
+  
+  
+  SET DEBUG = "+d,stop_replica_dont_release_backup_lock";
+  
+  CALL mtr.add_suppression("Lock wait timeout exceeded; try restarting transaction");
+  SET DEBUG = "+d,stop_replica_dont_release_backup_lock";
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  SET DEBUG_SYNC = "now WAIT_FOR replica_acquired_backup_lock";
+  
+  LOCK INSTANCE FOR BACKUP;
+
+  
+  SET DEBUG_SYNC = "now SIGNAL tried_to_lock_instance_for_backup";
+
+  
+  
+  
+
+  
+  START SLAVE;
+
+  
+  SET DEBUG = "-d,stop_replica_dont_release_backup_lock";
+  
+  SET DEBUG = "-d,stop_replica_dont_release_backup_lock";
+
+PROCEDURE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,103 @@
+
+
+
+
+SET @session_ai_prefetch_sz = @@session.ndb_autoincrement_prefetch_sz;
+set session ndb_autoincrement_prefetch_sz=16;
+
+
+1288::10000
+2288::20000
+3288::30000
+4288::40000
+5288::50000
+6288::60000
+7288::70000
+8288::80000
+9288::90000
+10288::100000
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set session ndb_autoincrement_prefetch_sz=@session_ai_prefetch_sz;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table t1 (a int not null primary key, b int, c bigint) engine ndb;
+
+
+exec $NDB_IMPORT 
+      
+      
+      test
+      $MYSQLTEST_VARDIR/tmp/t1.csv >> $NDB_TOOLS_OUTPUT 2>&1;
+
+drop table t1;
+
+
+
+
+1288::10000
+2288::20000
+EOF
+
+create table t1 (a int not null auto_increment primary key, b int, c bigint) engine ndb;
+create table t2 (a int not null auto_increment primary key, b int, c bigint) engine ndb;
+
+exec $NDB_IMPORT 
+      
+      
+      test
+      $MYSQLTEST_VARDIR/tmp/t1.csv $MYSQLTEST_VARDIR/tmp/t2.csv >> $NDB_TOOLS_OUTPUT 2>&1;
+
+select count(*) from t1;
+select count(*) from t2;
+
+drop table t1;
+drop table t2;
+
+
+
+
+
+
+
+

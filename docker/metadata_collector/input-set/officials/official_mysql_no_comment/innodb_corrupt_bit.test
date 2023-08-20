@@ -1,0 +1,404 @@
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Flagged corruption of.* in table .* in CHECK TABLE");
+
+
+set names utf8;
+
+CREATE TABLE corrupt_bit_test_ā(
+       a INT AUTO_INCREMENT PRIMARY KEY,
+       b CHAR(100),
+       c INT,
+       z INT,
+       INDEX idx(b))
+ENGINE=InnoDB STATS_PERSISTENT=0;
+
+INSERT INTO corrupt_bit_test_ā VALUES(0,'x',1, 1);
+
+CREATE UNIQUE INDEX idxā ON corrupt_bit_test_ā(c, b);
+
+CREATE UNIQUE INDEX idxē ON corrupt_bit_test_ā(z, b);
+
+SELECT * FROM corrupt_bit_test_ā;
+
+INSERT INTO corrupt_bit_test_ā SELECT 0,b,c+1,z+1 FROM corrupt_bit_test_ā;
+
+select count(*) from corrupt_bit_test_ā;
+
+
+SET SESSION debug="+d,dict_set_index_corrupted";
+check table corrupt_bit_test_ā;
+SET SESSION debug="-d,dict_set_index_corrupted";
+
+
+CREATE INDEX idx3 ON corrupt_bit_test_ā(b, c);
+
+CREATE INDEX idx4 ON corrupt_bit_test_ā(b, z);
+
+
+
+select c from corrupt_bit_test_ā;
+
+
+select z from corrupt_bit_test_ā;
+
+show warnings;
+
+
+
+insert into corrupt_bit_test_ā values (10001, "a", 20001, 20001);
+
+
+select * from corrupt_bit_test_ā use index(primary) where a = 10001;
+
+
+begin;
+insert into corrupt_bit_test_ā values (10002, "a", 20002, 20002);
+delete from corrupt_bit_test_ā where a = 10001;
+insert into corrupt_bit_test_ā values (10001, "a", 20001, 20001);
+rollback;
+
+drop index idxā on corrupt_bit_test_ā;
+
+check table corrupt_bit_test_ā;
+
+set names utf8;
+
+
+select z from corrupt_bit_test_ā;
+
+
+drop index idxē on corrupt_bit_test_ā;
+
+
+
+CREATE INDEX idx3 ON corrupt_bit_test_ā(b, c);
+
+CREATE INDEX idx4 ON corrupt_bit_test_ā(b, z);
+
+drop index idx on corrupt_bit_test_ā;
+
+
+CREATE INDEX idx3 ON corrupt_bit_test_ā(b, c);
+CREATE INDEX idx4 ON corrupt_bit_test_ā(b, z);
+
+
+select z from corrupt_bit_test_ā limit 10;
+
+
+drop table corrupt_bit_test_ā;
+
+
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Load table `corrupted`\\.`t[16]` failed, the table contains a corrupted clustered index");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* Cannot open table corrupted/t[16]");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Failed to find tablespace for table `corrupted`\\.`t[56]` in the cache");
+
+
+CREATE DATABASE corrupted;
+use corrupted;
+
+CREATE TABLE t1 (
+	a INT NOT NULL PRIMARY KEY,
+	b INT,
+	c CHAR(10),
+	v VARCHAR(100),
+	t TEXT,
+	p POINT NOT NULL);
+
+CREATE TABLE t2 LIKE t1;
+CREATE TEMPORARY TABLE t3 LIKE t2;
+
+CREATE FULLTEXT INDEX ft ON t2(t);
+CREATE INDEX idx_c ON t3(c);
+
+INSERT INTO t1 VALUES (1, 2, 'aaa', 'abcdefghij', 'This is a', st_pointfromtext('POINT(0 0)')),
+(2, 4, 'bb', 'qwerty', 'test case', st_pointfromtext('POINT(1 1)')),
+(3, 6, 'ccccc', 'poiuy', 'for corrupted index', st_pointfromtext('POINT(2 2)'));
+
+INSERT INTO t2 SELECT * FROM t1;
+INSERT INTO t3 SELECT * FROM t1;
+
+SELECT count(*) FROM t1;
+SELECT count(*) FROM t2;
+SELECT count(*) FROM t3;
+
+
+set debug = "+d, dict_set_clust_index_corrupted";
+CHECK TABLE t1;
+set debug = "-d, dict_set_clust_index_corrupted";
+
+
+CREATE INDEX b ON t1(b);
+
+
+set debug = "+d, dict_set_index_corrupted";
+CHECK TABLE t2;
+set debug = "-d, dict_set_index_corrupted";
+
+
+SELECT * FROM t2 WHERE MATCH(t) AGAINST('corrupted');
+SELECT a, b, c FROM t2 WHERE ST_Equals(p, st_pointfromtext('POINT(2 2)'));
+
+set debug = "+d, dict_set_index_corrupted";
+CHECK TABLE t3;
+set debug = "-d, dict_set_index_corrupted";
+
+
+SELECT c FROM t3 WHERE c = 'bb';
+
+
+
+
+use corrupted;
+SHOW TABLES;
+
+
+CREATE INDEX b ON t1(b);
+
+
+SELECT t FROM t2 WHERE MATCH(t) AGAINST('corrupted');
+
+
+DROP INDEX ft ON t2;
+
+
+ALTER TABLE t2 ADD FULLTEXT INDEX(t);
+
+
+ALTER TABLE t2 ADD FULLTEXT INDEX(t), ALGORITHM=COPY;
+
+SELECT t FROM t2 WHERE MATCH(t) AGAINST('corrupted');
+
+CHECK TABLE t1;
+CHECK TABLE t2;
+
+
+DROP TABLE t1, t2;
+
+use corrupted;
+
+CREATE TABLE t3 (
+        a INT NOT NULL PRIMARY KEY,
+        b INT,
+        c CHAR(10),
+        v VARCHAR(100),
+        t TEXT,
+        p POINT NOT NULL SRID 0);
+
+CREATE INDEX idx_b ON t3(b);
+
+INSERT INTO t3 VALUES (1, 2, 'aaa', 'abcdefghij', 'This is a', st_pointfromtext('POINT(0 0)')),
+(2, 4, 'bb', 'qwerty', 'test case', st_pointfromtext('POINT(1 1)')),
+(3, 6, 'ccccc', 'poiuy', 'for corrupted index', st_pointfromtext('POINT(2 2)'));
+
+set debug = "+d, dict_set_index_corrupted";
+CHECK TABLE t3;
+set debug = "-d, dict_set_index_corrupted";
+
+
+SELECT b FROM t3 WHERE b > 2;
+
+CREATE TABLE t4 LIKE t3;
+CREATE INDEX idx_c ON t4(c);
+CREATE INDEX idx_v ON t4(v);
+
+INSERT INTO t4 SELECT * FROM t3;
+
+set debug = "+d, dict_set_index_corrupted";
+CHECK TABLE t4;
+set debug = "-d, dict_set_index_corrupted";
+
+
+SELECT b FROM t4 WHERE b > 3;
+show warnings;
+
+SELECT c FROM t4 WHERE c = 'bb';
+
+SELECT v FROM t4 WHERE v = 'abcdefg';
+
+CREATE TABLE t5 LIKE t3;
+CREATE SPATIAL INDEX idx_p ON t5(p);
+
+INSERT INTO t5 SELECT * FROM t3;
+
+set debug = "+d, dict_set_index_corrupted";
+CHECK TABLE t5;
+set debug = "-d, dict_set_index_corrupted";
+
+
+SELECT b FROM t5 WHERE b > 5;
+
+
+
+use corrupted;
+
+
+
+CHECK TABLE t3;
+
+SELECT b FROM t3 WHERE b > 2;
+
+CHECK TABLE t4;
+
+SELECT b FROM t4 WHERE b > 3;
+
+SELECT c FROM t4 WHERE c = 'bb';
+
+SELECT v FROM t4 WHERE v = 'abcdefg';
+
+CHECK TABLE t5;
+
+SELECT b FROM t5 WHERE b > 5;
+
+
+DROP INDEX idx_b ON t5;
+DROP INDEX idx_p ON t5;
+CREATE INDEX idx_b ON t5(b);
+
+
+
+use corrupted;
+
+CHECK TABLE t3;
+
+SELECT b FROM t3 WHERE b > 2;
+
+CHECK TABLE t4;
+
+SELECT b FROM t4 WHERE b > 3;
+
+SELECT c FROM t4 WHERE c = 'bb';
+
+SELECT v FROM t4 WHERE v = 'abcdefg';
+
+CHECK TABLE t5;
+SELECT b FROM t5 WHERE b > 5;
+
+
+CREATE TABLE t6 LIKE t3;
+
+CREATE INDEX idx_c ON t6(c);
+
+INSERT INTO t6 SELECT * FROM t3;
+
+
+set debug = "+d, dict_set_index_corrupted";
+CHECK TABLE t6;
+set debug = "-d, dict_set_index_corrupted";
+
+SET @start_global_value = @@global.innodb_log_checkpoint_now;
+SELECT @start_global_value;
+
+
+
+set global innodb_log_checkpoint_now=ON;
+
+
+
+set debug = "+d, dict_set_clust_index_corrupted";
+CHECK TABLE t6;
+set debug = "-d, dict_set_clust_index_corrupted";
+
+
+set debug = "+d, dict_set_index_corrupted";
+CHECK TABLE t5;
+set debug = "-d, dict_set_index_corrupted";
+
+SELECT @start_global_value;
+SET @@global.innodb_log_checkpoint_now = @start_global_value;
+SELECT @@global.innodb_log_checkpoint_now;
+
+
+
+
+use corrupted;
+
+CHECK TABLE t3;
+
+CHECK TABLE t4;
+
+CHECK TABLE t5;
+
+SELECT b FROM t5 WHERE b > 5;
+
+CHECK TABLE t6;
+
+CREATE INDEX idx_v ON t6(v);
+
+
+SET @start_global_value = @@global.innodb_log_checkpoint_now;
+SELECT @start_global_value;
+set global innodb_log_checkpoint_now=ON;
+SELECT @start_global_value;
+SET @@global.innodb_log_checkpoint_now = @start_global_value;
+SELECT @@global.innodb_log_checkpoint_now;
+
+
+
+use corrupted;
+
+
+
+CHECK TABLE t5;
+CHECK TABLE t6;
+
+
+ALTER TABLE t5 CHANGE c c1 CHAR(10), ALGORITHM = INPLACE;
+CHECK TABLE t5;
+
+
+ALTER TABLE t5 ADD COLUMN d INT NOT NULL, ALGORITHM=INPLACE;
+CHECK TABLE t5;
+SELECT a, b, c1, v, t, st_astext(p) FROM t5 WHERE b > 2;
+
+
+DROP TABLE t6;
+CREATE TABLE t6 LIKE t3;
+INSERT INTO t6 SELECT * FROM t3;
+
+CHECK TABLE t6;
+
+
+
+use corrupted;
+
+CHECK TABLE t5;
+SELECT a, b, c1, v, t, st_astext(p) FROM t5 WHERE b > 2;
+CHECK TABLE t6;
+
+
+
+use corrupted;
+
+CHECK TABLE t5;
+CHECK TABLE t6;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t3, t4, t5, t6;
+DROP DATABASE corrupted;

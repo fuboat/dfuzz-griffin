@@ -1,0 +1,14 @@
+
+
+
+alter table performance_schema.innodb_redo_log_files add column foo integer;
+
+
+truncate table performance_schema.innodb_redo_log_files;
+
+
+ALTER TABLE performance_schema.innodb_redo_log_files ADD INDEX test_index(IS_FULL);
+
+
+CREATE UNIQUE INDEX test_index ON performance_schema.innodb_redo_log_files(FILE_ID);
+

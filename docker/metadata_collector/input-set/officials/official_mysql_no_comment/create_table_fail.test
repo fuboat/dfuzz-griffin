@@ -1,0 +1,44 @@
+
+
+
+
+
+
+
+set @save_debug = @@session.debug;
+SET SESSION debug="+d,ndb_share_create_fail1";
+
+CREATE TABLE t1(
+  id INT PRIMARY KEY,
+  val INT
+)
+ENGINE=ndbcluster;
+SHOW WARNINGS;
+SET SESSION debug=@save_debug;
+
+
+
+
+CREATE TABLE t1(
+  id INT PRIMARY KEY,
+  val INT
+)
+ENGINE=ndbcluster;
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+SET SESSION debug="+d,ndb_create_open_fail";
+
+CREATE TABLE t1(a int primary key) engine = NDB;
+SHOW WARNINGS;
+SET SESSION debug=@save_debug;
+
+
+
+SELECT * FROM t1;

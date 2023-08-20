@@ -1,0 +1,55 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $DATADIR1 = $MYSQL_TMP_DIR/data57_index_stats;
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t_nopart;
+SHOW CREATE TABLE t_no_part_pk;
+SHOW CREATE TABLE t_part;
+SHOW CREATE TABLE t_part_pk;
+
+SELECT lower(database_name), lower(table_name),
+  lower(index_name), lower(stat_name) FROM mysql.innodb_index_stats
+  ORDER BY lower(database_name), lower(table_name),
+    lower(index_name), lower(stat_name);
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters =;
+

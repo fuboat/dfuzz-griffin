@@ -1,0 +1,92 @@
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  id INT PRIMARY KEY,
+  value INT,
+  value2 VARCHAR(50),
+  INDEX(value, value2)
+) ENGINE=NDB;
+
+INSERT INTO t1 VALUES(1, 1, "val1");
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='RESET';
+
+SET DEBUG_SYNC='ndb_global_schema_lock_acquired
+                  SIGNAL got_GSL WAIT_FOR alter_continue';
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR got_GSL';
+
+
+
+
+
+let $alter_con_id = `SELECT CONNECTION_ID()`;
+
+
+
+
+
+
+
+
+
+let $wait_condition=
+  SELECT COUNT(*) = 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+    WHERE STATE LIKE "Waiting for ndbcluster global schema lock";
+
+
+
+
+eval KILL QUERY $alter_con_id;
+
+
+
+
+
+
+
+
+SHOW WARNINGS;
+
+
+SET DEBUG_SYNC='now SIGNAL alter_continue';
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='RESET';
+
+DROP TABLE t1;

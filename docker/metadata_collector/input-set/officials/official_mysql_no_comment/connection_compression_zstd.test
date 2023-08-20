@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+ id int,
+ c2 int,
+ c3 varchar(20),
+ c4 varchar(20),
+ c5 int,
+ c6 int,
+ c7 varchar(20),
+ c8 varchar(20),
+ c9 varchar(20),
+ c10 int,
+ c11 double,
+ c12 varchar(20),
+ c13 varchar(20),
+ c14 double,
+ c15 varchar(20),
+ c16 int,
+ c17 varchar(20)
+) ENGINE = InnoDB;
+
+LOAD DATA INFILE '../../std_data/inconsistent_scan.csv' INTO TABLE t1 COLUMNS TERMINATED BY "," IGNORE 1 LINES;
+
+
+SHOW STATUS LIKE 'Compression%';
+FLUSH STATUS;
+SELECT * FROM t1;
+
+
+
+SET GLOBAL protocol_compression_algorithms="zstd";
+
+
+connect(zstd_con, localhost, root,,,,,,,zstd,22);
+SHOW STATUS LIKE 'Compression%';
+FLUSH STATUS;
+SELECT * FROM t1;
+
+connection default;
+disconnect zstd_con;
+
+
+
+
+
+
+SET @@global.protocol_compression_algorithms=default;
+
+
+
+DROP TABLE t1;

@@ -1,0 +1,576 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT.');
+if ($gtid_mode_on)
+{
+  CALL mtr.add_suppression('Cannot execute statement because it needs to be written to the binary log as multiple statements');
+  CALL mtr.add_suppression('DROP DATABASE failed; some tables may have been dropped but the database directory remains.');
+}
+
+CALL mtr.add_suppression("Error dropping database");
+CALL mtr.add_suppression("Can't drop database '.*'; database doesn't exist");
+CALL mtr.add_suppression("Slave SQL for channel '': ... The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state. .* Error_code: MY-001756");
+CALL mtr.add_suppression("Slave SQL for channel '': .* Error_code: MY-001105");
+
+
+
+
+
+
+
+
+CREATE TABLE base_1_n (a INT) ENGINE = MyISAM;
+CREATE TABLE base_2_n (a INT) ENGINE = MyISAM;
+CREATE TABLE base_3_a (a INT) ENGINE = InnoDB;
+CREATE TABLE base_4_a (pk INT PRIMARY KEY) ENGINE = InnoDB;
+
+
+
+
+
+
+
+SET SESSION DEBUG='+d,rm_table_no_locks_abort_after_atomic_tables';
+
+DROP TABLES base_1_n, base_2_n, base_3_a, base_4_a;
+SET SESSION DEBUG='-d,rm_table_no_locks_abort_after_atomic_tables';
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE base_3_a;
+SHOW CREATE TABLE base_4_a;
+
+
+
+
+
+
+SHOW CREATE TABLE base_3_a;
+SHOW CREATE TABLE base_4_a;
+
+
+
+CREATE TABLE base_1_n (a INT) ENGINE = MyISAM;
+CREATE TABLE base_2_n (a INT) ENGINE = MyISAM;
+
+
+
+
+
+
+
+
+
+SET SESSION DEBUG='+d,rm_table_no_locks_abort_after_atomic_tables';
+
+DROP TABLES base_1_n, base_2_n, base_3_a, base_4_a;
+SET SESSION DEBUG='-d,rm_table_no_locks_abort_after_atomic_tables';
+
+SET GTID_NEXT= 'AUTOMATIC';
+
+if ($gtid_mode_on)
+{
+
+
+
+}
+if (!$gtid_mode_on)
+{
+
+
+
+
+}
+
+
+SHOW CREATE TABLE base_3_a;
+SHOW CREATE TABLE base_4_a;
+
+
+
+
+
+
+SHOW CREATE TABLE base_3_a;
+SHOW CREATE TABLE base_4_a;
+
+
+
+
+
+DROP TABLE base_4_a, base_3_a;
+
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+CREATE DATABASE db2;
+CREATE DATABASE db3;
+
+
+
+CREATE DATABASE db4;
+CREATE DATABASE db5;
+CREATE DATABASE db6;
+CREATE TABLE db4.t1 (a INT);
+CREATE TABLE db5.t1 (a INT);
+CREATE TABLE db6.t1 (a INT);
+
+
+
+CREATE DATABASE db7;
+CREATE DATABASE db8;
+CREATE DATABASE db9;
+CREATE TABLE db7.t1 (a INT) ENGINE=InnoDB;
+CREATE TABLE db8.t1 (a INT) ENGINE=InnoDB;
+CREATE TABLE db9.t1 (a INT) ENGINE=InnoDB;
+CREATE TABLE db7.t2 (a INT) ENGINE=MyISAM;
+CREATE TABLE db8.t2 (a INT) ENGINE=MyISAM;
+CREATE TABLE db9.t2 (a INT) ENGINE=MyISAM;
+
+
+
+CREATE DATABASE db10;
+CREATE DATABASE db11;
+CREATE DATABASE db12;
+CREATE TABLE db10.t1 (a INT) ENGINE=MyISAM;
+CREATE TABLE db11.t1 (a INT) ENGINE=MyISAM;
+CREATE TABLE db12.t1 (a INT) ENGINE=MyISAM;
+CREATE TABLE db10.t2 (a INT) ENGINE=MyISAM;
+CREATE TABLE db11.t2 (a INT) ENGINE=MyISAM;
+CREATE TABLE db12.t2 (a INT) ENGINE=MyISAM;
+CREATE TABLE db10.t3 (a INT) ENGINE=InnoDB;
+CREATE TABLE db11.t3 (a INT) ENGINE=InnoDB;
+CREATE TABLE db12.t3 (a INT) ENGINE=InnoDB;
+
+
+
+
+
+
+EOF
+
+EOF
+
+
+
+
+
+
+
+CREATE DATABASE db19;
+CREATE DATABASE db20;
+CREATE TABLE db19.t1 (a INT) ENGINE=InnoDB;
+CREATE TABLE db20.t1 (a INT) ENGINE=InnoDB;
+CREATE TABLE db19.t2 (a INT) ENGINE=MyISAM;
+CREATE TABLE db20.t2 (a INT) ENGINE=MyISAM;
+
+
+
+
+
+
+SET GTID_NEXT = 'AUTOMATIC';
+
+SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+
+DROP DATABASE db1;
+SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+
+
+
+
+
+SET GTID_NEXT = 'AUTOMATIC';
+
+SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+
+DROP DATABASE db4;
+SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+
+
+
+
+
+SET GTID_NEXT = 'AUTOMATIC';
+SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+
+DROP DATABASE db7;
+SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+if ($gtid_mode_on)
+{
+  
+}
+if (!$gtid_mode_on)
+{
+  
+}
+
+
+
+
+SET GTID_NEXT = 'AUTOMATIC';
+
+SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+
+DROP DATABASE db10;
+SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+if ($gtid_mode_on)
+{
+  
+}
+if (!$gtid_mode_on)
+{
+  
+}
+
+
+
+
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+DROP DATABASE db13;
+
+
+
+
+
+
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+DROP DATABASE db16;
+
+
+
+
+
+
+SET GTID_NEXT = 'AUTOMATIC';
+DROP DATABASE db19;
+if ($gtid_mode_on)
+{
+  
+}
+if (!$gtid_mode_on)
+{
+  
+}
+
+
+
+
+
+
+
+if (!$gtid_mode_on)
+{
+  SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+  
+  DROP DATABASE db2;
+  SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+  
+  
+}
+if ($gtid_mode_on)
+{
+  SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+  
+  DROP DATABASE db2;
+  
+  SHOW WARNINGS;
+  SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+  
+  
+}
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+if (!$gtid_mode_on)
+{
+  SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+  
+  DROP DATABASE db5;
+  SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+  
+  
+}
+if ($gtid_mode_on)
+{
+  SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+  
+  DROP DATABASE db5;
+  
+  SHOW WARNINGS;
+  SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+  
+  
+}
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+if (!$gtid_mode_on)
+{
+  SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+  
+  DROP DATABASE db8;
+  SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+  
+  
+}
+if ($gtid_mode_on)
+{
+  SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+  
+  DROP DATABASE db8;
+  
+  SHOW WARNINGS;
+  SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+  
+  
+}
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+if (!$gtid_mode_on)
+{
+  SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+  
+  DROP DATABASE db11;
+  SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+  
+  
+}
+if ($gtid_mode_on)
+{
+  SET DEBUG= '+d, rm_db_fail_after_dropping_tables';
+  
+  DROP DATABASE db11;
+  
+  SHOW WARNINGS;
+  SET DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+  
+  
+}
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+DROP DATABASE db14;
+
+
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+ 
+DROP DATABASE db17;
+
+
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+DROP DATABASE db20;
+if ($gtid_mode_on)
+{
+  
+}
+if (!$gtid_mode_on)
+{
+  
+}
+
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+SET GLOBAL DEBUG= '+d, rm_db_fail_after_dropping_tables';
+
+
+
+DROP DATABASE db3;
+
+
+
+
+
+
+
+DROP DATABASE db6;
+
+
+
+
+
+
+
+DROP DATABASE db9;
+
+
+
+
+
+
+
+DROP DATABASE db12;
+
+
+
+
+SET GLOBAL DEBUG= '-d, rm_db_fail_after_dropping_tables';
+
+
+
+
+
+
+DROP DATABASE db15;
+
+
+
+
+
+
+
+
+
+DROP DATABASE db1;
+DROP DATABASE db2;
+DROP DATABASE IF EXISTS db3;
+DROP DATABASE db4;
+DROP DATABASE db5;
+DROP DATABASE IF EXISTS db6;
+DROP DATABASE db7;
+DROP DATABASE db8;
+DROP DATABASE IF EXISTS db9;
+DROP DATABASE db10;
+DROP DATABASE db11;
+DROP DATABASE IF EXISTS db12;
+
+
+
+

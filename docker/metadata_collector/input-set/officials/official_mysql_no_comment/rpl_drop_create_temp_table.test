@@ -1,0 +1,505 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT.");
+
+
+SET @commands= 'configure';
+
+
+
+
+
+connection master;
+
+
+
+
+
+SET @commands= 'Drop-Temp-T-Temp';
+
+
+SET @commands= 'Drop-Temp-N-Temp';
+
+
+SET @commands= 'Drop-Temp-Xe-Temp';
+
+
+SET @commands= 'Drop-Temp-If-Xe-Temp';
+
+
+SET @commands= 'Drop-Temp-TXe-Temp';
+
+
+SET @commands= 'Drop-Temp-If-TXe-Temp';
+
+
+SET @commands= 'Drop-Temp-NXe-Temp';
+
+
+SET @commands= 'Drop-Temp-If-NXe-Temp';
+
+
+SET @commands= 'Drop-Temp-TN-Temp';
+
+
+SET @commands= 'Drop-Temp-TT-Temp';
+
+
+SET @commands= 'Drop-Temp-NN-Temp';
+
+
+
+
+
+
+SET @commands= 'B T Drop-Temp-T-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-T-Temp N Drop-Temp-T-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-N-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-N-Temp N Drop-Temp-N-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-Xe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-Xe-Temp N Drop-Temp-Xe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-If-Xe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-If-Xe-Temp N Drop-Temp-If-Xe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-TXe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-TXe-Temp N Drop-Temp-TXe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-If-TXe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-If-TXe-Temp N Drop-Temp-If-TXe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-NXe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-NXe-Temp N Drop-Temp-NXe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-If-NXe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-If-NXe-Temp N Drop-Temp-If-NXe-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-TN-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-TN-Temp N Drop-Temp-TN-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-TT-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-TT-Temp N Drop-Temp-TT-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-NN-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-NN-Temp N Drop-Temp-NN-Temp C';
+
+
+SET @commands= 'B T Drop-Temp-NN-Temp N Drop-Temp-NN-Temp Ne C';
+
+
+SET @commands= 'B T Drop-Temp-NN-Temp N Drop-Temp-NN-Temp Te C';
+
+
+SET @commands= 'B T Drop-Temp-NN-Temp N Drop-Temp-NN-Temp NeT-trig C';
+
+
+
+
+
+
+SET @commands= 'B T Drop-Temp-T-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-T-Temp N Drop-Temp-T-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-N-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-N-Temp N Drop-Temp-N-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-Xe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-Xe-Temp N Drop-Temp-Xe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-If-Xe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-If-Xe-Temp N Drop-Temp-If-Xe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-TXe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-TXe-Temp N Drop-Temp-TXe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-If-TXe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-If-TXe-Temp N Drop-Temp-If-TXe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-NXe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-NXe-Temp N Drop-Temp-NXe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-If-NXe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-If-NXe-Temp N Drop-Temp-If-NXe-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-TN-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-TN-Temp N Drop-Temp-TN-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-TT-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-TT-Temp N Drop-Temp-TT-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-NN-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-NN-Temp N Drop-Temp-NN-Temp R';
+
+
+SET @commands= 'B T Drop-Temp-NN-Temp N Drop-Temp-NN-Temp Ne R';
+
+
+SET @commands= 'B T Drop-Temp-NN-Temp N Drop-Temp-NN-Temp Te R';
+
+
+SET @commands= 'B T Drop-Temp-NN-Temp N Drop-Temp-NN-Temp NeT-trig R';
+
+
+
+
+
+connection master;
+
+
+
+
+
+SET @commands= 'Drop-T';
+
+
+SET @commands= 'Drop-N';
+
+
+SET @commands= 'Drop-Xe';
+
+
+SET @commands= 'Drop-If-Xe';
+
+
+SET @commands= 'Drop-TXe';
+
+
+SET @commands= 'Drop-If-TXe';
+
+
+SET @commands= 'Drop-NXe';
+
+
+SET @commands= 'Drop-If-NXe';
+
+
+SET @commands= 'Drop-TN';
+
+
+SET @commands= 'Drop-TT';
+
+
+SET @commands= 'Drop-NN';
+
+
+SET @commands= 'Drop-N-TN-Temp';
+
+
+SET @commands= 'Drop-TN-Temp';
+
+
+
+
+
+
+SET @commands= 'B T Drop-T';
+
+
+SET @commands= 'B T Drop-N';
+
+
+SET @commands= 'B T Drop-Xe';
+
+
+SET @commands= 'B T Drop-If-Xe';
+
+
+SET @commands= 'B T Drop-TXe';
+
+
+SET @commands= 'B T Drop-If-TXe';
+
+
+SET @commands= 'B T Drop-NXe';
+
+
+SET @commands= 'B T Drop-If-NXe';
+
+
+SET @commands= 'B T Drop-TN';
+
+
+SET @commands= 'B T Drop-TT';
+
+
+SET @commands= 'B T Drop-NN';
+
+
+SET @commands= 'B T Drop-N-TN-Temp';
+
+
+SET @commands= 'B T Drop-TN-Temp';
+
+
+
+
+
+connection master;
+
+
+
+
+
+SET @commands= 'Drop-Temp-N-Temp Create-N-Temp Drop-Temp-N-Temp Drop-Temp-N-Temp';
+
+
+SET @commands= 'Drop-Temp-T-Temp Create-T-Temp Drop-Temp-T-Temp Drop-Temp-T-Temp';
+
+
+
+
+
+
+SET @commands= 'B T Drop-Temp-N-Temp Create-N-Temp Drop-Temp-N-Temp Drop-Temp-N-Temp C';
+
+
+SET @commands= 'B Drop-Temp-T-Temp Create-T-Temp Drop-Temp-T-Temp Drop-Temp-T-Temp C';
+
+
+SET @commands= 'B Drop-Temp-T-Temp Create-T-Temp Drop-Temp-T-Temp Drop-Temp-T-Temp Ne C';
+
+
+SET @commands= 'B Drop-Temp-T-Temp Create-T-Temp Drop-Temp-T-Temp Drop-Temp-T-Temp Te C';
+
+
+SET @commands= 'B Drop-Temp-T-Temp Create-T-Temp Drop-Temp-T-Temp Drop-Temp-T-Temp NeT-trig C';
+
+
+
+
+
+
+SET @commands= 'B T Drop-Temp-N-Temp Create-N-Temp Drop-Temp-N-Temp Drop-Temp-N-Temp R';
+
+
+SET @commands= 'B Drop-Temp-T-Temp Create-T-Temp Drop-Temp-T-Temp Drop-Temp-T-Temp R';
+
+
+SET @commands= 'B Drop-Temp-T-Temp Create-T-Temp Drop-Temp-T-Temp Drop-Temp-T-Temp Ne R';
+
+
+SET @commands= 'B Drop-Temp-T-Temp Create-T-Temp Drop-Temp-T-Temp Drop-Temp-T-Temp Te R';
+
+
+SET @commands= 'B Drop-Temp-T-Temp Create-T-Temp Drop-Temp-T-Temp Drop-Temp-T-Temp NeT-trig R';
+
+
+
+
+
+connection master;
+
+
+
+
+
+SET @commands= 'B N N-Temp N-SELECT-N-Temp N-Temp C';
+
+
+SET @commands= 'B N N-Temp T-SELECT-N-Temp N-Temp C';
+
+
+SET @commands= 'B N N-Temp N-SELECT-T-Temp N-Temp C';
+
+
+SET @commands= 'B N N-Temp T-SELECT-T-Temp N-Temp C';
+
+
+SET @commands= 'B N N-Temp T-SELECT-T-Temp N-Temp Ne C';
+
+
+SET @commands= 'B N N-Temp T-SELECT-T-Temp N-Temp Te C';
+
+
+SET @commands= 'B N N-Temp T-SELECT-T-Temp N-Temp NeT-trig C';
+
+
+
+
+
+
+
+SET @commands= 'B N N-Temp N-SELECT-N-Temp N-Temp R';
+
+
+SET @commands= 'B N N-Temp T-SELECT-N-Temp N-Temp R';
+
+
+SET @commands= 'B N N-Temp N-SELECT-T-Temp N-Temp R';
+
+
+SET @commands= 'B N N-Temp T-SELECT-T-Temp N-Temp R';
+
+
+SET @commands= 'B N N-Temp T-SELECT-T-Temp N-Temp Ne R';
+
+
+SET @commands= 'B N N-Temp T-SELECT-T-Temp N-Temp Te R';
+
+
+SET @commands= 'B N N-Temp T-SELECT-T-Temp N-Temp NeT-trig R';
+
+
+
+
+
+connection master;
+sync_slave_with_master;
+
+let $MYSQLD_DATADIR= `SELECT @@datadir`;
+
+if (`select @@session.binlog_format != 'STATEMENT'`)
+{
+  
+  
+  
+}
+
+
+
+
+SET @commands= 'clean';
+

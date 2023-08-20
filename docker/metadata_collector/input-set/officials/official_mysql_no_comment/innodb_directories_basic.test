@@ -1,0 +1,20 @@
+
+
+
+
+select @@global.innodb_directories;
+
+select @@session.innodb_directories;
+show global variables like 'innodb_directories';
+show session variables like 'innodb_directories';
+
+select * from performance_schema.global_variables where variable_name='innodb_directories';
+select * from performance_schema.session_variables where variable_name='innodb_directories';
+
+
+
+
+set global innodb_directories='a;b;c';
+
+set session innodb_directories=1;
+

@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+
+ALTER TABLE query_rewrite.rewrite_rules DROP COLUMN pattern_digest;
+
+ALTER TABLE query_rewrite.rewrite_rules ENGINE = myisam;
+SELECT engine FROM information_schema.tables WHERE table_name = 'rewrite_rules';
+
+
+
+ALTER TABLE query_rewrite.rewrite_rules ENGINE = memory;
+SELECT engine FROM information_schema.tables WHERE table_name = 'rewrite_rules';
+
+
+
+

@@ -1,0 +1,98 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_max_undo_log_size);
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_max_undo_log_size=1073741824;
+
+SELECT COUNT(@@GLOBAL.innodb_max_undo_log_size);
+
+
+SET @@GLOBAL.innodb_max_undo_log_size=18446744073709551615;
+SELECT @@GLOBAL.innodb_max_undo_log_size;
+
+
+SET @@GLOBAL.innodb_max_undo_log_size=1073741824;
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_max_undo_log_size = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_max_undo_log_size';
+
+
+SELECT COUNT(@@GLOBAL.innodb_max_undo_log_size);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_max_undo_log_size';
+
+
+
+
+
+
+
+
+SELECT @@innodb_max_undo_log_size = @@GLOBAL.innodb_max_undo_log_size;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_max_undo_log_size);
+
+
+
+SELECT COUNT(@@local.innodb_max_undo_log_size);
+
+
+
+SELECT COUNT(@@SESSION.innodb_max_undo_log_size);
+
+
+SELECT COUNT(@@GLOBAL.innodb_max_undo_log_size);
+
+

@@ -1,0 +1,70 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @old_slave_rows_search_algorithms = @@global.slave_rows_search_algorithms;
+SET @@global.slave_rows_search_algorithms = 'INDEX_SCAN,TABLE_SCAN';
+
+
+
+SET @@session.binlog_row_image = 'MINIMAL';
+
+SET @@session.sql_log_bin = 0;
+CREATE TABLE t1 (a INT, b INT, PRIMARY KEY(b));
+SET @@session.sql_log_bin = 1;
+
+CREATE TABLE t1 (a INT, b INT NOT NULL, UNIQUE KEY(b), PRIMARY KEY(a));
+
+
+
+
+
+while ($i < $row_count) {
+  
+  
+}
+
+
+eval INSERT INTO t1 VALUES $rows;
+
+
+
+
+
+
+
+DELETE FROM t1 WHERE b != 0 ORDER BY b DESC;
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+SET @@global.slave_rows_search_algorithms = @old_slave_rows_search_algorithms;
+
+
+

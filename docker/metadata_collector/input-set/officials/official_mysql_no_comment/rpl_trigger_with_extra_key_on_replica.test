@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (f1 INT PRIMARY KEY) ENGINE=InnoDB;
+
+CREATE TABLE t2 (f1 INT) ENGINE=InnoDB;
+
+CREATE TABLE t3 (f1 TEXT);
+
+
+
+ALTER TABLE t2 ADD f2 INT NOT NULL AUTO_INCREMENT PRIMARY KEY AFTER f1;
+
+ALTER TABLE t3 ADD f2 INT NOT NULL AUTO_INCREMENT KEY AFTER f1;
+
+
+
+
+
+
+
+
+
+
+
+CREATE TRIGGER insert_trigger BEFORE INSERT ON t1
+FOR EACH ROW
+BEGIN
+INSERT INTO t2(f1) VALUES (1);
+INSERT INTO t2(f1) VALUES (2);
+END |
+
+
+
+CREATE FUNCTION multi_event_function() RETURNS INT BEGIN
+  INSERT INTO t3 VALUES (REPEAT('a', 300));
+  INSERT INTO t3 VALUES ('a');
+  RETURN 0;
+END|
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (99);
+
+SELECT multi_event_function();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP FUNCTION multi_event_function;
+DROP TRIGGER insert_trigger;
+DROP TABLE t1;
+DROP TABLE t2;
+DROP TABLE t3;
+
+
+

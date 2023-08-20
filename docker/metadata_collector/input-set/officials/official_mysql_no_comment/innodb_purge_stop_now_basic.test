@@ -1,0 +1,47 @@
+
+
+
+
+
+
+
+
+
+
+
+set global innodb_monitor_enable = purge_stop_count;
+set global innodb_monitor_enable = purge_resume_count;
+
+
+
+SELECT name, count
+  FROM information_schema.innodb_metrics
+  WHERE name = 'purge_stop_count' OR name = 'purge_resume_count';
+
+
+SET @orig = @@global.innodb_purge_run_now;
+SELECT @orig;
+
+
+SET GLOBAL innodb_purge_stop_now = ON;
+
+
+SELECT name, count
+  FROM information_schema.innodb_metrics
+  WHERE name = 'purge_stop_count' OR name = 'purge_resume_count';
+
+SET GLOBAL innodb_purge_run_now = ON;
+
+
+SELECT @@global.innodb_purge_run_now;
+
+
+SELECT name, count
+  FROM information_schema.innodb_metrics
+  WHERE name = 'purge_stop_count' OR name = 'purge_resume_count';
+
+
+set global innodb_monitor_disable = all;
+set global innodb_monitor_reset_all = all;
+
+

@@ -1,0 +1,130 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a varchar(50));
+
+BEGIN;
+INSERT INTO t1 VALUES ("1");
+
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+perl;
+  use strict;
+  my $outfile1 = $ENV{'FOUTFILE'} or die "OUTFILE not set";
+  my $outfile2 = $ENV{'SOUTFILE'} or die "OUTFILE not set";
+  open(FILE, "$outfile1") or die("Unable to open $outfile1: $!\n");
+
+  my $next_stmt;
+  my $insert_event;
+  my $commit_event;
+
+  
+
+  while (my $next_stmt = <FILE>)
+  {
+     chomp $next_stmt;
+     if ($next_stmt =~ /COMMIT/)
+     {
+       last;
+     }
+     $insert_event=$next_stmt;
+  }
+
+  $insert_event =~ s/.*([0-9][0-9]:[0-9][0-9]:[0-9][0-9]).*/\1/;
+
+  open(FILE, "$outfile2") or die("Unable to open $outfile2: $!\n");
+
+  my $next_stmt_slave;
+  my $insert_event_slave;
+
+  
+  
+
+  while (my $next_stmt_slave = <FILE>)
+  {
+    chomp $next_stmt_slave;
+    $insert_event_slave= $next_stmt_slave;
+    if ($next_stmt_slave =~ /BEGIN/)
+    {
+      last;
+    }
+  }
+
+  $insert_event_slave =~ s/.*([0-9][0-9]:[0-9][0-9]:[0-9][0-9]).*/\1/;
+
+  my $dir = $ENV{'MYSQLTEST_VARDIR'};
+  open (OUTPUT, ">$dir/tmp/tar.inc") ;
+  print OUTPUT "
+  print OUTPUT "
+  close (OUTPUT);
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_DELAY= 0;
+
+
+

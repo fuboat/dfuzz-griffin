@@ -1,0 +1,84 @@
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (a INT, PRIMARY KEY (a)) ENGINE=INNODB;
+
+
+
+
+
+
+FLUSH TABLE t;
+
+DELETE FROM mysql.innodb_index_stats WHERE table_name = 't';
+DELETE FROM mysql.innodb_table_stats WHERE table_name = 't';
+
+
+
+
+
+SELECT * FROM t;
+
+
+
+
+DROP TABLE t;
+
+
+
+CREATE TABLE t (a INT, PRIMARY KEY (a)) ENGINE=INNODB STATS_AUTO_RECALC=1;
+
+
+
+
+
+
+FLUSH TABLE t;
+
+DELETE FROM mysql.innodb_index_stats WHERE table_name = 't';
+DELETE FROM mysql.innodb_table_stats WHERE table_name = 't';
+
+
+
+
+
+SELECT * FROM t;
+
+
+
+
+DROP TABLE t;
+
+
+
+CREATE TABLE t (a INT, PRIMARY KEY (a)) ENGINE=INNODB STATS_AUTO_RECALC=0;
+
+
+
+
+
+
+FLUSH TABLE t;
+
+DELETE FROM mysql.innodb_index_stats WHERE table_name = 't';
+DELETE FROM mysql.innodb_table_stats WHERE table_name = 't';
+
+
+
+
+
+SELECT * FROM t;
+
+
+
+
+DROP TABLE t;

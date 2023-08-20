@@ -1,0 +1,45 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set @saved_slave_rows_search_algorithms= @@global.slave_rows_search_algorithms;
+SET GLOBAL slave_rows_search_algorithms= 'INDEX_SCAN,HASH_SCAN';
+
+
+CREATE TABLE t1 (f1 INT PRIMARY KEY AUTO_INCREMENT INVISIBLE,
+                 f2 INT INVISIBLE DEFAULT 5, f3 INT);
+SHOW CREATE TABLE t1;
+INSERT INTO t1 VALUES (10), (20);
+
+
+
+
+UPDATE t1 SET f2 = 10 WHERE f1 = 1;
+
+
+
+
+
+
+SHOW STATUS LIKE 'Replica_rows_last_search_algorithm_used';
+
+
+
+DROP TABLE t1;
+
+SET @@global.slave_rows_search_algorithms= @saved_slave_rows_search_algorithms;
+

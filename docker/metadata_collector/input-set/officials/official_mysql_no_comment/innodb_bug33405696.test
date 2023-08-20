@@ -1,0 +1,136 @@
+
+
+
+
+
+CREATE TABLE t1(id INT PRIMARY key, val VARCHAR(16000));
+
+
+INSERT INTO t1 (id,val) VALUES (0, "x");
+
+while($k < 10){
+  INSERT INTO t1 (id,val)
+  SELECT (SELECT MAX(id) FROM t1)+1000+id, "x" FROM t1;
+  
+}
+SELECT COUNT(*) FROM t1;
+
+
+
+
+
+
+CREATE FUNCTION lock_page_no (engine_lock_id CHAR(100))
+RETURNS CHAR(20) DETERMINISTIC
+RETURN SUBSTRING_INDEX(SUBSTRING_INDEX(engine_lock_id, ':', 3), ':', -1);
+
+BEGIN;
+SELECT * FROM t1 WHERE id=894000 FOR UPDATE;
+SELECT * FROM t1 WHERE id=895000 FOR UPDATE;
+
+
+SELECT lock_page_no(engine_lock_id)
+FROM performance_schema.data_locks
+WHERE LOCK_TYPE='RECORD' AND lock_data='894000'
+INTO @left;
+
+SELECT lock_page_no(engine_lock_id)
+FROM performance_schema.data_locks
+WHERE LOCK_TYPE='RECORD' AND lock_data='895000'
+INTO @right;
+COMMIT;
+
+
+
+
+
+CREATE FUNCTION lock_page_name (engine_lock_id CHAR(100))
+RETURNS CHAR(20) DETERMINISTIC
+RETURN CASE lock_page_no(engine_lock_id)
+  WHEN @left THEN "left"
+  WHEN @right THEN "right"
+  ELSE "other"
+END;
+
+
+
+
+SET GLOBAL innodb_purge_stop_now = ON;
+
+DELETE FROM t1 WHERE id = 894000;
+
+SET GLOBAL TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+BEGIN;
+
+SELECT * FROM t1 WHERE id=894000 FOR UPDATE;
+
+
+
+SELECT lock_page_name(engine_lock_id),lock_mode,lock_status,lock_data
+FROM performance_schema.data_locks WHERE LOCK_TYPE='RECORD';
+
+
+
+SET GLOBAL innodb_purge_run_now=ON;
+
+
+
+
+
+
+
+
+
+SELECT lock_page_name(engine_lock_id),lock_mode,lock_status,lock_data
+FROM performance_schema.data_locks WHERE LOCK_TYPE='RECORD';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 (id,val) VALUES (893007, REPEAT("x",2000));
+
+SELECT lock_page_name(engine_lock_id),lock_mode,lock_status,lock_data
+FROM performance_schema.data_locks WHERE LOCK_TYPE='RECORD';
+
+
+  SET @@SESSION.innodb_lock_wait_timeout = 1;
+  
+  
+  
+  BEGIN;
+  
+  INSERT INTO t1 (id,val) VALUES (894000, "x");
+  COMMIT;
+  
+  BEGIN; SELECT * FROM t1 WHERE id = 894000 FOR UPDATE; COMMIT;
+
+
+
+
+SELECT * FROM t1 WHERE id = 894000;
+
+
+
+SELECT lock_page_name(engine_lock_id),lock_mode,lock_status,lock_data
+FROM performance_schema.data_locks WHERE LOCK_TYPE='RECORD';
+COMMIT;
+
+
+
+DROP TABLE t1;
+SET GLOBAL TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+DROP FUNCTION lock_page_name;
+DROP FUNCTION lock_page_no;

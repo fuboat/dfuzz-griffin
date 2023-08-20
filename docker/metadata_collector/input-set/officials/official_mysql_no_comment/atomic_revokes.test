@@ -1,0 +1,336 @@
+
+
+
+
+
+
+
+
+
+
+CREATE USER userX, userY, userA;
+CREATE DATABASE db1;
+
+GRANT SUPER ON *.* TO userX, userA;
+GRANT SELECT ON db1.* TO userX, userA;
+GRANT PROXY ON userY TO userX, userA;
+
+
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+REVOKE SUPER ON *.* FROM useX, userZ;
+
+
+REVOKE SELECT ON db1.* FROM userX, userZ;
+
+
+REVOKE PROXY ON userY FROM userX, userZ;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+REVOKE SELECT ON db1.* FROM userY;
+
+
+REVOKE PROXY ON userX FROM userY;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+
+
+
+
+
+
+
+REVOKE SUPER ON *.* FROM userX, userA;
+
+
+
+
+
+REVOKE SELECT ON db1.* FROM userX, userA;
+
+
+
+
+
+REVOKE PROXY ON userY FROM userX, userA;
+
+
+
+
+
+SHOW GRANTS FOR userX;
+
+DROP USER userX, userY, userA;
+DROP DATABASE db1;
+
+
+
+
+
+
+
+CREATE USER userX, userY, userA;
+CREATE DATABASE db1;
+CREATE TABLE db1.table1(c1 int, c2 int, c3 int);
+
+GRANT SELECT ON db1.table1 TO userX, userA;
+GRANT INSERT(c1, c2) ON db1.table1 TO userX, userA;
+
+
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+REVOKE SELECT ON db1.table1 FROM userX, userZ;
+
+
+REVOKE INSERT(c1, c2) ON db1.table1 FROM userX, userZ;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+
+
+
+
+
+
+
+
+REVOKE SELECT ON db1.table1 FROM userX, userY;
+
+
+REVOKE INSERT(c1, c2) ON db1.table1 FROM userX, userY;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+
+
+
+
+
+
+
+REVOKE SELECT ON db1.table1 FROM userX, userA;
+
+
+
+
+
+REVOKE INSERT(c1, c2) ON db1.table1 FROM userX, userA;
+
+
+
+
+
+SHOW GRANTS FOR userX;
+
+DROP USER userX, userY, userA;
+DROP TABLE db1.table1;
+DROP DATABASE db1;
+
+
+
+
+
+
+
+
+CREATE USER userX, userY, userA;
+CREATE DATABASE db1;
+DELIMITER ||;
+CREATE PROCEDURE db1.proc1()
+BEGIN
+  SELECT 1234;
+END ||
+DELIMITER ;||
+
+GRANT EXECUTE ON PROCEDURE db1.proc1 to userX, userA;
+
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+REVOKE EXECUTE ON PROCEDURE db1.proc1 FROM userX, userZ;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+
+
+
+
+
+REVOKE EXECUTE ON PROCEDURE db1.proc1 FROM userX, userY;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+
+
+
+
+REVOKE EXECUTE ON PROCEDURE db1.proc1 FROM userX, userA;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+DROP USER userX, userY, userA;
+DROP PROCEDURE db1.proc1;
+DROP DATABASE db1;
+
+
+
+
+
+
+
+
+CREATE USER userX, userY, userA;
+CREATE ROLE roleA, roleB;
+GRANT roleA, roleB TO userX, userA;
+
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+REVOKE roleA, roleB FROM userX, userZ;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+
+
+
+
+REVOKE roleA, roleB FROM userX, userA;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+DROP USER userX, userY, userA;
+DROP ROLE roleA, roleB;
+
+
+
+
+
+
+
+
+CREATE USER userX, userY, userA;
+CREATE ROLE roleA, roleB;
+CREATE DATABASE db1;
+CREATE TABLE db1.table1(c1 int, c2 int, c3 int);
+DELIMITER ||;
+CREATE PROCEDURE db1.proc1()
+BEGIN
+  SELECT 1234;
+END ||
+DELIMITER ;||
+
+GRANT SUPER ON *.* TO userX, userA;
+GRANT SELECT ON db1.* TO userX, userA;
+GRANT PROXY ON userY TO userX, userA;
+GRANT SELECT ON db1.table1 TO userX, userA;
+GRANT INSERT(c1, c2) ON db1.table1 TO userX, userA;
+GRANT EXECUTE ON PROCEDURE db1.proc1 to userX, userA;
+GRANT roleA, roleB TO userX, userA;
+
+
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM userX, userZ;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+
+
+
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM userX, userA;
+
+
+SHOW GRANTS FOR userX;
+
+
+
+
+DROP USER userX, userY, userA;
+DROP ROLE roleA, roleB;
+DROP TABLE db1.table1;
+DROP PROCEDURE db1.proc1;
+DROP DATABASE db1;
+
+
+
+
+
+
+

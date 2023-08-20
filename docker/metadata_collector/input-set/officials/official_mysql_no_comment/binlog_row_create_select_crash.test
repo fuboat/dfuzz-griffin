@@ -1,0 +1,45 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION autocommit= 0;
+CREATE TABLE t1 AS SELECT 1 AS col1;
+
+
+
+DROP TABLE t1;
+
+
+RESET MASTER;
+SET SESSION DEBUG= '+d,mysql_lock_tables_kill_query';
+
+CREATE TABLE t2 AS SELECT 1 AS col1;
+SET SESSION DEBUG= '-d,mysql_lock_tables_kill_query';
+
+
+
+
+SET SESSION autocommit= 1;

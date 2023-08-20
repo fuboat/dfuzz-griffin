@@ -1,0 +1,122 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (i INT PRIMARY KEY);
+INSERT INTO t1 VALUES(1);
+
+
+
+
+
+
+
+SET SESSION sql_log_bin=0;
+call mtr.add_suppression("You need to use 
+SET SESSION sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set sql_log_bin=0;
+call mtr.add_suppression("\\[ERROR\\] \\[MY-[^]]*\\] \\[Repl\\] Plugin group_replication reported: 'Binlog must be enabled for Group Replication'");
+call mtr.add_suppression("You need to use 
+set sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+DROP TABLE t1;
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+

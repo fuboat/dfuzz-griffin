@@ -1,0 +1,197 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_auto_increment_increment = @@global.auto_increment_increment;
+SET @session_auto_increment_increment = @@session.auto_increment_increment;
+SET @global_auto_increment_offset = @@global.auto_increment_offset;
+SET @session_auto_increment_offset = @@session.auto_increment_offset;
+
+
+drop table if exists t1;
+
+
+
+
+
+
+
+CREATE TABLE t1
+(
+id INT NOT NULL auto_increment,
+PRIMARY KEY (id),
+name VARCHAR(30)
+);
+
+
+
+
+
+
+
+SET @@auto_increment_increment = 10;
+SET @@auto_increment_offset = 5;
+
+
+
+
+
+
+
+
+
+INSERT into t1(name) values('Record_1');	
+SELECT * from t1;
+INSERT into t1(name) values('Record_2');	
+SELECT * from t1;
+
+
+SET @@auto_increment_offset = 24;
+SELECT @@auto_increment_offset;
+INSERT into t1(name) values('Record_3');	
+SELECT * from t1;
+INSERT into t1(name) values('Record_4');	
+SELECT * from t1;
+
+
+
+
+
+
+
+
+ 
+SET @@global.auto_increment_increment = 15;
+SET @@global.auto_increment_offset = 36;
+
+
+CONNECT (test_con1,localhost,root,,);
+CONNECTION test_con1;
+
+
+SELECT @@global.auto_increment_offset = 36;
+SELECT @@session.auto_increment_offset = 36;
+
+
+INSERT into t1(name) values('Record_5');
+INSERT into t1(name) values('Record_6');
+SELECT * from t1;
+
+
+SET @@session.auto_increment_offset = 54;
+INSERT into t1(name) values('Record_7');
+INSERT into t1(name) values('Record_8');
+SELECT * from t1;
+
+
+
+
+
+
+
+
+
+SET @@session.auto_increment_offset = 5;
+INSERT into t1(name) values('Record_9');
+INSERT into t1(name) values('Record_10');
+INSERT into t1(name) values('Record_11');
+INSERT into t1(name) values('Record_12');
+SELECT * from t1;
+
+
+
+
+
+
+
+
+
+
+SET @@auto_increment_offset = 140;
+SET @@auto_increment_increment = 10;
+
+INSERT into t1(name) values('Record_13');
+INSERT into t1(name) values('Record_14');
+SELECT * from t1;
+
+
+
+
+
+
+
+ALTER table t1 modify id SMALLINT NOT NULL auto_increment;
+INSERT into t1(name) values('Record_15');
+INSERT into t1(name) values('Record_16');
+SELECT * from t1;
+
+
+ALTER table t1 modify id BIGINT NOT NULL auto_increment;
+INSERT into t1(name) values('Record_17');
+INSERT into t1(name) values('Record_18');
+SELECT * from t1;
+
+
+
+
+
+
+
+SET @@auto_increment_offset = -10;
+SELECT @@auto_increment_offset = -10;
+INSERT into t1(name) values('Record_17');	
+INSERT into t1(name) values('Record_18');	
+SELECT * from t1;
+
+
+SET @@auto_increment_offset = 65536;
+SELECT @@auto_increment_offset;
+INSERT into t1(name) values('Record_17');	
+INSERT into t1(name) values('Record_18');	
+INSERT into t1(name) values('Record_19');	
+INSERT into t1(name) values('Record_20');	
+SELECT * from t1;
+
+
+
+
+
+
+
+
+
+DROP table if exists t1;
+
+
+DISCONNECT test_con1;
+
+
+connection default;
+
+
+SET @@global.auto_increment_increment = @global_auto_increment_increment;
+SET @@session.auto_increment_increment = @session_auto_increment_increment;
+SET @@global.auto_increment_offset = @global_auto_increment_offset;
+SET @@session.auto_increment_offset = @session_auto_increment_offset;

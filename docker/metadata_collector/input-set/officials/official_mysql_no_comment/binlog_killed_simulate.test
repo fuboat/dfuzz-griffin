@@ -1,0 +1,75 @@
+
+
+
+
+
+
+
+
+
+
+drop table if exists t1,t2;
+
+
+
+
+
+
+create table t1  (a int) engine=MyISAM;
+insert into t1 set a=1;
+reset master;
+
+update t1 set a=2 ;
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+
+eval select
+(@a:=load_file("$MYSQLTEST_VARDIR/tmp/binlog_killed_bug27571.binlog"))
+is not null AS Loaded;
+
+let $error_code= `select @a like "%
+eval select $error_code ;
+
+
+remove_file $MYSQLTEST_VARDIR/tmp/binlog_killed_bug27571.binlog;
+
+
+
+
+
+
+
+create table t2 (a int, b int) ENGINE=MyISAM;
+reset master;
+
+load data infile '../../std_data/rpl_loaddata.dat' into table t2 ;
+
+
+
+
+source include/show_binlog_events.inc;
+
+
+
+
+
+
+eval select
+(@a:=load_file("$MYSQLTEST_VARDIR/tmp/binlog_killed_bug27571.binlog"))
+is not null AS Loaded;
+
+let $error_code= `select @a like "%
+eval select $error_code ;
+
+
+remove_file $MYSQLTEST_VARDIR/tmp/binlog_killed_bug27571.binlog;
+
+
+
+
+drop table t1,t2;
+
+

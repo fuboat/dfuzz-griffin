@@ -1,0 +1,389 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TRUNCATE TABLE performance_schema.events_statements_summary_by_digest;
+SELECT 1;
+SELECT SCHEMA_NAME, DIGEST_TEXT, COUNT_STAR from performance_schema.events_statements_summary_by_digest ORDER BY DIGEST;
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "test"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "{\"_id\": \"one\"}"
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  data_model: DOCUMENT
+  collection { name: 'test' schema: 'xtest'}
+  row{
+    field{
+      type: LITERAL literal {
+        type: V_OCTETS v_octets {
+          value:'{"_id": "two"}'
+          content_type:2
+        }
+      }
+    }
+  }
+  upsert: true
+}
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "test"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_STRING
+          v_string {value:"one"}
+        }
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "key"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "val"
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.CreateView {
+  collection { name: "test_view" schema: "xtest" }
+  stmt: {
+    collection { name: "test" schema: "xtest" }
+    projection {
+      alias: "id"
+      source { type: IDENT identifier { name: "_id" } }
+    }
+    data_model: DOCUMENT
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.ModifyView {
+  collection { name: "test_view" schema: "xtest" }
+  stmt: {
+    collection { name: "test" schema: "xtest"}
+    projection {
+      alias: "id"
+      source { type: IDENT identifier { name: "_id" } }
+    }
+    data_model: DOCUMENT
+  }
+}
+
+
+
+
+
+Mysqlx.Crud.DropView {
+  collection { name: "test_view" schema: "xtest" }
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "test"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "test"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  locking: SHARED_LOCK
+}
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "test"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  locking: EXCLUSIVE_LOCK
+}
+
+
+
+
+
+Mysqlx.Crud.Delete {
+  collection { name: "test" schema: "xtest"}
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL literal { type: V_STRING v_string { value: "one" } }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin create_collection	{"schema": "xtest", "name": "test3", "options": {
+  "validation": {
+    "level": "STRICT",
+    "schema": {
+      "type": "object", "properties": {
+        "value": {"type": "number", "minimum": 0, "maximum": 10}
+      },
+      "required": ["value"]
+    }
+  }
+}};
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "test3"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: "{\"_id\": \"one\", \"value\": 100}"
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create user unpriv@localhost;
+set password for unpriv@localhost = 'x';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT 1/0"
+}
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "SELECT 1/0"
+}
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+
+
+

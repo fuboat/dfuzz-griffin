@@ -1,0 +1,148 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+disable_query_log;
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+enable_query_log;
+
+
+
+drop tables if exists t1, t2;
+drop view if exists v1;
+
+
+
+
+connect (master2,127.0.0.1,root,,test,$MASTER_MYPORT,);
+
+
+connection master;
+create table t1 (i int);
+create table t2 (i int);
+create view v1 as select * from t1;
+
+
+
+
+select get_lock("lock_bg25144", 1);
+
+
+connection master1;
+
+
+
+connection master2;
+let $wait_condition=
+  select count(*) = 1 from information_schema.processlist
+  where state = "User lock" and info like "insert into v1 %lock_bg25144%";
+
+
+
+
+connection master;
+let $wait_condition=
+  select count(*) = 1 from information_schema.processlist
+  where state = "Waiting for table metadata lock" and info = "drop view v1";
+
+
+select release_lock("lock_bg25144");
+
+
+connection master1;
+
+
+
+select release_lock("lock_bg25144");
+
+
+connection master2;
+
+
+
+connection master;
+
+select * from t1;
+
+
+
+
+select * from t1;
+
+
+connection master;
+
+
+create view v1 as select * from t1;
+
+select get_lock("lock_bg25144", 1);
+
+
+connection master1;
+
+
+
+connection master2;
+let $wait_condition=
+  select count(*) = 1 from information_schema.processlist
+  where state = "User lock" and info like "insert into v1 %lock_bg25144%";
+
+
+
+
+connection master;
+let $wait_condition=
+  select count(*) = 1 from information_schema.processlist
+  where state = "Waiting for table metadata lock" and
+  info = "alter view v1 as select * from t2";
+
+
+select release_lock("lock_bg25144");
+
+
+connection master1;
+
+
+
+select release_lock("lock_bg25144");
+
+
+connection master2;
+
+
+
+connection master;
+
+
+select * from t1;
+select * from t2;
+
+
+
+
+
+select * from t1;
+select * from t2;
+
+
+connection master;
+drop table t1, t2;
+drop view v1;
+
+
+

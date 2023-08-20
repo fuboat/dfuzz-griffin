@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+let $table = "events_stages_current";
+let $key_group = 1;
+let $target_event_name = stage/sql/executing;
+
+
+
+
+truncate table performance_schema.events_stages_current;
+
+
+
+
+
+
+let $get_target_data= SELECT THREAD_ID, EVENT_NAME INTO @target_thread_id, @target_event_name FROM performance_schema.events_stages_current LIMIT 1;
+eval $get_target_data;
+let $target_thread_id = `SELECT @target_thread_id`;
+let $target_event_name = `SELECT @target_event_name`;
+
+
+
+
+
+
+
+
+

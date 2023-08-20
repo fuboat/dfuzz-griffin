@@ -1,0 +1,175 @@
+
+
+
+
+
+
+
+
+
+
+
+set @@GLOBAL.ndb_replica_batch_size = -1;
+show variables like 'ndb_replica_batch_size';
+
+
+set @@GLOBAL.ndb_replica_batch_size = 2147483649;
+show variables like 'ndb_replica_batch_size';
+
+
+
+set @@SESSION.ndb_replica_batch_size = 32768;
+
+set @@GLOBAL.ndb_replica_batch_size = DEFAULT;
+show variables like 'ndb_replica_batch_size';
+
+
+
+
+
+
+
+
+
+
+set @@GLOBAL.ndb_replica_batch_size = 32768;
+set global replica_allow_batching=ON;
+
+
+
+create table t1 (a int primary key, b varchar(7000))
+  engine=ndb;
+create table t2 (a int primary key, b varchar(7000))
+  engine=ndb;
+create table t3 (a int primary key, b varchar(7000))
+  engine=ndb;
+create table t4 (a int primary key, b varchar(7000))
+  engine=ndb;
+
+
+
+
+
+
+
+
+
+
+
+
+
+begin;
+  insert into t1 values (1, repeat("B", 7000));
+  insert into t2 values (2, repeat("A", 7000));
+  insert into t2 values (3, repeat("T", 7000));
+  insert into t3 values (4, repeat("C", 7000));
+  insert into t4 values (5, repeat("H", 7000));
+  insert into t1 values (6, repeat("B", 7000));
+  insert into t2 values (7, repeat("A", 7000));
+  insert into t2 values (8, repeat("T", 7000));
+  insert into t3 values (9, repeat("C", 7000));
+  insert into t4 values (0, repeat("H", 7000));
+  update t1 set b = repeat('S', 7000);
+  update t2 set b = repeat('I', 7000);
+  update t3 set b = repeat('Z', 7000);
+  update t4 set b = repeat('E', 7000);
+  delete from t1 where a = 1;
+  delete from t4 where a in (5,0);
+commit;
+
+
+
+
+
+
+
+
+
+
+SET @start_exec_count = @init_wait_exec_complete_count_slave;
+SET @start_pk_op_count = @init_pk_op_count_slave;
+
+
+
+
+
+SET @low_batch_exec_count = @init_wait_exec_complete_count_slave - @start_exec_count;
+SET @low_batch_pk_op_count = @init_pk_op_count_slave - @start_pk_op_count;
+
+
+
+delete from t1;
+delete from t2;
+delete from t3;
+delete from t4;
+
+
+
+
+
+
+
+
+
+set @@GLOBAL.ndb_replica_batch_size = DEFAULT;
+
+
+
+
+begin;
+  insert into t1 values (1, repeat("B", 7000));
+  insert into t2 values (2, repeat("A", 7000));
+  insert into t2 values (3, repeat("T", 7000));
+  insert into t3 values (4, repeat("C", 7000));
+  insert into t4 values (5, repeat("H", 7000));
+  insert into t1 values (6, repeat("B", 7000));
+  insert into t2 values (7, repeat("A", 7000));
+  insert into t2 values (8, repeat("T", 7000));
+  insert into t3 values (9, repeat("C", 7000));
+  insert into t4 values (0, repeat("H", 7000));
+  update t1 set b = repeat('S', 7000);
+  update t2 set b = repeat('I', 7000);
+  update t3 set b = repeat('Z', 7000);
+  update t4 set b = repeat('E', 7000);
+  delete from t1 where a = 1;
+  delete from t4 where a in (5,0);
+commit;
+
+
+
+
+
+SET @large_batch_start_exec_count = @init_wait_exec_complete_count_slave;
+SET @large_batch_start_pk_op_count = @init_pk_op_count_slave;
+
+
+
+
+
+SET @large_batch_exec_count = @init_wait_exec_complete_count_slave - @large_batch_start_exec_count;
+SET @large_batch_pk_op_count = @init_pk_op_count_slave - @large_batch_start_pk_op_count;
+
+
+
+
+
+SELECT @large_batch_exec_count < @low_batch_exec_count AS 'Large batch size execute calls are less';
+SELECT @large_batch_pk_op_count < @low_batch_pk_op_count AS 'Large batch size PK ops are less';
+SELECT @low_batch_exec_count / @large_batch_exec_count >= 4 AS 'Factor of >=4 for large batch execute calls';
+SELECT @low_batch_pk_op_count / @large_batch_pk_op_count > 1 AS 'Factor of > 1 for large batch PK op';
+
+
+
+set global ndb_replica_batch_size = DEFAULT;
+set global replica_allow_batching = DEFAULT;
+drop table t1;
+drop table t2;
+drop table t3;
+drop table t4;
+
+
+
+set global ndb_replica_batch_size = DEFAULT;
+set global replica_allow_batching = DEFAULT;
+
+

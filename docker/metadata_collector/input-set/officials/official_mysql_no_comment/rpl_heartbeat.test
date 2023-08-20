@@ -1,0 +1,382 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set @restore_replica_net_timeout= @@global.replica_net_timeout;
+set @@global.replica_net_timeout= 10;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1',SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root';
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1',SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root', SOURCE_HEARTBEAT_PERIOD= 4294968;
+
+
+
+
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1',SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root', SOURCE_HEARTBEAT_PERIOD= 0.0009999;
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1',SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root', SOURCE_HEARTBEAT_PERIOD= 4294967;
+
+
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1',SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root', SOURCE_HEARTBEAT_PERIOD= 0.001;
+
+
+reset slave;
+
+
+
+
+set @@global.replica_net_timeout= 5;
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1',SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root', SOURCE_HEARTBEAT_PERIOD= 5.001;
+
+
+reset slave;
+
+
+
+
+set @@global.replica_net_timeout= 5;
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1',SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root', SOURCE_HEARTBEAT_PERIOD= 4;
+
+set @@global.replica_net_timeout= 3 ;
+
+reset slave;
+
+
+
+
+
+
+
+
+drop table if exists t1;
+
+
+
+
+
+
+
+
+
+
+
+
+set @@global.replica_net_timeout= 10;
+
+
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1',SOURCE_PORT=$MASTER_MYPORT, SOURCE_USER='root', SOURCE_HEARTBEAT_PERIOD= 0.5;
+
+
+start slave;
+
+
+
+create table t1 (f1 int);
+
+
+
+let $slave_param= Relay_Log_File;
+let $slave_param_value= query_get_value(SHOW SLAVE STATUS, Relay_Log_File, 1);
+
+
+
+
+
+
+sleep 15;
+
+
+source include/check_slave_param.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table t1;
+
+
+set @@global.replica_net_timeout= @restore_replica_net_timeout;
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HEARTBEAT_PERIOD= 10;
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_RETRY_COUNT= 3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET SLAVE;
+RESET MASTER;
+
+
+if (`SELECT @@GLOBAL.gtid_mode = 'ON'`)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST= 'localhost', SOURCE_PORT= $MASTER_MYPORT;
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HEARTBEAT_PERIOD = 10;
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST= '127.0.0.1';
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HEARTBEAT_PERIOD = 10;
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_PORT= $MASTER_MYPORT;
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_HOST= '127.0.0.1', SOURCE_PORT= $MASTER_MYPORT;
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+RESET SLAVE ALL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+

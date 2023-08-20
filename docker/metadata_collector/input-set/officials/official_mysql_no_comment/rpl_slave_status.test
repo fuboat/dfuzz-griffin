@@ -1,0 +1,225 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+CREATE USER rpluser_with_length_32_123456789@127.0.0.1 IDENTIFIED BY 'rpl';
+
+CREATE USER rpluser_with_length_32_1234567890@127.0.0.1 IDENTIFIED BY 'rpl';
+GRANT REPLICATION SLAVE ON *.* TO rpluser_with_length_32_123456789@127.0.0.1;
+
+
+
+source include/stop_slave.inc;
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER='rpluser_with_length_32_123456789',
+SOURCE_PASSWORD='rpl', GET_SOURCE_PUBLIC_KEY = 1, SOURCE_SSL = 1;
+source include/start_slave.inc;
+
+
+
+connection master;
+CREATE TABLE t1 (n INT);
+INSERT INTO t1 VALUES (1);
+
+
+SELECT * FROM t1;
+
+
+
+connection master;
+DROP USER rpluser_with_length_32_123456789@127.0.0.1;
+FLUSH PRIVILEGES;
+
+
+
+
+
+
+source include/stop_slave.inc;
+START SLAVE;
+source include/wait_for_slave_sql_to_start.inc;
+
+source include/wait_for_slave_io_to_stop.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER rpluser_plain@127.0.0.1 IDENTIFIED BY 'rpl';
+GRANT REPLICATION SLAVE ON *.* TO rpluser_plain@127.0.0.1;
+
+
+
+source include/stop_slave.inc;
+CHANGE REPLICATION SOURCE TO SOURCE_USER='rpluser_plain', SOURCE_PASSWORD='rpl', SOURCE_SSL = 0, GET_SOURCE_PUBLIC_KEY = 1;
+source include/start_slave.inc;
+
+
+
+DROP USER rpluser_plain@127.0.0.1;
+FLUSH PRIVILEGES;
+
+
+
+source include/stop_slave.inc;
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER = 'root', SOURCE_PASSWORD = '', SOURCE_SSL = 0;
+
+
+
+
+
+
+
+connection master;
+CREATE USER u1_caching_sha2_password@127.0.0.1 IDENTIFIED WITH
+'caching_sha2_password' BY 'pwd';
+GRANT all ON *.* TO u1_caching_sha2_password@127.0.0.1;
+
+
+
+source include/stop_slave.inc;
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER='u1_caching_sha2_password', SOURCE_PASSWORD='pwd', SOURCE_SSL=0, GET_SOURCE_PUBLIC_KEY = 1;
+source include/start_slave.inc;
+
+
+
+
+
+connection master;
+CREATE USER u2 IDENTIFIED WITH 'caching_sha2_password' BY 'pwd_u2';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+FLUSH PRIVILEGES;
+
+
+
+
+
+
+
+
+
+connection slave;
+source include/stop_slave.inc;
+
+
+
+
+source include/start_slave.inc;
+
+
+
+
+
+connection master;
+CREATE USER u3 IDENTIFIED WITH 'caching_sha2_password' BY 'pwd_u3';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+FLUSH PRIVILEGES;
+
+
+
+
+
+
+
+
+
+
+source include/stop_slave.inc;
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER = 'root', SOURCE_PASSWORD = '', SOURCE_SSL = 0;
+
+
+
+
+
+connection master;
+DROP TABLE t1;
+DROP USER u1_caching_sha2_password@127.0.0.1;
+DROP USER u2, u3;
+
+
+

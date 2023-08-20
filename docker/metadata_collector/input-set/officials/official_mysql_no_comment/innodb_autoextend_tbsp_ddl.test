@@ -1,0 +1,266 @@
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* InnoDB: Size of tablespace myspace is more than the maximum size allowed.");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* The table 'tsp' is full");
+
+
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace1.ibd' AUTOEXTEND_SIZE 48K;
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace1.ibd' AUTOEXTEND_SIZE 5G;
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace1.ibd' AUTOEXTEND_SIZE 5M;
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace1.ibd' AUTOEXTEND_SIZE=8M;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'myspace';
+
+
+
+ALTER TABLESPACE myspace AUTOEXTEND_SIZE 2M;
+
+
+ALTER TABLESPACE myspace AUTOEXTEND_SIZE 5G;
+
+ALTER TABLESPACE myspace AUTOEXTEND_SIZE=4M;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'myspace';
+
+
+
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'myspace';
+
+DROP TABLESPACE myspace;
+
+
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace.ibd' AUTOEXTEND_SIZE 5000000;
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace.ibd' AUTOEXTEND_SIZE 4194304;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'myspace';
+
+DROP TABLESPACE myspace;
+
+
+CREATE TABLESPACE myspace AUTOEXTEND_SIZE 4M;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'myspace';
+
+ALTER TABLESPACE myspace AUTOEXTEND_SIZE 0;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'myspace';
+DROP TABLESPACE myspace;
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace1.ibd';
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'myspace';
+
+ALTER TABLESPACE myspace AUTOEXTEND_SIZE=4M;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'myspace';
+
+ALTER TABLESPACE myspace AUTOEXTEND_SIZE 0;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'myspace';
+
+DROP TABLESPACE myspace;
+
+
+
+CREATE TABLE mytable(c1 INT);
+
+ALTER TABLESPACE test.mytable AUTOEXTEND_SIZE=1M;
+DROP TABLE mytable;
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace.ibd';
+
+CREATE TABLE mytable (c1 INT) TABLESPACE myspace AUTOEXTEND_SIZE 4M;
+
+CREATE TABLE mytable (c1 INT) TABLESPACE myspace AUTOEXTEND_SIZE=1M;
+
+CREATE TABLE mytable (c1 INT) TABLESPACE myspace;
+SHOW CREATE TABLE mytable;
+
+
+ALTER TABLE mytable AUTOEXTEND_SIZE 8M;
+
+SHOW CREATE TABLE mytable;
+
+DROP TABLE mytable;
+
+DROP TABLESPACE myspace;
+
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace.ibd' AUTOEXTEND_SIZE 4M;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%myspace%';
+
+CREATE TABLE tsp(c1 INT, c2 TEXT) TABLESPACE myspace;
+
+DELIMITER |;
+CREATE PROCEDURE bulk_insert()
+BEGIN
+  DECLARE i INT DEFAULT 1;
+  WHILE i < 10000 DO
+    INSERT INTO tsp VALUE(i, repeat('aaaaaa', 10000));
+    COMMIT;
+    SET i = i + 1;
+  END WHILE;
+END
+|
+DELIMITER ;|
+
+
+
+
+call bulk_insert();
+
+SELECT COUNT(*) FROM tsp;
+
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%myspace%';
+
+DROP TABLE tsp;
+
+DROP TABLESPACE myspace;
+
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace.ibd' AUTOEXTEND_SIZE 8M;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%myspace%';
+
+CREATE TABLE tsp(c1 int) AUTOEXTEND_SIZE 4m;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsp%';
+
+ALTER TABLE tsp TABLESPACE myspace;
+
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsp%' OR NAME LIKE '%myspace%';
+
+
+ALTER TABLE tsp TABLESPACE innodb_file_per_table;
+
+
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsp%' OR NAME LIKE '%myspace%';
+
+DROP TABLE tsp;
+
+DROP TABLESPACE myspace;
+
+DROP PROCEDURE bulk_insert;
+
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace.ibd' AUTOEXTEND_SIZE 64m;
+CREATE TABLE tsp(c1 int, c2 text) AUTOEXTEND_SIZE 4m;
+INSERT INTO tsp VALUES (1, repeat('aaaaaa', 10000));
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsp%' OR NAME LIKE '%myspace%';
+SHOW CREATE TABLE tsp;
+
+
+
+
+
+
+ALTER TABLE tsp TABLESPACE myspace AUTOEXTEND_SIZE 32m;
+
+
+ALTER TABLE tsp ADD COLUMN c3 INT, TABLESPACE myspace, AUTOEXTEND_SIZE 32m;
+
+ALTER TABLE tsp TABLESPACE myspace;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsp%' OR NAME LIKE '%myspace%';
+SHOW CREATE TABLE tsp;
+SELECT COUNT(*) FROM tsp;
+
+
+CREATE TABLESPACE myspace1 ADD DATAFILE 'myspace1.ibd' AUTOEXTEND_SIZE 4m;
+
+
+ALTER TABLE tsp TABLESPACE myspace1, AUTOEXTEND_SIZE 16M;
+
+ALTER TABLE tsp TABLESPACE myspace1;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsp%' OR NAME LIKE '%myspace%';
+SHOW CREATE TABLE tsp;
+SELECT COUNT(*) FROM tsp;
+
+
+
+ALTER TABLE tsp TABLESPACE innodb_system, AUTOEXTEND_SIZE 4m;
+
+ALTER TABLE tsp TABLESPACE innodb_system;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsp%' OR NAME LIKE '%myspace%' OR NAME LIKE '%innodb_system%';
+SHOW CREATE TABLE tsp;
+SELECT COUNT(*) FROM tsp;
+
+
+ALTER TABLE tsp TABLESPACE innodb_file_per_table, AUTOEXTEND_SIZE 8m;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+  WHERE NAME LIKE '%tsp%' OR NAME LIKE '%myspace%';
+SHOW CREATE TABLE tsp;
+SELECT COUNT(*) FROM tsp;
+
+DROP TABLE tsp;
+DROP TABLESPACE myspace1;
+DROP TABLESPACE myspace;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_file_per_table=0;
+
+
+CREATE TABLE tsystem(c1 INT) ENGINE=InnoDB AUTOEXTEND_SIZE 4M;
+
+SET GLOBAL innodb_file_per_table=1;
+
+
+
+SELECT NAME, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'mysql';
+
+ALTER TABLESPACE mysql AUTOEXTEND_SIZE 4M;
+SELECT NAME, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'mysql';
+
+ALTER TABLESPACE mysql AUTOEXTEND_SIZE 0;
+SELECT NAME, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME = 'mysql';
+
+
+
+
+CREATE UNDO TABLESPACE undotest ADD DATAFILE 'undotest.ibu' AUTOEXTEND_SIZE 4M;
+
+
+ALTER TABLESPACE innodb_undo_001 AUTOEXTEND_SIZE 4M;
+
+
+ALTER TABLESPACE innodb_temporary AUTOEXTEND_SIZE 4M;

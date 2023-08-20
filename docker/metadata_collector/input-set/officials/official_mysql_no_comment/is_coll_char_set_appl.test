@@ -1,0 +1,109 @@
+
+
+
+
+
+
+
+
+
+
+
+
+let $is_table = COLLATION_CHARACTER_SET_APPLICABILITY;
+
+
+eval SHOW TABLES FROM information_schema LIKE '$is_table';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval DESCRIBE          information_schema.$is_table;
+eval SHOW CREATE TABLE information_schema.$is_table;
+eval SHOW COLUMNS FROM information_schema.$is_table;
+
+
+
+
+
+
+
+echo 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+
+CREATE DATABASE db_datadict;
+
+
+INSERT INTO information_schema.collation_character_set_applicability
+SELECT * FROM information_schema.collation_character_set_applicability;
+
+
+UPDATE information_schema.collation_character_set_applicability
+SET collation_name = 'big6_chinese_ci' WHERE character_set_name = 'big6';
+
+UPDATE information_schema.collation_character_set_applicability
+SET character_set_name = 't_4711';
+
+
+DELETE FROM information_schema.collation_character_set_applicability;
+
+TRUNCATE information_schema.collation_character_set_applicability;
+
+
+CREATE INDEX my_idx
+ON information_schema.collation_character_set_applicability(collation_name);
+
+
+ALTER TABLE information_schema.collation_character_set_applicability ADD f1 INT;
+
+
+DROP TABLE information_schema.collation_character_set_applicability;
+
+
+ALTER TABLE information_schema.collation_character_set_applicability
+RENAME db_datadict.collation_character_set_applicability;
+
+ALTER TABLE information_schema.collation_character_set_applicability
+RENAME information_schema.xcollation_character_set_applicability;
+
+
+DROP DATABASE db_datadict;
+

@@ -1,0 +1,19 @@
+
+
+
+CREATE TABLE t1 (c1 VARCHAR(50));
+INSERT INTO t1 VALUES ("one"),("two"),("three"),("four"),("five");
+SHOW VARIABLES LIKE 'secure_file_priv';
+
+
+
+
+
+DELETE FROM t1;
+
+SELECT * FROM t1;
+
+
+remove_file $PROTECTED_FILE;
+DROP TABLE t1;
+

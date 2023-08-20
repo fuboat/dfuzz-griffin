@@ -1,0 +1,569 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("There are per-channel replication filter.s. configured for channel '' which does not exist. The filter.s. have been discarded.");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT CHANNEL_NAME, FILTER_NAME, FILTER_RULE, CONFIGURED_BY, COUNTER FROM performance_schema.replication_applier_filters;
+
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=(dbx);
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=(dbx) FOR CHANNEL 'channel_1';
+
+SELECT CHANNEL_NAME, FILTER_NAME, FILTER_RULE, CONFIGURED_BY, COUNTER FROM performance_schema.replication_applier_filters;
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=(db1) FOR CHANNEL 'channel_1';
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE=('db%.t1%') FOR CHANNEL 'channel_1';
+CHANGE REPLICATION FILTER REPLICATE_IGNORE_DB=(db33) FOR CHANNEL 'channel_3';
+CHANGE REPLICATION FILTER REPLICATE_WILD_IGNORE_TABLE=('db%.t1%') FOR CHANNEL 'channel_3';
+CHANGE REPLICATION FILTER REPLICATE_REWRITE_DB=((db4,db44)) FOR CHANNEL 'channel_4';
+CHANGE REPLICATION FILTER REPLICATE_DO_TABLE=(db5.t1) FOR CHANNEL 'channel_5';
+CHANGE REPLICATION FILTER REPLICATE_IGNORE_TABLE=(db6.t1) FOR CHANNEL 'channel_6';
+
+SELECT CHANNEL_NAME, FILTER_NAME, FILTER_RULE, CONFIGURED_BY, COUNTER FROM performance_schema.replication_applier_filters;
+
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+CREATE DATABASE db11;
+CREATE DATABASE db111;
+USE db1;
+CREATE TABLE db1.t1 (c1 int);
+INSERT INTO db1.t1 VALUES (1);
+CREATE TABLE db1.t11 (c1 int);
+INSERT INTO db1.t11 VALUES (1);
+
+CREATE TABLE db1.t2 (c1 int);
+INSERT INTO db1.t2 VALUES (1);
+
+
+
+
+
+
+CREATE DATABASE db3;
+CREATE DATABASE db33;
+CREATE DATABASE db333;
+USE db3;
+CREATE TABLE db3.t1 (c1 int);
+INSERT INTO db3.t1 VALUES (1);
+CREATE TABLE db3.t11 (c1 int);
+CREATE TABLE db3.t2 (c1 int);
+INSERT INTO db3.t2 VALUES (1);
+USE db333;
+CREATE TABLE db333.t1 (c1 int);
+INSERT INTO db333.t1 VALUES (1);
+
+
+
+
+
+
+CREATE DATABASE db4;
+USE db4;
+CREATE TABLE db4.t4 (c1 int);
+
+
+
+
+
+
+CREATE DATABASE db5;
+CREATE DATABASE db55;
+USE db5;
+CREATE TABLE db5.t1 (c1 int);
+INSERT INTO db5.t1 VALUES (1);
+CREATE TABLE db5.t2 (c1 int);
+INSERT INTO db5.t2 VALUES (1);
+USE db55;
+CREATE TABLE db55.t1 (c1 int);
+INSERT INTO db55.t1 VALUES (1);
+
+
+
+
+
+
+CREATE DATABASE db6;
+CREATE DATABASE db66;
+USE db6;
+CREATE TABLE db6.t1 (c1 int);
+INSERT INTO db6.t1 VALUES (1);
+CREATE TABLE db6.t2 (c1 int);
+INSERT INTO db6.t2 VALUES (1);
+USE db66;
+CREATE TABLE db66.t1 (c1 int);
+INSERT INTO db66.t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW DATABASES;
+
+
+
+
+
+
+
+SHOW TABLES FROM db1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW TABLES FROM db3;
+SHOW TABLES FROM db333;
+
+
+
+
+
+
+
+
+
+SHOW TABLES FROM db4;
+
+SHOW TABLES FROM db44;
+
+
+
+
+
+
+
+SHOW TABLES FROM db5;
+SHOW TABLES FROM db55;
+
+
+
+
+
+
+
+
+
+
+
+SHOW TABLES FROM db6;
+SHOW TABLES FROM db66;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW SLAVE STATUS FOR CHANNEL 'channel_2';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM performance_schema.replication_applier_filters;
+SELECT CHANNEL_NAME, FILTER_NAME, FILTER_RULE, CONFIGURED_BY, COUNTER FROM performance_schema.replication_applier_filters;
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER REPLICATE_IGNORE_TABLE=(`db3`.initfilet3) FOR CHANNEL 'channel_1';
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE=('initfiled%.t%') FOR CHANNEL 'channel_1';
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=(db2,`db32`,`db,3`), REPLICATE_DO_DB = (db1,my_db3,my_db4), Replicate_Ignore_DB = (my_initfiledb3) FOR CHANNEL 'channel_1';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM performance_schema.replication_applier_filters;
+SELECT CHANNEL_NAME, FILTER_NAME, FILTER_RULE, CONFIGURED_BY, COUNTER FROM performance_schema.replication_applier_filters;
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=() FOR CHANNEL 'channel_1';
+SELECT COUNT(*) FROM performance_schema.replication_applier_filters;
+SELECT CHANNEL_NAME, FILTER_NAME, FILTER_RULE, CONFIGURED_BY, COUNTER FROM performance_schema.replication_applier_filters;
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=(dbB), REPLICATE_IGNORE_DB=(dbC), REPLICATE_IGNORE_DB=(dbD);
+SELECT COUNT(*) FROM performance_schema.replication_applier_filters;
+SELECT CHANNEL_NAME, FILTER_NAME, FILTER_RULE, CONFIGURED_BY, COUNTER FROM performance_schema.replication_applier_filters;
+SELECT COUNT(*) FROM performance_schema.replication_applier_global_filters;
+SELECT FILTER_NAME, FILTER_RULE, CONFIGURED_BY FROM performance_schema.replication_applier_global_filters;
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=(dbA) FOR CHANNEL '';
+
+
+
+
+
+
+RESET SLAVE FOR CHANNEL 'channel_2';
+
+
+
+
+
+
+DROP DATABASE db1;
+DROP DATABASE db11;
+DROP DATABASE db111;
+
+
+
+
+
+
+DROP DATABASE db3;
+DROP DATABASE db33;
+DROP DATABASE db333;
+
+
+
+
+
+
+DROP DATABASE db4;
+
+
+
+
+
+
+DROP DATABASE db5;
+DROP DATABASE db55;
+
+
+
+
+
+
+DROP DATABASE db6;
+DROP DATABASE db66;
+
+
+
+
+
+

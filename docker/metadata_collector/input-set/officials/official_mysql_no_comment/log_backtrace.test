@@ -1,0 +1,70 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@global.log_error_services;
+
+
+
+SET @@session.time_zone=@@global.log_timestamps;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*)
+  FROM performance_schema.error_log
+ WHERE JSON_EXTRACT(data,'$.err_symbol')="ER_STACK_BACKTRACE";
+
+
+
+
+
+
+
+
+
+
+
+SELECT ">",logged,subsystem,JSON_EXTRACT(data,'$.time'),
+       JSON_EXTRACT(data,'$.msg')
+  FROM performance_schema.error_log
+ WHERE JSON_EXTRACT(data,'$.err_symbol')="ER_STACK_BACKTRACE";
+
+
+
+

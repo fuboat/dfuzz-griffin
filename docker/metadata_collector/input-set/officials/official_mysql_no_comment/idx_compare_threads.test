@@ -1,0 +1,60 @@
+
+
+
+
+
+let $table = "threads";
+
+
+
+
+
+
+
+
+
+
+
+eval SELECT thread_os_id
+  INTO @thread_os_id
+  FROM performance_schema.threads
+  WHERE thread_id = $con2_thread_id;
+
+
+
+
+let $key_group = 14;
+let $id_column = THREAD_ID;
+
+eval SET @target_id = $con2_thread_id;
+
+
+
+
+
+let $key_group = 13;
+let $name_column = NAME;
+let $target_name = thread/sql/one_connection;
+
+
+
+
+let $key_group = 2.1.1;
+
+
+
+
+let $key_group = 6.3;
+
+
+
+
+let $key_group = 14;
+let $id_column = THREAD_OS_ID;
+
+eval SET @target_id = $con2_thread_os_id;
+
+
+
+
+

@@ -1,0 +1,71 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Failed to set up SSL because of the following *");
+CALL mtr.add_suppression("Slave SQL for channel '': Request to stop slave SQL Thread received while *");
+
+
+connection master;
+SET GLOBAL ssl_fips_mode=on;
+
+
+connection slave;
+source include/stop_slave.inc;
+
+
+
+source include/start_slave.inc;
+
+
+
+connection slave;
+source include/stop_slave.inc;
+
+
+
+START SLAVE;
+
+
+connection slave;
+select SERVICE_STATE, LAST_ERROR_NUMBER from performance_schema.replication_connection_status;
+
+
+connection slave;
+
+
+
+source include/start_slave.inc;
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER = 'root', SOURCE_PASSWORD = '', SOURCE_SSL=0;
+
+
+
+
+
+
+
+connection master;
+SET GLOBAL ssl_fips_mode=off;
+
+
+

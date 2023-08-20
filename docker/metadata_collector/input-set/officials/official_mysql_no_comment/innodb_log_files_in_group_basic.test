@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_log_files_in_group);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_log_files_in_group=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_log_files_in_group);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_log_files_in_group = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_log_files_in_group';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_log_files_in_group);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_log_files_in_group';
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_log_files_in_group = @@GLOBAL.innodb_log_files_in_group;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_log_files_in_group);
+
+
+
+SELECT COUNT(@@local.innodb_log_files_in_group);
+
+
+
+SELECT COUNT(@@SESSION.innodb_log_files_in_group);
+
+
+SELECT COUNT(@@GLOBAL.innodb_log_files_in_group);
+
+
+
+SELECT innodb_log_files_in_group;
+
+
+

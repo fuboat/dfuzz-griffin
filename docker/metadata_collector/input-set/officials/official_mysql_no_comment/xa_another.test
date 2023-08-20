@@ -1,0 +1,55 @@
+
+
+
+SET @saved_xa_detach_on_prepare = @@GLOBAL.xa_detach_on_prepare;
+SET GLOBAL xa_detach_on_prepare = OFF;
+CREATE TABLE t (id INT PRIMARY KEY);
+
+
+	XA START "xa1";
+	INSERT INTO t VALUES (1);
+	XA END "xa1";
+	XA PREPARE "xa1";
+
+
+	
+	
+	
+	XA COMMIT "xa1";
+	
+	
+	XA ROLLBACK "xa1";
+	
+	XA RECOVER;
+
+
+
+
+
+
+
+let $wait_condition=
+	SELECT COUNT(1)=0
+	FROM information_schema.innodb_trx
+	WHERE trx_mysql_thread_id>0;
+
+
+
+	
+	XA RECOVER;
+	
+	XA COMMIT "xa1";
+	
+	XA RECOVER;
+	
+	
+	XA COMMIT "xa1";
+
+
+
+
+
+DROP TABLE t;
+
+SET GLOBAL xa_detach_on_prepare = @saved_xa_detach_on_prepare;
+

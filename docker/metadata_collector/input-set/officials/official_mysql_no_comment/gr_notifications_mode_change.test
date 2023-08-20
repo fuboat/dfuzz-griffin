@@ -1,0 +1,191 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+CREATE TABLE test.gms_listener_example(log_message TEXT);
+SET SQL_LOG_BIN=1;
+
+
+
+
+
+
+
+SET @member_weight2_save= @@GLOBAL.group_replication_member_weight;
+SET GLOBAL group_replication_member_weight= 90;
+
+
+
+
+SET SQL_LOG_BIN=0;
+CREATE TABLE test.gms_listener_example(log_message TEXT);
+SET SQL_LOG_BIN=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_switch_to_single_primary_mode();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode();
+
+SET SQL_LOG_BIN=0;
+DROP TABLE test.gms_listener_example;
+SET SQL_LOG_BIN=1;
+
+SET @@GLOBAL.group_replication_member_weight= @member_weight2_save;
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+DROP TABLE test.gms_listener_example;
+SET SQL_LOG_BIN=1;
+
+
+
+
+
+
+
+

@@ -1,0 +1,64 @@
+
+
+
+
+
+
+let $i = 9;
+while ($i >= 0)
+{
+  let $sql = CREATE UNDO TABLESPACE undo_00$i ADD DATAFILE 'undo_00$i.ibu';
+  
+  
+}
+
+
+SET @start_global_value = @@GLOBAL.innodb_open_files;
+SELECT @start_global_value;
+
+SELECT innodb_set_open_files_limit(150);
+
+
+
+
+
+SET DEBUG_SYNC='fil_open_files_desired_limit_set SIGNAL started WAIT_FOR proceed';
+
+
+
+SET DEBUG_SYNC= 'now WAIT_FOR started';
+
+SELECT innodb_set_open_files_limit(250);
+SET DEBUG_SYNC= 'now SIGNAL proceed';
+
+
+
+
+
+SELECT @@GLOBAL.innodb_open_files;
+
+
+
+
+
+let $i = 9;
+while ($i >= 0)
+{
+  let $sql = ALTER UNDO TABLESPACE undo_00$i SET INACTIVE;
+  
+  
+}
+
+let $i = 9;
+while ($i >= 0)
+{
+  let $inactive_undo_space = undo_00$i;
+  source include/wait_until_undo_space_is_empty.inc;
+  let $sql = DROP UNDO TABLESPACE undo_00$i;
+  
+
+  
+}
+
+SELECT innodb_set_open_files_limit(@start_global_value);
+SELECT @@GLOBAL.innodb_open_files;

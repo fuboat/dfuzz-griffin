@@ -1,0 +1,42 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exec $MYSQL
+  
+  -ux_root
+  
+  -e "SELECT USER(), CURRENT_USER()" 2>&1;
+
+
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  
+  -e "SELECT USER(), CURRENT_USER()"  2>&1;
+
+
+
+

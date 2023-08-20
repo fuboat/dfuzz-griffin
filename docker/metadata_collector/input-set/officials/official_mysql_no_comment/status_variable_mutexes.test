@@ -1,0 +1,89 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'now WAIT_FOR reached_is_handled_by_thd';
+SET DEBUG_SYNC= 'now WAIT_FOR reached_create_session_locked';
+SET DEBUG_SYNC= 'now SIGNAL continue_create_session_locked';
+SET DEBUG_SYNC= 'now SIGNAL continue_is_handled_by_thd';
+EOF
+
+
+
+
+SET DEBUG_SYNC= 'syncpoint_is_handled_by_thd SIGNAL reached_is_handled_by_thd WAIT_FOR continue_is_handled_by_thd';
+show status like "Mysqlx_sessions"
+EOF
+
+
+
+
+
+SET DEBUG_SYNC= 'syncpoint_create_session_locked SIGNAL reached_create_session_locked WAIT_FOR continue_create_session_locked';
+env %MASTER_MYPORT% MASTER_MYPORT;
+env %MYSQL% MYSQL;
+
+echo;
+echo 
+echo 
+
+system_in_background %MYSQL%
+  -P %MASTER_MYPORT%
+  
+  -u x_root
+  -h localhost
+  test < %SQL_FILE2%;
+
+echo;
+echo 
+echo 
+
+Mysqlx.Session.Close{
+}
+
+echo;
+echo 
+echo 
+system_in_background %MYSQL%
+  -P %MASTER_MYPORT%
+  
+  -u x_root
+  -h localhost
+   test < %SQL_FILE1%;
+
+recv;
+closesession abort;
+EOF
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  -v%SQL_FILE1%=$sql_synchronize_sessions
+  -v%SQL_FILE2%=$sql_trigger_issue_S2 2>&1;
+
+
+
+
+
+

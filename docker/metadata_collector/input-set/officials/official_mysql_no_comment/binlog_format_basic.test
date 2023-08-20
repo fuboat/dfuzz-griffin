@@ -1,0 +1,123 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.binlog_format;
+
+
+
+
+
+SET @start_value= @@global.binlog_format;
+
+SELECT COUNT(@@GLOBAL.binlog_format);
+
+
+SELECT COUNT(@@SESSION.binlog_format);
+
+
+
+
+
+
+SET @@GLOBAL.binlog_format=1;
+SELECT @@GLOBAL.binlog_format;
+
+SET @@SESSION.binlog_format=1;
+SELECT @@SESSION.binlog_format;
+
+
+
+
+
+
+
+SELECT @@GLOBAL.binlog_format = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='binlog_format';
+
+
+
+SELECT COUNT(@@GLOBAL.binlog_format);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='binlog_format';
+
+
+
+
+
+
+
+
+
+
+SELECT @@SESSION.binlog_format = VARIABLE_VALUE
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='binlog_format';
+
+
+
+SELECT COUNT(@@SESSION.binlog_format);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='binlog_format';
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@binlog_format);
+
+SELECT COUNT(@@local.binlog_format);
+
+SELECT COUNT(@@SESSION.binlog_format);
+
+SELECT COUNT(@@GLOBAL.binlog_format);
+
+
+
+
+
+
+SET binlog_format = ROW;
+SET SESSION binlog_format = ROW;
+SET @@session.binlog_format= ROW;
+
+
+
+SET @@global.binlog_format= @start_value;

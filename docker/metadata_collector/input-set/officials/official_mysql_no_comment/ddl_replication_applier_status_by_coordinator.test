@@ -1,0 +1,28 @@
+
+
+
+
+
+
+ALTER TABLE performance_schema.replication_applier_status_by_coordinator
+  ADD COLUMN foo integer;
+
+
+TRUNCATE TABLE performance_schema.replication_applier_status_by_coordinator;
+
+
+ALTER TABLE performance_schema.replication_applier_status_by_coordinator
+  ADD INDEX test_index(thread_id);
+
+
+CREATE UNIQUE INDEX test_index ON
+  performance_schema.replication_applier_status_by_coordinator(thread_id);
+
+
+DROP INDEX `PRIMARY`
+  ON performance_schema.replication_applier_status_by_coordinator;
+
+CREATE TABLE test.create_select
+  AS SELECT * from performance_schema.replication_applier_status_by_coordinator;
+
+DROP TABLE test.create_select;

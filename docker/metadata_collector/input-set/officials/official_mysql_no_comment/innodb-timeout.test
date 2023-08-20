@@ -1,0 +1,116 @@
+
+let $initial_timeout=`select @@innodb_lock_wait_timeout`;
+set global innodb_lock_wait_timeout=42;
+
+connect (a,localhost,root,,);
+connect (b,localhost,root,,);
+
+connection a;
+select @@innodb_lock_wait_timeout;
+set innodb_lock_wait_timeout=1;
+select @@innodb_lock_wait_timeout;
+
+connection b;
+let $connection_b_id=`SELECT CONNECTION_ID()`;
+select @@innodb_lock_wait_timeout;
+set global innodb_lock_wait_timeout=347;
+select @@innodb_lock_wait_timeout;
+set innodb_lock_wait_timeout=10;
+select @@innodb_lock_wait_timeout;
+
+connect (c,localhost,root,,);
+connection c;
+
+select @@innodb_lock_wait_timeout;
+
+disconnect c;
+
+
+connection a;
+
+eval SET @connection_b_id = $connection_b_id;
+create table t1(a int primary key)engine=innodb;
+begin;
+insert into t1 values(1),(2),(3);
+
+connection b;
+
+select * from t1 for update;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection a;
+
+
+
+
+
+
+
+let $wait_timeout= 10;
+let $wait_condition= SELECT COUNT(*) = 1 FROM information_schema.processlist
+WHERE id = @connection_b_id AND INFO = 'select * from t1 for update';
+
+commit;
+
+connection b;
+reap;
+
+connection a;
+begin;
+insert into t1 values(4);
+
+connection b;
+set innodb_lock_wait_timeout=3;
+
+
+
+
+select * from t1 for update;
+
+connection a;
+
+let $wait_timeout= 10;
+let $wait_condition= SELECT COUNT(*) = 1 FROM information_schema.processlist
+WHERE id = @connection_b_id AND INFO = 'select * from t1 for update';
+
+
+let $wait_timeout= 10;
+let $wait_condition= SELECT COUNT(*) = 1 FROM information_schema.processlist
+WHERE id = @connection_b_id AND INFO IS NULL;
+
+
+commit;
+
+connection b;
+
+reap;
+
+disconnect b;
+
+
+connection a;
+disconnect a;
+
+
+connection default;
+drop table t1;
+
+eval set global innodb_lock_wait_timeout=$initial_timeout;

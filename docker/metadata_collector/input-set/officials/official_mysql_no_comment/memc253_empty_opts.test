@@ -1,0 +1,21 @@
+
+
+
+source include/not_valgrind.inc;
+source include/have_memcached_plugin.inc;
+source include/not_windows.inc;
+
+
+
+
+
+
+
+
+
+SELECT PLUGIN_STATUS FROM information_schema.plugins WHERE PLUGIN_NAME="daemon_memcached";
+
+
+
+
+UNINSTALL PLUGIN daemon_memcached;

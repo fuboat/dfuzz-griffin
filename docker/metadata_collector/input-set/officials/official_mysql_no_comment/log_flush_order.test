@@ -1,0 +1,214 @@
+
+
+
+
+
+
+
+
+
+
+let $debug_test = 0;
+
+let $n_conn = 10;
+
+let $i = $n_conn;
+while ($i) {
+  
+  
+  
+  eval CREATE TABLE t$i (a INT PRIMARY KEY, b VARCHAR(1800)) ENGINE = InnoDB;
+  eval INSERT INTO t$i (a, b) VALUES (0, '');
+  dec $i;
+}
+
+DELIMITER |;
+
+CREATE PROCEDURE mtr_redo_generate_single(IN tab INT, IN rec_size INT)
+BEGIN
+  DECLARE max_a INT;
+  SET @t = CONCAT("SELECT MAX(a)+1 FROM t", tab, " INTO @max_a");
+  PREPARE stmt_1 FROM @t;
+  EXECUTE stmt_1;
+
+  SET @t = CONCAT("INSERT INTO t", tab, " (a, b) "
+                  "VALUES (", @max_a, ", REPEAT('x', ", rec_size, "))");
+  PREPARE stmt_2 FROM @t;
+  EXECUTE stmt_2;
+
+  DEALLOCATE PREPARE stmt_2;
+  DEALLOCATE PREPARE stmt_1;
+END|
+
+CREATE PROCEDURE mtr_redo_generate_multi(IN tab INT, IN rec_size INT, IN n INT)
+BEGIN
+  DECLARE i INT DEFAULT 1;
+  WHILE i <= n DO
+    CALL mtr_redo_generate_single(tab, rec_size);
+    SET i = i + 1;
+  END WHILE;
+END|
+
+CREATE PROCEDURE mtr_noredo_generate_single()
+  BEGIN
+  DECLARE max_a INT;
+  SELECT MAX(a)+1 FROM tmp_t INTO @max_a;
+  INSERT INTO tmp_t (a, b) VALUES (@max_a, REPEAT('y', 1800));
+END|
+
+CREATE PROCEDURE mtr_noredo_generate_multi(IN n INT)
+BEGIN
+  DECLARE i INT DEFAULT 1;
+  WHILE i <= n DO
+    CALL mtr_noredo_generate_single();
+    SET i = i + 1;
+  END WHILE;
+END|
+
+CREATE PROCEDURE mtr_noredo_update_all()
+BEGIN
+  UPDATE tmp_t SET b = REPEAT('z', 1800);
+END|
+
+DELIMITER ;|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $freeze_background_mtr = 1;
+
+
+
+
+
+
+
+let $noredo_remodify = 0;
+
+
+
+
+
+
+
+
+
+let $noredo_remodify = 1;
+
+
+
+
+
+
+
+
+
+let $noredo_remodify = 0;
+
+
+
+
+
+
+
+
+
+
+let $noredo_remodify = 1;
+
+
+
+
+
+
+
+
+
+let $empty_flush_list = 0;
+let $noredo_remodify = 0;
+
+
+
+
+
+
+
+
+
+let $empty_flush_list = 0;
+let $noredo_remodify = 1;
+
+
+
+
+
+
+
+
+
+let $empty_flush_list = 1;
+let $noredo_remodify = 0;
+
+
+
+
+
+
+
+
+
+
+let $empty_flush_list = 1;
+let $noredo_remodify = 1;
+
+
+
+
+
+
+
+
+let $freeze_background_mtr = 0;
+
+
+
+
+
+
+
+
+
+
+DROP PROCEDURE mtr_redo_generate_single;
+DROP PROCEDURE mtr_redo_generate_multi;
+DROP PROCEDURE mtr_noredo_generate_single;
+DROP PROCEDURE mtr_noredo_generate_multi;
+DROP PROCEDURE mtr_noredo_update_all;
+
+let $i = $n_conn;
+while ($i) {
+  eval DROP TABLE t$i;
+  dec $i;
+}
+
+

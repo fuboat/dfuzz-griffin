@@ -1,0 +1,32 @@
+
+
+reset master;
+
+create table t1 (col1 int primary key);
+
+
+
+while($idx < 3){
+  
+  
+  
+
+  
+  select @@innodb_fast_shutdown as shutdown_mode;
+
+  
+
+  
+  
+  
+
+  
+
+  select * from t1 order by col1;
+
+  select sum(interval_end - interval_start + 1) as count_gtid
+  from mysql.gtid_executed group by source_uuid;
+}
+
+
+drop table t1;

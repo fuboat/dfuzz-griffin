@@ -1,0 +1,72 @@
+
+
+let $MYSQLD_DATADIR = `SELECT @@datadir`;
+
+
+CALL mtr.add_suppression("Tablespace .*, name 'test/t1', file '.*test.*t1.ibd' is missing!");
+
+
+
+
+
+CREATE TABLE t1 (id INT, PRIMARY KEY (id));
+
+INSERT INTO t1(id) values(1);
+
+
+
+
+
+
+
+
+
+
+let SEARCH_FILE=$MYSQLTEST_VARDIR/log/skip_tablespace_path_validation.err;
+
+
+let $restart_parameters = restart:
+
+
+let SEARCH_PATTERN=\[Note\] \[.*\] Skipping InnoDB tablespace path validation. Manually moved tablespace files will not be detected!;
+
+
+
+
+let SEARCH_PATTERN=\[Warning\] \[.*\] Tablespace .*, name 'test/t1', file '.*test.*t1.ibd' is missing!;
+
+
+
+
+
+
+
+
+let $restart_parameters = restart:
+
+
+let SEARCH_PATTERN=\[Note\] \[.*\] Skipping InnoDB tablespace path validation. Manually moved tablespace files will not be detected!;
+
+
+
+
+let SEARCH_PATTERN=\[Warning\] \[.*\] Tablespace .*, name 'test/t1', file '.*test.*t1.ibd' is missing!;
+
+
+
+
+
+
+
+let $restart_parameters = restart:
+
+
+
+
+
+
+
+drop table t1;
+
+let $restart_parameters = restart:;
+

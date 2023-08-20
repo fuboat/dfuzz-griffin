@@ -1,0 +1,270 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Error parsing message of type 12: args");
+call mtr.add_suppression("Error handling message: args");
+call mtr.add_suppression("Compute virtual column values failed");
+
+
+
+
+
+DROP DATABASE IF EXISTS xplugintest;
+DROP DATABASE IF EXISTS xplugintest_1;
+CREATE DATABASE xplugintest;
+CREATE DATABASE xplugintest_1;
+USE xplugintest;
+CREATE TABLE table1 ( _id INT , doc JSON ) ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO xplugintest.table2(doc) VALUES('{"col1":"01234567890123456789","_id":0}');
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE xplugintest.table2;
+INSERT INTO xplugintest.table2(doc) VALUES('{"col1":"val1","col2":101,"_id":1}');
+
+
+
+
+INSERT INTO xplugintest.table2(doc) VALUES('{"col1":"val1","col2":102,"_id":2}');
+
+
+
+
+INSERT INTO xplugintest.table2(doc) VALUES('{"col2":103,"_id":3}');
+SELECT * FROM xplugintest.table2;
+
+INSERT INTO xplugintest.table2(doc) VALUES('{"col1":"val4","col2":102,"_id":4}');
+
+INSERT INTO xplugintest.table2(doc) VALUES('{"col1":"val5","_id":5}');
+SELECT * FROM xplugintest.table2;
+SELECT _id,doc, CONCAT("Prefix",`$ix_t13_r_5E11219941D8F091BF6F252A48E0EEAA9D734FF9`) , `$ix_i_1C70785A292B9A2762EFA186DFCFB4F03C660E7F`
+   FROM xplugintest.table2;
+
+
+
+
+INSERT INTO xplugintest.table2(doc) VALUES('{"col1":"val6","col2":"non_int_val","_id":6}');
+
+
+
+
+
+
+
+ALTER TABLE xplugintest.table2 ADD COLUMN `$ix_t13_bf29f74d5ecec695774cb5b3f1ff979e7643bf36` TEXT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE xplugintest.table2;
+ALTER TABLE xplugintest.table2 DROP INDEX `col1_index`;
+ALTER TABLE xplugintest.table2 DROP COLUMN `$ix_t13_r_5E11219941D8F091BF6F252A48E0EEAA9D734FF9`;
+SHOW CREATE TABLE xplugintest.table2;
+SELECT * FROM xplugintest.table2;
+ALTER TABLE xplugintest.table2 ADD COLUMN `$col1_ix_t13` text
+            GENERATED ALWAYS AS (LEFT(JSON_UNQUOTE(JSON_EXTRACT(doc, '$.col1')), 13)) STORED ;
+SHOW CREATE TABLE xplugintest.table2;
+SELECT * FROM xplugintest.table2;
+
+
+
+
+
+
+
+SHOW CREATE TABLE xplugintest.table2;
+
+
+
+
+
+
+
+
+
+TRUNCATE xplugintest.table2;
+INSERT INTO xplugintest.table2(doc) VALUES('{"F1":1, "F2":"abcd", "F3":1000, "_id":0}');
+
+
+
+
+
+
+
+
+
+
+
+
+TRUNCATE xplugintest.table2;
+INSERT INTO xplugintest.table2(doc) VALUES('{"F2":"REQUIRED", "F3":"1", "KeyName_VeryLongKeyNameWithKeyNameLength_FiFtyFourAndEvenABitLonger": "abcdefgh", "_id":1}');
+
+
+
+
+
+SHOW CREATE TABLE xplugintest.table2;
+SELECT * FROM xplugintest.table2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE xplugintest.table3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ANALYZE TABLE xplugintest.col_myp337;
+SHOW INDEX from xplugintest.col_myp337 where Key_name rlike '^index_[12][0-9]*';
+SHOW INDEX from xplugintest.col_myp337 where Key_name rlike '^index_[34][0-9]*';
+
+
+EOF
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS xplugintest;
+DROP DATABASE IF EXISTS xplugintest_1;
+
+EOF
+
+
+
+
+

@@ -1,0 +1,81 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+delimiter |;
+CREATE PROCEDURE test.gr_rejoining_offline_member_proc(mx INT)
+BEGIN
+  SET @x = 0;
+  REPEAT
+    SELECT COUNT(*) FROM performance_schema.replication_group_members;
+    SET @x = @x + 1;
+  UNTIL @x > mx END REPEAT;
+END |
+delimiter ;|
+
+
+
+
+
+
+SET GLOBAL group_replication_bootstrap_group=1;
+
+
+
+
+
+
+
+
+
+
+
+call gr_rejoining_offline_member_proc(100);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP PROCEDURE gr_rejoining_offline_member_proc;
+

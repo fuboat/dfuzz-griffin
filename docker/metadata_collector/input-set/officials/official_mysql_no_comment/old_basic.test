@@ -1,0 +1,21 @@
+
+
+
+select @@global.old;
+
+select @@session.old;
+show global variables like 'old';
+show session variables like 'old';
+
+select * from performance_schema.global_variables where variable_name='old';
+select * from performance_schema.session_variables where variable_name='old';
+
+
+
+
+
+
+set global old=1;
+
+set session old=1;
+

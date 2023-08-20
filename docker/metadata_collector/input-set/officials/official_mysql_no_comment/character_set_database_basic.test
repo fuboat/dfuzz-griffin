@@ -1,0 +1,279 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_start_value = @@global.character_set_database;
+SELECT @global_start_value;
+
+SET @session_start_value = @@character_set_database;
+SELECT @session_start_value;
+
+SET @session_start_value = @@local.character_set_database;
+SELECT @session_start_value;
+
+SET @session_start_value = @@session.character_set_database;
+SELECT @session_start_value;
+
+
+
+
+
+
+
+SELECT character_set_database;
+
+SET character_set_database=utf8;
+SELECT @@session.character_set_database;
+
+
+SET global.character_set_database=utf8;
+
+SET session character_set_database=utf8;
+
+
+SELECT session character_set_database;
+
+SET global character_set_database=utf8;
+
+SELECT global character_set_database;
+
+
+
+
+
+SET @@character_set_database = latin5;
+SET @@character_set_database = DEFAULT;
+SELECT @@character_set_database AS DEFAULT_VALUE;
+
+SET @@global.character_set_database = latin5;
+SET @@global.character_set_database = DEFAULT;
+SELECT @@global.character_set_database;
+
+
+
+
+
+SET @@session.character_set_database = utf8;
+SELECT @@session.character_set_database;
+SET @@global.character_set_database = latin2;
+SELECT @@global.character_set_database;
+SELECT @@session.character_set_database AS res_is_utf8;
+
+SET @@session.character_set_database = latin5;
+SELECT @@session.character_set_database;
+SELECT @@global.character_set_database AS res_is_latin2;
+
+SELECT @@global.character_set_database=@@session.character_set_database
+AS res_is_false;
+
+
+
+
+
+
+SELECT @@character_set_database = @@session.character_set_database AS res;
+SELECT @@character_set_database = @@local.character_set_database AS res;
+
+
+
+
+
+
+SET @@character_set_database = utf8 + latin2;
+
+
+
+
+
+
+let charset_variable = @@session.character_set_database;
+
+
+
+
+
+
+
+
+let charset_variable = @@global.character_set_database;
+
+
+
+
+
+
+
+
+SET @@character_set_database = UTF8;
+SELECT @@character_set_database;
+SET @@character_set_database = utf8;
+SELECT @@character_set_database;
+
+SET @@global.character_set_database = uTf8;
+SELECT @@global.character_set_database;
+
+
+
+
+
+SET @@character_set_database = 1;
+SELECT @@character_set_database;
+SET @@character_set_database = 2;
+SELECT @@character_set_database;
+SET @@character_set_database = 3;
+SELECT @@character_set_database;
+SET @@character_set_database = 36;
+SELECT @@character_set_database;
+SET @@character_set_database = 99;
+SELECT @@character_set_database;
+
+
+SET @@character_set_database = 100;
+
+
+SET @@global.character_set_database = 1;
+SELECT @@global.character_set_database;
+SET @@global.character_set_database = 2;
+SELECT @@global.character_set_database;
+SET @@global.character_set_database = 3;
+SELECT @@global.character_set_database;
+SET @@global.character_set_database = 36;
+SELECT @@global.character_set_database;
+SET @@global.character_set_database = 99;
+SELECT @@global.character_set_database;
+
+
+SET @@global.character_set_database = 100;
+
+
+SET @total_charset = (SELECT count(*) FROM INFORMATION_SCHEMA.CHARACTER_SETS);
+SELECT @total_charset;
+
+
+
+
+
+
+SET @@character_set_database = "grek";
+
+SET @@character_set_database = utf 8;
+
+SET @@character_set_database = 0;
+
+SET @@character_set_database = 1.1;
+
+SET @@character_set_database = -1;
+
+SET @@character_set_database = '';
+
+SET @@character_set_database = 'latin 2';
+SET @@character_set_database = true;
+SELECT @@character_set_database AS res_with_true;
+
+
+SET @@character_set_database = ON;
+
+SET @@character_set_database = repeat('e', 256);
+
+SET @@character_set_database = repeat('e', 1024);
+
+
+
+
+
+
+SET @@global.character_set_database = abc;
+
+SET @@global.character_set_database = 1utf8;
+
+SET @@global.character_set_database = 0;
+
+SET @@global.character_set_database = 1.1;
+
+SET @@global.character_set_database = -1;
+
+SET @@global.character_set_database = '';
+
+SET @@global.character_set_database = 'utf';
+
+SET @@global.character_set_database = true;
+
+
+SET @@global.character_set_database = ON;
+
+SET @@global.character_set_database = repeat('e', 256);
+
+SET @@global.character_set_database = repeat('e', 1024);
+
+
+
+
+
+
+SELECT @@global.character_set_database =
+ (SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='character_set_database') AS res;
+
+SET @@global.character_set_database = 1;
+SELECT @@global.character_set_database;
+
+SELECT @@global.character_set_database =
+ (SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='character_set_database') AS res;
+
+
+
+
+
+
+
+SELECT @@character_set_database =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='character_set_database') AS res;
+SELECT @@local.character_set_database =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='character_set_database') AS res;
+SELECT @@session.character_set_database =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='character_set_database') AS res;
+
+
+
+
+
+SET @@global.character_set_database = @global_start_value;
+SELECT @@global.character_set_database;
+SET @@session.character_set_database = @session_start_value;
+SELECT @@session.character_set_database;
+
+
+
+

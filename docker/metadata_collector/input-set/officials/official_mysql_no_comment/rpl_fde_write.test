@@ -1,0 +1,63 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+if ($is_windows)
+{
+    
+}
+if (!$is_windows)
+{
+    
+}
+
+
+
+
+
+
+
+CALL mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+CALL mtr.add_suppression("Got fatal error 1236 from master when reading data from binary log:");
+START SLAVE;
+let $wait_binlog_event= DROP;
+
+
+FLUSH LOGS;
+STOP SLAVE;
+RESET SLAVE;
+
+
+

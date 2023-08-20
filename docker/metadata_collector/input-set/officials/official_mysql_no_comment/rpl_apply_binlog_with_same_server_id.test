@@ -1,0 +1,61 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("using 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL RELAY_LOG_PURGE=OFF;
+CHANGE MASTER TO RELAY_LOG_FILE='replicate-relay-bin.000001', RELAY_LOG_POS=1, MASTER_HOST='dummy';
+START SLAVE SQL_THREAD;
+
+
+
+
+
+
+
+
+SET GLOBAL RELAY_LOG_PURGE=ON;
+STOP SLAVE SQL_THREAD;
+CHANGE REPLICATION SOURCE TO SOURCE_HOST='127.0.0.1', SOURCE_USER='root';

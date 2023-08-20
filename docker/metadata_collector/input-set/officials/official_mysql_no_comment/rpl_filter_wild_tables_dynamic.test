@@ -1,0 +1,77 @@
+
+
+
+
+source include/have_binlog_format_statement.inc;
+source include/master-slave.inc;
+
+connection slave;
+
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE=('test.a%');
+
+CHANGE REPLICATION FILTER REPLICATE_WILD_IGNORE_TABLE=('test.b%');
+
+connection slave;
+source include/stop_slave.inc;
+
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE=();
+CHANGE REPLICATION FILTER REPLICATE_WILD_IGNORE_TABLE=();
+
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE=('test.a%');
+CHANGE REPLICATION FILTER REPLICATE_WILD_IGNORE_TABLE=('test.b%');
+source include/start_slave.inc;
+connection master;
+
+
+CREATE TABLE a1 (a INT);
+
+
+CREATE TABLE b1 (a INT);
+
+
+CREATE TABLE c1 (a INT);
+
+INSERT INTO a1 VALUES (1);
+INSERT INTO b1 VALUES (2);
+INSERT INTO c1 VALUES (3);
+
+
+
+echo [on slave];
+SHOW TABLES LIKE '%1';
+
+
+
+connection slave;
+echo [on slave];
+
+
+
+
+source include/stop_slave.inc;
+
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE=('testa%');
+
+CHANGE REPLICATION FILTER REPLICATE_WILD_IGNORE_TABLE=('testb%');
+
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE=('db1.t1%', 'testa%');
+
+CHANGE REPLICATION FILTER REPLICATE_WILD_IGNORE_TABLE=('db2.t2%', 'testb%');
+
+CHANGE REPLICATION FILTER REPLICATE_WILD_IGNORE_TABLE=('');
+source include/start_slave.inc;
+
+
+
+
+
+
+
+connection master;
+echo [on master];
+DROP TABLE IF EXISTS a1,b1,c1;
+
+
+connection slave;
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE=();
+CHANGE REPLICATION FILTER REPLICATE_WILD_IGNORE_TABLE=();

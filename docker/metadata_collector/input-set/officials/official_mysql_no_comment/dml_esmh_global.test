@@ -1,0 +1,38 @@
+
+
+
+select * from performance_schema.events_statements_histogram_global
+  where bucket_number = 1000 limit 1;
+
+select * from performance_schema.events_statements_histogram_global
+  where count_bucket=0;
+
+
+
+insert into performance_schema.events_statements_histogram_global
+  set digest='XXYYZZ', count_star=1, sum_timer_wait=2, min_timer_wait=3,
+  avg_timer_wait=4, max_timer_wait=5;
+
+
+update performance_schema.events_statements_histogram_global
+  set count_star=12;
+
+
+update performance_schema.events_statements_histogram_global
+  set count_star=12 where digest like "XXYYZZ";
+
+
+delete from performance_schema.events_statements_histogram_global
+  where count_star=1;
+
+
+delete from performance_schema.events_statements_histogram_global;
+
+
+LOCK TABLES performance_schema.events_statements_histogram_global READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.events_statements_histogram_global WRITE;
+UNLOCK TABLES;
+

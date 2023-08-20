@@ -1,0 +1,92 @@
+
+
+
+
+CALL mtr.add_suppression("Failed to set up SSL because of the following *");
+
+
+
+
+
+
+
+INSTALL COMPONENT "file://component_test_system_variable_source";
+
+UNINSTALL COMPONENT "file://component_test_system_variable_source";
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_system_variable_source.log;
+remove_file $MYSQLD_DATADIR/test_system_variable_source.log;
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+INSTALL COMPONENT "file://component_test_system_variable_source";
+
+UNINSTALL COMPONENT "file://component_test_system_variable_source";
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_system_variable_source.log;
+remove_file $MYSQLD_DATADIR/test_system_variable_source.log;
+
+
+
+
+
+
+SET GLOBAL innodb_buffer_pool_size=134217728;
+
+
+
+INSTALL COMPONENT "file://component_test_system_variable_source";
+
+UNINSTALL COMPONENT "file://component_test_system_variable_source";
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_system_variable_source.log;
+remove_file $MYSQLD_DATADIR/test_system_variable_source.log;
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR= `SELECT @@datadir`;
+let $MYSQL_BASEDIR= `SELECT @@basedir`;
+let $MYSQL_SOCKET= `SELECT @@socket`;
+let $MYSQL_PIDFILE= `SELECT @@pid_file`;
+let $MYSQL_PORT= `SELECT @@port`;
+let $MYSQL_MESSAGESDIR= `SELECT @@lc_messages_dir`;
+let $MYSQL_SERVER_ID= `SELECT @@server_id`;
+
+
+
+
+
+
+
+
+
+
+INSTALL COMPONENT "file://component_test_system_variable_source";
+
+UNINSTALL COMPONENT "file://component_test_system_variable_source";
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_system_variable_source.log;
+remove_file $MYSQLD_DATADIR/test_system_variable_source.log;
+
+
+let $restart_parameters = restart:;
+

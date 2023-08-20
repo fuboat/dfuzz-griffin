@@ -1,0 +1,76 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Query caused different errors on master and slave."
+                         " Error on master:");
+
+
+
+
+CREATE TABLE t1(s INT, UNIQUE(s)) ENGINE=MyISAM;
+
+SET SESSION sql_log_bin= 0;
+INSERT INTO t1 VALUES(10);
+SET SESSION sql_log_bin= 1;
+
+
+
+
+INSERT INTO t1 VALUES (5),(10);
+DROP TABLE t1;
+
+CREATE TABLE t2(s INT);
+INSERT INTO t2 VALUES(10);
+
+
+
+
+
+
+
+
+DROP TABLE t2;
+
+
+
+RESET SLAVE;
+
+
+
+
+
+
+
+
+

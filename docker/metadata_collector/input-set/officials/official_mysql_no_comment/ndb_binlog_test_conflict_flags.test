@@ -1,0 +1,159 @@
+
+
+
+
+use test;
+
+reset master;
+
+create table t1 (a int primary key, b int) engine=ndb;
+
+
+set global debug='+d,ndb_injector_set_event_conflict_flags';
+
+
+
+
+insert into test.t1 values (1,1), (2,2);
+
+
+
+
+show binlog events;
+
+
+
+
+delete from test.t1 where a=2;
+
+
+
+
+show binlog events;
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+select replace(txt, '\r', '') as txt from raw_binlog_rows where txt like '
+
+
+drop table raw_binlog_rows;
+
+
+set global debug='';
+delete from test.t1;
+
+
+
+
+show binlog events;
+
+
+
+reset master;
+
+
+
+set global debug='+d,ndb_set_reflect_anyvalue';
+
+
+
+
+insert into test.t1 values (1,1), (2,2);
+
+
+
+
+show binlog events;
+
+
+
+
+delete from test.t1 where a=2;
+
+
+
+
+show binlog events;
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+select replace(txt, '\r', '') as txt from raw_binlog_rows where txt like '
+
+
+drop table raw_binlog_rows;
+
+
+set global debug='';
+delete from test.t1;
+
+
+
+
+show binlog events;
+
+
+
+reset master;
+
+
+set global debug='+d,ndb_set_refresh_anyvalue';
+
+
+
+
+insert into test.t1 values (1,1), (2,2);
+
+
+
+
+show binlog events;
+
+
+
+
+delete from test.t1 where a=2;
+
+
+
+
+show binlog events;
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+select replace(txt, '\r', '') as txt from raw_binlog_rows where txt like '
+
+
+drop table raw_binlog_rows;
+
+
+set global debug='';
+
+drop table t1;
+

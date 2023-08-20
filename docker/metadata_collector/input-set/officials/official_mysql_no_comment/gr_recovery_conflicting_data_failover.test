@@ -1,0 +1,191 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+
+
+
+
+BEGIN;
+COMMIT;
+SET GTID_NEXT= "AUTOMATIC";
+
+BEGIN;
+COMMIT;
+SET GTID_NEXT= "AUTOMATIC";
+
+
+
+
+
+
+
+
+
+CREATE TABLE lost_test_table (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+SET GTID_NEXT= "AUTOMATIC";
+
+INSERT INTO lost_test_table VALUES (1);
+SET GTID_NEXT= "AUTOMATIC";
+
+SET SESSION sql_log_bin= 0;
+
+
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("There was an error when connecting to the donor*");
+call mtr.add_suppression("For details please check performance_schema.replication_connection_status table and error log messages of Slave I/O for channel group_replication_recovery.");
+call mtr.add_suppression("Slave SQL for channel 'group_replication_recovery': Error 'Table 'lost_test_table'*");
+call mtr.add_suppression("Slave: Table 'lost_test_table' already exists Error_code:*");
+call mtr.add_suppression("Slave SQL for channel 'group_replication_recovery': Worker .* failed executing transaction .*; Error 'Table 'lost_test_table' already exists' on query.");
+call mtr.add_suppression("Slave SQL for channel 'group_replication_recovery': ... The slave coordinator and worker threads are stopped.*");
+call mtr.add_suppression("Error while starting the group replication incremental recovery receiver/applier threads");
+call mtr.add_suppression("Slave I/O for channel 'group_replication_recovery': Master command COM_REGISTER_SLAVE failed: Access denied for user 'recovery_user'.*");
+call mtr.add_suppression("Slave I/O for channel 'group_replication_recovery': Master command COM_REGISTER_SLAVE failed: failed registering on master, reconnecting to try again.*");
+call mtr.add_suppression("Slave I/O thread couldn't register on master");
+call mtr.add_suppression(".*This member has more executed transactions *.*");
+call mtr.add_suppression("The member contains transactions not present in the group. It is only allowed to *.*");
+SET SESSION sql_log_bin= 1;
+
+SET @debug_save_rec_int= @@GLOBAL.group_replication_recovery_reconnect_interval;
+
+
+
+
+
+SET GLOBAL group_replication_recovery_reconnect_interval= 1; 
+
+SET SESSION sql_log_bin= 0;
+CREATE TABLE lost_test_table (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO lost_test_table VALUES (1);
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+
+
+FLUSH PRIVILEGES;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_recovery_reconnect_interval= @debug_save_rec_int;
+
+DROP TABLE t1;
+
+
+
+DROP TABLE lost_test_table;
+
+RESET MASTER;
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+DROP TABLE lost_test_table;
+
+RESET MASTER;
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+SET SESSION sql_log_bin= 1;
+
+RESET MASTER;
+
+

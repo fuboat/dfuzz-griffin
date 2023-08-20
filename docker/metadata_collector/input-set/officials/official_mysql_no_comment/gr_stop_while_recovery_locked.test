@@ -1,0 +1,107 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @group_replication_components_stop_timeout_save = @@GLOBAL.group_replication_components_stop_timeout;
+SET GLOBAL group_replication_components_stop_timeout = 30;
+
+
+
+
+SET GLOBAL super_read_only= 1;
+FLUSH TABLES WITH READ LOCK;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+call mtr.add_suppression("Error when stopping the group replication incremental recovery's donor connection");
+call mtr.add_suppression('On shutdown there was a timeout on the Group Replication recovery module termination. Check the log for more details');
+SET SESSION sql_log_bin= 1;
+
+SET @@GLOBAl.group_replication_components_stop_timeout = @group_replication_components_stop_timeout_save;
+
+

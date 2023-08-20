@@ -1,0 +1,29 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER 'ssl_charset_code_user'@'%' REQUIRE SSL;
+GRANT ALL ON *.* TO 'ssl_charset_code_user'@'%' ;
+
+
+echo "Step 1 connect correctly.";
+exec $MYSQL 
+
+
+echo "Step 2 connect with mismatched character set code.";
+error 1;
+exec $MYSQL 
+	
+
+
+DROP USER 'ssl_charset_code_user'@'%';

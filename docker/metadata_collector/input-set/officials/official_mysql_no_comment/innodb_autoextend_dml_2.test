@@ -1,0 +1,347 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLESPACE myspace;
+
+CREATE TABLE tsp(c1 INT, c2 TEXT) TABLESPACE myspace;
+let $row_count = 1;
+let $table_name = tsp;
+
+SELECT COUNT(*) FROM tsp;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+let $row_count = 1;
+let $table_name = tsp;
+
+SELECT COUNT(*) FROM tsp;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+DROP TABLE tsp;
+
+DROP TABLESPACE myspace;
+
+
+
+
+
+
+CREATE TABLESPACE myspace;
+
+
+
+CREATE TABLE tsp(c1 INT, c2 TEXT) TABLESPACE myspace;
+let $row_count = 1;
+let $table_name = tsp;
+
+SELECT COUNT(*) FROM tsp;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+ALTER TABLESPACE myspace AUTOEXTEND_SIZE 4M;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+
+let $row_count = 1;
+let $table_name = tsp;
+
+SELECT COUNT(*) FROM tsp;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+
+let $row_count = 10;
+let $table_name = tsp;
+
+SELECT COUNT(*) FROM tsp;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+DROP TABLE tsp;
+
+DROP TABLESPACE myspace;
+
+
+
+
+CREATE TABLE tpart(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M PARTITION BY RANGE (c1) (
+  PARTITION p0 VALUES LESS THAN (20),
+  PARTITION p1 VALUES LESS THAN (50),
+  PARTITION p2 VALUES LESS THAN maxvalue);
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%tpart%';
+
+DELIMITER |;
+CREATE PROCEDURE bulk_insert()
+BEGIN
+  DECLARE i INT DEFAULT 1;
+  WHILE i < 10000 DO
+    INSERT INTO tpart VALUES(i / 100, 'abcdefgh');
+    SET i = i + 1;
+  END WHILE;
+END
+|
+DELIMITER ;|
+
+call bulk_insert();
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%tpart%';
+
+SELECT COUNT(*) FROM tpart;
+
+DROP TABLE tpart;
+
+CREATE TABLE tpart(c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M
+  PARTITION BY RANGE (c1)
+  SUBPARTITION BY HASH (c1)
+  SUBPARTITIONS 3 (
+    PARTITION p1 values less than (10),
+    PARTITION p2 values less than (20),
+    PARTITION p3 values less than maxvalue);
+
+call bulk_insert();
+
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%tpart%';
+
+SELECT COUNT(*) FROM tpart;
+
+DROP TABLE tpart;
+
+DROP PROCEDURE bulk_insert;
+
+
+
+
+CREATE TABLE mytable (c1 INT) AUTOEXTEND_SIZE 4M;
+INSERT INTO mytable VALUES(1);
+
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%mytable%';
+
+TRUNCATE TABLE mytable;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%mytable%';
+
+DROP TABLE mytable;
+
+
+
+
+CREATE TABLE tpart (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M
+  PARTITION BY RANGE (c1) (
+    PARTITION p0 VALUES LESS THAN (100),
+    PARTITION p1 VALUES LESS THAN (200),
+    PARTITION p2 VALUES LESS THAN maxvalue);
+
+INSERT INTO tpart VALUES (99, repeat('a', 10000)), (199, repeat('b', 10000)), (299, repeat('c', 10000));
+SELECT COUNT(*) FROM tpart;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%tpart%';
+
+TRUNCATE TABLE tpart;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%tpart%';
+
+DROP TABLE tpart;
+
+
+CREATE TABLE tsubpart (c1 INT, c2 TEXT) AUTOEXTEND_SIZE 4M
+  PARTITION BY RANGE (c1)
+  SUBPARTITION BY HASH (c1)
+  SUBPARTITIONS 3 (
+    PARTITION p0 VALUES LESS THAN (100),
+    PARTITION p1 VALUES LESS THAN (200),
+    PARTITION p2 VALUES LESS THAN maxvalue);
+
+INSERT INTO tsubpart VALUES (99, repeat('a', 10000)), (199, repeat('b', 10000)), (299, repeat('c', 10000));
+SELECT COUNT(*) FROM tsubpart;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%tsubpart%';
+
+TRUNCATE TABLE tsubpart;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%tsubpart%';
+
+DROP TABLE tsubpart;
+
+
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace.ibd' AUTOEXTEND_SIZE 4M;
+
+CREATE TABLE mytable (c1 INT) TABLESPACE myspace;
+INSERT INTO mytable VALUES (1);
+SELECT COUNT(*) FROM mytable;
+
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+TRUNCATE TABLE mytable;
+SELECT NAME, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+DROP TABLE mytable;
+DROP TABLESPACE myspace;
+
+
+
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace.ibd' AUTOEXTEND_SIZE 8m;
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+CREATE TABLE tsp(c1 int, c2 longblob) TABLESPACE myspace;
+
+
+INSERT INTO tsp VALUES(1, repeat(1, 4 * 1024 * 1024));
+
+
+SET DEBUG="+d, fsp_crash_before_space_extend";
+
+INSERT INTO tsp VALUES(1, repeat(1, 4 * 1024 * 1024));
+
+
+
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+
+INSERT INTO tsp VALUES(1, repeat(1, 4 * 1024 * 1024));
+
+SELECT COUNT(*) FROM tsp;
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+DROP TABLE tsp;
+DROP TABLESPACE myspace;
+
+
+
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace.ibd' AUTOEXTEND_SIZE 8m;
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+CREATE TABLE tsp(c1 int, c2 longblob) TABLESPACE myspace;
+
+
+INSERT INTO tsp VALUES(1, repeat(1, 4 * 1024 * 1024));
+
+SET DEBUG="+d, fsp_crash_before_space_extend";
+
+
+
+
+
+INSERT INTO tsp VALUES(1, repeat(1, 4 * 1024 * 1024));
+
+
+
+
+
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+
+INSERT INTO tsp VALUES(1, repeat(1, 4 * 1024 * 1024));
+
+SELECT COUNT(*) FROM tsp;
+
+
+SELECT NAME, FILE_SIZE/AUTOEXTEND_SIZE, FILE_SIZE, AUTOEXTEND_SIZE FROM information_schema.innodb_tablespaces
+    WHERE NAME LIKE '%myspace%';
+
+DROP TABLE tsp;
+DROP TABLESPACE myspace;
+
+
+
+
+
+
+
+
+CREATE TABLESPACE myspace ADD DATAFILE 'myspace.ibd' AUTOEXTEND_SIZE 4m;
+CREATE TABLE tsp(id int, l longblob, v varchar(100)) TABLESPACE myspace;
+
+delimiter |;
+CREATE PROCEDURE update_aes()
+BEGIN
+  DECLARE i INT DEFAULT 0;
+  WHILE i < 1000 DO
+    ALTER TABLESPACE myspace AUTOEXTEND_SIZE=4m;
+    ALTER TABLESPACE myspace AUTOEXTEND_SIZE=64m;
+    ALTER TABLESPACE myspace AUTOEXTEND_SIZE=16m;
+    ALTER TABLESPACE myspace AUTOEXTEND_SIZE=8m;
+    ALTER TABLESPACE myspace AUTOEXTEND_SIZE=32m;
+    SET i = i + 1;
+  END WHILE;
+END |
+
+CREATE PROCEDURE insert_data()
+BEGIN
+  DECLARE i INT DEFAULT 0;
+  WHILE i < 10000 DO
+    INSERT INTO tsp (l) VALUES (repeat(2, 1024*16));
+    SET i = i + 1;
+  END WHILE;
+END |
+delimiter ;|
+
+
+connect (conn1, localhost, root,,);
+connect (conn2, localhost, root,,);
+
+
+
+
+
+
+
+CALL update_aes();
+
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM tsp;
+
+DROP TABLE tsp;
+DROP TABLESPACE myspace;
+DROP PROCEDURE update_aes;
+DROP PROCEDURE insert_data;

@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_enable_mdl);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_api_enable_mdl=1;
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_enable_mdl);
+
+
+
+
+
+
+
+
+
+
+
+SELECT IF(@@GLOBAL.innodb_api_enable_mdl, 'ON', 'OFF') = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_api_enable_mdl';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_enable_mdl);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_api_enable_mdl';
+
+
+
+
+
+
+
+
+
+SELECT @@innodb_api_enable_mdl = @@GLOBAL.innodb_api_enable_mdl;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_api_enable_mdl);
+
+
+
+SELECT COUNT(@@local.innodb_api_enable_mdl);
+
+
+
+SELECT COUNT(@@SESSION.innodb_api_enable_mdl);
+
+
+SELECT COUNT(@@GLOBAL.innodb_api_enable_mdl);
+
+
+
+SELECT innodb_api_enable_mdl;
+
+
+

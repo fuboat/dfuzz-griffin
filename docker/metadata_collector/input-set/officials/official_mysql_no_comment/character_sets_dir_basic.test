@@ -1,0 +1,35 @@
+
+
+
+
+
+
+
+let $rcd= `SELECT REPLACE('$MYSQL_CHARSETSDIR', '\\\\\', '.')`;
+let $rcd= `SELECT REPLACE('$rcd', '/', '.')`;
+let $regex_charsetdir= /$rcd[\\\/]/MYSQL_CHARSETSDIR/;
+
+
+select @@global.character_sets_dir;
+
+
+select @@session.character_sets_dir;
+
+show global variables like 'character_sets_dir';
+
+show session variables like 'character_sets_dir';
+
+
+select * from performance_schema.global_variables where variable_name='character_sets_dir';
+
+select * from performance_schema.session_variables where variable_name='character_sets_dir';
+
+
+
+
+
+
+set global character_sets_dir="foo";
+
+set session character_sets_dir="foo";
+

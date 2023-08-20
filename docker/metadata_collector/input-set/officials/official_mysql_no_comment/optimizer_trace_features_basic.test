@@ -1,0 +1,43 @@
+
+
+SET @start_global_value = @@global.optimizer_trace_features;
+SELECT @start_global_value;
+
+
+
+
+select @@global.optimizer_trace_features;
+select @@session.optimizer_trace_features;
+show global variables like 'optimizer_trace_features';
+show session variables like 'optimizer_trace_features';
+
+select * from performance_schema.global_variables where variable_name='optimizer_trace_features';
+select * from performance_schema.session_variables where variable_name='optimizer_trace_features';
+
+
+
+
+
+set global optimizer_trace_features=2;
+select @@global.optimizer_trace_features;
+set session optimizer_trace_features=2;
+select @@session.optimizer_trace_features;
+set global optimizer_trace_features=0;
+select @@global.optimizer_trace_features;
+set session optimizer_trace_features=0;
+select @@session.optimizer_trace_features;
+set session optimizer_trace_features=default;
+select @@session.optimizer_trace_features;
+
+
+
+
+
+set global optimizer_trace_features=1.1;
+
+set global optimizer_trace_features=1e1;
+
+set session optimizer_trace_features="foobar";
+
+SET @@global.optimizer_trace_features = @start_global_value;
+SELECT @@global.optimizer_trace_features;

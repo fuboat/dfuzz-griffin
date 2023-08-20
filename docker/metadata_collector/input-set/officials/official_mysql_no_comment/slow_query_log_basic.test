@@ -1,0 +1,174 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.slow_query_log;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@global.slow_query_log = DEFAULT;
+SELECT @@global.slow_query_log = 0;
+
+
+
+
+
+
+
+SET @@global.slow_query_log = ON;
+SELECT @@global.slow_query_log;
+SET @@global.slow_query_log = OFF;
+SELECT @@global.slow_query_log;
+
+
+
+
+
+
+
+SET @@global.slow_query_log = 2;
+
+SET @@global.slow_query_log = -1;
+
+SET @@global.slow_query_log = TRUEF;
+
+SET @@global.slow_query_log = TRUE_F;
+
+SET @@global.slow_query_log = FALSE0;
+
+SET @@global.slow_query_log = OON;
+
+SET @@global.slow_query_log = ONN;
+
+SET @@global.slow_query_log = OOFF;
+
+SET @@global.slow_query_log = 0FF;
+
+SET @@global.slow_query_log = ' ';
+
+SET @@global.slow_query_log = " ";
+
+SET @@global.slow_query_log = '';
+
+
+
+
+
+
+
+
+SET @@session.slow_query_log = OFF;
+
+SELECT @@session.slow_query_log;
+
+
+
+
+
+
+
+
+SELECT IF(@@global.slow_query_log, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='slow_query_log';
+
+
+
+
+
+
+
+
+SET @@global.slow_query_log = 0;
+SELECT @@global.slow_query_log;
+SET @@global.slow_query_log = 1;
+SELECT @@global.slow_query_log;
+
+
+
+
+
+
+SET @@global.slow_query_log = TRUE;
+SELECT @@global.slow_query_log;
+SET @@global.slow_query_log = FALSE;
+SELECT @@global.slow_query_log;
+
+
+
+
+
+
+
+SET @@global.slow_query_log = ON;
+SELECT @@slow_query_log = @@global.slow_query_log;
+
+
+
+
+
+
+SET slow_query_log = ON;
+
+SET local.slow_query_log = OFF;
+
+SELECT local.slow_query_log;
+
+SET global.slow_query_log = ON;
+
+SELECT global.slow_query_log;
+
+SELECT slow_query_log;
+
+SELECT @@session.slow_query_log;
+
+
+
+
+
+
+
+SET @@global.slow_query_log = @start_value;
+SELECT @@global.slow_query_log;
+
+
+
+
+

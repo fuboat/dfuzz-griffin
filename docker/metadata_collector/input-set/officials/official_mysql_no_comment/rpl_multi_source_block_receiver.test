@@ -1,0 +1,124 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE=InnoDB;
+INSERT INTO t1 VALUES(1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(2);
+
+
+
+
+SET DEBUG_SYNC="now WAIT_FOR reached_updating_received_transaction_set";
+
+
+
+
+
+
+
+
+CREATE TABLE t4 (c1 INT) ENGINE=InnoDB;
+INSERT INTO t4 VALUES(1);
+DROP TABLE t4;
+
+
+
+
+START SLAVE FOR CHANNEL 'channel_4';
+
+
+
+
+
+
+
+
+CREATE TABLE t2 (a int);
+INSERT INTO t2 VALUES(1);
+INSERT INTO t2 VALUES(2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC="now SIGNAL continue_updating_received_transaction_set";
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t2;
+
+
+
+
+
+
+

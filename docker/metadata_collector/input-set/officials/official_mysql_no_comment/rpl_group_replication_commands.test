@@ -1,0 +1,53 @@
+
+
+
+
+
+
+call mtr.add_suppression("Group Replication plugin is not installed.");
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+STOP GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+CREATE USER 'group_rpl_user' IDENTIFIED BY '';
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+STOP GROUP_REPLICATION;
+
+
+
+
+GRANT GROUP_REPLICATION_ADMIN ON *.* TO group_rpl_user;
+
+
+START GROUP_REPLICATION;
+
+STOP GROUP_REPLICATION;
+
+
+
+DROP USER group_rpl_user;

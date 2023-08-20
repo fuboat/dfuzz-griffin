@@ -1,0 +1,315 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*) = 0 AS "Expect 1" FROM information_schema.plugins WHERE plugin_name = "EXAMPLE";
+
+
+connect(con0, localhost, root,,);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval INSTALL PLUGIN example SONAME '$EXAMPLE_PLUGIN';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL example_ulong_var = 100;
+SET GLOBAL example_enum_var = e1;
+SET GLOBAL example_double_var = 100.9990;
+SET GLOBAL example_double_thdvar = 101.9991;
+
+SET SESSION example_double_thdvar = 102.9992;
+
+
+
+
+
+
+
+
+
+
+
+UNINSTALL PLUGIN example;
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval INSTALL PLUGIN example SONAME '$EXAMPLE_PLUGIN';
+
+
+
+
+
+
+SET GLOBAL example_ulong_var = 200;
+SET GLOBAL example_enum_var = e2;
+SET GLOBAL example_double_var = 200.8880;
+SET GLOBAL example_double_thdvar = 201.8881;
+
+SET SESSION example_double_thdvar = 202.8882;
+
+
+
+
+
+
+
+
+
+
+
+UNINSTALL PLUGIN example;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval INSTALL PLUGIN example SONAME '$EXAMPLE_PLUGIN';
+
+
+
+
+
+
+SET GLOBAL example_ulong_var = 300;
+SET GLOBAL example_enum_var = e1;
+SET GLOBAL example_double_var = 301.0000;
+SET GLOBAL example_double_thdvar = 302.0000;
+SET SESSION example_double_thdvar = 300.0000;
+
+
+
+
+
+connect(con1, localhost, root,,);
+SET SESSION example_double_thdvar = 300.1111;
+
+connect(con2, localhost, root,,);
+SET SESSION example_double_thdvar = 300.2222;
+
+connect(con3, localhost, root,,);
+SET SESSION example_double_thdvar = 300.3333;
+
+
+
+
+
+
+
+
+
+
+SELECT variable_name, variable_value FROM performance_schema.variables_by_thread
+WHERE variable_name LIKE "example_%" ORDER BY variable_name, variable_value;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT variable_name, variable_value FROM performance_schema.variables_by_thread
+WHERE variable_name LIKE "example_%" ORDER BY variable_name, variable_value;
+
+
+
+
+
+connect(con1, localhost, root,,);
+SET SESSION example_double_thdvar = 311.1111;
+
+connect(con2, localhost, root,,);
+SET SESSION example_double_thdvar = 322.2222;
+
+connect(con3, localhost, root,,);
+SET SESSION example_double_thdvar = 333.3333;
+
+
+
+
+
+
+
+
+
+
+SELECT variable_name, variable_value FROM performance_schema.variables_by_thread
+WHERE variable_name LIKE "example_%" ORDER BY variable_name, variable_value;
+
+
+
+
+
+UNINSTALL PLUGIN example;
+
+
+
+
+
+
+
+
+SELECT variable_name, variable_value FROM performance_schema.variables_by_thread
+WHERE variable_name LIKE "example_%" ORDER BY variable_name, variable_value;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT variable_name, variable_value FROM performance_schema.variables_by_thread
+WHERE variable_name LIKE "example_%" ORDER BY variable_name, variable_value;
+
+
+
+
+
+
+
+
+
+
+
+
+select @@session.innodb_strict_mode;
+let $innodb_strict_mode_save = `select @@session.innodb_strict_mode`;
+select user(), current_user();
+
+
+
+
+
+set @@session.innodb_strict_mode=off;
+
+
+
+
+eval set @@session.innodb_strict_mode=$innodb_strict_mode_save;
+select @@session.innodb_strict_mode;
+
+
+
+
+
+
+
+
+
+
+
+
+
+

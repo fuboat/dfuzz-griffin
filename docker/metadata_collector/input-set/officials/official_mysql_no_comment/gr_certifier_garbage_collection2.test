@@ -1,0 +1,148 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(a INT, b INT, PRIMARY KEY(a));
+INSERT INTO t1 VALUE(1, 1);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,group_replication_before_message_broadcast';
+BEGIN;
+UPDATE t1 SET b=10 WHERE a=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UPDATE t1 SET b=20 WHERE a=1;
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,group_replication_before_apply_data_packet';
+
+
+
+
+
+
+SET DEBUG_SYNC='now SIGNAL waiting';
+SET @@GLOBAL.DEBUG='-d,group_replication_before_message_broadcast';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($gtid_assignment_block_size == 1)
+{
+  
+}
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now SIGNAL continue_apply';
+SET @@GLOBAL.DEBUG='-d,group_replication_before_apply_data_packet';
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUE(2, 2);
+
+
+
+if ($gtid_assignment_block_size == 1)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

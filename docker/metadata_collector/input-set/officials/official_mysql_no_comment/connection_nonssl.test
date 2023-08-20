@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_connect_timeout = 300;
+call mtr.add_suppression("Unsuccessful login attempt");
+
+
+
+
+
+
+
+
+
+
+CREATE USER user1_mysqlx@localhost
+            IDENTIFIED WITH 'mysql_native_password' BY 'auth_string1';
+CREATE USER user2_mysqlx@localhost
+            IDENTIFIED WITH 'mysql_native_password' BY 'auth_string2'
+            PASSWORD EXPIRE;
+
+
+
+
+
+
+CREATE USER user3_mysqlx@localhost
+IDENTIFIED WITH 'mysql_native_password' BY 'auth_string3'
+REQUIRE CIPHER "DHE-RSA-AES256-SHA" AND
+SUBJECT "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=Client"
+ISSUER "/C=SE/ST=Stockholm/L=Stockholm/O=Oracle/OU=MySQL/CN=CA"
+PASSWORD EXPIRE NEVER;
+
+
+CREATE USER user4_mysqlx@localhost REQUIRE SSL ACCOUNT LOCK;
+CREATE USER user5_mysqlx@localhost
+            IDENTIFIED WITH 'mysql_native_password' BY 'auth_string'
+            REQUIRE SSL;
+CREATE USER user6_mysqlx@localhost
+            IDENTIFIED WITH 'mysql_native_password' BY 'dwh@
+            REQUIRE X509;
+
+
+GRANT ALL ON *.* TO user1_mysqlx@localhost;
+GRANT ALL ON *.* TO user2_mysqlx@localhost;
+GRANT ALL ON *.* TO user3_mysqlx@localhost;
+GRANT ALL ON *.* TO user4_mysqlx@localhost;
+GRANT ALL ON *.* TO user5_mysqlx@localhost;
+GRANT ALL ON *.* TO user6_mysqlx@localhost;
+
+EOF
+
+
+
+
+
+SELECT CONNECTION_TYPE from performance_schema.threads where processlist_command='Query';
+show status like 'Mysqlx_ssl_version';
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+ALTER USER USER() IDENTIFIED BY 'alter-new-auth';
+
+EOF
+
+
+
+SET PASSWORD='set-new-auth';
+
+EOF
+
+
+
+
+
+ALTER USER user2_mysqlx@localhost PASSWORD EXPIRE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ALTER USER user4_mysqlx@localhost ACCOUNT UNLOCK;
+
+
+
+
+
+
+
+
+
+DROP USER user1_mysqlx@localhost, user2_mysqlx@localhost, user3_mysqlx@localhost,
+          user4_mysqlx@localhost, user5_mysqlx@localhost, user6_mysqlx@localhost;
+SET GLOBAL mysqlx_connect_timeout= DEFAULT;
+

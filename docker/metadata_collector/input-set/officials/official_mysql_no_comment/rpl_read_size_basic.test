@@ -1,0 +1,156 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_rpl_read_size = @@global.rpl_read_size;
+SELECT @start_rpl_read_size;
+
+
+
+
+
+
+SET @@global.rpl_read_size = 102400;
+SET @@global.rpl_read_size = DEFAULT;
+SELECT @@global.rpl_read_size;
+
+
+
+
+
+
+
+SET @@global.rpl_read_size = @start_rpl_read_size;
+SELECT @@global.rpl_read_size = 8192;
+
+
+
+
+
+
+SET @@global.rpl_read_size = 81920;
+SELECT @@global.rpl_read_size;
+SET @@global.rpl_read_size = 102400;
+SELECT @@global.rpl_read_size;
+
+
+
+
+
+
+
+SET @@global.rpl_read_size = -1;
+SELECT @@global.rpl_read_size;
+SET @@global.rpl_read_size = 4096;
+SELECT @@global.rpl_read_size;
+
+SET @@global.rpl_read_size = 18446744073709551616;
+SELECT @@global.rpl_read_size;
+
+SET @@global.rpl_read_size = 10000.01;
+SELECT @@global.rpl_read_size;
+
+
+SET @@global.rpl_read_size = ON;
+SELECT @@global.rpl_read_size;
+
+SET @@global.rpl_read_size = 'test';
+SELECT @@global.rpl_read_size;
+
+
+
+
+
+
+
+
+SET @@session.rpl_read_size = 8192;
+
+SELECT @@session.rpl_read_size;
+
+
+
+
+
+
+
+SELECT @@global.rpl_read_size = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='rpl_read_size';
+
+SELECT @@rpl_read_size = VARIABLE_VALUE
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='rpl_read_size';
+
+
+
+
+
+
+
+SET @@global.rpl_read_size = 16384;
+SELECT @@rpl_read_size = @@global.rpl_read_size;
+
+
+
+
+
+
+
+
+SET rpl_read_size = 8192;
+SELECT @@rpl_read_size;
+
+SET local.rpl_read_size = 8192
+
+SELECT local.rpl_read_size;
+
+SET global.rpl_read_size = 8192;
+
+SELECT global.rpl_read_size;
+
+SELECT rpl_read_size;
+
+SELECT @@session.rpl_read_size;
+
+
+
+
+
+
+SET @@global.rpl_read_size = @start_rpl_read_size;
+SELECT @@global.rpl_read_size;
+
+
+
+
+

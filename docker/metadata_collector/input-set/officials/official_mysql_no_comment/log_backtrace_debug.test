@@ -1,0 +1,122 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@session.debug="+d,parser_stmt_to_error_log_with_system_prio";
+SELECT "
+SET @@session.debug="-d,parser_stmt_to_error_log_with_system_prio";
+
+
+
+
+
+
+SET @@session.debug='d,crash_now';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT data
+  FROM performance_schema.error_log
+ WHERE data LIKE "%
+
+
+
+
+
+SELECT COUNT(*)
+  FROM performance_schema.error_log
+ WHERE error_code=@err_code
+   AND data LIKE "% UTC - mysqld got %";
+
+
+
+
+

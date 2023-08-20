@@ -1,0 +1,63 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT');
+CALL mtr.add_suppression("Either event.*is from an old master");
+
+
+
+
+SET @old_relay_log_purge= @@global.relay_log_purge;
+
+
+
+
+
+
+start slave sql_thread;
+
+
+
+
+
+echo 
+SELECT * FROM t1;
+SELECT * FROM t2;
+
+
+
+stop slave sql_thread;
+
+
+DROP TABLE t1, t2;
+DROP PROCEDURE p1;
+DROP PROCEDURE p2;
+DROP FUNCTION f1;
+
+SET @@global.relay_log_purge= @old_relay_log_purge;
+
+

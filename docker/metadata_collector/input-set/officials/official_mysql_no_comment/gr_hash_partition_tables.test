@@ -1,0 +1,99 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 ( c1 int PRIMARY KEY )
+                 CHARSET=utf8mb4
+                 PARTITION BY HASH(c1)
+                 PARTITIONS 3;
+
+
+CREATE TABLE t2 ( c1 int PRIMARY KEY )
+                 CHARSET=utf8mb4
+                 PARTITION BY KEY()
+                 PARTITIONS 3;
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+INSERT INTO t1 values (1),(5),(11),(18),(20),(100),(33);
+
+SHOW CREATE TABLE t2;
+
+INSERT INTO t2 values (1),(5),(11),(18),(20),(100);
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (15);
+
+DELETE FROM t1 WHERE c1= 5;
+
+DELETE FROM t2 WHERE c1= 100;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+

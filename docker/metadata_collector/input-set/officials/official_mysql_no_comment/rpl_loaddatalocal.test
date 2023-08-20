@@ -1,0 +1,242 @@
+
+
+
+
+
+
+
+
+
+source include/set_privilege_checks_user_as_system_user.inc;
+source include/master-slave.inc;
+
+create table t1(a int);
+let $1=10000;
+disable_query_log;
+set SQL_LOG_BIN=0;
+while ($1)
+{
+ insert into t1 values(1);
+ dec $1;
+}
+set SQL_LOG_BIN=1;
+enable_query_log;
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+eval select * into outfile '$MYSQLD_DATADIR/rpl_loaddatalocal.select_outfile' from t1;
+
+truncate table t1;
+
+eval load data local infile '$MYSQLD_DATADIR/rpl_loaddatalocal.select_outfile' into table t1;
+
+
+select a,count(*) from t1 group by a;
+connection master;
+drop table t1;
+
+
+
+
+
+
+
+
+
+connection master;
+create table t1(a int);
+insert into t1 values (1), (2), (2), (3);
+
+eval select * into outfile '$MYSQLD_DATADIR/rpl_loaddatalocal.select_outfile' from t1;
+drop table t1;
+create table t1(a int primary key);
+
+eval load data local infile '$MYSQLD_DATADIR/rpl_loaddatalocal.select_outfile' into table t1;
+
+SELECT * FROM t1 ORDER BY a;
+save_master_pos;
+connection slave;
+sync_with_master;
+SELECT * FROM t1 ORDER BY a;
+connection master;
+drop table t1;
+save_master_pos;
+connection slave;
+sync_with_master;
+
+
+
+
+
+
+
+
+
+
+SET sql_mode='ignore_space';
+CREATE TABLE t1(a int);
+insert into t1 values (1), (2), (3), (4);
+
+eval select * into outfile '$MYSQLD_DATADIR/rpl_loaddatalocal.select_outfile' from t1;
+truncate table t1;
+
+eval load data local infile '$MYSQLD_DATADIR/rpl_loaddatalocal.select_outfile' into table t1;
+
+SELECT * FROM t1 ORDER BY a;
+
+
+
+SELECT * FROM t1 ORDER BY a;
+
+
+
+
+connection master;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+connection master;
+let $MYSQLD_DATADIR= `select @@datadir`;
+SELECT @@SESSION.sql_mode INTO @old_mode;
+
+SET sql_mode='ignore_space';
+
+CREATE TABLE t1(a int);
+INSERT INTO t1 VALUES (1), (2), (3), (4);
+
+
+eval SELECT * INTO OUTFILE '$MYSQLD_DATADIR/bug43746.sql' FROM t1;
+TRUNCATE TABLE t1;
+
+
+eval LOAD DATA LOCAL INFILE '$MYSQLD_DATADIR/bug43746.sql' INTO TABLE t1;
+
+
+eval LOADDATALOCAL INFILE '$MYSQLD_DATADIR/bug43746.sql'INTOTABLE t1;
+
+
+eval LOAD DATAINFILE '$MYSQLD_DATADIR/bug43746.sql' INTO TABLE t1;
+
+
+eval LOAD DATA LOCAL INFILE '$MYSQLD_DATADIR/bug43746.sql'  TABLE t1;
+
+
+eval LOAD DATA LOCAL INFILE '$MYSQLD_DATADIR/bug43746.sql'  t1;
+
+
+eval LOAD DATA  t1;
+
+
+eval LOAD DATAINFILE '$MYSQLD_DATADIR/bug43746.sql'TABLE t1;
+
+
+eval LOAD DATAINFILE '$MYSQLD_DATADIR/bug43746.sql'INTO TABLE t1;
+
+
+eval LOAD DATAINFILE '$MYSQLD_DATADIR/bug43746.sql' INTOTABLE t1;
+
+
+eval LOADDATALOCAL INFILE '$MYSQLD_DATADIR/bug43746.sql'INTOTABLE t1;
+
+SET sql_mode='PIPES_AS_CONCAT,ANSI_QUOTES,STRICT_TRANS_TABLES,STRICT_ALL_TABLES,TRADITIONAL';
+
+
+eval LOAD DATA LOCAL INFILE '$MYSQLD_DATADIR/bug43746.sql' INTO TABLE t1;
+
+
+
+
+
+
+
+
+
+
+connection master;
+
+
+eval SELECT * INTO OUTFILE '$MYSQLD_DATADIR/bug59267.sql' FROM t1;
+TRUNCATE TABLE t1;
+
+
+eval LOAD DATA LOCAL INFILE '$MYSQLD_DATADIR/bug59267.sql' INTO TABLE t1;
+
+SELECT 'Master', COUNT(*) FROM t1;
+
+
+
+SELECT 'Slave', COUNT(*) FROM t1;
+
+
+
+connection master;
+
+
+
+
+DROP TABLE t1;
+SET SESSION sql_mode=@old_mode;
+
+
+
+
+connection master;
+
+
+
+
+
+
+
+connection master;
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+CREATE TABLE t1(f1 INT, f2 INT);
+CREATE TABLE t2(f1 INT, f2 TIMESTAMP);
+
+INSERT INTO t2 VALUES(1, '2011-03-22 21:01:28');
+INSERT INTO t2 VALUES(2, '2011-03-21 21:01:28');
+INSERT INTO t2 VALUES(3, '2011-03-20 21:01:28');
+
+CREATE TABLE t3 AS SELECT * FROM t2;
+
+CREATE VIEW v1 AS SELECT * FROM t2
+  WHERE f1 IN (SELECT f1 FROM t3 WHERE (t3.f2 IS NULL));
+
+
+eval SELECT 1 INTO OUTFILE '$MYSQLD_DATADIR/bug60580.csv' FROM DUAL;
+
+
+eval LOAD DATA LOCAL INFILE '$MYSQLD_DATADIR/bug60580.csv' INTO TABLE t1 (@f1) SET f2 = (SELECT f1 FROM v1 WHERE f1=@f1);
+
+SELECT * FROM t1;
+
+sleep 1;
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+connection master;
+
+DROP VIEW v1;
+DROP TABLE t1, t2, t3;
+
+
+
+
+connection master;
+
+
+

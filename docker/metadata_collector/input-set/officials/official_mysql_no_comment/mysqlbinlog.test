@@ -1,0 +1,588 @@
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+
+
+
+reset master;
+
+
+set timestamp=1000000000;
+
+
+drop table if exists t1,t2,t3,t4,t5,t03,t04;
+
+
+create table t1 (word varchar(20));
+create table t2 (id int auto_increment not null primary key);
+
+
+insert into t1 values ("abirvalg");
+insert into t2 values ();
+
+
+
+
+
+
+load data infile '../../std_data/words.dat' into table t1;
+load data infile '../../std_data/words.dat' into table t1;
+load data infile '../../std_data/words.dat' into table t1;
+load data infile '../../std_data/words.dat' into table t1;
+load data infile '../../std_data/words.dat' into table t1;
+
+
+insert into t1 values ("Alas");
+flush logs;
+
+
+
+select "
+
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table t1,t2;
+
+
+
+
+flush logs;
+
+create table if not exists t5 (a int);
+set names latin1;
+create temporary table `äöüÄÖÜ` (a int);
+insert into `äöüÄÖÜ` values (1);
+insert into t5 select * from `äöüÄÖÜ`
+EOF
+
+
+
+
+
+
+flush logs;
+
+
+
+
+
+
+
+
+select * from t5  ;
+drop table t5;
+
+
+
+
+
+
+flush logs;
+create table t5 (c1 int, c2 varchar(128) character set latin1 not null);
+insert into t5 values (1, date_format('2001-01-01','%W'));
+set lc_time_names=de_DE;
+insert into t5 values (2, date_format('2001-01-01','%W'));
+set lc_time_names=en_US;
+insert into t5 values (3, date_format('2001-01-01','%W'));
+select * from t5 order by c1;
+flush logs;
+drop table t5;
+
+select * from t5 order by c1;
+drop table t5;
+
+
+
+
+
+drop procedure if exists p1;
+
+flush logs;
+delimiter //;
+create procedure p1()
+begin
+select 1;
+end;
+//
+delimiter ;//
+flush logs;
+call p1();
+drop procedure p1;
+
+call p1();
+
+
+
+call p1();
+drop procedure p1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+flush logs;
+create table t1 (a varchar(64) character set utf8);
+load data infile '../../std_data/loaddata6.dat' into table t1 CHARACTER SET latin1;
+set character_set_database=koi8r;
+load data infile '../../std_data/loaddata6.dat' into table t1;
+set character_set_database=latin1;
+load data infile '../../std_data/loaddata6.dat' into table t1;
+load data infile '../../std_data/loaddata6.dat' into table t1;
+set character_set_database=koi8r;
+load data infile '../../std_data/loaddata6.dat' into table t1;
+set character_set_database=latin1;
+load data infile '../../std_data/loaddata6.dat' into table t1;
+load data infile '../../std_data/loaddata6.dat' into table t1 character set koi8r;
+select hex(a) from t1;
+drop table t1;
+flush logs;
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 CHAR(10));
+
+FLUSH LOGS;
+INSERT INTO t1 VALUES ('0123456789');
+let $master_binlog_file= query_get_value(SHOW MASTER STATUS, File, 1);
+FLUSH LOGS;
+DROP TABLE t1;
+
+
+
+
+
+
+
+CREATE TABLE patch (a BLOB);
+
+eval LOAD DATA LOCAL INFILE '$MYSQLTEST_VARDIR/tmp/mysqlbinlog_tmp.dat'
+     INTO TABLE patch FIELDS TERMINATED BY '' LINES STARTING BY '
+
+
+
+
+
+
+
+SELECT COUNT(*) AS `BUG
+DROP TABLE patch;
+
+
+
+
+FLUSH LOGS;
+CREATE TABLE t1(a INT);
+INSERT INTO t1 VALUES(connection_id());
+let $a= `SELECT a FROM t1`;
+let $master_binlog_file= query_get_value(SHOW MASTER STATUS, File, 1);
+FLUSH LOGS;
+let $outfile= $MYSQLTEST_VARDIR/tmp/bug29928.sql;
+
+DROP TABLE t1;
+connect (con1, localhost, root, , test);
+connection con1;
+
+
+let $b= `SELECT a FROM t1`;
+disconnect con1;
+connection default;
+let $c= `SELECT $a=$b`;
+
+DROP TABLE t1;
+
+echo shell> mysqlbinlog std_data/corrupt-relay-bin.000624 > var/tmp/bug31793.sql;
+error 1;
+exec $MYSQL_BINLOG $MYSQL_TEST_DIR/std_data/corrupt-relay-bin.000624 > $MYSQLTEST_VARDIR/tmp/bug31793.sql;
+
+
+
+set timestamp= default;
+
+
+
+FLUSH LOGS;
+let $master_binlog_file= query_get_value(SHOW MASTER STATUS, File, 1);
+
+
+
+
+
+
+SET BINLOG_FORMAT='ROW';
+CREATE DATABASE mysqltest1;
+CREATE USER untrusted@localhost;
+GRANT SELECT ON mysqltest1.* TO untrusted@localhost;
+
+SHOW GRANTS FOR untrusted@localhost;
+USE mysqltest1;
+CREATE TABLE t1 (a INT, b CHAR(64));
+flush logs;
+INSERT INTO t1 VALUES (1,USER());
+let $master_binlog_file= query_get_value(SHOW MASTER STATUS, File, 1);
+flush logs;
+echo mysqlbinlog var/log/master_binlog_file > var/tmp/bug31611.sql;
+exec $MYSQL_BINLOG $MYSQLD_DATADIR/$master_binlog_file > $MYSQLTEST_VARDIR/tmp/bug31611.sql;
+connect (unsecure,localhost,untrusted,,mysqltest1);
+echo mysql mysqltest1 -uuntrusted < var/tmp/bug31611.sql;
+error 1;
+exec $MYSQL mysqltest1 -uuntrusted < $MYSQLTEST_VARDIR/tmp/bug31611.sql;
+
+connection unsecure;
+error ER_TABLEACCESS_DENIED_ERROR;
+INSERT INTO t1 VALUES (1,USER());
+
+SELECT * FROM t1;
+connection default;
+DROP DATABASE mysqltest1;
+DROP USER untrusted@localhost;
+
+
+
+
+
+connection default;
+USE test;
+SET BINLOG_FORMAT = STATEMENT;
+FLUSH LOGS;
+CREATE TABLE t1 (a_real FLOAT, an_int INT, a_decimal DECIMAL(5,2), a_string CHAR(32));
+SET @a_real = rand(20) * 1000;
+SET @an_int = 1000;
+SET @a_decimal = CAST(rand(19) * 999 AS DECIMAL(5,2));
+SET @a_string = 'Just a test';
+INSERT INTO t1 VALUES (@a_real, @an_int, @a_decimal, @a_string);
+let $master_binlog_file= query_get_value(SHOW MASTER STATUS, File, 1);
+FLUSH LOGS;
+query_vertical SELECT * FROM t1;
+DROP TABLE t1;
+echo >> mysqlbinlog var/log/master_binlog_file > var/tmp/bug32580.sql;
+exec $MYSQL_BINLOG $MYSQLD_DATADIR/$master_binlog_file > $MYSQLTEST_VARDIR/tmp/bug32580.sql;
+echo >> mysql test < var/tmp/bug32580.sql;
+exec $MYSQL test < $MYSQLTEST_VARDIR/tmp/bug32580.sql;
+remove_file $MYSQLTEST_VARDIR/tmp/bug32580.sql;
+
+query_vertical SELECT * FROM t1;
+DROP TABLE t1;
+
+
+
+
+
+let $binlog_file=  $MYSQLTEST_VARDIR/tmp/mysqlbinlog_bug37313.binlog;
+let $save_server_id= `SELECT @@global.server_id`;
+let $s_id_max= `SELECT (1 << 32) - 1`;
+eval SET @@global.server_id= $s_id_max;
+
+RESET MASTER;
+FLUSH LOGS;
+
+
+eval SELECT
+(@a:=LOAD_FILE("$binlog_file"))
+IS NOT NULL AS Loaded;
+let $s_id_unsigned= `SELECT @a LIKE "%server id $s_id_max%" `;
+echo *** Unsigned server_id $s_id_max is found: $s_id_unsigned ***;
+
+eval SET @@global.server_id= $save_server_id;
+
+
+
+
+
+
+RESET MASTER;
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+disable_query_log;
+RESET MASTER;
+CREATE TABLE t1 SELECT 1;
+FLUSH LOGS;
+DROP TABLE t1;
+enable_query_log;
+
+
+write_file $MYSQLTEST_VARDIR/tmp/mysqlbinlog.warn.empty;
+EOF
+
+
+
+
+
+diff_files $MYSQLTEST_VARDIR/tmp/mysqlbinlog.warn $MYSQLTEST_VARDIR/tmp/mysqlbinlog.warn.empty;
+
+
+remove_file $MYSQLTEST_VARDIR/tmp/mysqlbinlog.warn.empty;
+remove_file $MYSQLTEST_VARDIR/tmp/mysqlbinlog.warn;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+CREATE DATABASE test1;
+USE test1;
+CREATE TABLE t1(id int);
+DROP DATABASE test1;
+CREATE DATABASE test1;
+USE test1;
+CREATE TABLE t1(id int);
+DROP TABLE t1;
+DROP DATABASE test1;
+let $master_binlog= query_get_value(SHOW MASTER STATUS, File, 1);
+FLUSH LOGS;
+
+let $MYSQLD_DATADIR= `SELECT @@datadir`;
+exec $MYSQL_BINLOG $MYSQLD_DATADIR/$master_binlog | $MYSQL test 2>&1;
+
+let $binlog_file= query_get_value(SHOW MASTER STATUS, File, 1);
+source include/show_binlog_events.inc;
+
+
+
+
+
+
+RESET MASTER;
+USE test;
+CREATE TABLE t1 (a INT);
+
+SET GLOBAL SERVER_ID = 2;
+DROP TABLE t1;
+
+FLUSH LOGS;
+
+
+SHOW TABLES IN test;
+
+
+SHOW TABLES IN test;
+eval SET GLOBAL SERVER_ID = $old_server_id;
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+

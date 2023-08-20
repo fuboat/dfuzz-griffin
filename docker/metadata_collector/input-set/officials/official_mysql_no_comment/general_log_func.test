@@ -1,0 +1,102 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table if exists t1;
+
+
+
+
+
+
+
+CREATE TABLE t1
+(
+id INT NOT NULL auto_increment,
+PRIMARY KEY (id),
+name VARCHAR(30)
+);
+
+
+
+
+
+
+
+
+SET @@global.general_log = OFF;
+SELECT @@general_log;
+
+let $MYSQLD_LOGFILE= `select @@global.general_log_file`;
+
+
+
+
+
+
+flush logs;
+SET @@global.general_log = ON;
+flush logs;
+SET @@global.general_log = OFF;
+
+
+
+
+INSERT into t1(name) values('Record_1');
+INSERT into t1(name) values('Record_2');
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.general_log = ON;
+SELECT @@general_log;
+
+
+
+
+
+INSERT into t1(name) values('Record_3');
+INSERT into t1(name) values('Record_4');
+
+
+
+
+
+
+eval SET @orig_file= load_file('$MYSQLD_LOGFILE.orig');
+
+eval SET @copy_file= load_file('$MYSQLD_LOGFILE.copy');
+SELECT @orig_file > @copy_file, left(@orig_file, length(@copy_file)) = @copy_file;
+
+
+
+
+DROP TABLE t1;
+

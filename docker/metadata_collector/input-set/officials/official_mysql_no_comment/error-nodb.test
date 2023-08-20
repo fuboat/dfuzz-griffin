@@ -1,0 +1,14 @@
+
+
+
+
+
+
+SET sql_mode = 'PIPES_AS_CONCAT';
+CALL mtr.add_suppression("Plugin rewriter reported: " ||
+                         "'Wrong column count or names when loading rules.'");
+
+
+eval INSTALL PLUGIN rewriter SONAME '$REWRITER';
+UNINSTALL PLUGIN rewriter;
+SET sql_mode = DEFAULT;

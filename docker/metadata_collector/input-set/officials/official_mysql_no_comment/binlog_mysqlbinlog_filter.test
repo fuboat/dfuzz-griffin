@@ -1,0 +1,60 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT.");	
+CREATE TABLE foo (i int, j int, bar int auto_increment, unique key (bar))
+engine= innodb;
+SET autocommit= 0;
+
+INSERT INTO foo (i, j) VALUES (Rand(), @2);
+
+COMMIT;
+DROP TABLE foo;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+  use strict;
+  my $outf= $ENV{'OUTF'} or die "OUTF not set";
+  open(FILE, "$outf") or die("Unable to open $outf: $!\n");
+  my $count_intvar = () = grep(/SET INSERT_ID/gi,<FILE>);
+  my $count_rand = () = grep(/RAND/gi,<FILE>);
+  my $count_user_var = () = grep(/User_var/gi,<FILE>);
+  print "- Occurrences: $count_intvar\n";
+  print "- Occurrences: $count_rand\n";
+  print "- Occurrences: $count_user_var\n";
+  close(FILE);
+EOF
+
+

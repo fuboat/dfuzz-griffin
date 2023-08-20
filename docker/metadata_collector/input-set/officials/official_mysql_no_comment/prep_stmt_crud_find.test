@@ -1,0 +1,240 @@
+
+
+
+
+
+
+
+CREATE SCHEMA IF NOT EXISTS xtest;
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "%NAME%"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: %VALUE%
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: %ID%
+  stmt: {
+    type: FIND
+    find: {
+      collection {
+        schema: "xtest",
+        name: "expr"
+      }
+      data_model: DOCUMENT
+      criteria {
+        type: OPERATOR
+        operator {
+          name: "%OP%"
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "_id"
+              }
+            }
+          }
+          param {
+            type: PLACEHOLDER
+            position: 0
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: %ID%
+  stmt: {
+    type: FIND
+    find: {
+      collection {
+        schema: "xtest",
+        name: "expr"
+      }
+      data_model: DOCUMENT
+      criteria {
+        type: OPERATOR
+        operator {
+          name: "%OP%"
+          param {
+            type: PLACEHOLDER
+            position: 0
+          }
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "_id"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: %ID%
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: %ID%
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: %VAL%
+      }
+    }
+  }
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: %ID%
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+
+
+
+
+SET @id1 = '0000616daea30000000000000001',
+  @id2 = '0000616daea30000000000000002',
+  @id3 = '0000616daea30000000000000003';
+
+PREPARE s1 FROM "SELECT doc FROM xtest.expr WHERE JSON_UNQUOTE(JSON_EXTRACT(doc, '$._id')) = ?";
+EXECUTE s1 using @id1;
+EXECUTE s1 using @id2;
+EXECUTE s1 using @id3;
+DEALLOCATE PREPARE s1;
+
+PREPARE s1 FROM "SELECT doc FROM xtest.expr WHERE JSON_UNQUOTE(JSON_EXTRACT(doc, '$._id')) != ?";
+EXECUTE s1 using @id1;
+EXECUTE s1 using @id2;
+EXECUTE s1 using @id3;
+DEALLOCATE PREPARE s1;
+
+PREPARE s1 FROM "SELECT doc FROM xtest.expr WHERE JSON_UNQUOTE(JSON_EXTRACT(doc, '$._id')) > ?";
+EXECUTE s1 using @id1;
+EXECUTE s1 using @id2;
+EXECUTE s1 using @id3;
+DEALLOCATE PREPARE s1;
+
+PREPARE s1 FROM "SELECT doc FROM xtest.expr WHERE JSON_UNQUOTE(JSON_EXTRACT(doc, '$._id')) >= ?";
+EXECUTE s1 using @id1;
+EXECUTE s1 using @id2;
+EXECUTE s1 using @id3;
+DEALLOCATE PREPARE s1;
+
+PREPARE s1 FROM "SELECT doc FROM xtest.expr WHERE JSON_UNQUOTE(JSON_EXTRACT(doc, '$._id')) < ?";
+EXECUTE s1 using @id1;
+EXECUTE s1 using @id2;
+EXECUTE s1 using @id3;
+DEALLOCATE PREPARE s1;
+
+PREPARE s1 FROM "SELECT doc FROM xtest.expr WHERE JSON_UNQUOTE(JSON_EXTRACT(doc, '$._id')) <= ?";
+EXECUTE s1 using @id1;
+EXECUTE s1 using @id2;
+EXECUTE s1 using @id3;
+DEALLOCATE PREPARE s1;
+
+
+

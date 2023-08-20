@@ -1,0 +1,169 @@
+
+
+
+create table t0 (c int primary key) engine=ndbcluster;
+
+CREATE TABLE t1 (
+  a int NOT NULL,
+  b int NOT NULL,
+  c int NOT NULL,
+  d int NOT NULL,
+  PRIMARY KEY (`b`,`a`),
+  unique key(d),
+  key (c),
+  foreign key (c) references t0(c) on delete cascade
+) ENGINE=ndbcluster;
+
+
+create table num (n int);
+insert into num value (0),(1),(2),(3),(4),(5),(6),(7),(8),(9);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set @pool = 13;
+while (`select @pool > 0`)
+{
+  set @pool = @pool - 1;
+
+  
+  
+  
+  if (`select @pool not in (7, 11)`)
+  {
+    insert into t0 (c) values (1),(2),(3),(4);
+    let $pool=`select @pool`;
+    echo === Make DBTC pool $pool out of memory ===;
+
+    
+    
+    
+    exec $NDB_MGM 
+    source ndb_transaction_memory_shortage.inc;
+    
+    
+    exec $NDB_MGM 
+    sleep 0.1;
+    delete from t0;
+  }
+}
+
+
+
+
+set @pool = 2;
+while (`select @pool > 0`)
+{
+  set @pool = @pool - 1;
+
+  insert into t0 (c) values (1),(2),(3),(4);
+  let $pool=`select @pool`;
+  echo === Make DBLQH pool $pool out of memory ===;
+
+  
+  
+  
+  exec $NDB_MGM 
+  source ndb_transaction_memory_shortage.inc;
+  
+  
+  exec $NDB_MGM 
+  sleep 0.1;
+  delete from t0;
+}
+
+
+
+
+
+
+set @pool = 4;
+while (`select @pool > 0`)
+{
+  set @pool = @pool - 1;
+
+  insert into t0 (c) values (1),(2),(3),(4);
+  let $pool=`select @pool`;
+  echo === Make DBTUP pool $pool out of memory ===;
+
+  
+  
+  
+  exec $NDB_MGM 
+  source ndb_transaction_memory_shortage.inc;
+  
+  
+  exec $NDB_MGM 
+  sleep 0.1;
+  delete from t0;
+}
+
+
+
+
+set @pool = 2;
+while (`select @pool > 0`)
+{
+  set @pool = @pool - 1;
+
+  
+  
+  if (`select @pool not in (0)`)
+  {
+    insert into t0 (c) values (1),(2),(3),(4);
+    let $pool=`select @pool`;
+    echo === Make DBACC pool $pool out of memory ===;
+
+    
+    
+    
+    exec $NDB_MGM 
+    source ndb_transaction_memory_shortage.inc;
+    
+    
+    exec $NDB_MGM 
+    sleep 0.1;
+    delete from t0;
+  }
+}
+
+
+
+
+
+set @pool = 3;
+while (`select @pool > 0`)
+{
+  set @pool = @pool - 1;
+
+  insert into t0 (c) values (1),(2),(3),(4);
+  let $pool=`select @pool`;
+  echo === Make DBTUX pool $pool out of memory ===;
+
+  
+  
+  
+  exec $NDB_MGM 
+  source ndb_transaction_memory_shortage.inc;
+  
+  
+  exec $NDB_MGM 
+  sleep 0.1;
+  delete from t0;
+}
+
+drop table num;
+drop table t1;
+drop table t0;

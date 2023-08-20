@@ -1,0 +1,250 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t;
+INSERT INTO t VALUES (1);
+
+
+
+
+
+
+
+
+
+
+SELECT PLUGIN_NAME, PLUGIN_TYPE, PLUGIN_VERSION, PLUGIN_TYPE_VERSION
+FROM information_schema.plugins
+WHERE plugin_name LIKE 'ddl_rewriter';
+
+
+
+
+
+
+DROP TABLE t;
+
+SHOW CREATE TABLE t;
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+
+
+CREATE TABLE t(i int)  ;
+DROP TABLE t;
+
+CREATE TABLE t(i int, `j encryption='n'j` int);
+DROP TABLE t;
+
+
+
+
+
+
+ CREATE TABLE t(i int)  ;
+DROP TABLE t;
+
+
+CREATE TABLE t(i int)  ;
+DROP TABLE t;
+
+
+
+
+
+
+CREATE TABLE t(i int) DATA DIRECTORY = "/tmp";
+DROP TABLE t;
+
+CREATE TABLE t(i int) ENCRYPTION = "n";
+DROP TABLE t;
+
+
+
+
+
+
+
+
+CREATE SCHEMA s; CREATE TABLE s.t(i int) DATA DIRECTORY = '/tmp';
+DROP SCHEMA s;
+
+CREATE TABLE t(i int); CREATE SCHEMA s ;
+DROP SCHEMA s; DROP TABLE t;
+
+
+
+
+
+
+CREATE SCHEMA s  ;
+DROP SCHEMA s;
+
+CREATE SCHEMA `s encryption='n' s`;
+DROP SCHEMA `s encryption='n' s`;
+
+
+
+
+
+CREATE TABLE t(i int) DATA DIRECTORY = '/tmp', ENGINE = MyISAM;
+DROP TABLE t;
+create table t(i int) DATA DIRECTORY = '/tmp', ENGINE = MyISAM;
+DROP TABLE t;
+
+CREATE TABLE t(i int) data directory = '/tmp', ENGINE = MyISAM;
+DROP TABLE t;
+
+CREATE TABLE t(i int) INDEX DIRECTORY = '/tmp', ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) index directory = '/tmp', ENGINE = MyISAM;
+DROP TABLE t;
+
+CREATE TABLE t(i int) ENCRYPTION = 'N', ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) encryption = 'n', ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) ENCRYPTION = 'Y', ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) ENCRYPTION = 'y', ENGINE = MyISAM;
+DROP TABLE t;
+
+
+
+
+
+
+CREATE TABLE t(i int) ENGINE = MyISAM ENCRYPTION = 'N';
+DROP TABLE t;
+CREATE TABLE t(i int) ENGINE = MyISAM,ENCRYPTION = 'N';
+DROP TABLE t;
+CREATE TABLE t(i int) ENGINE = MyISAM, ENCRYPTION = 'N';
+DROP TABLE t;
+CREATE TABLE t(i int) ENGINE = MyISAM ,ENCRYPTION = 'N';
+DROP TABLE t;
+CREATE TABLE t(i int) ENGINE = MyISAM , ENCRYPTION = 'N';
+DROP TABLE t;
+
+
+
+
+
+
+CREATE TABLE t(i int) ENCRYPTION = 'N' ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) ENCRYPTION = 'N',ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) ENCRYPTION = 'N', ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) ENCRYPTION = 'N' ,ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) ENCRYPTION = 'N' , ENGINE = MyISAM;
+DROP TABLE t;
+
+
+
+
+
+
+CREATE TABLE t(i int) ENCRYPTION 'N' ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) ENCRYPTION='N' ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) ENCRYPTION= 'N' ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) ENCRYPTION ='N' ENGINE = MyISAM;
+DROP TABLE t;
+CREATE TABLE t(i int) ENCRYPTION = 'N' ENGINE = MyISAM;
+DROP TABLE t;
+
+
+
+
+
+
+CREATE TABLE t(i int) ENCRYPTION ='N'
+                      ,ENGINE = MyISAM
+                      DATA
+                      DIRECTORY = '/tmp'
+                      DEFAULT CHARSET latin1
+                      INDEX
+
+                      DIRECTORY '/t
+                      mp';
+DROP TABLE t;
+
+
+
+
+
+
+CREATE TABLE t (
+    i  int NOT NULL AUTO_INCREMENT,
+    mt mediumtext NOT NULL,
+    c  varchar(10) NOT NULL,
+    ti tinyint(1) unsigned NOT NULL,
+    PRIMARY KEY (i, ti)
+  )
+  ENGINE = InnoDB AUTO_INCREMENT = 0
+  DEFAULT CHARSET = latin1, DATA DIRECTORY = '/tmp'
+  PARTITION BY LIST (ti) (
+    PARTITION p0 VALUES IN (0) ENGINE = InnoDB,
+    PARTITION p1 VALUES IN (1) DATA DIRECTORY = '/tmp' ,ENGINE = InnoDB
+  );
+SHOW CREATE TABLE t;
+DROP TABLE t;
+
+
+
+
+
+
+CREATE PROCEDURE p() CREATE TABLE test.t(i int) ENCRYPTION = 'N';
+CALL p();
+SHOW CREATE TABLE test.t;
+DROP TABLE test.t;
+DROP PROCEDURE p;
+
+
+
+
+
+
+
+
+PREPARE stmt FROM 'CREATE TABLE test.t(i int) ENCRYPTION = "N"';
+EXECUTE stmt;
+SHOW CREATE TABLE test.t;
+DROP TABLE test.t;
+DROP PREPARE stmt;
+
+
+
+
+
+
+UNINSTALL PLUGIN ddl_rewriter;
+
+
+CREATE TABLE t(i int)  ;
+DROP TABLE t;

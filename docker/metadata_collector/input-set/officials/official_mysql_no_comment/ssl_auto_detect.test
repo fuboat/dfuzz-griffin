@@ -1,0 +1,149 @@
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Failed to initialize TLS for channel: mysql_main");
+call mtr.add_suppression("Failed to setup SSL");
+call mtr.add_suppression(".*SSL_CTX_set_default_verify_paths failed");
+let DATADIR_LOCATION=$MYSQLTEST_VARDIR/mysqld.1/data;
+let server_log= $MYSQLTEST_VARDIR/log/ssl_auto_detect.err;
+let SEARCH_FILE= $server_log;
+
+
+
+
+
+
+
+
+let $restart_file= $MYSQLTEST_VARDIR/tmp/mysqld.1.expect;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Found ca.pem, server-cert.pem and server-key.pem in data directory. Trying to enable SSL support using them.;
+
+
+let SEARCH_PATTERN= CA certificate .* is self signed.;
+
+
+
+connect (ssl_root_1,localhost,root,,,,,SSL);
+
+SHOW STATUS LIKE 'Ssl_cipher';
+SHOW VARIABLES LIKE 'have_ssl';
+
+
+
+SHOW VARIABLES LIKE 'ssl_ca';
+SHOW VARIABLES LIKE 'ssl_cert';
+SHOW VARIABLES LIKE 'ssl_key';
+
+connection default;
+disconnect ssl_root_1;
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_file= $MYSQLTEST_VARDIR/tmp/mysqld.1.expect;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect (root_2,localhost,root,,,,,);
+SHOW VARIABLES LIKE 'have_ssl';
+
+connection default;
+disconnect root_2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_file= $MYSQLTEST_VARDIR/tmp/mysqld.1.expect;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN= Found ca.pem, server-cert.pem and server-key.pem in data directory. Trying to enable SSL support using them.;
+
+
+let SEARCH_PATTERN= CA certificate .* is self signed.;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

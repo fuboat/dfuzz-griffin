@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+CREATE TABLE t1 (a INT NOT NULL PRIMARY KEY) ENGINE=INNODB;
+
+let $wait_condition = SELECT count(*) = 1 FROM mysql.gtid_executed
+                      WHERE interval_start = 1 AND  interval_end = 1;
+
+
+INSERT INTO t1 VALUES (1);
+
+let $wait_condition = SELECT count(*) = 1 FROM mysql.gtid_executed
+                      WHERE interval_start = 2 AND  interval_end = 2;
+
+
+INSERT INTO t1 VALUES (2);
+
+let $wait_condition = SELECT count(*) = 1 FROM mysql.gtid_executed
+                      WHERE interval_start = 3 AND  interval_end = 3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition = SELECT count(*) = 1 FROM mysql.gtid_executed
+                      WHERE interval_start = 1 AND  interval_end = 3;
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;

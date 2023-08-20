@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+select @@global.lock_order_output_directory;
+
+
+select @@session.lock_order_output_directory;
+
+show global variables like 'lock_order_output_directory';
+
+show session variables like 'lock_order_output_directory';
+
+select * from performance_schema.global_variables
+  where variable_name='lock_order_output_directory';
+
+select * from performance_schema.session_variables
+  where variable_name='lock_order_output_directory';
+
+
+
+
+
+
+set global lock_order_output_directory="foo";
+
+
+set session lock_order_output_directory="foo";
+

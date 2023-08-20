@@ -1,0 +1,292 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG='+d, disable_rg_pfs_notifications';
+
+
+
+INSTALL COMPONENT "file://component_test_pfs_notification";
+
+
+
+CREATE USER PFS_MTR_MODE_ENABLE;
+CREATE USER PFS_MTR_MODE_DISABLE;
+CREATE USER PFS_MTR_REGISTER_INTERNAL;
+CREATE USER PFS_MTR_UNREGISTER_INTERNAL;
+CREATE USER PFS_MTR_NEGATIVE_TEST_CASES;
+CREATE USER PFS_USER1;
+CREATE USER PFS_USER2;
+CREATE USER PFS_USER3;
+GRANT ALL ON *.* TO PFS_MTR_MODE_ENABLE;
+GRANT ALL ON *.* TO PFS_MTR_MODE_DISABLE;
+GRANT ALL ON *.* TO PFS_MTR_REGISTER_INTERNAL;
+GRANT ALL ON *.* TO PFS_MTR_UNREGISTER_INTERNAL;
+GRANT ALL ON *.* TO PFS_MTR_NEGATIVE_TEST_CASES;
+GRANT ALL ON *.* TO PFS_USER1;
+GRANT ALL ON *.* TO PFS_USER2;
+GRANT ALL ON *.* TO PFS_USER3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect (con_pfs, localhost, PFS_MTR_MODE_ENABLE, , test);
+
+
+
+
+connect (con_reg, localhost, PFS_MTR_REGISTER_INTERNAL, , test);
+
+
+
+
+connect (con_neg, localhost, PFS_MTR_NEGATIVE_TEST_CASES, , test);
+
+
+
+
+connect (con_unreg, localhost, PFS_MTR_UNREGISTER_INTERNAL, , test);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect (con1, localhost, PFS_USER1, , test);
+
+
+
+SELECT name, type, processlist_user, processlist_host, processlist_db, resource_group
+FROM performance_schema.threads
+WHERE resource_group = 'RESOURCE_GROUP_3_2_1' AND processlist_user = 'PFS_USER1';
+
+
+
+
+connect (con2, localhost, PFS_USER2, , test);
+
+
+
+SELECT name, type, processlist_user, processlist_host, processlist_db, resource_group
+FROM performance_schema.threads
+WHERE resource_group = 'RESOURCE_GROUP_3_2_1' AND processlist_user = 'PFS_USER2';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect (con_pfs1, localhost, PFS_MTR_MODE_DISABLE, , test);
+
+
+
+SELECT name, type, processlist_user, processlist_host, processlist_db, resource_group
+FROM performance_schema.threads WHERE processlist_user = 'PFS_MTR_MODE_DISABLE';
+
+
+
+
+
+
+connection default;
+
+
+
+
+UNINSTALL COMPONENT 'file://component_test_pfs_notification';
+let $wait_condition=SELECT count(*)=0 FROM mysql.component WHERE component_urn like '%component_test_pfs_notification';
+
+
+
+
+
+CREATE TABLE test.callback_events (callback TEXT, handle INT, ret_code INT,
+    thread_id BIGINT UNSIGNED, plist_id BIGINT UNSIGNED, os_thread BIGINT UNSIGNED,
+    resource_group TEXT, user TEXT, host TEXT, vcpu TEXT, priority TEXT);
+  
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+
+
+
+eval
+LOAD DATA LOCAL INFILE '$MYSQLD_DATADIR/test_pfs_notification.log' INTO TABLE test.callback_events
+FIELDS TERMINATED BY ' ' LINES TERMINATED BY '\n' STARTING BY '*** '
+(@label, callback, @label, handle, @label, ret_code, @label, thread_id, @label, plist_id,
+ @label, os_thread, @label, resource_group, @label, user, @label, host, @label, vcpu, @label, priority);
+
+
+
+
+
+
+let $column_list =
+  rpad(callback,       35, ' ') as "callback                           ",
+  rpad(handle,         10, ' ') as "handle    ",
+  rpad(ret_code,       10, ' ') as "ret_code  ",
+  rpad(thread_id,      10, ' ') as "thread_id ",
+  rpad(plist_id,       10, ' ') as "plist_id  ",
+  rpad(os_thread,      10, ' ') as "os_thread ",
+  rpad(resource_group, 20, ' ') as "resource_group      ",
+  rpad(user,           30, ' ') as "user                          ",
+  rpad(host,           10, ' ') as "host      ";
+
+
+
+
+eval SELECT $column_list FROM callback_events
+WHERE callback = 'session_change_user' AND resource_group = 'RESOURCE_GROUP_3_2_1'
+ORDER BY callback, resource_group, user  LIMIT 1;
+
+
+
+
+
+
+
+
+eval SELECT $column_list FROM callback_events
+WHERE callback = 'session_connect' AND resource_group = 'RESOURCE_GROUP_3_2_1'
+ORDER BY callback, resource_group, user LIMIT 1;
+
+
+
+
+eval SELECT $column_list FROM callback_events
+WHERE callback = 'session_disconnect' AND resource_group = 'RESOURCE_GROUP_3_2_1'
+ORDER BY callback, resource_group, user LIMIT 1;
+
+
+
+
+eval SELECT $column_list FROM callback_events
+WHERE callback = 'thread_create' AND resource_group = 'RESOURCE_GROUP_3_2_1'
+ORDER BY callback, resource_group, user LIMIT 1;
+
+
+
+
+eval SELECT $column_list FROM callback_events
+WHERE callback = 'thread_destroy' AND resource_group = 'RESOURCE_GROUP_3_2_1'
+ORDER BY callback, resource_group, user LIMIT 1;
+
+
+
+
+eval SELECT $column_list FROM callback_events
+WHERE callback = 'register_notification_internal'
+ORDER BY callback, resource_group, user LIMIT 1;
+
+
+
+
+eval SELECT $column_list FROM callback_events
+WHERE callback LIKE 'unregister_notification_internal'
+ORDER BY callback, resource_group, user LIMIT 1;
+
+
+
+
+eval SELECT $column_list FROM callback_events
+WHERE callback = 'register_notification(bad_cb)'
+ORDER BY callback, resource_group, user LIMIT 1;
+
+
+
+
+eval SELECT $column_list FROM callback_events
+WHERE callback = 'register_notification(nullptr)'
+ORDER BY callback, resource_group, user LIMIT 1;
+
+
+
+
+eval SELECT $column_list FROM callback_events
+WHERE callback = 'unregister_notification(bad_handle)'
+ORDER BY callback, resource_group, user LIMIT 1;
+
+
+
+
+
+
+DROP USER PFS_MTR_MODE_ENABLE;
+DROP USER PFS_MTR_MODE_DISABLE;
+DROP USER PFS_MTR_REGISTER_INTERNAL;
+DROP USER PFS_MTR_UNREGISTER_INTERNAL;
+DROP USER PFS_MTR_NEGATIVE_TEST_CASES;
+DROP USER PFS_USER1;
+DROP USER PFS_USER2;
+DROP USER PFS_USER3;
+DROP TABLE test.callback_events;
+
+remove_file $MYSQLD_DATADIR/test_pfs_notification.log;
+SET DEBUG='-d,disable_rg_pfs_notifications';
+

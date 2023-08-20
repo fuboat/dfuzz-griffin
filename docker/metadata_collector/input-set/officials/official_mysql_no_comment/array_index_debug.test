@@ -1,0 +1,29 @@
+
+
+
+
+
+
+
+CREATE TABLE t(j JSON, KEY k ((CAST(j->'$[*]' AS SIGNED ARRAY))));
+INSERT INTO t VALUES ('[1,2,3]');
+SET debug = '+d,show_hidden_columns';
+SELECT * FROM t;
+
+CREATE TABLE t_copy AS SELECT * FROM t;
+SET debug = '-d,show_hidden_columns';
+DROP TABLE t;
+
+
+
+
+CREATE TABLE t(j JSON,
+               KEY k1 ((CAST(j->'$.a[*]' AS DATETIME(3) ARRAY))),
+               KEY k2 ((CAST(j->'$.b[*]' AS UNSIGNED INT ARRAY))));
+SET debug = '+d,show_hidden_columns';
+
+
+
+SHOW CREATE TABLE t;
+SET debug = '-d,show_hidden_columns';
+DROP TABLE t;

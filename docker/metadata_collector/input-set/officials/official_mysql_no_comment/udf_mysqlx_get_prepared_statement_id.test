@@ -1,0 +1,109 @@
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: %CLIENT_ID%
+  stmt: {
+    type: FIND
+    find: {
+      collection { name: "user" schema: "mysql" }
+      data_model: TABLE
+      projection {
+        source {
+          type: LITERAL literal {
+            type: V_OCTETS v_octets {
+              value: "%CLIENT_ID%"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DELIMITER ||
+CREATE PROCEDURE my_procedure(IN id INT)
+BEGIN
+  SELECT 'begin';
+  SELECT MYSQLX_GET_PREPARED_STATEMENT_ID(id);
+  SELECT 'end';
+END ||
+DELIMITER ;
+
+CALL my_procedure(14);
+
+DROP PROCEDURE my_procedure;
+
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+
+

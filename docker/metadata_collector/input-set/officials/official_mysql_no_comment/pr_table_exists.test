@@ -1,0 +1,40 @@
+
+
+DROP TABLE IF EXISTS t1, t2;
+DROP VIEW IF EXISTS v_t1;
+
+
+
+CREATE TABLE t1 (id INT PRIMARY KEY);
+CREATE view v_t1 AS SELECT * FROM t1;
+
+
+CALL sys.table_exists('test', 't1', @exists);
+SELECT @exists;
+
+CALL sys.table_exists('test', 'v_t1', @exists);
+SELECT @exists;
+
+
+CREATE TEMPORARY TABLE t1 (id INT PRIMARY KEY);
+CALL sys.table_exists('test', 't1', @exists);
+SELECT @exists;
+
+
+CALL sys.table_exists('test', 't2', @exists);
+SELECT @exists;
+
+
+SET @identifier := REPEAT('a', 65);
+
+
+CALL sys.table_exists(@identifier, 't1', @exists);
+
+
+CALL sys.table_exists('test', @identifier, @exists);
+
+
+DROP TEMPORARY TABLE t1;
+DROP TABLE t1;
+DROP VIEW v_t1;
+SET @identifier := NULL;

@@ -1,0 +1,112 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_global_value = @@global.innodb_undo_log_truncate;
+SELECT @start_global_value;
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_undo_log_truncate);
+
+
+
+
+
+
+
+
+SET @@global.innodb_undo_log_truncate = 0;
+SELECT @@global.innodb_undo_log_truncate;
+
+SET @@global.innodb_undo_log_truncate ='On' ;
+SELECT @@global.innodb_undo_log_truncate;
+
+SET @@global.innodb_undo_log_truncate ='Off' ;
+SELECT @@global.innodb_undo_log_truncate;
+
+SET @@global.innodb_undo_log_truncate = 1;
+SELECT @@global.innodb_undo_log_truncate;
+
+
+
+
+
+
+
+SELECT IF(@@GLOBAL.innodb_undo_log_truncate,'ON','OFF') = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_undo_log_truncate';
+
+
+SELECT COUNT(@@GLOBAL.innodb_undo_log_truncate);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_undo_log_truncate';
+
+
+
+
+
+
+
+
+SELECT @@innodb_undo_log_truncate = @@GLOBAL.innodb_undo_log_truncate;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_undo_log_truncate);
+
+
+
+SELECT COUNT(@@local.innodb_undo_log_truncate);
+
+
+
+SELECT COUNT(@@SESSION.innodb_undo_log_truncate);
+
+
+SELECT COUNT(@@GLOBAL.innodb_undo_log_truncate);
+
+
+
+SELECT innodb_undo_log_truncate;
+
+
+
+
+
+SET @@global.innodb_undo_log_truncate = @start_global_value;
+SELECT @@global.innodb_undo_log_truncate;

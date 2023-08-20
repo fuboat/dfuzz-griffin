@@ -1,0 +1,96 @@
+
+
+
+
+
+
+RESTART;
+
+
+
+
+let $MYSQLD_DATADIR= `SELECT @@datadir`;
+let $MYSQL_BASEDIR= `SELECT @@basedir`;
+let $MYSQL_SOCKET= `SELECT @@socket`;
+let $MYSQL_TIMEZONE= `SELECT @@time_zone`;
+let $MYSQL_PIDFILE= `SELECT @@pid_file`;
+let $MYSQL_PORT= `SELECT @@port`;
+let $MYSQL_MESSAGESDIR= `SELECT @@lc_messages_dir`;
+let $start_page_size= `select @@innodb_page_size`;
+let $other_page_size_k=    `SELECT $start_page_size DIV 1024`;
+let $other_page_size_nk=       `SELECT CONCAT($other_page_size_k,'k')`;
+
+
+
+perl;
+ my $dir = $ENV{'MYSQLTEST_VARDIR'};
+ open ( OUTPUT, ">$dir/tmp/mysqld_path_file.inc") ;
+ my $path = $ENV{MYSQLD};
+ $path =~ /^(.*)\/([^\/]*)$/;
+ print OUTPUT "let \$mysqld_path = $1;\n";
+ print OUTPUT "let \$mysqld_bin = $2;\n";
+ close (OUTPUT);
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection default;
+
+
+
+
+
+
+
+
+SELECT 1;
+
+
+
+CREATE USER u1@localhost;
+GRANT SHUTDOWN ON *.* TO u1@localhost;
+
+RESTART;
+
+
+
+
+REVOKE SHUTDOWN ON *.* FROM u1@localhost;
+FLUSH PRIVILEGES;
+disconnect con1;
+
+
+RESTART;
+
+DROP USER u1@localhost;
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,43 @@
+
+
+
+
+
+
+
+let $mysql_version_string=
+  `SELECT VERSION()`;
+
+
+
+
+
+eval SELECT REGEXP_LIKE('$mysql_version_string', '-cluster')
+       AS "MySQL version contains '-cluster'";
+
+
+let $mysql_version_number=
+  `SELECT REGEXP_SUBSTR('$mysql_version_string', '[0-9]*[.][0-9]*[.][0-9]*')`;
+
+
+
+let $ndb_version_string=
+  `SELECT @@ndb_version_string`;
+
+
+
+
+eval SELECT REGEXP_LIKE('$ndb_version_string', '^ndb-')
+       AS "NDB version starts with 'ndb-'";
+
+
+let $ndb_version_number=
+  `SELECT REGEXP_SUBSTR('$ndb_version_string', '[0-9]*[.][0-9]*[.][0-9]*')`;
+
+
+
+
+eval SELECT '$ndb_version_number' = '$mysql_version_number' as
+   "NDB version number matches MySQL version number";
+
+

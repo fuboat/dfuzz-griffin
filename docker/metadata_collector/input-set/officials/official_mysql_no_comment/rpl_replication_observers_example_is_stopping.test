@@ -1,0 +1,229 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CALL mtr.add_suppression(".*Cannot replicate.*purged required binary logs.*");
+SET SESSION sql_log_bin= 1;
+
+
+SET SESSION sql_log_bin= 0;
+CALL mtr.add_suppression("Table 't1' already exists");
+CALL mtr.add_suppression("Got fatal error 1236 from master when reading data from binary log");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR reached_sql_thread_started';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 1;
+
+RESET SLAVE FOR CHANNEL 'example_channel';
+
+
+
+
+
+
+
+
+
+
+FLUSH BINARY LOGS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR reached_io_thread_started';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+RESET SLAVE ALL FOR CHANNEL 'example_channel';
+
+
+
+
+
+DROP TABLE t1;
+RESET MASTER;
+
+
+
+
+
+
+

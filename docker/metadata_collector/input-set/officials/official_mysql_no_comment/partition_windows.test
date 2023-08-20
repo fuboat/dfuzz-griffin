@@ -1,0 +1,99 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  my @devices= `$ENV{'systemroot'}\\system32\\wbem\\wmic logicaldisk where drivetype=3 get name`;
+  
+  (scalar @devices  > 2) or die ("Too few devices");
+
+  
+  local $/ = "\r\n";
+  chomp @devices;
+  s{^\s+|\s+$}{}g foreach @devices;
+
+  
+  open(FILE, ">", "$ENV{'MYSQLTEST_VARDIR'}/tmp/devices.tmp") or die;
+  print FILE "
+  print FILE "
+  close FILE;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval
+CREATE TABLE t1 (
+  c1 int unsigned NOT NULL AUTO_INCREMENT,
+  c2 varchar(30) NOT NULL,
+  c3 smallint unsigned DEFAULT NULL,
+  PRIMARY KEY (c1)
+)
+PARTITION BY HASH(c1)(
+  PARTITION p0
+    DATA DIRECTORY = '$path_1',
+  PARTITION p1,
+  PARTITION p2
+    DATA DIRECTORY = '$path_2'
+);
+
+INSERT INTO t1 VALUES (NULL, "first", 1);
+INSERT INTO t1 VALUES (NULL, "second", 2);
+INSERT INTO t1 VALUES (NULL, "third", 3);
+
+
+SHOW CREATE TABLE t1;
+
+
+eval ALTER TABLE t1 ADD PARTITION (PARTITION p3 DATA DIRECTORY = '$path_3');
+INSERT INTO t1 VALUES (NULL, "last", 4);
+
+
+SHOW CREATE TABLE t1;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

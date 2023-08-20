@@ -1,0 +1,79 @@
+
+
+
+
+
+CREATE TABLE t1(c1 INT NOT NULL, c2 INT);
+
+
+
+
+
+eval INSTALL PLUGIN test_sql_replication SONAME '$TEST_SQL_REPLICATION';
+
+
+
+
+UNINSTALL PLUGIN test_sql_replication;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_sql_replication.log;
+remove_file $MYSQLD_DATADIR/test_sql_replication.log;
+
+SELECT * FROM t1;
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+eval INSTALL PLUGIN test_sql_replication SONAME '$TEST_SQL_REPLICATION';
+
+
+
+
+UNINSTALL PLUGIN test_sql_replication;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_sql_replication.log;
+remove_file $MYSQLD_DATADIR/test_sql_replication.log;
+
+SELECT * FROM t1;
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+SELECT * FROM t1;
+
+
+
+
+
+SELECT * FROM t1;
+
+

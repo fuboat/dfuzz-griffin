@@ -1,0 +1,21 @@
+
+ALTER TABLE performance_schema.error_log
+  ADD COLUMN foo INTEGER;
+
+
+TRUNCATE TABLE performance_schema.error_log;
+
+
+ALTER TABLE performance_schema.error_log ADD INDEX test_index(KEY_ID);
+
+
+CREATE UNIQUE INDEX test_index ON performance_schema.error_log(KEY_ID);
+
+
+DROP INDEX `PRIMARY`
+  ON performance_schema.error_log;
+
+CREATE TABLE test.create_select
+  AS SELECT * from performance_schema.error_log;
+
+DROP TABLE test.create_select;

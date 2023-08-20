@@ -1,0 +1,73 @@
+
+
+
+
+
+
+
+
+
+
+
+
+connect (checkcon123456789,::1,root,,test,$SLAVE_MYPORT);
+if($mysql_errno)
+{
+
+skip wrong IP for slave;
+}
+connection default;
+disconnect checkcon123456789;
+
+
+
+
+
+let $IPv6= ::1;
+
+
+
+let $IPv6= ::1/128;
+
+
+
+let $IPv6= 0000:0000:0000:0000:0000:0000:0000:0001;
+
+
+
+let $IPv6= 0:0:0:0:0:0:0:1;
+
+
+
+let $IPv6= ::1;
+
+
+connect (master,127.0.0.1,root,,test,$MASTER_MYPORT);
+
+connect (slave,$IPv6,root,,test,$SLAVE_MYPORT);
+
+connection master;
+reset master;
+source include/show_master_status.inc;
+save_master_pos;
+
+connection slave;
+reset slave;
+let $master_host= query_get_value(SHOW SLAVE STATUS, Master_Host, 1);
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='$IPv6';
+let $master_host= query_get_value(SHOW SLAVE STATUS, Master_Host, 1);
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='127.0.0.1';
+let $master_host= query_get_value(SHOW SLAVE STATUS, Master_Host, 1);
+
+eval CHANGE REPLICATION SOURCE to SOURCE_HOST='0:0:0:0:0:0:0:1';
+let $master_host= query_get_value(SHOW SLAVE STATUS, Master_Host, 1);
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST='127.0.0.1', SOURCE_USER='root';
+
+
+

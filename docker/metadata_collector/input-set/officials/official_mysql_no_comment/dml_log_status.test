@@ -1,0 +1,39 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.log_status
+  LIMIT 1;
+
+
+
+INSERT INTO performance_schema.log_status
+  SET server_uuid='ABC123';
+
+
+UPDATE performance_schema.log_status
+  SET server_uuid='ABC123' WHERE server_uuid=@@server_uuid;
+
+
+DELETE FROM performance_schema.log_status
+  WHERE server_uuid=@@server_uuid;
+
+
+DELETE FROM performance_schema.log_status;
+
+
+LOCK TABLES performance_schema.log_status READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.log_status WRITE;
+UNLOCK TABLES;

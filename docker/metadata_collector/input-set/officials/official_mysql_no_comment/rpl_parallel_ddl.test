@@ -1,0 +1,333 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $workers= 4;
+
+connection slave;
+
+source include/stop_slave.inc;
+set @save.replica_parallel_workers= @@global.replica_parallel_workers;
+eval set @@global.replica_parallel_workers= $workers;
+
+
+
+let $dbs= 32;
+let $tables= 8;
+let $queries= `select $dbs*$tables * 8`;
+
+
+
+
+
+
+
+
+
+
+let $n= $dbs;
+while ($n)
+{
+  connection master;
+  eval create database d$n;
+
+  let $m= $tables;
+  while ($m)
+  {
+     eval create table d$n.t$m (a int) engine=$DEFAULT_ENGINE;
+     eval select round(rand()*$tables) into @var;
+     eval insert into d$n.t$m values (@var);
+
+     dec $m;
+  }
+  dec $n;
+
+  connection master1;
+  eval create database d$n;
+
+  let $m= $tables;
+  while ($m)
+  {
+     eval create table d$n.t$m (a int) engine=$DEFAULT_ENGINE;
+     eval select round(rand()*$tables) into @var;
+     eval insert into d$n.t$m values (@var);
+
+     dec $m;
+  }
+  dec $n;
+}
+
+
+let $k= $queries;
+
+while ($k)
+{
+   let $n_1 = `select floor(rand()*$dbs) + 1`;
+   let $n_2 = `select floor(rand()*$dbs) + 1`;
+   let $n1_1= `select floor(rand()*$dbs) + 1`;
+   let $n1_2= `select floor(rand()*$dbs) + 1`;
+   let $m= `select floor(rand()*$tables) + 1`;
+
+   
+   eval rename table d$n_1.t$m to d$n1_1.t$m, d$n_2.t$m to d$n1_2.t$m;
+   
+   eval rename table d$n1_1.t$m to d$n_1.t$m,  d$n1_2.t$m to d$n_2.t$m;
+
+   dec $k;
+}
+
+
+
+
+
+
+connection master;
+
+let $n= $dbs;
+
+let $n1= $n;
+dec $n1;
+
+
+
+while ($n1)
+{
+  let $m= $tables;
+
+  while ($m)
+  {
+     eval create trigger `d$n1`.`trg_t$m` before insert on `d$n1`.`t$m` for each row insert into `d$n`.`t$m` values(1);
+
+     delimiter |;
+
+     eval create function `d$n`.`func_$m` (a int) returns int
+          begin
+	  insert into `d$n`.`t$m` values(1);
+	  return 1;
+	  end|
+
+     eval create procedure `d$n`.`proc_$m`(a int)
+          begin
+	  insert into `d$n`.`t$m` values(1);
+	  end|
+	  
+     delimiter ;|
+
+     dec $m;
+  }
+  dec $n;
+  dec $n1;
+}
+
+
+
+
+
+CREATE EVENT d1.e_1 on schedule every '50:20:12:45' day_second do select 1;
+ALTER EVENT d1.e_1 RENAME to d2.e_2;
+DROP EVENT d2.e_2;
+
+
+
+
+
+CREATE VIEW d1.v_1 AS SELECT 1;
+CREATE VIEW d2.v_2 AS SELECT 1;
+DROP VIEW d1.v_1, d2.v_2;
+
+
+
+
+
+
+
+
+connection slave;
+source include/start_slave.inc;
+
+connection master;
+sync_slave_with_master;
+
+
+
+
+
+let $n = $dbs;
+while($n)
+{
+  let $m= $tables;
+  while ($m)
+  {
+    let $diff_tables=master:d$n.t$m, slave:d$n.t$m;
+    source include/diff_tables.inc;
+    dec $m;
+  }
+  dec $n;
+}
+
+
+
+
+
+connection master;
+
+
+
+let $n= $dbs;
+
+let $n1= $n;
+dec $n1;
+
+
+
+while ($n1)
+{
+  let $m= $tables;
+
+  while ($m)
+  {
+     eval drop trigger `d$n1`.`trg_t$m`;
+
+     dec $m;
+  }
+  dec $n;
+  dec $n1;
+}
+
+let $n1= $dbs;
+dec $n1;
+let $n2= $n1;
+dec $n2;
+let $tables_2_rename= ;
+
+let $m= `select floor($tables/2)`;
+
+while ($n2)
+{
+    let $tables_2_rename= $tables_2_rename d$n1.t$m to d$n2.t$m ,;
+    eval drop table d$n2.t$m;
+    dec $n1;
+    dec $n2;
+}
+
+
+let $n= $dbs;
+let $n1= $n;
+dec $n1;
+
+
+
+eval rename table $tables_2_rename d$n.t$m to d$n1.t$m;
+
+
+
+
+
+
+
+
+
+sync_slave_with_master;
+let $MYSQLD_DATADIR= `SELECT @@datadir`;
+while ($n)
+{
+  echo "database d$n:";
+  
+  
+  dec $n;
+}
+
+
+
+
+
+
+connection master;
+
+let $n= $dbs;
+
+
+
+
+
+
+
+
+
+
+let $reap_not_done= 0;
+
+while ($n)
+{
+  
+  if ($reap_not_done)
+  {
+    
+  }
+  
+  dec $n;
+
+  
+  if ($reap_not_done)
+  {
+    
+  }
+  
+  dec $n;
+
+  
+  if ($reap_not_done)
+  {
+    
+  }
+  
+  dec $n;
+
+  
+  if ($reap_not_done)
+  {
+    
+  }
+  
+  dec $n;
+  let $reap_not_done= 1;
+}
+
+
+
+  
+  
+  
+ 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+connection master;
+sync_slave_with_master;
+
+set @@global.replica_parallel_workers= @save.replica_parallel_workers;
+
+
+
+

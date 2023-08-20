@@ -1,0 +1,54 @@
+
+
+
+
+
+
+
+
+SET @@session.range_optimizer_max_mem_size = DEFAULT;
+SELECT @@session.range_optimizer_max_mem_size;
+
+
+
+
+SET @@session.range_optimizer_max_mem_size = 4000;
+SELECT @@session.range_optimizer_max_mem_size;
+
+
+
+SET session range_optimizer_max_mem_size = 20000;
+SELECT @@session.range_optimizer_max_mem_size;
+
+
+
+
+SET @@session.range_optimizer_max_mem_size= 'NOT_CHAR_TYPE';
+
+SET @@session.range_optimizer_max_mem_size = -10;
+
+
+SET @@session.range_optimizer_max_mem_size = 0.5;
+
+
+
+
+SET @@session.range_optimizer_max_mem_size = DEFAULT;
+SELECT * FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='range_optimizer_max_mem_size';
+
+
+
+
+SET @@session.range_optimizer_max_mem_size = TRUE;
+SELECT @@session.range_optimizer_max_mem_size;
+
+SET @@session.range_optimizer_max_mem_size = FALSE;
+SELECT @@session.range_optimizer_max_mem_size;
+
+
+
+SET @@session.range_optimizer_max_mem_size = DEFAULT;
+SELECT @@session.range_optimizer_max_mem_size;
+
+

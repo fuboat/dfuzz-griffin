@@ -1,0 +1,93 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/have_debug.inc;
+source include/have_debug_sync.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION=0;
+
+
+
+
+
+SET @save_debug=@@global.debug;
+SET GLOBAL DEBUG='+d,stop_io_after_reading_gtid_log_event';
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE=InnoDB;
+
+
+
+
+SET GLOBAL DEBUG=@save_debug;
+
+
+
+
+CREATE TABLE t2 (c1 INT) ENGINE=InnoDB;
+
+
+
+
+
+
+
+START SLAVE SQL_THREAD UNTIL
+  RELAY_LOG_FILE= 'slave-relay-bin.000003',
+  RELAY_LOG_POS= 4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1, t2;
+
+
+

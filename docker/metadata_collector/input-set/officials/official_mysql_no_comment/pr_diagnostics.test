@@ -1,0 +1,38 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @sys.debug                        = 'ON',
+    @sys.diagnostics.allow_i_s_tables = 'ON',
+    @sys.diagnostics.include_raw      = 'ON';
+
+CALL sys.diagnostics(4, 2, 'full');
+
+SET @sys.debug                        = 'OFF',
+    @sys.diagnostics.allow_i_s_tables = 'OFF',
+    @sys.diagnostics.include_raw      = 'OFF';
+
+
+
+
+CALL sys.diagnostics(0, 0, 'full');
+
+CALL sys.diagnostics(2, 0, 'full');
+
+CALL sys.diagnostics(1, 2, 'full');

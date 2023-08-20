@@ -1,0 +1,101 @@
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE parent (a INT PRIMARY KEY, b INT NOT NULL) ENGINE = InnoDB;
+INSERT INTO parent VALUES(1,2),(2,2);
+CREATE TABLE child (a INT PRIMARY KEY, b INT NOT NULL) ENGINE = InnoDB;
+INSERT INTO child VALUES (10, 2);
+
+
+
+SET DEBUG_SYNC = 'innodb_inplace_alter_table_enter SIGNAL start_create WAIT_FOR go_ahead';
+
+
+
+connect (con1,localhost,root,,);
+connection con1;
+SET DEBUG_SYNC = 'now WAIT_FOR start_create';
+INSERT INTO parent VALUES(4, 2);
+SET DEBUG_SYNC = 'now SIGNAL go_ahead';
+
+connection default;
+
+reap;
+SET DEBUG_SYNC = 'now SIGNAL conn_add_fk';
+
+connection con1;
+SET DEBUG_SYNC = 'now WAIT_FOR conn_add_fk';
+
+ALTER TABLE child ADD CONSTRAINT cfx FOREIGN KEY (b) REFERENCES parent(b);
+
+
+SET DEBUG_SYNC = 'RESET';
+
+connection default;
+DROP TABLE child;
+DROP TABLE parent;
+
+connection con1;
+disconnect con1;
+
+connection default;
+
+
+
+
+
+CREATE TABLE parent (a INT PRIMARY KEY, b INT NOT NULL) ENGINE = InnoDB;
+CREATE INDEX idx on parent(b);
+INSERT INTO parent VALUES(1,2),(2,2);
+CREATE TABLE child (a INT PRIMARY KEY, b INT NOT NULL) ENGINE = InnoDB;
+INSERT INTO child VALUES (10, 3);
+
+SET DEBUG_SYNC = "innodb_ddl_log_before_enter SIGNAL start_create WAIT_FOR go_ahead";
+
+
+
+connect (con1,localhost,root,,);
+connection con1;
+SET DEBUG_SYNC = 'now WAIT_FOR start_create';
+START TRANSACTION;
+
+
+connect (con2,localhost,root,,);
+
+let $wait_condition=
+  SELECT COUNT(*) = 1 FROM information_schema.processlist
+  WHERE state = "Waiting for table metadata lock" AND
+        info LIKE "DELETE FROM parent %";
+
+
+SET DEBUG_SYNC = 'now SIGNAL go_ahead';
+
+disconnect con2;
+
+
+connection default;
+
+
+reap;
+
+connection con1;
+reap;
+COMMIT;
+
+disconnect con1;
+
+connection default;
+
+SET DEBUG_SYNC = 'RESET';
+DROP TABLE child;
+DROP TABLE parent;
+
+

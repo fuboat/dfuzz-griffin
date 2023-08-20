@@ -1,0 +1,116 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set sql_log_bin=0;
+call mtr.add_suppression("Error in Log_event::read_log_event()");
+set sql_log_bin=1;
+
+
+
+
+CREATE TABLE t1(a int primary key);
+
+
+delimiter $$;
+CREATE PROCEDURE dml_operations()
+     BEGIN
+     declare x INT;
+     set x=1;
+     while x<300 do
+     insert into t1 values (x);
+     update t1 set a=x+300 where a=x;
+     delete from t1 where a<310;
+     set x=x+1;
+     end  while;
+     end$$
+delimiter ;$$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table t1;
+drop procedure dml_operations;
+
+

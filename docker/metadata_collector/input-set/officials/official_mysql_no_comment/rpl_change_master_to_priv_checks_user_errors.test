@@ -1,0 +1,234 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression(".PRIVILEGE_CHECKS_USER for replication channel.");
+CALL mtr.add_suppression(".*The slave coordinator and worker threads are stopped.*");
+
+CREATE USER 'u1'@'localhost';
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER = 'u1'@'localhost' FOR CHANNEL '';
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+GRANT SESSION_VARIABLES_ADMIN, REPLICATION_APPLIER ON *.* TO 'u1'@'localhost';
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression(".CREATE command denied to user.");
+
+RESET SLAVE ALL;
+
+
+
+CHANGE REPLICATION SOURCE TO REQUIRE_ROW_FORMAT = 1 FOR CHANNEL '';
+
+
+
+START SLAVE;
+
+
+
+
+
+CREATE TABLE t1 (c1 INT);
+
+
+
+
+
+
+
+
+
+
+GRANT CREATE ON *.* TO 'u1'@'localhost';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP USER 'u1'@'localhost';
+
+
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin= 0;
+CREATE USER 'u1'@'localhost';
+SET sql_log_bin= 1;
+
+
+CREATE USER 'u1'@'localhost';
+GRANT SESSION_VARIABLES_ADMIN, REPLICATION_APPLIER ON *.* TO 'u1'@'localhost';
+
+
+
+
+
+
+
+
+
+GRANT REPLICATION_APPLIER on *.* TO 'u1'@'localhost';
+
+
+
+
+
+CALL mtr.add_suppression(".*Access denied. you need .at least one of. the GRANT OPTION privilege.*");
+
+
+
+
+
+if (`SELECT @@GLOBAL.GTID_MODE = "ON"`)
+{
+  
+  
+  BEGIN;
+  COMMIT;
+  SET GTID_NEXT= 'AUTOMATIC';
+  
+}
+
+
+
+
+
+SET sql_log_bin= 0;
+DROP USER 'u1'@'localhost';
+SET sql_log_bin= 1;
+
+
+DROP USER 'u1'@'localhost';
+
+
+
+
+
+CREATE USER 'u1'@'localhost';
+GRANT SESSION_VARIABLES_ADMIN, REPLICATION_APPLIER ON *.* TO 'u1'@'localhost';
+GRANT DROP ON *.* TO 'u1'@'localhost';
+
+
+
+START SLAVE;
+
+DROP TABLE t1;
+
+
+CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER=NULL, REQUIRE_ROW_FORMAT=0 FOR CHANNEL '';
+START SLAVE;
+DROP USER 'u1'@'localhost';
+

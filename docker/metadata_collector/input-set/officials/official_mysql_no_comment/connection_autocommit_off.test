@@ -1,0 +1,38 @@
+
+
+
+
+
+
+
+
+
+
+
+callmacro Assert_select
+	value
+	0
+	SELECT @@autocommit as value;
+
+callmacro Assert_select
+	autocommit
+	NO
+	SELECT autocommit FROM performance_schema.events_transactions_current JOIN performance_schema.threads USING(thread_id) WHERE processlist_id=connection_id();
+
+callmacro Assert_select
+	state
+	COMMITTED
+	SELECT state FROM performance_schema.events_transactions_current JOIN performance_schema.threads USING(thread_id) WHERE processlist_id=connection_id();
+
+EOF
+
+SET GLOBAL autocommit = 0;
+
+
+
+
+
+
+
+SET GLOBAL autocommit = DEFAULT;
+

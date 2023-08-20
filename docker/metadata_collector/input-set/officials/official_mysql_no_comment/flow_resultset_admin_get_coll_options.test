@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+
+
+
+
+
+varlet %SCHEMA% {"type": "object", "properties":
+  {"latitude": {"type": "number", "minimum": -90, "maximum": 90}},
+  "required": ["latitude"]};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+stmtadmin get_collection_options	{
+  "schema": "xtest",
+  "name": "test_coll",
+  "options": ["foo"]
+};
+
+
+
+
+
+stmtadmin create_collection	{"schema": "xtest", "name": "test_coll", "options": {
+  "validation": {
+    "schema": %SCHEMA%
+  }
+}};
+
+stmtadmin get_collection_options	{
+  "schema": "xtest",
+   "name": "test_coll",
+   "options": ["validation"]
+};
+
+
+
+
+
+EOF
+
+
+CREATE SCHEMA IF NOT EXISTS xtest;
+USE xtest;
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+
+
+

@@ -1,0 +1,41 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE test.t1 (a VARCHAR(1000));
+INSERT INTO test.t1 SELECT statement_digest("SELECT * FROM foo");
+
+
+CREATE TABLE test.t2 (a VARCHAR(1000));
+
+INSERT INTO test.t2 SELECT statement_digest_text("SELECT * FROM foo");
+
+
+
+
+
+
+
+
+
+SELECT * FROM test.t1;
+
+
+SELECT * FROM test.t2;
+
+
+DROP TABLE test.t1;
+DROP TABLE test.t2;
+
+
+

@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_deflate_max_client_compression_level=9;
+let $level=1;
+while ($level <= 9)
+{
+  exec $MYSQLXTEST
+    -ux_root 
+    
+    
+    
+    
+    
+    
+    -v%EXPECT_SERVER_LEVEL%=$level
+    
+  inc $level;
+}
+
+
+
+SET GLOBAL mysqlx_deflate_max_client_compression_level=DEFAULT;
+SET GLOBAL mysqlx_compression_algorithms=DEFAULT;
+
+

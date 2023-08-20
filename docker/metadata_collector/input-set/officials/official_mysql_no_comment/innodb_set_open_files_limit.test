@@ -1,0 +1,108 @@
+
+
+
+
+
+
+
+
+
+let $i = 9;
+while ($i >= 0)
+{
+  let $sql = CREATE UNDO TABLESPACE undo_00$i ADD DATAFILE 'undo_00$i.ibu';
+  
+  
+}
+
+
+SET @start_global_value = @@GLOBAL.innodb_open_files;
+SELECT @start_global_value;
+
+
+
+
+
+SELECT innodb_set_open_files_limit(1.1);
+
+SELECT innodb_set_open_files_limit(1e1);
+
+SELECT innodb_set_open_files_limit('AUTO');
+
+SELECT innodb_set_open_files_limit();
+
+SELECT innodb_set_open_files_limit(1, 2);
+
+SELECT innodb_set_open_files_limit(1, 2, 3, 4);
+
+SELECT innodb_set_open_files_limit(NULL);
+
+select @@global.innodb_open_files;
+
+
+
+
+
+
+SELECT innodb_set_open_files_limit(-3);
+
+SELECT innodb_set_open_files_limit(1);
+
+SELECT innodb_set_open_files_limit(3);
+
+SELECT innodb_set_open_files_limit(9);
+
+
+
+
+
+SELECT innodb_set_open_files_limit(2147483648);
+
+SELECT innodb_set_open_files_limit(12342147483647);
+
+
+
+
+
+
+SELECT innodb_set_open_files_limit(10);
+
+SELECT innodb_set_open_files_limit(14);
+
+
+
+SELECT innodb_set_open_files_limit(15);
+
+SELECT innodb_set_open_files_limit(14);
+
+
+
+
+SELECT innodb_set_open_files_limit(2147483647);
+SELECT innodb_set_open_files_limit(4000);
+SELECT innodb_set_open_files_limit(150);
+
+
+
+
+let $i = 9;
+while ($i >= 0)
+{
+  let $sql = ALTER UNDO TABLESPACE undo_00$i SET INACTIVE;
+  
+  
+}
+
+let $i = 9;
+while ($i >= 0)
+{
+  let $inactive_undo_space = undo_00$i;
+  source include/wait_until_undo_space_is_empty.inc;
+  let $sql = DROP UNDO TABLESPACE undo_00$i;
+  
+
+  
+}
+
+SELECT innodb_set_open_files_limit(@start_global_value);
+SELECT @@GLOBAL.innodb_open_files;

@@ -1,0 +1,710 @@
+
+
+
+
+
+
+
+
+create table test.t1 (
+  a int unsigned primary key,
+  b binary(20),
+  c varbinary(200),
+  d varbinary(2000),
+  e blob,
+  f tinyblob,
+  g mediumblob,
+  h longblob
+) engine=ndb;
+
+insert into test.t1 values (1,
+                            '1111111111',                 
+                            repeat('Pattern', 20),        
+                            repeat('LongPattern', 100),   
+                            repeat('Tartan', 4096),       
+                            repeat('Tartan', 40),         
+                            repeat('Tartan', 4096),       
+                            repeat('Tartan', 4096));      
+insert into test.t1 select a+1, repeat(a+1, 10), c, d, e, f, g, h from test.t1;
+insert into test.t1 select a+2, repeat(a+2, 10), c, d, e, f, g, h from test.t1;
+insert into test.t1 select a+4, repeat(a+4, 10), c, d, e, f, g, h from test.t1;
+
+
+select a,
+       hex(b),
+       sha1(c),
+       length(c),
+       sha1(d),
+       length(d),
+       sha1(e),
+       length(e),
+       sha1(f),
+       length(f),
+       sha1(g),
+       length(g),
+       sha1(h),
+       length(h) from test.t1 order by a;
+
+
+
+
+rename table test.t1 to test.t1_orig;
+
+
+
+
+
+
+
+
+create table test.t1 (
+  a int unsigned primary key,
+  b varbinary(20),               
+  c varbinary(2000),             
+  d blob,                        
+  e mediumblob,                  
+  f blob,                        
+  g longblob,                    
+  h longblob                     
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  LEFT(o.b,10) != r.b or  
+       length(r.b) != 10 or
+       o.c != r.c or
+       o.d != r.d or
+       o.e != r.e or
+       o.f != r.f or
+       o.g != r.g or
+       o.h != r.h;
+drop table test.t1;
+
+create table test.t1 (
+  a int unsigned primary key,
+  b varbinary(2000),             
+  c tinyblob,                    
+  d mediumblob,                  
+  e longblob,                    
+  f mediumblob,                  
+  g longblob,                    
+  h longblob                     
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  LEFT(o.b,10) != r.b or  
+       length(r.b) != 10 or
+       o.c != r.c or
+       o.d != r.d or
+       o.e != r.e or
+       o.f != r.f or
+       o.g != r.g or
+       o.h != r.h;
+drop table test.t1;
+
+
+create table test.t1 (
+  a int unsigned primary key,
+  b tinyblob,                    
+  c blob,                        
+  d longblob,                    
+  e longblob,                    
+  f longblob,                    
+  g longblob,                    
+  h longblob                     
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  LEFT(o.b,10) != r.b or  
+       length(r.b) != 10 or
+       o.c != r.c or
+       o.d != r.d or
+       o.e != r.e or
+       o.f != r.f or
+       o.g != r.g or
+       o.h != r.h;
+drop table test.t1;
+
+create table test.t1 (
+  a int unsigned primary key,
+  b blob,                        
+  c mediumblob,                  
+  d longblob,                    
+  e longblob,                    
+  f longblob,                    
+  g longblob,                    
+  h longblob                     
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  LEFT(o.b,10) != r.b or  
+       length(r.b) != 10 or
+       o.c != r.c or
+       o.d != r.d or
+       o.e != r.e or
+       o.f != r.f or
+       o.g != r.g or
+       o.h != r.h;
+drop table test.t1;
+
+create table test.t1 (
+  a int unsigned primary key,
+  b mediumblob,                  
+  c longblob,                    
+  d longblob,                    
+  e longblob,                    
+  f longblob,                    
+  g longblob,                    
+  h longblob                     
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  LEFT(o.b,10) != r.b or  
+       length(r.b) != 10 or
+       o.c != r.c or
+       o.d != r.d or
+       o.e != r.e or
+       o.f != r.f or
+       o.g != r.g or
+       o.h != r.h;
+drop table test.t1;
+
+create table test.t1 (
+  a int unsigned primary key,
+  b longblob,                    
+  c longblob,                    
+  d longblob,                    
+  e longblob,                    
+  f longblob,                    
+  g longblob,                    
+  h longblob                     
+) engine=ndb;
+
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  LEFT(o.b,10) != r.b or  
+       length(r.b) != 10 or
+       o.c != r.c or
+       o.d != r.d or
+       o.e != r.e or
+       o.f != r.f or
+       o.g != r.g or
+       o.h != r.h;
+drop table test.t1;
+
+
+
+
+
+
+
+
+create table test.t1 (
+  a int unsigned primary key,
+  b binary(20),                  
+  c binary(200),                 
+  d tinyblob,                    
+  e varbinary(2000),             
+  f varbinary(200),              
+  g blob,                        
+  h mediumblob                   
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  o.b != r.b                
+       or o.c != left(r.c, 140)
+       or length(o.c) != 140     
+       or left(o.d, 255) != r.d  
+       or left(o.e,2000) != r.e
+       or length(r.e) != 2000    
+       or left(o.f,200) != r.f
+       or length(r.f) != 200     
+       or o.g != r.g             
+       or o.h != r.h             
+;
+drop table test.t1;
+
+create table test.t1 (
+  a int unsigned primary key,
+  b binary(20),                  
+  c binary(200),                 
+  d varbinary(200),              
+  e tinyblob,                    
+  f binary(200),                 
+  g varbinary(2000),             
+  h blob                         
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  o.b != r.b                
+       or o.c != left(r.c, 140)
+       or length(o.c) != 140     
+       or left(o.d, 200) != r.d  
+       or left(o.e, 255) != r.e
+       or length(r.e) != 255     
+       or left(o.f, 200) != r.f
+       or length(r.f) != 200     
+       or left(o.g, 2000) != r.g
+       or length(r.g) != 2000    
+       or o.h != r.h             
+;
+drop table test.t1;
+
+
+create table test.t1 (
+  a int unsigned primary key,
+  b binary(20),                  
+  c binary(200),                 
+  d binary(200),                 
+  e varbinary(200),              
+  f binary(200),                 
+  g tinyblob,                    
+  h varbinary(2000)              
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  o.b != r.b                
+       or o.c != left(r.c, 140)
+       or length(o.c) != 140     
+       or left(o.d, 200) != r.d  
+       or left(o.e, 200) != r.e
+       or length(r.e) != 200     
+       or left(o.f, 200) != r.f
+       or length(r.f) != 200     
+       or left(o.g, 255) != r.g
+       or length(r.g) != 255     
+       or left(o.h, 2000) != r.h
+       or length(r.h) != 2000    
+;
+drop table test.t1;
+
+
+create table test.t1 (
+  a int unsigned primary key,
+  b binary(20),                  
+  c binary(200),                 
+  d binary(200),                 
+  e binary(200),                 
+  f binary(200),                 
+  g varbinary(200),              
+  h tinyblob                     
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  o.b != r.b                
+       or o.c != left(r.c, 140)
+       or length(o.c) != 140     
+       or left(o.d, 200) != r.d  
+       or left(o.e, 200) != r.e
+       or length(r.e) != 200     
+       or left(o.f, 200) != r.f
+       or length(r.f) != 200     
+       or left(o.g, 200) != r.g
+       or length(r.g) != 200     
+       or left(o.h, 255) != r.h
+       or length(r.h) != 255     
+;
+drop table test.t1;
+
+
+create table test.t1 (
+  a int unsigned primary key,
+  b binary(20),                  
+  c binary(200),                 
+  d binary(200),                 
+  e binary(200),                 
+  f binary(200),                 
+  g binary(200),                 
+  h varbinary(200)               
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  o.b != r.b                
+       or o.c != left(r.c, 140)
+       or length(o.c) != 140     
+       or left(o.d, 200) != r.d  
+       or left(o.e, 200) != r.e
+       or length(r.e) != 200     
+       or left(o.f, 200) != r.f
+       or length(r.f) != 200     
+       or left(o.g, 200) != r.g
+       or length(r.g) != 200     
+       or left(o.h, 200) != r.h
+       or length(r.h) != 200     
+;
+drop table test.t1;
+
+create table test.t1 (
+  a int unsigned primary key,
+  b binary(20),                  
+  c binary(200),                 
+  d binary(200),                 
+  e binary(200),                 
+  f binary(200),                 
+  g binary(200),                 
+  h binary(200)                  
+) engine=ndb;
+
+
+
+
+
+
+select o.a, o.b, sha1(o.c), length(o.c), sha1(o.d), length(o.d), sha1(o.e), length(o.e), sha1(o.f), length(o.f), sha1(o.g), length(o.g), sha1(o.h), length(o.h),
+       r.a, r.b, sha1(r.c), length(r.c), sha1(r.d), length(r.d), sha1(r.e), length(r.e), sha1(r.f), length(r.f), sha1(r.g), length(r.g), sha1(r.h), length(r.h)
+ from  t1_orig o join t1 r
+   on  o.a = r.a
+where  o.b != r.b                
+       or o.c != left(r.c, 140)
+       or length(o.c) != 140     
+       or left(o.d, 200) != r.d  
+       or left(o.e, 200) != r.e
+       or length(r.e) != 200     
+       or left(o.f, 200) != r.f
+       or length(r.f) != 200     
+       or left(o.g, 200) != r.g
+       or length(r.g) != 200     
+       or left(o.h, 200) != r.h
+       or length(r.h) != 200     
+;
+drop table test.t1;
+drop table test.t1_orig;
+
+
+
+
+
+create table test.t2 (
+  a int unsigned primary key,
+  tinytext1 tinytext,
+  tinytext2 tinytext,
+  tinytext3 tinytext,
+  tinytext4 tinytext,
+  text1 text,
+  text2 text,
+  text3 text,
+  text4 text,
+  mediumtext1 mediumtext,
+  mediumtext2 mediumtext,
+  mediumtext3 mediumtext,
+  mediumtext4 mediumtext,
+  longtext1 longtext,
+  longtext2 longtext,
+  longtext3 longtext,
+  longtext4 longtext
+) engine=ndb character set UTF8MB4;
+
+insert into test.t2 values (1,
+  repeat('Tartan', 40),    
+  repeat('Tartan', 40),
+  repeat('Tartan', 40),
+  repeat('Tartan', 40),
+  repeat('Tartan', 4096),  
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),  
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),   
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096));
+
+insert into test.t2 values  (0,
+  NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL);
+
+
+select a,
+ sha(tinytext1), sha(tinytext2), sha(tinytext3), sha(tinytext4),
+ length(tinytext1), length(tinytext2), length(tinytext3), length(tinytext4),
+ sha(text1), sha(text2), sha(text3), sha(text4),
+ length(text1), length(text2), length(text3), length(text4),
+ sha(mediumtext1), sha(mediumtext2), sha(mediumtext3), sha(mediumtext4),
+ length(mediumtext1), length(mediumtext2), length(mediumtext3), length(mediumtext4),
+ sha(longtext1), sha(longtext2), sha(longtext3), sha(longtext4),
+ length(longtext1), length(longtext2), length(longtext3), length(longtext4) from test.t2 order by a;
+
+
+
+
+rename table test.t2 to test.t2_orig;
+
+create table test.t2 (
+  a int unsigned primary key,
+  tinytext1 tinyblob,    
+  tinytext2 blob,        
+  tinytext3 mediumblob,  
+  tinytext4 longblob,    
+  text1 tinyblob,        
+  text2 blob,            
+  text3 mediumblob,      
+  text4 longblob,        
+  mediumtext1 tinyblob,  
+  mediumtext2 blob,      
+  mediumtext3 mediumblob,
+  mediumtext4 longblob,  
+  longtext1 tinyblob,    
+  longtext2 blob,        
+  longtext3 mediumblob,  
+  longtext4 longblob     
+) engine=ndb;
+
+
+
+
+select count(*) from test.t2;
+
+select a,
+ sha(tinytext1), sha(tinytext2), sha(tinytext3), sha(tinytext4),
+ length(tinytext1), length(tinytext2), length(tinytext3), length(tinytext4),
+ sha(text1), sha(text2), sha(text3), sha(text4),
+ length(text1), length(text2), length(text3), length(text4),
+ sha(mediumtext1), sha(mediumtext2), sha(mediumtext3), sha(mediumtext4),
+ length(mediumtext1), length(mediumtext2), length(mediumtext3), length(mediumtext4),
+ sha(longtext1), sha(longtext2), sha(longtext3), sha(longtext4),
+ length(longtext1), length(longtext2), length(longtext3), length(longtext4) from test.t2 order by a;
+
+drop table test.t2;
+drop table test.t2_orig;
+
+
+
+
+
+create table test.t2 (
+  a int unsigned primary key,
+  tinyblob1 tinyblob,
+  tinyblob2 tinyblob,
+  tinyblob3 tinyblob,
+  tinyblob4 tinyblob,
+  blob1 blob,
+  blob2 blob,
+  blob3 blob,
+  blob4 blob,
+  mediumblob1 mediumblob,
+  mediumblob2 mediumblob,
+  mediumblob3 mediumblob,
+  mediumblob4 mediumblob,
+  longblob1 longblob,
+  longblob2 longblob,
+  longblob3 longblob,
+  longblob4 longblob
+) engine=ndb character set UTF8MB4;
+
+insert into test.t2 values (1,
+  repeat('Tartan', 40),    
+  repeat('Tartan', 40),
+  repeat('Tartan', 40),
+  repeat('Tartan', 40),
+  repeat('Tartan', 4096),  
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),  
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),   
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096),
+  repeat('Tartan', 4096));
+
+insert into test.t2 values  (0,
+  NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL);
+
+
+select a,
+ sha(tinyblob1), sha(tinyblob2), sha(tinyblob3), sha(tinyblob4),
+ length(tinyblob1), length(tinyblob2), length(tinyblob3), length(tinyblob4),
+ sha(blob1), sha(blob2), sha(blob3), sha(blob4),
+ length(blob1), length(blob2), length(blob3), length(blob4),
+ sha(mediumblob1), sha(mediumblob2), sha(mediumblob3), sha(mediumblob4),
+ length(mediumblob1), length(mediumblob2), length(mediumblob3), length(mediumblob4),
+ sha(longblob1), sha(longblob2), sha(longblob3), sha(longblob4),
+ length(longblob1), length(longblob2), length(longblob3), length(longblob4) from test.t2 order by a;
+
+
+
+
+rename table test.t2 to test.t2_orig;
+
+create table test.t2 (
+  a int unsigned primary key,
+  tinyblob1 tinytext,    
+  tinyblob2 text,        
+  tinyblob3 mediumtext,  
+  tinyblob4 longtext,    
+  blob1 tinytext,        
+  blob2 text,            
+  blob3 mediumtext,      
+  blob4 longtext,        
+  mediumblob1 tinytext,  
+  mediumblob2 text,      
+  mediumblob3 mediumtext,
+  mediumblob4 longtext,  
+  longblob1 tinytext,    
+  longblob2 text,        
+  longblob3 mediumtext,  
+  longblob4 longtext     
+) engine=ndb;
+
+
+
+
+select count(*) from test.t2;
+
+select a,
+ sha(tinyblob1), sha(tinyblob2), sha(tinyblob3), sha(tinyblob4),
+ length(tinyblob1), length(tinyblob2), length(tinyblob3), length(tinyblob4),
+ sha(blob1), sha(blob2), sha(blob3), sha(blob4),
+ length(blob1), length(blob2), length(blob3), length(blob4),
+ sha(mediumblob1), sha(mediumblob2), sha(mediumblob3), sha(mediumblob4),
+ length(mediumblob1), length(mediumblob2), length(mediumblob3), length(mediumblob4),
+ sha(longblob1), sha(longblob2), sha(longblob3), sha(longblob4),
+ length(longblob1), length(longblob2), length(longblob3), length(longblob4) from test.t2 order by a;
+
+drop table test.t2;
+drop table test.t2_orig;
+
+
+
+
+
+
+set character_set_client=UTF8MB4;
+create table t2(id int primary key, text_val text character set UTF8MB4, blob_val blob)engine=ndb;
+insert into t2 values(11111, REPEAT(UNHEX("E38182"), 100), REPEAT(UNHEX("E38182"), 100));
+insert into t2 values(22222, CONCAT("AA",REPEAT(UNHEX("E38182"), 100)), CONCAT("AA",REPEAT(UNHEX("E38182"), 100)));
+select length(text_val), char_length(text_val), length(blob_val), char_length(blob_val) from t2 order by id;
+
+
+
+drop table t2;
+create table t2(id int primary key, text_val tinyblob, blob_val tinytext character set UTF8MB4)engine=ndb;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select length(blob_val), char_length(blob_val) from t2 where id = 11111;
+select length(blob_val), char_length(blob_val) from t2 where id = 22222;
+
+select length(blob_val), char_length(blob_val) from t2 order by id;
+
+
+
+
+select length(text_val), char_length(text_val) from t2 where id = 11111;
+select length(text_val), char_length(text_val) from t2 where id = 22222;
+
+select length(text_val), char_length(text_val) from t2 order by id;
+
+drop table t2;
+
+

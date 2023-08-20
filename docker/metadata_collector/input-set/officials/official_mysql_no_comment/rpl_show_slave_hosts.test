@@ -1,0 +1,54 @@
+
+
+
+
+
+
+
+
+
+
+
+
+source include/master-slave.inc;
+connect (slave2,127.0.0.1,root,,test,$SLAVE_MYPORT2,);
+
+connection slave2;
+RESET SLAVE;
+
+
+
+START SLAVE IO_THREAD;
+source include/wait_for_slave_io_to_start.inc;
+
+connection master;
+let $show_statement= SHOW SLAVE HOSTS;
+let $field= Server_id;
+
+let $condition= ='3';
+source include/wait_show_condition.inc;
+
+
+
+source include/show_slave_hosts.inc;
+
+connection slave2;
+
+
+connection master;
+
+
+CREATE TABLE t1(a int);
+DROP TABLE t1;
+
+let $show_statement= SHOW SLAVE HOSTS;
+let $field= Server_id;
+
+let $condition= <> '3';
+
+
+let $wait_for_all= 1;
+source include/wait_show_condition.inc;
+source include/show_slave_hosts.inc;
+
+

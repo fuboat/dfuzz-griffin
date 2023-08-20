@@ -1,0 +1,67 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='restore_previous_state_after_statement_failed SIGNAL failure';
+
+BEGIN;
+
+
+DROP TEMPORARY TABLE t1;
+
+
+SET DEBUG_SYNC='now WAIT_FOR failure';
+
+ROLLBACK;
+
+
+
+SET DEBUG_SYNC='persist_new_state_after_statement_succeeded SIGNAL success';
+
+CREATE TEMPORARY TABLE t1 (c INT) ENGINE=InnoDB;
+
+
+SET DEBUG_SYNC='now WAIT_FOR success';
+
+DROP TABLE t1;
+SET DEBUG_SYNC='RESET';

@@ -1,0 +1,37 @@
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(s INT);
+INSERT INTO t1 VALUES(1);
+
+
+
+
+FLUSH LOGS;
+INSERT INTO t1 VALUES(2);
+
+
+DROP TABLE t1;
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;

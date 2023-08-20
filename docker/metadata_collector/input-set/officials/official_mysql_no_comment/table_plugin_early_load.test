@@ -1,0 +1,42 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[ERROR\\] \\[[^]]*\\] \\[[^]]*\\] Plugin pfs_example_plugin_employee reported: 'Error returned from add_tables\\(\\)'");
+call mtr.add_suppression("\\[ERROR\\] \\[[^]]*\\] \\[[^]]*\\] Plugin 'pfs_example_plugin_employee' init function returned error.");
+
+let server_log= $MYSQLTEST_VARDIR/log/mysqld.1.err;
+
+
+
+let SEARCH_FILE= $server_log;
+
+
+
+let SEARCH_PATTERN= Plugin pfs_example_plugin_employee reported: 'Error returned from add_tables\(\)';
+
+
+let SEARCH_PATTERN= Plugin 'pfs_example_plugin_employee' init function returned error.;
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,151 @@
+
+
+
+connect(mysqld1,127.0.0.1,root,,test,$MASTER_MYPORT);
+connect(mysqld2,127.0.0.1,root,,test,$MASTER_MYPORT1);
+
+connection mysqld1;
+
+
+
+
+source suite/ndb_rpl/t/wait_schema_logging.inc;
+
+
+connection mysqld1;
+reset master;
+connection mysqld2;
+reset master;
+
+
+
+
+
+
+create table test.ndbt1 (a int primary key, b int) engine=ndb;
+SET sql_log_bin = 0;
+use test;
+create table test.ndbt2 (a int primary key, b int) engine=ndb;
+create table test.ndbt3 (a int primary key, b int) engine=ndb;
+begin;
+insert into ndbt1 values (1,1);
+insert into ndbt2 values (1,1),(2,2);
+insert into ndbt3 values (1,1);
+commit;
+SET sql_log_bin = 1;
+begin;
+insert into ndbt1 values (2,2);
+insert into ndbt3 values (2,2);
+commit;
+
+
+
+create table stream_marker(a int) engine=ndb;
+drop table stream_marker;
+
+
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+create table table_map_binlog_rows (table_map varchar(1000));
+
+
+
+
+
+
+
+select * from table_map_binlog_rows order by table_map;
+drop table table_map_binlog_rows;
+reset master;
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+create table table_map_binlog_rows (table_map varchar(1000));
+
+
+
+
+
+
+
+select * from table_map_binlog_rows order by table_map;
+drop table table_map_binlog_rows;
+reset master;
+
+
+drop table ndbt1;
+drop table ndbt2;
+drop table ndbt3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

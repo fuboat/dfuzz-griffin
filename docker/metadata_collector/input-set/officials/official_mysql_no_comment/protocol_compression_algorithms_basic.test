@@ -1,0 +1,49 @@
+
+
+
+
+
+
+SELECT @@global.protocol_compression_algorithms;
+
+
+SET GLOBAL protocol_compression_algorithms= "zstd";
+SELECT @@global.protocol_compression_algorithms;
+SET GLOBAL protocol_compression_algorithms= "zlib";
+SELECT @@global.protocol_compression_algorithms;
+SET GLOBAL protocol_compression_algorithms= "uncompressed";
+SELECT @@global.protocol_compression_algorithms;
+SET GLOBAL protocol_compression_algorithms= "zstd,zlib";
+SELECT @@global.protocol_compression_algorithms;
+SET GLOBAL protocol_compression_algorithms= "zstd,uncompressed";
+SELECT @@global.protocol_compression_algorithms;
+SET GLOBAL protocol_compression_algorithms= "zlib,uncompressed";
+SELECT @@global.protocol_compression_algorithms;
+SET GLOBAL protocol_compression_algorithms= "zstd,zlib,uncompressed";
+SELECT @@global.protocol_compression_algorithms;
+
+SET PERSIST protocol_compression_algorithms= "zstd";
+SET PERSIST protocol_compression_algorithms= default;
+
+
+
+SELECT @@local.protocol_compression_algorithms;
+
+SELECT @@session.protocol_compression_algorithms;
+
+
+
+SET GLOBAL protocol_compression_algorithms= 1;
+
+SET PERSIST protocol_compression_algorithms= 1;
+
+SET GLOBAL protocol_compression_algorithms= "xyz";
+
+SET GLOBAL protocol_compression_algorithms= "uncompressed,xyz";
+
+SET GLOBAL protocol_compression_algorithms= "";
+
+
+RESET PERSIST;
+
+

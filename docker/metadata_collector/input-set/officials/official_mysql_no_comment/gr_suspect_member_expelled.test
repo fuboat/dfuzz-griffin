@@ -1,0 +1,117 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 15;
+SELECT @@GLOBAL.group_replication_member_expel_timeout;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 15;
+SELECT @@GLOBAL.group_replication_member_expel_timeout;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 15;
+SELECT @@GLOBAL.group_replication_member_expel_timeout;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+let $wait_condition=SELECT COUNT(*)=1 FROM performance_schema.replication_group_members where MEMBER_STATE="UNREACHABLE";
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+let $wait_condition=SELECT COUNT(*)=1 FROM performance_schema.replication_group_members where MEMBER_STATE="UNREACHABLE";
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members;
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+

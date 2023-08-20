@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_partial_revokes = @@global.partial_revokes;
+SET @@global.partial_revokes=ON;
+
+
+CALL mtr.add_suppression("one or more privileges granted through");
+CALL mtr.add_suppression("these are not valid database privileges");
+CALL mtr.add_suppression("corresponding global privilege(s) are not granted");
+
+
+SET @@global.partial_revokes = ON;
+SELECT @@global.partial_revokes;
+
+
+
+
+
+SET @@global.partial_revokes = @start_partial_revokes;
+
+
+

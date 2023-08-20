@@ -1,0 +1,2976 @@
+
+
+
+
+
+
+
+
+
+SELECT CAST(0.0e0 AS JSON) = -0.0e0;
+SELECT CAST(CAST(0 AS DECIMAL) AS JSON) = CAST(-0.0e0 AS DECIMAL);
+SELECT CAST(0.0e0 AS JSON) = CAST(-0.0e0 AS DECIMAL);
+SELECT CAST(CAST(0 AS DECIMAL) AS JSON) = -0.0e0;
+SELECT CAST(CAST(0 AS SIGNED) AS JSON) = -0.0e0;
+SELECT CAST(CAST(0 AS SIGNED) AS JSON) = CAST(-0.0e0 AS DECIMAL);
+SELECT CAST(CAST(0 AS UNSIGNED) AS JSON) = -0.0e0;
+SELECT CAST(CAST(0 AS UNSIGNED) AS JSON) = CAST(-0.0e0 AS DECIMAL);
+
+
+
+
+select cast('"abc"' as json);
+
+select cast('abc' as json);
+
+
+
+select JSON_VALID('123');             
+select JSON_VALID('-123');            
+select JSON_VALID('5000000000');      
+select JSON_VALID('-5000000000');     
+select JSON_VALID('1.23');            
+select JSON_VALID('"123"');
+select JSON_VALID('true');
+select JSON_VALID('false');
+select JSON_VALID('null');
+select JSON_VALID('{"address": "Trondheim"}');
+
+
+
+select JSON_VALID('12 3');
+
+
+
+set names 'ascii';
+
+select JSON_VALID('123');
+
+set names 'utf8';
+
+
+
+select JSON_VALID(cast('[123]' as JSON ));
+
+
+
+select JSON_VALID(cast(NULL as JSON ));
+
+
+
+select JSON_VALID( NULL );
+
+
+
+select JSON_VALID( UPPER('"abc"') );
+
+set names 'latin1';
+
+
+
+select JSON_VALID( UPPER('"abc"') );
+
+set names 'utf8';
+
+
+
+select JSON_VALID( CAST('2015-01-15' AS DATE) );
+
+
+
+select JSON_VALID( CAST(CAST('2015-01-15' AS DATE) as CHAR CHARACTER SET 'utf8') );
+
+select JSON_VALID( CAST(CURDATE() as JSON) );
+
+
+
+select JSON_VALID( UPPER(NULL) );
+select JSON_VALID( UPPER(CAST(NULL as CHAR)) );
+
+
+
+SELECT JSON_VALID( '{ "firstName" : "Fred", "lastName" : "Flintstone" }' );
+
+
+SELECT JSON_VALID( '3' );
+
+
+SELECT JSON_VALID( null );
+
+
+
+
+
+
+
+select json_contains_path();
+
+select json_contains_path('{ "a": true }' );
+
+select json_contains_path('{ "a": true }', 'all' );
+
+select json_contains_path('{ "a": tru }', 'all', '$' );
+
+select json_contains_path('{ "a": true }', 'all', '$[' );
+
+select json_contains_path('{ "a": true }', 'all', '$a.***[3]' );
+
+select json_contains_path('{ "a": true }', 'foo', '$.a' );
+
+select json_contains_path('{}', 'all', cast('$' as binary));
+
+select json_contains_path(null, 'all', '$.a' );
+select json_contains_path('{ "a": true }', null, '$.a' );
+select json_contains_path('{ "a": true }', 'all', null );
+
+
+select json_contains_path('{ "a": true }', 'all', '$' );
+
+
+select json_contains_path('{ "a": true }', 'all', '$.a' );
+select json_contains_path('{ "a": true }', 'one', '$.a' );
+
+
+select json_contains_path('{ "a": true }', 'all', '$.b' );
+select json_contains_path('{ "a": true }', 'one', '$.b' );
+
+
+select json_contains_path('{ "a": true }', 'all', '$.a', '$.b' );
+select json_contains_path('{ "a": true }', 'all', '$.b', '$.a' );
+select json_contains_path('{ "a": true }', 'ALL', '$.a', '$.b' );
+select json_contains_path('{ "a": true }', 'aLl', '$.a', '$.b' );
+
+
+select json_contains_path('{ "a": true }', 'one', '$.a', '$.b' );
+select json_contains_path('{ "a": true }', 'one', '$.b', '$.a' );
+select json_contains_path('{ "a": true }', 'ONE', '$.a', '$.b' );
+select json_contains_path('{ "a": true }', 'oNe', '$.a', '$.b' );
+
+
+select json_contains_path('{ "a": true, "b": [ 1, 2, { "c": [ 4, 5, { "d": [ 6, 7, 8, 9, 10 ]} ] } ] }', 'all', '$**[4]' );
+select json_contains_path('{ "a": true, "b": [ 1, 2, { "c": [ 4, 5, { "d": [ 6, 7, 8, 9, 10 ]} ] } ] }', 'all', '$**[4]', '$**[5]' );
+select json_contains_path('{ "a": true, "b": [ 1, 2, { "c": [ 4, 5, { "d": [ 6, 7, 8, 9, 10 ]} ] } ] }', 'all', '$**.c[2]' );
+select json_contains_path('{ "a": true, "b": [ 1, 2, { "c": [ 4, 5, { "d": [ 6, 7, 8, 9, 10 ]} ] } ] }', 'all', '$**.c[3]' );
+select json_contains_path('{"a":1, "b":2}', 'one', '$.*');
+select json_contains_path('[1,2,3]', 'one', '$.*');
+select json_contains_path('{}', 'one', '$[*]');
+
+
+SELECT JSON_CONTAINS_PATH('[1, [[{"x": [{"a":{"b":{"c":42}}}]}]]]',
+                          'one', '$**.a.*');
+SELECT JSON_CONTAINS_PATH('[1, [[{"x": [{"a":{"b":{"c":42}}}]}]]]',
+                          'all', '$**.a.*');
+SELECT JSON_CONTAINS_PATH('[1,2,3]', 'one', '$**[*]');
+SELECT JSON_CONTAINS_PATH('[1,2,3]', 'all', '$**[*]');
+
+
+select json_contains_path('{ "a": true, "b": [ 1, 2 ] }', 'all', '$**[1]', '$.b[0]', '$.c' );
+select json_contains_path('{ "a": true, "b": [ 1, 2 ] }', 'all', '$.c', '$**[1]', '$.b[0]' );
+select json_contains_path('{ "a": true, "b": [ 1, 2 ] }', 'all', '$.b[0]', '$.c', '$**[1]' );
+select json_contains_path('{ "a": true, "b": [ 1, 2 ] }', 'one', '$**[1]', '$.b[0]', '$.c' );
+select json_contains_path('{ "a": true, "b": [ 1, 2 ] }', 'one', '$.c', '$**[1]', '$.b[0]' );
+select json_contains_path('{ "a": true, "b": [ 1, 2 ] }', 'one', '$.b[0]', '$.c', '$**[1]' );
+
+
+
+SELECT JSON_CONTAINS_PATH
+(
+  '{ "a" : 123, "b" : [ 123, 456 ] }',
+  'all',
+  '$.a.c',
+  '$.b[1]'
+);
+
+
+SELECT JSON_CONTAINS_PATH
+(
+  '{ "a" : 123, "b" : [ 123, 456 ] }',
+  'one',
+  '$.a.c',
+  '$.b[1]'
+);
+
+
+SELECT JSON_CONTAINS_PATH
+(
+  '{ "a" : 123, "b" : [ 123, 456 ] }',
+  'all',
+  '$.c'
+);
+
+
+SELECT JSON_CONTAINS_PATH
+(
+  '{ "a" : 123, "b" : [ 123, { "c" : { "d" : true } } ] }',
+  'all',
+  '$.b[1].c.d'
+);
+
+select json_length( null );
+select json_length( '1' );
+
+
+
+select json_length( 'abc' );
+select json_length( '"abc"' );
+select json_length( 'true' );
+select json_length( 'false' );
+select json_length( 'null' );
+
+select json_length( '{}' );
+select json_length( '{ "a" : 100, "b" : 200 }' );
+select json_length( '{ "a" : 100, "b" : [ 300, 400, 500 ] }' );
+select json_length( '[]' );
+select json_length( '[ null, "foo", true, 1.1 ]' );
+select json_length( '[ null, "foo", true, { "a" : "b", "c" : "d" } ]' );
+select json_length( '"foo"' );
+select json_length( '1.2' );
+
+
+
+
+
+
+select json_length( 'true', 'c$' );
+
+
+
+select json_length( '{ "foo" : [ true, false ] }', '$.foo[bar]' );
+
+
+
+
+select json_length( '[ 1, [ 2, 3, 4 ], 5 ]', '$[0]' );
+
+select json_length( '[ 1, [ 2, 3, 4 ], 5 ]', '$[1]' );
+
+select json_length( '[ 1, [ 2, 3, 4 ], 5 ]', '$[2]' );
+
+select json_length( '[ 1, [ 2, 3, 4 ], 5 ]', '$[2][0]' ); 
+select json_length( '[ 1, [ 2, 3, 4 ], {"a": 1} ]', '$[2][0]' ); 
+
+
+select json_length('{"a":1,"b":2}', '$.*');
+select json_length('{"foo":[{"bar":1},{"bar":2}]}', '$.foo**.bar');
+
+
+select json_length( '[ 1, [ 2, 3, 4 ], 5 ]', '$[2][1]' );
+
+select json_length( '[ 1, { "a": true, "b": false, "c": null }, 5 ]', '$[1]' );
+
+
+
+SELECT JSON_LENGTH
+(
+  '{}'
+);
+
+
+SELECT JSON_LENGTH
+(
+  '3'
+);
+
+
+SELECT JSON_LENGTH
+(
+  '{ "a" : 123, "b" : [ 123, 456, 789 ] }'
+);
+
+
+SELECT JSON_LENGTH
+(
+  '{ "a" : 123, "b" : [ 123, 456, 789 ] }',
+  '$.b'
+);
+
+
+SELECT JSON_LENGTH
+(
+  '{ "a" : 123, "b" : [ 123, 456, 789 ] }',
+  '$.c'
+);
+
+
+
+
+select json_depth(null);
+select json_depth(cast(null as json));
+
+select json_depth(cast('[]' as json)),
+       json_depth(cast('{}' as json)),
+       json_depth(cast('null' as json)),
+       json_depth(json_quote('foo'));
+select json_depth(cast('[[2], 3, [[[4]]]]' as json));
+select json_depth(cast('{"a": {"a1": [3]}, "b": {"b1": {"c": {"d": [5]}}}}' as json));
+
+
+
+SELECT JSON_DEPTH
+(
+  '{}'
+);
+
+
+SELECT JSON_DEPTH
+(
+  '[]'
+);
+
+
+SELECT JSON_DEPTH( '"abc"' );
+
+
+SELECT JSON_DEPTH( CAST( '"abc"' AS JSON ) );
+
+
+SELECT JSON_DEPTH( 1 );
+
+
+SELECT JSON_DEPTH( 'abc' );
+
+
+SELECT JSON_DEPTH( CAST( 1 AS JSON ) );
+
+
+SELECT JSON_DEPTH
+(
+  '{ "a" : true, "b" : false, "c" : null }'
+);
+
+
+SELECT JSON_DEPTH
+(
+  '[ "a", true, "b" , false, "c" , null ]'
+);
+
+
+SELECT JSON_DEPTH
+(
+  '{ "a" : true, "b" : {}, "c" : null }'
+);
+
+
+SELECT JSON_DEPTH
+(
+  '[ "a", true, "b" , {}, "c" , null ]'
+);
+
+
+SELECT JSON_DEPTH
+(
+  '{ "a" : true, "b" : { "e" : false }, "c" : null }'
+);
+
+
+SELECT JSON_DEPTH
+(
+  '[ "a", true, "b" , { "e" : false }, "c" , null ]'
+);
+
+
+SELECT JSON_DEPTH
+(
+  '[ "a", true, "b" , { "e" : false }, "c" , null'
+);
+
+
+
+
+
+
+select json_remove( null, '$[1]' );
+select json_remove( null, '$[1]' ) is null;
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ]', null );
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ]', null ) is null;
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ]', '$[1]', null );
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ]', '$[1]', null ) is null;
+
+
+
+
+
+
+select json_remove();
+
+
+
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ]' );
+
+
+
+select json_remove( '$[1]' );
+
+
+
+
+
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ', '$[1]', '$[2]' );
+
+
+
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ]', '$[1', '$[2]' );
+
+
+
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ]', '$[1]', '$[2' );
+
+
+
+select json_remove( '[ 1, 2, 3 ]', '$' );
+
+
+
+select json_remove( '[ 1, 2, 3 ]', '$', '$[2]' );
+
+
+
+select json_remove( '[ 1, 2, 3 ]', '$[1]', '$' );
+
+
+
+select json_remove( '[ 1, 2, 3 ]', '$[*]' );
+
+select json_remove( '[ 1, 2, 3 ]', '$**[2]' );
+
+select json_remove( '[ 1, 2, 3 ]', '$[2]', '$[*]' );
+
+select json_remove( '[ 1, 2, 3 ]', '$[2]', '$**[2]' );
+
+
+
+select json_remove( '[ 1, 2, 3 ]', '$[0]' );
+select json_remove( '[ 1, 2, 3 ]', '$[1]' );
+select json_remove( '[ 1, 2, 3 ]', '$[2]' );
+select json_remove( '[ 1, 2, 3 ]', '$[3]' );
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ]', '$[1]' );
+
+
+
+select json_remove( '[ { "a": { "a": true } } ]', '$**.a' );
+
+
+select json_remove( '[ { "a": true }, { "b": false }, { "c": null }, { "a": null } ]', '$[0].a', '$[2].c' );
+
+
+
+select json_remove( '[ { "a": true }, { "b": [ { "c": { "a": true } }  ] }, { "c": null }, { "a": null } ]', '$**.a' );
+
+
+select json_remove( '{"id": 123, "name": "systemQA", "array": [1, 2, 3]}', '$[0]' );
+
+
+
+SELECT JSON_REMOVE
+(
+  '{"a" : "foo", "b" : [true, {"c" : 123}]}',
+  '$.b[ 1 ]'
+);
+
+
+SELECT JSON_REMOVE
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123, "c" : 456 } ] }',
+  '$.b[ 1 ].c'
+);
+
+
+SELECT JSON_REMOVE
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+  '$.b[ 1 ].c'
+);
+
+
+SELECT JSON_REMOVE
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123, "d" : 456 } ] }',
+  '$.b[ 1 ].e'
+);
+
+SELECT JSON_REMOVE('123', '$.a');
+
+
+
+
+
+
+
+
+SELECT JSON_MERGE_PRESERVE();
+
+
+
+SELECT JSON_MERGE_PRESERVE('[ 1, 2, 3 ]');
+
+
+SELECT JSON_MERGE_PRESERVE(NULL, NULL);
+SELECT JSON_MERGE_PRESERVE(NULL, '[ 1, 2, 3 ]');
+SELECT JSON_MERGE_PRESERVE('[ 1, 2, 3 ]', NULL);
+SELECT JSON_MERGE_PRESERVE(NULL, '[ 1, 2, 3 ]', '[ 4, 5, 6 ]');
+SELECT JSON_MERGE_PRESERVE('[ 1, 2, 3 ]', NULL, '[ 4, 5, 6 ]');
+SELECT JSON_MERGE_PRESERVE('[ 1, 2, 3 ]', '[ 4, 5, 6 ]', NULL);
+
+
+SELECT JSON_MERGE_PRESERVE('[1, 2]', '[3, 4');
+
+SELECT JSON_MERGE_PRESERVE('[1, 2', '[3, 4]');
+
+
+SELECT JSON_MERGE_PRESERVE('1', '2');
+SELECT JSON_MERGE_PRESERVE('1', '[2, 3]');
+SELECT JSON_MERGE_PRESERVE('[1, 2]', '3');
+SELECT JSON_MERGE_PRESERVE('1', '{ "a": 2 }');
+SELECT JSON_MERGE_PRESERVE('{ "a": 2 }', '1');
+SELECT JSON_MERGE_PRESERVE('[1, 2]', '[3, 4]');
+SELECT JSON_MERGE_PRESERVE('{ "a": 2 }', '{ "b": 3}');
+SELECT JSON_MERGE_PRESERVE('[1, 2]', '{ "a": 2 }');
+SELECT JSON_MERGE_PRESERVE('{ "a": 2 }', '[1, 2]');
+
+SELECT JSON_MERGE_PRESERVE('{"a": 1, "b": 2 }',
+                           '{"b": 3, "d": 4 }');
+SELECT JSON_MERGE_PRESERVE('{"a": 1, "b": 2 }',
+                           '{"b": [3, 4], "d": 4 }');
+SELECT JSON_MERGE_PRESERVE('{"a": 1, "b": [2, 3] }', '{"b": 4, "d": 4 }');
+SELECT JSON_MERGE_PRESERVE('{"a": 1, "b": 2 }',
+                           '{"b": {"e": 7, "f": 8}, "d": 4 }');
+SELECT JSON_MERGE_PRESERVE('{"b": {"e": 7, "f": 8}, "d": 4 }',
+                           '{"a": 1, "b": 2 }');
+SELECT JSON_MERGE_PRESERVE('{"a": 1, "b": [2, 9] }',
+                           '{"b": [10, 11], "d": 4 }');
+SELECT JSON_MERGE_PRESERVE('{"a": 1, "b": [2, 9] }',
+                           '{"b": {"e": 7, "f": 8}, "d": 4 }');
+SELECT JSON_MERGE_PRESERVE('{"b": {"e": 7, "f": 8}, "d": 4 }',
+                           '{"a": 1, "b": [2, 9] }');
+SELECT JSON_MERGE_PRESERVE('{"b": {"e": 7, "f": 8}, "d": 4 }',
+                           '{ "a": 1, "b": {"e": 20, "g": 21 } }');
+
+SELECT JSON_MERGE_PRESERVE('1', '2', '3');
+SELECT JSON_MERGE_PRESERVE('[1, 2 ]', '3', '[4, 5]');
+SELECT JSON_MERGE_PRESERVE
+(
+  '{ "a": true, "b": { "c": 3, "d": 4 }, "e": [ 1, 2 ] }',
+  '{ "d": false, "b": { "g": 3, "d": 5 }, "f": [ 1, 2 ] }',
+  '{ "m": true, "b": { "h": 8, "d": 4 }, "e": [ 3, 4 ] }'
+);
+
+
+
+SELECT JSON_MERGE_PRESERVE
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+  '[ 5, 6]'
+);
+
+
+SELECT JSON_MERGE_PRESERVE
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+  '{ "b": [ false, 34 ] }'
+);
+
+
+SELECT JSON_MERGE_PRESERVE
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+  '{ "b": "bar" }'
+);
+
+
+SELECT JSON_MERGE_PRESERVE
+(
+  '{ "a" : { "b" : 1 } }',
+  '{ "a" : { "c" : 1 } }'
+);
+
+
+
+
+
+
+
+select json_type('abc');
+
+
+select json_type('{"a": 2}');
+select json_type('[1,2]');
+select json_type('"scalar string"');
+select json_type('true');
+select json_type('false');
+select json_type('null');
+select json_type('1');
+select json_type('-0');
+select json_type('-0.0');
+
+select json_type(-1);
+
+select json_type(CAST(1 AS UNSIGNED));
+select json_type('32767');
+
+select json_type(PI());
+select json_type('3.14');
+
+
+select json_type(CAST(CAST('2015-01-15' AS DATE) as CHAR CHARACTER SET 'utf8'));
+
+
+
+
+select json_type(cast(cast('2014-11-25 18:00' as datetime) as json));
+select json_type(cast(cast('2014-11-25' as date) as json));
+select json_type(cast(cast('18:00:59' as time) as json));
+
+
+
+select json_type(cast(127 as json));
+select json_type(cast(255 as json));
+select json_type(cast(32767 as json));
+select json_type(cast(65535 as json));
+select json_type(cast(8388607 as json));
+select json_type(cast(16777215 as json));
+select json_type(cast(2147483647 as json));
+select json_type(cast(4294967295 as json));
+select json_type(cast(9223372036854775807 as json));
+select json_type(cast(18446744073709551615 as json));
+select json_type(cast(true as json));
+select json_type(cast(b'10101' as json));
+
+select json_type(cast(cast(3.14 as decimal(5,2)) as json));
+select json_type(cast(3.14 as json));
+select json_type(cast(3.14E30 as json));
+
+
+
+
+
+
+
+select json_type(cast(cast('10101abcde' as binary) as json));
+
+
+
+
+select json_type(cast(ST_GeomFromText('POINT(1 1)') as json));
+select json_type(cast(ST_GeomFromText('LINESTRING(0 0,1 1,2 2)') as json));
+select json_type(cast(ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0),
+                                     (5 5,7 5,7 7,5 7, 5 5))') as json));
+select json_type(cast(null as json));
+select json_type(cast(null as json)) is null; 
+select json_type(null) is null;               
+
+
+
+
+select cast(cast('2014-11-25 18:00' as datetime) as json);
+select cast(cast('2014-11-25' as date) as json);
+select cast(cast('18:00:59' as time) as json);
+
+
+
+select cast(127 as json);
+select cast(255 as json);
+select cast(32767 as json);
+select cast(65535 as json);
+select cast(8388607 as json);
+select cast(16777215 as json);
+select cast(2147483647 as json);
+select cast(4294967295 as json);
+select cast(9223372036854775807 as json);
+select cast(18446744073709551615 as json);
+select cast(true as json);
+select cast(b'10101' as json);
+
+select cast(cast(3.14 as decimal(5,2)) as json);
+select cast(3.14 as json);
+select cast(3.14e0 as json);
+
+
+
+
+
+
+
+select cast(cast('10101abcde' as binary) as json);
+
+
+
+
+select cast(ST_GeomFromText('POINT(1 1)') as json);
+select cast(ST_GeomFromText('LINESTRING(0 0,1 1,2 2)') as json);
+select cast(ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0),
+                                     (5 5,7 5,7 7,5 7, 5 5))') as json);
+select cast(null as json);
+select cast(null as json) is null; 
+
+
+
+
+
+select json_keys(NULL);
+select json_keys(NULL, '$.b');
+select json_keys(NULL, NULL);
+select json_keys('{"a": 1, "b": {"e": "foo", "b": 3}}', '$.a');
+select json_keys('{"a": 1, "b": {"e": "foo", "b": 3}}', NULL);
+
+
+select json_keys('{"a": 1, "b": {"e": "foo", "b": 3}}');
+select json_keys('{"a": 1, "b": {"e": "foo", "b": 3}}', '$.b');
+
+
+select json_keys('{"a": 1, "b": {"e": "foo", "b": 3}}', '$.*.b');
+
+
+
+SELECT JSON_KEYS('{ "a" : "foo", "b" : [ true, { "c" : "123" } ] }');
+
+
+SELECT JSON_KEYS('{ "a" : "foo", "b" : [ true, { "c" : {} } ] }',
+                '$.b[1].c');
+
+
+SELECT JSON_KEYS('{ "a" : "foo", "b" : [ true, { "c" : {} } ] }',
+                '$.a.b[2]');
+
+
+SELECT JSON_KEYS('{"a":1}', '1010');
+
+SELECT JSON_KEYS('{"a":1}', '1010') IS NULL;
+
+
+
+SELECT JSON_KEYS
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : "123" } ] }'
+);
+
+
+SELECT JSON_KEYS
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : {} } ] }',
+  '$.b[1].c'
+);
+
+
+SELECT JSON_KEYS
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : {} } ] }',
+  '$.a.b[2]'
+);
+
+
+SELECT JSON_KEYS();
+
+SELECT JSON_KEYS('{}', '$', '$');
+
+
+
+
+
+select cast(json_keys('{"a": 1}') as char);
+select cast(cast(1 as json) as char);
+select cast(json_keys(NULL) as char);
+
+
+
+
+
+
+
+select json_extract( '{ "one potato" : 1 }', '$."one potato"' );
+
+select json_extract( '{ "a.b" : 1 }', '$."a.b"' );
+
+
+select json_extract( '{ "\\"a\\"": 1}', '$."a"' );
+
+select json_extract( '{ "\\"a\\"": 1}', '$."\\"a\\""' );
+
+select json_extract( '{ "a": 1}', '$."a"' );
+
+select json_extract( '{ "a": 1}', '$.a' );
+
+
+
+
+select json_extract( '{ "a": [ [ 3, 2 ], [ { "c" : "d" }, 1 ] ], "b": { "c" : 6 }, "one potato": 7, "b.c" : 8 }', '$.a[0]' );
+
+select json_extract( '{ "a": [ [ 3, 2 ], [ { "c" : "d" }, 1 ] ], "b": { "c" : 6 }, "one potato": 7, "b.c" : 8 }', '$.a[0][1]' );
+
+select json_extract( '{ "a": [ [ 3, 2 ], [ { "c" : "d" }, 1 ] ], "b": { "c" : 6 }, "one potato": 7, "b.c" : 8 }', '$.a[1]' );
+
+select json_extract( '{ "a": [ [ 3, 2 ], [ { "c" : "d" }, 1 ] ], "b": { "c" : 6 }, "one potato": 7, "b.c" : 8 }', '$.a[1][0]' );
+
+select json_extract( '{ "a": [ [ 3, 2 ], [ { "c" : "d" }, 1 ] ], "b": { "c" : 6 }, "one potato": 7, "b.c" : 8 }', '$.a[1][0].c' );
+
+select json_extract( '{ "a": [ [ 3, 2 ], [ { "c" : "d" }, 1 ] ], "b": { "c" : 6 }, "one potato": 7, "b.c" : 8 }', '$."one potato"' );
+
+select json_extract( '{ "a": [ [ 3, 2 ], [ { "c" : "d" }, 1 ] ], "b": { "c" : 6 }, "one potato": 7, "b.c" : 8 }', '$.b.c' );
+
+select json_extract( '{ "a": [ [ 3, 2 ], [ { "c" : "d" }, 1 ] ], "b": { "c" : 6 }, "one potato": 7, "b.c" : 8 }', '$."b.c"' );
+
+
+
+
+
+
+
+
+select json_extract(NULL);
+
+select json_extract('$.b');
+
+select json_extract('{"a": 1, "b": {"e": "foo", "b": 3}}');
+
+
+
+select json_extract('$.a', '{"a": 1, "b": {"e": "foo", "b": 3}}');
+
+
+select json_extract(NULL, '$.b');
+select json_extract(NULL, NULL);
+
+
+select json_extract('{"a": 1, "b": {"e": "foo", "b": 3}}', '$.a');
+select json_extract('{"a": 1, "b": {"e": "foo", "b": 3}}', '$.*');
+select json_extract('{"a": 1, "b": {"e": "foo", "b": 3}}', '$.a', '$.b.e');
+select json_extract('{"a": 1, "b": [1,2,3]}', '$.b[2]');
+
+select json_extract('{"a": 1, "b": {"e": "foo", "b": 3}}', '$.a', NULL);
+
+
+
+SELECT JSON_EXTRACT('{ "a" : "foo", "b" : [ true, { "c" : "123" } ] }',
+                   '$.b[ 1 ].c');
+
+
+SELECT JSON_EXTRACT('{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+                   '$.b[ 1 ].c');
+
+
+
+SELECT JSON_EXTRACT('{ "a" : [ }',
+                   '$.b[ 1 ].c');
+
+
+
+SELECT JSON_EXTRACT('{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+                   '$.b[ 1 ].');
+
+
+
+SELECT JSON_EXTRACT('{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+                   '$.b[ 1 ].c[ 0 ]');
+
+SELECT JSON_EXTRACT('{ "a" : "foo", "b" : [ true, { "c" : {"not array": 4} } ] }',
+                   '$.b[ 1 ].c[ 0 ]');
+
+
+SELECT JSON_EXTRACT('{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+                   '$.b[ 1 ].c[ 1 ]');
+
+
+SELECT JSON_EXTRACT('{ "a" : "foo", "b" : [ true, { "c" : 123, "c" : 456 } ] }',
+                   '$.b[ 1 ].c');
+
+
+SELECT JSON_EXTRACT('{ "a" : "foo", "b" : [ true, { "c" : 123, "c" : 456 } ] }',
+                   '$.a', '$.b[0]');
+
+
+SELECT JSON_EXTRACT('{ "a" : "foo", "b" : [ true, { "c" : 123, "c" : 456 } ] }',
+                   '$.d', '$.b[0]');
+
+
+
+
+select json_extract( '[1]', '$[0][0]' );
+select json_extract( '[1]', '$**[0]' );
+select json_extract( '[1]', '$[last][last]' );
+select json_extract( '[1]', '$**[last]' );
+
+
+select json_extract( '{ "a": 1 }', '$**[0]' );
+select json_extract( '{ "a": 1 }', '$[0]', '$.a[0]' );
+select json_extract( '{ "a": 1 }', '$[0]', '$[0].a[0]' );
+select json_extract( '{ "a": 1 }', '$**[last]' );
+select json_extract( '{ "a": 1 }', '$[last]', '$.a[last]' );
+
+
+select json_extract( '{ "a": 1 }', '$**.a' );
+select json_extract( '{ "a": 1 }', '$[0].a' );
+select json_extract( '{ "a": 1 }', '$[last].a' );
+
+
+select json_extract( '{ "a": 1 }', '$**.a' );
+select json_extract( '{ "a": 1 }', '$[0].a' );
+select json_extract( '{ "a": 1 }', '$[0][0].a' );
+select json_extract( '{ "a": 1 }', '$[0][0][0].a' );
+select json_extract( '{ "a": 1 }', '$[last].a' );
+select json_extract( '{ "a": 1 }', '$[last][last].a' );
+select json_extract( '{ "a": 1 }', '$[last][last][last].a' );
+
+
+SELECT JSON_EXTRACT('[1, [[{"x": [{"a":{"b":{"c":42}}}]}]]]', '$**.a.*');
+SELECT JSON_EXTRACT('[1, [[{"x": [{"a":{"b":{"c":42}}}]}]]]',
+                    '$[1][0][0].x[0].a.*');
+
+SELECT JSON_EXTRACT('[[0,1],[2,3],[4,[5,6]]]', '$**[0]');
+SELECT JSON_EXTRACT('[[0,1],[2,3],[4,[5,6]]]', '$**[1]');
+SELECT JSON_EXTRACT('[[0,1],[2,3],[4,[5,6]]]', '$**[2]');
+SELECT JSON_EXTRACT('[[0,1],[2,3],[4,[5,6]]]', '$**[3]');
+SELECT JSON_EXTRACT('[[0,1],[2,3],[4,[5,6]]]', '$**[*]');
+SELECT JSON_EXTRACT('[1,2,[3,4,[5,6,{"a":7}]]]', '$**[*]**[0]');
+
+
+
+SELECT JSON_EXTRACT
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : "123" } ] }',
+  '$.b[ 1 ].c'
+);
+
+
+SELECT JSON_EXTRACT
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+  '$.b[ 1 ].c'
+);
+
+
+SELECT JSON_EXTRACT
+(
+  '{ "a" : [ }',
+  '$.b[ 1 ].c'
+);
+
+
+SELECT JSON_EXTRACT
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+  '$.b[ 1 ].'
+);
+
+
+SELECT JSON_EXTRACT
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+  '$.b[ 1 ].c[ 0 ]'
+);
+
+
+SELECT JSON_EXTRACT
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123 } ] }',
+  '$.b[ 1 ].c[ 1 ]'
+);
+
+
+SELECT JSON_EXTRACT
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123, "c" : 456 } ] }',
+  '$.b[ 1 ].c'
+);
+
+
+SELECT JSON_EXTRACT
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123, "c" : 456 } ] }',
+  '$.a', '$.b[0]'
+);
+
+
+SELECT JSON_EXTRACT
+(
+  '{ "a" : "foo", "b" : [ true, { "c" : 123, "c" : 456 } ] }',
+  '$.d', '$.b[0]'
+);
+
+
+select json_extract( '[ { "a": 1 }, { "a": 2 } ]', '$[*].b' ) jdoc;
+
+
+select json_extract( '[ { "a": 1 }, { "a": 2 } ]', '$[0].b' ) jdoc;
+
+
+select json_extract( '[ { "a": 1 }, { "a": 2 } ]', '$[0].a' ) jdoc;
+
+
+select json_extract( '[ { "a": 1 }, { "a": 2 } ]', '$[*].a' ) jdoc;
+
+
+select json_extract( '[ { "a": 1 }, { "b": 2 } ]', '$[*].a' ) jdoc;
+
+
+select json_extract( '[ { "a": [3,4] }, { "b": 2 } ]', '$[0].a' ) jdoc;
+
+
+select json_extract( '[ { "a": [3,4] }, { "b": 2 } ]', '$[*].a' ) jdoc;
+
+
+select json_extract( '[ { "a": [3,4] }, { "b": 2 } ]', '$[0].a', '$[1].a' ) jdoc;
+
+
+
+
+
+
+select json_array_append(NULL, '$.b', cast(1 as json));
+select json_array_append('[1,2,3]', NULL, cast(1 as json));
+select json_array_append('[1,2,3]', '$', NULL);
+
+
+
+select json_array_append(NULL);
+
+select json_array_append(NULL, NULL);
+
+select json_array_append(NULL, NULL, NULL, NULL);
+
+
+SELECT JSON_ARRAY_APPEND(cast('1' as json), '$', 3);
+SELECT JSON_ARRAY_APPEND(cast('{"a": 3}' as json), '$', 3);
+SELECT JSON_ARRAY_APPEND('1', '$[0]', 3);
+
+
+select json_array_append(cast('{"a": {"b": [3]}}' as json), '$**[0]', 6);
+
+SELECT JSON_ARRAY_APPEND('1', '$[0 to 1]', 3);
+
+
+
+
+
+SELECT JSON_ARRAY_APPEND('{"a": "foo", "b": "bar", "c": "wibble"}',
+                  '$.b', cast(4 as json),
+                  '$.c', cast('"grape"' as json));
+
+
+
+SELECT JSON_ARRAY_APPEND('{"a" : "foo","b": [1, 2, 3], "c": ["apple", "pear"]}',
+                 '$.b', cast(4 as json),
+                 '$.c', cast('"grape"' as json));
+
+
+SELECT JSON_ARRAY_APPEND('{"a" : "foo","b": [1, 2, 3], "c": ["apple", "pear"]}',
+                 '$.b', 4,
+                 '$.c', 'grape');
+
+
+
+select json_array_append( '[[], [], []]', '$[*]', 3, '$[*]', 4);
+
+select json_array_append( '[[], "not array", []]', '$[*]', 3, '$[*]', 4);
+
+
+
+SELECT JSON_ARRAY_APPEND
+(
+   '{ "a" : "foo", "b" : "bar", "c" : "wibble" }',
+   '$.b', 4,
+   '$.c', "grape"
+);
+
+
+SELECT JSON_ARRAY_APPEND
+(
+   '{ "a" : "foo", "b" : [ 1, 2, 3 ], "c" : [ "apple", "pear" ] }',
+   '$.b', 4,
+   '$.c', "grape"
+);
+
+
+
+
+
+select json_array_append('{"a":1}', '$[0]', 100);
+select json_array_append('3', '$[0]', 100);
+select json_array_append('3', '$[0][0][0][0]', 100);
+
+
+
+
+
+
+select json_insert(NULL, '$.b', cast(1 as json));
+select json_insert('[1,2,3]', NULL, cast(1 as json));
+select json_insert('[1,2,3]', '$[3]', NULL);
+
+
+
+select json_insert(NULL);
+
+select json_insert(NULL, NULL);
+
+select json_insert(NULL, NULL, NULL, NULL);
+
+
+
+select json_insert('[1,2,3]', '$[0]', 4);
+select json_insert('[1,2,3]', '$[1]', 4);
+select json_insert('[1,2,3]', '$[2]', 4);
+select json_insert('[1,2,3]', '$[3]', 4);
+select json_insert('[1,2,3]', '$[10]', 4);
+select json_insert('[1,2,3]', '$[last]', 4);
+select json_insert('[1,2,3]', '$[last-1]', 4);
+select json_insert('[1,2,3]', '$[last-2]', 4);
+select json_insert('[1,2,3]', '$[last-3]', 4);
+select json_insert('[1,2,3]', '$[last-10]', 4);
+
+select json_insert('[]', '$[0]', 1);
+select json_insert('[]', '$[1]', 1);
+select json_insert('[]', '$[last]', 1);
+select json_insert('[]', '$[last-1]', 1);
+
+select json_insert('{"c":4}', '$.c', 4);
+select json_insert('{"c":4}', '$.a', 4);
+
+select json_insert('1', '$', 4);
+select json_insert('1', '$[0]', 4);
+select json_insert('1', '$[1]', 4);
+select json_insert('1', '$[10]', '4', '$[11]', 5);
+select json_insert('1', '$[last]', 4);
+select json_insert('1', '$[last-1]', 4);
+select json_insert('1', '$[last-10]', '4', '$[last-11]', 5);
+
+select json_insert('[1,2,3]', '$[2][0]', 4);
+select json_insert('[1,2,3]', '$[2][1]', 4);
+select json_insert('[1,2,3]', '$[2][2]', 4);
+select json_insert('[1,2,3]', '$[2][last]', 4);
+select json_insert('[1,2,3]', '$[2][last-1]', 4);
+select json_insert('[1,2,3]', '$[2][last-2]', 4);
+
+select json_insert('{"a": 3}', '$.a[0]', 4);
+select json_insert('{"a": 3}', '$.a[1]', 4, '$.a[2]', '5');
+select json_insert('{"a": 3}', '$.a[last]', 4);
+select json_insert('{"a": 3}', '$.a[last-1]', 4, '$.a[last-2]', '5');
+
+
+
+select json_insert(cast('{"a": [1], "b": 2}' as json), '$.*[1]', 6);
+
+select json_insert(cast('{"a": 1, "b": 2}' as json), '$.*[1]', 6);
+
+
+select json_insert(cast('{"a": {"b": 3}}' as json),   '$.a.*[1]', 6);
+
+select json_insert(cast('{"a": {"b": [3]}}' as json), '$.a.*[1]', 6);
+
+select json_insert(cast('{"a": {"b": 3}}' as json),   '$**[1]', 6);
+
+select json_insert(cast('{"a": {"b": [3]}}' as json), '$**[1]', 6);
+
+
+select json_insert(cast('[1]' as json), '$[*][1]', 6);
+
+select json_insert(cast('[1]' as json), '$**[1]', 6);
+
+select json_insert(cast('[1, [2], 3]' as json), '$[*][1]', 6);
+
+select json_insert(cast('[1, [2], 3]' as json), '$**[1]', 6);
+
+
+select json_insert(cast('[[1]]' as json), '$[*][1]', 6);
+
+select json_insert(cast('[[1]]' as json), '$**[1]', 6);
+
+
+select json_insert(cast('[1, [2], 3]' as json), '$[1 to 2]', 6);
+
+
+select json_insert(cast('{"a": 3}' as json), '$[1]', 6);
+
+
+
+
+
+SELECT JSON_INSERT('{ "a" : "foo", "b" : [ 1, 2, 3 ] }', '$.a', true);
+
+
+SELECT JSON_INSERT('{ "a" : "foo", "b" : [ 1, 2, 3 ] }', '$.c', 123);
+
+
+SELECT JSON_INSERT('{ "a" : "foo", "b" : [ 1, 2, 3 ] }', '$.c', '123');
+
+
+SELECT JSON_INSERT('{ "a" : "foo", "b" : [ 1, 2, 3 ] }', '$.a[1]', true);
+
+
+SELECT JSON_INSERT('{ "a" : "foo"}', '$.b', true, '$.b', false);
+
+
+
+SELECT JSON_INSERT
+(
+  '{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+  '$.a',
+  true
+);
+
+
+SELECT JSON_INSERT
+(
+  '{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+  '$.c',
+  123
+);
+
+
+SELECT JSON_INSERT
+(
+  '{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+  '$.c',
+  '123'
+);
+
+
+SELECT JSON_INSERT
+(
+  '{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+  '$.a[1]',
+  true
+);
+
+
+SELECT JSON_INSERT
+(
+   '{ "a" : "foo"}',
+   '$.b', true,
+   '$.b', false
+);
+
+
+
+
+
+
+select json_array_insert(NULL, '$.b[1]', 1);
+select json_array_insert('[1,2,3]', NULL, 1);
+select json_array_insert('[1,2,3]', '$[3]', NULL);
+
+
+
+select json_array_insert(NULL);
+
+select json_array_insert(NULL, NULL);
+
+select json_array_insert(NULL, NULL, NULL, NULL);
+
+
+
+select json_array_insert('true', '$', 1);
+
+select json_array_insert('true', '$.a', 1);
+
+select json_array_insert('true', '$.a[1].b', 1);
+
+
+select json_array_insert( 'true', '$[0]', false );
+select json_array_insert( 'true', '$[1]', false );
+select json_array_insert( '{ "a": true }', '$.a[0]', false );
+select json_array_insert( '{ "a": true }', '$.a[1]', false );
+
+
+select json_array_insert( '[]', '$[0]', false );
+select json_array_insert( '[]', '$[1]', false );
+select json_array_insert( '[]', '$[last]', false );
+select json_array_insert( '[]', '$[last-1]', false );
+select json_array_insert( '[true]', '$[0]', false );
+select json_array_insert( '[true]', '$[1]', false );
+select json_array_insert( '[true]', '$[2]', false );
+select json_array_insert( '{ "a": [] }', '$.a[0]', false );
+select json_array_insert( '{ "a": [] }', '$.a[1]', false );
+select json_array_insert( '{ "a": [true] }', '$.a[0]', false );
+select json_array_insert( '{ "a": [true] }', '$.a[1]', false );
+select json_array_insert( '{ "a": [true] }', '$.a[2]', false );
+select json_array_insert( '{ "a": [true] }', '$.a[last]', false );
+select json_array_insert( '{ "a": [true] }', '$.a[last-1]', false );
+
+
+select json_array_insert( '[1, 2, 3, 4]', '$[0]', false );
+select json_array_insert( '[1, 2, 3, 4]', '$[1]', false );
+select json_array_insert( '[1, 2, 3, 4]', '$[2]', false );
+select json_array_insert( '[1, 2, 3, 4]', '$[3]', false );
+select json_array_insert( '[1, 2, 3, 4]', '$[4]', false );
+select json_array_insert( '[1, 2, 3, 4]', '$[5]', false );
+select json_array_insert( '[1, 2, 3, 4]', '$[last]', false );
+select json_array_insert( '[1, 2, 3, 4]', '$[last-1]', false );
+select json_array_insert( '[1, 2, 3, 4]', '$[last-2]', false );
+select json_array_insert( '[1, 2, 3, 4]', '$[last-3]', false );
+select json_array_insert( '[1, 2, 3, 4]', '$[last-4]', false );
+
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.a[0]', false );
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.a[1]', false );
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.a[2]', false );
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.a[3]', false );
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.a[4]', false );
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.a[5]', false );
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.a[last]', false );
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.a[last-1]', false );
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.a[last-4]', false );
+
+
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.b[0]', false );
+select json_array_insert( '{ "a": [1, 2, 3, 4] }', '$.b[1]', false );
+
+
+select json_array_insert( '"a"', '$[0]', true );
+select json_array_insert( '[ "a" ]', '$[0][0]', true );
+select json_array_insert( '"a"', '$[1]', true );
+
+
+select json_insert('[]', '$.a.*[1]', 6);
+
+select json_insert('[]', '$**[1]', 6);
+
+select json_insert('[]', '$[*][1]', 6);
+
+select json_insert('[]', '$[1 to 2]', 6);
+
+
+select json_array_insert( '[ 1, 2, 3 ]', '$[1]', true, '$[1]', false );
+select json_array_insert( '[ 1, 2, 3 ]', '$[1]',
+       cast( '[ "a", "b", "c", "d" ]' as json ), '$[1][2]', false );
+
+
+
+SELECT JSON_ARRAY_INSERT(JSON_EXTRACT('[1', '$'), '$[0]', 1);
+
+
+
+select json_array_insert( '[ 1, 2, 3 ]', '$[1]', json_extract( '[', '$' ) );
+
+
+
+
+
+
+select json_set(NULL, '$.b', cast(1 as json));
+select json_set('[1,2,3]', NULL, cast(1 as json));
+select json_set('[1,2,3]', '$[3]', NULL);
+
+
+
+select json_set(NULL);
+
+select json_set(NULL, NULL);
+
+select json_set(NULL, NULL, NULL, NULL);
+
+SELECT JSON_SET('[', '$[0]', 0);
+
+
+
+SELECT JSON_SET('{}', '$.name', JSON_EXTRACT('', '$'));
+
+
+
+select json_set('[1,2,3]', '$[2]', 4);
+select json_set('[1,2,3]', '$[3]', 4);
+select json_set('[1,2,3]', '$[10]', 4);
+
+select json_set('[]', '$[0]', 1);
+select json_set('[]', '$[1]', 1);
+select json_set('[]', '$[last]', 1);
+select json_set('[]', '$[last-1]', 1);
+
+select json_set('{"c":4}', '$.c', 5);
+select json_set('{"c":4}', '$.a', 5);
+
+select json_set('1', '$', 4);
+select json_set('1', '$[0]', 4);
+select json_set('1', '$[1]', 4);
+select json_set('1', '$[10]', '4', '$[11]', 5);
+select json_set('1', '$[last]', 4);
+select json_set('1', '$[last-1]', 4);
+select json_set('1', '$[last-10]', '4', '$[last-11]', 5);
+
+select json_set('[1,2,3]', '$[2][0]', 4);
+select json_set('[1,2,3]', '$[2][2]', 4);
+select json_set('[1,2,3]', '$[2][last]', 4);
+select json_set('[1,2,3]', '$[2][last-2]', 4);
+
+select json_set('{"a": 3}', '$.a[0]', 4);
+select json_set('{"a": 3}', '$.a[1]', 4, '$.a[2]', '5');
+select json_set('{"a": 3}', '$.a[last]', 4);
+select json_set('{"a": 3}', '$.a[last-1]', 4, '$.a[last-2]', '5');
+
+
+
+select json_set(cast('{"a": {"b": [3]}}' as json), '$**[1]', 6);
+
+SELECT JSON_SET('[1,2,3]', '$[*]', 4);
+
+SELECT JSON_SET('[1,2,3]', '$[1 to 2]', 4);
+
+
+
+
+
+ SELECT JSON_SET('{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+                '$.a',
+                JSON_OBJECT());
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT JSON_SET('{ "a" : "foo"}', '$.a',
+                JSON_OBJECT( 'b', false ), '$.a.c', true);
+
+
+select json_set('{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+               '$.a',
+               cast('{}' as json));
+
+
+select json_set('{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+               '$.c',
+               cast('[true, false]' as json));
+
+
+select json_set('1', '$[3]', 2);
+
+
+select json_set('{ "a" : "foo"}', '$.a',
+               cast('{"b": false}' as json), '$.a.c', true);
+
+
+
+SELECT JSON_SET
+(
+  '{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+  '$.a',
+  JSON_OBJECT()
+);
+
+
+SELECT JSON_SET
+(
+  '{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+  '$.c',
+  JSON_ARRAY( true, false )
+);
+
+
+SELECT JSON_SET
+(
+  '{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+  '$.c',
+  JSON_ARRAY( CAST( 'true' AS JSON ), CAST( 'false' AS JSON ) )
+);
+
+
+SELECT JSON_SET
+(
+  '1',
+  '$[3]',
+  2
+);
+
+
+SELECT JSON_SET
+(
+   '{ "a" : "foo"}',
+   '$.a', JSON_OBJECT( 'b', false ),
+   '$.a.c', true
+);
+
+
+
+
+
+
+select json_replace(NULL, '$.b', cast(1 as json));
+select json_replace('[1,2,3]', NULL, cast(1 as json));
+select json_replace('[1,2,3]', '$[2]', NULL);
+
+
+
+select json_replace(NULL);
+
+select json_replace(NULL, NULL);
+
+select json_replace(NULL, NULL, NULL, NULL);
+
+
+
+select json_replace('[1,2,3]', '$[2]', 4);
+select json_replace('[1,2,3]', '$[3]', 4);
+select json_replace('[1,2,3]', '$[10]', 4);
+select json_replace('[1,2,3]', '$[last]', 4);
+select json_replace('[1,2,3]', '$[last-1]', 4);
+select json_replace('[1,2,3]', '$[last-10]', 4);
+
+select json_replace('{"c":4}', '$.c', 5);
+select json_replace('{"c":4}', '$.a', 5);
+
+select json_replace('1', '$', 4);
+select json_replace('1', '$[0]', 4);
+select json_replace('1', '$[1]', 4);
+select json_replace('1', '$[10]', '4', '$[11]', 5);
+
+select json_replace('[1,2,3]', '$[2][0]', 4);
+select json_replace('[1,2,3]', '$[2][2]', 4);
+
+select json_replace('{"a": 3}', '$.a[0]', 4);
+select json_replace('{"a": 3}', '$.a[1]', 4, '$.a[2]', '5');
+
+
+
+SELECT JSON_REPLACE('[1,2,3]', '$**.a', 4);
+
+SELECT JSON_REPLACE('[1,2,3]', '$[*]', 4);
+
+SELECT JSON_REPLACE('[1,2,3]', '$[1 to 2]', 4);
+
+
+
+
+SELECT JSON_REPLACE('{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+                   '$.c',
+                   true);
+
+
+SELECT JSON_REPLACE('{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+                   '$.a[0]',
+                   true);
+
+
+SELECT JSON_REPLACE('{ "a" : "foo", "b" : [ 1, 2, 3 ] }',
+                   '$.b[5]',
+                   true);
+
+
+
+
+
+
+select json_array(NULL, '$.b', cast(1 as json));
+select json_array('[1,2,3]', NULL, cast(1 as json));
+select json_array('[1,2,3]', '$[3]', NULL);
+
+
+
+select json_array();
+select json_array(3.14);
+select json_array('[1,2,3]');
+select json_array(cast('[1,2,3]' as json));
+select json_array(1,2,3);
+select json_array(b'0', b'1', b'10');
+
+
+SELECT JSON_ARRAY();
+
+
+
+
+
+
+
+select json_object( 'a' );
+
+select json_object( 'a', 1, 'b' );
+
+
+
+select json_object( null, 1 );
+
+
+select json_object();
+select json_object( 'a', null );
+select json_object( 'a', 1 );
+select json_object( 'a', 1, 'b', 'foo' );
+select json_object( 'a', 1, 'b', 'foo', 'c', cast( '{ "d": "wibble" }' as json ) );
+select json_object( 'a', true, 'b', false, 'c', cast( 'null' as json) );
+select json_valid( json_object( '"a"', 1 ) );
+
+
+select json_object( REPEAT('a', 64 * 1024), 1 );
+
+
+select json_object(json_array(), json_array());
+select json_object( cast(json_array() as char), json_array());
+
+select json_object( 1, json_array());
+select json_object( cast(1 as char), json_array());
+
+
+SELECT JSON_OBJECT('a', 1, 'b', 2, 'a', 3);
+
+
+SELECT JSON_OBJECT();
+
+
+
+
+
+
+
+select json_search();
+
+select json_search( '{ "a": true }' );
+
+select json_search( '{ "a": true }', 'one' );
+
+
+select json_search( null, 'one', 'foo' );
+select json_search( '{ "a": "foo" }', null, 'foo' );
+
+
+select json_search( '{ "a": "foo" }', 'one', 'foo', null, null );
+select json_search( '{ "a": "foo" }', 'one', 'foo', null, '$.a', null );
+
+
+
+select json_search( '{ "a": "foo" }', 'twof', 'foo' );
+
+select json_search( '{ "a": "foo" }', 'two', 'foo' );
+
+
+
+select json_search( '{ "a": "foo" }', 'one', 'foo', 'ab' );
+
+
+
+select json_search( '{ "a": "foo" }', 'one', 'foo', null, '$a' );
+
+select json_search( '{ "a": "foo" }', 'all', 'foo', null, '$.a', '$b' );
+
+
+select json_search(a, b, c);
+
+
+select json_search( '{ "a": "foobar" }', 'one', 'foo%' );
+select json_search( '{ "a": "foobar", "b": "focus", "c": [ "arm", "foot", "shoulder" ] }', 'one', 'foo%' );
+select json_search( '{ "a": "foobar", "b": "focus", "c": [ "arm", "foot", "shoulder" ] }', 'all', 'foo%' );
+select json_search( '{ "a": "foobar", "b": "focus", "c": [ "arm", "foot", "shoulder" ] }', 'all', 'f__us' );
+
+select json_search( '{ "a": [ "foolish", "folly", "foolhardy"  ], "b" : "fool" }', 'all', 'foo%', null, '$.a' );
+select json_search( '{ "a": [ "foolish", "folly", "foolhardy"  ], "b" : "fool" }', 'all', 'foo%', null, '$.a', '$.b' );
+select json_search( '{ "a": [ "foolish", "folly", "foolhardy"  ], "b" : "fool" }', 'one', 'foo%', null, '$.a', '$.b' );
+
+select json_search( '{ "a": [ "foolish", "folly", "foolhardy"  ], "b" : "fool" }', 'ALL', 'foo%', null, '$.a' );
+select json_search( '{ "a": [ "foolish", "folly", "foolhardy"  ], "b" : "fool" }', 'aLl', 'foo%', null, '$.a', '$.b' );
+select json_search( '{ "a": [ "foolish", "folly", "foolhardy"  ], "b" : "fool" }', 'ONE', 'foo%', null, '$.a', '$.b' );
+
+
+select json_search
+(
+  '[ { "a": { "b": { "c": "fool" } } }, { "b": { "c": "shoulder" } }, { "c": { "c": "food"} } ]',
+  'all',
+  'foo%',
+  null,
+  '$**.c'
+);
+
+select json_search
+(
+  '[ { "a": { "b": { "c": "showtime" } } }, { "b": { "c": "shoulder" } }, { "c": { "c": "shoe"} } ]',
+  'all',
+  'sho%',
+  null,
+  '$**.c'
+);
+
+select json_search
+(
+  '[ { "a": { "b": { "c": "showtime" } } }, { "b": { "c": "shoulder" } }, { "c": { "c": "shoe"} } ]',
+  'all',
+  'sho%e',
+  null,
+  '$**.c'
+);
+
+select json_search
+(
+  '[ { "a": { "b": { "c": "showtime" } } }, { "b": { "c": "shoulder" } }, { "c": { "c": "shoe"} } ]',
+  'all',
+  'sho%',
+  null,
+  '$[*].c'
+);
+
+select json_search
+(
+  '[ { "a": { "b": { "c": "showtime" } } }, [ { "b": { "c": "shout" } }, { "c": { "c": "shoe"} } ] ]',
+  'all',
+  'sho%',
+  null,
+  '$[1]**.c'
+);
+
+
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo%bar' );
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo\%bar' );
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo|%bar', '|' );
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo|%bar', '|', '$[0]' );
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo|%bar', '|', '$[0]', '$[1]' );
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo|%bar', '|', '$[0]', '$[1]', '$[2]' );
+
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo\%bar', null );
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo\%bar', null, '$[0]' );
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo\%bar', null, '$[1]' );
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo|%bar', '|', '$[0]' );
+select json_search( '[ "footbar", "foo%bar" ]', 'all', 'foo|%bar', '|', '$[1]' );
+
+
+select json_search( '[ "abc", "ABC" ]', 'all', 'aBc' );
+select json_search( '[ "abc", "ABC" ]', 'all', 'abc' );
+select json_search( '[ "abc", "ABC" ]', 'all', 'ABC' );
+
+
+select json_search( '[ 10, "10", 1.0, "1.0" ]', 'all', '1%' );
+
+
+
+SELECT JSON_SEARCH
+(
+  '{ "a" : 123, "b" : [ 123, 456 ] }',
+  'one',
+  '123'
+);
+
+
+SELECT JSON_SEARCH
+(
+  '{ "a" : "123", "b" : [ 123, "789", "123", "456", "123" ] }',
+  'one',
+  '123',
+  null,
+  '$.b'
+);
+
+
+SELECT JSON_SEARCH
+(
+  '{ "a" : "123", "b" : { "key" : "123" } }',
+  'one',
+  '123'
+);
+
+
+SELECT JSON_SEARCH
+(
+  '{ "a" : "1243", "b" : { "key" : "1234" } }',
+  'one',
+  '123%'
+);
+
+
+SELECT JSON_SEARCH
+(
+  '{ "a" : "1243", "b" : { "key" : "1234", "c": "directorysub%directoryabc" } }',
+  'one',
+  'dir%torysub@%dir%',
+  '@'
+);
+
+
+SELECT JSON_SEARCH
+(
+  '{ "a" : "1243", "b" : { "key" : "1234" } }',
+  'one',
+  '123%',
+  null,
+  '$.c'
+);
+
+
+SELECT JSON_UNQUOTE
+(
+  JSON_SEARCH
+  (
+    '{ "onepotato": "foot", "one potato": "food" , "one \\"potato": "fool" }',
+    'all',
+    'food'
+  )
+);
+
+select json_type(case (null is null) when 1 then
+                cast('null' as json) else
+                cast('[1,2,3]' as json) end);
+
+select json_type(case (null is not null) when 1 then
+                cast('null' as json) else
+                cast('[1,2,3]' as json) end);
+
+select json_type( if(null is null,
+                    cast('null' as json),
+                    cast('[1,2,3]' as json)) );
+
+select json_type( if(null is not null,
+                    cast('null' as json),
+                    cast('[1,2,3]' as json)));
+
+select cast(json_extract(cast(concat('[', cast('["A",2]' as json), ']') as json),
+            '$[0][1]') as char) = 2;
+
+
+
+
+
+select max(cast('[1,2,3]' as json));
+
+
+
+
+
+
+select json_quote();
+
+select json_quote('abc', 'def');
+
+select json_quote(NULL, 'def');
+
+select json_quote('abc', NULL);
+
+
+select json_unquote();
+
+select json_unquote('"abc"', '"def"');
+
+select json_unquote(NULL, 'def');
+
+select json_unquote('"abc"', NULL);
+
+select json_quote(NULL);
+select json_unquote(NULL);
+
+select json_quote('abc');
+select json_quote(convert('abc' using ascii));
+select json_quote(convert('abc' using latin1));
+select json_quote(convert('abc' using utf8));
+select json_quote(convert('abc' using utf8mb4));
+
+select json_unquote('abc');                      
+
+select json_unquote('"abc"');
+select json_unquote(convert('"abc"' using ascii));
+select json_unquote(convert('"abc"' using latin1));
+select json_unquote(convert('"abc"' using utf8));
+select json_unquote(convert('"abc"' using utf8mb4));
+
+select json_quote('"');
+select json_unquote('"');                        
+
+
+select json_quote(123);                          
+
+select json_unquote(123);                        
+
+select json_unquote('""');                       
+select char_length(json_unquote('""'));          
+select json_unquote('"" ');                      
+select json_unquote(cast(json_quote('abc') as json)); 
+
+
+select cast('{"abc": "foo"}' as json);
+select json_unquote(cast('{"abc": "foo"}' as json));
+
+
+select json_extract(cast('{"abc": "foo"}' as json), '$.abc');
+select json_unquote(json_extract(cast('{"abc": "foo"}' as json), '$.abc'));
+
+
+select json_unquote('["a", "b", "c"]');
+select json_unquote(cast('["a", "b", "c"]' as json));
+
+select charset(json_unquote('"abc"'));
+
+select json_quote(convert(X'e68891' using utf8));    
+select json_quote(convert(X'e68891' using utf8mb4)); 
+
+select cast(json_quote(convert(X'e68891' using utf8)) as json);
+
+select json_unquote(convert(X'e68891' using utf8));  
+
+select  json_quote(json_quote(json_quote('abc')));     
+select  json_unquote(json_unquote(json_unquote(        
+          json_quote(json_quote(json_quote('abc'))))));
+
+
+select cast(cast('2015-01-15 23:24:25' as datetime) as json);
+select json_unquote(cast(cast('2015-01-15 23:24:25' as datetime) as json));
+
+
+select cast(st_geomfromtext('point(1 1)') as json);
+select json_unquote(cast(st_geomfromtext('point(1 1)') as json));
+
+
+
+SELECT JSON_UNQUOTE( '"abc"' );
+
+
+SELECT JSON_UNQUOTE( '"abc' );
+
+
+SELECT JSON_UNQUOTE( 123 );
+
+
+SELECT JSON_UNQUOTE
+( CAST( CAST( '"abc"' AS JSON ) AS CHAR ) );
+
+
+SELECT JSON_UNQUOTE
+(
+  CAST(
+    JSON_EXTRACT( '{ "userName" : "fred" }', '$.userName' )
+    AS CHAR
+  )
+) = 'fred';
+
+
+SELECT
+  CAST(
+    JSON_EXTRACT( '{ "userName" : "fred" }', '$.userName' )
+    AS CHAR
+  ) = 'fred';
+
+
+SELECT JSON_QUOTE( 'abc' );
+
+
+SELECT JSON_QUOTE( 123 );
+
+
+SELECT CAST( JSON_QUOTE( '123' ) AS JSON );
+
+
+
+
+
+
+select json_contains(NULL, NULL);
+select json_contains(cast('{"a": 1, "b": 2}' as json), NULL);
+select json_contains(NULL, cast('null' as json));
+select json_contains(cast('[1]' as json), cast('[1]' as json), NULL);
+
+
+select json_contains(cast(3.14 as json), cast(3 as json));
+
+
+select json_contains(cast('{"a": {"b": 7}}' as json), cast('{"b": 7}' as json));
+
+
+select json_contains(cast('{"a": {"b": 7}}' as json), cast('{"b": 7}' as json), '$.a');
+
+
+select json_contains(cast('[1,[2.0, 3.0]]' as json), cast('[2.0]' as json));
+select json_contains(cast('[1, 2, [3, [4, 5]], 6, 7]' as json), cast('5' as json));
+
+
+select json_contains(cast('{"a": 1, "b": 2}' as json), cast('"a"' as json));
+
+
+select json_contains(cast('[1]' as json), cast('[1,2]' as json));
+
+
+select json_contains(cast('null' as json), cast('null' as json));
+
+select json_contains(cast('{"a": 1, "b": 2}' as json), cast( '{"a": 1}' as json));
+
+select json_contains(cast('[1, 2, 3]' as json), cast('[1, 3]' as json));
+
+select json_contains(cast('[1, 2, 3]' as json), cast(3 as json));
+
+select json_contains(cast('{"person": {"id": 1, "country": "norway"}}' as json),
+                    cast('{"person": {"country": "norway"}}' as json));
+
+select json_contains(cast('[1,3,5]' as json), cast('[5,3,1,5]' as json));
+
+select json_contains(cast('[{"b": 4, "a":7}]' as json), cast('[{"a":7},{"b":4}]' as json));
+select json_contains(cast('[{"b": 4, "a":7}, 5]' as json), cast('[5, {"a":7, "b":4}]' as json));
+
+select json_contains(cast('[{"b": 4, "a":7}, 5.0]' as json), cast('[5, {"a":7.0E0, "b":4}]' as json));
+
+
+select json_contains( '{"customer": "cust3"}', '{"customer": "cust1"}' );
+
+SELECT JSON_CONTAINS('[null,1,[2,3],true,false]', '[null,1,[3],false]');
+SELECT JSON_CONTAINS('[null,1,[2,3],true,false]', '[null,1,[4],false]');
+SELECT JSON_CONTAINS('[true,false]', '[[true]]');
+SELECT JSON_CONTAINS('[1,2]', '[[1]]');
+SELECT JSON_CONTAINS('[1,2]', '1', '$.abc');
+SELECT JSON_CONTAINS('{}', '{}');
+SELECT JSON_CONTAINS('{}', '{"a":1}');
+SELECT JSON_CONTAINS('{"a":1}', '{"a":1,"b":2}');
+
+
+
+SELECT JSON_CONTAINS
+(
+   CAST('[1, 4, 6]' AS JSON),
+   CAST('[1, 6]' AS JSON)
+);
+
+
+SELECT JSON_CONTAINS
+(
+   CAST('{"person": {"id": 1, "country": "norway"}}' AS JSON),
+   CAST('{"person": {"country": "norway"}}' AS JSON)
+);
+
+
+SELECT JSON_CONTAINS
+(
+   CAST('[1,3,5]' AS JSON),
+   CAST('[5,3,1,5]' AS JSON)
+);
+
+
+SELECT JSON_CONTAINS
+(
+   CAST('[3.14]' AS JSON),
+   CAST('[3]' AS JSON)
+);
+
+
+SELECT JSON_CONTAINS
+(
+   CAST('[1, 2, 3]' AS JSON),
+   CAST(3 AS JSON)
+);
+
+
+SELECT JSON_CONTAINS();
+
+SELECT JSON_CONTAINS('[1]');
+
+SELECT JSON_CONTAINS('[1]', '[1]', '$', '$[0]');
+
+
+
+
+
+
+select json_object("a", ifnull(json_quote('test'), cast('null' as json)));
+select cast(concat('[', json_quote('ab'), ']') as json);
+select cast(concat('[', json_unquote('"12"'), ']') as json);
+select cast(concat('["', json_type(cast(1 as json)), '"]') as json);
+
+
+
+
+(SELECT JSON_KEYS('{ "key80": "2015-04-20 11:53:55"}')) UNION ALL
+(SELECT JSON_KEYS('{ "key80": "2015-04-20 11:53:55" }') LIMIT 0);
+SELECT CAST(1 AS JSON) UNION ALL SELECT CAST(1 AS JSON);
+
+
+SELECT COUNT(*), CAST(NULL AS JSON);
+
+SELECT COUNT(*), JSON_EXTRACT('not valid json!', '$');
+
+
+
+
+
+EXPLAIN SELECT COUNT(*), JSON_KEYS('{}');
+
+select json_search( '{ "a": "foo" }', 'one', 'foo', 'a' );
+select json_search( '{ "a": "foo" }', 'one', 'foo', null );
+select json_search( '{ "a": "foo" }', 'one', 'foo', convert(x'f8' using latin1) );
+
+
+
+select json_search( '{ "a": "foo" }', 'one', 'foo', 'ab' );
+
+
+
+
+
+
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ]', null ) is null;
+
+prepare stmt1 from 'select json_remove( ''[ 1, { "a": true, "b": false, "c": null }, 5 ]'', null ) is null';
+execute stmt1;
+
+
+select json_remove( '[ 1, { "a": true, "b": false, "c": null }, 5 ]', '$.' ) is null;
+
+
+prepare stmt1 from 'select json_remove( ''[ 1, { "a": true, "b": false, "c": null }, 5 ]'', ''$.'' ) is null';
+
+
+
+
+
+
+
+
+
+
+
+
+prepare json_stmt1 FROM 'select json_contains( ''{ "keyA": [1, 2, 3], "keyB": [4, 5, 6] }'', ''[2]'', ? )';
+set @mypath = '$.keyA';
+execute json_stmt1 USING @mypath;
+set @mypath = '$.keyB';
+execute json_stmt1 USING @mypath;
+
+
+
+prepare json_stmt2 FROM 'select json_contains_path( ''{ "keyA": [1, 2, 3] }'', ''all'', ? )';
+set @mypath = '$.keyA';
+execute json_stmt2 USING @mypath;
+set @mypath = '$.keyB';
+execute json_stmt2 USING @mypath;
+
+
+
+prepare json_stmt3 FROM 'select json_length( ''{ "keyA": [1, 2, 3], "keyB": [1, 2, 3, 4] }'', ? )';
+set @mypath = '$.keyA';
+execute json_stmt3 USING @mypath;
+set @mypath = '$.keyB';
+execute json_stmt3 USING @mypath;
+
+
+
+prepare json_stmt4 FROM 'select json_keys( ''[ { "keyA": true }, { "keyB": false } ]'', ? )';
+set @mypath = '$[0]';
+execute json_stmt4 USING @mypath;
+set @mypath = '$[1]';
+execute json_stmt4 USING @mypath;
+
+
+
+prepare json_stmt5 FROM 'select json_array_append( ''{ "keyA": [1, 2], "keyB": [3, 4] }'', ?, 5 )';
+set @mypath = '$.keyA';
+execute json_stmt5 USING @mypath;
+set @mypath = '$.keyB';
+execute json_stmt5 USING @mypath;
+
+
+
+prepare json_stmt6 FROM 'select json_insert( ''{ "keyA": [1, 2], "keyB": [3, 4] }'', ?, 5 )';
+set @mypath = '$.keyA[2]';
+execute json_stmt6 USING @mypath;
+set @mypath = '$.keyB[2]';
+execute json_stmt6 USING @mypath;
+
+
+
+prepare json_stmt7 FROM 'select json_set( ''{ "keyA": [1, 2], "keyB": [3, 4] }'', ?, 5 )';
+set @mypath = '$.keyA[2]';
+execute json_stmt7 USING @mypath;
+set @mypath = '$.keyB[2]';
+execute json_stmt7 USING @mypath;
+
+
+
+prepare json_stmt8 FROM 'select json_replace( ''{ "keyA": [1, 2], "keyB": [3, 4] }'', ?, 5 )';
+set @mypath = '$.keyA[1]';
+execute json_stmt8 USING @mypath;
+set @mypath = '$.keyB[1]';
+execute json_stmt8 USING @mypath;
+
+
+
+prepare json_stmt9 FROM 'select json_search( ''{ "keyA": [ "foot" ], "keyB": [ "food" ] }'', ''all'', ''foo%'', null, ? )';
+set @mypath = '$.keyA';
+execute json_stmt9 USING @mypath;
+set @mypath = '$.keyB';
+execute json_stmt9 USING @mypath;
+
+
+
+prepare json_stmt10 FROM 'select json_remove( ''{ "keyA": [ "foot" ], "keyB": [ "food" ] }'', ? )';
+set @mypath = '$.keyA';
+execute json_stmt10 USING @mypath;
+set @mypath = '$.keyB';
+execute json_stmt10 USING @mypath;
+
+
+
+prepare json_stmt11 FROM 'select json_contains_path( ''{ "keyA": true }'', ?, ''$.keyA'', ''$.keyB'' )';
+set @mypath = 'one';
+execute json_stmt11 USING @mypath;
+set @mypath = 'all';
+execute json_stmt11 USING @mypath;
+
+prepare json_stmt12 FROM 'select json_search( ''{ "keyA": [ "foot" ], "keyB": [ "food" ] }'', ?, ''foo%'' )';
+set @mypath = 'one';
+execute json_stmt12 USING @mypath;
+set @mypath = 'all';
+execute json_stmt12 USING @mypath;
+
+
+
+
+
+select json_quote( json_type( json_object() ) );
+select json_quote( json_type( cast('{}' as json) ) );
+
+
+
+
+
+
+SELECT JSON_TYPE(JSON_OBJECT());
+CREATE VIEW v1 AS SELECT JSON_TYPE(JSON_OBJECT());
+SELECT * FROM v1;
+
+SELECT JSON_TYPE(CAST(CAST('2015-05-25 11:23:55' AS DATETIME) AS JSON));
+CREATE VIEW v2 AS SELECT JSON_TYPE(CAST(CAST('2015-05-25 11:23:55' AS
+DATETIME) AS JSON));
+SELECT * FROM v2;
+
+drop view v1;
+drop view v2;
+
+
+
+
+
+SELECT MIN(JSON_EXTRACT('not json', '$'));
+
+
+
+
+
+SELECT JSON_QUOTE('This is a string that should not be truncated') AS field1;
+SELECT JSON_UNQUOTE(JSON_QUOTE('This is a string that should not be truncated')) AS field1;
+
+SELECT * FROM (SELECT JSON_QUOTE('This is a string that should not be truncated') AS field1) AS DERIVED_TABLE;
+SELECT * FROM (SELECT JSON_UNQUOTE("This is a string that should not be truncated") AS field1) AS DERIVED_TABLE;
+SELECT * FROM (SELECT JSON_UNQUOTE(JSON_QUOTE('This is a string that should not be truncated')) AS field1) AS DERIVED_TABLE;
+
+
+
+
+
+
+SELECT JSON_OBJECT('key1', false, 'key2', true);
+SELECT JSON_ARRAY('key1', false, 'key2', true);
+CREATE VIEW v1 AS SELECT JSON_OBJECT('key1', false, 'key2', true);
+SELECT * FROM v1;
+CREATE VIEW v2 AS SELECT JSON_ARRAY('key1', false, 'key2', true);
+SELECT * FROM v2;
+
+drop view v1;
+drop view v2;
+
+
+
+
+SELECT JSON_CONTAINS('[]', '{"a" : 1}');
+SELECT JSON_CONTAINS('[]', '[1, 2, 3, 4, 5]');
+SELECT JSON_CONTAINS('[]', '[1, 2, 3, 4, {"a" : 1}]');
+SELECT JSON_CONTAINS('[]', '{"a" : [1, 2, 3, 4, 5]}');
+SELECT JSON_CONTAINS('[]', '[]');
+
+
+
+
+
+SELECT JSON_VALID(REPEAT('[', 100000));
+
+SELECT JSON_VALID(REPEAT('{"a":', 100000));
+
+SELECT JSON_VALID(REPEAT('{"a":[', 100000));
+
+SELECT JSON_VALID(REPEAT('[{"a":', 100000));
+
+
+
+
+SELECT JSON_SET(CASE WHEN 1 THEN NULL ELSE NULL END, '{}', '{}');
+SELECT JSON_VALID(CASE WHEN 1 THEN NULL ELSE NULL END);
+SELECT JSON_ARRAY(CASE WHEN 1 THEN NULL ELSE NULL END);
+
+
+
+
+
+SELECT JSON_EXTRACT('-1E-36181012216111515851075235238', '$');
+SELECT JSON_EXTRACT('1E-36181012216111515851075235238', '$');
+SELECT JSON_EXTRACT('1E-325', '$');
+SELECT JSON_EXTRACT('1E-324', '$');
+SELECT JSON_EXTRACT('1E-323', '$');
+SELECT JSON_EXTRACT('1E+308', '$');
+
+SELECT JSON_EXTRACT('1E+309', '$');
+
+SELECT JSON_EXTRACT('1E+36181012216111515851075235238', '$');
+
+SELECT JSON_EXTRACT('-1E+36181012216111515851075235238', '$');
+
+
+
+
+
+SELECT 1 FROM dual WHERE JSON_SEARCH('{}', 'one', 'foo', 'too-long-escape');
+
+SELECT 1 FROM dual WHERE JSON_SEARCH('{}', 'one', 'foo', JSON_EXTRACT('', '$'));
+
+
+
+
+
+SELECT JSON_SET('1', '$', 100);
+SELECT JSON_SET('1', '$[0]', 100);
+SELECT JSON_SET('1', '$[0][0]', 100);
+SELECT JSON_SET('1', '$[0][0][0]', 100);
+
+SELECT JSON_SET('[]', '$', 100);
+SELECT JSON_SET('[]', '$[0]', 100);
+SELECT JSON_SET('[]', '$[0][0]', 100);
+SELECT JSON_SET('[]', '$[0][0][0]', 100);
+
+SELECT JSON_SET('[1]', '$', 100);
+SELECT JSON_SET('[1]', '$[0]', 100);
+SELECT JSON_SET('[1]', '$[0][0]', 100);
+SELECT JSON_SET('[1]', '$[0][0][0]', 100);
+
+SELECT JSON_SET('[[1]]', '$', 100);
+SELECT JSON_SET('[[1]]', '$[0]', 100);
+SELECT JSON_SET('[[1]]', '$[0][0]', 100);
+SELECT JSON_SET('[[1]]', '$[0][0][0]', 100);
+
+SELECT JSON_SET('[[[1]]]', '$', 100);
+SELECT JSON_SET('[[[1]]]', '$[0]', 100);
+SELECT JSON_SET('[[[1]]]', '$[0][0]', 100);
+SELECT JSON_SET('[[[1]]]', '$[0][0][0]', 100);
+
+SELECT JSON_REPLACE('1', '$', 100);
+SELECT JSON_REPLACE('1', '$[0]', 100);
+SELECT JSON_REPLACE('1', '$[0][0]', 100);
+SELECT JSON_REPLACE('1', '$[0][0][0]', 100);
+
+SELECT JSON_REPLACE('[]', '$', 100);
+SELECT JSON_REPLACE('[]', '$[0]', 100);
+SELECT JSON_REPLACE('[]', '$[0][0]', 100);
+SELECT JSON_REPLACE('[]', '$[0][0][0]', 100);
+
+SELECT JSON_REPLACE('[1]', '$', 100);
+SELECT JSON_REPLACE('[1]', '$[0]', 100);
+SELECT JSON_REPLACE('[1]', '$[0][0]', 100);
+SELECT JSON_REPLACE('[1]', '$[0][0][0]', 100);
+
+SELECT JSON_REPLACE('[[1]]', '$', 100);
+SELECT JSON_REPLACE('[[1]]', '$[0]', 100);
+SELECT JSON_REPLACE('[[1]]', '$[0][0]', 100);
+SELECT JSON_REPLACE('[[1]]', '$[0][0][0]', 100);
+
+SELECT JSON_REPLACE('[[[1]]]', '$', 100);
+SELECT JSON_REPLACE('[[[1]]]', '$[0]', 100);
+SELECT JSON_REPLACE('[[[1]]]', '$[0][0]', 100);
+SELECT JSON_REPLACE('[[[1]]]', '$[0][0][0]', 100);
+
+
+
+
+
+
+
+
+SELECT JSON_ARRAY(LEAST(NULL, NULL), GREATEST(NULL, NULL), LEAST(j1, NULL),
+                  GREATEST(NULL, j2), LEAST(j1, j2), GREATEST(j1, j2)) AS j
+FROM (SELECT CAST('1' AS JSON) AS j1, CAST('2' AS JSON) AS j2) t;
+
+
+
+
+SELECT JSON_SET(JSON_ARRAY(JSON_MERGE_PRESERVE('{"a":1}', '{"a":2}')),
+                '$[0].a', 123);
+
+
+
+
+SELECT NULLIF(CASE WHEN 1 THEN NULL ELSE JSON_ARRAY() END, 1);
+SELECT JSON_TYPE(CASE WHEN 1 THEN NULL ELSE JSON_ARRAY() END);
+SELECT MIN(CASE 0 WHEN 1 THEN JSON_ARRAY() ELSE NULL END);
+
+
+
+
+
+
+
+DO BIT_COUNT(COMPRESS(1) << JSON_DEPTH(1));
+
+
+
+
+
+SELECT JSON_UNQUOTE(CAST('"abc"' AS CHAR CHARSET utf16));
+
+
+SELECT JSON_UNQUOTE(CAST('ABCD' AS BINARY));
+
+SELECT HEX(JSON_UNQUOTE(CAST('"abc"' AS CHAR CHARSET utf16))),
+       HEX(JSON_UNQUOTE(CAST('abc' AS CHAR CHARSET utf16)));
+
+
+
+
+
+SELECT JSON_SEARCH('["a", "a"]', CAST('one' AS CHAR CHARSET utf16), 'a') AS c1,
+       JSON_SEARCH('["a", "a"]', CAST('all' AS CHAR CHARSET utf16), 'a') AS c2,
+       JSON_CONTAINS_PATH('{"a":"x"}', CAST('one' AS CHAR CHARSET utf16),
+                          '$.a', '$.b') AS c3,
+       JSON_CONTAINS_PATH('{"a":"x"}', CAST('all' AS CHAR CHARSET utf16),
+                          '$.a', '$.b') AS c4;
+
+
+
+
+SELECT SUM(CAST('5.45' AS JSON));
+
+
+
+
+
+
+SELECT CAST('2e308' AS JSON);
+
+SELECT CAST('-2e308' AS JSON);
+
+
+SELECT CAST('2e309' AS JSON);
+
+SELECT CAST('-2e309' AS JSON);
+
+
+
+
+SELECT JSON_EXTRACT(NULLIF(JSON_OBJECT('a', 123), JSON_ARRAY()), '$.a');
+SELECT JSON_EXTRACT(NULLIF('a', 'a'), '$');
+SELECT JSON_EXTRACT(NULLIF('1', '2'), '$');
+
+
+
+
+
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[0 to 0]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[1 to 1]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[1 to 2]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[1 to 3]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[1 to 4]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[0 to 2]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[0 to 3]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[0 to 4]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[99 to 100]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[100 to 100]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last to last]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last-1 to last-1]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last-1 to last]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last-3 to last-1]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last-4 to last]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last-4 to 5]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last to 2]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last-1 to 2]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last-1 to 3]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last-100 to last-99]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[last-100 to last-100]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[1 to last-1]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[2 to last-2]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[1 to 2]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[1 to 3]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[1 to 4]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[0 to 2]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[0 to 3]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[0 to 4]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[99 to 100]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[last-1 to last]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[last-3 to last-1]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[last-4 to last]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[last-4 to 5]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[last to 2]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[last-1 to 2]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[last-1 to 3]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[last-100 to last-99]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[1 to last-1]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$**[2 to last-2]');
+
+SELECT JSON_EXTRACT('[]', '$[0 to 1]');
+SELECT JSON_EXTRACT('[]', '$[last-1 to last]');
+
+SELECT JSON_CONTAINS_PATH('[1,2]', 'one', '$[0 to 2]') AS o,
+       JSON_CONTAINS_PATH('[1,2]', 'all', '$[0 to 2]') AS a,
+       JSON_CONTAINS_PATH('[1,2]', 'one', '$**[0 to 2]') AS o_e,
+       JSON_CONTAINS_PATH('[1,2]', 'all', '$**[0 to 2]') AS a_e;
+
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[2][0 to 10]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[2][0 to last-2]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[2][0 to last]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[2][1 to last]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[2][last-2 to last]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[2][last-2 to 0]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[1 to 2][last]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[1 to 2][0 to 10]');
+SELECT JSON_EXTRACT('[1,2,3,4]', '$[1 to 2][last-10 to last]');
+
+SELECT JSON_REMOVE('[1,2,3]', '$[last]');
+SELECT JSON_REMOVE('[1,2,3]', '$[last-1]');
+SELECT JSON_REMOVE('[1,2,3]', '$[last-2]');
+SELECT JSON_REMOVE('[1,2,3]', '$[last-3]');
+
+
+SELECT JSON_EXTRACT('true', '$[2 to 1]');
+
+SELECT JSON_EXTRACT('true', '$[last to last-1]');
+
+SELECT JSON_SET('[1,2,3]', '$[0 to 1]', 123);
+SELECT JSON_LENGTH('[1,2,3]', '$[0 to 1]');
+
+SELECT j->'$[last]', j->'$[last-1]', j->'$[last-2]',
+       j->'$**[last]', j->'$**[last-1]', j->'$**[last-2]'
+FROM (SELECT JSON_ARRAY(1,2) j) t;
+
+
+
+
+
+SELECT JSON_MERGE('{}', '{}');
+
+CREATE VIEW v AS SELECT JSON_MERGE('{}', '{}') AS col;
+
+SHOW CREATE VIEW v;
+SELECT * FROM v;
+DROP VIEW v;
+
+
+
+
+SELECT CAST('{"a": [1,2,3], "a": [4,5,6]}' AS JSON);
+
+
+
+
+SELECT JSON_INSERT('{"a":1}', '$.a[1]', 123) AS c1,
+       JSON_INSERT('{"a":1}', '$[0].a[1]', 123) AS c2,
+       JSON_INSERT('{"a":1}', '$.a[0][1]', 123) AS c3;
+
+
+
+
+
+
+SELECT JSON_INSERT('{"a":1}', '$[1]', 2) AS c1,
+       JSON_INSERT('{"a":1}', '$[0][1]', 2) AS c2,
+       JSON_INSERT('{"a":1}', '$[0][0][1]', 2) AS c3,
+       JSON_INSERT('{"a":1}', '$[last][1]', 2) AS c4;
+
+
+
+
+
+
+
+SET @floating_points = '[0.0, -0.0, 1.0, -1.0, 3.14,
+                         999999999999999.0, -999999999999999.0,
+                         1000000000000000.0, -1000000000000000.0,
+                         1e200, -1e200]';
+
+SELECT CAST(CAST(@floating_points AS JSON) AS CHAR) AS x;
+SELECT JSON_PRETTY(@floating_points);
+SELECT j, JSON_TYPE(j) FROM
+JSON_TABLE(CAST(CAST(CAST(@floating_points AS JSON) AS CHAR) AS JSON),
+           '$[*]' COLUMNS (o FOR ORDINALITY, j JSON PATH '$')) AS jt
+ORDER BY o;
+
+
+
+
+SELECT JSON_QUOTE(RIGHT(REPEAT(_utf8mb4'b', 64), 50));
+SELECT JSON_QUOTE(RIGHT(REPEAT(_utf8mb4'\n', 64), 50));
+SELECT JSON_QUOTE(RIGHT(REPEAT(_latin1'b', 64), 50));
+SELECT JSON_QUOTE(RIGHT(REPEAT(_latin1'\n', 64), 50));
+
+
+
+
+SELECT CAST(CAST(CAST(CAST(REPEAT('a', 100) AS BINARY) AS JSON) AS CHAR) AS JSON);
+
+
+
+
+DO ANY_VALUE(CAST(JSON_TYPE(1) AS JSON));
+
+DO ANY_VALUE(JSON_ARRAY(JSON_QUOTE(-1681986720))) ;
+
+CREATE TABLE sink(i INTEGER);
+
+INSERT INTO sink SELECT 'x'= JSON_ARRAY(CAST(12345 AS CHAR(4)));
+
+INSERT INTO sink SELECT 'x'= JSON_ARRAY(CAST('bad' AS SIGNED));
+
+INSERT INTO sink SELECT 'x'= JSON_ARRAY(CAST('bad' AS DECIMAL(10,4)));
+
+INSERT INTO sink SELECT 'x'= JSON_ARRAY(CAST('bad' AS DATE));
+
+INSERT INTO sink SELECT 'x'= JSON_ARRAY(CAST('bad' AS DOUBLE));
+
+INSERT INTO sink SELECT 'x'= JSON_ARRAY(ST_GEOMFROMTEXT('MULTIPOINT(1 2 3 4)'));
+
+DROP TABLE sink;
+
+
+
+
+
+
+SELECT JSON_OBJECT("a",1) IN (1,(LEAD(1,70) OVER()));
+
+
+
+
+
+
+
+DO NULLIF(FROM_BASE64(UUID_TO_BIN(0x339ed325) AND ST_ASGEOJSON(POINT(-10946,-1634))), 1);
+
+
+DO NULLIF(FROM_BASE64(UUID_TO_BIN(0x339ed325) OR ST_ASGEOJSON(POINT(-10946,-1634))), 1);
+
+
+DO NULLIF(FROM_BASE64(JSON_STORAGE_FREE('') XOR ST_ASGEOJSON(POINT(-10946,-1634))), 1);
+
+
+
+
+
+
+SELECT JSON_ARRAY(CAST('' AS JSON) = 1, 1);
+
+
+SELECT JSON_OBJECT(CAST('' AS JSON), '');
+
+
+SHOW ERRORS;
+
+
+SELECT JSON_ARRAY(CAST(CAST('' AS JSON) AS DATE), 1);
+
+
+SELECT JSON_ARRAY(JSON_SEARCH('{}', CAST('' AS JSON), 'abc'), 1);
+
+
+SELECT JSON_ARRAY(JSON_EXTRACT('{}', CAST('' AS JSON)), 1);
+
+
+
+
+
+CREATE TABLE t1(c1 JSON);
+INSERT INTO t1 VALUES ('["a", "b"]'), ('["b", "c"]'), ('["c", "a"]');
+SELECT * FROM t1 WHERE 'a' MEMBER OF (c1 -> '$');
+prepare s1 from "SELECT * FROM t1 WHERE ? MEMBER OF (c1 -> '$')";
+set @x = 'a';
+execute s1 using @x 
+
+DROP TABLE t1;
+
+
+
+SET @j = '["a", ["b", "c"], "d"]';
+SELECT JSON_ARRAY_APPEND(@j, '$[1]', 'z'); 
+SELECT JSON_ARRAY_APPEND(@j, '$[1]', '"z"'); 
+prepare s from "SELECT JSON_ARRAY_APPEND(@j, '$[1]', ?)";
+set @x='z';
+execute s using @x; 
+set @x='"z"';
+execute s using @x; 
+
+
+
+SET @j = '["a", ["b", "c"], "d"]';
+SELECT JSON_ARRAY_INSERT(@j, '$[1]', 'z'); 
+SELECT JSON_ARRAY_INSERT(@j, '$[1]', '"z"'); 
+prepare s from "SELECT JSON_ARRAY_INSERT(@j, '$[1]', ?)";
+set @x='z';
+execute s using @x; 
+set @x='"z"';
+execute s using @x; 
+
+
+
+SELECT JSON_OVERLAPS("true","true"); 
+prepare s from "SELECT JSON_OVERLAPS('true',?)";
+set @jv='true';
+execute s using @jv; 
+SELECT JSON_OVERLAPS('"abc"','"abc"'); 
+prepare s from "SELECT JSON_OVERLAPS('\"abc\"',?)";
+set @jv='"abc"';
+execute s using @jv; 
+set @jv="abc";
+
+execute s using @jv; 
+
+
+
+set @p1 = 1;
+set @p2 = 'abc';
+set @p3 = '"abc"';
+set @p4 = NULL;
+set @p5 = 'true';
+set @p6 = DATE'2000-01-01';
+SELECT JSON_ARRAY(1, 'abc', '"abc"', NULL, 'true', DATE'2000-01-01');
+
+prepare s from "SELECT JSON_ARRAY(?, ?, ?, ?, ?, ?)";
+execute s using @p1, @p2, @p3, @p4, @p5, @p6;
+
+
+
+SELECT JSON_OBJECT('a', 1, 'b', 'abc', 'c', '"abc"', 'd', NULL,
+                   'e', 'true', 'f', DATE'2000-01-01'); 
+prepare s from "SELECT JSON_OBJECT('a', ?, 'b', ?, 'c', ?, 'd', ?,
+                                   'e', ?, 'f', ?)";
+execute s using @p1, @p2, @p3, @p4, @p5, @p6; 
+
+
+
+
+select JSON_CONTAINS('{"a": "x", "b": "y"}', 'x', '$.a'); 
+select JSON_CONTAINS('{"a": "x", "b": "y"}', '"x"', '$.a'); 
+
+prepare s from "SELECT JSON_CONTAINS('{""a"": ""x"", ""b"": ""y""}', ?, '$.a')";
+set @a='x';
+
+execute s using @a; 
+set @a='"x"';
+execute s using @a; 
+
+
+
+SET @j = '["abc", [{"k": "10"}, "def"], {"x":"abc"}, {"y":"bcd"}]';
+SELECT JSON_SEARCH(@j, 'one', 'abc'); 
+SELECT JSON_SEARCH(@j, 'one', '"abc"'); 
+
+prepare s from "SELECT JSON_SEARCH(@j, 'one', ?)";
+set @x='abc';
+execute s using @x; 
+set @x='"abc"';
+execute s using @x; 
+
+
+
+
+SELECT JSON_MERGE_PATCH('[1, 2]', 'xyz'); 
+SELECT JSON_MERGE_PATCH('[1, 2]', '"xyz"'); 
+prepare s from "SELECT JSON_MERGE_PATCH('[1, 2]', ?)";
+set @x='xyz';
+
+execute s using @x; 
+set @x='"xyz"';
+execute s using @x; 
+
+
+
+
+SELECT JSON_MERGE_PRESERVE('[1, 2]', 'xyz'); 
+SELECT JSON_MERGE_PRESERVE('[1, 2]', '"xyz"'); 
+prepare s from "SELECT JSON_MERGE_PRESERVE('[1, 2]', ?)";
+set @x='xyz';
+
+execute s using @x; 
+set @x='"xyz"';
+execute s using @x; 
+
+
+
+SELECT JSON_INSERT('{"a" : 1}', '$.b', 'xyz'); 
+SELECT JSON_INSERT('{"a" : 1}', '$.b', '"xyz"'); 
+prepare s from "SELECT JSON_INSERT('{""a"" : 1}', '$.b', ?)";
+set @x='xyz';
+execute s using @x; 
+set @x='"xyz"';
+execute s using @x; 
+
+
+
+SELECT JSON_REPLACE('{"a" : 1}', '$.a', 'xyz'); 
+SELECT JSON_REPLACE('{"a" : 1}', '$.a', '"xyz"'); 
+prepare s from "SELECT JSON_REPLACE('{""a"" : 1}', '$.a', ?)";
+set @x='xyz';
+execute s using @x; 
+set @x='"xyz"';
+execute s using @x; 
+
+
+
+SELECT JSON_SET('{"a" : 1}', '$.a', 'xyz'); 
+SELECT JSON_SET('{"a" : 1}', '$.a', '"xyz"'); 
+prepare s from "SELECT JSON_SET('{""a"" : 1}', '$.a', ?)";
+set @x='xyz';
+execute s using @x; 
+set @x='"xyz"';
+execute s using @x; 
+
+
+
+
+
+
+DO TO_BASE64
+(((JSON_PRETTY(CONVERT(JSON_KEYS(1,1) USING utf8mb4)))
+ +
+ (JSON_MERGE_PRESERVE('{ }' ,'{ }')))
+);
+
+DO TO_BASE64
+(((JSON_PRETTY(CONVERT(JSON_KEYS(1,1) USING utf8mb4)))
+ -
+ (JSON_MERGE_PRESERVE('{ }' ,'{ }')))
+);
+
+DO TO_BASE64
+(((JSON_PRETTY(CONVERT(JSON_KEYS(1,1) USING utf8mb4)))
+ *
+ (JSON_MERGE_PRESERVE('{ }' ,'{ }')))
+);
+
+DO TO_BASE64
+(((JSON_PRETTY(CONVERT(JSON_KEYS(1,1) USING utf8mb4)))
+ /
+ (JSON_MERGE_PRESERVE('{ }' ,'{ }')))
+);
+
+DO TO_BASE64
+(((JSON_PRETTY(CONVERT(JSON_KEYS(1,1) USING utf8mb4)))
+ %
+ (JSON_MERGE_PRESERVE('{ }' ,'{ }')))
+);
+
+
+DO CAST(JSON_PRETTY('') AS SIGNED) + CAST(JSON_PRETTY('') AS SIGNED);
+
+DO CAST(JSON_PRETTY('') AS SIGNED) - CAST(JSON_PRETTY('') AS SIGNED);
+
+DO CAST(JSON_PRETTY('') AS SIGNED) * CAST(JSON_PRETTY('') AS SIGNED);
+
+DO CAST(JSON_PRETTY('') AS SIGNED) / CAST(JSON_PRETTY('') AS SIGNED);
+
+DO CAST(JSON_PRETTY('') AS SIGNED) % CAST(JSON_PRETTY('') AS SIGNED);
+
+
+
+
+
+
+do nullif((week(json_merge(88,1,'[false,1001892796]' ,8 ))),(0x4622ae3d ));
+
+do truncate(sum(1),json_pretty((not(1))));
+
+do ifnull((json_unquote(1)),(json_type(1)));
+
+do ((json_depth(from_unixtime(1536999222)))<=>(1));
+
+do ((json_length('key2','key1'))<=>(1));
+
+do ((1)not in((json_keys(4353)),(current_role())));
+
+do ((1)<=>(json_length(2,'key2')));
+
+do aes_decrypt(json_type(1),json_keys('-4*2c*'));
+
+do ((1)not in ((json_remove(19,'{}')),((not(1)))));
+
+do ((json_storage_size(1))<=(json_storage_size('')));
+
+do ((select(95))<=>(json_contains('{ }',' * }* ')));
+
+do truncate(exp(0xa701c3bc),(not(json_valid('{}'))));
+
+do ((' ')<=>(json_type(CURRENT_TIMESTAMP)));
+
+do ((cot(':-%%& 1*'))>>(json_keys('{ }')));
+
+do ((get_format(datetime,'JIS'))<=>(json_type('key3')));
+
+do strcmp(json_storage_size('*1'),json_valid(null));
+
+do sha2((!(json_keys(abs('')))),json_pretty(null));
+
+do ((period_diff(20259,1872))>((not(('{ }')))));
+
+do ((exp(4812))>>(year((!((not(degrees(''))))))));
+
+do pow(json_storage_size(':*'),(!(oct(1))));
+
+
+
+
+
+
+
+DO IF(JSON_DEPTH(''), JSON_OBJECT(), NULL);
+
+
+
+
+
+
+do if(json_replace(json_object(), '$[0]' ,'false', '$[*]', '{}'),
+      42,
+      (json_arrayagg("") and rtrim("")) <=> 0
+);
+
+
+do if(json_replace(json_object(), '$[0]' ,'false', '$[*]', '{}'),
+      cast(42 as float),
+      (json_arrayagg("") and rtrim("")) <=> 0
+);
+
+
+do if(json_replace(json_object(), '$[0]' ,'false', '$[*]', '{}'),
+      cast(42 as decimal),
+      (json_arrayagg("") and rtrim("")) <=> 0
+);
+
+
+do if(json_replace(json_object(), '$[0]' ,'false', '$[*]', '{}'),
+      localtimestamp(6),
+      (json_arrayagg("") and rtrim("")) <=> 0
+);
+
+
+
+
+SELECT JSON_SEARCH('["abc"]', 'one', CAST('abc' AS CHAR CHARSET utf16));
+SELECT JSON_SEARCH('["abc"]', 'one', 'aabc', CAST('a' AS CHAR CHARSET utf16));
+
+
+
+
+
+DO NULLIF(NULLIF(JSON_OBJECTAGG('ab',' *. b$_ 7?C **c3'),
+                 EXTRACT(MINUTE_MICROSECOND FROM json_storage_size('* .$B7$'))
+                ), 1);
+
+
+
+
+
+do st_geometryn(st_astext(1, 'axis-order=srid-defined'),
+                st_aswkt(least(not(json_arrayagg('aa')), connection_id())));
+
+
+
+do nullif(json_arrayagg(convert(utc_timestamp() using gb2312)) <=>
+          instr(1 , 0xf722a67b), -9223372036854775809);
+
+
+
+do nullif(st_within(
+         st_asbinary(st_aswkt(('B ~')) ,'axis-order=long-lat') ,
+         st_aswkt('2031-05-29 01:40:44.878673' +
+	          interval(!json_arrayagg('')) second_microsecond,
+		  'axis-order=long-lat')), connection_id());
+
+
+
+
+
+
+DO 1 IN (JSON_PRETTY(''), ANY_VALUE(JSON_ARRAYAGG('')));

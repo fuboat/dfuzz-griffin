@@ -1,0 +1,434 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ( $_privilege_checks_user != NULL)
+{
+  
+  
+  
+}
+if ( $_privilege_checks_user == NULL)
+{
+  
+}
+
+
+
+  if ($rl_info_filename == '')
+  {
+    
+  }
+  if ($require_table_primary_key_check_value == '')
+  {
+    
+  }
+  if ($require_table_primary_key_check_file_value == '')
+  {
+    
+  }
+
+  
+  
+  
+
+  
+  
+  
+  
+
+
+
+
+  CREATE TABLE relay_log_info_content (line_content TEXT);
+  
+  
+
+  
+  
+  
+  
+  DROP TABLE relay_log_info_content;
+END_OF_PROCEDURE
+
+
+
+
+
+
+
+
+
+
+STOP REPLICA;
+
+
+if ( $_privilege_checks_user == NULL)
+{
+  CHANGE REPLICATION SOURCE TO PRIVILEGE_CHECKS_USER = 'root'@'localhost', REQUIRE_TABLE_PRIMARY_KEY_CHECK = ON;
+}
+if ( $_privilege_checks_user != NULL)
+{
+  CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = ON;
+}
+
+
+START REPLICA;
+
+
+
+
+
+
+
+
+
+STOP REPLICA;
+
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = OFF;
+
+START REPLICA;
+
+
+
+
+
+
+
+
+
+STOP REPLICA;
+
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = STREAM;
+
+START REPLICA;
+
+
+
+
+
+
+
+
+
+STOP REPLICA;
+
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = GENERATE;
+
+START REPLICA;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+START REPLICA;
+
+
+
+
+
+
+
+ALTER TABLE mysql.slave_relay_log_info DROP COLUMN Require_table_primary_key_check;
+UPDATE mysql.slave_relay_log_info SET Number_of_lines = 11;
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=12 FOR CHANNEL "ch1" ;
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER="root" FOR CHANNEL "group_replication_recovery";
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=12, PRIVILEGE_CHECKS_USER = 'root'@'localhost' FOR CHANNEL "";
+
+
+ALTER TABLE mysql.slave_relay_log_info DROP COLUMN Require_table_primary_key_check;
+UPDATE mysql.slave_relay_log_info SET Number_of_lines = 11;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET REPLICA ALL FOR CHANNEL "ch1";
+
+if ($gtid_mode_on == 0) {
+  
+  
+}
+
+
+
+
+
+
+
+
+UPDATE mysql.slave_relay_log_info SET Require_table_primary_key_check='GENERATE' WHERE Channel_name="group_replication_recovery";
+
+
+
+
+
+
+
+
+
+RESET REPLICA ALL FOR CHANNEL "group_replication_recovery";
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = ON;
+
+
+
+
+
+
+RESET REPLICA;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET REPLICA ALL;
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost";
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", REQUIRE_TABLE_PRIMARY_KEY_CHECK = OFF FOR CHANNEL "";
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG = '+d,rpl_rli_clear_info_error';
+
+
+RESET REPLICA;
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG = '-d,rpl_rli_clear_info_error';
+RESET REPLICA ALL;
+
+
+
+CALL mtr.add_suppression("Error reading relay log configuration.");
+CALL mtr.add_suppression("Slave: Failed to initialize the master info structure for channel ''; its record may still be present in 'mysql.slave_master_info' table*");
+CALL mtr.add_suppression("Failed to create or recover replication info repositories.");
+CALL mtr.add_suppression("Slave SQL for channel '': Slave failed to initialize relay log info structure from the repository,*");
+CALL mtr.add_suppression("Replication configuration appears to be corrupted. On Group Replication channel 'group_replication_recovery'*");
+CALL mtr.add_suppression("Slave: Failed to initialize the master info structure for channel 'group_replication_recovery'*");
+
+
+
+
+
+
+
+START REPLICA;
+
+
+
+

@@ -1,0 +1,127 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (!$other)
+{
+  
+}
+
+
+RESET MASTER;
+
+
+
+FLUSH LOGS;
+
+CREATE TABLE test (id int);
+CREATE TABLE tload (c1 TEXT);
+
+SET SESSION BINLOG_FORMAT='STATEMENT';
+INSERT INTO test (id) VALUES (1);
+SET SESSION BINLOG_FORMAT='ROW';
+INSERT INTO test (id) VALUES (2);
+
+SET SESSION BINLOG_FORMAT=STATEMENT;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+
+SET SESSION SQL_LOG_BIN=0;
+
+
+SET SESSION SQL_LOG_BIN=1;
+CREATE TABLE t1 (a INT);
+SET SESSION BINLOG_FORMAT='STATEMENT';
+INSERT INTO t1 VALUES (1);
+SET SESSION BINLOG_FORMAT='ROW';
+INSERT INTO t1 VALUES (2);
+
+
+
+SET SQL_LOG_BIN=0;
+FLUSH LOGS;
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=1;
+
+
+
+
+
+RESET MASTER;
+

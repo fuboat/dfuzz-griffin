@@ -1,0 +1,92 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE log (
+  c1 INT AUTO_INCREMENT PRIMARY KEY,
+  c2 TEXT,
+  c3 INT NOT NULL DEFAULT 0);
+
+RESET MASTER;
+
+
+
+
+
+BEGIN;
+COMMIT;
+SET GTID_NEXT=AUTOMATIC;
+
+
+
+
+XA START 'a';
+INSERT INTO log (c2) VALUES ('XA COMMIT');
+XA END 'a';
+XA PREPARE 'a';
+XA COMMIT 'a';
+
+
+XA START 'b';
+INSERT INTO log (c2) VALUES ('XA ROLLBACK');
+XA END 'b';
+XA PREPARE 'b';
+XA ROLLBACK 'b';
+
+
+CREATE TABLE t1 (c1 INT);
+
+
+CREATE TABLE t2 (c1 INT);
+
+
+BEGIN;
+INSERT INTO log (c2) VALUES ('SBR only DML transaction');
+COMMIT;
+
+
+BEGIN;
+INSERT INTO log (c2) VALUES ('SBR and RBR DML transaction');
+INSERT INTO log (c2, c3) VALUES ('SBR and RBR DML transaction', RAND()*100);
+COMMIT;
+
+
+BEGIN;
+INSERT INTO log (c2, c3) VALUES ('RBR only DML transaction', RAND()*100);
+COMMIT;
+
+
+BEGIN;
+INSERT INTO log (c2, c3) VALUES ('RBR only DML transaction with SAVEPOINT', RAND()*100);
+SAVEPOINT `a`;
+INSERT INTO log (c2, c3) VALUES ('RBR only DML transaction with SAVEPOINT', RAND()*100);
+SAVEPOINT `b`;
+INSERT INTO log (c2, c3) VALUES ('RBR only DML transaction with SAVEPOINT', RAND()*100);
+COMMIT;
+
+
+SET @@SESSION.binlog_rows_query_log_events = ON;
+BEGIN;
+INSERT INTO log (c2, c3) VALUES ('DML with rows query info', RAND()*100);
+COMMIT;
+SET @@SESSION.binlog_rows_query_log_events = OFF;
+
+
+
+
+
+
+
+DROP TABLE t1, t2, log;

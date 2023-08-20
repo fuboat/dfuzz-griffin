@@ -1,0 +1,408 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE LOGFILE GROUP lg1
+  ADD UNDOFILE 'lg1_undofile.dat'
+  INITIAL_SIZE 1M
+  UNDO_BUFFER_SIZE = 1M
+  ENGINE NDB;
+
+CREATE TABLESPACE ts1
+  ADD DATAFILE 'ts1_datafile.dat'
+  USE LOGFILE GROUP lg1
+  INITIAL_SIZE 2M
+  ENGINE NDB;
+
+USE ndb_ddl_test;
+
+CREATE TABLE t10 (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB
+  TABLESPACE ts1
+  STORAGE DISK;
+
+INSERT INTO t10 VALUES(1, 'Beggars can\'t be choosers');
+
+CREATE DATABASE ndb_ddl_test3;
+USE ndb_ddl_test3;
+
+CREATE TABLE t1 (
+  a INT,
+  b INT,
+  PRIMARY KEY(a,b)
+) ENGINE NDB;
+
+CREATE TABLE t2(
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+
+
+
+
+
+
+CREATE DATABASE ndb_ddl_test4;
+USE ndb_ddl_test4;
+
+CREATE TABLE t1 (
+  a INT,
+  b INT,
+  PRIMARY KEY(a,b)
+) ENGINE NDB;
+
+CREATE TABLE t2(
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+CREATE DATABASE ndb_ddl_test5;
+USE ndb_ddl_test5;
+
+CREATE TABLE t1 (
+  a INT,
+  b INT,
+  PRIMARY KEY(a,b)
+) ENGINE NDB;
+
+USE ndb_ddl_test;
+
+
+
+while ($counter <= 10)
+{
+  let $tx=t$counter;
+  
+  
+}
+
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile.dat';
+DROP TABLESPACE ts1;
+DROP LOGFILE GROUP lg1
+  ENGINE NDB;
+
+
+USE ndb_ddl_test3;
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW DATABASES;
+USE ndb_ddl_test;
+SHOW TABLES;
+USE ndb_ddl_test3;
+SHOW TABLES;
+USE ndb_ddl_test4;
+SHOW TABLES;
+USE ndb_ddl_test5;
+SHOW TABLES;
+
+
+
+SELECT * FROM ndb_ddl_test.t6;
+
+SELECT * FROM ndb_ddl_test.t8;
+
+SELECT * FROM ndb_ddl_test.t10;
+ALTER TABLE ndb_ddl_test3.t1
+  ADD COLUMN c VARCHAR(255);
+INSERT INTO ndb_ddl_test3.t1 VALUES(1, 1, 'Donkey\'s praise');
+SELECT * FROM ndb_ddl_test3.t1;
+
+SHOW CREATE TABLE ndb_ddl_test4.t1;
+
+SHOW CREATE TABLE ndb_ddl_test5.t1;
+
+
+CREATE TABLESPACE ts2
+  ADD DATAFILE 'ts2_datafile.dat'
+  USE LOGFILE GROUP lg1
+  INITIAL_SIZE 2M
+  ENGINE NDB;
+
+ALTER TABLESPACE ts1
+  ADD DATAFILE 'ts1_datafile2.dat';
+CREATE TABLE ndb_ddl_test4.t1 (
+  a INT PRIMARY KEY,
+  b INT
+) ENGINE NDB;
+INSERT INTO ndb_ddl_test4.t1 VALUES(1,1);
+SELECT * FROM ndb_ddl_test4.t1;
+
+
+DROP DATABASE ndb_ddl_test3;
+DROP DATABASE ndb_ddl_test4;
+DROP DATABASE ndb_ddl_test5;
+
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile.dat';
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile2.dat';
+DROP TABLESPACE ts1;
+ALTER TABLESPACE ts2
+  DROP DATAFILE 'ts2_datafile.dat';
+DROP TABLESPACE ts2;
+DROP LOGFILE GROUP lg1
+  ENGINE NDB;
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+USE db1;
+CREATE TABLE t1_ndb (
+  a INT PRIMARY KEY,
+  b INT
+) ENGINE NDB;
+CREATE TABLE t2_ndb (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+
+CREATE DATABASE db2;
+USE db2;
+CREATE TABLE t1_ndb (
+  a INT PRIMARY KEY,
+  b INT
+) ENGINE NDB;
+CREATE TABLE t2_ndb (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+
+CREATE DATABASE db3;
+USE db3;
+CREATE TABLE t1_innodb (
+  a INT PRIMARY KEY,
+  b INT
+);
+CREATE TABLE t2_innodb (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+);
+
+
+CREATE DATABASE db4;
+USE db4;
+CREATE TABLE t1_ndb (
+  a INT PRIMARY KEY,
+  b INT
+) ENGINE NDB;
+CREATE TABLE t2_ndb (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+CREATE TABLE t1_innodb (
+  a INT PRIMARY KEY,
+  b INT
+);
+CREATE TABLE t2_innodb (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+);
+
+
+
+
+
+
+
+DROP DATABASE db1;
+DROP DATABASE db4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW DATABASES LIKE 'db%';
+USE db1;
+SHOW TABLES;
+SHOW CREATE TABLE t1_ndb;
+SHOW CREATE TABLE t2_ndb;
+USE db2;
+SHOW TABLES;
+USE db3;
+SHOW TABLES;
+USE db4;
+SHOW TABLES;
+SHOW CREATE TABLE t1_ndb;
+SHOW CREATE TABLE t2_ndb;
+
+
+DROP DATABASE db1;
+DROP DATABASE db2;
+DROP DATABASE db3;
+DROP DATABASE db4;
+
+
+
+
+
+
+
+
+
+
+
+
+USE test;
+CREATE TABLE t1 (
+  a INT PRIMARY KEY,
+  b INT NOT NULL,
+  c INT NOT NULL,
+  UNIQUE ib(b),
+  INDEX ic(c)
+) ENGINE NDB;
+
+INSERT INTO t1 VALUES (1,2,3),(2,3,5),(3,4,6),(4,5,8),(5,6,2),(6,7,2);
+
+CREATE TABLE parent (
+  c1 INT PRIMARY KEY
+) ENGINE NDB;
+
+INSERT INTO parent VALUES (1),(2);
+
+CREATE TABLE child (
+  c1 INT PRIMARY KEY,
+  c2 INT,
+  INDEX xc2(c2),
+  FOREIGN KEY(c2)
+    REFERENCES parent(c1)
+    ON DELETE CASCADE
+) ENGINE NDB;
+
+INSERT INTO child VALUES (1,1),(2,2);
+
+
+
+
+DROP TABLE t1,child,parent;
+
+
+
+call mtr.add_suppression("Metadata check has failed");
+call mtr.add_suppression("The NDB Dictionary table definition is not identical to the DD table definition");
+call mtr.add_suppression("Diff in 'index_count'");
+
+
+
+
+
+
+
+
+
+
+
+SELECT schema_name, name, type FROM performance_schema.ndb_sync_excluded_objects;
+
+
+
+
+
+
+
+
+
+SHOW TABLES;
+
+SELECT * FROM t1;
+
+SELECT * FROM parent;
+
+SELECT * FROM child;
+
+
+SELECT COUNT(*) FROM performance_schema.ndb_sync_excluded_objects;
+
+
+DROP TABLE t1,child,parent;
+
+
+
+
+
+
+
+
+
+SET @old_foreign_key_checks = @@foreign_key_checks;
+SET foreign_key_checks=0;
+
+
+CREATE TABLE child (
+  c1 INT PRIMARY KEY,
+  c2 INT,
+  INDEX xc2(c2),
+  FOREIGN KEY(c2)
+    REFERENCES parent(c1)
+    ON DELETE CASCADE
+) ENGINE NDB;
+
+INSERT INTO child VALUES (1,1),(2,2);
+
+
+
+
+
+
+
+
+
+SELECT CASE COUNT(*) WHEN 0 THEN 'YES' ELSE 'NO' END AS mock_tables_sync_skipped
+  FROM performance_schema.ndb_sync_excluded_objects;
+
+
+DROP TABLE child;
+SET foreign_key_checks = @old_foreign_key_checks;
+
+

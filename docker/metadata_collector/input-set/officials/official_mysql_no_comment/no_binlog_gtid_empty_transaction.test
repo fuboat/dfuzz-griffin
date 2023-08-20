@@ -1,0 +1,58 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+eval SET @@SESSION.GTID_NEXT = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:1';
+COMMIT;
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+
+delimiter |;
+
+CREATE PROCEDURE p1()
+BEGIN
+  SET @@SESSION.GTID_NEXT = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:2';
+  START TRANSACTION;
+  COMMIT;
+  SET @@SESSION.GTID_NEXT = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:3';
+  START TRANSACTION;
+  COMMIT;
+END|
+
+delimiter ;|
+
+
+CALL p1();
+SET @@SESSION.GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP PROCEDURE IF EXISTS p1;
+
+
+

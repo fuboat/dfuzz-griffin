@@ -1,0 +1,74 @@
+
+
+
+
+let MYSQLD_DATADIR = `select @@datadir`;
+let $args=
+
+
+
+
+
+
+SET GLOBAL innodb_redo_log_capacity = 10*1024*1024;
+
+SET GLOBAL innodb_monitor_enable = module_log;
+SET GLOBAL innodb_page_cleaner_disabled_debug = 0;
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+CREATE TABLE t (a INT PRIMARY KEY) ENGINE = INNODB;
+INSERT INTO t (a) VALUES (1);
+
+
+SELECT COUNT > 0 FROM INFORMATION_SCHEMA.INNODB_METRICS
+WHERE NAME = 'log_lsn_checkpoint_age';
+
+
+
+
+let MYSQLD_LOG_1= $MYSQLTEST_VARDIR/log/log_read_only-1.log;
+
+
+let SEARCH_FILE= $MYSQLD_LOG_1;
+let SEARCH_PATTERN= Can.t initiate database recovery, running in read-only-mode;
+
+
+
+
+DROP TABLE t;
+
+
+
+
+
+
+SET GLOBAL innodb_fast_shutdown = 0;
+
+
+
+let MYSQLD_LOG_2= $MYSQLTEST_VARDIR/log/log_read_only-2.log;
+
+
+let SEARCH_FILE= $MYSQLD_LOG_2;
+let SEARCH_PATTERN= Cannot resize redo log files in read-only mode;
+
+
+
+
+
+
+
+let MYSQLD_LOG_3= $MYSQLTEST_VARDIR/log/log_read_only-3.log;
+
+
+let SEARCH_FILE= $MYSQLD_LOG_3;
+let SEARCH_PATTERN= Cannot create redo log files in read-only mode;
+
+
+
+
+
+
+
+
+

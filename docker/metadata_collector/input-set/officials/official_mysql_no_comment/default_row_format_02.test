@@ -1,0 +1,57 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+stop slave;
+SET GLOBAL SQL_REPLICA_SKIP_COUNTER=4;
+start slave;
+
+connection master;
+USE test;
+
+
+SELECT @@innodb_default_row_format;
+
+
+CREATE TABLE tab(a INT PRIMARY KEY, b VARCHAR(5000) CHARSET latin1, KEY idx1(b(3070)))
+ENGINE= InnoDB;
+
+
+INSERT INTO tab(a,b) VALUES(1,'Check with max prefix');
+
+
+
+
+
+SELECT @@innodb_default_row_format;
+
+
+
+SHOW CREATE TABLE tab;
+
+
+connection master;
+DROP TABLE tab;
+
+
+
+
+

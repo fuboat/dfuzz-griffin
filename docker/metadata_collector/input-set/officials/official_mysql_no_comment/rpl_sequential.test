@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+
+set @save.mts_replica_parallel_workers= 0;
+select @@global.replica_parallel_workers as 'zero';
+
+connection master;
+
+source extra/rpl_tests/rpl_parallel_load.test;
+
+

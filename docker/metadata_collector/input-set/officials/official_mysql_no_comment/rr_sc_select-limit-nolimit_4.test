@@ -1,0 +1,62 @@
+
+
+
+
+
+
+
+
+
+
+
+
+SET autocommit = 0;
+START TRANSACTION;
+
+
+
+let $query= SELECT * FROM t1 WHERE `pk` > 1000 ORDER BY `int1_key`;
+
+
+
+
+SELECT SLEEP(1);
+
+
+
+let $query= SELECT * FROM t1 WHERE `pk` > 1000 ORDER BY `int1_key` LIMIT 987654321;
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE tmpSelectLimitNoLimit (a INT, b VARCHAR(255), c TIMESTAMP, KEY(a));
+INSERT INTO tmpSelectLimitNoLimit VALUES
+    (-1, 'This is a filler', NOW()),
+    (0, 'More stuff', NOW()),
+    (999999999, 'Even more bogus data', NOW()),
+    (-98765, 'Even more bogus data', NOW());
+SELECT * FROM tmpSelectLimitNoLimit WHERE a < -99999999 ORDER BY a;
+
+
+let $query= SELECT * FROM t1 WHERE `pk` > 1000 ORDER BY `int1_key` LIMIT 987654321;
+
+
+
+
+
+
+UPDATE tmpSelectLimitNoLimit SET a = 3;
+SELECT SLEEP(1);
+
+
+let $query= SELECT * FROM t1 WHERE `pk` > 1000 ORDER BY `int1_key`;
+
+
+
+
+
+
+COMMIT;

@@ -1,0 +1,94 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Unsafe statement written to the binary log using statement format');
+
+CREATE TABLE t1 (c1 INT PRIMARY KEY);
+
+
+
+
+SET SESSION binlog_format = 'STATEMENT';
+XA START 'a';
+
+SET @one = (SELECT SUBSTRING('11', 1, 1));
+
+
+
+
+INSERT INTO t1 VALUES (@one);
+
+
+
+
+
+
+SET @two = (SELECT SUBSTRING('22', 1, 1));
+
+
+
+
+INSERT INTO t1 VALUES (@two);
+
+
+
+
+XA END 'a';
+XA PREPARE 'a';
+XA COMMIT 'a';
+
+SET SESSION binlog_format = DEFAULT;
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES (7);
+INSERT INTO t1 VALUES (8);
+COMMIT;
+
+XA START 'a';
+INSERT INTO t1 VALUES (5);
+
+
+XA START 'b';
+DELETE FROM t1 WHERE c1 > 5 AND c1 < 8;
+XA END 'b';
+XA PREPARE 'b';
+
+
+XA END 'a';
+XA PREPARE 'a';
+XA COMMIT 'a';
+
+
+XA COMMIT 'b';
+
+
+
+
+
+
+DROP TABLE t1;
+

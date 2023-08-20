@@ -1,0 +1,65 @@
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+SET timestamp=1000000000;
+
+
+DROP TABLE IF EXISTS t2;
+
+
+let $MYSQLD_DATADIR=`select @@datadir`;
+CREATE TABLE t2 (word LONGBLOB);
+let $i = 53000;
+
+SET @string = 'testing ';
+while($i > 0)
+{
+  SET @string = CONCAT(@string, 'testing ');
+  dec $i;
+}
+
+INSERT INTO t2 VALUES(@string);
+
+let $binlog_file= query_get_value(SHOW MASTER STATUS, File, 1);
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+if (`SELECT CONVERT(@@VERSION_COMPILE_OS USING latin1) IN ('Win32', 'Win64', 'Windows')`)
+{
+  
+}
+
+  use strict;
+  use warnings;
+  my $binlog_file_perl = $ENV{'_BINLOG_FILE'};
+  my $mysqlbinlog = $ENV{'_MYSQLBINLOG'};
+  my $is_windows = $ENV{'_IS_WINDOWS'};
+
+  if ($is_windows)
+  {
+    $binlog_file_perl =~ tr{/}{\\};
+    my $result = `type  $binlog_file_perl | $mysqlbinlog 
+  }
+  else
+  {
+    my $result = `cat  $binlog_file_perl | $mysqlbinlog  
+  }
+EOF
+
+DROP TABLE t2;

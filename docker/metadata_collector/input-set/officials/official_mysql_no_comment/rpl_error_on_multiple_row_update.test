@@ -1,0 +1,76 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @old_binlog_row_value_options= @@session.BINLOG_ROW_VALUE_OPTIONS;
+SET @@session.binlog_row_value_options = 'PARTIAL_JSON';
+
+
+
+SET @saved_slave_rows_search_algorithms= @@global.slave_rows_search_algorithms;
+SET GLOBAL slave_rows_search_algorithms= 'HASH_SCAN';
+
+
+
+CREATE TABLE t1 (a INT UNIQUE KEY, b JSON);
+INSERT INTO t1 VALUES (1, '{ "long string": "long string", "x": 2}');
+CREATE TABLE t2 (a INT);
+
+
+CREATE FUNCTION f () RETURNS INT BEGIN
+  UPDATE t1 SET a = 3, b = JSON_SET(b, '$.x', 3);
+  UPDATE t1 SET a = 2;
+  UPDATE t1 SET a = 4;
+  RETURN 1;
+END|
+
+
+BEGIN;
+INSERT INTO t2 VALUES (f());
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+SHOW STATUS LIKE 'Slave_rows_last_search_algorithm_used';
+
+
+SET GLOBAL slave_rows_search_algorithms= @saved_slave_rows_search_algorithms;
+
+SET @@SESSION.BINLOG_ROW_VALUE_OPTIONS= @old_binlog_row_value_options;
+DROP TABLE t1;
+DROP TABLE t2;
+DROP FUNCTION f;
+

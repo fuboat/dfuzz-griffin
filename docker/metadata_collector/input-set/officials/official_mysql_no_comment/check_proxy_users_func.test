@@ -1,0 +1,65 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @default_check_proxy_users = @@check_proxy_users;
+
+
+
+
+
+
+SET Global check_proxy_users=OFF;
+
+
+
+
+
+
+
+CREATE USER sameea;
+
+CONNECT (connn,localhost,sameea,,);
+
+
+SET GLOBAL check_proxy_users=ON;
+
+SET @@global.check_proxy_users=ON;
+
+
+
+
+connection default;
+
+
+DISCONNECT connn;
+
+DROP USER sameea;
+
+SET global check_proxy_users = @default_check_proxy_users;
+
+

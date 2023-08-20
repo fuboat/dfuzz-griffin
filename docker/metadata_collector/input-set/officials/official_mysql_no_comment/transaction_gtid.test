@@ -1,0 +1,194 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = ON;
+
+
+
+
+CREATE TABLE t1 (a INT);
+
+
+
+
+
+
+
+
+
+
+
+while ($n <= 4) {
+  if ($n == 1) {
+    
+    
+  }
+  if ($n == 2) {
+    
+    
+  }
+  if ($n == 3) {
+    
+    
+    
+    
+  }
+  if ($n == 4) {
+    
+    
+  }
+
+  
+  
+
+  
+  
+
+  
+  eval SET SESSION GTID_NEXT = '$gtid';
+  BEGIN;
+  eval INSERT INTO t1 VALUES ($n);
+  ROLLBACK;
+  
+
+  
+  
+  
+
+  
+  
+
+  
+  eval SET SESSION GTID_NEXT = '$gtid';
+  
+  
+  
+  
+  
+  eval INSERT INTO t1 VALUES ($n);
+  
+  COMMIT;
+  
+
+  
+  
+  
+
+  
+  SET @@SESSION.AUTOCOMMIT = 0;
+  
+
+  
+  eval SET SESSION GTID_NEXT = '$gtid';
+  
+  
+  
+  
+  
+  COMMIT;
+  
+
+  
+  
+  
+
+  
+  SET @@SESSION.AUTOCOMMIT = 1;
+  
+
+  
+  eval SET SESSION GTID_NEXT = '$gtid';
+  
+  
+  
+  
+  
+
+  
+  if (0) {
+  
+  
+  
+
+  
+  eval SET SESSION GTID_NEXT = '$gtid';
+  
+  
+  
+  
+  
+  }
+
+  
+}
+
+
+
+DROP TABLE t1;
+
+
+
+
+SET GLOBAL ENFORCE_GTID_CONSISTENCY = OFF;
+
+

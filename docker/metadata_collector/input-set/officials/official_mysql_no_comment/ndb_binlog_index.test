@@ -1,0 +1,81 @@
+
+
+
+
+reset master;
+
+
+
+
+
+
+show create table mysql.ndb_binlog_index;
+
+
+
+
+
+
+
+
+alter table mysql.ndb_binlog_index drop column next_file;
+alter table mysql.ndb_binlog_index drop column next_position;
+reset master;
+show create table mysql.ndb_binlog_index;
+
+
+
+
+reset master;
+
+alter table mysql.ndb_binlog_index add column next_position bigint unsigned not null;
+alter table mysql.ndb_binlog_index add column next_file varchar(255) not null;
+
+reset master;
+
+
+
+
+
+select * from mysql.ndb_binlog_index order by epoch;
+
+
+show variables like 'ndb_log_empty_epochs';
+
+set global ndb_log_empty_epochs=1;
+show variables like 'ndb_log_empty_epochs';
+
+
+
+let $got_some_epochs=0;
+
+while(!$got_some_epochs)
+{
+  let $got_some_epochs=query_get_value(select (count(1) > 10) as num from mysql.ndb_binlog_index, num, 1);
+  
+}
+
+
+select count(1) > 0 from mysql.ndb_binlog_index;
+
+
+select bi1.epoch, bi1.Position, bi1.File, bi1.next_position, bi1.next_file,
+       bi2.epoch, bi2.Position, bi2.File, bi2.next_position, bi2.next_file
+from mysql.ndb_binlog_index as bi1,
+     mysql.ndb_binlog_index as bi2
+where
+     
+     bi1.Position != bi1.next_position OR
+     bi1.File != bi1.next_file OR
+     
+     bi1.Position != bi2.Position OR
+     bi1.File != bi2.File;
+
+
+
+
+
+set global ndb_log_empty_epochs=0;
+
+
+

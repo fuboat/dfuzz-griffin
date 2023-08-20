@@ -1,0 +1,203 @@
+
+
+
+
+
+  CALL register_connection("con1");
+
+  CALL register_connection("con2");
+
+  CALL register_connection("con3");
+
+
+CREATE TABLE t1 (id INT PRIMARY KEY);
+INSERT INTO t1 (id) VALUES (1);
+
+
+
+
+
+
+
+  BEGIN;
+  SELECT * FROM t1 FOR SHARE;
+
+
+  BEGIN;
+  SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con2_will_wait';
+  
+
+
+  SET DEBUG_SYNC = 'now WAIT_FOR con2_will_wait';
+  SELECT * FROM t1 FOR UPDATE;
+  COMMIT;
+
+
+  
+  COMMIT;
+
+
+
+
+
+
+
+  BEGIN;
+  SELECT * FROM t1 WHERE id=1 FOR UPDATE;
+
+
+  BEGIN;
+  SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con2_will_wait';
+  
+
+
+  SET DEBUG_SYNC = 'now WAIT_FOR con2_will_wait';
+  CALL show_locks();
+  INSERT INTO t1 VALUES (0);
+  CALL show_locks();
+  ROLLBACK;
+
+
+  
+  
+  COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  SELECT * FROM t1 FOR SHARE;
+
+
+  BEGIN;
+  SELECT * FROM t1 WHERE id=1 FOR SHARE;
+
+
+  CALL show_locks();
+
+
+  SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con3_will_wait';
+  
+
+
+  SET DEBUG_SYNC = 'now WAIT_FOR con3_will_wait';
+  CALL show_locks();
+  SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con1_will_wait';
+  
+
+
+  SET DEBUG_SYNC = 'now WAIT_FOR con1_will_wait';
+  CALL show_locks();
+  COMMIT;
+  CALL show_locks();
+
+
+  
+  ROLLBACK;
+  CALL show_locks();
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  BEGIN;
+  SELECT * FROM t1 FOR SHARE;
+
+
+  BEGIN;
+  SELECT * FROM t1 WHERE id=1 FOR SHARE;
+
+
+  CALL show_locks();
+
+
+  SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con3_will_wait';
+  
+
+
+  SET DEBUG_SYNC = 'now WAIT_FOR con3_will_wait';
+  SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con1_will_wait';
+  
+
+
+  SET DEBUG_SYNC = 'now WAIT_FOR con1_will_wait';
+  CALL show_locks();
+  COMMIT;
+  CALL show_locks();
+
+
+  
+  COMMIT;
+  CALL show_locks();
+
+
+  
+  COMMIT;
+
+
+
+
+
+
+
+  BEGIN;
+  SELECT * FROM t1 FOR SHARE;
+
+
+  SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con2_will_wait';
+  
+
+
+  SET DEBUG_SYNC = 'now WAIT_FOR con2_will_wait';
+  SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con3_will_wait';
+  
+
+
+  SET DEBUG_SYNC = 'now WAIT_FOR con3_will_wait';
+  CALL show_locks();
+  SELECT * FROM t1 WHERE id=1 FOR UPDATE;
+  CALL show_locks();
+  COMMIT;
+
+
+  
+  COMMIT;
+
+
+  
+  COMMIT;
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+

@@ -1,0 +1,74 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Unsafe statement written to the binary log");
+
+
+
+
+CREATE TABLE test.unsafe (i int auto_increment primary key, j int) engine = innodb;
+
+INSERT INTO test.unsafe (j) VALUES (1), (2), (3);
+
+
+
+
+
+
+
+SET GLOBAL log_statements_unsafe_for_binlog= ON;
+
+UPDATE test.unsafe SET j = 4 LIMIT 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL log_statements_unsafe_for_binlog= OFF;
+
+connect (conn1,localhost,root,,);
+
+connection conn1;
+
+UPDATE test.unsafe SET j = 4 LIMIT 1;
+
+let $assert_text= Still only one row should be present in the error log.
+
+
+
+
+disconnect conn1;
+DROP TABLE test.unsafe;
+

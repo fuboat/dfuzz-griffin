@@ -1,0 +1,66 @@
+
+
+
+
+
+source include/set_privilege_checks_user_as_system_user.inc;
+let $rpl_privilege_checks_user_grant_option = 1;
+source include/master-slave.inc;
+
+
+connection master;
+delete from mysql.user where user=_binary'rpl_ignore_grant';
+delete from mysql.db where user=_binary'rpl_ignore_grant';
+flush privileges;
+save_master_pos;
+connection slave;
+sync_with_master;
+
+
+delete from mysql.user where user=_binary'rpl_ignore_grant';
+delete from mysql.db where user=_binary'rpl_ignore_grant';
+flush privileges;
+
+
+connection master;
+create user rpl_ignore_grant@localhost;
+grant select on *.* to rpl_ignore_grant@localhost;
+grant drop on test.* to rpl_ignore_grant@localhost;
+show grants for rpl_ignore_grant@localhost;
+save_master_pos;
+connection slave;
+sync_with_master;
+
+
+show grants for rpl_ignore_grant@localhost;
+
+select count(*) from mysql.user where user=_binary'rpl_ignore_grant';
+select count(*) from mysql.db where user=_binary'rpl_ignore_grant';
+
+
+
+
+
+create user rpl_ignore_grant@localhost;
+grant select on *.* to rpl_ignore_grant@localhost;
+connection master;
+set password for rpl_ignore_grant@localhost="does it work?";
+save_master_pos;
+connection slave;
+sync_with_master;
+select authentication_string<>_binary'' from mysql.user where user=_binary'rpl_ignore_grant';
+
+
+connection master;
+delete from mysql.user where user=_binary'rpl_ignore_grant';
+delete from mysql.db where user=_binary'rpl_ignore_grant';
+flush privileges;
+save_master_pos;
+connection slave;
+sync_with_master;
+delete from mysql.user where user=_binary'rpl_ignore_grant';
+delete from mysql.db where user=_binary'rpl_ignore_grant';
+flush privileges;
+
+
+

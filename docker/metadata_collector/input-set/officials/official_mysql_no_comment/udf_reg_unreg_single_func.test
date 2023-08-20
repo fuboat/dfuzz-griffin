@@ -1,0 +1,125 @@
+
+
+
+INSTALL COMPONENT "file://component_udf_reg_only_3_func";
+
+
+
+INSTALL COMPONENT "file://component_udf_reg_int_func";
+
+
+SELECT * FROM performance_schema.user_defined_functions
+  WHERE (udf_name LIKE 'myfunc%') or (udf_name LIKE 'avgcost%')
+  ORDER BY udf_name;
+
+
+
+select myfunc_double();
+select myfunc_double(1);
+select myfunc_double(78654);
+
+select myfunc_int();
+select myfunc_int(5);
+select myfunc_int('MySQL V8.0');
+
+
+SELECT udf_name,udf_usage_count FROM performance_schema.user_defined_functions
+  WHERE udf_name= 'myfunc_int'
+  ORDER BY udf_name;
+
+
+CREATE TABLE t1(a INT, b INT);
+INSERT INTO t1 values (1,1),(2,2);
+SELECT myfunc_int(a AS attr_name) FROM t1;
+drop table t1;
+
+create table t1(sum int, price float(24));
+insert into t1 values(100, 50.00), (100, 100.00);
+
+select avgcost(price) from t1;
+select avgcost(sum, price) from t1;
+delete from t1;
+insert into t1 values(100, 54.33), (200, 199.99);
+select avgcost(sum, price) from t1;
+drop table t1;
+
+
+
+INSTALL COMPONENT "file://component_udf_unreg_3_func";
+
+
+
+select myfunc_double(1);
+
+select myfunc_int(5);
+
+
+INSTALL COMPONENT "file://component_udf_reg_int_func";
+
+
+SELECT * FROM performance_schema.user_defined_functions
+  WHERE (udf_name LIKE 'myfunc%') or (udf_name LIKE 'avgcost%')
+  ORDER BY udf_name;
+
+
+SELECT * FROM mysql.func;
+SELECT component_urn FROM mysql.component;
+
+
+
+select myfunc_double(1);
+select myfunc_int(5);
+
+
+INSTALL COMPONENT "file://component_udf_reg_real_func";
+
+
+SELECT * FROM performance_schema.user_defined_functions
+  WHERE (udf_name LIKE 'myfunc%') or (udf_name LIKE 'avgcost%')
+  ORDER BY udf_name;
+
+
+SELECT * FROM mysql.func;
+
+
+select myfunc_double(1);
+select myfunc_int(5);
+
+
+UNINSTALL COMPONENT "file://component_udf_reg_real_func";
+
+
+SELECT * FROM performance_schema.user_defined_functions
+  WHERE (udf_name LIKE 'myfunc%') or (udf_name LIKE 'avgcost%')
+  ORDER BY udf_name;
+
+SELECT component_urn FROM mysql.component;
+
+
+UNINSTALL COMPONENT "file://component_udf_reg_only_3_func";
+
+
+SELECT * FROM performance_schema.user_defined_functions
+  WHERE (udf_name LIKE 'myfunc%') or (udf_name LIKE 'avgcost%')
+  ORDER BY udf_name;
+
+
+SELECT component_urn FROM mysql.component;
+
+
+UNINSTALL COMPONENT "file://component_udf_unreg_3_func";
+
+
+SELECT * FROM performance_schema.user_defined_functions
+  WHERE (udf_name LIKE 'myfunc%') or (udf_name LIKE 'avgcost%')
+  ORDER BY udf_name;
+
+SELECT component_urn FROM mysql.component;
+
+
+UNINSTALL COMPONENT "file://component_udf_reg_int_func";
+
+SELECT * FROM performance_schema.user_defined_functions
+  WHERE (udf_name LIKE 'myfunc%') or (udf_name LIKE 'avgcost%')
+  ORDER BY udf_name;
+SELECT component_urn FROM mysql.component;

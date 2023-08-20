@@ -1,0 +1,49 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin=0;
+call mtr.add_suppression("Server id not set, will not start slave for channel 'group_replication_applier'");
+call mtr.add_suppression("Error while starting the group replication applier thread");
+call mtr.add_suppression("Unable to initialize the Group Replication applier module.");
+call mtr.add_suppression("The member is leaving a group without being on one");
+call mtr.add_suppression("It was not possible to identify the group replication applier thread");
+SET SESSION sql_log_bin=1;
+
+SET GLOBAL server_id=0;
+
+START GROUP_REPLICATION;
+
+
+
+
+SET GLOBAL server_id=1;
+
+CREATE TABLE t1(c1 INT PRIMARY KEY);
+INSERT INTO t1 VALUES(1);
+INSERT INTO t1 VALUES(2);
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+

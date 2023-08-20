@@ -1,0 +1,48 @@
+
+
+
+
+
+
+
+
+
+SHOW CREATE TABLE t8;
+SELECT * FROM t8 ORDER BY a;
+
+set @save_debug = @@global.debug;
+set global debug='-d'; 
+set global debug='+d,ndb_missing_table_in_inplace_alter';
+call mtr.add_suppression("Failed to complete inplace alter table commit");
+
+ALTER TABLE t8
+  RENAME COLUMN d to d_new,
+  ALGORITHM = INPLACE;
+set global debug=@save_debug;
+
+
+SHOW CREATE TABLE t8;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set @save_debug = @@global.debug;
+set global debug='+d,ndb_schema_dist_not_ready_early';
+
+ALTER TABLE t1 ADD INDEX idx(a), ALGORITHM = INPLACE;
+set global debug=@save_debug;
+
+
+

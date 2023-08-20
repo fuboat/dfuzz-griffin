@@ -1,0 +1,81 @@
+
+
+
+
+
+
+
+
+
+let $rpl_skip_start_slave= 1; 
+
+
+
+SET default_storage_engine=ndb;
+
+
+
+
+
+
+set @old_replica_exec_mode= @@global.replica_exec_mode;
+set @@global.replica_exec_mode= 'IDEMPOTENT';
+
+
+
+
+CREATE TABLE mysql.ndb_apply_status
+                   ( server_id INT UNSIGNED NOT NULL,
+                   epoch BIGINT UNSIGNED NOT NULL,
+                   log_name VARBINARY(255) NOT NULL,
+                   start_pos BIGINT UNSIGNED NOT NULL,
+                   end_pos BIGINT UNSIGNED NOT NULL,
+                   PRIMARY KEY USING HASH (server_id)) ENGINE=MYISAM
+                   CHARACTER SET latin1;
+
+
+SET @old_slave_storage_engine=@@global.default_storage_engine;
+SET @@global.default_storage_engine=myisam;
+
+
+
+
+
+
+if (`select @@log_replica_updates`)
+{
+  die Test requires log-replica-updates=0;
+}
+
+if (`select @@replica_preserve_commit_order`)
+{
+  die Test requires replica-preserve-commit-order=0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+alter table mysql.ndb_apply_status engine=innodb;
+SET @@global.default_storage_engine=innodb;
+
+
+
+
+
+
+
+
+drop table mysql.ndb_apply_status;
+set @@global.replica_exec_mode= @old_replica_exec_mode;
+SET @@global.default_storage_engine=@old_slave_storage_engine;
+
+
+

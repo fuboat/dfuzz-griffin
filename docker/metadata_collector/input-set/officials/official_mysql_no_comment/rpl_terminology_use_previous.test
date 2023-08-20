@@ -1,0 +1,780 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $classes =
+[
+  "mutex",
+  "rwlock",
+  "cond",
+  "memory",
+  "thread",
+  "stage",
+  "command"
+];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $events_waits_tables =
+  { "table": "events_waits_summary_by_account_by_event_name" },
+  { "table": "events_waits_summary_by_host_by_event_name" },
+  { "table": "events_waits_summary_by_instance" },
+  { "table": "events_waits_summary_by_thread_by_event_name" },
+  { "table": "events_waits_summary_by_user_by_event_name" },
+  { "table": "events_waits_summary_global_by_event_name" };
+
+
+
+
+
+
+let $memory_tables =
+  { "table": "memory_summary_by_account_by_event_name" },
+  { "table": "memory_summary_by_host_by_event_name" },
+  { "table": "memory_summary_by_thread_by_event_name" },
+  { "table": "memory_summary_by_user_by_event_name" },
+  { "table": "memory_summary_global_by_event_name" };
+
+let $events_stages_tables =
+  { "table": "events_stages_summary_by_account_by_event_name" },
+  { "table": "events_stages_summary_by_host_by_event_name" },
+  { "table": "events_stages_summary_by_thread_by_event_name" },
+  { "table": "events_stages_summary_by_user_by_event_name" },
+  { "table": "events_stages_summary_global_by_event_name" };
+
+
+
+
+
+
+let $statement_tables =
+  { "table": "events_statements_summary_by_account_by_event_name" },
+  { "table": "events_statements_summary_by_host_by_event_name" },
+  { "table": "events_statements_summary_by_thread_by_event_name" },
+  { "table": "events_statements_summary_by_user_by_event_name" },
+  { "table": "events_statements_summary_global_by_event_name" };
+
+
+
+
+
+let $occurrences =
+{
+  "mutex" : {
+    "prefix": "wait/synch/mutex/sql/",
+    "tables": [
+      $events_waits_tables,
+      { "table": "mutex_instances", "column": "NAME" }
+    ]
+  },
+  "rwlock": {
+    "prefix": "wait/synch/rwlock/sql/",
+    "tables": [
+      $events_waits_tables,
+      { "table": "rwlock_instances", "column": "NAME" }
+    ]
+  },
+  "cond": {
+    "prefix": "wait/synch/cond/sql/",
+    "tables": [
+      $events_waits_tables,
+      { "table": "cond_instances", "column": "NAME" }
+    ]
+  },
+  "memory": {
+    "prefix": "memory/sql/",
+    "tables": [
+      $memory_tables
+    ]
+  },
+  "thread": {
+    "prefix": "thread/sql/",
+    "tables": [
+      { "table": "threads", "column": "NAME" }
+    ]
+  },
+  "stage": {
+    "prefix": "stage/sql/",
+    "tables": [
+      $events_stages_tables,
+      { "table": "threads", "column": "PROCESSLIST_STATE", "use_prefix": 0,
+        "row_count": 2 },
+      { "table": "processlist", "column": "STATE", "use_prefix": 0,
+        "row_count": 2 },
+      { "schema": "INFORMATION_SCHEMA", "table": "PROCESSLIST",
+        "column": "STATE", "use_prefix": 0, "row_count": 2 }
+    ],
+    "statements": [
+      { "sql": "SET @@global.performance_schema_show_processlist = 1; SHOW PROCESSLIST",
+        "column_index": 7, "row_count": 2 },
+      { "sql": "SET @@global.performance_schema_show_processlist = 0; SHOW PROCESSLIST",
+        "column_index": 7, "row_count": 2 }
+    ]
+  },
+  "command": {
+    "prefix": "statement/com/",
+    "tables": [
+      $statement_tables,
+      { "table": "threads", "column": "PROCESSLIST_COMMAND", "use_prefix": 0 },
+      { "table": "processlist", "column": "COMMAND", "use_prefix": 0 },
+      { "schema": "INFORMATION_SCHEMA", "table": "PROCESSLIST",
+        "column": "COMMAND", "use_prefix": 0 }
+    ],
+    "statements": [
+      { "sql": "SET @@global.performance_schema_show_processlist = 1; SHOW PROCESSLIST",
+        "column_index": 5 },
+      { "sql": "SET @@global.performance_schema_show_processlist = 0; SHOW PROCESSLIST",
+        "column_index": 5 },
+      { "sql": "SHOW REPLICA STATUS", "column_index": 1, "row_count": 1 },
+      { "sql": "SHOW REPLICA STATUS", "column_index": 45, "row_count": 1 },
+      { "sql": "SHOW SLAVE STATUS", "column_index": 1, "row_count": 1 },
+      { "sql": "SHOW SLAVE STATUS", "column_index": 45, "row_count": 1 }
+    ]
+  }
+};
+
+
+
+
+
+
+
+
+
+let $json_defaults = {
+  "schema": "performance_schema",
+  "column": "EVENT_NAME",
+  "use_prefix": 1,
+  "row_count": -1
+};
+
+
+
+
+
+
+
+
+
+let $names = {
+  "mutex": [
+     { "old": "Master_info::data_lock",
+       "new": "Source_info::data_lock" },
+     { "old": "Master_info::run_lock",
+       "new": "Source_info::run_lock" },
+     { "old": "Master_info::sleep_lock",
+       "new": "Source_info::sleep_lock" },
+     { "old": "Master_info::info_thd_lock",
+       "new": "Source_info::info_thd_lock" },
+     { "old": "Master_info::rotate_lock",
+       "new": "Source_info::rotate_lock" },
+     { "old": "Slave_reporting_capability::err_lock",
+       "new": "Replica_reporting_capability::err_lock" },
+     { "old": "key_mts_temp_table_LOCK",
+       "new": "key_mta_temp_table_LOCK" },
+     { "old": "key_mts_gaq_LOCK",
+       "new": "key_mta_gaq_LOCK" },
+     { "old": "Relay_log_info::slave_worker_hash_lock",
+       "new": "Relay_log_info::replica_worker_hash_lock" },
+     { "old": "LOCK_slave_list",
+       "new": "LOCK_replica_list" },
+     { "old": "LOCK_slave_net_timeout",
+       "new": "LOCK_replica_net_timeout" },
+     { "old": "LOCK_sql_slave_skip_counter",
+       "new": "LOCK_sql_replica_skip_counter" }
+  ],
+
+  "rwlock": [
+     { "old": "LOCK_sys_init_slave",
+       "new": "LOCK_sys_init_replica" }
+  ],
+
+  "cond": [
+     { "old": "Relay_log_info::slave_worker_hash_lock",
+       "new": "Relay_log_info::replica_worker_hash_cond" },
+     { "old": "Master_info::data_cond",
+       "new": "Source_info::data_cond" },
+     { "old": "Master_info::start_cond",
+       "new": "Source_info::start_cond" },
+     { "old": "Master_info::stop_cond",
+       "new": "Source_info::stop_cond" },
+     { "old": "Master_info::sleep_cond",
+       "new": "Source_info::sleep_cond" },
+     { "old": "Master_info::rotate_cond",
+       "new": "Source_info::rotate_cond" },
+     { "old": "Relay_log_info::mts_gaq_cond",
+       "new": "Relay_log_info::mta_gaq_cond" }
+  ],
+
+  "memory": [
+     { "old": "Slave_job_group::group_relay_log_name",
+       "new": "Replica_job_group::group_relay_log_name" },
+     { "old": "rpl_slave::check_temp_dir",
+       "new": "rpl_replica::check_temp_dir" },
+     { "old": "SLAVE_INFO",
+       "new": "REPLICA_INFO" },
+     { "old": "show_slave_status_io_gtid_set",
+       "new": "show_replica_status_io_gtid_set" },
+     { "old": "Relay_log_info::mts_coor",
+       "new": "Relay_log_info::mta_coor" }
+  ],
+
+  "thread": [
+     { "old": "slave_io",
+       "new": "replica_io" },
+     { "old": "slave_sql",
+       "new": "replica_sql" },
+     { "old": "slave_worker",
+       "new": "replica_worker" }
+  ],
+
+  "stage": [
+     { "old": "Changing master",
+       "new": "Changing replication source" },
+     { "old": "Checking master version",
+       "new": "Checking source version" },
+     { "old": "Connecting to master",
+       "new": "Connecting to source" },
+     { "old": "Flushing relay log and master info repository.",
+       "new": "Flushing relay log and source info repository." },
+     { "old": "Killing slave",
+       "new": "Killing replica" },
+     { "old": "Master has sent all binlog to slave; waiting for more updates",
+       "new": "Source has sent all binlog to replica; waiting for more updates" },
+     { "old": "Queueing master event to the relay log",
+       "new": "Queueing source event to the relay log" },
+     { "old": "Reconnecting after a failed master event read",
+       "new": "Reconnecting after a failed source event read" },
+     { "old": "Reconnecting after a failed registration on master",
+       "new": "Reconnecting after a failed registration on source" },
+     { "old": "Registering slave on master",
+       "new": "Registering replica on source" },
+     { "old": "Sending binlog event to slave",
+       "new": "Sending binlog event to replica" },
+     { "old": "Slave has read all relay log; waiting for more updates",
+       "new": "Replica has read all relay log; waiting for more updates" },
+     { "old": "Waiting for slave workers to process their queues",
+       "new": "Waiting for replica workers to process their queues" },
+     { "old": "Waiting for Slave Worker queue",
+       "new": "Waiting for Replica Worker queue" },
+     { "old": "Waiting for Slave Workers to free pending events",
+       "new": "Waiting for Replica Workers to free pending events" },
+     { "old": "Waiting for Slave Worker to release partition",
+       "new": "Waiting for Replica Worker to release partition" },
+     { "old": "Waiting until MASTER_DELAY seconds after master executed event",
+       "new": "Waiting until SOURCE_DELAY seconds after source executed event" },
+     { "old": "Waiting for master to send event",
+       "new": "Waiting for source to send event" },
+     { "old": "Waiting for master update",
+       "new": "Waiting for source update" },
+     { "old": "Waiting for the slave SQL thread to free enough relay log space",
+       "new": "Waiting for the replica SQL thread to free relay log space" },
+     { "old": "Waiting for slave mutex on exit",
+       "new": "Waiting for replica mutex on exit" },
+     { "old": "Waiting for slave thread to start",
+       "new": "Waiting for replica thread to start" },
+     { "old": "Waiting for the slave SQL thread to advance position",
+       "new": "Waiting for the replica SQL thread to advance position" },
+     { "old": "Waiting to reconnect after a failed registration on master",
+       "new": "Waiting to reconnect after a failed registration on source" },
+     { "old": "Waiting to reconnect after a failed master event read",
+       "new": "Waiting to reconnect after a failed source event read" }
+  ],
+
+  "command": [
+     { "old": "Register Slave",
+       "new": "Register Replica",
+       "con": 1 }
+  ]
+}
+||
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  if (!$use_prefix) {
+    
+  }
+  
+  
+  if ($schema == '') {
+    
+  }
+  
+
+  
+  
+  while ($con <= 2) {
+    
+    
+    
+    
+    if ($declared_count) {
+      
+      
+      
+      while ($check_version < 2) {
+        if ($check_version == 0) {
+          
+        }
+        if ($check_version == 1) {
+          
+        }
+        if ($check_version == $terminology_use_previous) {
+          if ($row_count != -1) {
+            
+          }
+          if ($row_count == -1) {
+            
+          }
+        }
+        if ($check_version != $terminology_use_previous) {
+          
+        }
+
+        
+        
+        
+        let $sql_found_names =
+          FROM $qualified_table AS t, declared_names AS dn
+          WHERE t.$column <=> dn.$version$prefixed;
+
+        if ($debug) {
+          
+          eval SELECT t.$column $sql_found_names;
+        }
+        
+        
+        let $extra_debug_sql =
+          SELECT t.$column $sql_found_names;
+          SELECT @@session.terminology_use_previous,
+                 @@global.terminology_use_previous
+        |
+        
+
+        let $select_count_found_names =
+          SELECT COUNT(DISTINCT t.$column) $sql_found_names;
+
+        
+        
+        
+        
+
+        
+      } 
+    } 
+    
+  } 
+END_OF_PROCEDURE
+
+
+
+
+
+
+
+SET @save_replica_parallel_workers = @@global.replica_parallel_workers;
+SET @@global.replica_parallel_workers = 4;
+
+
+
+
+
+
+SET @save_replica_net_timeout = @@global.replica_net_timeout;
+SET @@global.replica_net_timeout = 300;
+
+
+CREATE TABLE statement_result (name VARCHAR(256), KEY(name));
+
+
+
+
+
+
+
+CREATE TABLE statement_result (name VARCHAR(256), KEY(name));
+
+
+send SET @@session.debug_sync = "now WAIT_FOR reached_begin_register_replica";
+
+
+START REPLICA IO_THREAD;
+
+
+
+
+
+while ($terminology_use_previous < 2) {
+  
+  
+  
+
+  
+  eval SET @@session.terminology_use_previous = $terminology_use_previous;
+  SELECT @@session.terminology_use_previous;
+
+  
+  eval SET @@session.terminology_use_previous = $terminology_use_previous;
+  SELECT @@session.terminology_use_previous;
+
+  if (!$debug) {
+    
+  }
+
+  
+  
+  while (!$json_class_done) {
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+
+    let $create_sql = CREATE TABLE declared_names AS
+      SELECT
+        jt.old AS old,
+        jt.new AS new,
+        CONCAT('$prefix', jt.old) AS old_prefixed,
+        CONCAT('$prefix', jt.new) AS new_prefixed
+      FROM
+        JSON_TABLE(
+          '$names', '$.$class[*]' COLUMNS (
+            old TEXT PATH '$.old',
+            new TEXT PATH '$.new',
+            con TEXT PATH '$.con' DEFAULT '2' ON EMPTY
+          )
+        ) AS jt;
+
+    
+    
+    if ($debug) {
+      eval SELECT * FROM declared_names;
+    }
+    
+    
+    if ($debug) {
+      eval SELECT * FROM declared_names;
+    }
+
+    
+    
+    
+    while (!$json_table_done) {
+      
+      
+      
+
+      
+    } 
+
+    
+    
+    
+    while (!$json_statement_done) {
+      
+      
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+
+      
+      
+      
+
+      
+    } 
+
+    
+    DROP TABLE declared_names;
+    TRUNCATE TABLE statement_result;
+    
+    DROP TABLE declared_names;
+    TRUNCATE TABLE statement_result;
+
+    
+  } 
+  
+
+  
+} 
+
+
+eval SET @@session.terminology_use_previous = DEFAULT;
+eval SELECT @@session.terminology_use_previous;
+
+
+
+
+
+
+
+SET @@session.debug_sync = "now SIGNAL continue_begin_register_replica";
+
+
+
+
+
+SET @@global.replica_parallel_workers = @save_replica_parallel_workers;
+
+SET @@global.replica_net_timeout = @save_replica_net_timeout;
+
+
+
+
+DROP TABLE statement_result;
+
+
+
+
+
+

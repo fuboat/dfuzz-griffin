@@ -1,0 +1,130 @@
+
+
+
+
+
+
+
+
+
+
+CREATE LOGFILE GROUP lg1
+  ADD UNDOFILE 'lg1_undofile.dat'
+  INITIAL_SIZE 1M
+  UNDO_BUFFER_SIZE = 1M
+  ENGINE NDB;
+
+CREATE TABLESPACE ts1
+  ADD DATAFILE 'ts1_datafile.dat'
+  USE LOGFILE GROUP lg1
+  INITIAL_SIZE 2M
+  ENGINE NDB;
+
+CREATE TABLE t1 (
+  a INT PRIMARY KEY,
+  b INT
+) ENGINE NDB
+  TABLESPACE ts1
+  STORAGE DISK;
+
+CREATE TABLE t2 (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+CREATE TABLE t3 (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+CREATE DATABASE db1;
+CREATE TABLE db1.t1 (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB;
+
+
+
+
+
+
+
+DROP TABLE t1,t2,t3;
+DROP DATABASE db1;
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile.dat';
+DROP TABLESPACE ts1;
+DROP LOGFILE GROUP lg1
+  ENGINE NDB;
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL debug = '+d,skip_ndb_metadata_sync';
+
+SET @old_ndb_metadata_check = @@global.ndb_metadata_check;
+SET @old_ndb_metadata_check_interval = @@global.ndb_metadata_check_interval;
+SET GLOBAL ndb_metadata_check_interval = 0;
+SET GLOBAL ndb_metadata_check = true;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check = @old_ndb_metadata_check;
+SET GLOBAL ndb_metadata_check_interval = @old_ndb_metadata_check_interval;
+
+
+
+SELECT * FROM performance_schema.ndb_sync_pending_objects;
+
+
+
+
+SET GLOBAL debug = '+d,ndb_metadata_sync_fail';
+SET GLOBAL debug = '-d,skip_ndb_metadata_sync';
+
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.ndb_sync_excluded_objects;
+
+
+
+SET GLOBAL debug = '-d,ndb_metadata_sync_fail';
+
+
+let $mysqld_name=mysqld.1.1;
+
+
+
+DROP TABLE t1,t2,t3;
+DROP DATABASE db1;
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile.dat';
+DROP TABLESPACE ts1;
+DROP LOGFILE GROUP lg1
+  ENGINE NDB;
+
+

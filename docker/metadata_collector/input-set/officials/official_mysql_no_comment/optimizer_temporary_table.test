@@ -1,0 +1,163 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wl6737_auto_inc = auto_increment;
+
+
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Skip re-populating collations and character sets tables in InnoDB read-only mode.");
+CALL mtr.add_suppression("Skip updating information_schema metadata in InnoDB read-only mode.");
+CALL mtr.add_suppression("Skipped updating resource group metadata in InnoDB read only mode.");
+
+
+
+
+SET GLOBAL innodb_fast_shutdown = 0;
+let $restart_parameters = restart: 
+
+
+
+
+let $restart_parameters = restart;
+
+
+
+
+
+
+
+select @@big_tables;
+let $big_tables = `select @@big_tables`;
+create table t0 (m int, n int, key(m)) engine=innodb;
+begin;
+select count(*) from t0;
+set @@session.sql_mode = ANSI;
+set @@session.tmp_table_size = 0;
+set @@session.big_tables = 1;
+select @@big_tables;
+
+select event_name, e.min_timer_wait, min(t.min_timer_wait) from
+	performance_schema.events_waits_summary_global_by_event_name as e JOIN
+	performance_schema.events_waits_summary_by_thread_by_event_name as t USING
+	(event_name) group by event_name;
+
+select * from t0;
+commit;
+drop table t0;
+eval set session big_tables = $big_tables;
+select @@big_tables;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1(a INT);
+INSERT INTO t1 VALUES(1);
+
+
+SET @@session.max_heap_table_size=0;
+SET @@global.innodb_thread_concurrency=1;
+
+
+let $DISCARD_OUTPUT=`SELECT COUNT(*) FROM information_schema.innodb_tables`;
+
+
+connect (con1, localhost, root);
+SELECT * FROM t1;
+
+
+connection default;
+DROP TABLE t1;
+
+
+disconnect con1;
+SET @@session.max_heap_table_size = default;
+SET @@global.innodb_thread_concurrency = default;
+SET @@global.innodb_thread_sleep_delay = default;
+
+
+
+
+
+SET @@session.max_heap_table_size=0;
+SET @@global.innodb_thread_concurrency=1;
+
+
+let $DISCARD_OUTPUT=`SELECT COUNT(*) FROM information_schema.innodb_tables`;
+select convert_tz(0,'a','a');
+
+SET @@session.max_heap_table_size = default;
+SET @@global.innodb_thread_concurrency = default;
+SET @@global.innodb_thread_sleep_delay = default;
+
+
+
+
+
+SET @@global.innodb_thread_concurrency=1;
+
+
+let $DISCARD_OUTPUT = `SELECT table_catalog, table_schema, table_name, column_name FROM information_schema.columns WHERE table_catalog IS NULL OR table_catalog <> 'def'`;
+HELP '%function_2';
+
+SET @@global.innodb_thread_concurrency = default;
+SET @@global.innodb_thread_sleep_delay = default;
+
+
+
+
+
+SELECT 'SUCCESS_INNODB_CMPMEM' FROM DUAL WHERE EXISTS
+(SELECT * FROM INFORMATION_SCHEMA.INNODB_CMPMEM);
+
+SELECT 'SUCCESS_INNODB_CMP' FROM DUAL WHERE EXISTS
+(SELECT * FROM INFORMATION_SCHEMA.INNODB_CMPMEM_RESET);

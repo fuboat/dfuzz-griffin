@@ -1,0 +1,115 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT, b INT) engine = NDB;
+INSERT INTO t1 VALUES (1, 1);
+UPDATE t1 SET a=NULL where b=1;
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT PRIMARY KEY, b INT) engine = NDB;
+CREATE TABLE t2_hidden_pk (a INT, b INT) engine = NDB;
+CREATE TABLE t3_hidden_pk_unique (a INT, b INT, unique(b)) engine = NDB;
+CREATE TABLE t4_hidden_pk_index (a INT, b INT, index(b)) engine = NDB;
+INSERT INTO t1 VALUES (1,1), (2,2), (3,3), (4,4), (5,5);
+INSERT INTO t2_hidden_pk VALUES (1,1), (2,2), (3,3), (4,4), (5,5);
+INSERT INTO t3_hidden_pk_unique VALUES (1,1), (2,2), (3,3), (4,4), (5,5);
+INSERT INTO t4_hidden_pk_index VALUES (1,1), (2,2), (3,3), (4,4), (5,5);
+
+
+
+
+
+DELETE FROM t1 WHERE a = 5;
+DELETE FROM t2_hidden_pk WHERE a = 5;
+DELETE FROM t3_hidden_pk_unique WHERE a = 5;
+DELETE FROM t4_hidden_pk_index WHERE a = 5;
+
+
+
+
+
+
+
+BEGIN;
+UPDATE t1 SET b = 0 WHERE a = 5;
+UPDATE t1 SET b = 10 WHERE a = 1;
+COMMIT;
+
+
+
+
+
+
+
+
+BEGIN;
+UPDATE t1 SET b = 0 WHERE a = 5;
+UPDATE t2_hidden_pk SET b = 10 WHERE a = 1;
+COMMIT;
+
+
+
+
+
+
+
+
+BEGIN;
+UPDATE t1 SET b = 0 WHERE a = 5;
+UPDATE t3_hidden_pk_unique SET a = 30 WHERE b < 3;
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+UPDATE t1 SET b = 0 WHERE a = 5;
+UPDATE t4_hidden_pk_index SET a = 40 WHERE b < 4;
+COMMIT;
+
+
+
+
+DROP TABLE t1, t2_hidden_pk, t3_hidden_pk_unique, t4_hidden_pk_index;
+
+
+

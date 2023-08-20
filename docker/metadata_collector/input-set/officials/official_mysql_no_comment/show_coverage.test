@@ -1,0 +1,163 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+use performance_schema;
+
+select * from global_variables order by variable_name;
+select * from variables_by_thread order by variable_name;
+select * from session_variables order by variable_name;
+select * from global_status order by variable_name;
+select * from session_status order by variable_name;
+select * from status_by_thread order by variable_name;
+select * from status_by_user order by variable_name;
+select * from status_by_host order by variable_name;
+select * from status_by_account order by variable_name;
+
+
+
+
+
+
+SHOW STATUS WHERE VARIABLE_NAME LIKE "foo";
+
+SHOW GLOBAL STATUS WHERE VARIABLE_NAME LIKE "foo";
+
+SHOW SESSION STATUS WHERE VARIABLE_NAME LIKE "foo";
+
+SHOW VARIABLES WHERE VARIABLE_NAME LIKE "foo";
+
+SHOW GLOBAL VARIABLES WHERE VARIABLE_NAME LIKE "foo";
+
+SHOW SESSION VARIABLES WHERE VARIABLE_NAME LIKE "foo";
+
+
+
+
+
+
+
+
+
+
+let $thread_id= `SELECT THREAD_ID FROM performance_schema.threads WHERE PROCESSLIST_ID = CONNECTION_ID()`;
+
+
+USE test;
+SHOW TABLES;
+
+USE performance_schema;
+
+eval SELECT $thread_id INTO @thread_id;
+
+
+
+
+SELECT variable_value FROM status_by_thread
+  WHERE variable_name = "bytes_received" and thread_id = @thread_id INTO @bytes_before;
+
+
+FLUSH STATUS;
+
+
+SELECT variable_value FROM status_by_thread
+  WHERE variable_name = "bytes_received" and thread_id = @thread_id INTO @bytes_after;
+
+
+SELECT @bytes_before > @bytes_after AS 'Expect 1';
+
+
+SELECT @bytes_after AS 'Expect 0';
+
+disconnect con1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET long_query_time = 2;
+SELECT SLEEP(4);
+SET long_query_time = @@global.long_query_time;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+FLUSH STATUS;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

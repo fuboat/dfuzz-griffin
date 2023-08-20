@@ -1,0 +1,83 @@
+
+
+
+
+
+
+call mtr.add_suppression("Failed to setup SSL");
+call mtr.add_suppression("SSL error: SSL_CTX_set_default_verify_paths failed");
+
+let server_log= $MYSQLTEST_VARDIR/log/openssl_cert_generation_subject;
+let X509_SUBJECT_LOG= $MYSQLTEST_VARDIR/log/x509_subjects.log;
+
+
+let $restart_file= $MYSQLTEST_VARDIR/tmp/mysqld.1.expect;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+  use strict;
+  my $search_file= $ENV{'X509_SUBJECT_LOG'};
+  my $ca_subject_pattern= "MySQL_Server_.*Auto_Generated_CA_Certificate";
+  my $server_subject_pattern= "MySQL_Server_.*Auto_Generated_Server_Certificate";
+  my $client_subject_pattern= "MySQL_Server_.*Auto_Generated_Client_Certificate";
+  my $content="";
+  open(FILE, "$search_file") or die("Unable to open '$search_file' : $!\n");
+  read(FILE, $content, 256, 0);
+  close(FILE);
+
+  if ( ($content =~ m{$ca_subject_pattern}) &&
+       ($content =~ m{$server_subject_pattern}) &&
+       ($content =~ m{$client_subject_pattern}) ) {
+    print "Auto generated certificates have valid CNs with pattern _Auto_Generated_<cert_type>_Certificate as certificate subject\n";
+  }
+  else {
+    print "One or more auto generated certificate does not contain valid CN.";
+  }
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+

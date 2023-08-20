@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.version_compile_machine);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.version_compile_machine=1;
+
+
+SELECT COUNT(@@GLOBAL.version_compile_machine);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.version_compile_machine = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='version_compile_machine';
+
+
+
+SELECT COUNT(@@GLOBAL.version_compile_machine);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='version_compile_machine';
+
+
+
+
+
+
+
+
+
+SELECT @@version_compile_machine = @@GLOBAL.version_compile_machine;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@version_compile_machine);
+
+
+
+SELECT COUNT(@@local.version_compile_machine);
+
+
+
+SELECT COUNT(@@SESSION.version_compile_machine);
+
+
+SELECT COUNT(@@GLOBAL.version_compile_machine);
+
+
+
+SELECT version_compile_machine;
+
+
+

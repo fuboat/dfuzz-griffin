@@ -1,0 +1,165 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE USER 'dummy_user'@'%';
+GRANT GROUP_REPLICATION_STREAM ON *.* TO 'dummy_user'@'%';
+FLUSH PRIVILEGES;
+SET sql_log_bin=1;
+
+
+
+CREATE TABLE t1 (a INT NOT NULL AUTO_INCREMENT PRIMARY KEY , b INT);
+
+
+
+
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+CREATE USER 'dummy_user'@'%';
+GRANT GROUP_REPLICATION_STREAM ON *.* TO 'dummy_user'@'%';
+FLUSH PRIVILEGES;
+SET sql_log_bin=1;
+
+set session sql_log_bin=0;
+call mtr.add_suppression("Slave I/O for channel 'group_replication_recovery': Master command COM_REGISTER_SLAVE failed*");
+call mtr.add_suppression("Slave I/O thread couldn't register on master*");
+call mtr.add_suppression("There was an error when connecting to the donor*");
+call mtr.add_suppression("For details please check performance_schema.replication_connection_status table and error log messages of Slave I/O for channel group_replication_recovery.");
+call mtr.add_suppression("Maximum number of retries when*");
+call mtr.add_suppression("Fatal error during the incremental recovery process of Group Replication.*");
+call mtr.add_suppression("Transaction cannot be executed while Group Replication is OFFLINE.*");
+call mtr.add_suppression("Run function 'before_commit' in plugin 'group_replication' failed");
+call mtr.add_suppression("The member is leaving a group without being on one");
+call mtr.add_suppression("The member is already leaving or joining a group.");
+call mtr.add_suppression("Error leaving the group");
+call mtr.add_suppression("Skipping leave operation: concurrent attempt to leave the group is on-going.");
+call mtr.add_suppression("The server was automatically set into read only mode after an error was detected.");
+set session sql_log_bin=1;
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER='dummy_user' FOR CHANNEL 'group_replication_recovery';
+
+
+
+SET @debug_save_retries= @@GLOBAL.group_replication_recovery_retry_count;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO test.t1 (b) VALUES (1);
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+DROP USER 'dummy_user'@'%';
+SET sql_log_bin=1;
+
+CHANGE REPLICATION SOURCE TO SOURCE_USER='root' FOR CHANNEL 'group_replication_recovery';
+
+
+
+
+INSERT INTO test.t1 (b) VALUES (1);
+
+
+
+
+
+
+
+
+SET sql_log_bin=0;
+DROP USER 'dummy_user'@'%';
+SET sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_recovery_retry_count= @debug_save_retries;
+
+DROP TABLE test.t1;
+
+
+

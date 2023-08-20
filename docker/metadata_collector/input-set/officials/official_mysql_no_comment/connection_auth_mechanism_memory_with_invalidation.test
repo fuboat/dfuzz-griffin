@@ -1,0 +1,108 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ALTER USER xuser_native@localhost IDENTIFIED BY 'native';
+RENAME USER xuser_sha2@localhost TO xuser_sha256@localhost;
+CREATE USER xuser_cache2@localhost IDENTIFIED WITH 'caching_sha2_password' BY 'cache2';
+GRANT ALL ON *.* TO xuser_cache2@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+GRANT SELECT,LOCK TABLES ON *.* TO xuser_sha256@'localhost';
+SET PASSWORD FOR 'xuser_sha256'@'localhost' = 'sha256_new';
+
+
+
+EOF
+
+
+
+
+
+
+
+
+GRANT ALL ON *.* TO xuser_native@localhost;
+GRANT ALL ON *.* TO xuser_sha256@localhost;
+GRANT ALL ON *.* TO xuser_cache2@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exec $MYSQLXTEST 
+
+
+
+
+
+
+
+

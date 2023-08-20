@@ -1,0 +1,67 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t(a int);
+
+
+
+SET GLOBAL sql_replica_skip_counter = 1;
+
+
+
+
+SET SESSION binlog_transaction_compression = ON;
+INSERT INTO t VALUES (10);
+INSERT INTO t VALUES (10);
+
+
+
+
+
+
+
+DROP TABLE t;
+CREATE TABLE t(a int);
+DROP TABLE t;
+
+
+
+
+
+
+

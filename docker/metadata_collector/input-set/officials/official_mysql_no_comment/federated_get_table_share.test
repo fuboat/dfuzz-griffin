@@ -1,0 +1,156 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE new_federated;
+CREATE TABLE federated.ta (pk integer primary key);
+CREATE TABLE federated.tb (pk integer primary key);
+CREATE TABLE new_federated.ta (pk integer primary key);
+CREATE TABLE new_federated.tb (pk integer primary key);
+
+
+
+
+
+eval CREATE SERVER s FOREIGN DATA WRAPPER 'mysql' OPTIONS
+  (USER 'root', HOST '127.0.0.1', PORT $SLAVE_MYPORT, DATABASE 'federated');
+CREATE TABLE federated.ta (pk integer primary key)
+  ENGINE= FEDERATED CONNECTION= 's';
+CREATE TABLE federated.tb (pk integer primary key)
+  ENGINE= FEDERATED CONNECTION= 's';
+
+
+
+
+
+SELECT * from mysql.servers;
+INSERT INTO federated.ta VALUES(0);
+SELECT * from federated.ta;
+SHOW OPEN TABLES IN federated;
+
+
+
+
+SET DEBUG_SYNC= 'get_share_before_open SIGNAL open_master WAIT_FOR cont_master';
+SET DEBUG_SYNC= 'get_share_found_share HIT_LIMIT 1';
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'now WAIT_FOR open_master';
+ALTER SERVER s OPTIONS (DATABASE 'new_federated');
+
+
+
+
+
+SHOW OPEN TABLES IN federated;
+SET DEBUG_SYNC= 'now SIGNAL cont_master';
+
+
+
+
+
+
+SHOW OPEN TABLES IN federated;
+
+
+
+
+
+SELECT * from federated.tb;
+
+
+
+
+SELECT * from federated.ta;
+
+
+
+
+SHOW OPEN TABLES IN federated;
+
+
+
+
+
+FLUSH TABLE federated.tb;
+SHOW OPEN TABLES IN federated;
+SET DEBUG_SYNC= 'get_share_before_open SIGNAL open_master WAIT_FOR cont_master';
+SET DEBUG_SYNC= 'get_share_found_share HIT_LIMIT 1';
+
+
+
+
+
+SET DEBUG_SYNC= 'now WAIT_FOR open_master';
+DROP SERVER s;
+
+
+
+
+SET DEBUG_SYNC= 'now SIGNAL cont_master';
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+
+
+
+
+
+SHOW OPEN TABLES IN federated;
+
+
+
+
+DROP TABLE federated.ta, federated.tb;
+DROP TABLE new_federated.ta, new_federated.tb;
+DROP DATABASE new_federated;
+
+
+
+
+SET DEBUG_SYNC= 'RESET';
+DROP TABLE federated.ta, federated.tb;
+
+
+
+
+

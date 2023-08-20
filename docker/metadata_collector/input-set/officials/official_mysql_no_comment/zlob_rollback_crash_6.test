@@ -1,0 +1,37 @@
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_compression_level = 0;
+
+CREATE TABLE t1 (f1 INT PRIMARY KEY, f2 LONGBLOB) ROW_FORMAT=COMPRESSED;
+
+
+
+INSERT INTO t1 VALUES (1, REPEAT('+', 40000));
+
+SET DEBUG = '+d,lob_insert_single_zstream';
+
+START TRANSACTION;
+INSERT INTO t1 VALUES (2, REPEAT('~', 40000));
+
+
+
+SET DEBUG = '+d,ib_zlob_deleter_middle_crash';
+
+ROLLBACK;
+
+
+
+SELECT f1, LENGTH(f2) FROM t1 FOR UPDATE;
+DROP TABLE t1;
+
+SET GLOBAL innodb_compression_level = DEFAULT;
+

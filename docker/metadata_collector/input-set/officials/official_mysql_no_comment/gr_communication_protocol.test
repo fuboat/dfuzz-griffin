@@ -1,0 +1,208 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+CREATE TABLE t1 (i INT, s VARCHAR(16), PRIMARY KEY (i));
+INSERT INTO t1 VALUES (1, NULL);
+INSERT INTO t1 VALUES (2, "");
+INSERT INTO t1 VALUES (3, "5");
+INSERT INTO t1 VALUES (4, "5.7");
+INSERT INTO t1 VALUES (5, "5.7.14a");
+INSERT INTO t1 VALUES (6, "5.7.13");
+INSERT INTO t1 VALUES (7, "99.99.99");
+SET SQL_LOG_BIN=1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_get_communication_protocol(1);
+
+
+SELECT group_replication_get_communication_protocol(1.1);
+
+
+SELECT group_replication_get_communication_protocol("hehe");
+
+
+SELECT group_replication_get_communication_protocol(NULL);
+
+
+
+
+SELECT group_replication_set_communication_protocol();
+
+
+SELECT group_replication_set_communication_protocol(NULL);
+
+
+SELECT group_replication_set_communication_protocol(1);
+
+
+SELECT group_replication_set_communication_protocol(5.7);
+
+
+SELECT group_replication_set_communication_protocol("");
+
+
+SELECT group_replication_set_communication_protocol(" ");
+
+
+SELECT group_replication_set_communication_protocol("5");
+
+
+SELECT group_replication_set_communication_protocol("5.7");
+
+
+SELECT group_replication_set_communication_protocol("5.7.14a");
+
+
+
+
+
+SELECT group_replication_set_communication_protocol("5.7.13");
+
+
+
+SELECT group_replication_set_communication_protocol("99.99.99");
+
+
+
+
+
+SELECT group_replication_set_communication_protocol(s) FROM test.t1 WHERE i=1;
+
+
+
+SELECT group_replication_set_communication_protocol(s) FROM test.t1 WHERE i=2;
+
+
+
+SELECT group_replication_set_communication_protocol(s) FROM test.t1 WHERE i=3;
+
+
+
+SELECT group_replication_set_communication_protocol(s) FROM test.t1 WHERE i=4;
+
+
+
+SELECT group_replication_set_communication_protocol(s) FROM test.t1 WHERE i=5;
+
+
+
+
+SELECT group_replication_set_communication_protocol(s) FROM test.t1 WHERE i=6;
+
+
+
+
+SELECT group_replication_set_communication_protocol(s) FROM test.t1 WHERE i=7;
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_LOG_BIN=0;
+DROP TABLE t1;
+SET SQL_LOG_BIN=1;
+
+
+
+
+SELECT group_replication_get_communication_protocol();
+
+
+SELECT group_replication_set_communication_protocol("5.7.14");

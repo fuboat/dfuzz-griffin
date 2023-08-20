@@ -1,0 +1,21 @@
+
+
+
+select @@global.ft_max_word_len;
+
+select @@session.ft_max_word_len;
+show global variables like 'ft_max_word_len';
+show session variables like 'ft_max_word_len';
+
+select * from performance_schema.global_variables where variable_name='ft_max_word_len';
+select * from performance_schema.session_variables where variable_name='ft_max_word_len';
+
+
+
+
+
+
+set global ft_max_word_len=1;
+
+set session ft_max_word_len=1;
+

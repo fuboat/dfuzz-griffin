@@ -1,0 +1,73 @@
+
+let PLUGIN_AUTH_OPT=`SELECT TRIM(TRAILING '/debug' FROM '$PLUGIN_AUTH_OPT')`;
+
+
+
+
+let $saved_partial_revokes = `SELECT @@global.partial_revokes`;
+SET GLOBAL partial_revokes= ON;
+
+
+
+CREATE DATABASE db1;
+CREATE TABLE db1.t1(c1 int);
+INSERT INTO db1.t1 VALUES (1), (2), (3);
+
+
+
+
+
+CREATE USER qa_test_3_user IDENTIFIED WITH qa_auth_interface AS 'qa_test_3_dest';
+GRANT SELECT ON *.* TO qa_test_3_user;
+
+CREATE USER qa_test_3_dest IDENTIFIED BY 'dest_passwd';
+GRANT SELECT ON *.* TO qa_test_3_dest;
+REVOKE SELECT ON db1.* FROM qa_test_3_dest;
+GRANT PROXY ON qa_test_3_dest TO qa_test_3_user;
+
+
+
+
+
+
+
+
+
+
+
+DROP USER qa_test_3_dest, qa_test_3_user;
+
+
+
+
+
+CREATE USER qa_test_4_user IDENTIFIED WITH qa_auth_interface AS 'qa_test_4_dest';
+GRANT SELECT ON *.* TO qa_test_4_user;
+REVOKE SELECT ON db1.* FROM qa_test_4_user;
+
+CREATE USER qa_test_4_dest IDENTIFIED BY 'dest_passwd';
+GRANT SELECT ON *.* TO qa_test_4_dest;
+GRANT PROXY ON qa_test_4_dest TO qa_test_4_user;
+
+
+
+
+
+
+
+
+
+DROP USER qa_test_4_dest, qa_test_4_user;
+
+
+
+
+DROP TABLE db1.t1;
+DROP DATABASE db1;
+
+
+eval SET GLOBAL partial_revokes = $saved_partial_revokes;
+
+
+
+

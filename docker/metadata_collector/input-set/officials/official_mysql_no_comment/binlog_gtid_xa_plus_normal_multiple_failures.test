@@ -1,0 +1,438 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $messages = .*Crash recovery finished in InnoDB engine.*
+.*Found .* prepared XA transactions.*
+.*Storage engines failed to recover one or more transactions*;
+
+
+RESET MASTER;
+
+CREATE TABLE t (a INT);
+
+
+
+while ($n <= 21) {
+  
+  
+}
+
+
+
+
+
+
+
+
+
+while ($i < 4) {
+
+  
+  
+  
+
+  eval XA START '$n';
+  eval INSERT INTO t VALUES ($n);
+  eval XA END '$n';
+  eval XA PREPARE '$n';
+
+  
+
+  eval XA START '$n';
+  eval INSERT INTO t VALUES ($n);
+  eval XA END '$n';
+  eval XA PREPARE '$n';
+
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+  
+  eval SET @@session.gtid_next = '$uuida:$n';
+
+  
+  if ($pre_statement) {
+    
+  }
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  if ($action == complete) {
+    
+    
+  }
+  if ($action == undo) {
+    
+    
+  }
+  if ($action == none) {
+    
+    
+    if ($before == P) {
+      
+    }
+  }
+
+  
+  
+
+  if ($state == C) { 
+    
+  }
+  if ($state == P) { 
+    
+  }
+  if ($transition == C) { 
+    if ($is_xa) { inc $xa_committed; }
+    if (!$is_xa) { inc $internal_committed; }
+  }
+  if ($transition == P) { 
+    inc $xa_prepared;
+  }
+  if ($transition == R) { 
+    if ($is_xa) { inc $xa_rolled_back; }
+    if (!$is_xa) { inc $internal_rolled_back; }
+  }
+
+  
+
+END_OF_PROCEDURE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($i < 4) {
+  if ($i == 0) {
+    
+    
+    
+  }
+  if ($i == 1) {
+    
+    
+    
+  }
+  if ($i == 2) {
+    
+    
+    
+  }
+  if ($i == 3) {
+    
+    
+    
+  }
+
+  
+
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE xa_recover (data INT PRIMARY KEY);
+
+
+
+
+
+
+
+
+DROP TABLE xa_recover;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($expect_prepared) {
+  
+  eval XA ROLLBACK '$n';
+  
+}
+
+
+
+DROP TABLE t;
+
+

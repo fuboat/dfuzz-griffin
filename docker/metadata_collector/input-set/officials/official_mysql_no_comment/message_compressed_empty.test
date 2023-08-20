@@ -1,0 +1,176 @@
+ 
+
+
+
+
+
+
+
+
+
+
+newsession SOME_SESSION	-;
+
+callmacro Verify_its_xprotocol_connection;
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "compression"
+      value {
+        type: OBJECT
+        obj {
+          fld {
+            key: "algorithm"
+            value {
+              type: SCALAR
+              scalar {
+                type: V_STRING
+                v_string {
+                  value: "%OPTION_COMPRESSION_ALGORITHM%"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+recvok;
+enable_compression %OPTION_COMPRESSION_ALGORITHM%;
+login;
+
+
+
+
+callmacro New_session_with_compression;
+
+hexsend %MSG%;
+recverror ER_X_BAD_COMPRESSED_FRAME;
+
+noquiet;
+echo 
+callmacro Wait_until_disconnect;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Execute_invalid_message	010000002E;
+
+
+
+
+  payload:""
+}
+echo %MSG_COMP_HEX%;
+callmacro Execute_invalid_message	%MSG_COMP_HEX%;
+
+
+
+
+callmacro New_session_with_compression;
+
+}
+compress_bin %COMPRESSED% %DATA%;
+
+callmacro Assert_status_variable	Mysqlx_expect_open	0;
+
+Mysqlx.Connection.Compression {
+  uncompressed_size: 1000
+  payload:"%COMPRESSED%"
+}
+recvok;
+
+callmacro Assert_status_variable	Mysqlx_expect_open	1;
+closesession SOME_SESSION;
+
+
+
+
+
+callmacro Execute_invalid_message	020000002E08;
+
+
+
+
+
+callmacro Execute_invalid_message	020000002E10;
+
+
+
+
+
+
+callmacro Execute_invalid_message	020000002E53;
+
+
+
+
+
+
+callmacro Execute_invalid_message	020000002E04;
+
+
+
+
+
+callmacro Execute_invalid_message	030000002E2400;
+
+EOF
+
+
+
+SET GLOBAL mysqlx_connect_timeout = 300;
+SET GLOBAL mysqlx_wait_timeout = 300;
+SET GLOBAL mysqlx_max_allowed_packet = 1000;
+
+echo;
+echo 
+echo 
+
+exec $MYSQLXTEST
+  -u x_root
+  
+  
+  
+
+echo;
+echo 
+echo 
+
+exec $MYSQLXTEST
+  -u x_root
+  
+  
+  
+
+
+echo;
+echo 
+echo 
+
+exec $MYSQLXTEST
+  -u x_root
+  
+  
+  
+
+
+SET GLOBAL mysqlx_connect_timeout= DEFAULT;
+SET GLOBAL mysqlx_wait_timeout = DEFAULT;
+SET GLOBAL mysqlx_max_allowed_packet = DEFAULT;
+

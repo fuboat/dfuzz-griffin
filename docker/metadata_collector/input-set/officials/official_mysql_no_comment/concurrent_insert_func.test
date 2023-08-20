@@ -1,0 +1,171 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+
+CREATE TABLE t1
+(
+name VARCHAR(30)
+);
+
+
+
+
+
+
+
+
+SET @start_value= @@global.concurrent_insert;
+
+
+SET @@global.concurrent_insert = 1;
+INSERT INTO t1(name) VALUES('Record_1');
+INSERT INTO t1(name) VALUES('Record_2');
+INSERT INTO t1(name) VALUES('Record_3');
+
+
+LOCK TABLE t1 READ LOCAL;
+
+
+connect (test_con1,localhost,root,,);
+
+connection test_con1;
+
+
+INSERT INTO t1(name) VALUES('Record_4');
+SELECT * FROM t1;
+
+
+
+connection default;
+UNLOCK TABLES;
+
+
+DELETE FROM t1 WHERE name ='Record_2';
+
+
+
+
+
+
+
+
+
+LOCK TABLE t1 READ LOCAL;
+
+connection test_con1;
+
+
+SET @@global.concurrent_insert=1;
+
+
+send
+INSERT INTO t1(name) VALUES('Record_7');
+
+
+connection default;
+
+let $wait_condition= SELECT COUNT(*) = 1 FROM INFORMATION_SCHEMA.PROCESSLIST
+                     WHERE state= "Waiting for table level lock" AND
+                           info LIKE "INSERT INTO t1%";
+
+
+
+SELECT state,info FROM INFORMATION_SCHEMA.PROCESSLIST
+WHERE state= "Waiting for table level lock" AND info LIKE "INSERT INTO t1%";
+
+SELECT * FROM t1;
+UNLOCK TABLES;
+
+SELECT * FROM t1;
+INSERT INTO t1(name) VALUES('Record_6');
+let $wait_condition= SELECT COUNT(*) = 5 FROM t1;
+
+
+
+connection test_con1;
+
+reap;
+SELECT * FROM t1;
+
+connection default;
+
+
+
+
+
+
+
+
+
+
+LOCK TABLE t1 READ LOCAL;
+
+connection test_con1;
+
+SET @@global.concurrent_insert=2;
+
+
+INSERT INTO t1(name) VALUES('Record_5');
+SELECT * FROM t1;
+SELECT @@concurrent_insert;
+
+
+connection default;
+
+
+UNLOCK TABLES;
+
+SELECT * FROM t1;
+
+
+INSERT INTO t1(name) VALUES('Record_6');
+SELECT * FROM t1;
+
+
+
+DELETE FROM t1 WHERE name ='Record_3';
+SELECT * FROM t1;
+
+
+DROP TABLE t1;
+
+
+disconnect test_con1;
+
+SET @@global.concurrent_insert= @start_value;
+

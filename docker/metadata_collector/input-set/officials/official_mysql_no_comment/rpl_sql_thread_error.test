@@ -1,0 +1,54 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Relay log read failure");
+SET @save_debug=@@GLOBAL.debug;
+SET GLOBAL debug="+d,force_sql_thread_error";
+
+
+START SLAVE SQL_THREAD;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL debug=@save_debug;
+
+
+
+
+
+CREATE TABLE t1(i INT);
+DROP TABLE t1;
+

@@ -1,0 +1,151 @@
+
+
+
+set @windows = convert(@@version_compile_os using latin1)
+                 in ('Win32', 'Win64', 'Windows');
+
+CREATE TABLE t1(k int not null primary key auto_increment) engine=ndb;
+
+INSERT INTO t1 VALUES (NULL);
+
+INSERT INTO t1 SELECT NULL FROM t1;
+INSERT INTO t1 SELECT NULL FROM t1;
+INSERT INTO t1 SELECT NULL FROM t1;
+INSERT INTO t1 SELECT NULL FROM t1;
+
+
+
+
+
+
+if (!`select @windows`)
+{
+
+
+
+}
+if (`select @windows`)
+{
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (!`select @windows`)
+{
+
+
+}
+if (`select @windows`)
+{
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (!`select @windows`)
+{
+
+
+}
+if (`select @windows`)
+{
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+write_file $MYSQL_TMP_DIR/backup_password.txt;
+SECRET
+EOF
+
+
+
+replace_regex /[0-9]+/X/ ;
+exec $NDB_MGM 2>&1 < $MYSQL_TMP_DIR/backup_password.txt
+       
+       
+
+
+
+replace_regex /[0-9]+/X/ ;
+exec $NDB_MGM 2>&1 < $MYSQL_TMP_DIR/backup_password.txt
+        
+        
+        
+
+
+DROP TABLE t1;
+
+remove_file $MYSQL_TMP_DIR/backup_password.txt;
+
+

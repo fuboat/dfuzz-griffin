@@ -1,0 +1,223 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_global_value_s1 = @@global.replica_max_allowed_packet;
+SET @@global.replica_max_allowed_packet=1024*128;
+
+
+
+
+SET @start_global_value_s2 = @@global.replica_max_allowed_packet;
+SET @@global.replica_max_allowed_packet=1024*128;
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_certifier_broadcast_thread_big_period';
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_certifier_broadcast_thread_big_period';
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE test.mytable (f1 INT NOT NULL AUTO_INCREMENT PRIMARY KEY, f2 VARCHAR(100)) ENGINE=InnoDB;
+
+
+
+SET SESSION sql_log_bin= 0;
+delimiter //;
+CREATE EVENT IF NOT EXISTS test.event1
+ ON SCHEDULE AT CURRENT_TIMESTAMP + INTERVAL 1 SECOND
+ ON COMPLETION PRESERVE
+ DISABLE
+ DO
+ BEGIN
+  DECLARE v INTEGER;
+  SET v=0;
+  WHILE v < 975
+  DO
+   INSERT INTO test.mytable (f2) VALUES (CONCAT('testing data from ' , @@hostname, @@port));
+   SET v = v+1;
+ END WHILE;
+END//
+delimiter ;//
+SET SESSION sql_log_bin= 1;
+
+
+
+
+SET SESSION sql_log_bin= 0;
+delimiter //;
+CREATE EVENT IF NOT EXISTS test.event2
+ ON SCHEDULE AT CURRENT_TIMESTAMP + INTERVAL 1 SECOND
+ ON COMPLETION PRESERVE
+ DISABLE
+ DO
+ BEGIN
+  DECLARE v INTEGER;
+  SET v=0;
+  WHILE v < 975
+  DO
+   INSERT INTO test.mytable (f2) VALUES (CONCAT('testing data from ' , @@hostname, @@port));
+   SET v = v+1;
+ END WHILE;
+END//
+delimiter ;//
+SET SESSION sql_log_bin= 1;
+
+
+
+
+SET @old_event_scheduler= @@global.event_scheduler;
+SET GLOBAL event_scheduler=on;
+SET SESSION sql_log_bin= 0;
+ALTER EVENT event1 ENABLE;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+SET @old_event_scheduler= @@global.event_scheduler;
+SET GLOBAL event_scheduler=on;
+SET SESSION sql_log_bin= 0;
+ALTER EVENT event2 ENABLE;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO test.mytable (f2) VALUES (CONCAT('testing data from ' , @@hostname, @@port));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+ALTER EVENT event1 DISABLE;
+
+
+
+
+DROP EVENT IF EXISTS test.event1;
+SET SESSION sql_log_bin= 1;
+
+SET GLOBAL event_scheduler= @old_event_scheduler;
+SET @@GLOBAL.DEBUG= '-d,group_replication_certifier_broadcast_thread_big_period';
+SET @@global.replica_max_allowed_packet = @start_global_value_s1;
+
+
+
+
+SET SESSION sql_log_bin= 0;
+ALTER EVENT event2 DISABLE;
+
+
+
+
+DROP EVENT IF EXISTS test.event2;
+SET SESSION sql_log_bin= 1;
+
+SET GLOBAL event_scheduler= @old_event_scheduler;
+SET @@GLOBAL.DEBUG= '-d,group_replication_certifier_broadcast_thread_big_period';
+SET @@global.replica_max_allowed_packet = @start_global_value_s2;
+
+
+
+
+DROP TABLE mytable;
+
+

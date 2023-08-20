@@ -1,0 +1,83 @@
+
+
+
+
+
+
+
+
+
+let $i = $NUM_MYSQLDS;
+while($i)
+{
+  connection mysqld$i;
+  
+  call mtr.add_suppression("Creating table definition without .* column");
+  
+  dec $i;
+}
+
+
+let $i = $NUM_MYSQLDS;
+while($i)
+{
+  connection mysqld$i;
+  
+  create table t1 (a int) engine ndb;
+  dec $i;
+}
+
+
+
+
+
+
+let $i = $NUM_MYSQLDS;
+while($i)
+{
+  connection mysqld$i;
+  set GLOBAL debug="-d,ndb_simulate_upgrade_from_non_dd_version";
+  create table t1 (a int) engine ndb;
+  drop table t1;
+  dec $i;
+}
+
+
+
+
+
+
+let $mysqld_name=mysqld.1.1;
+let $param1 = 
+let $restart_parameters = restart: $param1;
+
+
+
+
+
+let $i = 1;
+while($i <= $NUM_MYSQLDS)
+{
+  connection mysqld$i;
+
+  echo Checking mysqld$i;
+
+  
+  
+
+  
+  create table t1(
+    pk int not null,
+    a varchar(37) not null
+  ) engine ndb;
+
+  insert into t1 values (1, "hello");
+
+  alter table t1 add column b int null default 24;
+  alter table t1 modify column b int not null;
+
+  select * from t1;
+  drop table t1;
+
+  inc $i;
+}

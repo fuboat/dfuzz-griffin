@@ -1,0 +1,522 @@
+
+if (!$require_case_insensitive_file_system)
+{
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $is_table = ROUTINES;
+
+
+eval SHOW TABLES FROM information_schema LIKE '$is_table';
+
+
+
+
+
+
+
+
+let $other_engine_type = InnoDB;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval DESCRIBE          information_schema.$is_table;
+
+
+eval SHOW CREATE TABLE information_schema.$is_table;
+
+eval SHOW COLUMNS FROM information_schema.$is_table;
+
+USE test;
+
+DROP PROCEDURE IF EXISTS sp_for_routines;
+DROP FUNCTION  IF EXISTS function_for_routines;
+
+CREATE PROCEDURE sp_for_routines()      SELECT 'db_datadict';
+CREATE FUNCTION function_for_routines() RETURNS INT RETURN 0;
+
+
+
+
+
+
+
+SELECT specific_name,routine_catalog,routine_schema,routine_name,routine_type,
+       routine_body,external_name,external_language,parameter_style,sql_path
+FROM information_schema.routines
+WHERE routine_schema = 'test' AND
+   (routine_catalog   IS NOT NULL OR external_name   IS NOT NULL
+   OR external_language IS NOT NULL OR sql_path        IS NOT NULL
+   OR routine_body      <> 'SQL'    OR parameter_style <> 'SQL'
+   OR specific_name     <> routine_name);
+
+DROP PROCEDURE sp_for_routines;
+DROP FUNCTION  function_for_routines;
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+DROP DATABASE IF EXISTS db_datadict_2;
+
+
+CREATE DATABASE db_datadict charset latin1;
+USE db_datadict;
+
+eval
+CREATE TABLE res_6_408002_1(f1 CHAR(3), f2 TEXT(25), f3 DATE, f4 INT)
+ENGINE = $other_engine_type;
+INSERT INTO res_6_408002_1(f1, f2, f3, f4)
+VALUES('abc', 'xyz', '1989-11-09', 0815);
+
+DROP PROCEDURE IF EXISTS sp_6_408002_1;
+
+delimiter //;
+CREATE PROCEDURE sp_6_408002_1()
+BEGIN
+   SELECT * FROM db_datadict.res_6_408002_1;
+END//
+delimiter ;//
+
+CREATE DATABASE db_datadict_2 charset latin1;
+USE db_datadict_2;
+
+eval
+CREATE TABLE res_6_408002_2(f1 CHAR(3), f2 TEXT(25), f3 DATE, f4 INT)
+ENGINE = $other_engine_type;
+INSERT INTO res_6_408002_2(f1, f2, f3, f4)
+VALUES('abc', 'xyz', '1990-10-03', 4711);
+
+DROP PROCEDURE IF EXISTS sp_6_408002_2;
+
+delimiter //;
+CREATE PROCEDURE sp_6_408002_2()
+BEGIN
+   SELECT * FROM db_datadict_2.res_6_408002_2;
+END//
+delimiter ;//
+
+
+DROP   USER 'testuser1'@'localhost';
+CREATE USER 'testuser1'@'localhost';
+
+DROP   USER 'testuser2'@'localhost';
+CREATE USER 'testuser2'@'localhost';
+
+DROP   USER 'testuser3'@'localhost';
+CREATE USER 'testuser3'@'localhost';
+
+
+GRANT SELECT  ON db_datadict_2.* TO 'testuser1'@'localhost';
+GRANT EXECUTE ON db_datadict_2.* TO 'testuser1'@'localhost';
+
+GRANT EXECUTE ON db_datadict.*   TO 'testuser1'@'localhost';
+GRANT SELECT  ON db_datadict.*   TO 'testuser2'@'localhost';
+
+GRANT EXECUTE ON PROCEDURE db_datadict_2.sp_6_408002_2
+TO 'testuser2'@'localhost';
+GRANT EXECUTE ON db_datadict_2.* TO 'testuser2'@'localhost';
+FLUSH PRIVILEGES;
+
+
+
+connect (testuser1, localhost, testuser1, , db_datadict);
+
+SELECT * FROM information_schema.routines where routine_schema like 'db_datadict%';
+
+
+
+connect (testuser2, localhost, testuser2, , db_datadict);
+
+SELECT * FROM information_schema.routines where routine_schema like 'db_datadict%';
+
+
+
+connect (testuser3, localhost, testuser3, , test);
+
+SELECT * FROM information_schema.routines where routine_schema like 'db_datadict%';
+
+
+
+connection default;
+disconnect testuser1;
+disconnect testuser2;
+disconnect testuser3;
+
+DROP USER 'testuser1'@'localhost';
+DROP USER 'testuser2'@'localhost';
+DROP USER 'testuser3'@'localhost';
+
+USE test;
+DROP DATABASE db_datadict;
+DROP DATABASE db_datadict_2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+
+CREATE DATABASE db_datadict charset latin1;
+
+SELECT * FROM information_schema.routines WHERE routine_schema = 'db_datadict';
+USE db_datadict;
+CREATE PROCEDURE sp_for_routines()      SELECT 'db_datadict';
+CREATE FUNCTION function_for_routines() RETURNS INT RETURN 0;
+
+
+SELECT * FROM information_schema.routines WHERE routine_schema = 'db_datadict'
+ORDER BY routine_name;
+
+
+ALTER PROCEDURE sp_for_routines SQL SECURITY INVOKER;
+ALTER FUNCTION function_for_routines COMMENT 'updated comments';
+
+
+SELECT * FROM information_schema.routines WHERE routine_schema = 'db_datadict'
+ORDER BY routine_name;
+
+
+DROP PROCEDURE sp_for_routines;
+DROP FUNCTION function_for_routines;
+SELECT * FROM information_schema.routines WHERE routine_schema = 'db_datadict';
+
+CREATE PROCEDURE sp_for_routines()      SELECT 'db_datadict';
+CREATE FUNCTION function_for_routines() RETURNS INT RETURN 0;
+
+
+SELECT * FROM information_schema.routines WHERE routine_schema = 'db_datadict'
+ORDER BY routine_name;
+
+use test;
+DROP DATABASE db_datadict;
+SELECT * FROM information_schema.routines WHERE routine_schema = 'db_datadict';
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+
+CREATE DATABASE db_datadict charset latin1;
+USE db_datadict;
+
+
+eval
+CREATE TABLE db_datadict.res_6_408004_1
+       (f1 LONGTEXT , f2 MEDIUMINT , f3 LONGBLOB , f4 REAL , f5 YEAR)
+ENGINE = $other_engine_type;
+INSERT INTO db_datadict.res_6_408004_1
+VALUES ('abc', 98765 , 99999999 , 98765, 10);
+
+
+eval
+CREATE TABLE db_datadict.res_6_408004_2
+       (f1 LONGTEXT , f2 MEDIUMINT , f3 LONGBLOB , f4 REAL , f5 YEAR)
+ENGINE = $other_engine_type;
+INSERT INTO db_datadict.res_6_408004_2
+VALUES ('abc', 98765 , 99999999 , 98765, 10);
+
+
+
+
+delimiter //;
+CREATE PROCEDURE sp_6_408004 ()
+BEGIN
+   DECLARE done INTEGER DEFAULt 0;
+   DECLARE variable_number_1 LONGTEXT;
+   DECLARE variable_number_2 MEDIUMINT;
+   DECLARE variable_number_3 LONGBLOB;
+   DECLARE variable_number_4 REAL;
+   DECLARE variable_number_5 YEAR;
+   DECLARE cursor_number_1 CURSOR FOR SELECT * FROM res_6_408004_1 LIMIT 0, 10;
+   DECLARE cursor_number_2 CURSOR FOR SELECT * FROM res_6_408004_1 LIMIT 0, 10;
+   DECLARE cursor_number_3 CURSOR FOR SELECT * FROM res_6_408004_1 LIMIT 0, 10;
+   DECLARE cursor_number_4 CURSOR FOR SELECT * FROM res_6_408004_1 LIMIT 0, 10;
+   DECLARE cursor_number_5 CURSOR FOR SELECT * FROM res_6_408004_1 LIMIT 0, 10;
+   DECLARE CONTINUE HANDLER FOR SQLSTATE '02000' SET done = 1;
+   BEGIN
+      OPEN cursor_number_1;
+      WHILE done <> 1 DO
+         FETCH cursor_number_1
+         INTO variable_number_1, variable_number_2, variable_number_3,
+              variable_number_4, variable_number_5;
+         IF done <> 0 THEN
+            INSERT INTO res_6_408004_2
+            VALUES (variable_number_1, variable_number_2, variable_number_3,
+                    variable_number_4, variable_number_5);
+         END IF;
+      END WHILE;
+      BEGIN
+         BEGIN
+            SET done = 0;
+            OPEN cursor_number_2;
+            WHILE done <> 1 DO
+               FETCH cursor_number_2
+               INTO variable_number_1, variable_number_2, variable_number_3,
+                    variable_number_4, variable_number_5;
+               IF done <> 0 THEN
+                  INSERT INTO res_6_408004_2
+                  VALUES(variable_number_1, variable_number_2, variable_number_3,
+                         variable_number_4, variable_number_5);
+               END IF;
+            END WHILE;
+         END;
+         SET done = 0;
+         OPEN cursor_number_3;
+         WHILE done <> 1 DO
+            FETCH cursor_number_3
+            INTO variable_number_1, variable_number_2, variable_number_3,
+                 variable_number_4, variable_number_5;
+            IF done <> 0 THEN
+               INSERT INTO res_6_408004_2
+               VALUES(variable_number_1, variable_number_2, variable_number_3,
+                      variable_number_4, variable_number_5);
+            END IF;
+         END WHILE;
+      END;
+   END;
+   BEGIN
+      SET done = 0;
+      OPEN cursor_number_4;
+      WHILE done <> 1 DO
+         FETCH cursor_number_4
+         INTO variable_number_1, variable_number_2, variable_number_3,
+              variable_number_4, variable_number_5;
+         IF done <> 0 THEN
+            INSERT INTO res_6_408004_2
+            VALUES (variable_number_1, variable_number_2, variable_number_3,
+                    variable_number_4, variable_number_5);
+         END IF;
+      END WHILE;
+   END;
+   BEGIN
+      SET @a='test row';
+      SELECT @a;
+      SELECT @a;
+      SELECT @a;
+   END;
+   BEGIN
+      SET done = 0;
+      OPEN cursor_number_5;
+      WHILE done <> 1 DO
+         FETCH cursor_number_5
+         INTO variable_number_1, variable_number_2, variable_number_3,
+              variable_number_4, variable_number_5;
+         IF done <> 0 THEN
+            INSERT INTO res_6_408004_2
+            VALUES (variable_number_1, variable_number_2, variable_number_3,
+                    variable_number_4, variable_number_5);
+         END IF;
+      END WHILE;
+   END;
+   BEGIN
+      SET @a='test row';
+      SELECT @a;
+      SELECT @a;
+      SELECT @a;
+   END;
+END//
+delimiter ;//
+
+CALL db_datadict.sp_6_408004 ();
+SELECT * FROM db_datadict.res_6_408004_2;
+
+
+
+SELECT *, LENGTH(routine_definition) FROM information_schema.routines
+WHERE routine_schema = 'db_datadict';
+
+
+
+DROP DATABASE db_datadict;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db_datadict;
+
+CREATE DATABASE db_datadict charset latin1;
+USE db_datadict;
+CREATE PROCEDURE sp_for_routines() SELECT 'db_datadict';
+USE test;
+
+
+
+
+
+let $my_error_message =
+
+
+
+
+;
+
+
+INSERT INTO information_schema.routines (routine_name, routine_type )
+VALUES ('p2', 'procedure');
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+UPDATE information_schema.routines SET routine_name = 'p2'
+WHERE routine_body = 'sql';
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+DELETE FROM information_schema.routines ;
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+TRUNCATE information_schema.routines ;
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+CREATE INDEX i7 ON information_schema.routines (routine_name);
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+ALTER TABLE information_schema.routines  ADD f1 INT;
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+ALTER TABLE information_schema.routines  DISCARD TABLESPACE;
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+DROP TABLE information_schema.routines ;
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+ALTER TABLE information_schema.routines RENAME db_datadict.routines;
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+ALTER TABLE information_schema.routines RENAME information_schema.xroutines;
+if (!$mysql_errno)
+{
+   
+   exit;
+}
+
+
+
+DROP DATABASE db_datadict;
+

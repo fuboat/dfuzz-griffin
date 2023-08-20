@@ -1,0 +1,522 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @group_replication_flow_control_mode_save= @@GLOBAL.group_replication_flow_control_mode;
+SET @group_replication_flow_control_certifier_threshold_save= @@GLOBAL.group_replication_flow_control_certifier_threshold;
+SET @group_replication_flow_control_applier_threshold_save= @@GLOBAL.group_replication_flow_control_applier_threshold;
+
+SET @group_replication_flow_control_min_quota_save= @@GLOBAL.group_replication_flow_control_min_quota;
+SET @group_replication_flow_control_min_recovery_quota_save= @@GLOBAL.group_replication_flow_control_min_recovery_quota;
+SET @group_replication_flow_control_max_quota_save= @@GLOBAL.group_replication_flow_control_max_quota;
+SET @group_replication_flow_control_member_quota_percent_save= @@GLOBAL.group_replication_flow_control_member_quota_percent;
+SET @group_replication_flow_control_period_save= @@GLOBAL.group_replication_flow_control_period;
+SET @group_replication_flow_control_hold_percent_save= @@GLOBAL.group_replication_flow_control_hold_percent;
+SET @group_replication_flow_control_release_percent_save= @@GLOBAL.group_replication_flow_control_release_percent;
+
+SET @debug_saved= @@GLOBAL.DEBUG;
+SET @@GLOBAL.DEBUG= 'd,flow_control_simulate_delayed_members';
+
+set session sql_log_bin=0;
+CALL mtr.add_suppression("group_replication_flow_control_min_quota cannot be larger than group_replication_flow_control_max_quota");
+CALL mtr.add_suppression("group_replication_flow_control_min_recovery_quota cannot be larger than group_replication_flow_control_max_quota");
+CALL mtr.add_suppression("group_replication_flow_control_max_quota cannot be smaller than group_replication_flow_control_min_quota or group_replication_flow_control_min_recovery_quota");
+set session sql_log_bin=1;
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_mode= "";
+
+
+SET GLOBAL group_replication_flow_control_mode= "XXX";
+
+
+SET GLOBAL group_replication_flow_control_mode= -1;
+
+
+SET GLOBAL group_replication_flow_control_mode= 2;
+
+
+SET GLOBAL group_replication_flow_control_mode= DISABLED;
+
+
+
+
+SET GLOBAL group_replication_flow_control_mode= QUOTA;
+
+
+
+
+SET GLOBAL group_replication_flow_control_mode= 0;
+
+
+
+
+SET GLOBAL group_replication_flow_control_mode= 1;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_certifier_threshold= "";
+
+
+SET GLOBAL group_replication_flow_control_certifier_threshold= -1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_certifier_threshold= 2147483648;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_certifier_threshold= 1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_certifier_threshold= 2147483647;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_applier_threshold= "";
+
+
+SET GLOBAL group_replication_flow_control_applier_threshold= -1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_applier_threshold= 2147483648;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_applier_threshold= 1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_applier_threshold= 2147483647;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_quota= "";
+
+
+SET GLOBAL group_replication_flow_control_min_quota= -1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_quota= 2147483648;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_quota= 1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_quota= 2147483647;
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_quota= 0;
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_recovery_quota= "";
+
+
+SET GLOBAL group_replication_flow_control_min_recovery_quota= -1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_recovery_quota= 2147483648;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_recovery_quota= 1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_recovery_quota= 2147483647;
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_recovery_quota= 0;
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_max_quota= "";
+
+
+SET GLOBAL group_replication_flow_control_max_quota= -1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_max_quota= 2147483648;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_max_quota= 1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_max_quota= 2147483647;
+
+
+
+
+SET GLOBAL group_replication_flow_control_max_quota= 0;
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_member_quota_percent= "";
+
+
+SET GLOBAL group_replication_flow_control_member_quota_percent= -1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_member_quota_percent= 101;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_member_quota_percent= 1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_member_quota_percent= 100;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_period= "";
+
+
+SET GLOBAL group_replication_flow_control_period= 0;
+
+
+
+
+SET GLOBAL group_replication_flow_control_period= 61;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_period= 1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_period= 60;
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_hold_percent= "";
+
+
+SET GLOBAL group_replication_flow_control_hold_percent= -1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_hold_percent= 101;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_hold_percent= 1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_hold_percent= 100;
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_release_percent= "";
+
+
+SET GLOBAL group_replication_flow_control_release_percent= -1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_release_percent= 1001;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_release_percent= 1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_release_percent= 1000;
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_recovery_quota= 10;
+SET GLOBAL group_replication_flow_control_min_quota= 10;
+SET GLOBAL group_replication_flow_control_max_quota= 100;
+
+
+SET GLOBAL group_replication_flow_control_min_quota= 1000;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_recovery_quota= 1000;
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_max_quota= 1;
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_recovery_quota= 0;
+SET GLOBAL group_replication_flow_control_min_quota= 0;
+SET GLOBAL group_replication_flow_control_max_quota= 0;
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_mode= DISABLED;
+
+
+
+
+SET GLOBAL group_replication_flow_control_mode= QUOTA;
+
+
+
+
+SET GLOBAL group_replication_flow_control_certifier_threshold= 1000;
+
+
+
+
+SET GLOBAL group_replication_flow_control_applier_threshold= 1000;
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_quota= 1000;
+
+
+
+
+SET GLOBAL group_replication_flow_control_min_recovery_quota= 1000;
+
+
+
+
+SET GLOBAL group_replication_flow_control_max_quota= 2000;
+
+
+
+
+SET GLOBAL group_replication_flow_control_member_quota_percent= 50;
+
+
+
+
+SET GLOBAL group_replication_flow_control_period= 10;
+
+
+
+
+SET GLOBAL group_replication_flow_control_hold_percent= 15;
+
+
+
+
+SET GLOBAL group_replication_flow_control_release_percent= 150;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+CALL mtr.add_suppression("group_replication_flow_control_min_quota cannot be larger than group_replication_flow_control_max_quota");
+CALL mtr.add_suppression("group_replication_flow_control_min_recovery_quota cannot be larger than group_replication_flow_control_max_quota");
+CALL mtr.add_suppression("group_replication_flow_control_max_quota cannot be smaller than group_replication_flow_control_min_quota or group_replication_flow_control_min_recovery_quota");
+set session sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_flow_control_mode= @group_replication_flow_control_mode_save;
+SET GLOBAL group_replication_flow_control_certifier_threshold= @group_replication_flow_control_certifier_threshold_save;
+SET GLOBAL group_replication_flow_control_applier_threshold= @group_replication_flow_control_applier_threshold_save;
+
+SET GLOBAL group_replication_flow_control_min_quota=@group_replication_flow_control_min_quota_save;
+SET GLOBAL group_replication_flow_control_min_recovery_quota=@group_replication_flow_control_min_recovery_quota_save;
+SET GLOBAL group_replication_flow_control_max_quota=@group_replication_flow_control_max_quota_save;
+SET GLOBAL group_replication_flow_control_member_quota_percent=@group_replication_flow_control_member_quota_percent_save;
+SET GLOBAL group_replication_flow_control_period=@group_replication_flow_control_period_save;
+SET GLOBAL group_replication_flow_control_hold_percent=@group_replication_flow_control_hold_percent_save;
+SET GLOBAL group_replication_flow_control_release_percent=@group_replication_flow_control_release_percent_save;
+
+SET @@GLOBAL.DEBUG= @debug_saved;
+
+
+
+

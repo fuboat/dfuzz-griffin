@@ -1,0 +1,130 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.original_server_version;
+
+
+
+
+
+
+
+SHOW VARIABLES LIKE 'original_server_version';
+
+
+
+SET @@GLOBAL.original_server_version = 123456;
+
+SET @@SESSION.original_server_version = 123456;
+
+
+
+
+
+
+
+
+
+SET @@SESSION.original_server_version = -123456;
+
+
+
+
+
+
+SET @@SESSION.original_server_version = 0;
+
+
+
+
+
+
+SET @@SESSION.original_server_version = 123456789012345678901;
+
+
+
+
+
+
+SET @@SESSION.original_server_version = 'xyz';
+
+
+
+
+
+
+SET @@SESSION.original_server_version = xyz;
+
+
+
+
+
+
+SET @@SESSION.original_server_version = 36028797018963969;
+
+
+
+
+
+
+SET @@SESSION.original_server_version = 18446744073709551615;
+
+
+
+
+
+
+
+SET @@SESSION.original_server_version = 18446744073709551616;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER nosuper;
+connect (conn_nosuper,localhost,nosuper,,);
+
+SET SESSION original_server_version = 0;
+
+
+DROP USER nosuper;

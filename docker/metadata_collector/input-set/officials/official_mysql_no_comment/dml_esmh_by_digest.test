@@ -1,0 +1,38 @@
+
+
+
+select * from performance_schema.events_statements_histogram_by_digest
+  where digest like 'XXYYZZ%' limit 1;
+
+select * from performance_schema.events_statements_histogram_by_digest
+  where digest='XXYYZZ';
+
+
+
+insert into performance_schema.events_statements_histogram_by_digest
+  set digest='XXYYZZ', count_star=1, sum_timer_wait=2, min_timer_wait=3,
+  avg_timer_wait=4, max_timer_wait=5;
+
+
+update performance_schema.events_statements_histogram_by_digest
+  set count_star=12;
+
+
+update performance_schema.events_statements_histogram_by_digest
+  set count_star=12 where digest like "XXYYZZ";
+
+
+delete from performance_schema.events_statements_histogram_by_digest
+  where count_star=1;
+
+
+delete from performance_schema.events_statements_histogram_by_digest;
+
+
+LOCK TABLES performance_schema.events_statements_histogram_by_digest READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.events_statements_histogram_by_digest WRITE;
+UNLOCK TABLES;
+

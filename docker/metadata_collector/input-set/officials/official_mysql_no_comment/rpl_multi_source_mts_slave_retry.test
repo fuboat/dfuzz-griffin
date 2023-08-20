@@ -1,0 +1,106 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1( a int unique);
+
+
+
+
+
+
+
+
+
+
+
+
+SET @saved_innodb_lock_wait_timeout = @@GLOBAL.innodb_lock_wait_timeout;
+SET @saved_replica_transaction_retries = @@GLOBAL.replica_transaction_retries;
+
+
+
+
+SET GLOBAL replica_transaction_retries=10;
+SET GLOBAL innodb_lock_wait_timeout=2;
+
+
+
+
+
+
+
+BEGIN;
+INSERT INTO t1 VALUES(1);
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(1);
+
+
+
+
+
+
+
+
+
+
+
+
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+SELECT * FROM t1;
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+SET GLOBAL innodb_lock_wait_timeout = @saved_innodb_lock_wait_timeout;
+SET GLOBAL replica_transaction_retries = @saved_replica_transaction_retries;
+
+
+

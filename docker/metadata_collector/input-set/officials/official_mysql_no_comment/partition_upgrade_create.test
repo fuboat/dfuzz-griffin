@@ -1,0 +1,250 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($IS_FIXED_PATH)
+{
+  
+}
+
+if (!$IS_FIXED_PATH)
+{
+  
+}
+
+
+select case when @@version like "5.7.27%" then '5727'
+            when @@version like "8.0.13%" then '8013'
+            when @@version like "8.0.15%" then '8015'
+            when @@version like "8.0.17%" then '8017'
+            when @@version like "8.0.19%" then '8019'
+            else 'none' end as VERSION into @current_server_version;
+
+
+
+
+
+
+
+if ($IS_57)
+{
+  
+  
+}
+
+
+
+if ($HAVE_PLATFORM_LCTN_EXTN) {
+
+  
+
+  if (`select convert(@@version_compile_os using latin1) IN ("Win32","Win64","Windows") = 1`)
+  {
+    
+  }
+
+  if (`select convert(@@version_compile_os using latin1) IN ("Linux") = 1`)
+  {
+    
+  }
+
+  if (`select convert(@@version_compile_os using latin1) RLIKE '^(osx|macos)' = 1`)
+  {
+    
+  }
+
+  
+}
+
+
+
+
+if (!$NO_EXT_PATH)
+{
+  if (!$IS_57)
+  {
+    
+    
+    
+
+    
+  }
+
+  if ($IS_57)
+  {
+  
+  
+  
+
+  
+  
+  }
+}
+
+
+
+
+
+
+
+
+
+
+if (!$NO_EXPORT)
+{
+  
+  
+
+  
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+if ($IS_57)
+{
+  
+}
+
+
+
+
+
+
+
+
+if (!$NO_EXPORT)
+{
+  
+  
+  
+  
+  
+  
+}
+
+if (!$NO_EXT_PATH) {
+  
+
+  if ($IS_FIXED_PATH)
+  {
+    
+    
+    
+  }
+
+  if (!$IS_FIXED_PATH)
+  {
+    
+    
+    
+    
+    
+  }
+}
+
+
+let $restart_parameters =;
+
+
+
+
+
+
+if (!$NO_EXPORT)
+{
+  if ($IS_57)
+  {
+    
+  }
+
+  if (!$IS_57)
+  {
+    
+  }
+}
+
+if (!$NO_EXT_PATH)
+{
+  if ($IS_57)
+  {
+    
+    
+
+    if (!$IS_ABSOLUTE_PATH)
+    {
+      
+    }
+  }
+
+  if (!$IS_57)
+  {
+    
+
+    if (!$IS_FIXED_PATH)
+    {
+      
+    }
+  }
+}
+
+
+
+
+call mtr.add_suppression("\\[Warning\\].* The datafile '.*' for tablespace .* is in an unprotected location. This file cannot be recovered after a crash until this location is added to innodb_directories");
+

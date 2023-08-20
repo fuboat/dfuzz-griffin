@@ -1,0 +1,260 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t_system (c1 INT);
+INSERT INTO t_system VALUES (1), (2);
+
+
+CALL mtr.add_suppression(".*you need .at least one of. the SUPER.* SYSTEM_VARIABLES_ADMIN.*");
+CALL mtr.add_suppression(".*The slave coordinator and worker threads are stopped.*");
+
+
+
+GRANT REPLICATION_APPLIER, CREATE, INSERT, DROP ON *.* TO 'u1'@'localhost';
+SHOW GRANTS FOR 'u1'@'localhost';
+
+
+START SLAVE;
+
+
+
+
+STOP SLAVE;
+
+
+GRANT SYSTEM_VARIABLES_ADMIN ON *.* TO 'u1'@'localhost';
+SHOW GRANTS FOR 'u1'@'localhost';
+
+
+START SLAVE;
+
+
+
+
+
+
+
+STOP SLAVE;
+REVOKE SYSTEM_VARIABLES_ADMIN ON *.* FROM 'u1'@'localhost';
+
+
+
+
+
+
+
+
+
+CREATE TABLE t_super (c1 INT);
+INSERT INTO t_super VALUES (1), (2);
+
+
+
+
+
+
+SHOW GRANTS FOR 'u1'@'localhost';
+
+
+START SLAVE;
+
+
+
+
+STOP SLAVE;
+
+
+GRANT SUPER ON *.* TO 'u1'@'localhost';
+SHOW GRANTS FOR 'u1'@'localhost';
+
+
+START SLAVE;
+
+
+
+
+
+
+
+STOP SLAVE;
+REVOKE SUPER ON *.* FROM 'u1'@'localhost';
+
+
+
+
+
+
+
+
+
+CREATE TABLE t_session (c1 INT);
+INSERT INTO t_session VALUES (1), (2);
+
+
+
+
+
+SHOW GRANTS FOR 'u1'@'localhost';
+
+
+START SLAVE;
+
+
+
+
+STOP SLAVE;
+
+
+GRANT SESSION_VARIABLES_ADMIN ON *.* TO 'u1'@'localhost';
+SHOW GRANTS FOR 'u1'@'localhost';
+
+
+START SLAVE;
+
+
+
+
+
+
+
+STOP SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+
+SET default_table_encryption = 1;
+CREATE DATABASE new_db;
+
+
+
+
+REVOKE SUPER, SYSTEM_VARIABLES_ADMIN, TABLE_ENCRYPTION_ADMIN ON *.* FROM 'u1'@'localhost';
+
+
+START SLAVE;
+
+
+
+
+
+STOP SLAVE;
+GRANT SYSTEM_VARIABLES_ADMIN, TABLE_ENCRYPTION_ADMIN ON *.* TO 'u1'@'localhost';
+SHOW GRANTS FOR 'u1'@'localhost';
+
+
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t_system;
+DROP TABLE t_super;
+DROP TABLE t_session;
+DROP DATABASE new_db;
+
+
+

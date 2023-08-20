@@ -1,0 +1,95 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($iteration_count < $iterations_expected)
+{
+  
+  
+
+  if (!$include_silent)
+  {
+    
+  }
+
+  
+}
+
+
+
+
+
+
+
+  use strict;
+  my $file= $ENV{'_GP_GREP_FILE'} or die "grep_file is not set";
+  my $iterations_expected= $ENV{'_ITERATIONS_EXPECTED'} or die "iterations_expected not set";
+  open(FILE, "$file") or die("Unable to open $file: $!\n");
+
+  my $pattern= 'Group membership changed to';
+  my @view_id;
+  my $count= 0;
+  my $count_occurence= 0;
+
+  while(<FILE>)
+  {
+    my $line = $_;
+    if ($line =~ /CURRENT_TEST: /)
+    {
+      @view_id = ();
+      $count= 0;
+      $count_occurence= 0;
+    }
+    if ($line =~ /$pattern/)
+    {
+      my $result = index($line, $pattern);
+      my $first = substr($line, $result+length($pattern));
+      push(@view_id, $first);
+      $count_occurence++;
+    }
+  }
+
+  if ($count_occurence != $iterations_expected)
+  {
+    die("Failed to generate the specified number of view_id's: expected: $iterations_expected, observed: $count_occurence \n");
+  }
+
+  my @B = sort @view_id;
+  my $previous = pop @B;
+
+  foreach my $value (@B)
+  {
+    if ($previous eq $value)
+    {
+      $count++;
+    }
+    $previous = $value;
+  }
+  print $count ? "View_id repeated.\n" : "View_id not repeated.\n";
+  close (FILE) or die "Error closing $file: $!";
+EOF
+
+

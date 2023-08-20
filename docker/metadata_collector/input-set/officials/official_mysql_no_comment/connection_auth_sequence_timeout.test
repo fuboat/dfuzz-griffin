@@ -1,0 +1,72 @@
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Maximum number of authentication attempts reached");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+newsession seq	-;
+callmacro Verify_its_xprotocol_connection;
+callmacro Enable_ssl_on_xprotocol_and_transmision_layer;
+
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_native	native	test	sha256_memory;
+
+peerdisc 30000 30000;
+
+
+
+
+
+newsession seq	-;
+
+callmacro Verify_its_xprotocol_connection;
+expecterror ER_ACCESS_DENIED_ERROR;
+login xuser_native	native	test	sha256_memory;
+
+peerdisc 30000 30000;
+EOF
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_connect_timeout = 15;
+exec $MYSQLXTEST 
+
+
+
+
+
+
+
+SET GLOBAL mysqlx_connect_timeout = DEFAULT;

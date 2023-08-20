@@ -1,0 +1,15 @@
+
+
+
+
+
+
+CREATE TABLE t1 ( f1 longblob ) engine=innodb row_format=compressed;
+
+
+
+
+eval insert into t1 values (load_file('$MYSQLTEST_VARDIR/std_data/lob/earth215kb.jpg'));
+
+drop table t1;
+

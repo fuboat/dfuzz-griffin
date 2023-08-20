@@ -1,0 +1,36 @@
+
+
+
+
+
+
+
+
+
+
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"coll","options":{"validation":{}}}
+	ER_SUCCESS;
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"coll1","options":{"validation":{"level":"off"}}}
+	ER_SUCCESS;
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"coll2","options":{"validation":{"schema":{}}}}
+	ER_SUCCESS;
+
+callmacro Admin_stmt
+	create_collection	{"schema":"xtest","name":"coll3","options":{"validation":{"foo":"bar"}}}
+	ER_X_CMD_INVALID_ARGUMENT;
+
+EOF
+
+CREATE SCHEMA xtest DEFAULT CHARSET 'UTF8MB4';
+
+exec $MYSQLXTEST -ux_root 
+  
+
+
+

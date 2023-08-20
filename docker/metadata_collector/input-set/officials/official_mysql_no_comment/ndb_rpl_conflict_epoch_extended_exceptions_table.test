@@ -1,0 +1,377 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+let $SLAVE_SERVER_ID= `select @@server_id`;
+echo SLAVE_SERVER_ID: $SLAVE_SERVER_ID;
+
+
+
+
+START SLAVE;
+let $MASTER_SERVER_ID= `select @@server_id`;
+echo MASTER_SERVER_ID: $MASTER_SERVER_ID;
+
+
+
+
+
+
+drop table if exists mysql.ndb_replication;
+CREATE TABLE mysql.ndb_replication
+  (db VARBINARY(63),
+   table_name VARBINARY(63),
+   server_id INT UNSIGNED,
+   binlog_type INT UNSIGNED,
+   conflict_fn VARBINARY(128),
+   PRIMARY KEY USING HASH (db,table_name,server_id))
+  ENGINE=NDB PARTITION BY KEY(db,table_name);
+
+
+
+
+eval replace into mysql.ndb_replication values
+  ("test", "t1", $SLAVE_SERVER_ID, 7, NULL),
+  ("test", "t1", $MASTER_SERVER_ID, 7, "NDB\$EPOCH()"),
+  ("test", "t2", $SLAVE_SERVER_ID, 7, NULL),
+  ("test", "t2", $MASTER_SERVER_ID, 7, "NDB\$EPOCH_TRANS()");
+
+
+
+
+call mtr.add_suppression("NDB Slave: exceptions table .* has wrong definition .*");
+call mtr.add_suppression("Exceptions table *");
+
+
+
+create table test.t1$EX
+ (SERVER_ID             int unsigned,
+  NDB$MASTER_SERVER_ID  int unsigned,
+  NDB$MASTER_EPOCH      bigint unsigned,
+  NDB$COUNT             int unsigned,
+  a                     int not null,
+  NDB$OP_TYPE           ENUM('WRITE_ROW','UPDATE_ROW', 'DELETE_ROW') NOT NULL,
+  NDB$CFT_CAUSE         ENUM('ROW_DOES_NOT_EXIST','ROW_ALREADY_EXISTS','DATA_IN_CONFLICT','TRANS_IN_CONFLICT') NOT NULL,
+  primary key(SERVER_ID, NDB$MASTER_SERVER_ID, NDB$MASTER_EPOCH, NDB$COUNT))
+ENGINE=NDB;
+
+create table test.t1 (
+  a int not null,
+  b int not null,
+  c varchar(2000),
+  primary key (a,b)) engine=ndb;
+
+
+
+
+
+
+
+drop table test.t1$EX, test.t1;
+
+
+
+create table test.t1$EX
+ (NDB$SERVER_ID         int unsigned,
+  NDB$MASTER_SERVER_ID  int unsigned,
+  NDB$MASTER_EPOCH      bigint unsigned,
+  NDB$COUNT             int unsigned,
+  a$old                 int,
+  a$new                 int,
+  NDB$OP_TYPE           ENUM('WRITE_ROW','UPDATE_ROW', 'DELETE_ROW') NOT NULL,
+  NDB$CFT_CAUSE         ENUM('ROW_DOES_NOT_EXIST','ROW_ALREADY_EXISTS','DATA_IN_CONFLICT','TRANS_IN_CONFLICT') NOT NULL,
+  primary key(NDB$SERVER_ID, NDB$MASTER_SERVER_ID, NDB$MASTER_EPOCH, NDB$COUNT))
+ENGINE=NDB;
+
+create table test.t1 (
+  a int not null,
+  b int not null,
+  c varchar(2000),
+  primary key (a,b)) engine=ndb;
+
+
+
+
+
+
+
+drop table test.t1$EX, test.t1;
+
+
+
+create table test.t1$EX
+ (NDB$SERVER_ID         int unsigned,
+  NDB$MASTER_SERVER_ID  int unsigned,
+  NDB$MASTER_EPOCH      bigint unsigned,
+  NDB$COUNT             int unsigned,
+  c$old                 varchar(2000) not null,
+  c$new                 varchar(2000) not null,
+  NDB$OP_TYPE           ENUM('WRITE_ROW','UPDATE_ROW', 'DELETE_ROW') NOT NULL,
+  NDB$CFT_CAUSE         ENUM('ROW_DOES_NOT_EXIST','ROW_ALREADY_EXISTS','DATA_IN_CONFLICT','TRANS_IN_CONFLICT') NOT NULL,
+  primary key(NDB$SERVER_ID, NDB$MASTER_SERVER_ID, NDB$MASTER_EPOCH, NDB$COUNT))
+ENGINE=NDB CHARACTER SET latin1;
+
+create table test.t1 (
+  a int not null,
+  b int not null,
+  c varchar(2000),
+  primary key (a,b)) engine=ndb CHARACTER SET latin1;
+
+
+
+
+
+
+
+drop table test.t1$EX, test.t1;
+
+create table test.t1$EX
+ (NDB$SERVER_ID         int unsigned,
+  NDB$MASTER_SERVER_ID  int unsigned,
+  NDB$MASTER_EPOCH      bigint unsigned,
+  NDB$COUNT             int unsigned,
+  a                     int not null,
+  NDB$OP_TYPE               ENUM('WRITE_ROW','UPDATE_ROW', 'DELETE_ROW') NOT NULL,
+  NDB$CFT_CAUSE         ENUM('ROW_DOES_NOT_EXIST','ROW_ALREADY_EXISTS','DATA_IN_CONFLICT','TRANS_IN_CONFLICT') NOT NULL,
+  primary key(NDB$SERVER_ID, NDB$MASTER_SERVER_ID, NDB$MASTER_EPOCH, NDB$COUNT))
+ENGINE=NDB;
+
+create table test.t1 (
+  a int not null,
+  b int not null,
+  c varchar(2000),
+  primary key (a,b)) engine=ndb;
+
+
+
+
+
+
+
+create table test.t2$ex
+ (ndb$server_id         int unsigned,
+  ndb$master_server_id  int unsigned,
+  ndb$master_epoch      bigint unsigned,
+  ndb$count             int unsigned,
+  d                     varchar(2000),
+  c                     int not null default 99, 
+  b                     int not null,
+  a                     int not null,
+  d$old                 varchar(2000),
+  d$new                 varchar(2000),
+  ndb$op_type           enum('write_row','update_row', 'delete_row') not null,
+  ndb$cft_cause         enum('row_does_not_exist','row_already_exists','data_in_conflict','trans_in_conflict') not null,
+  ndb$orig_transid      bigint unsigned not null,
+  e                     int,
+  primary key(ndb$server_id, ndb$master_server_id, ndb$master_epoch, ndb$count))
+engine=ndb CHARACTER SET latin1;
+
+create table test.t2 (
+  x int default 21,
+  a int not null,
+  b int not null,
+  c int,
+  d varchar(2000),
+  e int,
+  primary key(a,b)) engine=ndb CHARACTER SET latin1;
+
+
+
+
+
+
+let $1=10;
+disable_query_log;
+while ($1)
+{
+ eval insert into test.t1 values($1, $1+1, concat("Initial data ",$1));
+ eval insert into test.t2(a,b,c,d,e) values($1, $1+1, $1+2, concat("Initial data ",$1),17);
+ dec $1;
+}
+enable_query_log;
+
+
+
+
+stop slave;
+
+
+
+select * from t1 order by a;
+select * from test.t2 order by a;
+
+
+let $1=10;
+disable_query_log;
+while ($1)
+{
+ eval update test.t1 set c =  concat("Master updated data ",$1) where a = $1;
+ begin;
+  eval update test.t2 set d = concat("Master updated data ",$1) where a = $1 and b = $1+1;
+ commit;
+ dec $1;
+}
+enable_query_log;
+
+
+let $1=10;
+disable_query_log;
+while ($1)
+{
+ eval update test.t1 set c =  concat("Slave updated data ",$1) where a = $1;
+ begin;
+  eval update test.t2 set d = concat("Slave updated data ",$1) where a = $1 and b = $1+1;
+ commit;
+ dec $1;
+}
+enable_query_log;
+
+
+
+select * from test.t1 order by a;
+select * from test.t2 order by a;
+
+
+
+select * from test.t1 order by a;
+select * from test.t2 order by a;
+
+
+
+
+
+
+select * from t1 order by a;
+select * from t2 order by a;
+
+
+start slave;
+
+
+
+
+
+
+
+
+
+select * from t1 order by a;
+select * from t2 order by a;
+
+
+
+
+
+flush logs;
+
+
+select * from t1 order by a;
+select * from t2 order by a;
+
+
+select count(*) from t1$EX;
+select NDB$OP_TYPE,NDB$CFT_CAUSE from t1$EX
+order by a;
+select count(*) from t2$ex;
+select a, b, c, d, d$old, d$new, e, ndb$count > 0,ndb$op_type,ndb$cft_cause, ndb$orig_transid > 0 from t2$ex order by a;
+
+
+
+
+
+SET NAMES utf8;
+
+eval replace into mysql.ndb_replication values
+  ("test", "ｱｱｱ", $SLAVE_SERVER_ID, 7, NULL),
+  ("test", "ｱｱｱ", $MASTER_SERVER_ID, 7, "NDB\$EPOCH_TRANS()");
+
+create table test.`ｱｱｱ$ex`
+ (ndb$server_id         int unsigned,
+  ndb$master_server_id  int unsigned,
+  ndb$master_epoch      bigint unsigned,
+  ndb$count             int unsigned,
+  `ｷｷｷ`                  varchar(2000) charset utf8,
+  `ｶｶｶ`                  int not null,
+  ndb$op_type           enum('write_row','update_row', 'delete_row') not null,
+  ndb$cft_cause         enum('row_does_not_exist','row_already_exists','data_in_conflict','trans_in_conflict') not null,
+  ndb$orig_transid      bigint unsigned not null,
+  primary key(ndb$server_id, ndb$master_server_id, ndb$master_epoch, ndb$count))
+engine=ndb;
+
+create table test.`ｱｱｱ` (
+  `ｶｶｶ` int primary key,
+  `ｷｷｷ` varchar(2000) charset utf8) engine=ndb;
+
+SET NAMES latin1;
+
+
+
+
+
+SET NAMES utf8;
+drop table test.`ｱｱｱ`,test.`ｱｱｱ$ex`;
+
+
+
+
+SET NAMES utf8;
+
+eval replace into mysql.ndb_replication values
+  ("test", "ｱｱｱ", $SLAVE_SERVER_ID, 7, NULL),
+  ("test", "ｱｱｱ", $MASTER_SERVER_ID, 7, "NDB\$EPOCH_TRANS()");
+
+create table test.`ｱｱｱ$ex`
+ (ndb$server_id         int unsigned,
+  ndb$master_server_id  int unsigned,
+  ndb$master_epoch      bigint unsigned,
+  ndb$count             int unsigned,
+  `ｷｷｷ$old`              varchar(2000) charset utf8,
+  `ｷｷｷ$new`              varchar(2000) charset utf8,
+  `ｶｶｶ`                  int not null,
+  ndb$op_type           enum('write_row','update_row', 'delete_row') not null,
+  ndb$cft_cause         enum('row_does_not_exist','row_already_exists','data_in_conflict','trans_in_conflict') not null,
+  ndb$orig_transid      bigint unsigned not null,
+  primary key(ndb$server_id, ndb$master_server_id, ndb$master_epoch, ndb$count))
+engine=ndb;
+
+create table test.`ｱｱｱ` (
+  `ｶｶｶ` int primary key,
+  `ｷｷｷ` varchar(2000) charset utf8) engine=ndb;
+
+SET NAMES latin1;
+
+
+
+
+
+
+flush logs;
+
+
+
+
+drop table test.t1$EX, test.t1, test.t2$ex, test.t2;
+SET NAMES utf8;
+drop table test.`ｱｱｱ`, test.`ｱｱｱ$ex`;
+SET NAMES latin1;
+
+
+
+flush logs;
+
+
+drop table mysql.ndb_replication;
+stop slave;
+reset slave;
+
+

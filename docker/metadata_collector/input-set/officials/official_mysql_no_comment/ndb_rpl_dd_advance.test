@@ -1,0 +1,443 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE LOGFILE GROUP lg1
+ADD UNDOFILE 'undofile.dat'
+INITIAL_SIZE 16M
+UNDO_BUFFER_SIZE = 1M
+ENGINE=NDB;
+
+ALTER LOGFILE GROUP lg1
+ADD UNDOFILE 'undofile02.dat'
+INITIAL_SIZE 4M 
+ENGINE=NDB;
+
+CREATE TABLESPACE ts1
+ADD DATAFILE 'datafile.dat'
+USE LOGFILE GROUP lg1
+INITIAL_SIZE 24M
+EXTENT_SIZE 256K
+ENGINE=NDB;
+
+ALTER TABLESPACE ts1
+ADD DATAFILE 'datafile02.dat'
+INITIAL_SIZE 12M;
+
+CREATE TABLE t1
+  (c1 INT NOT NULL PRIMARY KEY, 
+   c2 INT NOT NULL, 
+   c3 INT NOT NULL)
+   TABLESPACE ts1 STORAGE DISK
+   ENGINE=NDB;
+
+
+
+let $j= 900;
+
+while ($j)
+{
+  eval INSERT INTO t1 VALUES($j,$j*2,$j+3);
+  dec $j;
+}
+
+
+
+
+SELECT * FROM t1 ORDER BY c1 LIMIT 5;
+
+
+
+connection slave;
+SELECT * FROM t1 ORDER BY c1 LIMIT 5;
+
+
+
+
+
+
+SELECT DISTINCT FILE_NAME, FILE_TYPE, TABLESPACE_NAME, LOGFILE_GROUP_NAME   
+       FROM INFORMATION_SCHEMA.FILES
+       WHERE ENGINE="ndbcluster" ORDER BY FILE_NAME;
+
+
+
+
+
+
+
+
+
+
+connection master;
+CREATE INDEX t1_i ON t1(c2, c3);
+
+CREATE UNIQUE INDEX t1_i2 ON t1(c2);
+ALTER TABLE t1 ADD c4 TIMESTAMP;
+ALTER TABLE t1 ADD c5 DOUBLE;
+ALTER TABLE t1 ADD INDEX (c5);
+
+SHOW CREATE TABLE t1;
+
+
+
+
+connection slave;
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+ALTER TABLE t1 RENAME t2;
+ALTER TABLE t2 DROP INDEX c5;
+CREATE TABLE t1(c1 INT)ENGINE=NDB;
+INSERT INTO t1 VALUES(1);
+DROP TABLE t1;
+ALTER TABLE t2 RENAME t1;
+
+
+
+
+SHOW CREATE TABLE t1;
+
+
+
+
+connection slave;
+
+SHOW CREATE TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+ALTER TABLE t1 CHANGE c1 c1 DOUBLE;
+ALTER TABLE t1 CHANGE c2 c2 DECIMAL(10,2);
+ALTER TABLE t1 DROP COLUMN c3;
+ALTER TABLE t1 CHANGE c4 c4 TEXT CHARACTER SET utf8mb4;
+ALTER TABLE t1 CHANGE c4 c4 BLOB;
+ALTER TABLE t1 CHANGE c4 c3 BLOB;
+set @b1 = 'b1';
+set @b1 = concat(@b1,@b1,@b1,@b1,@b1,@b1,@b1,@b1,@b1,@b1);
+UPDATE t1 SET c3=@b1 where c1 = 1;
+UPDATE t1 SET c3=@b1 where c1 = 2;
+ 
+
+
+
+SHOW CREATE TABLE t1;
+
+SELECT * FROM t1 ORDER BY c1 LIMIT 5;
+
+
+
+connection slave;
+
+SHOW CREATE TABLE t1;
+
+
+SELECT * FROM t1 ORDER BY c1 LIMIT 5;
+SELECT * FROM t1 where c1 = 1;
+
+connection master;
+DROP TABLE t1;
+
+connection slave;
+STOP SLAVE;
+RESET SLAVE;
+connection master;
+RESET MASTER;
+connection slave;
+START SLAVE;
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+CREATE TABLESPACE ts2
+ADD DATAFILE 'datafile03.dat'
+USE LOGFILE GROUP lg1
+INITIAL_SIZE 28M
+EXTENT_SIZE 256K
+ENGINE=NDB;
+
+ALTER TABLESPACE ts2
+ADD DATAFILE 'datafile04.dat'
+INITIAL_SIZE 18M;
+
+let engine_type=NDBCLUSTER;
+let table_space=ts2;
+let format='RBR';
+
+
+
+
+USE tpcb;
+
+
+CALL tpcb.load();
+
+
+SELECT COUNT(*) FROM account;
+
+connection slave;
+USE tpcb;
+SELECT COUNT(*) FROM account;
+
+
+
+connection master;
+let $j= 100;
+
+while ($j)
+{
+  eval CALL tpcb.trans($format);
+  dec $j;
+}
+
+
+
+
+
+
+
+
+USE tpcb;
+SELECT COUNT(*) FROM account;
+STOP SLAVE;
+RESET SLAVE;
+DROP PROCEDURE IF EXISTS tpcb.load;
+DROP PROCEDURE IF EXISTS tpcb.trans;
+DROP TABLE IF EXISTS tpcb.account;
+DROP TABLE IF EXISTS tpcb.teller;
+DROP TABLE IF EXISTS tpcb.branch;
+DROP TABLE IF EXISTS tpcb.history;
+DROP DATABASE tpcb;
+
+ALTER TABLESPACE ts1
+DROP DATAFILE 'datafile.dat';
+
+ALTER TABLESPACE ts1
+DROP DATAFILE 'datafile02.dat';
+
+DROP TABLESPACE ts1;
+
+ALTER TABLESPACE ts2
+DROP DATAFILE 'datafile03.dat';
+
+ALTER TABLESPACE ts2
+DROP DATAFILE 'datafile04.dat';
+
+DROP TABLESPACE ts2;
+
+DROP LOGFILE GROUP lg1 ENGINE=NDB;
+
+
+connection master;
+
+SELECT COUNT(*) FROM history;
+
+let $j= 100;
+
+while ($j)
+{
+  eval CALL tpcb.trans($format);
+  dec $j;
+}
+
+
+SELECT COUNT(*) FROM history;
+
+
+
+
+connection slave;
+CREATE DATABASE tpcb;
+
+
+
+
+
+
+
+
+
+SET @old_ndb_metadata_check_interval = @@global.ndb_metadata_check_interval;
+SET GLOBAL ndb_metadata_check_interval = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL ndb_metadata_check_interval = @old_ndb_metadata_check_interval;
+
+
+
+
+
+
+connection slave;
+USE tpcb;
+SELECT COUNT(*) FROM account;
+
+
+connection master;
+let $j= 100;
+
+while ($j)
+{
+  eval CALL tpcb.trans($format);
+  dec $j;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+let $j= 100;
+
+while ($j)
+{
+  eval CALL tpcb.trans($format);
+  dec $j;
+}
+
+
+
+
+connection slave;
+START SLAVE;
+
+
+
+connection master;
+
+
+USE tpcb;
+SELECT COUNT(*) FROM history;
+
+
+
+connection slave;
+USE tpcb;
+SELECT COUNT(*) FROM history;
+
+
+
+
+
+
+
+
+connection master;
+DROP PROCEDURE IF EXISTS tpcb.load;
+DROP PROCEDURE IF EXISTS tpcb.trans;
+DROP TABLE tpcb.account;
+DROP TABLE tpcb.teller;
+DROP TABLE tpcb.branch;
+DROP TABLE tpcb.history;
+DROP DATABASE tpcb;
+
+ALTER TABLESPACE ts1
+DROP DATAFILE 'datafile.dat';
+
+ALTER TABLESPACE ts1
+DROP DATAFILE 'datafile02.dat';
+
+DROP TABLESPACE ts1;
+
+ALTER TABLESPACE ts2
+DROP DATAFILE 'datafile03.dat';
+
+ALTER TABLESPACE ts2
+DROP DATAFILE 'datafile04.dat';
+
+DROP TABLESPACE ts2;
+
+DROP LOGFILE GROUP lg1 ENGINE=NDB;
+
+
+
+connection master;
+
+
+
+diff_files $MYSQLTEST_VARDIR/tmp/RPL_DD_ADV_M.sql $MYSQLTEST_VARDIR/tmp/RPL_DD_ADV_S.sql;
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,692 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $messages =
+.*InnoDB redo logging is disabled.* All data could be lost in case of a server crash.*
+;
+
+
+
+
+
+
+
+SET GLOBAL SUPER_READ_ONLY = ON;
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE m1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=Memory;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM m1;
+
+
+
+INSERT INTO m1 values(1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.binlog_format = STATEMENT;
+
+
+
+SET SESSION BINLOG_FORMAT = STATEMENT;
+CREATE TEMPORARY TABLE t2(i INT);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.binlog_format = STATEMENT;
+
+
+
+CREATE TEMPORARY TABLE t3(i INT);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE aux_table_to_sync (a INT);
+DROP TABLE aux_table_to_sync;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@global.super_read_only = 0;
+SET @@session.binlog_format = STATEMENT;
+CREATE TEMPORARY TABLE t1 (a INT);
+
+
+
+
+
+
+SET @@global.super_read_only = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL SUPER_READ_ONLY = ON;
+
+
+
+SET @@global.binlog_encryption = ON;
+
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+
+ALTER INSTANCE ROTATE BINLOG MASTER KEY;
+
+ALTER INSTANCE RELOAD TLS;
+
+
+
+
+
+
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+
+
+
+
+
+FLUSH LOGS;
+
+
+
+FLUSH BINARY LOGS;
+
+
+
+FLUSH TABLES;
+
+
+
+FLUSH TABLES t1;
+
+
+
+FLUSH ENGINE LOGS;
+
+
+
+FLUSH ERROR LOGS;
+
+
+
+FLUSH GENERAL LOGS;
+
+
+
+FLUSH HOSTS;
+
+
+
+FLUSH PRIVILEGES;
+
+
+
+FLUSH OPTIMIZER_COSTS;
+
+
+
+FLUSH RELAY LOGS;
+
+
+
+FLUSH SLOW LOGS;
+
+
+
+FLUSH STATUS;
+
+
+
+FLUSH USER_RESOURCES;
+
+
+
+
+
+
+
+
+
+
+
+FLUSH LOCAL ENGINE LOGS;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG ERROR LOGS;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG GENERAL LOGS;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG HOSTS;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG LOGS;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG PRIVILEGES;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG OPTIMIZER_COSTS;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG RELAY LOGS;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG SLOW LOGS;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG STATUS;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG USER_RESOURCES;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG TABLES;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG TABLES t1;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG ENGINE LOGS;
+
+
+
+FLUSH NO_WRITE_TO_BINLOG BINARY LOGS;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.GTID_PURGED = '00000000-0000-0000-0000-000000000000:1-1000000000000000000';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET GTID_NEXT = '$uuida:1';
+XA START 'xa1';
+XA END 'xa1';
+XA PREPARE 'xa1';
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+SET @@SESSION.AUTOCOMMIT = ON;
+
+
+
+SET @@SESSION.AUTOCOMMIT = OFF;
+
+
+
+
+
+
+sleep 15;
+
+
+SET GLOBAL SUPER_READ_ONLY = ON;
+
+
+eval SET GTID_NEXT = '$uuida:2';
+START TRANSACTION WITH CONSISTENT SNAPSHOT;
+COMMIT;
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+eval SET GTID_NEXT = '$uuida:3';
+
+START TRANSACTION READ WRITE;
+
+eval SET GTID_NEXT = '$uuida:4';
+START TRANSACTION READ ONLY;
+COMMIT;
+SET GTID_NEXT = 'AUTOMATIC';
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL SUPER_READ_ONLY = OFF;
+CREATE TABLE t_part(c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB
+PARTITION BY RANGE(c1)
+       (PARTITION p0 VALUES LESS THAN (2),
+       PARTITION p1 VALUES LESS THAN (5),
+       PARTITION p3 VALUES LESS THAN (10),
+       PARTITION sp00 VALUES LESS THAN (15));
+CREATE TABLE t_hash(c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+CREATE TABLE t_nopart1(c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+CREATE TABLE t_part1(c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB
+PARTITION BY RANGE(c1)
+       (PARTITION p1 VALUES LESS THAN (5),
+       PARTITION p2 VALUES LESS THAN (10));
+SET GLOBAL SUPER_READ_ONLY = ON;
+
+
+CREATE TABLE t_test(c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+
+
+CREATE SPATIAL REFERENCE SYSTEM 13001000 NAME 'TEST13001000 Long-Lat WGS 84' DEFINITION 'GEOGCS["Long-Lat WGS 84",DATUM["World Geodetic System 1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.017453292519943278,AUTHORITY["EPSG","9122"]],AXIS["Lon",EAST],AXIS["Lat",NORTH],AUTHORITY["EPSG","4326"]]';
+
+
+CREATE SERVER s1 FOREIGN DATA WRAPPER mysql
+OPTIONS (USER 'Remote', HOST '198.51.100.106', DATABASE 'test');
+
+
+CREATE LOGFILE GROUP lg1 ADD UNDOFILE 'undo.dat' INITIAL_SIZE = 10M;
+
+
+ALTER TABLE t_part TRUNCATE PARTITION p0, p1;
+
+
+ALTER TABLE t_hash DISCARD TABLESPACE;
+
+
+ALTER TABLE t_hash IMPORT TABLESPACE;
+
+
+ALTER TABLE t_hash COALESCE PARTITION 1;
+
+
+ALTER TABLE t_nopart1 REMOVE PARTITIONING;
+
+
+ALTER TABLE t_part EXCHANGE PARTITION sp00 WITH TABLE t_nopart1;
+
+
+ALTER TABLE t_part REBUILD PARTITION p0;
+
+
+ALTER TABLE t_part1 REORGANIZE PARTITION p1,p2 INTO (PARTITION p3 VALUES LESS THAN (300));
+
+
+ALTER TABLE t_part ADD PARTITION (PARTITION p3 VALUES LESS THAN (300));
+
+
+ALTER TABLE t_part DROP PARTITION p3;
+
+
+
+
+
+
+
+INSTALL PLUGIN keyring_file SONAME 'keyring_file.so';
+
+
+UNINSTALL PLUGIN keyring_file;
+
+
+
+
+
+
+
+
+REPAIR TABLE t1;
+
+
+
+
+
+ANALYZE TABLE t1;
+
+
+OPTIMIZE TABLE t1;
+
+
+
+
+
+
+
+
+ALTER TABLE t_part OPTIMIZE PARTITION p0, p1;
+
+
+
+
+ALTER TABLE t_part ANALYZE PARTITION p0;
+
+
+
+
+ALTER TABLE t_part REPAIR PARTITION p0, p1;
+
+
+
+
+
+
+
+SET @@global.super_read_only = 0;
+CREATE USER 'u1'@localhost IDENTIFIED BY '';
+SET @@global.super_read_only = 1;
+
+
+
+CREATE USER u1,u2;
+
+
+
+
+GRANT ALL ON *.* To u1,u2;
+
+
+
+
+REVOKE ALL ON *.* from u1;
+
+
+
+
+DROP USER u1;
+
+
+
+
+DROP USER u1,u2;
+
+
+
+
+
+
+
+
+
+UPDATE mysql.slave_master_info SET Retry_count = Retry_count + 1;
+
+
+
+
+UPDATE mysql.slave_relay_log_info SET Sql_delay = Sql_delay + 1;
+
+
+
+
+UPDATE mysql.slave_worker_info SET Relay_log_pos = Relay_log_pos + 1;
+
+
+
+
+UPDATE mysql.gtid_executed SET interval_end = interval_end + 1;
+
+
+
+
+
+
+SET GLOBAL READ_ONLY = OFF;
+SET GTID_NEXT = 'AUTOMATIC';
+
+SET GLOBAL SUPER_READ_ONLY = OFF;
+SET GLOBAL READ_ONLY = OFF;
+DROP TABLE t1, m1;
+

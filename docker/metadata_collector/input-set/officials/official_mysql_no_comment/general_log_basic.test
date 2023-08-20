@@ -1,0 +1,173 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.general_log;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@global.general_log = DEFAULT;
+SELECT @@global.general_log = 0;
+
+
+
+
+
+
+
+SET @@global.general_log = ON;
+SELECT @@global.general_log;
+SET @@global.general_log = OFF;
+SELECT @@global.general_log;
+
+
+
+
+
+
+
+SET @@global.general_log = 2;
+
+SET @@global.general_log = -1;
+
+SET @@global.general_log = TRUEF;
+
+SET @@global.general_log = TRUE_F;
+
+SET @@global.general_log = FALSE0;
+
+SET @@global.general_log = OON;
+
+SET @@global.general_log = ONN;
+
+SET @@global.general_log = OOFF;
+
+SET @@global.general_log = 0FF;
+
+SET @@global.general_log = ' ';
+
+SET @@global.general_log = " ";
+
+SET @@global.general_log = '';
+
+
+
+
+
+
+
+
+SET @@session.general_log = OFF;
+
+SELECT @@session.general_log;
+
+
+
+
+
+
+
+
+SELECT IF(@@global.general_log, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='general_log';
+
+
+
+
+
+
+
+
+SET @@global.general_log = 0;
+SELECT @@global.general_log;
+SET @@global.general_log = 1;
+SELECT @@global.general_log;
+
+
+
+
+
+
+SET @@global.general_log = TRUE;
+SELECT @@global.general_log;
+SET @@global.general_log = FALSE;
+SELECT @@global.general_log;
+
+
+
+
+
+
+
+SET @@global.general_log = ON;
+SELECT @@general_log = @@global.general_log;
+
+
+
+
+
+
+SET general_log = ON;
+
+SET local.general_log = OFF;
+
+SELECT local.general_log;
+
+SET global.general_log = ON;
+
+SELECT global.general_log;
+
+SELECT general_log;
+
+SELECT @@session.general_log;
+
+
+
+
+
+
+
+SET @@global.general_log = @start_value;
+SELECT @@global.general_log;
+
+
+
+
+

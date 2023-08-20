@@ -1,0 +1,130 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @original_sql_buffer_result = @@sql_buffer_result;
+
+
+
+
+
+CREATE TEMPORARY TABLE t1(a varchar(20), b varchar(20));
+
+INSERT INTO t1 VALUES('aa','bb');
+INSERT INTO t1 VALUES('aa','bb');
+INSERT INTO t1 VALUES('aa','bb');
+INSERT INTO t1 VALUES('aa','bb');
+INSERT INTO t1 VALUES('aa','bb');
+
+
+
+
+
+
+SET SESSION sql_buffer_result = 1;
+
+SHOW STATUS LIKE 'Created_tmp_tables';
+
+
+SELECT * FROM t1;
+
+SHOW STATUS LIKE 'Created_tmp_tables';
+
+
+SELECT * FROM t1;
+
+SHOW STATUS LIKE 'Created_tmp_tables';
+
+
+
+
+
+
+
+SET SESSION sql_buffer_result = 0;
+
+SHOW STATUS LIKE 'Created_tmp_tables';
+
+
+SELECT * FROM t1;
+
+SHOW STATUS LIKE 'Created_tmp_tables';
+
+
+
+
+
+
+
+connect (con_int1,localhost,root,,);
+
+
+connection con_int1;
+
+SELECT @@SESSION.sql_buffer_result;
+
+
+SET SESSION sql_buffer_result = FALSE;
+
+
+connect (con_int2,localhost,root,,);
+
+
+connection con_int2;
+
+SELECT @@SESSION.sql_buffer_result;
+
+
+SET SESSION sql_buffer_result = TRUE;
+
+
+connection con_int1;
+
+SELECT @@SESSION.sql_buffer_result;
+
+
+
+connection con_int2;
+
+SELECT @@SESSION.sql_buffer_result;
+
+
+
+connection default;
+
+
+disconnect con_int1;
+disconnect con_int2;
+
+
+
+
+
+
+
+SET @@sql_buffer_result = @original_sql_buffer_result;
+
+DROP TABLE t1;

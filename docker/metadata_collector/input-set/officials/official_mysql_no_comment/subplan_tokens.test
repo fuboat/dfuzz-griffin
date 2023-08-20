@@ -1,0 +1,33 @@
+
+
+
+CREATE TABLE t1 ( a INTEGER, KEY (a) );
+INSERT INTO t1 VALUES (1),(2),(3);
+ANALYZE TABLE t1;
+
+
+SET DEBUG='+d,subplan_tokens';
+EXPLAIN FORMAT=tree SELECT * FROM t1;
+
+
+EXPLAIN FORMAT=tree SELECT * FROM t1 ORDER BY a;
+
+
+
+SET DEBUG='+d,subplan_tokens,force_subplan_0xeed2c0bd3e39ba93';
+EXPLAIN FORMAT=tree SELECT * FROM t1 ORDER BY a;
+
+
+
+
+SET DEBUG='+d,subplan_tokens,'
+  'force_subplan_0x38d170e70c04e92c,'
+  'force_subplan_0xeed2c0bd3e39ba93,'
+  'force_subplan_0x079e429c703ec298';
+EXPLAIN FORMAT=tree SELECT * FROM t1 JOIN t1 AS t2 ON t1.a=t2.a ORDER BY t1.a;
+
+
+SET DEBUG='-d,subplan_tokens';
+EXPLAIN FORMAT=tree SELECT * FROM t1 JOIN t1 AS t2 ON t1.a=t2.a ORDER BY t1.a;
+
+DROP TABLE t1;

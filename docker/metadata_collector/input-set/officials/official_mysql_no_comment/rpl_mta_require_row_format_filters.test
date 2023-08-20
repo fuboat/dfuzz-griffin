@@ -1,0 +1,348 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO REQUIRE_ROW_FORMAT = 1;
+CALL mtr.add_suppression(".*The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state.*");
+CALL mtr.add_suppression("The query does not comply with variable require_row_format restrictions");
+
+
+
+
+
+
+
+
+CREATE TABLE test.t1 (c1 INT PRIMARY KEY);
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+SET SESSION binlog_format=STATEMENT;
+
+INSERT INTO t1 VALUES (2);
+SET GTID_NEXT=AUTOMATIC;
+SET SESSION binlog_format=ROW;
+
+
+
+
+
+
+
+
+
+
+
+
+
+START REPLICA SQL_THREAD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BEGIN;
+COMMIT;
+SET GTID_NEXT=AUTOMATIC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION binlog_format=STATEMENT;
+INSERT INTO t1 VALUES (1);
+SET SESSION binlog_format=ROW;
+use test;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER REPLICATE_IGNORE_DB = ();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION binlog_format=STATEMENT;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+SET SESSION binlog_format=ROW;
+use test;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE tload (c1 TEXT);
+
+
+
+
+
+
+
+SET SESSION binlog_format=STATEMENT;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+SET SESSION binlog_format=ROW;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE tload;
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE tload (c1 TEXT);
+
+
+
+
+BEGIN;
+COMMIT;
+SET GTID_NEXT=AUTOMATIC;
+
+
+
+SET SESSION binlog_format=STATEMENT;
+
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+SET GTID_NEXT=AUTOMATIC;
+SET SESSION binlog_format=ROW;
+
+
+
+
+
+
+
+
+DROP TABLE tload;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE tload (c1 TEXT);
+SET SESSION binlog_format=STATEMENT;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE tload;
+SET SESSION binlog_format=ROW;
+
+
+
+
+
+
+
+RESET REPLICA;
+DROP TABLE tload;
+RESET MASTER;
+
+
+DROP TABLE tload;
+RESET MASTER;
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,74 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.admin_tls_ciphersuites);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.admin_tls_ciphersuites=1;
+
+
+SELECT COUNT(@@GLOBAL.admin_tls_ciphersuites);
+
+
+
+
+
+
+
+
+
+
+SELECT VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='admin_tls_ciphersuites';
+
+
+SELECT COUNT(@@GLOBAL.admin_tls_ciphersuites);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='admin_tls_ciphersuites';
+
+
+
+
+
+
+
+
+SELECT @@admin_tls_ciphersuites = @@GLOBAL.admin_tls_ciphersuites;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@admin_tls_ciphersuites);
+
+
+
+SELECT COUNT(@@local.admin_tls_ciphersuites);
+
+
+
+SELECT COUNT(@@SESSION.admin_tls_ciphersuites);
+
+
+SELECT COUNT(@@GLOBAL.admin_tls_ciphersuites);
+
+
+
+SET admin_tls_ciphersuites = @@GLOBAL.admin_tls_ciphersuites;
+

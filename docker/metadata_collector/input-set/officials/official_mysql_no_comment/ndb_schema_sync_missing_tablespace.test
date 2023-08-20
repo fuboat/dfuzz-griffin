@@ -1,0 +1,146 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Failed to synchronize tablespace");
+
+
+
+
+
+CALL mtr.add_suppression("Failed to synchronize tablespace");
+
+
+
+
+
+
+SHOW TABLES;
+SHOW CREATE TABLE t1;
+SELECT * FROM t1;
+
+
+SHOW TABLES;
+SHOW CREATE TABLE t1;
+SELECT * FROM t1;
+
+
+ALTER TABLE t1 DROP COLUMN b;
+INSERT INTO t1 VALUES(2);
+
+SELECT * FROM t1;
+DROP TABLE t1;
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile.dat';
+DROP TABLESPACE ts1;
+DROP LOGFILE GROUP lg1
+  ENGINE NDB;
+
+
+
+
+CREATE LOGFILE GROUP lg1
+  ADD UNDOFILE 'lg1_undofile.dat'
+  INITIAL_SIZE 1M
+  UNDO_BUFFER_SIZE = 1M
+  ENGINE NDB;
+
+CREATE TABLESPACE ts1
+  ADD DATAFILE 'ts1_datafile.dat'
+  USE LOGFILE GROUP lg1
+  INITIAL_SIZE 2M
+  ENGINE NDB;
+
+CREATE TABLE t1 (
+  a INT PRIMARY KEY,
+  b VARCHAR(255)
+) ENGINE NDB
+  TABLESPACE ts1
+  STORAGE DISK;
+
+INSERT INTO t1 VALUES (1,'And Then There Were None');
+
+
+
+
+
+DROP TABLE t1;
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile.dat';
+DROP TABLESPACE ts1;
+DROP LOGFILE GROUP lg1
+  ENGINE NDB;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW TABLES;
+SHOW CREATE TABLE t1;
+SELECT * FROM t1;
+
+
+SHOW TABLES;
+SHOW CREATE TABLE t1;
+SELECT * FROM t1;
+
+
+ALTER TABLE t1 DROP COLUMN b;
+INSERT INTO t1 VALUES(2);
+
+SELECT * FROM t1;
+DROP TABLE t1;
+ALTER TABLESPACE ts1
+  DROP DATAFILE 'ts1_datafile.dat';
+DROP TABLESPACE ts1;
+DROP LOGFILE GROUP lg1
+  ENGINE NDB;
+
+
+
+

@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Login_ok	REQUIRED	plain	xuser_native	;
+callmacro Login_ok	REQUIRED	plain	xuser_sha256	;
+callmacro Login_ok	REQUIRED	plain	xuser_cache2	;
+
+callmacro Login_ok	DISABLED	memory	xuser_native	;
+callmacro Login_ok	DISABLED	memory	xuser_sha256	;
+callmacro Login_ok	DISABLED	memory	xuser_cache2	;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+GRANT ALL ON *.* TO xuser_native@localhost;
+GRANT ALL ON *.* TO xuser_sha256@localhost;
+GRANT ALL ON *.* TO xuser_cache2@localhost;
+
+
+
+
+
+
+exec $MYSQLXTEST $login_with_no_pass 2>&1;
+
+
+
+
+
+
+

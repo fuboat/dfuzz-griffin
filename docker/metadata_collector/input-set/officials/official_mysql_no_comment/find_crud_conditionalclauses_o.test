@@ -1,0 +1,1288 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create user crudfinduser@localhost identified by 'crudfinduser';
+grant all on *.* to crudfinduser@localhost;
+
+
+
+
+
+
+
+DROP SCHEMA if EXISTS minisakila;
+CREATE SCHEMA minisakila;
+USE minisakila;
+
+CREATE TABLE actor (
+  actor_id int unsigned NOT NULL AUTO_INCREMENT,
+  first_name varchar(45) NOT NULL,
+  last_name varchar(45) NOT NULL,
+  is_active bit(1) NOT NULL,
+  PRIMARY KEY (actor_id)
+);
+
+INSERT INTO actor VALUES
+(NULL,'Victor','Otero',true),
+(NULL,'Gonzalo','Crhystens',false),
+(NULL,'Abraham','Vega',true),
+(NULL,'Jennifer','Leon',false),
+(NULL,'Jhonny','Test',true);
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+   limit {
+     row_count:1
+     offset:3
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+     limit {
+     row_count:4
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT identifier {
+          name: "actor_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_SINT
+            v_signed_int: 1
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "actor_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_SINT
+            v_signed_int: 1
+
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "like"
+      param {
+        type: IDENT
+        identifier {
+          name: "first_name"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+           type: V_OCTETS
+            v_octets {value:"%on%"}
+
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "&&"
+      param {
+        type: OPERATOR
+        operator {
+        name: "like"
+        param {
+        type: IDENT
+            identifier {
+            name: "first_name"
+           }
+         }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_OCTETS
+                v_octets {value:"%on%"}
+
+              }
+           }
+       }
+     }
+     param {
+        type: OPERATOR
+        operator {
+        name: "like"
+        param {
+        type: IDENT
+            identifier {
+            name: "last_name"
+           }
+         }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_OCTETS
+                v_octets {value:"%ns%"}
+
+              }
+           }
+       }
+     }
+     }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "||"
+      param {
+        type: OPERATOR
+        operator {
+        name: "in"
+        param {
+        type: IDENT
+            identifier {
+            name: "actor_id"
+           }
+         }
+         param {
+            type: LITERAL
+            literal {
+                type: V_SINT
+                v_signed_int: 1
+            }
+         }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_SINT
+                v_signed_int: 2
+            }
+         }
+       }
+     }
+     param {
+        type: OPERATOR
+        operator {
+        name: "like"
+        param {
+        type: IDENT
+            identifier {
+            name: "first_name"
+           }
+         }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_OCTETS
+                v_octets {value:"%ham%"}
+            }
+         }
+       }
+     }
+   }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "||"
+      param {
+        type: OPERATOR
+        operator {
+        name: "not_in"
+        param {
+        type: IDENT
+            identifier {
+            name: "actor_id"
+           }
+         }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_SINT
+                v_signed_int: 1
+              }
+           }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_SINT
+                v_signed_int: 2
+
+              }
+           }
+       }
+     }
+     param {
+        type: OPERATOR
+        operator {
+        name: "like"
+        param {
+        type: IDENT
+            identifier {
+            name: "first_name"
+           }
+         }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_OCTETS
+                v_octets {value:"%ham%"}
+
+              }
+           }
+       }
+     }
+     }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "&&"
+      param {
+        type: OPERATOR
+        operator {
+        name: "<="
+        param {
+        type: IDENT
+            identifier {
+            name: "actor_id"
+           }
+         }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_SINT
+                v_signed_int: 4
+
+              }
+           }
+         }
+     }
+     param {
+        type: OPERATOR
+        operator {
+        name: ">="
+        param {
+        type: IDENT
+            identifier {
+            name: "actor_id"
+           }
+         }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_SINT
+                v_signed_int: 2
+
+              }
+           }
+       }
+     }
+     }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "&&"
+      param {
+        type: OPERATOR
+        operator {
+        name: "<"
+        param {
+        type: IDENT
+            identifier {
+            name: "actor_id"
+           }
+         }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_SINT
+                v_signed_int: 4
+
+              }
+           }
+         }
+     }
+     param {
+        type: OPERATOR
+        operator {
+        name: ">"
+        param {
+        type: IDENT
+            identifier {
+            name: "actor_id"
+           }
+         }
+         param {
+            type: LITERAL
+            literal {
+                 type: V_SINT
+                v_signed_int: 2
+
+              }
+           }
+       }
+     }
+     }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "like"
+      param {
+        type: IDENT
+        identifier {
+          name: "first_name"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_STRING
+            v_string
+            {
+          value: "%on%"
+            }
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "first_name"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_STRING
+            v_string {
+              value: "Omar"
+            }
+        }
+      }
+    }
+  }
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "last_name"
+      }
+    }
+    direction: DESC
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+          name: "first_name"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_STRING
+            v_string {
+              value: "Omar"
+            }
+        }
+      }
+    }
+  }
+  order {
+    expr {
+      type: IDENT
+      identifier {
+        name: "last_name"
+      }
+    }
+    direction: ASC
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "noavailableschema"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "actor_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_SINT
+            v_signed_int: 1
+
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "notavailableatable"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "actor_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_SINT
+            v_signed_int: 1
+
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "actor"
+    schema: "minisakila"
+  }
+  data_model: TABLE
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "notavailablecolumn"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_SINT
+            v_signed_int: 1
+
+        }
+      }
+    }
+  }
+}
+
+
+
+EOF
+
+
+
+
+
+
+CREATE SCHEMA mysqlxcoll;
+
+
+
+
+USE mysqlxcoll;
+
+INSERT INTO maincoll (doc) values 
+  ('{"_id": "1", "name": "Victor", "last_name": "Otero","amount": 4.99}'),
+  ('{"_id": "2", "name": "Gonzalo", "last_name": "Crhystens","amount": 120.57}'),
+  ('{"_id": "3", "name": "Abraham", "last_name": "Vega","amount": 74.56}'),
+  ('{"_id": "4", "name": "Jennifer", "last_name": "Leon","amount": 387.14}'),
+  ('{"_id": "5", "name": "Jhonny", "last_name": "Test","amount": 125.45}');
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  limit{
+    row_count:2
+    offset:3
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  limit{
+    row_count:3
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          name: "_id"
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_OCTETS
+            v_octets {value:"1"}
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "!="
+      param {
+        type: IDENT
+        identifier {
+            document_path {
+            type: MEMBER
+            value: "name"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_OCTETS
+            v_octets {value:"Jhonny"}
+
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "like"
+      param {
+        type: IDENT
+        identifier {
+            document_path {
+            type: MEMBER
+            value: "name"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_OCTETS
+            v_octets {value:"%er%"}
+
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "&&"
+      param {
+        type: OPERATOR
+        operator{
+          name: "like"
+          param{
+            type: IDENT
+               identifier {
+                  document_path {
+                    type: MEMBER
+                    value: "name"
+                  }
+               }
+          }
+           param {
+             type: LITERAL
+               literal {
+                type: V_OCTETS
+                v_octets {value:"%er%"}
+
+              }
+          }
+        }
+      }
+      param {
+        type: OPERATOR
+        operator{
+          name: "like"
+          param{
+            type: IDENT
+               identifier {
+                  document_path {
+                    type: MEMBER
+                    value: "last_name"
+                  }
+               }
+          }
+           param {
+             type: LITERAL
+               literal {
+                type: V_OCTETS
+                v_octets {value:"%on%"}
+
+              }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "||"
+      param {
+        type: OPERATOR
+        operator{
+          name: "in"
+          param {
+            type: IDENT
+            identifier {
+              name: "_id"
+            }
+          }
+          param {
+            type: LITERAL
+              literal {
+              type: V_SINT
+              v_signed_int: 3
+            }
+          }
+          param {
+            type: LITERAL
+            literal {
+              type: V_SINT
+              v_signed_int: 4
+            }
+          }
+        }
+      }
+      param {
+        type: OPERATOR
+        operator {
+          name: "like"
+          param {
+            type: IDENT
+            identifier {
+              document_path {
+                type: MEMBER
+                value: "name"
+              }
+            }
+          }
+          param {
+            type: LITERAL
+            literal {
+              type: V_OCTETS
+              v_octets {value:"Gonzalo"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "not_in"
+      param {
+        type: IDENT identifier { name: "_id" }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_OCTETS
+            v_octets {value:"1"}
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_OCTETS
+            v_octets {value:"2"}
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_OCTETS
+            v_octets {value:"3"}
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "&&"
+      param {
+        type: OPERATOR
+        operator{
+          name: "<="
+          param{
+            type: IDENT
+               identifier {
+                  document_path {
+                    type: MEMBER
+                    value: "amount"
+                  }
+               }
+          }
+           param {
+             type: LITERAL
+               literal {
+                type: V_DOUBLE
+                v_double: 120.57
+              }
+          }
+        }
+      }
+      param {
+        type: OPERATOR
+        operator{
+          name: ">="
+          param{
+            type: IDENT
+               identifier {
+                  document_path {
+                    type: MEMBER
+                    value: "amount"
+                  }
+               }
+          }
+           param {
+             type: LITERAL
+               literal {
+                type: V_DOUBLE
+                v_double: 4.99
+
+              }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "&&"
+      param {
+        type: OPERATOR
+        operator{
+          name: "<"
+          param{
+            type: IDENT
+               identifier {
+                  document_path {
+                    type: MEMBER
+                    value: "amount"
+                  }
+               }
+          }
+           param {
+             type: LITERAL
+               literal {
+                type: V_DOUBLE
+                v_double: 120.57
+
+              }
+          }
+        }
+      }
+      param {
+        type: OPERATOR
+        operator{
+          name: ">"
+          param{
+            type: IDENT
+               identifier {
+                  document_path {
+                    type: MEMBER
+                    value: "amount"
+                  }
+               }
+          }
+           param {
+             type: LITERAL
+               literal {
+                type: V_DOUBLE
+                v_double: 4.99
+
+              }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "notavailableschema"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "not_in"
+      param {
+        type: IDENT
+        identifier {
+            document_path {
+            type: MEMBER
+            value: "=="
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_OCTETS
+            v_octets {value:"1"}
+
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "notavailabletable"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT identifier { name: "_id" }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_OCTETS
+            v_octets {value:"1"}
+        }
+      }
+    }
+  }
+}
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "maincoll"
+    schema: "mysqlxcoll"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+            document_path {
+            type: MEMBER
+            value: "notavailablecolumn"
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+            type: V_OCTETS
+            v_octets {value:"1"}
+
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+DROP SCHEMA IF EXISTS minisakila;
+DROP SCHEMA IF EXISTS mysqlxcoll;
+DROP USER crudfinduser@localhost;
+
+EOF
+
+
+
+
+
+

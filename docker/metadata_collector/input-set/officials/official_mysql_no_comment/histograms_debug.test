@@ -1,0 +1,263 @@
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (col1 INT, col2 INT);
+ANALYZE TABLE t1 UPDATE HISTOGRAM ON col1, col2 WITH 10 BUCKETS;
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+SELECT COUNT(*) FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = 'test' AND TABLE_NAME = 't1';
+
+SET DEBUG='+d,fail_after_drop_histograms';
+
+DROP TABLE t1;
+
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+SELECT COUNT(*) FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = 'test' AND TABLE_NAME = 't1';
+
+SET DEBUG='-d,fail_after_drop_histograms';
+
+
+
+
+
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+SELECT COUNT(*) FROM information_schema.COLUMNS
+WHERE TABLE_SCHEMA = 'test' AND TABLE_NAME = 't1' AND COLUMN_NAME = 'col2';
+
+SET DEBUG='+d,fail_after_drop_histograms';
+
+ALTER TABLE t1 DROP COLUMN col2;
+
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+SELECT COUNT(*) FROM information_schema.COLUMNS
+WHERE TABLE_SCHEMA = 'test' AND TABLE_NAME = 't1' AND COLUMN_NAME = 'col2';
+
+SET DEBUG='-d,fail_after_drop_histograms';
+
+
+
+
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+SELECT COUNT(*) FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = 'test' AND TABLE_NAME = 't1';
+
+SET DEBUG='+d,fail_after_rename_histograms';
+
+ALTER TABLE t1 RENAME TO t2;
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+SELECT COUNT(*) FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = 'test' AND TABLE_NAME = 't1';
+SET DEBUG='-d,fail_after_rename_histograms';
+
+DROP TABLE t1;
+
+
+
+
+
+
+SET DEBUG='+d,histogram_force_sampling';
+
+CREATE TABLE t1 (col1 DOUBLE);
+INSERT INTO t1 SELECT RAND(1);
+INSERT INTO t1 SELECT RAND(2) FROM t1;
+INSERT INTO t1 SELECT RAND(3) FROM t1;
+INSERT INTO t1 SELECT RAND(4) FROM t1;
+INSERT INTO t1 SELECT RAND(5) FROM t1;
+INSERT INTO t1 SELECT RAND(6) FROM t1;
+INSERT INTO t1 SELECT RAND(7) FROM t1;
+INSERT INTO t1 SELECT RAND(8) FROM t1;
+INSERT INTO t1 SELECT RAND(9) FROM t1;
+INSERT INTO t1 SELECT RAND(10) FROM t1;
+
+ANALYZE TABLE t1 UPDATE HISTOGRAM ON col1 WITH 4 BUCKETS;
+SELECT schema_name, table_name, column_name,
+       JSON_REMOVE(histogram, '$."last-updated"')
+FROM information_schema.COLUMN_STATISTICS;
+
+SET DEBUG='-d,histogram_force_sampling';
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t1 (col1 INT);
+ANALYZE TABLE t1 UPDATE HISTOGRAM ON col1 WITH 10 BUCKETS;
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+SET DEBUG='+d,histogram_fail_after_open_table';
+ANALYZE TABLE t1 UPDATE HISTOGRAM ON col1 WITH 10 BUCKETS;
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+SET DEBUG='-d,histogram_fail_after_open_table';
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t1 (col1 INT);
+ANALYZE TABLE t1 UPDATE HISTOGRAM ON col1 WITH 10 BUCKETS;
+SET DEBUG='+d,histogram_fail_during_lock_for_write';
+ANALYZE TABLE t1 DROP HISTOGRAM ON col1;
+
+
+
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+SET DEBUG='-d,histogram_fail_during_lock_for_write';
+ANALYZE TABLE t1 DROP HISTOGRAM ON col1;
+
+
+SELECT schema_name, table_name, column_name
+FROM information_schema.COLUMN_STATISTICS;
+DROP TABLE t1;
+
+
+
+
+
+
+connect(con1, localhost, root,,);
+CREATE TABLE t1 (col1 INT);
+SET DEBUG_SYNC='store_histogram_after_write_lock SIGNAL histogram_1_waiting WAIT_FOR continue_store_histogram';
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR histogram_1_waiting';
+SELECT OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME, COLUMN_NAME
+  FROM performance_schema.metadata_locks
+  WHERE LOCK_TYPE = "EXCLUSIVE"
+    AND OBJECT_TYPE = "COLUMN STATISTICS"
+  ORDER BY OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME, COLUMN_NAME;
+
+
+
+
+
+connect(con2, localhost, root,,);
+SET DEBUG_SYNC='mdl_acquire_lock_wait SIGNAL histogram_2_lock_waiting';
+
+
+
+
+
+
+SET DEBUG_SYNC='now WAIT_FOR histogram_2_lock_waiting';
+SELECT OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME, INDEX_NAME
+  FROM performance_schema.events_waits_current
+  WHERE OBJECT_TYPE = "COLUMN STATISTICS"
+  ORDER BY OBJECT_TYPE, OBJECT_SCHEMA, OBJECT_NAME, INDEX_NAME;
+
+
+
+SET DEBUG_SYNC='now SIGNAL continue_store_histogram';
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+CREATE TABLE t1(col1 INT);
+SET LOCAL TRANSACTION READ ONLY;
+
+INSERT INTO t1 (col1) VALUES (1);
+ANALYZE TABLE t1 UPDATE HISTOGRAM ON col1 WITH 16 BUCKETS;
+SET LOCAL TRANSACTION READ WRITE;
+INSERT INTO t1 (col1) VALUES (1);
+ANALYZE TABLE t1 UPDATE HISTOGRAM ON col1 WITH 16 BUCKETS;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+CREATE DATABASE mysqltest;
+CREATE TABLE mysqltest.t1 (i INT);
+INSERT INTO mysqltest.t1 VALUES (1), (2), (3);
+ANALYZE TABLE mysqltest.t1 UPDATE HISTOGRAM ON i WITH 10 BUCKETS;
+CREATE TABLE mysqltest.t2 (j INT);
+
+SET DEBUG_SYNC = 'rm_table_no_locks_before_binlog SIGNAL drop_waiting WAIT_FOR drop_resume';
+
+
+
+
+
+
+SET DEBUG_SYNC = 'now WAIT_FOR drop_waiting';
+SELECT object_type, object_schema, object_name, column_name, lock_type
+  FROM performance_schema.metadata_locks
+  WHERE object_schema = "mysqltest"
+  ORDER BY object_type, object_schema, object_name, column_name, lock_type;
+
+
+
+
+
+
+
+
+let $wait_condition=
+  SELECT COUNT(*) = 1 FROM information_schema.processlist
+  WHERE state = "Waiting for table metadata lock" and
+        info = "ANALYZE TABLE mysqltest.t1 DROP HISTOGRAM ON i";
+
+
+
+SET DEBUG_SYNC = 'now SIGNAL drop_resume';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC = 'RESET';
+

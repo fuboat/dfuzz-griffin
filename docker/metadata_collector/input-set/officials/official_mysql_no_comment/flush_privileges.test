@@ -1,0 +1,51 @@
+
+
+
+
+
+
+
+
+
+CREATE USER u31491261;
+CREATE DATABASE db31491261;
+CREATE PROCEDURE db31491261.p31491261() SELECT 1;
+GRANT EXECUTE ON PROCEDURE db31491261.p31491261 TO u31491261;
+CALL mtr.add_suppression("'procs_priv' entry 'p31491261' ignored, bad routine type");
+
+
+FLUSH PRIVILEGES;
+
+
+SHOW GRANTS FOR 'u31491261';
+
+UPDATE mysql.procs_priv SET Routine_type = '0' WHERE User like 'u31491261';
+
+
+FLUSH PRIVILEGES;
+
+
+let SEARCH_FILE= $MYSQLTEST_VARDIR/log/mysqld.1.err;
+let SEARCH_PATTERN= 'procs_priv' entry 'p31491261' ignored, bad routine type;
+
+
+
+
+SHOW GRANTS FOR 'u31491261';
+
+UPDATE mysql.procs_priv SET Routine_type = 'PROCEDURE' WHERE User like 'u31491261';
+
+
+FLUSH PRIVILEGES;
+
+
+SHOW GRANTS FOR 'u31491261';
+
+
+DROP DATABASE db31491261;
+DROP USER u31491261;
+
+
+
+
+

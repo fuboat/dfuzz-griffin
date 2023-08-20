@@ -1,0 +1,204 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= BEFORE_ON_PRIMARY_FAILOVER;
+
+
+
+
+
+
+
+
+
+
+SET @debug_save= @@GLOBAL.DEBUG;
+
+SET @@GLOBAL.DEBUG= '+d,launch_hook_trans_begin_assert_if_hold';
+
+
+
+
+SHOW GLOBAL VARIABLES LIKE 'group_replication_consistency';
+
+
+SHOW PROCESSLIST;
+
+SHOW STATUS;
+
+SHOW ENGINE INNODB LOGS;
+
+SHOW ENGINE INNODB STATUS;
+
+SHOW ENGINE INNODB MUTEX;
+
+SHOW MASTER STATUS;
+
+SHOW REPLICA STATUS;
+
+SHOW CHARACTER SET;
+
+SHOW COLLATION;
+
+SHOW BINARY LOGS;
+
+SHOW OPEN TABLES;
+
+SHOW REPLICAS;
+
+SHOW BINLOG EVENTS;
+
+SHOW WARNINGS;
+
+SHOW ERRORS;
+
+SHOW ENGINES;
+
+SHOW PRIVILEGES;
+
+SHOW PROCEDURE STATUS;
+
+SHOW FUNCTION STATUS;
+
+SHOW PLUGINS;
+
+SHOW EVENTS;
+
+SHOW PROFILE;
+
+SHOW PROFILES;
+
+SHOW RELAYLOG EVENTS;
+
+
+
+
+
+SET @@GLOBAL.group_replication_member_weight= DEFAULT;
+
+
+
+
+DO SLEEP(1);
+
+
+
+
+
+
+
+
+
+USE test;
+
+
+
+
+SELECT COUNT(*) from performance_schema.replication_group_members;
+
+
+
+
+
+SELECT COUNT(*)=0 FROM INFORMATION_SCHEMA.PROCESSLIST WHERE STATE='debug sync point: now';
+
+
+
+
+SELECT COUNT(*)=1 FROM sys.version;
+
+
+
+
+
+SELECT @@GLOBAL.GTID_EXECUTED;
+
+
+
+
+RESET PERSIST;
+
+
+
+
+ STOP GROUP_REPLICATION;
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,launch_hook_trans_begin_assert_if_hold';
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,launch_hook_trans_begin_assert_if_hold';
+
+SHUTDOWN;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '-d,launch_hook_trans_begin_assert_if_hold';
+
+
+
+
+
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= DEFAULT;
+
+

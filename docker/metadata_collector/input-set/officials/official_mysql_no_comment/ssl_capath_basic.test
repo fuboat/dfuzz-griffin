@@ -1,0 +1,104 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.ssl_capath);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.ssl_capath=1;
+
+
+SELECT COUNT(@@GLOBAL.ssl_capath);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.ssl_capath = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='ssl_capath';
+
+
+
+SELECT COUNT(@@GLOBAL.ssl_capath);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='ssl_capath';
+
+
+
+
+
+
+
+
+
+SELECT @@ssl_capath = @@GLOBAL.ssl_capath;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@ssl_capath);
+
+
+
+SELECT COUNT(@@local.ssl_capath);
+
+
+
+SELECT COUNT(@@SESSION.ssl_capath);
+
+
+SELECT COUNT(@@GLOBAL.ssl_capath);
+
+
+
+SELECT ssl_capath;
+
+
+

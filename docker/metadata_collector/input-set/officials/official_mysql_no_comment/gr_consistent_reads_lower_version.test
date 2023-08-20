@@ -1,0 +1,116 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY);
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_force_lower_version_on_group_replication_consistency';
+
+
+
+SET @@GLOBAL.DEBUG= '+d,group_replication_force_lower_version_on_group_replication_consistency';
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= 'BEFORE';
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= 'AFTER';
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= 'BEFORE_AND_AFTER';
+
+INSERT INTO t1 VALUES (3);
+
+
+
+
+
+
+SET @@SESSION.group_replication_consistency= DEFAULT;
+INSERT INTO t1 VALUES (0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+SET @@GLOBAL.DEBUG= '-d,group_replication_force_lower_version_on_group_replication_consistency';
+
+
+
+SET @@GLOBAL.DEBUG= '-d,group_replication_force_lower_version_on_group_replication_consistency';
+
+

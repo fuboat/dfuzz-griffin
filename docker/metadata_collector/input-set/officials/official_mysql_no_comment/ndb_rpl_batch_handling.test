@@ -1,0 +1,99 @@
+
+
+
+
+CREATE TABLE mysql.ndb_replication
+  (db VARBINARY(63),
+   table_name VARBINARY(63),
+   server_id INT UNSIGNED,
+   binlog_type INT UNSIGNED,
+   conflict_fn VARBINARY(128),
+   PRIMARY KEY USING HASH (db,table_name,server_id))
+  ENGINE=NDB PARTITION BY KEY(db,table_name);
+
+
+insert into mysql.ndb_replication values ("test", "t1", 0, 7, NULL);
+
+
+
+
+create table test.t1 (a int primary key, b int) engine=ndb;
+
+insert into test.t1 values (3,3), (4,4);
+
+select * from test.t1 order by a;
+
+
+
+
+
+delete from test.t1 where a=4;
+
+select * from test.t1 order by a;
+
+
+
+
+
+
+
+
+
+
+let $update_count=100;
+
+begin;
+  update test.t1 set b=30 where a=3;  
+  update test.t1 set b=40 where a=4;  
+commit;
+
+
+while ($update_count)
+{
+  update test.t1 set b=4 where a=4;
+  update test.t1 set b=40 where a=4;
+  dec $update_count;
+}
+
+
+
+
+
+
+select * from test.t1 order by a;
+
+
+
+
+
+
+
+begin;
+delete from test.t1;
+rollback;
+
+
+
+
+
+
+
+begin;
+  insert into test.t1 values (6,6),(7,7),(8,8),(9,9),(10,10);
+  insert into test.t1 values (11,11);
+  insert into test.t1 values (12,12);
+commit;
+
+
+
+
+
+
+
+
+drop table test.t1;
+drop table mysql.ndb_replication;
+
+
+
+

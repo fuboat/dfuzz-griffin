@@ -1,0 +1,70 @@
+
+
+
+
+
+SET default_storage_engine=InnoDB;
+
+
+
+
+
+DROP TABLE IF EXISTS bug38231_1;
+CREATE TABLE bug38231_1 (a INT);
+
+
+
+
+
+
+
+SET autocommit=0;
+LOCK TABLE bug38231_1 WRITE;
+
+
+SET autocommit=0;
+
+LOCK TABLE bug38231_1 WRITE;
+
+
+SET autocommit=0;
+
+LOCK TABLE bug38231_1 WRITE;
+
+
+
+TRUNCATE TABLE bug38231_1;
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE bug38231_1;
+
+
+
+
+

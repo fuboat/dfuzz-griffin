@@ -1,0 +1,42 @@
+
+
+
+
+
+let $table = "file_summary_by_instance";
+let $target_name = wait/io/file/sql/ERRMSG;
+
+
+
+
+
+
+
+
+eval SELECT object_instance_begin, file_name INTO @object_instance_begin, @file_name
+  FROM performance_schema.file_summary_by_instance
+  WHERE event_name = '$target_name' LIMIT 1;
+
+
+
+
+let $key_group = 12;
+
+
+
+
+let $key_group = 13;
+let $name_column = EVENT_NAME;
+let $target_name = wait/io/file/sql/ERRMSG;
+
+
+
+
+
+let $key_group = 13.1;
+let $name_column = FILE_NAME;
+SET @target_name = @file_name;
+
+
+
+

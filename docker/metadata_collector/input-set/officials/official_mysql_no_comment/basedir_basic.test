@@ -1,0 +1,103 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.basedir);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.basedir=1;
+
+
+SELECT COUNT(@@GLOBAL.basedir);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.basedir = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='basedir';
+
+
+
+SELECT COUNT(@@GLOBAL.basedir);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='basedir';
+
+
+
+
+
+
+
+
+
+SELECT @@basedir = @@GLOBAL.basedir;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@basedir);
+
+
+
+SELECT COUNT(@@local.basedir);
+
+
+
+SELECT COUNT(@@SESSION.basedir);
+
+
+SELECT COUNT(@@GLOBAL.basedir);
+
+
+
+SELECT basedir;
+
+
+

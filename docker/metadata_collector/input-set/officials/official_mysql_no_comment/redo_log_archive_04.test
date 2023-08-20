@@ -1,0 +1,94 @@
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* You need to use 
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@global.innodb_redo_log_archive_dirs;
+
+
+
+
+
+
+DO innodb_redo_log_archive_start('command_line_label');
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1';
+
+
+
+
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = '$saved_dirs';

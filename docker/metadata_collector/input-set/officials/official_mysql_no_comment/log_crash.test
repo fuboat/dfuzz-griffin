@@ -1,0 +1,95 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $tmp_dir = $MYSQLTEST_VARDIR/tmp;
+
+let MYSQLD_DATADIR = $tmp_dir/log_crash;
+let MYSQLD_ERROR_LOG = $tmp_dir/my_restart.err;
+let SEARCH_FILE = $MYSQLD_ERROR_LOG;
+
+let $INNODB_PAGE_SIZE = `select @@innodb_page_size`;
+let $MYSQLD_EXTRA_ARGS = 
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+
+
+
+
+SET GLOBAL innodb_log_checkpoint_now = ON;
+
+
+SET GLOBAL innodb_checkpoint_disabled = ON;
+
+
+
+
+
+
+
+CREATE TABLE t (a INT) ENGINE=InnoDB;
+INSERT INTO t(a) VALUES(42);
+
+
+
+let $restart_parameters = restart:;
+
+
+
+
+
+
+
+let SEARCH_PATTERN = $PATTERN_DATABASE_NOT_CLEAN;
+
+
+
+let SEARCH_PATTERN = $PATTERN_STARTING_CRASH_RECOVERY;
+
+
+
+let SEARCH_PATTERN = $PATTERN_APPLYING_BATCH;
+
+
+
+let SEARCH_PATTERN = $PATTERN_APPLY_BATCH_COMPLETED;
+
+
+
+let SEARCH_PATTERN = $PATTERN_UNKNOWN_PARAM;
+
+
+
+
+
+
+
+
+
+
+let SEARCH_FILE=;
+let SEARCH_PATTERN=;
+let MYSQLD_ERROR_LOG=;
+let MYSQLD_DATADIR=;
+
+
+

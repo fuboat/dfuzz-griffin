@@ -1,0 +1,26 @@
+
+
+
+
+CREATE USER 'albus'@'%' IDENTIFIED BY 'xrm0Baa';
+GRANT SELECT, INSERT,UPDATE,DELETE,CREATE,REFERENCES,INDEX,ALTER,CREATE VIEW
+     ON *.* TO 'albus'@'%';
+GRANT NDB_STORED_USER ON *.* TO 'albus'@'%';
+
+
+
+
+connect(mysqld2,127.0.0.1,root,,test,$MASTER_MYPORT1);
+
+
+SELECT user FROM mysql.user WHERE user = "albus";
+DROP USER 'albus'@'%';
+SELECT user FROM mysql.user WHERE user = "albus";
+
+
+
+connection default;
+
+SELECT user FROM mysql.user WHERE user = "albus";
+
+

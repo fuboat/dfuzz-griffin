@@ -1,0 +1,117 @@
+
+
+
+
+
+
+
+use lpt1;
+
+use com1;
+
+use prn;
+
+
+
+
+create table nu (a int);
+drop table nu;
+
+
+
+
+CREATE TABLE t1 (a int, b int); INSERT INTO t1 VALUES (1,1);
+EXPLAIN SELECT * FROM t1 WHERE b =  (SELECT max(2));
+DROP TABLE t1;
+
+
+
+
+
+CREATE DATABASE `TESTDB`;
+
+USE `TESTDB`;
+DELIMITER //;
+
+CREATE FUNCTION test_fn() RETURNS INTEGER
+BEGIN
+DECLARE rId bigint;
+RETURN rId;
+END
+//
+
+CREATE FUNCTION test_fn2() RETURNS INTEGER
+BEGIN
+DECLARE rId bigint;
+RETURN rId;
+END
+//
+
+DELIMITER ;//
+
+DROP FUNCTION `TESTDB`.`test_fn`;
+DROP FUNCTION `testdb`.`test_fn2`;
+
+USE test;
+DROP DATABASE `TESTDB`;
+
+
+
+
+drop procedure if exists proc_1;
+
+
+
+
+
+
+create procedure proc_1() install plugin my_plug soname '\\root\\some_plugin.dll';
+
+call proc_1();
+
+call proc_1();
+
+call proc_1();
+drop procedure proc_1;
+
+prepare abc from "install plugin my_plug soname '\\\\root\\\\some_plugin.dll'";
+
+execute abc;
+
+execute abc;
+deallocate prepare abc;
+
+
+
+
+
+SELECT VARIABLE_NAME FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME = 'socket';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

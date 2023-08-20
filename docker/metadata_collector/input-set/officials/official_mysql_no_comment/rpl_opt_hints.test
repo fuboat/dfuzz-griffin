@@ -1,0 +1,28 @@
+source include/master-slave.inc;
+source include/have_binlog_format_statement.inc;
+
+
+
+
+CALL mtr.add_suppression(
+     CONCAT('Unsafe statement written to the binary log using ',
+            'statement format since BINLOG_FORMAT = STATEMENT'));
+
+
+CREATE TABLE t1 (f1 INT NOT NULL AUTO_INCREMENT PRIMARY KEY, f2 INT);
+INSERT  
+INTO t1 VALUES (NULL, @@tmp_table_size), (NULL, @@tmp_table_size);
+
+
+
+
+SELECT * FROM t1;
+connection master;
+DROP TABLE t1;
+
+
+
+
+
+
+

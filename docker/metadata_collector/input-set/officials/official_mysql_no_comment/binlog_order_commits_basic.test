@@ -1,0 +1,174 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.binlog_order_commits;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@global.binlog_order_commits = DEFAULT;
+SELECT @@global.binlog_order_commits = FALSE;
+
+
+
+
+
+
+
+SET @@global.binlog_order_commits = ON;
+SELECT @@global.binlog_order_commits;
+SET @@global.binlog_order_commits = OFF;
+SELECT @@global.binlog_order_commits;
+
+
+
+
+
+
+
+SET @@global.binlog_order_commits = 2;
+
+SET @@global.binlog_order_commits = -1;
+
+SET @@global.binlog_order_commits = TRUEF;
+
+SET @@global.binlog_order_commits = TRUE_F;
+
+SET @@global.binlog_order_commits = FALSE0;
+
+SET @@global.binlog_order_commits = OON;
+
+SET @@global.binlog_order_commits = ONN;
+
+SET @@global.binlog_order_commits = OOFF;
+
+SET @@global.binlog_order_commits = 0FF;
+
+SET @@global.binlog_order_commits = ' ';
+
+SET @@global.binlog_order_commits = " ";
+
+SET @@global.binlog_order_commits = '';
+
+
+
+
+
+
+
+
+SET @@session.binlog_order_commits = OFF;
+
+SELECT @@session.binlog_order_commits;
+
+
+
+
+
+
+
+
+SELECT IF(@@global.binlog_order_commits, "ON", "OFF") = VARIABLE_VALUE 
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='binlog_order_commits';
+
+
+
+
+
+
+
+
+SET @@global.binlog_order_commits = 0;
+SELECT @@global.binlog_order_commits;
+SET @@global.binlog_order_commits = 1;
+SELECT @@global.binlog_order_commits;
+
+
+
+
+
+
+SET @@global.binlog_order_commits = TRUE;
+SELECT @@global.binlog_order_commits;
+SET @@global.binlog_order_commits = FALSE;
+SELECT @@global.binlog_order_commits;
+
+
+
+
+
+
+
+SET @@global.binlog_order_commits = ON;
+SELECT @@binlog_order_commits = @@global.binlog_order_commits;
+
+
+
+
+
+
+SET binlog_order_commits = ON;
+
+SET local.binlog_order_commits = OFF;
+
+SELECT local.binlog_order_commits;
+
+SET global.binlog_order_commits = ON;
+
+SELECT global.binlog_order_commits;
+
+SELECT binlog_order_commits;
+
+SELECT @@session.binlog_order_commits;
+
+
+
+
+
+
+
+SET @@global.binlog_order_commits = @start_value;
+SELECT @@global.binlog_order_commits;
+
+
+
+
+

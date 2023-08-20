@@ -1,0 +1,150 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin=0;
+call mtr.add_suppression("Member version is incompatible with the group.");
+call mtr.add_suppression("Member version is read compatible with the group.");
+SET SESSION sql_log_bin=1;
+
+SET @debug_save= @@GLOBAL.DEBUG;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= 'd,group_replication_compatibility_lower_major_version';
+
+
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= 'd,group_replication_compatibility_lower_minor_version';
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= 'd,group_replication_compatibility_lower_patch_version';
+
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= 'd,group_replication_compatibility_higher_major_version';
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= 'd,group_replication_compatibility_higher_minor_version';
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= 'd,group_replication_compatibility_higher_patch_version';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG= @debug_save;
+
+
+
+
+
+
+
+
+
+

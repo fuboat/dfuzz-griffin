@@ -1,0 +1,210 @@
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("\\[ERROR\\]  Could not find a valid tablespace file for");
+CALL mtr.add_suppression("\\[ERROR\\].*MLOG_FILE_RENAME: Invalid to file name.* File name in the redo log is ''");
+CALL mtr.add_suppression("\\[ERROR\\].* Tablespace.*, name 'test.t1', unable to open file '.*test.t1.ibd' - Data structure corruption");
+
+
+SET SESSION debug= '+d,skip_dd_table_access_check';
+SELECT count(*) AS `Expected as 0` FROM mysql.innodb_ddl_log;
+
+LET $innodb_ddl_log_crash_reset_debug_orig = `SELECT @@innodb_ddl_log_crash_reset_debug`;
+
+
+set global innodb_ddl_log_crash_reset_debug = 1;
+
+eval set session debug = '+d, ddl_log_crash_after_free_tree_log_2';
+
+
+
+
+
+
+
+
+let $WAIT_COUNT=6000;
+
+
+
+show create table t1;
+
+SET SESSION debug= '+d,skip_dd_table_access_check';
+SELECT count(*) AS `Expected as 0` FROM mysql.innodb_ddl_log;
+
+
+set global innodb_ddl_log_crash_reset_debug = 1;
+set session debug = '+d, ddl_log_before_post_ddl';
+
+
+
+
+
+
+
+
+let $WAIT_COUNT=6000;
+
+
+show create table t1;
+
+SET SESSION debug= '+d,skip_dd_table_access_check';
+SELECT count(*) AS `Expected as 0` FROM mysql.innodb_ddl_log;
+
+
+set global innodb_ddl_log_crash_reset_debug = 1;
+set session debug = '+d, ddl_log_crash_before_drop_log_1';
+
+
+
+
+
+
+
+let $WAIT_COUNT=6000;
+
+
+show create table t1;
+
+SET SESSION debug= '+d,skip_dd_table_access_check';
+SELECT count(*) AS `Expected as 0` FROM mysql.innodb_ddl_log;
+
+
+set global innodb_ddl_log_crash_reset_debug = 1;
+set session debug = '+d, ddl_log_before_post_ddl';
+
+
+
+
+
+
+
+
+let $WAIT_COUNT=6000;
+
+
+
+show create table t1;
+
+SET SESSION debug= '+d,skip_dd_table_access_check';
+SELECT count(*) AS `Expected as 0` FROM mysql.innodb_ddl_log;
+
+
+set global innodb_ddl_log_crash_reset_debug = 1;
+
+CREATE TABLE t1 (a INT, b INT, c INT, key(a), key(b));
+
+
+set session debug = '+d, ddl_log_crash_before_rename_space_log_1';
+
+
+
+
+
+let $WAIT_COUNT=6000;
+
+
+show create table t1;
+
+
+show create table t2;
+
+SET SESSION debug= '+d,skip_dd_table_access_check';
+SELECT count(*) AS `Expected as 0` FROM mysql.innodb_ddl_log;
+
+
+set global innodb_ddl_log_crash_reset_debug = 1;
+
+
+
+set session debug = '+d, ddl_log_crash_after_rename_space_log_1';
+
+
+
+
+
+let $WAIT_COUNT=6000;
+
+
+show create table t1;
+
+
+show create table t2;
+
+SET SESSION debug= '+d,skip_dd_table_access_check';
+SELECT count(*) AS `Expected as 0` FROM mysql.innodb_ddl_log;
+
+
+set global innodb_ddl_log_crash_reset_debug = 1;
+set session debug = '+d, ddl_log_before_post_ddl';
+
+
+
+
+
+
+
+
+let $WAIT_COUNT=6000;
+
+
+
+show create table t1;
+
+show create table t2;
+
+SET SESSION debug= '+d,skip_dd_table_access_check';
+SELECT count(*) AS `Expected as 0` FROM mysql.innodb_ddl_log;
+
+drop table t2;
+
+
+let $table_name= t1;
+
+let $create_statement= CREATE TABLE $table_name
+(a INT NOT NULL AUTO_INCREMENT PRIMARY KEY, b VARCHAR(100), c INT NOT NULL);
+
+let $insert_statement= INSERT INTO t1 VALUES (1, "Filler1", 1),
+(2, "filler2", 2), (3, "FILLER3", 3), (4, "Filler4", 4), (5, "5", 5),
+(6, "filler6", 6);
+
+
+let $test_free= 1;
+let $test_delete= 1;
+let $test_rename= 1;
+let $test_drop= 1;
+let $crash_statement= TRUNCATE TABLE $table_name;
+
+
+
+
+let $test_free= 1;
+let $test_delete= 1;
+let $test_rename= 1;
+let $test_drop= 1;
+let $crash_statement= OPTIMIZE TABLE $table_name;
+
+
+eval SET GLOBAL innodb_ddl_log_crash_reset_debug = $innodb_ddl_log_crash_reset_debug_orig;
+
+
+
+
+
+SHOW VARIABLES LIKE 'log_bin';
+CREATE TABLESPACE ts1 ADD DATAFILE 'ts1.ibd';
+
+SET DEBUG='+d, ib_trx_commit_crash_rseg_updated';
+
+ALTER TABLESPACE ts1 RENAME TO ts1_renamed;
+
+ALTER TABLESPACE ts1_renamed RENAME TO ts1;
+DROP TABLESPACE ts1;

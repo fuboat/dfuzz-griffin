@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE WL_11543_PERF_SCHEMA_KEYRING;
+USE WL_11543_PERF_SCHEMA_KEYRING;
+
+SELECT count(*) FROM performance_schema.keyring_keys;
+
+CREATE TABLE t1(c1 INT, c2 char(20)) ENGINE = InnoDB ENCRYPTION="Y";
+SELECT count(*) FROM performance_schema.keyring_keys;
+
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+SELECT count(*) FROM performance_schema.keyring_keys;
+
+
+SELECT * FROM performance_schema.keyring_keys;
+
+
+DROP TABLE t1;
+UNINSTALL PLUGIN keyring_file;
+DROP DATABASE WL_11543_PERF_SCHEMA_KEYRING;
+
+
+
+
+

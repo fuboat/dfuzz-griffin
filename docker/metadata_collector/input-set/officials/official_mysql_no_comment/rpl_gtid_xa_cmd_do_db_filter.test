@@ -1,0 +1,207 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if ($rpl_use_before_xa_cmd == '') {
+  
+}
+
+
+
+SET SESSION sql_log_bin = 0;
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT. Statement is unsafe because it is being used inside a XA transaction. Concurrent XA transactions may deadlock on slaves when replicated using statements*");
+SET SESSION sql_log_bin = 1;
+
+
+
+
+
+
+CREATE DATABASE dodb;
+CREATE TABLE dodb.t (a INT);
+
+
+SET SESSION sql_log_bin = 0;
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT. Statement is unsafe because it is being used inside a XA transaction. Concurrent XA transactions may deadlock on slaves when replicated using statements*");
+SET SESSION sql_log_bin = 1;
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB = (dodb);
+
+
+
+
+
+
+USE dodb;
+XA START 'a';
+
+INSERT INTO dodb.t VALUES (1);
+
+
+
+if ($rpl_use_before_xa_cmd == 'XA END')
+{
+  
+  
+  
+  
+  
+  
+  USE test;
+  XA END 'a';
+  XA PREPARE 'a';
+  XA COMMIT 'a';
+  
+}
+
+if ($rpl_use_before_xa_cmd == 'XA PREPARE')
+{
+  
+  
+  
+  
+  
+
+  XA END 'a';
+
+  USE test;
+  XA PREPARE 'a';
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  XA COMMIT 'a';
+  
+}
+
+if ($rpl_use_before_xa_cmd == 'XA COMMIT')
+{
+  
+  
+  
+  
+  
+  
+
+  XA END 'a';
+  XA PREPARE 'a';
+
+  USE test;
+  XA COMMIT 'a';
+  
+
+
+  
+  
+  
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB = ();
+
+
+
+DROP DATABASE dodb;
+
+

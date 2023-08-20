@@ -1,0 +1,445 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Unsafe statement written to the binary log using statement format since binlog_format = STATEMENT");
+CALL mtr.add_suppression("Cannot execute statement: impossible to write to binary log");
+
+
+
+
+
+
+
+SET @old_binlog_format= @@global.binlog_format;
+INSTALL PLUGIN example SONAME 'ha_example.so';
+
+
+
+
+SET @old_binlog_format= @@global.binlog_format;
+INSTALL PLUGIN example SONAME 'ha_example.so';
+
+CREATE TABLE t (a VARCHAR(100)) ENGINE = MYISAM;
+CREATE TABLE t_row (a VARCHAR(100)) ENGINE = INNODB;
+CREATE TABLE t_stmt (a VARCHAR(100)) ENGINE = EXAMPLE;
+CREATE TABLE t_slave_stmt (a VARCHAR(100)) ENGINE = MYISAM;
+CREATE TABLE t_autoinc (a INT KEY AUTO_INCREMENT) ENGINE = MYISAM;
+CREATE TABLE t_double_autoinc (a INT KEY AUTO_INCREMENT) ENGINE = MYISAM;
+
+
+
+
+CREATE DATABASE other;
+
+
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+
+
+
+DROP TABLE t_slave_stmt;
+CREATE TABLE t_slave_stmt (a INT) ENGINE = EXAMPLE;
+
+
+
+
+
+
+
+BINLOG '
+1gRVSg8BAAAAZgAAAGoAAAABAAQANS4xLjM2LWRlYnVnLWxvZwAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAADWBFVKEzgNAAgAEgAEBAQEEgAAUwAEGggAAAAICAgC
+';
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t_stmt VALUES (1);
+SELECT * FROM t_stmt ;
+SELECT * FROM t_row ;
+DROP TRIGGER trig_2;
+
+
+
+INSERT INTO t_stmt VALUES (1);
+SELECT * FROM t_stmt ;
+
+
+INSERT INTO t_slave_stmt VALUES (1);
+
+
+
+
+
+
+
+SELECT * FROM t_slave_stmt ;
+
+
+
+
+
+
+
+BINLOG '
+1gRVShMBAAAALwAAAEABAAAAABcAAAAAAAAABHRlc3QABnRfc3RtdAABDwJkAAE=
+1gRVShcBAAAAIAAAAGABAAAQABcAAAAAAAEAAf/+ATE=
+';
+SELECT * FROM t_stmt ;
+
+
+
+
+
+
+
+SET @@global.binlog_format = MIXED;
+
+
+
+SET @@global.binlog_format = MIXED;
+SET @@session.binlog_format = MIXED;
+
+
+
+INSERT INTO t_stmt VALUES (UUID());
+SELECT * FROM t_stmt; ;
+
+
+
+
+
+INSERT INTO t_double_autoinc SELECT CONCAT(UUID(), @@hostname, NULL) FROM mysql.general_log LIMIT 1;
+SELECT * FROM t_double_autoinc; ;
+
+
+
+
+
+
+
+SET @@global.binlog_format = STATEMENT;
+
+
+
+SET @@global.binlog_format = STATEMENT;
+SET @@session.binlog_format = STATEMENT;
+
+
+
+INSERT INTO t_row VALUES (1);
+SELECT * FROM t_row ;
+
+
+USE other;
+INSERT INTO test.t_row VALUES (1);
+USE test;
+SELECT * FROM t_row ;
+USE other;
+DELETE FROM test.t_row;
+USE test;
+
+
+SET @@session.debug= '+d,no_innodb_binlog_errors';
+
+INSERT INTO t_row VALUES (1);
+SELECT * FROM t_row ;
+
+
+USE other;
+INSERT INTO test.t_row VALUES (1);
+USE test;
+SET @@session.debug= '';
+SELECT * FROM t_row ;
+
+
+
+
+
+BINLOG '
+cNpVShMBAAAAKgAAADYBAAAAABcAAAAAAAAABHRlc3QAAXQAAQ8CZAAB
+cNpVShcBAAAAIAAAAFYBAAAQABcAAAAAAAEAAf/+ATE=
+';
+SELECT * FROM t ;
+
+
+
+
+USE other;
+BINLOG '
+cNpVShMBAAAAKgAAADYBAAAAABcAAAAAAAAABHRlc3QAAXQAAQ8CZAAB
+cNpVShcBAAAAIAAAAFYBAAAQABcAAAAAAAEAAf/+ATE=
+';
+USE test;
+SELECT * FROM t ;
+DELETE FROM t;
+
+
+
+INSERT INTO t VALUES (COALESCE(1, UUID()));
+SELECT * FROM t ;
+DELETE FROM t;
+
+
+USE other;
+INSERT INTO test.t VALUES (COALESCE(1, UUID()));
+USE test;
+SELECT * FROM t ;
+DELETE FROM t;
+
+
+
+
+SET @@global.binlog_format = MIXED;
+SET @@session.binlog_format = MIXED;
+
+
+INSERT INTO t VALUES (COALESCE(1, UUID()));
+
+
+
+
+
+
+
+SELECT * FROM t ;
+
+
+
+
+
+
+DROP TRIGGER trig_autoinc;
+DROP TRIGGER trig_double_autoinc;
+DROP TABLE t, t_row, t_stmt, t_slave_stmt, t_autoinc, t_double_autoinc;
+DROP DATABASE other;
+SET @@global.binlog_format = @old_binlog_format;
+SET @@session.binlog_format = @old_binlog_format;
+UNINSTALL PLUGIN example;
+
+
+
+SET @@global.binlog_format = @old_binlog_format;
+SET @@session.binlog_format = @old_binlog_format;
+
+UNINSTALL PLUGIN example;
+
+

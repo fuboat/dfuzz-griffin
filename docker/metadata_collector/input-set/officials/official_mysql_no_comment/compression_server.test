@@ -1,0 +1,257 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT 1;
+SELECT 1 as "Value";
+
+
+
+
+SELECT 1 as "Column1", 2 as "Column2", 3 as "Column3";
+SELECT phrase FROM xtest.xtable;
+SELECT phrase, prio FROM xtest.xtable;
+
+
+
+
+CALL two_resultsets();
+
+
+
+
+CALL three_results_sets();
+
+
+
+
+
+callmacro Assert_client_message_count	Mysqlx.Connection.Compression	==	%COMP_COUNT%;
+
+EOF
+
+let $STORED_PROC_DB_NAME=xtest;
+source ../include/stored_procedures.inc;
+source ../include/sample_tables.inc;
+CALL recreate_tables();
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  -v%COMP_COUNT%=59
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  -v%COMP_COUNT%=59
+  -v%MULTIPLE_COUNT%=0
+  -v%GROUP_COUNT%=0
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  -v%COMP_COUNT%=39
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  -v%COMP_COUNT%=39
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  -v%COMP_COUNT%=7
+  
+
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  -v%COMP_COUNT%=7
+  
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  
+  -v%COMP_COUNT%=59
+  -v%MULTIPLE_COUNT%=0
+  -v%GROUP_COUNT%=0
+  
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  
+  -v%COMP_COUNT%=39
+  
+
+
+
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+  
+  
+  
+  
+  -v%COMP_COUNT%=7
+  
+
+
+

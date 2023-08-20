@@ -1,0 +1,44 @@
+
+
+
+
+set @save_ndb_join_pushdown = @@session.ndb_join_pushdown;
+set ndb_join_pushdown = false;
+
+
+create table t1
+(
+  a int, b varchar(30),
+  primary key(a)
+) engine = NDB;
+
+insert into t1 values (1,'one');
+insert into t1 values (2,'two');
+insert into t1 values (3,'three');
+insert into t1 values (4,'four');
+
+
+
+
+
+
+select sum(a), 'b' from t1 where a > 0
+and b is not null group by substr(b,2)
+having sum(a) <> 2 ;
+
+
+
+
+
+select sum(a) + 200 as the_sum, 'City 1' as the_town from t1
+group by b
+union distinct
+select sum(a) + 200, 'City 2' from t1
+group by b ;
+
+drop table t1;
+
+
+
+set ndb_join_pushdown = @save_ndb_join_pushdown;
+

@@ -1,0 +1,58 @@
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE x(id INT);
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC= 'bgc_after_enrolling_for_sync_stage SIGNAL opened WAIT_FOR xxxx_new';
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "INSERT INTO x(id) VALUES(2);"
+  namespace: "sql"
+}
+
+
+
+
+
+SET DEBUG_SYNC= 'bgc_after_enrolling_for_sync_stage SIGNAL xxxx_new';
+
+
+Mysqlx.Sql.StmtExecute {
+  stmt: "INSERT INTO x(id) VALUES(2);"
+  namespace: "sql"
+}
+
+
+
+
+EOF
+
+
+
+
+
+
+
+
+
+SHOW PROCESSLIST;
+
+
+DROP TABLE x;
+

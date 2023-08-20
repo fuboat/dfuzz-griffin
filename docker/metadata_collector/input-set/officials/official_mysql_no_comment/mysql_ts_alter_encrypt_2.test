@@ -1,0 +1,433 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[ERROR\\] \\[[^]]*\\] \\[[^]]*\\] Check keyring fail, please check the keyring is loaded.");
+call mtr.add_suppression("\\[ERROR\\].*Plugin keyring_file reported: 'keyring_file initialization failure.");
+call mtr.add_suppression("\\[ERROR\\].*Plugin keyring_file reported: 'File .*keyring' not found .*");
+call mtr.add_suppression("\\[ERROR\\] \\[[^]]*\\] \\[[^]]*\\] Encryption can't find master key, please check the keyring is loaded.");
+
+
+
+
+
+
+
+let datadir=`SELECT @@datadir`;
+let search_pattern=mysql.plugin;
+let ts_name=mysql.ibd;
+
+
+
+
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+
+
+
+
+let $restart_parameters = restart: 
+
+
+
+
+
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+
+
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='R';
+
+ALTER TABLESPACE mysql ENCRYPTION='TRUE';
+
+ALTER TABLESPACE mysql ENCRYPTION='True';
+
+ALTER TABLESPACE mysql ENCRYPTION='true';
+
+ALTER TABLESPACE mysql ENCRYPTION=TRUE;
+
+ALTER TABLESPACE mysql ENCRYPTION=True;
+
+ALTER TABLESPACE mysql ENCRYPTION=true;
+
+ALTER TABLESPACE mysql ENCRYPTION='FALSE';
+
+ALTER TABLESPACE mysql ENCRYPTION='False';
+
+ALTER TABLESPACE mysql ENCRYPTION='false';
+
+ALTER TABLESPACE mysql ENCRYPTION=FALSE;
+
+ALTER TABLESPACE mysql ENCRYPTION=False;
+
+ALTER TABLESPACE mysql ENCRYPTION=false;
+
+ALTER TABLESPACE mysql ENCRYPTION=0;
+
+ALTER TABLESPACE mysql ENCRYPTION=1;
+
+ALTER TABLESPACE mysql ENCRYPTION=null;
+
+ALTER TABLESPACE mysql ENCRYPTION=-1;
+
+ALTER TABLESPACE mysql ENCRYPTION=n;
+
+ALTER TABLESPACE mysql ENCRYPTION=N;
+
+ALTER TABLESPACE mysql ENCRYPTION=y;
+
+ALTER TABLESPACE mysql ENCRYPTION=Y;
+
+ALTER TABLESPACE mysql ENCRYPTION='1';
+
+ALTER TABLESPACE mysql ENCRYPTION='1True';
+
+ALTER TABLESPACE mysql ENCRYPTION='@';
+
+ALTER TABLESPACE mysql ENCRYPTION='null';
+
+ALTER TABLESPACE mysql ENCRYPTION='';
+
+ALTER TABLESPACE mysql ENCRYPTION="";
+
+
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+ALTER TABLESPACE mysql ENCRYPTION='y';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+ALTER TABLESPACE mysql ENCRYPTION='n';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION="Y";
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+ALTER TABLESPACE mysql ENCRYPTION="y";
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+ALTER TABLESPACE mysql ENCRYPTION="n";
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+ALTER TABLESPACE mysql ENCRYPTION="N";
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+
+
+
+
+
+CREATE TABLE t1(i int) TABLESPACE mysql;
+
+CREATE TEMPORARY TABLE t1(i int) TABLESPACE mysql;
+
+
+CREATE TABLE t1(i int);
+
+ALTER TABLE t1 TABLESPACE mysql;
+DROP TABLE t1;
+
+
+CREATE TABLESPACE encrypt_ts ADD DATAFILE 'encrypt_ts.ibd' engine=INNODB;
+CREATE TABLE t1(i int) TABLESPACE encrypt_ts;
+
+ALTER TABLE t1 TABLESPACE mysql;
+DROP TABLE t1;
+
+
+CREATE TABLE t1(i int) TABLESPACE innodb_system;
+
+ALTER TABLE t1 TABLESPACE mysql;
+DROP TABLE t1;
+
+
+
+ALTER TABLE mysql.component TABLESPACE mysql;
+
+
+CREATE TEMPORARY TABLE t1(i int);
+
+ALTER TABLE t1 TABLESPACE mysql;
+DROP TABLE t1;
+
+
+
+
+
+CREATE TABLE t1(i int);
+INSERT INTO t1 VALUES(1);
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+INSERT INTO t1 SELECT * FROM t1;
+
+CREATE VIEW v1 AS SELECT * FROM t1 TABLESPACE mysql;
+DROP TABLE t1;
+
+
+
+
+
+
+ALTER TABLE mysql.events TABLESPACE innodb_file_per_table ENCRYPTION='Y';
+
+ALTER TABLE mysql.events TABLESPACE innodb_file_per_table;
+
+ALTER TABLE mysql.events TABLESPACE innodb_temporary ENCRYPTION='Y';
+
+ALTER TABLE mysql.events TABLESPACE innodb_temporary;
+
+ALTER TABLE mysql.events TABLESPACE innodb_system ENCRYPTION='Y';
+
+ALTER TABLE mysql.events TABLESPACE innodb_system;
+
+ALTER TABLE mysql.events TABLESPACE encrypt_ts ENCRYPTION='Y';
+
+ALTER TABLE mysql.events TABLESPACE encrypt_ts;
+DROP TABLESPACE encrypt_ts;
+
+
+
+
+
+
+DELETE FROM mysql.events;
+
+TRUNCATE TABLE mysql.events;
+
+DROP TABLE mysql.events;
+
+
+
+
+
+
+ALTER TABLE mysql.component ENCRYPTION='Y';
+
+ALTER TABLE mysql.component ENCRYPTION='y';
+ALTER TABLE mysql.component ENCRYPTION='N';
+ALTER TABLE mysql.component ENCRYPTION='n';
+
+
+
+
+SHOW CREATE TABLE mysql.plugin;
+
+
+
+
+
+
+DROP DATABASE mysql;
+
+
+
+
+
+CREATE TABLESPACE mysql ADD DATAFILE 'mysql.ibd' ENGINE=INNODB;
+
+
+DROP TABLESPACE mysql;
+
+
+ALTER TABLESPACE mysql RENAME TO xyz;
+
+
+ALTER TABLESPACE mysql ENGINE=myisam;
+
+
+ALTER TABLESPACE mysql ENGINE=memory;
+
+
+
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+let $restart_parameters = restart: 
+
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+SELECT help_keyword_id FROM mysql.help_keyword ORDER BY help_keyword_id LIMIT 2;
+
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+
+
+
+
+let $restart_parameters = restart: ;
+
+
+
+
+eval INSTALL PLUGIN keyring_file SONAME '$KEYRING_PLUGIN';
+
+
+eval SET @@global.keyring_file_data='$MYSQL_TMP_DIR/mysql_ts_keyring';
+
+SELECT @@global.keyring_file_data;
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+UNINSTALL PLUGIN keyring_file;
+
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+
+
+
+
+
+let $restart_parameters = restart: 
+
+ALTER TABLESPACE mysql ENCRYPTION='N';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES where NAME='mysql';
+
+
+SET DEBUG_SYNC = 'alter_encrypt_tablespace_wait_after_page5 SIGNAL s1 WAIT_FOR s2';
+
+let $con_default_thread_id= `select THREAD_ID from performance_schema.threads
+                                where PROCESSLIST_ID = connection_id()`;
+
+
+ALTER TABLESPACE mysql ENCRYPTION='Y';
+
+connect(con1, localhost, root,,);
+
+SET DEBUG_SYNC = 'now WAIT_FOR s1';
+
+
+let $wait_condition = SELECT COUNT(*) = 1
+        FROM performance_schema.events_stages_current
+        WHERE EVENT_NAME='stage/innodb/alter tablespace (encryption)';
+
+
+
+let $wait_condition = SELECT WORK_COMPLETED > 0
+    FROM performance_schema.events_stages_current
+    WHERE EVENT_NAME='stage/innodb/alter tablespace (encryption)';
+
+
+
+select WORK_COMPLETED
+    FROM performance_schema.events_stages_current
+    WHERE EVENT_NAME = 'stage/innodb/alter tablespace (encryption)';
+
+
+SET DEBUG_SYNC = 'now SIGNAL s2';
+
+
+
+
+
+
+SELECT COUNT(*)
+    FROM performance_schema.events_stages_current
+    WHERE EVENT_NAME='stage/innodb/alter tablespace (encryption)';
+
+SELECT COUNT(*)
+    FROM performance_schema.events_stages_history
+    WHERE EVENT_NAME='stage/innodb/alter tablespace (encryption)';
+
+SELECT COUNT(*)
+    FROM performance_schema.events_stages_history_long
+    WHERE EVENT_NAME='stage/innodb/alter tablespace (encryption)';
+
+SELECT COUNT(*)
+    FROM performance_schema.events_stages_summary_global_by_event_name
+    WHERE EVENT_NAME = 'stage/innodb/alter tablespace (encryption)' AND
+    COUNT_STAR>0;
+
+
+eval SELECT COUNT(*)
+    FROM performance_schema.events_stages_summary_by_thread_by_event_name
+    WHERE EVENT_NAME = 'stage/innodb/alter tablespace (encryption)' AND
+    THREAD_ID=$con_default_thread_id;
+
+
+SELECT COUNT(*)
+    FROM performance_schema.events_stages_summary_by_user_by_event_name
+    WHERE EVENT_NAME = 'stage/innodb/alter tablespace (encryption)' AND
+    COUNT_STAR>0;
+
+SELECT COUNT(*)
+    FROM performance_schema.events_stages_summary_by_host_by_event_name
+    WHERE EVENT_NAME = 'stage/innodb/alter tablespace (encryption)' AND
+    COUNT_STAR>0;
+
+SELECT COUNT(*)
+    FROM performance_schema.events_stages_summary_by_account_by_event_name
+    WHERE EVENT_NAME = 'stage/innodb/alter tablespace (encryption)' AND
+    COUNT_STAR>0;
+
+
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES
+    WHERE NAME='mysql';
+SELECT help_keyword_id FROM mysql.help_keyword ORDER BY help_keyword_id LIMIT 2;
+
+
+
+
+
+ 
+ALTER TABLESPACE mysql ENCRYPTION='N';
+SELECT NAME, ENCRYPTION FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='mysql';
+
+remove_file $MYSQL_TMP_DIR/mydummy_key;
+remove_file $MYSQL_TMP_DIR/mysql_ts_keyring;
+remove_file $MYSQLTEST_VARDIR/tmpfile.txt;
+
+
+
+
+let $restart_parameters = restart: ;
+
+

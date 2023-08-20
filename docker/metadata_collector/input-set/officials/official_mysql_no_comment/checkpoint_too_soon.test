@@ -1,0 +1,108 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (
+  id INT PRIMARY KEY,
+  val INT NOT NULL DEFAULT 0,
+  pad1 CHAR(250) NOT NULL DEFAULT "a",
+  pad2 CHAR(250) NOT NULL DEFAULT "a",
+  pad3 CHAR(250) NOT NULL DEFAULT "a",
+  pad4 CHAR(250) NOT NULL DEFAULT "a"
+);
+INSERT INTO t (id) VALUES (1);
+let $i=0;
+
+
+
+while ($i < 16) {
+  
+  
+  INSERT INTO t (id) SELECT id + (SELECT MAX(id) FROM t) FROM t;
+  inc $i;
+}
+SELECT COUNT(*) FROM t;
+
+
+SELECT (SUM(IF(type='t',cnt,0))/SUM(cnt)) BETWEEN 0.25 AND 0.75 AS is_ratio_ok
+FROM (
+  SELECT
+    IF(SPACE=(SELECT SPACE FROM INFORMATION_SCHEMA.INNODB_TABLESPACES WHERE NAME='test/t'),'t','other') AS type,
+    COUNT(*) as cnt
+  FROM INFORMATION_SCHEMA.INNODB_BUFFER_PAGE
+  GROUP BY 1
+  ORDER BY 2 DESC
+) AS aux;
+
+
+DELIMITER |;
+CREATE PROCEDURE log_spammer(f INT,t INT)
+ BEGIN
+     WHILE 1 DO
+       START TRANSACTION;
+         UPDATE t SET val = val + 1 WHERE id BETWEEN f AND t-1;
+       COMMIT;
+     END WHILE;
+ END|
+DELIMITER ;|
+
+
+let $connections=50;
+let $span=`SELECT FLOOR(COUNT(*)/$connections) FROM t;`;
+let $i=0;
+while ($i < $connections) {
+  
+    
+  inc $i;
+}
+
+
+echo Waiting for checkpoint age to be big enough to force a checkpoint even during recovery;
+SET GLOBAL innodb_checkpoint_disabled = 1;
+
+
+
+
+
+
+let $wait_timeout=600;
+let $wait_condition=SELECT COUNT(*) FROM INFORMATION_SCHEMA.INNODB_METRICS WHERE NAME='log_lsn_checkpoint_age' AND `COUNT` > 6945280-1200796+32000;
+let $silent_failure=1;
+
+if (!$success) {
+  
+}
+let $silent_failure=0;
+
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM t;
+let $i=0;
+while ($i < $connections) {
+  
+  
+  
+  
+  inc $i;
+}
+CHECK TABLE t;
+DROP PROCEDURE log_spammer;
+DROP TABLE t;

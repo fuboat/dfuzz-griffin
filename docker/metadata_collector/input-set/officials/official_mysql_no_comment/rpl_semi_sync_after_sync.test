@@ -1,0 +1,59 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action = IGNORE_ERROR;
+
+CREATE TABLE t1(c1 INT) ENGINE=InnoDB;
+
+
+
+
+
+SET GLOBAL binlog_order_commits = OFF;
+
+
+
+
+eval SET GLOBAL binlog_order_commits= $saved_binlog_order_commits;
+
+
+
+
+SET @saved_debug= @@GLOBAL.debug;
+SET GLOBAL debug='+d,simulate_after_sync_hook_error';
+INSERT INTO t1 VALUES(1);
+SELECT * FROM t1;
+SET GLOBAL debug= @saved_debug;
+CALL mtr.add_suppression("Failed to run 'after_sync' hook");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("An error occurred during sync stage of the commit.");
+
+DROP TABLE t1;
+
+

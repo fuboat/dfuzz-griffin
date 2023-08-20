@@ -1,0 +1,119 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE test.t1 (a INT PRIMARY KEY);
+
+
+
+
+
+
+
+SET GLOBAL group_replication_member_weight= 90;
+
+
+
+
+
+
+LOCK TABLE t1 READ;
+
+
+
+
+
+
+
+set session sql_log_bin=0;
+call mtr.add_suppression("The function 'group_replication_switch_to_multi_primary_mode' failed. A primary election is occurring in the group. Wait for it to end.");
+set session sql_log_bin=1;
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode();
+
+
+
+
+
+
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+SET GLOBAL group_replication_member_weight= DEFAULT;
+
+

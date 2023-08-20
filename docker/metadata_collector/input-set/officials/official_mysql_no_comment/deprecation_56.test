@@ -1,0 +1,123 @@
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression("Dictionary file not specified");
+
+
+
+
+
+
+
+select @@global.profiling;
+select @@local.profiling;
+select @@global.profiling_history_size;
+select @@local.profiling_history_size;
+select @@global.have_profiling;
+set @@local.profiling= @@global.profiling;
+set @@local.profiling_history_size= @@global.profiling_history_size;
+set @wl6443_have_profiling= @@global.have_profiling;
+
+
+
+SHOW PROFILE;
+SHOW PROFILE ALL;
+SHOW PROFILE IPC;
+SHOW PROFILES;
+
+
+
+
+eval INSTALL PLUGIN validate_password SONAME '$VALIDATE_PASSWORD';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNINSTALL PLUGIN validate_password;
+
+
+
+
+
+
+perl;
+  use strict;
+  my $logf= $ENV{'LOGF'} or die "LOGF not set";
+  open(FILE, "$logf") or die("Unable to open $logf: $!\n");
+  my $count_warnings= grep(/\[Warning\] \[[^]]*\] \[[^]]*\] The syntax 'plugin-validate-password-length' is deprecated and will be removed in a future release\. Please use validate-password-length instead\./gi,<FILE>);
+  my $count_warnings= $count_warnings;
+  print "Deprecation warning count : $count_warnings\n";
+  close(FILE);
+  
+  open(FILE,">$logf") or die("Unable to open $logf for truncation $!\n");
+  close(FILE);
+EOF
+
+
+select count(*) from information_schema.tables where table_name like 'host' and table_schema like 'mysql' and table_type like 'BASE TABLE';
+
+create table mysql.host(c1 int) engine MyISAM;
+insert into mysql.host values(1);
+
+
+
+
+
+drop table mysql.host;
+create view mysql.host as select HOST from mysql.db;
+create user 'wl6443_u1'@'10.10.10.1' identified by 'sql';
+select count(*) from mysql.host;
+
+
+
+
+
+
+drop view mysql.host;
+drop user 'wl6443_u1'@'10.10.10.1';
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM INFORMATION_SCHEMA.profiling;
+
+
+
+
+

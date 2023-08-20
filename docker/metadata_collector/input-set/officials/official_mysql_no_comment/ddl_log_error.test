@@ -1,0 +1,87 @@
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[Error\\] \\[[^]]*\\] \\[[^]]*\\] Couldn't insert entry in ddl log for ddl.");
+call mtr.add_suppression("\\[Error\\] \\[[^]]*\\] \\[[^]]*\\] Couldn't write DDL LOG for");
+
+
+
+CREATE TABLE t1 (c1 INT);
+CREATE TABLESPACE my_ts ADD DATAFILE "my_ts.ibd";
+
+
+SET SESSION DEBUG="+d,ddl_log_return_error_from_insert";
+
+
+
+
+ALTER TABLE t1 RENAME to t2;
+
+
+ALTER TABLE t1 ADD COLUMN c2 INT, ALGORITHM=COPY;
+
+
+ALTER TABLE t1 ADD COLUMN c2 INT, ALGORITHM=INPLACE;
+
+
+DROP TABLE t1;
+
+SET SESSION DEBUG="-d,ddl_log_return_error_from_insert";
+
+
+
+let $restart_parameters = restart: 
+
+
+
+SET SESSION DEBUG="+d,ddl_log_return_error_from_insert";
+
+
+ALTER TABLESPACE my_ts ENCRYPTION='Y';
+
+SET SESSION DEBUG="-d,ddl_log_return_error_from_insert";
+
+
+DROP TABLESPACE my_ts;
+DROP TABLE t1;
+remove_file $MYSQL_TMP_DIR/mysecret_keyring;
+
+
+let $restart_parameters = restart: ;
+
+
+
+
+
+
+SET @innodb_file_per_table_orig=@@innodb_file_per_table;
+SET GLOBAL innodb_file_per_table = 0;
+SELECT @@innodb_file_per_table;
+
+
+CREATE TABLE t1 (c1 INT);
+
+
+SET SESSION DEBUG="+d,ddl_log_return_error_from_insert";
+
+
+
+
+ALTER TABLE t1 ADD COLUMN c2 INT, ALGORITHM=COPY;
+
+
+ALTER TABLE t1 ADD COLUMN c2 INT, ALGORITHM=INPLACE;
+
+
+DROP TABLE t1;
+
+SET SESSION DEBUG="-d,ddl_log_return_error_from_insert";
+
+DROP TABLE t1;
+SET GLOBAL innodb_file_per_table=@innodb_file_per_table_orig;

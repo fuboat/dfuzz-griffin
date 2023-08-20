@@ -1,0 +1,320 @@
+
+
+
+let BASEDIR= `select @@basedir`;
+let DDIR=$MYSQL_TMP_DIR/installdb_test;
+let MYSQLD_LOG=$MYSQL_TMP_DIR/server.log;
+let extra_args=
+let BOOTSTRAP_SQL=$MYSQL_TMP_DIR/tiny_bootstrap.sql;
+let PASSWD_FILE=$MYSQL_TMP_DIR/password_file.txt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  use strict;
+  my $log= $ENV{'MYSQLD_LOG'} or die;
+  my $passwd_file= $ENV{'PASSWD_FILE'} or die;
+  my $FILE;
+  open(FILE, "$log") or die;
+  while (my $row = <FILE>)
+  {
+    if ($row =~ m/.*A temporary password is generated for root.localhost: ([^ \n][^ \n]*)/)
+    {
+      my $passwd=$1;
+      print "password found\n";
+      my $OUT_FILE;
+      open(OUT_FILE, "> $passwd_file");
+      print OUT_FILE "delimiter lessprobability;\n";
+      print OUT_FILE "let new_pwd=$passwd";
+      print OUT_FILE "lessprobability\n";
+      print OUT_FILE "
+      close(OUT_FILE);
+    }
+  }
+  close(FILE);
+EOF
+
+source $passwd_file;
+
+
+
+
+
+
+
+connect(root_con,localhost,root,$new_pwd,mysql);
+
+
+
+SELECT 1;
+
+
+SET PASSWORD='';
+
+
+
+if ($cnt != $mysql_cnt)
+{
+
+
+SELECT TABLE_NAME,COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+  WHERE TABLE_SCHEMA='mysql' ORDER BY TABLE_NAME,ORDINAL_POSITION;
+}
+
+
+SELECT user, host, plugin, LENGTH(authentication_string)
+  FROM mysql.user ORDER by user;
+
+
+
+
+SELECT COUNT(*) FROM INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_SCHEMA = 'sys' AND ROUTINE_TYPE = 'PROCEDURE';
+
+SELECT COUNT(*) FROM INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_SCHEMA = 'sys' AND ROUTINE_TYPE = 'FUNCTION';
+
+SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'sys' AND TABLE_TYPE = 'BASE TABLE';
+
+SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'sys' AND TABLE_TYPE = 'VIEW';
+
+SELECT COUNT(*) FROM INFORMATION_SCHEMA.TRIGGERS WHERE TRIGGER_SCHEMA = 'sys';
+
+CREATE DATABASE test;
+
+
+
+
+
+
+
+
+connection default;
+disconnect root_con;
+
+
+remove_file $PASSWD_FILE;
+
+
+remove_file $MYSQLD_LOG;
+
+
+
+
+
+
+
+
+
+
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test;
+CREATE TABLE mysql.t1(a INT) ENGINE=innodb;
+INSERT INTO mysql.t1 VALUES (1);
+INSERT INTO mysql.t1 VALUES (2);
+EOF
+
+
+
+
+
+
+
+
+
+
+
+connect(root_con,localhost,root,,mysql);
+
+
+SELECT 1;
+
+
+
+
+
+if ($cnt != $mysql_cnt)
+{
+
+
+SELECT TABLE_NAME,COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+  WHERE TABLE_SCHEMA='mysql' ORDER BY TABLE_NAME,ORDINAL_POSITION;
+}
+
+
+SELECT user, host, plugin, LENGTH(authentication_string)
+  FROM mysql.user ORDER BY user;
+
+
+SELECT a FROM t1 ORDER BY a;
+
+
+
+
+
+
+
+
+connection default;
+disconnect root_con;
+
+
+remove_file $MYSQLD_LOG;
+
+
+remove_file $BOOTSTRAP_SQL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+remove_file $MYSQLD_LOG;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+remove_file $MYSQLD_LOG;
+
+
+
+
+
+
+
+
+
+
+
+remove_file $MYSQLD_LOG;
+
+
+remove_file $MYSQL_TMP_DIR/keyring;
+
+
+
+
+
+
+
+
+
+
+
+
+remove_file $MYSQLD_LOG;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let DDIR=$MYSQL_TMP_DIR/initialize_4k;
+let MYSQLD_LOG=$MYSQL_TMP_DIR/initialize_4k.err;
+
+
+
+write_file $BOOTSTRAP_SQL;
+CREATE DATABASE test;
+EOF
+
+
+
+
+
+
+  use strict;
+  my $log= $ENV{'MYSQLD_LOG'} || die "Failed to read MYSQLD_LOG from env: $!";
+  open(FILE, "$log") || die "Failed to open error log: $!";
+  while (<FILE>) {
+     /mysqld: Specified key was too long/ && print;
+  }
+  close(FILE);
+EOF
+
+
+
+
+
+
+SELECT * FROM information_schema.schemata;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

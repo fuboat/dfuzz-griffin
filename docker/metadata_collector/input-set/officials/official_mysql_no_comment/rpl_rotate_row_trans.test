@@ -1,0 +1,100 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/have_debug.inc;
+source include/have_debug_sync.inc;
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE=InnoDB;
+
+
+
+SET @save_debug=@@global.debug;
+SET GLOBAL DEBUG='+d,stop_io_after_reading_write_rows_log_event';
+
+
+
+
+
+
+BEGIN;
+while ($inserts < $iterations)
+{
+  
+  
+}
+COMMIT;
+
+
+
+
+
+
+while ($restarts)
+{
+  
+  
+  if ($restarts)
+  {
+    START SLAVE IO_THREAD;
+  }
+}
+
+
+
+
+
+
+SET GLOBAL DEBUG= @save_debug;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+

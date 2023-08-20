@@ -1,0 +1,39 @@
+
+
+
+
+
+
+SELECT * FROM performance_schema.replication_applier_status
+  LIMIT 1;
+
+SELECT * FROM performance_schema.replication_applier_status
+  WHERE service_state='YES' OR remaining_delay=12;
+
+
+
+INSERT INTO performance_schema.replication_applier_status
+  SET service_state='YES', remaining_delay=12;
+
+
+UPDATE performance_schema.replication_applier_status
+  SET remaining_delay=12;
+
+
+UPDATE performance_schema.replication_applier_status
+  SET remaining_delay=12 WHERE service_state='YES';
+
+
+DELETE FROM performance_schema.replication_applier_status
+  WHERE service_state='YES';
+
+
+DELETE FROM performance_schema.replication_applier_status;
+
+
+LOCK TABLES performance_schema.replication_applier_status READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.replication_applier_status WRITE;
+UNLOCK TABLES;

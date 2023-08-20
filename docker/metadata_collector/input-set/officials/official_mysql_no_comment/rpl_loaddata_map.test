@@ -1,0 +1,77 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+source include/have_binlog_format_statement.inc;
+source include/master-slave.inc;
+
+
+
+
+
+
+
+
+
+SET @@sql_log_bin= 0;
+
+let $rows= 5000;
+create table t1 (id int not null primary key auto_increment);
+
+while($rows)
+{
+  eval insert into t1 values (null);
+  dec $rows;
+}
+eval select * into outfile '$MYSQLTEST_VARDIR/tmp/bug30435_5k.txt' from t1;
+
+DROP TABLE t1;
+SET @@sql_log_bin= 1;
+
+
+
+
+create table t2 (id int not null primary key auto_increment);
+
+select @@session.read_buffer_size - @@session.max_allowed_packet > 0 ;
+
+
+eval load data infile '$MYSQLTEST_VARDIR/tmp/bug30435_5k.txt' into table t2;
+select count(*) from t2 ;
+
+
+
+source include/show_binlog_events.inc;
+
+
+
+
+
+
+
+select count(*) from t2 ;
+
+
+
+
+
+connection master;
+drop table t2;
+
+remove_file $MYSQLTEST_VARDIR/tmp/bug30435_5k.txt;
+

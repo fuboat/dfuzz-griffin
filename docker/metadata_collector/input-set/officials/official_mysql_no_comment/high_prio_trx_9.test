@@ -1,0 +1,61 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (0);
+CREATE TABLE t2 (c1 INT NOT NULL PRIMARY KEY) ENGINE=InnoDB;
+INSERT INTO t2 VALUES (0);
+
+
+
+
+
+
+    
+    BEGIN;
+    SELECT * FROM t2 WHERE c1=0 FOR SHARE;
+
+
+    
+    BEGIN;
+    SELECT * FROM t1 WHERE c1=0 FOR SHARE;
+    SET DEBUG_SYNC = 'lock_wait_will_wait SIGNAL con2_will_wait';
+    
+
+
+    
+    SET DEBUG_SYNC = 'now WAIT_FOR con2_will_wait';
+    
+    SELECT * FROM t1 WHERE c1=0 FOR UPDATE;
+    COMMIT;
+
+
+    
+    
+    
+    COMMIT;
+
+
+    
+    COMMIT;
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+

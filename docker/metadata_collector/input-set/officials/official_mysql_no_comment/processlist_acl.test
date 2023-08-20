@@ -1,0 +1,195 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select @@global.performance_schema_show_processlist into @save_processlist;
+
+
+
+create user user_00@localhost, user_01@localhost;
+grant ALL   on *.* to user_00@localhost;
+grant ALL   on *.* to user_01@localhost;
+
+
+
+create user user_all@localhost, user_none@localhost;
+grant ALL   on *.* to user_all@localhost;
+grant USAGE on *.* to user_none@localhost;
+
+flush privileges;
+
+
+show grants for user_all@localhost;
+
+show grants for user_none@localhost;
+
+
+use test;
+create table test.t1 (s1 int, s2 int, s3 int, s4 int);
+
+
+
+connect (con_00, localhost, user_00, , );
+
+
+connect (con_01, localhost, user_01, , );
+
+insert into test.t1 values(1, 1, 1, 1);
+insert into test.t1 values(2, 2, 2, 2);
+insert into test.t1 values(3, 3, 3, 3);
+insert into test.t1 values(4, 4, 4, 4);
+
+
+
+lock tables t1 read;
+
+
+
+
+connect (con_all_1, localhost, user_all, , );
+
+
+connect (con_all_2, localhost, user_all, , );
+
+
+
+
+
+connect (con_none_1, localhost, user_none, , );
+
+
+connect (con_none_2, localhost, user_none, , );
+
+
+connect (con_none_3, localhost, user_none, , );
+
+
+connect (con_none_4, localhost, user_none, , );
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition = select count(*) >= 2 from information_schema.processlist
+                      where state like '%metadata%';
+
+
+
+
+
+
+
+let $pfs_spl = on;
+
+
+
+
+
+let $pfs_spl = off;
+
+
+
+
+
+
+
+
+
+let $pfs_spl = on;
+
+
+
+
+
+
+
+
+
+
+select count(*) as "Expect 0" from performance_schema.processlist
+  where user not in ('user_none');
+
+
+
+
+let $pfs_spl = off;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+unlock tables;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+drop table test.t1;
+drop user user_00@localhost;
+drop user user_01@localhost;
+drop user user_all@localhost;
+drop user user_none@localhost;
+
+set @@global.performance_schema_show_processlist = @save_processlist;

@@ -1,0 +1,32 @@
+
+
+
+SET @global_start_value = @@global.ndb_optimized_node_selection;
+SELECT @global_start_value;
+
+
+set session ndb_optimized_node_selection=3;
+show variables like 'ndb_optimized_node_selection';
+
+
+set session ndb_optimized_node_selection=0;
+show variables like 'ndb_optimized_node_selection';
+
+
+set session ndb_optimized_node_selection=4;
+show variables like 'ndb_optimized_node_selection';
+
+
+set global ndb_optimized_node_selection=1;
+show variables like 'ndb_optimized_node_selection';
+
+
+
+
+show variables like 'ndb_optimized_node_selection';
+
+
+set global ndb_optimized_node_selection=3;
+
+
+SELECT @@global.ndb_optimized_node_selection;

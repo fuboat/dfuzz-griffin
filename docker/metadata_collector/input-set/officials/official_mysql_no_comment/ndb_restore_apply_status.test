@@ -1,0 +1,114 @@
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+    id INT,
+    col INT
+) ENGINE=ndbcluster;
+
+INSERT INTO test.t1 VALUES
+(7,7),(8,8),(6,6),(1,1),(4,4),(5,5),(8,8),(2,2),(9,9),(6,6),(3,3),(7,7),
+(1,1),(4,4),(6,6),(8,8),(1,1),(5,5),(3,3),(1,1),(4,4),(9,9),(3,3),(5,5);
+
+INSERT INTO mysql.ndb_apply_status VALUES
+(1,12,_binary 'logname',123,1234), (2,12,_binary 'logname',123,1234),
+(3,12,_binary 'logname',123,1234), (4,12,_binary 'logname',123,1234),
+(5,12,_binary 'logname',123,1234), (6,12,_binary 'logname',123,1234),
+(7,12,_binary 'logname',123,1234), (8,12,_binary 'logname',123,1234),
+(9,12,_binary 'logname',123,1234), (10,12,_binary 'logname',123,1234);
+
+
+
+DROP TABLE test.t1;
+DELETE FROM mysql.ndb_apply_status;
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM test.t1;
+
+SELECT COUNT(*) FROM mysql.ndb_apply_status;
+SELECT COUNT(*) FROM mysql.ndb_apply_status WHERE server_id=0;
+
+
+DROP TABLE test.t1;
+DELETE FROM mysql.ndb_apply_status;
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM test.t1;
+SELECT COUNT(*) FROM mysql.ndb_apply_status;
+
+
+DROP TABLE test.t1;
+DELETE FROM mysql.ndb_apply_status;
+
+
+
+
+
+
+
+SELECT COUNT(*) FROM test.t1;
+
+SELECT * FROM mysql.ndb_apply_status ORDER BY server_id;
+
+
+DROP TABLE test.t1;
+DELETE FROM mysql.ndb_apply_status;
+
+
+
+
+
+
+
+DROP TABLE test.t1;
+DELETE FROM mysql.ndb_apply_status;
+
+
+INSERT INTO mysql.ndb_apply_status VALUES (0,12,_binary 'logname',0,0),
+(1,12,_binary 'logname',123,1234), (2,12,_binary 'logname',123,1234),
+(3,12,_binary 'logname',123,1234), (4,12,_binary 'logname',123,1234),
+(5,12,_binary 'logname',123,1234), (6,12,_binary 'logname',123,1234),
+(7,12,_binary 'logname',123,1234), (8,12,_binary 'logname',123,1234),
+(9,12,_binary 'logname',123,1234), (10,12,_binary 'logname',123,1234);
+
+
+
+DELETE FROM mysql.ndb_apply_status;
+
+
+
+
+
+
+SELECT COUNT(*) FROM mysql.ndb_apply_status WHERE server_id = 0;
+
+
+DELETE FROM mysql.ndb_apply_status;
+
+
+
+
+
+
+
+SELECT * FROM mysql.ndb_apply_status ORDER BY server_id;
+
+
+DELETE FROM mysql.ndb_apply_status;
+
+
+

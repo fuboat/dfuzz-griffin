@@ -1,0 +1,145 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+
+select replace(txt,'\r', '') as stmt from raw_binlog_rows where txt like '
+drop table raw_binlog_rows;
+
+
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+
+select replace(txt,'\r', '') as stmt from raw_binlog_rows where txt like '
+drop table raw_binlog_rows;
+
+
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+
+select replace(txt,'\r', '') as stmt from raw_binlog_rows where txt like '
+drop table raw_binlog_rows;
+
+
+
+
+create table raw_binlog_rows (txt varchar(1000));
+
+
+
+
+
+select replace(txt,'\r', '') as stmt from raw_binlog_rows where txt like '
+drop table raw_binlog_rows;
+
+
+
+
+
+
+
+
+SET @@SESSION.BINLOG_ROWS_QUERY_LOG_EVENTS = 1;
+CREATE TABLE t1 (a VARCHAR(50));
+
+
+
+INSERT INTO t1 VALUES ("
+  GRANT ALL ON *.* TO 'batman';
+  ")|
+
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+my $tmp_file= $ENV{'TMP_FILE'};
+
+my $escaped_query = <<END;
+
+
+
+END
+
+open(FILE, $tmp_file) or die("Unable to open $tmp_file: $!\n");
+my $contents = do { local $/; <FILE> };
+close(FILE) or die("Unable to close file.");
+
+$match= index($contents, $escaped_query) > -1;
+if (!$match)
+{
+  print "\n====================================================\n";
+  print "ESCAPED STRING DID NOT MATCH:\n";
+  print "====================================================\n";
+  print "$escaped_query";
+  print "====================================================\n";
+
+  print "\n====================================================\n";
+  print "BINLOG CONTENTS\n";
+  print "====================================================\n";
+  print "$contents";
+  print "====================================================\n";
+}
+END_OF_FILE
+
+
+

@@ -1,0 +1,286 @@
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+newsession %SESS%	-;
+
+callmacro Verify_its_xprotocol_connection;
+Mysqlx.Connection.CapabilitiesSet {
+  capabilities {
+    capabilities {
+      name: "compression"
+      value {
+        type: OBJECT
+        obj {
+          fld {
+            key: "algorithm"
+            value {
+              type: SCALAR
+              scalar {
+                type: V_STRING
+                v_string {
+                  value: "%COMP_ALGO%"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+recvok;
+enable_compression %COMP_ALGO%;
+login;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro New_session_with_caps
+	SESS_SINGLE1
+	%OPTION_COMPRESSION_ALGORITHM%;
+
+
+
+
+
+}
+
+
+Mysqlx.Connection.Compression {
+ uncompressed_size: 268435456
+ payload: "%VALID_COMPRESS_EXPECT_OPEN%"
+}
+
+callmacro Wait_until_disconnect;
+
+
+
+
+callmacro New_session_with_caps
+	SESS_SINGLE2
+	%OPTION_COMPRESSION_ALGORITHM%;
+
+
+
+Mysqlx.Connection.Compression {
+ payload: "%aaaabbbb11223333344ffffeeee1111222%"
+}
+recverror ER_X_DECOMPRESSION_FAILED;
+callmacro Wait_until_disconnect;
+
+
+
+
+callmacro New_session_with_caps
+	SESS_SINGLE3
+	%OPTION_COMPRESSION_ALGORITHM%;
+
+
+
+compress_bin %BIN_COMPRESS_EMPTY_STMT_EXECUTE% \x01\x00\x00\x00\x0c;
+Mysqlx.Connection.Compression {
+  payload: "%BIN_COMPRESS_EMPTY_STMT_EXECUTE%"
+}
+recverror ER_X_BAD_MESSAGE;
+callmacro Wait_until_disconnect;
+
+
+
+
+callmacro New_session_with_caps
+	SESS_SINGLE4
+	%OPTION_COMPRESSION_ALGORITHM%;
+
+
+
+compress_bin %BIN_COMPRESS_UNKNOWN_MESSAGE% \x01\x00\x00\x00\xfc;
+
+Mysqlx.Expect.Open {
+  cond {condition_key:1}
+}
+recvok;
+
+Mysqlx.Connection.Compression {
+  payload: "%BIN_COMPRESS_UNKNOWN_MESSAGE%"
+}
+
+recverror ER_UNKNOWN_COM_ERROR;
+
+stmtadmin ping;
+recverror ER_X_EXPECT_NO_ERROR_FAILED;
+Mysqlx.Expect.Close{
+}
+recverror ER_X_EXPECT_NO_ERROR_FAILED;
+stmtadmin ping;
+recvresult;
+
+
+
+
+
+
+callmacro New_session_with_caps
+	SESS_SINGLE5
+	%OPTION_COMPRESSION_ALGORITHM%;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "coll"
+    schema: "test"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "=="
+      param {
+        type: IDENT
+        identifier {
+          document_path {
+            type: MEMBER
+            value: "ARR0"
+          }
+        }
+      }
+      param {
+        type: ARRAY
+        array {
+          value {
+            type: LITERAL
+            literal {
+              type: V_SINT
+              v_signed_int: 3
+            }
+          }
+          %NESTED_OBJECTS%
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+noquery_result;
+recvmessage Mysqlx.Error {
+  code: 5000
+};
+query_result;
+echo Received error message with code: ER_X_BAD_MESSAGE;
+
+callmacro Wait_until_disconnect;
+
+EOF
+
+CREATE SCHEMA xtest;
+
+
+
+SET GLOBAL mysqlx_connect_timeout = 300;
+SET GLOBAL mysqlx_wait_timeout = 300;
+SET GLOBAL mysqlx_max_allowed_packet = 1000;
+
+echo;
+echo 
+echo 
+
+exec $MYSQLXTEST
+  -u x_root
+  
+  
+  
+  
+
+echo;
+echo 
+echo 
+
+exec $MYSQLXTEST
+  -u x_root
+  
+  
+  
+  
+
+echo;
+echo 
+echo 
+
+exec $MYSQLXTEST
+  -u x_root
+  
+  
+  
+  
+
+
+SET GLOBAL mysqlx_connect_timeout= DEFAULT;
+SET GLOBAL mysqlx_wait_timeout = DEFAULT;
+SET GLOBAL mysqlx_max_allowed_packet = DEFAULT;
+

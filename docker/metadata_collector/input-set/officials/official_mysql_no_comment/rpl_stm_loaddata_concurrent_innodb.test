@@ -1,0 +1,25 @@
+
+
+
+RESET MASTER;
+
+let $lock_option= CONCURRENT;
+
+
+let $UPPER_STMT_HEAD= LOAD DATA;
+if ($lock_option)
+{
+  
+  
+  
+  let $UPPER_STMT_HEAD= LOAD DATA $lock_option;
+}
+
+
+CREATE TABLE t1 (word CHAR(20) NOT NULL PRIMARY KEY) ENGINE=INNODB;
+
+
+eval $UPPER_STMT_HEAD INFILE "../../std_data/words.dat" INTO TABLE t1;
+
+DROP TABLE t1;
+

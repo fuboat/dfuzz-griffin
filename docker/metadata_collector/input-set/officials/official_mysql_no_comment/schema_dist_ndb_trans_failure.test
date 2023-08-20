@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+set GLOBAL debug="+d,ndb_schema_write_fail";
+
+
+call mtr.add_suppression("Failed to write the schema op into the ndb_schema table");
+
+
+CREATE TABLE t1(
+ a INT PRIMARY KEY
+) ENGINE NDB;
+
+SHOW WARNINGS;
+
+
+set GLOBAL debug="-d,ndb_schema_write_fail";

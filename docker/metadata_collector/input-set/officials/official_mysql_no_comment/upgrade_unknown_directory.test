@@ -1,0 +1,72 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("The datafile .* for tablespace .* is in an unprotected location. This file cannot be recovered after a crash until this location is added to innodb_directories");
+call mtr.add_suppression("Unable to open partition file with new name .*. Please check if innodb_directories is set to include all external file paths");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $DATADIR = $MYSQL_TMP_DIR/datadir;
+
+
+
+
+
+
+
+
+USE test;
+SHOW CREATE TABLE t1;
+SHOW CREATE TABLE t2;
+SHOW CREATE TABLE t3;
+SELECT * FROM t1;
+SELECT * FROM t2;
+SELECT * FROM t3;
+
+
+INSERT INTO t1 VALUES (207, "Tom", "Kim");
+DELETE FROM t2 WHERE c1=337;
+UPDATE t3 SET purchased='2001-01-31' WHERE id=6;
+
+
+SELECT * FROM t1;
+SELECT * FROM t2;
+SELECT * FROM t3;
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters =;
+

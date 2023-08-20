@@ -1,0 +1,109 @@
+
+
+
+
+
+
+
+
+
+
+
+create table abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123(
+  id int primary key
+) engine=ndb;
+drop table abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123;
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Failed to distribute");
+
+
+
+
+CREATE DATABASE
+  abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz12;
+
+
+CREATE TABLE
+  abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz12.t1 (
+  a int
+) ENGINE=NDB;
+DROP TABLE abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz12.t1;
+DROP DATABASE abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz12;
+
+
+
+
+CREATE DATABASE
+  abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123;
+
+
+USE abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123;
+
+CREATE TABLE t1 (
+  a int
+);
+
+CREATE TABLE t2 (
+  a int
+) ENGINE=NDB;
+
+
+
+
+
+
+
+
+
+USE abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123;
+
+
+
+
+
+ALTER DATABASE
+  abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123
+  character set=utf8mb4;
+
+CREATE DATABASE db1;
+CREATE TABLE db1.t1 (
+  a int
+) ENGINE=NDB;
+CREATE TABLE db1.t2 (
+  a int
+) ENGINE=NDB;
+
+
+
+
+ALTER TABLE db1.t1
+  RENAME abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123.t3;
+
+
+
+
+ALTER TABLE db1.t2
+  RENAME db1.abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123;
+
+DROP DATABASE db1;
+DROP DATABASE abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123;
+
+
+
+USE abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz123;
+
+
+
+
+
+
+CREATE DATABASE
+  abcdefghijklmnopqrstuvwxyz1234567890bcdefghijklmnopqrstuvwxyz1234;

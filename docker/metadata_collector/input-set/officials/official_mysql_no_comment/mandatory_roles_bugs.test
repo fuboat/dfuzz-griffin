@@ -1,0 +1,43 @@
+
+
+
+
+
+
+
+CREATE USER u1@localhost;
+CREATE ROLE r1;
+CREATE TABLE t1 (a INT);
+GRANT ALL ON t1 TO r1;
+SET GLOBAL mandatory_roles="r1";
+SET GLOBAL activate_all_roles_on_login = 'ON';
+
+connect(con1,localhost,u1,,test);
+connection con1;
+
+SHOW GRANTS;
+SELECT a FROM t1;
+connection default;
+
+SET GLOBAL mandatory_roles="";
+connection con1;
+
+
+SHOW GRANTS;
+
+SELECT * FROM t1;
+
+connection default;
+
+
+disconnect con1;
+DROP USER u1@localhost;
+DROP ROLE r1;
+DROP TABLE t1;
+SET GLOBAL mandatory_roles=DEFAULT;
+SET GLOBAL activate_all_roles_on_login=DEFAULT;
+
+
+
+
+

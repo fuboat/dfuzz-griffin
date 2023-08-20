@@ -1,0 +1,94 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.tls_version);
+
+
+
+
+
+
+
+
+SET @@GLOBAL.tls_version=1;
+
+
+SELECT COUNT(@@GLOBAL.tls_version);
+
+
+
+
+
+
+
+SELECT @@GLOBAL.tls_version = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='tls_version';
+
+
+SELECT COUNT(@@GLOBAL.tls_version);
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='tls_version';
+
+
+
+
+
+SELECT @@tls_version = @@GLOBAL.tls_version;
+
+
+
+
+
+
+SELECT COUNT(@@tls_version);
+
+
+
+SELECT COUNT(@@local.tls_version);
+
+
+
+SELECT COUNT(@@SESSION.tls_version);
+
+
+SELECT COUNT(@@GLOBAL.tls_version);
+
+
+
+SET tls_version = @@GLOBAL.tls_version;
+
+
+
+
+
+
+SET @@GLOBAL.tls_version='TLSv1.2';
+SELECT @@GLOBAL.tls_version;
+SET @@GLOBAL.tls_version='TLSv1.3';
+SELECT @@GLOBAL.tls_version;
+SET @@GLOBAL.tls_version='TLSv1.2,TLSv1.3';
+SELECT @@GLOBAL.tls_version;
+SET @@GLOBAL.tls_version='tlsv1.2';
+SELECT @@GLOBAL.tls_version;
+SET @@GLOBAL.tls_version='tlsv1.3';
+SELECT @@GLOBAL.tls_version;
+SET @@GLOBAL.tls_version='tlsv1.2,tlsv1.3';
+SELECT @@GLOBAL.tls_version;
+
+
+SET @@GLOBAL.tls_version='TLSv1.0';
+
+SET @@GLOBAL.tls_version='TLSv1.1';
+
+SET @@GLOBAL.tls_version='TLSv1.0,TLSv1.1';
+
+SET @@GLOBAL.tls_version='SSLv2';
+
+SET @@GLOBAL.tls_version='SSLv3';
+
+SET @@GLOBAL.tls_version=default;

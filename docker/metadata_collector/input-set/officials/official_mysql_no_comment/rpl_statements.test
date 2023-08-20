@@ -1,0 +1,337 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $get_thread_id=
+  select thread_id into @my_thread_id
+  from performance_schema.threads
+  where processlist_id = connection_id();
+
+let $disable_instruments=
+  update performance_schema.setup_instruments
+  set enabled='no', timed='no'
+  where name like '%statement/%';
+
+let $enable_instruments= ../include
+  update performance_schema.setup_instruments
+  set enabled='yes', timed='yes'
+  where name like '%statement/%';
+
+let $column_list=
+  thread_id, event_id, rpad(event_name, 28, ' ') event_name, rpad(current_schema, 10, ' ') current_schema, rpad(digest_text, 72, ' ') digest_text, sql_text;
+
+
+let $pfs_instrument='%statement/%';
+
+
+
+
+
+
+connection master;
+
+
+
+
+
+
+
+
+
+show global variables like '%binlog_format%';
+
+
+drop table if exists test.marker;
+
+
+eval $get_thread_id;
+
+create table test.marker(s1 int) engine=innodb;
+
+sync_slave_with_master;
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+
+
+
+
+
+insert into test.marker values (0);
+
+
+sync_slave_with_master;
+
+
+
+
+
+
+
+
+
+
+select thread_id into @slave_thread_id from performance_schema.events_statements_history
+  where sql_text like '%marker%';
+let $slave_thread_id= `select @slave_thread_id`;
+
+
+select count(*) = 1 as 'Expect 1' from test.marker;
+
+
+
+
+
+
+
+
+
+connection master;
+
+
+
+
+
+show global variables like '%binlog_format%';
+
+
+
+
+
+
+
+create database marker1_db;
+create database marker2_db;
+create table marker1_db.table1 (s1 int) engine=innodb;
+create table marker2_db.table1 (s1 int) engine=innodb;
+create table marker2_db.table2 (s1 int) engine=innodb;
+
+
+
+start transaction;
+insert into marker1_db.table1 values (1), (2), (3);
+insert into marker2_db.table1 values (1), (2), (3);
+commit;
+
+
+
+alter table marker1_db.table1 add column (s2 varchar(32));
+
+
+
+start transaction;
+insert into marker1_db.table1 values (4, 'four'), (5, 'five'), (6, 'six');
+update marker1_db.table1 set s1 = s1 + 1;
+commit;
+
+
+
+start transaction;
+insert into marker1_db.table1 values (7, 'seven'), (8, 'eight'), (9, 'nine');
+rollback;
+
+
+
+delete from marker1_db.table1 where s1 > 4;
+drop table marker2_db.table1;
+drop database marker2_db;
+
+
+
+
+
+
+
+
+
+eval select $column_list from performance_schema.events_statements_history_long
+  where sql_text like '%marker%' order by event_id;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+create table test.master_events_statements_history_long as
+  (select thread_id, event_id, event_name, sql_text, digest, digest_text, current_schema, rows_affected
+     from performance_schema.events_statements_history_long
+     where (thread_id=@my_thread_id and digest_text like '%marker%'));
+
+
+
+
+
+
+
+
+sync_slave_with_master;
+
+
+
+
+
+
+
+
+
+
+
+eval select $column_list from master_events_statements_history_long order by event_id;
+
+
+
+
+
+
+
+eval select $column_list from performance_schema.events_statements_history_long
+  where thread_id = @slave_thread_id and sql_text like '%marker%' order by event_id;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select thread_id, event_id, event_name, digest_text, sql_text from performance_schema.events_statements_history_long t1
+  where t1.thread_id = @slave_thread_id and
+    sql_text like '%marker%' and
+    not exists (select * from master_events_statements_history_long t2 where t2.event_name = t1.event_name);
+
+
+
+
+
+
+
+select thread_id, event_id, event_name, digest, digest_text, sql_text from performance_schema.events_statements_history_long t1
+  where t1.thread_id = @slave_thread_id and
+    sql_text like '%marker%' and
+    not exists (select * from master_events_statements_history_long t2 where t2.digest = t1.digest);
+
+
+
+
+
+
+
+
+update performance_schema.setup_instruments set enabled='no', timed='no'
+  where name like '%statement/abstract/relay_log%';
+
+select * from performance_schema.setup_instruments where name like '%statement/abstract/relay_log%';
+
+
+
+
+
+
+connection master;
+
+
+
+
+
+
+
+
+
+
+
+insert into marker1_db.table1 values (999, '999'), (998, '998'), (997, '997');
+
+
+
+
+
+
+sync_slave_with_master;
+
+
+
+
+
+
+
+
+select * from marker1_db.table1 where s1 > 900 order by s1;
+
+
+
+
+
+select * from performance_schema.events_statements_history_long
+  where thread_id = @slave_thread_id;
+
+
+
+
+
+
+
+
+
+
+
+connection master;
+drop table test.marker;
+drop table test.master_events_statements_history_long;
+drop database marker1_db;
+
+sync_slave_with_master;
+
+
+
+

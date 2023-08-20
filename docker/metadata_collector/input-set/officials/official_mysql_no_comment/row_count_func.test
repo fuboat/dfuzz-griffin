@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+
+let $engine= MyISAM;
+
+
+
+DROP TABLE IF EXISTS t1;
+
+
+eval CREATE TABLE t1(a INT) ENGINE = $engine;
+INSERT INTO t1 VALUES (1), (2), (3);
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT ROW_COUNT();
+
+
+
+
+
+SELECT a FROM t1 LIMIT 1 INTO @a;
+
+
+
+SELECT ROW_COUNT();
+
+
+
+
+
+DROP DATABASE IF EXISTS mysqltest1;
+
+
+
+CREATE DATABASE mysqltest1;
+
+
+
+SELECT ROW_COUNT();
+
+DROP DATABASE mysqltest1;
+
+
+
+
+DELETE FROM t1;
+
+
+
+
+
+
+
+
+
+SELECT ROW_COUNT();
+
+
+
+
+
+
+
+ALTER TABLE t1 ADD COLUMN b VARCHAR(255);
+
+
+
+SELECT ROW_COUNT();
+
+
+DROP TABLE t1;
+
+
+
+
+
+DROP TABLE IF EXISTS t2;
+
+
+eval CREATE TABLE t1(a INT) ENGINE = $engine;
+eval CREATE TABLE t2(a INT) ENGINE = $engine;
+
+INSERT INTO t1 VALUES (1), (2), (3);
+INSERT INTO t2 VALUES (ROW_COUNT());
+
+SELECT * FROM t2;
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+
+eval CREATE TABLE t1(a INT) ENGINE = $engine;
+
+INSERT INTO t1 VALUES (1), (2), (3);
+
+SELECT f1();
+
+SELECT ROW_COUNT();
+
+DROP TABLE t1;
+
+
+

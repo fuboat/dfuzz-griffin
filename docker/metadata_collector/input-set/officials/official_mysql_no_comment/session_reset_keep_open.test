@@ -1,0 +1,177 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Session.Reset {
+  keep_open:true
+}
+
+
+
+
+
+
+
+
+Mysqlx.Session.Reset {
+  keep_open:true
+}
+
+
+
+
+
+
+
+
+
+set lc_messages= pl_PL;
+
+Mysqlx.Session.Reset {
+  keep_open:true
+}
+
+
+
+
+
+
+
+
+set @secret = 12345;
+
+Mysqlx.Session.Reset {
+  keep_open:true
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 123
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 2.3"
+    }
+  }
+}
+
+
+Mysqlx.Session.Reset {
+  keep_open:true
+}
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 123
+}
+
+
+
+
+
+
+
+
+
+CREATE TABLE test.example1(value INT);
+CREATE TABLE test.example2(value INT);
+LOCK TABLES test.example2 READ;
+SELECT COUNT(*) FROM test.example2;
+
+
+
+Mysqlx.Session.Reset {
+  keep_open:true
+}
+
+
+SELECT COUNT(*) FROM test.example1;
+SELECT COUNT(*) FROM test.example2;
+DROP TABLE test.example1;
+DROP TABLE test.example2;
+
+
+
+
+
+
+Mysqlx.Expect.Open {
+    cond {
+        condition_key: 1
+    }
+}
+
+Mysqlx.Session.Reset {
+  keep_open:true
+}
+
+Mysqlx.Expect.Close {
+}
+
+
+
+
+
+
+set global max_connections = 1234;
+
+Mysqlx.Session.Reset {
+  keep_open:true
+}
+
+
+
+
+EOF
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+
+
+set @@global.max_connections = default;
+

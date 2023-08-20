@@ -1,0 +1,121 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Failed to create Rotate_event .out of memory');
+CHANGE REPLICATION SOURCE TO IGNORE_SERVER_IDS = (1);
+
+
+
+CREATE TABLE t1 (c1 INT);
+DROP TABLE t1;
+
+
+SET @@GLOBAL.debug="+d,fail_generating_rotate_event_on_write_rotate_to_source_pos";
+
+
+SET @@GLOBAL.debug="-d,fail_generating_rotate_event_on_write_rotate_to_source_pos";
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO IGNORE_SERVER_IDS = ();
+
+
+
+CREATE TABLE t1 (c1 INT);
+INSERT INTO t1 (c1) VALUES (1);
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('failed to write a Rotate event to the relay log');
+CHANGE REPLICATION SOURCE TO IGNORE_SERVER_IDS = (1);
+
+
+
+CREATE TABLE t1 (c1 INT);
+DROP TABLE t1;
+
+
+SET @@GLOBAL.debug="+d,fail_to_write_ignored_event_to_relay_log";
+
+
+SET @@GLOBAL.debug="-d,fail_to_write_ignored_event_to_relay_log";
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO IGNORE_SERVER_IDS = ();
+
+
+
+CREATE TABLE t1 (c1 INT);
+INSERT INTO t1 (c1) VALUES (1);
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Failed to flush master info file');
+CHANGE REPLICATION SOURCE TO IGNORE_SERVER_IDS = (1);
+
+
+
+CREATE TABLE t1 (c1 INT);
+DROP TABLE t1;
+
+
+SET @@GLOBAL.debug="+d,fail_to_flush_source_info";
+
+SET @@GLOBAL.debug="-d,fail_to_flush_source_info";
+
+
+
+CHANGE REPLICATION SOURCE TO IGNORE_SERVER_IDS = ();
+
+
+
+CREATE TABLE t1 (c1 INT);
+INSERT INTO t1 (c1) VALUES (1);
+DROP TABLE t1;
+

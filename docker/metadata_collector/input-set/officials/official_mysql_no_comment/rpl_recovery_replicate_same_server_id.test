@@ -1,0 +1,86 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Failed to initialize the master info structure");
+call mtr.add_suppression("Error during 
+CREATE TABLE t1 ( n INT);
+RESET MASTER;
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_PORT=$SLAVE_MYPORT;
+START SLAVE IO_THREAD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+eval CHANGE REPLICATION SOURCE to SOURCE_PORT=$MASTER_MYPORT;
+
+
+

@@ -1,0 +1,323 @@
+
+
+
+
+
+
+
+
+
+
+let BASEDIR=    `select @@basedir`;
+let DDIR=       $MYSQL_TMP_DIR/dd_bootstrap_test;
+let extra_args= 
+let BOOTSTRAP_SQL= $MYSQL_TMP_DIR/tiny_bootstrap.sql;
+let PASSWD_FILE=   $MYSQL_TMP_DIR/password_file.txt;
+
+
+
+
+
+
+
+
+
+
+let $MYSQLD_LOG= $MYSQLTEST_VARDIR/log/save_dd_bootstrap_1.log;
+let ENV_MYSQLD_LOG= $MYSQLD_LOG;
+
+
+write_file $BOOTSTRAP_SQL;
+  SET SESSION debug= '+d,skip_dd_table_access_check';
+  CREATE SCHEMA test;
+  UPDATE mysql.dd_properties SET properties= 'invalid';
+  SET SESSION debug= '-d,skip_dd_table_access_check';
+EOF
+
+
+
+
+
+
+
+
+
+perl;
+  use strict;
+  my $log= $ENV{'ENV_MYSQLD_LOG'} or die;
+  open(FILE, "$log") or die;
+  my $c_w= grep(/No data dictionary version number found./gi,<FILE>);
+  print "
+  close(FILE);
+EOF
+
+
+remove_file $BOOTSTRAP_SQL;
+
+
+
+
+
+
+let $MYSQLD_LOG= $MYSQLTEST_VARDIR/log/save_dd_bootstrap_2.log;
+let ENV_MYSQLD_LOG= $MYSQLD_LOG;
+
+
+write_file $BOOTSTRAP_SQL;
+  CREATE SCHEMA test;
+  SET SESSION debug= '+d,skip_dd_table_access_check';
+  DROP TABLE mysql.dd_properties;
+  SET SESSION debug= '-d,skip_dd_table_access_check';
+EOF
+
+
+
+
+
+
+perl;
+  use strict;
+  my $log= $ENV{'ENV_MYSQLD_LOG'} or die;
+  open(FILE, "$log") or die;
+  my $c_w= grep(/The used command is not allowed with this MySQL version/gi,<FILE>);
+  print "
+  close(FILE);
+EOF
+
+
+remove_file $BOOTSTRAP_SQL;
+
+
+
+
+
+
+let $MYSQLD_LOG= $MYSQLTEST_VARDIR/log/save_dd_bootstrap_3.log;
+let ENV_MYSQLD_LOG= $MYSQLD_LOG;
+
+
+write_file $BOOTSTRAP_SQL;
+  CREATE SCHEMA test;
+  SET FOREIGN_KEY_CHECKS= 0;
+  SET SESSION debug= '+d,skip_dd_table_access_check';
+  DROP TABLE mysql.tables;
+  SET SESSION debug= '-d,skip_dd_table_access_check';
+EOF
+
+
+
+
+
+
+perl;
+  use strict;
+  my $log= $ENV{'ENV_MYSQLD_LOG'} or die;
+  open(FILE, "$log") or die;
+  my $c_w= grep(/The used command is not allowed with this MySQL version/gi,<FILE>);
+  print "
+  close(FILE);
+EOF
+
+
+remove_file $BOOTSTRAP_SQL;
+
+
+
+
+
+
+let $MYSQLD_LOG= $MYSQLTEST_VARDIR/log/save_dd_bootstrap_4.log;
+let ENV_MYSQLD_LOG= $MYSQLD_LOG;
+
+
+write_file $BOOTSTRAP_SQL;
+  CREATE SCHEMA test;
+  SET SESSION debug= '+d,skip_dd_table_access_check';
+  ALTER TABLE mysql.schemata COMMENT 'Altered table';
+  SET SESSION debug= '-d,skip_dd_table_access_check';
+EOF
+
+
+
+
+
+
+
+
+
+
+connect(root_con,localhost,root,,mysql);
+
+
+SET SESSION debug= '+d,skip_dd_table_access_check';
+SELECT t.comment FROM mysql.tables AS t, mysql.schemata AS s WHERE
+  t.name = 'schemata' AND
+  t.schema_id = s.id AND
+  s.name = 'mysql';
+SET SESSION debug= '-d,skip_dd_table_access_check';
+
+
+
+
+
+
+
+connection default;
+disconnect root_con;
+
+
+remove_file $BOOTSTRAP_SQL;
+
+
+
+
+
+
+let $MYSQLD_LOG= $MYSQLTEST_VARDIR/log/save_dd_bootstrap_5.log;
+let ENV_MYSQLD_LOG= $MYSQLD_LOG;
+
+
+write_file $BOOTSTRAP_SQL;
+  SELECT * FROM mysql.st_spatial_reference_systems;
+EOF
+
+
+
+
+
+
+perl;
+  use strict;
+  my $log= $ENV{'ENV_MYSQLD_LOG'} or die;
+  open(FILE, "$log") or die;
+  my $c_w= grep(/Access to data dictionary table \'mysql.st_spatial_reference_systems\' is rejected/gi,<FILE>);
+  print "
+  close(FILE);
+EOF
+
+
+remove_file $BOOTSTRAP_SQL;
+
+
+
+
+
+
+let $MYSQLD_LOG= $MYSQLTEST_VARDIR/log/save_dd_bootstrap_6.log;
+let ENV_MYSQLD_LOG= $MYSQLD_LOG;
+
+
+write_file $BOOTSTRAP_SQL;
+  CREATE SCHEMA test;
+  SELECT * FROM mysql.tables;
+EOF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+perl;
+  use strict;
+  my $log= $ENV{'ENV_MYSQLD_LOG'} or die;
+  open(FILE, "$log") or die;
+  my $c_w= grep(/Access to data dictionary table \'mysql.tables\' is rejected/gi,<FILE>);
+  print "
+  close(FILE);
+EOF
+
+
+remove_file $BOOTSTRAP_SQL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $MYSQLD_LOG= $MYSQLTEST_VARDIR/log/save_dd_bootstrap_7.log;
+let ENV_MYSQLD_LOG= $MYSQLD_LOG;
+
+
+write_file $BOOTSTRAP_SQL;
+  CREATE SCHEMA test;
+EOF
+
+
+
+
+
+
+
+
+
+
+connect(root_con,localhost,root,,mysql);
+
+
+CREATE TABLE t1(i INT);
+
+
+
+
+
+
+
+connection default;
+disconnect root_con;
+
+
+remove_file $BOOTSTRAP_SQL;
+remove_file $MYSQLD_LOG;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connect(root_con,localhost,root,,mysql);
+
+
+
+CREATE TABLE t1(i INT);
+
+
+
+
+
+
+
+connection default;
+disconnect root_con;
+
+
+remove_file $MYSQLD_LOG;
+
+
+
+
+
+

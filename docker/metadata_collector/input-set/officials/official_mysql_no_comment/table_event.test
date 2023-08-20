@@ -1,0 +1,47 @@
+
+
+
+
+
+
+
+let $check_event_dbname = mysql;
+let $check_event_tabname = ndb_apply_status;
+
+
+
+let $check_event_dbname = mysql;
+let $check_event_tabname = ndb_schema;
+
+
+
+let $check_event_dbname = mysql;
+let $check_event_tabname = ndb_schema_result;
+
+
+
+let $counter = 1;
+while ($counter <= $num_tables)
+{
+  
+  let $tx=t$counter;
+
+  if ($counter == 9)
+  {
+    
+    
+	echo NOTE! t9 have hidden pk and blobs -> no event;
+  }
+
+  
+  
+  
+  let $check_event_dbname = ndb_ddl_test;
+  let $check_event_tabname = $tx;
+  
+
+  inc $counter;
+}
+
+
+

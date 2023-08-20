@@ -1,0 +1,118 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+FLUSH BINARY LOGS;
+
+
+
+
+let $slave_heartbeat_timeout_before_test= query_get_value(select HEARTBEAT_INTERVAL from performance_schema.replication_connection_configuration, HEARTBEAT_INTERVAL, 1);
+let $delay_before_test= query_get_value(SHOW SLAVE STATUS, SQL_Delay, 1);
+
+
+
+
+
+
+
+
+let $relay_log_file_before_CM= query_get_value(SHOW SLAVE STATUS, Relay_Log_File, 1);
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HEARTBEAT_PERIOD= 10;
+
+
+let $relay_log_file_after_CM= query_get_value(SHOW SLAVE STATUS, Relay_Log_File, 1);
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_DELAY= 20;
+
+
+let $relay_log_file_after_CM= query_get_value(SHOW SLAVE STATUS, Relay_Log_File, 1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $relay_log_file= query_get_value(SHOW SLAVE STATUS, Relay_Log_File, 1);
+replace_result $relay_log_file RELAY_LOG_FILE;
+eval CHANGE REPLICATION SOURCE TO RELAY_LOG_FILE= '$relay_log_file';
+
+let $relay_log_pos= query_get_value(SHOW SLAVE STATUS, Relay_Log_Pos, 1);
+replace_result $relay_log_pos RELAY_LOG_POS;
+eval CHANGE REPLICATION SOURCE TO RELAY_LOG_POS= $relay_log_pos;
+
+let $relay_log_file_after_CM= query_get_value(SHOW SLAVE STATUS, Relay_Log_File, 1);
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HEARTBEAT_PERIOD= 20;
+
+let $relay_log_file_after_CM= query_get_value(SHOW SLAVE STATUS, Relay_Log_File, 1);
+
+
+
+
+
+
+
+
+
+
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_DELAY= $delay_before_test;
+eval CHANGE REPLICATION SOURCE TO SOURCE_HEARTBEAT_PERIOD= $slave_heartbeat_timeout_before_test;
+
+
+
+

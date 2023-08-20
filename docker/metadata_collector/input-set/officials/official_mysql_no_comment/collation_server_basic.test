@@ -1,0 +1,274 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @global_start_value = @@global.collation_server;
+SELECT @global_start_value;
+
+SET @session_start_value = @@collation_server;
+SELECT @session_start_value;
+
+SET @session_start_value = @@local.collation_server;
+SELECT @session_start_value;
+
+SET @session_start_value = @@session.collation_server;
+SELECT @session_start_value;
+
+
+
+
+
+
+
+SELECT collation_server;
+
+SET collation_server=utf8_unicode_ci;
+SELECT @@session.collation_server;
+
+
+SET global.collation_server=utf8_unicode_ci;
+
+SET session collation_server=utf8_unicode_ci;
+
+
+SELECT session collation_server;
+
+SET global collation_server=utf8_unicode_ci;
+
+SELECT global collation_server;
+
+
+
+
+
+SET @@collation_server = latin1_bin;
+SET @@collation_server = DEFAULT;
+SELECT @@collation_server AS DEFAULT_VALUE;
+
+SET @@global.collation_server = latin1_bin;
+SET @@global.collation_server = DEFAULT;
+SELECT @@global.collation_server;
+
+
+
+
+
+SET @@session.collation_server = utf8_polish_ci;
+SELECT @@session.collation_server;
+SET @@global.collation_server = latin7_general_ci;
+SELECT @@global.collation_server;
+SELECT @@session.collation_server AS res_is_utf8_polish_ci;
+
+SET @@session.collation_server = latin7_bin;
+SELECT @@session.collation_server;
+SELECT @@global.collation_server AS res_is_latin7_general_ci;
+
+SELECT @@global.collation_server=@@session.collation_server AS res_is_false;
+
+
+
+
+
+
+SELECT @@collation_server = @@session.collation_server AS res;
+SELECT @@collation_server = @@local.collation_server AS res;
+
+
+
+
+
+
+SET @@collation_server = latin7_general_ci + latin7_general_cs;
+
+
+
+
+
+
+let $collation_variable = @@session.collation_server;
+
+
+
+
+
+
+
+
+let $collation_variable = @@global.collation_server;
+
+
+
+
+
+
+
+
+
+SET @@collation_server = LATIN7_GENERAL_CS;
+SELECT @@collation_server;
+SET @@collation_server = latin7_general_cs;
+SELECT @@collation_server;
+
+SET @@global.collation_server = Latin7_GeneRal_cS;
+SELECT @@global.collation_server;
+
+
+
+
+
+
+SET @@collation_server = 1;
+SELECT @@collation_server;
+SET @@collation_server = 2;
+SELECT @@collation_server;
+SET @@collation_server = 3;
+SELECT @@collation_server;
+SET @@collation_server = 99;
+SELECT @@collation_server;
+
+SET @@collation_server = 100;
+
+
+SET @@global.collation_server = 1;
+SELECT @@global.collation_server;
+SET @@global.collation_server = 2;
+SELECT @@global.collation_server;
+SET @@global.collation_server = 3;
+SELECT @@global.collation_server;
+SET @@global.collation_server = 99;
+SELECT @@global.collation_server;
+
+SET @@global.collation_server = 100;
+
+
+SET @total_collations = (SELECT count(*) FROM INFORMATION_SCHEMA.COLLATIONS);
+SELECT @total_collations > 120;
+
+
+
+
+
+
+SET @@collation_server = latin7_binary;
+
+SET @@collation_server = 'eucjpms_japanese_cs';
+
+SET @@collation_server = 0;
+
+SET @@collation_server = 1.01;
+
+SET @@collation_server = -1;
+
+SET @@collation_server = '';
+
+SET @@collation_server = ' eucjpms_bin';
+SET @@collation_server = true;
+SELECT @@collation_server AS res_with_true;
+
+SET @@collation_server = ON;
+
+SET @@collation_server = repeat('e', 256);
+
+SET @@collation_server = repeat('e', 1024);
+
+
+
+
+
+
+SET @@global.collation_server = latin7_binary;
+
+SET @@global.collation_server = 'eucjpms_japanese_cs';
+
+SET @@global.collation_server = 0;
+
+SET @@global.collation_server = 1.1;
+
+SET @@global.collation_server = -1;
+
+SET @@global.collation_server = "";
+
+SET @@global.collation_server = ' eucjpms_bin';
+
+SET @@global.collation_server = true;
+
+
+SET @@global.collation_server = ON;
+
+SET @@global.collation_server = repeat('e', 256);
+
+SET @@global.collation_server = repeat('e', 1024);
+
+
+
+
+
+
+SELECT @@global.collation_server =
+ (SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='collation_server') AS res;
+
+SET @@global.collation_server = 1;
+SELECT @@global.collation_server;
+
+SELECT @@global.collation_server =
+ (SELECT VARIABLE_VALUE FROM performance_schema.global_variables
+  WHERE VARIABLE_NAME='collation_server') AS res;
+
+
+
+
+
+
+
+SELECT @@collation_server =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='collation_server') AS res;
+SELECT @@local.collation_server =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='collation_server') AS res;
+SELECT @@session.collation_server =
+ (SELECT VARIABLE_VALUE FROM performance_schema.session_variables
+  WHERE VARIABLE_NAME='collation_server') AS res;
+
+
+
+
+
+SET @@global.collation_server = @global_start_value;
+SELECT @@global.collation_server;
+SET @@session.collation_server = @session_start_value;
+SELECT @@session.collation_server;
+
+
+
+

@@ -1,0 +1,32 @@
+
+
+
+
+
+select @@global.performance_schema_max_cond_instances;
+
+
+select @@session.performance_schema_max_cond_instances;
+
+show global variables like 'performance_schema_max_cond_instances';
+
+show session variables like 'performance_schema_max_cond_instances';
+
+
+select * from performance_schema.global_variables
+  where variable_name='performance_schema_max_cond_instances';
+
+select * from performance_schema.session_variables
+  where variable_name='performance_schema_max_cond_instances';
+
+
+
+
+
+
+
+set global performance_schema_max_cond_instances=1;
+
+
+set session performance_schema_max_cond_instances=1;
+

@@ -1,0 +1,83 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Incorrect definition of table mysql.event");
+call mtr.add_suppression("\\[ERROR\\] .*MY-\\d+.* Incorrect definition of table mysql.proc");
+call mtr.add_suppression("\\[Warning\\] .* System table 'plugin' is expected to be transactional.");
+call mtr.add_suppression("\\[Warning\\] .* System table 'time_zone_leap_second' is expected to be transactional.");
+call mtr.add_suppression("\\[Warning\\] .* System table 'time_zone_name' is expected to be transactional.");
+call mtr.add_suppression("\\[Warning\\] .* System table 'time_zone' is expected to be transactional.");
+call mtr.add_suppression("\\[Warning\\] .* System table 'time_zone_transition_type' is expected to be transactional.");
+call mtr.add_suppression("\\[Warning\\] .* System table 'time_zone_transition' is expected to be transactional.");
+call mtr.add_suppression("\\[Warning\\] .* db.opt file not found for test database.");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $DATADIR = $MYSQL_TMP_DIR/data_geometry_56;
+
+
+
+
+
+
+
+
+SHOW TABLES;
+SELECT NAME, ROW_FORMAT, SPACE_TYPE FROM INFORMATION_SCHEMA.INNODB_TABLES WHERE name LIKE '%test/t_%'
+ORDER BY name;
+SHOW CREATE TABLE t56_geometry_table;
+SHOW CREATE TABLE t57_geometry_table;
+
+
+ALTER TABLE t56_geometry_table ADD SPATIAL INDEX si56_geometry (`c56_geometry`);
+SHOW CREATE TABLE t56_geometry_table;
+ALTER TABLE t57_geometry_table ADD SPATIAL INDEX si57_geometry (`c57_geometry`);
+SHOW CREATE TABLE t57_geometry_table;
+ALTER TABLE t56_geometry_table DROP INDEX si56_point;
+ALTER TABLE t57_geometry_table DROP INDEX si57_point;
+SHOW CREATE TABLE t56_geometry_table;
+SHOW CREATE TABLE t57_geometry_table;
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters=;
+

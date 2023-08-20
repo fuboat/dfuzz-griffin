@@ -1,0 +1,150 @@
+
+
+
+
+
+
+
+
+
+SET @@session.binlog_transaction_compression = ON;
+
+
+
+
+
+
+
+
+
+SET @@global.replica_transaction_retries= 200;
+SET @@global.innodb_lock_wait_timeout= 5;
+SET @@global.binlog_transaction_compression = ON;
+SET @@global.replica_parallel_workers = 4;
+SET @@global.replica_preserve_commit_order = OFF;
+
+
+
+while ($j > 0) {
+
+  if ($j == 1) {
+    
+  }
+
+  if ($j == 2) {
+    
+  }
+
+  if ($j == 3) {
+    
+  }
+
+  
+  
+  
+
+  
+  while($i>0)
+  {
+
+    if ($i == 2)
+    {
+      
+    }
+
+    if ($i == 1)
+    {
+      
+    }
+
+    
+    
+    CREATE TABLE t1 (a INT PRIMARY KEY, b INT);
+    
+
+    
+    
+    
+
+    
+    BEGIN;
+    INSERT INTO t1 SET a = 10, b = 11;
+
+    
+
+    INSERT INTO t1 SET a = 22, b = 22;
+    XA START 'xa1';
+    INSERT INTO t1 SET a = 10, b = 1;
+    XA END 'xa1';
+    XA PREPARE 'xa1';
+
+    
+    
+    
+    
+    
+
+    
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+
+    
+
+    ROLLBACK;
+
+    
+    XA COMMIT 'xa1';
+    
+
+    
+    
+    
+    
+    
+
+    
+    
+    
+
+    
+    DROP TABLE t1;
+    
+
+    
+  }
+
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

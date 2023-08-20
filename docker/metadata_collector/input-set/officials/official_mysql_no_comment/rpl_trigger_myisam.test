@@ -1,0 +1,70 @@
+
+
+
+
+
+
+
+
+
+disable_query_log;
+call mtr.add_suppression("Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT");
+
+call mtr.add_suppression("The master's UUID has changed, although this should not happen unless you have changed it manually.");
+call mtr.add_suppression("Either event.*is from an old master");
+call mtr.add_suppression("No definer attribute for trigger*");
+
+
+
+
+
+
+
+
+call mtr.add_suppression("The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state");
+
+enable_query_log;
+
+
+DROP TABLE IF EXISTS t1;
+
+
+
+
+
+
+
+
+connection master;
+
+
+connection slave;
+
+connection master;
+create table t1 ( f int ) engine = innodb;
+create table log ( r int ) engine = myisam; 
+create trigger tr
+  after insert on t1
+  for each row insert into log values ( new.f );
+
+set autocommit = 0;
+
+insert into t1 values ( 1 );
+
+rollback;
+
+
+let $diff_tables= master:t1, slave:t1;
+
+
+let $diff_tables= master:log, slave:log;
+
+
+connection master;
+drop table t1, log;
+
+
+
+
+
+

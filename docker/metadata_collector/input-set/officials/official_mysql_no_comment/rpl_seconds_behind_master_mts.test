@@ -1,0 +1,54 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+
+
+SET @save_replica_parallel_type = @@GLOBAL.replica_parallel_type;
+SET @save.replica_parallel_workers= @@global.replica_parallel_workers;
+SET @save_replica_transaction_retries= @@global.replica_transaction_retries;
+SET @save_replica_preserve_commit_order= @@global.replica_preserve_commit_order;
+
+
+SET GLOBAL replica_parallel_type = 'DATABASE';
+SET @@global.replica_parallel_workers= 4;
+SET @@global.replica_preserve_commit_order=0;
+
+
+
+SET GLOBAL replica_parallel_type = 'LOGICAL_CLOCK';
+SET GLOBAL replica_parallel_workers = 3;
+SET GLOBAL replica_preserve_commit_order=1;
+
+
+
+
+
+SET @@GLOBAL.replica_parallel_type= @save_replica_parallel_type;
+
+SET @@global.replica_parallel_workers= @save.replica_parallel_workers;
+
+SET @@global.replica_transaction_retries= @save_replica_transaction_retries;
+SET @@global.replica_preserve_commit_order= @save_replica_preserve_commit_order;
+
+
+

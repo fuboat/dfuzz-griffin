@@ -1,0 +1,38 @@
+
+CREATE TABLE t1(id INT NOT NULL);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval INSTALL PLUGIN test_session_info SONAME '$TEST_SESSION_INFO';
+
+
+
+
+UNINSTALL PLUGIN test_session_info;
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir`;
+cat_file $MYSQLD_DATADIR/test_session_info.log;
+remove_file $MYSQLD_DATADIR/test_session_info.log;
+
+
+
+
+DROP TABLE t1;

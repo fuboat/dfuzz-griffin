@@ -1,0 +1,29 @@
+
+
+
+
+
+connect(mysqld2,127.0.0.1,root,,test,$MASTER_MYPORT1);
+connection mysqld2;
+INSTALL COMPONENT "file://component_validate_password";
+
+connection default;
+INSTALL COMPONENT "file://component_validate_password";
+
+
+CREATE USER 'ndb_u1'@'localhost' IDENTIFIED by '123_Strong_Password_321';
+GRANT NDB_STORED_USER ON *.* to 'ndb_u1'@'localhost';
+
+
+connect (test_u1,127.0.0.1,ndb_u1,123_Strong_Password_321,,$MASTER_MYPORT1);
+
+
+
+connection default;
+DROP USER 'ndb_u1'@'localhost';
+UNINSTALL COMPONENT "file://component_validate_password";
+
+connection mysqld2;
+UNINSTALL COMPONENT "file://component_validate_password";
+
+

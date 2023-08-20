@@ -1,0 +1,348 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CALL mtr.add_suppression('Unsafe statement written to the binary log using statement format since BINLOG_FORMAT = STATEMENT.');
+if ($gtid_mode_on)
+{
+  CALL mtr.add_suppression('Cannot execute statement because it needs to be written to the binary log as multiple statements');
+  CALL mtr.add_suppression('DROP DATABASE failed; some tables may have been dropped but the database directory remains.');
+}
+
+CALL mtr.add_suppression("Error dropping database");
+CALL mtr.add_suppression("Can't drop database '.*'; database doesn't exist");
+CALL mtr.add_suppression("Slave SQL for channel '': ... The slave coordinator and worker threads are stopped, possibly leaving data in inconsistent state. .* Error_code: 1756");
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (a INT);
+
+CREATE PROCEDURE proc ()
+BEGIN
+  INSERT INTO t VALUES (1);
+  INSERT INTO t VALUES (2);
+END|
+
+
+
+
+
+
+CALL proc();
+
+
+
+
+
+
+
+
+DELETE FROM t;
+
+
+
+
+
+
+
+if ($gtid_mode_on)
+{
+  
+  
+  CALL proc();
+}
+if (!$gtid_mode_on)
+{
+  CALL proc();
+}
+SET GTID_NEXT= 'AUTOMATIC';
+
+
+
+
+if ($gtid_mode_on)
+{
+  
+}
+if (!$gtid_mode_on)
+{
+  
+}
+
+
+
+DROP TABLE t;
+DROP PROCEDURE proc;
+
+
+
+
+
+
+CREATE PROCEDURE create_tables()
+BEGIN
+  CREATE TABLE base (a INT) ENGINE = InnoDB;
+  CREATE TEMPORARY TABLE temp_t (a INT) ENGINE = InnoDB;
+  CREATE TEMPORARY TABLE temp_n (a INT) ENGINE = MyISAM;
+END|
+CREATE PROCEDURE drop_tables()
+BEGIN
+  DROP TABLE IF EXISTS base;
+  DROP TABLE IF EXISTS temp_t;
+  DROP TABLE IF EXISTS temp_n;
+END|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE dummy (a INT);
+DROP PROCEDURE create_tables;
+
+
+CREATE FUNCTION create_tables_func() RETURNS INT
+BEGIN
+  IF @@GLOBAL.SERVER_ID = 2 THEN
+    CREATE TEMPORARY TABLE temp_t (a INT) ENGINE = InnoDB;
+    CREATE TEMPORARY TABLE temp_n (a INT) ENGINE = MyISAM;
+  END IF;
+  RETURN 0;
+END|
+CREATE PROCEDURE create_tables()
+BEGIN
+  CREATE TABLE base (a INT);
+  SET @@SESSION.SQL_LOG_BIN = 0;
+  CREATE TABLE temp_t (a INT);
+  CREATE TABLE temp_n (a INT);
+  SET @@SESSION.SQL_LOG_BIN = 1;
+  INSERT INTO dummy VALUES (create_tables_func());
+END|
+
+
+
+
+
+
+
+
+
+
+
+
+DROP FUNCTION create_tables_func;
+DROP PROCEDURE create_tables;
+DROP PROCEDURE drop_tables;
+DROP TABLE dummy;
+
+
+
+CREATE TABLE base_1_n (a INT) ENGINE = MyISAM;
+CREATE TABLE base_2_n (a INT) ENGINE = MyISAM;
+CREATE TABLE base_3_a (a INT) ENGINE = InnoDB;
+CREATE TABLE base_4_a (a INT) ENGINE = InnoDB;
+
+
+
+
+
+
+
+DROP TABLES base_1_n, base_2_n, base_3_a, base_4_a;
+
+
+
+
+
+
+
+CREATE TABLE base_1_n (a INT) ENGINE = MyISAM;
+CREATE TABLE base_2_n (a INT) ENGINE = MyISAM;
+CREATE TABLE base_3_a (a INT) ENGINE = InnoDB;
+CREATE TABLE base_4_a (a INT) ENGINE = InnoDB;
+
+
+
+
+
+
+
+
+
+DROP TABLES base_1_n, base_2_n, base_3_a, base_4_a;
+
+SET GTID_NEXT= 'AUTOMATIC';
+
+if ($gtid_mode_on)
+{
+
+
+
+}
+if (!$gtid_mode_on)
+{
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,173 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CREATE TABLE pid_table(pid_no INT);
+
+
+
+
+DROP TABLE pid_table;
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 300;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 300;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = 300;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+let $wait_condition=SELECT COUNT(*)=1 FROM performance_schema.replication_group_members where MEMBER_STATE="UNREACHABLE";
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=2 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+let $wait_condition=SELECT COUNT(*)=1 FROM performance_schema.replication_group_members where MEMBER_STATE="UNREACHABLE";
+
+
+
+
+
+
+
+
+
+
+SELECT group_replication_switch_to_multi_primary_mode();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+let $wait_condition=SELECT COUNT(*)=3 FROM performance_schema.replication_group_members where MEMBER_STATE="ONLINE";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = default;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = default;
+
+
+
+SET GLOBAL group_replication_member_expel_timeout = default;
+
+
+

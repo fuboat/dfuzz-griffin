@@ -1,0 +1,297 @@
+
+
+
+
+
+
+
+
+
+create table t1(t1 tinyint, t2 tinyint, ut1 tinyint unsigned, 
+  s1 smallint, s2 smallint, us1 smallint unsigned, 
+  m1 mediumint, m2 mediumint, um1 mediumint unsigned, 
+  i1 int, i2 int, ui1 int unsigned, 
+  b1 bigint, b2 bigint, ub1 bigint unsigned
+)engine=ndb;
+
+insert into t1 values(127, -128, 255, 32767, -32768, 65535, 8388607, -8388608, 
+16777215, 2147483647, -2147483648, 4294967295, 9223372036854775807,
+-9223372036854775808, 18446744073709551615);
+
+
+
+
+
+
+
+
+
+
+
+
+delete from t1;
+
+
+
+
+select * from t1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+alter table t1 modify column t1 smallint, modify column t2 smallint, 
+  modify column ut1 smallint unsigned, modify column s1 mediumint, 
+  modify column s2 mediumint, modify column us1 mediumint unsigned, 
+  modify column m1 int, modify column m2 int, modify column um1 int unsigned, 
+  modify column i1 bigint, modify column i2 bigint, 
+  modify column ui1 bigint unsigned;
+
+
+create table t3 as select * from t1;
+
+delete from t1;
+
+
+
+select count(*) from t1 natural join t3;
+
+
+
+
+
+
+
+
+
+drop table t3;
+
+alter table t1 modify column t1 mediumint, modify column t2 mediumint, 
+  modify column ut1 mediumint unsigned, modify column s1 int, 
+  modify column s2 int, modify column us1 int unsigned, 
+  modify column m1 bigint, modify column m2 bigint, 
+  modify column um1 bigint unsigned, modify column i1 bigint, 
+  modify column i2 bigint, modify column ui1 bigint unsigned;
+
+
+create table t3 as select * from t1;
+
+delete from t1;
+
+
+
+select count(*) from t1 natural join t3;
+
+
+
+
+
+
+
+
+
+drop table t3;
+
+alter table t1 modify column t1 int, modify column t2 int, 
+  modify column ut1 int unsigned, modify column s1 bigint, 
+  modify column s2 bigint, modify column us1 bigint unsigned, 
+  modify column m1 bigint, modify column m2 bigint, 
+  modify column um1 bigint unsigned, modify column i1 bigint, 
+  modify column i2 bigint, modify column ui1 bigint unsigned;
+
+
+create table t3 as select * from t1;
+delete from t1;
+
+
+
+
+select count(*) from t1 natural join t3;
+
+
+
+
+
+
+
+
+
+drop table t3;
+
+alter table t1 modify column t1 bigint, modify column t2 bigint, 
+  modify column ut1 bigint unsigned, modify column s1 bigint, 
+  modify column s2 bigint, modify column us1 bigint unsigned, 
+  modify column m1 bigint, modify column m2 bigint, 
+  modify column um1 bigint unsigned, modify column i1 bigint, 
+  modify column i2 bigint, modify column ui1 bigint unsigned;
+
+
+create table t3 as select * from t1;
+delete from t1;
+
+
+
+
+select count(*) from t1 natural join t3;
+
+drop table t1;
+drop table t3;
+
+
+create table t2(ch1 char(20), ch2 char(200), vch1 varchar(20), 
+  vch2 varchar(200), vch3 varchar(2000), b1 binary(20), b2 binary(200), 
+  vb1 varbinary(20), vb2 varbinary(200), vb3 varbinary(2000)
+) character set latin1 engine = ndb;
+
+insert into t2 values(repeat('a', 20), repeat('b', 200), repeat('c', 20),
+  repeat('d', 200), repeat('e', 1000), repeat('f', 20), repeat('g', 200),
+  repeat('h', 20), repeat('i', 200), repeat('j', 1500));
+
+
+
+
+
+
+
+
+
+
+delete from t2;
+
+
+
+select * from t2;
+select length(ch1), length(ch2),length(vch1),length(vch2),length(vch3),
+  length(b1),length(b2),length(vb1),length(vb2),length(vb3) from t2;
+
+
+
+
+
+alter table t2 modify column ch1 char(255), modify column ch2 varchar(200), 
+  modify column vch1 varchar(200), modify column vch2 varchar(500), 
+  modify column vch3 varchar(2500), modify column b1 binary(255), 
+  modify column b2 varbinary(255), modify column vb1 varbinary(100), 
+  modify column vb2 varbinary(300), modify column vb3 varbinary(2100);
+
+
+create table t4 as select * from t2;
+show create table t4;
+
+select * from t4;
+select length(ch1), length(ch2),length(vch1),length(vch2),length(vch3),
+  length(b1),length(b2),length(vb1),length(vb2),length(vb3) from t4;
+
+
+
+
+delete from t2;
+
+
+
+
+select * from t2;
+select length(ch1), length(ch2),length(vch1),length(vch2),length(vch3),
+  length(b1),length(b2),length(vb1),length(vb2),length(vb3) from t2;
+
+
+select count(*) from t2 natural join t4;
+
+
+
+
+delete from t2;
+
+
+
+select * from t2;
+select length(ch1), length(ch2),length(vch1),length(vch2),length(vch3),
+  length(b1),length(b2),length(vb1),length(vb2),length(vb3) from t2;
+
+select count(*) from t2 natural join t4;
+
+drop table t2;
+drop table t4;
+
+
+
+
+
+
+create table t1(a int primary key,
+                b char(1),
+                c char(1),
+                d char(1),
+                e char(1)) engine = ndb;
+
+insert into t1 values (1, 'B', 'c', 'd', 'e');
+insert into t1 values (2, 'b', 'C', 'd', 'e');
+insert into t1 values (3, 'b', 'c', 'D', 'e');
+insert into t1 values (4, 'b', 'c', 'd', 'E');
+
+
+drop table t1;
+create table t1(c char(1),
+                a int primary key,
+                e char(1),
+                d char(1)) engine = ndb;
+
+
+
+
+select a,c,d,e from t1 order by a;
+drop table t1;
+ 
+
+create table subject(pk int primary key, band varchar(50), pos int) engine=ndb;
+
+insert into subject values (1, 'Elbow', 1), (2, 'Franz Ferdinand', 2), (3, 'Proclaimers', 3);
+insert into subject values (4, 'David Bowie', 4), (5, 'Rufus Wainwright', 1);
+
+select * from subject order by pk;
+
+
+
+
+
+
+
+
+
+
+delete from subject;
+
+select * from subject order by pk;
+
+
+
+
+alter table subject add column song varchar(50) default 'Unknown';
+
+
+
+
+
+
+
+
+
+
+
+
+
+select * from subject order by pk;
+
+drop table subject;
+
+
+

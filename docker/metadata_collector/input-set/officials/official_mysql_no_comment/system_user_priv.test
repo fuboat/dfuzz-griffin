@@ -1,0 +1,512 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER sys_usr IDENTIFIED BY 'pwd';
+SHOW GRANTS FOR sys_usr;
+GRANT SYSTEM_USER ON *.* TO sys_usr WITH GRANT OPTION;
+SHOW GRANTS FOR sys_usr;
+
+
+
+CREATE USER non_sys_usr IDENTIFIED BY 'pwd';
+GRANT ALL ON *.* TO non_sys_usr;
+REVOKE SYSTEM_USER ON *.* FROM non_sys_usr;
+
+
+REVOKE UPDATE ON *.* FROM non_sys_usr;
+SHOW GRANTS FOR non_sys_usr;
+
+
+
+CREATE ROLE sys_role;
+SHOW GRANTS FOR sys_role;
+GRANT SYSTEM_USER ON *.* TO sys_role WITH GRANT OPTION;
+SHOW GRANTS FOR sys_role;
+
+
+
+CREATE USER non_sys_role;
+GRANT ALL ON *.* TO non_sys_role;
+REVOKE SYSTEM_USER ON *.* FROM non_sys_role;
+SHOW GRANTS FOR non_sys_role;
+
+
+
+
+
+connect(sys_usr_con,localhost,sys_usr,pwd,);
+
+CREATE USER test_usr;
+
+ALTER USER non_sys_usr IDENTIFIED BY 'pwd';
+
+RENAME USER non_sys_usr TO power_usr;
+
+DROP USER non_sys_usr;
+connection default;
+
+
+
+
+
+connect(non_sys_usr_con,localhost,non_sys_usr,pwd,);
+CREATE USER test_user;
+ALTER USER test_user IDENTIFIED BY 'pwd';
+RENAME USER test_user TO temp_user;
+DROP USER temp_user;
+
+ALTER USER sys_usr IDENTIFIED BY 'pwd';
+
+RENAME USER sys_usr TO power_usr;
+
+DROP USER sys_usr;
+connection default;
+
+
+
+
+
+connection non_sys_usr_con;
+CREATE USER test_user;
+
+GRANT SYSTEM_USER ON *.* TO test_user;
+
+REVOKE SYSTEM_USER FROM sys_usr;
+
+GRANT SYSTEM_USER ON *.* TO sys_role;
+
+GRANT SYSTEM_USER ON *.* TO non_sys_role;
+
+REVOKE SYSTEM_USER ON *.* FROM sys_role;
+
+GRANT sys_role to test_user;
+connection default;
+GRANT sys_role TO test_user;
+SHOW GRANTS FOR test_user;
+connection non_sys_usr_con;
+
+REVOKE sys_role FROM test_user;
+DROP USER test_user;
+connection default;
+
+
+
+
+
+
+
+SET @@GLOBAL.MANDATORY_ROLES='sys_role,non_sys_role';
+
+
+SET @@GLOBAL.MANDATORY_ROLES='sys_role';
+
+SET @@GLOBAL.MANDATORY_ROLES='non_sys_role';
+
+
+connection non_sys_usr_con;
+
+SET @@GLOBAL.MANDATORY_ROLES='sys_role,non_sys_role';
+
+
+SET @@GLOBAL.MANDATORY_ROLES='sys_role';
+
+SET @@GLOBAL.MANDATORY_ROLES='non_sys_role';
+
+
+connection sys_usr_con;
+
+SET @@GLOBAL.MANDATORY_ROLES='sys_role,non_sys_role';
+
+
+SET @@GLOBAL.MANDATORY_ROLES='sys_role';
+
+
+
+connection default;
+SET @@GLOBAL.MANDATORY_ROLES='test_role';
+CREATE ROLE test_role;
+
+GRANT SYSTEM_USER ON *.* TO 'test_role';
+connection sys_usr_con;
+
+GRANT SYSTEM_USER ON *.* TO 'test_role';
+connection non_sys_usr_con;
+
+GRANT SYSTEM_USER ON *.* TO 'test_role';
+connection default;
+
+SET @@GLOBAL.MANDATORY_ROLES='';
+DROP ROLE test_role;
+
+
+
+CREATE ROLE r1, r2;
+GRANT r1 TO r2;
+GRANT sys_role TO r1;
+
+SET @@GLOBAL.MANDATORY_ROLES='r2';
+
+
+SET PERSIST MANDATORY_ROLES = 'r2';
+
+
+SET PERSIST MANDATORY_ROLES = 'r2';
+
+SET PERSIST_ONLY MANDATORY_ROLES = 'r2';
+
+
+
+
+
+
+perl;
+my $filetodelete = "$ENV{'MYSQLTEST_VARDIR'}/log/mysqld.1.err";
+while (-e $filetodelete) {
+  unlink $filetodelete;
+  sleep 1;
+}
+EOF
+
+
+
+
+
+
+
+
+
+SELECT @@mandatory_roles;
+
+SET PERSIST mandatory_roles = '';
+
+
+
+
+
+
+
+
+perl;
+my $filetodelete = "$ENV{'MYSQLTEST_VARDIR'}/log/mysqld.1.err";
+while (-e $filetodelete) {
+  unlink $filetodelete;
+  sleep 1;
+}
+EOF
+
+
+
+
+
+
+
+
+
+SELECT @@mandatory_roles;
+
+
+let $MYSQLD_DATADIR= `SELECT @@datadir`;
+let $MYSQL_BASEDIR= `SELECT @@basedir`;
+let $MYSQL_SOCKET= `SELECT @@socket`;
+let $MYSQL_PIDFILE= `SELECT @@pid_file`;
+let $MYSQL_PORT= `SELECT @@port`;
+let $MYSQL_MESSAGESDIR= `SELECT @@lc_messages_dir`;
+let $MYSQL_HOME=`SELECT @@basedir`;
+let $MYSQL_SERVER_ID= `SELECT @@server_id`;
+
+copy_file $MYSQLTEST_VARDIR/my.cnf  $MYSQLTEST_VARDIR/tmp/temp_my.cnf;
+append_file $MYSQLTEST_VARDIR/tmp/temp_my.cnf;
+[mysqld]
+mandatory_roles=r2
+EOF
+
+
+
+
+perl;
+my $filetodelete = "$ENV{'MYSQLTEST_VARDIR'}/log/mysqld.1.err";
+while (-e $filetodelete) {
+  unlink $filetodelete;
+  sleep 1;
+}
+EOF
+
+
+
+
+
+
+
+
+
+
+SELECT @@mandatory_roles;
+DROP ROLE r1, r2;
+
+
+
+
+
+
+
+remove_file $MYSQLTEST_VARDIR/tmp/temp_my.cnf;
+
+disconnect sys_usr_con;
+connect(sys_usr_con,localhost,sys_usr,pwd,);
+disconnect non_sys_usr_con;
+connect(non_sys_usr_con,localhost,non_sys_usr,pwd,);
+connection default;
+
+
+
+
+CREATE TABLE test.t1 (c1 INT);
+CREATE DATABASE restricted;
+CREATE TABLE restricted.t1 (c1 int, restricted int);
+INSERT INTO restricted.t1 VALUES (1,2);
+GRANT SET_USER_ID ON *.* TO sys_usr;
+
+
+connection sys_usr_con;
+SELECT CURRENT_USER();
+
+SELECT * FROM restricted.t1;
+USE test;
+CREATE DEFINER=root@localhost PROCEDURE p1() SELECT * FROM restricted.t1;
+
+CALL p1();
+CREATE DEFINER=root@localhost FUNCTION f1(i INT) RETURNS INT(10) DETERMINISTIC
+RETURN i*10;
+
+SELECT f1(2);
+connection non_sys_usr_con;
+
+SELECT CURRENT_USER();
+USE test;
+
+CREATE DEFINER=root@localhost PROCEDURE p2() SELECT * FROM restricted.t1;
+
+CREATE DEFINER=root@localhost FUNCTION f2(i INT) RETURNS INT(10) DETERMINISTIC
+RETURN i*10;
+
+CALL p1();
+
+ALTER PROCEDURE test.p1 SQL SECURITY INVOKER;
+
+DROP PROCEDURE test.p1;
+
+ALTER FUNCTION test.f1 SQL SECURITY INVOKER;
+
+DROP FUNCTION test.f1;
+
+
+connection sys_usr_con;
+SELECT CURRENT_USER();
+CREATE DEFINER=root@localhost TRIGGER test.tr1 BEFORE INSERT ON test.t1
+FOR EACH ROW INSERT INTO restricted.t1 VALUES (1,1);
+
+INSERT INTO test.t1 VALUES (1);
+connection default;
+SELECT * FROM restricted.t1;
+connection non_sys_usr_con;
+
+CREATE DEFINER=root@localhost TRIGGER test.tr2 BEFORE INSERT ON test.t1
+FOR EACH ROW INSERT INTO restricted.t1 VALUES (1,1);
+
+
+connection default;
+
+GRANT INSERT(restricted) ON restricted.t1 TO sys_usr;
+connection sys_usr_con;
+SHOW GRANTS FOR CURRENT_USER();
+CREATE DEFINER=root@localhost SQL SECURITY DEFINER VIEW v1 AS
+SELECT a.restricted FROM restricted.t1 as a;
+
+SELECT * FROM v1;
+connection non_sys_usr_con;
+
+CREATE DEFINER=root@localhost SQL SECURITY DEFINER VIEW v2 AS
+SELECT a.restricted FROM restricted.t1 as a;
+
+ALTER ALGORITHM=MERGE VIEW v1 AS SELECT a.restricted FROM restricted.t1 as a;
+
+DROP VIEW v1;
+
+
+connection sys_usr_con;
+DELIMITER $$;
+CREATE DEFINER=root@localhost EVENT test.eve1 ON SCHEDULE AT
+CURRENT_TIMESTAMP + INTERVAL 2 HOUR
+DO BEGIN
+  INSERT INTO restricted.t1 VALUES (5,5);
+END ;$$
+DELIMITER ;$$
+connection non_sys_usr_con;
+DELIMITER $$;
+
+CREATE DEFINER=root@localhost EVENT test.eve2 ON SCHEDULE AT
+CURRENT_TIMESTAMP + INTERVAL 2 SECOND
+DO BEGIN
+  INSERT INTO restricted.t1 VALUES (5,5);
+END ;$$
+DELIMITER ;$$
+
+ALTER EVENT test.eve1 RENAME TO test.eve2;
+
+DROP EVENT test.eve1;
+
+connection default;
+DROP TRIGGER test.tr1;
+DROP PROCEDURE p1;
+DROP FUNCTION f1;
+DROP DATABASE restricted;
+DROP VIEW test.v1;
+DROP TABLE test.t1;
+DROP EVENT test.eve1;
+
+
+
+
+USE test;
+CREATE TABLE test.t1 (c1 int, c2 int);
+INSERT INTO test.t1 VALUES(1,2);
+CREATE USER test_user@localhost;
+GRANT sys_role TO test_user@localhost;
+GRANT ALL ON test.* TO test_user@localhost;
+GRANT EXECUTE ON *.*  TO test_user@localhost;
+
+
+
+CREATE DEFINER=test_user@localhost PROCEDURE p1() SELECT * FROM test.t1;
+SHOW GRANTS FOR test_user@localhost;
+connection non_sys_usr_con;
+CALL p1();
+
+ALTER PROCEDURE test.p1 SQL SECURITY INVOKER;
+
+DROP PROCEDURE test.p1;
+
+CREATE DEFINER=test_user@localhost FUNCTION f1(i INT) RETURNS INT(10) DETERMINISTIC
+RETURN i*10;
+connection non_sys_usr_con;
+SELECT f1(2);
+
+ALTER FUNCTION test.f1 SQL SECURITY INVOKER;
+
+DROP FUNCTION test.f1;
+
+connection default;
+CREATE DEFINER=test_user@localhost SQL SECURITY DEFINER VIEW v1 AS
+SELECT a.c1 FROM test.t1 as a;
+SELECT * FROM v1;
+connection non_sys_usr_con;
+
+ALTER VIEW v1 AS SELECT a.c1 FROM test.t1 as a;
+
+DROP VIEW v1;
+
+
+connection default;
+DELIMITER $$;
+CREATE DEFINER=test_user@localhost EVENT test.eve1 ON SCHEDULE AT
+CURRENT_TIMESTAMP + INTERVAL 2 HOUR
+DO BEGIN
+  INSERT INTO test.t1 VALUES (5,5);
+END ;$$
+DELIMITER ;$$
+connection non_sys_usr_con;
+
+ALTER EVENT test.eve1 RENAME TO test.eve2;
+
+DROP EVENT test.eve1;
+
+
+connection default;
+CREATE ROLE r1, r2;
+GRANT SYSTEM_USER ON *.* TO r1;
+GRANT r1 TO r2;
+GRANT r2 TO non_sys_usr;
+
+connection non_sys_usr_con;
+CALL p1();
+
+ALTER PROCEDURE test.p1 SQL SECURITY INVOKER;
+
+DROP PROCEDURE test.p1;
+
+SET ROLE r2;
+ALTER PROCEDURE test.p1 SQL SECURITY INVOKER;
+CALL p1();
+DROP PROCEDURE test.p1;
+SET ROLE NONE;
+
+SELECT f1(2);
+
+ALTER FUNCTION test.f1 SQL SECURITY INVOKER;
+
+DROP FUNCTION test.f1;
+SELECT f1(2);
+
+SET ROLE r2;
+ALTER FUNCTION test.f1 SQL SECURITY INVOKER;
+DROP FUNCTION test.f1;
+SET ROLE NONE;
+
+
+ALTER ALGORITHM=MERGE VIEW v1 AS SELECT a.c1 FROM test.t1 as a;
+
+DROP VIEW v1;
+
+SET ROLE r2;
+ALTER ALGORITHM=MERGE VIEW v1 AS SELECT a.c1 FROM test.t1 as a;
+DROP VIEW v1;
+SET ROLE NONE;
+
+
+
+ALTER EVENT test.eve1 RENAME TO test.eve2;
+
+DROP EVENT test.eve1;
+
+SET ROLE r2;
+ALTER EVENT test.eve1 RENAME TO test.eve2;
+DROP EVENT test.eve2;
+SET ROLE NONE;
+
+connection default;
+DROP USER test_user@localhost;
+DROP ROLE r1, r2;
+DROP TABLE test.t1;
+
+
+
+DROP USER sys_usr;
+DROP USER non_sys_usr;
+DROP USER sys_role;
+DROP USER non_sys_role;
+disconnect sys_usr_con;
+disconnect non_sys_usr_con;
+
+
+
+call mtr.add_suppression(".*Cannot set mandatory_roles: AuthId.* privilege.");
+
+RESET PERSIST mandatory_roles;
+
+
+
+

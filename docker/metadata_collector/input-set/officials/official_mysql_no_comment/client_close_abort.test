@@ -1,0 +1,55 @@
+
+
+
+
+
+
+
+call mtr.add_suppression('Message of size 4294967040 received, exceeding the limit of 1048576');
+
+select sleep(1);
+
+SELECT `user`,`host`,`db`,`command`,`state`,`info` FROM INFORMATION_SCHEMA.PROCESSLIST WHERE `state` != 'cleaning up' ORDER BY `user`;
+
+
+
+
+
+
+
+
+
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 4.1"
+}
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 4.2"
+}
+Mysqlx.Session.Close {
+}
+Mysqlx.Sql.StmtExecute {
+    stmt: "select 'fail'"
+}
+
+
+
+
+
+
+
+
+
+EOF
+
+
+
+
+select sleep(1);
+
+show global status like 'mysqlx_sessions';
+show global status like 'mysqlx_connections_%';
+
+SELECT `user`,`host`,`db`,`command`,`state`,`info` FROM INFORMATION_SCHEMA.PROCESSLIST WHERE `state` != 'cleaning up' ORDER BY `user`;
+
+
+

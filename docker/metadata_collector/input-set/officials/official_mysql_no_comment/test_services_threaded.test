@@ -1,0 +1,48 @@
+
+
+
+
+
+
+
+
+call mtr.add_suppression("This is a warning from test plugin");
+call mtr.add_suppression("This is an error from test plugin");
+
+SET @orig_log_error_verbosity= @@global.log_error_verbosity;
+SET @@global.log_error_verbosity= 3;
+
+
+
+eval INSTALL PLUGIN test_services_threaded SONAME '$TESTSERVICESTHREADED';
+
+
+
+let $wait_timeout= 60;
+
+
+let $wait_condition=SELECT variable_value= 1 FROM performance_schema.global_status
+                   WHERE variable_name LIKE 'test_services_status';
+
+source include/wait_condition.inc;
+
+
+UNINSTALL PLUGIN test_services_threaded;
+
+
+SET @@global.log_error_verbosity= @orig_log_error_verbosity;
+
+
+CREATE TABLE t1 (c1 varchar(30), c2 TEXT, c3 TEXT, c4 TEXT);
+
+
+eval LOAD DATA LOCAL INFILE '$server_log' INTO TABLE t1
+     FIELDS TERMINATED BY ' [';
+   SELECT replace(concat('[',c2,' [',c3,' [',c4),'\r','') AS msg FROM t1 WHERE c4 LIKE '%test_services_threaded%';
+
+DROP TABLE IF EXISTS t1;
+
+
+let $restart_parameters = restart:;
+source include/restart_mysqld.inc;
+

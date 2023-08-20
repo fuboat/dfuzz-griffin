@@ -1,0 +1,79 @@
+
+
+
+
+
+source include/have_debug.inc;
+source include/master-slave.inc;
+
+
+CALL mtr.add_suppression("Failed to locate old binlog or relay log files");
+CALL mtr.add_suppression('MYSQL_BIN_LOG::purge_logs was called with file ..master-bin.000001 not listed in the index.');
+
+
+
+
+
+
+
+
+
+
+
+connection slave;
+stop slave;
+
+
+
+
+
+reset slave;
+show warnings;
+
+
+
+
+reset slave;
+CHANGE REPLICATION SOURCE to SOURCE_HOST='dummy';
+
+
+
+
+
+CHANGE REPLICATION SOURCE to SOURCE_HOST='dummy';
+
+
+
+
+reset slave;
+CHANGE REPLICATION SOURCE to SOURCE_HOST='dummy';
+
+connection master;
+
+
+
+
+
+reset master;
+
+
+
+
+reset master;
+
+
+
+
+
+purge binary logs to 'master-bin.000001';
+
+
+
+
+purge binary logs to 'master-bin.000001';
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST = '127.0.0.1';
+
+

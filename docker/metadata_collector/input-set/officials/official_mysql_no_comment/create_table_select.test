@@ -1,0 +1,113 @@
+
+
+
+
+
+
+CREATE TABLE t0(a INT PRIMARY KEY);
+CREATE VIEW v0 AS SELECT a FROM t0;
+DROP TABLE t0;
+CREATE TABLE t0(a int) REPLACE SELECT 0 AS a;
+DROP TABLE t0;
+DROP VIEW v0;
+
+
+CREATE TABLE t0(a INT, b INT);
+INSERT INTO t0 VALUES (1,1), (1,2), (2,2);
+
+CREATE TABLE t1(a INT, b INT);
+CREATE VIEW v0 AS SELECT b FROM t1;
+DROP TABLE t1;
+CREATE TABLE t1(
+  a INT PRIMARY KEY,
+  b INT
+) REPLACE SELECT a,b FROM t0 ORDER BY a,b;
+SELECT * FROM t1;
+DROP TABLE t1;
+DROP TABLE t0;
+DROP VIEW v0;
+
+
+CREATE TABLE t0(a INT, b INT);
+INSERT INTO t0 VALUES (1,1), (1,2), (2,2);
+
+CREATE TABLE t1(a INT, b INT);
+CREATE VIEW v0 AS SELECT b FROM t1;
+DROP TABLE t1;
+CREATE TABLE t1(
+  a INT PRIMARY KEY,
+  b INT
+) IGNORE SELECT a,b FROM t0 ORDER BY a,b;
+SELECT * FROM t1;
+DROP TABLE t1;
+DROP TABLE t0;
+DROP VIEW v0;
+
+
+CREATE TABLE t0(a INT, b INT);
+INSERT INTO t0 VALUES (1,1), (1,2), (2,2);
+
+CREATE TABLE t1(a INT, b INT);
+CREATE VIEW v0 AS SELECT b FROM t1;
+DROP TABLE t1;
+
+CREATE TABLE t1(
+  a INT PRIMARY KEY,
+  b INT
+) SELECT a,b FROM t0 ORDER BY a,b;
+DROP TABLE t0;
+DROP VIEW v0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+while ($i <= 2)
+{
+    
+
+    eval CREATE TABLE $table(a INT NOT NULL PRIMARY KEY, b INT NOT NULL UNIQUE);
+    eval INSERT INTO $table (a,b) VALUES
+        (1,10), (2,20), (3,30), (4,40), (5,50), (6,60), (8,80), (10,100);
+
+    if ($i==2)
+    {
+        CREATE TABLE tt (i INT) ENGINE = InnoDB;
+        CREATE TRIGGER t2_bi BEFORE INSERT ON t2
+            FOR EACH ROW
+                INSERT INTO tt SELECT a as i FROM t2 WHERE a=10000;
+    }
+
+    BEGIN;
+
+    
+    
+
+    
+    
+
+
+    eval SELECT index_name,lock_type,lock_mode,lock_status,lock_data
+    FROM performance_schema.data_locks
+    WHERE object_schema='test' AND object_name = '$table'
+    ORDER BY 1,2,3,4,5;
+
+
+    ROLLBACK;
+    
+}
+
+DROP TRIGGER t2_bi;
+DROP TABLE tt;
+DROP TABLE t2;
+DROP TABLE t1;
+
+

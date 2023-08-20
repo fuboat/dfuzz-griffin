@@ -1,0 +1,97 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLE t1(a int);
+
+
+
+
+
+
+STOP SLAVE;
+
+
+
+
+
+
+STOP SLAVE SQL_THREAD;
+
+
+
+
+
+
+STOP SLAVE IO_THREAD;
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_HEARTBEAT_PERIOD= 10;
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 0;
+
+let $master_log_file= query_get_value(SHOW SLAVE STATUS, Master_Log_File, 1);
+replace_result $master_log_file MASTER_LOG_FILE;
+eval CHANGE REPLICATION SOURCE TO SOURCE_LOG_FILE= '$master_log_file';
+
+let $master_log_pos= query_get_value(SHOW SLAVE STATUS, Read_Master_Log_Pos, 1);
+replace_result $master_log_pos MASTER_LOG_POS;
+eval CHANGE REPLICATION SOURCE TO SOURCE_LOG_POS= $master_log_pos;
+
+let $relay_log_file= query_get_value(SHOW SLAVE STATUS, Relay_Log_File, 1);
+replace_result $relay_log_file RELAY_LOG_FILE;
+eval CHANGE REPLICATION SOURCE TO RELAY_LOG_FILE= '$relay_log_file';
+
+let $relay_log_pos= query_get_value(SHOW SLAVE STATUS, Relay_Log_Pos, 1);
+replace_result $relay_log_pos RELAY_LOG_POS;
+
+eval CHANGE REPLICATION SOURCE TO RELAY_LOG_POS= $relay_log_pos;
+
+
+SHOW WARNINGS;
+
+
+eval CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= $save_autoposition;
+
+
+
+
+
+
+
+DROP TEMPORARY TABLE t1;
+
+

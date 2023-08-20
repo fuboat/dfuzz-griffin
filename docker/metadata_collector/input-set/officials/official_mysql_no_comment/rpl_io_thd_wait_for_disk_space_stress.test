@@ -1,0 +1,167 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT, c2 TEXT);
+
+
+
+CALL mtr.add_suppression("Disk is full writing");
+CALL mtr.add_suppression("Retry in 60 secs");
+CALL mtr.add_suppression("Relay log write failure");
+CALL mtr.add_suppression("Could not parse relay log event entry.");
+CALL mtr.add_suppression("Turning logging off for the whole duration of the MySQL server process");
+CALL mtr.add_suppression("Recovery from master pos");
+CALL mtr.add_suppression("Error reading relay log event for channel");
+CALL mtr.add_suppression("next log error");
+CALL mtr.add_suppression("The slave coordinator and worker threads are stopped");
+CALL mtr.add_suppression("Error writing master configuration");
+CALL mtr.add_suppression("Failed to flush master info file");
+
+
+
+
+
+
+
+
+
+
+
+
+while ($inserts)
+{
+  
+  
+  
+  
+  if ($should_rotate >= 199)
+  {
+    FLUSH LOGS;
+  }
+  
+}
+
+
+
+
+
+if (!$rpl_debug)
+{
+  
+  
+  
+}
+
+
+
+while (!$done)
+{
+  
+
+  
+  
+  while ($need_to_wait)
+  {
+    
+    if ($io_thread_state == Waiting for disk space)
+    {
+      
+    }
+    if ($io_thread_state != Waiting for disk space)
+    {
+      
+      if ($read_pos == $master_pos)
+      {
+        
+        
+      }
+      if ($read_pos < $master_pos)
+      {
+        
+      }
+    }
+  }
+
+  
+  if (!$done)
+  {
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    if ($events == No such row)
+    {
+      
+      
+      
+      STOP SLAVE SQL_THREAD;
+      
+      
+      
+      
+      
+      
+      
+      
+    }
+    if ($events != No such row)
+    {
+      
+      
+    }
+    
+    
+  }
+}
+
+if (!$rpl_debug)
+{
+  
+  
+  
+}
+
+
+
+
+
+
+
+
+if ($rpl_debug)
+{
+  
+}
+
+
+
+DROP TABLE t1;
+

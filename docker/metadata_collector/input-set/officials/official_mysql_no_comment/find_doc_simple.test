@@ -1,0 +1,89 @@
+
+
+
+
+
+
+create schema xtest default charset 'utf8mb4';
+
+
+
+
+
+
+
+
+
+use xtest;
+insert into mycoll (doc) values ('{"_id": "1", "name": "Joe1"}');
+insert into mycoll (doc) values ('{"_id": "2", "name": "Joe2", "last_name": "Smith"}');
+insert into mycoll (doc) values ('{"_id": "3", "name": "Joe2", "last_name": "Shmo"}');
+insert into mycoll (doc) values ('{"_id": "4", "name": "小島", "last_name": "Bla"}');
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "mycoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Update {
+  collection {
+    name: "mycoll"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "docfield"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: OBJECT
+      object {
+      }
+    }
+  }
+  operation {
+    source {
+      document_path {
+        type: MEMBER
+        value: "docarray"
+      }
+    }
+    operation: ITEM_SET
+    value {
+      type: ARRAY
+      array {
+      }
+    }
+  }
+}
+
+EOF
+
+
+
+
+

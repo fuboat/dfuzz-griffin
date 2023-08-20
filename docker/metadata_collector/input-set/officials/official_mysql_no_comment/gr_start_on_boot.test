@@ -1,0 +1,73 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin= 0;
+CALL mtr.add_suppression("The group_replication_group_name option is mandatory");
+CALL mtr.add_suppression("Unable to start Group Replication on boot");
+SET SESSION sql_log_bin= 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.group_replication_start_on_boot = FALSE;
+
+
+
+
+
+
+SET GLOBAL group_replication_start_on_boot= NULL;
+
+
+SET GLOBAL group_replication_start_on_boot= "a";
+
+
+SET GLOBAL group_replication_start_on_boot= 1.2;
+
+
+SET @@GLOBAL.group_replication_start_on_boot = DEFAULT;
+
+
+
+
+
+
+
+
+

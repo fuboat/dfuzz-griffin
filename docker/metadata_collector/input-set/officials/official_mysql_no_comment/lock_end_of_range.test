@@ -1,0 +1,645 @@
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  id INT NOT NULL,
+  PRIMARY KEY (id ASC)
+) ENGINE=InnoDB;
+
+CREATE TABLE t2 (
+  id INT NOT NULL,
+  PRIMARY KEY (id DESC)
+) ENGINE=InnoDB;
+
+
+
+SET @conditions =  CONCAT(
+  '<=0 <1 <=1 <7 <=7 <=8 <9 <=9 <=10 ',
+  '>=10 >9 >=9 >3 >=3 >=2 >1 >=1 >0'
+);
+let $conditions_cnt = `
+  SELECT 1 + LENGTH(@conditions) - LENGTH(REPLACE(@conditions, ' ',''))
+`;
+
+
+while($t <= 2)
+{
+
+  
+
+  
+
+  
+  while($c <= $conditions_cnt)
+  {
+    let condition = `
+      SELECT SUBSTRING_INDEX(SUBSTRING_INDEX(@conditions,' ',$c),' ',-1)
+    `;
+
+    
+    while($desc <= 1)
+    {
+      if($desc == 0)
+      {
+        
+      }
+      if($desc == 1)
+      {
+        
+      }
+      BEGIN;
+
+      eval
+        SELECT *
+          FROM t$t FORCE INDEX (PRIMARY)
+          WHERE id $condition
+          ORDER BY id $ord
+          FOR UPDATE;
+
+      
+      eval
+        SELECT index_name,lock_type,lock_mode,lock_status,lock_data
+          FROM performance_schema.data_locks
+          WHERE object_name = 't$t';
+
+      ROLLBACK;
+
+      
+    }
+
+    
+  }
+
+  
+  
+}
+
+CREATE TABLE t1 (
+  id1 INT NOT NULL,
+  id2 INT NOT NULL,
+  PRIMARY KEY (id1 ASC, id2 ASC)
+) ENGINE=InnoDB;
+
+CREATE TABLE t2 (
+  id1 INT NOT NULL,
+  id2 INT NOT NULL,
+  PRIMARY KEY (id1 ASC, id2 DESC)
+) ENGINE=InnoDB;
+
+CREATE TABLE t3 (
+  id1 INT NOT NULL,
+  id2 INT NOT NULL,
+  PRIMARY KEY (id1 DESC, id2 ASC)
+) ENGINE=InnoDB;
+
+CREATE TABLE t4 (
+  id1 INT NOT NULL,
+  id2 INT NOT NULL,
+  PRIMARY KEY (id1 DESC, id2 DESC)
+) ENGINE=InnoDB;
+
+SET @conditions =  CONCAT(
+  '<0 <1 <3 <=3 <=4 <5 <=5 ',
+  '>6 >5 >3 >=3 >=2 >1 >=1'
+);
+let $conditions_cnt = `
+  SELECT 1 + LENGTH(@conditions) - LENGTH(REPLACE(@conditions, ' ',''))
+`;
+
+
+while($t <= 4)
+{
+  eval
+    INSERT INTO t$t (id1,id2) VALUES
+    (1,1),(1,3),(1,5),(3,1),(3,3),(3,5),(5,1),(5,3),(5,5);
+
+  
+
+  
+  while($c <= $conditions_cnt)
+  {
+    let condition = `
+      SELECT SUBSTRING_INDEX(SUBSTRING_INDEX(@conditions,' ',$c),' ',-1)
+    `;
+    
+    while($desc <= 1)
+    {
+      if($desc == 0)
+      {
+        
+      }
+      if($desc == 1)
+      {
+        
+      }
+
+      
+      while($field <= 2)
+      {
+        if($field == 1){
+          
+          
+        }
+        if($field == 2){
+          
+          
+        }
+        BEGIN;
+
+        eval
+          SELECT *
+            FROM t$t FORCE INDEX (PRIMARY)
+            WHERE $predicate
+            ORDER BY $order_column $ord
+            FOR UPDATE;
+
+        
+        eval
+          SELECT index_name,lock_type,lock_mode,lock_status,lock_data
+            FROM performance_schema.data_locks
+            WHERE object_name = 't$t';
+
+        ROLLBACK;
+
+        
+      }
+      
+    }
+
+    
+  }
+
+  
+  
+}
+
+CREATE TABLE t1 (
+  id VARCHAR(100) NOT NULL,
+  PRIMARY KEY (id(1) ASC)
+) ENGINE=InnoDB;
+
+CREATE TABLE t2 (
+  id VARCHAR(100) NOT NULL,
+  PRIMARY KEY (id(1) DESC)
+) ENGINE=InnoDB;
+
+SET @conditions = CONCAT(
+  '<="c" <="d" <"e" <"ee" <="ee" <="ec" <="ef" ',
+  '>="g" >="f" >"e" >"ee" >="ee" >="ef" >="ec"'
+);
+let $conditions_cnt = `
+  SELECT 1 + LENGTH(@conditions) - LENGTH(REPLACE(@conditions, ' ',''))
+`;
+
+
+while($t <= 2)
+{
+
+  eval
+    INSERT INTO t$t
+      VALUES ("aa"), ("bb"), ("cc"),   ("ee"),   ("gg"), ("hh"), ("ii");
+
+  
+
+  
+  while($c <= $conditions_cnt)
+  {
+    let condition = `
+      SELECT SUBSTRING_INDEX(SUBSTRING_INDEX(@conditions,' ',$c),' ',-1)
+    `;
+
+    
+    while($desc <= 1)
+    {
+      if($desc == 0)
+      {
+        
+      }
+      if($desc == 1)
+      {
+        
+      }
+      BEGIN;
+
+      eval
+        SELECT *
+          FROM t$t FORCE INDEX (PRIMARY)
+          WHERE id $condition
+          ORDER BY id $ord
+          FOR UPDATE;
+
+      
+      eval
+        SELECT index_name,lock_type,lock_mode,lock_status,lock_data
+          FROM performance_schema.data_locks
+          WHERE object_name = 't$t';
+
+      ROLLBACK;
+
+      
+    }
+
+    
+  }
+
+  
+  
+}
+
+CREATE TABLE t1 (
+  id VARCHAR(100) NOT NULL,
+  PRIMARY KEY (id(2) ASC)
+) ENGINE=InnoDB;
+
+CREATE TABLE t2 (
+  id VARCHAR(100) NOT NULL,
+  PRIMARY KEY (id(2) DESC)
+) ENGINE=InnoDB;
+
+SET @conditions = CONCAT(
+  '<="c" <="d" <"e" <"ee" <="ee" <="ec" <="ef" ',
+  '>="g" >="f" >"e" >"ee" >="ee" >="ef" >="ec"'
+);
+let $conditions_cnt = `
+  SELECT 1 + LENGTH(@conditions) - LENGTH(REPLACE(@conditions, ' ',''))
+`;
+
+
+while($t <= 2)
+{
+
+  eval
+    INSERT INTO t$t
+      VALUES ("aaa"), ("bbb"), ("ccc"),   ("eee"),   ("ggg"), ("hhh"), ("iii");
+
+  
+
+  
+  while($c <= $conditions_cnt)
+  {
+    let condition = `
+      SELECT SUBSTRING_INDEX(SUBSTRING_INDEX(@conditions,' ',$c),' ',-1)
+    `;
+
+    
+    while($desc <= 1)
+    {
+      if($desc == 0)
+      {
+        
+      }
+      if($desc == 1)
+      {
+        
+      }
+      BEGIN;
+
+      eval
+        SELECT *
+          FROM t$t FORCE INDEX (PRIMARY)
+          WHERE id $condition
+          ORDER BY id $ord
+          FOR UPDATE;
+
+      
+      eval
+        SELECT index_name,lock_type,lock_mode,lock_status,lock_data
+          FROM performance_schema.data_locks
+          WHERE object_name = 't$t';
+
+      ROLLBACK;
+
+      
+    }
+
+    
+  }
+
+  
+  
+}
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  id INT NOT NULL,
+  PRIMARY KEY (id ASC)
+) ENGINE=InnoDB;
+
+INSERT INTO t1 VALUES (1),  (3), (4), (5), (6), (7),  (9);
+ANALYZE TABLE t1;
+
+
+
+
+  BEGIN;
+  SELECT * FROM t1 WHERE id=7 FOR UPDATE;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL con2_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR con2_will_wait';
+  ROLLBACK;
+
+
+  
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+CREATE TABLE t1 (
+  id INT NOT NULL,
+  PRIMARY KEY (id ASC)
+) ENGINE=InnoDB;
+
+INSERT INTO t1 VALUES (1),  (3), (4), (5), (6), (7),  (9);
+ANALYZE TABLE t1;
+SET GLOBAL innodb_purge_stop_now = ON;
+DELETE FROM t1 WHERE id=7;
+
+
+BEGIN;
+SELECT * FROM t1 FORCE INDEX (PRIMARY) WHERE id<=7 FOR UPDATE;
+
+
+SELECT index_name, lock_type, lock_mode, lock_status, lock_data
+  FROM performance_schema.data_locks
+  WHERE object_name='t1';
+
+ROLLBACK;
+SET GLOBAL innodb_purge_run_now = ON;
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  id INT NOT NULL,
+  PRIMARY KEY (id ASC)
+) ENGINE=InnoDB;
+
+INSERT INTO t1 VALUES (1),  (3), (4), (5), (6), (7),  (9);
+ANALYZE TABLE t1;
+SET GLOBAL innodb_purge_stop_now = ON;
+DELETE FROM t1 WHERE id=7;
+
+
+
+
+
+  BEGIN;
+  SELECT * FROM t1 WHERE id=7 FOR UPDATE;
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL con2_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR con2_will_wait';
+  ROLLBACK;
+
+
+  
+
+
+
+
+
+SET GLOBAL innodb_purge_run_now = ON;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  id INT NOT NULL,
+  PRIMARY KEY (id ASC)
+) ENGINE=InnoDB;
+
+INSERT INTO t1 VALUES (1),  (3), (4), (5), (6), (7),  (9);
+ANALYZE TABLE t1;
+SET GLOBAL innodb_purge_stop_now = ON;
+DELETE FROM t1 WHERE id=7;
+
+
+
+
+
+  BEGIN;
+  INSERT INTO t1 VALUES (7);
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL con2_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR con2_will_wait';
+  ROLLBACK;
+
+
+  
+
+
+
+
+
+SET GLOBAL innodb_purge_run_now = ON;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  id INT NOT NULL,
+  PRIMARY KEY (id ASC)
+) ENGINE=InnoDB;
+
+INSERT INTO t1 VALUES (1),  (3), (4), (5), (6), (7),  (9);
+ANALYZE TABLE t1;
+SET GLOBAL innodb_purge_stop_now = ON;
+DELETE FROM t1 WHERE id=7;
+
+
+
+
+
+  BEGIN;
+  INSERT INTO t1 VALUES (7);
+
+
+  BEGIN;
+  SET DEBUG_SYNC='lock_wait_will_wait SIGNAL con2_will_wait';
+  
+
+
+  SET DEBUG_SYNC='now WAIT_FOR con2_will_wait';
+  COMMIT;
+
+
+  
+
+
+
+
+
+SET GLOBAL innodb_purge_run_now = ON;
+DROP TABLE t1;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (
+  id INT NOT NULL,
+  val INT,
+  PRIMARY KEY (id ASC)
+) ENGINE=InnoDB;
+
+INSERT INTO t1 (id,val) VALUES (1,1),(2,2) ,(3,3), (4,4), (5,5), (6,6),   (9,9);
+
+
+
+
+
+  BEGIN;
+  DELETE FROM t1 WHERE id=6;
+
+
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  BEGIN;
+  SET DEBUG_SYNC='
+    semi_consistent_read_would_wait
+    SIGNAL con2_would_wait
+    WAIT_FOR con2_can_peek';
+  SET DEBUG_SYNC='
+    row_search_for_mysql_before_return
+    SIGNAL con2_returns_row
+    WAIT_FOR con2_can_return_row
+    EXECUTE 6';
+  
+
+
+
+  
+  while($i < 6)
+  {
+    
+    SET DEBUG_SYNC='now WAIT_FOR con2_returns_row';
+    SET DEBUG_SYNC='now SIGNAL con2_can_return_row';
+    
+  }
+
+  SET DEBUG_SYNC='now WAIT_FOR con2_would_wait';
+  
+  SELECT index_name, lock_type, lock_mode, lock_status, lock_data
+    FROM performance_schema.data_locks
+    WHERE object_name='t1';
+  SET DEBUG_SYNC='now SIGNAL con2_can_peek';
+  SET DEBUG_SYNC='now WAIT_FOR con2_returns_row';
+  
+  SELECT index_name, lock_type, lock_mode, lock_status, lock_data
+    FROM performance_schema.data_locks
+    WHERE object_name='t1';
+  COMMIT;
+
+  
+  
+
+  
+  SELECT index_name, lock_type, lock_mode, lock_status, lock_data
+    FROM performance_schema.data_locks
+    WHERE object_name='t1';
+  SET DEBUG_SYNC='now SIGNAL con2_can_return_row';
+
+
+
+  
+  
+  SELECT index_name, lock_type, lock_mode, lock_status, lock_data
+    FROM performance_schema.data_locks
+    WHERE object_name='t1';
+  ROLLBACK;
+
+
+
+
+
+DROP TABLE t1;
+
+
+
+
+CREATE TABLE t1 (
+        id INT PRIMARY KEY
+);
+
+INSERT INTO t1 (id) VALUES (1), (2), (3), (4), (5), (6), (7), (8), (9);
+ANALYZE TABLE t1;
+
+
+
+        BEGIN;
+        SELECT * FROM t1;
+
+
+
+DELETE FROM t1 WHERE id<=5;
+
+BEGIN;
+
+SELECT index_name, lock_type, lock_mode, lock_status, lock_data FROM performance_schema.data_locks WHERE object_name='t1';
+SELECT id FROM t1 FORCE INDEX (PRIMARY) WHERE id<=5 FOR UPDATE;
+
+SELECT index_name, lock_type, lock_mode, lock_status, lock_data FROM performance_schema.data_locks WHERE object_name='t1';
+COMMIT;
+
+
+
+DROP TABLE t1;

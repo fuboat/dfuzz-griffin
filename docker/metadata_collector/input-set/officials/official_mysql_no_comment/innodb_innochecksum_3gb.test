@@ -1,0 +1,149 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+let MYSQLD_BASEDIR= `SELECT @@basedir`;
+let MYSQLD_DATADIR= `SELECT @@datadir`;
+
+
+DROP TABLE IF EXISTS tab2;
+
+SHOW variables like '%innodb_checksum_algorithm%';
+
+SELECT @@default_storage_engine;
+
+CREATE TABLE tab2(col_1 CHAR (255) ,
+col_2 VARCHAR (255), col_3 longtext,
+col_4 longtext,col_5 BLOB,
+col_6 LONGBLOB , col_7 bigint)
+engine = innodb ;
+
+
+CREATE INDEX idx1 ON tab2(col_3(10));
+CREATE INDEX idx2 ON tab2(col_4(10));
+CREATE INDEX idx3 ON tab2(col_5(10));
+
+
+perl;
+$count=0;
+my $MYSQLD_TMPDIR= $ENV{'MYSQLTEST_VARDIR'}."/tmp";
+opendir(MYSQLDTMP, $MYSQLD_TMPDIR) or die $!;
+open OUT_FILE, ">", "$MYSQLD_TMPDIR/input.dat" or die $!;
+while ($count <= 500){
+print OUT_FILE "aaaaaaa \t bbbbbbb \t cccccccccc \t dddddd \t eeeeee \t fffff \t $count \n";
+$count++;
+}
+close(OUT_FILE);
+closedir(MYSQLDTMP);
+EOF
+
+
+
+
+
+
+
+
+let $i = 14000;
+while ($i) {
+
+eval LOAD DATA INFILE '$MYSQLTEST_VARDIR/tmp/input.dat' IGNORE INTO TABLE tab2;
+COMMIT;
+dec $i;
+}
+
+
+
+
+SELECT COUNT(*) FROM tab2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @col_1 = repeat('A', 5);
+SET @col_2 = repeat('B', 20);
+SET @col_3 = repeat('D', 100);
+SET @col_4 = repeat('E', 100);
+SET @col_5 = repeat('F', 100);
+SET @col_6 = repeat('G', 100);
+
+
+let $i = 1000;
+eval INSERT INTO tab2(col_1,col_2,col_3,col_4,col_5,col_6,col_7)
+VALUES (@col_1,@col_2,@col_3,@col_4,@cl_5,@col_6,$i);
+
+
+SELECT COUNT(*) FROM tab2 where col_7=1000;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW variables like '%innodb_checksum_algorithm%';
+
+
+SELECT @@default_storage_engine;
+
+
+SET @col_1 = repeat('G', 5);
+SET @col_2 = repeat('H', 20);
+SET @col_3 = repeat('I', 100);
+SET @col_4 = repeat('J', 100);
+SET @col_5 = repeat('K', 100);
+SET @col_6 = repeat('L', 100);
+
+
+let $i = 2000;
+eval INSERT INTO tab2(col_1,col_2,col_3,col_4,col_5,col_6,col_7)
+VALUES (@col_1,@col_2,@col_3,@col_4,@cl_5,@col_6,$i);
+
+
+SELECT COUNT(*) FROM tab2 where col_7=2000;
+
+
+
+DROP TABLE IF EXISTS tab2;

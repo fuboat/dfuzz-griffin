@@ -1,0 +1,82 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EOF
+
+
+EOF
+
+
+
+
+
+
+EOF
+
+
+
+call mtr.add_suppression("Plugin mysqlx reported: .Setup of socket: '..+/mysqlx.custom' failed, lock file is empty");
+
+let $restart_parameters = restart: 
+
+
+
+
+exec $MYSQLXTEST
+   
+   -ux_root 
+   
+
+
+
+call mtr.add_suppression("Plugin mysqlx reported: .Setup of socket: '..+/mysqlx.dir.socket' failed, can't read lock file");
+call mtr.add_suppression("Plugin mysqlx reported: .* wasn't allocated by X Plugin ..+/mysqlx.dir.socket.lock");
+
+let $restart_parameters = restart: 
+
+
+
+
+exec $MYSQLXTEST
+   
+   -ux_root 
+   
+
+
+
+
+Xinvalid_number
+EOF
+
+call mtr.add_suppression("Plugin mysqlx reported: .Setup of socket: '..+/mysqlx.custom' failed, invalid PID in UNIX socket lock file ");
+
+let $restart_parameters = restart: 
+
+
+
+
+exec $MYSQLXTEST
+  
+  -ux_root 
+  
+
+
+
+
+
+
+
+
+
+

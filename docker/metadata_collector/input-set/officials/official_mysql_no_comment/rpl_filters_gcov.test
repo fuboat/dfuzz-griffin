@@ -1,0 +1,131 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Slave: failed in copying the global filters to its own per-channel filters on configuration for channel 'ch1'");
+call mtr.add_suppression("Failed to add a replication filter into filter map for channel 'ch1'");
+call mtr.add_suppression("Slave: failed in creating filter for channel 'ch1'");
+call mtr.add_suppression(".*Failed to allocate memory for master info repositories..*");
+call mtr.add_suppression(".*Failed to allocate memory for the relay log info structure.*");
+
+STOP SLAVE SQL_THREAD FOR CHANNEL '';
+SET @saved_debug= @@GLOBAL.debug;
+
+
+
+
+
+SET GLOBAL debug='+d,simulate_out_of_memory_on_copy_do_table';
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=11 FOR CHANNEL "ch1";
+RESET SLAVE ALL FOR CHANNEL 'ch1';
+
+SET GLOBAL debug='-d,simulate_out_of_memory_on_copy_do_table';
+SET GLOBAL debug='+d,simulate_out_of_memory_on_copy_ignore_table';
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=11 FOR CHANNEL "ch1";
+RESET SLAVE ALL FOR CHANNEL 'ch1';
+
+SET GLOBAL debug='-d,simulate_out_of_memory_on_copy_ignore_table';
+SET GLOBAL debug='+d,simulate_out_of_memory_on_copy_wild_do_table';
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=11 FOR CHANNEL "ch1";
+RESET SLAVE ALL FOR CHANNEL 'ch1';
+
+SET GLOBAL debug='-d,simulate_out_of_memory_on_copy_wild_do_table';
+SET GLOBAL debug='+d,simulate_out_of_memory_on_copy_wild_ignore_table';
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=11 FOR CHANNEL "ch1";
+RESET SLAVE ALL FOR CHANNEL 'ch1';
+
+SET GLOBAL debug='-d,simulate_out_of_memory_on_copy_wild_ignore_table';
+SET GLOBAL debug='+d,simulate_out_of_memory_on_copy_ignore_db';
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=11 FOR CHANNEL "ch1";
+RESET SLAVE ALL FOR CHANNEL 'ch1';
+
+SET GLOBAL debug='-d,simulate_out_of_memory_on_copy_ignore_db';
+SET GLOBAL debug='+d,simulate_out_of_memory_on_copy_do_db';
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=11 FOR CHANNEL "ch1";
+RESET SLAVE ALL FOR CHANNEL 'ch1';
+
+SET GLOBAL debug='-d,simulate_out_of_memory_on_copy_do_db';
+SET GLOBAL debug='+d,simulate_out_of_memory_on_copy_rewrite_db';
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=11 FOR CHANNEL "ch1";
+RESET SLAVE ALL FOR CHANNEL 'ch1';
+
+
+
+
+
+SET GLOBAL debug='-d,simulate_out_of_memory_on_copy_rewrite_db';
+SET GLOBAL debug='+d,simulate_out_of_memory_on_create_filter';
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST="localhost", SOURCE_PORT=11 FOR CHANNEL "ch1";
+
+RESET SLAVE ALL FOR CHANNEL 'ch1';
+
+
+
+
+
+SET GLOBAL debug='-d,simulate_out_of_memory_on_create_filter';
+SET GLOBAL debug='+d,simulate_out_of_memory_on_CRF';
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=(db1);
+
+SET GLOBAL debug='-d,simulate_out_of_memory_on_CRF';
+SET GLOBAL debug='+d,simulate_out_of_memory_on_global_CRF';
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=(db1);
+
+
+
+
+
+SET GLOBAL debug='-d,simulate_out_of_memory_on_global_CRF';
+SET GLOBAL debug='+d,simulate_out_of_memory_on_CRF_FOR_CHA';
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB=(db1) FOR CHANNEL '' ;
+
+START SLAVE SQL_THREAD FOR CHANNEL '';
+SET GLOBAL debug= @saved_debug;
+
+
+
+

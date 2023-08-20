@@ -1,0 +1,1220 @@
+
+
+
+
+
+
+
+
+
+SET DEFAULT_STORAGE_ENGINE=InnoDB;
+SET NAMES utf8;
+LET $MYSQLD_DATADIR = `select @@datadir`;
+LET $INNODB_PAGE_SIZE = `select @@innodb_page_size`;
+
+
+SHOW VARIABLES LIKE 'innodb_directories';
+
+
+
+SHOW VARIABLES LIKE 'innodb_strict_mode';
+
+
+
+
+SHOW VARIABLES LIKE 'innodb_file_per_table';
+
+
+
+
+
+CREATE TABLESPACE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLESPACE 's_bad' ADD DATAFILE 's_bad.ibd';
+
+CREATE TABLESPACE "s_bad" ADD DATAFILE 's_bad.ibd';
+
+CREATE TABLESPACE `` ADD DATAFILE 's_bad.ibd';
+
+CREATE TABLESPACE s@bad ADD DATAFILE 's_bad.ibd';
+
+CREATE TABLESPACE s-bad ADD DATAFILE 's_bad.ibd';
+
+CREATE TABLESPACE test/s_bad ADD DATAFILE 's_bad.ibd';
+
+CREATE TABLESPACE `test/s_bad` ADD DATAFILE 's_bad.ibd';
+LET $TWOFIFTYFIVE=../xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;
+
+
+eval CREATE TABLESPACE `s_too_long_file_name` ADD DATAFILE '$TWOFIFTYFIVE.ibd';
+
+SHOW WARNINGS;
+
+CREATE TABLESPACE s_bad ADD DATAFILE 's_bad.ibd' FILE_BLOCK_SIZE=1k FILE_BLOCK_SIZE=2k;
+
+CREATE TABLESPACE s_bad ADD DATAFILE 's_bad.ibd' FILE_BLOCK_SIZE=3k;
+
+CREATE TABLESPACE s_bad ADD DATAFILE 's_bad.ibd' FILE_BLOCK_SIZE=65k;
+
+
+CREATE TABLESPACE `s_bad` ADD DATAFILE '../sub/dir/////s_bad.ibd';
+
+SHOW WARNINGS;
+
+
+
+
+
+
+
+DROP TABLESPACE 's_bad';
+
+DROP TABLESPACE "s_bad";
+
+DROP TABLESPACE ``;
+SHOW WARNINGS;
+
+
+
+
+DROP TABLESPACE s
+
+DROP TABLESPACE s@bad;
+
+DROP TABLESPACE s-bad;
+
+DROP TABLESPACE `test/s_bad`;
+
+DROP TABLESPACE s_does_not_exist;
+
+
+
+
+
+
+CREATE TABLESPACE `test/s_bad` ADD DATAFILE 's_bad.ibd';
+SHOW WARNINGS;
+
+
+
+CREATE TABLESPACE `s_ !@
+CREATE TABLE `t !@
+INSERT INTO `t !@
+SHOW CREATE TABLE `t !@
+CREATE TABLE `t !@
+  `a` int(11) DEFAULT NULL,
+  `b` text
+)  ENGINE=InnoDB DEFAULT CHARSET=latin1;
+SHOW CREATE TABLE `t !@
+DROP TABLE `t !@
+
+CREATE TABLESPACE `
+CREATE TABLE `
+INSERT INTO `
+SHOW CREATE TABLE `
+
+CREATE TABLESPACE `s_Cöŀumň` ADD DATAFILE 's_utf8_a.ibd';
+CREATE TABLE `t_utf8_1` (a int, b text) TABLESPACE `s_Cöŀumň`;
+SHOW CREATE TABLE `t_utf8_1`;
+
+CREATE TABLESPACE `s_cöĿǖmň` ADD DATAFILE 's_utf8_b.ibd';
+CREATE TABLE `t_utf8_2` (a int, b text) TABLESPACE `s_cöĿǖmň`;
+SHOW CREATE TABLE `t_utf8_2`;
+
+
+CREATE TABLESPACE `s_😲` ADD DATAFILE 's_utf8_c.ibd';
+
+CREATE TABLESPACE `s_𐌀𐌁𐌂𐌃𐌄𐌅𐌆𐌇𐌈𐌉𐌊𐌋𐌌𐌍𐌎𐌏𐌐𐌑𐌒𐌓𐌔𐌕𐌖𐌗𐌘𐌙𐌚𐌛𐌜` ADD DATAFILE 's_utf8_d.ibd';
+
+CREATE TABLESPACE `s_வணக்கம்` ADD DATAFILE 'ஆவணம்.ibd';
+CREATE TABLE `t_utf8_3` (a int, b text) TABLESPACE `s_வணக்கம்`;
+SHOW CREATE TABLE `t_utf8_3`;
+
+
+
+
+
+
+CHECK TABLE `t !@
+DROP TABLE `t !@
+DROP TABLESPACE `s_ !@
+CHECK TABLE `
+DROP TABLE `
+DROP TABLESPACE `
+DROP TABLE `t_utf8_1`;
+DROP TABLESPACE `s_Cöŀumň`;
+DROP TABLE `t_utf8_2` ;
+DROP TABLESPACE `s_cöĿǖmň` ;
+DROP TABLE `t_utf8_3`;
+DROP TABLESPACE `s_வணக்கம்`;
+
+
+
+
+
+CREATE TABLESPACE `innodb_system` ADD DATAFILE 's_bad.ibd';
+
+DROP TABLESPACE `innodb_system`;
+SHOW WARNINGS;
+
+CREATE TABLESPACE `InnoDB_System` ADD DATAFILE 's_InnoDB_System.ibd';
+DROP TABLESPACE `InnoDB_System`;
+
+CREATE TABLESPACE `InnoDB_System` ADD DATAFILE 'ibdata1';
+SHOW WARNINGS;
+
+CREATE TABLESPACE `InnoDB_System` ADD DATAFILE 'ibdata1.ibd';
+DROP TABLESPACE `InnoDB_System`;
+
+
+CREATE TABLESPACE `innodb_temporary` ADD DATAFILE 's_bad.ibd';
+SHOW WARNINGS;
+
+DROP TABLESPACE `innodb_temporary`;
+
+CREATE TABLESPACE `InnoDB_Temporary` ADD DATAFILE 's_InnoDB_Temporary.ibd';
+DROP TABLESPACE `InnoDB_Temporary`;
+
+
+CREATE TABLESPACE `innodb_custom` ADD DATAFILE 's_bad.ibd';
+SHOW WARNINGS;
+
+DROP TABLESPACE `innodb_custom`;
+CREATE TABLESPACE `InnoDB_Custom` ADD DATAFILE 's_InnoDB_Custom.ibd';
+DROP TABLESPACE `InnoDB_Custom`;
+CREATE TABLESPACE `INNODB_CUSTOM` ADD DATAFILE 's_INNODB_CUSTOM.ibd';
+DROP TABLESPACE `INNODB_CUSTOM`;
+
+
+DROP TABLESPACE `ib_logfile0`;
+CREATE TABLESPACE `ib_logfile0` ADD DATAFILE 'ib_logfile0.ibd';
+DROP TABLESPACE `ib_logfile0`;
+
+
+DROP TABLESPACE `ib_logfile1`;
+CREATE TABLESPACE `ib_logfile1` ADD DATAFILE 'ib_logfile1.ibd';
+DROP TABLESPACE `ib_logfile1`;
+
+
+DROP TABLESPACE `ibdata1`;
+CREATE TABLESPACE `ibdata1` ADD DATAFILE 'ibdata1.ibd';
+DROP TABLESPACE `ibdata1`;
+
+
+DROP TABLESPACE `undo_001`;
+CREATE TABLESPACE `undo_001` ADD DATAFILE 'undo_001.ibd';
+DROP TABLESPACE `undo_001`;
+
+
+DROP TABLESPACE `undo_002`;
+CREATE TABLESPACE `undo_002` ADD DATAFILE 'undo_002.ibd';
+DROP TABLESPACE `undo_002`;
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLESPACE s_def ADD DATAFILE 's_def.ibd' ENGINE=InnoDB;
+CREATE TABLESPACE `s1_
+
+
+eval CREATE TABLESPACE s1_remote ADD DATAFILE '$MYSQL_TMP_DIR/s1.ibd.ibd';
+
+eval CREATE TABLESPACE s2_remote ADD DATAFILE '$MYSQL_TMP_DIR/s2_
+
+
+CREATE TABLESPACE s_bad ADD DATAFILE '.ibd';
+SHOW WARNINGS;
+
+
+CREATE TABLESPACE s_bad ADD DATAFILE '../s_dir/s_subdir/.ibd';
+
+SHOW WARNINGS;
+
+
+CREATE TABLESPACE s_bad ADD DATAFILE '../s_dir/s_bad.ibs';
+
+SHOW WARNINGS;
+
+
+
+
+
+CREATE TABLESPACE s_bad ADD DATAFILE 'c:s_bad.ibd';
+
+SHOW WARNINGS;
+
+
+CREATE TABLESPACE s_bad ADD DATAFILE 'drive:s_bad.ibd';
+
+SHOW WARNINGS;
+
+
+
+
+
+eval CREATE TABLESPACE s4_def ADD DATAFILE '$MYSQL_TMP_DIR/tablespace.ibd/s4.ibd';
+
+
+eval CREATE TABLESPACE s5_def ADD DATAFILE '$MYSQL_TMP_DIR/tablespace.ibd/s4.ibd';
+
+
+eval CREATE TABLESPACE s6_def ADD DATAFILE '$MYSQL_TMP_DIR/tablespace.ibd';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLESPACE s4_def;
+DROP TABLESPACE s1_remote;
+DROP TABLESPACE s2_remote;
+DROP TABLESPACE `s1_
+
+
+
+
+
+
+CREATE TABLESPACE s_def ADD DATAFILE 's_def.ibd';
+
+CREATE TABLESPACE s_def ADD DATAFILE 's_def_2.ibd';
+
+CREATE TABLESPACE S_new ADD DATAFILE 's_def.ibd';
+CREATE TABLESPACE `s_DEF` ADD DATAFILE 's_def_2.ibd';
+DROP TABLESPACE `s_DEF`;
+
+
+
+
+CREATE TABLE t_single (a int, b text);
+
+
+
+
+CREATE TABLE t_general (a int, b text) TABLESPACE test/t_single engine=InnoDB;
+
+CREATE TABLE t_general (a int, b text) TABLESPACE `test/t_single` engine=InnoDB;
+SHOW WARNINGS;
+
+CREATE TABLE t_general (a int, b text) TABLESPACE `S_Def` engine=InnoDB;
+SHOW WARNINGS;
+
+CREATE TABLE t_general (a int, b text) TABLESPACE `S_DEF` engine=InnoDB;
+SHOW WARNINGS;
+
+
+CREATE TABLESPACE `test/t_single` ADD DATAFILE 's_single.ibd';
+SHOW WARNINGS;
+
+CREATE TABLESPACE `Test/t_Single` ADD DATAFILE 's_single.ibd';
+SHOW WARNINGS;
+
+CREATE TABLESPACE `TEST/T_SINGLE` ADD DATAFILE 's_single.ibd';
+SHOW WARNINGS;
+
+DROP TABLE t_single;
+
+
+
+
+
+
+
+CREATE TABLESPACE s_red ADD DATAFILE 's_red.ibd' ROW_FORMAT=redundant;
+
+
+
+
+CREATE TABLE t_def_in_def (a int, b text) TABLESPACE s_def;
+CREATE TABLE t_red_in_def (a int, b text) ROW_FORMAT=Redundant TABLESPACE s_def;
+
+
+SET GLOBAL innodb_file_per_table = OFF;
+CREATE TABLE t_dyn_in_def (a int, b text) ROW_FORMAT=Dynamic TABLESPACE s_def;
+
+
+INSERT INTO t_def_in_def VALUES (1,'a'),(2,'b'),(3,'c');
+INSERT INTO t_red_in_def VALUES (1,'a'),(2,'b'),(3,'c');
+INSERT INTO t_dyn_in_def VALUES (1,'a'),(2,'b'),(3,'c');
+
+
+
+
+
+DROP TABLESPACE s_def;
+
+
+
+
+
+
+
+
+
+
+
+
+CHECK TABLE t_dyn_in_def;
+CHECK TABLE t_red_in_def;
+
+DROP TABLE t_dyn_in_def;
+DROP TABLE t_red_in_def;
+
+
+
+
+
+CREATE TABLE test/t_def_in_def (a int, b text) TABLESPACE s_def;
+
+CREATE TABLE `test/t_def_in_def` (a int, b text) TABLESPACE s_def;
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TEMPORARY TABLESPACE s_temp ADD DATAFILE 's_temp.ibd';
+SHOW WARNINGS;
+
+
+
+
+
+CREATE TEMPORARY TABLE t_temp_red (a int, b text) ROW_FORMAT=redundant TABLESPACE s_def;
+SHOW WARNINGS;
+
+
+
+
+
+CREATE TEMPORARY TABLE t_temp_zip (a int, b text) ROW_FORMAT=compressed TABLESPACE=`innodb_temporary`;
+SHOW WARNINGS;
+
+
+
+
+SET GLOBAL innodb_file_per_table = ON;
+CREATE TABLE s_single (a int, b text) ROW_FORMAT=dynamic;
+
+CREATE TABLE t_second (a int, b text) TABLESPACE s_single;
+SHOW WARNINGS;
+
+CREATE TABLE t_second (a int, b text) TABLESPACE=`test/s_single`;
+SHOW WARNINGS;
+
+DROP TABLE s_single;
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_file_per_table = OFF;
+SET innodb_strict_mode = OFF;
+
+
+
+eval CREATE TABLE t3 (a int, b text) DATA DIRECTORY='$MYSQL_TMP_DIR' TABLESPACE s_def;
+SHOW WARNINGS;
+
+
+
+
+eval CREATE TABLE t4 (a int, b text) TABLESPACE=s_def DATA DIRECTORY='$MYSQL_TMP_DIR';
+SHOW WARNINGS;
+
+
+
+eval CREATE TABLE t4 (a int, b text) TABLESPACE=innodb_file_per_table DATA DIRECTORY='$MYSQL_TMP_DIR';
+
+SHOW CREATE TABLE t4;
+
+
+ALTER TABLE t4 ROW_FORMAT=dynamic, algorithm=copy;
+
+SHOW CREATE TABLE t4;
+DROP TABLE t4;
+
+
+
+
+CREATE TABLE t4 (a int, b text) TABLESPACE=innodb_file_per_table DATA DIRECTORY='';
+SHOW WARNINGS;
+
+SET GLOBAL innodb_file_per_table = ON;
+SET innodb_strict_mode = ON;
+
+
+CREATE TABLE t4 (a int, b text) TABLESPACE=innodb_file_per_table DATA DIRECTORY='';
+SHOW WARNINGS;
+
+CREATE TABLE t4 (a int, b text) TABLESPACE=innodb_file_per_table DATA DIRECTORY='.';
+SHOW WARNINGS;
+
+CREATE TABLE t4 (a int, b text) TABLESPACE=innodb_file_per_table DATA DIRECTORY='test';
+SHOW WARNINGS;
+
+
+
+DROP TABLE t_def_in_def;
+DROP TABLE `test/t_def_in_def`;
+
+
+
+
+CREATE TABLE t_red_in_system (a int, b text) TABLESPACE=`innodb_system` ROW_FORMAT=redundant;
+CREATE TABLE t_com_in_system (a int, b text) TABLESPACE=`innodb_system` ROW_FORMAT=compact;
+CREATE TABLE t_dyn_in_system (a int, b text) TABLESPACE=`innodb_system` ROW_FORMAT=dynamic;
+
+CREATE TABLE t_zip_in_system (a int, b text) TABLESPACE=`innodb_system` ROW_FORMAT=compressed;
+SHOW WARNINGS;
+
+
+
+CHECK TABLE t_red_in_system;
+CHECK TABLE t_com_in_system;
+CHECK TABLE t_dyn_in_system;
+DROP TABLE t_red_in_system;
+DROP TABLE t_com_in_system;
+DROP TABLE t_dyn_in_system;
+
+
+
+
+CREATE TABLE t_red_as_file_per_table (a int, b text) TABLESPACE=innodb_file_per_table ROW_FORMAT=redundant;
+CREATE TABLE t_com_as_file_per_table (a int, b text) TABLESPACE=innodb_file_per_table ROW_FORMAT=compact;
+CREATE TABLE t_dyn_as_file_per_table (a int, b text) TABLESPACE=innodb_file_per_table ROW_FORMAT=dynamic;
+
+eval CREATE TABLE t_def_as_remote (a int, b text) TABLESPACE=innodb_file_per_table DATA DIRECTORY='$MYSQL_TMP_DIR';
+
+
+
+
+
+
+SHOW CREATE TABLE t_red_as_file_per_table;
+SHOW CREATE TABLE t_com_as_file_per_table;
+SHOW CREATE TABLE t_dyn_as_file_per_table;
+
+SHOW CREATE TABLE t_def_as_remote;
+
+
+
+
+CREATE TABLESPACE s_multiple ADD DATAFILE 'multiple.ibd';
+ALTER TABLE `t_red_as_file_per_table` TABLESPACE=`s_multiple`, RENAME TO `t_red_was_file_per_table`;
+ALTER TABLE `t_com_as_file_per_table` TABLESPACE=`s_multiple`, RENAME TO `t_com_was_file_per_table`;
+ALTER TABLE `t_dyn_as_file_per_table` TABLESPACE=`s_multiple`, RENAME TO `t_dyn_was_file_per_table`;
+ALTER TABLE `t_def_as_remote` TABLESPACE=`s_multiple`, RENAME TO `t_def_was_remote`;
+
+
+
+
+
+
+
+
+
+
+
+ALTER TABLE `t_red_was_file_per_table` TABLESPACE=`innodb_file_per_table`, RENAME TO `t_red_to_file_per_table`;
+ALTER TABLE `t_com_was_file_per_table` TABLESPACE=`innodb_file_per_table`, RENAME TO `t_com_to_file_per_table`;
+ALTER TABLE `t_dyn_was_file_per_table` TABLESPACE=`innodb_file_per_table`, RENAME TO `t_dyn_to_file_per_table`;
+
+
+eval ALTER TABLE `t_def_was_remote` TABLESPACE=`innodb_file_per_table`, DATA DIRECTORY='$MYSQL_TMP_DIR', RENAME TO `t_def_to_file_per_table`;
+
+
+
+
+
+
+
+
+DROP TABLE t_red_to_file_per_table;
+DROP TABLE t_com_to_file_per_table;
+DROP TABLE t_dyn_to_file_per_table;
+DROP TABLE t_def_to_file_per_table;
+DROP TABLESPACE s_multiple;
+
+
+
+
+
+
+
+
+
+CREATE TABLESPACE s_bad ADD DATAFILE 's_bad.ibd'
+       USE LOGFILE GROUP logfile_group;
+DROP TABLESPACE s_bad;
+CREATE TABLESPACE s_bad ADD DATAFILE 's_bad.ibd' EXTENT_SIZE = 100M;
+DROP TABLESPACE s_bad;
+CREATE TABLESPACE s_bad ADD DATAFILE 's_bad.ibd' NO_WAIT;
+DROP TABLESPACE s_bad;
+
+
+
+
+
+CREATE LOGFILE GROUP s_bad;
+
+CREATE LOGFILE GROUP s_bad ADD UNDOFILE 'undo_1.dat';
+
+ALTER LOGFILE GROUP s_bad;
+
+ALTER LOGFILE GROUP s_bad ADD UNDOFILE 'undo_1.dat'
+      INITIAL_SIZE = 100M, NO_WAIT;
+
+DROP LOGFILE GROUP s_bad;
+
+
+
+
+CREATE TABLESPACE s_bad ADD DATAFILE 's_bad.ibd';
+
+
+ALTER TABLESPACE s_bad;
+
+
+ALTER TABLESPACE s_bad ADD DATAFILE 'bad2.ibd';
+SHOW WARNINGS;
+
+
+ALTER TABLESPACE s_bad DROP DATAFILE 's_bad.ibd';
+SHOW WARNINGS;
+
+
+ALTER TABLESPACE s_bad ADD DATAFILE 'bad2.ibd' INITIAL_SIZE = 1G;
+SHOW WARNINGS;
+
+
+ALTER TABLESPACE s_def ADD DATAFILE 'bad2.ibd' NO_WAIT;
+SHOW WARNINGS;
+
+
+ALTER TABLESPACE s_bad DROP DATAFILE 's_bad.ibd' INITIAL_SIZE = 1G;
+SHOW WARNINGS;
+
+
+ALTER TABLESPACE s_bad DROP DATAFILE 's_bad.ibd' NO_WAIT;
+SHOW WARNINGS;
+
+
+
+
+
+ALTER TABLESPACE s_bad CHANGE 's_bad.ibd'
+      INITIAL_SIZE = 1G, AUTOEXTEND_SIZE = 100M, MAX_SIZE = 2G;
+
+ALTER TABLESPACE s_bad READ_ONLY;
+
+ALTER TABLESPACE s_bad READ_WRITE;
+
+ALTER TABLESPACE s_bad NOT ACCESSIBLE;
+
+DROP TABLESPACE s_bad;
+
+
+
+
+CREATE TABLESPACE s_ignore1 ADD DATAFILE 's_ignore1.ibd' NODEGROUP = 5;
+CREATE TABLESPACE s_ignore2 ADD DATAFILE 's_ignore2.ibd' WAIT;
+CREATE TABLESPACE s_ignore3 ADD DATAFILE 's_ignore3.ibd' COMMENT = 'This comment is ignored';
+
+
+
+DROP TABLESPACE s_ignore1;
+DROP TABLESPACE s_ignore2;
+DROP TABLESPACE s_ignore3;
+
+
+
+
+CREATE TABLE t_in_def (a serial key, b text) TABLESPACE s_def;
+INSERT INTO t_in_def(b) VALUES(repeat("a short string - ",5));
+INSERT INTO t_in_def(b) VALUES(repeat("a long string - ",50));
+INSERT INTO t_in_def(b) SELECT b FROM t_in_def;
+SELECT a, left(b,50) FROM t_in_def;
+SHOW CREATE TABLE t_in_def;
+
+
+ALTER TABLE t_in_def ROW_FORMAT=redundant;
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def ROW_FORMAT=dynamic;
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def ADD COLUMN (c int);
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def ADD INDEX c (c);
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def DROP INDEX c;
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def DROP COLUMN c;
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def AUTO_INCREMENT=100;
+SHOW CREATE TABLE t_in_def;
+INSERT INTO t_in_def(b) VALUES("after ALTER TABLE AUTO_INCREMENT");
+SELECT a, left(b,50) FROM t_in_def;
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def CHANGE a aa int;
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def CHANGE b bb varchar(1000);
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def DROP PRIMARY KEY;
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def ADD PRIMARY KEY aa(aa), ALGORITHM=INPLACE;
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def ADD INDEX ab(aa,bb(25)), ALGORITHM=COPY;
+SHOW CREATE TABLE t_in_def;
+
+ALTER TABLE t_in_def ADD INDEX bb(bb(50));
+SHOW CREATE TABLE t_in_def;
+
+RENAME TABLE t_in_def TO t;
+SHOW CREATE TABLE t;
+
+INSERT INTO t VALUES(200, "after RENAME TABLE t_in_def TO t");
+SELECT aa, left(bb,50) FROM t;
+
+
+
+
+CREATE TABLESPACE s_alt1 ADD DATAFILE 's_alt1.ibd';
+CREATE TABLESPACE s_alt2 ADD DATAFILE 's_alt2.ibd';
+
+ALTER TABLE t RENAME TO t_nomad, TABLESPACE s_alt1;
+SHOW CREATE TABLE t_nomad;
+
+ALTER TABLE t_nomad TABLESPACE s_alt2;
+SHOW CREATE TABLE t_nomad;
+
+ALTER TABLE t_nomad TABLESPACE s_def, DROP COLUMN bb;
+SHOW CREATE TABLE t_nomad;
+
+
+DROP TABLE t_nomad;
+DROP TABLESPACE s_alt1;
+DROP TABLESPACE s_alt2;
+
+
+
+
+
+SET GLOBAL innodb_file_per_table=OFF;
+CREATE TABLE t_system (a serial key, b text);
+INSERT INTO t_system(b) VALUES(repeat("a short string - ",5));
+INSERT INTO t_system(b) VALUES(repeat("a long string - ",50));
+SHOW CREATE TABLE t_system;
+
+
+ALTER TABLE t_system TABLESPACE s_def;
+SHOW CREATE TABLE t_system;
+
+
+ALTER TABLE t_system TABLESPACE=`innodb_system`;
+SHOW CREATE TABLE t_system;
+
+
+
+
+
+ALTER TABLE t_system ROW_FORMAT=redundant;
+SHOW CREATE TABLE t_system;
+ALTER TABLE t_system ROW_FORMAT=dynamic;
+SHOW CREATE TABLE t_system;
+ALTER TABLE t_system ADD COLUMN (c int);
+SHOW CREATE TABLE t_system;
+ALTER TABLE t_system ADD INDEX c (c);
+SHOW CREATE TABLE t_system;
+ALTER TABLE t_system DROP INDEX c;
+SHOW CREATE TABLE t_system;
+ALTER TABLE t_system DROP COLUMN c;
+SHOW CREATE TABLE t_system;
+
+
+
+
+
+SET GLOBAL innodb_file_per_table=ON;
+ALTER TABLE t_system RENAME TO t_still_system;
+SHOW CREATE TABLE t_still_system;
+
+DROP TABLE t_still_system;
+
+
+
+
+
+CREATE TABLE t_not_temp (a int, b text) TABLESPACE=`innodb_temporary`;
+SHOW WARNINGS;
+
+CREATE TABLE t_not_temp (a int, b text) TABLESPACE s_def;
+
+ALTER TABLE t_not_temp TABLESPACE=`innodb_temporary`;
+SHOW WARNINGS;
+DROP TABLE t_not_temp;
+
+SET SESSION innodb_strict_mode=OFF;
+CREATE TEMPORARY TABLE t_my_temp (a int, b text) TABLESPACE=`innodb_temporary`;
+SHOW CREATE TABLE t_my_temp;
+DROP TABLE t_my_temp;
+SET SESSION innodb_strict_mode=ON;
+
+
+
+
+
+
+CREATE TABLE t_data (a int, b text) TABLESPACE=`innodb_redo_log`;
+SHOW WARNINGS;
+
+CREATE TABLE t_data (a int, b text) TABLESPACE=`innodb_anything`;
+SHOW WARNINGS;
+
+CREATE TABLE t_data (a int, b text) TABLESPACE s_def;
+
+ALTER TABLE t_data TABLESPACE=`innodb_redo_log`;
+SHOW WARNINGS;
+
+ALTER TABLE t_data TABLESPACE=`innodb_anything`;
+SHOW WARNINGS;
+DROP TABLE t_data;
+
+
+
+
+CREATE TABLE t_single (a serial key, b text);
+INSERT INTO t_single(b) VALUES(repeat("a short string - ",5));
+INSERT INTO t_single(b) VALUES(repeat("a long string - ",50));
+SHOW CREATE TABLE t_single;
+
+ALTER TABLE t_single TABLESPACE s_def;
+SHOW CREATE TABLE t_single;
+
+DROP TABLE t_single;
+
+
+
+
+CREATE TABLE t_myisam (a serial key, b int) ENGINE=MyISAM;
+INSERT INTO t_myisam(b) VALUES(11);
+SHOW CREATE TABLE t_myisam;
+ALTER TABLE t_myisam RENAME TO t_innodb, TABLESPACE s_def, ENGINE=InnoDB;
+INSERT INTO t_innodb(b) VALUES(22);
+SHOW CREATE TABLE t_innodb;
+
+ALTER TABLE t_innodb RENAME TO t_myisam, ENGINE=MyISAM;
+INSERT INTO t_myisam(b) VALUES(33);
+SELECT * FROM t_myisam;
+SHOW CREATE TABLE t_myisam;
+ALTER TABLE t_myisam RENAME TO t_innodb, ENGINE=InnoDB;
+INSERT INTO t_innodb(b) VALUES(44);
+SHOW CREATE TABLE t_innodb;
+
+DROP TABLE t_innodb;
+
+
+
+
+
+
+CREATE TABLE t_dyn_in_s_def (a serial key, b int) ROW_FORMAT=Dynamic TABLESPACE=s_def ENGINE=InnoDB;
+INSERT INTO t_dyn_in_s_def(b) VALUES(11);
+SHOW CREATE TABLE t_dyn_in_s_def;
+
+ALTER TABLE t_dyn_in_s_def ENGINE=MyISAM;
+INSERT INTO t_dyn_in_s_def(b) VALUES(22);
+SHOW CREATE TABLE t_dyn_in_s_def;
+
+ALTER TABLE t_dyn_in_s_def ENGINE=InnoDB;
+INSERT INTO t_dyn_in_s_def(b) VALUES(33);
+SHOW CREATE TABLE t_dyn_in_s_def;
+
+ALTER TABLE t_dyn_in_s_def ENGINE=Memory;
+INSERT INTO t_dyn_in_s_def(b) VALUES(44);
+SHOW CREATE TABLE t_dyn_in_s_def;
+
+ALTER TABLE t_dyn_in_s_def ENGINE=InnoDB;
+INSERT INTO t_dyn_in_s_def(b) VALUES(55);
+SELECT * FROM t_dyn_in_s_def;
+SHOW CREATE TABLE t_dyn_in_s_def;
+
+CHECK TABLE t_dyn_in_s_def;
+DROP TABLE t_dyn_in_s_def;
+
+
+
+
+
+CREATE TABLESPACE s_short_life ADD DATAFILE 'short_life.ibd';
+CREATE TABLE t_nomad (a serial key, b int) TABLESPACE=s_short_life ENGINE=InnoDB;
+INSERT INTO t_nomad(b) VALUES(11);
+SHOW CREATE TABLE t_nomad;
+
+ALTER TABLE t_nomad ENGINE=MyISAM;
+INSERT INTO t_nomad(b) VALUES(22);
+SHOW CREATE TABLE t_nomad;
+
+DROP TABLESPACE s_short_life;
+
+ALTER TABLE t_nomad ENGINE=InnoDB;
+CREATE TABLESPACE s_shorter_life ADD DATAFILE 'shorter_life.ibd';
+ALTER TABLE t_nomad ENGINE=InnoDB TABLESPACE=s_shorter_life;
+SHOW CREATE TABLE t_nomad;
+
+DROP TABLE t_nomad;
+DROP TABLESPACE s_shorter_life;
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_file_per_table=OFF;
+CREATE TABLE t_system (a serial key, b text);
+CREATE TABLE t_general (a serial key, b text) TABLESPACE s_def;
+CREATE TABLE t_single (a serial key, b text) TABLESPACE=`innodb_file_per_table`;
+SHOW TABLES;
+
+CREATE DATABASE test1;
+USE test1;
+
+CREATE TABLESPACE s_empty1 ADD DATAFILE 's_empty1.ibd' ENGINE InnoDB;
+CREATE TABLE t_system (a serial key, b text);
+CREATE TABLE t_general (a serial key, b text) TABLESPACE s_def;
+CREATE TABLE t_single (a serial key, b text) TABLESPACE=`innodb_file_per_table`;
+SHOW TABLES;
+
+USE test;
+
+
+DROP DATABASE test1;
+
+
+DROP TABLE t_system;
+DROP TABLE t_general;
+DROP TABLE t_single;
+DROP TABLESPACE s_empty1;
+
+
+
+
+CREATE TABLESPACE s1 ADD DATAFILE 's1.ibd' ENGINE InnoDB;
+CREATE TABLE t1 (a int primary key) ENGINE=innodb TABLESPACE=s1;
+CREATE TABLE t2 (b int , foreign key (b) references t1(a)) ENGINE=innodb ;
+INSERT INTO t1 VALUES (100);
+INSERT INTO t1 VALUES (200);
+INSERT INTO t2 VALUES (100);
+
+SELECT * FROM t1;
+SELECT * FROM t2;
+SELECT * FROM t1,t2 WHERE t1.a=t2.b;
+DROP TABLE t2,t1;
+DROP TABLESPACE s1;
+
+
+
+
+USE test;
+CREATE TABLESPACE s1 ADD DATAFILE 's1.ibd' ENGINE InnoDB;
+CREATE TABLE t1 (a geometry NOT NULL SRID 0, SPATIAL (a)) ENGINE=InnoDB;
+INSERT INTO t1 VALUES (st_GeomFromText("LINESTRING(100 100, 200 200, 300 300)")) ;
+DELIMITER |;
+CREATE PROCEDURE p1()
+BEGIN
+       ALTER TABLE t1 TABLESPACE=s1;
+END|
+DELIMITER ;|
+
+CALL p1();
+
+DROP PROCEDURE p1;
+
+
+
+
+
+ALTER TABLE t1 DISCARD TABLESPACE;
+SHOW WARNINGS;
+
+ALTER TABLE t1 IMPORT TABLESPACE;
+SHOW WARNINGS;
+DROP TABLE t1;
+DROP TABLESPACE s1;
+
+
+
+
+
+DROP TABLESPACE s_def;
+
+SET GLOBAL innodb_file_per_table=default;
+SET GLOBAL innodb_strict_mode=default;
+
+
+
+
+
+
+
+
+
+
+CREATE TABLESPACE s1 ADD DATAFILE 's1.ibd' ENGINE InnoDB;
+
+
+let $restart_parameters = restart: 
+
+
+CREATE TABLESPACE s2 ADD DATAFILE 's2.ibd' ENGINE InnoDB;
+SHOW WARNINGS;
+
+DROP TABLESPACE s1;
+SHOW WARNINGS;
+
+
+
+let $restart_parameters = restart: 
+
+DROP TABLESPACE s1;
+
+
+
+
+
+
+
+
+CREATE DATABASE db1;
+
+SET @@global.innodb_file_per_table = OFF;
+
+
+
+
+CREATE TABLE db1.t1 (c1 INT) ENGINE=InnoDB;
+SHOW CREATE TABLE db1.t1;
+
+SET @@global.innodb_file_per_table = ON;
+
+
+
+CREATE TABLE db1.t2 LIKE db1.t1;
+SHOW CREATE TABLE db1.t2;
+
+
+
+
+
+CREATE TABLESPACE ts0 ADD DATAFILE 'df0.ibd';
+CREATE TABLE db1.tables (c1 INT) ENGINE=InnoDB tablespace=ts0;
+SHOW CREATE TABLE db1.tables;
+DROP TABLE db1.tables;
+DROP TABLESPACE ts0;
+
+
+DROP DATABASE db1;
+
+
+
+
+CREATE SCHEMA s1;
+USE s1;
+CREATE TABLESPACE s1 ADD DATAFILE 's1.ibd';
+
+
+
+
+
+CREATE TABLE t_expl_usr (i INT) TABLESPACE s1;
+SHOW CREATE TABLE t_expl_usr;
+
+
+CREATE TABLE t_expl_sys (i INT) TABLESPACE innodb_system;
+SHOW CREATE TABLE t_expl_sys;
+
+
+CREATE TABLE t_expl_fpt (i INT) TABLESPACE innodb_file_per_table;
+SHOW CREATE TABLE t_expl_fpt;
+
+
+SET SESSION innodb_strict_mode=OFF;
+CREATE TEMPORARY TABLE t_expl_tmp (i INT) TABLESPACE innodb_temporary;
+SHOW WARNINGS;
+SET SESSION innodb_strict_mode=ON;
+
+
+
+
+
+SET GLOBAL innodb_file_per_table= OFF;
+CREATE TABLE t_impl_sys (i INT);
+SHOW CREATE TABLE t_impl_sys;
+
+
+SET GLOBAL innodb_file_per_table= ON;
+CREATE TABLE t_impl_fpt (i INT);
+SHOW CREATE TABLE t_impl_fpt;
+
+
+CREATE TEMPORARY TABLE t_impl_tmp (i INT);
+SHOW CREATE TABLE t_impl_tmp;
+
+
+
+
+
+
+SET GLOBAL innodb_file_per_table= ON;
+CREATE TABLE fpt_on_like_t_expl_usr LIKE t_expl_usr;
+SHOW CREATE TABLE fpt_on_like_t_expl_usr;
+CREATE TABLE fpt_on_like_t_expl_sys LIKE t_expl_sys;
+SHOW CREATE TABLE fpt_on_like_t_expl_sys;
+CREATE TABLE fpt_on_like_t_expl_fpt LIKE t_expl_fpt;
+SHOW CREATE TABLE fpt_on_like_t_expl_fpt;
+SET SESSION innodb_strict_mode=OFF;
+CREATE TEMPORARY TABLE fpt_on_like_t_expl_tmp LIKE t_expl_tmp;
+SHOW WARNINGS;
+SET SESSION innodb_strict_mode=OFF;
+
+
+
+CREATE TABLE fpt_on_like_t_impl_sys LIKE t_impl_sys;
+SHOW CREATE TABLE fpt_on_like_t_impl_sys;
+CREATE TABLE fpt_on_like_t_impl_fpt LIKE t_impl_fpt;
+SHOW CREATE TABLE fpt_on_like_t_impl_fpt;
+CREATE TEMPORARY TABLE fpt_on_like_t_impl_tmp LIKE t_impl_tmp;
+SHOW CREATE TABLE fpt_on_like_t_impl_tmp;
+
+
+
+
+
+
+SET GLOBAL innodb_file_per_table= OFF;
+CREATE TABLE fpt_off_like_t_expl_usr LIKE t_expl_usr;
+SHOW CREATE TABLE fpt_off_like_t_expl_usr;
+CREATE TABLE fpt_off_like_t_expl_sys LIKE t_expl_sys;
+CREATE TABLE fpt_off_like_t_expl_fpt LIKE t_expl_fpt;
+SHOW CREATE TABLE fpt_off_like_t_expl_fpt;
+CREATE TEMPORARY TABLE fpt_off_like_t_expl_tmp LIKE t_expl_tmp;
+
+
+
+CREATE TABLE fpt_off_like_t_impl_sys LIKE t_impl_sys;
+SHOW CREATE TABLE fpt_off_like_t_impl_sys;
+CREATE TABLE fpt_off_like_t_impl_fpt LIKE t_impl_fpt;
+SHOW CREATE TABLE fpt_off_like_t_impl_fpt;
+CREATE TEMPORARY TABLE fpt_off_like_t_impl_tmp LIKE t_impl_tmp;
+SHOW CREATE TABLE fpt_off_like_t_impl_tmp;
+
+
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR = `select @@datadir`;
+
+
+
+
+
+
+ALTER TABLE t_impl_sys TABLESPACE innodb_system;
+SHOW CREATE TABLE t_impl_sys;
+ALTER TABLE t_impl_fpt TABLESPACE innodb_file_per_table;
+SHOW CREATE TABLE t_impl_fpt;
+ALTER TABLE t_impl_tmp TABLESPACE innodb_temporary;
+SHOW CREATE TABLE t_impl_tmp;
+
+
+
+
+CREATE TABLE after_alter_like_t_impl_sys LIKE t_impl_sys;
+SHOW CREATE TABLE after_alter_like_t_impl_sys;
+CREATE TABLE after_alter_like_t_impl_fpt LIKE t_impl_fpt;
+SHOW CREATE TABLE after_alter_like_t_impl_fpt;
+CREATE TEMPORARY TABLE after_alter_like_t_impl_tmp LIKE t_impl_tmp;
+SHOW CREATE TABLE after_alter_like_t_impl_tmp;
+
+DROP SCHEMA s1;
+DROP TABLESPACE s1;
+SET GLOBAL innodb_file_per_table= DEFAULT;
+
+
+call mtr.add_suppression("\\[Warning\\].* Skip re-populating collations and character sets tables in InnoDB read-only mode");
+call mtr.add_suppression("\\[Warning\\].* Skip updating information_schema metadata in InnoDB read-only mode");
+call mtr.add_suppression("\\[Warning\\].* Skipped updating resource group metadata in InnoDB read only mode");
+call mtr.add_suppression("\\[Warning\\].* '.*tablespace.ibd' is a directory, can't delete!");
+call mtr.add_suppression("\\[Warning\\].* Can't create test file");
+call mtr.add_suppression("\\[ERROR\\].* File .* 'delete' returned OS error .*");
+call mtr.add_suppression("\\[ERROR\\].* File .* 'stat' returned OS error .*");
+call mtr.add_suppression("\\[ERROR\\].* File .*\.ibd: 'create' returned OS error .*");
+call mtr.add_suppression("\\[ERROR\\].* The error means the system cannot find the path specified");
+call mtr.add_suppression("\\[ERROR\\].* The error means mysqld does not have the access rights to the directory. It may also be you have created a subdirectory of the same name as a data file.");
+call mtr.add_suppression("\\[ERROR\\].* Operating system error number .* in a file operation");
+call mtr.add_suppression("\\[ERROR\\].* Error number .* means");
+call mtr.add_suppression("\\[ERROR\\].* Cannot create file");
+call mtr.add_suppression("\\[ERROR\\].* Invalid use of ':' in");
+call mtr.add_suppression("\\[ERROR\\].* The file .* already exists though the corresponding table did not exist.");
+call mtr.add_suppression("\\[ERROR\\].* The directory for tablespace .* does not exist or is incorrect");
+call mtr.add_suppression("\\[ERROR\\].* Cannot create tablespace .* because the directory is not a valid location. The DATAFILE location must be in a known directory");
+
+

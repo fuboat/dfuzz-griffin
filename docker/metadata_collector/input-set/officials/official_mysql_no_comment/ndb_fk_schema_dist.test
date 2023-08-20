@@ -1,0 +1,122 @@
+
+
+
+
+
+create table parent(
+ a int unique,
+ b int unique
+) engine ndb;
+insert into parent values (1, 2), (2, 1);
+create table child(
+ ref int
+) engine ndb;
+
+
+let $ddl_query= alter table child add
+                  constraint fk1 foreign key(ref) references parent(a),
+                  algorithm = copy;
+let $expect_alter_failure= 1;
+
+
+
+let $ddl_query= alter table child drop foreign key fk1, algorithm=inplace;
+let $expect_alter_failure= 0;
+
+
+
+alter table child add constraint fk1 foreign key(ref) references parent(a);
+
+
+let $ddl_query= drop table child;
+let $expect_alter_failure= 0;
+
+
+
+let $ddl_query= create table child(
+                  ref int,
+                  constraint fk1 foreign key (ref) references parent(a)
+                ) engine ndb;
+let $expect_alter_failure= 1;
+
+
+
+let $ddl_query= alter table child
+                  drop foreign key fk1,
+                  add constraint fk2 foreign key (ref) references parent(b);
+let $expect_alter_failure= 0;
+
+
+
+create table parent2(
+  a int unique
+) engine ndb;
+show create table child;
+alter table child
+  drop foreign key fk2,
+  add constraint fk1 foreign key (ref) references parent(a);
+
+
+
+
+
+select * from parent2;
+let $ddl_query= alter table child
+                  drop foreign key fk1,
+                  add constraint fk2 foreign key (ref) references parent2(a);
+let $expect_alter_failure= 0;
+
+
+flush tables parent2;
+
+alter table parent2
+  change column a a varchar(64) not null;
+
+
+drop table child;
+create database test1;
+create table test1.child(
+  ref1 int,
+  ref2 int,
+  foreign key fk1(ref1) references test.parent(a),
+  foreign key fk2(ref2) references test.parent2(a)
+) engine ndb;
+
+
+
+
+select * from parent2;
+let $ddl_query= drop database test1;
+let $expect_alter_failure= 0;
+
+
+flush tables parent2;
+alter table parent2
+  change column a a varchar(64) not null;
+
+
+drop table parent, parent2;
+
+
+
+set foreign_key_checks=0;
+
+create table child (
+  a int,
+  foreign key fk1(a) references parent(a)
+) engine ndb;
+
+create table parent (
+  a int unique
+) engine ndb;
+insert into parent values (1), (2);
+
+set foreign_key_checks=1;
+
+
+let $ddl_query= drop table child;
+let $expect_alter_failure= 0;
+
+
+
+drop table parent;

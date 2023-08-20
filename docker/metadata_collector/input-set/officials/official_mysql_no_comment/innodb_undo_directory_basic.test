@@ -1,0 +1,88 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_undo_directory);
+
+
+
+
+
+
+
+
+SET @@GLOBAL.innodb_undo_directory="/tmp";
+
+
+SELECT COUNT(@@GLOBAL.innodb_undo_directory);
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.innodb_undo_directory = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_undo_directory';
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_undo_directory);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='innodb_undo_directory';
+
+
+
+
+
+
+
+SELECT @@innodb_undo_directory = @@GLOBAL.innodb_undo_directory;
+
+
+
+
+
+
+
+SELECT COUNT(@@innodb_undo_directory);
+
+
+
+SELECT COUNT(@@local.innodb_undo_directory);
+
+
+
+SELECT COUNT(@@SESSION.innodb_undo_directory);
+
+
+SELECT COUNT(@@GLOBAL.innodb_undo_directory);
+
+
+
+SELECT innodb_undo_directory;
+

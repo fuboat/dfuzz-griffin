@@ -1,0 +1,108 @@
+
+
+
+
+let $error_log= $MYSQLTEST_VARDIR/log/my_restart.err;
+
+
+
+
+let SEARCH_FILE= $error_log;
+
+
+let $restart_file= $MYSQLTEST_VARDIR/tmp/mysqld.1.expect;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let generate_ssl_certs=ON;
+let generate_rsa_keys=OFF;
+
+let debug_pattern= "d,null_rsa_error";
+let error_pattern= Could not generate RSA private key required for X.509 certificate;
+
+
+let debug_pattern= "d,key_file_write_error";
+let error_pattern= Could not write key file: ;
+
+
+let debug_pattern= "d,ca_key_read_error";
+let error_pattern= Could not read CA key file: ;
+
+
+
+
+
+
+let debug_pattern= "d,ca_cert_read_error";
+let error_pattern= Could not read CA certificate file: ;
+
+
+
+
+
+
+let debug_pattern= "d,x509_cert_generation_error";
+let error_pattern= Could not generate X.509 certificate;
+
+
+
+
+let debug_pattern= "d,cert_pub_key_write_error";
+let error_pattern= Could not write certificate file: ;
+
+
+
+
+
+
+let generate_ssl_certs=OFF;
+let generate_rsa_keys=ON;
+
+let debug_pattern= "d,null_rsa_error";
+let error_pattern= Could not generate RSA Private/Public key pair;
+
+
+let debug_pattern= "d,key_file_write_error";
+let error_pattern= Could not write private key file: ;
+
+
+
+
+let debug_pattern= "d,cert_pub_key_write_error";
+let error_pattern= Could not write public key file: ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,73 @@
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+
+CREATE PROCEDURE IF NOT EXISTS sp1() BEGIN END;
+CREATE FUNCTION IF NOT EXISTS sf1() RETURNS INT DETERMINISTIC return 0;
+
+
+CREATE TRIGGER IF NOT EXISTS trg1 BEFORE INSERT ON t1 FOR EACH ROW BEGIN END;
+
+
+
+
+
+
+
+SELECT routine_name FROM information_schema.routines WHERE routine_schema = "test";
+SELECT name FROM mysql.func WHERE name = 'metaphon';
+SELECT trigger_name FROM information_schema.triggers WHERE trigger_schema = "test";
+
+
+
+DROP PROCEDURE sp1;
+DROP FUNCTION sf1;
+DROP FUNCTION metaphon;
+DROP TRIGGER trg1;
+
+
+
+
+
+
+
+CREATE PROCEDURE IF NOT EXISTS sp1() BEGIN END;
+CREATE FUNCTION IF NOT EXISTS sf1() RETURNS INT DETERMINISTIC return 0;
+
+
+CREATE TRIGGER IF NOT EXISTS trg1 BEFORE INSERT ON t1 FOR EACH ROW BEGIN END;
+
+
+
+
+
+
+
+SELECT routine_name FROM information_schema.routines WHERE routine_schema = "test";
+SELECT name FROM mysql.func WHERE name = 'metaphon';
+SELECT trigger_name FROM information_schema.triggers WHERE trigger_schema = "test";
+
+
+
+
+
+
+DROP PROCEDURE sp1;
+DROP FUNCTION sf1;
+DROP FUNCTION metaphon;
+DROP TRIGGER trg1;
+
+DROP TABLE t1;
+
+
+

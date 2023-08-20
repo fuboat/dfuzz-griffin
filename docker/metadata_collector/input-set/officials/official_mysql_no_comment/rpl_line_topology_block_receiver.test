@@ -1,0 +1,95 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE=InnoDB;
+INSERT INTO t1 VALUES(1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES(2);
+
+
+
+
+SET DEBUG_SYNC="now WAIT_FOR reached_updating_received_transaction_set";
+
+
+SET GTID_NEXT='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:1';
+INSERT INTO t1 VALUES(3);
+SET GTID_NEXT= AUTOMATIC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET DEBUG_SYNC="now SIGNAL continue_updating_received_transaction_set";
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+
+

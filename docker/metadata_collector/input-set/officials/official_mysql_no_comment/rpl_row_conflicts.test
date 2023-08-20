@@ -1,0 +1,33 @@
+
+
+
+
+
+
+source include/have_binlog_format_row.inc;
+source include/master-slave.inc;
+
+connection slave;
+call mtr.add_suppression("Slave: Can\'t find record in \'t1\' Error_code: .*");
+
+
+connection slave;
+SET @old_replica_exec_mode= @@global.replica_exec_mode;
+
+
+
+
+SET @@global.replica_exec_mode = 'STRICT';
+source extra/rpl_tests/rpl_conflicts.test;
+
+
+
+
+
+
+set @@global.replica_exec_mode= 'IDEMPOTENT';
+source extra/rpl_tests/rpl_conflicts.test;
+
+
+SET @@global.replica_exec_mode= @old_replica_exec_mode;
+

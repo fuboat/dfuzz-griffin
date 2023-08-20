@@ -1,0 +1,147 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Insert {
+  collection {
+    name: "%COLL%"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  row {
+    field {
+      type: LITERAL
+      literal {
+        type: V_STRING
+        v_string {
+          value: %VALUE%
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+callmacro Assert_select
+	Result
+	0
+	SELECT NO_INDEX_USED OR NO_GOOD_INDEX_USED as Result FROM performance_schema.events_statements_history WHERE THREAD_ID = %TID% ORDER BY event_id DESC LIMIT 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "data"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "cont_in"
+      param {
+        type: LITERAL
+        literal {
+          type: V_SINT v_signed_int: 11
+        }
+      }
+      param {
+        type: IDENT
+        identifier {
+          document_path{type:MEMBER value:"integer"}
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+Mysqlx.Crud.Find {
+  collection {
+    name: "data"
+    schema: "xtest"
+  }
+  data_model: DOCUMENT
+  criteria {
+    type: OPERATOR
+    operator {
+      name: "overlaps"
+      param {
+        type: LITERAL
+        literal {
+          type: V_OCTETS v_octets {value:'[8,14,15]'content_type:2}
+        }
+      }
+      param {
+        type: IDENT
+        identifier {
+          document_path{type:MEMBER value:"integer"}
+        }
+      }
+    }
+  }
+}
+
+
+
+
+EOF
+
+
+CREATE SCHEMA xtest DEFAULT CHARSET 'utf8mb4';
+
+
+
+
+
+

@@ -1,0 +1,157 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @start_value = @@global.sync_binlog;
+SELECT @start_value;
+
+
+
+
+
+
+
+SET @@global.sync_binlog = 99;
+SET @@global.sync_binlog = DEFAULT;
+SELECT @@global.sync_binlog;
+
+
+
+
+
+
+
+SET @@global.sync_binlog = @start_value;
+SELECT @@global.sync_binlog = 1;
+
+
+
+
+
+
+
+SET @@global.sync_binlog = 0;
+SELECT @@global.sync_binlog;
+SET @@global.sync_binlog = 1;
+SELECT @@global.sync_binlog;
+SET @@global.sync_binlog = 4294967295;
+SELECT @@global.sync_binlog;
+SET @@global.sync_binlog = 4294967294;
+SELECT @@global.sync_binlog;
+SET @@global.sync_binlog = 65536;
+SELECT @@global.sync_binlog;
+
+
+
+
+
+
+
+SET @@global.sync_binlog = -1;
+SELECT @@global.sync_binlog;
+SET @@global.sync_binlog = 4294967296;
+SELECT @@global.sync_binlog;
+SET @@global.sync_binlog = 10240022115;
+SELECT @@global.sync_binlog;
+
+SET @@global.sync_binlog = 10000.01;
+SELECT @@global.sync_binlog;
+SET @@global.sync_binlog = -1024;
+SELECT @@global.sync_binlog;
+SET @@global.sync_binlog = 42949672950;
+SELECT @@global.sync_binlog;
+
+
+SET @@global.sync_binlog = ON;
+SELECT @@global.sync_binlog;
+
+SET @@global.sync_binlog = 'test';
+SELECT @@global.sync_binlog;
+
+
+
+
+
+
+
+
+SET @@session.sync_binlog = 0;
+SELECT @@sync_binlog;
+
+
+
+
+
+
+
+
+SELECT @@global.sync_binlog = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='sync_binlog';
+
+
+
+
+
+
+
+
+SET sync_binlog = 1;
+SELECT @@sync_binlog;
+
+SET local.sync_binlog = 1;
+
+SELECT local.sync_binlog;
+
+SET global.sync_binlog = 1;
+
+SELECT global.sync_binlog;
+
+SELECT sync_binlog;
+
+SELECT @@session.sync_binlog;
+
+
+
+
+
+
+SET @@global.sync_binlog = @start_value;
+SELECT @@global.sync_binlog;
+
+
+
+
+

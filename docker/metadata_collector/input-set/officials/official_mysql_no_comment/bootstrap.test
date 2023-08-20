@@ -1,0 +1,184 @@
+
+
+
+
+
+
+let bugdir= $MYSQLTEST_VARDIR/tmp/log_file;
+
+
+
+
+let SEARCH_FILE = $bugdir/my_restart.err;
+let $args=
+
+
+
+[mysqld]
+secure_file_priv=""
+innodb_fast_shutdown=0
+innodb_data_file_path = ibdata1:16M;ibdata2:16M
+innodb_rollback_segments = 20
+innodb_redo_log_capacity = 60M
+loose-skip-log-bin
+EOF
+
+
+
+
+
+
+
+
+
+
+
+write_file $bugdir/data/mysql/plugin.frm;
+EOF
+
+
+
+let SEARCH_PATTERN=\[ERROR\] .*MY-\\d+.* File .*ibdata1: 'open' returned OS error 71. Cannot continue operation;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN=\[ERROR\] .* Failed to list redo log files in the redo log directory .path.to.non-existent;
+
+let SEARCH_PATTERN=\[ERROR\] .* Aborting;
+
+
+
+
+
+
+let SEARCH_PATTERN=\[ERROR\] .* File .*ibdata1: 'open' returned OS error 71. Cannot continue operation;
+
+
+
+
+
+
+
+let SEARCH_PATTERN=\[ERROR\] .* Tablespace size stored in header is \d+ pages, but;
+
+let SEARCH_PATTERN=\[ERROR\] .* Aborting;
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN=\[ERROR\] .* File .*ibdata1: 'open' returned OS error 71. Cannot continue operation;
+
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN=\[ERROR\] .* File .*ibdata1: 'open' returned OS error 71. Cannot continue operation;
+
+
+
+
+
+
+
+let SEARCH_PATTERN=\[Note\] .* Creating UNDO Tablespace .*undo_002;
+
+
+
+
+
+
+
+
+let SEARCH_PATTERN=\[Note\] .* Creating UNDO Tablespace .*undo_001;
+
+let SEARCH_PATTERN=\[Note\] .* Creating UNDO Tablespace .*undo_002;
+
+
+
+
+
+
+
+let SEARCH_PATTERN=\[Note\] .* Apply batch completed;
+
+
+
+
+
+
+let SEARCH_PATTERN=\[Note\] .* File.*ibdata3. size is now 20 MB;
+
+
+
+
+
+let SEARCH_PATTERN=\[ERROR\] .* The innodb_undo_directory is not allowed to be an ancestor of the datadir;
+
+
+
+
+
+
+
+I love MySQL.
+EOF
+
+
+let SEARCH_PATTERN=
+
+
+
+
+
+
+let MYSQLD_DATADIR= $bugdir/data;
+perl;
+  require 'include/ib_redo_log_files.inc';
+  use File::Copy qw(move);
+  my $files = [];
+  foreach (log_get_non_tmp_files()) {
+    if ($_ =~ /
+      push @{$files}, {id=>$1,name=>$_};
+    }
+  }
+  @$files_ordered_by_id_desc = (sort {$b->{id} <=> $a->{id}} @{$files});
+  foreach $file (@{$files_ordered_by_id_desc}) {
+    my $old_file_no = $file->{id};
+    my $old_file_name = $file->{name};
+    my $new_file_no = $file->{id} + 1;
+    (my $new_file_name = $file->{name}) =~ s/^(.*
+    move $old_file_name, $new_file_name;
+  }
+EOF
+
+
+let SEARCH_PATTERN=[ERROR].*innodb-unknown-parameter-12.*;
+
+
+
+
+
+
+

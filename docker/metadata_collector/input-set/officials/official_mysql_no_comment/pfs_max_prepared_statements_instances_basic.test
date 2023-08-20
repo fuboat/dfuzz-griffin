@@ -1,0 +1,63 @@
+
+
+
+
+
+select @@global.performance_schema_max_prepared_statements_instances;
+
+
+
+
+
+
+select @@global.performance_schema_max_prepared_statements_instances;
+
+
+select @@session.performance_schema_max_prepared_statements_instances;
+
+show global variables like 'performance_schema_max_prepared_statements_instances';
+
+show session variables like 'performance_schema_max_prepared_statements_instances';
+
+
+select * from performance_schema.global_variables
+  where variable_name='performance_schema_max_prepared_statements_instances';
+
+select * from performance_schema.session_variables
+  where variable_name='performance_schema_max_prepared_statements_instances';
+
+
+
+
+
+
+
+set global performance_schema_max_prepared_statements_instances=1;
+
+
+set session performance_schema_max_prepared_statements_instances=1;
+
+
+
+
+
+
+SELECT @@GLOBAL.performance_schema_max_prepared_statements_instances = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='performance_schema_max_prepared_statements_instances';
+
+
+select @@global.performance_schema_max_prepared_statements_instances;
+
+
+select * from performance_schema.global_variables
+  where variable_name='performance_schema_max_prepared_statements_instances';
+
+
+
+
+
+
+SELECT @@performance_schema_max_prepared_statements_instances = @@GLOBAL.performance_schema_max_prepared_statements_instances;
+
+

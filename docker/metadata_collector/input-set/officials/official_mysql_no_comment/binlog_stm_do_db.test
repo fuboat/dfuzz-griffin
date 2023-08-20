@@ -1,0 +1,89 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @old_isolation_level= @@session.transaction_isolation;
+SET @@session.transaction_isolation= 'READ-COMMITTED';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@session.sql_log_bin= 0;
+
+
+SET @@session.sql_log_bin= 1;
+
+
+
+INSERT INTO t2 VALUES (1,2), (1,3), (1,4);
+INSERT INTO t1 SELECT * FROM t2;
+
+
+
+
+
+
+
+
+
+BEGIN;
+
+INSERT INTO t2 VALUES (1,2), (1,3), (1,4);
+
+
+
+INSERT INTO t1 SELECT * FROM t2;
+COMMIT;
+
+
+source include/show_binlog_events.inc;
+
+
+
+SET @@session.transaction_isolation= @old_isolation_level;

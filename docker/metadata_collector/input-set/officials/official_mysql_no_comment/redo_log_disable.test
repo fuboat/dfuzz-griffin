@@ -1,0 +1,153 @@
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is disabled. All data could be lost in case of a server crash");
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* InnoDB redo logging is enabled. Data is now safe and can be recovered in case of a server crash.");
+
+
+
+SHOW STATUS LIKE 'Innodb_redo_log_enabled';
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+
+SHOW STATUS LIKE 'Innodb_redo_log_enabled';
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+
+
+SHOW STATUS LIKE 'Innodb_redo_log_enabled';
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+
+CREATE USER 'user_redo'@'localhost' IDENTIFIED BY '123';
+
+GRANT SELECT ON performance_schema.* to 'user_redo'@'localhost';
+
+
+
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+
+
+
+GRANT INNODB_REDO_LOG_ENABLE ON *.* TO 'user_redo'@'localhost';
+
+
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+
+
+DROP USER 'user_redo'@'localhost';
+
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+
+
+
+
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+
+
+
+
+
+
+
+
+
+let SEARCH_FILE = $MYSQLTEST_VARDIR/log/my_restart.err;
+
+
+
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL innodb_fast_shutdown = 2;
+
+
+
+
+
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+
+
+call mtr.add_suppression("Skipped updating resource group metadata in InnoDB read only mode");
+call mtr.add_suppression("Skip re-populating collations and character sets tables in InnoDB read-only mode");
+call mtr.add_suppression("Skip updating information_schema metadata in InnoDB read-only mode");
+
+
+
+
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';
+
+
+
+
+
+
+
+
+
+
+
+ALTER INSTANCE ENABLE INNODB REDO_LOG;
+
+SELECT * FROM performance_schema.global_status WHERE variable_name like 'Innodb_redo_log_enabled';

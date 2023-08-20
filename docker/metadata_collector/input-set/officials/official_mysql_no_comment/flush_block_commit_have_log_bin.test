@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+
+
+
+
+
+connect (con1,localhost,root,,);
+
+connect (con2,localhost,root,,);
+
+
+
+connection con1;
+CREATE TABLE t1 (a INT) ENGINE=innodb;
+RESET MASTER;
+SET AUTOCOMMIT=0;
+SELECT 1;
+
+connection con2;
+FLUSH TABLES WITH READ LOCK;
+
+
+connection con1;
+send INSERT INTO t1 VALUES (1);
+
+connection con2;
+sleep 1;
+
+UNLOCK TABLES;
+
+connection con1;
+reap;
+DROP TABLE t1;
+SET AUTOCOMMIT=1;
+
+
+create table t1 (a int) engine=innodb;
+connection con1;
+flush tables with read lock;
+connection con2;
+begin;
+
+connection con1;
+let $wait_condition=
+  select count(*) = 1 from information_schema.processlist
+  where state = "Waiting for global read lock" and
+        info = "insert into t1 values (1)";
+
+unlock tables;
+connection con2;
+
+commit;
+drop table t1;
+
+
+connection default;
+disconnect con1;
+disconnect con2;
+
+
+
+

@@ -1,0 +1,65 @@
+
+
+
+let $select_column = count(*);
+let $table = performance_schema.events_stages_current;
+
+select connection_id() into @conid;
+
+let $tid = `select thread_id from performance_schema.threads
+            where PROCESSLIST_ID = @conid`;
+
+create database explain_test_db;
+create table explain_test_db.explain_test_table (c int);
+insert into explain_test_db.explain_test_table values ('1');
+commit;
+
+set @@GLOBAL.autocommit=0;
+
+
+connect(con1,127.0.0.1,root,,);
+
+
+
+
+start transaction;
+delete from explain_test_db.explain_test_table;
+
+
+
+
+
+insert into explain_test_db.explain_test_table values('1');
+
+
+
+
+
+
+
+
+select EVENT_ID from performance_schema.events_stages_current where THREAD_ID = @tid_default limit 1 into @eid_default;
+
+
+
+
+
+
+let $column_count = 2;
+let $col1 = THREAD_ID;
+let $col2 = EVENT_ID;
+let $col1_act = @tid_default;
+let $col2_act = @eid_default;
+
+
+
+
+commit;
+
+
+
+
+
+drop table explain_test_db.explain_test_table;
+drop database explain_test_db;
+set @@GLOBAL.autocommit= 1;

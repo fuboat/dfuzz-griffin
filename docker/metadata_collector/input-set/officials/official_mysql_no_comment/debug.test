@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+set debug="d,no_new_opt_trace_stmt";
+
+
+select 1;
+
+select * from information_schema.OPTIMIZER_TRACE;
+
+set @a=25;
+
+
+set debug="default";
+set optimizer_trace="enabled=on";
+select 2;
+select * from information_schema.OPTIMIZER_TRACE;
+set optimizer_trace="enabled=off";
+set debug="d,no_new_opt_trace_stmt";
+
+
+select 3;
+
+select * from information_schema.OPTIMIZER_TRACE;

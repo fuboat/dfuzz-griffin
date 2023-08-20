@@ -1,0 +1,37 @@
+
+
+
+drop table if exists t1,t2;
+
+
+
+
+
+create table t1(a int, unique(a));
+insert into t1 values(2);
+create table t2(a int);
+insert into t2 values(1),(2);
+reset master;
+
+insert into t1 select * from t2;
+
+
+let $VERSION=`select version()`;
+source include/show_binlog_events.inc;
+
+select * from t1;
+drop table t1, t2;
+
+
+
+create table t1(a int);
+insert into t1 values(1),(1);
+reset master;
+
+create table t2(unique(a)) select a from t1;
+
+let $VERSION=`select version()`;
+source include/show_binlog_events.inc;
+drop table t1;
+
+

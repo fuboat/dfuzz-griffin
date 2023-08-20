@@ -1,0 +1,108 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t (a INT);
+INSERT INTO t VALUES (1);
+
+
+
+SET @@SESSION.BINLOG_ROW_IMAGE = 'MINIMAL';
+
+
+
+
+
+SET @binlog_row_value_options_save= @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS;
+SET @binlog_row_image_save= @@GLOBAL.BINLOG_ROW_IMAGE;
+SET @@GLOBAL.BINLOG_ROW_IMAGE= 'MINIMAL';
+
+
+
+
+
+
+
+
+UPDATE t SET a= 2;
+
+
+SET @@SESSION.BINLOG_ROW_VALUE_OPTIONS= PARTIAL_JSON;
+UPDATE t SET a= 3;
+
+
+
+
+SET @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS= PARTIAL_JSON;
+
+
+
+
+
+SET @@SESSION.BINLOG_ROW_VALUE_OPTIONS= '';
+UPDATE t SET a= 2;
+
+
+SET @@SESSION.BINLOG_ROW_VALUE_OPTIONS= PARTIAL_JSON;
+UPDATE t SET a= 3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t;
+
+SET @@GLOBAL.BINLOG_ROW_VALUE_OPTIONS= @binlog_row_value_options_save;
+SET @@GLOBAL.BINLOG_ROW_IMAGE= @binlog_row_image_save;
+
+

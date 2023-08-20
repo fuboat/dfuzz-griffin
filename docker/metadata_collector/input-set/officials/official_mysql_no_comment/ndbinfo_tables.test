@@ -1,0 +1,94 @@
+
+
+
+
+
+
+
+
+
+
+
+
+use ndbinfo;
+
+set @@ndbinfo_show_hidden = 1;
+
+
+create temporary table table_names as
+  select REPLACE(TABLE_NAME, '$', '\$') as TABLE_NAME, TABLE_TYPE
+    from information_schema.tables
+      where TABLE_SCHEMA = 'ndbinfo';
+
+
+while (`select count(*) from table_names`)
+{
+  
+  select @test_table := TABLE_NAME,
+    @test_table_type := TABLE_TYPE
+    from table_names order by TABLE_NAME limit 1;
+  let $test_table = `select @test_table`;
+  let $test_table_type = `select @test_table_type`;
+
+  
+  
+  eval select * from $test_table;
+
+  
+  
+  let $columns = `select count(*) from information_schema.columns
+                    where TABLE_NAME = @test_table and
+                          TABLE_SCHEMA='ndbinfo'`;
+  
+
+  let $c = $columns;
+  while($c)
+  {
+    let $col_name = `select COLUMN_NAME from information_schema.columns
+                       where TABLE_NAME = @test_table and
+                             TABLE_SCHEMA='ndbinfo' and
+                             ORDINAL_POSITION = $c`;
+    eval select `$col_name` from $test_table;
+
+    dec $c;
+  }
+
+  
+  
+  create temporary table limits (max_rows int, max_bytes int);
+  insert into limits values
+    ( 0, 0 ),
+    ( 1, 0 ), ( 2, 0 ), ( 10, 0 ), ( 37, 0 ), ( 1000, 0 ),
+    ( 0, 1 ), ( 0, 2 ), ( 0, 10 ), ( 0, 37 ), ( 0, 1000 ),
+    ( 1, 1 ), ( 2, 2 ), ( 10, 10 ), ( 37, 37 ), ( 1000, 1000 );
+  while (`select count(*) from limits`)
+  {
+    
+    select @max_rows := max_rows,
+           @max_bytes := max_bytes
+      from limits order by max_rows, max_bytes limit 1;
+
+    set @@ndbinfo_max_bytes = @max_bytes;
+    set @@ndbinfo_max_rows = @max_rows;
+
+    eval select * from $test_table;
+
+    
+    delete from limits
+      where max_rows = @max_rows and max_bytes = @max_bytes;
+  }
+  
+  set @@ndbinfo_max_bytes = default;
+  set @@ndbinfo_max_rows = default;
+  drop temporary table limits;
+
+  
+  delete from table_names
+    where TABLE_NAME = @test_table and TABLE_TYPE = @test_table_type;
+}
+
+
+
+
+
+

@@ -1,0 +1,499 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+callmacro Assert_status_variable	Mysqlx_prep_prepare	0;
+callmacro Assert_status_variable	Mysqlx_prep_execute	0;
+callmacro Assert_status_variable	Mysqlx_prep_deallocate	0;
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 102
+  stmt: {
+    type: FIND
+    find: {
+      collection { name: "xtable" schema: "nonexistent" }
+      data_model: TABLE
+      projection {
+        source {
+          type: LITERAL literal {
+            type: V_OCTETS v_octets {
+              value: "1"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 1
+  stmt: {
+    type: FIND
+    find: {
+      collection { name: "xtable" schema: "xtest" }
+      data_model: TABLE
+      projection {
+        source {
+          type: FUNC_CALL function_call {
+            name {
+              name: "count"
+            }
+            param {
+              type: LITERAL literal {
+                type: V_OCTETS v_octets {
+                  value: "*"
+                }
+              }
+            }
+          }
+        }
+      }
+      criteria {
+        type: OPERATOR operator {
+          name: "like"
+          param {
+            type: IDENT identifier {
+              name: 'phrase'
+            }
+          }
+          param {
+            type: PLACEHOLDER position: 0
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "%"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Alice%"
+      }
+    }
+  }
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "123"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+  args {
+    type: ARRAY
+    array {
+    }
+  }
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 42
+  args {
+    type: SCALAR scalar {
+      type: V_STRING v_string {
+        value: "Bob%"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 1
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 1
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 77
+}
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 2
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 1"
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 2
+}
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 2
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 2"
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 2
+}
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 2
+}
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 3
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 1"
+    }
+  }
+}
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 3
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 3"
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+}
+
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 3
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 3
+}
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 4
+  stmt {
+    type: STMT
+    stmt_execute {
+      stmt: "SELECT NULL"
+    }
+  }
+}
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 4
+}
+
+
+Mysqlx.Prepare.Deallocate {
+  stmt_id: 4
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 1
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 1"
+    }
+  }
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+}
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 1
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 1"
+    }
+  }
+}
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 1
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 1"
+    }
+  }
+}
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+}
+
+
+
+
+Mysqlx.Prepare.Execute {
+  stmt_id: 1
+}
+
+
+
+Mysqlx.Prepare.Prepare {
+  stmt_id: 1
+  stmt: {
+    type: STMT
+    stmt_execute: {
+      stmt: "select 1"
+    }
+  }
+}
+
+EOF
+
+
+
+
+
+
+
+CREATE SCHEMA IF NOT EXISTS xtest;
+USE xtest;
+CREATE TABLE xtable (phrase VARCHAR(30));
+INSERT INTO xtable (phrase) VALUES ('Alice has a cat');
+INSERT INTO xtable (phrase) VALUES ('Bob has a dog');
+
+
+exec $MYSQLXTEST
+  -ux_root 
+  
+
+
+
+
+let $wait_for_status_variable = 'Mysqlx_connections_closed',
+                                'Mysqlx_sessions';
+let $wait_for_status_value = 4, 0;
+source ../include/wait_for_status_variables.inc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

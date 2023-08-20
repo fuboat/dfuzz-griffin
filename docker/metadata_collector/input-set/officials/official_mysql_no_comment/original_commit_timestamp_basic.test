@@ -1,0 +1,106 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.original_commit_timestamp;
+
+SELECT @@SESSION.original_commit_timestamp;
+
+
+
+
+SHOW VARIABLES LIKE 'original_commit_timestamp';
+
+
+
+
+
+SET @@GLOBAL.original_commit_timestamp=123456;
+
+SET @@SESSION.original_commit_timestamp=123456;
+SELECT @@SESSION.original_commit_timestamp;
+
+
+
+
+
+
+SET @@SESSION.original_commit_timestamp= -123456;
+SELECT @@SESSION.original_commit_timestamp;
+
+
+SET @@SESSION.original_commit_timestamp= 0;
+SELECT @@SESSION.original_commit_timestamp;
+
+
+SET @@SESSION.original_commit_timestamp= 123456789012345678901;
+SELECT @@SESSION.original_commit_timestamp;
+
+
+SET @@SESSION.original_commit_timestamp= 'xyz';
+SELECT @@SESSION.original_commit_timestamp;
+
+
+SET @@SESSION.original_commit_timestamp= xyz;
+SELECT @@SESSION.original_commit_timestamp;
+
+
+SET @@SESSION.original_commit_timestamp= 36028797018963969;
+SELECT @@SESSION.original_commit_timestamp;
+
+
+SET @@SESSION.original_commit_timestamp= 18446744073709551615;
+SELECT @@SESSION.original_commit_timestamp;
+
+
+
+SET @@SESSION.original_commit_timestamp= 18446744073709551616;
+SELECT @@SESSION.original_commit_timestamp;
+
+
+
+
+
+
+SELECT @@SESSION.original_commit_timestamp = VARIABLE_VALUE
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='original_commit_timestamp';
+
+SELECT COUNT(@@SESSION.original_commit_timestamp);
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.session_variables
+WHERE VARIABLE_NAME='original_commit_timestamp';
+
+
+
+
+
+SELECT COUNT(@@original_commit_timestamp);
+
+SELECT COUNT(@@SESSION.original_commit_timestamp);
+
+
+
+
+
+
+CREATE USER nosuper;
+connect (conn_nosuper,localhost,nosuper,,);
+
+SET SESSION original_commit_timestamp= 0;
+
+
+DROP USER nosuper;

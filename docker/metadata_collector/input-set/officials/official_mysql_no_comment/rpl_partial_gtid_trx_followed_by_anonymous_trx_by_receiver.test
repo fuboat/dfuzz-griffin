@@ -1,0 +1,129 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION=0;
+SET GLOBAL GTID_MODE = ON_PERMISSIVE;
+
+call mtr.add_suppression("An unexpected event sequence was detected by the IO thread");
+call mtr.add_suppression("GTID_LOG_EVENT .* is not expected in an event stream");
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 INT) ENGINE= InnoDB;
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (2);
+
+
+
+
+
+
+SET GLOBAL GTID_MODE = ON_PERMISSIVE;
+
+
+
+INSERT INTO t1 VALUES (3);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL GTID_MODE = ON;
+RESET SLAVE;
+RESET MASTER;
+CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION= 1;
+
+
+
+
+SET GLOBAL GTID_MODE = ON;
+DROP TABLE t1;
+RESET MASTER;
+
+
+
+

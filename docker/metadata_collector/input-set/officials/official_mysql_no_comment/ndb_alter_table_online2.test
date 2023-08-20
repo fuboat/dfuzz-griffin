@@ -1,0 +1,229 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+connection default;
+
+
+
+
+
+
+
+
+CREATE DATABASE mysqlslap;
+
+
+
+
+
+
+CREATE VIEW ndb_show_tables_results AS
+  SELECT
+    id,
+    
+    'UserTable' AS type,
+    
+    CONCAT("'", CONCAT(SUBSTRING_INDEX(fq_name, "/", -1), "'")) AS name
+  FROM ndbinfo.dict_obj_info WHERE type = 2 ;
+
+
+
+
+
+
+
+create table t1 (pk int key, a int) engine ndb;
+insert into t1 values (1,0);
+
+set @t1_id = (select id from ndb_show_tables_results where name like '%t1%' and type like '%UserTable%');
+
+
+
+
+
+
+
+let $end_mysqlslap= 2000;
+
+
+
+
+
+select @end:=100;
+let $val= 1;
+while ($val)
+{
+  
+  select @val:=a from t1 where pk=1;
+  let $val= `select @end > @val `;
+}
+
+
+
+
+
+
+
+
+
+
+ALTER TABLE t1 algorithm=inplace, ADD b INT;
+
+
+
+
+
+
+
+select name from ndb_show_tables_results where id = @t1_id and name like '%t1%' and type like '%UserTable%';
+
+
+
+
+
+
+
+update t1 set b = 0 where pk = 1;
+
+
+
+
+
+select @end:=100;
+let $val= 1;
+while ($val)
+{
+  
+  select @val:=b from t1 where pk=1;
+  let $val= `select @end > @val`;
+}
+
+
+
+
+
+
+
+
+
+
+ALTER TABLE t1 algorithm=inplace, ADD c INT;
+
+
+
+
+
+
+
+select name from ndb_show_tables_results where id = @t1_id and name like '%t1%' and type like '%UserTable%';
+
+
+
+
+
+
+
+update t1 set c = 0 where pk = 1;
+
+
+
+
+
+
+let $val= 1;
+
+let $maxwait = 6000;
+while ($val)
+{
+  
+  select @val1:=a,@val2:=b,@val3:=c from t1 where pk=1;
+  let $val= `select @end > @val1 || @end > @val2 || @end > @val3`;
+  dec $maxwait;
+
+  if (!$maxwait)
+  {
+    let $val = 0;
+  }
+}
+
+
+
+select * from t1;
+
+
+
+
+
+if (0)
+{
+
+
+
+
+
+
+
+ALTER TABLE t1 algorithm=inplace, PARTITION BY HASH(pk);
+}
+
+
+
+
+
+
+
+select name from ndb_show_tables_results where id = @t1_id and name like '%t1%' and type like '%UserTable%';
+
+
+
+
+
+
+
+
+connect (con1,localhost,root,,test);
+
+
+connection default;
+START TRANSACTION;
+SELECT * FROM t1;
+
+
+
+SET lock_wait_timeout=1;
+
+ALTER TABLE t1 algorithm=inplace, ADD d INT;
+
+ALTER TABLE t1 algorithm=inplace, ADD d INT;
+SELECT * FROM t1;
+
+connection default;
+COMMIT;
+
+select name from ndb_show_tables_results where id = @t1_id and name like '%t1%' and type like '%UserTable%';
+
+
+
+
+
+
+
+
+drop table t1;
+drop database mysqlslap;
+
+
+
+DROP VIEW ndb_show_tables_results;

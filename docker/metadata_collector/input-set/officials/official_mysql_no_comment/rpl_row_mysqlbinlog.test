@@ -1,0 +1,365 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select "
+
+set timestamp=1000000000;
+
+
+DROP TABLE IF EXISTS t1,t2,t3;
+
+connection master;
+CREATE TABLE t1(word VARCHAR(20));
+CREATE TABLE t2(id INT AUTO_INCREMENT NOT NULL PRIMARY KEY);
+
+
+
+
+
+
+
+
+CREATE TABLE t3(c1 INT NOT NULL PRIMARY KEY, c2 LONGBLOB, c3 TIMESTAMP, c4 TEXT, c5 FLOAT); 
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES ("abirvalg");
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
+LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
+
+
+set @d1 = 'dd1';
+set @d1 = concat(@d1,@d1,@d1,@d1,@d1,@d1,@d1,@d1,@d1,@d1);
+set @d1 = concat(@d1,@d1,@d1,@d1,@d1,@d1,@d1,@d1,@d1,@d1);
+set @d1 = concat(@d1,@d1,@d1,@d1,@d1,@d1,@d1,@d1,@d1,@d1);
+
+let $count=500;
+while ($count)
+{
+ INSERT INTO t2 VALUES (NULL);
+ eval INSERT INTO t3 VALUES ($count,@d1,'20060222000000','Tested in Texas',$count*2.2);  
+ dec $count;
+}
+
+
+
+
+select "
+
+
+SELECT COUNT(*) from t1;
+SELECT COUNT(*) from t2;
+SELECT COUNT(*) from t3;
+SELECT * FROM t1 ORDER BY word LIMIT 5;
+SELECT * FROM t2 ORDER BY id LIMIT 5;
+SELECT c1, c3, c4, c5  FROM t3 ORDER BY c1 LIMIT 5;
+
+
+ 
+sync_slave_with_master;
+SELECT COUNT(*) from t1;
+SELECT COUNT(*) from t2;
+SELECT COUNT(*) from t3;
+SELECT * FROM t1 ORDER BY word LIMIT 5;
+SELECT * FROM t2 ORDER BY id LIMIT 5;
+SELECT c1, c3, c4, c5  FROM t3 ORDER BY c1 LIMIT 5;
+
+
+
+connection master;
+
+
+insert into t1 values ("Alas");
+flush logs;
+
+
+
+select "
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+
+
+
+select "
+
+DROP TABLE t1;
+DROP TABLE t2;
+DROP TABLE t3;
+
+sync_slave_with_master;
+
+
+
+stop slave;
+
+
+connection master;
+reset master;
+connection slave;
+reset slave;
+reset master;
+start slave;
+
+connection master;
+
+
+
+select "
+
+
+
+
+select "
+
+
+SELECT COUNT(*) from t1;
+SELECT COUNT(*) from t2;
+SELECT COUNT(*) from t3;
+SELECT * FROM t1 ORDER BY word LIMIT 5;
+SELECT * FROM t2 ORDER BY id LIMIT 5;
+SELECT c1, c3, c4, c5  FROM t3 ORDER BY c1 LIMIT 5;
+
+
+
+sync_slave_with_master;
+SELECT COUNT(*) from t1;
+SELECT COUNT(*) from t2;
+SELECT COUNT(*) from t3;
+SELECT * FROM t1 ORDER BY word LIMIT 5;
+SELECT * FROM t2 ORDER BY id LIMIT 5;
+SELECT c1, c3, c4, c5  FROM t3 ORDER BY c1 LIMIT 5;
+connection master;
+
+
+
+remove_file $MYSQLTEST_VARDIR/tmp/master.sql;
+
+
+
+
+
+select "
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+
+
+
+select "
+
+
+
+
+
+
+select "
+
+
+
+
+
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+DROP TABLE t3;
+
+sync_slave_with_master;
+
+
+
+
+
+stop slave;
+
+
+connection master;
+reset master;
+connection slave;
+reset slave;
+reset master;
+start slave;
+
+connection master;
+
+
+
+
+
+
+
+SELECT COUNT(*) from t1;
+SELECT COUNT(*) from t2;
+SELECT COUNT(*) from t3;
+SELECT * FROM t1 ORDER BY word LIMIT 5;
+SELECT * FROM t2 ORDER BY id LIMIT 5;
+SELECT c1, c3, c4, c5  FROM t3 ORDER BY c1 LIMIT 5;
+
+
+
+sync_slave_with_master;
+SELECT COUNT(*) from t1;
+SELECT COUNT(*) from t2;
+SELECT COUNT(*) from t3;
+SELECT * FROM t1 ORDER BY word LIMIT 5;
+SELECT * FROM t2 ORDER BY id LIMIT 5;
+SELECT c1, c3, c4, c5  FROM t3 ORDER BY c1 LIMIT 5;
+connection master;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select "
+
+
+
+
+
+
+
+
+select "
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+
+
+
+select "
+
+
+
+
+
+       
+
+
+select "
+sync_slave_with_master;
+
+
+
+
+
+stop slave;
+
+
+connection master;
+reset master;
+connection slave;
+reset slave;
+reset master;
+start slave;
+
+connection master;
+
+create table t4 (f text character set utf8);
+create table t5 (f text character set cp932); 
+
+
+
+
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+flush logs;
+rename table t4 to t04, t5 to t05;
+
+
+select HEX(f) from t04;
+select HEX(f) from t4;
+select HEX(f) from t05;
+select HEX(f) from t5;
+
+
+sync_slave_with_master;
+select HEX(f) from t04;
+select HEX(f) from t4;
+select HEX(f) from t05;
+select HEX(f) from t5;
+
+
+select "
+
+connection master;
+sync_slave_with_master;
+
+connection master;
+
+
+
+
+DROP TABLE IF EXISTS t1;
+
+CREATE TABLE t1 (a INT NOT NULL KEY, b INT);
+
+INSERT INTO t1 VALUES(1,1);
+
+SELECT * FROM t1;
+
+let $MYSQLD_DATADIR= `select @@datadir;`;
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS t1, t2, t3, t04, t05, t4, t5; 
+sync_slave_with_master;
+
+
+

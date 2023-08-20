@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+
+
+
+
+update performance_schema.setup_instruments
+  set enabled='NO' where name='wait/io/table/sql/handler';
+
+
+update performance_schema.setup_consumers
+  set enabled='NO' where name like 'event%';
+
+
+delete from performance_schema.setup_actors
+  where user in ('user2', 'user4');
+
+
+
+
+
+

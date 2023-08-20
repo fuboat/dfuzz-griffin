@@ -1,0 +1,40 @@
+source include/have_ndb.inc;
+
+
+
+
+
+
+
+
+create table t (a int primary key,
+                b varchar(8000) charset ascii,
+                c varchar(8000) charset ascii)
+                engine ndbcluster
+                comment "NDB_TABLE=READ_BACKUP=0";
+
+disable_query_log;
+let $i=1000;
+while ($i)
+{
+  eval insert into t values ($i,'o','k');
+  dec $i;
+}
+enable_query_log;
+
+
+
+select * from t where ( b between REPEAT('@',5458) and REPEAT('B',5458) or c between REPEAT('K',5458) and REPEAT('M',5458));
+
+
+
+select * from t where ( b between REPEAT('@',7367) and REPEAT('B',7367) or c between REPEAT('K',7367) and REPEAT('M',7367));
+
+
+
+
+
+select * from t where ( b between REPEAT('@',5459) and REPEAT('B',5459) or c between REPEAT('K',5459) and REPEAT('M',5459));
+select * from t where ( b between REPEAT('@',7366) and REPEAT('B',7366) or c between REPEAT('K',7366) and REPEAT('M',7366));
+
+drop tables t;

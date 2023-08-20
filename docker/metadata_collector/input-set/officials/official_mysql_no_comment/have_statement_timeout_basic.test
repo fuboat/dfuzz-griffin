@@ -1,0 +1,59 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.have_statement_timeout);
+
+
+
+
+
+SET @@GLOBAL.have_statement_timeout=1;
+
+
+SELECT COUNT(@@GLOBAL.have_statement_timeout);
+
+
+
+
+
+SELECT @@GLOBAL.have_statement_timeout = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='have_statement_timeout';
+
+
+
+SELECT COUNT(@@GLOBAL.have_statement_timeout);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='have_statement_timeout';
+
+
+
+
+
+SELECT @@have_statement_timeout = @@GLOBAL.have_statement_timeout;
+
+
+
+
+SELECT COUNT(@@have_statement_timeout);
+
+
+
+SELECT COUNT(@@local.have_statement_timeout);
+
+
+
+SELECT COUNT(@@SESSION.have_statement_timeout);
+
+
+SELECT COUNT(@@GLOBAL.have_statement_timeout);
+
+
+
+SELECT have_statement_timeout;
+

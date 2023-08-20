@@ -1,0 +1,278 @@
+
+
+connection server2;
+flush status;
+connection server1;
+flush status;
+
+
+create table t1 (a int) engine=ndbcluster;
+create table t2 (a int) engine=ndbcluster;
+insert into t1 value (2);
+insert into t2 value (3);
+select * from t1;
+select * from t2;
+show status like 'handler_discover%';
+
+
+connect (con1,localhost,root,,test);
+connect (con2,localhost,root,,test);
+connection con1;
+select * from t1;
+connection con2;
+drop table t1;
+create table t1 (a int) engine=ndbcluster;
+insert into t1 value (2);
+connection con1;
+select * from t1;
+
+
+connection server2;
+show status like 'handler_discover%';
+drop table t1;
+create table t1 (a int) engine=ndbcluster;
+insert into t1 value (2);
+connection server1;
+select * from t1;
+select * from t1;
+
+
+connection server2;
+flush status;
+select * from t1;
+update t1 set a=3 where a=2;
+show status like 'handler_discover%';
+
+
+create table t3 (a int not null primary key, b varchar(22),
+c int, last_col text) engine=ndb;
+insert into t3 values(1, 'Hi!', 89, 'Longtext column');
+create table t4 (pk int primary key, b int) engine=ndb;
+
+
+connection server1;
+select * from t1;
+select * from t3;
+show tables like 't4';
+show tables;
+
+drop table t1, t2, t3, t4;
+
+
+connection server1;
+create table t1(c1 int key) ENGINE=InnoDB;
+insert into t1 values(1),(3),(5);
+select * from t1 order by c1;
+
+connection server2;
+show tables;
+create table t1(c1 int key) ENGINE=InnoDB;
+insert into t1 values(100),(344),(533);
+select * from t1 order by c1;
+
+
+
+call mtr.add_suppression("Local table 'test.t1' .* shadows");
+call mtr.add_suppression("Failed to update table definition");
+call mtr.add_suppression("Distribution of ALTER TABLE");
+
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+alter table t1 engine=ndb;
+
+connection server2;
+show tables;
+select * from t1 order by c1;
+drop table t1 ;
+
+connection server1;
+select * from t1 order by c1;
+drop table t1 ;
+
+
+
+create database db;
+use db;
+create table t1(x int) engine=ndb;
+
+connection server2;
+use db;
+show tables;
+
+connection server1;
+drop database db;
+
+connection server2;
+
+show tables;
+
+connection server1;
+
+
+create database db;
+use db;
+create table t1(x int) engine=ndb;
+
+connection server2;
+use db;
+create table t2(x int) engine=innodb;
+show tables;
+
+connection server1;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+drop database db;
+
+connection server2;
+show tables;
+drop database db;
+
+
+
+
+connection server1;
+use test;
+create table `test`.`t1$EX`
+ (server_id int unsigned,
+  master_server_id int unsigned,
+  master_epoch bigint unsigned,
+  count int unsigned,
+  primary key(server_id, master_server_id,
+              master_epoch, count))
+  engine ndb;
+
+
+
+
+show tables like '%$%';
+connection server2;
+use test;
+
+show tables like '%$%';
+
+
+drop table `test`.`t1$EX`;
+show tables like '%$%';
+
+connection server1;
+show tables like '%$%';
+
+
+
+
+connection server1;
+
+create table t1(s char(1)) engine = innodb;
+insert into t1 values ("a"),("b"),("c");
+
+
+
+call mtr.add_suppression("Local table 'test.t1' .* shadows");
+call mtr.add_suppression("Failed to remove table definition");
+call mtr.add_suppression("Failed to update table definition");
+call mtr.add_suppression("Distribution of CREATE TABLE");
+
+
+connection server2;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+create table t1(s char(1)) engine = ndb;
+insert into t1 values ("d"),("e"),("f");
+connection server1;
+
+
+let $mysqld_name=mysqld.1.1;
+
+use test;
+select * from t1 order by s;
+connection server2;
+select * from t1 order by s;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+drop table t1;
+connection server1;
+select * from t1 order by s;
+connection server2;
+replace_regex /Node [0-9]+:/Node <nodeid>/;
+create table t1(s char(1)) engine = ndb;
+insert into t1 values ("g"),("h"),("i");
+connection server1;
+show tables;
+select * from t1 order by s;
+
+
+
+
+connection server1;
+drop table t1;
+connection server2;
+drop table t1;
+
+
+
+
+
+
+
+
+
+connection server1;
+
+
+create table t1(a int) engine innodb;
+insert into t1 values(37);
+
+
+alter table t1 engine ndb;
+
+
+connection server2;
+
+
+
+truncate t1;
+
+
+drop table t1;
+connection server1;
+
+
+
+
+
+create table mysql.dummy(a int primary key, b int) engine=innodb;
+connection server2;
+create table mysql.dummy(a int primary key, b int) engine=innodb;
+connection server1;
+drop table mysql.dummy;
+connection server2;
+show create table mysql.dummy;
+drop table mysql.dummy;
+
+
+
+
+
+
+
+
+
+
+
+CREATE DATABASE tmp_db;
+
+
+
+send CREATE TABLE tmp_db.t1 (k int primary key) ENGINE NDB;
+
+
+
+CREATE DATABASE IF NOT EXISTS tmp_db;
+
+
+
+reap;
+Select count(*) from tmp_db.t1;
+
+
+DROP TABLE tmp_db.t1;
+DROP DATABASE tmp_db;
+

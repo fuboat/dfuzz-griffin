@@ -1,0 +1,91 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (c1 TEXT) ENGINE=INNODB;
+
+
+
+
+eval INSERT INTO t1 VALUES (REPEAT('123', $data_size));
+
+
+
+
+SET GLOBAL binlog_encryption=OFF;
+
+
+
+eval INSERT INTO t1 VALUES (REPEAT('off', $data_size));
+
+
+
+
+SET GLOBAL binlog_encryption=ON;
+
+
+
+eval INSERT INTO t1 VALUES (REPEAT('on1', $data_size));
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES ("567");
+
+BEGIN;
+INSERT INTO t1 VALUES ("789");
+ROLLBACK;
+
+
+
+
+
+
+
+
+
+
+
+DROP TABLE t1;
+
+

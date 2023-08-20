@@ -1,0 +1,87 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE t1 (i INT NOT NULL);
+
+
+
+
+
+CREATE TABLE t1 (i INT NOT NULL, i2 INT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+
+
+
+
+
+
+
+
+
+CREATE FUNCTION f1 () RETURNS INT BEGIN
+  UPDATE t1 SET i = 2 WHERE i = 1;
+  UPDATE t1 SET i = 3 WHERE i = 2;
+  RETURN 0;
+END|
+
+
+
+
+
+
+
+
+
+
+INSERT INTO t1 VALUES (1);
+
+SELECT f1();
+
+
+
+
+
+
+
+
+
+
+
+
+
+DROP FUNCTION f1;
+DROP TABLE t1;
+
+

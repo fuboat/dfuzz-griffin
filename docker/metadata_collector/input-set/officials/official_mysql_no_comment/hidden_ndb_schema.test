@@ -1,0 +1,101 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW TABLES FROM mysql LIKE 'ndb_schema';
+
+
+
+SELECT TABLE_SCHEMA, TABLE_NAME FROM INFORMATION_SCHEMA.TABLES
+  WHERE TABLE_SCHEMA = 'mysql' AND TABLE_NAME = 'ndb_schema';
+
+
+
+SHOW CREATE TABLE mysql.ndb_schema;
+
+
+
+
+
+
+SELECT * FROM mysql.ndb_schema;
+
+
+INSERT INTO mysql.ndb_schema (db, name)
+  VALUES("","");
+
+
+REPLACE INTO mysql.ndb_schema (db, name)
+  VALUES("","");
+
+
+UPDATE mysql.ndb_schema SET node_id = 0
+  WHERE db="" AND name="";
+
+
+DELETE FROM mysql.ndb_schema
+  WHERE db="" AND name="";
+
+
+TRUNCATE mysql.ndb_schema;
+
+
+
+
+
+
+
+
+CREATE TABLE mysql.ndb_schema(a int primary key) engine = NDB;
+
+
+
+
+CREATE TABLE mysql.ndb_schema(a int primary key);
+
+
+ALTER TABLE mysql.ndb_schema ALGORITHM=copy, add column b int null;
+
+
+ALTER TABLE mysql.ndb_schema ALGORITHM=inplace, add column b int null;
+
+
+DROP TABLE mysql.ndb_schema;
+
+
+
+
+
+
+
+
+
+SELECT TABLE_SCHEMA, TABLE_NAME FROM INFORMATION_SCHEMA.TABLES
+  WHERE TABLE_SCHEMA = 'mysql' AND TABLE_NAME = 'ndb_schema_result';
+
+
+
+SELECT * FROM mysql.ndb_schema_result;
+
+
+DELETE FROM mysql.ndb_schema_result
+  WHERE nodeid=0;
+
+
+
+ALTER TABLE mysql.ndb_schema_result ALGORITHM=copy, add column b int null;
+
+
+DROP TABLE mysql.ndb_schema_result;
+

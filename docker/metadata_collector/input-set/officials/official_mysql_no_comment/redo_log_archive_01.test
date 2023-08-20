@@ -1,0 +1,184 @@
+
+
+
+
+
+
+call mtr.add_suppression("\\[Warning\\] .*MY-\\d+.* You need to use 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1;label2:$IRLA_DIRECTORY_2;:$IRLA_DIRECTORY_3;';
+
+
+
+
+
+SELECT innodb_redo_log_archive_start('label1');
+SELECT innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1');
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1', NULL);
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1', '');
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+
+
+eval DO innodb_redo_log_archive_start('label2', '$IRLA_SUBDIR_2');
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+
+
+eval DO innodb_redo_log_archive_start('', '$IRLA_SUBDIR_3');
+
+
+
+
+
+
+DROP DATABASE IF EXISTS db1;
+
+CREATE DATABASE db1;
+CREATE TABLE db1.t1(id int, b longblob) ENGINE=InnoDB;
+INSERT INTO db1.t1 VALUES(1, repeat(1, 22*1024*1024));
+DELETE FROM db1.t1;
+DROP TABLE db1.t1;
+DROP DATABASE db1;
+
+
+
+
+
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE USER mysqltest_u1@localhost;
+GRANT INNODB_REDO_LOG_ARCHIVE ON *.* TO mysqltest_u1@localhost;
+
+
+DO innodb_redo_log_archive_start('label1');
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = 'label1:$IRLA_DIRECTORY_1';
+
+
+
+SHOW GRANTS FOR mysqltest_u1@localhost;
+
+
+
+
+
+DO innodb_redo_log_archive_start('label1');
+DO innodb_redo_log_archive_stop();
+
+
+
+
+
+
+
+DROP USER mysqltest_u1@localhost;
+
+
+
+
+
+
+
+
+
+
+eval SET @@global.innodb_redo_log_archive_dirs = '$saved_dirs';

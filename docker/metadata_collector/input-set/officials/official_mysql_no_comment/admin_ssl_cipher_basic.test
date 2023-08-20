@@ -1,0 +1,79 @@
+
+
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_cipher);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.admin_ssl_cipher=1;
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_cipher);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.admin_ssl_cipher = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='admin_ssl_cipher';
+
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_cipher);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='admin_ssl_cipher';
+
+
+
+
+
+
+
+
+
+SELECT @@admin_ssl_cipher = @@GLOBAL.admin_ssl_cipher;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@admin_ssl_cipher);
+
+
+
+SELECT COUNT(@@local.admin_ssl_cipher);
+
+
+
+SELECT COUNT(@@SESSION.admin_ssl_cipher);
+
+
+SELECT COUNT(@@GLOBAL.admin_ssl_cipher);
+
+
+
+SELECT admin_ssl_cipher;
+
+

@@ -1,0 +1,37 @@
+
+
+
+select * from performance_schema.variables_by_thread
+  where variable_name like 'autocommit%' limit 1;
+
+select * from performance_schema.variables_by_thread
+  where variable_name='FOO';
+
+
+
+insert into performance_schema.variables_by_thread
+  set thread_id=1, variable_name='FOO', variable_value='BAR';
+
+
+update performance_schema.variables_by_thread
+  set variable_name='FOO', variable_value='BAR';
+
+
+update performance_schema.variables_by_thread
+  set variable_name='FOO' where thread_id=0;
+
+
+delete from performance_schema.variables_by_thread
+  where thread_id=1;
+
+
+delete from performance_schema.variables_by_thread;
+
+
+LOCK TABLES performance_schema.variables_by_thread READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.variables_by_thread WRITE;
+UNLOCK TABLES;
+

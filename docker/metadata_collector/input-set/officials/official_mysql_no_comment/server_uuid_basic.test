@@ -1,0 +1,99 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.server_uuid);
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.server_uuid=1;
+
+
+SELECT COUNT(@@GLOBAL.server_uuid);
+
+
+
+
+
+
+
+
+
+
+
+SELECT @@GLOBAL.server_uuid = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='server_uuid';
+
+
+
+SELECT COUNT(@@GLOBAL.server_uuid);
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables 
+WHERE VARIABLE_NAME='server_uuid';
+
+
+
+
+
+
+
+
+
+SELECT @@server_uuid = @@GLOBAL.datadir;
+
+
+
+
+
+
+
+
+
+SELECT COUNT(@@server_uuid);
+
+
+
+SELECT COUNT(@@local.server_uuid);
+
+
+
+SELECT COUNT(@@SESSION.server_uuid);
+
+
+SELECT COUNT(@@GLOBAL.server_uuid);
+

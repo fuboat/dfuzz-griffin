@@ -1,0 +1,55 @@
+
+
+
+
+
+
+SELECT COUNT(@@GLOBAL.innodb_page_cleaners);
+
+
+SELECT COUNT(@@innodb_page_cleaners);
+
+
+
+SET @@GLOBAL.innodb_page_cleaners=1;
+
+
+
+SELECT innodb_page_cleaners;
+
+
+
+SELECT @@SESSION.innodb_page_cleaners;
+
+
+SELECT @@GLOBAL.innodb_page_cleaners = VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_page_cleaners';
+
+
+
+
+SELECT COUNT(VARIABLE_VALUE)
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME='innodb_page_cleaners';
+
+
+
+SELECT @@innodb_page_cleaners = @@GLOBAL.innodb_page_cleaners;
+
+
+
+SELECT COUNT(@@local.innodb_page_cleaners);
+
+
+
+SELECT COUNT(@@SESSION.innodb_page_cleaners);
+
+
+
+
+SELECT VARIABLE_NAME, VARIABLE_VALUE
+FROM performance_schema.global_variables
+WHERE VARIABLE_NAME = 'innodb_page_cleaners';
+
+

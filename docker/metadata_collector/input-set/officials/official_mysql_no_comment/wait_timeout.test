@@ -1,0 +1,82 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SHOW SESSION VARIABLES LIKE 'mysqlx_wait_timeout';
+SELECT CONNECTION_TYPE from performance_schema.threads where processlist_command='Query';
+SELECT USER();
+SHOW STATUS LIKE 'Mysqlx_ssl_active';
+
+
+
+
+
+
+
+EOF
+
+
+
+SET GLOBAL mysqlx_wait_timeout = 5;
+SET GLOBAL mysqlx_interactive_timeout = 10;
+
+eval CREATE USER temp_user@localhost
+            IDENTIFIED WITH 'mysql_native_password' BY 'auth_string';
+
+GRANT ALL ON *.* TO temp_user@localhost;
+
+let $wait_condition=
+    SELECT 1 FROM performance_schema.global_status WHERE VARIABLE_NAME
+         like "Mysqlx_aborted_clients" and VARIABLE_VALUE=0;
+
+
+
+
+
+
+exec $MYSQLXTEST
+  
+  
+  
+
+let $wait_condition=
+    SELECT 1 FROM performance_schema.global_status WHERE VARIABLE_NAME
+         like "Mysqlx_aborted_clients" and VARIABLE_VALUE=1;
+
+
+
+
+
+
+exec $MYSQLXTEST
+  
+  
+  
+  
+
+let $wait_condition=
+    SELECT 1 FROM performance_schema.global_status WHERE VARIABLE_NAME
+         like "Mysqlx_aborted_clients" and VARIABLE_VALUE=2;
+
+
+
+
+SET GLOBAL mysqlx_wait_timeout = DEFAULT;
+SET GLOBAL mysqlx_interactive_timeout = DEFAULT;
+
+
+DROP USER temp_user@localhost;

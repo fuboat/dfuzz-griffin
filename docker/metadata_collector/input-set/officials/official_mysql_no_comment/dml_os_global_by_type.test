@@ -1,0 +1,54 @@
+
+
+
+select * from performance_schema.objects_summary_global_by_type
+  where object_schema = 'performance_schema' limit 1;
+
+select * from performance_schema.objects_summary_global_by_type
+  where object_schema='FOO';
+
+
+select * from performance_schema.objects_summary_global_by_type
+  order by count_star limit 1;
+
+
+select * from performance_schema.objects_summary_global_by_type
+  order by count_star desc limit 1;
+
+
+select * from performance_schema.objects_summary_global_by_type
+  where object_type = 'TABLE' order by object_schema, object_name limit 1;
+
+
+select * from performance_schema.objects_summary_global_by_type
+  where object_type = 'TABLE' order by object_schema desc, object_name desc limit 1;
+
+
+insert into performance_schema.objects_summary_global_by_type
+  set object_type='TABLE', schema_name='FOO', object_name='BAR',
+  count_star=1, sum_timer_wait=2, min_timer_wait=3,
+  avg_timer_wait=4, max_timer_wait=5;
+
+
+update performance_schema.objects_summary_global_by_type
+  set count_star=12;
+
+
+update performance_schema.objects_summary_global_by_type
+  set count_star=12 where object_name like "FOO";
+
+
+delete from performance_schema.objects_summary_global_by_type
+  where count_star=1;
+
+
+delete from performance_schema.objects_summary_global_by_type;
+
+
+LOCK TABLES performance_schema.objects_summary_global_by_type READ;
+UNLOCK TABLES;
+
+
+LOCK TABLES performance_schema.objects_summary_global_by_type WRITE;
+UNLOCK TABLES;
+

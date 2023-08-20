@@ -1,0 +1,144 @@
+
+
+
+
+
+
+
+let $MYSQLD_DATADIR1 = $MYSQL_TMP_DIR/data57;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $MYSQLD_LOG= $MYSQLTEST_VARDIR/log/innodb_upgrade_orphan.log;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE SCHEMA test123;
+CREATE TABLE test123.t1(a int);
+INSERT INTO test123.t1 values(1);
+SELECT * FROM test123.t1;
+DROP SCHEMA test123;
+
+SHOW DATABASES;
+
+SHOW CREATE TABLE mysql.user;
+
+SHOW CREATE TABLE mysql.innodb_table_stats;
+SHOW CREATE TABLE mysql.innodb_index_stats;
+
+
+SELECT COLUMN_NAME,CHARACTER_MAXIMUM_LENGTH
+  FROM INFORMATION_SCHEMA.COLUMNS col
+    JOIN INFORMATION_SCHEMA.TABLES tab ON col.table_name=tab.table_name
+  WHERE col.TABLE_NAME LIKE '%innodb_%_stats'
+    AND col.COLUMN_NAME LIKE 'table_name';
+
+SHOW CREATE TABLE test.t_compressed;
+SHOW CREATE TABLE test.t_compressed2;
+SHOW CREATE TABLE test.t_compressed3;
+SHOW CREATE TABLE test.t_dynamic;
+SHOW CREATE TABLE test.t_index;
+
+SHOW CREATE TABLE test.vt2;
+SELECT * FROM test.vt2;
+SHOW CREATE TABLE test.t_gen_stored;
+SHOW CREATE TABLE test.jemp;
+SHOW CREATE TABLE test.t_gen_stored_myisam;
+SHOW CREATE TABLE test.t_gen_stored_myisam2;
+SHOW CREATE TABLE test.jemp_myisam;
+
+
+
+SELECT TABLE_SCHEMA, TABLE_NAME, TABLE_TYPE, ENGINE, VERSION, ROW_FORMAT
+ FROM INFORMATION_SCHEMA.tables WHERE table_schema='test';
+
+
+SHOW CREATE VIEW aview.view_invalid;
+
+SHOW CREATE VIEW aview.view_2;
+SHOW CREATE VIEW aview.second_view;
+SELECT * FROM aview.view_2;
+SELECT * FROM aview.second_view;
+
+SHOW CREATE VIEW aview.mixed_view;
+SHOW CREATE VIEW aview.mixed_view2;
+SELECT * FROM aview.mixed_view2;
+
+
+SHOW CREATE VIEW aview.view_user;
+SHOW CREATE VIEW aview.view_user2;
+
+SHOW CREATE VIEW aview.view_character_set;
+
+
+SHOW CREATE TABLE tablespace.t2;
+SHOW CREATE TABLE tablespace.t3;
+SELECT * FROM tablespace.t3;
+SHOW CREATE TABLE tablespace.t4;
+
+
+SHOW CREATE TABLE test.t_blackhole;
+
+
+SHOW CREATE TABLE `test`.`t_sc~!@
+
+
+SHOW CREATE TABLE test.t_json;
+
+
+SHOW CREATE TABLE test.geom;
+
+
+
+let $restart_parameters = "restart: 
+
+
+
+
+select count(*) from sakila.film_text;
+select * from sakila.film_text where film_id = 984;
+select * from sakila.film_text where match(title,description) against("SCISSORHANDS");
+delete from sakila.film_text where film_id = 984;
+SET GLOBAL innodb_optimize_fulltext_only=ON;
+optimize table sakila.film_text;
+
+let $restart_parameters =;
+
+
+
+
+
+

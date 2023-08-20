@@ -1,0 +1,551 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Can't generate a unique log-filename");
+call mtr.add_suppression("Writing one row to the row-based binary log failed.*");
+call mtr.add_suppression("Warning: [+-]?\d+ files and [+-]?\d+ streams is left open");
+call mtr.add_suppression("Error writing file .*");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+
+
+
+
+FLUSH LOGS;
+
+
+
+
+
+
+
+
+
+RESET MASTER;
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,error_unique_log_filename"), 'd,error_unique_log_filename');
+
+
+FLUSH LOGS;
+
+
+
+
+
+eval SET GLOBAL debug='$old_debug';
+
+
+
+
+RESET MASTER;
+
+
+
+
+
+CREATE TABLE t1 (a INT);
+CREATE TABLE t2 (a VARCHAR(16383)) Engine=InnoDB;
+CREATE TABLE t4 (a VARCHAR(16383)) Engine=MyISAM;
+INSERT INTO t1 VALUES (1);
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET GLOBAL debug='$old_debug';
+
+DELETE FROM t2;
+RESET MASTER;
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,info,debug,enter,return,query,error_unique_log_filename"), 'd,info,debug,enter,return,query,error_unique_log_filename');
+
+
+
+SELECT count(*) FROM t2;
+
+
+
+
+
+
+
+SELECT count(*) FROM t2;
+
+
+
+eval SET GLOBAL debug='$old_debug';
+
+DELETE FROM t2;
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,error_unique_log_filename"), 'd,error_unique_log_filename');
+
+
+
+
+
+
+SELECT count(*) FROM t2;
+
+
+
+eval SET GLOBAL debug='$old_debug';
+
+DELETE FROM t2;
+RESET MASTER;
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,error_unique_log_filename"), 'd,error_unique_log_filename');
+
+
+
+SELECT count(*) FROM t2;
+
+SET AUTOCOMMIT=0;
+INSERT INTO t2 VALUES ('muse');
+
+
+INSERT INTO t2 VALUES ('muse');
+
+COMMIT;
+
+
+
+SELECT count(*) FROM t2;
+
+
+SET AUTOCOMMIT= 1;
+
+eval SET GLOBAL debug='$old_debug';
+
+DELETE FROM t2;
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,error_unique_log_filename"), 'd,error_unique_log_filename');
+
+SELECT count(*) FROM t4;
+
+
+
+
+
+SELECT count(*) FROM t4;
+
+
+eval SET GLOBAL debug='$old_debug';
+
+
+
+DELETE FROM t4;
+
+
+
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+SET @xxx = REPEAT('xxx', 1000);
+SET @yyy = REPEAT('yyy', 1000);
+INSERT INTO t2 VALUES (@xxx),(@yyy);
+
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,error_unique_log_filename"), 'd,error_unique_log_filename');
+
+
+SELECT count(*) FROM t4;
+
+SELECT count(*) FROM t2;
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,error_unique_log_filename"), 'd,error_unique_log_filename');
+
+
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,error_unique_log_filename"), 'd,error_unique_log_filename');
+
+set @aaa = repeat('aaa',1000);
+set @bbb = repeat('bbb',1000);
+set @ccc = repeat('ccc',1000);
+
+INSERT INTO t2 VALUES (@aaa), (@bbb), (@ccc);
+
+
+
+SELECT count(*) FROM t4;
+
+
+
+SELECT count(*) FROM t2;
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,error_unique_log_filename"), 'd,error_unique_log_filename');
+
+
+SET @xxx = REPEAT('xxx', 1000);
+SET @yyy = REPEAT('yyy', 1000);
+
+DELETE FROM t4 WHERE a IN (@xxx, @yyy) or a <> '1';
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,error_unique_log_filename"), 'd,error_unique_log_filename');
+
+
+set @aaa = repeat('aaa',1000);
+set @bbb = repeat('bbb',1000);
+set @ccc = repeat('ccc',1000);
+
+DELETE FROM t2 WHERE a IN (@aaa, @bbb, @ccc) or a <> '1';
+
+
+
+SELECT count(*) FROM t4;
+
+SELECT count(*) FROM t2;
+
+
+
+eval SET GLOBAL debug='$old_debug';
+
+
+
+DELETE FROM t2;
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,error_unique_log_filename"), 'd,error_unique_log_filename');
+
+SET SQL_LOG_BIN=0;
+INSERT INTO t2 VALUES ('aaa'), ('bbb'), ('ccc'), ('ddd');
+INSERT INTO t4 VALUES ('eee'), ('fff'), ('ggg'), ('hhh');
+
+SELECT count(*) FROM t2;
+SELECT count(*) FROM t4;
+DELETE FROM t2;
+DELETE FROM t4;
+
+SELECT count(*) FROM t2;
+SELECT count(*) FROM t4;
+SET SQL_LOG_BIN=1;
+
+eval SET GLOBAL debug='$old_debug';
+
+
+
+
+
+
+
+
+call mtr.add_suppression("MYSQL_BIN_LOG::open failed to sync the index file.");
+call mtr.add_suppression("Could not open .*");
+
+
+
+
+RESET MASTER;
+SHOW WARNINGS;
+
+
+
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,fault_injection_registering_index"), 'd,fault_injection_registering_index');
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+
+FLUSH LOGS;
+
+eval SET GLOBAL debug='$old_debug';
+
+
+
+SHOW BINARY LOGS;
+
+
+CREATE TABLE t5 (a INT);
+INSERT INTO t4 VALUES ('bbbbb');
+INSERT INTO t2 VALUES ('aaaaa');
+DELETE FROM t4;
+DELETE FROM t2;
+DROP TABLE t5;
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,fault_injection_openning_index"), 'd,fault_injection_openning_index');
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+
+
+FLUSH LOGS;
+
+eval SET GLOBAL debug='$old_debug';
+
+
+RESET MASTER;
+
+
+CREATE TABLE t5 (a INT);
+INSERT INTO t4 VALUES ('bbbbb');
+INSERT INTO t2 VALUES ('aaaaa');
+DELETE FROM t4;
+DELETE FROM t2;
+DROP TABLE t5;
+
+
+
+
+
+
+
+
+
+
+
+
+
+eval SET GLOBAL debug=IF(LENGTH('$old_debug') > 0, CONCAT('$old_debug', ":d,fault_injection_new_file_rotate_event"), 'd,fault_injection_new_file_rotate_event');
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+FLUSH LOGS;
+
+eval SET GLOBAL debug='$old_debug';
+
+
+RESET MASTER;
+
+CREATE TABLE t5 (a INT);
+INSERT INTO t4 VALUES ('bbbbb');
+INSERT INTO t2 VALUES ('aaaaa');
+DELETE FROM t4;
+DELETE FROM t2;
+DROP TABLE t5;
+
+
+
+
+
+
+
+eval SET GLOBAL debug= '$old_debug';
+
+DROP TABLE t1, t2, t4;
+RESET MASTER;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("Slave I/O for channel '': Relay log write failure: could not queue event from master.*");
+call mtr.add_suppression("Error writing file .*");
+call mtr.add_suppression("Could not open .*");
+call mtr.add_suppression("MYSQL_BIN_LOG::open failed to sync the index file.");
+call mtr.add_suppression("Can't generate a unique log-filename .*");
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+
+
+
+
+
+
+SET GLOBAL binlog_error_action= IGNORE_ERROR;
+
+
+
+
+
+
+
+
+
+
+eval SET GLOBAL debug='$old_debug';
+
+
+
+RESET SLAVE;
+RESET MASTER;
+
+

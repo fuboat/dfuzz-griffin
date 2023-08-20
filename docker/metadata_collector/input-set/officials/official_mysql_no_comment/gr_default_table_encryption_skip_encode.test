@@ -1,0 +1,79 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='+d,group_replication_skip_encode_default_table_encryption';
+
+
+
+
+
+
+
+
+
+
+
+SET SESSION sql_log_bin = 0;
+call mtr.add_suppression("The member is configured with a default_table_encryption option value '1' different from the group '0'. The member will now exit the group.");
+SET SESSION sql_log_bin = 1;
+
+
+
+
+
+SET @table_encryption_default= @@GLOBAL.default_table_encryption;
+SET @@GLOBAL.default_table_encryption = ON;
+
+START GROUP_REPLICATION;
+
+
+
+
+
+
+
+SET @@GLOBAL.default_table_encryption = OFF;
+
+
+
+
+
+
+
+
+
+SET @@GLOBAL.DEBUG='-d,group_replication_skip_encode_default_table_encryption';
+
+
+
+
+SET @@GLOBAL.default_table_encryption= @table_encryption_default;
+
+

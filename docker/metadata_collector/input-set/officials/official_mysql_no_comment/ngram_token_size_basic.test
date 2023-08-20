@@ -1,0 +1,56 @@
+
+
+
+
+
+
+
+
+
+
+call mtr.add_suppression("option 'ngram-token-size': signed value 0");
+call mtr.add_suppression("option 'ngram-token-size': signed value -1");
+call mtr.add_suppression("option 'ngram-token-size': signed value 11");
+
+select @@global.ngram_token_size;
+
+select @@session.ngram_token_size;
+show global variables like 'ngram_token_size';
+show session variables like 'ngram_token_size';
+
+select * from performance_schema.global_variables where variable_name='ngram_token_size';
+select * from performance_schema.session_variables where variable_name='ngram_token_size';
+
+
+
+
+set global ngram_token_size = 3;
+
+
+
+let $restart_parameters = restart: 
+
+
+select * from performance_schema.global_variables where variable_name='ngram_token_size';
+
+let $restart_parameters = restart: 
+
+
+select * from performance_schema.global_variables where variable_name='ngram_token_size';
+
+
+let $restart_parameters = restart: 
+
+
+select * from performance_schema.global_variables where variable_name='ngram_token_size';
+
+
+let $restart_parameters = restart: 
+
+
+select * from performance_schema.global_variables where variable_name='ngram_token_size';
+
+
+
+let $restart_parameters = restart:;
+source include/restart_mysqld.inc;

@@ -1,0 +1,79 @@
+
+
+
+
+
+CREATE TABLE t1(a int PRIMARY KEY) ENGINE=InnoDB;
+CREATE TABLE t2(b int PRIMARY KEY) ENGINE=InnoDB;
+
+INSERT INTO t1 VALUES(1);
+INSERT INTO t2 VALUES(2);
+
+
+
+
+UPDATE t1,t2 SET t1.a = 2, t2.b = 2 WHERE t1.a = 1;
+
+
+let $restart_parameters = restart;
+
+
+DROP TABLE t1;
+DROP TABLE t2;
+
+
+
+
+
+
+call mtr.add_suppression("Skip updating information_schema metadata in InnoDB read-only mode.");
+call mtr.add_suppression("Skipped updating resource group metadata in InnoDB read only mode.");
+
+
+CREATE TABLE t1(a int PRIMARY KEY) ENGINE=InnoDB;
+
+INSERT INTO t1 VALUES(1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let $restart_parameters = restart;
+
+
+SELECT * FROM t1;
+
+DROP TABLE t1;
+
+
+
+
+
+
+
+CREATE TABLE parent(pk INT PRIMARY KEY);
+CREATE TABLE child(fk INT, CONSTRAINT c FOREIGN KEY (fk) REFERENCES parent (pk));
+SHOW CREATE TABLE child;
+
+
+
+
+SHOW CREATE TABLE child;
+
+
+let $restart_parameters = restart;
+
+
+DROP TABLES child, parent;
