@@ -3,7 +3,7 @@
 # This docker file is to compile mysql with afl++
 
 FROM griffin_base AS mysql_src
-RUN git clone --depth 1 --branch mysql-8.0.32 \
+RUN git clone --depth 1 --branch mysql-8.1.0 \
     https://github.com/mysql/mysql-server.git                /root/mysql-server
 
 FROM griffin_base AS lego_mysql_baby

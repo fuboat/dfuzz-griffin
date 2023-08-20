@@ -81,7 +81,7 @@ fi
 echo "Press any key to continue."
 read -r
 
-docker run --privileged -itd -m 30G --cpus=10 --shm-size=5G $docker_params --name "$container" "$image" || { echo "container $container already exists! Stopped."; abexit; }
+docker run --privileged -itd -m 70G --cpus=10 --shm-size=5G $docker_params --name "$container" "$image" || { echo "container $container already exists! Stopped."; abexit; }
 docker exec "$container" rm -rf /workspace/seeds
 
 if [[ -n "$cmin" ]]
