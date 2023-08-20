@@ -25,8 +25,12 @@
   tokenname_content_list_inner.back().second = std::string(tokenname_content_list_inner.back().second.size(), ' '); \
 }
 
+#define TOKEN_STRDUP(str) (lex_string_literals.push_back(str), (char*) lex_string_literals.back().data())
+
+std::vector<std::string> lex_string_literals;
 std::vector<tokenname_content_p> tokenname_content_list;
 std::vector<tokenname_content_p> tokenname_content_list_inner;
+std::vector<Node*> lex_alloc_spaces;
 void end_token_record();
 
 /* end by fuboat */
@@ -261,12 +265,12 @@ HAVING	TOKEN(HAVING)
 \"[^\"\n]+\" {
 	TOKEN_VIRTUAL(double_quote_string_literal);
 	std::string s(yytext);
-	yylval->sval = strdup(s.substr(1, s.size()-1).c_str());
+	yylval->sval = TOKEN_STRDUP(s.substr(1, s.size()-1).c_str());
 	return SQL_STRINGLITERAL;
 	}
 
 [A-Za-z][A-Za-z0-9_]* {
-	yylval->sval = strdup(yytext);
+	yylval->sval = TOKEN_STRDUP(yytext);
 	TOKEN_VIRTUAL(identifier);
 	return SQL_IDENTIFIER;
 	}
@@ -290,7 +294,7 @@ HAVING	TOKEN(HAVING)
 	TOKEN_CONTINUE_LAST();
 	BEGIN 0; 
 	strbuf << '\'';
-	yylval->sval = strdup(strbuf.str().c_str());
+	yylval->sval = TOKEN_STRDUP(strbuf.str().c_str());
 	return SQL_STRINGLITERAL;
 	}
 

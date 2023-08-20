@@ -142,6 +142,9 @@ public:
     vector<IR *> parse(Program * entry);
 };
 
+class Node;
+extern std::vector<Node*> lex_alloc_spaces;
+
 class Node{
 public:
     void set_sub_type(unsigned int i){sub_type_ = i;}
@@ -149,6 +152,22 @@ public:
     unsigned int sub_type_;
     virtual IR* translate(vector<IR*> &v_ir_collector);
     virtual void deep_delete() {}
+    virtual ~Node(){};
+
+public:
+    static void* operator new(size_t size) {
+        // Custom memory allocation logic for Base class
+        // lex_alloc_spaces.emplace_back(std::make_unique<char[]>(size));
+        // return (void*) lex_alloc_spaces.back().get();
+
+        auto ret = ::operator new(size);
+        lex_alloc_spaces.push_back((Node*) ret);
+        return ret;
+    }
+
+    static void operator delete(void * ptr) noexcept {
+      ::operator delete(ptr);
+    }
 };
 
 class Opt: public Node{

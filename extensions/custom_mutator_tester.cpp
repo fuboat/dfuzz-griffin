@@ -58,6 +58,12 @@ int main(int argc, char ** argv) {
   uint8_t * out_buf;
   void * mutator = afl_custom_init(NULL);
 
+  auto intToString = [](int value) {
+      char buffer[32]; // Ensure that the buffer is large enough to hold the formatted string.
+      snprintf(buffer, sizeof(buffer), "%06d", value);
+      return std::string(buffer);
+  };
+
   for (int i = 0; i < n; ++ i) {
 
     size_t output_size = afl_custom_fuzz(mutator,
@@ -65,9 +71,10 @@ int main(int argc, char ** argv) {
 					 input_testcase.size(),
 					 &out_buf, NULL, 0, 0);
 
-    ofstream of(output_dirname + "/" + to_string(i));
-
-    of << string((char*) out_buf, output_size);
+    if (output_size > 1) {
+      ofstream of(output_dirname + "/" + intToString(i));
+      of << string((char*) out_buf, output_size);
+    }
   }
   
   return 0;

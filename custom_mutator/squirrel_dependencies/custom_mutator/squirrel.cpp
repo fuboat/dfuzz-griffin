@@ -10,7 +10,8 @@
 
 #define SQUIRREL_DISABLE_INIT_LIB       getenv("SQUIRREL_DISABLE_INIT_LIB")
 #define SQUIRREL_DISABLE_MERGE          getenv("SQUIRREL_DISABLE_MERGE")
-#define SQUIRREL_MUTATE_CORE_LIMIT      1000
+#define SQUIRREL_MUTATE_CORE_MAX_LIMIT  1000
+#define SQUIRREL_MUTATE_CORE_LIMIT      500
 #define SQUIRREL_BOTH_MERGE_AND_UNMERGE getenv("SQUIRREL_BOTH_MERGE_AND_UNMERGE")
 #define SQUIRREL_ENTRIE_PARSE_LIMIT     getenv("SQUIRREL_ENTRIE_PARSE_LIMIT")
 
@@ -87,41 +88,6 @@ struct MutatorPlusPlus : public Mutator {
   // record the mutation results of the testcase 'orig_testcase'.
   vector<string> mutate_result;
   vector<string> mutate_result_split;
-
-//   void add_testcase(const string & contents) {
-//     SqlStmt* program = parser(contents);
-//     vector<IR*> ir_set;
-        
-//     if (program == NULL) {
-//       return ;
-//     }
-    
-//     try{
-//       program->translate(ir_set);
-//     }catch(...){
-//       for(auto ir: ir_set){ //add
-// 	delete ir;          //
-//       }                     // 
-//       program->deep_delete();
-//       return ;
-//     }
-    
-//     program->deep_delete();
-
-// #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
-
-//     this->add_ir_to_library(ir_set.back());
-
-// #elif defined(SQUIRREL_SQLITE)
-
-//     this->add_to_library(ir_set.back());
-
-// #endif
-
-//     deep_delete(ir_set.back());
-    
-//     return ;    
-//   }
 };
 
 char * g_libary_path = NULL;
@@ -177,9 +143,9 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
 
   vector<string> result;
 
-  if (testcase.size() > SQUIRREL_MUTATE_CORE_LIMIT) {
-    return result;
-  }
+  // if (testcase.size() > SQUIRREL_MUTATE_CORE_MAX_LIMIT) {
+  //   return result;
+  // }
 
   std::string parsable;
 
@@ -309,10 +275,13 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
 
 vector<string> mutate_testcase_universe(MutatorPlusPlus * mutator, const string & testcase) {
   
-  std::cout << "[" << __func__ << "]: testcase.size() = " << testcase.size() << std::endl;
+  vector<string> testcase_splitted;
 
-  vector<string> testcase_splitted =
-      SquirrelAdaptor::split_string_by_char(testcase, '\0');
+  SquirrelAdaptor::split_statements_smart(testcase, testcase_splitted);
+
+  std::cout << "[" << __func__ << "]: testcase.size() = " << testcase.size()
+            << ", number of stmt = " << testcase_splitted.size() << std::endl;
+
   vector<string> result_testcases;
 
   if (SQUIRREL_ENTRIE_PARSE_LIMIT) { 
@@ -365,21 +334,29 @@ vector<string> mutate_testcase_universe(MutatorPlusPlus * mutator, const string 
 
   string current_testcase;
 
-  for (const auto & stmt : testcase_splitted) {
+  if (testcase.size() <= SQUIRREL_MUTATE_CORE_MAX_LIMIT) {
 
-    if (stmt.size() > SQUIRREL_MUTATE_CORE_LIMIT) {
-      // ignore `stmt` when it is too large.
-      continue;
-    }
-
-    if (current_testcase.size() + stmt.size() > SQUIRREL_MUTATE_CORE_LIMIT) {
-      auto cur_testcases = mutate_testcase_core(mutator, current_testcase);
-      result_testcases.insert(result_testcases.end(), cur_testcases.begin(),
-                              cur_testcases.end());
-      current_testcase = stmt;
-    } else {
+    for (const auto & stmt : testcase_splitted) {
       current_testcase.push_back('\0');
       current_testcase += stmt;
+    }
+
+  } else {
+    for (const auto & stmt : testcase_splitted) {
+      if (stmt.size() > SQUIRREL_MUTATE_CORE_LIMIT) {
+        // ignore `stmt` when it is too large.
+        continue;
+      }
+
+      if (current_testcase.size() + stmt.size() > SQUIRREL_MUTATE_CORE_LIMIT) {
+        auto cur_testcases = mutate_testcase_core(mutator, current_testcase);
+        result_testcases.insert(result_testcases.end(), cur_testcases.begin(),
+                                cur_testcases.end());
+        current_testcase = stmt;
+      } else {
+        current_testcase.push_back('\0');
+        current_testcase += stmt;
+      }
     }
   }
 

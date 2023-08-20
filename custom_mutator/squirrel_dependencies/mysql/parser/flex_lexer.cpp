@@ -1303,17 +1303,21 @@ static const flex_int16_t yy_chk[1653] =
   tokenname_content_list_inner.back().second = std::string(tokenname_content_list_inner.back().second.size(), ' '); \
 }
 
+#define TOKEN_STRDUP(str) (lex_string_literals.push_back(str), (char*) lex_string_literals.back().data())
+
+std::vector<std::string> lex_string_literals;
 std::vector<tokenname_content_p> tokenname_content_list;
 std::vector<tokenname_content_p> tokenname_content_list_inner;
+std::vector<Node*> lex_alloc_spaces;
 void end_token_record();
 
 /* end by fuboat */
 
 // #define TOKEN(name) { return SQL_##name; }
 static thread_local std::stringstream strbuf;
-#line 1315 "flex_lexer.cpp"
+#line 1319 "flex_lexer.cpp"
 
-#line 1317 "flex_lexer.cpp"
+#line 1321 "flex_lexer.cpp"
 
 #define INITIAL 0
 #define COMMENT 1
@@ -1598,10 +1602,10 @@ YY_DECL
 		}
 
 	{
-#line 56 "flex.l"
+#line 60 "flex.l"
 
 
-#line 1605 "flex_lexer.cpp"
+#line 1609 "flex_lexer.cpp"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -1656,23 +1660,23 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 58 "flex.l"
+#line 62 "flex.l"
 { TOKEN_VIRTUAL(line_comment); BEGIN(COMMENT); }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 59 "flex.l"
+#line 63 "flex.l"
 { TOKEN_VIRTUAL(line_comment); BEGIN(COMMENT); }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 60 "flex.l"
+#line 64 "flex.l"
 { TOKEN_CONTINUE_LAST(); } /* skipping comment content until a end of line is read */
 	YY_BREAK
 case 4:
 /* rule 4 can match eol */
 YY_RULE_SETUP
-#line 61 "flex.l"
+#line 65 "flex.l"
 { TOKEN_CONTINUE_LAST(); TOKEN_REPLACE_CONTENT_TO_EMPTY(); BEGIN(INITIAL); }
 	YY_BREAK
 /* add by fuboat */
@@ -1680,7 +1684,7 @@ case YY_STATE_EOF(INITIAL):
 case YY_STATE_EOF(COMMENT):
 case YY_STATE_EOF(singlequotedstring):
 case YY_STATE_EOF(C_COMMENT):
-#line 64 "flex.l"
+#line 68 "flex.l"
 {
   end_token_record();
   return 0; 
@@ -1688,1008 +1692,1008 @@ case YY_STATE_EOF(C_COMMENT):
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 69 "flex.l"
+#line 73 "flex.l"
 { TOKEN_VIRTUAL(c_comment); BEGIN(C_COMMENT); }
 	YY_BREAK
 
 case 6:
 YY_RULE_SETUP
-#line 71 "flex.l"
+#line 75 "flex.l"
 { TOKEN_CONTINUE_LAST(); BEGIN(INITIAL); }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 72 "flex.l"
+#line 76 "flex.l"
 { TOKEN_CONTINUE_LAST(); };
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 73 "flex.l"
+#line 77 "flex.l"
 { TOKEN_CONTINUE_LAST(); };
 	YY_BREAK
 case 9:
 /* rule 9 can match eol */
 YY_RULE_SETUP
-#line 74 "flex.l"
+#line 78 "flex.l"
 { TOKEN_CONTINUE_LAST(); };
 	YY_BREAK
 
 /* end by fuboat */
 case 10:
 YY_RULE_SETUP
-#line 78 "flex.l"
+#line 82 "flex.l"
 TOKEN(OP_NOTEQUAL)
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 79 "flex.l"
+#line 83 "flex.l"
 TOKEN(ENABLE)
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 80 "flex.l"
+#line 84 "flex.l"
 TOKEN(SIMPLE)
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 81 "flex.l"
+#line 85 "flex.l"
 TOKEN(TEXT)
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 82 "flex.l"
+#line 86 "flex.l"
 TOKEN(OVER)
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 83 "flex.l"
+#line 87 "flex.l"
 TOKEN(YEAR)
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 84 "flex.l"
+#line 88 "flex.l"
 TOKEN(INSERT_METHOD)
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 85 "flex.l"
+#line 89 "flex.l"
 TOKEN(OP_SEMI)
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 86 "flex.l"
+#line 90 "flex.l"
 TOKEN(BIGINT)
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 87 "flex.l"
+#line 91 "flex.l"
 TOKEN(LIMIT)
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 88 "flex.l"
+#line 92 "flex.l"
 TOKEN(OP_GREATERTHAN)
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 89 "flex.l"
+#line 93 "flex.l"
 TOKEN(WITH)
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 90 "flex.l"
+#line 94 "flex.l"
 TOKEN(ORDER)
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 91 "flex.l"
+#line 95 "flex.l"
 TOKEN(OPTION)
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 92 "flex.l"
+#line 96 "flex.l"
 TOKEN(LAST)
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 93 "flex.l"
+#line 97 "flex.l"
 TOKEN(UNBOUNDED)
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 94 "flex.l"
+#line 98 "flex.l"
 TOKEN(PRECEDING)
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 95 "flex.l"
+#line 99 "flex.l"
 TOKEN(EXCEPT)
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 96 "flex.l"
+#line 100 "flex.l"
 TOKEN(NUMERIC)
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 97 "flex.l"
+#line 101 "flex.l"
 TOKEN(OP_LESSTHAN)
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 98 "flex.l"
+#line 102 "flex.l"
 TOKEN(ACTION)
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 99 "flex.l"
+#line 103 "flex.l"
 TOKEN(BEFORE)
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 100 "flex.l"
+#line 104 "flex.l"
 TOKEN(OP_GREATEREQ)
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
-#line 101 "flex.l"
+#line 105 "flex.l"
 TOKEN(CHECK)
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
-#line 102 "flex.l"
+#line 106 "flex.l"
 TOKEN(COMPACT)
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 103 "flex.l"
+#line 107 "flex.l"
 TOKEN(FULL)
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 104 "flex.l"
+#line 108 "flex.l"
 TOKEN(NATURAL)
 	YY_BREAK
 case 37:
 YY_RULE_SETUP
-#line 105 "flex.l"
+#line 109 "flex.l"
 TOKEN(BINARY)
 	YY_BREAK
 case 38:
 YY_RULE_SETUP
-#line 106 "flex.l"
+#line 110 "flex.l"
 TOKEN(NATIONAL)
 	YY_BREAK
 case 39:
 YY_RULE_SETUP
-#line 107 "flex.l"
+#line 111 "flex.l"
 TOKEN(ENUM)
 	YY_BREAK
 case 40:
 YY_RULE_SETUP
-#line 108 "flex.l"
+#line 112 "flex.l"
 TOKEN(REDUNDANT)
 	YY_BREAK
 case 41:
 YY_RULE_SETUP
-#line 109 "flex.l"
+#line 113 "flex.l"
 TOKEN(OP_ADD)
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 110 "flex.l"
+#line 114 "flex.l"
 TOKEN(CURRENT)
 	YY_BREAK
 case 43:
 YY_RULE_SETUP
-#line 111 "flex.l"
+#line 115 "flex.l"
 TOKEN(MERGE)
 	YY_BREAK
 case 44:
 YY_RULE_SETUP
-#line 112 "flex.l"
+#line 116 "flex.l"
 TOKEN(TRIGGER)
 	YY_BREAK
 case 45:
 YY_RULE_SETUP
-#line 113 "flex.l"
+#line 117 "flex.l"
 TOKEN(COMPRESSED)
 	YY_BREAK
 case 46:
 YY_RULE_SETUP
-#line 114 "flex.l"
+#line 118 "flex.l"
 TOKEN(OP_SUB)
 	YY_BREAK
 case 47:
 YY_RULE_SETUP
-#line 115 "flex.l"
+#line 119 "flex.l"
 TOKEN(FALSE)
 	YY_BREAK
 case 48:
 YY_RULE_SETUP
-#line 116 "flex.l"
+#line 120 "flex.l"
 TOKEN(UNIQUE)
 	YY_BREAK
 case 49:
 YY_RULE_SETUP
-#line 117 "flex.l"
+#line 121 "flex.l"
 TOKEN(WHERE)
 	YY_BREAK
 case 50:
 YY_RULE_SETUP
-#line 118 "flex.l"
+#line 122 "flex.l"
 TOKEN(MINUTE)
 	YY_BREAK
 case 51:
 YY_RULE_SETUP
-#line 119 "flex.l"
+#line 123 "flex.l"
 TOKEN(FIRST)
 	YY_BREAK
 case 52:
 YY_RULE_SETUP
-#line 120 "flex.l"
+#line 124 "flex.l"
 TOKEN(ON)
 	YY_BREAK
 case 53:
 YY_RULE_SETUP
-#line 121 "flex.l"
+#line 125 "flex.l"
 TOKEN(PARTIAL)
 	YY_BREAK
 case 54:
 YY_RULE_SETUP
-#line 122 "flex.l"
+#line 126 "flex.l"
 TOKEN(DOUBLE)
 	YY_BREAK
 case 55:
 YY_RULE_SETUP
-#line 123 "flex.l"
+#line 127 "flex.l"
 TOKEN(AFTER)
 	YY_BREAK
 case 56:
 YY_RULE_SETUP
-#line 124 "flex.l"
+#line 128 "flex.l"
 TOKEN(PRIMARY)
 	YY_BREAK
 case 57:
 YY_RULE_SETUP
-#line 125 "flex.l"
+#line 129 "flex.l"
 TOKEN(MONTH)
 	YY_BREAK
 case 58:
 YY_RULE_SETUP
-#line 126 "flex.l"
+#line 130 "flex.l"
 TOKEN(DEFERRED)
 	YY_BREAK
 case 59:
 YY_RULE_SETUP
-#line 127 "flex.l"
+#line 131 "flex.l"
 TOKEN(VALUES)
 	YY_BREAK
 case 60:
 YY_RULE_SETUP
-#line 128 "flex.l"
+#line 132 "flex.l"
 TOKEN(LONGTEXT)
 	YY_BREAK
 case 61:
 YY_RULE_SETUP
-#line 129 "flex.l"
+#line 133 "flex.l"
 TOKEN(SQL)
 	YY_BREAK
 case 62:
 YY_RULE_SETUP
-#line 130 "flex.l"
+#line 134 "flex.l"
 TOKEN(SHARED)
 	YY_BREAK
 case 63:
 YY_RULE_SETUP
-#line 131 "flex.l"
+#line 135 "flex.l"
 TOKEN(VALIDATION)
 	YY_BREAK
 case 64:
 YY_RULE_SETUP
-#line 132 "flex.l"
+#line 136 "flex.l"
 TOKEN(OR)
 	YY_BREAK
 case 65:
 YY_RULE_SETUP
-#line 133 "flex.l"
+#line 137 "flex.l"
 TOKEN(VIEW)
 	YY_BREAK
 case 66:
 YY_RULE_SETUP
-#line 134 "flex.l"
+#line 138 "flex.l"
 TOKEN(INDEX)
 	YY_BREAK
 case 67:
 YY_RULE_SETUP
-#line 135 "flex.l"
+#line 139 "flex.l"
 TOKEN(GROUP)
 	YY_BREAK
 case 68:
 YY_RULE_SETUP
-#line 136 "flex.l"
+#line 140 "flex.l"
 TOKEN(OP_MUL)
 	YY_BREAK
 case 69:
 YY_RULE_SETUP
-#line 137 "flex.l"
+#line 141 "flex.l"
 TOKEN(INPLACE)
 	YY_BREAK
 case 70:
 YY_RULE_SETUP
-#line 138 "flex.l"
+#line 142 "flex.l"
 TOKEN(FOREIGN)
 	YY_BREAK
 case 71:
 YY_RULE_SETUP
-#line 139 "flex.l"
+#line 143 "flex.l"
 TOKEN(RESTRICT)
 	YY_BREAK
 case 72:
 YY_RULE_SETUP
-#line 140 "flex.l"
+#line 144 "flex.l"
 TOKEN(SPATIAL)
 	YY_BREAK
 case 73:
 YY_RULE_SETUP
-#line 141 "flex.l"
+#line 145 "flex.l"
 TOKEN(FOLLOWING)
 	YY_BREAK
 case 74:
 YY_RULE_SETUP
-#line 142 "flex.l"
+#line 146 "flex.l"
 TOKEN(DEC)
 	YY_BREAK
 case 75:
 YY_RULE_SETUP
-#line 143 "flex.l"
+#line 147 "flex.l"
 TOKEN(SELECT)
 	YY_BREAK
 case 76:
 YY_RULE_SETUP
-#line 144 "flex.l"
+#line 148 "flex.l"
 TOKEN(NONE)
 	YY_BREAK
 case 77:
 YY_RULE_SETUP
-#line 145 "flex.l"
+#line 149 "flex.l"
 TOKEN(DISTINCT)
 	YY_BREAK
 case 78:
 YY_RULE_SETUP
-#line 146 "flex.l"
+#line 150 "flex.l"
 TOKEN(TRUE)
 	YY_BREAK
 case 79:
 YY_RULE_SETUP
-#line 147 "flex.l"
+#line 151 "flex.l"
 TOKEN(DYNAMIC)
 	YY_BREAK
 case 80:
 YY_RULE_SETUP
-#line 148 "flex.l"
+#line 152 "flex.l"
 TOKEN(BY)
 	YY_BREAK
 case 81:
 YY_RULE_SETUP
-#line 149 "flex.l"
+#line 153 "flex.l"
 TOKEN(OP_MOD)
 	YY_BREAK
 case 82:
 YY_RULE_SETUP
-#line 150 "flex.l"
+#line 154 "flex.l"
 TOKEN(INTEGER)
 	YY_BREAK
 case 83:
 YY_RULE_SETUP
-#line 151 "flex.l"
+#line 155 "flex.l"
 TOKEN(SECURITY)
 	YY_BREAK
 case 84:
 YY_RULE_SETUP
-#line 152 "flex.l"
+#line 156 "flex.l"
 TOKEN(IS)
 	YY_BREAK
 case 85:
 YY_RULE_SETUP
-#line 153 "flex.l"
+#line 157 "flex.l"
 TOKEN(DEFINER)
 	YY_BREAK
 case 86:
 YY_RULE_SETUP
-#line 154 "flex.l"
+#line 158 "flex.l"
 TOKEN(ROW)
 	YY_BREAK
 case 87:
 YY_RULE_SETUP
-#line 155 "flex.l"
+#line 159 "flex.l"
 TOKEN(ENFORCED)
 	YY_BREAK
 case 88:
 YY_RULE_SETUP
-#line 156 "flex.l"
+#line 160 "flex.l"
 TOKEN(END)
 	YY_BREAK
 case 89:
 YY_RULE_SETUP
-#line 157 "flex.l"
+#line 161 "flex.l"
 TOKEN(RECURSIVE)
 	YY_BREAK
 case 90:
 YY_RULE_SETUP
-#line 158 "flex.l"
+#line 162 "flex.l"
 TOKEN(FOR)
 	YY_BREAK
 case 91:
 YY_RULE_SETUP
-#line 159 "flex.l"
+#line 163 "flex.l"
 TOKEN(TEMPTABLE)
 	YY_BREAK
 case 92:
 YY_RULE_SETUP
-#line 160 "flex.l"
+#line 164 "flex.l"
 TOKEN(UNION)
 	YY_BREAK
 case 93:
 YY_RULE_SETUP
-#line 161 "flex.l"
+#line 165 "flex.l"
 TOKEN(NULLS)
 	YY_BREAK
 case 94:
 YY_RULE_SETUP
-#line 162 "flex.l"
+#line 166 "flex.l"
 TOKEN(UPDATE)
 	YY_BREAK
 case 95:
 YY_RULE_SETUP
-#line 163 "flex.l"
+#line 167 "flex.l"
 TOKEN(ELSE)
 	YY_BREAK
 case 96:
 YY_RULE_SETUP
-#line 164 "flex.l"
+#line 168 "flex.l"
 TOKEN(RANGE)
 	YY_BREAK
 case 97:
 YY_RULE_SETUP
-#line 165 "flex.l"
+#line 169 "flex.l"
 TOKEN(SET)
 	YY_BREAK
 case 98:
 YY_RULE_SETUP
-#line 166 "flex.l"
+#line 170 "flex.l"
 TOKEN(INVOKER)
 	YY_BREAK
 case 99:
 YY_RULE_SETUP
-#line 167 "flex.l"
+#line 171 "flex.l"
 TOKEN(OFFSET)
 	YY_BREAK
 case 100:
 YY_RULE_SETUP
-#line 168 "flex.l"
+#line 172 "flex.l"
 TOKEN(INDEXED)
 	YY_BREAK
 case 101:
 YY_RULE_SETUP
-#line 169 "flex.l"
+#line 173 "flex.l"
 TOKEN(FORCE)
 	YY_BREAK
 case 102:
 YY_RULE_SETUP
-#line 170 "flex.l"
+#line 174 "flex.l"
 TOKEN(NCHAR)
 	YY_BREAK
 case 103:
 YY_RULE_SETUP
-#line 171 "flex.l"
+#line 175 "flex.l"
 TOKEN(AND)
 	YY_BREAK
 case 104:
 YY_RULE_SETUP
-#line 172 "flex.l"
+#line 176 "flex.l"
 TOKEN(INITIALLY)
 	YY_BREAK
 case 105:
 YY_RULE_SETUP
-#line 173 "flex.l"
+#line 177 "flex.l"
 TOKEN(PRECISION)
 	YY_BREAK
 case 106:
 YY_RULE_SETUP
-#line 174 "flex.l"
+#line 178 "flex.l"
 TOKEN(FILTER)
 	YY_BREAK
 case 107:
 YY_RULE_SETUP
-#line 175 "flex.l"
+#line 179 "flex.l"
 TOKEN(WITHOUT)
 	YY_BREAK
 case 108:
 YY_RULE_SETUP
-#line 176 "flex.l"
+#line 180 "flex.l"
 TOKEN(NOT)
 	YY_BREAK
 case 109:
 YY_RULE_SETUP
-#line 177 "flex.l"
+#line 181 "flex.l"
 TOKEN(DELETE)
 	YY_BREAK
 case 110:
 YY_RULE_SETUP
-#line 178 "flex.l"
+#line 182 "flex.l"
 TOKEN(DEFFERRABLE)
 	YY_BREAK
 case 111:
 YY_RULE_SETUP
-#line 179 "flex.l"
+#line 183 "flex.l"
 TOKEN(REAL)
 	YY_BREAK
 case 112:
 YY_RULE_SETUP
-#line 180 "flex.l"
+#line 184 "flex.l"
 TOKEN(THEN)
 	YY_BREAK
 case 113:
 YY_RULE_SETUP
-#line 181 "flex.l"
+#line 185 "flex.l"
 TOKEN(UNDEFINED)
 	YY_BREAK
 case 114:
 YY_RULE_SETUP
-#line 182 "flex.l"
+#line 186 "flex.l"
 TOKEN(DEFAULT)
 	YY_BREAK
 case 115:
 YY_RULE_SETUP
-#line 183 "flex.l"
+#line 187 "flex.l"
 TOKEN(CROSS)
 	YY_BREAK
 case 116:
 YY_RULE_SETUP
-#line 184 "flex.l"
+#line 188 "flex.l"
 TOKEN(CHAR)
 	YY_BREAK
 case 117:
 YY_RULE_SETUP
-#line 185 "flex.l"
+#line 189 "flex.l"
 TOKEN(REFERENCES)
 	YY_BREAK
 case 118:
 YY_RULE_SETUP
-#line 186 "flex.l"
+#line 190 "flex.l"
 TOKEN(OP_XOR)
 	YY_BREAK
 case 119:
 YY_RULE_SETUP
-#line 187 "flex.l"
+#line 191 "flex.l"
 TOKEN(CASE)
 	YY_BREAK
 case 120:
 YY_RULE_SETUP
-#line 188 "flex.l"
+#line 192 "flex.l"
 TOKEN(FIXED)
 	YY_BREAK
 case 121:
 YY_RULE_SETUP
-#line 189 "flex.l"
+#line 193 "flex.l"
 TOKEN(HOUR)
 	YY_BREAK
 case 122:
 YY_RULE_SETUP
-#line 190 "flex.l"
+#line 194 "flex.l"
 TOKEN(NO)
 	YY_BREAK
 case 123:
 YY_RULE_SETUP
-#line 191 "flex.l"
+#line 195 "flex.l"
 TOKEN(COLUMN)
 	YY_BREAK
 case 124:
 YY_RULE_SETUP
-#line 192 "flex.l"
+#line 196 "flex.l"
 TOKEN(LOCAL)
 	YY_BREAK
 case 125:
 YY_RULE_SETUP
-#line 193 "flex.l"
+#line 197 "flex.l"
 TOKEN(DROP)
 	YY_BREAK
 case 126:
 YY_RULE_SETUP
-#line 194 "flex.l"
+#line 198 "flex.l"
 TOKEN(REPLACE)
 	YY_BREAK
 case 127:
 YY_RULE_SETUP
-#line 195 "flex.l"
+#line 199 "flex.l"
 TOKEN(ASC)
 	YY_BREAK
 case 128:
 YY_RULE_SETUP
-#line 196 "flex.l"
+#line 200 "flex.l"
 TOKEN(OP_COMMA)
 	YY_BREAK
 case 129:
 YY_RULE_SETUP
-#line 197 "flex.l"
+#line 201 "flex.l"
 TOKEN(DISABLE)
 	YY_BREAK
 case 130:
 YY_RULE_SETUP
-#line 198 "flex.l"
+#line 202 "flex.l"
 TOKEN(TABLE)
 	YY_BREAK
 case 131:
 YY_RULE_SETUP
-#line 199 "flex.l"
+#line 203 "flex.l"
 TOKEN(ARRAY)
 	YY_BREAK
 case 132:
 YY_RULE_SETUP
-#line 200 "flex.l"
+#line 204 "flex.l"
 TOKEN(IF)
 	YY_BREAK
 case 133:
 YY_RULE_SETUP
-#line 201 "flex.l"
+#line 205 "flex.l"
 TOKEN(EXTRACT)
 	YY_BREAK
 case 134:
 YY_RULE_SETUP
-#line 202 "flex.l"
+#line 206 "flex.l"
 TOKEN(LEFT)
 	YY_BREAK
 case 135:
 YY_RULE_SETUP
-#line 203 "flex.l"
+#line 207 "flex.l"
 TOKEN(FULLTEXT)
 	YY_BREAK
 case 136:
 YY_RULE_SETUP
-#line 204 "flex.l"
+#line 208 "flex.l"
 TOKEN(HASH)
 	YY_BREAK
 case 137:
 YY_RULE_SETUP
-#line 205 "flex.l"
+#line 209 "flex.l"
 TOKEN(ALGORITHM)
 	YY_BREAK
 case 138:
 YY_RULE_SETUP
-#line 206 "flex.l"
+#line 210 "flex.l"
 TOKEN(LOCK)
 	YY_BREAK
 case 139:
 YY_RULE_SETUP
-#line 207 "flex.l"
+#line 211 "flex.l"
 TOKEN(DECIMAL)
 	YY_BREAK
 case 140:
 YY_RULE_SETUP
-#line 208 "flex.l"
+#line 212 "flex.l"
 TOKEN(PARTITION)
 	YY_BREAK
 case 141:
 YY_RULE_SETUP
-#line 209 "flex.l"
+#line 213 "flex.l"
 TOKEN(CASCADE)
 	YY_BREAK
 case 142:
 YY_RULE_SETUP
-#line 210 "flex.l"
+#line 214 "flex.l"
 TOKEN(ADD)
 	YY_BREAK
 case 143:
 YY_RULE_SETUP
-#line 211 "flex.l"
+#line 215 "flex.l"
 TOKEN(BETWEEN)
 	YY_BREAK
 case 144:
 YY_RULE_SETUP
-#line 212 "flex.l"
+#line 216 "flex.l"
 TOKEN(OP_LESSEQ)
 	YY_BREAK
 case 145:
 YY_RULE_SETUP
-#line 213 "flex.l"
+#line 217 "flex.l"
 TOKEN(MATCH)
 	YY_BREAK
 case 146:
 YY_RULE_SETUP
-#line 214 "flex.l"
+#line 218 "flex.l"
 TOKEN(ALL)
 	YY_BREAK
 case 147:
 YY_RULE_SETUP
-#line 215 "flex.l"
+#line 219 "flex.l"
 TOKEN(ROWS)
 	YY_BREAK
 case 148:
 YY_RULE_SETUP
-#line 216 "flex.l"
+#line 220 "flex.l"
 TOKEN(JOIN)
 	YY_BREAK
 case 149:
 YY_RULE_SETUP
-#line 217 "flex.l"
+#line 221 "flex.l"
 TOKEN(LIKE)
 	YY_BREAK
 case 150:
 YY_RULE_SETUP
-#line 218 "flex.l"
+#line 222 "flex.l"
 TOKEN(OP_RP)
 	YY_BREAK
 case 151:
 YY_RULE_SETUP
-#line 219 "flex.l"
+#line 223 "flex.l"
 TOKEN(IGNORE)
 	YY_BREAK
 case 152:
 YY_RULE_SETUP
-#line 220 "flex.l"
+#line 224 "flex.l"
 TOKEN(INT)
 	YY_BREAK
 case 153:
 YY_RULE_SETUP
-#line 221 "flex.l"
+#line 225 "flex.l"
 TOKEN(MEDIUMTEXT)
 	YY_BREAK
 case 154:
 YY_RULE_SETUP
-#line 222 "flex.l"
+#line 226 "flex.l"
 TOKEN(BOOLEAN)
 	YY_BREAK
 case 155:
 YY_RULE_SETUP
-#line 223 "flex.l"
+#line 227 "flex.l"
 TOKEN(KEY)
 	YY_BREAK
 case 156:
 YY_RULE_SETUP
-#line 224 "flex.l"
+#line 228 "flex.l"
 TOKEN(EACH)
 	YY_BREAK
 case 157:
 YY_RULE_SETUP
-#line 225 "flex.l"
+#line 229 "flex.l"
 TOKEN(USING)
 	YY_BREAK
 case 158:
 YY_RULE_SETUP
-#line 226 "flex.l"
+#line 230 "flex.l"
 TOKEN(RENAME)
 	YY_BREAK
 case 159:
 YY_RULE_SETUP
-#line 227 "flex.l"
+#line 231 "flex.l"
 TOKEN(DO)
 	YY_BREAK
 case 160:
 YY_RULE_SETUP
-#line 228 "flex.l"
+#line 232 "flex.l"
 TOKEN(OP_LP)
 	YY_BREAK
 case 161:
 YY_RULE_SETUP
-#line 229 "flex.l"
+#line 233 "flex.l"
 TOKEN(CHARACTER)
 	YY_BREAK
 case 162:
 YY_RULE_SETUP
-#line 230 "flex.l"
+#line 234 "flex.l"
 TOKEN(UMINUS)
 	YY_BREAK
 case 163:
 YY_RULE_SETUP
-#line 231 "flex.l"
+#line 235 "flex.l"
 TOKEN(CAST)
 	YY_BREAK
 case 164:
 YY_RULE_SETUP
-#line 232 "flex.l"
+#line 236 "flex.l"
 TOKEN(GROUPS)
 	YY_BREAK
 case 165:
 YY_RULE_SETUP
-#line 233 "flex.l"
+#line 237 "flex.l"
 TOKEN(OUTER)
 	YY_BREAK
 case 166:
 YY_RULE_SETUP
-#line 234 "flex.l"
+#line 238 "flex.l"
 TOKEN(NULL)
 	YY_BREAK
 case 167:
 YY_RULE_SETUP
-#line 235 "flex.l"
+#line 239 "flex.l"
 TOKEN(SMALLINT)
 	YY_BREAK
 case 168:
 YY_RULE_SETUP
-#line 236 "flex.l"
+#line 240 "flex.l"
 TOKEN(EXCLUSIVE)
 	YY_BREAK
 case 169:
 YY_RULE_SETUP
-#line 237 "flex.l"
+#line 241 "flex.l"
 TOKEN(TEMPORARY)
 	YY_BREAK
 case 170:
 YY_RULE_SETUP
-#line 238 "flex.l"
+#line 242 "flex.l"
 TOKEN(CONSTRAINT)
 	YY_BREAK
 case 171:
 YY_RULE_SETUP
-#line 239 "flex.l"
+#line 243 "flex.l"
 TOKEN(CREATE)
 	YY_BREAK
 case 172:
 YY_RULE_SETUP
-#line 240 "flex.l"
+#line 244 "flex.l"
 TOKEN(OP_LBRACKET)
 	YY_BREAK
 case 173:
 YY_RULE_SETUP
-#line 241 "flex.l"
+#line 245 "flex.l"
 TOKEN(WHEN)
 	YY_BREAK
 case 174:
 YY_RULE_SETUP
-#line 242 "flex.l"
+#line 246 "flex.l"
 TOKEN(IMMEDIATE)
 	YY_BREAK
 case 175:
 YY_RULE_SETUP
-#line 243 "flex.l"
+#line 247 "flex.l"
 TOKEN(TO)
 	YY_BREAK
 case 176:
 YY_RULE_SETUP
-#line 244 "flex.l"
+#line 248 "flex.l"
 TOKEN(BTREE)
 	YY_BREAK
 case 177:
 YY_RULE_SETUP
-#line 245 "flex.l"
+#line 249 "flex.l"
 TOKEN(DAY)
 	YY_BREAK
 case 178:
 YY_RULE_SETUP
-#line 246 "flex.l"
+#line 250 "flex.l"
 TOKEN(CONFLICT)
 	YY_BREAK
 case 179:
 YY_RULE_SETUP
-#line 247 "flex.l"
+#line 251 "flex.l"
 TOKEN(ROW_FORMAT)
 	YY_BREAK
 case 180:
 YY_RULE_SETUP
-#line 248 "flex.l"
+#line 252 "flex.l"
 TOKEN(OP_RBRACKET)
 	YY_BREAK
 case 181:
 YY_RULE_SETUP
-#line 249 "flex.l"
+#line 253 "flex.l"
 TOKEN(EXISTS)
 	YY_BREAK
 case 182:
 YY_RULE_SETUP
-#line 250 "flex.l"
+#line 254 "flex.l"
 TOKEN(INSERT)
 	YY_BREAK
 case 183:
 YY_RULE_SETUP
-#line 251 "flex.l"
+#line 255 "flex.l"
 TOKEN(KEYS)
 	YY_BREAK
 case 184:
 YY_RULE_SETUP
-#line 252 "flex.l"
+#line 256 "flex.l"
 TOKEN(INTO)
 	YY_BREAK
 case 185:
 YY_RULE_SETUP
-#line 253 "flex.l"
+#line 257 "flex.l"
 TOKEN(OP_DIVIDE)
 	YY_BREAK
 case 186:
 YY_RULE_SETUP
-#line 254 "flex.l"
+#line 258 "flex.l"
 TOKEN(CASCADED)
 	YY_BREAK
 case 187:
 YY_RULE_SETUP
-#line 255 "flex.l"
+#line 259 "flex.l"
 TOKEN(ISNULL)
 	YY_BREAK
 case 188:
 YY_RULE_SETUP
-#line 256 "flex.l"
+#line 260 "flex.l"
 TOKEN(AS)
 	YY_BREAK
 case 189:
 YY_RULE_SETUP
-#line 257 "flex.l"
+#line 261 "flex.l"
 TOKEN(INNER)
 	YY_BREAK
 case 190:
 YY_RULE_SETUP
-#line 258 "flex.l"
+#line 262 "flex.l"
 TOKEN(INTERSECT)
 	YY_BREAK
 case 191:
 YY_RULE_SETUP
-#line 259 "flex.l"
+#line 263 "flex.l"
 TOKEN(IN)
 	YY_BREAK
 case 192:
 YY_RULE_SETUP
-#line 260 "flex.l"
+#line 264 "flex.l"
 TOKEN(OP_EQUAL)
 	YY_BREAK
 case 193:
 YY_RULE_SETUP
-#line 261 "flex.l"
+#line 265 "flex.l"
 TOKEN(VARCHAR)
 	YY_BREAK
 case 194:
 YY_RULE_SETUP
-#line 262 "flex.l"
+#line 266 "flex.l"
 TOKEN(COPY)
 	YY_BREAK
 case 195:
 YY_RULE_SETUP
-#line 263 "flex.l"
+#line 267 "flex.l"
 TOKEN(ALTER)
 	YY_BREAK
 case 196:
 YY_RULE_SETUP
-#line 264 "flex.l"
+#line 268 "flex.l"
 TOKEN(DESC)
 	YY_BREAK
 case 197:
 YY_RULE_SETUP
-#line 265 "flex.l"
+#line 269 "flex.l"
 TOKEN(FROM)
 	YY_BREAK
 case 198:
 YY_RULE_SETUP
-#line 266 "flex.l"
+#line 270 "flex.l"
 TOKEN(TINYTEXT)
 	YY_BREAK
 case 199:
 YY_RULE_SETUP
-#line 267 "flex.l"
+#line 271 "flex.l"
 TOKEN(FLOAT)
 	YY_BREAK
 case 200:
 YY_RULE_SETUP
-#line 268 "flex.l"
+#line 272 "flex.l"
 TOKEN(SECOND)
 	YY_BREAK
 case 201:
 YY_RULE_SETUP
-#line 269 "flex.l"
+#line 273 "flex.l"
 TOKEN(WINDOW)
 	YY_BREAK
 case 202:
 YY_RULE_SETUP
-#line 270 "flex.l"
+#line 274 "flex.l"
 TOKEN(NOTHING)
 	YY_BREAK
 case 203:
 YY_RULE_SETUP
-#line 271 "flex.l"
+#line 275 "flex.l"
 TOKEN(HAVING)
 	YY_BREAK
 case 204:
-#line 274 "flex.l"
+#line 278 "flex.l"
 case 205:
 YY_RULE_SETUP
-#line 274 "flex.l"
+#line 278 "flex.l"
 {
 	yylval->fval = atof(yytext);
 	TOKEN_VIRTUAL(val);
@@ -2698,7 +2702,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 206:
 YY_RULE_SETUP
-#line 280 "flex.l"
+#line 284 "flex.l"
 {
 	yylval->ival = atol(yytext);
 	TOKEN_VIRTUAL(val);
@@ -2707,26 +2711,26 @@ YY_RULE_SETUP
 	YY_BREAK
 case 207:
 YY_RULE_SETUP
-#line 286 "flex.l"
+#line 290 "flex.l"
 {
 	std::string s(yytext);
-	yylval->sval = strdup(s.substr(1, s.size()-1).c_str());
+	yylval->sval = TOKEN_STRDUP(s.substr(1, s.size()-1).c_str());
 	TOKEN_VIRTUAL(double_quote_string_literal);
 	return SQL_STRINGLITERAL;
 	}
 	YY_BREAK
 case 208:
 YY_RULE_SETUP
-#line 293 "flex.l"
+#line 297 "flex.l"
 {
-	yylval->sval = strdup(yytext);
+	yylval->sval = TOKEN_STRDUP(yytext);
 	TOKEN_VIRTUAL(identifier);
 	return SQL_IDENTIFIER;
 	}
 	YY_BREAK
 case 209:
 YY_RULE_SETUP
-#line 299 "flex.l"
+#line 303 "flex.l"
 {
 	TOKEN_VIRTUAL(single_quote_string_literal);
 	BEGIN singlequotedstring; strbuf = std::stringstream{}; strbuf << '\'';
@@ -2734,7 +2738,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 210:
 YY_RULE_SETUP
-#line 304 "flex.l"
+#line 308 "flex.l"
 {
 	TOKEN_CONTINUE_LAST();
 	strbuf << '\'';
@@ -2743,7 +2747,7 @@ YY_RULE_SETUP
 case 211:
 /* rule 211 can match eol */
 YY_RULE_SETUP
-#line 309 "flex.l"
+#line 313 "flex.l"
 {
 	TOKEN_CONTINUE_LAST();
 	strbuf << yytext;
@@ -2751,12 +2755,12 @@ YY_RULE_SETUP
 	YY_BREAK
 case 212:
 YY_RULE_SETUP
-#line 314 "flex.l"
+#line 318 "flex.l"
 {
 	TOKEN_CONTINUE_LAST();
 	BEGIN 0; 
 	strbuf << '\'';
-	yylval->sval = strdup(strbuf.str().c_str());
+	yylval->sval = TOKEN_STRDUP(strbuf.str().c_str());
 	return SQL_STRINGLITERAL;
 	}
 	YY_BREAK
@@ -2766,14 +2770,14 @@ YY_RULE_SETUP
 case 213:
 /* rule 213 can match eol */
 YY_RULE_SETUP
-#line 326 "flex.l"
+#line 330 "flex.l"
 {
 	TOKEN_VIRTUAL(whitespace);
 	}
 	YY_BREAK
 case 214:
 YY_RULE_SETUP
-#line 330 "flex.l"
+#line 334 "flex.l"
 {
     TOKEN_VIRTUAL(others);
     /*fprintf(stdout, "[SQL-Lexer-Error] Unknown Character: %c\n", yytext[0]); */
@@ -2781,10 +2785,10 @@ YY_RULE_SETUP
 	YY_BREAK
 case 215:
 YY_RULE_SETUP
-#line 335 "flex.l"
+#line 339 "flex.l"
 ECHO;
 	YY_BREAK
-#line 2788 "flex_lexer.cpp"
+#line 2792 "flex_lexer.cpp"
 
 	case YY_END_OF_BUFFER:
 		{
@@ -3938,7 +3942,7 @@ void yyfree (void * ptr , yyscan_t yyscanner)
 
 #define YYTABLES_NAME "yytables"
 
-#line 335 "flex.l"
+#line 339 "flex.l"
 
 
 void end_token_record() {

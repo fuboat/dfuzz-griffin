@@ -40,7 +40,20 @@ int gen_int() { return 1; }
 
 typedef unsigned long uint64_t;
 
+extern std::vector<std::string> lex_string_literals;  // need to release manually (e.g. lex_string_literals.clear()).
+
+void lexyacc_delete() {
+  lex_string_literals.clear();
+  for (auto ptr : lex_alloc_spaces) {
+    delete ptr;
+  }
+  lex_alloc_spaces.clear();
+}
+
 Program *parser(string sql) {
+    
+  lexyacc_delete();
+
   yyscan_t scanner;
   YY_BUFFER_STATE state;
   Program *p = new Program();

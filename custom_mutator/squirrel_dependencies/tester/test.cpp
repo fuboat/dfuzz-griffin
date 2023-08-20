@@ -153,6 +153,8 @@ void usage() {
               << std::endl;
 }
 
+void lexyacc_delete();
+
 int main(int argc, char ** argv) {
     if (argc < 2) {
         usage();
@@ -167,6 +169,8 @@ int main(int argc, char ** argv) {
         usage();
         return 1;
     }
+
+    lexyacc_delete();
 
     return 0;
 }

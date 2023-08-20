@@ -23,4 +23,9 @@ bool compareStringTokens(std::string const & a, std::string const & b);
 */
 IR* sql2IR(std::string const & testcase);
 std::string sql2IR2sql(std::string const & testcase);
+void split_statements_smart(std::string const& stmts,
+                            std::vector<std::string>& result,
+                            int max_semicolon_count = 10);
+void split_statements_simple(const string& stmts, vector<string>& result,
+                             char split_char = ';');
 }  // namespace SquirrelAdaptor

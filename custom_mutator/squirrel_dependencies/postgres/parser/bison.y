@@ -347,15 +347,15 @@ int yyerror(YYLTYPE* llocp, Program * result, yyscan_t scanner, const char *msg)
 %nonassoc  JOIN
 %nonassoc  ON
 
-%destructor{
-	free( ($$) );
-}  <sval>
+// %destructor{
+// 	free( ($$) );
+// }  <sval>
 
-%destructor{
-	 
-}  <fval> <ival>
+// %destructor{
+// 	 
+// }  <fval> <ival>
 
-%destructor { if($$!=NULL)$$->deep_delete(); } <*>
+// %destructor { if($$!=NULL)$$->deep_delete(); } <*>
 
 %%
 program:
@@ -2714,7 +2714,7 @@ string_literal:
 	STRINGLITERAL  {
 		$$ = new StringLiteral();
 		$$->string_val_ = $1;
-		free($1);
+		// free($1);
 		
 	}
   ;
@@ -2814,7 +2814,7 @@ identifier:
 	IDENTIFIER  {
 		$$ = new Identifier();
 		$$->string_val_ = $1;
-		free($1);
+		// free($1);
 		
 	}
   ;
@@ -3186,3 +3186,13 @@ table_constraint:
   ;
 
 %%
+
+// int ff_parse_bridge (Program* result, yyscan_t scanner) {
+// 	return ff_parse(result, scanner);
+// }
+
+// } // namespace MyNamespace
+
+// int ff_parse (Program* result, yyscan_t scanner) {
+// 	return ff_parse_bridge(result, scanner);
+// }

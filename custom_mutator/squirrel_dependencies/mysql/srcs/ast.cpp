@@ -135,8 +135,9 @@ IR *Program::translate(vector<IR *> &v_ir_collector) {
 }
 
 void Program::deep_delete() {
-  SAFEDELETE(stmtlist_);
-  delete this;
+  /* Modified by fuboat */
+  // SAFEDELETE(stmtlist_);
+  // delete this;
 };
 
 void Program::generate() {

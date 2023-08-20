@@ -496,47 +496,47 @@ int yyerror(YYLTYPE* llocp, Program * result, yyscan_t scanner, const char *msg)
 /*********************************
  ** Destructor symbols
  *********************************/
-%destructor { } <fval> <ival> /*<uval> <bval> */<program_t>
-%destructor { free( ($$) ); } <sval>
-/*
-%destructor {
-    cout << "try to delete column_name_t" << endl;
-    if($$ != NULL){
-        if($$->identifier1_) delete $$->identifier1_;
-        if($$->identifier2_) delete $$->identifier2_;
-    }
-    delete $$;
-} column_name
+// %destructor { } <fval> <ival> /*<uval> <bval> */<program_t>
+// %destructor { free( ($$) ); } <sval>
+// /*
+// %destructor {
+//     cout << "try to delete column_name_t" << endl;
+//     if($$ != NULL){
+//         if($$->identifier1_) delete $$->identifier1_;
+//         if($$->identifier2_) delete $$->identifier2_;
+//     }
+//     delete $$;
+// } column_name
 
-%destructor{
-    cout << "try to delete table_name_t" << endl;
-    if($$ != NULL){
-        delete($$->table_name_);
-        delete($$->database_name_);
-    }
-    delete $$;
-}  table_name
+// %destructor{
+//     cout << "try to delete table_name_t" << endl;
+//     if($$ != NULL){
+//         delete($$->table_name_);
+//         delete($$->database_name_);
+//     }
+//     delete $$;
+// }  table_name
 
 
-%destructor{
-    cout << "FUCK here" << endl;
-    if($$ != NULL){
-        delete($$->id_);
-    }
-    delete $$;
-} <hint_t> <with_description_t> <prepare_statement_t> <execute_statement_t> <column_def_t> <drop_statement_t> <update_clause_t> <function_expr_t> <table_alias_t> <alias_t>
+// %destructor{
+//     cout << "FUCK here" << endl;
+//     if($$ != NULL){
+//         delete($$->id_);
+//     }
+//     delete $$;
+// } <hint_t> <with_description_t> <prepare_statement_t> <execute_statement_t> <column_def_t> <drop_statement_t> <update_clause_t> <function_expr_t> <table_alias_t> <alias_t>
 
-%destructor{
-    cout << "FUCK me" << endl;
-    if($$ != NULL){
-        for(auto &i: $$->v_expr_list_){
-            delete(i);
-        }
-        delete($$);
-    }
-} <expr_list_t>
-*/
-%destructor { if($$!=NULL)$$->deep_delete(); } <*> 
+// %destructor{
+//     cout << "FUCK me" << endl;
+//     if($$ != NULL){
+//         for(auto &i: $$->v_expr_list_){
+//             delete(i);
+//         }
+//         delete($$);
+//     }
+// } <expr_list_t>
+// */
+// %destructor { if($$!=NULL)$$->deep_delete(); } <*> 
 
 /******************************
  ** Token Precedence and Associativity
@@ -668,7 +668,7 @@ savepoint_name:
         IDENTIFIER {
             $$ = new SavepointName();
             $$->id_ = new Identifier($1, id_savepoint_name);
-            free($1);
+            /*free($1)*/;
         }
     ;
 
@@ -745,7 +745,7 @@ pragma_value:
     error pragma_value { $$ = $2;  } |
         num_literal {$$ = new PragmaValue(); $$->sub_type_ = CASE0; $$->num_literal_ = $1;}
     |   string_literal {$$ = new PragmaValue(); $$->sub_type_ = CASE1; $$->string_literal_ = $1;}
-    |   IDENTIFIER {$$ = new PragmaValue(); $$->sub_type_ = CASE2; $$->id_ = new Identifier($1, id_pragma_value); free($1);}
+    |   IDENTIFIER {$$ = new PragmaValue(); $$->sub_type_ = CASE2; $$->id_ = new Identifier($1, id_pragma_value); /*free($1)*/;}
     |   ON {$$ = new PragmaValue(); $$->sub_type_ = CASE2; $$->id_ = new Identifier("ON", id_pragma_value); }
     |   DELETE {$$ = new PragmaValue(); $$->sub_type_ = CASE2; $$->id_ = new Identifier("DELETE", id_pragma_value); }
     |   DEFAULT {$$ = new PragmaValue(); $$->sub_type_ = CASE2; $$->id_ = new Identifier("DEFAULT", id_pragma_value); }
@@ -754,13 +754,13 @@ pragma_value:
 schema_name:
     error schema_name { $$ = $2;  } |
         IDENTIFIER {
-            $$ = new SchemaName(); $$->id_ = new Identifier($1, id_schema_name); free($1);
+            $$ = new SchemaName(); $$->id_ = new Identifier($1, id_schema_name); /*free($1)*/;
             }
     ;
     
 pragma_name:
     error pragma_name { $$ = $2;  } |
-        IDENTIFIER {$$ = new PragmaName(); $$->id_ = new Identifier($1, id_pragma_name); free($1);}
+        IDENTIFIER {$$ = new PragmaName(); $$->id_ = new Identifier($1, id_pragma_name); /*free($1)*/;}
     ;
 
 
@@ -1014,7 +1014,7 @@ collation_name:
         IDENTIFIER {
             $$ = new CollationName(); 
             $$->id_ = new Identifier($1, id_collation_name); 
-            free($1);
+            /*free($1)*/;
         }
 ;
 
@@ -1048,14 +1048,14 @@ hint:
             $$ = new Hint();
             $$->sub_type_ = CASE1;
             $$->id_ = new Identifier($1);
-            free($1);
+            /*free($1)*/;
         }
     | IDENTIFIER '(' literal_list ')' {
             $$ = new Hint();
             $$->sub_type_ = CASE0;
             $$->id_ = new Identifier($1);
             $$->literal_list_ = $3;
-            free($1);
+            /*free($1)*/;
         }
     ;
 
@@ -1069,7 +1069,7 @@ prepare_statement:
             $$ = new PrepareStatement();
             $$->id_ = new Identifier($2);
             $$->prep_target_que_ = $4;
-            free($2);
+            /*free($2)*/;
         }
     ;
 
@@ -1078,7 +1078,7 @@ prepare_target_query:
         {
             $$ = new PrepareTargetQuery();
             $$->prep_target_que_ = "'" + string($1) + "'";
-            free($1);
+            /*free($1)*/;
         }
     ;
 
@@ -1088,14 +1088,14 @@ execute_statement:
             $$ = new ExecuteStatement();
             $$->sub_type_ = CASE0;
             $$->id_ = new Identifier($2);
-            free($2);
+            /*free($2)*/;
         }
     |   EXECUTE IDENTIFIER '(' opt_literal_list ')' {
             $$ = new ExecuteStatement();
             $$->sub_type_ = CASE1;
             $$->id_ = new Identifier($2);
             $$->opt_literal_list_ = $4;
-            free($2);
+            /*free($2)*/;
         }
     ;
 
@@ -1123,7 +1123,7 @@ file_path:
         string_literal { 
             $$ = new FilePath();
             $$->str_val_ = $1->str_val_;
-            delete($1);
+            /*delete($1);*/
          }
     ;
 
@@ -1319,10 +1319,10 @@ table_constraint_with_name_or_not:
     ;
 
 table_constraint:
-	PRIMARY KEY '(' ident_commalist ')' { $4->deep_delete(); /* TODO */ }
+	PRIMARY KEY '(' ident_commalist ')' { /*$4->deep_delete();*/ /* TODO */ }
     | CHECK '(' expr ')' { /* TODO */ }
     | CHECK '(' function_expr ')' { /* TODO */ }
-    | FOREIGN KEY '(' ident_commalist ')' REFERENCES table_name opt_foreign_key_constraint { $4->deep_delete(); /*TODO*/ }
+    | FOREIGN KEY '(' ident_commalist ')' REFERENCES table_name opt_foreign_key_constraint { /*$4->deep_delete();*/ /*TODO*/ }
     | UNIQUE '(' ident_with_order_or_not_commalist ')' { /* TODO */ };
 
 ident_with_order_or_not_commalist:
@@ -1345,8 +1345,8 @@ opt_unique:
 
 index_name:
     error index_name { $$ = $2;  } |
-        IDENTIFIER {$$ = new IndexName(); $$->id_ = new Identifier($1, id_index_name); free($1);}
-        | IDENTIFIER '.' IDENTIFIER {$$ = new IndexName(); $$->id_ = new Identifier($3, id_index_name); free($3);}
+        IDENTIFIER {$$ = new IndexName(); $$->id_ = new Identifier($1, id_index_name); /*free($1)*/;}
+        | IDENTIFIER '.' IDENTIFIER {$$ = new IndexName(); $$->id_ = new Identifier($3, id_index_name); /*free($3)*/;}
     ;
 
 trigger_declare:
@@ -1372,7 +1372,7 @@ opt_tmp:
 
 trigger_name:
     error trigger_name { $$ = $2;  } |
-        IDENTIFIER {$$ = new TriggerName(); $$->id_ = new Identifier($1, id_trigger_name); free($1);}
+        IDENTIFIER {$$ = new TriggerName(); $$->id_ = new Identifier($1, id_trigger_name); /*free($1)*/;}
     ;
 
 opt_trigger_time:
@@ -1424,7 +1424,7 @@ trigger_cmd:
 
 module_name:
     error module_name { $$ = $2;  } |
-        IDENTIFIER {$$ = new ModuleName(); $$->id_ = new Identifier($1); free($1);}
+        IDENTIFIER {$$ = new ModuleName(); $$->id_ = new Identifier($1); /*free($1)*/;}
     ;
    
 
@@ -1453,7 +1453,7 @@ column_def:
 			$$->id_ = new Identifier($1, id_create_column_name);
             $$->column_type_ = $2;
             $$->opt_column_arglist_ = $3;
-            free($1); 
+            /*free($1)*/; 
         }
         | ROWID column_type opt_column_arglist {
             $$ = new ColumnDef();
@@ -1585,7 +1585,7 @@ drop_statement:
             $$ = new DropStatement();
             $$->sub_type_ = CASE2;
             $$->id_ = new Identifier($3);
-            free($3);
+            /*free($3)*/;
         }
     |  DROP TRIGGER opt_exists schema_name '.' trigger_name{
             $$ = new DropStatement();
@@ -1740,7 +1740,7 @@ update_clause:
             $$ = new UpdateClause();
             $$->id_ = new Identifier($1, id_column_name);
             $$->expr_ = $3;
-            free($1);
+            /*free($1)*/;
         }
     ;
 
@@ -1869,7 +1869,7 @@ windowdefn_list:
 
 windowdefn:
     error windowdefn { $$ = $2;  } |
-        IDENTIFIER AS '(' window ')' {$$ = new WindowDefn(); $$->id_ = new Identifier($1); $$->window_ = $4; free($1);}
+        IDENTIFIER AS '(' window ')' {$$ = new WindowDefn(); $$->id_ = new Identifier($1); $$->window_ = $4; /*free($1)*/;}
     ;
 
 window:
@@ -1893,7 +1893,7 @@ window:
 
 opt_base_window_name:
     error opt_base_window_name { $$ = $2;  } |
-        IDENTIFIER {$$ = new OptBaseWindowName(); $$->sub_type_ = CASE0; $$->id_ = new Identifier($1); free($1);}
+        IDENTIFIER {$$ = new OptBaseWindowName(); $$->sub_type_ = CASE0; $$->id_ = new Identifier($1); /*free($1)*/;}
     | /* empty */ {$$ = new OptBaseWindowName(); $$->sub_type_ = CASE1;}
     ;
 
@@ -2010,7 +2010,7 @@ opt_having:
     
 opt_order:
     error opt_order { $$ = $2;  } |
-        ORDER BY order_list opt_collate { $$ = new OptOrder(); $$->sub_type_ = CASE0; $$->order_list_ = $3; $4->deep_delete(); }
+        ORDER BY order_list opt_collate { $$ = new OptOrder(); $$->sub_type_ = CASE0; $$->order_list_ = $3; /*$4->deep_delete();*/ }
     |   /* empty */ {  $$ = new OptOrder(); $$->sub_type_ = CASE1;}
     ;
 
@@ -2249,7 +2249,7 @@ function_expr:
                    $$->id_ = new Identifier($1); 
                    $$->opt_filter_clause_ = $4;
                    $$->opt_over_clause_ = $5;
-                   free($1);
+                   /*free($1)*/;
                    }
        |       IDENTIFIER '(' opt_distinct expr_list ')' opt_filter_clause opt_over_clause{ 
                    $$ = new FunctionExpr(); 
@@ -2259,7 +2259,7 @@ function_expr:
                    $$->expr_list_ = $4;
                    $$->opt_filter_clause_ = $6;
                    $$->opt_over_clause_ = $7;
-                   free($1);
+                   /*free($1)*/;
                    }
        ;
 
@@ -2270,7 +2270,7 @@ opt_over_clause:
         $$ = new OptOverClause(); 
         $$->sub_type_ = CASE1; 
         $$->id_ = new Identifier($2, id_window_name);
-        free($2);
+        /*free($2)*/;
     }
     | /* emtpy */ {$$ = new OptOverClause(); $$->sub_type_ = CASE2;}
     ;
@@ -2319,10 +2319,10 @@ between_expr:
 
 column_name:
     error column_name { $$ = $2;  } |
-        IDENTIFIER { $$ = new ColumnName(); $$->sub_type_=CASE0; $$->identifier1_=new Identifier($1, id_column_name); free($1);}
-    |   IDENTIFIER '.' IDENTIFIER { $$ = new ColumnName(); $$->sub_type_=CASE1; $$->identifier1_=new Identifier($1, id_table_name); $$->identifier2_=new Identifier($3, id_column_name); free($1); free($3);}
+        IDENTIFIER { $$ = new ColumnName(); $$->sub_type_=CASE0; $$->identifier1_=new Identifier($1, id_column_name); /*free($1)*/;}
+    |   IDENTIFIER '.' IDENTIFIER { $$ = new ColumnName(); $$->sub_type_=CASE1; $$->identifier1_=new Identifier($1, id_table_name); $$->identifier2_=new Identifier($3, id_column_name); /*free($1)*/; /*free($3)*/;}
     |   '*' { $$ = new ColumnName(); $$->sub_type_=CASE2; }
-    |   IDENTIFIER '.' '*' { $$ = new ColumnName(); $$->sub_type_=CASE3; $$->identifier1_=new Identifier($1, id_table_name); free($1);}
+    |   IDENTIFIER '.' '*' { $$ = new ColumnName(); $$->sub_type_=CASE3; $$->identifier1_=new Identifier($1, id_table_name); /*free($1)*/;}
     ;
 
 literal:
@@ -2336,7 +2336,7 @@ literal:
 
 string_literal:
     error string_literal { $$ = $2;  } |
-        STRING { $$ = new StringLiteral(); $$->str_val_ = $1; free($1);}
+        STRING { $$ = new StringLiteral(); $$->str_val_ = $1; /*free($1)*/;}
     ;
 
 bool_literal:
@@ -2442,15 +2442,15 @@ join_op:
             $$->sub_type_ = CASE3; 
             $$->id1_ = new Identifier($2, id_top_table_name); 
             $$->join_kw_ = $1; 
-            free($2);}
+            /*free($2)*/;}
     |   join_kw IDENTIFIER IDENTIFIER JOIN {
             $$ = new JoinOp(); 
             $$->sub_type_ = CASE4; 
             $$->id1_ = new Identifier($2);
             $$->id2_ = new Identifier($3);
             $$->join_kw_ = $1;
-            free($2);
-            free($3);
+            /*free($2)*/;
+            /*free($3)*/;
         }
     ;
     
@@ -2484,20 +2484,20 @@ table_ref_name_no_alias:
     ;
 table_name:
     error table_name { $$ = $2;  } |
-        IDENTIFIER                { $$ = new TableName(); $$->sub_type_ = CASE0; $$->table_name_ = new Identifier($1, id_table_name); $$->database_name_ = NULL; free($1);}
+        IDENTIFIER                { $$ = new TableName(); $$->sub_type_ = CASE0; $$->table_name_ = new Identifier($1, id_table_name); $$->database_name_ = NULL; /*free($1)*/;}
     |   IDENTIFIER '.' IDENTIFIER { 
 			$$ = new TableName(); 
 			$$->sub_type_ = CASE1; 
 			$$->database_name_ = new Identifier($1,id_database_name); 
 			$$->table_name_ = new Identifier($3, id_table_name);
-            free($1);
-            free($3);
+            /*free($1)*/;
+            /*free($3)*/;
 		}
     ;
 
 alias:
     error alias { $$ = $2;  } |
-        AS IDENTIFIER { $$ = new Alias(); $$->sub_type_ = CASE0; $$->id_ = new Identifier($2); free($2); }
+        AS IDENTIFIER { $$ = new Alias(); $$->sub_type_ = CASE0; $$->id_ = new Identifier($2); /*free($2)*/; }
     ;
 
 
@@ -2540,7 +2540,7 @@ with_description:
             $$ = new WithDescription();
             $$->id_ = new Identifier($1);
             $$->select_with_paren_ = $3;
-            free($1);
+            /*free($1)*/;
         }
     ;
 
@@ -2584,8 +2584,8 @@ opt_semicolon:
 
 ident_commalist:
     error ident_commalist { $$ = $2;  } |
-        IDENTIFIER { $$ = new IdentCommaList(); $$->v_iden_comma_list_.push_back(new Identifier($1)); free($1);}
-    |   ident_commalist ',' IDENTIFIER { $1->v_iden_comma_list_.push_back(new Identifier($3)); $$ = $1; free($3);}
+        IDENTIFIER { $$ = new IdentCommaList(); $$->v_iden_comma_list_.push_back(new Identifier($1)); /*free($1)*/;}
+    |   ident_commalist ',' IDENTIFIER { $1->v_iden_comma_list_.push_back(new Identifier($3)); $$ = $1; /*free($3)*/;}
     ;
 
 %%

@@ -1616,9 +1616,10 @@ void OptString::deep_delete(){
 
 
 void Program::deep_delete(){
-	SAFEDELETE(statement_list_);
-	SAFEDELETE(opt_semicolon_);
-	delete this;
+    /* Modified by fuboat */
+	// SAFEDELETE(statement_list_);
+	// SAFEDELETE(opt_semicolon_);
+	// delete this;
 }
 
 

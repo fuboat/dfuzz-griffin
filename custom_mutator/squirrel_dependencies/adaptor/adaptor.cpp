@@ -142,17 +142,17 @@ tokenname_content_list_t lex_string(std::string const &content) {
     ff_lex_init(&scanner);
     buffer = ff__scan_string(content.c_str(), scanner);
     while ((lex_ret = ff_lex(&yylval, &yylloc, scanner)) != 0) {
-#if defined(SQUIRREL_SQLITE)
-        if (lex_ret == SQL_IDENTIFIER || lex_ret == SQL_STRING) {
-            free(yylval.sval);
-            yylval.sval = NULL;
-        }
-#elif (defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES))
-        if (lex_ret == SQL_IDENTIFIER || lex_ret == SQL_STRINGLITERAL) {
-            free(yylval.sval);
-            yylval.sval = NULL;
-        }
-#endif
+// #if defined(SQUIRREL_SQLITE)
+//         if (lex_ret == SQL_IDENTIFIER || lex_ret == SQL_STRING) {
+//             free(yylval.sval);
+//             yylval.sval = NULL;
+//         }
+// #elif (defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES))
+//         if (lex_ret == SQL_IDENTIFIER || lex_ret == SQL_STRINGLITERAL) {
+//             free(yylval.sval);
+//             yylval.sval = NULL;
+//         }
+// #endif
     }
     ff__delete_buffer(buffer, scanner);
     ff_lex_destroy(scanner);
@@ -618,4 +618,122 @@ std::string sql2IR2sql(std::string const &testcase) {
         return "";
     }
 }
+
+int count_sub_str(const std::string & S, const std::string & T) {
+
+  size_t p = 0;
+  int ret = 0;
+
+  while (true)
+  {
+    p = S.find(T, p);
+
+    if (p != string::npos) {
+      ++ ret;
+      p += T.size();
+    } else {
+      break;
+    }
+  }
+  
+  return ret;
+}
+
+string all_to_upper(string stmt) {
+  for (auto & c : stmt) c = toupper(c);
+  return stmt;
+}
+
+string all_to_lower(string stmt) {
+  for (auto & c : stmt) c = tolower(c);
+  return stmt;
+}
+
+void split_statements_smart_v0(string const & stmts, vector<string> & result, int max_semicolon_count) {
+
+  // first step: split by ';'
+
+  vector<string> stmt_by_semi;
+
+  split_statements_simple(stmts, stmt_by_semi);
+
+  // second step: pair END; for each BEGIN (no semicolon).
+
+  for (int i = 0; i < (int) stmt_by_semi.size(); ++ i) {
+
+    string stmt_to_insert;
+
+    int c_begin = 0, c_end = 0, j, pair_success = 0;
+    for (j = i; j < (int) stmt_by_semi.size() && j < i + max_semicolon_count; ++ j) {
+      c_begin += count_sub_str(all_to_upper(stmt_by_semi[j]), "BEGIN");
+      c_end += count_sub_str(all_to_upper(stmt_by_semi[j]), "END;");
+      stmt_to_insert.append(stmt_by_semi[j]);
+
+      if (c_begin <= c_end) {
+        i = j;
+        pair_success = 1;
+        break;
+      }
+    }
+
+    if (!pair_success) {
+      stmt_to_insert = stmt_by_semi[i];
+    }
+
+    result.push_back(stmt_to_insert);
+  }
+
+}
+
+
+void split_statements_smart(string const & stmts, vector<string> & result, int max_semicolon_count) {
+
+  // zero step: split by '\0'?
+
+  vector<std::string> stmts_by_zero;
+
+  split_statements_simple(stmts, stmts_by_zero, '\0');
+
+  if (stmts_by_zero.size() > 1) {
+    result.clear();
+
+    for (auto & stmt : stmts_by_zero) {
+
+      if (stmt.size() == 0) continue;
+      if (stmt.size() == 1 && stmt.back() == '\0') continue;
+
+      result.push_back(std::move(stmt));
+      result.back().pop_back();
+    }
+  } else {
+    // otherwise: split by ';'.
+
+    split_statements_smart_v0(stmts, result, max_semicolon_count);
+  }
+}
+
+void split_statements_simple(const char * begin, const char * end, vector<string> & result, char split_char) {
+
+  if (begin == end) {
+    // empty stmts.
+    
+    return ;
+  }
+  
+  const char * last_p = begin;
+
+  for (const char * it = begin; it < end; ++ it) {
+    if (*it == split_char) {
+      result.push_back(string(last_p, it + 1));
+      last_p = it + 1;
+    }
+  }
+
+  result.push_back(string(last_p, end));
+}
+
+void split_statements_simple(const string & stmts, vector<string> & result, char split_char) {
+  return split_statements_simple(stmts.data(), stmts.data() + stmts.size(), result, split_char);
+}
+
 }  // namespace SquirrelAdaptor

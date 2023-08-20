@@ -3253,1021 +3253,7 @@ yydestruct (const char *yymsg, int yytype, YYSTYPE *yyvaluep, YYLTYPE *yylocatio
   YY_SYMBOL_PRINT (yymsg, yytype, yyvaluep, yylocationp);
 
   YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
-  switch (yytype)
-    {
-    case 197: /* INTLITERAL  */
-#line 417 "bison.y"
-           {
-	 
-}
-#line 3264 "bison_parser.cpp"
-        break;
-
-    case 198: /* FLOATLITERAL  */
-#line 417 "bison.y"
-           {
-	 
-}
-#line 3272 "bison_parser.cpp"
-        break;
-
-    case 199: /* IDENTIFIER  */
-#line 413 "bison.y"
-           {
-	free( (((*yyvaluep).sval)) );
-}
-#line 3280 "bison_parser.cpp"
-        break;
-
-    case 200: /* STRINGLITERAL  */
-#line 413 "bison.y"
-           {
-	free( (((*yyvaluep).sval)) );
-}
-#line 3288 "bison_parser.cpp"
-        break;
-
-    case 202: /* program  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).program_t)!=NULL)((*yyvaluep).program_t)->deep_delete(); }
-#line 3294 "bison_parser.cpp"
-        break;
-
-    case 203: /* stmtlist  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).stmtlist_t)!=NULL)((*yyvaluep).stmtlist_t)->deep_delete(); }
-#line 3300 "bison_parser.cpp"
-        break;
-
-    case 204: /* stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).stmt_t)!=NULL)((*yyvaluep).stmt_t)->deep_delete(); }
-#line 3306 "bison_parser.cpp"
-        break;
-
-    case 205: /* create_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).create_stmt_t)!=NULL)((*yyvaluep).create_stmt_t)->deep_delete(); }
-#line 3312 "bison_parser.cpp"
-        break;
-
-    case 206: /* drop_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).drop_stmt_t)!=NULL)((*yyvaluep).drop_stmt_t)->deep_delete(); }
-#line 3318 "bison_parser.cpp"
-        break;
-
-    case 207: /* alter_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).alter_stmt_t)!=NULL)((*yyvaluep).alter_stmt_t)->deep_delete(); }
-#line 3324 "bison_parser.cpp"
-        break;
-
-    case 208: /* select_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).select_stmt_t)!=NULL)((*yyvaluep).select_stmt_t)->deep_delete(); }
-#line 3330 "bison_parser.cpp"
-        break;
-
-    case 209: /* select_with_parens  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).select_with_parens_t)!=NULL)((*yyvaluep).select_with_parens_t)->deep_delete(); }
-#line 3336 "bison_parser.cpp"
-        break;
-
-    case 210: /* select_no_parens  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).select_no_parens_t)!=NULL)((*yyvaluep).select_no_parens_t)->deep_delete(); }
-#line 3342 "bison_parser.cpp"
-        break;
-
-    case 211: /* select_clause_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).select_clause_list_t)!=NULL)((*yyvaluep).select_clause_list_t)->deep_delete(); }
-#line 3348 "bison_parser.cpp"
-        break;
-
-    case 212: /* select_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).select_clause_t)!=NULL)((*yyvaluep).select_clause_t)->deep_delete(); }
-#line 3354 "bison_parser.cpp"
-        break;
-
-    case 213: /* combine_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).combine_clause_t)!=NULL)((*yyvaluep).combine_clause_t)->deep_delete(); }
-#line 3360 "bison_parser.cpp"
-        break;
-
-    case 214: /* opt_from_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_from_clause_t)!=NULL)((*yyvaluep).opt_from_clause_t)->deep_delete(); }
-#line 3366 "bison_parser.cpp"
-        break;
-
-    case 215: /* select_target  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).select_target_t)!=NULL)((*yyvaluep).select_target_t)->deep_delete(); }
-#line 3372 "bison_parser.cpp"
-        break;
-
-    case 216: /* opt_window_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_window_clause_t)!=NULL)((*yyvaluep).opt_window_clause_t)->deep_delete(); }
-#line 3378 "bison_parser.cpp"
-        break;
-
-    case 217: /* window_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).window_clause_t)!=NULL)((*yyvaluep).window_clause_t)->deep_delete(); }
-#line 3384 "bison_parser.cpp"
-        break;
-
-    case 218: /* window_def_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).window_def_list_t)!=NULL)((*yyvaluep).window_def_list_t)->deep_delete(); }
-#line 3390 "bison_parser.cpp"
-        break;
-
-    case 219: /* window_def  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).window_def_t)!=NULL)((*yyvaluep).window_def_t)->deep_delete(); }
-#line 3396 "bison_parser.cpp"
-        break;
-
-    case 220: /* window_name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).window_name_t)!=NULL)((*yyvaluep).window_name_t)->deep_delete(); }
-#line 3402 "bison_parser.cpp"
-        break;
-
-    case 221: /* window  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).window_t)!=NULL)((*yyvaluep).window_t)->deep_delete(); }
-#line 3408 "bison_parser.cpp"
-        break;
-
-    case 222: /* opt_partition  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_partition_t)!=NULL)((*yyvaluep).opt_partition_t)->deep_delete(); }
-#line 3414 "bison_parser.cpp"
-        break;
-
-    case 223: /* opt_frame_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_frame_clause_t)!=NULL)((*yyvaluep).opt_frame_clause_t)->deep_delete(); }
-#line 3420 "bison_parser.cpp"
-        break;
-
-    case 224: /* range_or_rows  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).range_or_rows_t)!=NULL)((*yyvaluep).range_or_rows_t)->deep_delete(); }
-#line 3426 "bison_parser.cpp"
-        break;
-
-    case 225: /* frame_bound_start  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).frame_bound_start_t)!=NULL)((*yyvaluep).frame_bound_start_t)->deep_delete(); }
-#line 3432 "bison_parser.cpp"
-        break;
-
-    case 226: /* frame_bound_end  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).frame_bound_end_t)!=NULL)((*yyvaluep).frame_bound_end_t)->deep_delete(); }
-#line 3438 "bison_parser.cpp"
-        break;
-
-    case 227: /* frame_bound  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).frame_bound_t)!=NULL)((*yyvaluep).frame_bound_t)->deep_delete(); }
-#line 3444 "bison_parser.cpp"
-        break;
-
-    case 228: /* opt_exist_window_name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_exist_window_name_t)!=NULL)((*yyvaluep).opt_exist_window_name_t)->deep_delete(); }
-#line 3450 "bison_parser.cpp"
-        break;
-
-    case 229: /* opt_group_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_group_clause_t)!=NULL)((*yyvaluep).opt_group_clause_t)->deep_delete(); }
-#line 3456 "bison_parser.cpp"
-        break;
-
-    case 230: /* opt_having_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_having_clause_t)!=NULL)((*yyvaluep).opt_having_clause_t)->deep_delete(); }
-#line 3462 "bison_parser.cpp"
-        break;
-
-    case 231: /* opt_where_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_where_clause_t)!=NULL)((*yyvaluep).opt_where_clause_t)->deep_delete(); }
-#line 3468 "bison_parser.cpp"
-        break;
-
-    case 232: /* where_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).where_clause_t)!=NULL)((*yyvaluep).where_clause_t)->deep_delete(); }
-#line 3474 "bison_parser.cpp"
-        break;
-
-    case 233: /* from_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).from_clause_t)!=NULL)((*yyvaluep).from_clause_t)->deep_delete(); }
-#line 3480 "bison_parser.cpp"
-        break;
-
-    case 234: /* table_ref  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).table_ref_t)!=NULL)((*yyvaluep).table_ref_t)->deep_delete(); }
-#line 3486 "bison_parser.cpp"
-        break;
-
-    case 235: /* opt_index  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_index_t)!=NULL)((*yyvaluep).opt_index_t)->deep_delete(); }
-#line 3492 "bison_parser.cpp"
-        break;
-
-    case 236: /* opt_on  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_on_t)!=NULL)((*yyvaluep).opt_on_t)->deep_delete(); }
-#line 3498 "bison_parser.cpp"
-        break;
-
-    case 237: /* opt_using  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_using_t)!=NULL)((*yyvaluep).opt_using_t)->deep_delete(); }
-#line 3504 "bison_parser.cpp"
-        break;
-
-    case 238: /* column_name_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).column_name_list_t)!=NULL)((*yyvaluep).column_name_list_t)->deep_delete(); }
-#line 3510 "bison_parser.cpp"
-        break;
-
-    case 239: /* opt_table_prefix  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_table_prefix_t)!=NULL)((*yyvaluep).opt_table_prefix_t)->deep_delete(); }
-#line 3516 "bison_parser.cpp"
-        break;
-
-    case 240: /* join_op  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).join_op_t)!=NULL)((*yyvaluep).join_op_t)->deep_delete(); }
-#line 3522 "bison_parser.cpp"
-        break;
-
-    case 241: /* opt_join_type  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_join_type_t)!=NULL)((*yyvaluep).opt_join_type_t)->deep_delete(); }
-#line 3528 "bison_parser.cpp"
-        break;
-
-    case 242: /* expr_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).expr_list_t)!=NULL)((*yyvaluep).expr_list_t)->deep_delete(); }
-#line 3534 "bison_parser.cpp"
-        break;
-
-    case 243: /* opt_limit_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_limit_clause_t)!=NULL)((*yyvaluep).opt_limit_clause_t)->deep_delete(); }
-#line 3540 "bison_parser.cpp"
-        break;
-
-    case 244: /* limit_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).limit_clause_t)!=NULL)((*yyvaluep).limit_clause_t)->deep_delete(); }
-#line 3546 "bison_parser.cpp"
-        break;
-
-    case 245: /* opt_limit_row_count  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_limit_row_count_t)!=NULL)((*yyvaluep).opt_limit_row_count_t)->deep_delete(); }
-#line 3552 "bison_parser.cpp"
-        break;
-
-    case 246: /* opt_order_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_order_clause_t)!=NULL)((*yyvaluep).opt_order_clause_t)->deep_delete(); }
-#line 3558 "bison_parser.cpp"
-        break;
-
-    case 247: /* opt_order_nulls  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_order_nulls_t)!=NULL)((*yyvaluep).opt_order_nulls_t)->deep_delete(); }
-#line 3564 "bison_parser.cpp"
-        break;
-
-    case 248: /* order_item_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).order_item_list_t)!=NULL)((*yyvaluep).order_item_list_t)->deep_delete(); }
-#line 3570 "bison_parser.cpp"
-        break;
-
-    case 249: /* order_item  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).order_item_t)!=NULL)((*yyvaluep).order_item_t)->deep_delete(); }
-#line 3576 "bison_parser.cpp"
-        break;
-
-    case 250: /* opt_order_behavior  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_order_behavior_t)!=NULL)((*yyvaluep).opt_order_behavior_t)->deep_delete(); }
-#line 3582 "bison_parser.cpp"
-        break;
-
-    case 251: /* opt_with_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_with_clause_t)!=NULL)((*yyvaluep).opt_with_clause_t)->deep_delete(); }
-#line 3588 "bison_parser.cpp"
-        break;
-
-    case 252: /* cte_table_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).cte_table_list_t)!=NULL)((*yyvaluep).cte_table_list_t)->deep_delete(); }
-#line 3594 "bison_parser.cpp"
-        break;
-
-    case 253: /* cte_table  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).cte_table_t)!=NULL)((*yyvaluep).cte_table_t)->deep_delete(); }
-#line 3600 "bison_parser.cpp"
-        break;
-
-    case 254: /* cte_table_name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).cte_table_name_t)!=NULL)((*yyvaluep).cte_table_name_t)->deep_delete(); }
-#line 3606 "bison_parser.cpp"
-        break;
-
-    case 255: /* opt_all_or_distinct  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_all_or_distinct_t)!=NULL)((*yyvaluep).opt_all_or_distinct_t)->deep_delete(); }
-#line 3612 "bison_parser.cpp"
-        break;
-
-    case 256: /* create_table_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).create_table_stmt_t)!=NULL)((*yyvaluep).create_table_stmt_t)->deep_delete(); }
-#line 3618 "bison_parser.cpp"
-        break;
-
-    case 257: /* create_index_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).create_index_stmt_t)!=NULL)((*yyvaluep).create_index_stmt_t)->deep_delete(); }
-#line 3624 "bison_parser.cpp"
-        break;
-
-    case 258: /* create_trigger_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).create_trigger_stmt_t)!=NULL)((*yyvaluep).create_trigger_stmt_t)->deep_delete(); }
-#line 3630 "bison_parser.cpp"
-        break;
-
-    case 259: /* create_view_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).create_view_stmt_t)!=NULL)((*yyvaluep).create_view_stmt_t)->deep_delete(); }
-#line 3636 "bison_parser.cpp"
-        break;
-
-    case 260: /* opt_table_option_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_table_option_list_t)!=NULL)((*yyvaluep).opt_table_option_list_t)->deep_delete(); }
-#line 3642 "bison_parser.cpp"
-        break;
-
-    case 261: /* table_option_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).table_option_list_t)!=NULL)((*yyvaluep).table_option_list_t)->deep_delete(); }
-#line 3648 "bison_parser.cpp"
-        break;
-
-    case 262: /* table_option  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).table_option_t)!=NULL)((*yyvaluep).table_option_t)->deep_delete(); }
-#line 3654 "bison_parser.cpp"
-        break;
-
-    case 263: /* opt_op_comma  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_op_comma_t)!=NULL)((*yyvaluep).opt_op_comma_t)->deep_delete(); }
-#line 3660 "bison_parser.cpp"
-        break;
-
-    case 264: /* opt_ignore_or_replace  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_ignore_or_replace_t)!=NULL)((*yyvaluep).opt_ignore_or_replace_t)->deep_delete(); }
-#line 3666 "bison_parser.cpp"
-        break;
-
-    case 265: /* opt_view_algorithm  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_view_algorithm_t)!=NULL)((*yyvaluep).opt_view_algorithm_t)->deep_delete(); }
-#line 3672 "bison_parser.cpp"
-        break;
-
-    case 266: /* opt_sql_security  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_sql_security_t)!=NULL)((*yyvaluep).opt_sql_security_t)->deep_delete(); }
-#line 3678 "bison_parser.cpp"
-        break;
-
-    case 267: /* opt_index_option  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_index_option_t)!=NULL)((*yyvaluep).opt_index_option_t)->deep_delete(); }
-#line 3684 "bison_parser.cpp"
-        break;
-
-    case 268: /* opt_extra_option  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_extra_option_t)!=NULL)((*yyvaluep).opt_extra_option_t)->deep_delete(); }
-#line 3690 "bison_parser.cpp"
-        break;
-
-    case 269: /* index_algorithm_option  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).index_algorithm_option_t)!=NULL)((*yyvaluep).index_algorithm_option_t)->deep_delete(); }
-#line 3696 "bison_parser.cpp"
-        break;
-
-    case 270: /* lock_option  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).lock_option_t)!=NULL)((*yyvaluep).lock_option_t)->deep_delete(); }
-#line 3702 "bison_parser.cpp"
-        break;
-
-    case 271: /* opt_op_equal  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_op_equal_t)!=NULL)((*yyvaluep).opt_op_equal_t)->deep_delete(); }
-#line 3708 "bison_parser.cpp"
-        break;
-
-    case 272: /* trigger_events  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).trigger_events_t)!=NULL)((*yyvaluep).trigger_events_t)->deep_delete(); }
-#line 3714 "bison_parser.cpp"
-        break;
-
-    case 273: /* trigger_name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).trigger_name_t)!=NULL)((*yyvaluep).trigger_name_t)->deep_delete(); }
-#line 3720 "bison_parser.cpp"
-        break;
-
-    case 274: /* trigger_action_time  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).trigger_action_time_t)!=NULL)((*yyvaluep).trigger_action_time_t)->deep_delete(); }
-#line 3726 "bison_parser.cpp"
-        break;
-
-    case 275: /* drop_index_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).drop_index_stmt_t)!=NULL)((*yyvaluep).drop_index_stmt_t)->deep_delete(); }
-#line 3732 "bison_parser.cpp"
-        break;
-
-    case 276: /* drop_table_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).drop_table_stmt_t)!=NULL)((*yyvaluep).drop_table_stmt_t)->deep_delete(); }
-#line 3738 "bison_parser.cpp"
-        break;
-
-    case 277: /* opt_restrict_or_cascade  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_restrict_or_cascade_t)!=NULL)((*yyvaluep).opt_restrict_or_cascade_t)->deep_delete(); }
-#line 3744 "bison_parser.cpp"
-        break;
-
-    case 278: /* drop_trigger_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).drop_trigger_stmt_t)!=NULL)((*yyvaluep).drop_trigger_stmt_t)->deep_delete(); }
-#line 3750 "bison_parser.cpp"
-        break;
-
-    case 279: /* drop_view_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).drop_view_stmt_t)!=NULL)((*yyvaluep).drop_view_stmt_t)->deep_delete(); }
-#line 3756 "bison_parser.cpp"
-        break;
-
-    case 280: /* insert_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).insert_stmt_t)!=NULL)((*yyvaluep).insert_stmt_t)->deep_delete(); }
-#line 3762 "bison_parser.cpp"
-        break;
-
-    case 281: /* insert_rest  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).insert_rest_t)!=NULL)((*yyvaluep).insert_rest_t)->deep_delete(); }
-#line 3768 "bison_parser.cpp"
-        break;
-
-    case 282: /* super_values_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).super_values_list_t)!=NULL)((*yyvaluep).super_values_list_t)->deep_delete(); }
-#line 3774 "bison_parser.cpp"
-        break;
-
-    case 283: /* values_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).values_list_t)!=NULL)((*yyvaluep).values_list_t)->deep_delete(); }
-#line 3780 "bison_parser.cpp"
-        break;
-
-    case 284: /* opt_on_conflict  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_on_conflict_t)!=NULL)((*yyvaluep).opt_on_conflict_t)->deep_delete(); }
-#line 3786 "bison_parser.cpp"
-        break;
-
-    case 285: /* opt_conflict_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_conflict_expr_t)!=NULL)((*yyvaluep).opt_conflict_expr_t)->deep_delete(); }
-#line 3792 "bison_parser.cpp"
-        break;
-
-    case 286: /* indexed_column_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).indexed_column_list_t)!=NULL)((*yyvaluep).indexed_column_list_t)->deep_delete(); }
-#line 3798 "bison_parser.cpp"
-        break;
-
-    case 287: /* indexed_column  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).indexed_column_t)!=NULL)((*yyvaluep).indexed_column_t)->deep_delete(); }
-#line 3804 "bison_parser.cpp"
-        break;
-
-    case 288: /* update_stmt  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).update_stmt_t)!=NULL)((*yyvaluep).update_stmt_t)->deep_delete(); }
-#line 3810 "bison_parser.cpp"
-        break;
-
-    case 289: /* alter_action  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).alter_action_t)!=NULL)((*yyvaluep).alter_action_t)->deep_delete(); }
-#line 3816 "bison_parser.cpp"
-        break;
-
-    case 290: /* alter_constant_action  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).alter_constant_action_t)!=NULL)((*yyvaluep).alter_constant_action_t)->deep_delete(); }
-#line 3822 "bison_parser.cpp"
-        break;
-
-    case 291: /* column_def_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).column_def_list_t)!=NULL)((*yyvaluep).column_def_list_t)->deep_delete(); }
-#line 3828 "bison_parser.cpp"
-        break;
-
-    case 292: /* column_def  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).column_def_t)!=NULL)((*yyvaluep).column_def_t)->deep_delete(); }
-#line 3834 "bison_parser.cpp"
-        break;
-
-    case 293: /* opt_column_constraint_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_column_constraint_list_t)!=NULL)((*yyvaluep).opt_column_constraint_list_t)->deep_delete(); }
-#line 3840 "bison_parser.cpp"
-        break;
-
-    case 294: /* column_constraint_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).column_constraint_list_t)!=NULL)((*yyvaluep).column_constraint_list_t)->deep_delete(); }
-#line 3846 "bison_parser.cpp"
-        break;
-
-    case 295: /* column_constraint  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).column_constraint_t)!=NULL)((*yyvaluep).column_constraint_t)->deep_delete(); }
-#line 3852 "bison_parser.cpp"
-        break;
-
-    case 296: /* opt_reference_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_reference_clause_t)!=NULL)((*yyvaluep).opt_reference_clause_t)->deep_delete(); }
-#line 3858 "bison_parser.cpp"
-        break;
-
-    case 297: /* opt_check  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_check_t)!=NULL)((*yyvaluep).opt_check_t)->deep_delete(); }
-#line 3864 "bison_parser.cpp"
-        break;
-
-    case 298: /* constraint_type  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).constraint_type_t)!=NULL)((*yyvaluep).constraint_type_t)->deep_delete(); }
-#line 3870 "bison_parser.cpp"
-        break;
-
-    case 299: /* reference_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).reference_clause_t)!=NULL)((*yyvaluep).reference_clause_t)->deep_delete(); }
-#line 3876 "bison_parser.cpp"
-        break;
-
-    case 300: /* opt_foreign_key  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_foreign_key_t)!=NULL)((*yyvaluep).opt_foreign_key_t)->deep_delete(); }
-#line 3882 "bison_parser.cpp"
-        break;
-
-    case 301: /* opt_foreign_key_actions  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_foreign_key_actions_t)!=NULL)((*yyvaluep).opt_foreign_key_actions_t)->deep_delete(); }
-#line 3888 "bison_parser.cpp"
-        break;
-
-    case 302: /* foreign_key_actions  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).foreign_key_actions_t)!=NULL)((*yyvaluep).foreign_key_actions_t)->deep_delete(); }
-#line 3894 "bison_parser.cpp"
-        break;
-
-    case 303: /* key_actions  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).key_actions_t)!=NULL)((*yyvaluep).key_actions_t)->deep_delete(); }
-#line 3900 "bison_parser.cpp"
-        break;
-
-    case 304: /* opt_constraint_attribute_spec  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_constraint_attribute_spec_t)!=NULL)((*yyvaluep).opt_constraint_attribute_spec_t)->deep_delete(); }
-#line 3906 "bison_parser.cpp"
-        break;
-
-    case 305: /* opt_initial_time  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_initial_time_t)!=NULL)((*yyvaluep).opt_initial_time_t)->deep_delete(); }
-#line 3912 "bison_parser.cpp"
-        break;
-
-    case 306: /* constraint_name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).constraint_name_t)!=NULL)((*yyvaluep).constraint_name_t)->deep_delete(); }
-#line 3918 "bison_parser.cpp"
-        break;
-
-    case 307: /* opt_temp  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_temp_t)!=NULL)((*yyvaluep).opt_temp_t)->deep_delete(); }
-#line 3924 "bison_parser.cpp"
-        break;
-
-    case 308: /* opt_check_option  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_check_option_t)!=NULL)((*yyvaluep).opt_check_option_t)->deep_delete(); }
-#line 3930 "bison_parser.cpp"
-        break;
-
-    case 309: /* opt_column_name_list_p  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_column_name_list_p_t)!=NULL)((*yyvaluep).opt_column_name_list_p_t)->deep_delete(); }
-#line 3936 "bison_parser.cpp"
-        break;
-
-    case 310: /* set_clause_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).set_clause_list_t)!=NULL)((*yyvaluep).set_clause_list_t)->deep_delete(); }
-#line 3942 "bison_parser.cpp"
-        break;
-
-    case 311: /* set_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).set_clause_t)!=NULL)((*yyvaluep).set_clause_t)->deep_delete(); }
-#line 3948 "bison_parser.cpp"
-        break;
-
-    case 312: /* opt_as_alias  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_as_alias_t)!=NULL)((*yyvaluep).opt_as_alias_t)->deep_delete(); }
-#line 3954 "bison_parser.cpp"
-        break;
-
-    case 313: /* expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).expr_t)!=NULL)((*yyvaluep).expr_t)->deep_delete(); }
-#line 3960 "bison_parser.cpp"
-        break;
-
-    case 314: /* operand  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).operand_t)!=NULL)((*yyvaluep).operand_t)->deep_delete(); }
-#line 3966 "bison_parser.cpp"
-        break;
-
-    case 315: /* cast_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).cast_expr_t)!=NULL)((*yyvaluep).cast_expr_t)->deep_delete(); }
-#line 3972 "bison_parser.cpp"
-        break;
-
-    case 316: /* scalar_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).scalar_expr_t)!=NULL)((*yyvaluep).scalar_expr_t)->deep_delete(); }
-#line 3978 "bison_parser.cpp"
-        break;
-
-    case 317: /* unary_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).unary_expr_t)!=NULL)((*yyvaluep).unary_expr_t)->deep_delete(); }
-#line 3984 "bison_parser.cpp"
-        break;
-
-    case 318: /* binary_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).binary_expr_t)!=NULL)((*yyvaluep).binary_expr_t)->deep_delete(); }
-#line 3990 "bison_parser.cpp"
-        break;
-
-    case 319: /* logic_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).logic_expr_t)!=NULL)((*yyvaluep).logic_expr_t)->deep_delete(); }
-#line 3996 "bison_parser.cpp"
-        break;
-
-    case 320: /* in_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).in_expr_t)!=NULL)((*yyvaluep).in_expr_t)->deep_delete(); }
-#line 4002 "bison_parser.cpp"
-        break;
-
-    case 321: /* case_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).case_expr_t)!=NULL)((*yyvaluep).case_expr_t)->deep_delete(); }
-#line 4008 "bison_parser.cpp"
-        break;
-
-    case 322: /* between_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).between_expr_t)!=NULL)((*yyvaluep).between_expr_t)->deep_delete(); }
-#line 4014 "bison_parser.cpp"
-        break;
-
-    case 323: /* exists_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).exists_expr_t)!=NULL)((*yyvaluep).exists_expr_t)->deep_delete(); }
-#line 4020 "bison_parser.cpp"
-        break;
-
-    case 324: /* function_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).function_expr_t)!=NULL)((*yyvaluep).function_expr_t)->deep_delete(); }
-#line 4026 "bison_parser.cpp"
-        break;
-
-    case 325: /* opt_distinct  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_distinct_t)!=NULL)((*yyvaluep).opt_distinct_t)->deep_delete(); }
-#line 4032 "bison_parser.cpp"
-        break;
-
-    case 326: /* opt_filter_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_filter_clause_t)!=NULL)((*yyvaluep).opt_filter_clause_t)->deep_delete(); }
-#line 4038 "bison_parser.cpp"
-        break;
-
-    case 327: /* opt_over_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_over_clause_t)!=NULL)((*yyvaluep).opt_over_clause_t)->deep_delete(); }
-#line 4044 "bison_parser.cpp"
-        break;
-
-    case 328: /* case_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).case_list_t)!=NULL)((*yyvaluep).case_list_t)->deep_delete(); }
-#line 4050 "bison_parser.cpp"
-        break;
-
-    case 329: /* case_clause  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).case_clause_t)!=NULL)((*yyvaluep).case_clause_t)->deep_delete(); }
-#line 4056 "bison_parser.cpp"
-        break;
-
-    case 330: /* comp_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).comp_expr_t)!=NULL)((*yyvaluep).comp_expr_t)->deep_delete(); }
-#line 4062 "bison_parser.cpp"
-        break;
-
-    case 331: /* extract_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).extract_expr_t)!=NULL)((*yyvaluep).extract_expr_t)->deep_delete(); }
-#line 4068 "bison_parser.cpp"
-        break;
-
-    case 332: /* datetime_field  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).datetime_field_t)!=NULL)((*yyvaluep).datetime_field_t)->deep_delete(); }
-#line 4074 "bison_parser.cpp"
-        break;
-
-    case 333: /* array_expr  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).array_expr_t)!=NULL)((*yyvaluep).array_expr_t)->deep_delete(); }
-#line 4080 "bison_parser.cpp"
-        break;
-
-    case 334: /* array_index  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).array_index_t)!=NULL)((*yyvaluep).array_index_t)->deep_delete(); }
-#line 4086 "bison_parser.cpp"
-        break;
-
-    case 335: /* literal  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).literal_t)!=NULL)((*yyvaluep).literal_t)->deep_delete(); }
-#line 4092 "bison_parser.cpp"
-        break;
-
-    case 336: /* string_literal  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).string_literal_t)!=NULL)((*yyvaluep).string_literal_t)->deep_delete(); }
-#line 4098 "bison_parser.cpp"
-        break;
-
-    case 337: /* bool_literal  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).bool_literal_t)!=NULL)((*yyvaluep).bool_literal_t)->deep_delete(); }
-#line 4104 "bison_parser.cpp"
-        break;
-
-    case 338: /* num_literal  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).num_literal_t)!=NULL)((*yyvaluep).num_literal_t)->deep_delete(); }
-#line 4110 "bison_parser.cpp"
-        break;
-
-    case 339: /* int_literal  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).int_literal_t)!=NULL)((*yyvaluep).int_literal_t)->deep_delete(); }
-#line 4116 "bison_parser.cpp"
-        break;
-
-    case 340: /* float_literal  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).float_literal_t)!=NULL)((*yyvaluep).float_literal_t)->deep_delete(); }
-#line 4122 "bison_parser.cpp"
-        break;
-
-    case 341: /* opt_column  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_column_t)!=NULL)((*yyvaluep).opt_column_t)->deep_delete(); }
-#line 4128 "bison_parser.cpp"
-        break;
-
-    case 342: /* trigger_body  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).trigger_body_t)!=NULL)((*yyvaluep).trigger_body_t)->deep_delete(); }
-#line 4134 "bison_parser.cpp"
-        break;
-
-    case 343: /* opt_if_not_exist  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_if_not_exist_t)!=NULL)((*yyvaluep).opt_if_not_exist_t)->deep_delete(); }
-#line 4140 "bison_parser.cpp"
-        break;
-
-    case 344: /* opt_if_exist  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_if_exist_t)!=NULL)((*yyvaluep).opt_if_exist_t)->deep_delete(); }
-#line 4146 "bison_parser.cpp"
-        break;
-
-    case 345: /* identifier  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).identifier_t)!=NULL)((*yyvaluep).identifier_t)->deep_delete(); }
-#line 4152 "bison_parser.cpp"
-        break;
-
-    case 346: /* as_alias  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).as_alias_t)!=NULL)((*yyvaluep).as_alias_t)->deep_delete(); }
-#line 4158 "bison_parser.cpp"
-        break;
-
-    case 347: /* table_name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).table_name_t)!=NULL)((*yyvaluep).table_name_t)->deep_delete(); }
-#line 4164 "bison_parser.cpp"
-        break;
-
-    case 348: /* column_name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).column_name_t)!=NULL)((*yyvaluep).column_name_t)->deep_delete(); }
-#line 4170 "bison_parser.cpp"
-        break;
-
-    case 349: /* opt_index_keyword  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_index_keyword_t)!=NULL)((*yyvaluep).opt_index_keyword_t)->deep_delete(); }
-#line 4176 "bison_parser.cpp"
-        break;
-
-    case 350: /* view_name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).view_name_t)!=NULL)((*yyvaluep).view_name_t)->deep_delete(); }
-#line 4182 "bison_parser.cpp"
-        break;
-
-    case 351: /* function_name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).function_name_t)!=NULL)((*yyvaluep).function_name_t)->deep_delete(); }
-#line 4188 "bison_parser.cpp"
-        break;
-
-    case 352: /* binary_op  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).binary_op_t)!=NULL)((*yyvaluep).binary_op_t)->deep_delete(); }
-#line 4194 "bison_parser.cpp"
-        break;
-
-    case 353: /* opt_not  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_not_t)!=NULL)((*yyvaluep).opt_not_t)->deep_delete(); }
-#line 4200 "bison_parser.cpp"
-        break;
-
-    case 354: /* name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).name_t)!=NULL)((*yyvaluep).name_t)->deep_delete(); }
-#line 4206 "bison_parser.cpp"
-        break;
-
-    case 355: /* type_name  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).type_name_t)!=NULL)((*yyvaluep).type_name_t)->deep_delete(); }
-#line 4212 "bison_parser.cpp"
-        break;
-
-    case 356: /* character_type  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).character_type_t)!=NULL)((*yyvaluep).character_type_t)->deep_delete(); }
-#line 4218 "bison_parser.cpp"
-        break;
-
-    case 357: /* character_with_length  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).character_with_length_t)!=NULL)((*yyvaluep).character_with_length_t)->deep_delete(); }
-#line 4224 "bison_parser.cpp"
-        break;
-
-    case 358: /* character_without_length  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).character_without_length_t)!=NULL)((*yyvaluep).character_without_length_t)->deep_delete(); }
-#line 4230 "bison_parser.cpp"
-        break;
-
-    case 359: /* character_conflicta  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).character_conflicta_t)!=NULL)((*yyvaluep).character_conflicta_t)->deep_delete(); }
-#line 4236 "bison_parser.cpp"
-        break;
-
-    case 360: /* numeric_type  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).numeric_type_t)!=NULL)((*yyvaluep).numeric_type_t)->deep_delete(); }
-#line 4242 "bison_parser.cpp"
-        break;
-
-    case 361: /* opt_table_constraint_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_table_constraint_list_t)!=NULL)((*yyvaluep).opt_table_constraint_list_t)->deep_delete(); }
-#line 4248 "bison_parser.cpp"
-        break;
-
-    case 362: /* table_constraint_list  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).table_constraint_list_t)!=NULL)((*yyvaluep).table_constraint_list_t)->deep_delete(); }
-#line 4254 "bison_parser.cpp"
-        break;
-
-    case 363: /* table_constraint  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).table_constraint_t)!=NULL)((*yyvaluep).table_constraint_t)->deep_delete(); }
-#line 4260 "bison_parser.cpp"
-        break;
-
-    case 364: /* opt_enforced  */
-#line 421 "bison.y"
-            { if(((*yyvaluep).opt_enforced_t)!=NULL)((*yyvaluep).opt_enforced_t)->deep_delete(); }
-#line 4266 "bison_parser.cpp"
-        break;
-
-      default:
-        break;
-    }
+  YYUSE (yytype);
   YY_IGNORE_MAYBE_UNINITIALIZED_END
 }
 
@@ -4380,7 +3366,7 @@ YYLTYPE yylloc = yyloc_default;
     yylloc.string_length = 0;
 }
 
-#line 4384 "bison_parser.cpp"
+#line 3370 "bison_parser.cpp"
 
   yylsp[0] = yylloc;
   goto yysetstate;
@@ -4579,7 +3565,7 @@ yyreduce:
   case 2:
 #line 425 "bison.y"
                   { (yyval.program_t) = (yyvsp[0].program_t); }
-#line 4583 "bison_parser.cpp"
+#line 3569 "bison_parser.cpp"
     break;
 
   case 3:
@@ -4591,13 +3577,13 @@ yyreduce:
 				(yyval.program_t) = NULL;
 
 	}
-#line 4595 "bison_parser.cpp"
+#line 3581 "bison_parser.cpp"
     break;
 
   case 4:
 #line 436 "bison.y"
                    { (yyval.stmtlist_t) = (yyvsp[0].stmtlist_t); }
-#line 4601 "bison_parser.cpp"
+#line 3587 "bison_parser.cpp"
     break;
 
   case 5:
@@ -4609,7 +3595,7 @@ yyreduce:
 		(yyval.stmtlist_t)->stmtlist_ = (yyvsp[0].stmtlist_t);
 		
 	}
-#line 4613 "bison_parser.cpp"
+#line 3599 "bison_parser.cpp"
     break;
 
   case 6:
@@ -4620,13 +3606,13 @@ yyreduce:
 		(yyval.stmtlist_t)->stmt_ = (yyvsp[-1].stmt_t);
 		
 	}
-#line 4624 "bison_parser.cpp"
+#line 3610 "bison_parser.cpp"
     break;
 
   case 7:
 #line 453 "bison.y"
                { (yyval.stmt_t) = (yyvsp[0].stmt_t); }
-#line 4630 "bison_parser.cpp"
+#line 3616 "bison_parser.cpp"
     break;
 
   case 8:
@@ -4637,7 +3623,7 @@ yyreduce:
 		(yyval.stmt_t)->create_stmt_ = (yyvsp[0].create_stmt_t);
 		
 	}
-#line 4641 "bison_parser.cpp"
+#line 3627 "bison_parser.cpp"
     break;
 
   case 9:
@@ -4648,7 +3634,7 @@ yyreduce:
 		(yyval.stmt_t)->drop_stmt_ = (yyvsp[0].drop_stmt_t);
 		
 	}
-#line 4652 "bison_parser.cpp"
+#line 3638 "bison_parser.cpp"
     break;
 
   case 10:
@@ -4659,7 +3645,7 @@ yyreduce:
 		(yyval.stmt_t)->select_stmt_ = (yyvsp[0].select_stmt_t);
 		
 	}
-#line 4663 "bison_parser.cpp"
+#line 3649 "bison_parser.cpp"
     break;
 
   case 11:
@@ -4670,7 +3656,7 @@ yyreduce:
 		(yyval.stmt_t)->update_stmt_ = (yyvsp[0].update_stmt_t);
 		
 	}
-#line 4674 "bison_parser.cpp"
+#line 3660 "bison_parser.cpp"
     break;
 
   case 12:
@@ -4681,7 +3667,7 @@ yyreduce:
 		(yyval.stmt_t)->insert_stmt_ = (yyvsp[0].insert_stmt_t);
 		
 	}
-#line 4685 "bison_parser.cpp"
+#line 3671 "bison_parser.cpp"
     break;
 
   case 13:
@@ -4692,13 +3678,13 @@ yyreduce:
 		(yyval.stmt_t)->alter_stmt_ = (yyvsp[0].alter_stmt_t);
 		
 	}
-#line 4696 "bison_parser.cpp"
+#line 3682 "bison_parser.cpp"
     break;
 
   case 14:
 #line 493 "bison.y"
                       { (yyval.create_stmt_t) = (yyvsp[0].create_stmt_t); }
-#line 4702 "bison_parser.cpp"
+#line 3688 "bison_parser.cpp"
     break;
 
   case 15:
@@ -4709,7 +3695,7 @@ yyreduce:
 		(yyval.create_stmt_t)->create_table_stmt_ = (yyvsp[0].create_table_stmt_t);
 		
 	}
-#line 4713 "bison_parser.cpp"
+#line 3699 "bison_parser.cpp"
     break;
 
   case 16:
@@ -4720,7 +3706,7 @@ yyreduce:
 		(yyval.create_stmt_t)->create_index_stmt_ = (yyvsp[0].create_index_stmt_t);
 		
 	}
-#line 4724 "bison_parser.cpp"
+#line 3710 "bison_parser.cpp"
     break;
 
   case 17:
@@ -4731,7 +3717,7 @@ yyreduce:
 		(yyval.create_stmt_t)->create_trigger_stmt_ = (yyvsp[0].create_trigger_stmt_t);
 		
 	}
-#line 4735 "bison_parser.cpp"
+#line 3721 "bison_parser.cpp"
     break;
 
   case 18:
@@ -4742,13 +3728,13 @@ yyreduce:
 		(yyval.create_stmt_t)->create_view_stmt_ = (yyvsp[0].create_view_stmt_t);
 		
 	}
-#line 4746 "bison_parser.cpp"
+#line 3732 "bison_parser.cpp"
     break;
 
   case 19:
 #line 521 "bison.y"
                     { (yyval.drop_stmt_t) = (yyvsp[0].drop_stmt_t); }
-#line 4752 "bison_parser.cpp"
+#line 3738 "bison_parser.cpp"
     break;
 
   case 20:
@@ -4759,7 +3745,7 @@ yyreduce:
 		(yyval.drop_stmt_t)->drop_index_stmt_ = (yyvsp[0].drop_index_stmt_t);
 		
 	}
-#line 4763 "bison_parser.cpp"
+#line 3749 "bison_parser.cpp"
     break;
 
   case 21:
@@ -4770,7 +3756,7 @@ yyreduce:
 		(yyval.drop_stmt_t)->drop_table_stmt_ = (yyvsp[0].drop_table_stmt_t);
 		
 	}
-#line 4774 "bison_parser.cpp"
+#line 3760 "bison_parser.cpp"
     break;
 
   case 22:
@@ -4781,7 +3767,7 @@ yyreduce:
 		(yyval.drop_stmt_t)->drop_trigger_stmt_ = (yyvsp[0].drop_trigger_stmt_t);
 		
 	}
-#line 4785 "bison_parser.cpp"
+#line 3771 "bison_parser.cpp"
     break;
 
   case 23:
@@ -4792,13 +3778,13 @@ yyreduce:
 		(yyval.drop_stmt_t)->drop_view_stmt_ = (yyvsp[0].drop_view_stmt_t);
 		
 	}
-#line 4796 "bison_parser.cpp"
+#line 3782 "bison_parser.cpp"
     break;
 
   case 24:
 #line 549 "bison.y"
                      { (yyval.alter_stmt_t) = (yyvsp[0].alter_stmt_t); }
-#line 4802 "bison_parser.cpp"
+#line 3788 "bison_parser.cpp"
     break;
 
   case 25:
@@ -4810,13 +3796,13 @@ yyreduce:
 		(yyval.alter_stmt_t)->alter_action_ = (yyvsp[0].alter_action_t);
 		
 	}
-#line 4814 "bison_parser.cpp"
+#line 3800 "bison_parser.cpp"
     break;
 
   case 26:
 #line 560 "bison.y"
                       { (yyval.select_stmt_t) = (yyvsp[0].select_stmt_t); }
-#line 4820 "bison_parser.cpp"
+#line 3806 "bison_parser.cpp"
     break;
 
   case 27:
@@ -4827,7 +3813,7 @@ yyreduce:
 		(yyval.select_stmt_t)->select_no_parens_ = (yyvsp[0].select_no_parens_t);
 		
 	}
-#line 4831 "bison_parser.cpp"
+#line 3817 "bison_parser.cpp"
     break;
 
   case 28:
@@ -4838,13 +3824,13 @@ yyreduce:
 		(yyval.select_stmt_t)->select_with_parens_ = (yyvsp[0].select_with_parens_t);
 		
 	}
-#line 4842 "bison_parser.cpp"
+#line 3828 "bison_parser.cpp"
     break;
 
   case 29:
 #line 576 "bison.y"
                              { (yyval.select_with_parens_t) = (yyvsp[0].select_with_parens_t); }
-#line 4848 "bison_parser.cpp"
+#line 3834 "bison_parser.cpp"
     break;
 
   case 30:
@@ -4855,7 +3841,7 @@ yyreduce:
 		(yyval.select_with_parens_t)->select_no_parens_ = (yyvsp[-1].select_no_parens_t);
 		
 	}
-#line 4859 "bison_parser.cpp"
+#line 3845 "bison_parser.cpp"
     break;
 
   case 31:
@@ -4866,13 +3852,13 @@ yyreduce:
 		(yyval.select_with_parens_t)->select_with_parens_ = (yyvsp[-1].select_with_parens_t);
 		
 	}
-#line 4870 "bison_parser.cpp"
+#line 3856 "bison_parser.cpp"
     break;
 
   case 32:
 #line 592 "bison.y"
                            { (yyval.select_no_parens_t) = (yyvsp[0].select_no_parens_t); }
-#line 4876 "bison_parser.cpp"
+#line 3862 "bison_parser.cpp"
     break;
 
   case 33:
@@ -4886,13 +3872,13 @@ yyreduce:
 		(yyval.select_no_parens_t)->opt_limit_clause_ = (yyvsp[0].opt_limit_clause_t);
 		
 	}
-#line 4890 "bison_parser.cpp"
+#line 3876 "bison_parser.cpp"
     break;
 
   case 34:
 #line 605 "bison.y"
                              { (yyval.select_clause_list_t) = (yyvsp[0].select_clause_list_t); }
-#line 4896 "bison_parser.cpp"
+#line 3882 "bison_parser.cpp"
     break;
 
   case 35:
@@ -4903,7 +3889,7 @@ yyreduce:
 		(yyval.select_clause_list_t)->select_clause_ = (yyvsp[0].select_clause_t);
 		
 	}
-#line 4907 "bison_parser.cpp"
+#line 3893 "bison_parser.cpp"
     break;
 
   case 36:
@@ -4916,13 +3902,13 @@ yyreduce:
 		(yyval.select_clause_list_t)->select_clause_list_ = (yyvsp[0].select_clause_list_t);
 		
 	}
-#line 4920 "bison_parser.cpp"
+#line 3906 "bison_parser.cpp"
     break;
 
   case 37:
 #line 623 "bison.y"
                         { (yyval.select_clause_t) = (yyvsp[0].select_clause_t); }
-#line 4926 "bison_parser.cpp"
+#line 3912 "bison_parser.cpp"
     break;
 
   case 38:
@@ -4938,13 +3924,13 @@ yyreduce:
 		(yyval.select_clause_t)->opt_window_clause_ = (yyvsp[0].opt_window_clause_t);
 		
 	}
-#line 4942 "bison_parser.cpp"
+#line 3928 "bison_parser.cpp"
     break;
 
   case 39:
 #line 638 "bison.y"
                          { (yyval.combine_clause_t) = (yyvsp[0].combine_clause_t); }
-#line 4948 "bison_parser.cpp"
+#line 3934 "bison_parser.cpp"
     break;
 
   case 40:
@@ -4954,7 +3940,7 @@ yyreduce:
 		(yyval.combine_clause_t)->case_idx_ = CASE0;
 		
 	}
-#line 4958 "bison_parser.cpp"
+#line 3944 "bison_parser.cpp"
     break;
 
   case 41:
@@ -4964,7 +3950,7 @@ yyreduce:
 		(yyval.combine_clause_t)->case_idx_ = CASE1;
 		
 	}
-#line 4968 "bison_parser.cpp"
+#line 3954 "bison_parser.cpp"
     break;
 
   case 42:
@@ -4974,13 +3960,13 @@ yyreduce:
 		(yyval.combine_clause_t)->case_idx_ = CASE2;
 		
 	}
-#line 4978 "bison_parser.cpp"
+#line 3964 "bison_parser.cpp"
     break;
 
   case 43:
 #line 657 "bison.y"
                           { (yyval.opt_from_clause_t) = (yyvsp[0].opt_from_clause_t); }
-#line 4984 "bison_parser.cpp"
+#line 3970 "bison_parser.cpp"
     break;
 
   case 44:
@@ -4991,7 +3977,7 @@ yyreduce:
 		(yyval.opt_from_clause_t)->from_clause_ = (yyvsp[0].from_clause_t);
 		
 	}
-#line 4995 "bison_parser.cpp"
+#line 3981 "bison_parser.cpp"
     break;
 
   case 45:
@@ -5001,13 +3987,13 @@ yyreduce:
 		(yyval.opt_from_clause_t)->case_idx_ = CASE1;
 		
 	}
-#line 5005 "bison_parser.cpp"
+#line 3991 "bison_parser.cpp"
     break;
 
   case 46:
 #line 672 "bison.y"
                         { (yyval.select_target_t) = (yyvsp[0].select_target_t); }
-#line 5011 "bison_parser.cpp"
+#line 3997 "bison_parser.cpp"
     break;
 
   case 47:
@@ -5018,13 +4004,13 @@ yyreduce:
 		(yyval.select_target_t)->expr_list_ = (yyvsp[0].expr_list_t);
 		
 	}
-#line 5022 "bison_parser.cpp"
+#line 4008 "bison_parser.cpp"
     break;
 
   case 48:
 #line 682 "bison.y"
                             { (yyval.opt_window_clause_t) = (yyvsp[0].opt_window_clause_t); }
-#line 5028 "bison_parser.cpp"
+#line 4014 "bison_parser.cpp"
     break;
 
   case 49:
@@ -5035,7 +4021,7 @@ yyreduce:
 		(yyval.opt_window_clause_t)->window_clause_ = (yyvsp[0].window_clause_t);
 		
 	}
-#line 5039 "bison_parser.cpp"
+#line 4025 "bison_parser.cpp"
     break;
 
   case 50:
@@ -5045,13 +4031,13 @@ yyreduce:
 		(yyval.opt_window_clause_t)->case_idx_ = CASE1;
 		
 	}
-#line 5049 "bison_parser.cpp"
+#line 4035 "bison_parser.cpp"
     break;
 
   case 51:
 #line 697 "bison.y"
                         { (yyval.window_clause_t) = (yyvsp[0].window_clause_t); }
-#line 5055 "bison_parser.cpp"
+#line 4041 "bison_parser.cpp"
     break;
 
   case 52:
@@ -5062,13 +4048,13 @@ yyreduce:
 		(yyval.window_clause_t)->window_def_list_ = (yyvsp[0].window_def_list_t);
 		
 	}
-#line 5066 "bison_parser.cpp"
+#line 4052 "bison_parser.cpp"
     break;
 
   case 53:
 #line 707 "bison.y"
                           { (yyval.window_def_list_t) = (yyvsp[0].window_def_list_t); }
-#line 5072 "bison_parser.cpp"
+#line 4058 "bison_parser.cpp"
     break;
 
   case 54:
@@ -5079,7 +4065,7 @@ yyreduce:
 		(yyval.window_def_list_t)->window_def_ = (yyvsp[0].window_def_t);
 		
 	}
-#line 5083 "bison_parser.cpp"
+#line 4069 "bison_parser.cpp"
     break;
 
   case 55:
@@ -5091,13 +4077,13 @@ yyreduce:
 		(yyval.window_def_list_t)->window_def_list_ = (yyvsp[0].window_def_list_t);
 		
 	}
-#line 5095 "bison_parser.cpp"
+#line 4081 "bison_parser.cpp"
     break;
 
   case 56:
 #line 724 "bison.y"
                      { (yyval.window_def_t) = (yyvsp[0].window_def_t); }
-#line 5101 "bison_parser.cpp"
+#line 4087 "bison_parser.cpp"
     break;
 
   case 57:
@@ -5121,13 +4107,13 @@ yyreduce:
 
 
 	}
-#line 5125 "bison_parser.cpp"
+#line 4111 "bison_parser.cpp"
     break;
 
   case 58:
 #line 747 "bison.y"
                       { (yyval.window_name_t) = (yyvsp[0].window_name_t); }
-#line 5131 "bison_parser.cpp"
+#line 4117 "bison_parser.cpp"
     break;
 
   case 59:
@@ -5138,13 +4124,13 @@ yyreduce:
 		(yyval.window_name_t)->identifier_ = (yyvsp[0].identifier_t);
 		
 	}
-#line 5142 "bison_parser.cpp"
+#line 4128 "bison_parser.cpp"
     break;
 
   case 60:
 #line 757 "bison.y"
                  { (yyval.window_t) = (yyvsp[0].window_t); }
-#line 5148 "bison_parser.cpp"
+#line 4134 "bison_parser.cpp"
     break;
 
   case 61:
@@ -5158,13 +4144,13 @@ yyreduce:
 		(yyval.window_t)->opt_frame_clause_ = (yyvsp[0].opt_frame_clause_t);
 		
 	}
-#line 5162 "bison_parser.cpp"
+#line 4148 "bison_parser.cpp"
     break;
 
   case 62:
 #line 770 "bison.y"
                         { (yyval.opt_partition_t) = (yyvsp[0].opt_partition_t); }
-#line 5168 "bison_parser.cpp"
+#line 4154 "bison_parser.cpp"
     break;
 
   case 63:
@@ -5175,7 +4161,7 @@ yyreduce:
 		(yyval.opt_partition_t)->expr_list_ = (yyvsp[0].expr_list_t);
 		
 	}
-#line 5179 "bison_parser.cpp"
+#line 4165 "bison_parser.cpp"
     break;
 
   case 64:
@@ -5185,13 +4171,13 @@ yyreduce:
 		(yyval.opt_partition_t)->case_idx_ = CASE1;
 		
 	}
-#line 5189 "bison_parser.cpp"
+#line 4175 "bison_parser.cpp"
     break;
 
   case 65:
 #line 785 "bison.y"
                            { (yyval.opt_frame_clause_t) = (yyvsp[0].opt_frame_clause_t); }
-#line 5195 "bison_parser.cpp"
+#line 4181 "bison_parser.cpp"
     break;
 
   case 66:
@@ -5203,7 +4189,7 @@ yyreduce:
 		(yyval.opt_frame_clause_t)->frame_bound_start_ = (yyvsp[0].frame_bound_start_t);
 		
 	}
-#line 5207 "bison_parser.cpp"
+#line 4193 "bison_parser.cpp"
     break;
 
   case 67:
@@ -5216,7 +4202,7 @@ yyreduce:
 		(yyval.opt_frame_clause_t)->frame_bound_end_ = (yyvsp[0].frame_bound_end_t);
 		
 	}
-#line 5220 "bison_parser.cpp"
+#line 4206 "bison_parser.cpp"
     break;
 
   case 68:
@@ -5226,13 +4212,13 @@ yyreduce:
 		(yyval.opt_frame_clause_t)->case_idx_ = CASE2;
 		
 	}
-#line 5230 "bison_parser.cpp"
+#line 4216 "bison_parser.cpp"
     break;
 
   case 69:
 #line 809 "bison.y"
                         { (yyval.range_or_rows_t) = (yyvsp[0].range_or_rows_t); }
-#line 5236 "bison_parser.cpp"
+#line 4222 "bison_parser.cpp"
     break;
 
   case 70:
@@ -5242,7 +4228,7 @@ yyreduce:
 		(yyval.range_or_rows_t)->case_idx_ = CASE0;
 		
 	}
-#line 5246 "bison_parser.cpp"
+#line 4232 "bison_parser.cpp"
     break;
 
   case 71:
@@ -5252,7 +4238,7 @@ yyreduce:
 		(yyval.range_or_rows_t)->case_idx_ = CASE1;
 		
 	}
-#line 5256 "bison_parser.cpp"
+#line 4242 "bison_parser.cpp"
     break;
 
   case 72:
@@ -5262,13 +4248,13 @@ yyreduce:
 		(yyval.range_or_rows_t)->case_idx_ = CASE2;
 		
 	}
-#line 5266 "bison_parser.cpp"
+#line 4252 "bison_parser.cpp"
     break;
 
   case 73:
 #line 828 "bison.y"
                             { (yyval.frame_bound_start_t) = (yyvsp[0].frame_bound_start_t); }
-#line 5272 "bison_parser.cpp"
+#line 4258 "bison_parser.cpp"
     break;
 
   case 74:
@@ -5279,7 +4265,7 @@ yyreduce:
 		(yyval.frame_bound_start_t)->frame_bound_ = (yyvsp[0].frame_bound_t);
 		
 	}
-#line 5283 "bison_parser.cpp"
+#line 4269 "bison_parser.cpp"
     break;
 
   case 75:
@@ -5289,13 +4275,13 @@ yyreduce:
 		(yyval.frame_bound_start_t)->case_idx_ = CASE1;
 		
 	}
-#line 5293 "bison_parser.cpp"
+#line 4279 "bison_parser.cpp"
     break;
 
   case 76:
 #line 843 "bison.y"
                           { (yyval.frame_bound_end_t) = (yyvsp[0].frame_bound_end_t); }
-#line 5299 "bison_parser.cpp"
+#line 4285 "bison_parser.cpp"
     break;
 
   case 77:
@@ -5306,7 +4292,7 @@ yyreduce:
 		(yyval.frame_bound_end_t)->frame_bound_ = (yyvsp[0].frame_bound_t);
 		
 	}
-#line 5310 "bison_parser.cpp"
+#line 4296 "bison_parser.cpp"
     break;
 
   case 78:
@@ -5316,13 +4302,13 @@ yyreduce:
 		(yyval.frame_bound_end_t)->case_idx_ = CASE1;
 		
 	}
-#line 5320 "bison_parser.cpp"
+#line 4306 "bison_parser.cpp"
     break;
 
   case 79:
 #line 858 "bison.y"
                       { (yyval.frame_bound_t) = (yyvsp[0].frame_bound_t); }
-#line 5326 "bison_parser.cpp"
+#line 4312 "bison_parser.cpp"
     break;
 
   case 80:
@@ -5333,7 +4319,7 @@ yyreduce:
 		(yyval.frame_bound_t)->expr_ = (yyvsp[-1].expr_t);
 		
 	}
-#line 5337 "bison_parser.cpp"
+#line 4323 "bison_parser.cpp"
     break;
 
   case 81:
@@ -5344,7 +4330,7 @@ yyreduce:
 		(yyval.frame_bound_t)->expr_ = (yyvsp[-1].expr_t);
 		
 	}
-#line 5348 "bison_parser.cpp"
+#line 4334 "bison_parser.cpp"
     break;
 
   case 82:
@@ -5354,13 +4340,13 @@ yyreduce:
 		(yyval.frame_bound_t)->case_idx_ = CASE2;
 		
 	}
-#line 5358 "bison_parser.cpp"
+#line 4344 "bison_parser.cpp"
     break;
 
   case 83:
 #line 879 "bison.y"
                                 { (yyval.opt_exist_window_name_t) = (yyvsp[0].opt_exist_window_name_t); }
-#line 5364 "bison_parser.cpp"
+#line 4350 "bison_parser.cpp"
     break;
 
   case 84:
@@ -5380,7 +4366,7 @@ yyreduce:
 
 
 	}
-#line 5384 "bison_parser.cpp"
+#line 4370 "bison_parser.cpp"
     break;
 
   case 85:
@@ -5390,13 +4376,13 @@ yyreduce:
 		(yyval.opt_exist_window_name_t)->case_idx_ = CASE1;
 		
 	}
-#line 5394 "bison_parser.cpp"
+#line 4380 "bison_parser.cpp"
     break;
 
   case 86:
 #line 903 "bison.y"
                            { (yyval.opt_group_clause_t) = (yyvsp[0].opt_group_clause_t); }
-#line 5400 "bison_parser.cpp"
+#line 4386 "bison_parser.cpp"
     break;
 
   case 87:
@@ -5408,7 +4394,7 @@ yyreduce:
 		(yyval.opt_group_clause_t)->opt_having_clause_ = (yyvsp[0].opt_having_clause_t);
 		
 	}
-#line 5412 "bison_parser.cpp"
+#line 4398 "bison_parser.cpp"
     break;
 
   case 88:
@@ -5418,13 +4404,13 @@ yyreduce:
 		(yyval.opt_group_clause_t)->case_idx_ = CASE1;
 		
 	}
-#line 5422 "bison_parser.cpp"
+#line 4408 "bison_parser.cpp"
     break;
 
   case 89:
 #line 919 "bison.y"
                             { (yyval.opt_having_clause_t) = (yyvsp[0].opt_having_clause_t); }
-#line 5428 "bison_parser.cpp"
+#line 4414 "bison_parser.cpp"
     break;
 
   case 90:
@@ -5435,7 +4421,7 @@ yyreduce:
 		(yyval.opt_having_clause_t)->expr_ = (yyvsp[0].expr_t);
 		
 	}
-#line 5439 "bison_parser.cpp"
+#line 4425 "bison_parser.cpp"
     break;
 
   case 91:
@@ -5445,13 +4431,13 @@ yyreduce:
 		(yyval.opt_having_clause_t)->case_idx_ = CASE1;
 		
 	}
-#line 5449 "bison_parser.cpp"
+#line 4435 "bison_parser.cpp"
     break;
 
   case 92:
 #line 934 "bison.y"
                            { (yyval.opt_where_clause_t) = (yyvsp[0].opt_where_clause_t); }
-#line 5455 "bison_parser.cpp"
+#line 4441 "bison_parser.cpp"
     break;
 
   case 93:
@@ -5462,7 +4448,7 @@ yyreduce:
 		(yyval.opt_where_clause_t)->where_clause_ = (yyvsp[0].where_clause_t);
 		
 	}
-#line 5466 "bison_parser.cpp"
+#line 4452 "bison_parser.cpp"
     break;
 
   case 94:
@@ -5472,13 +4458,13 @@ yyreduce:
 		(yyval.opt_where_clause_t)->case_idx_ = CASE1;
 		
 	}
-#line 5476 "bison_parser.cpp"
+#line 4462 "bison_parser.cpp"
     break;
 
   case 95:
 #line 949 "bison.y"
                        { (yyval.where_clause_t) = (yyvsp[0].where_clause_t); }
-#line 5482 "bison_parser.cpp"
+#line 4468 "bison_parser.cpp"
     break;
 
   case 96:
@@ -5489,13 +4475,13 @@ yyreduce:
 		(yyval.where_clause_t)->expr_ = (yyvsp[0].expr_t);
 		
 	}
-#line 5493 "bison_parser.cpp"
+#line 4479 "bison_parser.cpp"
     break;
 
   case 97:
 #line 959 "bison.y"
                       { (yyval.from_clause_t) = (yyvsp[0].from_clause_t); }
-#line 5499 "bison_parser.cpp"
+#line 4485 "bison_parser.cpp"
     break;
 
   case 98:
@@ -5506,13 +4492,13 @@ yyreduce:
 		(yyval.from_clause_t)->table_ref_ = (yyvsp[0].table_ref_t);
 		
 	}
-#line 5510 "bison_parser.cpp"
+#line 4496 "bison_parser.cpp"
     break;
 
   case 99:
 #line 969 "bison.y"
                     { (yyval.table_ref_t) = (yyvsp[0].table_ref_t); }
-#line 5516 "bison_parser.cpp"
+#line 4502 "bison_parser.cpp"
     break;
 
   case 100:
@@ -5528,7 +4514,7 @@ yyreduce:
 		(yyval.table_ref_t)->opt_using_ = (yyvsp[0].opt_using_t);
 		
 	}
-#line 5532 "bison_parser.cpp"
+#line 4518 "bison_parser.cpp"
     break;
 
   case 101:
@@ -5544,7 +4530,7 @@ yyreduce:
 		(yyval.table_ref_t)->opt_using_ = (yyvsp[0].opt_using_t);
 		
 	}
-#line 5548 "bison_parser.cpp"
+#line 4534 "bison_parser.cpp"
     break;
 
   case 102:
@@ -5559,7 +4545,7 @@ yyreduce:
 		(yyval.table_ref_t)->opt_using_ = (yyvsp[0].opt_using_t);
 		
 	}
-#line 5563 "bison_parser.cpp"
+#line 4549 "bison_parser.cpp"
     break;
 
   case 103:
@@ -5574,13 +4560,13 @@ yyreduce:
 		(yyval.table_ref_t)->opt_using_ = (yyvsp[0].opt_using_t);
 		
 	}
-#line 5578 "bison_parser.cpp"
+#line 4564 "bison_parser.cpp"
     break;
 
   case 104:
 #line 1015 "bison.y"
                     { (yyval.opt_index_t) = (yyvsp[0].opt_index_t); }
-#line 5584 "bison_parser.cpp"
+#line 4570 "bison_parser.cpp"
     break;
 
   case 105:
@@ -5591,7 +4577,7 @@ yyreduce:
 		(yyval.opt_index_t)->column_name_ = (yyvsp[0].column_name_t);
 		
 	}
-#line 5595 "bison_parser.cpp"
+#line 4581 "bison_parser.cpp"
     break;
 
   case 106:
@@ -5601,7 +4587,7 @@ yyreduce:
 		(yyval.opt_index_t)->case_idx_ = CASE1;
 		
 	}
-#line 5605 "bison_parser.cpp"
+#line 4591 "bison_parser.cpp"
     break;
 
   case 107:
@@ -5611,13 +4597,13 @@ yyreduce:
 		(yyval.opt_index_t)->case_idx_ = CASE2;
 		
 	}
-#line 5615 "bison_parser.cpp"
+#line 4601 "bison_parser.cpp"
     break;
 
   case 108:
 #line 1035 "bison.y"
                  { (yyval.opt_on_t) = (yyvsp[0].opt_on_t); }
-#line 5621 "bison_parser.cpp"
+#line 4607 "bison_parser.cpp"
     break;
 
   case 109:
@@ -5628,7 +4614,7 @@ yyreduce:
 		(yyval.opt_on_t)->expr_ = (yyvsp[0].expr_t);
 		
 	}
-#line 5632 "bison_parser.cpp"
+#line 4618 "bison_parser.cpp"
     break;
 
   case 110:
@@ -5638,13 +4624,13 @@ yyreduce:
 		(yyval.opt_on_t)->case_idx_ = CASE1;
 		
 	}
-#line 5642 "bison_parser.cpp"
+#line 4628 "bison_parser.cpp"
     break;
 
   case 111:
 #line 1050 "bison.y"
                     { (yyval.opt_using_t) = (yyvsp[0].opt_using_t); }
-#line 5648 "bison_parser.cpp"
+#line 4634 "bison_parser.cpp"
     break;
 
   case 112:
@@ -5655,7 +4641,7 @@ yyreduce:
 		(yyval.opt_using_t)->column_name_list_ = (yyvsp[-1].column_name_list_t);
 		
 	}
-#line 5659 "bison_parser.cpp"
+#line 4645 "bison_parser.cpp"
     break;
 
   case 113:
@@ -5665,13 +4651,13 @@ yyreduce:
 		(yyval.opt_using_t)->case_idx_ = CASE1;
 		
 	}
-#line 5669 "bison_parser.cpp"
+#line 4655 "bison_parser.cpp"
     break;
 
   case 114:
 #line 1065 "bison.y"
                            { (yyval.column_name_list_t) = (yyvsp[0].column_name_list_t); }
-#line 5675 "bison_parser.cpp"
+#line 4661 "bison_parser.cpp"
     break;
 
   case 115:
@@ -5682,7 +4668,7 @@ yyreduce:
 		(yyval.column_name_list_t)->column_name_ = (yyvsp[0].column_name_t);
 		
 	}
-#line 5686 "bison_parser.cpp"
+#line 4672 "bison_parser.cpp"
     break;
 
   case 116:
@@ -5694,13 +4680,13 @@ yyreduce:
 		(yyval.column_name_list_t)->column_name_list_ = (yyvsp[0].column_name_list_t);
 		
 	}
-#line 5698 "bison_parser.cpp"
+#line 4684 "bison_parser.cpp"
     break;
 
   case 117:
 #line 1082 "bison.y"
                            { (yyval.opt_table_prefix_t) = (yyvsp[0].opt_table_prefix_t); }
-#line 5704 "bison_parser.cpp"
+#line 4690 "bison_parser.cpp"
     break;
 
   case 118:
@@ -5712,7 +4698,7 @@ yyreduce:
 		(yyval.opt_table_prefix_t)->join_op_ = (yyvsp[0].join_op_t);
 		
 	}
-#line 5716 "bison_parser.cpp"
+#line 4702 "bison_parser.cpp"
     break;
 
   case 119:
@@ -5722,13 +4708,13 @@ yyreduce:
 		(yyval.opt_table_prefix_t)->case_idx_ = CASE1;
 		
 	}
-#line 5726 "bison_parser.cpp"
+#line 4712 "bison_parser.cpp"
     break;
 
   case 120:
 #line 1098 "bison.y"
                   { (yyval.join_op_t) = (yyvsp[0].join_op_t); }
-#line 5732 "bison_parser.cpp"
+#line 4718 "bison_parser.cpp"
     break;
 
   case 121:
@@ -5738,7 +4724,7 @@ yyreduce:
 		(yyval.join_op_t)->case_idx_ = CASE0;
 		
 	}
-#line 5742 "bison_parser.cpp"
+#line 4728 "bison_parser.cpp"
     break;
 
   case 122:
@@ -5748,7 +4734,7 @@ yyreduce:
 		(yyval.join_op_t)->case_idx_ = CASE1;
 		
 	}
-#line 5752 "bison_parser.cpp"
+#line 4738 "bison_parser.cpp"
     break;
 
   case 123:
@@ -5759,13 +4745,13 @@ yyreduce:
 		(yyval.join_op_t)->opt_join_type_ = (yyvsp[-1].opt_join_type_t);
 		
 	}
-#line 5763 "bison_parser.cpp"
+#line 4749 "bison_parser.cpp"
     break;
 
   case 124:
 #line 1118 "bison.y"
                         { (yyval.opt_join_type_t) = (yyvsp[0].opt_join_type_t); }
-#line 5769 "bison_parser.cpp"
+#line 4755 "bison_parser.cpp"
     break;
 
   case 125:
@@ -5775,7 +4761,7 @@ yyreduce:
 		(yyval.opt_join_type_t)->case_idx_ = CASE0;
 		
 	}
-#line 5779 "bison_parser.cpp"
+#line 4765 "bison_parser.cpp"
     break;
 
   case 126:
@@ -5785,7 +4771,7 @@ yyreduce:
 		(yyval.opt_join_type_t)->case_idx_ = CASE1;
 		
 	}
-#line 5789 "bison_parser.cpp"
+#line 4775 "bison_parser.cpp"
     break;
 
   case 127:
@@ -5795,7 +4781,7 @@ yyreduce:
 		(yyval.opt_join_type_t)->case_idx_ = CASE2;
 		
 	}
-#line 5799 "bison_parser.cpp"
+#line 4785 "bison_parser.cpp"
     break;
 
   case 128:
@@ -5805,7 +4791,7 @@ yyreduce:
 		(yyval.opt_join_type_t)->case_idx_ = CASE3;
 		
 	}
-#line 5809 "bison_parser.cpp"
+#line 4795 "bison_parser.cpp"
     break;
 
   case 129:
@@ -5815,13 +4801,13 @@ yyreduce:
 		(yyval.opt_join_type_t)->case_idx_ = CASE4;
 		
 	}
-#line 5819 "bison_parser.cpp"
+#line 4805 "bison_parser.cpp"
     break;
 
   case 130:
 #line 1147 "bison.y"
                     { (yyval.expr_list_t) = (yyvsp[0].expr_list_t); }
-#line 5825 "bison_parser.cpp"
+#line 4811 "bison_parser.cpp"
     break;
 
   case 131:
@@ -5834,7 +4820,7 @@ yyreduce:
 		(yyval.expr_list_t)->expr_list_ = (yyvsp[0].expr_list_t);
 		
 	}
-#line 5838 "bison_parser.cpp"
+#line 4824 "bison_parser.cpp"
     break;
 
   case 132:
@@ -5846,13 +4832,13 @@ yyreduce:
 		(yyval.expr_list_t)->opt_as_alias_ = (yyvsp[0].opt_as_alias_t);
 		
 	}
-#line 5850 "bison_parser.cpp"
+#line 4836 "bison_parser.cpp"
     break;
 
   case 133:
 #line 1166 "bison.y"
                            { (yyval.opt_limit_clause_t) = (yyvsp[0].opt_limit_clause_t); }
-#line 5856 "bison_parser.cpp"
+#line 4842 "bison_parser.cpp"
     break;
 
   case 134:
@@ -5863,7 +4849,7 @@ yyreduce:
 		(yyval.opt_limit_clause_t)->limit_clause_ = (yyvsp[0].limit_clause_t);
 		
 	}
-#line 5867 "bison_parser.cpp"
+#line 4853 "bison_parser.cpp"
     break;
 
   case 135:
@@ -5873,13 +4859,13 @@ yyreduce:
 		(yyval.opt_limit_clause_t)->case_idx_ = CASE1;
 		
 	}
-#line 5877 "bison_parser.cpp"
+#line 4863 "bison_parser.cpp"
     break;
 
   case 136:
 #line 1181 "bison.y"
                        { (yyval.limit_clause_t) = (yyvsp[0].limit_clause_t); }
-#line 5883 "bison_parser.cpp"
+#line 4869 "bison_parser.cpp"
     break;
 
   case 137:
@@ -5890,7 +4876,7 @@ yyreduce:
 		(yyval.limit_clause_t)->expr_1_ = (yyvsp[0].expr_t);
 		
 	}
-#line 5894 "bison_parser.cpp"
+#line 4880 "bison_parser.cpp"
     break;
 
   case 138:
@@ -5902,7 +4888,7 @@ yyreduce:
 		(yyval.limit_clause_t)->expr_2_ = (yyvsp[0].expr_t);
 		
 	}
-#line 5906 "bison_parser.cpp"
+#line 4892 "bison_parser.cpp"
     break;
 
   case 139:
@@ -5914,13 +4900,13 @@ yyreduce:
 		(yyval.limit_clause_t)->expr_2_ = (yyvsp[0].expr_t);
 		
 	}
-#line 5918 "bison_parser.cpp"
+#line 4904 "bison_parser.cpp"
     break;
 
   case 140:
 #line 1205 "bison.y"
                               { (yyval.opt_limit_row_count_t) = (yyvsp[0].opt_limit_row_count_t); }
-#line 5924 "bison_parser.cpp"
+#line 4910 "bison_parser.cpp"
     break;
 
   case 141:
@@ -5931,7 +4917,7 @@ yyreduce:
 		(yyval.opt_limit_row_count_t)->expr_ = (yyvsp[0].expr_t);
 		
 	}
-#line 5935 "bison_parser.cpp"
+#line 4921 "bison_parser.cpp"
     break;
 
   case 142:
@@ -5941,13 +4927,13 @@ yyreduce:
 		(yyval.opt_limit_row_count_t)->case_idx_ = CASE1;
 		
 	}
-#line 5945 "bison_parser.cpp"
+#line 4931 "bison_parser.cpp"
     break;
 
   case 143:
 #line 1220 "bison.y"
                            { (yyval.opt_order_clause_t) = (yyvsp[0].opt_order_clause_t); }
-#line 5951 "bison_parser.cpp"
+#line 4937 "bison_parser.cpp"
     break;
 
   case 144:
@@ -5958,7 +4944,7 @@ yyreduce:
 		(yyval.opt_order_clause_t)->order_item_list_ = (yyvsp[0].order_item_list_t);
 		
 	}
-#line 5962 "bison_parser.cpp"
+#line 4948 "bison_parser.cpp"
     break;
 
   case 145:
@@ -5968,13 +4954,13 @@ yyreduce:
 		(yyval.opt_order_clause_t)->case_idx_ = CASE1;
 		
 	}
-#line 5972 "bison_parser.cpp"
+#line 4958 "bison_parser.cpp"
     break;
 
   case 146:
 #line 1235 "bison.y"
                           { (yyval.opt_order_nulls_t) = (yyvsp[0].opt_order_nulls_t); }
-#line 5978 "bison_parser.cpp"
+#line 4964 "bison_parser.cpp"
     break;
 
   case 147:
@@ -5984,7 +4970,7 @@ yyreduce:
 		(yyval.opt_order_nulls_t)->case_idx_ = CASE0;
 		
 	}
-#line 5988 "bison_parser.cpp"
+#line 4974 "bison_parser.cpp"
     break;
 
   case 148:
@@ -5994,7 +4980,7 @@ yyreduce:
 		(yyval.opt_order_nulls_t)->case_idx_ = CASE1;
 		
 	}
-#line 5998 "bison_parser.cpp"
+#line 4984 "bison_parser.cpp"
     break;
 
   case 149:
@@ -6004,13 +4990,13 @@ yyreduce:
 		(yyval.opt_order_nulls_t)->case_idx_ = CASE2;
 		
 	}
-#line 6008 "bison_parser.cpp"
+#line 4994 "bison_parser.cpp"
     break;
 
   case 150:
 #line 1254 "bison.y"
                           { (yyval.order_item_list_t) = (yyvsp[0].order_item_list_t); }
-#line 6014 "bison_parser.cpp"
+#line 5000 "bison_parser.cpp"
     break;
 
   case 151:
@@ -6021,7 +5007,7 @@ yyreduce:
 		(yyval.order_item_list_t)->order_item_ = (yyvsp[0].order_item_t);
 		
 	}
-#line 6025 "bison_parser.cpp"
+#line 5011 "bison_parser.cpp"
     break;
 
   case 152:
@@ -6033,13 +5019,13 @@ yyreduce:
 		(yyval.order_item_list_t)->order_item_list_ = (yyvsp[0].order_item_list_t);
 		
 	}
-#line 6037 "bison_parser.cpp"
+#line 5023 "bison_parser.cpp"
     break;
 
   case 153:
 #line 1271 "bison.y"
                      { (yyval.order_item_t) = (yyvsp[0].order_item_t); }
-#line 6043 "bison_parser.cpp"
+#line 5029 "bison_parser.cpp"
     break;
 
   case 154:
@@ -6052,13 +5038,13 @@ yyreduce:
 		(yyval.order_item_t)->opt_order_nulls_ = (yyvsp[0].opt_order_nulls_t);
 		
 	}
-#line 6056 "bison_parser.cpp"
+#line 5042 "bison_parser.cpp"
     break;
 
   case 155:
 #line 1283 "bison.y"
                              { (yyval.opt_order_behavior_t) = (yyvsp[0].opt_order_behavior_t); }
-#line 6062 "bison_parser.cpp"
+#line 5048 "bison_parser.cpp"
     break;
 
   case 156:
@@ -6068,7 +5054,7 @@ yyreduce:
 		(yyval.opt_order_behavior_t)->case_idx_ = CASE0;
 		
 	}
-#line 6072 "bison_parser.cpp"
+#line 5058 "bison_parser.cpp"
     break;
 
   case 157:
@@ -6078,7 +5064,7 @@ yyreduce:
 		(yyval.opt_order_behavior_t)->case_idx_ = CASE1;
 		
 	}
-#line 6082 "bison_parser.cpp"
+#line 5068 "bison_parser.cpp"
     break;
 
   case 158:
@@ -6088,13 +5074,13 @@ yyreduce:
 		(yyval.opt_order_behavior_t)->case_idx_ = CASE2;
 		
 	}
-#line 6092 "bison_parser.cpp"
+#line 5078 "bison_parser.cpp"
     break;
 
   case 159:
 #line 1302 "bison.y"
                           { (yyval.opt_with_clause_t) = (yyvsp[0].opt_with_clause_t); }
-#line 6098 "bison_parser.cpp"
+#line 5084 "bison_parser.cpp"
     break;
 
   case 160:
@@ -6105,7 +5091,7 @@ yyreduce:
 		(yyval.opt_with_clause_t)->cte_table_list_ = (yyvsp[0].cte_table_list_t);
 		
 	}
-#line 6109 "bison_parser.cpp"
+#line 5095 "bison_parser.cpp"
     break;
 
   case 161:
@@ -6116,7 +5102,7 @@ yyreduce:
 		(yyval.opt_with_clause_t)->cte_table_list_ = (yyvsp[0].cte_table_list_t);
 		
 	}
-#line 6120 "bison_parser.cpp"
+#line 5106 "bison_parser.cpp"
     break;
 
   case 162:
@@ -6126,13 +5112,13 @@ yyreduce:
 		(yyval.opt_with_clause_t)->case_idx_ = CASE2;
 		
 	}
-#line 6130 "bison_parser.cpp"
+#line 5116 "bison_parser.cpp"
     break;
 
   case 163:
 #line 1323 "bison.y"
                          { (yyval.cte_table_list_t) = (yyvsp[0].cte_table_list_t); }
-#line 6136 "bison_parser.cpp"
+#line 5122 "bison_parser.cpp"
     break;
 
   case 164:
@@ -6143,7 +5129,7 @@ yyreduce:
 		(yyval.cte_table_list_t)->cte_table_ = (yyvsp[0].cte_table_t);
 		
 	}
-#line 6147 "bison_parser.cpp"
+#line 5133 "bison_parser.cpp"
     break;
 
   case 165:
@@ -6155,13 +5141,13 @@ yyreduce:
 		(yyval.cte_table_list_t)->cte_table_list_ = (yyvsp[0].cte_table_list_t);
 		
 	}
-#line 6159 "bison_parser.cpp"
+#line 5145 "bison_parser.cpp"
     break;
 
   case 166:
 #line 1340 "bison.y"
                     { (yyval.cte_table_t) = (yyvsp[0].cte_table_t); }
-#line 6165 "bison_parser.cpp"
+#line 5151 "bison_parser.cpp"
     break;
 
   case 167:
@@ -6173,13 +5159,13 @@ yyreduce:
 		(yyval.cte_table_t)->select_stmt_ = (yyvsp[-1].select_stmt_t);
 		
 	}
-#line 6177 "bison_parser.cpp"
+#line 5163 "bison_parser.cpp"
     break;
 
   case 168:
 #line 1351 "bison.y"
                          { (yyval.cte_table_name_t) = (yyvsp[0].cte_table_name_t); }
-#line 6183 "bison_parser.cpp"
+#line 5169 "bison_parser.cpp"
     break;
 
   case 169:
@@ -6191,13 +5177,13 @@ yyreduce:
 		(yyval.cte_table_name_t)->opt_column_name_list_p_ = (yyvsp[0].opt_column_name_list_p_t);
 		
 	}
-#line 6195 "bison_parser.cpp"
+#line 5181 "bison_parser.cpp"
     break;
 
   case 170:
 #line 1362 "bison.y"
                               { (yyval.opt_all_or_distinct_t) = (yyvsp[0].opt_all_or_distinct_t); }
-#line 6201 "bison_parser.cpp"
+#line 5187 "bison_parser.cpp"
     break;
 
   case 171:
@@ -6207,7 +5193,7 @@ yyreduce:
 		(yyval.opt_all_or_distinct_t)->case_idx_ = CASE0;
 		
 	}
-#line 6211 "bison_parser.cpp"
+#line 5197 "bison_parser.cpp"
     break;
 
   case 172:
@@ -6217,7 +5203,7 @@ yyreduce:
 		(yyval.opt_all_or_distinct_t)->case_idx_ = CASE1;
 		
 	}
-#line 6221 "bison_parser.cpp"
+#line 5207 "bison_parser.cpp"
     break;
 
   case 173:
@@ -6227,13 +5213,13 @@ yyreduce:
 		(yyval.opt_all_or_distinct_t)->case_idx_ = CASE2;
 		
 	}
-#line 6231 "bison_parser.cpp"
+#line 5217 "bison_parser.cpp"
     break;
 
   case 174:
 #line 1381 "bison.y"
                             { (yyval.create_table_stmt_t) = (yyvsp[0].create_table_stmt_t); }
-#line 6237 "bison_parser.cpp"
+#line 5223 "bison_parser.cpp"
     break;
 
   case 175:
@@ -6261,7 +5247,7 @@ yyreduce:
 
 
 	}
-#line 6265 "bison_parser.cpp"
+#line 5251 "bison_parser.cpp"
     break;
 
   case 176:
@@ -6305,13 +5291,13 @@ yyreduce:
 
 
 	}
-#line 6309 "bison_parser.cpp"
+#line 5295 "bison_parser.cpp"
     break;
 
   case 177:
 #line 1447 "bison.y"
                             { (yyval.create_index_stmt_t) = (yyvsp[0].create_index_stmt_t); }
-#line 6315 "bison_parser.cpp"
+#line 5301 "bison_parser.cpp"
     break;
 
   case 178:
@@ -6351,13 +5337,13 @@ yyreduce:
 
 
 	}
-#line 6355 "bison_parser.cpp"
+#line 5341 "bison_parser.cpp"
     break;
 
   case 179:
 #line 1486 "bison.y"
                               { (yyval.create_trigger_stmt_t) = (yyvsp[0].create_trigger_stmt_t); }
-#line 6361 "bison_parser.cpp"
+#line 5347 "bison_parser.cpp"
     break;
 
   case 180:
@@ -6396,13 +5382,13 @@ yyreduce:
 
 
 	}
-#line 6400 "bison_parser.cpp"
+#line 5386 "bison_parser.cpp"
     break;
 
   case 181:
 #line 1524 "bison.y"
                            { (yyval.create_view_stmt_t) = (yyvsp[0].create_view_stmt_t); }
-#line 6406 "bison_parser.cpp"
+#line 5392 "bison_parser.cpp"
     break;
 
   case 182:
@@ -6449,7 +5435,7 @@ yyreduce:
 
 
 	}
-#line 6453 "bison_parser.cpp"
+#line 5439 "bison_parser.cpp"
     break;
 
   case 183:
@@ -6496,13 +5482,13 @@ yyreduce:
 
 
 	}
-#line 6500 "bison_parser.cpp"
+#line 5486 "bison_parser.cpp"
     break;
 
   case 184:
 #line 1612 "bison.y"
                                 { (yyval.opt_table_option_list_t) = (yyvsp[0].opt_table_option_list_t); }
-#line 6506 "bison_parser.cpp"
+#line 5492 "bison_parser.cpp"
     break;
 
   case 185:
@@ -6513,7 +5499,7 @@ yyreduce:
 		(yyval.opt_table_option_list_t)->table_option_list_ = (yyvsp[0].table_option_list_t);
 		
 	}
-#line 6517 "bison_parser.cpp"
+#line 5503 "bison_parser.cpp"
     break;
 
   case 186:
@@ -6523,13 +5509,13 @@ yyreduce:
 		(yyval.opt_table_option_list_t)->case_idx_ = CASE1;
 		
 	}
-#line 6527 "bison_parser.cpp"
+#line 5513 "bison_parser.cpp"
     break;
 
   case 187:
 #line 1627 "bison.y"
                             { (yyval.table_option_list_t) = (yyvsp[0].table_option_list_t); }
-#line 6533 "bison_parser.cpp"
+#line 5519 "bison_parser.cpp"
     break;
 
   case 188:
@@ -6540,7 +5526,7 @@ yyreduce:
 		(yyval.table_option_list_t)->table_option_ = (yyvsp[0].table_option_t);
 		
 	}
-#line 6544 "bison_parser.cpp"
+#line 5530 "bison_parser.cpp"
     break;
 
   case 189:
@@ -6553,13 +5539,13 @@ yyreduce:
 		(yyval.table_option_list_t)->table_option_list_ = (yyvsp[0].table_option_list_t);
 		
 	}
-#line 6557 "bison_parser.cpp"
+#line 5543 "bison_parser.cpp"
     break;
 
   case 190:
 #line 1645 "bison.y"
                        { (yyval.table_option_t) = (yyvsp[0].table_option_t); }
-#line 6563 "bison_parser.cpp"
+#line 5549 "bison_parser.cpp"
     break;
 
   case 191:
@@ -6570,7 +5556,7 @@ yyreduce:
 		(yyval.table_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6574 "bison_parser.cpp"
+#line 5560 "bison_parser.cpp"
     break;
 
   case 192:
@@ -6581,7 +5567,7 @@ yyreduce:
 		(yyval.table_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6585 "bison_parser.cpp"
+#line 5571 "bison_parser.cpp"
     break;
 
   case 193:
@@ -6592,7 +5578,7 @@ yyreduce:
 		(yyval.table_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6596 "bison_parser.cpp"
+#line 5582 "bison_parser.cpp"
     break;
 
   case 194:
@@ -6603,7 +5589,7 @@ yyreduce:
 		(yyval.table_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6607 "bison_parser.cpp"
+#line 5593 "bison_parser.cpp"
     break;
 
   case 195:
@@ -6614,7 +5600,7 @@ yyreduce:
 		(yyval.table_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6618 "bison_parser.cpp"
+#line 5604 "bison_parser.cpp"
     break;
 
   case 196:
@@ -6625,7 +5611,7 @@ yyreduce:
 		(yyval.table_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6629 "bison_parser.cpp"
+#line 5615 "bison_parser.cpp"
     break;
 
   case 197:
@@ -6636,7 +5622,7 @@ yyreduce:
 		(yyval.table_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6640 "bison_parser.cpp"
+#line 5626 "bison_parser.cpp"
     break;
 
   case 198:
@@ -6647,7 +5633,7 @@ yyreduce:
 		(yyval.table_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6651 "bison_parser.cpp"
+#line 5637 "bison_parser.cpp"
     break;
 
   case 199:
@@ -6658,13 +5644,13 @@ yyreduce:
 		(yyval.table_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6662 "bison_parser.cpp"
+#line 5648 "bison_parser.cpp"
     break;
 
   case 200:
 #line 1703 "bison.y"
                        { (yyval.opt_op_comma_t) = (yyvsp[0].opt_op_comma_t); }
-#line 6668 "bison_parser.cpp"
+#line 5654 "bison_parser.cpp"
     break;
 
   case 201:
@@ -6674,7 +5660,7 @@ yyreduce:
 		(yyval.opt_op_comma_t)->case_idx_ = CASE0;
 		
 	}
-#line 6678 "bison_parser.cpp"
+#line 5664 "bison_parser.cpp"
     break;
 
   case 202:
@@ -6684,13 +5670,13 @@ yyreduce:
 		(yyval.opt_op_comma_t)->case_idx_ = CASE1;
 		
 	}
-#line 6688 "bison_parser.cpp"
+#line 5674 "bison_parser.cpp"
     break;
 
   case 203:
 #line 1717 "bison.y"
                                 { (yyval.opt_ignore_or_replace_t) = (yyvsp[0].opt_ignore_or_replace_t); }
-#line 6694 "bison_parser.cpp"
+#line 5680 "bison_parser.cpp"
     break;
 
   case 204:
@@ -6700,7 +5686,7 @@ yyreduce:
 		(yyval.opt_ignore_or_replace_t)->case_idx_ = CASE0;
 		
 	}
-#line 6704 "bison_parser.cpp"
+#line 5690 "bison_parser.cpp"
     break;
 
   case 205:
@@ -6710,7 +5696,7 @@ yyreduce:
 		(yyval.opt_ignore_or_replace_t)->case_idx_ = CASE1;
 		
 	}
-#line 6714 "bison_parser.cpp"
+#line 5700 "bison_parser.cpp"
     break;
 
   case 206:
@@ -6720,13 +5706,13 @@ yyreduce:
 		(yyval.opt_ignore_or_replace_t)->case_idx_ = CASE2;
 		
 	}
-#line 6724 "bison_parser.cpp"
+#line 5710 "bison_parser.cpp"
     break;
 
   case 207:
 #line 1736 "bison.y"
                              { (yyval.opt_view_algorithm_t) = (yyvsp[0].opt_view_algorithm_t); }
-#line 6730 "bison_parser.cpp"
+#line 5716 "bison_parser.cpp"
     break;
 
   case 208:
@@ -6736,7 +5722,7 @@ yyreduce:
 		(yyval.opt_view_algorithm_t)->case_idx_ = CASE0;
 		
 	}
-#line 6740 "bison_parser.cpp"
+#line 5726 "bison_parser.cpp"
     break;
 
   case 209:
@@ -6746,7 +5732,7 @@ yyreduce:
 		(yyval.opt_view_algorithm_t)->case_idx_ = CASE1;
 		
 	}
-#line 6750 "bison_parser.cpp"
+#line 5736 "bison_parser.cpp"
     break;
 
   case 210:
@@ -6756,7 +5742,7 @@ yyreduce:
 		(yyval.opt_view_algorithm_t)->case_idx_ = CASE2;
 		
 	}
-#line 6760 "bison_parser.cpp"
+#line 5746 "bison_parser.cpp"
     break;
 
   case 211:
@@ -6766,13 +5752,13 @@ yyreduce:
 		(yyval.opt_view_algorithm_t)->case_idx_ = CASE3;
 		
 	}
-#line 6770 "bison_parser.cpp"
+#line 5756 "bison_parser.cpp"
     break;
 
   case 212:
 #line 1760 "bison.y"
                            { (yyval.opt_sql_security_t) = (yyvsp[0].opt_sql_security_t); }
-#line 6776 "bison_parser.cpp"
+#line 5762 "bison_parser.cpp"
     break;
 
   case 213:
@@ -6782,7 +5768,7 @@ yyreduce:
 		(yyval.opt_sql_security_t)->case_idx_ = CASE0;
 		
 	}
-#line 6786 "bison_parser.cpp"
+#line 5772 "bison_parser.cpp"
     break;
 
   case 214:
@@ -6792,7 +5778,7 @@ yyreduce:
 		(yyval.opt_sql_security_t)->case_idx_ = CASE1;
 		
 	}
-#line 6796 "bison_parser.cpp"
+#line 5782 "bison_parser.cpp"
     break;
 
   case 215:
@@ -6802,13 +5788,13 @@ yyreduce:
 		(yyval.opt_sql_security_t)->case_idx_ = CASE2;
 		
 	}
-#line 6806 "bison_parser.cpp"
+#line 5792 "bison_parser.cpp"
     break;
 
   case 216:
 #line 1779 "bison.y"
                            { (yyval.opt_index_option_t) = (yyvsp[0].opt_index_option_t); }
-#line 6812 "bison_parser.cpp"
+#line 5798 "bison_parser.cpp"
     break;
 
   case 217:
@@ -6818,7 +5804,7 @@ yyreduce:
 		(yyval.opt_index_option_t)->case_idx_ = CASE0;
 		
 	}
-#line 6822 "bison_parser.cpp"
+#line 5808 "bison_parser.cpp"
     break;
 
   case 218:
@@ -6828,7 +5814,7 @@ yyreduce:
 		(yyval.opt_index_option_t)->case_idx_ = CASE1;
 		
 	}
-#line 6832 "bison_parser.cpp"
+#line 5818 "bison_parser.cpp"
     break;
 
   case 219:
@@ -6838,13 +5824,13 @@ yyreduce:
 		(yyval.opt_index_option_t)->case_idx_ = CASE2;
 		
 	}
-#line 6842 "bison_parser.cpp"
+#line 5828 "bison_parser.cpp"
     break;
 
   case 220:
 #line 1798 "bison.y"
                            { (yyval.opt_extra_option_t) = (yyvsp[0].opt_extra_option_t); }
-#line 6848 "bison_parser.cpp"
+#line 5834 "bison_parser.cpp"
     break;
 
   case 221:
@@ -6855,7 +5841,7 @@ yyreduce:
 		(yyval.opt_extra_option_t)->index_algorithm_option_ = (yyvsp[0].index_algorithm_option_t);
 		
 	}
-#line 6859 "bison_parser.cpp"
+#line 5845 "bison_parser.cpp"
     break;
 
   case 222:
@@ -6866,7 +5852,7 @@ yyreduce:
 		(yyval.opt_extra_option_t)->lock_option_ = (yyvsp[0].lock_option_t);
 		
 	}
-#line 6870 "bison_parser.cpp"
+#line 5856 "bison_parser.cpp"
     break;
 
   case 223:
@@ -6876,13 +5862,13 @@ yyreduce:
 		(yyval.opt_extra_option_t)->case_idx_ = CASE2;
 		
 	}
-#line 6880 "bison_parser.cpp"
+#line 5866 "bison_parser.cpp"
     break;
 
   case 224:
 #line 1819 "bison.y"
                                  { (yyval.index_algorithm_option_t) = (yyvsp[0].index_algorithm_option_t); }
-#line 6886 "bison_parser.cpp"
+#line 5872 "bison_parser.cpp"
     break;
 
   case 225:
@@ -6893,7 +5879,7 @@ yyreduce:
 		(yyval.index_algorithm_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6897 "bison_parser.cpp"
+#line 5883 "bison_parser.cpp"
     break;
 
   case 226:
@@ -6904,7 +5890,7 @@ yyreduce:
 		(yyval.index_algorithm_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6908 "bison_parser.cpp"
+#line 5894 "bison_parser.cpp"
     break;
 
   case 227:
@@ -6915,13 +5901,13 @@ yyreduce:
 		(yyval.index_algorithm_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6919 "bison_parser.cpp"
+#line 5905 "bison_parser.cpp"
     break;
 
   case 228:
 #line 1841 "bison.y"
                       { (yyval.lock_option_t) = (yyvsp[0].lock_option_t); }
-#line 6925 "bison_parser.cpp"
+#line 5911 "bison_parser.cpp"
     break;
 
   case 229:
@@ -6932,7 +5918,7 @@ yyreduce:
 		(yyval.lock_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6936 "bison_parser.cpp"
+#line 5922 "bison_parser.cpp"
     break;
 
   case 230:
@@ -6943,7 +5929,7 @@ yyreduce:
 		(yyval.lock_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6947 "bison_parser.cpp"
+#line 5933 "bison_parser.cpp"
     break;
 
   case 231:
@@ -6954,7 +5940,7 @@ yyreduce:
 		(yyval.lock_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6958 "bison_parser.cpp"
+#line 5944 "bison_parser.cpp"
     break;
 
   case 232:
@@ -6965,13 +5951,13 @@ yyreduce:
 		(yyval.lock_option_t)->opt_op_equal_ = (yyvsp[-1].opt_op_equal_t);
 		
 	}
-#line 6969 "bison_parser.cpp"
+#line 5955 "bison_parser.cpp"
     break;
 
   case 233:
 #line 1869 "bison.y"
                        { (yyval.opt_op_equal_t) = (yyvsp[0].opt_op_equal_t); }
-#line 6975 "bison_parser.cpp"
+#line 5961 "bison_parser.cpp"
     break;
 
   case 234:
@@ -6981,7 +5967,7 @@ yyreduce:
 		(yyval.opt_op_equal_t)->case_idx_ = CASE0;
 		
 	}
-#line 6985 "bison_parser.cpp"
+#line 5971 "bison_parser.cpp"
     break;
 
   case 235:
@@ -6991,13 +5977,13 @@ yyreduce:
 		(yyval.opt_op_equal_t)->case_idx_ = CASE1;
 		
 	}
-#line 6995 "bison_parser.cpp"
+#line 5981 "bison_parser.cpp"
     break;
 
   case 236:
 #line 1883 "bison.y"
                          { (yyval.trigger_events_t) = (yyvsp[0].trigger_events_t); }
-#line 7001 "bison_parser.cpp"
+#line 5987 "bison_parser.cpp"
     break;
 
   case 237:
@@ -7007,7 +5993,7 @@ yyreduce:
 		(yyval.trigger_events_t)->case_idx_ = CASE0;
 		
 	}
-#line 7011 "bison_parser.cpp"
+#line 5997 "bison_parser.cpp"
     break;
 
   case 238:
@@ -7017,7 +6003,7 @@ yyreduce:
 		(yyval.trigger_events_t)->case_idx_ = CASE1;
 		
 	}
-#line 7021 "bison_parser.cpp"
+#line 6007 "bison_parser.cpp"
     break;
 
   case 239:
@@ -7027,13 +6013,13 @@ yyreduce:
 		(yyval.trigger_events_t)->case_idx_ = CASE2;
 		
 	}
-#line 7031 "bison_parser.cpp"
+#line 6017 "bison_parser.cpp"
     break;
 
   case 240:
 #line 1902 "bison.y"
                        { (yyval.trigger_name_t) = (yyvsp[0].trigger_name_t); }
-#line 7037 "bison_parser.cpp"
+#line 6023 "bison_parser.cpp"
     break;
 
   case 241:
@@ -7044,13 +6030,13 @@ yyreduce:
 		(yyval.trigger_name_t)->identifier_ = (yyvsp[0].identifier_t);
 		
 	}
-#line 7048 "bison_parser.cpp"
+#line 6034 "bison_parser.cpp"
     break;
 
   case 242:
 #line 1912 "bison.y"
                               { (yyval.trigger_action_time_t) = (yyvsp[0].trigger_action_time_t); }
-#line 7054 "bison_parser.cpp"
+#line 6040 "bison_parser.cpp"
     break;
 
   case 243:
@@ -7060,7 +6046,7 @@ yyreduce:
 		(yyval.trigger_action_time_t)->case_idx_ = CASE0;
 		
 	}
-#line 7064 "bison_parser.cpp"
+#line 6050 "bison_parser.cpp"
     break;
 
   case 244:
@@ -7070,13 +6056,13 @@ yyreduce:
 		(yyval.trigger_action_time_t)->case_idx_ = CASE1;
 		
 	}
-#line 7074 "bison_parser.cpp"
+#line 6060 "bison_parser.cpp"
     break;
 
   case 245:
 #line 1926 "bison.y"
                           { (yyval.drop_index_stmt_t) = (yyvsp[0].drop_index_stmt_t); }
-#line 7080 "bison_parser.cpp"
+#line 6066 "bison_parser.cpp"
     break;
 
   case 246:
@@ -7100,13 +6086,13 @@ yyreduce:
 
 
 	}
-#line 7104 "bison_parser.cpp"
+#line 6090 "bison_parser.cpp"
     break;
 
   case 247:
 #line 1949 "bison.y"
                           { (yyval.drop_table_stmt_t) = (yyvsp[0].drop_table_stmt_t); }
-#line 7110 "bison_parser.cpp"
+#line 6096 "bison_parser.cpp"
     break;
 
   case 248:
@@ -7132,13 +6118,13 @@ yyreduce:
 
 
 	}
-#line 7136 "bison_parser.cpp"
+#line 6122 "bison_parser.cpp"
     break;
 
   case 249:
 #line 1974 "bison.y"
                                   { (yyval.opt_restrict_or_cascade_t) = (yyvsp[0].opt_restrict_or_cascade_t); }
-#line 7142 "bison_parser.cpp"
+#line 6128 "bison_parser.cpp"
     break;
 
   case 250:
@@ -7148,7 +6134,7 @@ yyreduce:
 		(yyval.opt_restrict_or_cascade_t)->case_idx_ = CASE0;
 		
 	}
-#line 7152 "bison_parser.cpp"
+#line 6138 "bison_parser.cpp"
     break;
 
   case 251:
@@ -7158,7 +6144,7 @@ yyreduce:
 		(yyval.opt_restrict_or_cascade_t)->case_idx_ = CASE1;
 		
 	}
-#line 7162 "bison_parser.cpp"
+#line 6148 "bison_parser.cpp"
     break;
 
   case 252:
@@ -7168,13 +6154,13 @@ yyreduce:
 		(yyval.opt_restrict_or_cascade_t)->case_idx_ = CASE2;
 		
 	}
-#line 7172 "bison_parser.cpp"
+#line 6158 "bison_parser.cpp"
     break;
 
   case 253:
 #line 1993 "bison.y"
                             { (yyval.drop_trigger_stmt_t) = (yyvsp[0].drop_trigger_stmt_t); }
-#line 7178 "bison_parser.cpp"
+#line 6164 "bison_parser.cpp"
     break;
 
   case 254:
@@ -7198,13 +6184,13 @@ yyreduce:
 
 
 	}
-#line 7202 "bison_parser.cpp"
+#line 6188 "bison_parser.cpp"
     break;
 
   case 255:
 #line 2016 "bison.y"
                          { (yyval.drop_view_stmt_t) = (yyvsp[0].drop_view_stmt_t); }
-#line 7208 "bison_parser.cpp"
+#line 6194 "bison_parser.cpp"
     break;
 
   case 256:
@@ -7229,13 +6215,13 @@ yyreduce:
 
 
 	}
-#line 7233 "bison_parser.cpp"
+#line 6219 "bison_parser.cpp"
     break;
 
   case 257:
 #line 2040 "bison.y"
                       { (yyval.insert_stmt_t) = (yyvsp[0].insert_stmt_t); }
-#line 7239 "bison_parser.cpp"
+#line 6225 "bison_parser.cpp"
     break;
 
   case 258:
@@ -7250,13 +6236,13 @@ yyreduce:
 		(yyval.insert_stmt_t)->opt_on_conflict_ = (yyvsp[0].opt_on_conflict_t);
 		
 	}
-#line 7254 "bison_parser.cpp"
+#line 6240 "bison_parser.cpp"
     break;
 
   case 259:
 #line 2054 "bison.y"
                       { (yyval.insert_rest_t) = (yyvsp[0].insert_rest_t); }
-#line 7260 "bison_parser.cpp"
+#line 6246 "bison_parser.cpp"
     break;
 
   case 260:
@@ -7268,7 +6254,7 @@ yyreduce:
 		(yyval.insert_rest_t)->select_no_parens_ = (yyvsp[0].select_no_parens_t);
 		
 	}
-#line 7272 "bison_parser.cpp"
+#line 6258 "bison_parser.cpp"
     break;
 
   case 261:
@@ -7279,7 +6265,7 @@ yyreduce:
 		(yyval.insert_rest_t)->opt_column_name_list_p_ = (yyvsp[-2].opt_column_name_list_p_t);
 		
 	}
-#line 7283 "bison_parser.cpp"
+#line 6269 "bison_parser.cpp"
     break;
 
   case 262:
@@ -7291,13 +6277,13 @@ yyreduce:
 		(yyval.insert_rest_t)->super_values_list_ = (yyvsp[0].super_values_list_t);
 		
 	}
-#line 7295 "bison_parser.cpp"
+#line 6281 "bison_parser.cpp"
     break;
 
   case 263:
 #line 2078 "bison.y"
                             { (yyval.super_values_list_t) = (yyvsp[0].super_values_list_t); }
-#line 7301 "bison_parser.cpp"
+#line 6287 "bison_parser.cpp"
     break;
 
   case 264:
@@ -7308,7 +6294,7 @@ yyreduce:
 		(yyval.super_values_list_t)->values_list_ = (yyvsp[0].values_list_t);
 		
 	}
-#line 7312 "bison_parser.cpp"
+#line 6298 "bison_parser.cpp"
     break;
 
   case 265:
@@ -7320,13 +6306,13 @@ yyreduce:
 		(yyval.super_values_list_t)->super_values_list_ = (yyvsp[0].super_values_list_t);
 		
 	}
-#line 7324 "bison_parser.cpp"
+#line 6310 "bison_parser.cpp"
     break;
 
   case 266:
 #line 2095 "bison.y"
                       { (yyval.values_list_t) = (yyvsp[0].values_list_t); }
-#line 7330 "bison_parser.cpp"
+#line 6316 "bison_parser.cpp"
     break;
 
   case 267:
@@ -7337,13 +6323,13 @@ yyreduce:
 		(yyval.values_list_t)->expr_list_ = (yyvsp[-1].expr_list_t);
 		
 	}
-#line 7341 "bison_parser.cpp"
+#line 6327 "bison_parser.cpp"
     break;
 
   case 268:
 #line 2105 "bison.y"
                           { (yyval.opt_on_conflict_t) = (yyvsp[0].opt_on_conflict_t); }
-#line 7347 "bison_parser.cpp"
+#line 6333 "bison_parser.cpp"
     break;
 
   case 269:
@@ -7354,7 +6340,7 @@ yyreduce:
 		(yyval.opt_on_conflict_t)->opt_conflict_expr_ = (yyvsp[-2].opt_conflict_expr_t);
 		
 	}
-#line 7358 "bison_parser.cpp"
+#line 6344 "bison_parser.cpp"
     break;
 
   case 270:
@@ -7367,7 +6353,7 @@ yyreduce:
 		(yyval.opt_on_conflict_t)->where_clause_ = (yyvsp[0].where_clause_t);
 		
 	}
-#line 7371 "bison_parser.cpp"
+#line 6357 "bison_parser.cpp"
     break;
 
   case 271:
@@ -7377,13 +6363,13 @@ yyreduce:
 		(yyval.opt_on_conflict_t)->case_idx_ = CASE2;
 		
 	}
-#line 7381 "bison_parser.cpp"
+#line 6367 "bison_parser.cpp"
     break;
 
   case 272:
 #line 2128 "bison.y"
                             { (yyval.opt_conflict_expr_t) = (yyvsp[0].opt_conflict_expr_t); }
-#line 7387 "bison_parser.cpp"
+#line 6373 "bison_parser.cpp"
     break;
 
   case 273:
@@ -7395,7 +6381,7 @@ yyreduce:
 		(yyval.opt_conflict_expr_t)->where_clause_ = (yyvsp[0].where_clause_t);
 		
 	}
-#line 7399 "bison_parser.cpp"
+#line 6385 "bison_parser.cpp"
     break;
 
   case 274:
@@ -7405,13 +6391,13 @@ yyreduce:
 		(yyval.opt_conflict_expr_t)->case_idx_ = CASE1;
 		
 	}
-#line 7409 "bison_parser.cpp"
+#line 6395 "bison_parser.cpp"
     break;
 
   case 275:
 #line 2144 "bison.y"
                               { (yyval.indexed_column_list_t) = (yyvsp[0].indexed_column_list_t); }
-#line 7415 "bison_parser.cpp"
+#line 6401 "bison_parser.cpp"
     break;
 
   case 276:
@@ -7422,7 +6408,7 @@ yyreduce:
 		(yyval.indexed_column_list_t)->indexed_column_ = (yyvsp[0].indexed_column_t);
 		
 	}
-#line 7426 "bison_parser.cpp"
+#line 6412 "bison_parser.cpp"
     break;
 
   case 277:
@@ -7434,13 +6420,13 @@ yyreduce:
 		(yyval.indexed_column_list_t)->indexed_column_list_ = (yyvsp[0].indexed_column_list_t);
 		
 	}
-#line 7438 "bison_parser.cpp"
+#line 6424 "bison_parser.cpp"
     break;
 
   case 278:
 #line 2161 "bison.y"
                          { (yyval.indexed_column_t) = (yyvsp[0].indexed_column_t); }
-#line 7444 "bison_parser.cpp"
+#line 6430 "bison_parser.cpp"
     break;
 
   case 279:
@@ -7452,13 +6438,13 @@ yyreduce:
 		(yyval.indexed_column_t)->opt_order_behavior_ = (yyvsp[0].opt_order_behavior_t);
 		
 	}
-#line 7456 "bison_parser.cpp"
+#line 6442 "bison_parser.cpp"
     break;
 
   case 280:
 #line 2172 "bison.y"
                       { (yyval.update_stmt_t) = (yyvsp[0].update_stmt_t); }
-#line 7462 "bison_parser.cpp"
+#line 6448 "bison_parser.cpp"
     break;
 
   case 281:
@@ -7474,7 +6460,7 @@ yyreduce:
 		(yyval.update_stmt_t)->opt_limit_row_count_ = (yyvsp[0].opt_limit_row_count_t);
 		
 	}
-#line 7478 "bison_parser.cpp"
+#line 6464 "bison_parser.cpp"
     break;
 
   case 282:
@@ -7490,13 +6476,13 @@ yyreduce:
 		(yyval.update_stmt_t)->opt_limit_row_count_ = (yyvsp[0].opt_limit_row_count_t);
 		
 	}
-#line 7494 "bison_parser.cpp"
+#line 6480 "bison_parser.cpp"
     break;
 
   case 283:
 #line 2198 "bison.y"
                        { (yyval.alter_action_t) = (yyvsp[0].alter_action_t); }
-#line 7500 "bison_parser.cpp"
+#line 6486 "bison_parser.cpp"
     break;
 
   case 284:
@@ -7519,7 +6505,7 @@ yyreduce:
 
 
 	}
-#line 7523 "bison_parser.cpp"
+#line 6509 "bison_parser.cpp"
     break;
 
   case 285:
@@ -7556,7 +6542,7 @@ yyreduce:
 
 
 	}
-#line 7560 "bison_parser.cpp"
+#line 6546 "bison_parser.cpp"
     break;
 
   case 286:
@@ -7580,7 +6566,7 @@ yyreduce:
 
 
 	}
-#line 7584 "bison_parser.cpp"
+#line 6570 "bison_parser.cpp"
     break;
 
   case 287:
@@ -7604,7 +6590,7 @@ yyreduce:
 
 
 	}
-#line 7608 "bison_parser.cpp"
+#line 6594 "bison_parser.cpp"
     break;
 
   case 288:
@@ -7615,13 +6601,13 @@ yyreduce:
 		(yyval.alter_action_t)->alter_constant_action_ = (yyvsp[0].alter_constant_action_t);
 		
 	}
-#line 7619 "bison_parser.cpp"
+#line 6605 "bison_parser.cpp"
     break;
 
   case 289:
 #line 2296 "bison.y"
                                 { (yyval.alter_constant_action_t) = (yyvsp[0].alter_constant_action_t); }
-#line 7625 "bison_parser.cpp"
+#line 6611 "bison_parser.cpp"
     break;
 
   case 290:
@@ -7631,7 +6617,7 @@ yyreduce:
 		(yyval.alter_constant_action_t)->case_idx_ = CASE0;
 		
 	}
-#line 7635 "bison_parser.cpp"
+#line 6621 "bison_parser.cpp"
     break;
 
   case 291:
@@ -7641,7 +6627,7 @@ yyreduce:
 		(yyval.alter_constant_action_t)->case_idx_ = CASE1;
 		
 	}
-#line 7645 "bison_parser.cpp"
+#line 6631 "bison_parser.cpp"
     break;
 
   case 292:
@@ -7651,7 +6637,7 @@ yyreduce:
 		(yyval.alter_constant_action_t)->case_idx_ = CASE2;
 		
 	}
-#line 7655 "bison_parser.cpp"
+#line 6641 "bison_parser.cpp"
     break;
 
   case 293:
@@ -7661,7 +6647,7 @@ yyreduce:
 		(yyval.alter_constant_action_t)->case_idx_ = CASE3;
 		
 	}
-#line 7665 "bison_parser.cpp"
+#line 6651 "bison_parser.cpp"
     break;
 
   case 294:
@@ -7672,7 +6658,7 @@ yyreduce:
 		(yyval.alter_constant_action_t)->lock_option_ = (yyvsp[0].lock_option_t);
 		
 	}
-#line 7676 "bison_parser.cpp"
+#line 6662 "bison_parser.cpp"
     break;
 
   case 295:
@@ -7682,7 +6668,7 @@ yyreduce:
 		(yyval.alter_constant_action_t)->case_idx_ = CASE5;
 		
 	}
-#line 7686 "bison_parser.cpp"
+#line 6672 "bison_parser.cpp"
     break;
 
   case 296:
@@ -7692,13 +6678,13 @@ yyreduce:
 		(yyval.alter_constant_action_t)->case_idx_ = CASE6;
 		
 	}
-#line 7696 "bison_parser.cpp"
+#line 6682 "bison_parser.cpp"
     break;
 
   case 297:
 #line 2336 "bison.y"
                           { (yyval.column_def_list_t) = (yyvsp[0].column_def_list_t); }
-#line 7702 "bison_parser.cpp"
+#line 6688 "bison_parser.cpp"
     break;
 
   case 298:
@@ -7709,7 +6695,7 @@ yyreduce:
 		(yyval.column_def_list_t)->column_def_ = (yyvsp[0].column_def_t);
 		
 	}
-#line 7713 "bison_parser.cpp"
+#line 6699 "bison_parser.cpp"
     break;
 
   case 299:
@@ -7721,13 +6707,13 @@ yyreduce:
 		(yyval.column_def_list_t)->column_def_list_ = (yyvsp[0].column_def_list_t);
 		
 	}
-#line 7725 "bison_parser.cpp"
+#line 6711 "bison_parser.cpp"
     break;
 
   case 300:
 #line 2353 "bison.y"
                      { (yyval.column_def_t) = (yyvsp[0].column_def_t); }
-#line 7731 "bison_parser.cpp"
+#line 6717 "bison_parser.cpp"
     break;
 
   case 301:
@@ -7749,13 +6735,13 @@ yyreduce:
 
 
 	}
-#line 7753 "bison_parser.cpp"
+#line 6739 "bison_parser.cpp"
     break;
 
   case 302:
 #line 2374 "bison.y"
                                      { (yyval.opt_column_constraint_list_t) = (yyvsp[0].opt_column_constraint_list_t); }
-#line 7759 "bison_parser.cpp"
+#line 6745 "bison_parser.cpp"
     break;
 
   case 303:
@@ -7768,7 +6754,7 @@ yyreduce:
 		(yyval.opt_column_constraint_list_t)->opt_reference_clause_ = (yyvsp[0].opt_reference_clause_t);
 		
 	}
-#line 7772 "bison_parser.cpp"
+#line 6758 "bison_parser.cpp"
     break;
 
   case 304:
@@ -7778,13 +6764,13 @@ yyreduce:
 		(yyval.opt_column_constraint_list_t)->case_idx_ = CASE1;
 		
 	}
-#line 7782 "bison_parser.cpp"
+#line 6768 "bison_parser.cpp"
     break;
 
   case 305:
 #line 2391 "bison.y"
                                  { (yyval.column_constraint_list_t) = (yyvsp[0].column_constraint_list_t); }
-#line 7788 "bison_parser.cpp"
+#line 6774 "bison_parser.cpp"
     break;
 
   case 306:
@@ -7795,7 +6781,7 @@ yyreduce:
 		(yyval.column_constraint_list_t)->column_constraint_ = (yyvsp[0].column_constraint_t);
 		
 	}
-#line 7799 "bison_parser.cpp"
+#line 6785 "bison_parser.cpp"
     break;
 
   case 307:
@@ -7807,13 +6793,13 @@ yyreduce:
 		(yyval.column_constraint_list_t)->column_constraint_list_ = (yyvsp[0].column_constraint_list_t);
 		
 	}
-#line 7811 "bison_parser.cpp"
+#line 6797 "bison_parser.cpp"
     break;
 
   case 308:
 #line 2408 "bison.y"
                             { (yyval.column_constraint_t) = (yyvsp[0].column_constraint_t); }
-#line 7817 "bison_parser.cpp"
+#line 6803 "bison_parser.cpp"
     break;
 
   case 309:
@@ -7824,13 +6810,13 @@ yyreduce:
 		(yyval.column_constraint_t)->constraint_type_ = (yyvsp[0].constraint_type_t);
 		
 	}
-#line 7828 "bison_parser.cpp"
+#line 6814 "bison_parser.cpp"
     break;
 
   case 310:
 #line 2418 "bison.y"
                                { (yyval.opt_reference_clause_t) = (yyvsp[0].opt_reference_clause_t); }
-#line 7834 "bison_parser.cpp"
+#line 6820 "bison_parser.cpp"
     break;
 
   case 311:
@@ -7842,7 +6828,7 @@ yyreduce:
 		(yyval.opt_reference_clause_t)->reference_clause_ = (yyvsp[0].reference_clause_t);
 		
 	}
-#line 7846 "bison_parser.cpp"
+#line 6832 "bison_parser.cpp"
     break;
 
   case 312:
@@ -7852,13 +6838,13 @@ yyreduce:
 		(yyval.opt_reference_clause_t)->case_idx_ = CASE1;
 		
 	}
-#line 7856 "bison_parser.cpp"
+#line 6842 "bison_parser.cpp"
     break;
 
   case 313:
 #line 2434 "bison.y"
                     { (yyval.opt_check_t) = (yyvsp[0].opt_check_t); }
-#line 7862 "bison_parser.cpp"
+#line 6848 "bison_parser.cpp"
     break;
 
   case 314:
@@ -7870,7 +6856,7 @@ yyreduce:
 		(yyval.opt_check_t)->opt_enforced_ = (yyvsp[0].opt_enforced_t);
 		
 	}
-#line 7874 "bison_parser.cpp"
+#line 6860 "bison_parser.cpp"
     break;
 
   case 315:
@@ -7880,13 +6866,13 @@ yyreduce:
 		(yyval.opt_check_t)->case_idx_ = CASE1;
 		
 	}
-#line 7884 "bison_parser.cpp"
+#line 6870 "bison_parser.cpp"
     break;
 
   case 316:
 #line 2450 "bison.y"
                           { (yyval.constraint_type_t) = (yyvsp[0].constraint_type_t); }
-#line 7890 "bison_parser.cpp"
+#line 6876 "bison_parser.cpp"
     break;
 
   case 317:
@@ -7896,7 +6882,7 @@ yyreduce:
 		(yyval.constraint_type_t)->case_idx_ = CASE0;
 		
 	}
-#line 7900 "bison_parser.cpp"
+#line 6886 "bison_parser.cpp"
     break;
 
   case 318:
@@ -7906,7 +6892,7 @@ yyreduce:
 		(yyval.constraint_type_t)->case_idx_ = CASE1;
 		
 	}
-#line 7910 "bison_parser.cpp"
+#line 6896 "bison_parser.cpp"
     break;
 
   case 319:
@@ -7916,13 +6902,13 @@ yyreduce:
 		(yyval.constraint_type_t)->case_idx_ = CASE2;
 		
 	}
-#line 7920 "bison_parser.cpp"
+#line 6906 "bison_parser.cpp"
     break;
 
   case 320:
 #line 2469 "bison.y"
                            { (yyval.reference_clause_t) = (yyvsp[0].reference_clause_t); }
-#line 7926 "bison_parser.cpp"
+#line 6912 "bison_parser.cpp"
     break;
 
   case 321:
@@ -7967,13 +6953,13 @@ yyreduce:
 
 
 	}
-#line 7971 "bison_parser.cpp"
+#line 6957 "bison_parser.cpp"
     break;
 
   case 322:
 #line 2513 "bison.y"
                           { (yyval.opt_foreign_key_t) = (yyvsp[0].opt_foreign_key_t); }
-#line 7977 "bison_parser.cpp"
+#line 6963 "bison_parser.cpp"
     break;
 
   case 323:
@@ -7983,7 +6969,7 @@ yyreduce:
 		(yyval.opt_foreign_key_t)->case_idx_ = CASE0;
 		
 	}
-#line 7987 "bison_parser.cpp"
+#line 6973 "bison_parser.cpp"
     break;
 
   case 324:
@@ -7993,13 +6979,13 @@ yyreduce:
 		(yyval.opt_foreign_key_t)->case_idx_ = CASE1;
 		
 	}
-#line 7997 "bison_parser.cpp"
+#line 6983 "bison_parser.cpp"
     break;
 
   case 325:
 #line 2527 "bison.y"
                                   { (yyval.opt_foreign_key_actions_t) = (yyvsp[0].opt_foreign_key_actions_t); }
-#line 8003 "bison_parser.cpp"
+#line 6989 "bison_parser.cpp"
     break;
 
   case 326:
@@ -8010,7 +6996,7 @@ yyreduce:
 		(yyval.opt_foreign_key_actions_t)->foreign_key_actions_ = (yyvsp[0].foreign_key_actions_t);
 		
 	}
-#line 8014 "bison_parser.cpp"
+#line 7000 "bison_parser.cpp"
     break;
 
   case 327:
@@ -8020,13 +7006,13 @@ yyreduce:
 		(yyval.opt_foreign_key_actions_t)->case_idx_ = CASE1;
 		
 	}
-#line 8024 "bison_parser.cpp"
+#line 7010 "bison_parser.cpp"
     break;
 
   case 328:
 #line 2542 "bison.y"
                               { (yyval.foreign_key_actions_t) = (yyvsp[0].foreign_key_actions_t); }
-#line 8030 "bison_parser.cpp"
+#line 7016 "bison_parser.cpp"
     break;
 
   case 329:
@@ -8036,7 +7022,7 @@ yyreduce:
 		(yyval.foreign_key_actions_t)->case_idx_ = CASE0;
 		
 	}
-#line 8040 "bison_parser.cpp"
+#line 7026 "bison_parser.cpp"
     break;
 
   case 330:
@@ -8046,7 +7032,7 @@ yyreduce:
 		(yyval.foreign_key_actions_t)->case_idx_ = CASE1;
 		
 	}
-#line 8050 "bison_parser.cpp"
+#line 7036 "bison_parser.cpp"
     break;
 
   case 331:
@@ -8056,7 +7042,7 @@ yyreduce:
 		(yyval.foreign_key_actions_t)->case_idx_ = CASE2;
 		
 	}
-#line 8060 "bison_parser.cpp"
+#line 7046 "bison_parser.cpp"
     break;
 
   case 332:
@@ -8067,7 +7053,7 @@ yyreduce:
 		(yyval.foreign_key_actions_t)->key_actions_ = (yyvsp[0].key_actions_t);
 		
 	}
-#line 8071 "bison_parser.cpp"
+#line 7057 "bison_parser.cpp"
     break;
 
   case 333:
@@ -8078,13 +7064,13 @@ yyreduce:
 		(yyval.foreign_key_actions_t)->key_actions_ = (yyvsp[0].key_actions_t);
 		
 	}
-#line 8082 "bison_parser.cpp"
+#line 7068 "bison_parser.cpp"
     break;
 
   case 334:
 #line 2573 "bison.y"
                       { (yyval.key_actions_t) = (yyvsp[0].key_actions_t); }
-#line 8088 "bison_parser.cpp"
+#line 7074 "bison_parser.cpp"
     break;
 
   case 335:
@@ -8094,7 +7080,7 @@ yyreduce:
 		(yyval.key_actions_t)->case_idx_ = CASE0;
 		
 	}
-#line 8098 "bison_parser.cpp"
+#line 7084 "bison_parser.cpp"
     break;
 
   case 336:
@@ -8104,7 +7090,7 @@ yyreduce:
 		(yyval.key_actions_t)->case_idx_ = CASE1;
 		
 	}
-#line 8108 "bison_parser.cpp"
+#line 7094 "bison_parser.cpp"
     break;
 
   case 337:
@@ -8114,7 +7100,7 @@ yyreduce:
 		(yyval.key_actions_t)->case_idx_ = CASE2;
 		
 	}
-#line 8118 "bison_parser.cpp"
+#line 7104 "bison_parser.cpp"
     break;
 
   case 338:
@@ -8124,7 +7110,7 @@ yyreduce:
 		(yyval.key_actions_t)->case_idx_ = CASE3;
 		
 	}
-#line 8128 "bison_parser.cpp"
+#line 7114 "bison_parser.cpp"
     break;
 
   case 339:
@@ -8134,13 +7120,13 @@ yyreduce:
 		(yyval.key_actions_t)->case_idx_ = CASE4;
 		
 	}
-#line 8138 "bison_parser.cpp"
+#line 7124 "bison_parser.cpp"
     break;
 
   case 340:
 #line 2602 "bison.y"
                                         { (yyval.opt_constraint_attribute_spec_t) = (yyvsp[0].opt_constraint_attribute_spec_t); }
-#line 8144 "bison_parser.cpp"
+#line 7130 "bison_parser.cpp"
     break;
 
   case 341:
@@ -8151,7 +7137,7 @@ yyreduce:
 		(yyval.opt_constraint_attribute_spec_t)->opt_initial_time_ = (yyvsp[0].opt_initial_time_t);
 		
 	}
-#line 8155 "bison_parser.cpp"
+#line 7141 "bison_parser.cpp"
     break;
 
   case 342:
@@ -8162,7 +7148,7 @@ yyreduce:
 		(yyval.opt_constraint_attribute_spec_t)->opt_initial_time_ = (yyvsp[0].opt_initial_time_t);
 		
 	}
-#line 8166 "bison_parser.cpp"
+#line 7152 "bison_parser.cpp"
     break;
 
   case 343:
@@ -8172,13 +7158,13 @@ yyreduce:
 		(yyval.opt_constraint_attribute_spec_t)->case_idx_ = CASE2;
 		
 	}
-#line 8176 "bison_parser.cpp"
+#line 7162 "bison_parser.cpp"
     break;
 
   case 344:
 #line 2623 "bison.y"
                            { (yyval.opt_initial_time_t) = (yyvsp[0].opt_initial_time_t); }
-#line 8182 "bison_parser.cpp"
+#line 7168 "bison_parser.cpp"
     break;
 
   case 345:
@@ -8188,7 +7174,7 @@ yyreduce:
 		(yyval.opt_initial_time_t)->case_idx_ = CASE0;
 		
 	}
-#line 8192 "bison_parser.cpp"
+#line 7178 "bison_parser.cpp"
     break;
 
   case 346:
@@ -8198,7 +7184,7 @@ yyreduce:
 		(yyval.opt_initial_time_t)->case_idx_ = CASE1;
 		
 	}
-#line 8202 "bison_parser.cpp"
+#line 7188 "bison_parser.cpp"
     break;
 
   case 347:
@@ -8208,13 +7194,13 @@ yyreduce:
 		(yyval.opt_initial_time_t)->case_idx_ = CASE2;
 		
 	}
-#line 8212 "bison_parser.cpp"
+#line 7198 "bison_parser.cpp"
     break;
 
   case 348:
 #line 2642 "bison.y"
                           { (yyval.constraint_name_t) = (yyvsp[0].constraint_name_t); }
-#line 8218 "bison_parser.cpp"
+#line 7204 "bison_parser.cpp"
     break;
 
   case 349:
@@ -8225,13 +7211,13 @@ yyreduce:
 		(yyval.constraint_name_t)->name_ = (yyvsp[0].name_t);
 		
 	}
-#line 8229 "bison_parser.cpp"
+#line 7215 "bison_parser.cpp"
     break;
 
   case 350:
 #line 2652 "bison.y"
                    { (yyval.opt_temp_t) = (yyvsp[0].opt_temp_t); }
-#line 8235 "bison_parser.cpp"
+#line 7221 "bison_parser.cpp"
     break;
 
   case 351:
@@ -8241,7 +7227,7 @@ yyreduce:
 		(yyval.opt_temp_t)->case_idx_ = CASE0;
 		
 	}
-#line 8245 "bison_parser.cpp"
+#line 7231 "bison_parser.cpp"
     break;
 
   case 352:
@@ -8251,13 +7237,13 @@ yyreduce:
 		(yyval.opt_temp_t)->case_idx_ = CASE1;
 		
 	}
-#line 8255 "bison_parser.cpp"
+#line 7241 "bison_parser.cpp"
     break;
 
   case 353:
 #line 2666 "bison.y"
                            { (yyval.opt_check_option_t) = (yyvsp[0].opt_check_option_t); }
-#line 8261 "bison_parser.cpp"
+#line 7247 "bison_parser.cpp"
     break;
 
   case 354:
@@ -8267,7 +7253,7 @@ yyreduce:
 		(yyval.opt_check_option_t)->case_idx_ = CASE0;
 		
 	}
-#line 8271 "bison_parser.cpp"
+#line 7257 "bison_parser.cpp"
     break;
 
   case 355:
@@ -8277,7 +7263,7 @@ yyreduce:
 		(yyval.opt_check_option_t)->case_idx_ = CASE1;
 		
 	}
-#line 8281 "bison_parser.cpp"
+#line 7267 "bison_parser.cpp"
     break;
 
   case 356:
@@ -8287,7 +7273,7 @@ yyreduce:
 		(yyval.opt_check_option_t)->case_idx_ = CASE2;
 		
 	}
-#line 8291 "bison_parser.cpp"
+#line 7277 "bison_parser.cpp"
     break;
 
   case 357:
@@ -8297,13 +7283,13 @@ yyreduce:
 		(yyval.opt_check_option_t)->case_idx_ = CASE3;
 		
 	}
-#line 8301 "bison_parser.cpp"
+#line 7287 "bison_parser.cpp"
     break;
 
   case 358:
 #line 2690 "bison.y"
                                  { (yyval.opt_column_name_list_p_t) = (yyvsp[0].opt_column_name_list_p_t); }
-#line 8307 "bison_parser.cpp"
+#line 7293 "bison_parser.cpp"
     break;
 
   case 359:
@@ -8314,7 +7300,7 @@ yyreduce:
 		(yyval.opt_column_name_list_p_t)->column_name_list_ = (yyvsp[-1].column_name_list_t);
 		
 	}
-#line 8318 "bison_parser.cpp"
+#line 7304 "bison_parser.cpp"
     break;
 
   case 360:
@@ -8324,13 +7310,13 @@ yyreduce:
 		(yyval.opt_column_name_list_p_t)->case_idx_ = CASE1;
 		
 	}
-#line 8328 "bison_parser.cpp"
+#line 7314 "bison_parser.cpp"
     break;
 
   case 361:
 #line 2705 "bison.y"
                           { (yyval.set_clause_list_t) = (yyvsp[0].set_clause_list_t); }
-#line 8334 "bison_parser.cpp"
+#line 7320 "bison_parser.cpp"
     break;
 
   case 362:
@@ -8341,7 +7327,7 @@ yyreduce:
 		(yyval.set_clause_list_t)->set_clause_ = (yyvsp[0].set_clause_t);
 		
 	}
-#line 8345 "bison_parser.cpp"
+#line 7331 "bison_parser.cpp"
     break;
 
   case 363:
@@ -8353,13 +7339,13 @@ yyreduce:
 		(yyval.set_clause_list_t)->set_clause_list_ = (yyvsp[0].set_clause_list_t);
 		
 	}
-#line 8357 "bison_parser.cpp"
+#line 7343 "bison_parser.cpp"
     break;
 
   case 364:
 #line 2722 "bison.y"
                      { (yyval.set_clause_t) = (yyvsp[0].set_clause_t); }
-#line 8363 "bison_parser.cpp"
+#line 7349 "bison_parser.cpp"
     break;
 
   case 365:
@@ -8371,7 +7357,7 @@ yyreduce:
 		(yyval.set_clause_t)->expr_ = (yyvsp[0].expr_t);
 		
 	}
-#line 8375 "bison_parser.cpp"
+#line 7361 "bison_parser.cpp"
     break;
 
   case 366:
@@ -8383,13 +7369,13 @@ yyreduce:
 		(yyval.set_clause_t)->expr_ = (yyvsp[0].expr_t);
 		
 	}
-#line 8387 "bison_parser.cpp"
+#line 7373 "bison_parser.cpp"
     break;
 
   case 367:
 #line 2740 "bison.y"
                        { (yyval.opt_as_alias_t) = (yyvsp[0].opt_as_alias_t); }
-#line 8393 "bison_parser.cpp"
+#line 7379 "bison_parser.cpp"
     break;
 
   case 368:
@@ -8400,7 +7386,7 @@ yyreduce:
 		(yyval.opt_as_alias_t)->as_alias_ = (yyvsp[0].as_alias_t);
 		
 	}
-#line 8404 "bison_parser.cpp"
+#line 7390 "bison_parser.cpp"
     break;
 
   case 369:
@@ -8410,13 +7396,13 @@ yyreduce:
 		(yyval.opt_as_alias_t)->case_idx_ = CASE1;
 		
 	}
-#line 8414 "bison_parser.cpp"
+#line 7400 "bison_parser.cpp"
     break;
 
   case 370:
 #line 2755 "bison.y"
                { (yyval.expr_t) = (yyvsp[0].expr_t); }
-#line 8420 "bison_parser.cpp"
+#line 7406 "bison_parser.cpp"
     break;
 
   case 371:
@@ -8427,7 +7413,7 @@ yyreduce:
 		(yyval.expr_t)->operand_ = (yyvsp[0].operand_t);
 		
 	}
-#line 8431 "bison_parser.cpp"
+#line 7417 "bison_parser.cpp"
     break;
 
   case 372:
@@ -8438,7 +7424,7 @@ yyreduce:
 		(yyval.expr_t)->between_expr_ = (yyvsp[0].between_expr_t);
 		
 	}
-#line 8442 "bison_parser.cpp"
+#line 7428 "bison_parser.cpp"
     break;
 
   case 373:
@@ -8449,7 +7435,7 @@ yyreduce:
 		(yyval.expr_t)->exists_expr_ = (yyvsp[0].exists_expr_t);
 		
 	}
-#line 8453 "bison_parser.cpp"
+#line 7439 "bison_parser.cpp"
     break;
 
   case 374:
@@ -8460,7 +7446,7 @@ yyreduce:
 		(yyval.expr_t)->in_expr_ = (yyvsp[0].in_expr_t);
 		
 	}
-#line 8464 "bison_parser.cpp"
+#line 7450 "bison_parser.cpp"
     break;
 
   case 375:
@@ -8471,7 +7457,7 @@ yyreduce:
 		(yyval.expr_t)->cast_expr_ = (yyvsp[0].cast_expr_t);
 		
 	}
-#line 8475 "bison_parser.cpp"
+#line 7461 "bison_parser.cpp"
     break;
 
   case 376:
@@ -8482,13 +7468,13 @@ yyreduce:
 		(yyval.expr_t)->logic_expr_ = (yyvsp[0].logic_expr_t);
 		
 	}
-#line 8486 "bison_parser.cpp"
+#line 7472 "bison_parser.cpp"
     break;
 
   case 377:
 #line 2795 "bison.y"
                   { (yyval.operand_t) = (yyvsp[0].operand_t); }
-#line 8492 "bison_parser.cpp"
+#line 7478 "bison_parser.cpp"
     break;
 
   case 378:
@@ -8499,7 +7485,7 @@ yyreduce:
 		(yyval.operand_t)->expr_list_ = (yyvsp[-1].expr_list_t);
 		
 	}
-#line 8503 "bison_parser.cpp"
+#line 7489 "bison_parser.cpp"
     break;
 
   case 379:
@@ -8510,7 +7496,7 @@ yyreduce:
 		(yyval.operand_t)->array_index_ = (yyvsp[0].array_index_t);
 		
 	}
-#line 8514 "bison_parser.cpp"
+#line 7500 "bison_parser.cpp"
     break;
 
   case 380:
@@ -8521,7 +7507,7 @@ yyreduce:
 		(yyval.operand_t)->scalar_expr_ = (yyvsp[0].scalar_expr_t);
 		
 	}
-#line 8525 "bison_parser.cpp"
+#line 7511 "bison_parser.cpp"
     break;
 
   case 381:
@@ -8532,7 +7518,7 @@ yyreduce:
 		(yyval.operand_t)->unary_expr_ = (yyvsp[0].unary_expr_t);
 		
 	}
-#line 8536 "bison_parser.cpp"
+#line 7522 "bison_parser.cpp"
     break;
 
   case 382:
@@ -8543,7 +7529,7 @@ yyreduce:
 		(yyval.operand_t)->binary_expr_ = (yyvsp[0].binary_expr_t);
 		
 	}
-#line 8547 "bison_parser.cpp"
+#line 7533 "bison_parser.cpp"
     break;
 
   case 383:
@@ -8554,7 +7540,7 @@ yyreduce:
 		(yyval.operand_t)->case_expr_ = (yyvsp[0].case_expr_t);
 		
 	}
-#line 8558 "bison_parser.cpp"
+#line 7544 "bison_parser.cpp"
     break;
 
   case 384:
@@ -8565,7 +7551,7 @@ yyreduce:
 		(yyval.operand_t)->extract_expr_ = (yyvsp[0].extract_expr_t);
 		
 	}
-#line 8569 "bison_parser.cpp"
+#line 7555 "bison_parser.cpp"
     break;
 
   case 385:
@@ -8576,7 +7562,7 @@ yyreduce:
 		(yyval.operand_t)->array_expr_ = (yyvsp[0].array_expr_t);
 		
 	}
-#line 8580 "bison_parser.cpp"
+#line 7566 "bison_parser.cpp"
     break;
 
   case 386:
@@ -8587,7 +7573,7 @@ yyreduce:
 		(yyval.operand_t)->function_expr_ = (yyvsp[0].function_expr_t);
 		
 	}
-#line 8591 "bison_parser.cpp"
+#line 7577 "bison_parser.cpp"
     break;
 
   case 387:
@@ -8598,13 +7584,13 @@ yyreduce:
 		(yyval.operand_t)->select_no_parens_ = (yyvsp[-1].select_no_parens_t);
 		
 	}
-#line 8602 "bison_parser.cpp"
+#line 7588 "bison_parser.cpp"
     break;
 
   case 388:
 #line 2859 "bison.y"
                     { (yyval.cast_expr_t) = (yyvsp[0].cast_expr_t); }
-#line 8608 "bison_parser.cpp"
+#line 7594 "bison_parser.cpp"
     break;
 
   case 389:
@@ -8616,13 +7602,13 @@ yyreduce:
 		(yyval.cast_expr_t)->type_name_ = (yyvsp[-1].type_name_t);
 		
 	}
-#line 8620 "bison_parser.cpp"
+#line 7606 "bison_parser.cpp"
     break;
 
   case 390:
 #line 2870 "bison.y"
                       { (yyval.scalar_expr_t) = (yyvsp[0].scalar_expr_t); }
-#line 8626 "bison_parser.cpp"
+#line 7612 "bison_parser.cpp"
     break;
 
   case 391:
@@ -8633,7 +7619,7 @@ yyreduce:
 		(yyval.scalar_expr_t)->column_name_ = (yyvsp[0].column_name_t);
 		
 	}
-#line 8637 "bison_parser.cpp"
+#line 7623 "bison_parser.cpp"
     break;
 
   case 392:
@@ -8644,13 +7630,13 @@ yyreduce:
 		(yyval.scalar_expr_t)->literal_ = (yyvsp[0].literal_t);
 		
 	}
-#line 8648 "bison_parser.cpp"
+#line 7634 "bison_parser.cpp"
     break;
 
   case 393:
 #line 2886 "bison.y"
                      { (yyval.unary_expr_t) = (yyvsp[0].unary_expr_t); }
-#line 8654 "bison_parser.cpp"
+#line 7640 "bison_parser.cpp"
     break;
 
   case 394:
@@ -8661,7 +7647,7 @@ yyreduce:
 		(yyval.unary_expr_t)->operand_ = (yyvsp[0].operand_t);
 		
 	}
-#line 8665 "bison_parser.cpp"
+#line 7651 "bison_parser.cpp"
     break;
 
   case 395:
@@ -8672,7 +7658,7 @@ yyreduce:
 		(yyval.unary_expr_t)->operand_ = (yyvsp[0].operand_t);
 		
 	}
-#line 8676 "bison_parser.cpp"
+#line 7662 "bison_parser.cpp"
     break;
 
   case 396:
@@ -8683,7 +7669,7 @@ yyreduce:
 		(yyval.unary_expr_t)->operand_ = (yyvsp[-1].operand_t);
 		
 	}
-#line 8687 "bison_parser.cpp"
+#line 7673 "bison_parser.cpp"
     break;
 
   case 397:
@@ -8694,7 +7680,7 @@ yyreduce:
 		(yyval.unary_expr_t)->operand_ = (yyvsp[-2].operand_t);
 		
 	}
-#line 8698 "bison_parser.cpp"
+#line 7684 "bison_parser.cpp"
     break;
 
   case 398:
@@ -8705,7 +7691,7 @@ yyreduce:
 		(yyval.unary_expr_t)->operand_ = (yyvsp[-3].operand_t);
 		
 	}
-#line 8709 "bison_parser.cpp"
+#line 7695 "bison_parser.cpp"
     break;
 
   case 399:
@@ -8715,7 +7701,7 @@ yyreduce:
 		(yyval.unary_expr_t)->case_idx_ = CASE5;
 		
 	}
-#line 8719 "bison_parser.cpp"
+#line 7705 "bison_parser.cpp"
     break;
 
   case 400:
@@ -8725,13 +7711,13 @@ yyreduce:
 		(yyval.unary_expr_t)->case_idx_ = CASE6;
 		
 	}
-#line 8729 "bison_parser.cpp"
+#line 7715 "bison_parser.cpp"
     break;
 
   case 401:
 #line 2930 "bison.y"
                       { (yyval.binary_expr_t) = (yyvsp[0].binary_expr_t); }
-#line 8735 "bison_parser.cpp"
+#line 7721 "bison_parser.cpp"
     break;
 
   case 402:
@@ -8742,7 +7728,7 @@ yyreduce:
 		(yyval.binary_expr_t)->comp_expr_ = (yyvsp[0].comp_expr_t);
 		
 	}
-#line 8746 "bison_parser.cpp"
+#line 7732 "bison_parser.cpp"
     break;
 
   case 403:
@@ -8755,7 +7741,7 @@ yyreduce:
 		(yyval.binary_expr_t)->operand_2_ = (yyvsp[0].operand_t);
 		
 	}
-#line 8759 "bison_parser.cpp"
+#line 7745 "bison_parser.cpp"
     break;
 
   case 404:
@@ -8767,7 +7753,7 @@ yyreduce:
 		(yyval.binary_expr_t)->operand_2_ = (yyvsp[0].operand_t);
 		
 	}
-#line 8771 "bison_parser.cpp"
+#line 7757 "bison_parser.cpp"
     break;
 
   case 405:
@@ -8779,13 +7765,13 @@ yyreduce:
 		(yyval.binary_expr_t)->operand_2_ = (yyvsp[0].operand_t);
 		
 	}
-#line 8783 "bison_parser.cpp"
+#line 7769 "bison_parser.cpp"
     break;
 
   case 406:
 #line 2962 "bison.y"
                      { (yyval.logic_expr_t) = (yyvsp[0].logic_expr_t); }
-#line 8789 "bison_parser.cpp"
+#line 7775 "bison_parser.cpp"
     break;
 
   case 407:
@@ -8797,7 +7783,7 @@ yyreduce:
 		(yyval.logic_expr_t)->expr_2_ = (yyvsp[0].expr_t);
 		
 	}
-#line 8801 "bison_parser.cpp"
+#line 7787 "bison_parser.cpp"
     break;
 
   case 408:
@@ -8809,13 +7795,13 @@ yyreduce:
 		(yyval.logic_expr_t)->expr_2_ = (yyvsp[0].expr_t);
 		
 	}
-#line 8813 "bison_parser.cpp"
+#line 7799 "bison_parser.cpp"
     break;
 
   case 409:
 #line 2980 "bison.y"
                   { (yyval.in_expr_t) = (yyvsp[0].in_expr_t); }
-#line 8819 "bison_parser.cpp"
+#line 7805 "bison_parser.cpp"
     break;
 
   case 410:
@@ -8828,7 +7814,7 @@ yyreduce:
 		(yyval.in_expr_t)->select_no_parens_ = (yyvsp[-1].select_no_parens_t);
 		
 	}
-#line 8832 "bison_parser.cpp"
+#line 7818 "bison_parser.cpp"
     break;
 
   case 411:
@@ -8841,7 +7827,7 @@ yyreduce:
 		(yyval.in_expr_t)->expr_list_ = (yyvsp[-1].expr_list_t);
 		
 	}
-#line 8845 "bison_parser.cpp"
+#line 7831 "bison_parser.cpp"
     break;
 
   case 412:
@@ -8854,13 +7840,13 @@ yyreduce:
 		(yyval.in_expr_t)->table_name_ = (yyvsp[0].table_name_t);
 		
 	}
-#line 8858 "bison_parser.cpp"
+#line 7844 "bison_parser.cpp"
     break;
 
   case 413:
 #line 3008 "bison.y"
                     { (yyval.case_expr_t) = (yyvsp[0].case_expr_t); }
-#line 8864 "bison_parser.cpp"
+#line 7850 "bison_parser.cpp"
     break;
 
   case 414:
@@ -8872,7 +7858,7 @@ yyreduce:
 		(yyval.case_expr_t)->case_list_ = (yyvsp[-1].case_list_t);
 		
 	}
-#line 8876 "bison_parser.cpp"
+#line 7862 "bison_parser.cpp"
     break;
 
   case 415:
@@ -8883,7 +7869,7 @@ yyreduce:
 		(yyval.case_expr_t)->case_list_ = (yyvsp[-1].case_list_t);
 		
 	}
-#line 8887 "bison_parser.cpp"
+#line 7873 "bison_parser.cpp"
     break;
 
   case 416:
@@ -8896,7 +7882,7 @@ yyreduce:
 		(yyval.case_expr_t)->expr_2_ = (yyvsp[-1].expr_t);
 		
 	}
-#line 8900 "bison_parser.cpp"
+#line 7886 "bison_parser.cpp"
     break;
 
   case 417:
@@ -8908,13 +7894,13 @@ yyreduce:
 		(yyval.case_expr_t)->expr_1_ = (yyvsp[-1].expr_t);
 		
 	}
-#line 8912 "bison_parser.cpp"
+#line 7898 "bison_parser.cpp"
     break;
 
   case 418:
 #line 3040 "bison.y"
                        { (yyval.between_expr_t) = (yyvsp[0].between_expr_t); }
-#line 8918 "bison_parser.cpp"
+#line 7904 "bison_parser.cpp"
     break;
 
   case 419:
@@ -8927,7 +7913,7 @@ yyreduce:
 		(yyval.between_expr_t)->operand_3_ = (yyvsp[0].operand_t);
 		
 	}
-#line 8931 "bison_parser.cpp"
+#line 7917 "bison_parser.cpp"
     break;
 
   case 420:
@@ -8940,13 +7926,13 @@ yyreduce:
 		(yyval.between_expr_t)->operand_3_ = (yyvsp[0].operand_t);
 		
 	}
-#line 8944 "bison_parser.cpp"
+#line 7930 "bison_parser.cpp"
     break;
 
   case 421:
 #line 3060 "bison.y"
                       { (yyval.exists_expr_t) = (yyvsp[0].exists_expr_t); }
-#line 8950 "bison_parser.cpp"
+#line 7936 "bison_parser.cpp"
     break;
 
   case 422:
@@ -8958,13 +7944,13 @@ yyreduce:
 		(yyval.exists_expr_t)->select_no_parens_ = (yyvsp[-1].select_no_parens_t);
 		
 	}
-#line 8962 "bison_parser.cpp"
+#line 7948 "bison_parser.cpp"
     break;
 
   case 423:
 #line 3071 "bison.y"
                         { (yyval.function_expr_t) = (yyvsp[0].function_expr_t); }
-#line 8968 "bison_parser.cpp"
+#line 7954 "bison_parser.cpp"
     break;
 
   case 424:
@@ -8977,7 +7963,7 @@ yyreduce:
 		(yyval.function_expr_t)->opt_over_clause_ = (yyvsp[0].opt_over_clause_t);
 		
 	}
-#line 8981 "bison_parser.cpp"
+#line 7967 "bison_parser.cpp"
     break;
 
   case 425:
@@ -8992,13 +7978,13 @@ yyreduce:
 		(yyval.function_expr_t)->opt_over_clause_ = (yyvsp[0].opt_over_clause_t);
 		
 	}
-#line 8996 "bison_parser.cpp"
+#line 7982 "bison_parser.cpp"
     break;
 
   case 426:
 #line 3093 "bison.y"
                        { (yyval.opt_distinct_t) = (yyvsp[0].opt_distinct_t); }
-#line 9002 "bison_parser.cpp"
+#line 7988 "bison_parser.cpp"
     break;
 
   case 427:
@@ -9008,7 +7994,7 @@ yyreduce:
 		(yyval.opt_distinct_t)->case_idx_ = CASE0;
 		
 	}
-#line 9012 "bison_parser.cpp"
+#line 7998 "bison_parser.cpp"
     break;
 
   case 428:
@@ -9018,13 +8004,13 @@ yyreduce:
 		(yyval.opt_distinct_t)->case_idx_ = CASE1;
 		
 	}
-#line 9022 "bison_parser.cpp"
+#line 8008 "bison_parser.cpp"
     break;
 
   case 429:
 #line 3107 "bison.y"
                             { (yyval.opt_filter_clause_t) = (yyvsp[0].opt_filter_clause_t); }
-#line 9028 "bison_parser.cpp"
+#line 8014 "bison_parser.cpp"
     break;
 
   case 430:
@@ -9035,7 +8021,7 @@ yyreduce:
 		(yyval.opt_filter_clause_t)->expr_ = (yyvsp[-1].expr_t);
 		
 	}
-#line 9039 "bison_parser.cpp"
+#line 8025 "bison_parser.cpp"
     break;
 
   case 431:
@@ -9045,13 +8031,13 @@ yyreduce:
 		(yyval.opt_filter_clause_t)->case_idx_ = CASE1;
 		
 	}
-#line 9049 "bison_parser.cpp"
+#line 8035 "bison_parser.cpp"
     break;
 
   case 432:
 #line 3122 "bison.y"
                           { (yyval.opt_over_clause_t) = (yyvsp[0].opt_over_clause_t); }
-#line 9055 "bison_parser.cpp"
+#line 8041 "bison_parser.cpp"
     break;
 
   case 433:
@@ -9062,7 +8048,7 @@ yyreduce:
 		(yyval.opt_over_clause_t)->window_ = (yyvsp[-1].window_t);
 		
 	}
-#line 9066 "bison_parser.cpp"
+#line 8052 "bison_parser.cpp"
     break;
 
   case 434:
@@ -9073,7 +8059,7 @@ yyreduce:
 		(yyval.opt_over_clause_t)->window_name_ = (yyvsp[0].window_name_t);
 		
 	}
-#line 9077 "bison_parser.cpp"
+#line 8063 "bison_parser.cpp"
     break;
 
   case 435:
@@ -9083,13 +8069,13 @@ yyreduce:
 		(yyval.opt_over_clause_t)->case_idx_ = CASE2;
 		
 	}
-#line 9087 "bison_parser.cpp"
+#line 8073 "bison_parser.cpp"
     break;
 
   case 436:
 #line 3143 "bison.y"
                     { (yyval.case_list_t) = (yyvsp[0].case_list_t); }
-#line 9093 "bison_parser.cpp"
+#line 8079 "bison_parser.cpp"
     break;
 
   case 437:
@@ -9100,7 +8086,7 @@ yyreduce:
 		(yyval.case_list_t)->case_clause_ = (yyvsp[0].case_clause_t);
 		
 	}
-#line 9104 "bison_parser.cpp"
+#line 8090 "bison_parser.cpp"
     break;
 
   case 438:
@@ -9112,13 +8098,13 @@ yyreduce:
 		(yyval.case_list_t)->case_list_ = (yyvsp[0].case_list_t);
 		
 	}
-#line 9116 "bison_parser.cpp"
+#line 8102 "bison_parser.cpp"
     break;
 
   case 439:
 #line 3160 "bison.y"
                       { (yyval.case_clause_t) = (yyvsp[0].case_clause_t); }
-#line 9122 "bison_parser.cpp"
+#line 8108 "bison_parser.cpp"
     break;
 
   case 440:
@@ -9130,13 +8116,13 @@ yyreduce:
 		(yyval.case_clause_t)->expr_2_ = (yyvsp[0].expr_t);
 		
 	}
-#line 9134 "bison_parser.cpp"
+#line 8120 "bison_parser.cpp"
     break;
 
   case 441:
 #line 3171 "bison.y"
                     { (yyval.comp_expr_t) = (yyvsp[0].comp_expr_t); }
-#line 9140 "bison_parser.cpp"
+#line 8126 "bison_parser.cpp"
     break;
 
   case 442:
@@ -9148,7 +8134,7 @@ yyreduce:
 		(yyval.comp_expr_t)->operand_2_ = (yyvsp[0].operand_t);
 		
 	}
-#line 9152 "bison_parser.cpp"
+#line 8138 "bison_parser.cpp"
     break;
 
   case 443:
@@ -9160,7 +8146,7 @@ yyreduce:
 		(yyval.comp_expr_t)->operand_2_ = (yyvsp[0].operand_t);
 		
 	}
-#line 9164 "bison_parser.cpp"
+#line 8150 "bison_parser.cpp"
     break;
 
   case 444:
@@ -9172,7 +8158,7 @@ yyreduce:
 		(yyval.comp_expr_t)->operand_2_ = (yyvsp[0].operand_t);
 		
 	}
-#line 9176 "bison_parser.cpp"
+#line 8162 "bison_parser.cpp"
     break;
 
   case 445:
@@ -9184,7 +8170,7 @@ yyreduce:
 		(yyval.comp_expr_t)->operand_2_ = (yyvsp[0].operand_t);
 		
 	}
-#line 9188 "bison_parser.cpp"
+#line 8174 "bison_parser.cpp"
     break;
 
   case 446:
@@ -9196,7 +8182,7 @@ yyreduce:
 		(yyval.comp_expr_t)->operand_2_ = (yyvsp[0].operand_t);
 		
 	}
-#line 9200 "bison_parser.cpp"
+#line 8186 "bison_parser.cpp"
     break;
 
   case 447:
@@ -9208,13 +8194,13 @@ yyreduce:
 		(yyval.comp_expr_t)->operand_2_ = (yyvsp[0].operand_t);
 		
 	}
-#line 9212 "bison_parser.cpp"
+#line 8198 "bison_parser.cpp"
     break;
 
   case 448:
 #line 3217 "bison.y"
                        { (yyval.extract_expr_t) = (yyvsp[0].extract_expr_t); }
-#line 9218 "bison_parser.cpp"
+#line 8204 "bison_parser.cpp"
     break;
 
   case 449:
@@ -9226,13 +8212,13 @@ yyreduce:
 		(yyval.extract_expr_t)->expr_ = (yyvsp[-1].expr_t);
 		
 	}
-#line 9230 "bison_parser.cpp"
+#line 8216 "bison_parser.cpp"
     break;
 
   case 450:
 #line 3228 "bison.y"
                          { (yyval.datetime_field_t) = (yyvsp[0].datetime_field_t); }
-#line 9236 "bison_parser.cpp"
+#line 8222 "bison_parser.cpp"
     break;
 
   case 451:
@@ -9242,7 +8228,7 @@ yyreduce:
 		(yyval.datetime_field_t)->case_idx_ = CASE0;
 		
 	}
-#line 9246 "bison_parser.cpp"
+#line 8232 "bison_parser.cpp"
     break;
 
   case 452:
@@ -9252,7 +8238,7 @@ yyreduce:
 		(yyval.datetime_field_t)->case_idx_ = CASE1;
 		
 	}
-#line 9256 "bison_parser.cpp"
+#line 8242 "bison_parser.cpp"
     break;
 
   case 453:
@@ -9262,7 +8248,7 @@ yyreduce:
 		(yyval.datetime_field_t)->case_idx_ = CASE2;
 		
 	}
-#line 9266 "bison_parser.cpp"
+#line 8252 "bison_parser.cpp"
     break;
 
   case 454:
@@ -9272,7 +8258,7 @@ yyreduce:
 		(yyval.datetime_field_t)->case_idx_ = CASE3;
 		
 	}
-#line 9276 "bison_parser.cpp"
+#line 8262 "bison_parser.cpp"
     break;
 
   case 455:
@@ -9282,7 +8268,7 @@ yyreduce:
 		(yyval.datetime_field_t)->case_idx_ = CASE4;
 		
 	}
-#line 9286 "bison_parser.cpp"
+#line 8272 "bison_parser.cpp"
     break;
 
   case 456:
@@ -9292,13 +8278,13 @@ yyreduce:
 		(yyval.datetime_field_t)->case_idx_ = CASE5;
 		
 	}
-#line 9296 "bison_parser.cpp"
+#line 8282 "bison_parser.cpp"
     break;
 
   case 457:
 #line 3262 "bison.y"
                      { (yyval.array_expr_t) = (yyvsp[0].array_expr_t); }
-#line 9302 "bison_parser.cpp"
+#line 8288 "bison_parser.cpp"
     break;
 
   case 458:
@@ -9309,13 +8295,13 @@ yyreduce:
 		(yyval.array_expr_t)->expr_list_ = (yyvsp[-1].expr_list_t);
 		
 	}
-#line 9313 "bison_parser.cpp"
+#line 8299 "bison_parser.cpp"
     break;
 
   case 459:
 #line 3272 "bison.y"
                       { (yyval.array_index_t) = (yyvsp[0].array_index_t); }
-#line 9319 "bison_parser.cpp"
+#line 8305 "bison_parser.cpp"
     break;
 
   case 460:
@@ -9327,13 +8313,13 @@ yyreduce:
 		(yyval.array_index_t)->int_literal_ = (yyvsp[-1].int_literal_t);
 		
 	}
-#line 9331 "bison_parser.cpp"
+#line 8317 "bison_parser.cpp"
     break;
 
   case 461:
 #line 3283 "bison.y"
                   { (yyval.literal_t) = (yyvsp[0].literal_t); }
-#line 9337 "bison_parser.cpp"
+#line 8323 "bison_parser.cpp"
     break;
 
   case 462:
@@ -9344,7 +8330,7 @@ yyreduce:
 		(yyval.literal_t)->string_literal_ = (yyvsp[0].string_literal_t);
 		
 	}
-#line 9348 "bison_parser.cpp"
+#line 8334 "bison_parser.cpp"
     break;
 
   case 463:
@@ -9355,7 +8341,7 @@ yyreduce:
 		(yyval.literal_t)->bool_literal_ = (yyvsp[0].bool_literal_t);
 		
 	}
-#line 9359 "bison_parser.cpp"
+#line 8345 "bison_parser.cpp"
     break;
 
   case 464:
@@ -9366,13 +8352,13 @@ yyreduce:
 		(yyval.literal_t)->num_literal_ = (yyvsp[0].num_literal_t);
 		
 	}
-#line 9370 "bison_parser.cpp"
+#line 8356 "bison_parser.cpp"
     break;
 
   case 465:
 #line 3305 "bison.y"
                          { (yyval.string_literal_t) = (yyvsp[0].string_literal_t); }
-#line 9376 "bison_parser.cpp"
+#line 8362 "bison_parser.cpp"
     break;
 
   case 466:
@@ -9380,16 +8366,16 @@ yyreduce:
                        {
 		(yyval.string_literal_t) = new StringLiteral();
 		(yyval.string_literal_t)->string_val_ = (yyvsp[0].sval);
-		free((yyvsp[0].sval));
+		// free($1);
 		
 	}
-#line 9387 "bison_parser.cpp"
+#line 8373 "bison_parser.cpp"
     break;
 
   case 467:
 #line 3315 "bison.y"
                        { (yyval.bool_literal_t) = (yyvsp[0].bool_literal_t); }
-#line 9393 "bison_parser.cpp"
+#line 8379 "bison_parser.cpp"
     break;
 
   case 468:
@@ -9399,7 +8385,7 @@ yyreduce:
 		(yyval.bool_literal_t)->case_idx_ = CASE0;
 		
 	}
-#line 9403 "bison_parser.cpp"
+#line 8389 "bison_parser.cpp"
     break;
 
   case 469:
@@ -9409,13 +8395,13 @@ yyreduce:
 		(yyval.bool_literal_t)->case_idx_ = CASE1;
 		
 	}
-#line 9413 "bison_parser.cpp"
+#line 8399 "bison_parser.cpp"
     break;
 
   case 470:
 #line 3329 "bison.y"
                       { (yyval.num_literal_t) = (yyvsp[0].num_literal_t); }
-#line 9419 "bison_parser.cpp"
+#line 8405 "bison_parser.cpp"
     break;
 
   case 471:
@@ -9426,7 +8412,7 @@ yyreduce:
 		(yyval.num_literal_t)->int_literal_ = (yyvsp[0].int_literal_t);
 		
 	}
-#line 9430 "bison_parser.cpp"
+#line 8416 "bison_parser.cpp"
     break;
 
   case 472:
@@ -9437,13 +8423,13 @@ yyreduce:
 		(yyval.num_literal_t)->float_literal_ = (yyvsp[0].float_literal_t);
 		
 	}
-#line 9441 "bison_parser.cpp"
+#line 8427 "bison_parser.cpp"
     break;
 
   case 473:
 #line 3345 "bison.y"
                       { (yyval.int_literal_t) = (yyvsp[0].int_literal_t); }
-#line 9447 "bison_parser.cpp"
+#line 8433 "bison_parser.cpp"
     break;
 
   case 474:
@@ -9453,13 +8439,13 @@ yyreduce:
 		(yyval.int_literal_t)->int_val_ = (yyvsp[0].ival);
 		
 	}
-#line 9457 "bison_parser.cpp"
+#line 8443 "bison_parser.cpp"
     break;
 
   case 475:
 #line 3354 "bison.y"
                         { (yyval.float_literal_t) = (yyvsp[0].float_literal_t); }
-#line 9463 "bison_parser.cpp"
+#line 8449 "bison_parser.cpp"
     break;
 
   case 476:
@@ -9469,13 +8455,13 @@ yyreduce:
 		(yyval.float_literal_t)->float_val_ = (yyvsp[0].fval);
 		
 	}
-#line 9473 "bison_parser.cpp"
+#line 8459 "bison_parser.cpp"
     break;
 
   case 477:
 #line 3363 "bison.y"
                      { (yyval.opt_column_t) = (yyvsp[0].opt_column_t); }
-#line 9479 "bison_parser.cpp"
+#line 8465 "bison_parser.cpp"
     break;
 
   case 478:
@@ -9485,7 +8471,7 @@ yyreduce:
 		(yyval.opt_column_t)->case_idx_ = CASE0;
 		
 	}
-#line 9489 "bison_parser.cpp"
+#line 8475 "bison_parser.cpp"
     break;
 
   case 479:
@@ -9495,13 +8481,13 @@ yyreduce:
 		(yyval.opt_column_t)->case_idx_ = CASE1;
 		
 	}
-#line 9499 "bison_parser.cpp"
+#line 8485 "bison_parser.cpp"
     break;
 
   case 480:
 #line 3377 "bison.y"
                        { (yyval.trigger_body_t) = (yyvsp[0].trigger_body_t); }
-#line 9505 "bison_parser.cpp"
+#line 8491 "bison_parser.cpp"
     break;
 
   case 481:
@@ -9512,7 +8498,7 @@ yyreduce:
 		(yyval.trigger_body_t)->drop_stmt_ = (yyvsp[0].drop_stmt_t);
 		
 	}
-#line 9516 "bison_parser.cpp"
+#line 8502 "bison_parser.cpp"
     break;
 
   case 482:
@@ -9523,7 +8509,7 @@ yyreduce:
 		(yyval.trigger_body_t)->update_stmt_ = (yyvsp[0].update_stmt_t);
 		
 	}
-#line 9527 "bison_parser.cpp"
+#line 8513 "bison_parser.cpp"
     break;
 
   case 483:
@@ -9534,7 +8520,7 @@ yyreduce:
 		(yyval.trigger_body_t)->insert_stmt_ = (yyvsp[0].insert_stmt_t);
 		
 	}
-#line 9538 "bison_parser.cpp"
+#line 8524 "bison_parser.cpp"
     break;
 
   case 484:
@@ -9545,13 +8531,13 @@ yyreduce:
 		(yyval.trigger_body_t)->alter_stmt_ = (yyvsp[0].alter_stmt_t);
 		
 	}
-#line 9549 "bison_parser.cpp"
+#line 8535 "bison_parser.cpp"
     break;
 
   case 485:
 #line 3405 "bison.y"
                            { (yyval.opt_if_not_exist_t) = (yyvsp[0].opt_if_not_exist_t); }
-#line 9555 "bison_parser.cpp"
+#line 8541 "bison_parser.cpp"
     break;
 
   case 486:
@@ -9561,7 +8547,7 @@ yyreduce:
 		(yyval.opt_if_not_exist_t)->case_idx_ = CASE0;
 		
 	}
-#line 9565 "bison_parser.cpp"
+#line 8551 "bison_parser.cpp"
     break;
 
   case 487:
@@ -9571,13 +8557,13 @@ yyreduce:
 		(yyval.opt_if_not_exist_t)->case_idx_ = CASE1;
 		
 	}
-#line 9575 "bison_parser.cpp"
+#line 8561 "bison_parser.cpp"
     break;
 
   case 488:
 #line 3419 "bison.y"
                        { (yyval.opt_if_exist_t) = (yyvsp[0].opt_if_exist_t); }
-#line 9581 "bison_parser.cpp"
+#line 8567 "bison_parser.cpp"
     break;
 
   case 489:
@@ -9587,7 +8573,7 @@ yyreduce:
 		(yyval.opt_if_exist_t)->case_idx_ = CASE0;
 		
 	}
-#line 9591 "bison_parser.cpp"
+#line 8577 "bison_parser.cpp"
     break;
 
   case 490:
@@ -9597,13 +8583,13 @@ yyreduce:
 		(yyval.opt_if_exist_t)->case_idx_ = CASE1;
 		
 	}
-#line 9601 "bison_parser.cpp"
+#line 8587 "bison_parser.cpp"
     break;
 
   case 491:
 #line 3433 "bison.y"
                      { (yyval.identifier_t) = (yyvsp[0].identifier_t); }
-#line 9607 "bison_parser.cpp"
+#line 8593 "bison_parser.cpp"
     break;
 
   case 492:
@@ -9611,16 +8597,16 @@ yyreduce:
                     {
 		(yyval.identifier_t) = new Identifier();
 		(yyval.identifier_t)->string_val_ = (yyvsp[0].sval);
-		free((yyvsp[0].sval));
+		// free($1);
 		
 	}
-#line 9618 "bison_parser.cpp"
+#line 8604 "bison_parser.cpp"
     break;
 
   case 493:
 #line 3443 "bison.y"
                    { (yyval.as_alias_t) = (yyvsp[0].as_alias_t); }
-#line 9624 "bison_parser.cpp"
+#line 8610 "bison_parser.cpp"
     break;
 
   case 494:
@@ -9640,13 +8626,13 @@ yyreduce:
 
 
 	}
-#line 9644 "bison_parser.cpp"
+#line 8630 "bison_parser.cpp"
     break;
 
   case 495:
 #line 3462 "bison.y"
                      { (yyval.table_name_t) = (yyvsp[0].table_name_t); }
-#line 9650 "bison_parser.cpp"
+#line 8636 "bison_parser.cpp"
     break;
 
   case 496:
@@ -9666,13 +8652,13 @@ yyreduce:
 
 
 	}
-#line 9670 "bison_parser.cpp"
+#line 8656 "bison_parser.cpp"
     break;
 
   case 497:
 #line 3481 "bison.y"
                       { (yyval.column_name_t) = (yyvsp[0].column_name_t); }
-#line 9676 "bison_parser.cpp"
+#line 8662 "bison_parser.cpp"
     break;
 
   case 498:
@@ -9692,13 +8678,13 @@ yyreduce:
 
 
 	}
-#line 9696 "bison_parser.cpp"
+#line 8682 "bison_parser.cpp"
     break;
 
   case 499:
 #line 3500 "bison.y"
                             { (yyval.opt_index_keyword_t) = (yyvsp[0].opt_index_keyword_t); }
-#line 9702 "bison_parser.cpp"
+#line 8688 "bison_parser.cpp"
     break;
 
   case 500:
@@ -9708,7 +8694,7 @@ yyreduce:
 		(yyval.opt_index_keyword_t)->case_idx_ = CASE0;
 		
 	}
-#line 9712 "bison_parser.cpp"
+#line 8698 "bison_parser.cpp"
     break;
 
   case 501:
@@ -9718,7 +8704,7 @@ yyreduce:
 		(yyval.opt_index_keyword_t)->case_idx_ = CASE1;
 		
 	}
-#line 9722 "bison_parser.cpp"
+#line 8708 "bison_parser.cpp"
     break;
 
   case 502:
@@ -9728,7 +8714,7 @@ yyreduce:
 		(yyval.opt_index_keyword_t)->case_idx_ = CASE2;
 		
 	}
-#line 9732 "bison_parser.cpp"
+#line 8718 "bison_parser.cpp"
     break;
 
   case 503:
@@ -9738,13 +8724,13 @@ yyreduce:
 		(yyval.opt_index_keyword_t)->case_idx_ = CASE3;
 		
 	}
-#line 9742 "bison_parser.cpp"
+#line 8728 "bison_parser.cpp"
     break;
 
   case 504:
 #line 3524 "bison.y"
                     { (yyval.view_name_t) = (yyvsp[0].view_name_t); }
-#line 9748 "bison_parser.cpp"
+#line 8734 "bison_parser.cpp"
     break;
 
   case 505:
@@ -9755,13 +8741,13 @@ yyreduce:
 		(yyval.view_name_t)->identifier_ = (yyvsp[0].identifier_t);
 		
 	}
-#line 9759 "bison_parser.cpp"
+#line 8745 "bison_parser.cpp"
     break;
 
   case 506:
 #line 3534 "bison.y"
                         { (yyval.function_name_t) = (yyvsp[0].function_name_t); }
-#line 9765 "bison_parser.cpp"
+#line 8751 "bison_parser.cpp"
     break;
 
   case 507:
@@ -9781,13 +8767,13 @@ yyreduce:
 
 
 	}
-#line 9785 "bison_parser.cpp"
+#line 8771 "bison_parser.cpp"
     break;
 
   case 508:
 #line 3553 "bison.y"
                     { (yyval.binary_op_t) = (yyvsp[0].binary_op_t); }
-#line 9791 "bison_parser.cpp"
+#line 8777 "bison_parser.cpp"
     break;
 
   case 509:
@@ -9797,7 +8783,7 @@ yyreduce:
 		(yyval.binary_op_t)->case_idx_ = CASE0;
 		
 	}
-#line 9801 "bison_parser.cpp"
+#line 8787 "bison_parser.cpp"
     break;
 
   case 510:
@@ -9807,7 +8793,7 @@ yyreduce:
 		(yyval.binary_op_t)->case_idx_ = CASE1;
 		
 	}
-#line 9811 "bison_parser.cpp"
+#line 8797 "bison_parser.cpp"
     break;
 
   case 511:
@@ -9817,7 +8803,7 @@ yyreduce:
 		(yyval.binary_op_t)->case_idx_ = CASE2;
 		
 	}
-#line 9821 "bison_parser.cpp"
+#line 8807 "bison_parser.cpp"
     break;
 
   case 512:
@@ -9827,7 +8813,7 @@ yyreduce:
 		(yyval.binary_op_t)->case_idx_ = CASE3;
 		
 	}
-#line 9831 "bison_parser.cpp"
+#line 8817 "bison_parser.cpp"
     break;
 
   case 513:
@@ -9837,7 +8823,7 @@ yyreduce:
 		(yyval.binary_op_t)->case_idx_ = CASE4;
 		
 	}
-#line 9841 "bison_parser.cpp"
+#line 8827 "bison_parser.cpp"
     break;
 
   case 514:
@@ -9847,13 +8833,13 @@ yyreduce:
 		(yyval.binary_op_t)->case_idx_ = CASE5;
 		
 	}
-#line 9851 "bison_parser.cpp"
+#line 8837 "bison_parser.cpp"
     break;
 
   case 515:
 #line 3587 "bison.y"
                   { (yyval.opt_not_t) = (yyvsp[0].opt_not_t); }
-#line 9857 "bison_parser.cpp"
+#line 8843 "bison_parser.cpp"
     break;
 
   case 516:
@@ -9863,7 +8849,7 @@ yyreduce:
 		(yyval.opt_not_t)->case_idx_ = CASE0;
 		
 	}
-#line 9867 "bison_parser.cpp"
+#line 8853 "bison_parser.cpp"
     break;
 
   case 517:
@@ -9873,13 +8859,13 @@ yyreduce:
 		(yyval.opt_not_t)->case_idx_ = CASE1;
 		
 	}
-#line 9877 "bison_parser.cpp"
+#line 8863 "bison_parser.cpp"
     break;
 
   case 518:
 #line 3601 "bison.y"
                { (yyval.name_t) = (yyvsp[0].name_t); }
-#line 9883 "bison_parser.cpp"
+#line 8869 "bison_parser.cpp"
     break;
 
   case 519:
@@ -9890,13 +8876,13 @@ yyreduce:
 		(yyval.name_t)->identifier_ = (yyvsp[0].identifier_t);
 		
 	}
-#line 9894 "bison_parser.cpp"
+#line 8880 "bison_parser.cpp"
     break;
 
   case 520:
 #line 3611 "bison.y"
                     { (yyval.type_name_t) = (yyvsp[0].type_name_t); }
-#line 9900 "bison_parser.cpp"
+#line 8886 "bison_parser.cpp"
     break;
 
   case 521:
@@ -9907,7 +8893,7 @@ yyreduce:
 		(yyval.type_name_t)->numeric_type_ = (yyvsp[0].numeric_type_t);
 		
 	}
-#line 9911 "bison_parser.cpp"
+#line 8897 "bison_parser.cpp"
     break;
 
   case 522:
@@ -9918,13 +8904,13 @@ yyreduce:
 		(yyval.type_name_t)->character_type_ = (yyvsp[0].character_type_t);
 		
 	}
-#line 9922 "bison_parser.cpp"
+#line 8908 "bison_parser.cpp"
     break;
 
   case 523:
 #line 3627 "bison.y"
                          { (yyval.character_type_t) = (yyvsp[0].character_type_t); }
-#line 9928 "bison_parser.cpp"
+#line 8914 "bison_parser.cpp"
     break;
 
   case 524:
@@ -9935,7 +8921,7 @@ yyreduce:
 		(yyval.character_type_t)->character_with_length_ = (yyvsp[0].character_with_length_t);
 		
 	}
-#line 9939 "bison_parser.cpp"
+#line 8925 "bison_parser.cpp"
     break;
 
   case 525:
@@ -9946,13 +8932,13 @@ yyreduce:
 		(yyval.character_type_t)->character_without_length_ = (yyvsp[0].character_without_length_t);
 		
 	}
-#line 9950 "bison_parser.cpp"
+#line 8936 "bison_parser.cpp"
     break;
 
   case 526:
 #line 3643 "bison.y"
                                 { (yyval.character_with_length_t) = (yyvsp[0].character_with_length_t); }
-#line 9956 "bison_parser.cpp"
+#line 8942 "bison_parser.cpp"
     break;
 
   case 527:
@@ -9964,13 +8950,13 @@ yyreduce:
 		(yyval.character_with_length_t)->int_literal_ = (yyvsp[-1].int_literal_t);
 		
 	}
-#line 9968 "bison_parser.cpp"
+#line 8954 "bison_parser.cpp"
     break;
 
   case 528:
 #line 3654 "bison.y"
                                    { (yyval.character_without_length_t) = (yyvsp[0].character_without_length_t); }
-#line 9974 "bison_parser.cpp"
+#line 8960 "bison_parser.cpp"
     break;
 
   case 529:
@@ -9981,7 +8967,7 @@ yyreduce:
 		(yyval.character_without_length_t)->character_conflicta_ = (yyvsp[0].character_conflicta_t);
 		
 	}
-#line 9985 "bison_parser.cpp"
+#line 8971 "bison_parser.cpp"
     break;
 
   case 530:
@@ -9991,7 +8977,7 @@ yyreduce:
 		(yyval.character_without_length_t)->case_idx_ = CASE1;
 		
 	}
-#line 9995 "bison_parser.cpp"
+#line 8981 "bison_parser.cpp"
     break;
 
   case 531:
@@ -10001,7 +8987,7 @@ yyreduce:
 		(yyval.character_without_length_t)->case_idx_ = CASE2;
 		
 	}
-#line 10005 "bison_parser.cpp"
+#line 8991 "bison_parser.cpp"
     break;
 
   case 532:
@@ -10011,13 +8997,13 @@ yyreduce:
 		(yyval.character_without_length_t)->case_idx_ = CASE3;
 		
 	}
-#line 10015 "bison_parser.cpp"
+#line 9001 "bison_parser.cpp"
     break;
 
   case 533:
 #line 3679 "bison.y"
                               { (yyval.character_conflicta_t) = (yyvsp[0].character_conflicta_t); }
-#line 10021 "bison_parser.cpp"
+#line 9007 "bison_parser.cpp"
     break;
 
   case 534:
@@ -10027,7 +9013,7 @@ yyreduce:
 		(yyval.character_conflicta_t)->case_idx_ = CASE0;
 		
 	}
-#line 10031 "bison_parser.cpp"
+#line 9017 "bison_parser.cpp"
     break;
 
   case 535:
@@ -10037,7 +9023,7 @@ yyreduce:
 		(yyval.character_conflicta_t)->case_idx_ = CASE1;
 		
 	}
-#line 10041 "bison_parser.cpp"
+#line 9027 "bison_parser.cpp"
     break;
 
   case 536:
@@ -10047,7 +9033,7 @@ yyreduce:
 		(yyval.character_conflicta_t)->case_idx_ = CASE2;
 		
 	}
-#line 10051 "bison_parser.cpp"
+#line 9037 "bison_parser.cpp"
     break;
 
   case 537:
@@ -10057,7 +9043,7 @@ yyreduce:
 		(yyval.character_conflicta_t)->case_idx_ = CASE3;
 		
 	}
-#line 10061 "bison_parser.cpp"
+#line 9047 "bison_parser.cpp"
     break;
 
   case 538:
@@ -10067,7 +9053,7 @@ yyreduce:
 		(yyval.character_conflicta_t)->case_idx_ = CASE4;
 		
 	}
-#line 10071 "bison_parser.cpp"
+#line 9057 "bison_parser.cpp"
     break;
 
   case 539:
@@ -10077,7 +9063,7 @@ yyreduce:
 		(yyval.character_conflicta_t)->case_idx_ = CASE5;
 		
 	}
-#line 10081 "bison_parser.cpp"
+#line 9067 "bison_parser.cpp"
     break;
 
   case 540:
@@ -10087,7 +9073,7 @@ yyreduce:
 		(yyval.character_conflicta_t)->case_idx_ = CASE6;
 		
 	}
-#line 10091 "bison_parser.cpp"
+#line 9077 "bison_parser.cpp"
     break;
 
   case 541:
@@ -10097,7 +9083,7 @@ yyreduce:
 		(yyval.character_conflicta_t)->case_idx_ = CASE7;
 		
 	}
-#line 10101 "bison_parser.cpp"
+#line 9087 "bison_parser.cpp"
     break;
 
   case 542:
@@ -10107,7 +9093,7 @@ yyreduce:
 		(yyval.character_conflicta_t)->case_idx_ = CASE8;
 		
 	}
-#line 10111 "bison_parser.cpp"
+#line 9097 "bison_parser.cpp"
     break;
 
   case 543:
@@ -10117,13 +9103,13 @@ yyreduce:
 		(yyval.character_conflicta_t)->case_idx_ = CASE9;
 		
 	}
-#line 10121 "bison_parser.cpp"
+#line 9107 "bison_parser.cpp"
     break;
 
   case 544:
 #line 3733 "bison.y"
                        { (yyval.numeric_type_t) = (yyvsp[0].numeric_type_t); }
-#line 10127 "bison_parser.cpp"
+#line 9113 "bison_parser.cpp"
     break;
 
   case 545:
@@ -10133,7 +9119,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE0;
 		
 	}
-#line 10137 "bison_parser.cpp"
+#line 9123 "bison_parser.cpp"
     break;
 
   case 546:
@@ -10143,7 +9129,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE1;
 		
 	}
-#line 10147 "bison_parser.cpp"
+#line 9133 "bison_parser.cpp"
     break;
 
   case 547:
@@ -10153,7 +9139,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE2;
 		
 	}
-#line 10157 "bison_parser.cpp"
+#line 9143 "bison_parser.cpp"
     break;
 
   case 548:
@@ -10163,7 +9149,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE3;
 		
 	}
-#line 10167 "bison_parser.cpp"
+#line 9153 "bison_parser.cpp"
     break;
 
   case 549:
@@ -10173,7 +9159,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE4;
 		
 	}
-#line 10177 "bison_parser.cpp"
+#line 9163 "bison_parser.cpp"
     break;
 
   case 550:
@@ -10183,7 +9169,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE5;
 		
 	}
-#line 10187 "bison_parser.cpp"
+#line 9173 "bison_parser.cpp"
     break;
 
   case 551:
@@ -10193,7 +9179,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE6;
 		
 	}
-#line 10197 "bison_parser.cpp"
+#line 9183 "bison_parser.cpp"
     break;
 
   case 552:
@@ -10203,7 +9189,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE7;
 		
 	}
-#line 10207 "bison_parser.cpp"
+#line 9193 "bison_parser.cpp"
     break;
 
   case 553:
@@ -10213,7 +9199,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE8;
 		
 	}
-#line 10217 "bison_parser.cpp"
+#line 9203 "bison_parser.cpp"
     break;
 
   case 554:
@@ -10223,7 +9209,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE9;
 		
 	}
-#line 10227 "bison_parser.cpp"
+#line 9213 "bison_parser.cpp"
     break;
 
   case 555:
@@ -10233,7 +9219,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE10;
 		
 	}
-#line 10237 "bison_parser.cpp"
+#line 9223 "bison_parser.cpp"
     break;
 
   case 556:
@@ -10243,7 +9229,7 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE11;
 		
 	}
-#line 10247 "bison_parser.cpp"
+#line 9233 "bison_parser.cpp"
     break;
 
   case 557:
@@ -10253,13 +9239,13 @@ yyreduce:
 		(yyval.numeric_type_t)->case_idx_ = CASE12;
 		
 	}
-#line 10257 "bison_parser.cpp"
+#line 9243 "bison_parser.cpp"
     break;
 
   case 558:
 #line 3802 "bison.y"
                                     { (yyval.opt_table_constraint_list_t) = (yyvsp[0].opt_table_constraint_list_t); }
-#line 10263 "bison_parser.cpp"
+#line 9249 "bison_parser.cpp"
     break;
 
   case 559:
@@ -10270,7 +9256,7 @@ yyreduce:
 		(yyval.opt_table_constraint_list_t)->table_constraint_list_ = (yyvsp[0].table_constraint_list_t);
 		
 	}
-#line 10274 "bison_parser.cpp"
+#line 9260 "bison_parser.cpp"
     break;
 
   case 560:
@@ -10280,13 +9266,13 @@ yyreduce:
 		(yyval.opt_table_constraint_list_t)->case_idx_ = CASE1;
 		
 	}
-#line 10284 "bison_parser.cpp"
+#line 9270 "bison_parser.cpp"
     break;
 
   case 561:
 #line 3817 "bison.y"
                                 { (yyval.table_constraint_list_t) = (yyvsp[0].table_constraint_list_t); }
-#line 10290 "bison_parser.cpp"
+#line 9276 "bison_parser.cpp"
     break;
 
   case 562:
@@ -10297,7 +9283,7 @@ yyreduce:
 		(yyval.table_constraint_list_t)->table_constraint_ = (yyvsp[0].table_constraint_t);
 		
 	}
-#line 10301 "bison_parser.cpp"
+#line 9287 "bison_parser.cpp"
     break;
 
   case 563:
@@ -10309,13 +9295,13 @@ yyreduce:
 		(yyval.table_constraint_list_t)->table_constraint_list_ = (yyvsp[0].table_constraint_list_t);
 		
 	}
-#line 10313 "bison_parser.cpp"
+#line 9299 "bison_parser.cpp"
     break;
 
   case 564:
 #line 3834 "bison.y"
                            { (yyval.table_constraint_t) = (yyvsp[0].table_constraint_t); }
-#line 10319 "bison_parser.cpp"
+#line 9305 "bison_parser.cpp"
     break;
 
   case 565:
@@ -10327,7 +9313,7 @@ yyreduce:
 		(yyval.table_constraint_t)->indexed_column_list_ = (yyvsp[-1].indexed_column_list_t);
 		
 	}
-#line 10331 "bison_parser.cpp"
+#line 9317 "bison_parser.cpp"
     break;
 
   case 566:
@@ -10339,7 +9325,7 @@ yyreduce:
 		(yyval.table_constraint_t)->indexed_column_list_ = (yyvsp[-1].indexed_column_list_t);
 		
 	}
-#line 10343 "bison_parser.cpp"
+#line 9329 "bison_parser.cpp"
     break;
 
   case 567:
@@ -10352,7 +9338,7 @@ yyreduce:
 		(yyval.table_constraint_t)->opt_enforced_ = (yyvsp[0].opt_enforced_t);
 		
 	}
-#line 10356 "bison_parser.cpp"
+#line 9342 "bison_parser.cpp"
     break;
 
   case 568:
@@ -10381,13 +9367,13 @@ yyreduce:
 
 
 	}
-#line 10385 "bison_parser.cpp"
+#line 9371 "bison_parser.cpp"
     break;
 
   case 569:
 #line 3884 "bison.y"
                        { (yyval.opt_enforced_t) = (yyvsp[0].opt_enforced_t); }
-#line 10391 "bison_parser.cpp"
+#line 9377 "bison_parser.cpp"
     break;
 
   case 570:
@@ -10397,7 +9383,7 @@ yyreduce:
 		(yyval.opt_enforced_t)->case_idx_ = CASE0;
 		
 	}
-#line 10401 "bison_parser.cpp"
+#line 9387 "bison_parser.cpp"
     break;
 
   case 571:
@@ -10407,7 +9393,7 @@ yyreduce:
 		(yyval.opt_enforced_t)->case_idx_ = CASE1;
 		
 	}
-#line 10411 "bison_parser.cpp"
+#line 9397 "bison_parser.cpp"
     break;
 
   case 572:
@@ -10417,11 +9403,11 @@ yyreduce:
 		(yyval.opt_enforced_t)->case_idx_ = CASE2;
 		
 	}
-#line 10421 "bison_parser.cpp"
+#line 9407 "bison_parser.cpp"
     break;
 
 
-#line 10425 "bison_parser.cpp"
+#line 9411 "bison_parser.cpp"
 
       default: break;
     }

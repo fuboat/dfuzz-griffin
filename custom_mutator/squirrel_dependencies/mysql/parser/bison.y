@@ -410,15 +410,15 @@ int yyerror(YYLTYPE* llocp, Program * result, yyscan_t scanner, const char *msg)
 %nonassoc  JOIN
 %nonassoc  ON
 
-%destructor{
-	free( ($$) );
-}  <sval>
+// %destructor{
+// 	free( ($$) );
+// }  <sval>
 
-%destructor{
+// %destructor{
 	 
-}  <fval> <ival>
+// }  <fval> <ival>
 
-%destructor { if($$!=NULL)$$->deep_delete(); } <*>
+// %destructor { if($$!=NULL)$$->deep_delete(); } <*>
 
 %%
 program:
@@ -3306,7 +3306,7 @@ string_literal:
 	STRINGLITERAL  {
 		$$ = new StringLiteral();
 		$$->string_val_ = $1;
-		free($1);
+		// free($1);
 		
 	}
   ;
@@ -3434,7 +3434,7 @@ identifier:
 	IDENTIFIER  {
 		$$ = new Identifier();
 		$$->string_val_ = $1;
-		free($1);
+		// free($1);
 		
 	}
   ;
