@@ -1,0 +1,1 @@
+SELECT SUM ( count ( * ) ) OVER ( ) , generate_series ( 1 , 1 ) g FROM ( WITH RECURSIVE x ( x ) AS ( SELECT ( 1 , 'x' ) AS x , 1 ) SELECT * FROM x WHERE x IN ( SELECT * FROM ( WITH RECURSIVE x ( x ) AS ( SELECT CAST ( 1 AS BIGINT ) UNION SELECT x + 1 FROM x WHERE x < 1 + 1.000000 ) SELECT x ) AS x WHERE x IN ( SELECT x FROM x ( x ) WHERE x IN ( SELECT x FROM x ) ) ) ) AS x ;

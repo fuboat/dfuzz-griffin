@@ -13,10 +13,13 @@ export AFL_CRASH_EXITCODE=88
 export SQLSIM_TIMEOUT_MS=${SQLSIM_TIMEOUT_MS:-1000}
 export AFL_FAST_CAL=1
 export AFL_MAP_SIZE=8388608
+export SQLSIM_FUZZ_DSN_TARGET=${SQLSIM_FUZZ_DSN_TARGET:-dsnForFuzzer}
+
 if [[ -z "$NO_AFL_SHUFFLE_QUEUE" ]]
 then
     export AFL_SHUFFLE_QUEUE=1
 fi
+
 export AFL_NO_AFFINITY=1
 
 $GRIFFIN_AFLPP_PATH/afl-fuzz \
@@ -24,4 +27,4 @@ $GRIFFIN_AFLPP_PATH/afl-fuzz \
 -o $GRIFFIN_OUTPUT_PATH \
 -t 100000 \
 -M default \
--- /workspace/bld_griffin/autodriver_odbc_v5_aflpp dsnForFuzzer
+-- /workspace/bld_griffin/autodriver_odbc_v5_aflpp "$SQLSIM_FUZZ_DSN_TARGET"

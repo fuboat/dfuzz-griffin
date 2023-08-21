@@ -34,7 +34,11 @@ do
 done
 
 rm -rf "$data_dir"
+rm -rf "$data_dir"/*
+rm -rf "$data_dir"/.*
 mkdir -p "$data_dir"
+umount "$data_dir"
+mount -t tmpfs -o size=2G tmpfs "$data_dir"
 mkdir -p "$(dirname "$exe_path")"
 chown -R postgres "$data_dir" "$(dirname "$exe_path")"
 sudo -E -u postgres /root/bin_original/usr/local/pgsql/bin/initdb -D "$data_dir"
