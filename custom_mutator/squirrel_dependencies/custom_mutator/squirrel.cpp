@@ -429,6 +429,8 @@ extern "C" size_t afl_custom_fuzz(MutatorPlusPlus *data, uint8_t *buf, size_t bu
 
 /* Gets called afterwards */
 extern "C" void afl_custom_deinit(MutatorPlusPlus * data) {
+  SquirrelAdaptor::destroy_mutator(data);
+  lexyacc_delete();
   delete data;
 }
 

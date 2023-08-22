@@ -28,7 +28,7 @@
 
 #define TOKEN_STRDUP(str) (lex_string_literals.push_back(str), (char*) lex_string_literals.back().data())
 
-std::vector<std::string> lex_string_literals;
+std::vector<std::string> lex_string_literals(100000);
 std::vector<tokenname_content_p> tokenname_content_list;
 std::vector<tokenname_content_p> tokenname_content_list_inner;
 std::vector<Node*> lex_alloc_spaces;

@@ -18,8 +18,8 @@ set(CMAKE_BUILD_RPATH /workspace/bld_griffin_dynamic)
 set(EXTRA_LIBS odbc odbcinst pthread dl boost_serialization boost_regex boost_program_options pq ssl crypto)
 
 # with or without quote, that's a difference
-set(GRIFFIN_LDFLAGS "-g")
-set(AUTODRIVER_LDFLAGS -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto -g)
+set(GRIFFIN_LDFLAGS "${GRIFFIN_LDFLAGS} -g")
+set(AUTODRIVER_LDFLAGS ${AUTODRIVER_LDFLAGS} -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto -g)
 set(CMAKE_EXE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 set(CMAKE_MODULE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 

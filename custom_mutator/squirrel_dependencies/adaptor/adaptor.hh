@@ -1,5 +1,8 @@
 #include <string>
 
+struct Mutator;
+void lexyacc_delete();
+
 namespace SquirrelAdaptor {
 std::string getSquirrelParsable(std::string const& originalTestcase);
 std::string diff3Merge(std::string const& originCase,
@@ -28,4 +31,5 @@ void split_statements_smart(std::string const& stmts,
                             int max_semicolon_count = 10);
 void split_statements_simple(const string& stmts, vector<string>& result,
                              char split_char = ';');
+void destroy_mutator(Mutator * mutator);
 }  // namespace SquirrelAdaptor

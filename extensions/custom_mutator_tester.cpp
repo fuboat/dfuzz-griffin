@@ -76,6 +76,10 @@ int main(int argc, char ** argv) {
       of << string((char*) out_buf, output_size);
     }
   }
+
+  if (afl_custom_deinit) {
+    afl_custom_deinit(mutator);
+  }
   
   return 0;
   

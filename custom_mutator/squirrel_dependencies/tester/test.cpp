@@ -146,6 +146,7 @@ std::string validate_test_case(std::string const & content, Mutator & mutator) {
 void test1();
 int main_convert_to_squirrel_validated_case(int argc, char ** argv);
 int main_test_parsable(int argc, char ** argv);
+int main_test_mem(int argc, char ** argv);
 
 void usage() {
     std::cerr << "Please set $1 as the mode (optional: [squirrel_validate, "
@@ -165,6 +166,8 @@ int main(int argc, char ** argv) {
         main_convert_to_squirrel_validated_case(argc - 1, argv + 1);
     } else if (std::string(argv[1]) == "test_parsable") {
         main_test_parsable(argc - 1, argv + 1);
+    } else if (std::string(argv[1]) == "test_mem") {
+        main_test_mem(argc - 1, argv + 1);
     } else {
         usage();
         return 1;
@@ -289,6 +292,24 @@ int main_convert_to_squirrel_validated_case(int argc, char ** argv) {
         outf << validated_case;
         outf.close();
     }
+
+    return 0;
+}
+
+int main_test_mem(int argc, char ** argv) {
+
+    Mutator mutator;
+
+    do_libary_initialize(mutator);
+    
+    auto ir = SquirrelAdaptor::sql2IR("select json_object_agg (0, '12345678');");
+    mutator.extract_struct(ir);
+    std::cerr << ir->to_string();
+    deep_delete(ir);
+
+    SquirrelAdaptor::destroy_mutator(&mutator);
+    
+    lexyacc_delete();
 
     return 0;
 }

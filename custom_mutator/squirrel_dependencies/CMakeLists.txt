@@ -51,9 +51,9 @@ function(add_squirrel_implementation dbms)
 
 endfunction()
 
-add_squirrel_implementation(sqlite)
 add_squirrel_implementation(postgres)
 add_squirrel_implementation(mysql)
+add_squirrel_implementation(sqlite)
 
 # function(add_lego_implementation dbms)
 #     set(POSSIBLE_CPP_FILES 
@@ -135,6 +135,6 @@ message(STATUS "cpp files of ${dbms}: ${CPP_FILES}")
     target_compile_definitions(tester_${dbms} PRIVATE SQUIRREL_${dbms_UPPER})
 endfunction()
 
-add_lego_tester_binary(sqlite)
 add_lego_tester_binary(postgres)
 add_lego_tester_binary(mysql)
+add_lego_tester_binary(sqlite)

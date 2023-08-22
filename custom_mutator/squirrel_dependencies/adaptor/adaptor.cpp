@@ -736,4 +736,84 @@ void split_statements_simple(const string & stmts, vector<string> & result, char
   return split_statements_simple(stmts.data(), stmts.data() + stmts.size(), result, split_char);
 }
 
+void destroy_IRs_inner(const std::vector<IR*> & irs) {
+    std::set<IR*> deleted_irs;
+
+    for (auto ir : irs) {
+        if (!deleted_irs.count(ir)) {
+            delete ir->op_;
+            delete ir;
+            deleted_irs.insert(ir);
+        }
+    }
+}
+
+void eat_IR(IR * ir, std::vector<IR*> & result) {
+    if (ir == NULL) {
+        return ;
+    }
+
+    result.push_back(ir);
+
+    eat_IR(ir->left_, result);
+    eat_IR(ir->right_, result);
+}
+
+void destroy_IRs(const std::vector<IR*> & irs) {
+    std::vector<IR*> irs_inner;
+
+    for (const auto ir : irs) {
+        eat_IR(ir, irs_inner);
+    }
+
+    destroy_IRs_inner(irs_inner);
+}
+
+void destroy_mutator(Mutator * mutator) {
+#if defined(SQUIRREL_SQLITE)
+    std::vector<IR*> irs;
+    for (auto & ppp : mutator->ir_libary_3D_) {
+        for (auto & irvpp : ppp.second) {
+            irs.insert(irs.end(), irvpp.second.begin(), irvpp.second.end());
+        }
+    }
+
+    for (auto & irvpp : mutator->ir_libary_2D_) {
+        irs.insert(irs.end(), irvpp.second.begin(), irvpp.second.end());
+    }
+
+    for (auto & irvpp : mutator->left_lib) {
+        irs.insert(irs.end(), irvpp.second.begin(), irvpp.second.end());
+    }
+
+    for (auto & irvpp : mutator->right_lib) {
+        irs.insert(irs.end(), irvpp.second.begin(), irvpp.second.end());
+    }
+
+    destroy_IRs(irs);
+
+    mutator->ir_libary_3D_.clear();
+    mutator->ir_libary_2D_.clear();
+    mutator->left_lib.clear();
+    mutator->right_lib.clear();
+
+#elif defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+    std::vector<IR*> irs;
+    for (auto & ppp : mutator->scope_library_) {
+        for (auto & irvpp : ppp.second) {
+            irs.insert(irs.end(), irvpp.second.begin(), irvpp.second.end());
+        }
+    }
+
+    for (auto & irvpp : mutator->ir_library_) {
+        irs.insert(irs.end(), irvpp.second.begin(), irvpp.second.end());
+    }
+
+    destroy_IRs(irs);
+
+    mutator->scope_library_.clear();
+    mutator->ir_library_.clear();
+#endif
+}
+
 }  // namespace SquirrelAdaptor

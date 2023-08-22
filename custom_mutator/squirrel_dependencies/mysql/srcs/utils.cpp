@@ -45,7 +45,7 @@ extern std::vector<std::string> lex_string_literals;  // need to release manuall
 void lexyacc_delete() {
   lex_string_literals.clear();
   for (auto ptr : lex_alloc_spaces) {
-    delete ptr;
+    delete (Node*) ptr;
   }
   lex_alloc_spaces.clear();
 }

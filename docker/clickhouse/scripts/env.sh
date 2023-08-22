@@ -6,4 +6,4 @@ export SQLSIM_POSTGRES_URI="postgres://postgres:mysecretpassword@172.17.0.1:5432
 psql postgres://postgres:mysecretpassword@172.17.0.1:5432/postgres -c "create schema clickhouse;" || true
 
 # export LEGO_MAP_SIZE_DEFAULT_VALUE=8388608
-export LEGO_MAP_SIZE_DEFAULT_VALUE=2097152
+export LEGO_MAP_SIZE_DEFAULT_VALUE=300000
