@@ -17,7 +17,8 @@ RUN apt -y install lsb-release software-properties-common
 RUN apt -y install libboost-program-options-dev
 RUN apt -y install curl
 RUN apt -y install tmux fish unixodbc-dev unixodbc
-RUN apt -y install cmake
+RUN apt -y install nasm yasm
+
 RUN echo "check_certificate = off" >> /root/.wgetrc
 
 RUN printf '#!/bin/sh\n$MY_CXX "$@"\n'  > /my-c++
@@ -26,9 +27,10 @@ RUN chmod 777 /my-c++
 RUN chmod 777 /my-cc
 ENV MY_CC=/usr/bin/clang-15 MY_CXX=/usr/bin/clang++-15
 
-RUN apt -y install git cmake ccache python3 ninja-build
+RUN apt -y install git ccache python3
 RUN apt -y install python3-pip
-RUN pip3 install --upgrade cmake
+RUN pip3 install cmake
+RUN pip3 install ninja
 
 RUN wget https://apt.llvm.org/llvm.sh
 RUN chmod +x llvm.sh
@@ -50,7 +52,7 @@ RUN sed "s/R(100)/0/" -i /root/AFLplusplus-LLVM15/instrumentation/afl-compiler-r
 
 #################################################################
 
-RUN CC=clang-15 CXX=clang++-15 LLVM_CONFIG=llvm-config-15 LD=lld-15 CFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" CXXFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" make
+RUN CC=clang-15 CXX=clang++-15 LLVM_CONFIG=llvm-config-15 LD=lld-15 CFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" CXXFLAGS="-DINTROSPECTION -DAFL_PERSISTENT_RECORD" make -j20
 
 ENTRYPOINT bash
 WORKDIR /root
@@ -64,7 +66,7 @@ WORKDIR /root/clickhouse
 ## Choose the version that we want to test                       #
 ##################################################################
 
-RUN git checkout tags/v23.5.3.24-stable
+RUN git checkout tags/v23.7.4.5-stable
 RUN git submodule update --init
 
 WORKDIR /root/clickhouse
@@ -89,7 +91,6 @@ FROM griffin_clickhouse_base AS griffin_clickhouse
 
 WORKDIR /root/bld_aflppinst
 
-RUN apt install -y nasm yasm
 RUN CC=/my-cc CXX=/my-c++ cmake /root/clickhouse
 RUN sed -i "s/\(ENABLE.*:.*=\)ON/\1OFF/" CMakeCache.txt
 RUN sed -i "s/\(\(ENABLE_CLICKHOUSE_SERVER\|\
@@ -99,39 +100,41 @@ LLVM_ENABLE_THREADS\|\
 LLVM_ENABLE_UNWIND_TABLES\|\
 ENABLE_FIU\):BOOL=\)OFF/\1ON/" CMakeCache.txt
 RUN sed -i "s/^CMAKE_BUILD_TYPE:STRING.*\$/CMAKE_BUILD_TYPE:STRING=RelWithDebInfo/" ./CMakeCache.txt
+RUN sed -i "s/^LLVM_ENABLE_LTO:STRING.*\$/LLVM_ENABLE_LTO:STRING=Full/" ./CMakeCache.txt
+RUN echo "ENABLE_THINLTO:BOOL=OFF" >> ./CMakeCache.txt
 
-##################################################################
-#                                                                #
-##################################################################
+# ##################################################################
+# #                                                                #
+# ##################################################################
 
 RUN cp -r /root/bld_aflppinst  /root/bld_cmake_but_not_ninja_yet
-RUN ninja -j60
+# RUN ninja -j60
 
-RUN cp /root/bld_aflppinst/programs/clickhouse /clickhouse_original
+# RUN cp /root/bld_aflppinst/programs/clickhouse /clickhouse_original
 
-## reset old build
-RUN rm -rf ./src
-RUN cp /root/bld_cmake_but_not_ninja_yet/src/ ./ -r
+# ## reset old build
+# RUN rm -rf ./src
+# RUN cp /root/bld_cmake_but_not_ninja_yet/src/ ./ -r
 
-## set allowlist to avoid too large instrumentation
-RUN for x in $(find /root/clickhouse/src/ -name "*.cpp"); do echo $(basename $x); done > /allowlist.txt
+# ## set allowlist to avoid too large instrumentation
+# RUN for x in $(find /root/clickhouse/src/ -name "*.cpp"); do echo $(basename $x); done > /allowlist.txt
 
-WORKDIR /root/bld_aflppinst
+# WORKDIR /root/bld_aflppinst
 
-#################################################################
-# Instrument binary with AFL++ 4.04c                            #
-#################################################################
+# #################################################################
+# # Instrument binary with AFL++ 4.04c                            #
+# #################################################################
 
-# RUN AFL_LLVM_DOCUMENT_IDS=/document_ids.txt \
-#     AFL_LLVM_ALLOWLIST=/allowlist.txt \
-#     MY_CC=/root/AFLplusplus-LLVM15/afl-clang-lto \
-#     MY_CXX=/root/AFLplusplus-LLVM15/afl-clang-lto++ ninja -j60 || true
+# # RUN AFL_LLVM_DOCUMENT_IDS=/document_ids.txt \
+# #     AFL_LLVM_ALLOWLIST=/allowlist.txt \
+# #     MY_CC=/root/AFLplusplus-LLVM15/afl-clang-lto \
+# #     MY_CXX=/root/AFLplusplus-LLVM15/afl-clang-lto++ ninja -j60 || true
 
-RUN AFL_LLVM_ALLOWLIST=/allowlist.txt \
-    MY_CC=/root/AFLplusplus-LLVM15/afl-clang-fast \
-    MY_CXX=/root/AFLplusplus-LLVM15/afl-clang-fast++ ninja -j60
+# RUN AFL_LLVM_ALLOWLIST=/allowlist.txt \
+#     MY_CC=/root/AFLplusplus-LLVM15/afl-clang-fast \
+#     MY_CXX=/root/AFLplusplus-LLVM15/afl-clang-fast++ ninja -j60
 
-#################################################################
+# #################################################################
 
-#################################################################
+# #################################################################
 

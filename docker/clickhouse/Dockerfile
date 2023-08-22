@@ -20,6 +20,7 @@ RUN usermod -a -G root clickhouse
 
 RUN chmod 777 /root/
 
+RUN apt update
 RUN apt -y install cpulimit
 RUN apt -y install expect
 

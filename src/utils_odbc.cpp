@@ -551,6 +551,7 @@ bool ShellManager::reset_db_with_success_check() {
         cmd_clean();
     } else {
         for (auto const &stmt : reset_stmt_vector) {
+            if (stmt.empty()) continue;
             string errmsg;
             vector<string> result;
             LOG_(4) << SHELL_GREEN "[execute]" SHELL_RESET
@@ -562,7 +563,7 @@ bool ShellManager::reset_db_with_success_check() {
              reset_stmt_with_if_check_enable_vector) {
             std::string const &stmt = std::get<0>(stmt_and_check);
             bool const &if_check = std::get<1>(stmt_and_check);
-
+            if (stmt.empty() && !if_check) continue;
             string errmsg;
             vector<string> result;
             LOG_(4) << SHELL_GREEN "[execute]" SHELL_RESET
