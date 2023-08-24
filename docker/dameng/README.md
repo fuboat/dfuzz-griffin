@@ -1,0 +1,1 @@
+The url to download dameng binary: https://download.dameng.com/eco/adapter/DM8/202304/dm8_20230418_x86_rh6_64.zip

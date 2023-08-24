@@ -1,0 +1,14 @@
+#!/usr/bin/expect
+
+set timeout -1
+spawn ./DMInstall.bin -i
+
+expect {
+    -re {Please select the installer's language.*} { send "E\r"; exp_continue }
+    -re {Whether to input the path of Key File.*} { send "N\r"; exp_continue }
+    -re {Whether to Set The TimeZone.*} { send "N\r"; exp_continue }
+    -re {Please Input the number of the Installation Type.*} { send "\r"; exp_continue }
+    -re {Please Input the install path.*:} { send "\r"; exp_continue }
+    -re {Please Confirm the install path.*} { send "Y\r"; exp_continue }
+    -re {Confirm to Install.*} { send "Y\r"; exp_continue }
+}
