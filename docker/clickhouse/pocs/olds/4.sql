@@ -1,0 +1,1 @@
+SELECT match ( 'xyz' , repeat ( '!(1, ' , 320000 ) ) AS token ; 

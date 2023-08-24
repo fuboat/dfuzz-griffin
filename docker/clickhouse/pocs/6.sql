@@ -1,2 +1,1 @@
-SET allow_experimental_hash_functions = 1;
-SELECT hashid ( 5 , 'ёёёёёёёё' ) ;
+( SELECT CASE 1 WHEN FALSE THEN 1 ELSE CASE WHEN 1 THEN 1 - (CASE 1 WHEN 1 THEN 1 ELSE 1 END) END % 1 END ) SETTINGS allow_experimental_analyzer = 1 ;

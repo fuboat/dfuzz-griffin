@@ -1,1 +1,1 @@
-SELECT match ( 'xyz' , repeat ( '!(1, ' , 320000 ) ) AS token ; 
+SELECT 1 % ( CASE WHEN 1 THEN (1 IS NOT NULL + *) ELSE NULL END ) SETTINGS allow_experimental_analyzer = 1 ;
