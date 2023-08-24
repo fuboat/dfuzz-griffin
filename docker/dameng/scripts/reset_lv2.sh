@@ -2,7 +2,13 @@
 
 while killall -9 dmserver
 do
-    echo "killing dmserver..."
+    echo "killing dmserver ..."
+    sleep 0.5
+done
+
+while killall -9 afl-qemu-trace
+do
+    echo "killing dmserver ..."
     sleep 0.5
 done
 
