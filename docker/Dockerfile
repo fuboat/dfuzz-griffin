@@ -2,7 +2,7 @@
 
 # please run ./docker/common/build_base_image.sh at first.
 
-FROM griffin_base AS griffin_build
+FROM griffin_base AS griffin_build_base
 
 RUN apt update
 RUN apt -y install libyaml-cpp-dev
@@ -17,11 +17,17 @@ COPY ./src                   /workspace/source/src
 COPY ./extensions            /workspace/source/extensions
 COPY ./CMakeLists.txt        /workspace/source/CMakeLists.txt
 
+FROM griffin_build_base AS griffin_build_static
 WORKDIR /workspace/bld_griffin
 RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source
 # RUN CFLAGS="-O0 -g" CXXFLAGS="-O0 -g" cmake ../source
-RUN make -j10
+RUN make -j30
 
+FROM griffin_build_base AS griffin_build_dynamic
 WORKDIR /workspace/bld_griffin_dynamic
 RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source -DBUILD_SHARED_LIBS=ON
-RUN make -j10
+RUN make -j30
+
+FROM griffin_build_base AS griffin_build
+COPY --from=griffin_build_static  /workspace/bld_griffin/           /workspace/bld_griffin/
+COPY --from=griffin_build_dynamic /workspace/bld_griffin_dynamic/   /workspace/bld_griffin_dynamic/

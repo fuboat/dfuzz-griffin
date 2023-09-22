@@ -37,7 +37,7 @@ do
     --rndname ensemble_squirrelMysql_"$rndname"_"$x" \
     --docker_params " \
     -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
-    -e NO_AFL_SHUFFLE_QUEUE=1 \
+    -e NO_AFL_SHUFFLE_QUEUE_FAKE=1 \
     -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so \
     -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
     -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
@@ -50,7 +50,7 @@ do
     --rndname ensemble_squirrelSqlite_"$rndname"_"$x" \
     --docker_params " \
     -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
-    -e NO_AFL_SHUFFLE_QUEUE=1 \
+    -e NO_AFL_SHUFFLE_QUEUE_FAKE=1 \
     -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_sqlite.so \
     -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
     -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
@@ -63,7 +63,7 @@ do
     --rndname ensemble_squirrelPostgres_"$rndname"_"$x" \
     --docker_params " \
     -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
-    -e NO_AFL_SHUFFLE_QUEUE=1 \
+    -e NO_AFL_SHUFFLE_QUEUE_FAKE=1 \
     -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_postgres.so \
     -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
     -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
@@ -76,7 +76,7 @@ do
     --rndname ensemble_allSquirrel_"$rndname"_"$x" \
     --docker_params " \
     -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
-    -e NO_AFL_SHUFFLE_QUEUE=1 \
+    -e NO_AFL_SHUFFLE_QUEUE_FAKE=1 \
     -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_sqlite.so:/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so:/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_postgres.so \
     -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
     -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \

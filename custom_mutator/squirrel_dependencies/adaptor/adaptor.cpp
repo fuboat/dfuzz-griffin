@@ -816,4 +816,60 @@ void destroy_mutator(Mutator * mutator) {
 #endif
 }
 
+
+static std::map<std::string, int> typename2id;
+static std::map<int, std::string> typeid2name;
+static std::map<std::string, int> datatypename2id;
+static std::map<int, std::string> datatypeid2name;
+
+
+void init_squirrel_types_and_names() {
+#define TYPE_NAME2ID_PAIR(TYPE) { #TYPE , (int) TYPE },
+#define TYPE_ID2NAME_PAIR(TYPE) { (int) TYPE , #TYPE },
+#define DATATYPE_NAME2ID_PAIR(TYPE) { #TYPE , (int) k##TYPE },
+#define DATATYPE_ID2NAME_PAIR(TYPE) { (int) k##TYPE , #TYPE },
+
+    typename2id = std::map<std::string, int>({
+        ALLTYPE(TYPE_NAME2ID_PAIR)        
+    });
+
+#if !defined(SQUIRREL_SQLITE)
+    datatypename2id = std::map<std::string, int>({
+        ALLDATATYPE(DATATYPE_NAME2ID_PAIR)        
+    });
+#endif
+
+    typeid2name = std::map<int, std::string>({
+        ALLTYPE(TYPE_ID2NAME_PAIR)        
+    });
+
+#if !defined(SQUIRREL_SQLITE)
+    datatypeid2name = std::map<int, std::string>({
+        ALLDATATYPE(DATATYPE_ID2NAME_PAIR)        
+    });
+#endif
+}
+
+struct Startup { Startup() {init_squirrel_types_and_names();} } globalObject;
+
+int getTypeIdByName(std::string const & name) {
+    auto it = typename2id.find(name);
+    return it == typename2id.end()? -1 : it->second;
+}
+
+int getDataTypeIdByName(std::string const & name) {
+    auto it = datatypename2id.find(name);
+    return it == datatypename2id.end()? -1 : it->second;
+}
+
+std::string getTypeNameById(int id) {
+    auto it = typeid2name.find(id);
+    return it == typeid2name.end()? "" : it->second;
+}
+
+std::string getDataTypeNameById(int id) {
+    auto it = datatypeid2name.find(id);
+    return it == datatypeid2name.end()? "" : it->second;
+}
+
 }  // namespace SquirrelAdaptor

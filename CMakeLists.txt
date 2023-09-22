@@ -52,7 +52,10 @@ add_library(sqlsim ${GRIFFIN_LIBRARY_TYPE}
     src/testcase_renamer.cpp 
     src/utils.cpp 
     src/utils_config_map.cpp 
-    src/utils_coverage_of_errmsg.cpp 
+    src/utils_coverage_of_errmsg.cpp
+    src/utils_function_import.cpp
+    src/utils_function_struct.cpp 
+    src/utils_function_sql.cpp
     src/utils_ini_v2.cpp
     src/utils_linux.cpp 
     src/utils_metadata_version.cpp 

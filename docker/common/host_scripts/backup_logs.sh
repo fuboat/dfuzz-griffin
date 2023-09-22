@@ -8,7 +8,7 @@ then
     exit 1    
 fi
 
-for x in $(docker ps -a --format "{{.Names}}" | grep griffin_"$dbms"_)
+for x in $(docker ps --format "{{.Names}}" | grep griffin_"$dbms"_)
 do
     mkdir -p "$x"
     mkdir -p ./"$x"/fuzzing/fuzz_out_dir/default/

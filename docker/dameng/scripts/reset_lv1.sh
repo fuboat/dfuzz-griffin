@@ -12,7 +12,7 @@ do
     sleep 0.5
 done
 
-setsid /workspace/binaries/attaching_all_child /opt/dmdbms/bin/dmserver /dm/data/DAMENG/dm.ini &
+setsid /workspace/binaries/attaching_all_child /workspace/binaries/timeout -s 2000000 /opt/dmdbms/bin/dmserver /dm/data/DAMENG/dm.ini &
 
 while ! LD_LIBRARY_PATH=/opt/dmdbms/bin/ isql dsnForFuzzer < /dev/null
 do

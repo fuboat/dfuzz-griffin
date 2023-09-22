@@ -14,6 +14,8 @@
 #define SQUIRREL_MUTATE_CORE_LIMIT      500
 #define SQUIRREL_BOTH_MERGE_AND_UNMERGE getenv("SQUIRREL_BOTH_MERGE_AND_UNMERGE")
 #define SQUIRREL_ENTRIE_PARSE_LIMIT     getenv("SQUIRREL_ENTRIE_PARSE_LIMIT")
+#define SQUIRREL_DISABLE_VALIDATE       getenv("SQUIRREL_DISABLE_VALIDATE")
+#define SQUIRREL_DISABLE_EXTRACT_STRUCT getenv("SQUIRREL_DISABLE_EXTRACT_STRUCT")
 
 #if !(defined(SQUIRREL_MYSQL) || defined(SQUIRREL_SQLITE) || defined(SQUIRREL_POSTGRES))
 #define SQUIRREL_SQLITE
@@ -229,7 +231,9 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
 
     std::string new_case;
 #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)    
-    if (mutator->validate(ir)) {
+    if (SQUIRREL_DISABLE_VALIDATE) {
+      new_case = ir->to_string();
+    } else if (mutator->validate(ir)) {
       new_case = ir->to_string();
     }
 #elif defined(SQUIRREL_SQLITE)

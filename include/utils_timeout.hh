@@ -1,3 +1,6 @@
+#ifndef UTILS_TIMEOUT_HH
+#define UTILS_TIMEOUT_HH
+
 #include <future>
 #include <string>
 
@@ -34,3 +37,5 @@ struct MultiprocessWithTimeout {
 
     ~MultiprocessWithTimeout();
 };
+
+#endif

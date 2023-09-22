@@ -84,7 +84,12 @@ void Mutator::add_ir_to_library(IR *cur) {
       ir_library_hash_[type].end())
     return;
 
-  // extract_struct(cur);
+  // modified by fuboat
+  if (getenv("SQUIRREL_DISABLE_EXTRACT_STRUCT")) {
+    // do nothing.
+  } else {
+    extract_struct(cur);
+  }
   cur = deep_copy(cur);
   add_ir_to_library_no_deepcopy(cur);
 }

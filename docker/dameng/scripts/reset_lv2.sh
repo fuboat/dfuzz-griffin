@@ -14,6 +14,7 @@ done
 
 cd /opt/dmdbms/bin
 rm -rf /dm/data
+rm -rf /dm/data/* /dm/data/.*
 echo "\n\n" | ./dminit path=/dm/data
 
 /workspace/scripts/reset_lv1.sh

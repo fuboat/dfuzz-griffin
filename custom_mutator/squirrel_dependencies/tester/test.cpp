@@ -1,3 +1,5 @@
+// #undef SQUIRREL_MYSQL
+// #define SQUIRREL_SQLITE
 #if !(defined(SQUIRREL_MYSQL) || defined(SQUIRREL_SQLITE) || \
       defined(SQUIRREL_POSTGRES))
 #define SQUIRREL_SQLITE
@@ -5,32 +7,43 @@
 
 #ifdef SQUIRREL_MYSQL
 #include "../mysql/include/mutator.h"
+#include "../mysql/include/define.h"
 #include "../mysql/parser/bison_parser.h"
 #include "../mysql/parser/flex_lexer.h"
 #endif
 
 #ifdef SQUIRREL_POSTGRES
 #include "../postgres/include/mutator.h"
+#include "../postgres/include/define.h"
 #include "../postgres/parser/bison_parser.h"
 #include "../postgres/parser/flex_lexer.h"
 #endif
 
 #ifdef SQUIRREL_SQLITE
 #include "../sqlite/include/mutator.h"
+#include "../sqlite/include/define.h"
 #include "../sqlite/parser/bison_parser.h"
 #include "../sqlite/parser/flex_lexer.h"
 using SqlStmt = Program;
 #endif
 
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/signal.h>
+#include <sys/wait.h>
 #include <cassert>
+#include <fcntl.h>
 
 // #include "../custom_mutator/lego.hh"
 #include "../adaptor/adaptor.hh"
+#include "trimmer.hh"
+#include "trimmer_bruteforce.hh"
 #include "debug_helper.hh"
 #include "dmp_diff.hpp"
 #include "utils.hh"
 #include "utils_string.hh"
 #include "file_utils.hh"
+#include "uni_clientsProcessor.hh"
 
 extern const char *stmtStr;
 
@@ -147,10 +160,16 @@ void test1();
 int main_convert_to_squirrel_validated_case(int argc, char ** argv);
 int main_test_parsable(int argc, char ** argv);
 int main_test_mem(int argc, char ** argv);
+int main_test_trim(int argc, char ** argv, bool use_bf = 0);
+int main_test_trim_sample(int argc, char ** argv);
+int main_test_checktype(int argc, char ** argv);
+int main_convert_function_only(int argc, char ** argv);
+int main_test_validate(int argc, char ** argv);
+int main_check_function_nesting(int argc, char ** argv);
 
 void usage() {
     std::cerr << "Please set $1 as the mode (optional: [squirrel_validate, "
-                 "test_parsable])"
+                 "test_parsable test_mem test_trim test_trim_bf test_trim_sample])"
               << std::endl;
 }
 
@@ -168,6 +187,20 @@ int main(int argc, char ** argv) {
         main_test_parsable(argc - 1, argv + 1);
     } else if (std::string(argv[1]) == "test_mem") {
         main_test_mem(argc - 1, argv + 1);
+    } else if (std::string(argv[1]) == "test_trim") {
+        main_test_trim(argc - 1, argv + 1);
+    } else if (std::string(argv[1]) == "test_trim_bf") {
+        main_test_trim(argc - 1, argv + 1, 1);
+    } else if (std::string(argv[1]) == "test_trim_sample") {
+        main_test_trim_sample(argc - 1, argv + 1);
+    } else if (std::string(argv[1]) == "test_checktype") {
+        main_test_checktype(argc - 1, argv + 1);
+    } else if (std::string(argv[1]) == "convert_function_only") {
+        main_convert_function_only(argc - 1, argv + 1);
+    } else if (std::string(argv[1]) == "test_validate") {
+        main_test_validate(argc - 1, argv + 1);
+    } else if (std::string(argv[1]) == "check_function_nesting") {
+        main_check_function_nesting(argc - 1, argv + 1);
     } else {
         usage();
         return 1;
@@ -314,6 +347,384 @@ int main_test_mem(int argc, char ** argv) {
     return 0;
 }
 
+bool target_crash(string const & input, string const & target_path);
+
+void test_trim(std::string const & content,
+               std::function<bool(std::string const &)> const &is_case_crash,
+               SquirrelTrimmer::TrimmerInterface &trimmer) {
+    if (!is_case_crash(content)) {
+        std::cerr << "[[Not a crash.]]" << std::endl;
+        exit(1);
+    }
+
+    std::cerr << "[[Is a crash. start trim.]]" << std::endl;
+
+    std::string result = content;
+
+    std::map<std::string, bool> content_to_whetherSuccess;
+
+    while (!trimmer.is_trim_done()) {
+        auto cur = trimmer.get_cur_trim_case();
+        std::cerr << "[TRY TRIM]: " << cur << std::endl;
+        // std::cerr << "[OPERATION]: " << (int) trimmer.m_current_trim_opt << std::endl;
+        // std::cerr << "(current pos:" << trimmer.m_current_pos->to_string() << ")" << std::endl;
+
+        if (content_to_whetherSuccess.count(cur)) {
+            if (content_to_whetherSuccess[cur]) {
+                trimmer.trim_succeed();
+            } else {
+                trimmer.trim_fail();
+            }
+        } else if (is_case_crash(cur)) {
+            content_to_whetherSuccess[cur] = true;
+            result = cur;
+            trimmer.trim_succeed();
+            std::cerr << "-- One step of trim succeed. --" << std::endl;
+        } else {
+            content_to_whetherSuccess[cur] = false;
+            trimmer.trim_fail();
+        }
+    }
+
+    std::cout << std::endl << result << std::endl;
+    std::cerr << "[[Trim finished.]]" << std::endl;
+}
+
+int main_test_trim(int argc, char ** argv, bool use_bf) {
+
+    signal(SIGPIPE, SIG_IGN);
+
+    std::function<bool(std::string const &)> is_case_crash = [&](std::string const &)->bool { return false; };
+
+    if (argc == 2 && getenv("SQLSIM_DSN_NAME") != NULL) {
+        static UniClientsProcessor uniClientProcessor;
+        is_case_crash = [&](std::string const & testcase) -> bool {
+            auto ret = uniClientProcessor.run_testcase(testcase);
+            std::cerr << "is_case_crash: " << (int) ret << std::endl;
+            if (ret != UniClientsProcessor::SUCCESS &&
+                ret != UniClientsProcessor::TIMEOUT) {
+                return true;
+            } else {
+                return false;
+            }
+        };
+    } else if (argc == 3) {
+        is_case_crash = [&](std::string const &testcase) -> bool {
+            return target_crash(testcase, argv[2]);
+        };
+    } else {
+        std::cerr << "set $1 as poc to trim, $2 as the target binary path";
+        exit(1);
+    }
+
+    Mutator mutator;
+    // do_libary_initialize(mutator);
+
+    std::cerr << "File trim target: " << argv[1] << std::endl;
+
+    auto content = getfilecontent(argv[1]);
+    SquirrelTrimmer::TrimmerInterface * trimmer;
+
+    if (use_bf) {
+        trimmer = new SquirrelTrimmer::TrimmerBurteForce(content);
+    } else {
+        trimmer = new SquirrelTrimmer::Trimmer(content, &mutator);
+    }
+
+    test_trim(content, is_case_crash, *trimmer);
+
+    delete trimmer;
+
+    return 0;
+}
+
+int main_test_trim_sample(int argc, char ** argv) {
+
+    auto content = "select 1 / x ;";
+
+    // SquirrelTrimmer::Trimmer trimmer(content, NULL);
+    SquirrelTrimmer::TrimmerBurteForce trimmer(content);
+
+    while (!trimmer.is_trim_done()) {
+        auto cur = trimmer.get_cur_trim_case();
+        // std::cerr << "[OPERATION]: " << (int) trimmer.m_current_trim_opt << std::endl;
+        std::cerr << "[TRY TRIM]: " << cur << std::endl;
+        // std::cerr << "[CURRENT POS]:" << trimmer.cur_pa() << " " << trimmer.m_current_pos->to_string() << std::endl;
+        std::cerr << "-------------------------------------" << std::endl;
+        if (0) {
+            trimmer.trim_succeed();
+        } else {
+            trimmer.trim_fail();
+        }
+    }
+
+    return 0;
+}
+
+void loopIR(IR * ir, std::function<void(IR*)> const & func) {
+    if (ir == NULL) {
+        return;
+    }
+
+    func(ir);
+
+    loopIR(ir->left_, func);
+    loopIR(ir->right_, func);
+}
+
+int main_test_checktype(int argc, char ** argv) {
+    
+    auto ir = SquirrelAdaptor::sql2IR("select json_object_agg (b());");
+
+    auto func = [](IR *ir) {
+#if defined(SQUIRREL_SQLITE)
+        std::cerr << SquirrelAdaptor::getTypeNameById(ir->type_) << " : ";
+#elif defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+        std::cerr << SquirrelAdaptor::getTypeNameById(ir->type_) << ", "
+                  << SquirrelAdaptor::getDataTypeNameById(ir->data_type_) << " : ";
+#endif
+        std::cerr << ir->to_string() << std::endl;
+    };
+
+    loopIR(ir, func);
+
+    deep_delete(ir);
+
+    return 0;
+}
+
+std::string convert_testcase_function_only(std::string const & testcase) {
+
+    std::vector<std::string> stmts, result_stmts;
+    SquirrelAdaptor::split_statements_smart(testcase, stmts);
+
+    for (const auto & stmt : stmts) {
+        auto ir = SquirrelAdaptor::sql2IR(stmt);
+
+        bool has_func = false;
+        auto func = [&](IR *ir) {
+            if (SquirrelAdaptor::getTypeNameById(ir->type_).find("Func") !=
+                std::string::npos) {
+                has_func = true;
+            }
+        };
+
+        loopIR(ir, func);
+
+        if (has_func) {
+            result_stmts.push_back(stmt);
+        }
+
+        if (ir != NULL) {
+            deep_delete(ir);
+        }
+    }
+
+    std::string result;
+    for (const auto & stmt : result_stmts) {
+        result += stmt;
+        result.push_back('\0');
+    }
+
+    return result;
+}
+
+int main_convert_function_only(int argc, char ** argv) {
+
+    if (argc != 3) {
+        std::cerr << "Please set $1 as the dir of test cases, and $2 as the dir of output dir." << std::endl;
+        exit(1);
+    }
+
+    string indir(argv[1]);
+    string outdir(argv[2]);
+
+    vector<string> testcases;
+    vector<string> filenames;
+
+    FileUtils::get_testsuite(indir, testcases, filenames);
+
+    for (int i = 0; i < (int) testcases.size(); ++ i) {
+        std::cerr << "Processing file [" << filenames[i] << "]" << std::endl;
+
+        auto converted_case = convert_testcase_function_only(testcases[i]);
+        auto outfilepath = outdir + "/" + filenames[i];
+        ofstream outf(outfilepath);
+
+        if (!outf) {
+            std::cerr << "Error to open file [" << outfilepath << "]: " << strerror(errno) << std::endl;
+            exit(1);
+        }
+
+        outf << converted_case;
+        outf.close();
+    }
+
+    return 0;
+}
+
+int main_test_validate(int argc, char ** argv) {
+
+    auto ir = SquirrelAdaptor::sql2IR("select json_object_agg (0, '12345678');");
+
+    Mutator mutator;
+
+    do_libary_initialize(mutator);
+
+    auto origin = ir->to_string();
+
+    mutator.validate(ir);
+
+    auto validated = ir->to_string();
+    deep_delete(ir);
+
+    std::cerr << "[Origin]: " << origin << std::endl
+              << "[Validated]" << validated << std::endl;
+
+    SquirrelAdaptor::destroy_mutator(&mutator);
+    lexyacc_delete();
+
+    return 0;
+}
+
+struct dfsRet {
+    bool is_self_function = 0, is_sub_has_function = 0, is_nesting = 0;
+};
+
+
+#if defined(SQUIRREL_SQLITE)
+
+dfsRet dfs_IR_for_nesting_function(IR *ir) {
+    if (ir == NULL) {
+        return (dfsRet) { .is_self_function = 0, .is_sub_has_function = 0, .is_nesting = 0 };
+    }
+
+    dfsRet ret;
+
+    auto lft_ret = dfs_IR_for_nesting_function(ir->left_);
+    auto rht_ret = dfs_IR_for_nesting_function(ir->right_);
+
+    if (ir->type_ == kFunctionExpr && ir->left_ &&
+        ir->left_->type_ == kFunctionExpr && ir->left_->left_ &&
+        ir->left_->left_->type_ == kFunctionExpr) {
+        ret.is_self_function = 1;
+    }
+
+    ret.is_sub_has_function =
+        lft_ret.is_self_function || lft_ret.is_sub_has_function ||
+        rht_ret.is_self_function || rht_ret.is_sub_has_function;
+
+    ret.is_nesting = lft_ret.is_nesting || rht_ret.is_nesting || (ret.is_self_function && ret.is_sub_has_function);
+
+    return ret;
+}
+#elif defined(SQUIRREL_MYSQL)
+dfsRet dfs_IR_for_nesting_function(IR *ir) {
+    if (ir == NULL) {
+        return (dfsRet) { .is_self_function = 0, .is_sub_has_function = 0, .is_nesting = 0 };
+    }
+
+    dfsRet ret;
+
+    auto lft_ret = dfs_IR_for_nesting_function(ir->left_);
+    auto rht_ret = dfs_IR_for_nesting_function(ir->right_);
+
+    if (ir->type_ == kFunctionExpr) {
+        ret.is_self_function = 1;
+    }
+
+    ret.is_sub_has_function =
+        lft_ret.is_self_function || lft_ret.is_sub_has_function ||
+        rht_ret.is_self_function || rht_ret.is_sub_has_function;
+
+    ret.is_nesting = lft_ret.is_nesting || rht_ret.is_nesting || (ret.is_self_function && ret.is_sub_has_function);
+
+    return ret;
+}
+#elif defined(SQUIRREL_POSTGRES)
+dfsRet dfs_IR_for_nesting_function(IR *ir) {
+    // TODO
+    return dfsRet();
+}
+#endif
+
+int main_check_function_nesting(int argc, char ** argv) {
+
+    std::string testcase = "select json_object_agg (0, '12345678');";
+
+    auto ir = SquirrelAdaptor::sql2IR(testcase);
+
+    std::cerr << "testcase: " << testcase << std::endl;
+
+    if (dfs_IR_for_nesting_function(ir).is_nesting) {
+        std::cerr << "has nesting." << std::endl;
+    } else {
+        std::cerr << "no nesting." << std::endl;
+    }
+
+    deep_delete(ir);
+
+    lexyacc_delete();
+
+    if (argc != 3) {
+        std::cerr << "Please set $1 as the dir of test cases, and $2 as the dir of output dir." << std::endl;
+        exit(1);
+    }
+
+    string indir(argv[1]);
+    string outdir(argv[2]);
+
+    vector<string> testcases;
+    vector<string> filenames;
+
+    FileUtils::get_testsuite(indir, testcases, filenames);
+
+    int has_nesting_total = 0, no_nesting_total = 0;
+
+    for (int i = 0; i < (int) testcases.size(); ++ i) {
+
+        int has_nesting = 0, no_nesting = 0;
+
+        std::cerr << "Processing file [" << filenames[i] << "]" << std::endl;
+
+        auto & testcase = testcases[i];
+        std::vector<std::string> stmts;
+
+        split_statements_smart(testcase, stmts);
+
+        for (auto const & stmt : stmts) {
+            auto ir = SquirrelAdaptor::sql2IR(stmt);
+            auto ret = dfs_IR_for_nesting_function(ir);
+            if (ir) {
+                deep_delete(ir);
+            } else {
+                // ignore unparsable.
+                continue;
+            }
+
+            if (ret.is_nesting) {
+                ++ has_nesting;
+                std::cerr << stmt << std::endl;
+            } else {
+                ++ no_nesting;
+            }
+        }
+
+        std::cerr << "Has Nesting: " << has_nesting << "/"
+                  << has_nesting + no_nesting << std::endl;
+        
+        has_nesting_total += has_nesting;
+        no_nesting_total += no_nesting;
+    }
+
+    std::cerr << "Has Nesting Total: " << has_nesting_total << "/"
+              << has_nesting_total + no_nesting_total << std::endl;
+
+    lexyacc_delete();
+
+    return 0;    
+}
+
 void test1() {
 
     vector<string> stmts = {
@@ -333,7 +744,7 @@ void test1() {
     vector<IR *> mutated_tree;
 
     program->translate(ir_set);
-    auto ir = ir_set.back();    
+    auto ir = ir_set.back();
 
     auto parsable = ir->to_string();
 
@@ -344,4 +755,57 @@ void test1() {
     std::cerr << "parsable: " << std::endl << parsable << std::endl;
 
     assert(SquirrelAdaptor::compareStringTokens(testcase, ir->to_string()));
+}
+
+bool target_crash(string const & input, string const & target_path) {
+    
+    int des_p[2], ch_in, ch_out, pid;
+
+    if (pipe(des_p) == -1) {
+        perror("pipe failed");
+        exit(1);
+    }
+
+    if ((pid = fork()) == 0) {
+        close(des_p[1]);
+
+        // int close_p[2];
+        // if (pipe(close_p) == -1) {
+        //     perror("pipe failed");
+        //     exit(1);
+        // }
+
+        // dup2(close_p[1], STDOUT_FILENO);
+        int dev_null_fd = open("/dev/null", O_WRONLY); // open /dev/null for writing
+        dup2(dev_null_fd, STDOUT_FILENO); // duplicate the file descriptor onto STDOUT_FILENO
+        dup2(dev_null_fd, STDERR_FILENO);
+        close(dev_null_fd);
+        dup2(des_p[0], STDIN_FILENO);
+
+        execlp(target_path.data(), target_path.data(), NULL);
+
+        perror("execlp failed");
+
+        exit(-1);
+    } else {
+        close(des_p[0]);
+        write(des_p[1], input.data(), input.size());
+        close(des_p[1]);
+
+        int status;
+
+        if (waitpid(pid, &status, WUNTRACED) >= 0) {
+
+            if (WIFSIGNALED(status)) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+
+    }
+
+    assert(false);
 }

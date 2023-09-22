@@ -32,4 +32,13 @@ void split_statements_smart(std::string const& stmts,
 void split_statements_simple(const string& stmts, vector<string>& result,
                              char split_char = ';');
 void destroy_mutator(Mutator * mutator);
+
+/*
+ * typename <-> typeid for squirrel types.  
+*/
+int getTypeIdByName(std::string const & name);
+int getDataTypeIdByName(std::string const & name);
+std::string getTypeNameById(int id);
+std::string getDataTypeNameById(int id);
+
 }  // namespace SquirrelAdaptor

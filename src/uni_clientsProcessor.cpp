@@ -178,6 +178,54 @@ UniClientsProcessor::run_testcase_meta(const std::string & testcase) {
     }
 }
 
+UniClientsProcessor::CaseStatus UniClientsProcessor::run_testcase(
+    const std::string &testcase) {
+    reset_to_correct_status();
+
+    std::string exe_result;
+    bool is_success;
+    std::string reason;
+
+    subprocess->start_loop(testcase);
+    subprocess->wait(exe_result, is_success, reason);
+
+    if (!is_success || exe_result == "client_crash") {
+        delete subprocess;
+        subprocess = NULL;
+        return CLIENT_CRASH;
+    } else if (exe_result == "timeout") {
+        delete subprocess;
+        subprocess = NULL;
+        return TIMEOUT;
+    } else if (exe_result == "reset_failed") {
+        delete subprocess;
+        subprocess = NULL;
+        return RESET_FAILED;
+    } else {
+        return SUCCESS;
+    }
+}
+
+void UniClientsProcessor::reset_to_correct_status() {
+    while (subprocess == NULL) {
+        subprocess = new MultiprocessWithTimeout(
+            subprocessController_init_func, 
+            subprocessController_loop_func);
+        subprocess->start_init();
+
+        std::string exe_ret;
+        bool success;
+        std::string reason;
+
+        subprocess->wait(exe_ret, success, reason);
+
+        if (!success) {
+            delete subprocess;
+            subprocess = NULL;
+        }
+    }
+}
+
 std::string UniClientsProcessor::subprocessController_init_func() {
 
     auto ini_parser = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH));
@@ -300,14 +348,22 @@ std::string UniClientsProcessor::subprocessController_loop_func(std::string test
     process->wait_with_timeout(SQLSIM_TIMEOUT_MS() * 5, exe_result, is_success,
                                reason);
 
-    if (!is_success || exe_result == "reset_failed") {
+    if (is_success && exe_result == "reset_failed") {
         process->kill();
+        return "reset_failed";
+    } else if (!is_success) {
+        process->kill();
+        if (reason == "timeout") {
+            return "timeout";
+        } else {
+            return "client_crash";
+        }
     }
 
     if (is_success) {
         return exe_result;
     } else {
-        return "timeout";
+        return "client_crash";
     }
 }
 

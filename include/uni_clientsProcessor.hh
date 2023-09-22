@@ -1,6 +1,10 @@
 #ifndef UNI_CLIENTS_PROCESSOR_HH
 #define UNI_CLIENTS_PROCESSOR_HH
 
+#include "utils.hh"
+#include "utils_timeout.hh"
+#include "metadata.hh"
+#include "utils_odbc.hh"
 #include <string>
 
 struct UniClientsProcessor {
@@ -11,6 +15,12 @@ struct UniClientsProcessor {
     std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
                vector<Metadata> >
     run_testcase_meta(const std::string &);
+
+    enum CaseStatus { TIMEOUT, RESET_FAILED, CLIENT_CRASH, SUCCESS };
+    CaseStatus run_testcase(const std::string &);
+
+private:
+    void reset_to_correct_status();
 
     /*
         possible result:
@@ -24,6 +34,7 @@ struct UniClientsProcessor {
         2. exe_result = "reset_failed"       (failed to reset database after running testcase)
         3. exe_result = text_archive<vector<string>, vector<Metadata>, vector<Metadata>, vector<Metadata>>
         4. exe_result = "timeout"            (testcase timeout due to SQLSIM_TIMEOUT_MS)
+        5. exe_result = "client_crash"       (the client crashed)
      */
     static std::string subprocessController_loop_func(std::string);
 
