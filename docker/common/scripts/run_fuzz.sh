@@ -18,10 +18,14 @@ then
     export AFL_SHUFFLE_QUEUE=1
 fi
 export AFL_NO_AFFINITY=1
+if [[ -z "$SQLSIM_AFL_MASTER_SLAVE_SETTING" ]]
+then
+    export SQLSIM_AFL_MASTER_SLAVE_SETTING="-M default"
+fi
 
 $GRIFFIN_AFLPP_PATH/afl-fuzz \
 -i $GRIFFIN_INPUT_PATH \
 -o $GRIFFIN_OUTPUT_PATH \
 -t 100000 \
--M default \
+$SQLSIM_AFL_MASTER_SLAVE_SETTING \
 -- /workspace/bld_griffin/autodriver_odbc_v5_aflpp dsnForFuzzer

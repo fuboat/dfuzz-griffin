@@ -3,11 +3,15 @@
 tempseedsdir="$(mktemp -d)"
 image=""
 
+
 dbms=""
 rndname=""
 cmin=""
 container=""
 docker_params=""
+fuzz_dir_volume_path=""
+fuzz_instance_name=""
+
 
 abexit() {
     rm -rf "$tempseedsdir"
@@ -81,7 +85,7 @@ fi
 echo "Press any key to continue."
 read -r
 
-docker run --privileged -itd -m 30G --cpus=10 --shm-size=5G $docker_params --name "$container" "$image" || { echo "container $container already exists! Stopped."; abexit; }
+eval "docker run --privileged -itd -m 30G --cpus=10 --shm-size=5G $docker_params --name $container $image" || { echo "container $container already exists! Stopped."; abexit; }
 docker exec "$container" rm -rf /workspace/seeds
 
 if [[ -n "$cmin" ]]
