@@ -2,6 +2,7 @@
 
 #include <vector>
 #include <boost/algorithm/string.hpp>
+#include <boost/xpressive/xpressive.hpp>
 #include <string>
 
 namespace UtilsString {
@@ -81,4 +82,19 @@ std::vector<std::string> split_string(const std::string& input,
     boost::algorithm::split(tokens, input, boost::is_any_of(delimiter));
     return tokens;
 }
+
+bool passBlackListAndWhiteList(std::string& stmt,
+                               boost::xpressive::sregex* blacklist,
+                               boost::xpressive::sregex* whitelist) {
+    if (blacklist != NULL && boost::xpressive::regex_search(stmt, *blacklist)) {
+        stmt = boost::xpressive::regex_replace(stmt, *blacklist, " ");
+    }
+
+    if (whitelist != NULL &&
+        !boost::xpressive::regex_search(stmt, *whitelist)) {
+        return false;
+    }
+
+    return true;
 }
+}  // namespace UtilsString

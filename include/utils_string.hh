@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <boost/xpressive/xpressive.hpp>
 
 namespace UtilsString {
 
@@ -16,6 +17,9 @@ std::string string_to_one_line(std::string const & orig);
 long long hash_str(std::string const & str);
 std::vector<std::string> split_string(const std::string& input,
                                       const std::string& delimiter);
+bool passBlackListAndWhiteList(std::string& stmt,
+                               boost::xpressive::sregex* blacklist,
+                               boost::xpressive::sregex* whitelist);
 }  // namespace UtilsString
 
 #endif
