@@ -942,6 +942,104 @@ do
     # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-M default:2/2'"
 
 #########################################
+# Part 29                               #
+#########################################
+
+    # ## native
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/official_"$dbms" \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_native_initlib_"$rndname"_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE_FAKE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_$squirrelVersion.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1"
+
+    # native_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_squirrel_merge_sedarToNative_initlib_""$rndname""_nodryrun_$x/native"
+    # sedar_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_squirrel_merge_sedarToNative_initlib_""$rndname""_nodryrun_$x/sedar"
+    # mkdir -p "$native_dir"
+    # mkdir -p "$sedar_dir"
+    # ## sedar->native (sedar)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_sqlite2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_postgres2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_mysql2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_sqlite2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_postgres2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_mysql2"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_sedarToNative_sedar_initlib_"$rndname"_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_$squirrelVersion.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
+
+    # ## sedar->native (native)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/official_"$dbms" \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_sedarToNative_native_initlib_"$rndname"_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_$squirrelVersion.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/sedar/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-M default'"
+
+    # native_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_squirrel_merge_sedarMixNative_initlib_""$rndname""_nodryrun_$x/native"
+    # sedar_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_squirrel_merge_sedarMixNative_initlib_""$rndname""_nodryrun_$x/sedar"
+    # mkdir -p "$native_dir"
+    # mkdir -p "$sedar_dir"
+    # ## sedar<->native (sedar)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_sqlite2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_postgres2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_mysql2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_sqlite2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_postgres2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_mysql2"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_sedarMixNative_sedar_initlib_"$rndname"_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_$squirrelVersion.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/native/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
+
+    # ## sedar<->native (native)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/official_"$dbms" \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_sedarMixNative_native_initlib_"$rndname"_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_$squirrelVersion.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/sedar/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
+
+#########################################
 # Part 30                               #
 #########################################
     
@@ -1059,9 +1157,131 @@ do
     # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/sedar/ \
     # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-M default:2/2'"
 
+#########################################
+# Part 31                               #
+#########################################
+    
+    # ## native
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set/officials_to_griffin_compatible/official_"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_griffin_native_"$rndname"_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE_FAKE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1"
+    
+    # native_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_griffin_sedarMixNative_""$rndname""_""$x""/native/"
+    # sedar_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_griffin_sedarMixNative_""$rndname""_""$x""/sedar/"
+    # mkdir -p "$native_dir"
+    # mkdir -p "$sedar_dir"
+    # # sedar<->native (sedar)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set/openai_sqlite2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_postgres2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_mysql2"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_griffin_sedarMixNative_sedar_"$rndname"_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/native/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
+
+    # # sedar<->native (native)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set/officials_to_griffin_compatible/official_"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_griffin_sedarMixNative_native_"$rndname"_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/sedar/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
 
 #########################################
 # Part 32                               #
+#########################################
+
+    # ## native
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set/officials_to_griffin_compatible/official_"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_griffin_native_"$rndname"_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE_FAKE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1"
+
+    # native_dir="/var/lib/docker/fuzz_out_dir/repeat_griffin_nativeToSedar_""$rndname""_""$x""/native/"
+    # sedar_dir="/var/lib/docker/fuzz_out_dir/repeat_griffin_nativeToSedar_""$rndname""_""$x""/sedar/"
+    # mkdir -p "$native_dir"
+    # mkdir -p "$sedar_dir"
+    # ## native->sedar (native)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set/officials_to_griffin_compatible/official_"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_griffin_nativeToSedar_native_"$rndname"_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
+    
+    # native_dir="/var/lib/docker/fuzz_out_dir/repeat_griffin_sedarMixNative_""$rndname""_""$x""/native/"
+    # sedar_dir="/var/lib/docker/fuzz_out_dir/repeat_griffin_sedarMixNative_""$rndname""_""$x""/sedar/"
+    # mkdir -p "$native_dir"
+    # mkdir -p "$sedar_dir"
+    # # sedar<->native (sedar)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set/openai_sqlite2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_postgres2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_mysql2"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_griffin_sedarMixNative_sedar_"$rndname"_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/native/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
+
+    # # sedar<->native (native)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set/officials_to_griffin_compatible/official_"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_griffin_sedarMixNative_native_"$rndname"_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/sedar/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
+
+
+#########################################
+# Part 33                               #
 #########################################
 
     ## native
@@ -1076,26 +1296,9 @@ do
     -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
     -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1"
 
-    native_dir="/var/lib/docker/fuzz_out_dir/repeat_griffin_nativeToSedar_""$rndname""_""$x""/native/"
-    sedar_dir="/var/lib/docker/fuzz_out_dir/repeat_griffin_nativeToSedar_""$rndname""_""$x""/sedar/"
-    mkdir -p "$native_dir"
-    mkdir -p "$sedar_dir"
-    ## native->sedar (native)
-    "$start_script" \
-    --dbms "$dbms"  \
-    --input "$seeds_parent_dir"/input-set/officials_to_griffin_compatible/official_"$dbms"/ \
-    $extraFlag \
-    --rndname revision_repeat_griffin_nativeToSedar_native_"$rndname"_"$x" \
-    --docker_params " \
-    -e NO_AFL_SHUFFLE_QUEUE=1 \
-    -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
-    -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
-    -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
-    -v $native_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
-    -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
     
-    native_dir="/var/lib/docker/fuzz_out_dir/repeat_griffin_sedarMixNative_""$rndname""_""$x""/native/"
-    sedar_dir="/var/lib/docker/fuzz_out_dir/repeat_griffin_sedarMixNative_""$rndname""_""$x""/sedar/"
+    native_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_griffin_sedarMixNative_""$rndname""_""$x""/native/"
+    sedar_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_griffin_sedarMixNative_""$rndname""_""$x""/sedar/"
     mkdir -p "$native_dir"
     mkdir -p "$sedar_dir"
     # sedar<->native (sedar)
@@ -1129,5 +1332,118 @@ do
     -v $native_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
     -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/sedar/ \
     -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
+
+
+#########################################
+# Part 34                               #
+#########################################
+    
+    # ## native
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/official_"$dbms" \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_native_initlib_"$rndname"_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE_FAKE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_$squirrelVersion.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1"
+
+    # ## native mysql
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/official_"$dbms" \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_native_initlib_"$rndname"_mysql_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE_FAKE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1"
+
+
+    # native_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_squirrel_merge_sedarToNative_initlib_""$rndname""_nodryrun_$x/native"
+    # sedar_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_squirrel_merge_sedarToNative_initlib_""$rndname""_nodryrun_$x/sedar"
+    # mkdir -p "$native_dir"
+    # mkdir -p "$sedar_dir"
+    # ## sedar->native (sedar)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_sqlite2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_postgres2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_mysql2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_sqlite2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_postgres2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_mysql2"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_sedarToNative_sedar_initlib_"$rndname"_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_$squirrelVersion.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
+
+    # ## sedar->native (native)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/official_"$dbms" \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_sedarToNative_native_initlib_"$rndname"_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_$squirrelVersion.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/sedar/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-M default'"
+
+    # native_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_squirrel_merge_sedarMixNative_initlib_""$rndname""_nodryrun_$x/native"
+    # sedar_dir="/var/lib/docker/fuzz_out_dir/revision_repeat_squirrel_merge_sedarMixNative_initlib_""$rndname""_nodryrun_$x/sedar"
+    # mkdir -p "$native_dir"
+    # mkdir -p "$sedar_dir"
+    # ## sedar<->native (sedar)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_sqlite2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_postgres2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/openai_mysql2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_sqlite2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_postgres2"$dbms"/ \
+    # --input "$seeds_parent_dir"/input-set/openai_mysql2"$dbms"/ \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_sedarMixNative_sedar_initlib_"$rndname"_mysql_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/native/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
+
+    # ## sedar<->native (native)
+    # "$start_script" \
+    # --dbms "$dbms"  \
+    # --input "$seeds_parent_dir"/input-set_for_squirrel/official_"$dbms" \
+    # $extraFlag \
+    # --rndname revision_repeat_squirrel_merge_sedarMixNative_native_initlib_"$rndname"_mysql_nodryrun_"$x" \
+    # --docker_params " \
+    # -e NO_AFL_SHUFFLE_QUEUE=1 \
+    # -e SQLSIM_AFLPP_NEW_COV_SEED_ONLY=1 \
+    # -e AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so \
+    # -e SQLSIM_AFLPP_DISABLE_DRY_RUN=1 \
+    # -e SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1 \
+    # -v $native_dir:/workspace/fuzzing/fuzz_out_dir/default/ \
+    # -v $sedar_dir:/workspace/fuzzing/fuzz_out_dir/sedar/ \
+    # -e SQLSIM_AFL_MASTER_SLAVE_SETTING='-S default'"
 
 done
