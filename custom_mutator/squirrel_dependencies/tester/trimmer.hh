@@ -2,6 +2,30 @@
 #define TRIMMER_HH
 #include "trimmer_interface.hh"
 
+#if !(defined(SQUIRREL_MYSQL) || defined(SQUIRREL_SQLITE) || \
+      defined(SQUIRREL_POSTGRES))
+#define SQUIRREL_SQLITE
+#endif
+
+#ifdef SQUIRREL_MYSQL
+#include "../mysql/include/mutator.h"
+#include "../mysql/parser/bison_parser.h"
+#include "../mysql/parser/flex_lexer.h"
+#endif
+
+#ifdef SQUIRREL_POSTGRES
+#include "../postgres/include/mutator.h"
+#include "../postgres/parser/bison_parser.h"
+#include "../postgres/parser/flex_lexer.h"
+#endif
+
+#ifdef SQUIRREL_SQLITE
+#include "../sqlite/include/mutator.h"
+#include "../sqlite/parser/bison_parser.h"
+#include "../sqlite/parser/flex_lexer.h"
+using SqlStmt = Program;
+#endif
+
 struct IR;
 struct Mutator;
 

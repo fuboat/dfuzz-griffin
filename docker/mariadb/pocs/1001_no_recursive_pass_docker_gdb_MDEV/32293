@@ -1,0 +1,260 @@
+
+
+SELECT * FROM ( SELECT -128 x ) ss GROUP BY x HAVING x = 'x' AND x = ( ( ( x ) IS NULL ) ) 
+/*
+[force_exit_all] #0 0x55f81bd427d6 (_Z21check_simple_equalityP3THDRKN12Value_source7ContextEP4ItemS6_P10COND_EQUAL+0x3d6)
+[force_exit_all] #1 0x55f81bf19b73 (_Z36and_new_conditions_to_optimized_condP3THDP4ItemPP10COND_EQUALR4ListIS1_EPNS1_11cond_resultE+0x113)
+[force_exit_all] #2 0x55f81bd0924c (_ZN4JOIN14optimize_innerEv+0x224c)
+[force_exit_all] #3 0x55f81bcfb0ab (_ZN4JOIN8optimizeEv+0x13b)
+[force_exit_all] #4 0x55f81bcf1090 (_Z12mysql_selectP3THDP10TABLE_LISTR4ListI4ItemEPS4_jP8st_orderS9_S7_S9_yP13select_resultP18st_select_lex_unitP13st_select_lex+0x4d0)
+[force_exit_all] #5 0x55f81bcf0b05 (_Z13handle_selectP3THDP3LEXP13select_resulty+0x265)
+[force_exit_all] #6 0x55f81bc9119c (_ZL21execute_sqlcom_selectP3THDP10TABLE_LIST+0x63c)
+[force_exit_all] #7 0x55f81bc879b8 (_Z21mysql_execute_commandP3THDb+0x3d08)
+[force_exit_all] #8 0x55f81bc7d795 (_Z11mysql_parseP3THDPcjP12Parser_state+0x345)
+[force_exit_all] #9 0x55f81bc79f7b (_Z16dispatch_command19enum_server_commandP3THDPcjb+0x171b)
+[force_exit_all] #10 0x55f81bc7dfd6 (_Z10do_commandP3THDb+0x4a6)
+[force_exit_all] #11 0x55f81be9db35 (_Z24do_handle_one_connectionP7CONNECTb+0x2b5)
+[force_exit_all] #12 0x55f81be9d767 (handle_one_connection+0xc7)
+[force_exit_all] #13 0x55f81c4c944f (pfs_spawn_thread+0xff)
+[force_exit_all] #14 0x7f5b8bf6a609 (start_thread+0xd9)
+[force_exit_all] #15 0x7f5b8bc8c133 (clone+0x43)
+*/
+
+/*
+GNU gdb (Ubuntu 12.1-0ubuntu1~22.04) 12.1
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word".
+Attaching to process 900281
+[New LWP 900559]
+[New LWP 900560]
+[New LWP 900561]
+[New LWP 900562]
+[New LWP 900563]
+[New LWP 900564]
+[New LWP 900565]
+[New LWP 900566]
+[New LWP 900567]
+[New LWP 900568]
+[New LWP 900569]
+[New LWP 900570]
+[New LWP 900783]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007fb7d7499d7f in __GI___poll (fds=0x5645ffd617c8, nfds=3, timeout=-1) at ../sysdeps/unix/sysv/linux/poll.c:29
+Continuing.
+
+Thread 14 "mariadbd" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0x7fb7d406e640 (LWP 900783)]
+0x00005645fd6ddfc2 in check_simple_equality(THD*, Value_source::Context const&, Item*, Item*, COND_EQUAL*) ()
+#0  0x00005645fd6ddfc2 in check_simple_equality(THD*, Value_source::Context const&, Item*, Item*, COND_EQUAL*) ()
+#1  0x00005645fd808328 in and_new_conditions_to_optimized_cond(THD*, Item*, COND_EQUAL**, List<Item>&, Item::cond_result*) ()
+#2  0x00005645fd70e9eb in JOIN::optimize_inner() ()
+#3  0x00005645fd70ee2a in JOIN::optimize() ()
+#4  0x00005645fd70ef21 in mysql_select(THD*, TABLE_LIST*, List<Item>&, Item*, unsigned int, st_order*, st_order*, Item*, st_order*, unsigned long long, select_result*, st_select_lex_unit*, st_select_lex*) ()
+#5  0x00005645fd70f774 in handle_select(THD*, LEX*, select_result*, unsigned long long) ()
+#6  0x00005645fd682f55 in ?? ()
+#7  0x00005645fd691f0e in mysql_execute_command(THD*, bool) ()
+#8  0x00005645fd693237 in mysql_parse(THD*, char*, unsigned int, Parser_state*) ()
+#9  0x00005645fd695a1d in dispatch_command(enum_server_command, THD*, char*, unsigned int, bool) ()
+#10 0x00005645fd697818 in do_command(THD*, bool) ()
+#11 0x00005645fd7bf3af in do_handle_one_connection(CONNECT*, bool) ()
+#12 0x00005645fd7bf6fd in handle_one_connection ()
+#13 0x00005645fdb2d906 in ?? ()
+#14 0x00007fb7d7415b43 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:442
+#15 0x00007fb7d74a6bb4 in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:100
+A debugging session is active.
+
+	Inferior 1 [process 900281] will be detached.
+
+Quit anyway? (y or n) [answered Y; input not from terminal]
+Detaching from program: target:/usr/sbin/mariadbd, process 900281
+[Inferior 1 (process 900281) detached]
+*/
+
+/*
+2023-09-30 18:19:42+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:11.1.2+maria~ubu2204 started.
+2023-09-30 18:19:42+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2023-09-30 18:19:42+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:11.1.2+maria~ubu2204 started.
+2023-09-30 18:19:43+00:00 [Note] [Entrypoint]: Initializing database files
+
+
+PLEASE REMEMBER TO SET A PASSWORD FOR THE MariaDB root USER !
+To do so, start the server, then issue the following command:
+
+'/usr/bin/mariadb-secure-installation'
+
+which will also give you the option of removing the test
+databases and anonymous user created by default.  This is
+strongly recommended for production servers.
+
+See the MariaDB Knowledgebase at https://mariadb.com/kb
+
+Please report any problems at https://mariadb.org/jira
+
+The latest information about MariaDB is available at https://mariadb.org/.
+
+Consider joining MariaDB's strong and vibrant community:
+https://mariadb.org/get-involved/
+
+2023-09-30 18:19:45+00:00 [Note] [Entrypoint]: Database files initialized
+2023-09-30 18:19:45+00:00 [Note] [Entrypoint]: Starting temporary server
+2023-09-30 18:19:45+00:00 [Note] [Entrypoint]: Waiting for server startup
+2023-09-30 18:19:45 0 [Note] Starting MariaDB 11.1.2-MariaDB-1:11.1.2+maria~ubu2204 source revision 9bc25d98209df6810f7a7d5e7dd3ae677a313ab5 as process 160
+2023-09-30 18:19:45 0 [Note] InnoDB: Compressed tables use zlib 1.2.11
+2023-09-30 18:19:45 0 [Note] InnoDB: Number of transaction pools: 1
+2023-09-30 18:19:45 0 [Note] InnoDB: Using crc32 + pclmulqdq instructions
+2023-09-30 18:19:45 0 [Note] mariadbd: O_TMPFILE is not supported on /tmp (disabling future attempts)
+2023-09-30 18:19:45 0 [Note] InnoDB: Using liburing
+2023-09-30 18:19:45 0 [Note] InnoDB: Initializing buffer pool, total size = 128.000MiB, chunk size = 2.000MiB
+2023-09-30 18:19:45 0 [Note] InnoDB: Completed initialization of buffer pool
+2023-09-30 18:19:45 0 [Note] InnoDB: File system buffers for log disabled (block size=4096 bytes)
+2023-09-30 18:19:45 0 [Note] InnoDB: End of log at LSN=47311
+2023-09-30 18:19:45 0 [Note] InnoDB: Opened 3 undo tablespaces
+2023-09-30 18:19:45 0 [Note] InnoDB: 128 rollback segments in 3 undo tablespaces are active.
+2023-09-30 18:19:45 0 [Note] InnoDB: Setting file './ibtmp1' size to 12.000MiB. Physically writing the file full; Please wait ...
+2023-09-30 18:19:45 0 [Note] InnoDB: File './ibtmp1' size is now 12.000MiB.
+2023-09-30 18:19:45 0 [Note] InnoDB: log sequence number 47311; transaction id 14
+2023-09-30 18:19:45 0 [Note] Plugin 'FEEDBACK' is disabled.
+2023-09-30 18:19:45 0 [Note] Plugin 'wsrep-provider' is disabled.
+2023-09-30 18:19:45 0 [Warning] 'user' entry 'root@2adb759dd27b' ignored in --skip-name-resolve mode.
+2023-09-30 18:19:45 0 [Warning] 'proxies_priv' entry '@% root@2adb759dd27b' ignored in --skip-name-resolve mode.
+2023-09-30 18:19:45 0 [Note] mariadbd: Event Scheduler: Loaded 0 events
+2023-09-30 18:19:45 0 [Note] mariadbd: ready for connections.
+Version: '11.1.2-MariaDB-1:11.1.2+maria~ubu2204'  socket: '/run/mysqld/mysqld.sock'  port: 0  mariadb.org binary distribution
+2023-09-30 18:19:46+00:00 [Note] [Entrypoint]: Temporary server started.
+2023-09-30 18:19:47+00:00 [Note] [Entrypoint]: Creating user example-user
+2023-09-30 18:19:47+00:00 [Note] [Entrypoint]: Securing system users (equivalent to running mysql_secure_installation)
+
+2023-09-30 18:19:47+00:00 [Note] [Entrypoint]: Stopping temporary server
+2023-09-30 18:19:47 0 [Note] mariadbd (initiated by: unknown): Normal shutdown
+2023-09-30 18:19:47 0 [Note] InnoDB: FTS optimize thread exiting.
+2023-09-30 18:19:47 0 [Note] InnoDB: Starting shutdown...
+2023-09-30 18:19:47 0 [Note] InnoDB: Dumping buffer pool(s) to /var/lib/mysql/ib_buffer_pool
+2023-09-30 18:19:47 0 [Note] InnoDB: Buffer pool(s) dump completed at 230930 18:19:47
+2023-09-30 18:19:47 0 [Note] InnoDB: Removed temporary tablespace data file: "./ibtmp1"
+2023-09-30 18:19:47 0 [Note] InnoDB: Shutdown completed; log sequence number 47311; transaction id 15
+2023-09-30 18:19:47 0 [Note] mariadbd: Shutdown complete
+
+2023-09-30 18:19:47+00:00 [Note] [Entrypoint]: Temporary server stopped
+
+2023-09-30 18:19:47+00:00 [Note] [Entrypoint]: MariaDB init process done. Ready for start up.
+
+2023-09-30 18:19:47 0 [Note] Starting MariaDB 11.1.2-MariaDB-1:11.1.2+maria~ubu2204 source revision 9bc25d98209df6810f7a7d5e7dd3ae677a313ab5 as process 1
+2023-09-30 18:19:47 0 [Note] InnoDB: Compressed tables use zlib 1.2.11
+2023-09-30 18:19:47 0 [Note] InnoDB: Number of transaction pools: 1
+2023-09-30 18:19:47 0 [Note] InnoDB: Using crc32 + pclmulqdq instructions
+2023-09-30 18:19:47 0 [Note] mariadbd: O_TMPFILE is not supported on /tmp (disabling future attempts)
+2023-09-30 18:19:47 0 [Note] InnoDB: Using liburing
+2023-09-30 18:19:47 0 [Note] InnoDB: Initializing buffer pool, total size = 128.000MiB, chunk size = 2.000MiB
+2023-09-30 18:19:47 0 [Note] InnoDB: Completed initialization of buffer pool
+2023-09-30 18:19:47 0 [Note] InnoDB: File system buffers for log disabled (block size=4096 bytes)
+2023-09-30 18:19:47 0 [Note] InnoDB: End of log at LSN=47311
+2023-09-30 18:19:47 0 [Note] InnoDB: Opened 3 undo tablespaces
+2023-09-30 18:19:47 0 [Note] InnoDB: 128 rollback segments in 3 undo tablespaces are active.
+2023-09-30 18:19:47 0 [Note] InnoDB: Setting file './ibtmp1' size to 12.000MiB. Physically writing the file full; Please wait ...
+2023-09-30 18:19:47 0 [Note] InnoDB: File './ibtmp1' size is now 12.000MiB.
+2023-09-30 18:19:47 0 [Note] InnoDB: log sequence number 47311; transaction id 14
+2023-09-30 18:19:47 0 [Note] Plugin 'FEEDBACK' is disabled.
+2023-09-30 18:19:47 0 [Note] Plugin 'wsrep-provider' is disabled.
+2023-09-30 18:19:47 0 [Note] InnoDB: Loading buffer pool(s) from /var/lib/mysql/ib_buffer_pool
+2023-09-30 18:19:47 0 [Note] InnoDB: Buffer pool(s) load completed at 230930 18:19:47
+2023-09-30 18:19:47 0 [Note] Server socket created on IP: '0.0.0.0'.
+2023-09-30 18:19:47 0 [Note] Server socket created on IP: '::'.
+2023-09-30 18:19:47 0 [Note] mariadbd: Event Scheduler: Loaded 0 events
+2023-09-30 18:19:47 0 [Note] mariadbd: ready for connections.
+Version: '11.1.2-MariaDB-1:11.1.2+maria~ubu2204'  socket: '/run/mysqld/mysqld.sock'  port: 3306  mariadb.org binary distribution
+230930 18:19:49 [ERROR] mysqld got signal 11 ;
+This could be because you hit a bug. It is also possible that this binary
+or one of the libraries it was linked against is corrupt, improperly built,
+or misconfigured. This error can also be caused by malfunctioning hardware.
+
+To report this bug, see https://mariadb.com/kb/en/reporting-bugs
+
+We will try our best to scrape up some info that will hopefully help
+diagnose the problem, but since we have already crashed, 
+something is definitely wrong and this may fail.
+
+Server version: 11.1.2-MariaDB-1:11.1.2+maria~ubu2204 source revision: 9bc25d98209df6810f7a7d5e7dd3ae677a313ab5
+key_buffer_size=134217728
+read_buffer_size=131072
+max_used_connections=1
+max_threads=153
+thread_count=1
+It is possible that mysqld could use up to 
+key_buffer_size + (read_buffer_size + sort_buffer_size)*max_threads = 468041 K  bytes of memory
+Hope that's ok; if not, decrease some variables in the equation.
+
+Thread pointer: 0x7fb784000c68
+Attempting backtrace. You can use the following information to find out
+where mysqld died. If you see no messages after this, something went
+terribly wrong...
+stack_bottom = 0x7fb7d406dc38 thread_stack 0x49000
+Printing to addr2line failed
+mariadbd(my_print_stacktrace+0x32)[0x5645fde287c2]
+mariadbd(handle_fatal_signal+0x488)[0x5645fd901cf8]
+/lib/x86_64-linux-gnu/libc.so.6(+0x42520)[0x7fb7d73c3520]
+mariadbd(_Z21check_simple_equalityP3THDRKN12Value_source7ContextEP4ItemS6_P10COND_EQUAL+0x282)[0x5645fd6ddfc2]
+mariadbd(_Z36and_new_conditions_to_optimized_condP3THDP4ItemPP10COND_EQUALR4ListIS1_EPNS1_11cond_resultE+0x188)[0x5645fd808328]
+mariadbd(_ZN4JOIN14optimize_innerEv+0x152b)[0x5645fd70e9eb]
+mariadbd(_ZN4JOIN8optimizeEv+0xda)[0x5645fd70ee2a]
+mariadbd(_Z12mysql_selectP3THDP10TABLE_LISTR4ListI4ItemEPS4_jP8st_orderS9_S7_S9_yP13select_resultP18st_select_lex_unitP13st_select_lex+0xd1)[0x5645fd70ef21]
+mariadbd(_Z13handle_selectP3THDP3LEXP13select_resulty+0x154)[0x5645fd70f774]
+mariadbd(+0x826f55)[0x5645fd682f55]
+mariadbd(_Z21mysql_execute_commandP3THDb+0x419e)[0x5645fd691f0e]
+mariadbd(_Z11mysql_parseP3THDPcjP12Parser_state+0x1e7)[0x5645fd693237]
+mariadbd(_Z16dispatch_command19enum_server_commandP3THDPcjb+0x14bd)[0x5645fd695a1d]
+mariadbd(_Z10do_commandP3THDb+0x138)[0x5645fd697818]
+mariadbd(_Z24do_handle_one_connectionP7CONNECTb+0x3bf)[0x5645fd7bf3af]
+mariadbd(handle_one_connection+0x5d)[0x5645fd7bf6fd]
+mariadbd(+0xcd1906)[0x5645fdb2d906]
+/lib/x86_64-linux-gnu/libc.so.6(+0x94b43)[0x7fb7d7415b43]
+/lib/x86_64-linux-gnu/libc.so.6(clone+0x44)[0x7fb7d74a6bb4]
+
+Trying to get some variables.
+Some pointers may be invalid and cause the dump to abort.
+Query (0x7fb7840130d8): SELECT * FROM ( SELECT -128 x ) ss GROUP BY x HAVING x = 'x' AND x = ( ( ( x ) IS NULL ) )
+
+Connection ID (thread ID): 4
+Status: NOT_KILLED
+
+Optimizer switch: index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,index_merge_sort_intersection=off,engine_condition_pushdown=off,index_condition_pushdown=on,derived_merge=on,derived_with_keys=on,firstmatch=on,loosescan=on,materialization=on,in_to_exists=on,semijoin=on,partial_match_rowid_merge=on,partial_match_table_scan=on,subquery_cache=on,mrr=off,mrr_cost_based=off,mrr_sort_keys=off,outer_join_with_cache=on,semijoin_with_cache=on,join_cache_incremental=on,join_cache_hashed=on,join_cache_bka=on,optimize_join_buffer_size=on,table_elimination=on,extended_keys=on,exists_to_in=on,orderby_uses_equalities=on,condition_pushdown_for_derived=on,split_materialized=on,condition_pushdown_for_subquery=on,rowid_filter=on,condition_pushdown_from_having=on,not_null_range_scan=off,hash_join_cardinality=on
+
+The manual page at https://mariadb.com/kb/en/how-to-produce-a-full-stack-trace-for-mysqld/ contains
+information that should help you find out what is causing the crash.
+Writing a core file...
+Working directory at /var/lib/mysql
+Resource Limits:
+Limit                     Soft Limit           Hard Limit           Units     
+Max cpu time              unlimited            unlimited            seconds   
+Max file size             unlimited            unlimited            bytes     
+Max data size             unlimited            unlimited            bytes     
+Max stack size            8388608              unlimited            bytes     
+Max core file size        unlimited            unlimited            bytes     
+Max resident set          unlimited            unlimited            bytes     
+Max processes             4127173              4127173              processes 
+Max open files            524288               524288               files     
+Max locked memory         8388608              8388608              bytes     
+Max address space         unlimited            unlimited            bytes     
+Max file locks            unlimited            unlimited            locks     
+Max pending signals       4127173              4127173              signals   
+Max msgqueue size         819200               819200               bytes     
+Max nice priority         0                    0                    
+Max realtime priority     0                    0                    
+Max realtime timeout      unlimited            unlimited            us        
+Core pattern: core
+
+Kernel version: Linux version 6.2.16-6-pve (fgruenbichler@yuna) (gcc (Debian 12.2.0-14) 12.2.0, GNU ld (GNU Binutils for Debian) 2.40) #1 SMP PREEMPT_DYNAMIC PMX 6.2.16-7 (2023-08-01T11:23Z)
+
+*/

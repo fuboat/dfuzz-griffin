@@ -11,6 +11,18 @@ namespace UtilsFunctionStruct {
 
 using namespace std;
 
+std::string DataType::get_table_name() const {
+    return UtilsFunctionStruct::string2TablableString(this->m_data_type_name);
+}
+
+std::string DataType::get_part_column_name() const {
+    return "ret";
+}
+
+std::string DataType::get_full_column_name() const {
+    return get_table_name() + "." + get_part_column_name();
+}
+
 std::string Expr::to_string() const {
     std::stringstream ss;
     this->print(ss);
@@ -81,6 +93,10 @@ void LiteralAlia::print(std::ostream& out) const {
 
 void FromClause::print(std::ostream& out) const {
     
+    if (this->m_alias.size() == 0) {
+        return ;
+    }
+
     out << "FROM ";
 
     bool is_first = true;

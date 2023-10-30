@@ -91,7 +91,7 @@ struct AutodriverConfig {
         ("SQLSIM_DISABLE_INTERNAL_SHM", "disable the internal shm?")
         ("SQLSIM_RUN_CASES_IN_DIR",     "Run testcases in directories one by one; the order is the sort of their name.")
         ("SQLSIM_AFL_LOOP_COUNT",       "The afl loop count value to use. It controls that how many test cases to run with a shellManager.")
-        ("SQLSIM_AFL_META_LOOP_COUNT",  "The afl loop count value to use. It controls that how many test cases to run with a shellManager. The Meta version. It is used by the custom mutator."),
+        ("SQLSIM_AFL_META_LOOP_COUNT",  "The afl loop count value to use. It controls that how many test cases to run with a shellManager. The Meta version. It is used by the custom mutator.")
         ("SQLSIM_REMOVE_SEMANTIC_ERROR_STMT", "remove the stmts that contains semantic error when calculating metadata info?");
     }
 };

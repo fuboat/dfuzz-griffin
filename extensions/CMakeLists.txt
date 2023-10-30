@@ -17,5 +17,6 @@ add_extension(split_case_into_squirrel_style)
 add_extension(rewrite_remove_sql_comment)
 add_extension(rewrite_remain_select_only)
 add_extension(test_function_struct)
+add_extension(test_extract_string_literal)
 
 add_subdirectory(cjdbc)

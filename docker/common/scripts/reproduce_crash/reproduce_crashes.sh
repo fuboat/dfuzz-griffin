@@ -13,7 +13,7 @@ test -e /tmp/uniq_crash_top_bt || cat /tmp/grep_result | sed "s/^.*force_exit_al
 
 test -e /tmp/files_to_reproduce_crashes || while IFS= read -r bt
 do 
-    grep -m 1 "$bt" /tmp/grep_result | sed 's/:.*$//'
+    grep -m 1 "$bt" /tmp/grep_result --binary-files=text | sed 's/:.*$//'
 done < /tmp/uniq_crash_top_bt > /tmp/files_to_reproduce_crashes
 
 # log -> crashes (untrim)

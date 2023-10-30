@@ -20,13 +20,21 @@ namespace UtilsFunctionStruct {
 struct DataType {
     std::string m_data_type_name;
 
-    DataType() {}
+    DataType() = default;
     DataType(std::string const & data_type_name):
         m_data_type_name(data_type_name) {}
 
     bool operator == (DataType const & t) const {
         return this->m_data_type_name == t.m_data_type_name;
     }
+
+    bool operator < (DataType const & t) const {
+        return this->m_data_type_name < t.m_data_type_name;
+    }
+
+    std::string get_table_name() const;
+    std::string get_part_column_name() const;
+    std::string get_full_column_name() const;
 };
 
 extern const DataType T_INT4, T_INT8;

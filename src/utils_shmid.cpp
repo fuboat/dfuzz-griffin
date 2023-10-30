@@ -48,4 +48,8 @@ void close_shm_with_current_process_end(int shmid) {
         return ;
     }
 }
+
+unsigned long long checksum(void* shm_ptr, size_t map_size) {
+    return 0;
+}
 }  // namespace UtilsShmid

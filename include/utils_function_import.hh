@@ -8,6 +8,7 @@
 
 namespace UtilsFunctionStruct {
 
+std::string string2TablableString(std::string const & name);
 std::string generateFunctionIdentifier(FunctionSignature const & func);
 
 /**

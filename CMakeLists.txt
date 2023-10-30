@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.16)
 
 option(BUILD_SHARED_LIBS "Build dynamic libraries" OFF)
 
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 # force compiler
 set(GRIFFIN_C_COMPILER clang-12)
 set(GRIFFIN_CXX_COMPILER clang++-12)
@@ -53,7 +56,10 @@ add_library(sqlsim ${GRIFFIN_LIBRARY_TYPE}
     src/utils.cpp 
     src/utils_config_map.cpp 
     src/utils_coverage_of_errmsg.cpp
+    src/utils_function_format.cpp
+    src/utils_function_hook/hook_mysql.cpp
     src/utils_function_import.cpp
+    src/utils_function_interactive.cpp
     src/utils_function_struct.cpp 
     src/utils_function_sql.cpp
     src/utils_ini_v2.cpp
@@ -61,6 +67,7 @@ add_library(sqlsim ${GRIFFIN_LIBRARY_TYPE}
     src/utils_metadata_version.cpp 
     src/utils_network.cpp 
     src/utils_odbc.cpp 
+    src/utils_odbc_timeout.cpp
     src/utils_shmid.cpp 
     src/utils_string.cpp 
     src/utils_timeout.cpp

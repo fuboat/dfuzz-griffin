@@ -302,7 +302,7 @@ void split_string(char *str,char *delim,vector<string> &strs_out){
     string sstr,sdelim(delim),tmp; 
     stringstream sstream(str);
     
-	if("" == str) return ;  
+	if("" == std::string(str)) return ;  
 
     while(getline(sstream,tmp)){
         // tmp = ltrim(tmp);

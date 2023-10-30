@@ -19,7 +19,7 @@ typedef void (*afl_custom_deinit_t)(void *data);
 int main(int argc, char ** argv) {
     
     if (argc != 3) {
-        printf("Usage: %s <custom_mutator_library_path> <seed_dir>");
+        printf("Usage: %s <custom_mutator_library_path> <seed_dir>", argv[0]);
     }
 
     string customMutatorLibraryPath = argv[1];

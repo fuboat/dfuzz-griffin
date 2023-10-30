@@ -1,0 +1,2 @@
+namespace UtilsFunctionStruct {
+}  // namespace UtilsFunctionStruct

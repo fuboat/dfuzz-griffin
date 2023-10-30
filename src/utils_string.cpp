@@ -3,6 +3,7 @@
 #include <vector>
 #include <boost/algorithm/string.hpp>
 #include <string>
+#include <regex>
 
 namespace UtilsString {
 
@@ -80,5 +81,23 @@ std::vector<std::string> split_string(const std::string& input,
     std::vector<std::string> tokens;
     boost::algorithm::split(tokens, input, boost::is_any_of(delimiter));
     return tokens;
+}
+
+std::vector<std::string> extract_string_literal(const std::string & s) {
+    std::vector<std::string> results;
+    size_t pos = 0;
+
+    while (pos < s.size()) {
+        size_t start = s.find('\'', pos);
+        if (start == std::string::npos) break;
+        
+        size_t end = s.find('\'', start + 1);
+        if (end == std::string::npos) break;
+
+        results.push_back(s.substr(start, end - start + 1));
+        pos = end + 1;
+    }
+
+    return results;
 }
 }

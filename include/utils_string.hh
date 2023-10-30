@@ -16,6 +16,16 @@ std::string string_to_one_line(std::string const & orig);
 long long hash_str(std::string const & str);
 std::vector<std::string> split_string(const std::string& input,
                                       const std::string& delimiter);
+
+/**
+ * @brief Extract the string literal from expr string.
+ * 
+ * For example, if str is " SELECT '1' || '1' ", the function will return { '1', '1' }.
+ * 
+ * @param str The full expr string.
+ * @return std::vector<std::string> The string literals.
+ */
+std::vector<std::string> extract_string_literal(const std::string & str);
 }  // namespace UtilsString
 
 #endif
