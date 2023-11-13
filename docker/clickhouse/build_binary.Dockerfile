@@ -19,6 +19,7 @@ RUN apt -y install curl
 RUN apt -y install tmux fish unixodbc-dev unixodbc
 RUN apt -y install nasm yasm
 
+# RUN apt -y install cmake
 RUN echo "check_certificate = off" >> /root/.wgetrc
 
 RUN printf '#!/bin/sh\n$MY_CXX "$@"\n'  > /my-c++
@@ -29,8 +30,7 @@ ENV MY_CC=/usr/bin/clang-15 MY_CXX=/usr/bin/clang++-15
 
 RUN apt -y install git ccache python3
 RUN apt -y install python3-pip
-RUN pip3 install cmake
-RUN pip3 install ninja
+RUN pip3 install cmake ninja
 
 RUN wget https://apt.llvm.org/llvm.sh
 RUN chmod +x llvm.sh

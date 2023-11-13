@@ -2,6 +2,7 @@
 
 #include <vector>
 #include <boost/algorithm/string.hpp>
+#include <boost/xpressive/xpressive.hpp>
 #include <string>
 #include <regex>
 
@@ -100,4 +101,19 @@ std::vector<std::string> extract_string_literal(const std::string & s) {
 
     return results;
 }
+
+bool passBlackListAndWhiteList(std::string& stmt,
+                               boost::xpressive::sregex* blacklist,
+                               boost::xpressive::sregex* whitelist) {
+    if (blacklist != NULL && boost::xpressive::regex_search(stmt, *blacklist)) {
+        stmt = boost::xpressive::regex_replace(stmt, *blacklist, " ");
+    }
+
+    if (whitelist != NULL &&
+        !boost::xpressive::regex_search(stmt, *whitelist)) {
+        return false;
+    }
+
+    return true;
 }
+}  // namespace UtilsString
