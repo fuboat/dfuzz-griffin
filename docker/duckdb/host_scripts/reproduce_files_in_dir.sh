@@ -23,9 +23,10 @@ tmux new-session -t testing -d
 tmux send-keys -t testing "source /workspace/base_env.sh" C-m \
 "source /workspace/env.sh" C-m \
 "set +e" C-m \
-"ulimit -s 10000000" C-m \
 "for x in /bugs/*; do cat """\$x""" | /workspace/scripts/testt; done" C-m
 '
+
+# "ulimit -s 10000000" C-m \
 
 # bash: grep "#0 " $(grep "_ZN6duckdb19ParameterDescriptor8SetValueEm\|__cxa_throw_bad_array_new_length" /workspace/logSaved -L -r) --binary-files=text
 # fish: grep "#0 " (grep "_ZN6duckdb19ParameterDescriptor8SetValueEm\|__cxa_throw_bad_array_new_length\|debug_force_external\|DEBUG_FORCE_EXTERNAL" /workspace/logSaved -L -r | string split " ") --binary-files=text
