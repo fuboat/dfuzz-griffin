@@ -3,7 +3,7 @@
 # This docker file is to compile monetdb with afl++
 
 FROM griffin_base AS monetdb_src
-RUN git clone --depth 1 --branch Jun2023_root \
+RUN git clone --depth 1 --branch Dec2023_root \
 https://github.com/MonetDB/MonetDB.git /root/monetdb
 
 FROM griffin_base AS griffin_monetdb_base

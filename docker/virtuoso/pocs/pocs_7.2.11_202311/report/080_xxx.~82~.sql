@@ -1,0 +1,26 @@
+CREATE TABLE v0 ( v1 INTEGER CHECK ( ( SELECT ( SELECT v1 + v1 AS b_plus_one ) ) ) ) ; 
+ INSERT INTO v0 SELECT TOP 0 1 FROM v0 WHERE 'xwvutsr' < 0 GROUP BY CUBE ( v1 , 1 ) ; 
+/*
+[force_exit_all] #0 0x74acd4 (st_compare+0x34)
+[force_exit_all] #1 0x7fe1456776ef (bsearch+0x10ff)
+[force_exit_all] #2 0x7fe145677d66 (qsort_r+0x2e6)
+[force_exit_all] #3 0x744da5 (make_grouping_bitmap_set+0xb5)
+[force_exit_all] #4 0x742c2d (sqlg_make_sort_nodes+0x68d)
+[force_exit_all] #5 0x7465bd (sqlg_group_node+0x55d)
+[force_exit_all] #6 0x748e26 (sqlg_dt_query_1+0x906)
+[force_exit_all] #7 0x739381 (sqlg_make_dt+0x461)
+[force_exit_all] #8 0x74912e (sqlg_dt_query_1+0xc0e)
+[force_exit_all] #9 0x74a9e7 (sqlg_top_1+0x107)
+[force_exit_all] #10 0x7101c1 (sqlo_query_spec+0x1b1)
+[force_exit_all] #11 0x7dd0f1 (sqlc_insert+0x1441)
+[force_exit_all] #12 0x6b9c37 (sql_stmt_comp+0x987)
+[force_exit_all] #13 0x6bc9d2 (sql_compile_1+0x1a62)
+[force_exit_all] #14 0x7cba60 (stmt_set_query+0x340)
+[force_exit_all] #15 0x7cd952 (sf_sql_execute+0x922)
+[force_exit_all] #16 0x7cecde (sf_sql_execute_w+0x17e)
+[force_exit_all] #17 0x7d799d (sf_sql_execute_wrapper+0x3d)
+[force_exit_all] #18 0xe214bc (future_wrapper+0x3fc)
+[force_exit_all] #19 0xe28dbe (_thread_boot+0x11e)
+[force_exit_all] #20 0x7fe145981609 (start_thread+0xd9)
+[force_exit_all] #21 0x7fe145751133 (clone+0x43)
+*/

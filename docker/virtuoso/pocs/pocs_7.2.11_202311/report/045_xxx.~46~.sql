@@ -1,0 +1,25 @@
+CREATE TABLE v0 ( v1 INT , v2 NUMERIC ) ;
+ INSERT INTO v0 VALUES ( ( SELECT v1 + ( 21073282.000000 , 71733063.000000 ) / 28 / -128 FROM v0 ORDER BY 83232987.000000 + 81567665.000000 ASC ) , 127 * ( CASE WHEN 64 THEN -128 ELSE ( ( 84936941.000000 , 60617039.000000 ) , ( 56120940.000000 , 86634377.000000 ) ) END ) / -128 ) ;
+/*
+[force_exit_all] #0 0x5c7710 (numeric_to_dv+0x20)
+[force_exit_all] #1 0x604e4d (row_set_col+0x3bd)
+[force_exit_all] #2 0x5d55d9 (page_set_values+0xd49)
+[force_exit_all] #3 0x5daa67 (pf_rd_insert_1+0x127)
+[force_exit_all] #4 0x5dd051 (page_apply_1+0x1e1)
+[force_exit_all] #5 0x5dfc29 (page_apply+0x119)
+[force_exit_all] #6 0x88893f (itc_insert_rd_range+0x1ff)
+[force_exit_all] #7 0x889799 (itc_vec_insert+0x679)
+[force_exit_all] #8 0x88cf9b (key_vec_insert+0x18cb)
+[force_exit_all] #9 0x7b679b (insert_node_run+0x8fb)
+[force_exit_all] #10 0x7b6b1c (insert_node_input+0x11c)
+[force_exit_all] #11 0x7af05e (qn_input+0x3ce)
+[force_exit_all] #12 0x7af05e (qn_input+0x3ce)
+[force_exit_all] #13 0x7c1be9 (qr_dml_array_exec+0x839)
+[force_exit_all] #14 0x7ce602 (sf_sql_execute+0x15d2)
+[force_exit_all] #15 0x7cecde (sf_sql_execute_w+0x17e)
+[force_exit_all] #16 0x7d799d (sf_sql_execute_wrapper+0x3d)
+[force_exit_all] #17 0xe214bc (future_wrapper+0x3fc)
+[force_exit_all] #18 0xe28dbe (_thread_boot+0x11e)
+[force_exit_all] #19 0x7f62a5159609 (start_thread+0xd9)
+[force_exit_all] #20 0x7f62a4f29133 (clone+0x43)
+*/

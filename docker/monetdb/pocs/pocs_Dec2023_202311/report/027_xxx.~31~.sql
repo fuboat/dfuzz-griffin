@@ -1,0 +1,25 @@
+CREATE TABLE v0 ( v2 INTEGER , v1 INTEGER );
+ SELECT CAST ( ( ( SELECT NULL v1 WHERE v2 IS NULL OR ( 'www' > ANY ( v1 ) ) ) ) AS BIGINT ) FROM v0 ;  
+/*
+[force_exit_all] #0 0x7f3a54eb079e (exps_bind_column+0x2ce)
+[force_exit_all] #1 0x7f3a54ead576 (rel_find_exp_and_corresponding_rel_+0x536)
+[force_exit_all] #2 0x7f3a54ead299 (rel_find_exp_and_corresponding_rel_+0x259)
+[force_exit_all] #3 0x7f3a54eac853 (rel_find_exp_and_corresponding_rel+0x53)
+[force_exit_all] #4 0x7f3a54ead617 (rel_find_exp+0x37)
+[force_exit_all] #5 0x7f3a54eb5173 (project_unsafe+0x103)
+[force_exit_all] #6 0x7f3a54f09cb5 (rel_merge_projects_+0xe5)
+[force_exit_all] #7 0x7f3a54ec0c97 (rel_visitor_bottomup+0x3e7)
+[force_exit_all] #8 0x7f3a54f071bb (rel_merge_projects+0x3b)
+[force_exit_all] #9 0x7f3a54ee42da (rel_optimizer+0x75a)
+[force_exit_all] #10 0x7f3a54e47f22 (sql_processrelation+0x82)
+[force_exit_all] #11 0x7f3a54c51e1b (sql_symbol2relation+0x1bb)
+[force_exit_all] #12 0x7f3a54c7eb84 (SQLparser+0x624)
+[force_exit_all] #13 0x7f3a54c7dcbc (SQLengine_+0xa5c)
+[force_exit_all] #14 0x7f3a54c7b4fe (SQLengine+0x3e)
+[force_exit_all] #15 0x7f3a551f92cf (runScenario+0x6f)
+[force_exit_all] #16 0x7f3a551fa4de (MSscheduleClient+0xb6e)
+[force_exit_all] #17 0x7f3a55331182 (doChallenge+0x132)
+[force_exit_all] #18 0x7f3a5605a8a7 (thread_starter+0xc7)
+[force_exit_all] #19 0x7f3a54b75609 (start_thread+0xd9)
+[force_exit_all] #20 0x7f3a54a98133 (clone+0x43)
+*/

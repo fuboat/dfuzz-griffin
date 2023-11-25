@@ -1,0 +1,25 @@
+CREATE TABLE v0 ( v1 oid ) ; 
+ DELETE FROM v0 WHERE NOT ( v1 IN ( SELECT MAX ( DISTINCT ( SELECT NULL WHERE v1 AND v1 = 'aggordview1' GROUP BY v1 ) ) FROM v0 ) ) ;  
+/*
+[force_exit_all] #0 0x7fe1aec45c70 (exps_card+0x50)
+[force_exit_all] #1 0x7fe1aecb9521 (rel_optimize_projections_+0x3c91)
+[force_exit_all] #2 0x7fe1aec671ef (rel_visitor_topdown+0x27f)
+[force_exit_all] #3 0x7fe1aec675a5 (rel_visitor_topdown+0x635)
+[force_exit_all] #4 0x7fe1aec675a5 (rel_visitor_topdown+0x635)
+[force_exit_all] #5 0x7fe1aec67546 (rel_visitor_topdown+0x5d6)
+[force_exit_all] #6 0x7fe1aec675a5 (rel_visitor_topdown+0x635)
+[force_exit_all] #7 0x7fe1aec67546 (rel_visitor_topdown+0x5d6)
+[force_exit_all] #8 0x7fe1aecb01ab (rel_optimize_projections+0x3b)
+[force_exit_all] #9 0x7fe1aec8b2da (rel_optimizer+0x75a)
+[force_exit_all] #10 0x7fe1aebeef22 (sql_processrelation+0x82)
+[force_exit_all] #11 0x7fe1ae9f8e1b (sql_symbol2relation+0x1bb)
+[force_exit_all] #12 0x7fe1aea25b84 (SQLparser+0x624)
+[force_exit_all] #13 0x7fe1aea24cbc (SQLengine_+0xa5c)
+[force_exit_all] #14 0x7fe1aea224fe (SQLengine+0x3e)
+[force_exit_all] #15 0x7fe1aefa02cf (runScenario+0x6f)
+[force_exit_all] #16 0x7fe1aefa14de (MSscheduleClient+0xb6e)
+[force_exit_all] #17 0x7fe1af0d8182 (doChallenge+0x132)
+[force_exit_all] #18 0x7fe1afe018a7 (thread_starter+0xc7)
+[force_exit_all] #19 0x7fe1ae91c609 (start_thread+0xd9)
+[force_exit_all] #20 0x7fe1ae83f133 (clone+0x43)
+*/
