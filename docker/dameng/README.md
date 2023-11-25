@@ -1,13 +1,34 @@
 # 版本情况
 - 本镜像中使用的达梦数据库的版本为：https://download.dameng.com/eco/adapter/DM8/202304/dm8_20230418_x86_rh6_64.zip
-- 模糊测试的变异模式为：SELECT-single
+- 模糊测试默认的变异模式为：SELECT-single
 
 # 使用说明
 
 ## docker 容器创建
 
-1. 导入镜像：`docker load < griffin_dameng_dev.tar`
-2. 创建容器：`docker run --privileged -itd -m 20G --cpus=10 --shm-size=1G --name dameng01 griffin_dameng_dev`
+1. 导入镜像：`docker load < griffin_dameng_20231116.tar`
+2. 创建容器：`docker run --privileged -itd -m 20G --cpus=10 --shm-size=1G --name dameng01 griffin_dameng`
+
+## （补充）环境变量说明
+
+这里的环境变量需要在 container 被创建的时候设置才能生效，例如， `docker run -e SQLSIM_TIMEOUT_MS=2000 -e XXX=xxx ...`
+
+1. **SQLSIM_TIMEOUT_MS**: 单个测例的超时时间设置（单位：毫秒），取决于机器性能，在性能较差的机器上需要相应地设宽。默认值为 1000。
+2. **SQLSIM_FUZZ_DSN_TARGET**: 设置测试的模式，默认值为 `dsnForFuzzerSelectOnly`。可选的值有：
+    - `dsnForFuzzerSelectOnly`: SELECT-single 模式。**仅执行测例中的 SELECT 语句而忽略其他语句**，因此执行之间不需要清空数据库，SELECT 语句的开销一般也不会太大，速度更快，复现简单。缺点是只能挖掘 单条 SELECT 语句的 bug。
+    - `dsnForFuzzer`: 通用的测试模式。会执行变异测例中的所有语句，每个测例之间会清空数据库，因此有着较大的时间开销。再加上 qemu 插桩的时间损耗，会使测试过程极其缓慢 （3测例每秒）。另外，**如果模糊测试变异器使用 Griffin，则必须设置为该模式。**
+    - 可以通过改写 `/workspace/configs/odbc.ini` 来调整测试模式的具体细节，或者新增测试模式。这个文件中的 `dsnForFuzzerMutator`, `dsnForFuzzerNoInst`, `dsnForFuzzerSelectOnlyNoInst` 是用于元数据查询和bug复现的，和测试模式无关，无需修改。
+3. **AFL_CUSTOM_MUTATOR_LIBRARY**: 默认的模糊测试变异器（默认值为 `/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so`）。可选值有：
+    - `/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so`: Sedar-Squirrel 的 MySQL 语法变异器。
+    - `/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_sqlite.so`: Sedar-Squirrel 的 SQLite 语法变异器。
+    - `/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_postgres.so`: Sedar-Squirrel 的 PostgreSQL 语法变异器。
+    - `/workspace/bld_griffin_dynamic/custom_mutator/libmerge_odbc_ver_dynamic.so`: Griffin 的变异器。Griffin 模式的测试想要出效果的话非常依赖于高质量的官方测例，但通常不具备这样的条件，一般不使用。
+
+另外，`/workspace/seeds` 目录为针对达梦数据库生成的初始种子。如果需要新增、删除初始种子，可以在该目录操作。
+
+## （补充）源码
+
+源码在目录 `/workspace/source` 位置。修改源码后如果需要重新编译，在 `/workspace/bld_griffin` 和 `/workspace/bld_griffin_dynamic` 下重新执行 make 指令。
 
 ## 执行模糊测试
 
@@ -17,8 +38,8 @@
 
 ## 崩溃分析
 1. 查看目前已经发现的崩溃日志：`ls -al /workspace/logSaved` 。 如果该文件夹不存在，则代表目前尚未发现崩溃。
-/workspace/logSaved 的目录结构如下：
-    ```
+    /workspace/logSaved 的目录结构如下：
+    ```bash
     |____/workspace/logSaved
       |____id_000017_20230828_12h39m45s
       | |____griffin.log
@@ -33,7 +54,7 @@
     ...
     ``` 
     每个 id 代表一个被发现的崩溃（未去重）。
-2. 新建容器：崩溃分析需要在主机上新建一个容器来进行。在主机上执行 `docker run --privileged -itd -m 20G --cpus=10 --shm-size=1G --name dameng_poc griffin_dameng_dev`
+2. 新建容器：崩溃分析需要在主机上新建一个容器来进行。在主机上执行 `docker run --privileged -itd -m 20G --cpus=10 --shm-size=1G --name dameng_poc griffin_dameng`
 3. 拷贝崩溃日志：在主机执行命令，将模糊测试实例中的崩溃日志拷贝到新容器中：
     ```bash
     docker cp dameng01:/workspace/logSaved /tmp/

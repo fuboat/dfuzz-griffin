@@ -39,6 +39,17 @@ COPY configs                    /workspace/configs
 COPY libraries                  /workspace/libraries
 COPY scripts                    /workspace/scripts
 
-COPY --from=griffin_base_ex     /workspace      /workspace
+COPY --from=griffin_base_ex     /workspace          /workspace
+COPY --from=griffin_build       /workspace/source   /workspace/source
 
 ENV GRIFFIN_CONTAINER=1
+
+# 为了便于打包，默认设置如下的参数：
+
+ENV SQLSIM_AFLPP_NEW_COV_SEED_ONLY_FAKE=1
+ENV AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so
+ENV SQLSIM_AFLPP_DISABLE_DRY_RUN=1
+ENV SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1
+ENV SQLSIM_FUZZ_DSN_TARGET=dsnForFuzzerSelectOnly
+
+COPY seeds      /workspace/seeds

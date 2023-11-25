@@ -1,5 +1,16 @@
 #!/bin/bash
 
+# set afl shmid
+# 最优先通过 /tmp/wait_for_shmid 处的 shmid 进行设置
+if [[ -e /tmp/wait_for_shmid ]]
+then
+    shmid="$(cat /tmp/wait_for_shmid)"
+    ipcs | grep " $shmid " || { echo "Shmid in /tmp/wait_for_shmid not exist. set to empty."; shmid=""; }
+    if [[! -z $shmid ]]; then
+        export __AFL_SHM_ID="$shmid"
+    fi
+fi 
+
 while killall -9 dmserver
 do
     echo "killing dmserver ..."

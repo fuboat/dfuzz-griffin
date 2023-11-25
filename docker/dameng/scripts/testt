@@ -6,17 +6,14 @@ source /workspace/scripts/env.sh
 tmpfile="$(mktemp)"
 cat > "$tmpfile"
 
-while killall -9 dmserver 1>&2
-do
-    sleep 0.5
-    echo "waiting..."
-done
+while killall -9 dmserver 1>&2; do sleep 0.5; echo "waiting..."; done
+while killall -9 afl-qemu-trace 1>&2; do sleep 0.5; echo "waiting..."; done
 
-SQLSIM_TIMEOUT_MS=100000 /workspace/bld_griffin/autodriver_odbc_v5_aflpp dsnForFuzzerSelectOnlyNonInst < "$tmpfile" || true
+SQLSIM_TIMEOUT_MS=100000 /workspace/bld_griffin/autodriver_odbc_v5_aflpp dsnForFuzzerNonInst < "$tmpfile" || true
 
 rm "$tmpfile"
 
-if ! pgrep dmserver 1>&2
+if ! pgrep dmserver 1>&2 && ! pgrep afl-qemu-trace 1>&2
 then 
     # server crashed.
     echo "Server crashed." 1>&2
