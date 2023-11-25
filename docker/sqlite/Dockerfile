@@ -3,7 +3,7 @@
 # This docker file is to compile sqlite with afl++
 
 FROM griffin_base AS sqlite_src
-RUN git clone --depth 1 --branch version-3.42.0 https://github.com/sqlite/sqlite.git /root/sqlite 
+RUN git clone --depth 1 --branch version-3.44.1 https://github.com/sqlite/sqlite.git /root/sqlite 
 
 FROM griffin_base AS griffin_sqlite_base
 
@@ -13,14 +13,16 @@ RUN apt install -y tcl tcl-dev
 
 FROM griffin_sqlite_base AS griffin_sqlite_original
 WORKDIR /root/bld_original
-RUN CFLAGS="-O2 -DDEBUG" CXXFLAGS="-O2 -DDEBUG" CC=clang-12 CXX=clang++-12 /root/sqlite/configure
+RUN CFLAGS="-O2 -DDEBUG" CXXFLAGS="-O2 -DDEBUG" CC=clang-12 CXX=clang++-12 \
+    /root/sqlite/configure --enable-tempstore --enable-memsys5 --enable-memsys3 --enable-fts3 --enable-fts4 --enable-fts5 --enable-update-limit --enable-geopoly --enable-rtree --enable-session --enable-debug
 RUN make install -j20 DESTDIR=/root/bin_original
 
 FROM griffin_sqlite_base AS griffin_sqlite_aflpp
 WORKDIR /root/bld_aflpp
 RUN CFLAGS="-O2 -DDEBUG" CXXFLAGS="-O2 -DDEBUG" \
     CC=/root/AFLplusplus/afl-clang-fast \
-    CXX=/root/AFLplusplus/afl-clang-fast++ /root/sqlite/configure
+    CXX=/root/AFLplusplus/afl-clang-fast++ \
+    /root/sqlite/configure --enable-tempstore --enable-memsys5 --enable-memsys3 --enable-fts3 --enable-fts4 --enable-fts5 --enable-update-limit --enable-geopoly --enable-rtree --enable-session --enable-debug
 RUN make install -j20 DESTDIR=/root/bin_aflpp
 
 FROM griffin_sqlite_base AS griffin_sqlite
