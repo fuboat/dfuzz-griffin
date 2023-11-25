@@ -8,5 +8,7 @@ export ASAN_OPTIONS=abort_on_error=1:detect_leaks=0
 export ASAN_OPTIONS=$ASAN_OPTIONS:print_summary=0:print_suppressions=0:symbolize_inline_frames=0:symbolize=0
 export N_DUCKDB_CLIENT='5'
 export TARGET_DSN_NAME='dsnForFuzzerTarget'
-export LD_PRELOAD='/lib/x86_64-linux-gnu/libasan.so.5:/workspace/bld_griffin_dynamic/libsqlsim.so:/root/bld_aflpp/tools/odbc/libduckdb_odbc.so:/workspace/bld_griffin_dynamic/custom_mutator/reset_plugins/libduckdb_plugin.so'
-/workspace/bld_griffin_dynamic/autodriver_odbc_v5_aflpp dsnForFuzzer < "$tmp"
+# LD_PRELOAD='/lib/x86_64-linux-gnu/libasan.so.5:/workspace/bld_griffin_dynamic/libsqlsim.so:/root/bld_aflpp/tools/odbc/libduckdb_odbc.so:/workspace/bld_griffin_dynamic/custom_mutator/reset_plugins/libduckdb_plugin.so' \
+/workspace/scripts/check_normal_exit.sh env \
+LD_PRELOAD='/workspace/bld_griffin_dynamic/libsqlsim.so:/root/bld_original/tools/odbc/libduckdb_odbc.so:/workspace/bld_griffin_dynamic/custom_mutator/reset_plugins/libduckdb_plugin.so' \
+/workspace/bld_griffin_dynamic/autodriver_odbc_v5_aflpp dsnForFuzzer < "$tmp" || kill -SIGABRT $$
