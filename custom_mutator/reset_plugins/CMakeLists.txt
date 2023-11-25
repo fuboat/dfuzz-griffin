@@ -4,3 +4,4 @@ endfunction()
 
 add_plugin(virtuoso_plugin)
 add_plugin(duckdb_plugin)
+add_plugin(sqlite_plugin)
