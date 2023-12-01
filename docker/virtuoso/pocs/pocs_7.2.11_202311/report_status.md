@@ -14,7 +14,7 @@ ways to reproduce (write poc to the file '/tmp/test.sql' first):
 # remove the old one
 docker container rm virtdb_test -f
 # start virtuoso through docker
-docker run --name virtdb_test -itd --env DBA_PASSWORD=dba openlink/virtuoso-opensource-7:7.2.11
+docker run --name virtdb_test -itd --env DBA_PASSWORD=dba  pkleef/virtuoso-opensource-7
 # wait the server starting
 sleep 10
 # check whether the simple query works
@@ -52,3 +52,29 @@ And, emm, I know that Virtuoso is focusing on graph model, but our testing is cu
  - 019 不能复现，请跳过
  - 020 不能复现，请跳过
  - 021 可以复现，issue #1185
+ - 022 可以复现，issue #1190
+ - 023 可以复现，issue #1191
+ - 024 可能和 023 是重复的，暂时不报 --
+ - 025 可以复现，issue #1192
+ - 026 master 不能复现了，请跳过
+ - 027 master 不能复现了，请跳过
+ - 028 master 不能复现了，请跳过
+ - 029 master 不能复现了，请跳过
+ - 030 master 不能复现了，请跳过
+ - 031 master 不能复现了，请跳过
+ - 032 master 不能复现了，请跳过
+ - 033 master 不能复现了，请跳过
+ - 034 可以复现，issue #1193
+ - 035 master 不能复现了，请跳过
+ - 036 master 不能复现了，请跳过
+ - 037 可以复现，issue #1194
+ - 038 可以复现，issue #1195
+ - 039 master 不能复现了，请跳过
+ - 040 可以复现，issue #1196
+ - 041 可以复现，issue #1197
+ - 042 和 041 重复，请跳过
+ - 043 master 不能复现了，请跳过
+ - 044 master 不能复现了，请跳过
+ - 045 可以复现，issue #1198
+ - 046 master 不能复现了，请跳过
+ - 047 可以复现，issue #1199
