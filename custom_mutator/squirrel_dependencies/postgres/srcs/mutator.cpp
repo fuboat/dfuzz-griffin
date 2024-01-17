@@ -77,10 +77,28 @@ vector<IR *> Mutator::mutate_all(vector<IR *> &v_ir_collector) {
 }
 
 void Mutator::add_ir_to_library(IR *cur) {
-  extract_struct(cur);
+
   cur = deep_copy(cur);
+
+  // modified by fuboat
+  if (getenv("SQUIRREL_DISABLE_EXTRACT_STRUCT")) {
+    // do nothing.
+  } else {
+    extract_struct(cur);
+  }
+
+  auto type = cur->type_;
+  auto h = hash(cur);
+  if (find(ir_library_hash_[type].begin(), ir_library_hash_[type].end(), h) !=
+      ir_library_hash_[type].end()) {
+    deep_delete(cur);
+    return;
+  }
+
+  // for debug
+  assert(type == cur->type_);
+  assert(h == hash(cur));
   add_ir_to_library_no_deepcopy(cur);
-  return;
 }
 
 void Mutator::add_ir_to_library_no_deepcopy(IR *cur) {

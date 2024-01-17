@@ -23,7 +23,7 @@ echo "SELECT 1;" | docker exec -i virtdb_test isql 1111 dba
 cat /tmp/test.sql | docker exec -i virtdb_test isql 1111 dba
 ```
 
-标题：Fuzzer: Virtuoso 7.2.11 crashed by stack smashing
+标题：Fuzzer: Virtuoso 7.2.11 crashed at ``
 
 可能说的话：
 Issue 1172 to issue 1179 are the 8 possible crashes I found recently. I am going to continue to report them in issues when new crashes are discovered; of course, if there is a more appropriate way for me to report these, please let me know.
@@ -54,7 +54,7 @@ And, emm, I know that Virtuoso is focusing on graph model, but our testing is cu
  - 021 可以复现，issue #1185
  - 022 可以复现，issue #1190
  - 023 可以复现，issue #1191
- - 024 可能和 023 是重复的，暂时不报 --
+ - 024 可以复现，issue #1216
  - 025 可以复现，issue #1192
  - 026 master 不能复现了，请跳过
  - 027 master 不能复现了，请跳过
@@ -78,3 +78,40 @@ And, emm, I know that Virtuoso is focusing on graph model, but our testing is cu
  - 045 可以复现，issue #1198
  - 046 master 不能复现了，请跳过
  - 047 可以复现，issue #1199
+ - 048 master 不能复现了，请跳过
+ - 049 可以复现, issue #1204
+ - 050 master 不能复现了，请跳过
+ - 051 master 不能复现了，请跳过
+ - 052 master 不能复现了，请跳过
+ - 053 可以复现, issue #1205
+ - 054 可以复现, issue #1206
+ - 055 可以复现, issue #1208
+ - 056 master 不能复现了，请跳过
+ - 057 可以复现, issue #1207
+ - 058 可以复现, issue #1209 
+ - 059 可以复现, issue #1210
+ - 060 可以复现, issue #1211
+ - 061 可以复现, issue #1217
+ - 062 可以复现, issue #1212
+ - 063 可以复现, issue #1218
+ - 064 可以复现, issue #1219
+ - 065 可以复现, issue #1220
+ - 066 可以复现, issue #1221
+ - 067 可以复现, issue #1222
+ - 068 可以复现, issue #1223
+ - 069 可以复现, issue #1224
+ - 070 master 不能复现了，请跳过
+ - 071 master 不能复现了，请跳过
+ - 072 可以复现, issue #1225
+ - 073 可以复现, issue #1226
+ - 074 master 不能复现了，请跳过
+ - 075 可以复现, issue #1227
+ - 076 可以复现, issue #1228
+ - 077 master 不能复现了，请跳过
+ - 078 可以复现, issue #1229
+ - 079 master 不能复现了，请跳过
+ - 080 可以复现, issue #1230
+ - 081 可以复现, issue #1231
+ - 082 master 不能复现了，请跳过
+ - 083 可以复现, issue #1232
+ - 084 可以复现, issue #1233

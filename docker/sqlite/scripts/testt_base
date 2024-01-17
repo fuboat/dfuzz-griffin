@@ -1,0 +1,9 @@
+#!/bin/bash
+
+tmp=$(mktemp)
+cat > "$tmp"
+
+export SQLSIM_TIMEOUT_MS=1000
+LD_PRELOAD=/root/bin_aflpp/usr/local/lib/libsqlite3.so LD_LIBRARY_PATH=/workspace/bld_griffin_dynamic \
+/workspace/bld_griffin_dynamic/autodriver_odbc_v5_aflpp dsnForFuzzer < "$tmp" || { rm "$tmp"; kill -SIGABRT $$; }
+rm "$tmp"

@@ -1,4 +1,5 @@
 #include "../../include/odbcclient_wrapper.hh"
+#include "../../include/utils_string.hh"
 #include "sqlite3.h"
 
 struct SQLiteClient : OdbcClientWrapper {
@@ -36,10 +37,15 @@ SQLiteClient::~SQLiteClient() {
 int SQLiteCallback(void *data, int argc, char **argv, char **azColName) {
     auto client = (SQLiteClient*) data;
 
-    client->n_col = argc;
+    if (argc > 0) {
+        client->n_col = argc;
+    }
 
-    for (int i = 0; i < argc; ++ i) {
-        client->resultset.push_back(argv[i]);
+    for (int i = 0; i < argc; ++i) {
+        if (argv[i] != NULL)
+            client->resultset.push_back(argv[i]);
+        else
+            client->resultset.push_back("");
     }
 
     return 0;
@@ -49,15 +55,27 @@ void SQLiteClient::execute(std::string const &sql,
                       std::vector<std::string> &result, int &colcount,
                       std::string &errmsg,
                       bool ignore_result) {
-    
+
     int rc;
     char * errmsg_c;
+
+    LOG_(5) << "[SQLite client]: " << UtilsString::string_to_one_line(sql) << std::endl;
 
     this->n_col = 0;
     this->resultset.clear();
 
     sqlite3_exec(this->db, sql.data(), SQLiteCallback, this, &errmsg_c);
+    if (errmsg_c != NULL) {
+        errmsg = errmsg_c;
+    } else {
+        errmsg = "";
+    }
     sqlite3_free(errmsg_c);
+
+    colcount = this->n_col;
+    result.swap(this->resultset);
+
+    LOG_(5) << "[SQLite client][Query Result] " << colcount << " " << result << std::endl;
 }
 
 extern "C" BOOL reset_dbms(UtilsODBC::ShellManager * shell) {
@@ -66,3 +84,12 @@ extern "C" BOOL reset_dbms(UtilsODBC::ShellManager * shell) {
 
     return true;
 }
+
+struct initalizer {
+    initalizer() {
+        if (getenv("SQLSIM_DEBUG_LEVEL") != NULL)
+            set_debug_verbose_level(atoi(getenv("SQLSIM_DEBUG_LEVEL")));
+    }
+};
+
+initalizer initalizer_;

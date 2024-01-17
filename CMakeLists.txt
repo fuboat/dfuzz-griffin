@@ -18,6 +18,14 @@ project(griffin)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_BUILD_RPATH /workspace/bld_griffin_dynamic)
 
+find_library(JEMALLOC_LIBRARY NAMES jemalloc)
+
+if (NOT JEMALLOC_LIBRARY)
+    message(FATAL_ERROR "jemalloc not found")
+else()
+    message(STATUS "jemalloc found at ${JEMALLOC_LIBRARY}")
+endif()
+
 set(EXTRA_LIBS odbc odbcinst pthread dl boost_serialization boost_regex boost_program_options pq ssl crypto)
 
 # with or without quote, that's a difference
@@ -114,6 +122,8 @@ add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp
         -L${CMAKE_CURRENT_BINARY_DIR} 
         -lafl_map
         -lsqlsim
+        -Wl,-rpath,/workspace/bld_griffin_dynamic
+        -Wl,-rpath,${CMAKE_BINARY_DIR}
      
     COMMENT "Building afl-clang-fast++ executable autodriver_odbc_v5_aflpp"
 )

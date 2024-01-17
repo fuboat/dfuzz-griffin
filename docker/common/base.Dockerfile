@@ -53,6 +53,7 @@ RUN apt -y install openjdk-8-jre openjdk-8-jdk
 RUN apt -y install maven
 RUN apt -y install vim
 RUN apt -y install libyaml-cpp-dev
+RUN apt -y install libjemalloc-dev
 
 WORKDIR /root/
 RUN wget https://apt.llvm.org/llvm.sh

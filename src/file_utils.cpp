@@ -43,6 +43,15 @@ bool FileUtils::get_testsuite(string const& dir_path, vector<string>& testsuite,
                 testsuite.push_back(testcase_cur);
             }
         }
+    } else {
+        // not file?
+        
+        auto testcase = getfilecontent(dir_path);
+
+        if (testcase.size() > 0) {
+            filenames.push_back("file_only");
+            testsuite.push_back(testcase);
+        }
     }
 
     closedir(d);

@@ -1,4 +1,4 @@
-MonetDB server Jun2023-SP2 crashes in `vscanf`
+MonetDB server Dec2023 crashes in `vscanf`
 
  - 000: 可以复现, issue #7412
  - 001: 可以复现, issue #7413
@@ -21,4 +21,17 @@ MonetDB server Jun2023-SP2 crashes in `vscanf`
  - 018: 之前被报过了
  - 019: 可以复现, issue #7418
  - 020: 和 019 重复
- - 021: 可以复现
+ - 021: 可以复现, issue #7432
+ - 022: 可以复现, issue #7433
+ - 023: 可以复现, issue #7434
+ - 024: 可以复现, issue #7435
+ - 025: 可以复现, issue #7436
+ - 026: 可以复现, issue #7437
+ - 027: 可以复现, issue #7438
+ - 028: 可以复现, issue #7439
+ - 029: 在最新版上无法复现，请跳过
+ - 030: 可以复现, issue #7440
+ - 031: 在最新版上无法复现，请跳过
+ - 032: 可以复现, issue #7441
+ - 033: 可以复现, issue #7442
+ - 034: 可以复现, issue #7443

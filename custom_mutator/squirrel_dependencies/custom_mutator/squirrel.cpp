@@ -35,10 +35,6 @@ const string INIT_LIB_CONTENT((const char *) mysql_init_lib, mysql_init_lib_len)
 // const string SAFE_GENERATE_CONTENT((const char *) safe_generate_type, safe_generate_type_len);
 const string GLOBAL_TYPE_CONTENT((const char *) global_data_lib_mysql, global_data_lib_mysql_len);
 
-const string INIT_LIB_PATH = writeStringToTempFile(INIT_LIB_CONTENT);
-// const string SAFE_GENERATE_PATH = writeStringToTempFile(SAFE_GENERATE_CONTENT);
-const string GLOBAL_TYPE_PATH = writeStringToTempFile(GLOBAL_TYPE_CONTENT);
-
 using SqlStmt = Program;
 
 #endif
@@ -71,9 +67,6 @@ using SqlStmt = Program;
 const string INIT_LIB_CONTENT((const char *) init_lib, init_lib_len);
 const string PRAGMA_CONTENT((const char *) pragma, pragma_len);
 
-const string INIT_LIB_PATH = writeStringToTempFile(INIT_LIB_CONTENT);
-const string PRAGMA_PATH = writeStringToTempFile(PRAGMA_CONTENT);
-
 using SqlStmt = Program;
 
 #endif
@@ -94,40 +87,48 @@ struct MutatorPlusPlus : public Mutator {
 
 char * g_libary_path = NULL;
 
-void do_libary_initialize(Mutator & mutator){
+void do_libary_initialize(Mutator & g_mutator){
 
-  static bool mutator_initialized = false;
-  static Mutator g_mutator;
+  // static bool mutator_initialized = false;
+  // static Mutator g_mutator;
 
-  if (!mutator_initialized) {
+  // if (!mutator_initialized) {
 
-    mutator_initialized = true;
+  //   mutator_initialized = true;
 
 #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
-    if (!SQUIRREL_DISABLE_INIT_LIB) {
+
+  const string INIT_LIB_PATH = writeStringToTempFile(INIT_LIB_CONTENT);
+  // const string SAFE_GENERATE_PATH = writeStringToTempFile(SAFE_GENERATE_CONTENT);
+  const string GLOBAL_TYPE_PATH = writeStringToTempFile(GLOBAL_TYPE_CONTENT);
+
+  if (!SQUIRREL_DISABLE_INIT_LIB) {
       g_mutator.init(INIT_LIB_PATH);
-    } else {
+  } else {
       g_mutator.init("/dev/null");
-    }
-    g_mutator.init_data_library(GLOBAL_TYPE_PATH);
-    // g_mutator.init_safe_generate_type(SAFE_GENERATE_PATH);
+  }
+  g_mutator.init_data_library(GLOBAL_TYPE_PATH);
+  // g_mutator.init_safe_generate_type(SAFE_GENERATE_PATH);
 
-    unlink(INIT_LIB_PATH.data());
-    unlink(GLOBAL_TYPE_PATH.data());
-    // unlink(SAFE_GENERATE_PATH.data());
+  unlink(INIT_LIB_PATH.data());
+  unlink(GLOBAL_TYPE_PATH.data());
+  // unlink(SAFE_GENERATE_PATH.data());
 #elif defined(SQUIRREL_SQLITE)
-    if (!SQUIRREL_DISABLE_INIT_LIB) {
-      g_mutator.init(INIT_LIB_PATH, "", PRAGMA_PATH);
-    } else {
-      g_mutator.init("/dev/null", "", PRAGMA_PATH);
-    }
+  const string INIT_LIB_PATH = writeStringToTempFile(INIT_LIB_CONTENT);
+  const string PRAGMA_PATH = writeStringToTempFile(PRAGMA_CONTENT);
 
-    unlink(INIT_LIB_PATH.data());
-    unlink(PRAGMA_PATH.data());
-#endif
+  if (!SQUIRREL_DISABLE_INIT_LIB) {
+      g_mutator.init(INIT_LIB_PATH, "", PRAGMA_PATH);
+  } else {
+      g_mutator.init("/dev/null", "", PRAGMA_PATH);
   }
 
-  mutator = g_mutator;
+  unlink(INIT_LIB_PATH.data());
+  unlink(PRAGMA_PATH.data());
+#endif
+  // }
+
+  // mutator = g_mutator;
   
   cout << "init_lib done" << endl;
 }
@@ -211,15 +212,15 @@ vector<string> mutate_testcase_core(Mutator * mutator, const string & testcase) 
     }
   }
 
-#if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
-  mutator->add_ir_to_library(ir);
-#elif defined(SQUIRREL_SQLITE)
-  mutator->add_to_library(ir);
-#endif
+// #if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+//   mutator->add_ir_to_library(ir);
+// #elif defined(SQUIRREL_SQLITE)
+//   mutator->add_to_library(ir);
+// #endif
   mutated_tree = mutator->mutate_all(ir_set);
 
   deep_delete(ir);
-  
+
   for (auto & ir : mutated_tree) {
 
     if (getenv("SQUIRREL_LIMIT_MUTATE_COUNT")) {
@@ -394,6 +395,10 @@ extern "C" unsigned int afl_custom_fuzz_count(MutatorPlusPlus *data, const unsig
     mutate_testcase(data, testcase, 0);
   }
 
+  if (data->mutate_result_split.size() == 0) {
+    data->orig_testcase = " ";
+  }
+
   return data->mutate_result_split.size();
 }
 
@@ -420,6 +425,7 @@ extern "C" size_t afl_custom_fuzz(MutatorPlusPlus *data, uint8_t *buf, size_t bu
 
   if (data->mutate_result_split.empty()) {
     new_testcase = " ";
+    data->orig_testcase = " ";
   } else {
     new_testcase = data->mutate_result_split.back();
     data->mutate_result_split.pop_back();
@@ -428,6 +434,8 @@ extern "C" size_t afl_custom_fuzz(MutatorPlusPlus *data, uint8_t *buf, size_t bu
   data->cur_testcase = std::move(new_testcase);
   * out_buf = (uint8_t *) data->cur_testcase.data();
     
+  lexyacc_delete();
+
   return data->cur_testcase.size();
 }
 
@@ -459,63 +467,61 @@ std::string writeStringToTempFile(const std::string& str) {
     return std::string(filename);
 }
 
-#if 0
-string get_parsable_part_deprecated(const string & testcase) {
-  // ??? a extra situation:
-  // the testcase cannot pass the parser.
+// force to use jemalloc.
 
-  // how to handle?
+#define JEMALLOC_NO_DEMANGLE
+// #define JEMALLOC_NO_RENAME
+#include <new>
+#include <jemalloc/jemalloc.h>
 
-  // the following is my answer.
-
-  vector<string> stmts = splitlines(testcase);
-
-  static const int LIMIT = 10;
-
-  // If the testcase is too long
-  // squirrel cannot mutate it.
-  // what to do?
-
-  if (stmts.size() > LIMIT) {
-    // Here, we ignore SET, SELECT statement.
-
-    vector<string> stmts_trim;
-    
-    for (const auto &stmt : stmts) {
-      if (stmt.find("SET") != string::npos ||
-	  stmt.find("set") != string::npos ||
-	  stmt.find("SELECT") != string::npos ||
-	  stmt.find("select") != string::npos ||
-	  stmts_trim.size() > LIMIT) {
-	// stmt too long, or keyword exists:
-	// just skip it.
-	continue;
-      } else {
-	stmts_trim.push_back(stmt);
-      }
-    }
-
-    stmts_trim.push_back(stmts.back());
-
-    stmts = stmts_trim;
-  }
-
-  string testcase_fix;
-  
-  for (const auto & stmt : stmts) {
-    SqlStmt * program = parser(testcase_fix + "\n" + stmt);
-
-    if (program != NULL) {
-      // syntax correct: keep 'stmt'.
-
-      if (!testcase_fix.empty())
-	testcase_fix += "\n";
-      
-      testcase_fix += stmt;
-      program->deep_delete();
-    }
-  }
-
-  return testcase_fix;
+// 单个对象的 new 和 delete
+void* operator new(std::size_t size) {
+    if (void* ptr = je_malloc(size))
+        return ptr;
+    throw std::bad_alloc{};
 }
-#endif
+
+void operator delete(void* ptr) noexcept {
+    je_free(ptr);
+}
+
+// 带对齐的单个对象 new 和 delete
+void* operator new(std::size_t size, std::align_val_t align) {
+    if (void* ptr = je_aligned_alloc(static_cast<size_t>(align), size))
+        return ptr;
+    throw std::bad_alloc{};
+}
+
+void operator delete(void* ptr, std::align_val_t) noexcept {
+    je_free(ptr);
+}
+
+// 数组形式的 new[] 和 delete[]
+void* operator new[](std::size_t size) {
+    if (void* ptr = je_malloc(size))
+        return ptr;
+    throw std::bad_alloc{};
+}
+
+void operator delete[](void* ptr) noexcept {
+    je_free(ptr);
+}
+
+// 带对齐的数组形式 new[] 和 delete[]
+void* operator new[](std::size_t size, std::align_val_t align) {
+    if (void* ptr = je_aligned_alloc(static_cast<size_t>(align), size))
+        return ptr;
+    throw std::bad_alloc{};
+}
+
+void operator delete[](void* ptr, std::align_val_t) noexcept {
+    je_free(ptr);
+}
+
+void write_cb(void *cbopaque, const char *s) {
+    std::cout << s; // 将jemalloc的统计信息输出到标准输出
+}
+
+void print_jemalloc() {
+    malloc_stats_print(write_cb, nullptr, nullptr);
+}

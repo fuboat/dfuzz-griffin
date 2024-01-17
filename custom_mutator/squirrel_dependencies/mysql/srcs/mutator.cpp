@@ -61,14 +61,14 @@ vector<IR *> Mutator::mutate_all(vector<IR *> &v_ir_collector) {
       replace(new_ir_tree, this->record_, i);
 
       extract_struct(new_ir_tree);
-      string tmp = new_ir_tree->to_string();
-      unsigned tmp_hash = hash(tmp);
-      if (global_hash_.find(tmp_hash) != global_hash_.end()) {
-        deep_delete(new_ir_tree);
-        continue;
-      }
+      // string tmp = new_ir_tree->to_string();
+      // unsigned tmp_hash = hash(tmp);
+      // if (global_hash_.find(tmp_hash) != global_hash_.end()) {
+      //   deep_delete(new_ir_tree);
+      //   continue;
+      // }
 
-      global_hash_.insert(tmp_hash);
+      // global_hash_.insert(tmp_hash);
       res.push_back(new_ir_tree);
     }
   }
@@ -78,11 +78,7 @@ vector<IR *> Mutator::mutate_all(vector<IR *> &v_ir_collector) {
 
 void Mutator::add_ir_to_library(IR *cur) {
 
-  auto type = cur->type_;
-  auto h = hash(cur);
-  if (find(ir_library_hash_[type].begin(), ir_library_hash_[type].end(), h) !=
-      ir_library_hash_[type].end())
-    return;
+  cur = deep_copy(cur);
 
   // modified by fuboat
   if (getenv("SQUIRREL_DISABLE_EXTRACT_STRUCT")) {
@@ -90,7 +86,18 @@ void Mutator::add_ir_to_library(IR *cur) {
   } else {
     extract_struct(cur);
   }
-  cur = deep_copy(cur);
+
+  auto type = cur->type_;
+  auto h = hash(cur);
+  if (find(ir_library_hash_[type].begin(), ir_library_hash_[type].end(), h) !=
+      ir_library_hash_[type].end()) {
+    deep_delete(cur);
+    return;
+  }
+
+  // for debug
+  // assert(type == cur->type_);
+  // assert(h == hash(cur));
   add_ir_to_library_no_deepcopy(cur);
 }
 
@@ -1201,4 +1208,121 @@ int Mutator::try_fix(char *buf, int len, char *&new_buf, int &new_len) {
   new_len = fixed.size();
 
   return 1;
+}
+
+void Mutator::check_the_size_of_containers() {
+  cout << "data_library_2d_ size: " << data_library_2d_.size() << endl;
+  cout << "data_library_ size: " << data_library_.size() << endl;
+  cout << "ir_library_ size: " << ir_library_.size() << endl;
+  cout << "value_library_ size: " << value_library_.size() << endl;
+  cout << "string_library_ size: " << string_library_.size() << endl;
+  cout << "string_library_hash_ size: " << string_library_hash_.size() << endl;
+  cout << "common_string_library_ size: " << common_string_library_.size()
+       << endl;
+  cout << "value_library_ size: " << value_library_.size() << endl;
+  cout << "safe_generate_type_ size: " << safe_generate_type_.size() << endl;
+  cout << "g_data_library_2d_ size: " << g_data_library_2d_.size() << endl;
+  cout << "g_data_library_ size: " << g_data_library_.size() << endl;
+  cout << "safe_generate_type_ size: " << safe_generate_type_.size() << endl;
+  cout << "relationmap_ size: " << relationmap_.size() << endl;
+  cout << "int_types_ size: " << int_types_.size() << endl;
+  cout << "float_types_ size: " << float_types_.size() << endl;
+  cout << "string_types_ size: " << string_types_.size() << endl;
+  cout << "not_mutatable_types_ size: " << not_mutatable_types_.size() << endl;
+  cout << "split_stmt_types_ size: " << split_stmt_types_.size() << endl;
+  cout << "split_substmt_types_ size: " << split_substmt_types_.size() << endl;
+  cout << "visited size: " << visited.size() << endl;
+  cout << "scope_library_ size: " << scope_library_.size() << endl;
+  cout << "global_hash_ size: " << global_hash_.size() << endl;
+
+  // calc elements in ir_library_
+  int ir_library_size = 0;
+  for (auto &iter : ir_library_) {
+    ir_library_size += iter.second.size();
+  }
+
+  cout << "ir_library_ size: " << ir_library_size << endl;
+
+  // calc elements in ir_library_hash_
+  int ir_library_hash_size = 0;
+  for (auto &iter : ir_library_hash_) {
+    ir_library_hash_size += iter.second.size();
+  }
+
+  cout << "ir_library_hash_ size: " << ir_library_hash_size << endl;
+
+  // calc elements in relationmap:
+  int relationmap_size = 0;
+  for (auto &iter : relationmap_) {
+    relationmap_size += iter.second.size();
+  }
+
+  cout << "relationmap_ size: " << relationmap_size << endl;
+
+  // calc elements in data_library_:
+  int data_library_size = 0;
+  for (auto &iter : data_library_) {
+    data_library_size += iter.second.size();
+  }
+
+  cout << "data_library_ size: " << data_library_size << endl;
+
+  // calc elements in data_library_2d_:
+  int data_library_2d_size = 0;
+  for (auto &iter : data_library_2d_) {
+    for (auto &iter2 : iter.second) {
+      data_library_2d_size += iter2.second.size();
+    }
+  }
+
+  cout << "data_library_2d_ size: " << data_library_2d_size << endl;
+
+  // calc elements in g_data_library_:
+  int g_data_library_size = 0;
+  for (auto &iter : g_data_library_) {
+    g_data_library_size += iter.second.size();
+  }
+
+  cout << "g_data_library_ size: " << g_data_library_size << endl;
+
+  // calc elements in g_data_library_2d_:
+  int g_data_library_2d_size = 0;
+  for (auto &iter : g_data_library_2d_) {
+    for (auto &iter2 : iter.second) {
+      for (auto &iter3 : iter2.second) {
+        g_data_library_2d_size += iter3.second.size();
+      }
+    }
+  }
+
+  cout << "g_data_library_2d_ size: " << g_data_library_2d_size << endl;
+
+  // calc elements in scope_library_:
+  int scope_library_size = 0;
+  for (auto &iter : scope_library_) {
+    for (auto &iter2 : iter.second) {
+      scope_library_size += iter2.second.size();
+    }
+  }
+
+  cout << "scope_library_size size: " << scope_library_size << endl;
+
+  // calc elements in g_data_library_hash_:
+  int g_data_library_hash_size = 0;
+  for (auto &iter : g_data_library_hash_) {
+    g_data_library_hash_size += iter.second.size();
+  }
+
+  cout << "g_data_library_hash_ size: " << g_data_library_hash_size << endl;
+
+  // calc elements in g_data_library_2d_hash_:
+  int g_data_library_2d_hash_size = 0;
+  for (auto &iter : g_data_library_2d_hash_) {
+    for (auto &iter2 : iter.second) {
+      g_data_library_2d_hash_size += iter2.second.size();
+    }
+  }
+
+  cout << "g_data_library_2d_hash_ size: " << g_data_library_2d_hash_size << endl;
+
 }

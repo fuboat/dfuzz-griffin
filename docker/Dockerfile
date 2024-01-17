@@ -20,12 +20,14 @@ COPY ./CMakeLists.txt        /workspace/source/CMakeLists.txt
 FROM griffin_build_base AS griffin_build_static
 WORKDIR /workspace/bld_griffin
 RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source
+# RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 LDFLAGS="-ljemalloc" cmake ../source -DGRIFFIN_LDFLAGS="-ljemalloc"
 # RUN CFLAGS="-O0 -g" CXXFLAGS="-O0 -g" cmake ../source
 RUN make -j30
 
 FROM griffin_build_base AS griffin_build_dynamic
 WORKDIR /workspace/bld_griffin_dynamic
 RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source -DBUILD_SHARED_LIBS=ON
+# RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 LDFLAGS="-ljemalloc" cmake ../source -DGRIFFIN_LDFLAGS="-ljemalloc" -DBUILD_SHARED_LIBS=ON
 RUN make -j30
 
 FROM griffin_build_base AS griffin_build

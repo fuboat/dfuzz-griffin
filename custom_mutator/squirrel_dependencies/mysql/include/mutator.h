@@ -100,6 +100,7 @@ class Mutator {
   int try_fix(char *buf, int len, char *&new_buf, int &new_len);
 
   void add_ir_to_library_no_deepcopy(IR *);  // DONE
+  void check_the_size_of_containers(); // ADD BY FUBOAT
 
   IR *record_ = NULL;
   IR *mutated_root_ = NULL;

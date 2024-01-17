@@ -20,6 +20,7 @@ int main(int argc, char ** argv) {
     
     if (argc != 3) {
         printf("Usage: %s <custom_mutator_library_path> <seed_dir>", argv[0]);
+        exit(1);
     }
 
     string customMutatorLibraryPath = argv[1];
@@ -41,23 +42,55 @@ int main(int argc, char ** argv) {
     FileUtils::get_testsuite(seedDir, testsuite);
 
     uint8_t *out_buf;
+
     void *mutator = afl_custom_init(NULL);
 
-    for (const auto & testcase : testsuite) {
+    while (1) {
+        // void *mutator = afl_custom_init(NULL);
 
-        int fuzz_count = 1;
+        std::cerr << "enter a char to start mutation" << std::endl;
 
-        if (afl_custom_fuzz_count != NULL) {
-            fuzz_count = afl_custom_fuzz_count(
-                mutator, (unsigned char *)testcase.data(), testcase.size());
+        getchar();
+
+        auto begin = clock();
+
+        for (const auto &testcase : testsuite) {
+          
+            int fuzz_count = 1;
+
+            if (afl_custom_fuzz_count != NULL) {
+                fuzz_count = afl_custom_fuzz_count(
+                    mutator, (unsigned char *)testcase.data(), testcase.size());
+            }
+
+            for (int i = 0; i < fuzz_count; ++i) {
+                size_t output_size =
+                    afl_custom_fuzz(mutator, (uint8_t *)testcase.data(),
+                                    testcase.size(), &out_buf, NULL, 0, 0);
+            }
         }
 
-        for (int i = 0; i < fuzz_count; ++ i) {
-            size_t output_size =
-                afl_custom_fuzz(mutator, (uint8_t *)testcase.data(),
-                                testcase.size(), &out_buf, NULL, 0, 0);
-        }
+        auto time_cost_second = (double)(clock() - begin) / CLOCKS_PER_SEC;
+
+        std::cerr << "time cost: " << time_cost_second << "s" << std::endl;
+
+        // std::cerr << "enter a char to deconstruct" << std::endl;
+
+        // getchar();
+
+        // std::cerr << "enter a char to init mutator" << std::endl;
+
+        // getchar();
+        getchar();
+
+        break;
     }
+
+    if (afl_custom_deinit != NULL) {
+        afl_custom_deinit(mutator);
+    }
+
+    getchar();
 
     return 0;
 }

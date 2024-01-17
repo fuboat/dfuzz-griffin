@@ -67,10 +67,14 @@ void OdbcClientWrapper::get_metadata_status(
     int colcount = 0;
     this->execute(meta_query_str, string_vec, colcount, errmsg);
 
+    LOG_(6) << "[OdbcClientWrapper] string_vec: " << string_vec << std::endl;
+
     if (colcount != 3) {
         LOG_(4) << "MetaQuery failed." << std::endl;
         return;
     }
+
+    metadata.clear();
 
     for (int i = 0; i + 3 <= (int)string_vec.size(); i += 3) {
         metadata.addMetadataRow(string_to_name(string_vec[i + 2]),
@@ -78,7 +82,7 @@ void OdbcClientWrapper::get_metadata_status(
                                 string_to_name(string_vec[i]));
     }
 
-    LOG_(6) << metadata.to_string() << std::endl;
+    LOG_(6) << "[OdbcClientWrapper] metadata: " << metadata.to_string() << std::endl;
 }
 
 OdbcClientWrapper::~OdbcClientWrapper() { (void)0; }

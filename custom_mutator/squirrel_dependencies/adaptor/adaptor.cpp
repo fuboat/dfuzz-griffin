@@ -799,11 +799,11 @@ void destroy_mutator(Mutator * mutator) {
 
 #elif defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
     std::vector<IR*> irs;
-    for (auto & ppp : mutator->scope_library_) {
-        for (auto & irvpp : ppp.second) {
-            irs.insert(irs.end(), irvpp.second.begin(), irvpp.second.end());
-        }
-    }
+    // for (auto & ppp : mutator->scope_library_) {
+    //     for (auto & irvpp : ppp.second) {
+    //         irs.insert(irs.end(), irvpp.second.begin(), irvpp.second.end());
+    //     }
+    // }
 
     for (auto & irvpp : mutator->ir_library_) {
         irs.insert(irs.end(), irvpp.second.begin(), irvpp.second.end());
@@ -811,7 +811,7 @@ void destroy_mutator(Mutator * mutator) {
 
     destroy_IRs(irs);
 
-    mutator->scope_library_.clear();
+    // mutator->scope_library_.clear();
     mutator->ir_library_.clear();
 #endif
 }

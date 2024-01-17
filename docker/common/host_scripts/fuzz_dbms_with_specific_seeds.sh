@@ -44,7 +44,7 @@ while true; do
         shift 2
         ;;
     --input)
-        cp -r "$2" "$tempseedsdir"
+        cp -r "$2"/ "$tempseedsdir"
         shift 2
         ;;
     --cmin)
@@ -90,7 +90,7 @@ docker exec "$container" rm -rf /workspace/seeds
 
 if [[ -n "$cmin" ]]
 then
-    docker cp "$tempseedsdir" "$container":/workspace/seeds_before_min
+    docker cp "$tempseedsdir"/ "$container":/workspace/seeds_before_min
     docker exec "$container" bash -c "
 source /workspace/scripts/base_env.sh
 unset AFL_CUSTOM_MUTATOR_LIBRARY
@@ -102,7 +102,7 @@ echo 'z' > /workspace/seeds/z
 "
     docker exec "$container" /workspace/scripts/start_all.sh
 else
-    docker cp "$tempseedsdir" "$container":/workspace/seeds
+    docker cp "$tempseedsdir"/ "$container":/workspace/seeds
     docker exec "$container" /workspace/scripts/start_all.sh
 fi
 

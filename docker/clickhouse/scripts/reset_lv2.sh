@@ -1,5 +1,23 @@
 #!/bin/bash
 
+script_name=$(basename $0) # 获取脚本名
+
+# 获取除当前实例外的所有相同脚本的PID
+pids=$(pidof -x $script_name | sed "s/$$//g")
+
+# 如果找到了正在运行的实例，则杀死它们
+if [ ! -z "$pids" ]; then
+    echo "Killing the following process: $pids"
+    while kill -9 $pids
+    do
+        echo "kill existing script..."
+    done
+fi
+
+# 在这里写下脚本的主要内容
+echo "Running script..."
+
+
 # if [[ -e /tmp/wait_for_shmid ]]
 # then
 #     export __AFL_SHM_ID=$(cat /tmp/wait_for_shmid)
@@ -49,4 +67,4 @@ do
     sleep 0.5
 done
 
-setsid cpulimit -p "$(cat $PREFIX_PATH/var/run/clickhouse-server/clickhouse-server.pid)" -m -l 200 -k &
+setsid cpulimit -p "$(cat $PREFIX_PATH/var/run/clickhouse-server/clickhouse-server.pid)" -l 200 -k &

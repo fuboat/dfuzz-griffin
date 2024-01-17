@@ -299,6 +299,7 @@ void OdbcClient::execute_stmt(string const &stmt_orig, string &errmsg,
                               boost::xpressive::sregex *blacklist,
                               boost::xpressive::sregex *whitelist,
                               bool ignore_result) {
+    
     string stmt = stmt_orig;
 
     errmsg.clear();
@@ -1458,6 +1459,9 @@ std::vector<string> get_list_result_with_errmsg(void *client,
     if (rc == SQL_ERROR) {
         TRYODBC(hStmt, SQL_HANDLE_STMT, SQLFreeStmt(hStmt, SQL_CLOSE));
         TRYODBC(hStmt, SQL_HANDLE_STMT, SQLFreeHandle(SQL_HANDLE_STMT, hStmt));
+        if (errmsg == "") {
+            errmsg = "00000 * 1 * ANOYMOUS ERROR (hint by griffin)";
+        }
         return std::vector<string>();
     }
 
