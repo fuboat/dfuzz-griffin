@@ -15,6 +15,7 @@ set_property(TARGET jemalloc_custom PROPERTY IMPORTED_LOCATION ${CMAKE_BINARY_DI
 
 add_subdirectory(reset_plugins)
 add_subdirectory(squirrel_dependencies)
+add_subdirectory(trimmer)
 
 function(add_custom_mutator mutator_name)
     add_library(${mutator_name} MODULE ${mutator_name}.cpp)

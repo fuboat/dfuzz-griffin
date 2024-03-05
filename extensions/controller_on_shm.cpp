@@ -3,18 +3,6 @@
 #include <cassert>
 #include <cstring>
 
-int calc_covered_bytes(uint8_t * map_ptr, int map_size) {
-    int total = 0;
-
-    for (int i = 0; i < map_size; ++ i) {
-        if (map_ptr[i]) {
-            ++ total;
-        }
-    }
-
-    return total;
-}
-
 int main(int argc, char ** argv) {
 
     if (argc != 2 && argc != 3) {
@@ -33,6 +21,10 @@ int main(int argc, char ** argv) {
     shm_id = outside_shm_id == -1? UtilsShmid::create_shm_space(map_size) : outside_shm_id;
     map_ptr = (uint8_t*) UtilsShmid::get_ptr_by_shmid(shm_id);
 
+    if (outside_shm_id == -1) {
+        UtilsShmid::close_shm_with_current_process_end(shm_id);
+    }
+
     std::cerr << "test read the shm...";
 
     uint8_t i_begin = map_ptr[0];
@@ -45,11 +37,14 @@ int main(int argc, char ** argv) {
     while (std::getline(std::cin, linestr)) {
         if (linestr == "CLEAN") {
             memset(map_ptr, 0, map_size);
+        } else if (linestr == "HASH") {
+            auto chksum = UtilsShmid::checksum(map_ptr, map_size);
+            fprintf(stderr, "hash value = %llx\n", chksum);
         } else {
             int covered;
             double cover_ratio;
 
-            covered = calc_covered_bytes(map_ptr, map_size);
+            covered = UtilsShmid::calc_covered_bytes(map_ptr, map_size);
             cover_ratio = 1.0 * covered / map_size;
 
             fprintf(stderr,
@@ -57,10 +52,6 @@ int main(int argc, char ** argv) {
                     "shm id = %d",
                     cover_ratio, covered, map_size, shm_id);
         }
-    }
-
-    if (outside_shm_id == -1) {
-        UtilsShmid::close_shm_by_id(shm_id);
     }
 
     return 0;

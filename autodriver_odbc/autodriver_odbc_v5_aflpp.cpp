@@ -30,7 +30,8 @@ struct AutodriverConfig {
         ("SQLSIM_RUN_CASES_IN_DIR",     "Run testcases in directories one by one; the order is the sort of their name.")
         ("SQLSIM_AFL_LOOP_COUNT",       "The afl loop count value to use. It controls that how many test cases to run with a shellManager.")
         ("SQLSIM_LOG_ERROR_MSG_PATH",   "The path to save log error msg. With the error message, we can analysis the syntactic errors and semantic errors. Only work when SQLSIM_METADATA_PERSISTENT not set.")
-        ("SQLSIM_ONLY_FIRST_STMT",      "Only execute the first stmt in each test cases");
+        ("SQLSIM_ONLY_FIRST_STMT",      "Only execute the first stmt in each test cases")
+        ("SQLSIM_BITMAP_ONEZERO_ONLY",  "Make the shm bitmap becomes 0/1 only");
     }
 };
 
@@ -52,6 +53,7 @@ auto env_SQLSIM_RUN_CASES_IN_DIR =      getenv("SQLSIM_RUN_CASES_IN_DIR");
 auto env_SQLSIM_AFL_LOOP_COUNT =        getenv("SQLSIM_AFL_LOOP_COUNT");
 auto env_SQLSIM_LOG_ERROR_MSG_PATH =    getenv("SQLSIM_LOG_ERROR_MSG_PATH");
 auto env_SQLSIM_ONLY_FIRST_STMT =       getenv("SQLSIM_ONLY_FIRST_STMT");
+auto env_SQLSIM_BITMAP_ONEZERO_ONLY =   getenv("SQLSIM_BITMAP_ONEZERO_ONLY");
 
 #define SQLSIM_TIMEOUT_MS() \
     (env_SQLSIM_TIMEOUT_MS ? atoi(env_SQLSIM_TIMEOUT_MS) : 1000)
@@ -535,7 +537,11 @@ int main(int argc, char **argv, char **envp) {
         }
 
         if (shmid != -1) {
+            // Copy the subshm bitmap to the AFL bitmap.
             memcpy(get_afl_area_ptr(), sub_shm_ptr, get_afl_map_size());
+            if (env_SQLSIM_BITMAP_ONEZERO_ONLY) {
+                UtilsShmid::normalize_bytes(get_afl_area_ptr(), get_afl_map_size());
+            }
         }
 
         if (is_success && exe_result == "success") {

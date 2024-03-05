@@ -3,7 +3,10 @@
 # This docker file is to compile virtuso with afl++
 
 FROM griffin_base AS virtuoso_src
-RUN git clone --depth 1 --branch v7.2.11 https://github.com/openlink/virtuoso-opensource.git /root/virtuoso 
+RUN git clone https://github.com/openlink/virtuoso-opensource.git /root/virtuoso 
+WORKDIR /root/virtuoso
+RUN git checkout b361275
+WORKDIR /root/
 
 FROM griffin_base AS griffin_virtuoso_base
 COPY --from=virtuoso_src    /root/virtuoso  /root/virtuoso

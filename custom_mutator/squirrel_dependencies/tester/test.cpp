@@ -166,6 +166,7 @@ int main_test_checktype(int argc, char ** argv);
 int main_convert_function_only(int argc, char ** argv);
 int main_test_validate(int argc, char ** argv);
 int main_check_function_nesting(int argc, char ** argv);
+int main_test_squirrel_mutation(int argc, char ** argv);
 
 void usage() {
     std::cerr << "Please set $1 as the mode (optional: [squirrel_validate, "
@@ -201,6 +202,8 @@ int main(int argc, char ** argv) {
         main_test_validate(argc - 1, argv + 1);
     } else if (std::string(argv[1]) == "check_function_nesting") {
         main_check_function_nesting(argc - 1, argv + 1);
+    } else if (std::string(argv[1]) == "test_squirrel_mutation") {
+        main_test_squirrel_mutation(argc - 1, argv + 1);
     } else {
         usage();
         return 1;
@@ -808,4 +811,84 @@ bool target_crash(string const & input, string const & target_path) {
     }
 
     assert(false);
+}
+
+#define SQUIRREL_DISABLE_VALIDATE       getenv("SQUIRREL_DISABLE_VALIDATE")
+#define SQUIRREL_DISABLE_EXTRACT_STRUCT getenv("SQUIRREL_DISABLE_EXTRACT_STRUCT")
+
+int main_test_squirrel_mutation(int argc, char ** argv) {
+
+    Mutator mutator;
+
+    do_libary_initialize(mutator);
+
+    // Parse the statement.
+    std::string testcase = "SELECT 1 FROM t2 WHERE NULL < ( SELECT 1 FROM t2 ) LIMIT 1 ;";
+    auto program = parser(testcase);
+    if (program == NULL) {
+        std::cerr << "Parsing failed." << std::endl;
+        return 0;
+    }
+
+    vector<IR*> ir_set;
+    program->translate(ir_set);
+    program->deep_delete();
+
+    // add to ir library
+#if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+    mutator.add_ir_to_library(ir_set.back());
+#elif defined(SQUIRREL_SQLITE)
+    mutator.add_to_library(ir_set.back());
+#endif
+
+#if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+    // Test Extraction
+    {
+        auto ir = deep_copy(ir_set.back());
+        mutator.extract_struct(ir);
+        auto extracted_testcase = ir->to_string();
+        std::cerr << "------" << extracted_testcase << std::endl;
+        deep_delete(ir);
+    }
+#endif
+
+    // Test Validation.
+    auto ir = deep_copy(ir_set.back());
+
+#if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+    mutator.validate(ir);
+    auto validated_testcase = ir->to_string();
+#elif defined(SQUIRREL_SQLITE)
+    auto validated_testcase = mutator.validate(ir);
+#endif
+    deep_delete(ir);
+
+    std::cerr << "<<<>>>" << validated_testcase << std::endl;
+
+    // Test Mutation.
+    auto mutated_tree = mutator.mutate_all(ir_set);
+    deep_delete(ir_set.back());
+
+    for (auto & ir : mutated_tree) {
+        std::string new_case;
+
+        if (SQUIRREL_DISABLE_VALIDATE) {
+            new_case = ir->to_string();
+        } else {
+#if defined(SQUIRREL_MYSQL) || defined(SQUIRREL_POSTGRES)
+            if (mutator.validate(ir)) {
+                new_case = ir->to_string();
+            }
+#elif defined(SQUIRREL_SQLITE)
+            new_case = mutator.validate(ir);
+#endif
+        }
+
+        if (new_case != "") {
+            std::cerr << new_case << std::endl;
+        }
+        deep_delete(ir);
+    }
+
+    return 0;
 }

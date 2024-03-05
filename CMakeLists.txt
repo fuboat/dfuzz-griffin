@@ -84,6 +84,11 @@ add_library(sqlsim ${GRIFFIN_LIBRARY_TYPE}
     src/metadata_isomorphism.cpp
     src/odbcclient_wrapper.cpp
     src/uni_clientsProcessor.cpp
+        src/utils_trim/trim_via_afl_coverage.cpp
+        include/utils_trim/trim_via_afl_coverage.hh
+        src/utils_trim/trimmer_bruteforce.cpp
+        include/utils_trim/trimmer_bruteforce.hh
+        include/utils_trim/trimmer_interface.hh
 )
 
 # target_link_libraries(sqlsim PUBLIC ${GRIFFIN_LIBRARY} ${EXTRA_LIBS})

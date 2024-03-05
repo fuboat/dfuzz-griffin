@@ -1,0 +1,32 @@
+ CREATE TABLE t1(name FLOAT(10,5) NOT NULL, age FLOAT, id INT);  
+ INSERT INTO t1 VALUES (11111.11111,'4444444444',1),(55555.55555,'5555555555',2),(66666.66666,'6666666666',3);  
+ SELECT name, (SELECT name FROM t1 i2 WHERE name-2=(SELECT COUNT(*) FROM t1 i2 WHERE i2.name>i1.name)) FROM t1 i1 ORDER BY 1 ; 
+/*
+[force_exit_all] #0 0x7f30511dd38b (subtype_cmp+0x2b)
+[force_exit_all] #1 0x7f30512e29d7 (rel_propagate_column_ref_statistics+0x1fe7)
+[force_exit_all] #2 0x7f30512df7b6 (rel_propagate_statistics+0x8c6)
+[force_exit_all] #3 0x7f30512b5915 (exp_visitor+0xc45)
+[force_exit_all] #4 0x7f30512b4499 (exps_exp_visitor_bottomup+0xf9)
+[force_exit_all] #5 0x7f30512db309 (rel_get_statistics_+0xe39)
+[force_exit_all] #6 0x7f30512b3c97 (rel_visitor_bottomup+0x3e7)
+[force_exit_all] #7 0x7f30512b3b87 (rel_visitor_bottomup+0x2d7)
+[force_exit_all] #8 0x7f30512b3b28 (rel_visitor_bottomup+0x278)
+[force_exit_all] #9 0x7f30512b3b87 (rel_visitor_bottomup+0x2d7)
+[force_exit_all] #10 0x7f30512b3b87 (rel_visitor_bottomup+0x2d7)
+[force_exit_all] #11 0x7f30512b3b87 (rel_visitor_bottomup+0x2d7)
+[force_exit_all] #12 0x7f30512b3b28 (rel_visitor_bottomup+0x278)
+[force_exit_all] #13 0x7f30512b3b87 (rel_visitor_bottomup+0x2d7)
+[force_exit_all] #14 0x7f30512da33f (rel_get_statistics+0x5f)
+[force_exit_all] #15 0x7f30512d74b5 (rel_optimizer+0x935)
+[force_exit_all] #16 0x7f305123af22 (sql_processrelation+0x82)
+[force_exit_all] #17 0x7f3051044e1b (sql_symbol2relation+0x1bb)
+[force_exit_all] #18 0x7f3051071b84 (SQLparser+0x624)
+[force_exit_all] #19 0x7f3051070cbc (SQLengine_+0xa5c)
+[force_exit_all] #20 0x7f305106e4fe (SQLengine+0x3e)
+[force_exit_all] #21 0x7f30515ec2cf (runScenario+0x6f)
+[force_exit_all] #22 0x7f30515ed4de (MSscheduleClient+0xb6e)
+[force_exit_all] #23 0x7f3051724182 (doChallenge+0x132)
+[force_exit_all] #24 0x7f305244d8a7 (thread_starter+0xc7)
+[force_exit_all] #25 0x7f3050f68609 (start_thread+0xd9)
+[force_exit_all] #26 0x7f3050e8b133 (clone+0x43)
+*/

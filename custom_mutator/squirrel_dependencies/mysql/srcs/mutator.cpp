@@ -48,6 +48,8 @@ vector<IR *> Mutator::mutate_all(vector<IR *> &v_ir_collector) {
   vector<IR *> res;
   IR *root = v_ir_collector[v_ir_collector.size() - 1];
 
+  global_hash_.clear();
+
   mutated_root_ = root;
 
   for (auto ir : v_ir_collector) {
@@ -61,14 +63,14 @@ vector<IR *> Mutator::mutate_all(vector<IR *> &v_ir_collector) {
       replace(new_ir_tree, this->record_, i);
 
       extract_struct(new_ir_tree);
-      // string tmp = new_ir_tree->to_string();
-      // unsigned tmp_hash = hash(tmp);
-      // if (global_hash_.find(tmp_hash) != global_hash_.end()) {
-      //   deep_delete(new_ir_tree);
-      //   continue;
-      // }
+       string tmp = new_ir_tree->to_string();
+       unsigned tmp_hash = hash(tmp);
+       if (global_hash_.find(tmp_hash) != global_hash_.end()) {
+         deep_delete(new_ir_tree);
+         continue;
+       }
 
-      // global_hash_.insert(tmp_hash);
+       global_hash_.insert(tmp_hash);
       res.push_back(new_ir_tree);
     }
   }
@@ -80,12 +82,7 @@ void Mutator::add_ir_to_library(IR *cur) {
 
   cur = deep_copy(cur);
 
-  // modified by fuboat
-  if (getenv("SQUIRREL_DISABLE_EXTRACT_STRUCT")) {
-    // do nothing.
-  } else {
-    extract_struct(cur);
-  }
+  extract_struct(cur);
 
   auto type = cur->type_;
   auto h = hash(cur);
@@ -540,18 +537,27 @@ void Mutator::extract_struct(IR *root) {
 
   if (root->left_ || root->right_) return;
 
-  if (root->data_type_ != kDataWhatever) {
-    root->str_val_ = "x";
-    return;
-  }
+    // modified by fuboat
+    if (!getenv("SQUIRREL_DISABLE_EXTRACT_STRUCT")) {
+        if (root->data_type_ != kDataWhatever) {
+            root->str_val_ = "x";
+            return;
+        }
 
-  if (string_types_.find(type) != string_types_.end()) {
-    root->str_val_ = "'x'";
-  } else if (int_types_.find(type) != int_types_.end()) {
-    root->int_val_ = 1;
-  } else if (float_types_.find(type) != float_types_.end()) {
-    root->float_val_ = 1.0;
-  }
+        if (string_types_.find(type) != string_types_.end()) {
+            root->str_val_ = "'x'";
+        } else if (int_types_.find(type) != int_types_.end()) {
+            root->int_val_ = 1;
+        } else if (float_types_.find(type) != float_types_.end()) {
+            root->float_val_ = 1.0;
+        }
+    } else {
+        if (root->data_type_ == kDataTableName || root->data_type_ == kDataColumnName ||
+            root->data_type_ == kDataAliasName) {
+            root->str_val_ = "x";
+            return;
+        }
+    }
 }
 
 void Mutator::extract_struct2(IR *root) {
