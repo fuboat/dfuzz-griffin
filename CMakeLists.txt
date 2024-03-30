@@ -123,7 +123,7 @@ add_library(sqlsim ${GRIFFIN_LIBRARY_TYPE}
 file(GLOB FIND_PYTHON_INCLUDE_DIRS "/usr/include/python*/")
 target_include_directories(sqlsim PUBLIC ${FIND_PYTHON_INCLUDE_DIRS})
 
-# target_link_libraries(sqlsim PUBLIC ${GRIFFIN_LIBRARY} ${EXTRA_LIBS})
+target_link_libraries(sqlsim PUBLIC ${GRIFFIN_LIBRARY} ${EXTRA_LIBS})
 
 # build extensions
 add_subdirectory(extensions)

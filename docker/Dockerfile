@@ -18,6 +18,9 @@ COPY ./extensions            /workspace/source/extensions
 COPY ./CMakeLists.txt        /workspace/source/CMakeLists.txt
 COPY ./scripts               /workspace/source/scripts
 
+WORKDIR /workspace/source/custom_mutator/extra/jemalloc/
+RUN ./autogen.sh
+
 FROM griffin_build_base AS griffin_build_static
 WORKDIR /workspace/bld_griffin
 RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source

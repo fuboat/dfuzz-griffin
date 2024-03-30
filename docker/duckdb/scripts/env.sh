@@ -11,7 +11,7 @@ psql postgres://postgres:mysecretpassword@172.17.0.1:5432/postgres -c "create sc
 
 export LEGO_MAP_SIZE_DEFAULT_VALUE=1500000
 export SQLSIM_DISABLE_INTERNAL_SHM=1
-export AFL_TARGET_ENV="N_DUCKDB_CLIENT='100' TARGET_DSN_NAME='dsnForFuzzerTarget' LD_PRELOAD='/workspace/bld_griffin_dynamic/libsqlsim.so:/root/bld_aflpp/tools/odbc/libduckdb_odbc.so:/workspace/bld_griffin_dynamic/custom_mutator/reset_plugins/libduckdb_plugin.so'"
+export AFL_TARGET_ENV="N_DUCKDB_CLIENT='100' TARGET_DSN_NAME='dsnForFuzzerTarget' LD_PRELOAD='/workspace/bld_griffin_dynamic/libsqlsim.so:/workspace/bld_griffin_dynamic/custom_mutator/reset_plugins/libduckdb_plugin.so'"
 # export AFL_TARGET_ENV="N_DUCKDB_CLIENT='100' TARGET_DSN_NAME='dsnForFuzzerTarget' LD_PRELOAD='/lib/x86_64-linux-gnu/libasan.so.5:/workspace/bld_griffin_dynamic/libsqlsim.so:/root/bld_aflpp/tools/odbc/libduckdb_odbc.so:/workspace/bld_griffin_dynamic/custom_mutator/reset_plugins/libduckdb_plugin.so'"
 
 # N_DUCKDB_CLIENT=100 TARGET_DSN_NAME=dsnForFuzzer \
