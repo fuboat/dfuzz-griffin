@@ -1,0 +1,11 @@
+
+
+SELECT JSON_OBJECTAGG(table1.`col_int` ,table1.`col_int`) AS field2,
+(SELECT JSON_ARRAYAGG(SUBQUERY2_t1.`col_int`)
+ FROM CC AS SUBQUERY2_t1
+ WHERE SUBQUERY2_t1.`col_int` <> table1.`col_int`) AS field5
+FROM (CC AS table1)
+WHERE (table1.`col_int` <> ALL (SELECT SUBQUERY4_t1.`col_int`
+       FROM (CC AS SUBQUERY4_t1 STRAIGHT_JOIN C)))
+GROUP BY
+field5;

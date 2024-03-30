@@ -5,7 +5,7 @@
 FROM griffin_base AS virtuoso_src
 RUN git clone https://github.com/openlink/virtuoso-opensource.git /root/virtuoso 
 WORKDIR /root/virtuoso
-RUN git checkout b361275
+RUN git checkout 5534ceef352b4472eff8e2680f124af33e4fc282
 WORKDIR /root/
 
 FROM griffin_base AS griffin_virtuoso_base

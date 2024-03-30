@@ -126,8 +126,15 @@ UniClientsProcessor::run_testcase_meta(const std::string & testcase) {
            vector<Metadata> >;
 
     if (subprocess == NULL) {
+
+        auto run_case_mode = m_run_case_mode;
+
         subprocess = new MultiprocessWithTimeout(
-            subprocessController_init_func, 
+            [run_case_mode]() -> std::string {
+                /* 准备各种全局变量，使得他们在子进程中被正确地设置 */
+                g_run_case_mode = run_case_mode;
+                return subprocessController_init_func();
+            },
             subprocessController_loop_func);
         subprocess->start_init();
 
@@ -208,9 +215,15 @@ UniClientsProcessor::CaseStatus UniClientsProcessor::run_testcase(
 
 void UniClientsProcessor::reset_to_correct_status() {
     while (subprocess == NULL) {
+        auto run_case_mode = m_run_case_mode;
+
         subprocess = new MultiprocessWithTimeout(
-            subprocessController_init_func, 
-            subprocessController_loop_func);
+                [run_case_mode]() -> std::string {
+                    /* 准备各种全局变量，使得他们在子进程中被正确地设置 */
+                    g_run_case_mode = run_case_mode;
+                    return subprocessController_init_func();
+                },
+                subprocessController_loop_func);
         subprocess->start_init();
 
         std::string exe_ret;
@@ -397,16 +410,27 @@ std::string UniClientsProcessor::subsubprocessController_loop_func(std::string t
                vector<Metadata> >
         metadatainfo_tuple;
 
-    if (env_SQLSIM_REMOVE_SEMANTIC_ERROR_STMT != NULL) {
-        shell.exe_testcase_metadata_v4_1(testcase, std::get<0>(metadatainfo_tuple),
-                                   std::get<1>(metadatainfo_tuple),
-                                   std::get<2>(metadatainfo_tuple),
-                                   std::get<3>(metadatainfo_tuple));
-    } else {
-        shell.exe_testcase_metadata_v4(testcase, std::get<0>(metadatainfo_tuple),
-                                    std::get<1>(metadatainfo_tuple),
-                                    std::get<2>(metadatainfo_tuple),
-                                    std::get<3>(metadatainfo_tuple));
+    if (g_run_case_mode == WithMetadata) {
+        if (env_SQLSIM_REMOVE_SEMANTIC_ERROR_STMT != NULL) {
+            shell.exe_testcase_metadata_v4_1(testcase, std::get<0>(metadatainfo_tuple),
+                                             std::get<1>(metadatainfo_tuple),
+                                             std::get<2>(metadatainfo_tuple),
+                                             std::get<3>(metadatainfo_tuple));
+        } else {
+            shell.exe_testcase_metadata_v4(testcase, std::get<0>(metadatainfo_tuple),
+                                           std::get<1>(metadatainfo_tuple),
+                                           std::get<2>(metadatainfo_tuple),
+                                           std::get<3>(metadatainfo_tuple));
+        }
+    } else if (g_run_case_mode == NoMetadata) {
+        std::vector<std::string> stmts;
+        std::vector<std::string> result;
+        std::string errmsg;
+
+        split_statements_smart(testcase, stmts);
+        for (const auto & stmt : stmts) {
+            shell.exe_with_result(stmt, errmsg, result, true);
+        }
     }
 
     if (!shell.reset_db_with_success_check()) {
@@ -415,14 +439,16 @@ std::string UniClientsProcessor::subsubprocessController_loop_func(std::string t
         return "reset_failed";
     }
 
-    std::cerr << get_debug_for_container(std::get<0>(metadatainfo_tuple))
-              << endl
-              << get_debug_for_container(std::get<1>(metadatainfo_tuple))
-              << endl
-              << get_debug_for_container(std::get<2>(metadatainfo_tuple))
-              << endl
-              << get_debug_for_container(std::get<3>(metadatainfo_tuple))
-              << endl;
+    if (g_run_case_mode == WithMetadata) {
+        std::cerr << get_debug_for_container(std::get<0>(metadatainfo_tuple))
+                  << endl
+                  << get_debug_for_container(std::get<1>(metadatainfo_tuple))
+                  << endl
+                  << get_debug_for_container(std::get<2>(metadatainfo_tuple))
+                  << endl
+                  << get_debug_for_container(std::get<3>(metadatainfo_tuple))
+                  << endl;
+    }
 
     std::stringstream ofs;
 
@@ -435,3 +461,5 @@ std::string UniClientsProcessor::subsubprocessController_loop_func(std::string t
 
     return ofs.str();
 };
+
+UniClientsProcessor::RunCaseMode UniClientsProcessor::g_run_case_mode = UniClientsProcessor::RunCaseMode::WithMetadata;

@@ -1,0 +1,4 @@
+
+SELECT * FROM j1, 
+  JSON_TABLE ( JSON_OBJECT('key1', j) ,
+              '$.*' COLUMNS (NESTED PATH '$.*' COLUMNS (col11 FOR ORDINALITY))) AS alias2;

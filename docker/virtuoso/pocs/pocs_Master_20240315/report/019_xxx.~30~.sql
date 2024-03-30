@@ -1,0 +1,21 @@
+SELECT x FROM ( SELECT CASE WHEN 'foo.boo[]' THEN 0.100000 END x ) x ORDER BY sum ( ( x , ( SELECT inet_aton ( '127.0.0.1' ) + POWER ( ) + ( SELECT ( inet_aton ( '127.0.0.1' ) ) ) x ) ) );
+/*
+[force_exit_all] #0 0x74d4ce (sqlg_group_node+0x47e)
+[force_exit_all] #1 0x750056 (sqlg_dt_query_1+0x906)
+[force_exit_all] #2 0x733783 (sqlg_dfe_code+0x243)
+[force_exit_all] #3 0x71edbc (sqlc_comma_exp+0x19c)
+[force_exit_all] #4 0x71cb84 (scalar_exp_generate+0x934)
+[force_exit_all] #5 0x750cba (sqlg_dt_query_1+0x156a)
+[force_exit_all] #6 0x751c97 (sqlg_top_1+0x107)
+[force_exit_all] #7 0x716074 (sqlo_top_select+0x164)
+[force_exit_all] #8 0x6bf21b (sql_stmt_comp+0x8bb)
+[force_exit_all] #9 0x6c20b2 (sql_compile_1+0x1a62)
+[force_exit_all] #10 0x7d5b40 (stmt_set_query+0x340)
+[force_exit_all] #11 0x7d7a32 (sf_sql_execute+0x922)
+[force_exit_all] #12 0x7d8dbe (sf_sql_execute_w+0x17e)
+[force_exit_all] #13 0x7e1a7d (sf_sql_execute_wrapper+0x3d)
+[force_exit_all] #14 0xe2a11c (future_wrapper+0x3fc)
+[force_exit_all] #15 0xe31a1e (_thread_boot+0x11e)
+[force_exit_all] #16 0x7fd5a9304609 (start_thread+0xd9)
+[force_exit_all] #17 0x7fd5a90d4353 (clone+0x43)
+*/

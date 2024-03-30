@@ -1,0 +1,11 @@
+
+SELECT DISTINCT
+table2 . `col_time_key` AS field1 ,
+table1 . `col_datetime_key` AS field2 ,
+table1 . `col_datetime_key` AS field3
+FROM ( C AS table1 STRAIGHT_JOIN ( ( C AS table2 INNER JOIN C AS table3 ON ((
+table3 . `pk` != table2 . `col_int_nokey` )
+AND ( table3 . `pk` = table2 . `col_int_key` ) ) ) ) ON (( table3 .`pk` >=
+table2 . `col_int_key` )
+AND (table3 .`pk` <> table2 . `pk` ) ) )
+ORDER BY table1 . `col_datetime_key`  , field1, field2, field3;

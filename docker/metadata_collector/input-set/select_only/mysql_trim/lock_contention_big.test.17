@@ -1,0 +1,1 @@
+SELECT t1.stat_value, t2.stat_value, (t1.stat_value - t2.stat_value - 1) / t1.stat_value FROM mysql.innodb_index_stats t1, mysql.innodb_index_stats t2 WHERE t1.index_name = t2.index_name AND t1.stat_name = 'size' AND t2.stat_name = 'n_leaf_pages' ORDER BY t1.index_name

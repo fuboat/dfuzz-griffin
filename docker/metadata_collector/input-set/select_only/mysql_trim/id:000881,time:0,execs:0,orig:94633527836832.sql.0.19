@@ -1,0 +1,13 @@
+
+SELECT srv.server_name AS "Server",
+  usr.user AS "User name",
+  IFNULL(options.options, '') AS "FDW options"
+FROM mysql.servers srv
+JOIN mysql.user usr ON srv.username = usr.user
+LEFT JOIN (
+  SELECT DISTINCT server_name, GROUP_CONCAT(CONCAT(option_name, '=', option_value) SEPARATOR ', ') AS options
+  FROM mysql.servers_options
+  GROUP BY server_name
+) options ON srv.server_name = options.server_name
+ORDER BY 1, 2;
+

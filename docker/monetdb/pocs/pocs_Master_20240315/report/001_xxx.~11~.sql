@@ -1,0 +1,16 @@
+SELECT ( WITH x ( x ) AS ( SELECT 1 ) SELECT ( WITH x ( x ) AS ( SELECT DISTINCT SUM ( 1 ) ) SELECT ( SELECT ( NULLIF ( 9.000000 , 0 ) ) FROM GENERATE_SERIES ( 1 , x ) ) FROM x ) FROM x ) 
+/*
+[force_exit_all] #0 0x7f9f5f1d6608 (SQLunionfunc+0x7a8)
+[force_exit_all] #1 0x7f9f5f73fdad (runMALsequence+0xe8d)
+[force_exit_all] #2 0x7f9f5f73eace (runMAL+0xee)
+[force_exit_all] #3 0x7f9f5f1e59d2 (SQLrun+0x142)
+[force_exit_all] #4 0x7f9f5f1e7499 (SQLengineIntern+0xc9)
+[force_exit_all] #5 0x7f9f5f1e40d2 (SQLengine_+0x1122)
+[force_exit_all] #6 0x7f9f5f1e11fe (SQLengine+0x3e)
+[force_exit_all] #7 0x7f9f5f765b2f (runScenario+0x6f)
+[force_exit_all] #8 0x7f9f5f766cfe (MSscheduleClient+0xb6e)
+[force_exit_all] #9 0x7f9f5f8aa6c2 (doChallenge+0x132)
+[force_exit_all] #10 0x7f9f606c7b38 (thread_starter+0x318)
+[force_exit_all] #11 0x7f9f5f0d8609 (start_thread+0xd9)
+[force_exit_all] #12 0x7f9f5effb353 (clone+0x43)
+*/

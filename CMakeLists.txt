@@ -19,6 +19,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_BUILD_RPATH /workspace/bld_griffin_dynamic)
 
 find_library(JEMALLOC_LIBRARY NAMES jemalloc)
+find_package(Boost COMPONENTS python REQUIRED)
 
 if (NOT JEMALLOC_LIBRARY)
     message(FATAL_ERROR "jemalloc not found")
@@ -26,11 +27,32 @@ else()
     message(STATUS "jemalloc found at ${JEMALLOC_LIBRARY}")
 endif()
 
-set(EXTRA_LIBS odbc odbcinst pthread dl boost_serialization boost_regex boost_program_options pq ssl crypto)
+# 假设的 Boost Python 版本列表
+set(BOOST_PYTHON_VERSIONS 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+
+foreach(VER ${BOOST_PYTHON_VERSIONS})
+    # 构造可能的库名称
+    set(BOOST_PYTHON_LIB_NAME "boost_python3${VER}")
+    # 尝试查找库
+    find_library(FOUND_BOOST_PYTHON_${VER} NAMES ${BOOST_PYTHON_LIB_NAME}) # 仅在指定的路径中查找
+    # 检查是否找到库
+    if(FOUND_BOOST_PYTHON_${VER})
+        message(STATUS "Found Boost.Python library for Python 3.${VER}: ${FOUND_BOOST_PYTHON_${VER}}")
+        set(BOOST_PYTHON_VER ${BOOST_PYTHON_LIB_NAME})
+        set(PYTHON_VER "python3.${VER}")
+        break()
+    endif()
+endforeach()
+
+if(NOT BOOST_PYTHON_VER)
+    message(FATAL_ERROR "Boost.Python library not found")
+endif()
+
+set(EXTRA_LIBS odbc odbcinst pthread dl boost_serialization boost_regex boost_program_options ${BOOST_PYTHON_VER} ${PYTHON_VER} pq ssl crypto)
 
 # with or without quote, that's a difference
 set(GRIFFIN_LDFLAGS "${GRIFFIN_LDFLAGS} -g")
-set(AUTODRIVER_LDFLAGS ${AUTODRIVER_LDFLAGS} -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -lpq -lssl -lcrypto -g)
+set(AUTODRIVER_LDFLAGS ${AUTODRIVER_LDFLAGS} -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -l${BOOST_PYTHON_VER} -l${PYTHON_VER} -lpq -lssl -lcrypto -g)
 set(CMAKE_EXE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 set(CMAKE_MODULE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 
@@ -89,7 +111,17 @@ add_library(sqlsim ${GRIFFIN_LIBRARY_TYPE}
         src/utils_trim/trimmer_bruteforce.cpp
         include/utils_trim/trimmer_bruteforce.hh
         include/utils_trim/trimmer_interface.hh
+        include/utils_trim/trimmer_enable_braket_check.hh
+        include/utils_trim/trimmer_braket_replace.hh
+        src/utils_trim/trimmer_braket_replace.cpp
+        include/utils_trim/trimmer_ensembler.hh
+        src/utils_trim/trimmer_python.cpp
+        include/utils_trim/trim_via_afl_coverage_one_by_one.hh
+        src/utils_trim/trim_via_afl_coverage_one_by_one.cpp
 )
+
+file(GLOB FIND_PYTHON_INCLUDE_DIRS "/usr/include/python*/")
+target_include_directories(sqlsim PUBLIC ${FIND_PYTHON_INCLUDE_DIRS})
 
 # target_link_libraries(sqlsim PUBLIC ${GRIFFIN_LIBRARY} ${EXTRA_LIBS})
 

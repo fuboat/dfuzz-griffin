@@ -24,6 +24,7 @@ endfunction()
 
 add_custom_mutator(merge_odbc_ver_dynamic)
 add_custom_mutator(print_shmid)
+add_custom_mutator(sqlsim_trimmer)
 add_custom_mutator(wait_for_shmid)
 
 function(add_plugin plugin_name)

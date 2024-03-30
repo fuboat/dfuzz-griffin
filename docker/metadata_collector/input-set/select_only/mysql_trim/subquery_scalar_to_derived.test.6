@@ -1,0 +1,19 @@
+
+
+
+SELECT derived_1_0.countrycount AS countrycount,
+       derived_1_0.smcnt AS smcnt,
+       derived_1_0.d_1 AS country,
+       derived_1_1.`SUM(funds_requested)` AS total_funds,
+       row_number() OVER (ORDER BY derived_1_1.`SUM(funds_requested)` )  AS rn
+FROM (SELECT COUNT(t1.country) AS countrycount,
+             SUM(t1.funds_requested) AS smcnt,
+             AVG(t1.funds_requested) AS tmp_aggr_1,
+             STD(t1.funds_requested) AS tmp_aggr_2,
+             t1.country AS d_1
+      FROM t1
+      HAVING (AVG(t1.funds_requested) > 0)) derived_1_0
+     LEFT JOIN
+     (SELECT SUM(t1.funds_requested) AS `SUM(funds_requested)`
+      FROM t1) derived_1_1
+     ON(TRUE);

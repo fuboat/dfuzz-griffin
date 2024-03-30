@@ -1,0 +1,13 @@
+
+SELECT v as value, UNHEX(SHA1(v)) & 0xFFFFFFFF as standard,
+       UNHEX(SHA1(CONCAT(v, 0))) & 0xFFFFFFFF as extended0,
+       UNHEX(SHA1(CONCAT(v, 1))) & 0xFFFFFFFF as extended1
+FROM   (SELECT NULL UNION ALL
+        SELECT 'PostgreSQL' UNION ALL
+        SELECT 'eIpUEtqmY89' UNION ALL
+        SELECT 'AXKEJBTK' UNION ALL
+        SELECT 'muop28x03' UNION ALL
+        SELECT 'yi3nm0d73') x(v)
+WHERE  UNHEX(SHA1(v)) & 0xFFFFFFFF != UNHEX(SHA1(CONCAT(v, 0))) & 0xFFFFFFFF
+       OR UNHEX(SHA1(v)) & 0xFFFFFFFF = UNHEX(SHA1(CONCAT(v, 1))) & 0xFFFFFFFF;
+

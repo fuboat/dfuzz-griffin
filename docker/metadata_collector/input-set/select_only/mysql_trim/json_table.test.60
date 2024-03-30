@@ -1,0 +1,10 @@
+
+
+
+
+
+
+SELECT *
+  FROM JSON_TABLE('{"a":"1993-01-01"}',
+                  '$' COLUMNS (jp DATE PATH '$.b' DEFAULT '1000' ON EMPTY))
+    AS jt;

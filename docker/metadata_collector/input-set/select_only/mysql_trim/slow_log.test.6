@@ -1,0 +1,1 @@
+SELECT COUNT(argument) / @protdiv FROM mysql.general_log WHERE INSTR(argument, `CREATE USER`) = 1 AND INSTR(argument, ` IDENTIFIED BY <secret>`) > 0 AND event_time >= @my_start ORDER BY event_time

@@ -1,0 +1,9 @@
+
+
+
+
+
+SELECT * FROM JSON_TABLE('{"a":"1"}',
+                         '$' COLUMNS (jpath JSON PATH '$.a',
+                                      o FOR ORDINALITY)) AS jt
+WHERE o = 1;

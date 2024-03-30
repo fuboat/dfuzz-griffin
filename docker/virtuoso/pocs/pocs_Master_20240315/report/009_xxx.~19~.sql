@@ -1,0 +1,23 @@
+SELECT data_type x FROM columns GROUP BY ( SELECT ( x ) );
+/*
+[force_exit_all] #0 0x4251c4 (chash_array+0x84)
+[force_exit_all] #1 0x4276b5 (gb_values+0xf45)
+[force_exit_all] #2 0x42d7aa (setp_chash_run+0x4aa)
+[force_exit_all] #3 0x4313ea (setp_chash_group+0x44a)
+[force_exit_all] #4 0x63c978 (setp_node_run+0x658)
+[force_exit_all] #5 0x63d263 (setp_node_input+0x33)
+[force_exit_all] #6 0x7b912e (qn_input+0x3ce)
+[force_exit_all] #7 0x7b9596 (qn_send_output+0x236)
+[force_exit_all] #8 0x7b912e (qn_input+0x3ce)
+[force_exit_all] #9 0x7b985f (qn_ts_send_output+0x23f)
+[force_exit_all] #10 0x7bf16e (table_source_input+0x16ee)
+[force_exit_all] #11 0x7b912e (qn_input+0x3ce)
+[force_exit_all] #12 0x7b985f (qn_ts_send_output+0x23f)
+[force_exit_all] #13 0x7bf27c (table_source_input+0x17fc)
+[force_exit_all] #14 0x759037 (qr_resume_pending_nodes+0x197)
+[force_exit_all] #15 0x83cb42 (aq_qr_func+0x3b2)
+[force_exit_all] #16 0x418c3a (aq_thread_func+0x28a)
+[force_exit_all] #17 0xe31a1e (_thread_boot+0x11e)
+[force_exit_all] #18 0x7fbbb1f37609 (start_thread+0xd9)
+[force_exit_all] #19 0x7fbbb1d07353 (clone+0x43)
+*/

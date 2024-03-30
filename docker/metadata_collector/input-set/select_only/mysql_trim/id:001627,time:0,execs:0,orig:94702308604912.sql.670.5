@@ -1,0 +1,7 @@
+
+SELECT count(DISTINCT a) FROM (
+        SELECT x'00000000000000000000' AS a
+        UNION ALL
+        SELECT hex(lpad('', 5, 0)) AS a
+      ) subquery
+

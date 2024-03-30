@@ -1,0 +1,9 @@
+
+SELECT GROUP_CONCAT(CAST(subquery.b AS CHAR(20)) ORDER BY subquery.a SEPARATOR '.') AS concat_b
+FROM (
+   SELECT t2.a, t2.b, FLOOR(t2.b%10) AS b_mod
+   FROM t2
+) AS subquery
+GROUP BY subquery.b_mod, subquery.a
+HAVING COUNT(*) >= 5
+

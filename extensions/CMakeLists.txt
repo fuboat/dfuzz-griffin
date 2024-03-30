@@ -23,6 +23,8 @@ add_extension(rewrite_remain_select_only)
 add_extension(rewrite_remain_select_only_with_mining)
 add_extension(test_function_struct)
 add_extension(test_extract_string_literal)
+add_extension(test_trimmer)
 add_extension(split_case_into_oneone)
+add_extension(trim_one_crash)
 
 add_subdirectory(cjdbc)

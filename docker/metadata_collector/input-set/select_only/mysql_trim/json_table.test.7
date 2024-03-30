@@ -1,0 +1,9 @@
+
+
+
+select * from
+  json_table(
+    '[{"a":"3"},{"a":2},{"b":1},{"a":0}]',
+    '$[*]' columns (id for ordinality,
+             id for ordinality)
+  ) as tt;

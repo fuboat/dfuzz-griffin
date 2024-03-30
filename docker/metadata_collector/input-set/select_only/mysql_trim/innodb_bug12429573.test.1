@@ -1,0 +1,1 @@
+SELECT last_update FROM innodb_index_stats WHERE table_name = 'bug12429573' AND NOT last_update IN (SELECT last_update FROM mysql.innodb_table_stats WHERE table_name = 'bug12429573')

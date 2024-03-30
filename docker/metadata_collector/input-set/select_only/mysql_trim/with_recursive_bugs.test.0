@@ -1,0 +1,30 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT *
+FROM
+(VALUES ROW(1),ROW(1)) dt(a)
+WHERE
+EXISTS(
+ WITH RECURSIVE qn AS (SELECT a*0 b UNION ALL SELECT b+1 FROM qn WHERE b=0)
+ SELECT * FROM qn WHERE b=a
+ );

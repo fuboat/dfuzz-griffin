@@ -1,0 +1,1 @@
+SELECT (SELECT MAX(c) FROM ttt AS t2 WHERE b = b AND a < t1.a ORDER BY t2.a DESC LIMIT 1) AS max_c, (SELECT MIN(c) FROM ttt AS t3 WHERE t3.b = t1.b AND t3.a BETWEEN t1.a - 3 AND t1.a + 2) AS min_c FROM ttt AS t1 ORDER BY t1.a

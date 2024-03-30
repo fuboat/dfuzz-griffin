@@ -1,0 +1,13 @@
+
+
+
+SELECT * FROM t,
+JSON_TABLE(
+ '[{"w":[{"a":true},false],"e":"r"},"x","c",1]','$[*]'
+COLUMNS(
+ b VARCHAR(6595)
+   EXISTS PATH '$[0].a'  ,
+ a GEOMETRY
+   EXISTS PATH '$.ba'
+ )
+) q;

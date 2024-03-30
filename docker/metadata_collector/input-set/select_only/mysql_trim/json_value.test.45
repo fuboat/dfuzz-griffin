@@ -1,0 +1,16 @@
+
+SELECT JSON_VALUE('["abc", "def"]', '$[*]' DEFAULT 'error' ON ERROR) v1,
+       JSON_VALUE('[1, 2]', '$[*]' RETURNING SIGNED DEFAULT 9 ON ERROR) v2,
+       JSON_VALUE('[1, 2]', '$[*]' RETURNING UNSIGNED DEFAULT 9 ON ERROR) v3,
+       JSON_VALUE('["2020-01-01", "2020-01-02"]',
+                  '$[*]' RETURNING DATE DEFAULT DATE'1999-12-31' ON ERROR) v4,
+       JSON_VALUE('["12:00:00", "13:00:00"]',
+                  '$[*]' RETURNING TIME DEFAULT TIME'10:20:30' ON ERROR) v5,
+       JSON_VALUE('["2020-01-01 12:00:00", "2020-01-01 12:00:00"]',
+                  '$[*]' RETURNING DATETIME
+                  DEFAULT '1999-12-31 10:20:30' ON ERROR) v6,
+       JSON_VALUE('[1, 2]', '$[*]' RETURNING DECIMAL DEFAULT 9 ON ERROR) v7,
+       JSON_VALUE('[{}, []]',
+                  '$[*]' RETURNING JSON DEFAULT '"error"' ON ERROR) v8,
+       JSON_VALUE('[1, 2]', '$[*]' RETURNING FLOAT DEFAULT 9 ON ERROR) v9,
+       JSON_VALUE('[1, 2]', '$[*]' RETURNING DOUBLE DEFAULT 9 ON ERROR) v10;

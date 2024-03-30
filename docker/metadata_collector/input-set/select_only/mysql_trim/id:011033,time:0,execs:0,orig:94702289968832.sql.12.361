@@ -1,0 +1,1 @@
+SELECT t2.*, (SELECT COUNT(*) FROM t2 AS t WHERE t.b <= t2.b) / (SELECT COUNT(*) FROM t2) AS percentile_rank FROM t2 ORDER BY b

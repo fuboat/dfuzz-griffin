@@ -1,0 +1,1 @@
+SELECT SUBSTRING_INDEX(REGEXP_REPLACE('abcxxxdefyyyghi', '((.))(\1\2)', '\\1,\\2'), ',', N) FROM (SELECT 1 N UNION SELECT 2) SEQ WHERE N <= LENGTH('abcxxxdefyyyghi')

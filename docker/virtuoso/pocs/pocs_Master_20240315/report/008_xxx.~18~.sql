@@ -1,0 +1,21 @@
+SELECT CASE WHEN CASE WHEN x THEN ( POSITION ( '(' , chr ( -44 ) , 3.140000 + ( CASE WHEN 'b' THEN 2147483647 END ) ) ) END THEN ROUND ( ) END FROM ( SELECT CASE WHEN 'def' THEN 'B' END x ) x;
+/*
+[force_exit_all] #0 0x6733a1 (find_index_to_vector+0x3b1)
+[force_exit_all] #1 0x675982 (bif_position+0x332)
+[force_exit_all] #2 0x755284 (ins_call_bif+0xc4)
+[force_exit_all] #3 0x75d012 (code_vec_run_v+0x25f2)
+[force_exit_all] #4 0x7b941d (qn_send_output+0xbd)
+[force_exit_all] #5 0x82c545 (subq_node_vec_input+0x4a5)
+[force_exit_all] #6 0x7b912e (qn_input+0x3ce)
+[force_exit_all] #7 0x7b9596 (qn_send_output+0x236)
+[force_exit_all] #8 0x82bd7d (set_ctr_vec_input+0x99d)
+[force_exit_all] #9 0x7b912e (qn_input+0x3ce)
+[force_exit_all] #10 0x7ca91b (qr_exec+0x11db)
+[force_exit_all] #11 0x7d82b6 (sf_sql_execute+0x11a6)
+[force_exit_all] #12 0x7d8dbe (sf_sql_execute_w+0x17e)
+[force_exit_all] #13 0x7e1a7d (sf_sql_execute_wrapper+0x3d)
+[force_exit_all] #14 0xe2a11c (future_wrapper+0x3fc)
+[force_exit_all] #15 0xe31a1e (_thread_boot+0x11e)
+[force_exit_all] #16 0x7f6e94339609 (start_thread+0xd9)
+[force_exit_all] #17 0x7f6e94109353 (clone+0x43)
+*/

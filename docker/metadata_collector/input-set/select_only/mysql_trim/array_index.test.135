@@ -1,0 +1,1 @@
+SELECT alias1.pk AS field1, alias2.pk AS field3 FROM (c AS alias1 LEFT JOIN c AS alias2 ON (alias1.col_varchar = alias2.col_varchar_key)) WHERE (EXISTS((SELECT sq2_alias2.col_varchar_key AS sq2_field1 FROM a AS sq2_alias2 WHERE JSON_OVERLAPS(CAST('TOoqLsu' AS JSON), JSON_EXTRACT(sq2_alias2.col_jsonn, '$[*]'))))) AND (alias1.pk = alias2.pk AND alias1.pk = 8)

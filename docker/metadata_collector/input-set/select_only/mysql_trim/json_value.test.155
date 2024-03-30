@@ -1,0 +1,31 @@
+
+
+
+SELECT JSON_VALUE('{}', '$.a' RETURNING SIGNED DEFAULT -123 ON EMPTY) a,
+       JSON_VALUE('{}', '$.a' RETURNING SIGNED DEFAULT '-123' ON EMPTY) b,
+       JSON_VALUE('{}', '$.a' RETURNING UNSIGNED DEFAULT 123 ON EMPTY) c,
+       JSON_VALUE('{}', '$.a' RETURNING UNSIGNED DEFAULT '123' ON EMPTY) d,
+       JSON_VALUE('{}', '$.a' RETURNING DATE
+                              DEFAULT DATE'2020-04-05' ON EMPTY) e,
+       JSON_VALUE('{}', '$.a' RETURNING DATE
+                              DEFAULT '2020-04-05' ON EMPTY) f,
+       JSON_VALUE('{}', '$.a' RETURNING TIME(6)
+                              DEFAULT TIME'09:10:11.22' ON EMPTY) g,
+       JSON_VALUE('{}', '$.a' RETURNING TIME(6)
+                              DEFAULT '09:10:11.22' ON EMPTY) h,
+       JSON_VALUE('{}', '$.a' RETURNING DATETIME(6)
+                              DEFAULT '2020-04-05 09:10:11.22' ON EMPTY) i,
+       JSON_VALUE('{}', '$.a'
+                  RETURNING DATETIME(6)
+                  DEFAULT TIMESTAMP'2020-04-05 09:10:11.22' ON EMPTY) j,
+       JSON_VALUE('{}', '$.a' DEFAULT 'empty' ON EMPTY) k,
+       JSON_VALUE('{}', '$.a' RETURNING DECIMAL(5, 3) DEFAULT 1.23 ON EMPTY) l,
+       JSON_VALUE('{}', '$.a' RETURNING DECIMAL(5, 3)
+                              DEFAULT '1.23' ON EMPTY) m,
+       JSON_VALUE('{}', '$.a' RETURNING JSON DEFAULT '"empty"' ON EMPTY) n,
+       JSON_VALUE('{}', '$.a' RETURNING FLOAT DEFAULT -1234.5 ON EMPTY) o,
+       JSON_VALUE('{}', '$.a' RETURNING FLOAT DEFAULT '-1234.5' ON EMPTY) p,
+       JSON_VALUE('{}', '$.a' RETURNING DOUBLE DEFAULT -1e308 ON EMPTY) q,
+       JSON_VALUE('{}', '$.a' RETURNING DOUBLE DEFAULT '-1e308' ON EMPTY) r,
+       JSON_VALUE('{}', '$.a' RETURNING YEAR DEFAULT 1901 ON EMPTY) s,
+       JSON_VALUE('{}', '$.a' RETURNING YEAR DEFAULT '2155' ON EMPTY) t;

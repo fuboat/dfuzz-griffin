@@ -1,0 +1,1 @@
+SELECT * FROM (SELECT * FROM (SELECT 1 AS c) AS tmp WHERE c IN (SELECT @row_number := @row_number + 1 FROM (SELECT 0) AS r, (SELECT @row_number := 0) AS rn)) AS t

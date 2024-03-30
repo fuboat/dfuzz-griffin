@@ -1,0 +1,1 @@
+SELECT sequence1.num, sequence2.num FROM (SELECT 1 num UNION ALL SELECT 2 UNION ALL SELECT 3) sequence1 JOIN (SELECT DISTINCT seq.num FROM (SELECT 3 AS num UNION ALL SELECT 4 UNION ALL SELECT 5) AS seq) AS sequence2 ON sequence1.num = sequence2.num

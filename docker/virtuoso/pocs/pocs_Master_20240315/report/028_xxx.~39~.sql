@@ -1,0 +1,23 @@
+SELECT CASE WHEN x THEN ( SELECT CASE WHEN x THEN CONCAT ( ) END x FROM ( SELECT x ) x UNION SELECT 4 x , 5 x ) END FROM ( SELECT 0 x ) x;
+/*
+[force_exit_all] #0 0x777231 (sqlo_union_scope+0x1f1)
+[force_exit_all] #1 0x77846b (sqlo_scope+0x119b)
+[force_exit_all] #2 0x78bc3e (sqlo_scalar_subq_scope+0xfe)
+[force_exit_all] #3 0x77757a (sqlo_scope+0x2aa)
+[force_exit_all] #4 0x7779c7 (sqlo_scope+0x6f7)
+[force_exit_all] #5 0x78837f (sqlo_select_scope+0xa4f)
+[force_exit_all] #6 0x777783 (sqlo_scope+0x4b3)
+[force_exit_all] #7 0x714661 (sqlo_top_2+0x41)
+[force_exit_all] #8 0x7142b5 (sqlo_top_1+0x135)
+[force_exit_all] #9 0x716066 (sqlo_top_select+0x156)
+[force_exit_all] #10 0x6bf21b (sql_stmt_comp+0x8bb)
+[force_exit_all] #11 0x6c20b2 (sql_compile_1+0x1a62)
+[force_exit_all] #12 0x7d5b40 (stmt_set_query+0x340)
+[force_exit_all] #13 0x7d7a32 (sf_sql_execute+0x922)
+[force_exit_all] #14 0x7d8dbe (sf_sql_execute_w+0x17e)
+[force_exit_all] #15 0x7e1a7d (sf_sql_execute_wrapper+0x3d)
+[force_exit_all] #16 0xe2a11c (future_wrapper+0x3fc)
+[force_exit_all] #17 0xe31a1e (_thread_boot+0x11e)
+[force_exit_all] #18 0x7f3ffb497609 (start_thread+0xd9)
+[force_exit_all] #19 0x7f3ffb267353 (clone+0x43)
+*/

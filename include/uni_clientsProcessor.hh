@@ -8,9 +8,6 @@
 #include <string>
 
 struct UniClientsProcessor {
-
-    MultiprocessWithTimeout * subprocess;
-
     UniClientsProcessor();
     std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
                vector<Metadata> >
@@ -18,6 +15,11 @@ struct UniClientsProcessor {
 
     enum CaseStatus { TIMEOUT, RESET_FAILED, CLIENT_CRASH, SUCCESS };
     CaseStatus run_testcase(const std::string &);
+
+    enum RunCaseMode {
+        WithMetadata,   /* 在执行测例的同时，计算 metadata 的情况  */
+        NoMetadata,     /* 不统计 Metadata 的情况，只执行测例 */
+    } m_run_case_mode = WithMetadata;
 
 private:
     void reset_to_correct_status();
@@ -63,6 +65,9 @@ private:
     static FILE * f_testcase_output;
 
     static MultiprocessWithTimeout *process;
+    MultiprocessWithTimeout * subprocess;
+
+    static RunCaseMode g_run_case_mode;
 };
 
 #endif

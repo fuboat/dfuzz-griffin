@@ -1,0 +1,5 @@
+
+
+SELECT * FROM
+  JSON_TABLE('[{"a":1},{"a":2}]',
+             '$' COLUMNS (a INT PATH '$[*].a' ERROR ON ERROR)) AS jt;

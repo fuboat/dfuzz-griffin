@@ -1,0 +1,5 @@
+
+
+SELECT j, JSON_VALUE(j, '$.data' RETURNING SIGNED DEFAULT 111 ON EMPTY
+                                                  DEFAULT 222 ON ERROR) AS jv
+  FROM (SELECT '{"data": "asd"}' AS j UNION ALL SELECT '{"num": 123}') t1;

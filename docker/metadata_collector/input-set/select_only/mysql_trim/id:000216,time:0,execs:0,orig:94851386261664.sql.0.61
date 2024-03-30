@@ -1,0 +1,10 @@
+
+SELECT GROUP_CONCAT(a ORDER BY b SEPARATOR ',')
+FROM (SELECT 1 as a, 4 as b
+      UNION ALL
+      SELECT 2 as a, 3 as b
+      UNION ALL
+      SELECT 3 as a, 1 as b
+      UNION ALL
+      SELECT 4 as a, 2 as b) v;
+

@@ -1,0 +1,16 @@
+
+SELECT JSON_VALUE('not json', '$.x' DEFAULT 'error' ON ERROR) v1,
+       JSON_VALUE('not json', '$.x' RETURNING SIGNED DEFAULT 123 ON ERROR) v2,
+       JSON_VALUE('not json', '$.x' RETURNING UNSIGNED DEFAULT 123 ON ERROR) v3,
+       JSON_VALUE('not json', '$.x' RETURNING DATE
+                                    DEFAULT '2020-01-01' ON ERROR) v4,
+       JSON_VALUE('not json', '$.x' RETURNING TIME
+                                    DEFAULT '10:11:12' ON ERROR) v5,
+       JSON_VALUE('not json', '$.x' RETURNING DATETIME
+                                    DEFAULT '2020-01-01 12:13:14' ON ERROR) v6,
+       JSON_VALUE('not json', '$.x' RETURNING DECIMAL DEFAULT 123 ON ERROR) v7,
+       JSON_VALUE('not json', '$.x' RETURNING JSON
+                                    DEFAULT '[1,2,3]' ON ERROR) v8,
+       JSON_VALUE('not json', '$.x' RETURNING FLOAT DEFAULT 123 ON ERROR) v9,
+       JSON_VALUE('not json', '$.x' RETURNING DOUBLE DEFAULT 123 ON ERROR) v10,
+       JSON_VALUE('not json', '$.x' RETURNING YEAR DEFAULT 1988 ON ERROR) v11;

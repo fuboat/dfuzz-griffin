@@ -1,0 +1,24 @@
+
+SELECT SUBQUERY.value
+FROM (
+  SELECT 
+    @row_num := if(@prev_b%10 = t2.b%10, @row_num + 1, 1) as rn,
+    @prev_b := t2.b,
+    t2.a,
+    t2.b
+  FROM t2
+  CROSS JOIN (SELECT @row_num := 0, @prev_b := NULL) r
+  ORDER BY t2.b%10, t2.a
+) AS MAINQUERY
+JOIN (
+  SELECT 
+    @row_num1 := @row_num1 + 1 as ind, 
+    t2.b%10,
+    first_value(t2.b) OVER (PARTITION BY t2.b%10 ORDER BY t2.a ROWS BETWEEN 4 PRECEDING AND 2 PRECEDING) as value
+  FROM t2
+  CROSS JOIN (SELECT @row_num1 := 0) r
+  ORDER BY t2.b%10, t2.a
+) AS SUBQUERY ON MAINQUERY.rn = SUBQUERY.ind AND MAINQUERY.b = SUBQUERY.`b%10`
+ORDER BY MAINQUERY.b%10, MAINQUERY.a
+;
+

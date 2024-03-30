@@ -1,0 +1,16 @@
+SELECT JSON_SCHEMA_VALIDATION_REPORT('{
+ "properties": {
+ "geometry": {
+ "properties": {
+ "latitude": {
+ "minimum": -90
+ }
+ }
+ }
+ }
+}', '{
+ "geometry": {
+ "longitude": -90,
+ "latitude": -180
+ }
+}')

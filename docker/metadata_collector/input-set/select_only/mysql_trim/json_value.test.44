@@ -1,0 +1,14 @@
+
+
+
+SELECT JSON_VALUE('["abc", "def"]', '$[*]') v1,
+       JSON_VALUE('[1, 2]', '$[*]' RETURNING SIGNED) v2,
+       JSON_VALUE('[1, 2]', '$[*]' RETURNING UNSIGNED) v3,
+       JSON_VALUE('["2020-01-01", "2020-01-02"]', '$[*]' RETURNING DATE) v4,
+       JSON_VALUE('["12:00:00", "13:00:00"]', '$[*]' RETURNING TIME) v5,
+       JSON_VALUE('["2020-01-01 12:00:00", "2020-01-01 12:00:00"]',
+                  '$[*]' RETURNING DATETIME) v6,
+       JSON_VALUE('[1, 2]', '$[*]' RETURNING DECIMAL) v7,
+       JSON_VALUE('[{}, []]', '$[*]' RETURNING JSON) v8,
+       JSON_VALUE('[1, 2]', '$[*]' RETURNING FLOAT) v9,
+       JSON_VALUE('[1, 2]', '$[*]' RETURNING DOUBLE) v10;

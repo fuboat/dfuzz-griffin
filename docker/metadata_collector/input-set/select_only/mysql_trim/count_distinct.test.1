@@ -1,0 +1,1 @@
+SELECT t2.isbn, city, libname, COUNT(t1.libname) FROM t3 JOIN t1 ON t3.libname = t1.libname JOIN t2 ON t3.isbn = t2.isbn GROUP BY city HAVING COUNT(DISTINCT t1.libname) > 1

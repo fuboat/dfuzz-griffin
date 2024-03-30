@@ -1,0 +1,10 @@
+
+
+
+select * from
+  json_table(
+    '[{"a":"3"},{"a":2},{"a":1},{"a":[0,1]}]',
+    '$[*]' columns (id for ordinality,
+             jpath varchar(100) path '$.a' error on error,
+             jexst int exists path '$.b')
+  ) as tt;

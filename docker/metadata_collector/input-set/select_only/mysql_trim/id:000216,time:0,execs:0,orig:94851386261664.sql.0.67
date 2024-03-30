@@ -1,0 +1,4 @@
+
+select group_concat(distinct a order by a desc separator ',')
+  from (select 1 as a union all select 2 union all select 1 union all select 3 union all select null union all select 2) v;
+

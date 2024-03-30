@@ -1,0 +1,15 @@
+SELECT JSON_SCHEMA_VALID('{
+ "type": "object",
+ "properties": {
+ "latitude": {
+ "type": "number",
+ "minimum": 63
+ },
+ "longitude": {
+ }
+ },
+ "required": ["latitude", "longitude"]
+}', '{
+ "latitude": 63.444697,
+ "longitude": 10.445118
+}')

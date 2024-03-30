@@ -1,0 +1,1 @@
+SELECT `Connx` AS kill_type, CASE WHEN thread_id = @main_thd_id THEN `KILLER` ELSE `killee` END AS thread, sql_text AS query FROM mysql.slow_log WHERE INSTR(sql_text, `SLEEP(10`) > 0 ORDER BY start_time

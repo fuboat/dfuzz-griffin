@@ -1,0 +1,22 @@
+SELECT ( 1 , NULL ) FROM ( SELECT CAST ( '+0.0' AS DOUBLE PRECISION ) x ) x GROUP BY 1 ORDER BY MIN ( DISTINCT d ( '2003-01-01T01:02:03Z' ) + CASE WHEN 1 THEN CAST ( ( CASE 1492 WHEN 1 THEN 'x' END ) AS REAL ) END );
+/*
+[force_exit_all] #0 0x889b1d (qst_vec_set+0x53d)
+[force_exit_all] #1 0x52e50e (memcache_read_input+0x41e)
+[force_exit_all] #2 0x4369b0 (chash_read_input+0x770)
+[force_exit_all] #3 0x7b912e (qn_input+0x3ce)
+[force_exit_all] #4 0x7b9596 (qn_send_output+0x236)
+[force_exit_all] #5 0x7b912e (qn_input+0x3ce)
+[force_exit_all] #6 0x7c68fb (fun_ref_node_input+0x36b)
+[force_exit_all] #7 0x7b912e (qn_input+0x3ce)
+[force_exit_all] #8 0x7b9596 (qn_send_output+0x236)
+[force_exit_all] #9 0x82bd7d (set_ctr_vec_input+0x99d)
+[force_exit_all] #10 0x7b912e (qn_input+0x3ce)
+[force_exit_all] #11 0x7ca91b (qr_exec+0x11db)
+[force_exit_all] #12 0x7d82b6 (sf_sql_execute+0x11a6)
+[force_exit_all] #13 0x7d8dbe (sf_sql_execute_w+0x17e)
+[force_exit_all] #14 0x7e1a7d (sf_sql_execute_wrapper+0x3d)
+[force_exit_all] #15 0xe2a11c (future_wrapper+0x3fc)
+[force_exit_all] #16 0xe31a1e (_thread_boot+0x11e)
+[force_exit_all] #17 0x7fd7b5817609 (start_thread+0xd9)
+[force_exit_all] #18 0x7fd7b55e7353 (clone+0x43)
+*/

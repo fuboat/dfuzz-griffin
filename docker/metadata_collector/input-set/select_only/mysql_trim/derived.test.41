@@ -1,0 +1,1 @@
+SELECT name, AVG(val) FROM (SELECT x.name, x.val FROM x, t1 WHERE x.name = y.name GROUP BY x.name, x.val HAVING SUM(y.val <= x.val) >= COUNT(*) / 2 AND SUM(y.val >= x.val) >= COUNT(*) / 2) AS s GROUP BY s.name

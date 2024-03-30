@@ -154,11 +154,11 @@ vector<string> mutate_testcase_core(Mutator *mutator, const string &testcase) {
     std::string parsable;
 
     if (!SQUIRREL_DISABLE_MERGE) {
-        std::cout << "[Original]: " << testcase << std::endl;
+        // std::cout << "[Original]: " << testcase << std::endl;
         parsable = SquirrelAdaptor::getSquirrelParsable(testcase);
         SquirrelAdaptor::newline2zero(parsable);
         parsable = SquirrelAdaptor::getSquirrelParsable(parsable);
-        std::cout << "[Parsable]: " << parsable << std::endl;
+        // std::cout << "[Parsable]: " << parsable << std::endl;
     } else {
         /***
          * For default squirrel, we do not get parsable.
@@ -228,7 +228,7 @@ vector<string> mutate_testcase_core(Mutator *mutator, const string &testcase) {
 #endif
     }
 
-    std::cerr << "[test extract struct] " << ir_set.back()->to_string() << std::endl;
+    // std::cerr << "[test extract struct] " << ir_set.back()->to_string() << std::endl;
 
     mutated_tree = mutator->mutate_all(ir_set);
 
@@ -236,7 +236,7 @@ vector<string> mutate_testcase_core(Mutator *mutator, const string &testcase) {
 
     for (auto &ir: mutated_tree) {
 
-        std::cerr << "[test extract struct MUTATION] " << ir->to_string() << std::endl;
+        // std::cerr << "[test extract struct MUTATION] " << ir->to_string() << std::endl;
 
         if (getenv("SQUIRREL_LIMIT_MUTATE_COUNT")) {
             if (rand() % mutated_tree.size() >= 10) {
@@ -304,8 +304,8 @@ vector<string> mutate_testcase_universe(MutatorPlusPlus *mutator, const string &
 
     SquirrelAdaptor::split_statements_smart(testcase, testcase_splitted);
 
-    std::cout << "[" << __func__ << "]: testcase.size() = " << testcase.size()
-              << ", number of stmt = " << testcase_splitted.size() << std::endl;
+    // std::cout << "[" << __func__ << "]: testcase.size() = " << testcase.size()
+    //           << ", number of stmt = " << testcase_splitted.size() << std::endl;
 
     vector<string> result_testcases;
 

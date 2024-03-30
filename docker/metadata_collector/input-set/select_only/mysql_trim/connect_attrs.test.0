@@ -1,0 +1,1 @@
+SELECT SUM(ISNULL(ATTR_VALUE)), COUNT(*) FROM performance_schema.session_connect_attrs WHERE ATTR_NAME IN ('_os', '_client_name', '_pid', '_client_version', '_platform', 'program_name') AND PROCESSLIST_ID = CONNECTION_ID()

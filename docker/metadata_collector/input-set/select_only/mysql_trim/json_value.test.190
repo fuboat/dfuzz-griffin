@@ -1,0 +1,11 @@
+
+
+
+
+
+
+
+SELECT JSON_VALUE('{"a":"b"}', '$.a' RETURNING SIGNED) AS c1,
+       REPEAT(JSON_VALUE('{"a":"b"}', '$.a' RETURNING SIGNED), 10) AS c2,
+       JSON_VALUE('{"a":"b"}', '$.a' RETURNING UNSIGNED) AS c3,
+       REPEAT(JSON_VALUE('{"a":"b"}', '$.a' RETURNING UNSIGNED), 10) AS c4;

@@ -1,0 +1,10 @@
+
+SELECT t1.rank_val 
+FROM (
+ SELECT b, 
+ @rank := IF(@prev_mod = b%10, @rank+1, 1) AS rank_val, 
+ @prev_mod := b%10 FROM t2
+ CROSS JOIN (SELECT @rank := 0, @prev_mod := NULL) AS vars
+ ORDER BY b
+) AS t1
+

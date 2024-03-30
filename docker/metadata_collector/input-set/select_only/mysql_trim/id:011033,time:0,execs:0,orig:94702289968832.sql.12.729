@@ -1,0 +1,1 @@
+SELECT t1.b FROM t2 JOIN t2 AS t2a ON t2a.b >= t1.b AND t2a.a >= t1.a JOIN t2 AS t2b ON t2b.b >= t1.b AND t2b.a >= t1.a JOIN t2 AS t2c ON t2c.b >= t1.b AND t2c.a >= t1.a WHERE t2a.b <= t1.b + 4 AND t2a.a <= t1.a + 4 GROUP BY t1.b HAVING COUNT(DISTINCT t2a.b) LIMIT 1

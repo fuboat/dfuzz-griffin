@@ -1,0 +1,12 @@
+
+SELECT JSON_VALUE('not json', '$.x') v1,
+       JSON_VALUE('not json', '$.x' RETURNING SIGNED NULL ON ERROR) v2,
+       JSON_VALUE('not json', '$.x' RETURNING UNSIGNED NULL ON ERROR) v3,
+       JSON_VALUE('not json', '$.x' RETURNING DATE NULL ON ERROR) v4,
+       JSON_VALUE('not json', '$.x' RETURNING TIME NULL ON ERROR) v5,
+       JSON_VALUE('not json', '$.x' RETURNING DATETIME NULL ON ERROR) v6,
+       JSON_VALUE('not json', '$.x' RETURNING DECIMAL NULL ON ERROR) v7,
+       JSON_VALUE('not json', '$.x' RETURNING JSON NULL ON ERROR) v8,
+       JSON_VALUE('not json', '$.x' RETURNING FLOAT NULL ON ERROR) v9,
+       JSON_VALUE('not json', '$.x' RETURNING DOUBLE NULL ON ERROR) v10,
+       JSON_VALUE('not json', '$.x' RETURNING YEAR NULL ON ERROR) v11;

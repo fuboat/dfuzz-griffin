@@ -1,0 +1,1 @@
+SELECT COUNT(*) FROM performance_schema.data_lock_waits JOIN performance_schema.data_locks r ON (r.engine_lock_id = requesting_engine_lock_id) JOIN performance_schema.data_locks b ON (b.engine_lock_id = blocking_engine_lock_id)

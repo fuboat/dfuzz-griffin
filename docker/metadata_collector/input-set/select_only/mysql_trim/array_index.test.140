@@ -1,0 +1,4 @@
+
+
+SELECT doc->'$.dateField' FROM t1 IGNORE KEY(dateArrayIndex) WHERE
+JSON_CONTAINS(doc->'$.dateField',JSON_QUOTE('2019-2-1'));

@@ -1,0 +1,6 @@
+
+
+
+
+SELECT HEX(code) FROM t1 WHERE
+(code < 0xD800 OR code >= 0xE000) AND HEX(CONVERT(code USING utf8mb4)) <> HEX(CONVERT(CONVERT(code USING gb18030) USING utf8mb4));

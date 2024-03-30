@@ -1,0 +1,9 @@
+
+
+
+SELECT JSON_VALUE('{"a":"b"}', '$.a' RETURNING DATE) AS c1,
+       REPEAT(JSON_VALUE('{"a":"b"}', '$.a' RETURNING DATE), 10) AS c2,
+       JSON_VALUE('{"a":"b"}', '$.a' RETURNING TIME) AS c3,
+       REPEAT(JSON_VALUE('{"a":"b"}', '$.a' RETURNING TIME), 10) AS c4,
+       JSON_VALUE('{"a":"b"}', '$.a' RETURNING DATETIME) AS c5,
+       REPEAT(JSON_VALUE('{"a":"b"}', '$.a' RETURNING DATETIME), 10) AS c6;

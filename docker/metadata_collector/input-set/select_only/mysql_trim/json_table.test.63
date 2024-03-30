@@ -1,0 +1,7 @@
+
+
+SELECT * FROM
+  JSON_TABLE ('["asdf","ghjk"]',
+              '$[*]' COLUMNS (col18 DECIMAL(4,3) PATH '$' 
+                              DEFAULT "3.14159" ON ERROR)
+              ) AS alias2;

@@ -1,5 +1,5 @@
 # syntax = docker/dockerfile:1.2
-FROM ubuntu:20.04 AS ubuntu_with_git
+FROM ubuntu:focal-20240123 AS ubuntu_with_git
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -54,10 +54,13 @@ RUN apt -y install maven
 RUN apt -y install vim
 RUN apt -y install libyaml-cpp-dev
 RUN apt -y install libjemalloc-dev
+RUN apt -y install python3-dev
+RUN apt -y install libboost-all-dev
 
 WORKDIR /root/
 RUN wget https://apt.llvm.org/llvm.sh
 RUN chmod +x llvm.sh
+RUN apt update
 RUN /root/llvm.sh 12
 
 COPY --from=aflpp_src /root/AFLplusplus /root/AFLplusplus

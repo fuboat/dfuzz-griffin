@@ -1,0 +1,9 @@
+
+SELECT JSON_VALUE('{}', '$.x' RETURNING SIGNED
+                              DEFAULT '9223372036854775807' ON EMPTY) AS a,
+       JSON_VALUE('{}', '$.x' RETURNING SIGNED
+                              DEFAULT 9223372036854775807 ON EMPTY) AS b,
+       JSON_VALUE('{}', '$.x' RETURNING SIGNED
+                              DEFAULT '-9223372036854775808' ON EMPTY) AS c,
+       JSON_VALUE('{}', '$.x' RETURNING SIGNED
+                              DEFAULT -9223372036854775808 ON EMPTY) AS d;

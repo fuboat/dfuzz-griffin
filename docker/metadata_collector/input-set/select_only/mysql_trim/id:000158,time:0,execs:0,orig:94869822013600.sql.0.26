@@ -1,0 +1,14 @@
+
+SELECT 
+    `oid`, 
+    CONCAT(`stxnamespace`, '.', `stxrelid`) AS `pg_catalog.regclass`, 
+    (SELECT `name` FROM `mysql`.`proc` p WHERE `p`.`db` = `pg_catalog.regnamespace` LIMIT 1) AS `nsp`,
+    `stxname`,
+    'd' IN (`stxkind`) AS `ndist_enabled`,
+    'f' IN (`stxkind`) AS `deps_enabled`, 
+    'm' IN (`stxkind`) AS `mcv_enabled`,
+    `stxstattarget`
+FROM `information_schema`.`statistics` 
+WHERE `table_name` = '25347'
+ORDER BY `nsp`, `stxname`;
+

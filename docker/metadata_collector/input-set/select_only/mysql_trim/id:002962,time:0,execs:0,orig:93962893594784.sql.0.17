@@ -1,0 +1,1 @@
+SELECT t1.* FROM (SELECT 1 col1, 2 col2, 3 col3 UNION SELECT 4, 5, 6) t1 LEFT JOIN (SELECT 4 col1, 5 col2, 6 col3) AS t2 ON t1.col1 = t2.col1 AND t1.col2 = t2.col2 AND t1.col3 = t2.col3 WHERE t2.col1 IS NULL

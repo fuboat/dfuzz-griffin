@@ -1,0 +1,7 @@
+
+
+
+SELECT JSON_VALUE('{"a":"b"}', '$.a' RETURNING FLOAT) AS c1,
+       REPEAT(JSON_VALUE('{"a":"b"}', '$.a' RETURNING FLOAT), 10) AS c2,
+       JSON_VALUE('{"a":"b"}', '$.a' RETURNING DOUBLE) AS c3,
+       REPEAT(JSON_VALUE('{"a":"b"}', '$.a' RETURNING DOUBLE), 10) AS c4;

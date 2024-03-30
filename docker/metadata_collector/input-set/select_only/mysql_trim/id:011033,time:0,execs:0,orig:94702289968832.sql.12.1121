@@ -1,0 +1,1 @@
+SELECT (SELECT COUNT(*) FROM t2_inner WHERE t2_inner.b % 2 = t2.b % 2 AND t2_inner.b % 10 <= t2.b % 10 - 1) / (SELECT COUNT(*) FROM t2_inner WHERE t2_inner.b % 2 = t2.b % 2)t2

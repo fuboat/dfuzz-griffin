@@ -1,0 +1,8 @@
+
+
+
+
+
+SELECT v
+FROM JSON_TABLE(JSON_OBJECT('foo', _binary'bar'), '$'
+     COLUMNS(v VARCHAR(255) PATH '$.foo')) tbl;

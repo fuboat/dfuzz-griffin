@@ -1,0 +1,1 @@
+SELECT `Skewed load`, counter_name, MIN(val - val), MAX(val - val) FROM (node_id, block_instance, counter_name) WHERE block_name = `DBSPJ` AND counter_name = `TABLE_SCANS_RECEIVED` GROUP BY counter_name HAVING MAX(cnt.val - old.val) - MIN(cnt.val - old.val)

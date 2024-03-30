@@ -1,0 +1,5 @@
+
+SELECT CASE WHEN SUBSTRING(replay_lsn, 3) <= X'14A5DC8' AND state = 'streaming' THEN 1 ELSE 0 END
+FROM replication_status
+WHERE application_name = 'tap_sub';
+

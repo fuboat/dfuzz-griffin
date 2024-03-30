@@ -1,0 +1,1 @@
+SELECT b, first_b_value FROM t2 JOIN (SELECT t2_1.b, SUBSTRING_INDEX(GROUP_CONCAT(t2_1.b ORDER BY t2_1.b % ','), ',', 1) <= t2.b GROUP BY t2_1.b % t2_1.a, t2_1.b) AS sub

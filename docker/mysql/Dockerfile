@@ -3,7 +3,7 @@
 # This docker file is to compile mysql with afl++
 
 FROM griffin_base AS mysql_src
-RUN git clone --depth 1 --branch mysql-8.1.0 \
+RUN git clone --depth 1 --branch mysql-8.3.0 \
     https://github.com/mysql/mysql-server.git                /root/mysql-server
 
 FROM griffin_base AS lego_mysql_baby
@@ -21,6 +21,7 @@ RUN apt -y install emacs
 RUN apt -y install fish
 RUN apt -y install libmysqlclient-dev
 RUN apt -y install locales
+RUN apt -y install g++-10
 
 RUN locale-gen en_US.UTF-8
 RUN dpkg-reconfigure locales
@@ -77,6 +78,11 @@ RUN make install DESTDIR=/root/bin_aflpp -j20
 FROM lego_mysql_baby AS griffin_mysql
 # COPY --from=lego_mysql_original_asan /root/bin_original_asan /root/bin_original_asan
 # COPY --from=lego_mysql_aflpp_asan    /root/bin_aflpp_asan    /root/bin_aflpp_asan
+RUN apt update
+RUN apt -y install cpulimit
+RUN apt -y install python3-pip
+RUN pip3 install sqlglot
+
 COPY --from=lego_mysql_aflpp    /root/bin_aflpp    /root/bin_aflpp
 
 RUN cp -r /root/bin_original/usr/local/mysql        /usr/local/mysql

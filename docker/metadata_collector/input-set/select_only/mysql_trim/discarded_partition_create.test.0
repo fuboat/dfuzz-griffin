@@ -1,0 +1,1 @@
+CREATE TABLE @current_server_version AS SELECT CASE WHEN @@version LIKE `5.7.30%` THEN '5730' WHEN @@version LIKE `8.0.20%` THEN '8020' ELSE 'none' END AS VERSION

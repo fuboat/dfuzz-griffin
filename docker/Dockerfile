@@ -16,6 +16,7 @@ COPY ./include               /workspace/source/include
 COPY ./src                   /workspace/source/src
 COPY ./extensions            /workspace/source/extensions
 COPY ./CMakeLists.txt        /workspace/source/CMakeLists.txt
+COPY ./scripts               /workspace/source/scripts
 
 FROM griffin_build_base AS griffin_build_static
 WORKDIR /workspace/bld_griffin
@@ -33,3 +34,4 @@ RUN make -j30
 FROM griffin_build_base AS griffin_build
 COPY --from=griffin_build_static  /workspace/bld_griffin/           /workspace/bld_griffin/
 COPY --from=griffin_build_dynamic /workspace/bld_griffin_dynamic/   /workspace/bld_griffin_dynamic/
+COPY --from=griffin_build_base    /workspace/source/scripts/        /workspace/source/scripts/

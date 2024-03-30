@@ -1,0 +1,1 @@
+SELECT id, CHAR_LENGTH(GROUP_CONCAT(body SEPARATOR ',')) l FROM (SELECT 'a' id, REPEAT('foo bar', 100) body UNION ALL SELECT 'a', REPEAT('bla bla', 100)) t1 GROUP BY id ORDER BY l DESC

@@ -3,7 +3,7 @@
 # This docker file is to compile mysql with afl++
 
 FROM griffin_base AS mariadb_src
-RUN git clone --depth 1 --branch mariadb-11.2.1 \
+RUN git clone --depth 1 \
     https://github.com/MariaDB/server.git                /root/mariadb
 
 FROM griffin_base AS griffin_mariadb_base
@@ -44,10 +44,10 @@ RUN locale-gen en_US.UTF-8
 RUN dpkg-reconfigure locales
 
 WORKDIR /root/
-COPY --from=griffin_mariadb_aflpp    /root/bld_aflpp    /root/bld_aflpp
-COPY --from=griffin_mariadb_aflpp    /root/bin_aflpp    /root/bin_aflpp
+# COPY --from=griffin_mariadb_aflpp    /root/bld_aflpp    /root/bld_aflpp
+# COPY --from=griffin_mariadb_aflpp    /root/bin_aflpp    /root/bin_aflpp
 
-RUN cp /root/bin_aflpp/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld
+# RUN cp /root/bin_aflpp/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld
 
 WORKDIR /root/
 

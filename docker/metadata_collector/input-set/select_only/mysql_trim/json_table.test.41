@@ -1,0 +1,10 @@
+
+
+
+
+
+
+SELECT je,o FROM JSON_TABLE('{"a":"1"}',
+                            '$' COLUMNS (o FOR ORDINALITY,
+                                         je BIGINT EXISTS PATH '$.a')) AS jt
+GROUP BY je;

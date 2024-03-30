@@ -1,0 +1,7 @@
+
+SELECT 
+  CAST(JSON_EXTRACT(
+    '{"first"."  second  "."   third   "."' || REPEAT('x',66) || '"}',
+    '$.*'
+  ) AS CHAR(1000) ARRAY) AS name_array;
+

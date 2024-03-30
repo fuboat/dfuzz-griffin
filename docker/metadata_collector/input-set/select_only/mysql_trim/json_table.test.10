@@ -1,0 +1,21 @@
+
+
+select * from   json_table(
+  '[
+    {"a":"3", "n": ["b","a","c"]},
+    {"a":2, "n": [1,2]},
+    {"b":1, "n": ["zzz"]},
+    {"a":0, "n": [0.1, 0.02]}
+    ]',
+  '$[*]' columns (
+    id for ordinality,
+    jpath varchar(100) path '$.a',
+    jexst int exists path '$.b',
+    nested path '$.n[*]' columns (
+      id_n1 for ordinality,
+      jpath_n1 varchar(50) path '$') ,
+    nested path '$.n[*]' columns (
+      id_n2 for ordinality,
+      jpath_n2 varchar(50) path '$')
+    )
+  ) as tt;
