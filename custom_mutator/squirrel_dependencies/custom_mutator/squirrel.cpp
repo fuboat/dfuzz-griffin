@@ -452,6 +452,12 @@ extern "C" size_t afl_custom_fuzz(MutatorPlusPlus *data, uint8_t *buf, size_t bu
     }
 
     data->cur_testcase = std::move(new_testcase);
+
+    /* Fix for MySQL and MariaDB: CAST (...) -> CAST(...) // remove the space. */
+    // use the boost library.
+
+    data->cur_testcase = SquirrelAdaptor::replaceAllSubstrings(data->cur_testcase, "CAST (", "CAST(");
+
     *out_buf = (uint8_t *) data->cur_testcase.data();
 
     lexyacc_delete();

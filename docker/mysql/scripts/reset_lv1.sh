@@ -1,4 +1,6 @@
 #!/bin/bash
+# Delete other instances of the reset script.
+[ -f /tmp/my_script.lock ] && kill -9 $(cat /tmp/my_script.lock) 2>/dev/null; echo $$ > /tmp/my_script.lock
 
 port_to_use="$1"
 exe_orig="$2"

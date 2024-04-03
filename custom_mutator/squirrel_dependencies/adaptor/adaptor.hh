@@ -41,4 +41,6 @@ int getDataTypeIdByName(std::string const & name);
 std::string getTypeNameById(int id);
 std::string getDataTypeNameById(int id);
 
+/* String operation. */
+std::string replaceAllSubstrings(std::string str, const std::string& from, const std::string& to);
 }  // namespace SquirrelAdaptor
