@@ -26,8 +26,8 @@ rm -rf "$data_dir"
 rm -rf "$data_dir"/*
 rm -rf "$data_dir"/.*
 mkdir -p "$data_dir"
-umount "$data_dir"
-mount -t tmpfs -o size=2G tmpfs "$data_dir"
+# umount "$data_dir"
+# mount -t tmpfs -o size=2G tmpfs "$data_dir"
 
 mkdir -p "$(dirname "$exe_path")"
 ln -sf "$exe_orig" "$exe_path"
