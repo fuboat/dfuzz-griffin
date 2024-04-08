@@ -10,7 +10,8 @@ set -x
 
 git submodule init
 git submodule update
-./docker/common/build_base_image.sh
+(cd custom_mutator/squirrel_dependencies/squirrel_original/squirrel/; git submodule init; git submodule update;)
+./docker/common/build_base_image.sh || true
 DOCKER_BUILDKIT=1 docker build $GRIFFIN_DOCKER_PARAMS --target=griffin_build -t griffin_build -f ./docker/Dockerfile ./
 cd ./docker/common/
 # docker run --rm griffin_build tar -c -C /workspace/ bld_griffin         | tar x
