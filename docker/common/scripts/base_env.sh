@@ -19,3 +19,5 @@ mkdir -m 777 -p "$(dirname "$GRIFFIN_OUTPUT_PATH")"
 ln -sf /workspace/configs/odbc.ini /root/.odbc.ini
 touch $GRIFFIN_LOG_PATH
 chmod 777 $GRIFFIN_LOG_PATH
+
+export ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:malloc_context_size=0:symbolize=0:allocator_may_return_null=1:detect_odr_violation=0:handle_segv=0:handle_sigbus=0:handle_abort=0:handle_sigfpe=0:handle_sigill=0

@@ -3,7 +3,7 @@
 # This docker file is to compile postgres with afl++
 
 FROM griffin_base AS postgres_src
-RUN git clone --depth 1 --branch REL_15_4    \
+RUN git clone --depth 1 --branch REL_16_2    \
     https://github.com/postgres/postgres.git                 /root/postgres
 
 FROM griffin_base AS griffin_postgres_base
@@ -29,7 +29,7 @@ RUN sed "s/nm -A -u \$< 2>\/dev\/null | grep -v __cxa_atexit | grep exit/(( 0 !=
 WORKDIR /root/bld_original
 RUN CC=clang-12 \
     CXX=clang++-12 \
-    /root/postgres/configure --without-readline
+    /root/postgres/configure --without-readline --without-icu
 RUN make -j20
 RUN make install DESTDIR=/root/bin_original -j20
 RUN make install -j20
@@ -40,7 +40,7 @@ RUN CC=clang-12 CXX=clang++-12 \
                          CFLAGS="-fsanitize=address" \
                          CXXFLAGS="-fsanitize=address" \
                          LDFLAGS="-fsanitize=address" \
-                         /root/postgres/configure --without-readline
+                         /root/postgres/configure --without-readline --without-icu
 RUN ASAN_OPTIONS=detect_leaks=0 make -j20
 RUN make install DESTDIR=/root/bin_original_asan -j20
 
@@ -49,7 +49,7 @@ WORKDIR /root/bld_aflpp_asan
 RUN AFL_USE_ASAN=1 \
     CC=/root/AFLplusplus/afl-clang-fast \
     CXX=/root/AFLplusplus/afl-clang-fast++ \
-    /root/postgres/configure --without-readline
+    /root/postgres/configure --without-readline --without-icu
 RUN AFL_USE_ASAN=1 ASAN_OPTIONS=detect_leaks=0 make -j20
 RUN AFL_USE_ASAN=1 make install DESTDIR=/root/bin_aflpp_asan -j20
 
@@ -58,7 +58,7 @@ WORKDIR /root/bld_aflppgcc_asan
 RUN AFL_USE_ASAN=1 \
     CC=/root/AFLplusplus/afl-gcc-fast \
     CXX=/root/AFLplusplus/afl-g++-fast \
-    /root/postgres/configure --without-readline
+    /root/postgres/configure --without-readline --without-icu
 RUN AFL_USE_ASAN=1 ASAN_OPTIONS=detect_leaks=0 make -j20
 RUN AFL_USE_ASAN=1 make install DESTDIR=/root/bin_aflppgcc_asan -j20
 
