@@ -1,0 +1,42 @@
+
+[JustAComment.metadataQueries]
+Description=Just comment... 
+getAllTable=
+SELECT table_name as name, 'TABLE' as type, '' as parentname
+FROM information_schema.tables
+WHERE UPPER(table_schema) = 'TTT'
+
+getAllColumn=
+SELECT column_name as name, data_type as type, table_name as parentname
+FROM information_schema.columns
+WHERE UPPER(table_schema) = 'TTT'
+
+getAllTrigger=
+SELECT trigger_name as name, 'TRIGGER' as type, '' as parentname
+FROM information_schema.triggers
+WHERE UPPER(trigger_schema) = 'TTT'
+ORDER BY event_object_table, event_manipulation
+
+getAllIndexes=
+SELECT indexname as name, 'INDEX' as type, '' as parentname
+FROM pg_indexes
+WHERE tablename NOT LIKE 'pg%' AND UPPER(schemaname) = 'TTT'
+
+getAllFunctions=
+SELECT max(routine_name) AS name, concat('FUNC', string_agg(data_type, 'FUNC' order by ordinal_position)) AS type, '' AS parentname
+FROM (SELECT routines.routine_name, routines.specific_name, parameters.data_type, parameters.ordinal_position 
+  FROM (SELECT * FROM information_schema.routines WHERE UPPER(routines.specific_schema)='TTT') AS routines
+  LEFT JOIN (SELECT * FROM information_schema.parameters WHERE UPPER(parameters.specific_schema)='TTT') AS parameters
+  ON routines.specific_name=parameters.specific_name) AS routines GROUP BY specific_name
+
+getAllViews=
+SELECT viewname as name, 'VIEW' as type, '' as parentname from pg_catalog.pg_views
+where UPPER(schemaname) = 'TTT';
+
+getAllTypes=
+SELECT      t.typname as name, 'TYPE' as type, '' as parentname 
+FROM        pg_type t 
+LEFT JOIN   pg_catalog.pg_namespace n ON n.oid = t.typnamespace
+WHERE       (t.typrelid = 0 OR (SELECT c.relkind = 'c' FROM pg_catalog.pg_class c WHERE c.oid = t.typrelid)) 
+AND     NOT EXISTS(SELECT 1 FROM pg_catalog.pg_type el WHERE el.oid = t.typelem AND el.typarray = t.oid) 
+AND     UPPER(n.nspname) = 'TTT';

@@ -1,0 +1,30 @@
+CREATE TABLE v0 ( v1 INTEGER );
+ SELECT 1 IS NOT NULL FROM v0 ORDER BY AVG ( max ( 286 ) ) OVER ( ORDER BY 111 NULLS FIRST ) NULLS LAST ; 
+ SELECT DISTINCT * FROM v0 AS cor0 WHERE ( 2 ) IN ( v1 / - v1 , v1 ) ;  
+/*
+[force_exit_all] #0 0x7f7ab2d92dae (is_column_unique+0x3e)
+[force_exit_all] #1 0x7f7ab2e7caa0 (bind_col_exp+0x60)
+[force_exit_all] #2 0x7f7ab2e7bfb6 (rel_base_bind_column+0x196)
+[force_exit_all] #3 0x7f7ab2e6c64b (rel_bind_column+0x19b)
+[force_exit_all] #4 0x7f7ab2e1fc7d (rel_column_ref+0xcd)
+[force_exit_all] #5 0x7f7ab2e2633f (rel_value_exp2+0x41f)
+[force_exit_all] #6 0x7f7ab2e1a1fc (rel_value_exp+0xdc)
+[force_exit_all] #7 0x7f7ab2e26c32 (rel_value_exp2+0xd12)
+[force_exit_all] #8 0x7f7ab2e1a1fc (rel_value_exp+0xdc)
+[force_exit_all] #9 0x7f7ab2e1d6a8 (rel_in_value_exp+0x2a8)
+[force_exit_all] #10 0x7f7ab2e21c8e (rel_logical_exp+0x1be)
+[force_exit_all] #11 0x7f7ab2e34203 (rel_select_exp+0x113)
+[force_exit_all] #12 0x7f7ab2e2bc20 (rel_subquery+0x5f0)
+[force_exit_all] #13 0x7f7ab2e2bee3 (rel_selects+0x233)
+[force_exit_all] #14 0x7f7ab2e12d72 (rel_semantic+0x442)
+[force_exit_all] #15 0x7f7ab2c07cf3 (sql_symbol2relation+0x93)
+[force_exit_all] #16 0x7f7ab2c34b84 (SQLparser+0x624)
+[force_exit_all] #17 0x7f7ab2c33cbc (SQLengine_+0xa5c)
+[force_exit_all] #18 0x7f7ab2c314fe (SQLengine+0x3e)
+[force_exit_all] #19 0x7f7ab31af2cf (runScenario+0x6f)
+[force_exit_all] #20 0x7f7ab31b04de (MSscheduleClient+0xb6e)
+[force_exit_all] #21 0x7f7ab32e7182 (doChallenge+0x132)
+[force_exit_all] #22 0x7f7ab40108a7 (thread_starter+0xc7)
+[force_exit_all] #23 0x7f7ab2b2b609 (start_thread+0xd9)
+[force_exit_all] #24 0x7f7ab2a4e133 (clone+0x43)
+*/

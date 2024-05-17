@@ -1,0 +1,1 @@
+SELECT ST_GEOMFROMGEOJSON ( '{"type":"Point", 20]}' , REVERSE ( NULL ) , -1 ) ;

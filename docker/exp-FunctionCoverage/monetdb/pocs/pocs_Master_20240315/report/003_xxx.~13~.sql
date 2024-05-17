@@ -1,0 +1,21 @@
+SELECT * FROM ( WITH x AS ( SELECT 1 x ) SELECT 1 , ( SELECT x FROM x ) FROM ( x NATURAL JOIN x ) WHERE x ) y
+/*
+[force_exit_all] #0 0x7f18e0e2de12 (__nss_database_lookup+0x20792)
+[force_exit_all] #1 0x7f18e11dd2dd (exp_equal+0xbd)
+[force_exit_all] #2 0x7f18e111c76a (list_distinct+0x11a)
+[force_exit_all] #3 0x7f18e11e655e (check_distinct_exp_names+0x9e)
+[force_exit_all] #4 0x7f18e11b180d (rel_select_exp+0xafd)
+[force_exit_all] #5 0x7f18e11a8820 (rel_subquery+0x5f0)
+[force_exit_all] #6 0x7f18e11a8ae3 (rel_selects+0x233)
+[force_exit_all] #7 0x7f18e1192382 (rel_semantic+0x442)
+[force_exit_all] #8 0x7f18e0f85db3 (sql_symbol2relation+0x93)
+[force_exit_all] #9 0x7f18e0fb2a82 (SQLparser+0x802)
+[force_exit_all] #10 0x7f18e0fb1a0a (SQLengine_+0xa5a)
+[force_exit_all] #11 0x7f18e0faf1fe (SQLengine+0x3e)
+[force_exit_all] #12 0x7f18e1533b2f (runScenario+0x6f)
+[force_exit_all] #13 0x7f18e1534cfe (MSscheduleClient+0xb6e)
+[force_exit_all] #14 0x7f18e16786c2 (doChallenge+0x132)
+[force_exit_all] #15 0x7f18e2495b38 (thread_starter+0x318)
+[force_exit_all] #16 0x7f18e0ea6609 (start_thread+0xd9)
+[force_exit_all] #17 0x7f18e0dc9353 (clone+0x43)
+*/

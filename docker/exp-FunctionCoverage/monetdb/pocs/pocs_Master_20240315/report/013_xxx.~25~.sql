@@ -1,0 +1,21 @@
+SELECT NTILE ( 1.000000 ) OVER ( ORDER BY x LIKE x ) FROM ( SELECT 'x' x UNION SELECT 10 x ) v
+/*
+[force_exit_all] #0 0x7fa5dc469972 (rel_get_statistics_+0x1022)
+[force_exit_all] #1 0x7fa5dc43ede7 (rel_visitor_bottomup+0x3e7)
+[force_exit_all] #2 0x7fa5dc43ecd7 (rel_visitor_bottomup+0x2d7)
+[force_exit_all] #3 0x7fa5dc43ecd7 (rel_visitor_bottomup+0x2d7)
+[force_exit_all] #4 0x7fa5dc43ecd7 (rel_visitor_bottomup+0x2d7)
+[force_exit_all] #5 0x7fa5dc4687bf (rel_get_statistics+0x5f)
+[force_exit_all] #6 0x7fa5dc465235 (rel_optimizer+0x935)
+[force_exit_all] #7 0x7fa5dc3c74a7 (sql_processrelation+0xc7)
+[force_exit_all] #8 0x7fa5dc1cfedb (sql_symbol2relation+0x1bb)
+[force_exit_all] #9 0x7fa5dc1fca82 (SQLparser+0x802)
+[force_exit_all] #10 0x7fa5dc1fba0a (SQLengine_+0xa5a)
+[force_exit_all] #11 0x7fa5dc1f91fe (SQLengine+0x3e)
+[force_exit_all] #12 0x7fa5dc77db2f (runScenario+0x6f)
+[force_exit_all] #13 0x7fa5dc77ecfe (MSscheduleClient+0xb6e)
+[force_exit_all] #14 0x7fa5dc8c26c2 (doChallenge+0x132)
+[force_exit_all] #15 0x7fa5dd6dfb38 (thread_starter+0x318)
+[force_exit_all] #16 0x7fa5dc0f0609 (start_thread+0xd9)
+[force_exit_all] #17 0x7fa5dc013353 (clone+0x43)
+*/

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 docker container rm monetdb_test-release -f
-docker run -e MDB_DB_ADMIN_PASS=monetdb --name monetdb_test-release -itd monetdb/monetdb:Dec2023
+docker run -e MDB_DB_ADMIN_PASS=monetdb --name monetdb_test-release -itd monetdb/monetdb:Dec2023-SP2
 docker exec monetdb_test-release bash -c 'echo -n -e "user=monetdb\npassword=monetdb\n" > /root/.monetdb'
 while ! echo "SELECT 1;" | docker exec -i monetdb_test-release mclient monetdb; do
     echo "Waiting the server starting..."

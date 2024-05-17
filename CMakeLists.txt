@@ -161,7 +161,7 @@ add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/autodriver_odbc_v5_aflpp
         -lsqlsim
         -Wl,-rpath,/workspace/bld_griffin_dynamic
         -Wl,-rpath,${CMAKE_BINARY_DIR}
-     
+    
     COMMENT "Building afl-clang-fast++ executable autodriver_odbc_v5_aflpp"
 )
 

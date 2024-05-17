@@ -41,6 +41,8 @@ sudo -E -u postgres /root/bin_original/usr/local/pgsql/bin/initdb -D "$data_dir"
 ln -sf "$exe_orig" "$exe_path"
 sed -i 's/#statement_timeout = 0/statement_timeout = 1000/'            "$data_dir"/postgresql.conf
 sed -i 's/#log_error_verbosity = default/log_error_verbosity = terse/' "$data_dir"/postgresql.conf
+sed -i "s/#listen_addresses = 'localhost'/listen_addresses = '*'/"       "$data_dir"/postgresql.conf
+echo "host    all             all             0.0.0.0/0               trust" >> "$data_dir"/pg_hba.conf
 echo "create database x;" | sudo -E -u postgres "$exe_path" --single -D "$data_dir"
 sudo -E -u postgres setsid /workspace/binaries/attaching_all_child "$exe_path" -D "$data_dir" -p "$port_to_use" > /dev/null &
 

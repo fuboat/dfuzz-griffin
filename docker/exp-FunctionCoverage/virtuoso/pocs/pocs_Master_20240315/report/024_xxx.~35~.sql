@@ -1,0 +1,23 @@
+SELECT x FROM ( SELECT CAST ( '+0.0' AS DOUBLE PRECISION ) x ) x ORDER BY ( CASE WHEN ST_Intersects ( 10 ) THEN x END );
+/*
+[force_exit_all] #0 0x6e9cf3 (sqlo_place_dfe_after+0x283)
+[force_exit_all] #1 0x6ed10b (sqlo_place_exp+0x211b)
+[force_exit_all] #2 0x6ebef2 (sqlo_place_exp+0xf02)
+[force_exit_all] #3 0x7916e3 (sqlo_fun_ref_epilogue+0x14d3)
+[force_exit_all] #4 0x710abd (sqlo_layout_1+0xdad)
+[force_exit_all] #5 0x7101f7 (sqlo_layout_1+0x4e7)
+[force_exit_all] #6 0x6f10eb (sqlo_layout+0x5fb)
+[force_exit_all] #7 0x714955 (sqlo_top_2+0x335)
+[force_exit_all] #8 0x7142b5 (sqlo_top_1+0x135)
+[force_exit_all] #9 0x716066 (sqlo_top_select+0x156)
+[force_exit_all] #10 0x6bf21b (sql_stmt_comp+0x8bb)
+[force_exit_all] #11 0x6c20b2 (sql_compile_1+0x1a62)
+[force_exit_all] #12 0x7d5b40 (stmt_set_query+0x340)
+[force_exit_all] #13 0x7d7a32 (sf_sql_execute+0x922)
+[force_exit_all] #14 0x7d8dbe (sf_sql_execute_w+0x17e)
+[force_exit_all] #15 0x7e1a7d (sf_sql_execute_wrapper+0x3d)
+[force_exit_all] #16 0xe2a11c (future_wrapper+0x3fc)
+[force_exit_all] #17 0xe31a1e (_thread_boot+0x11e)
+[force_exit_all] #18 0x7f07815b4609 (start_thread+0xd9)
+[force_exit_all] #19 0x7f0781384353 (clone+0x43)
+*/

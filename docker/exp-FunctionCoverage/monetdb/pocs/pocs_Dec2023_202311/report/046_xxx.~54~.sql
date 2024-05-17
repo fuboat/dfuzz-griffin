@@ -1,0 +1,28 @@
+CREATE TABLE v0 ( v3 INTEGER , v2 INTEGER , v1 INTEGER );
+ UPDATE v0 SET v3 = ( SELECT NULL WHERE v1 = ( SELECT v1 <= max ( 10 ) ) GROUP BY v2 HAVING v1 < 28 );
+/*
+[force_exit_all] #0 0x7f10f9085bf2 (__nss_database_lookup+0x20792)
+[force_exit_all] #1 0x7f10f9439a45 (exps_bind_column+0x575)
+[force_exit_all] #2 0x7f10f9436576 (rel_find_exp_and_corresponding_rel_+0x536)
+[force_exit_all] #3 0x7f10f9436299 (rel_find_exp_and_corresponding_rel_+0x259)
+[force_exit_all] #4 0x7f10f9435853 (rel_find_exp_and_corresponding_rel+0x53)
+[force_exit_all] #5 0x7f10f9436617 (rel_find_exp+0x37)
+[force_exit_all] #6 0x7f10f943e173 (project_unsafe+0x103)
+[force_exit_all] #7 0x7f10f9492c95 (rel_merge_projects_+0xc5)
+[force_exit_all] #8 0x7f10f9449c97 (rel_visitor_bottomup+0x3e7)
+[force_exit_all] #9 0x7f10f9449b87 (rel_visitor_bottomup+0x2d7)
+[force_exit_all] #10 0x7f10f9449b28 (rel_visitor_bottomup+0x278)
+[force_exit_all] #11 0x7f10f94901bb (rel_merge_projects+0x3b)
+[force_exit_all] #12 0x7f10f946d2da (rel_optimizer+0x75a)
+[force_exit_all] #13 0x7f10f93d0f22 (sql_processrelation+0x82)
+[force_exit_all] #14 0x7f10f91dae1b (sql_symbol2relation+0x1bb)
+[force_exit_all] #15 0x7f10f9207b84 (SQLparser+0x624)
+[force_exit_all] #16 0x7f10f9206cbc (SQLengine_+0xa5c)
+[force_exit_all] #17 0x7f10f92044fe (SQLengine+0x3e)
+[force_exit_all] #18 0x7f10f97822cf (runScenario+0x6f)
+[force_exit_all] #19 0x7f10f97834de (MSscheduleClient+0xb6e)
+[force_exit_all] #20 0x7f10f98ba182 (doChallenge+0x132)
+[force_exit_all] #21 0x7f10fa5e38a7 (thread_starter+0xc7)
+[force_exit_all] #22 0x7f10f90fe609 (start_thread+0xd9)
+[force_exit_all] #23 0x7f10f9021133 (clone+0x43)
+*/

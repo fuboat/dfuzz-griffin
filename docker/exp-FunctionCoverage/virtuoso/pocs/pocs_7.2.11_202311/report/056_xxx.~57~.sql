@@ -1,0 +1,10 @@
+CREATE TABLE v0 ( v1 NUMERIC PRIMARY KEY ) ;
+
+ INSERT INTO v0 ( v1 ) VALUES ( 1469426.000000 ) ;
+
+ UPDATE v0 SET v1 = CASE WHEN v1 = 22 THEN v1 + ( SELECT * FROM v0 WHERE 'x' AND 'x' OR 'x' AND NULL IS NULL ) ELSE ( CASE WHEN v1 = 47 THEN 16 ELSE -128 END ) END ;
+
+ INSERT INTO v0 ( v1 ) SELECT * FROM v0 WHERE v1 = v1 / CASE WHEN ( SELECT 0 - v1 FROM v0 ORDER BY 63 + -1 + v1 ) = 67 THEN v1 + -128 END ;
+/*
+[force_exit_all] #0 0x0 -- no symbol name found
+*/
