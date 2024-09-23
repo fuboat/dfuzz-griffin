@@ -27,6 +27,7 @@ RUN CC=clang-12 CXX=clang++-12 CFLAGS="-O2 -m64 -g" /root/virtuoso/configure --w
 RUN make -j20
 
 FROM griffin_virtuoso_base AS griffin_virtuoso_aflpp
+
 WORKDIR /root/virtuoso
 RUN CFLAGS="-O2 -m64 -g" \
 CC=/root/AFLplusplus/afl-clang-fast \

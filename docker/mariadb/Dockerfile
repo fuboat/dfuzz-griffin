@@ -3,12 +3,13 @@
 # This docker file is to compile mysql with afl++
 
 FROM griffin_base AS mariadb_src
-RUN git clone --depth 1  \
+RUN git clone --depth 1 --branch mariadb-11.3.2 \
     https://github.com/MariaDB/server.git                /root/mariadb
 
 FROM griffin_base AS griffin_mariadb_base
 
 COPY --from=mariadb_src /root/mariadb /root/mariadb
+RUN apt update
 RUN apt -y install gnutls-dev
 RUN apt -y install bison
 RUN apt -y install flex
@@ -21,14 +22,14 @@ FROM griffin_mariadb_base AS griffin_mariadb_original
 WORKDIR /root/bld_original
 RUN CC=clang-12 \
     CXX=clang++-12 \
-    cmake ../mariadb
+    cmake ../mariadb -DCONNECT_WITH_JDBC=OFF
 RUN make install DESTDIR=/root/bin_original -j20
 
 FROM griffin_mariadb_base AS griffin_mariadb_aflpp
 
 WORKDIR /root/bld_aflpp
 RUN CC=/root/AFLplusplus/afl-clang-fast CXX=/root/AFLplusplus/afl-clang-fast++ \
-    cmake ../mariadb
+    cmake ../mariadb -DCONNECT_WITH_JDBC=OFF
 RUN make -j20
 RUN make install DESTDIR=/root/bin_aflpp -j20
 

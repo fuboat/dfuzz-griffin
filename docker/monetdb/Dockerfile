@@ -3,9 +3,9 @@
 # This docker file is to compile monetdb with afl++
 
 FROM griffin_base AS monetdb_src
-RUN git clone https://github.com/MonetDB/MonetDB.git /root/monetdb --depth 1
-#WORKDIR /root/monetdb
-#RUN git checkout 5447912b1482d01b423e6a6c5d6786386f420aaa
+RUN git clone https://github.com/MonetDB/MonetDB.git /root/monetdb
+WORKDIR /root/monetdb
+RUN git checkout tags/Jun2023_SP2_release
 
 FROM griffin_base AS griffin_monetdb_base
 

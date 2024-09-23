@@ -3,7 +3,7 @@
 # This docker file is to compile postgres with afl++
 
 FROM griffin_base AS postgres_src
-RUN git clone --depth 1 --branch REL_16_2    \
+RUN git clone --depth 1 --branch REL_16_1    \
     https://github.com/postgres/postgres.git                 /root/postgres
 
 FROM griffin_base AS griffin_postgres_base

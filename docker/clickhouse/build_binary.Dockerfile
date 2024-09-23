@@ -66,7 +66,7 @@ WORKDIR /root/clickhouse
 ## Choose the version that we want to test                       #
 ##################################################################
 
-RUN git checkout tags/v23.7.4.5-stable
+RUN git checkout tags/v23.6.2.18-stable
 RUN git submodule update --init
 
 WORKDIR /root/clickhouse
