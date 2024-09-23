@@ -95,7 +95,7 @@ COPY binaries       /workspace/binaries
 COPY libraries      /workspace/libraries
 COPY scripts        /workspace/scripts
 COPY configs        /workspace/configs
-ADD  seeds/seed_REL_15_1.tar.gz /workspace/seeds
+# ADD  seeds/seed_REL_15_1.tar.gz /workspace/seeds
 
 COPY --from=griffin_base_ex     /workspace      /workspace
 
