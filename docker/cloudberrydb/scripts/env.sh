@@ -5,6 +5,8 @@ cd /home/postgres/cloudberrydb
 source /usr/local/cloudberrydb/greenplum_path.sh
 make create-demo-cluster
 
+su - postgres
+
 killall -9 postgres
 rm -rf /tmp/.s.PGSQL.7000.lock
 cd /home/postgres/cloudberrydb/gpAux/gpdemo/datadirs/qddir/demoDataDir-1

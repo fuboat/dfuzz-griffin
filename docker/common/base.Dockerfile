@@ -15,9 +15,6 @@ FROM ubuntu_with_git AS griffin_base
 RUN apt   update
 RUN apt -y install clang
 RUN apt -y install make
-RUN apt -y install libboost-serialization-dev
-RUN apt -y install libboost-regex-dev
-RUN apt -y install libboost-program-options-dev
 RUN apt -y install g++
 RUN apt -y install wget
 RUN apt -y install lsb-release software-properties-common
@@ -55,7 +52,9 @@ RUN apt -y install vim
 RUN apt -y install libyaml-cpp-dev
 RUN apt -y install libjemalloc-dev
 RUN apt -y install python3-dev
-RUN apt -y install libboost-all-dev
+RUN add-apt-repository ppa:mhier/libboost-latest
+RUN apt update
+RUN apt -y install libboost1.81-all-dev
 
 WORKDIR /root/
 RUN wget https://apt.llvm.org/llvm.sh

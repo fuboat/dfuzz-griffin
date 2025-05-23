@@ -66,7 +66,7 @@ FROM griffin_postgres_base AS griffin_postgres
 
 COPY --from=griffin_postgres_original_asan /root/bin_original_asan /root/bin_original_asan
 COPY --from=griffin_postgres_aflpp_asan    /root/bin_aflpp_asan    /root/bin_aflpp_asan_full
-COPY --from=griffin_postgres_aflppgcc_asan /root/bin_aflppgcc_asan /root/bin_aflppgcc_asan
+# COPY --from=griffin_postgres_aflppgcc_asan /root/bin_aflppgcc_asan /root/bin_aflppgcc_asan
 RUN cp /root/bin_original_asan                                /root/bin_aflpp_asan -r
 RUN cp /root/bin_aflpp_asan_full/usr/local/pgsql/bin/postgres /root/bin_aflpp_asan/usr/local/pgsql/bin/postgres
 RUN ln -s /usr/local/pgsql/lib/libpq.so /usr/local/lib/libpq.so

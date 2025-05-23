@@ -1,55 +1,42 @@
-# FROM centos:7 AS dm_build
+# syntax = docker/dockerfile:1.2
 
-# COPY binaries/dm8_20230418_x86_rh6_64.zip /root/
+# please run ./docker/common/build_base_image.sh at first.
 
-# WORKDIR /root/
-# RUN yum -y install unzip
-# RUN yum -y install epel-release
-# RUN yum -y install p7zip p7zip-plugins
-# RUN unzip dm8_20230418_x86_rh6_64.zip
-# RUN 7z x ./dm8_20230418_x86_rh6_64.iso -o./dm
+FROM griffin_base AS griffin_build_base
 
-# WORKDIR /root/dm 
-# RUN chmod u+x ./DMInstall.bin
-# RUN useradd dmdba
+RUN apt update
+RUN apt -y install libyaml-cpp-dev
 
-# RUN yum -y install expect
-# RUN yum -y install openssl-devel
-# COPY scripts/install_dm.expect /root/dm/install_dm.expect
-# RUN chmod u+x ./install_dm.expect
+RUN cp /usr/include/postgresql/* /usr/include/ -r
 
-# RUN ./install_dm.expect
-# RUN yum -y install sudo
+COPY ./aflpp_dependencies    /workspace/source/aflpp_dependencies
+COPY ./autodriver_odbc       /workspace/source/autodriver_odbc
+COPY ./custom_mutator        /workspace/source/custom_mutator
+COPY ./include               /workspace/source/include
+COPY ./src                   /workspace/source/src
+COPY ./extensions            /workspace/source/extensions
+COPY ./CMakeLists.txt        /workspace/source/CMakeLists.txt
+COPY ./scripts               /workspace/source/scripts
 
-FROM griffin_base AS griffin_dameng
-# COPY --from=dm_build / /dm_root
+WORKDIR /workspace/source/custom_mutator/extra/jemalloc/
+RUN ./autogen.sh
 
-COPY binaries/DMInstall.bin     /root/
+# find /usr/include/boost/ -type f -name alt_sstream_impl.hpp -exec sed -i 's/newptr = alloc_.allocate(new_size, is_allocated_? oldptr : 0);/newptr = alloc_.allocate(new_size);/' {} +
 
-RUN apt -y install expect
+FROM griffin_build_base AS griffin_build_static
+WORKDIR /workspace/bld_griffin
+RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source
+# RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 LDFLAGS="-ljemalloc" cmake ../source -DGRIFFIN_LDFLAGS="-ljemalloc"
+# RUN CFLAGS="-O0 -g" CXXFLAGS="-O0 -g" cmake ../source
+RUN make -j30
 
-COPY scripts/install_dm.expect  /root/install_dm.expect
+FROM griffin_build_base AS griffin_build_dynamic
+WORKDIR /workspace/bld_griffin_dynamic
+RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source -DBUILD_SHARED_LIBS=ON
+# RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 LDFLAGS="-ljemalloc" cmake ../source -DGRIFFIN_LDFLAGS="-ljemalloc" -DBUILD_SHARED_LIBS=ON
+RUN make -j30
 
-WORKDIR /root/
-RUN chmod u+x ./install_dm.expect
-RUN useradd dmdba
-RUN ./install_dm.expect
-
-COPY configs                    /workspace/configs
-COPY libraries                  /workspace/libraries
-COPY scripts                    /workspace/scripts
-
-COPY --from=griffin_base_ex     /workspace          /workspace
-COPY --from=griffin_build       /workspace/source   /workspace/source
-
-ENV GRIFFIN_CONTAINER=1
-
-# 为了便于打包，默认设置如下的参数：
-
-ENV SQLSIM_AFLPP_NEW_COV_SEED_ONLY_FAKE=1
-ENV AFL_CUSTOM_MUTATOR_LIBRARY=/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so
-ENV SQLSIM_AFLPP_DISABLE_DRY_RUN=1
-ENV SQLSIM_AFLPP_DISABLE_SYNC_BITMAP=1
-ENV SQLSIM_FUZZ_DSN_TARGET=dsnForFuzzerSelectOnly
-
-COPY seeds      /workspace/seeds
+FROM griffin_build_base AS griffin_build
+COPY --from=griffin_build_static  /workspace/bld_griffin/           /workspace/bld_griffin/
+COPY --from=griffin_build_dynamic /workspace/bld_griffin_dynamic/   /workspace/bld_griffin_dynamic/
+COPY --from=griffin_build_base    /workspace/source/scripts/        /workspace/source/scripts/

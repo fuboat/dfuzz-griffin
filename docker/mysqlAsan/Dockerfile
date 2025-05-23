@@ -52,7 +52,7 @@ RUN make install DESTDIR=/root/bin_original_asan -j20
 FROM lego_mysql_baby AS lego_mysql_aflpp_asan
 WORKDIR /root/bld_aflpp_asan
 RUN CC=/root/AFLplusplus/afl-clang-fast CXX=/root/AFLplusplus/afl-clang-fast++ \
-    CPPFLAGS="-Wno-error=inconsistent-missing-override" \
+    CPPFLAGS="-Wno-error=inconsistent-missing-override -fsanitizer=address" \
     cmake ../mysql-server -DWITH_BOOST=../boost -DWITH_ASAN=ON
 RUN AFL_LLVM_ALLOWLIST=/workspace/configs/allowlist.txt \
     make install DESTDIR=/root/bin_aflpp_asan -j20

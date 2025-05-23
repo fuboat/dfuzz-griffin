@@ -21,6 +21,8 @@ COPY ./scripts               /workspace/source/scripts
 WORKDIR /workspace/source/custom_mutator/extra/jemalloc/
 RUN ./autogen.sh
 
+# find /usr/include/boost/ -type f -name alt_sstream_impl.hpp -exec sed -i 's/newptr = alloc_.allocate(new_size, is_allocated_? oldptr : 0);/newptr = alloc_.allocate(new_size);/' {} +
+
 FROM griffin_build_base AS griffin_build_static
 WORKDIR /workspace/bld_griffin
 RUN CC=clang-12 CXX=clang++-12 CFLAGS=-O2 CXXFLAGS=-O2 cmake ../source

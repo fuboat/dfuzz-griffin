@@ -8,6 +8,11 @@
 #include <iostream>
 #include <algorithm>
 
+#include <iostream>
+#include <chrono>
+#include <random>
+#include <thread>
+
 #define SQUIRREL_DISABLE_INIT_LIB       getenv("SQUIRREL_DISABLE_INIT_LIB")
 #define SQUIRREL_DISABLE_MERGE          getenv("SQUIRREL_DISABLE_MERGE")
 #define SQUIRREL_MUTATE_CORE_MAX_LIMIT  1000
@@ -16,6 +21,18 @@
 #define SQUIRREL_ENTRIE_PARSE_LIMIT     getenv("SQUIRREL_ENTRIE_PARSE_LIMIT")
 #define SQUIRREL_DISABLE_VALIDATE       getenv("SQUIRREL_DISABLE_VALIDATE")
 #define SQUIRREL_DISABLE_EXTRACT_STRUCT getenv("SQUIRREL_DISABLE_EXTRACT_STRUCT")
+
+// FOR DAMENG ONLY
+/*std::random_device rd;
+std::mt19937 gen(rd());
+std::uniform_int_distribution<> dist(3600, 7200);
+auto start_time = std::chrono::system_clock::now();
+bool is_start_time_init = false;
+auto wait_time = dist(gen);*/
+#define SQLSIM_DAMENG_RATIO_BASE        getenv("SQLSIM_VERSION")
+int sqlsim_dameng_ratio_base = 400;
+bool running_dameng_poc = false;
+// FOR DAMENG ONLY
 
 #if !(defined(SQUIRREL_MYSQL) || defined(SQUIRREL_SQLITE) || defined(SQUIRREL_POSTGRES))
 #define SQUIRREL_SQLITE
@@ -136,6 +153,16 @@ void do_libary_initialize(Mutator &g_mutator) {
 
 
 extern "C" void *afl_custom_init(void *afl) {
+    // FOR DAMENG ONLY
+    if (SQLSIM_DAMENG_RATIO_BASE) {
+        sqlsim_dameng_ratio_base = atoi(SQLSIM_DAMENG_RATIO_BASE);
+        if (sqlsim_dameng_ratio_base < 10) {
+            sqlsim_dameng_ratio_base = 10;
+        }
+    }
+    // FOR DAMENG ONLY
+
+
     MutatorPlusPlus *mutator = new MutatorPlusPlus;
 
     do_libary_initialize(*mutator);
@@ -399,8 +426,25 @@ void mutate_testcase(MutatorPlusPlus *mutator,
     mutator->mutate_result_split = mutate_testcase_universe(mutator, testcase);
 }
 
+// FOR DAMENG ONLY
+extern std::vector<std::string> DAMENG_TESTCASE;
+
 extern "C" unsigned int afl_custom_fuzz_count(MutatorPlusPlus *data, const unsigned char *buf, size_t buf_size) {
     string testcase((char *) buf, buf_size);
+
+    //FOR DAMENG ONLY
+    if (running_dameng_poc && data->mutate_result_split.size() != 0) {
+        return data->mutate_result_split.size();
+    }
+    running_dameng_poc = false;
+
+    if (rand() % sqlsim_dameng_ratio_base == 0 && DAMENG_TESTCASE.size() > 0) {
+        running_dameng_poc = true;
+        int idx = rand() % DAMENG_TESTCASE.size();
+        testcase = DAMENG_TESTCASE[idx];
+        DAMENG_TESTCASE.erase(DAMENG_TESTCASE.begin() + idx);
+    }
+    //FOR DAMENG ONLY
 
     if (data->orig_testcase != testcase) {
         // has mutated.
@@ -412,11 +456,31 @@ extern "C" unsigned int afl_custom_fuzz_count(MutatorPlusPlus *data, const unsig
         data->mutate_result.clear();
         data->mutate_result_split.clear();
 
+
         mutate_testcase(data, testcase, 0);
     }
 
     if (data->mutate_result_split.size() == 0) {
         data->orig_testcase = " ";
+    }
+
+    //FOR DAMENG ONLY
+    if (running_dameng_poc) {
+        if (data->mutate_result_split.size() > 30) {
+            int new_size = 20 + rand() % 10;
+            // random select new_size elements.
+            std::random_shuffle(data->mutate_result_split.begin(), data->mutate_result_split.end());
+            data->mutate_result_split.resize(new_size);
+        }
+    }
+    //FOR DAMENG ONLY
+
+    // avoid too many mutations for one test case.
+    if (data->mutate_result_split.size() > 1500) {
+        // random select 1000-1500 elements.
+        int new_size = 1000 + rand() % 500;
+        std::random_shuffle(data->mutate_result_split.begin(), data->mutate_result_split.end());
+        data->mutate_result_split.resize(new_size);
     }
 
     return data->mutate_result_split.size();
@@ -430,6 +494,32 @@ extern "C" size_t afl_custom_fuzz(MutatorPlusPlus *data, uint8_t *buf, size_t bu
     string testcase((char *) buf, buf_size);
     string new_testcase;
 
+    // FOR DAMENG ONLY
+    /*
+    if (!is_start_time_init) {
+        is_start_time_init = true;
+        start_time = std::chrono::system_clock::now();
+    }
+
+    auto current_time = std::chrono::system_clock::now();
+
+    // 计算已经过去的时间（秒）
+    auto elapsed_time = std::chrono::duration_cast<std::chrono::seconds>(current_time - start_time).count();
+
+    // 检查是否到达指定时间
+    if (elapsed_time >= wait_time) {
+        testcase = DAMENG_TESTCASE[rand() % DAMENG_TESTCASE.size()];
+        start_time = std::chrono::system_clock::now();
+        wait_time = dist(gen);
+    }*/
+    // FOR DAMENG ONLY
+
+    // FOR DAMENG ONLY
+    if (running_dameng_poc && data->mutate_result_split.size() != 0) {
+        (void) 0; // do nothing.
+    }
+    else 
+    // FOR DAMENG ONLY    
     if (data->orig_testcase != testcase) {
         // has mutated.
         // use the previous result.
@@ -551,3 +641,20 @@ void write_cb(void *cbopaque, const char *s) {
 void print_jemalloc() {
     malloc_stats_print(write_cb, nullptr, nullptr);
 }
+
+// FOR DAMENG ONLY
+std::vector<std::string> DAMENG_TESTCASE = {
+    "select COUNT(*) from x limit ( concat ( concat ( concat ( regexp_replace ( concat ( concat ( concat ( '1 ' , '2 ' ) , md5 ( NULL ) ) , '4 ' ) , '5 ' ) , '6 ' ) , '7 ' ) , '8 ' ) ) ",
+    "SELECT 2 FROM x WHERE ( SELECT x FROM ( SELECT 10 + sum ( x ) OVER ( ORDER BY x ROWS BETWEEN 2 FOLLOWING AND 4 FOLLOWING ) AS x FROM x GROUP BY x ) WHERE x IN ( SELECT x FROM x UNION SELECT x FROM ( SELECT CAST( NULL AS INT ) , 'wr3' , 1 , 2 FROM x EXCEPT SELECT CAST( NULL AS INT ) , 'wr3' , 1 , 2 FROM x ) WHERE x = 3 ) ) >= CONCAT ( x , ( -2147483648 ) / '-9223372036854780000' AS x ) ",
+    "SELECT max ( x ) OVER ( ORDER BY 1 NULLS FIRST , 2 NULLS FIRST , 3 NULLS FIRST ) , min ( '7' ) OVER ( ORDER BY x NULLS FIRST ) , count ( x ) OVER ( ORDER BY MONTHNAME ( ( SELECT IFNULL ( max ( x ) , lead ( x , 10 ) OVER ( PARTITION BY x , x , x ORDER BY x ) ) ) + 1 ) NULLS FIRST ) FROM x GROUP BY cube ( x , x , x ) ORDER BY 1 NULLS FIRST , 2 NULLS FIRST , 3 NULLS FIRST ",
+    "SELECT * FROM x WHERE MOD ( x , CAST( CAST( COALESCE ( NULL , '' ) AS BINARY ) AS FLOAT ) ) * x * 2 NOT IN ( SELECT mod ( '100000.000002' , 0 - x ) FROM ( SELECT NULL , 'x1' , 0 , 0 UNION SELECT NULL , 'y2' , 1 , 1 UNION SELECT NULL , 'x3' , 2 , 2 ORDER BY SUM ( ( x - SUBSTR ( '_' , 1 , 2 ) ) ^ 2 ) - ( COUNT ( x ) - 1 ) ) , x ) ",
+    "SELECT x , x * ( SELECT 1 FROM x AS x ) , count ( * ) , max ( x ) , max ( x ) FROM x GROUP BY CUBE ( x , x ) ORDER BY x , x ; SELECT CASE WHEN x != TRUE THEN 'true' ELSE 'false' END AS x , ( SELECT x FROM x WHERE x = 'x' ) , ( SELECT x FROM ( SELECT SUM ( 0 ) OVER ( ORDER BY SUM ( 0 ) ) FROM x GROUP BY rollup ( x , x ) ORDER BY x , x , x ) , ( SELECT x AS x ) WHERE x = 'x' ) , 'x' FROM x GROUP BY ROLLUP ( x , x ) ORDER BY min ( '7' ) OVER ( ORDER BY SUM ( 0 ) ROWS BETWEEN 3 PRECEDING AND truncate ( x , 4 ) PRECEDING ) , x = 'TEMPORARY' ASC ",
+    R"SQL(SELECT SUM ( 0 ) OVER ( ORDER BY SUM ( 0 ) ) FROM ( SELECT * FROM ( SELECT count ( * ) AS x FROM x GROUP BY x , x HAVING x = x OR x = 'x' ) NATURAL LEFT OUTER JOIN ( SELECT x FROM x WHERE x < 1 ORDER BY x ) NATURAL LEFT JOIN x AS x NATURAL JOIN ( SELECT count ( substr ( x , 1 , 1 ) ) AS x FROM x GROUP BY x ORDER BY x , ( SELECT 1 WHERE ( SELECT x FROM x WHERE x != 1 GROUP BY x ) != x ) DESC ) NATURAL INNER JOIN ( SELECT 1 ) ) NATURAL LEFT JOIN x GROUP BY rollup ( x , x ) ORDER BY x * 10 NOT LIKE ( SELECT '["abc"]' FROM ( SELECT 1 ) ) , x , x )SQL",
+    "SELECT IFNULL ( max ( ( SELECT 1 AS x FROM x UNION SELECT IFNULL ( MIN ( CAST( ( ( 0 ) * 2 ) AS FLOAT ) AS x ) , 0 ) FROM x ) ) OVER ( ) , 0 ) ORDER BY 1",
+    "SELECT x * ( SELECT DISTINCT x FROM ( SELECT 1 ) , ( SELECT * FROM ( SELECT 1 UNION SELECT CASE ( x , x ) = ( SELECT 1 , 1 % ( SELECT * FROM ( SELECT 1 UNION SELECT CAST ( 1 AS REAL ) UNION SELECT CAST ( 1 + 1 AS CHAR ) ) WHERE 1 / x + 1 > 1 * ( SELECT - x WHERE ( x , 1 / 1 / 1.000000 ) = ( SELECT 1 , CAST ( CASE 1.000000 > 1 * 1 WHEN 'x' THEN 'x' WHEN 'x' THEN 'x' ELSE NULL END AS NATIONAL CHAR ) ) GROUP BY x ) ) ) WHEN 1 THEN 'x' WHEN 'x' THEN 'x' ELSE NULL END ) ) NATURAL LEFT JOIN ( SELECT 1 ) WHERE x IS NOT NULL GROUP BY ( 1 % 1 ) ) FROM ( SELECT 1.000000 AS x , 1 AS y UNION SELECT 1 AS p , 3 AS q UNION SELECT 1 AS a , 5 AS b ) AS temp_table ORDER BY x - - 1 LIMIT 1 ",
+    "SELECT MAX ( CASE WHEN ( SELECT ( 1 ) WHERE x IS NULL OR ( 1 = x ) GROUP BY 'x' ) - 1 THEN ( 1 ^ x ) ELSE CASE WHEN CASE WHEN 1 NOT IN ( SELECT 1.000000 WHERE x IN ( 1 , 1 , 1 , 1 ) GROUP BY x HAVING x >= 1 UNION SELECT CAST ( ( 1 ) AS VARCHAR ( 1 ) ) ) THEN 1 ELSE 1 END THEN 1 WHEN 'x' LIKE 'x' THEN 1 END END ) OVER ( ORDER BY 'x' , 'x' ROWS BETWEEN 1 + 1 PRECEDING AND 1 PRECEDING ) FROM ( ( WITH x ( x ) AS ( SELECT 1 * ( 1.000000 ^ 1 ) AS x UNION SELECT 1 ) SELECT CASE WHEN 1 % 1 != 1 THEN CAST ( 1 AS FLOAT ) WHEN 1 THEN 'x' END AS x FROM ( SELECT CAST ( ( 1 ) AS DOUBLE ) FROM x ) NATURAL JOIN x ) ) JOIN ( SELECT 1 ) ON 1 = 1 ORDER BY 1 , CASE x WHEN CAST ( ( x ) AS VARCHAR ( 1 ) ) THEN 1 ELSE 1 END * 1 , 1 , 1 , 'x' , 1 , 1 , 'x' , 1 , 1 + x , x ",
+    "SELECT * FROM ( SELECT 1 AS t , 2 AS x UNION SELECT 1 AS t , 4 AS x ) ss WHERE ( SELECT - - 1 UNION SELECT * FROM ( SELECT 1 UNION SELECT 1 * ( 1 - CASE 1 WHEN 1 THEN ( SELECT 1 FROM ( SELECT 1 + 1 , 1.000000 + 1 ORDER BY x , x ) NATURAL JOIN ( ( SELECT * FROM ( SELECT 1 UNION SELECT 1 UNION SELECT 1 ) ) NATURAL LEFT JOIN ( SELECT 1 ) ) ) WHEN 1 THEN 'x' WHEN 1 THEN 'x' END ) UNION SELECT 1 UNION SELECT FALSE UNION SELECT 1 ) WHERE ( x , x + CASE x WHEN 1 THEN 'x' END ) NOT IN ( SELECT * FROM ( SELECT 1 , 1 UNION SELECT 1 , 1 ) ) INTERSECT SELECT 'x' ) > x ",
+    "SELECT nth_value ( 'aaaa(12.123484502750487)' , 17 ) OVER ( ORDER BY CASE WHEN x LIKE x THEN 1 ELSE 16383 END RESPECT NULLS OVER ( ) , REPLACE ( '0b42cfc3dd3d3198f06c30e087837ec6a6dd35d08e54e886c682709f8f42457a' ) ) GROUP BY x ",
+    "SELECT * FROM ( WITH x ( x ) AS ( SELECT 1 UNION ALL SELECT ( SELECT DISTINCT CASE WHEN CASE WHEN NOT x THEN 1 ELSE x + 1 END ^ 1 + 1 + 1 + 1 + 1 + 1 + 1 ^ 1 + 1 + 1 + 1 + 1 + 1 + 1 <= 1 THEN x ELSE 1 END AS x ORDER BY 'x' LIMIT 1 ) + 1 + 1 + 1 + 1 + 1 * 1 + 1 + 1 + 1 + 1 FROM ( SELECT 1 , 1 UNION SELECT 1 , 1.000000 + 1 ORDER BY 1 ) , x ) SELECT x FROM x WHERE x LIKE x ) AS x WHERE 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + x > 1 / 1.000000 + 1 + 1 + 1 + 1 + ( SELECT 1 WHERE x = x ) + 1 + 1 * CASE x * ( CAST ( 1 AS REAL ) ) + 1 + 1 + 1 + 1 + 1 + 1 + 1.000000 - ( SELECT CAST ( 1 AS CHAR ( 1 ) ) AS x WHERE x LIKE 1.000000 ) + 1 + 1 * x * ( SELECT 1 ) + x + 1 + 1 + 1.000000 + 1 + 1 + 1 WHEN x THEN 1 WHEN 'x' THEN 'x' END + 1 + 1 + 1 + 1 + 1 + 1.000000 / x LIMIT 1 ",
+};
+// FOR DAMENG ONLY

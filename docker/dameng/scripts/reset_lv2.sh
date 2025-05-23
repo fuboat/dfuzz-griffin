@@ -1,12 +1,14 @@
 #!/bin/bash
 
-while killall -9 dmserver
+source /workspace/scripts/kill_samename_script.sh
+
+while kill -9 $(pgrep -f /opt/dmdbms/bin/dmserver)
 do
     echo "killing dmserver ..."
     sleep 0.5
 done
 
-while killall -9 afl-qemu-trace
+while kill -9 $(pgrep -f /workspace/binaries/afl-qemu-trace)
 do
     echo "killing dmserver ..."
     sleep 0.5
