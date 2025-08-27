@@ -1,5 +1,5 @@
 # syntax = docker/dockerfile:1.2
-FROM ubuntu:focal-20240123 AS ubuntu_with_git
+FROM ubuntu:jammy-20250730 AS ubuntu_with_git
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -12,6 +12,7 @@ RUN git clone --depth 1 --branch 4.00c             \
     https://github.com/AFLplusplus/AFLplusplus.git           /root/AFLplusplus
 
 FROM ubuntu_with_git AS griffin_base
+COPY configs/sources-22.04.list /etc/apt/sources.list
 RUN apt   update
 RUN apt -y install clang
 RUN apt -y install make
