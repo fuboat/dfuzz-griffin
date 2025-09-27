@@ -1,0 +1,22 @@
+SELECT (WITH x(x) AS (SELECT 1) SELECT x FROM x WHERE 'x' AND x IN (SELECT LEAD(1.000000) OVER () = (SELECT x WHERE AVG((SELECT x FROM x)))));
+
+/*
+#0  0x0000000000c63106 in Query_expression::optimize(THD*, TABLE*, bool) ()
+#1  0x0000000000f10bf9 in Item_subselect::exec(THD*) ()
+#2  0x0000000000ef1fc8 in Item_singlerow_subselect::val_decimal(my_decimal*) ()
+#3  0x0000000000f36139 in Item_sum_sum::add() ()
+#4  0x0000000000f362a3 in Item_sum_avg::add() ()
+#5  0x00000000010b8fb4 in AggregateIterator::Read() ()
+#6  0x0000000000c64000 in Query_expression::ExecuteIteratorQuery(THD*) ()
+#7  0x0000000000c643aa in Query_expression::execute(THD*) ()
+#8  0x0000000000bf5f53 in Sql_cmd_dml::execute_inner(THD*) ()
+#9  0x0000000000bf475f in Sql_cmd_dml::execute(THD*) ()
+#10 0x0000000000baf70a in mysql_execute_command(THD*, bool) ()
+#11 0x0000000000bb32ef in dispatch_sql_command(THD*, Parser_state*, bool) ()
+#12 0x0000000000bb541a in dispatch_command(THD*, COM_DATA const*, enum_server_command) ()
+#13 0x0000000000bb61c9 in do_command(THD*) ()
+#14 0x0000000000ced6ef in handle_connection ()
+#15 0x0000000001df4532 in pfs_spawn_thread ()
+#16 0x000079fe172271aa in start_thread () from target:/lib64/libc.so.6
+#17 0x000079fe172ab5b4 in clone () from target:/lib64/libc.so.6
+*/
