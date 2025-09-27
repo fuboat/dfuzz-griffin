@@ -13,6 +13,8 @@ typedef size_t (*afl_custom_fuzz_t)(void *data, uint8_t *buf, size_t buf_size,
 				    uint8_t **out_buf, uint8_t *add_buf,
 				    size_t add_buf_size, // add_buf can be NULL
 				    size_t max_size);
+typedef size_t (*afl_custom_post_process_t)(void *data, unsigned char *buf,
+                                           size_t buf_size, unsigned char **out_buf);
 // typedef unsigned int (*afl_custom_fuzz_count_t)(void *data,
 // 						const unsigned char *buf,
 // 						size_t buf_size);
@@ -51,7 +53,15 @@ int main(int argc, char ** argv) {
 
   afl_custom_init_t afl_custom_init = (afl_custom_init_t) dlsym(handle, "afl_custom_init");
   afl_custom_fuzz_t afl_custom_fuzz = (afl_custom_fuzz_t) dlsym(handle, "afl_custom_fuzz");
+  afl_custom_post_process_t afl_custom_post_process = (afl_custom_post_process_t) dlsym(handle, "afl_custom_post_process");
   afl_custom_deinit_t afl_custom_deinit = (afl_custom_deinit_t) dlsym(handle, "afl_custom_deinit");
+
+  // 检查 post_process 函数是否可用
+  if (afl_custom_post_process) {
+    cout << "Found afl_custom_post_process function, will apply post-processing to mutated outputs." << endl;
+  } else {
+    cout << "No afl_custom_post_process function found, using original mutation results." << endl;
+  }
 
   string input_testcase = getfilecontent(input_filename);
  
@@ -72,8 +82,29 @@ int main(int argc, char ** argv) {
 					 &out_buf, NULL, 0, 0);
 
     if (output_size > 1) {
-      ofstream of(output_dirname + "/" + intToString(i));
-      of << string((char*) out_buf, output_size);
+      // 如果存在 post_process 函数，对变异后的结果进行后处理
+      if (afl_custom_post_process) {
+        uint8_t *post_processed_buf;
+        size_t post_processed_size = afl_custom_post_process(mutator, out_buf, output_size, (unsigned char**)&post_processed_buf);
+        
+        if (post_processed_size > 0) {
+          ofstream of(output_dirname + "/" + intToString(i));
+          of << string((char*) post_processed_buf, post_processed_size);
+          
+          // 如果 post_process 分配了新的缓冲区，需要释放它
+          if (post_processed_buf != out_buf) {
+            free(post_processed_buf);
+          }
+        } else {
+          // post_process 失败，使用原始变异结果
+          ofstream of(output_dirname + "/" + intToString(i));
+          of << string((char*) out_buf, output_size);
+        }
+      } else {
+        // 没有 post_process 函数，直接使用变异结果
+        ofstream of(output_dirname + "/" + intToString(i));
+        of << string((char*) out_buf, output_size);
+      }
     }
   }
 
