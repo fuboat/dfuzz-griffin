@@ -48,11 +48,11 @@ if(NOT BOOST_PYTHON_VER)
     message(FATAL_ERROR "Boost.Python library not found")
 endif()
 
-set(EXTRA_LIBS odbc odbcinst pthread dl boost_serialization boost_regex boost_program_options ${BOOST_PYTHON_VER} ${PYTHON_VER} pq ssl crypto)
+set(EXTRA_LIBS odbc odbcinst pthread dl boost_serialization boost_regex boost_program_options ${BOOST_PYTHON_VER} ${PYTHON_VER} pq ssl crypto re2)
 
 # with or without quote, that's a difference
 set(GRIFFIN_LDFLAGS "${GRIFFIN_LDFLAGS} -g")
-set(AUTODRIVER_LDFLAGS ${AUTODRIVER_LDFLAGS} -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -l${BOOST_PYTHON_VER} -l${PYTHON_VER} -lpq -lssl -lcrypto -g)
+set(AUTODRIVER_LDFLAGS ${AUTODRIVER_LDFLAGS} -lodbc -lodbcinst -lpthread -ldl -lboost_serialization -lboost_regex -lboost_program_options -l${BOOST_PYTHON_VER} -l${PYTHON_VER} -lpq -lssl -lcrypto -lre2 -g)
 set(CMAKE_EXE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 set(CMAKE_MODULE_LINKER_FLAGS ${GRIFFIN_LDFLAGS})
 
@@ -106,18 +106,20 @@ add_library(sqlsim ${GRIFFIN_LIBRARY_TYPE}
     src/metadata_isomorphism.cpp
     src/odbcclient_wrapper.cpp
     src/uni_clientsProcessor.cpp
-        src/utils_trim/trim_via_afl_coverage.cpp
-        include/utils_trim/trim_via_afl_coverage.hh
-        src/utils_trim/trimmer_bruteforce.cpp
-        include/utils_trim/trimmer_bruteforce.hh
-        include/utils_trim/trimmer_interface.hh
-        include/utils_trim/trimmer_enable_braket_check.hh
-        include/utils_trim/trimmer_braket_replace.hh
-        src/utils_trim/trimmer_braket_replace.cpp
-        include/utils_trim/trimmer_ensembler.hh
-        src/utils_trim/trimmer_python.cpp
-        include/utils_trim/trim_via_afl_coverage_one_by_one.hh
-        src/utils_trim/trim_via_afl_coverage_one_by_one.cpp
+    src/utils_trim/trim_via_afl_coverage.cpp
+    include/utils_trim/trim_via_afl_coverage.hh
+    src/utils_trim/trimmer_bruteforce.cpp
+    include/utils_trim/trimmer_bruteforce.hh
+    include/utils_trim/trimmer_interface.hh
+    include/utils_trim/trimmer_enable_braket_check.hh
+    include/utils_trim/trimmer_braket_replace.hh
+    src/utils_trim/trimmer_braket_replace.cpp
+    include/utils_trim/trimmer_ensembler.hh
+    src/utils_trim/trimmer_python.cpp
+    include/utils_trim/trim_via_afl_coverage_one_by_one.hh
+    src/utils_trim/trim_via_afl_coverage_one_by_one.cpp
+    src/select_only/select_only_convert.cpp
+    include/select_only/select_only_convert.hh
 )
 
 file(GLOB FIND_PYTHON_INCLUDE_DIRS "/usr/include/python*/")

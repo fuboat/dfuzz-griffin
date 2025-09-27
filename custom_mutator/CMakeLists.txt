@@ -26,6 +26,7 @@ add_custom_mutator(merge_odbc_ver_dynamic)
 add_custom_mutator(print_shmid)
 add_custom_mutator(sqlsim_trimmer)
 add_custom_mutator(wait_for_shmid)
+add_custom_mutator(single_select_converter)
 
 function(add_plugin plugin_name)
     add_library(${plugin_name} MODULE ${plugin_name}.cpp)
