@@ -56,12 +56,15 @@ RUN apt -y install python3-dev
 RUN add-apt-repository ppa:mhier/libboost-latest
 RUN apt update
 RUN apt -y install libboost1.81-all-dev
+RUN apt -y install clang-12 lld-12 lldb-12 llvm-12-dev libomp-12-dev libc++-12-dev libc++abi-12-dev libclang-common-12-dev libclang-12-dev libclang-cpp12-dev liblldb-12-dev libunwind-12-dev
 
 WORKDIR /root/
-RUN wget https://apt.llvm.org/llvm.sh
-RUN chmod +x llvm.sh
-RUN apt update
-RUN /root/llvm.sh 12
+
+## OLD VERSION
+# RUN wget https://apt.llvm.org/llvm.sh
+# RUN chmod +x llvm.sh
+# RUN apt update
+# RUN /root/llvm.sh 12
 
 COPY --from=aflpp_src /root/AFLplusplus /root/AFLplusplus
 # AFLplusplus

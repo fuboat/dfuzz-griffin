@@ -113,6 +113,8 @@ COPY configs                    /workspace/configs
 COPY libraries                  /workspace/libraries
 COPY scripts                    /workspace/scripts
 
+# 复制依赖库
+COPY --from=griffin_base_ex     /usr/lib/x86_64-linux-gnu/ /usr/lib/x86_64-linux-gnu/
 COPY --from=griffin_base_ex     /workspace      /workspace
 
 ENV GRIFFIN_CONTAINER=1
