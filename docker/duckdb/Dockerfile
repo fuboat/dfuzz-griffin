@@ -3,7 +3,7 @@
 # This docker file is to compile duckdb with afl++
 
 FROM griffin_base AS duckdb_src
-RUN git clone --depth 1 --branch v0.10.1      \
+RUN git clone -c http.version=HTTP/1.1 --depth 1 --branch v0.10.1      \
     https://github.com/duckdb/duckdb.git                     /root/duckdb
 
 FROM griffin_base AS griffin_duckdb_base

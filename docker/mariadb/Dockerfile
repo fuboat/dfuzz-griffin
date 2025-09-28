@@ -3,7 +3,7 @@
 # This docker file is to compile mysql with afl++
 
 FROM griffin_base AS mariadb_src
-RUN git clone --depth 1 --branch mariadb-11.3.2 \
+RUN git clone -c http.version=HTTP/1.1 --depth 1 --branch mariadb-11.3.2 \
     https://github.com/MariaDB/server.git                /root/mariadb
 
 FROM griffin_base AS griffin_mariadb_base
