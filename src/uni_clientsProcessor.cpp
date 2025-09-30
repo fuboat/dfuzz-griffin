@@ -59,6 +59,7 @@
 #define SQLSIM_DEBUG_LEVEL getenv("SQLSIM_DEBUG_LEVEL")
 #define SQLSIM_CLEAN_ENV_MUTATOR getenv("SQLSIM_CLEAN_ENV_MUTATOR")
 #define SQLSIM_TESTCASE_OUTPUT_PATH getenv("SQLSIM_TESTCASE_OUTPUT_PATH")
+#define SQLSIM_META_FORCE_RESET getenv("SQLSIM_META_FORCE_RESET")
 
 #define ODBC_KEY_RESET_SCRIPT(reset_level) \
     ("ResetScriptLevel" + std::to_string(reset_level))
@@ -124,6 +125,11 @@ UniClientsProcessor::run_testcase_meta(const std::string & testcase) {
 
     using ret_type = std::tuple<vector<string>, vector<Metadata>, vector<Metadata>,
            vector<Metadata> >;
+
+    if (SQLSIM_META_FORCE_RESET != NULL && subprocess != NULL) {
+        delete subprocess;
+        subprocess = NULL;
+    }
 
     if (subprocess == NULL) {
 
