@@ -78,6 +78,17 @@ void SQLiteClient::execute(std::string const &sql,
     LOG_(5) << "[SQLite client][Query Result] " << colcount << " " << result << std::endl;
 }
 
+extern "C" void get_metadata(UtilsODBC::ShellManager * shell, Metadata & cur) {
+    string metaquery = shell->init_config.config_map["MetaQuery"];
+
+    if (metaquery.empty()) {
+        std::cerr << "Please set MetaQuery in your odbc config." << std::endl;
+        exit(1);
+    }
+
+    shell->client->get_metadata_status(cur, metaquery);
+}
+
 extern "C" BOOL reset_dbms(UtilsODBC::ShellManager * shell) {
 
     shell->client = std::make_shared<SQLiteClient>();
