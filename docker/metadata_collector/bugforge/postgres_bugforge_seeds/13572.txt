@@ -1,0 +1,49 @@
+CREATE SCHEMA sch_test AUTHORIZATION postgres;
+GRANT ALL ON SCHEMA sch_test TO postgres;
+GRANT ALL ON SCHEMA sch_test TO public;
+CREATE SEQUENCE sch_test.nume_agen_seq INCREMENT 1 MINVALUE 1 MAXVALUE 2147483647 START 1 CACHE 1;
+CREATE TABLE sch_test.tab_agendas
+(
+nume_agen INTEGER NOT NULL DEFAULT NEXTVAL('sch_test.nume_agen_seq'),
+stat_agen BOOLEAN NOT NULL DEFAULT TRUE,
+data_agen DATE NOT NULL,
+CONSTRAINT pkey_nume_agen PRIMARY KEY (nume_agen)
+);
+CREATE TABLE sch_test.tab_horariosagendas
+(
+agen_hoag INTEGER NOT NULL DEFAULT CURRVAL('sch_test.nume_agen_seq'),
+hora_hoag TIME WITHOUT TIME ZONE NOT NULL,
+stat_hoag SMALLINT NOT NULL DEFAULT 1,
+enca_hoag BOOLEAN NOT NULL DEFAULT FALSE,
+obse_hoag VARCHAR(50) NOT NULL DEFAULT '',
+CONSTRAINT pkey_agen_hora_hoag PRIMARY KEY (agen_hoag,hora_hoag),
+CONSTRAINT fk_agen_hoag FOREIGN KEY (agen_hoag)
+REFERENCES sch_test.tab_agendas (nume_agen) MATCH SIMPLE
+ON UPDATE CASCADE ON DELETE CASCADE NOT VALID
+);
+CREATE OR REPLACE RULE rul_remover_horarios_agenda AS
+ON DELETE TO sch_test.tab_horariosagendas
+WHERE OLD.enca_hoag=FALSE
+DO INSTEAD UPDATE sch_test.tab_horariosagendas
+SET stat_hoag=1, obse_hoag=''
+WHERE agen_hoag=OLD.agen_hoag AND hora_hoag=OLD.hora_hoag;
+
+DO $$
+DECLARE
+    agenda_id INTEGER;
+BEGIN
+    INSERT INTO sch_test.tab_agendas (data_agen) VALUES ('2023-01-01') RETURNING nume_agen INTO agenda_id;
+    INSERT INTO sch_test.tab_horariosagendas (agen_hoag, hora_hoag, enca_hoag) VALUES (agenda_id, '10:00:00', FALSE);
+    INSERT INTO sch_test.tab_horariosagendas (agen_hoag, hora_hoag, enca_hoag) VALUES (agenda_id, '11:00:00', TRUE);
+END $$;
+
+SELECT 'Initial state - tab_agendas:' AS status;
+SELECT * FROM sch_test.tab_agendas;
+SELECT 'Initial state - tab_horariosagendas:' AS status;
+SELECT * FROM sch_test.tab_horariosagendas;
+DELETE FROM sch_test.tab_agendas WHERE nume_agen = CURRVAL('sch_test.nume_agen_seq');
+SELECT 'After deleting from tab_agendas - tab_agendas:' AS status;
+SELECT * FROM sch_test.tab_agendas;
+SELECT 'After deleting from tab_agendas - tab_horariosagendas (orphaned row visible):' AS status;
+SELECT * FROM sch_test.tab_horariosagendas;
+DROP SCHEMA sch_test CASCADE;

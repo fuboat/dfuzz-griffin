@@ -1,0 +1,17 @@
+CREATE EXTENSION intarray;
+DROP OPERATOR CLASS gin__int_ops USING gin;
+UPDATE pg_opclass SET opcdefault = 't' WHERE pg_opclass.opcmethod = (SELECT pg_am.oid FROM pg_am WHERE amname='gin') AND opcname = '_int4_ops';
+CREATE OPERATOR CLASS gin__int_ops
+DEFAULT FOR TYPE integer[] USING gin AS
+STORAGE integer ,
+OPERATOR 3 &&(integer[],integer[]) ,
+OPERATOR 6 =(anyarray,anyarray) RECHECK ,
+OPERATOR 7 @>(integer[],integer[]) ,
+OPERATOR 8 <@(integer[],integer[]) RECHECK ,
+OPERATOR 13 @(integer[],integer[]) ,
+OPERATOR 14 ~(integer[],integer[]) RECHECK ,
+OPERATOR 20 @@(integer[],query_int) ,
+FUNCTION 1 btint4cmp(integer,integer) ,
+FUNCTION 2 ginarrayextract(anyarray,internal) ,
+FUNCTION 3 ginint4_queryextract(internal,internal,smallint) ,
+FUNCTION 4 ginint4_consistent(internal,smallint,internal);

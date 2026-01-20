@@ -1,0 +1,10 @@
+create type t AS (i int);
+create type complex as (t t, i int);
+create table bad(i int, c complex);
+insert into bad values(1, null);
+insert into bad values(1, ROW(null, 2));
+insert into bad values(1, ROW(ROW(1), 2));
+select * from bad;
+select * from bad where c is null;
+select * from bad where c is not null;
+select * from bad where NOT c is null;

@@ -1,0 +1,6 @@
+CREATE TYPE "public"."mychar";
+create or replace function "public"."mycharin"(in "pg_catalog"."cstring") returns "public"."mychar" as $$ BEGIN RETURN NULL::public.mychar; END; $$ language plpgsql immutable strict;
+create or replace function "public"."mycharout"(in "public"."mychar") returns "pg_catalog"."cstring" as $$ BEGIN RETURN NULL::pg_catalog.cstring; END; $$ language plpgsql immutable strict;
+ALTER TYPE "public"."mychar" SET (input = "public"."mycharin", output = "public"."mycharout", internallength = -1, alignment = char, storage = plain, delimiter = ',');
+create domain "public"."postal3" as "public"."mychar" default 'xxx' not null;
+comment on domain "public"."postal3" is 'wibble';

@@ -1,0 +1,7 @@
+begin;
+CREATE TABLE customers (id SERIAL PRIMARY KEY, name VARCHAR(255));
+select version();
+insert into customers (name) values ('KIOSK ');
+select id,name from customers where name='KIOSK ';
+select id,name from customers where name like 'KIOSK ';
+rollback;

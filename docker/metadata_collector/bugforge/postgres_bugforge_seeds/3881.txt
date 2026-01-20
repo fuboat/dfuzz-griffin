@@ -1,0 +1,17 @@
+CREATE TABLE gridvalue (gridoid oid);
+INSERT INTO gridvalue (gridoid) SELECT lo_create(0) FROM generate_series(1, 10);
+CREATE OR REPLACE FUNCTION f() RETURNS SETOF bytea AS
+$body$
+DECLARE
+r oid;
+fd int;
+BEGIN
+FOR r IN SELECT gridoid FROM gridvalue LIMIT 150000
+LOOP
+fd := lo_open( r, 262144 ); -- 262144 = "INV_READ"
+PERFORM lo_close( fd );
+END LOOP;
+END;
+$body$
+LANGUAGE plpgsql;
+SELECT * FROM f();

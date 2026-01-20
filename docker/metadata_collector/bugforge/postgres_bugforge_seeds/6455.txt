@@ -1,0 +1,8 @@
+DROP TEXT SEARCH DICTIONARY IF EXISTS testispell CASCADE;
+CREATE TEXT SEARCH DICTIONARY testispell (TEMPLATE = ispell, DictFile = english, AffFile = english, StopWords = english);
+CREATE TEXT SEARCH CONFIGURATION test_ispell (PARSER = "default");
+ALTER TEXT SEARCH CONFIGURATION test_ispell ADD MAPPING FOR asciihword WITH testispell;
+ALTER TEXT SEARCH CONFIGURATION test_ispell ADD MAPPING FOR asciiword WITH testispell;
+ALTER TEXT SEARCH CONFIGURATION test_ispell ADD MAPPING FOR uint WITH testispell;
+ALTER TEXT SEARCH CONFIGURATION test_ispell ADD MAPPING FOR word WITH testispell;
+SELECT * from ts_debug('test_ispell', 'deer');

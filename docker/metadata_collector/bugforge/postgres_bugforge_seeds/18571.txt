@@ -1,0 +1,9 @@
+CREATE TEMPORARY TABLE test(name TEXT PRIMARY KEY, value TEXT);
+INSERT INTO test(name, value) VALUES('key1', 'value1');
+WITH deleted AS ( DELETE FROM test WHERE name = 'key1' RETURNING * ),
+     inserted AS ( INSERT INTO test(name, value) VALUES('key1', 'value1') RETURNING * )
+SELECT NULL FROM deleted;
+DROP TABLE IF EXISTS test;
+CREATE TEMPORARY TABLE test(name TEXT PRIMARY KEY, value TEXT);
+INSERT INTO test(name, value) VALUES('key1', 'value1');
+WITH deleted AS ( DELETE FROM test WHERE name = 'key1' RETURNING * ), inserted AS ( INSERT INTO test(name, value) VALUES('key1', 'value1') RETURNING * ) SELECT NULL FROM deleted;

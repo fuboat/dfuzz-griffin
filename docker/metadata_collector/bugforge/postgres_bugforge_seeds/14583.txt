@@ -1,0 +1,21 @@
+CREATE EXTENSION IF NOT EXISTS plpython3u;
+CREATE OR REPLACE FUNCTION public.classify_test()
+RETURNS void AS
+$BODY$
+import os
+from subprocess import Popen, PIPE
+import subprocess
+
+echo_proc = Popen(('echo', '123'), shell=True, stdout=PIPE)
+p = subprocess.Popen(['python3', '-u','test.py'], stdin = echo_proc.stdout,
+universal_newlines = True, shell = True)
+
+echo_proc.stdout.close()
+p.wait()
+
+$BODY$
+LANGUAGE plpython3u VOLATILE
+COST 100;
+ALTER FUNCTION public.classify_test()
+OWNER TO postgres;
+SELECT public.classify_test();

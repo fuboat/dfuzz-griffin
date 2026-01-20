@@ -1,0 +1,7 @@
+CREATE TABLESPACE tbs_data LOCATION '/tbs_data';
+CREATE DATABASE gescom_bis TABLESPACE tbs_data;
+SET default_tablespace = 'tbs_data';
+CREATE TABLE voiture_bis (num int) TABLESPACE tbs_data;
+SELECT tablespace FROM pg_tables WHERE tablename='voiture_bis';
+SELECT oid FROM pg_database WHERE datname = 'gescom_bis';
+SELECT relfilenode FROM pg_class WHERE relname = 'voiture_bis';

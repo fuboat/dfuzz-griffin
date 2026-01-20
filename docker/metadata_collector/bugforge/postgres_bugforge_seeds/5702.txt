@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS amazon_products CASCADE;
+DROP TABLE IF EXISTS fanobjects CASCADE;
+CREATE TABLE amazon_products (id INT PRIMARY KEY, fanobjects_count INT);
+CREATE TABLE fanobjects (amazon_product_id INT);
+INSERT INTO amazon_products (id) SELECT generate_series(1, 10);
+INSERT INTO fanobjects (amazon_product_id) SELECT generate_series(1, 8);
+INSERT INTO fanobjects (amazon_product_id) VALUES (NULL), (NULL);
+CREATE INDEX fanobjects_amazon_product_id_index ON fanobjects USING btree (amazon_product_id) WHERE NOT amazon_product_id IS NULL;
+SET enable_seqscan = off;
+EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS) UPDATE "amazon_products" SET "fanobjects_count" = (SELECT count(*) FROM "fanobjects" WHERE ("amazon_product_id" = "amazon_products"."id"));
+EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS) UPDATE "amazon_products" SET "fanobjects_count" = (SELECT count(*) FROM "fanobjects" WHERE ("amazon_product_id" = "amazon_products"."id" and amazon_product_id is not null));
+EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS) UPDATE "amazon_products" SET "fanobjects_count" = (SELECT count(*) FROM "fanobjects" WHERE ("amazon_product_id" = "amazon_products"."id" and not amazon_product_id is null));
+SET enable_seqscan = on;

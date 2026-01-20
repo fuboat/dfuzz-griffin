@@ -1,0 +1,37 @@
+DROP DATABASE IF EXISTS production;
+DROP DATABASE IF EXISTS sandbox;
+CREATE DATABASE production;
+CREATE DATABASE sandbox;
+-- Connect to production database in a separate session
+-- For example: \c production;
+CREATE SEQUENCE production_seq;
+-- Connect to sandbox database in a separate session (Session 1)
+-- For example: \c sandbox;
+CREATE TABLE ticket_custom (ticket INT, name TEXT, value TEXT);
+CREATE TABLE ticket (id INT, component TEXT, status TEXT, type TEXT, owner TEXT);
+CREATE TABLE ticket_change (field TEXT, time TIMESTAMP, ticket INT, oldvalue TEXT);
+-- In Session 1, start the EXPLAIN query (do not finish):
+EXPLAIN (ANALYZE off, VERBOSE off, COSTS on, BUFFERS off, TIMING off )
+SELECT * FROM ticket_custom tcu JOIN
+(ticket ti LEFT JOIN
+(SELECT tcin.field,tcin.time AS tc_time, tcin.ticket, tcin.oldvalue
+FROM ticket_change tcin
+WHERE tcin.field = 'status' AND tcin.time = (SELECT MAX(tcmax.time) FROM
+ticket_change tcmax WHERE tcmax.field = 'status' AND tcmax.ticket =
+tcin.ticket)) tc
+ON ti.id = tc.ticket) con
+ON tcu.ticket = con.id
+JOIN ticket_custom tcu2 ON tcu2.ticket = con.id
+JOIN ticket_custom tcu3 ON tcu3.ticket = con.id
+WHERE
+tcu.ticket = con.id AND
+tcu.name = 'scen' AND
+tcu2.name = 'err_type' AND
+tcu3.name = 'err_details' AND
+con.component NOT IN ('xxxx', 'xxx xxxx') AND
+con.status <> 'closed' AND
+con.type = 'defect' AND
+con.owner <> 'TEST_TEAM'
+ORDER BY 1 ASC,5 ASC;
+-- While Session 1 is executing the above EXPLAIN, in another session (Session 2) connected to another database (e.g., 'postgres') as a superuser, execute:
+DROP DATABASE sandbox;

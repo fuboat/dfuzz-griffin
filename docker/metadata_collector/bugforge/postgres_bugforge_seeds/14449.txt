@@ -1,0 +1,5 @@
+select to_jsonb(null::text);
+select jsonb_build_object('f1', null) -> 'f1';
+select jsonb_set('{"f1":1,"f2":"abc"}', '{f1}', null);
+select '{"f1":1,"f2":"abc"}'::jsonb || jsonb_build_object('f1', null);
+select jsonb_set('{"f1":1,"f2":"abc","f3": {}}', '{f3,f4}', null);

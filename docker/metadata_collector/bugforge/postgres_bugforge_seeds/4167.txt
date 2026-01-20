@@ -1,0 +1,5 @@
+CREATE FUNCTION uuidgen() RETURNS CHAR(36) AS $$
+BEGIN
+RETURN uuid_generate_v4()::CHAR(36);
+END;
+$$ LANGUAGE 'plpgsql';

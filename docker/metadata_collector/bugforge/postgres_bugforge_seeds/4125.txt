@@ -1,0 +1,11 @@
+CREATE TABLE history (id serial primary key, data text);
+INSERT INTO history (data) SELECT 'test data' FROM generate_series(1, 100000);
+-- Scenario 1: Add column with default directly (observed to lock table for longer)
+ALTER TABLE history ADD incoming_id_scenario1 bigint DEFAULT 0;
+DROP TABLE IF EXISTS history;
+CREATE TABLE history (id serial primary key, data text);
+INSERT INTO history (data) SELECT 'test data' FROM generate_series(1, 100000);
+-- Scenario 2: Add column, set default, then update (observed to have shorter critical locking phases)
+ALTER TABLE history ADD incoming_id_scenario2 bigint;
+ALTER TABLE history ALTER COLUMN incoming_id_scenario2 SET DEFAULT 0;
+UPDATE history SET incoming_id_scenario2=0;

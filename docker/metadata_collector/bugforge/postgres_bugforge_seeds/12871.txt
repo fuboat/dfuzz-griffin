@@ -1,0 +1,5 @@
+create table test as select array[100]::integer[] as f1 from generate_series(1,10000);
+analyze test;
+explain analyze select * from test where f1 && array[100];
+create extension intarray;
+explain analyze select * from test where f1 && array[100];

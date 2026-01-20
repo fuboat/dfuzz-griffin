@@ -1,0 +1,26 @@
+CREATE SCHEMA IF NOT EXISTS billing;
+
+DROP TABLE IF EXISTS billing.bc_payments;
+
+CREATE TABLE billing.bc_payments (
+    bc_payment_id SERIAL PRIMARY KEY,
+    contractor_name TEXT NOT NULL,
+    payment_date DATE NOT NULL,
+    payment_commission_number TEXT NOT NULL,
+    payment_sum NUMERIC(15, 2) NOT NULL,
+    contractor_account TEXT NOT NULL,
+    contractor_bik TEXT NOT NULL,
+    inn TEXT NOT NULL
+);
+
+INSERT INTO billing.bc_payments (contractor_name, payment_date, payment_commission_number, payment_sum, contractor_account, contractor_bik, inn) VALUES
+('Contractor A', '2023-01-01', 'PCN001', 100.00, 'ACC001', 'BIK001', 'INN001'),
+('Contractor A', '2023-01-01', 'PCN001', 100.00, 'ACC001', 'BIK001', 'INN001'),
+('Contractor B', '2023-01-02', 'PCN002', 200.00, 'ACC002', 'BIK002', 'INN002'),
+('Contractor B', '2023-01-02', 'PCN002', 200.00, 'ACC002', 'BIK002', 'INN002'),
+('Contractor C', '2023-01-03', 'PCN003', 300.00, 'ACC003', 'BIK003', 'INN003');
+
+SELECT count(*), array_agg(bc_payment_id) FROM billing.bc_payments GROUP BY contractor_name, payment_date, payment_commission_number, payment_sum, contractor_account, contractor_bik, inn HAVING count(*) > 1;
+SELECT ctid, xmin, xmax, bc_payment_id FROM billing.bc_payments WHERE bc_payment_id IN (1,2,3,4);
+SELECT * FROM billing.bc_payments WHERE bc_payment_id IN (1,2,3,4) ORDER BY payment_date;
+SELECT version();

@@ -1,0 +1,5 @@
+CREATE TABLE imagecontest_participations (id INT PRIMARY KEY, rating_ratings_sum INT);
+CREATE TABLE imagecontest_participation_ratings (id INT, rating_ratings_sum INT);
+INSERT INTO imagecontest_participations (id, rating_ratings_sum) VALUES (1, 0), (2, 0);
+INSERT INTO imagecontest_participation_ratings (id, rating_ratings_sum) VALUES (1, 5), (1, 10), (2, 3);
+UPDATE imagecontest_participations AS g SET rating_ratings_sum=(SELECT SUM(rating_ratings_sum) FROM imagecontest_participation_ratings WHERE id=g.id);

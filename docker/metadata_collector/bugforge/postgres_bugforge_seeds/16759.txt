@@ -1,0 +1,43 @@
+CREATE TABLE enterprise (
+    enterprise_id SERIAL PRIMARY KEY,
+    parent_enterprise INT,
+    global_attribute15 VARCHAR(10)
+);
+
+INSERT INTO enterprise (enterprise_id, parent_enterprise, global_attribute15)
+SELECT
+    generate_series,
+    NULL,
+    CASE
+        WHEN generate_series % 5 = 0 THEN 'BEL'
+        WHEN generate_series % 7 = 0 THEN 'USA'
+        ELSE 'DEU'
+    END
+FROM generate_series(1, 5000);
+
+UPDATE enterprise
+SET parent_enterprise = (
+    SELECT enterprise_id
+    FROM enterprise
+    WHERE global_attribute15 = 'BEL'
+    ORDER BY random()
+    LIMIT 1
+)
+WHERE enterprise_id % 2 = 0;
+
+UPDATE enterprise
+SET parent_enterprise = (
+    SELECT enterprise_id
+    FROM enterprise
+    WHERE global_attribute15 = 'BEL'
+    ORDER BY random()
+    LIMIT 1
+)
+WHERE global_attribute15 = 'BEL' AND enterprise_id % 3 = 0;
+
+ANALYZE enterprise;
+
+explain analyze select * from enterprise where parent_enterprise in (select enterprise_id from enterprise par where global_attribute15 = 'BEL');
+explain analyze select * from enterprise ent1, enterprise ent2 where ent1.parent_enterprise=ent2.enterprise_id and ent2.global_attribute15 = 'BEL';
+select * from pg_stats where tablename='enterprise' and attname='parent_enterprise';
+explain select * from enterprise where parent_enterprise = (select enterprise_id from enterprise par where global_attribute15 = 'BEL' limit 1);

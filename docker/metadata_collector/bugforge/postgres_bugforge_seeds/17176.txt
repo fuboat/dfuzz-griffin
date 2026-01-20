@@ -1,0 +1,6 @@
+CREATE TABLE InternalMessages (when_occurred TIMESTAMP);
+INSERT INTO InternalMessages (when_occurred) VALUES ('2023-01-15 10:30:00'), ('2023-02-20 11:45:15');
+PREPARE my_query AS SELECT DISTINCT date_part('year', internalme0_.when_occurred) AS col_0_0_, date_part('month', internalme0_.when_occurred) AS col_1_0_, date_part('day', internalme0_.when_occurred) AS col_2_0_, date_part('hour', internalme0_.when_occurred) AS col_3_0_, date_part('minute', internalme0_.when_occurred) AS col_4_0_ FROM InternalMessages internalme0_ GROUP BY date_part('year', internalme0_.when_occurred), date_part('month', internalme0_.when_occurred), date_part('day', internalme0_.when_occurred), date_part('hour', internalme0_.when_occurred), date_part('minute', internalme0_.when_occurred), internalme0_.when_occurred ORDER BY col_0_0_ ASC, col_1_0_ ASC, col_2_0_ ASC, col_3_0_ ASC, col_4_0_ ASC;
+EXECUTE my_query;
+DEALLOCATE my_query;
+DROP TABLE InternalMessages;

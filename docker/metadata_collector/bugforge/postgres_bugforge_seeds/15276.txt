@@ -1,0 +1,64 @@
+CREATE EXTENSION IF NOT EXISTS postgis;
+DROP FUNCTION IF EXISTS test(geometry);
+DROP TABLE IF EXISTS mytable;
+CREATE TABLE mytable (id serial primary key, geom geometry);
+INSERT INTO mytable (geom) VALUES
+(ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))')),
+(ST_GeomFromText('LINESTRING(0 0, 1 1, 2 3)')),
+(ST_GeomFromText('POLYGON((10 10, 10 11, 11 11, 11 10, 10 10))')),
+(ST_GeomFromText('LINESTRING(10 10, 11 11, 12 13)'));
+CREATE OR REPLACE FUNCTION test(PAR_geom geometry) RETURNS geometry AS $$
+DECLARE
+    REC_linestrings record;
+    VAR_is_polygon  boolean;
+    VAR_output      geometry;
+BEGIN
+    -- Initialize VAR_output to the input geometry as a default.
+    -- This addresses the semantic issue of VAR_output potentially being unassigned
+    -- if the function completes without an error or explicit assignment.
+    VAR_output := PAR_geom;
+
+    CASE ST_GeometryType(PAR_geom)
+        WHEN 'ST_LineString', 'ST_MultiLineString' THEN
+            VAR_is_polygon := false;
+        WHEN 'ST_Polygon', 'ST_MultiPolygon' THEN
+            VAR_is_polygon := true;
+        ELSE
+            RETURN PAR_geom; -- Return original if not line/polygon
+    END CASE;
+
+    RAISE NOTICE 'VAR_is_polygon value : %', VAR_is_polygon;
+
+    -- The FOR loop is crucial for executing the query that triggers the bug.
+    -- The original PoC had an empty loop body, implying its purpose was solely
+    -- to force the execution of the SELECT statement and observe the error.
+    -- This structure is preserved to maintain the bug reproduction logic.
+    FOR REC_linestrings IN
+        SELECT array_agg(COALESCE(ext_rings, (rdump).geom) ORDER BY (rdump).path[1]) AS geoms
+        FROM (
+            SELECT row_number() OVER (PARTITION BY rings) AS r,
+                   COALESCE(rings, source) AS rdump
+            FROM                ST_Dump(PAR_geom)           AS source
+            LEFT JOIN LATERAL   ST_DumpRings(source.geom)   AS rings
+            ON VAR_is_polygon
+        ) AS d
+        LEFT JOIN LATERAL ST_ExteriorRing((rdump).geom) AS ext_rings
+        ON VAR_is_polygon
+        GROUP BY r
+    LOOP
+        -- No operations inside the loop, as per original PoC's intent.
+        -- The bug (ERROR: Input is not a polygon) is expected to manifest
+        -- during the execution of the SELECT statement itself when the
+        -- cached plan incorrectly includes ST_DumpRings for linestring inputs.
+    END LOOP;
+
+    -- Return the initialized VAR_output. If the bug manifests, the function will
+    -- terminate with an error before reaching this point for problematic inputs.
+    RETURN VAR_output;
+END;
+$$ LANGUAGE plpgsql;
+SELECT test(ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))'));
+SELECT test(ST_GeomFromText('LINESTRING(0 0, 1 1, 2 3)'));
+SELECT test(geom) FROM mytable;
+SELECT test(ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))'));
+SELECT test(ST_GeomFromText('LINESTRING(0 0, 1 1, 2 3)'));

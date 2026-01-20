@@ -1,0 +1,5 @@
+CREATE TABLE t (dt timestamp with time zone);
+CREATE INDEX ind ON t USING btree (dt);
+INSERT INTO t(dt) SELECT (timestamp '2020-01-01 00:00:00' + random() * (timestamp '2020-02-29 00:00:00' - timestamp '2020-01-01 00:00:00')) FROM generate_series(1, 10000);
+EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM t WHERE ('2020-02-08')::date IS NULL OR dt > '2020-02-08' ORDER BY dt LIMIT 1;
+EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM t WHERE ('2020-02-08'::text)::date IS NULL OR dt > '2020-02-08' ORDER BY dt LIMIT 1;

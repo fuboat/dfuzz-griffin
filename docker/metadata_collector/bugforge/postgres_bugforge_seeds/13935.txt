@@ -1,0 +1,11 @@
+SELECT version();
+SELECT oid,ctid,xmin,xmax,conrelid,contype FROM pg_constraint WHERE conrelid::int + 0 = 50621;
+EXPLAIN SELECT oid,ctid,xmin,xmax,conrelid,contype FROM pg_constraint WHERE conrelid::int + 0 = 50621;
+SELECT oid,ctid,xmin,xmax,conrelid,contype FROM pg_constraint WHERE conrelid = 50621;
+EXPLAIN SELECT oid,ctid,xmin,xmax,conrelid,contype FROM pg_constraint WHERE conrelid = 50621;
+SELECT oid,ctid,xmin,xmax,conrelid,contype FROM pg_constraint WHERE oid IN (301952, 300466);
+EXPLAIN SELECT oid,ctid,xmin,xmax,conrelid,contype FROM pg_constraint WHERE oid IN (301952, 300466);
+SET enable_bitmapscan = off;
+SET enable_indexscan = off;
+SELECT oid,ctid,xmin,xmax,conrelid,contype FROM pg_constraint WHERE oid IN (301952, 300466);
+EXPLAIN SELECT oid,ctid,xmin,xmax,conrelid,contype FROM pg_constraint WHERE oid IN (301952, 300466);

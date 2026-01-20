@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS datotest;
+CREATE TABLE datotest ( dato timestamp(0) with time zone, dato2 timestamp(0) without time zone );
+INSERT INTO datotest VALUES ( CURRENT_TIMESTAMP, CURRENT_TIMESTAMP );
+SELECT dato, dato2, EXTRACT(EPOCH FROM dato) AS timestamp1, EXTRACT(EPOCH FROM dato2) AS timestamp2 FROM datotest;

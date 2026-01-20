@@ -1,0 +1,12 @@
+create database bug;
+\c bug
+create table bugtable ( foo integer );
+\dp
+create user buguser with password 'foo';
+\dp
+grant all on bugtable to buguser;
+\dp
+drop user buguser;
+\dp
+create user newuser;
+\dp

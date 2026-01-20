@@ -1,0 +1,2 @@
+create table Card (id uuid);
+SELECT (SELECT grouping(res.cnt)) FROM Card CROSS JOIN LATERAL (SELECT (SELECT Card.id) AS cnt) AS res GROUP BY res.cnt;

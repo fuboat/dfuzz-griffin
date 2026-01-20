@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS emp;
+DROP TABLE IF EXISTS em_details;
+CREATE TABLE emp (empname TEXT, empid INT, emno INT);
+CREATE TABLE em_details (emname TEXT, emid INT);
+INSERT INTO emp (empname, empid, emno) VALUES ('John', 1, 101), ('Jane', 2, 102);
+INSERT INTO em_details (emname, emid) VALUES ('John', 1), ('Doe', 3);
+SELECT * FROM emp WHERE (empname, empid, emno) IN (SELECT emname, emid, emno FROM em_details);

@@ -1,0 +1,20 @@
+DROP FOREIGN TABLE IF EXISTS temperatures_2016;
+DROP TABLE IF EXISTS temperatures_2017;
+DROP TABLE IF EXISTS temperatures;
+DROP TABLE IF EXISTS temperatures_2016_remote;
+DROP USER MAPPING IF EXISTS FOR CURRENT_USER SERVER box1;
+DROP SERVER IF EXISTS box1;
+DROP EXTENSION IF EXISTS postgres_fdw;
+
+CREATE TABLE temperatures_2016_remote (at date, city text, mintemp integer, maxtemp integer);
+GRANT ALL ON temperatures_2016_remote TO postgres;
+CREATE TABLE temperatures (at date, city text, mintemp integer, maxtemp integer) PARTITION BY RANGE (at);
+CREATE TABLE temperatures_2017 PARTITION OF temperatures FOR VALUES FROM ('2017-01-01') TO ('2018-01-01');
+CREATE EXTENSION IF NOT EXISTS postgres_fdw;
+CREATE SERVER box1 FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'localhost', dbname 'postgres', port '5432');
+CREATE USER MAPPING FOR CURRENT_USER SERVER box1 OPTIONS (user 'postgres', password 'docker');
+CREATE FOREIGN TABLE temperatures_2016 PARTITION OF temperatures FOR VALUES FROM ('2016-01-01') TO ('2017-01-01') SERVER box1 OPTIONS (table_name 'public.temperatures_2016_remote');
+INSERT INTO temperatures (at, city, mintemp, maxtemp) VALUES ('2016-08-03', 'London', 63, 73);
+UPDATE temperatures set at = '2017-01-02';
+SELECT * from temperatures_2017;
+SELECT * from temperatures_2016;

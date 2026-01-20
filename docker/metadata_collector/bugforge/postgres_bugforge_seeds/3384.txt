@@ -1,0 +1,9 @@
+CREATE TABLE firsttab ( name VARCHAR(80), otherfield VARCHAR(80), id INT, join_id INT, PRIMARY KEY(id) );
+CREATE TABLE secondtab ( name VARCHAR(80), id INT, PRIMARY KEY(id) );
+CREATE VIEW joinview AS SELECT firsttab.name AS fname, secondtab.name AS sname FROM firsttab LEFT JOIN secondtab ON firsttab.join_id = secondtab.id;
+INSERT INTO secondtab VALUES ('Foo', 1);
+INSERT INTO firsttab VALUES ('Qux', 'Secret1', 1, 1);
+INSERT INTO firsttab VALUES ('Quux', 'Secret2', 2, 1);
+SELECT fname FROM joinview WHERE fname='Quux';
+SELECT otherfield FROM firsttab WHERE otherfield IN (SELECT otherfield FROM joinview WHERE fname='Quux');
+SELECT otherfield FROM firsttab WHERE otherfield IN (SELECT otherfield FROM joinview WHERE fname='Bar');

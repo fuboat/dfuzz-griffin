@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS test_values;
+CREATE TABLE test_values (
+    lastbuild_same interval
+);
+INSERT INTO test_values (lastbuild_same) VALUES
+    ('26 hours'),
+    ('1 day 2 hours'),
+    ('2 days 3 hours'),
+    ('1 hour');
+SELECT avg(lastbuild_same) FROM test_values;

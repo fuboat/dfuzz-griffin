@@ -1,0 +1,6 @@
+CREATE EXTENSION plperlu;
+CREATE OR REPLACE FUNCTION test() RETURNS VARCHAR AS $$
+use Data::Dumper;
+Dumper(gethostbyname("www.google.com"));
+$$ LANGUAGE plperlu;
+SELECT test();

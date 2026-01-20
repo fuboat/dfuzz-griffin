@@ -1,0 +1,22 @@
+CREATE SCHEMA IF NOT EXISTS aeldrepleje;
+
+CREATE TABLE IF NOT EXISTS aeldrepleje.hjemmesygeplejemodtagere (cpr text);
+
+DROP TABLE IF EXISTS t;
+CREATE TABLE t (x1 text);
+INSERT INTO t (x1) VALUES
+('0123456789'),
+('0000012345'),
+('12345');
+
+INSERT INTO aeldrepleje.hjemmesygeplejemodtagere (cpr) SELECT x1 FROM t;
+SELECT * FROM aeldrepleje.hjemmesygeplejemodtagere;
+
+CREATE TABLE IF NOT EXISTS aeldrepleje.hspm (cpr text);
+INSERT INTO aeldrepleje.hspm (cpr) VALUES
+('0123456789'),
+('0000012345'),
+('12345');
+
+INSERT INTO aeldrepleje.hjemmesygeplejemodtagere (cpr) SELECT cpr FROM aeldrepleje.hspm;
+SELECT * FROM aeldrepleje.hjemmesygeplejemodtagere;

@@ -1,0 +1,6 @@
+create table t(id int);
+insert into t select 1 from generate_series(1,500);
+select row_number() over(),ctid,* from t order by id desc offset 0 limit 5;
+select row_number() over(),ctid,* from t order by id desc offset 1 limit 5;
+select row_number() over(),ctid,* from t order by id desc offset 100 limit 5;
+explain select row_number() over(),ctid,* from t order by id desc offset 100 limit 5;

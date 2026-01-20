@@ -1,0 +1,6 @@
+CREATE UNLOGGED TABLE unlogged_table (c1 TEXT PRIMARY KEY);
+SELECT relname, oid, relfilenode FROM pg_class WHERE relname like 'unlogged%';
+SELECT relname, oid, relfilenode FROM pg_class WHERE relname like 'pg_toast_49808%';
+TRUNCATE unlogged_table;
+SELECT relname, oid, relfilenode FROM pg_class WHERE relname like 'unlogged%';
+SELECT relname, oid, relfilenode FROM pg_class WHERE relname like 'pg_toast_49808%';

@@ -1,0 +1,12 @@
+\set AUTOCOMMIT off;
+rollback;
+ALTER SYSTEM SET log_min_duration_statement = '5s';
+rollback;
+\set AUTOCOMMIT on;
+ALTER SYSTEM SET log_min_duration_statement = '5s';
+\set AUTOCOMMIT off;
+SELECT 1;
+VACUUM;
+rollback;
+\set AUTOCOMMIT on;
+VACUUM;

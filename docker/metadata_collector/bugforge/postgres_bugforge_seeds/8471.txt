@@ -1,0 +1,29 @@
+create or replace function isnumeric(varchar) returns boolean as $$
+declare x numeric;
+begin
+    x = $1::numeric;
+    return true;
+exception
+    when others then
+        return false;
+end $$ language plpgsql immutable;
+
+create table tbl ( id serial not null, gpa varchar(6) null );
+
+insert into tbl (gpa) values ('A'), ('2.0'), ('12.5'), ('3.45'), (''), ('-'), ('-2.3'), ('-5');
+
+SELECT
+    a.id,
+    trunc(a.gpa::numeric, 2) AS gpa
+FROM
+    (
+        SELECT
+            id,
+            gpa,
+            isnumeric(gpa) AS is_num_val
+        FROM
+            tbl
+    ) AS a
+WHERE
+    a.is_num_val = true
+    AND a.gpa::numeric BETWEEN 0.0 AND 4.0;

@@ -1,0 +1,23 @@
+CREATE SCHEMA IF NOT EXISTS evadeo;
+
+DROP TABLE IF EXISTS evadeo.tileshop;
+
+CREATE TABLE evadeo.tileshop (
+    id SERIAL PRIMARY KEY,
+    upload_date TIMESTAMP,
+    cost NUMERIC(10, 2),
+    status INTEGER,
+    source INTEGER
+);
+
+INSERT INTO evadeo.tileshop (upload_date, cost, status, source) VALUES
+('2010-03-01 10:00:00', 10.50, 2, 3),
+('2010-03-02 00:00:00', 12.00, 2, 3),
+('2010-03-02 10:30:00', 15.75, 2, 3),
+('2010-03-02 15:00:00', 1.00, 2, 3),
+('2010-03-02 16:00:00', 2.00, 2, 3),
+('2010-03-03 09:00:00', 11.25, 2, 3);
+
+select to_char(upload_date, 'yyyy-mm-dd'),cost,count(cost) from evadeo.tileshop where status=2 and source=3 and upload_date>='2010-03-01' and upload_date<='2010-03-02' group by to_char(upload_date, 'yyyy-mm-dd'),cost order by to_char(upload_date, 'yyyy-mm-dd'),cost;
+select to_char(upload_date, 'yyyy-mm-dd'),cost,count(cost) from evadeo.tileshop where status=2 and source=3 and upload_date>='2010-03-01' and upload_date<='2010-03-03' group by to_char(upload_date, 'yyyy-mm-dd'),cost order by to_char(upload_date, 'yyyy-mm-dd'),cost;
+select * from evadeo.tileshop where status=2 and source=3 and upload_date = '2010-03-02' and cost > 1.5;

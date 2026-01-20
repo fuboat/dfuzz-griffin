@@ -1,0 +1,11 @@
+CREATE DATABASE db;
+\c db
+CREATE EXTENSION citext;
+CREATE SCHEMA sch;
+ALTER TYPE citext SET SCHEMA sch;
+SET SCHEMA 'sch';
+CREATE TABLE tbl (col citext);
+INSERT INTO tbl (col) VALUES ('val');
+SELECT col FROM tbl WHERE col = 'VaL';
+SET search_path = sch, public;
+SELECT col FROM tbl WHERE col = 'VaL';

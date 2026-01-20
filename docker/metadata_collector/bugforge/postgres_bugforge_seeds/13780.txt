@@ -1,0 +1,4 @@
+CREATE TABLE person (id serial primary key, name text);
+CREATE ROLE test_user LOGIN PASSWORD 'password';
+GRANT INSERT, UPDATE, DELETE ON TABLE person TO test_user;
+CREATE POLICY user_write ON person FOR ALL TO test_user USING (TRUE);

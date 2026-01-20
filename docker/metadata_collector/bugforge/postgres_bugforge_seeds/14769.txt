@@ -1,0 +1,45 @@
+DROP SUBSCRIPTION IF EXISTS test0_testpub;
+DROP PUBLICATION IF EXISTS testpub;
+DROP TABLE IF EXISTS testtbl;
+DROP USER IF EXISTS test;
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'test';
+DROP DATABASE IF EXISTS test;
+
+CREATE USER test WITH PASSWORD 'test' SUPERUSER CREATEDB CREATEROLE LOGIN REPLICATION BYPASSRLS;
+CREATE DATABASE test OWNER test;
+
+CREATE EXTENSION IF NOT EXISTS dblink;
+
+SELECT dblink_connect('myconn', 'dbname=test user=test password=test');
+
+SELECT dblink_exec('myconn', '
+    CREATE TABLE testtbl (id int, name text);
+    ALTER TABLE testtbl ADD CONSTRAINT testtbl_pkey PRIMARY KEY (id);
+    CREATE PUBLICATION testpub FOR TABLE testtbl;
+');
+
+SELECT dblink_exec('myconn', '
+    CREATE SUBSCRIPTION test0_testpub CONNECTION ''port=5301 user=test dbname=test'' PUBLICATION testpub;
+');
+
+SELECT dblink_exec('myconn', '
+    INSERT INTO testtbl (id, name) VALUES (1, ''a'');
+    UPDATE testtbl SET name = ''b'';
+');
+
+SELECT pg_sleep(1);
+
+SELECT dblink_exec('myconn', '
+    ALTER TABLE testtbl DROP COLUMN name;
+    ALTER TABLE testtbl ADD COLUMN name2 text;
+    UPDATE testtbl SET name2 = ''b'';
+    SELECT * FROM pg_attribute WHERE attrelid = ''public.testtbl''::regclass AND atttypid = 0 ORDER BY attnum;
+');
+
+SELECT dblink_exec('myconn', '
+    SELECT * FROM testtbl;
+    SELECT * FROM testtbl;
+    SELECT * FROM testtbl;
+');
+
+SELECT dblink_disconnect('myconn');

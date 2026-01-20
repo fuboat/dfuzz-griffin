@@ -1,0 +1,6 @@
+DROP ROLE IF EXISTS cbe;
+CREATE ROLE cbe WITH LOGIN;
+ALTER ROLE cbe SET statement_timeout = '1s';
+SET statement_timeout = '3s'; SHOW statement_timeout;
+SET statement_timeout = '3s'; SELECT pg_sleep(2);
+DROP ROLE cbe;

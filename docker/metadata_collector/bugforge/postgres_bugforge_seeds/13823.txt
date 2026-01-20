@@ -1,0 +1,19 @@
+CREATE EXTENSION IF NOT EXISTS plpython3u;
+CREATE SCHEMA globalapp;
+
+CREATE OR REPLACE FUNCTION globalapp.f_my_function()
+RETURNS TEXT
+AS
+$$
+import requests
+api_url = ""
+access_token = ""
+payload = ""
+api_base_url = "http://localhost/api" # Placeholder for an API base URL
+api_url = api_base_url + "?access_token=" + access_token
+api_request = requests.post(api_url, data=payload)
+api_response = api_request.text
+return api_response
+$$
+LANGUAGE plpython3u;
+SELECT * FROM globalapp.f_my_function();

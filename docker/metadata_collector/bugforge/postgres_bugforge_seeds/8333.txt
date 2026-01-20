@@ -1,0 +1,5 @@
+SET lc_messages TO 'en_US.UTF-8';
+DROP TABLE IF EXISTS mytable;
+CREATE TABLE mytable (id INT NOT NULL PRIMARY KEY, vtext TEXT NOT NULL, vrange INT8RANGE NOT NULL);
+INSERT INTO mytable SELECT 1, t, t::INT8RANGE FROM (VALUES ('[1, 10]')) q(t);
+CREATE INDEX ix_mytable_vrange ON mytable USING GIST (vrange);

@@ -1,0 +1,5 @@
+BEGIN;
+CREATE TYPE timestamp_with_precision AS ( timestamp timestamp with time zone, timestamp_precision varchar );
+CREATE OR REPLACE FUNCTION testfunc() RETURNS boolean AS $FUNC$ DECLARE v_time timestamp_with_precision; BEGIN SELECT CURRENT_DATE, 'day' INTO v_time; RETURN true; END; $FUNC$ LANGUAGE plpgsql VOLATILE SECURITY DEFINER RETURNS NULL ON NULL INPUT;
+SELECT testfunc();
+ROLLBACK;

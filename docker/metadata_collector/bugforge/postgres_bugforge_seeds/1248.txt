@@ -1,0 +1,46 @@
+CREATE USER mn PASSWORD 'mn';
+CREATE USER mnview PASSWORD 'mnview';
+CREATE USER mgr PASSWORD 'mgr';
+CREATE USER mndb PASSWORD 'mndb';
+CREATE TABLE camp_score (
+ipr_number character varying(15) NOT NULL,
+performed_by character(6),
+score_date date,
+hs_comp smallint,
+hs_tech smallint,
+hs_hyg smallint,
+hs_safe smallint,
+hs_fire smallint,
+hs_hp smallint,
+hs_crit smallint,
+hs_infr smallint,
+ew_comp smallint,
+ew_tech smallint,
+ew_liq smallint,
+ew_sol smallint,
+ew_air smallint,
+ew_min smallint,
+ew_rest smallint,
+ew_corr smallint,
+ew_infr smallint,
+ss_comp smallint,
+ss_tech smallint,
+ss_snm_acc smallint,
+ss_snm_prot smallint,
+ss_class_prot smallint,
+ss_prop_prot smallint,
+ss_hostile_prot smallint,
+ss_infr smallint,
+mi_comp smallint,
+mi_tech smallint,
+mi_bb smallint,
+mi_mission smallint,
+mi_asset smallint,
+mi_natl smallint,
+mi_infr smallint
+);
+REVOKE ALL ON TABLE camp_score FROM PUBLIC;
+GRANT INSERT, SELECT, UPDATE ON TABLE camp_score TO mn;
+GRANT ALL ON TABLE camp_score TO mndb;
+GRANT SELECT ON TABLE camp_score TO mgr;
+GRANT INSERT, SELECT, UPDATE ON TABLE camp_score TO mnview;

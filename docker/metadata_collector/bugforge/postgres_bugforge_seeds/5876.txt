@@ -1,0 +1,15 @@
+CREATE TABLE voter (
+    voter_id TEXT PRIMARY KEY,
+    election_event_pk INT
+);
+
+INSERT INTO voter (voter_id, election_event_pk) VALUES
+('12345678901', 1),
+('11122233344', 2),
+('55566677788', 3),
+('99988877766', 2),
+('00011122233', 262146);
+
+select distinct election_event_pk from voter where election_event_pk = 2;
+select election_event_pk, count(*) from voter where election_event_pk = 2 group by election_event_pk;
+select election_event_pk from voter where election_event_pk = 2 and voter_id = '11122233344';

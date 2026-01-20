@@ -1,0 +1,7 @@
+create table pt (a int, b int) partition by list (b);
+create table pt_p1 partition of pt for values in (1);
+create table t(a pt, check (a = '(1, 2)'::pt));
+insert into pt values (1,1);
+insert into t values ('(1,1)'::pt);
+alter table pt add column c text;
+select * from t;

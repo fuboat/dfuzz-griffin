@@ -1,0 +1,7 @@
+CREATE TABLE pics (id SERIAL PRIMARY KEY, file TEXT, archived TIMESTAMP);
+CREATE INDEX idx_pics_file ON pics (file);
+INSERT INTO pics (file, archived) SELECT 'file_' || (i % 10000)::text, CASE WHEN (i % 10) = 0 THEN NULL ELSE NOW() END FROM generate_series(1, 199998) s(i);
+INSERT INTO pics (file, archived) VALUES ('3a76h3gd873kmn7ckd76', NULL);
+INSERT INTO pics (file, archived) VALUES ('jj38kmc983lmn2547cx0', NULL);
+ANALYZE pics;
+SELECT id FROM pics WHERE (file='3a76h3gd873kmn7ckd76' AND archived IS NULL) OR (file='jj38kmc983lmn2547cx0' AND archived IS NULL);

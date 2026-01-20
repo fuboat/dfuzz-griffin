@@ -1,0 +1,8 @@
+create table a1(c int);
+create table a2(c int);
+create view v as select * from a1;
+begin;
+alter table a1 rename to a3;
+alter table a2 rename to a1;
+create or replace view v as select * from a1;
+select pg_get_viewdef('v');

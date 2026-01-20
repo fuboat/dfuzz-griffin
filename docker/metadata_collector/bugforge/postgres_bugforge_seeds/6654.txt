@@ -1,0 +1,19 @@
+CREATE TABLE posts (
+    id SERIAL PRIMARY KEY,
+    post_text TEXT
+);
+
+INSERT INTO posts (post_text) VALUES
+('Europe is a continent with many countries.'),
+('Japan is an island nation in East Asia.'),
+('Travel to Europe for your next vacation.'),
+('The culture of Japan is unique.');
+
+CREATE VIEW v_search AS
+SELECT id, post_text FROM posts;
+
+CREATE INDEX idx_post_text ON posts USING gin (to_tsvector('english', post_text));
+
+SELECT * FROM v_search WHERE to_tsvector('english', post_text) @@ 'europe';
+SELECT * FROM v_search WHERE to_tsvector('english', post_text) @@ 'japan';
+SELECT * FROM v_search WHERE to_tsvector('english', post_text) @@ to_tsquery('english', 'europe');

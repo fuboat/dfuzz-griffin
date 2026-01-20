@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS silly_tbl;
+CREATE TABLE silly_tbl (mycol varchar(255));
+SET standard_conforming_strings = on;
+INSERT INTO silly_tbl (mycol) VALUES (E'my\nm\\pq');
+COPY (SELECT mycol FROM silly_tbl) TO STDOUT WITH (FORMAT text);

@@ -1,0 +1,29 @@
+DROP DATABASE IF EXISTS restart_seq_failed;
+DROP ROLE IF EXISTS dumbowner;
+DROP ROLE IF EXISTS dumbuser;
+CREATE ROLE dumbowner LOGIN;
+CREATE ROLE dumbuser LOGIN;
+CREATE DATABASE restart_seq_failed OWNER dumbowner;
+\c restart_seq_failed postgres
+CREATE TABLE test_table (
+id bigint GENERATED ALWAYS AS IDENTITY
+, val integer
+);
+GRANT UPDATE , SELECT , USAGE
+ON SEQUENCE test_table_id_seq
+TO dumbuser;
+GRANT TRUNCATE
+ON TABLE test_table
+TO dumbuser;
+INSERT INTO test_table (val)
+SELECT g.v
+FROM generate_series(0 , 100) AS g(v);
+\c restart_seq_failed dumbuser
+TRUNCATE test_table RESTART IDENTITY;
+ALTER SEQUENCE test_table_id_seq RESTART WITH 1;
+TRUNCATE test_table;
+SELECT setval('test_table_id_seq'::regclass,1,false);
+\c postgres postgres
+DROP DATABASE restart_seq_failed;
+DROP ROLE dumbowner;
+DROP ROLE dumbuser;

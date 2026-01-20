@@ -1,0 +1,26 @@
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (a int primary key, b int);
+DO $$
+BEGIN
+    FOR i IN 0..99 LOOP
+        INSERT INTO test VALUES (i, i);
+    END LOOP;
+END;
+$$ LANGUAGE plpgsql;
+DO $$
+DECLARE
+    i int;
+    j int;
+BEGIN
+    FOR i IN 0..299 LOOP
+        FOR j IN 0..99 LOOP
+            UPDATE test SET b=b+1 WHERE a=j;
+        END LOOP;
+        IF (i % 10 = 9) THEN
+            -- Transaction control statements (BEGIN/COMMIT) are not valid directly within a PL/pgSQL DO block
+            -- for controlling the outer transaction. The entire DO block runs as a single transaction.
+            -- These lines are removed to fix the syntax error.
+        END IF;
+    END LOOP;
+END;
+$$ LANGUAGE plpgsql;

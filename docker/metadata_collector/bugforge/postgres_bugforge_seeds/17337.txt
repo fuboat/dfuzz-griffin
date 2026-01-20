@@ -1,0 +1,28 @@
+CREATE EXTENSION IF NOT EXISTS ltree;
+DROP TABLE IF EXISTS public.groups CASCADE;
+CREATE TABLE public.groups (
+    id integer NOT NULL PRIMARY KEY,
+    ltree_path public.ltree,
+    timestamp_at timestamp without time zone
+);
+CREATE INDEX index_groups_on_ltree_path ON public.groups USING gist (ltree_path);
+INSERT INTO public.groups (id, ltree_path, timestamp_at) VALUES (7777, 'level1.level2.level3', now());
+INSERT INTO public.groups (id, ltree_path, timestamp_at) VALUES (8888, 'path.to.something', now());
+DO $$
+DECLARE
+    i INT := 0;
+    max_iterations INT := 10000; -- Adjust this number for higher chance of reproduction
+BEGIN
+    RAISE NOTICE 'Starting repetitive updates to trigger segfault...';
+    WHILE i < max_iterations LOOP
+        UPDATE public.groups SET "timestamp_at" = now() WHERE groups.id IN (7777, 8888);
+        i := i + 1;
+        IF i % 1000 = 0 THEN
+            RAISE NOTICE 'Iteration %', i;
+        END IF;
+    END LOOP;
+    RAISE NOTICE 'Repetitive updates completed. If segfault occurred, it happened during this loop.';
+END
+$$;
+DROP INDEX index_groups_on_ltree_path;
+CREATE INDEX index_groups_on_ltree_path ON public.groups USING GIST (ltree_path);

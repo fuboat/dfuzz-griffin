@@ -1,0 +1,16 @@
+DROP TABLE IF EXISTS test01;
+create table test01(id int, t text);
+alter table test01 set (toast_tuple_target=1024);
+insert into test01 select seq, repeat('a', 1800) from generate_series(1, 1000) as seq;
+select pg_total_relation_size('test01');
+truncate table test01;
+insert into test01 select seq, repeat('a', 2800) from generate_series(1, 1000) as seq;
+select pg_total_relation_size('test01');
+DROP TABLE IF EXISTS test01;
+create table test01(id int, t1 text, t2 text);
+alter table test01 set (toast_tuple_target=1024);
+insert into test01 select seq, repeat('a', 1800), repeat('b', 1800) from generate_series(1, 1000) as seq;
+select pg_total_relation_size('test01');
+truncate table test01;
+insert into test01 select seq, repeat('a', 2800), repeat('b', 2800) from generate_series(1, 1000) as seq;
+select pg_total_relation_size('test01');

@@ -1,0 +1,10 @@
+create table a(a integer);
+create or replace function f1 (a varchar) returns void volatile language plpgsql as $$
+begin
+insert into a values(1);
+end;
+$$;
+create or replace function f2 () returns void volatile language sql as $$
+select f1(tmp) from (values ('aa'), ('bb')) _tmp(tmp);
+$$;
+select f2();

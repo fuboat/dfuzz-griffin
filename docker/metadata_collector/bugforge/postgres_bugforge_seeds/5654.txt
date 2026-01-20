@@ -1,0 +1,8 @@
+CREATE TABLE users (id serial PRIMARY KEY, name text NOT NULL);
+INSERT INTO users (id, name) VALUES (1,'Daniel');
+CREATE TABLE items (id serial PRIMARY KEY, user_id integer NOT NULL REFERENCES users ON DELETE RESTRICT DEFERRABLE, itemname text);
+INSERT INTO items (user_id, itemname) VALUES (1,'hat');
+BEGIN;
+SET CONSTRAINTS ALL DEFERRED;
+DELETE FROM users;
+ROLLBACK;

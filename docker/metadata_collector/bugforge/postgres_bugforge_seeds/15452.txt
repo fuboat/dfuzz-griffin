@@ -1,0 +1,7 @@
+drop table if exists ftst;
+create table ftst (id integer);
+drop function if exists tst_actual_v(int);
+create or replace function tst_actual_v(i integer) returns int language sql immutable as $f$ SELECT (SELECT id FROM ftst WHERE 1=0 LIMIT 1); $f$;
+insert into ftst select 1;
+create index ftst_id on ftst (id);
+create index ftst_trouble on ftst (tst_actual_v(id));

@@ -1,0 +1,10 @@
+SET IntervalStyle = 'postgres';
+CREATE TABLE t (i INTERVAL);
+INSERT INTO t SELECT i * '1 day'::INTERVAL FROM generate_series(1, 10000) s(i);
+CREATE INDEX i ON t(i);
+SET IntervalStyle = 'sql_standard';
+SELECT i::TEXT = '5 days' FROM t WHERE i::TEXT = '5 days';
+ANALYZE t;
+SELECT i::TEXT = '5 days' FROM t WHERE i::TEXT = '5 days';
+DROP INDEX i;
+SELECT i::TEXT = '5 days' FROM t WHERE i::TEXT = '5 days';

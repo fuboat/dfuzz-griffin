@@ -1,0 +1,8 @@
+CREATE TABLE foo (bar INT);
+CREATE TABLE daily_xtns_by_cable_sys_title_wk (id INT);
+CREATE INDEX idx_daily_by_cs_ti_wk_wk_cs_ti ON daily_xtns_by_cable_sys_title_wk (id);
+INSERT INTO foo VALUES (1);
+BEGIN;
+CLUSTER idx_daily_by_cs_ti_wk_wk_cs_ti ON daily_xtns_by_cable_sys_title_wk;
+ABORT;
+INSERT INTO foo VALUES (1);

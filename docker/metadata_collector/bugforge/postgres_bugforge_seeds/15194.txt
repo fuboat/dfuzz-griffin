@@ -1,0 +1,15 @@
+CREATE TABLE some_table (
+    fld_id TEXT,
+    state_id TEXT,
+    some_value INT
+);
+
+INSERT INTO some_table (fld_id, state_id, some_value) VALUES
+('PRE_INF', 'ERR0010001', 101),
+('PRE_INF', 'OTHER_STATE', 102),
+('ANOTHER_ID', 'ERR0010001', 103),
+('PRE_INF', 'ERR0010001', 104),
+('FINAL_ID', 'COMPLETED', 105);
+
+SELECT * FROM some_table WHERE fld_id = 'PRE_INF' AND state_id = 'ERR0010001';
+SELECT * FROM some_table;

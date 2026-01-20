@@ -1,0 +1,8 @@
+create function fn2()
+returns int as
+$$ select 1 $$
+language sql immutable;
+create function fn1(param1 int default fn2())
+returns int as
+$$ select $1 $$
+language sql immutable;

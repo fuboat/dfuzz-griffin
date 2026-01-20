@@ -1,0 +1,13 @@
+create table table1 (c1 int, c2 int, c3 int, c4 text);
+create table table2 (id int);
+insert into table1 values (1,2,3,'test');
+insert into table1 values (2,3,4,'test');
+insert into table2 values (100);
+explain (analyze,verbose) select t1.* from table1 t1, lateral (select t1.c1 as correlated_c1 from table2 limit 1) sq where t1.c1 = sq.correlated_c1;
+explain (analyze,verbose) select t1.* from table1 t1, lateral (select t1.c1 as correlated_c1 from table2 limit 1) sq where t1.c1 in (sq.correlated_c1);
+select t1.* from table1 t1, lateral (select t1.c1 as correlated_c1 from table2 limit 1) sq where t1.c1 in (sq.correlated_c1);
+select t1.* from table1 t1, lateral (select t1.c1 as correlated_c1 from table2 limit 1) sq where t1.c1 = sq.correlated_c1;
+explain select id from table2 limit 1;
+create table tt (id int);
+explain select * from pg_tables where tablename::text in (select id::text from tt);
+explain select id from tt;

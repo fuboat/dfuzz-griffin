@@ -1,0 +1,10 @@
+CREATE TABLE nation (n_nationkey INTEGER);
+INSERT INTO nation (n_nationkey) VALUES (1), (2), (3);
+select case when true then true else true end;
+select case when true then true else (select true) end;
+select true;
+select case when true then true else bool_or(true) end;
+select case when true then 1 else t1.n_nationkey end from nation as t1 limit 1;
+select case when true then 1 else n_nationkey end from nation limit 1;
+select case when true then 1 else ( case when true then 1 else t1.n_nationkey end ) end from nation as t1 limit 1;
+DROP TABLE nation;

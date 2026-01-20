@@ -1,0 +1,69 @@
+DROP TABLE IF EXISTS feed_actions CASCADE;
+
+CREATE TABLE feed_actions (
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    created_at TIMESTAMP NOT NULL,
+    requested_at TIMESTAMP NOT NULL,
+    data TEXT
+) PARTITION BY RANGE (created_at);
+
+CREATE TABLE feed_actions_2016_09 PARTITION OF feed_actions
+FOR VALUES FROM ('2016-09-01 00:00:00') TO ('2016-10-01 00:00:00');
+
+CREATE TABLE feed_actions_2016_10 PARTITION OF feed_actions
+FOR VALUES FROM ('2016-10-01 00:00:00') TO ('2016-11-01 00:00:00');
+
+CREATE TABLE feed_actions_2016_11 PARTITION OF feed_actions
+FOR VALUES FROM ('2016-11-01 00:00:00') TO ('2016-12-01 00:00:00');
+
+CREATE TABLE feed_actions_2016_12 PARTITION OF feed_actions
+FOR VALUES FROM ('2016-12-01 00:00:00') TO ('2017-01-01 00:00:00');
+
+CREATE INDEX ON feed_actions (requested_at);
+CREATE INDEX ON feed_actions (created_at DESC);
+
+INSERT INTO feed_actions (created_at, requested_at, data)
+SELECT
+    '2016-09-01 00:00:00'::timestamp + (n * '1 hour'::interval),
+    '2016-09-01 00:00:00'::timestamp + (n * '1 hour'::interval),
+    'data_09_' || n
+FROM generate_series(1, 1000) AS n;
+
+INSERT INTO feed_actions (created_at, requested_at, data)
+SELECT
+    '2016-10-01 00:00:00'::timestamp + (n * '1 hour'::interval),
+    '2016-10-01 00:00:00'::timestamp + (n * '1 hour'::interval),
+    'data_10_' || n
+FROM generate_series(1, 1000) AS n;
+
+INSERT INTO feed_actions (created_at, requested_at, data)
+SELECT
+    '2016-11-01 00:00:00'::timestamp + (n * '1 hour'::interval),
+    '2016-11-01 00:00:00'::timestamp + (n * '1 hour'::interval),
+    'data_11_' || n
+FROM generate_series(1, 1000) AS n;
+
+INSERT INTO feed_actions (created_at, requested_at, data)
+SELECT
+    '2016-12-01 00:00:00'::timestamp + (n * '1 hour'::interval),
+    '2016-12-01 00:00:00'::timestamp + (n * '1 hour'::interval),
+    'data_12_early_' || n
+FROM generate_series(1, 500) AS n;
+
+INSERT INTO feed_actions (created_at, requested_at, data)
+SELECT
+    '2016-12-18 00:00:00'::timestamp + (n * '1 minute'::interval),
+    '2016-12-18 00:00:00'::timestamp + (n * '1 minute'::interval),
+    'data_12_match_' || n
+FROM generate_series(1, 100) AS n;
+
+INSERT INTO feed_actions (created_at, requested_at, data) VALUES
+('2016-12-30 00:00:00', '2016-12-01 00:00:00', 'high_created_low_requested_1'),
+('2016-12-29 00:00:00', '2016-12-02 00:00:00', 'high_created_low_requested_2');
+
+ANALYZE feed_actions;
+
+explain SELECT "feed_actions".* FROM "feed_actions" WHERE (requested_at > '2016-12-17 09:44:17.042659') ORDER BY "feed_actions"."created_at" DESC LIMIT 1;
+explain analyze select * from feed_actions_2016_09 "feed_actions" WHERE (requested_at > '2016-12-17 09:44:17.042659');
+explain analyze select * from feed_actions_2016_09 "feed_actions" WHERE (requested_at > '2016-12-17 09:44:17.042659') ORDER BY "feed_actions"."created_at" DESC LIMIT 1;
+explain analyze SELECT "feed_actions".* FROM "feed_actions" WHERE (requested_at > '2016-12-17 09:44:17.042659') ORDER BY "feed_actions"."created_at"+'0 second'::interval DESC LIMIT 1;

@@ -1,0 +1,7 @@
+SET statement_timeout TO '0';
+set work_mem to '5MB';
+explain (analyze,verbose,buffers) select n, (random() * 10)::int from generate_series(1, 700000) n, generate_series(1, 10);
+explain (analyze,verbose,buffers) select n, array_agg((random() * 10)::int) from generate_series(1, 700000) n, generate_series(1, 10) group by 1;
+create aggregate myagg (int) ( sfunc = array_append, stype = int[]);
+set work_mem to '5MB';
+explain (analyze,verbose,buffers) select n, myagg((random() * 10)::int) from generate_series(1, 700000) n, generate_series(1, 10) group by 1;

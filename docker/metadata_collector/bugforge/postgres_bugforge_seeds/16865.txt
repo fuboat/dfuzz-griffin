@@ -1,0 +1,8 @@
+CREATE OR REPLACE FUNCTION sherlock_normalize(str text) RETURNS text AS $$ BEGIN RETURN lower(regexp_replace(regexp_replace(regexp_replace(str, '[^a-zA-Z0-9]+', ' ', 'g'), '([a-z])([A-Z])', '\1 \2', 'g'), '([A-Z][A-Z0-9])([a-z])', '\1 \2', 'g')); END; $$ LANGUAGE plpgsql IMMUTABLE RETURNS NULL ON NULL INPUT;
+CREATE TABLE IF NOT EXISTS sherlock_catalog (uri varchar, description varchar NOT NULL, metadata varchar NOT NULL, textsearch tsvector GENERATED ALWAYS AS (to_tsvector('english', sherlock_normalize(uri || ' ' || description || ' ' || metadata))) STORED, last_seen timestamptz, PRIMARY KEY (uri));
+CREATE INDEX IF NOT EXISTS sherlock_catalog_textsearch ON sherlock_catalog USING GIN (textsearch);
+SELECT * FROM sherlock_catalog WHERE textsearch @@ '''full'':* & ''suppli'':* & !''discontinu'':*'::tsquery AND metadata LIKE '%Discontinued%' LIMIT 2;
+SELECT COUNT(*) FROM sherlock_catalog WHERE textsearch @@ '''full'':* & ''suppli'':* & !''discontinu'':*'::tsquery AND metadata LIKE '%Discontinu%';
+SELECT COUNT(*) FROM sherlock_catalog WHERE textsearch @@ '''full'':* & ''suppli'':* & !''discontinu'''::tsquery AND metadata LIKE '%Discontinu%';
+SELECT COUNT(*) FROM sherlock_catalog WHERE textsearch @@ '''full'':* & ''suppli'':* & ''discontinu'':*'::tsquery AND metadata LIKE '%Discontinu%';
+SELECT COUNT(*) FROM sherlock_catalog WHERE textsearch @@ '''full'':* & ''suppli'':*'::tsquery AND metadata LIKE '%Discontinu%';

@@ -1,0 +1,7 @@
+CREATE TABLE public.test (name character varying(100), index integer, CONSTRAINT unique_index PRIMARY KEY (index)) WITH (OIDS = FALSE);
+INSERT INTO "test" ("name", "index") VALUES ('A', 0);
+INSERT INTO "test" ("name", "index") VALUES ('B', 1);
+INSERT INTO "test" ("name", "index") VALUES ('C', 2);
+ALTER TABLE public.test DROP CONSTRAINT unique_index;
+UPDATE "test" SET "index" = "index" + 1 WHERE "index" >= 0;
+ALTER TABLE public.test ADD CONSTRAINT unique_index PRIMARY KEY (index);

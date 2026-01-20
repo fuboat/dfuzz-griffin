@@ -1,0 +1,23 @@
+CREATE TABLE "tbl" ("id" serial NOT NULL PRIMARY KEY);
+INSERT INTO "tbl" ("id") VALUES (1);
+ALTER TABLE "tbl" ADD COLUMN "value" int DEFAULT 0 NOT NULL;
+CREATE FUNCTION on_tbl_parent_id_change_fn() RETURNS TRIGGER AS
+$on_tbl_parent_id_change$
+DECLARE
+    dummy_count INTEGER;
+BEGIN
+    SELECT COUNT(*) INTO dummy_count FROM old_rows;
+    SELECT COUNT(*) INTO dummy_count FROM new_rows;
+    RAISE EXCEPTION 'BOOM !';
+END
+$on_tbl_parent_id_change$ LANGUAGE PLpgSQL VOLATILE;
+CREATE TRIGGER on_tbl_parent_id_update
+AFTER UPDATE ON tbl
+REFERENCING OLD TABLE AS old_rows NEW TABLE AS new_rows
+FOR EACH STATEMENT
+EXECUTE PROCEDURE on_tbl_parent_id_change_fn();
+BEGIN;
+SAVEPOINT svp;
+UPDATE tbl SET value=1;
+ROLLBACK TO SAVEPOINT svp;
+ROLLBACK;

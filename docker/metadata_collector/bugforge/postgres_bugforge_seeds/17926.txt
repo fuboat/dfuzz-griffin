@@ -1,0 +1,36 @@
+DROP TABLE IF EXISTS dw CASCADE;
+
+CREATE TABLE dw (
+    ts timestamp,
+    source text,
+    customer text
+) PARTITION BY RANGE (ts);
+
+CREATE TABLE dw_2022_08 PARTITION OF dw
+FOR VALUES FROM ('2022-08-01 00:00:00') TO ('2022-09-01 00:00:00');
+
+CREATE TABLE dw_2022_09 PARTITION OF dw
+FOR VALUES FROM ('2022-09-01 00:00:00') TO ('2022-10-01 00:00:00');
+
+CREATE TABLE dw_2022_10 PARTITION OF dw
+FOR VALUES FROM ('2022-10-01 00:00:00') TO ('2022-11-01 00:00:00');
+
+CREATE TABLE dw_2022_11 PARTITION OF dw
+FOR VALUES FROM ('2022-11-01 00:00:00') TO ('2022-12-01 00:00:00');
+
+CREATE INDEX brin_dw_ts ON dw USING brin (ts);
+CREATE INDEX brin_dw_source ON dw USING brin (source);
+CREATE INDEX brin_dw_customer ON dw USING brin (customer);
+
+INSERT INTO dw (ts, source, customer) VALUES
+('2022-09-15 10:00:00', 'type3', '123.456'),
+('2022-10-05 11:30:00', 'type3', '123.456'),
+('2022-09-20 09:00:00', 'type1', '789.012'),
+('2022-10-10 14:00:00', 'type3', '456.789'),
+('2022-08-25 12:00:00', 'type3', '123.456'),
+('2022-11-01 13:00:00', 'type3', '123.456');
+
+SELECT count(*)
+FROM dw
+WHERE (dw.ts >= '2022-09-01' AND dw.ts <= '2022-10-30')
+AND dw.source='type3' AND dw.customer='123.456';

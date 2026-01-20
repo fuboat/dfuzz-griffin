@@ -1,0 +1,12 @@
+CREATE TABLE invoice (invoice_id INT PRIMARY KEY, po_num TEXT, accepted DATE, invoiced_date DATE, late_report_note TEXT, ignore_late BOOLEAN, order_id INT, bill_to_address_id INT, ship_to_address_id INT);
+CREATE TABLE history_order_line_item (history_order_line_item_id INT PRIMARY KEY, order_id INT, due_date DATE);
+CREATE TABLE address (address_id INT PRIMARY KEY, comp_name TEXT);
+INSERT INTO address (address_id, comp_name) VALUES (1, 'Address A');
+INSERT INTO address (address_id, comp_name) VALUES (12373, 'Address B');
+INSERT INTO invoice (invoice_id, po_num, accepted, invoiced_date, late_report_note, ignore_late, order_id, bill_to_address_id, ship_to_address_id) VALUES (101, 'PO123', '2023-01-01', '2023-01-05', NULL, FALSE, 1, 1, 1);
+INSERT INTO invoice (invoice_id, po_num, accepted, invoiced_date, late_report_note, ignore_late, order_id, bill_to_address_id, ship_to_address_id) VALUES (102, 'PO124', '2023-01-02', '2023-01-06', NULL, FALSE, 2, 12373, 1);
+INSERT INTO history_order_line_item (history_order_line_item_id, order_id, due_date) VALUES (1001, 1, '2023-01-04');
+INSERT INTO history_order_line_item (history_order_line_item_id, order_id, due_date) VALUES (1002, 1, '2023-01-03');
+INSERT INTO history_order_line_item (history_order_line_item_id, order_id, due_date) VALUES (1003, 2, '2023-01-05');
+CREATE OR REPLACE VIEW "public"."report_dci_efficiency" (invoice_id, bill_to_name, ship_to_name, po_num, ordered_date, promised_date, ship_date, number_days, late_report_note, ignore_late) AS SELECT i.invoice_id, billa.comp_name AS bill_to_name, shipa.comp_name AS ship_to_name, i.po_num, i.accepted AS ordered_date, holi.due_date AS promised_date, (i.invoiced_date)::date AS ship_date, ((i.invoiced_date)::date - holi.due_date) AS number_days, i.late_report_note, i.ignore_late FROM (((invoice i JOIN history_order_line_item holi ON ((i.order_id = holi.order_id))) JOIN address billa ON ((i.bill_to_address_id = billa.address_id))) JOIN address shipa ON ((i.ship_to_address_id = shipa.address_id))) WHERE ((holi.history_order_line_item_id = (SELECT max(tmpholi.history_order_line_item_id) AS max FROM history_order_line_item tmpholi WHERE (tmpholi.order_id = i.order_id))) AND (i.bill_to_address_id <> 12373)) ORDER BY i.invoiced_date DESC;
+SELECT * FROM "public"."report_dci_efficiency";

@@ -1,0 +1,9 @@
+CREATE EXTENSION IF NOT EXISTS postgres_fdw;
+DO $d$ BEGIN EXECUTE $$CREATE SERVER loopback FOREIGN DATA WRAPPER postgres_fdw OPTIONS (dbname '$$||current_database()||$$', port '$$||current_setting('port')||$$')$$; END; $d$;
+CREATE USER MAPPING FOR CURRENT_USER SERVER loopback;
+CREATE TABLE public.heap_table (a int);
+INSERT INTO public.heap_table VALUES (1), (1), (1);
+CREATE FOREIGN TABLE ft1 (a int) SERVER loopback OPTIONS (table_name 'public.heap_table');
+SELECT * FROM public.heap_table ORDER BY 1 FETCH FIRST 2 ROWS WITH TIES;
+SELECT * FROM ft1 ORDER BY 1 FETCH FIRST 2 ROWS WITH TIES;
+explain (verbose) SELECT * FROM ft1 ORDER BY 1 FETCH FIRST 2 ROWS WITH TIES;

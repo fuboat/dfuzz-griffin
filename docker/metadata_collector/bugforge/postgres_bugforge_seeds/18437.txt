@@ -1,0 +1,35 @@
+CREATE SCHEMA IF NOT EXISTS dste_smt;
+CREATE SCHEMA IF NOT EXISTS sch;
+
+CREATE TABLE dste_smt.dste_role_t (
+    id INT PRIMARY KEY,
+    col3 TEXT,
+    col4 TEXT
+);
+
+INSERT INTO dste_smt.dste_role_t (id, col3, col4) VALUES
+(1, 'role_data_A', 'extra_info_X'),
+(2, 'role_data_B', 'extra_info_Y'),
+(3, 'role_data_C', 'extra_info_Z'),
+(4, NULL, 'extra_info_W'); -- Example with NULL for count(col3) difference
+
+CREATE TABLE sch.tb1 (
+    id TEXT PRIMARY KEY,
+    value TEXT
+);
+
+INSERT INTO sch.tb1 (id, value) VALUES
+('Unique ID 1', 'Value for unique 1'),
+('Unique ID 2', 'Value for unique 2'),
+('Duplicate ID', 'Value for potential duplicate'),
+('Duplicate ID.', 'Value for another potential duplicate');
+
+set enable_indexscan = off;
+select count(id) from dste_smt.dste_role_t;
+set enable_indexscan = on;
+select count(id) from dste_smt.dste_role_t;
+select count(col3) from dste_smt.dste_role_t;
+select count(col4) from dste_smt.dste_role_t;
+select count(*) from sch.tb1 where id ='Duplicate ID';
+select * from sch.tb1 where id ='Duplicate ID';
+select count(*) from sch.tb1 where id ='Duplicate ID.';

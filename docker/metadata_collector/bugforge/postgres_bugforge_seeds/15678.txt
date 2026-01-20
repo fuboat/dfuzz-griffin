@@ -1,0 +1,4 @@
+SELECT current_setting('transaction_isolation');
+CREATE TABLE IF NOT EXISTS t1(textval text);
+INSERT INTO t1(textval) VALUES (current_setting('transaction_isolation'));
+ALTER ROLE ALL SET default_transaction_isolation TO 'serializable';

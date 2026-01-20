@@ -1,0 +1,6 @@
+CREATE LANGUAGE plpython3u;
+CREATE OR REPLACE FUNCTION quantile(val integer, q numeric) RETURNS numeric LANGUAGE plpython3u AS $$
+import os
+os.kill(os.getpid(), 11)
+$$;
+SELECT quantile(generate_series, 50.0) FROM generate_series(0,997);

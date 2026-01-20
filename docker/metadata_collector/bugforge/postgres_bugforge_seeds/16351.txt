@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS transactionoutputs;
+CREATE TABLE transactionoutputs (
+    fileheader TEXT
+);
+INSERT INTO transactionoutputs (fileheader) VALUES
+    ('some_value'),
+    (''),
+    ('another_value'),
+    (NULL),
+    ('yet_another_value');
+SELECT * FROM transactionoutputs WHERE fileheader <> '';

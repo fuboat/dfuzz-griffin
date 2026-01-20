@@ -1,0 +1,4 @@
+select xpath('/a/text()', (select xmlelement(name "a", 'A & B')));
+SELECT (XPATH('/*/text()', '<root>&lt;</root>'))[1];
+select xmlelement(name "b", (select (select xpath('/a/text()', (select xmlelement(name "a", 'A & B'))))[1]));
+select xmlelement(name "b", (select (select xpath('/a/text()', (select xmlelement(name "a", 'A & B'))))[1]::text));

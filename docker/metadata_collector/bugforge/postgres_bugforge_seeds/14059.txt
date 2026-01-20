@@ -1,0 +1,7 @@
+create or replace function f() returns void as $$
+declare
+begin
+raise notice 'called';
+end;
+$$ language plpgsql strict volatile;
+select f(),* from ( values(1),(2),(3),(4),(5),(6) ) t(id) offset 3 limit 2;

@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (name TEXT);
+INSERT INTO test (name) VALUES ('Stärke');
+INSERT INTO test (name) VALUES ('stärke');
+INSERT INTO test (name) VALUES ('STRKE');
+INSERT INTO test (name) VALUES ('starke');
+select * from test where upper( name ) like upper('%Strk%');
+select * from test where upper( name ) like '%STRK%';

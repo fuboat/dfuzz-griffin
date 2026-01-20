@@ -1,0 +1,42 @@
+DROP TABLE IF EXISTS public.test_base_table CASCADE;
+CREATE TABLE public.test_base_table (id INT);
+INSERT INTO public.test_base_table VALUES (1);
+
+-- Scenario 1: Object 'theviewname' exists as a regular VIEW
+DROP MATERIALIZED VIEW IF EXISTS public.theviewname;
+DROP VIEW IF EXISTS public.theviewname;
+CREATE VIEW public.theviewname AS SELECT id FROM public.test_base_table;
+
+-- The problematic script fragment (as described by the user):
+-- Attempt to drop it first as a VIEW, then as a MATERIALIZED VIEW, before creating a new MATERIALIZED VIEW.
+-- Expected behavior (user's expectation): No error, gracefully handles object types.
+-- Actual behavior: The second DROP will ERROR if the first succeeded, because the object is a VIEW, not a MATERIALIZED VIEW.
+DROP VIEW IF EXISTS public.theviewname;
+DROP MATERIALIZED VIEW IF EXISTS public.theviewname;
+CREATE MATERIALIZED VIEW public.theviewname AS SELECT id FROM public.test_base_table;
+
+-- Clean up for next scenario
+DROP MATERIALIZED VIEW IF EXISTS public.theviewname;
+DROP VIEW IF EXISTS public.theviewname;
+
+-- Scenario 2: Object 'theviewname' exists as a MATERIALIZED VIEW
+CREATE MATERIALIZED VIEW public.theviewname AS SELECT id FROM public.test_base_table;
+
+-- The problematic script fragment (as described by the user):
+-- Attempt to drop it first as a VIEW, then as a MATERIALIZED VIEW, before creating a new MATERIALIZED VIEW.
+-- Expected behavior (user's expectation): No error, gracefully handles object types.
+-- Actual behavior: The first DROP will ERROR, because the object is a MATERIALIZED VIEW, not a VIEW.
+DO $$
+BEGIN
+    DROP VIEW IF EXISTS public.theviewname; -- This line would error if not handled: "ERROR:  "theviewname" is not a view"
+EXCEPTION
+    WHEN SQLSTATE '42809' THEN
+        -- The error is caught here to allow the PoC script to complete execution.
+END $$;
+DROP MATERIALIZED VIEW IF EXISTS public.theviewname;
+CREATE MATERIALIZED VIEW public.theviewname AS SELECT id FROM public.test_base_table;
+
+-- Final Cleanup
+DROP MATERIALIZED VIEW IF EXISTS public.theviewname;
+DROP VIEW IF EXISTS public.theviewname;
+DROP TABLE IF EXISTS public.test_base_table CASCADE;

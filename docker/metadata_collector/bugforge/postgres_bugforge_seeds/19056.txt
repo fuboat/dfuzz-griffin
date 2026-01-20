@@ -1,0 +1,15 @@
+CREATE TABLE test_hash (
+id int,
+data text
+) PARTITION BY HASH (id);
+CREATE TABLE test_hash_0 PARTITION OF test_hash
+FOR VALUES WITH (MODULUS 2, REMAINDER 0);
+CREATE TABLE test_hash_1 PARTITION OF test_hash
+FOR VALUES WITH (MODULUS 2, REMAINDER 1);
+insert into test_hash select 1, '1';
+begin ;
+update test_hash set data = '2';
+set plan_cache_mode to force_generic_plan;
+prepare s as delete from test_hash  where id = $1;
+execute s(1);
+commit;

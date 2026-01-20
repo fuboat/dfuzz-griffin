@@ -1,0 +1,7 @@
+create table t();
+SELECT *
+FROM t AS sample_1
+INNER JOIN (pg_catalog.pg_user AS ref_1
+RIGHT JOIN pg_catalog.pg_conversion AS ref_2 ON NULL)
+ON ref_2.conname = ref_1.passwd
+OR (SELECT calls FROM pg_catalog.pg_stat_xact_user_functions) <= 52;

@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS work;
+CREATE TABLE work ( id serial UNIQUE, name varchar(45) NOT NULL default '', start_time timestamp NOT NULL default '2000-01-01 00:00:00 America/Vancouver', end_time timestamp NOT NULL default '2000-01-01 00:00:00 America/Vancouver', tasknum int default NULL, prj varchar(45) default NULL, church int NOT NULL default '0', satisfied int NOT NULL default '0', PRIMARY KEY (id) );
+CREATE INDEX work_name ON work(name);
+CREATE INDEX work_start_time ON work(start_time);
+CREATE INDEX work_end_time ON work(end_time);
+CREATE INDEX work_tasknum ON work(tasknum);
+CREATE INDEX work_prj ON work(prj);

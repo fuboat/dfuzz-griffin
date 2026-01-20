@@ -1,0 +1,16 @@
+CREATE TABLE table1 (
+    id serial PRIMARY KEY,
+    ord int NOT NULL
+);
+
+INSERT INTO table1 (ord)
+SELECT generate_series(1, 150000);
+
+CREATE VIEW view1 AS
+SELECT ord FROM table1;
+
+SELECT count(*) FROM view1;
+
+SELECT table1.oid FROM view1;
+
+SELECT table1.ord FROM view1 LIMIT 13000;

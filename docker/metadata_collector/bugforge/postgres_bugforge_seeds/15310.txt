@@ -1,0 +1,2 @@
+CREATE FUNCTION t() RETURNS event_trigger LANGUAGE plpgsql AS 'BEGIN END;';
+CREATE EVENT TRIGGER t ON ddl_command_end EXECUTE PROCEDURE t();

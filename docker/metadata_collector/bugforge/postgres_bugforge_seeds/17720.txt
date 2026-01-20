@@ -1,0 +1,3 @@
+create table hamster(under integer, over text);
+create unique index uq_not_distinct on hamster (under);
+alter table hamster add constraint pk_hamster primary key using index uq_not_distinct;

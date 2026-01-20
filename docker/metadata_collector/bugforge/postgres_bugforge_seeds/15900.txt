@@ -1,0 +1,15 @@
+create table testtr (a int, b text);
+create function testtr_trigger() returns trigger language plpgsql as $$
+begin
+perform(
+select array_agg(a) from
+(select testtr.a from testtr join new_table on testtr.a = new_table.a for update)
+as tmp
+);
+return new;
+end$$;
+create trigger testtr_trigger
+after insert on testtr
+referencing new table as new_table
+for each statement execute procedure testtr_trigger();
+insert into testtr values (1, 'one'), (2, 'two');

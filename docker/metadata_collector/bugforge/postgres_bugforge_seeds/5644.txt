@@ -1,0 +1,13 @@
+BEGIN;
+CREATE TYPE ta AS (a1 integer, a2 text);
+DO $DOIT$
+DECLARE
+a ta;
+BEGIN
+SELECT 1, 'a' INTO a;
+RAISE INFO 'a after direct assignment: %', a;
+SELECT ROW(1, 'a') INTO a;
+RAISE INFO 'a after ROW() assignment: %', a;
+END;
+$DOIT$;
+ROLLBACK;

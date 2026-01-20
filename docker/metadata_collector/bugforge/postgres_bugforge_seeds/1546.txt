@@ -1,0 +1,10 @@
+CREATE FUNCTION testfunction() RETURNS void AS '
+BEGIN
+    DROP TABLE IF EXISTS testtable;
+    CREATE TEMP TABLE testtable (field int4) ON COMMIT DROP;
+    INSERT INTO testtable (field) VALUES (1);
+    RETURN;
+END;
+' LANGUAGE 'plpgsql';
+SELECT testfunction();
+SELECT testfunction();

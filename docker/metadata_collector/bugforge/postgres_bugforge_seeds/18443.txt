@@ -1,0 +1,10 @@
+drop function if exists public.out2(jsonb);
+create or replace function public.out2(_in jsonb, a out int, b out int) returns record as $$ begin raise notice '***'; end; $$ language plpgsql;
+drop function if exists public.out3(jsonb);
+create or replace function public.out3(_in jsonb, a out int, b out int, c out int) returns record as $$ begin raise notice '***'; end; $$ language plpgsql;
+drop view if exists tmp_view;
+create or replace temp view tmp_view(col) as values (1::bigint), (2), (3), (4);
+select * from tmp_view;
+select jsonb_agg(jsonb_build_object('col', col)) from tmp_view;
+select (public.out2(jsonb_agg(jsonb_build_object('col', col)))).* from tmp_view;
+select (public.out3(jsonb_agg(jsonb_build_object('col', col)))).* from tmp_view;

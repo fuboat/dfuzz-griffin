@@ -1,0 +1,14 @@
+CREATE OR REPLACE FUNCTION reproduce_bug_14003()
+RETURNS VOID AS $$
+DECLARE
+    v_out_data text;
+    v_sel_query text;
+BEGIN
+    v_out_data := 'temp_table_' || to_char(current_timestamp, 'DDMMYYHHMISS');
+    v_sel_query := 'CREATE TEMPORARY TABLE ' || v_out_data || '(segment character varying, Market_mod_type character varying, min_date date, max_date date, all_ist character varying, service_type character varying, cur_data character varying, error_message text, error_code integer)';
+    EXECUTE v_sel_query;
+    EXECUTE 'INSERT INTO ' || v_out_data || ' VALUES (''s1'', ''m1'', ''2023-01-01'', ''2023-01-01'', ''all'', ''type'', ''data'', ''error'', 1)';
+    EXECUTE 'DROP TABLE ' || v_out_data;
+END;
+$$ LANGUAGE plpgsql;
+SELECT reproduce_bug_14003();

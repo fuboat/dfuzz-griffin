@@ -1,0 +1,18 @@
+DROP SUBSCRIPTION IF EXISTS testsub;
+DROP TABLE IF EXISTS test CASCADE;
+DROP FUNCTION IF EXISTS notify_channel() CASCADE;
+
+CREATE TABLE test (id SERIAL PRIMARY KEY, msg TEXT NOT NULL);
+
+CREATE SUBSCRIPTION testsub CONNECTION 'host=192.168.0.136 user=test password=test' PUBLICATION testpub;
+
+CREATE OR REPLACE FUNCTION notify_channel() RETURNS trigger AS $$
+BEGIN
+RAISE LOG 'Notify Triggered';
+PERFORM pg_notify('testchannel', 'Testing');
+RETURN NEW;
+END;
+$$ LANGUAGE 'plpgsql';
+
+CREATE TRIGGER queue_insert AFTER INSERT ON test FOR EACH ROW EXECUTE PROCEDURE notify_channel();
+ALTER TABLE test ENABLE ALWAYS TRIGGER queue_insert;

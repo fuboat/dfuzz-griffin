@@ -1,0 +1,6 @@
+CREATE EXTENSION postgres_fdw;
+CREATE SERVER test FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'localhost', port '5432', dbname 'remote_db');
+CREATE USER MAPPING FOR current_user SERVER test OPTIONS (user 'remote_user', password 'remote_password');
+CREATE FOREIGN TABLE cz_sales ( month date, type_of_customer text, sold_units_total bigint, sold_price_total double precision ) SERVER test OPTIONS (SCHEMA_NAME 'cz', TABLE_NAME 'sales', updatable 'false');
+SELECT * FROM cz_sales WHERE type_of_customer IN ('DOCTOR');
+SELECT * FROM cz_sales WHERE CAST(type_of_customer AS TEXT) IN ('DOCTOR');

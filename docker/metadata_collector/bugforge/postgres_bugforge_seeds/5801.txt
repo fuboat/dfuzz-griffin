@@ -1,0 +1,4 @@
+SET client_encoding TO 'win1252';
+CREATE TABLE test (nom varchar, prénom varchar);
+SELECT attname from pg_attribute where attrelid = (select oid from pg_class where relname = 'test');
+SELECT version();

@@ -1,0 +1,16 @@
+CREATE TABLE production (despid SERIAL, productiondate DATE NOT NULL, lineid INT NOT NULL, partcode VARCHAR(20) NOT NULL, quantity INT NOT NULL, PRIMARY KEY(despid));
+CREATE TABLE production_line (lineid INT PRIMARY KEY, linename VARCHAR(16) NOT NULL);
+CREATE TABLE batches (batchid SERIAL, batchcode VARCHAR(16) NOT NULL, lineid INT NOT NULL, partcode VARCHAR(20) NOT NULL, productiondate DATE NOT NULL, bestbefore DATE NOT NULL, PRIMARY KEY(batchid));
+CREATE TABLE parts (partcode VARCHAR(20) NOT NULL, PRIMARY KEY(partcode));
+INSERT INTO parts (partcode) VALUES('PART1'),('PART2'),('PART3'),('PART4'),('PART5'),('PART6'),('PART7');
+CREATE TABLE calendar (date DATE, PRIMARY KEY(date));
+INSERT INTO calendar (date) SELECT '2008-06-30'::DATE + num * '1 day'::INTERVAL FROM (select generate_series(1,200) AS num) AS series;
+INSERT INTO production_line (lineid,linename) VALUES(1,'Line 1'),(2,'Line 2'),(3,'Line 3');
+INSERT INTO production (productiondate,lineid,partcode,quantity) SELECT cal.date, l.lineid, p.partcode, CAST(RANDOM() * 1000 AS INT) AS qty FROM calendar AS cal, production_line AS l, parts AS p;
+INSERT INTO batches (batchcode,lineid,partcode,productiondate,bestbefore) SELECT 'ABC123', l.lineid, p.partcode, cal.date, cal.date + '100 days'::INTERVAL FROM calendar AS cal, production_line AS l, parts AS p;
+ANALYZE;
+EXPLAIN ANALYZE SELECT t1.productiondate, t3.linename, t1.partcode, t1.batchcode, t1.bestbefore, t4.quantity / t2.number_of_bbdates AS est_packs_in_batch, t2.number_of_bbdates AS number_of_batches FROM batches t1 INNER JOIN (SELECT productiondate, lineid, partcode, COUNT(DISTINCT bestbefore) AS number_of_bbdates FROM batches GROUP BY productiondate,lineid,partcode ) AS t2 ON t1.productiondate = t2.productiondate AND t1.lineid = t2.lineid AND t1.partcode = t2.partcode INNER JOIN production_line t3 ON t1.lineid = t3.lineid LEFT OUTER JOIN (SELECT productiondate, lineid, partcode, SUM(quantity) AS quantity FROM production GROUP BY productiondate,partcode,lineid ) t4 ON t1.productiondate = t4.productiondate AND t1.lineid = t4.lineid AND t1.partcode = t4.partcode;
+SET enable_nestloop = off;
+EXPLAIN ANALYZE SELECT t1.productiondate, t3.linename, t1.partcode, t1.batchcode, t1.bestbefore, t4.quantity / t2.number_of_bbdates AS est_packs_in_batch, t2.number_of_bbdates AS number_of_batches FROM batches t1 INNER JOIN (SELECT productiondate, lineid, partcode, COUNT(DISTINCT bestbefore) AS number_of_bbdates FROM batches GROUP BY productiondate,lineid,partcode ) AS t2 ON t1.productiondate = t2.productiondate AND t1.lineid = t2.lineid AND t1.partcode = t2.partcode INNER JOIN production_line t3 ON t1.lineid = t3.lineid LEFT OUTER JOIN (SELECT productiondate, lineid, partcode, SUM(quantity) AS quantity FROM production GROUP BY productiondate,partcode,lineid ) t4 ON t1.productiondate = t4.productiondate AND t1.lineid = t4.lineid AND t1.partcode = t4.partcode;
+RESET enable_nestloop;
+SELECT VERSION();

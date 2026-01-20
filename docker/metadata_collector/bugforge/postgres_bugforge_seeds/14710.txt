@@ -1,0 +1,10 @@
+create table tbl(id int primary key, v text);
+create publication pub for table tbl;
+create function show_row() returns trigger language plpgsql as $$ begin raise notice 'role: %, level: %, name: %, new: %, now: %', current_setting('session_replication_role'), tg_level, tg_name, new, now(); return null; end $$;
+create trigger show_row after insert on tbl for each row execute procedure show_row();
+alter table tbl enable always trigger show_row;
+create subscription sub connection 'dbname=test_src host=postgres-test01 port=5420' publication pub with (create_slot = true);
+insert into tbl values (1, 'one'), (2, 'two');
+insert into tbl values (3, 'three');
+insert into tbl values (4, 'four');
+select * from pg_stat_activity where application_name ilike 'logical replication worker for subscription%';

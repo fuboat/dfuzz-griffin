@@ -1,0 +1,21 @@
+CREATE TABLE tmunicipio (mun_coddep character varying(2) NOT NULL, mun_codmun character varying(3) NOT NULL, PRIMARY KEY (mun_coddep, mun_codmun));
+INSERT INTO tmunicipio VALUES ('05', '001');
+
+CREATE TABLE tbarrio (
+    bar_coddep character varying(2) NOT NULL,
+    bar_codmun character varying(3) NOT NULL,
+    bar_codbarrio character varying(3) NOT NULL,
+    bar_barrio character varying(40) NOT NULL,
+    bar_zongeografica character varying(1) NOT NULL
+);
+
+ALTER TABLE ONLY tbarrio ADD CONSTRAINT pk_tbarrio PRIMARY KEY (bar_coddep, bar_codmun, bar_codbarrio);
+ALTER TABLE ONLY tbarrio ADD CONSTRAINT fk_tbarrio_tmunicipio FOREIGN KEY (bar_coddep, bar_codmun) REFERENCES tmunicipio(mun_coddep, mun_codmun) ON UPDATE CASCADE;
+
+INSERT INTO tbarrio VALUES ('05', '001', '', 'Initial Empty Barrio', 'A');
+
+DELETE FROM tbarrio WHERE bar_codbarrio = '';
+
+ALTER TABLE tbarrio ADD CONSTRAINT no_empty_codbarrio CHECK (bar_codbarrio > '');
+
+INSERT INTO tbarrio VALUES ('05', '001', '001', 'Valid Barrio', 'C');

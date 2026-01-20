@@ -1,0 +1,7 @@
+create schema testschema;
+set search_path = testschema,"$user",public;
+create table g1(ag text, bg text, cg text, dg text);
+create table t1(at text, bt text, ct text, dt text);
+create table tt1 as select g1.*, t1.* from g1, t1 where 1=2;
+drop table t1;
+drop schema testschema cascade;

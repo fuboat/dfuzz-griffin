@@ -1,0 +1,15 @@
+DROP TABLE IF EXISTS tbl1;
+DROP TABLE IF EXISTS tbl;
+DROP TABLE IF EXISTS tab;
+
+CREATE TABLE tbl1 (id INT);
+INSERT INTO tbl1 SELECT generate_series(1, 100);
+
+CREATE TABLE tbl (id INT);
+CREATE TABLE tab (id INT);
+INSERT INTO tbl SELECT generate_series(1, 100);
+INSERT INTO tab SELECT generate_series(1, 100);
+
+SET enable_sort=off;
+EXPLAIN VERBOSE SELECT * FROM tbl1 WHERE mod(id,4)=mod(100,4) ORDER BY id;
+EXPLAIN VERBOSE SELECT * FROM tbl,tab WHERE tab.id=tbl.id AND mod(tbl.id,4)=1;

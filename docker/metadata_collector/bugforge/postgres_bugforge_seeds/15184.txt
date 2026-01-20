@@ -1,0 +1,8 @@
+create table tree (id integer primary key,
+parent_id integer references tree);
+vacuum analyze tree;
+begin;
+insert into tree values (1, null);
+insert into tree select i, i-1 from generate_series(2,10) i;
+insert into tree select i, i-1 from generate_series(11,100000) i;
+commit;

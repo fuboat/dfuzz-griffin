@@ -1,0 +1,39 @@
+DROP TABLE IF EXISTS partsupp;
+DROP TABLE IF EXISTS nation;
+
+CREATE TABLE nation (
+    n_name VARCHAR(25)
+);
+
+CREATE TABLE partsupp (
+    ps_id INTEGER
+);
+
+INSERT INTO nation (n_name) VALUES
+('ALGERIA'),
+('ARGENTINA'),
+('BRAZIL'),
+('CANADA'),
+('EGYPT'),
+('FRANCE'),
+('GERMANY'),
+('INDIA'),
+('JAPAN'),
+('KENYA'),
+('LIBYA'),
+('MEXICO'),
+('NORWAY'),
+('OMAN'),
+('PERU'),
+('QATAR'),
+('RUSSIA'),
+('SPAIN'),
+('TURKEY'),
+('UNITED STATES'),
+(NULL);
+
+INSERT INTO partsupp (ps_id)
+SELECT generate_series(1, 1000);
+
+SELECT nation.n_name AS n_name FROM partsupp LEFT OUTER JOIN nation ON true WHERE nation.n_name IS NOT distinct FROM 'ALGERIA';
+SELECT nation.n_name AS n_name FROM partsupp LEFT OUTER JOIN nation ON true WHERE nation.n_name = 'ALGERIA';

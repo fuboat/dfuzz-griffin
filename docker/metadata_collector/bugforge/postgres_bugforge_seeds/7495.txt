@@ -1,0 +1,9 @@
+create table bla ( a int , b int ) ;
+insert into bla ( a , b ) select a , a from generate_series( 1 , 1000000 ) as a ( a ) ;
+create index bla_a on bla ( a ) ;
+create index bla_b on bla ( b ) ;
+explain analyze select * from bla where b > 990000 limit 10 ;
+explain analyze select * from bla where b > 990000 order by a limit 10 ;
+explain analyze select * from ( select * from bla where b > 990000 union select * from bla where b < 0 ) a order by a limit 10 ;
+explain analyze select * from bla where b > 997400 order by a limit 10 ;
+explain analyze select * from bla where b > 997699 order by a limit 10 ;

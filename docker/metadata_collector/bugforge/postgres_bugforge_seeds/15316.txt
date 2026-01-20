@@ -1,0 +1,7 @@
+CREATE SCHEMA schema_b;
+CREATE TABLE schema_b.table_b (type VARCHAR NOT NULL, "desc" VARCHAR NOT NULL, CONSTRAINT table_b_pk PRIMARY KEY(type, "desc"));
+CREATE SCHEMA schema_a;
+CREATE OR REPLACE FUNCTION schema_b.check_lu_table_b (varchar, varchar) RETURNS boolean AS' SELECT CASE WHEN b."desc" IS NULL THEN FALSE ELSE TRUE END FROM (SELECT $2 AS "desc", $1 AS type) a LEFT JOIN schema_b.table_b b USING (type, "desc") 'LANGUAGE 'sql' VOLATILE RETURNS NULL ON NULL INPUT;
+CREATE TABLE schema_a.table_a (tp_id SERIAL, billing_acct_type VARCHAR(20), CONSTRAINT "table_a_pk" PRIMARY KEY(tp_id), CONSTRAINT "table_a_chk_billing_acct_type" CHECK (schema_b.check_lu_table_b('BillAcctType', billing_acct_type)));
+INSERT INTO schema_b.table_b VALUES ('BillAcctType', 'Invoice');
+INSERT INTO schema_a.table_a (billing_acct_type) VALUES ('Invoice');

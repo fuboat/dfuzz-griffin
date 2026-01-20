@@ -1,0 +1,8 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+select pgp_key_id(pg_read_binary_file('keys/test_pgcrypto_public.key'));
+select pgp_key_id(pg_read_binary_file('keys/test_pgcrypto_secret.key'));
+create table test_pgcrypto(data_plain text, data bytea);
+insert into test_pgcrypto (data_plain, data) values ('1234567890', pgp_pub_encrypt('1234567890', pg_read_binary_file('keys/test_pgcrypto_public.key')));
+select pgp_pub_decrypt(data, pg_read_binary_file('keys/test_pgcrypto_secret.key')) from test_pgcrypto;
+select pgp_pub_decrypt(data, pg_read_binary_file('keys/test_pgcrypto_secret.key'), 'stuff') from test_pgcrypto;
+select pgp_pub_decrypt(data, pg_read_binary_file('keys/test_pgcrypto_secret.key')) from test_pgcrypto;

@@ -1,0 +1,8 @@
+create type the_row as (mfg text, id text);
+create table the_table (widget the_row);
+insert into the_table values(row('foo', 'bar')::the_row);
+insert into the_table values('(bar,baz)'::the_row);
+select * from the_table;
+select * from the_table where widget in ('(foo,bar)'::the_row);
+select * from the_table where widget in (row('foo','bar')::the_row);
+select * from the_table where widget = (row('foo','bar')::the_row);

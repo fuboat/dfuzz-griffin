@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS my_table (id INT, value TEXT);
+INSERT INTO my_table (id, value) VALUES (1, 'Alpha'), (2, 'Beta'), (3, 'Gamma');
+\set var_id 2
+\qecho 'Attempting \\copy with variable expansion for id = ' :'var_id'
+\copy (SELECT * FROM my_table WHERE id = :'var_id') TO 'psql_copy_output.csv' WITH (FORMAT CSV, HEADER);
+\qecho 'Demonstrating successful variable expansion with \\qecho: ' :'var_id'
+DROP TABLE my_table;

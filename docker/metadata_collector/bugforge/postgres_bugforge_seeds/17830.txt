@@ -1,0 +1,4 @@
+CREATE EXTENSION pg_trgm;
+CREATE TABLE t(t text);
+CREATE INDEX t_idx_gin ON t USING gin (t gin_trgm_ops);
+SELECT * FROM t WHERE t ~ '.*$x';

@@ -1,0 +1,2 @@
+SELECT ts_rank_cd(strip(to_tsvector('text search')), plainto_tsquery('text search'));
+SELECT ts_rank_cd(to_tsvector('text') || strip(to_tsvector('search')), plainto_tsquery('text search'));

@@ -1,0 +1,9 @@
+CREATE TABLE test (id int, val text);
+INSERT INTO test VALUES (1, 'one'), (2, 'two');
+CREATE OR REPLACE FUNCTION am_i_touched() RETURNS trigger LANGUAGE 'plpgsql' AS $BODY$ BEGIN RAISE NOTICE 'Yes, I am touched!'; RETURN NEW; END; $BODY$;
+CREATE TRIGGER az_test_suppress_redundant_update BEFORE UPDATE ON public.test FOR EACH ROW EXECUTE PROCEDURE suppress_redundant_updates_trigger();
+CREATE TRIGGER bz_am_I_touched BEFORE UPDATE ON public.test FOR EACH ROW EXECUTE PROCEDURE am_i_touched();
+UPDATE test SET id = 1 WHERE id = 1;
+ALTER TABLE test ADD COLUMN new_col int;
+UPDATE test SET id = 1 WHERE id = 1;
+UPDATE test SET id = 2 WHERE id = 2;

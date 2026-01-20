@@ -1,0 +1,16 @@
+CREATE TYPE char_type;
+CREATE FUNCTION char_type_in(cstring) RETURNS char_type
+LANGUAGE internal IMMUTABLE STRICT AS 'charin';
+CREATE FUNCTION char_type_out(char_type) RETURNS cstring
+LANGUAGE internal IMMUTABLE STRICT AS 'charout';
+CREATE TYPE char_type (
+INPUT = char_type_in,
+OUTPUT = char_type_out,
+INTERNALLENGTH = 1,
+ALIGNMENT = char,
+STORAGE = plain,
+BYVAL = true
+);
+CREATE TABLE char_table (t char_type);
+INSERT INTO char_table (t)
+VALUES ('t');

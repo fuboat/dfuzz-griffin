@@ -1,0 +1,11 @@
+DROP TYPE IF EXISTS foo CASCADE;
+DROP ROLE IF EXISTS ro;
+DROP ROLE IF EXISTS test_ui;
+CREATE ROLE ro LOGIN;
+CREATE ROLE test_ui LOGIN;
+CREATE TYPE foo AS ENUM ('a', 'b');
+ALTER TYPE foo OWNER TO ro;
+GRANT USAGE ON TYPE foo TO public;
+SELECT (SELECT rolname FROM pg_roles WHERE oid = typowner), typacl FROM pg_type WHERE oid = 'foo'::regtype;
+REASSIGN OWNED BY ro TO test_ui;
+SELECT (SELECT rolname FROM pg_roles WHERE oid = typowner), typacl FROM pg_type WHERE oid = 'foo'::regtype;

@@ -1,0 +1,20 @@
+CREATE TABLE t (
+    section text,
+    status text,
+    count int
+);
+
+INSERT INTO t (section, status, count) VALUES
+('Section A', 'Active', 10),
+('Section A', 'Inactive', 5),
+('Section B', 'Active', 7),
+('Section B', 'Inactive', 3),
+('Section C', 'Active', 12);
+
+CREATE EXTENSION IF NOT EXISTS tablefunc;
+
+SELECT * FROM crosstab(
+'SELECT section, status, count
+FROM   t
+ORDER  BY 1,2')
+AS ct ("Section" text, "Active" int, "Inactive" int);

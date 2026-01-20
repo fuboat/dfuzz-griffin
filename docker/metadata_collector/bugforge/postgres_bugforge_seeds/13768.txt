@@ -1,0 +1,15 @@
+CREATE OR REPLACE FUNCTION userfunc_demonstration()
+RETURNS jsonb AS
+$$
+DECLARE
+  r jsonb = '{"test_key": "test_value"}';
+  d jsonb = null;
+BEGIN
+  RETURN r || d;
+END;
+$$
+LANGUAGE plpgsql VOLATILE;
+SELECT userfunc_demonstration();
+SELECT '{"direct_key": "direct_value"}'::jsonb || NULL::jsonb;
+SELECT NULL::jsonb || '{"another_key": "another_value"}'::jsonb;
+SELECT NULL::jsonb || NULL::jsonb;

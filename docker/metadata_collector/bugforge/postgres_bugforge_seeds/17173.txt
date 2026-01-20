@@ -1,0 +1,13 @@
+CREATE SCHEMA component;
+
+CREATE TABLE component.priceupdate (
+    id bigint NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 9223372036854775807 CACHE 1 ),
+    reference character varying(50) COLLATE pg_catalog."default",
+    effectivedate timestamp(6) without time zone,
+    "timestamp" timestamp(6) without time zone,
+    priceupdatestatus character varying(50) COLLATE pg_catalog."default",
+    modifieddate timestamp(6) without time zone,
+    CONSTRAINT priceupdate_pkey PRIMARY KEY (id)
+);
+
+SELECT * FROM component.priceupdate WHERE id=3001279;

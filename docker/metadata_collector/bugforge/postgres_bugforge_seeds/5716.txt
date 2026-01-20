@@ -1,0 +1,8 @@
+BEGIN;
+CREATE TABLE price (id SERIAL PRIMARY KEY, active BOOLEAN NOT NULL, price NUMERIC);
+CREATE TYPE price_input AS (id INTEGER, price NUMERIC);
+CREATE TYPE price_key AS (id INTEGER);
+CREATE FUNCTION price_key_from_table(price) RETURNS price_key AS $$ SELECT $1.id $$ LANGUAGE SQL IMMUTABLE;
+CREATE FUNCTION price_key_from_input(price_input) RETURNS price_key AS $$ SELECT $1.id $$ LANGUAGE SQL IMMUTABLE;
+UPDATE price SET active=TRUE, price=input_prices.price FROM unnest(ARRAY[(10, 123.00), (11, 99.99)]::price_input[]) input_prices WHERE price_key_from_table(price.*) = price_key_from_input(input_prices.*);
+COMMIT;

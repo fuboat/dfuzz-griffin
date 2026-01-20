@@ -1,0 +1,19 @@
+CREATE TABLE public.MyTable(
+MY_ID integer primary key NOT NULL,
+COL1  integer   NOT NULL,
+COL2  integer,
+CRETN_TS      timestamp with time zone   NOT NULL,
+CRETN_USER_ID varchar   NOT NULL,
+UPDT_TS       timestamp with time zone  ,
+UPDT_USER_ID  varchar
+);
+
+INSERT INTO public.MyTable (MY_ID, COL1, COL2, CRETN_TS, CRETN_USER_ID)
+VALUES (1, 100, 200, NOW(), 'initial_user');
+
+INSERT INTO public.MyTable (MY_ID, COL1, COL2, CRETN_TS, CRETN_USER_ID)
+VALUES (1, NULL, 5, NOW(), current_user)
+ON CONFLICT (MY_ID) DO UPDATE SET
+    COL2 = EXCLUDED.COL2,
+    UPDT_TS = NOW(),
+    UPDT_USER_ID = current_user;

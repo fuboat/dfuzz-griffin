@@ -1,0 +1,17 @@
+CREATE TABLE items (itemid INT PRIMARY KEY, name TEXT);
+INSERT INTO items VALUES (1, 'item_A'), (2, 'item_B'), (3, 'item_C'), (4, 'item_D');
+CREATE OR REPLACE FUNCTION DELROLL(V_CHOICE INT)
+RETURNS INT AS $V_CHOICE$
+BEGIN
+IF V_CHOICE=1 THEN
+DELETE FROM ITEMS
+WHERE itemid=4;
+END IF;
+-- The original PoC attempted to use ROLLBACK here, which is not allowed within a function called inside an ongoing transaction.
+-- Removing the ROLLBACK statement makes the function executable without error.
+RETURN V_CHOICE;
+END;
+$V_CHOICE$
+LANGUAGE PLPGSQL;
+BEGIN;
+SELECT DELROLL(2);

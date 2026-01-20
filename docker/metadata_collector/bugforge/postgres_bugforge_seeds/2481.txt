@@ -1,0 +1,44 @@
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+DROP TABLE IF EXISTS foo;
+DROP TABLE IF EXISTS small_carnivore_fisso;
+DROP TABLE IF EXISTS small_carnivore_species;
+DROP TABLE IF EXISTS wwf_terr_ecos_multigeom;
+
+CREATE TABLE wwf_terr_ecos_multigeom (
+    id SERIAL PRIMARY KEY,
+    eco_code TEXT NOT NULL,
+    the_geom GEOMETRY(MultiPolygon, 4326)
+);
+
+INSERT INTO wwf_terr_ecos_multigeom (eco_code, the_geom) VALUES
+('ECO1', ST_GeomFromText('MULTIPOLYGON(((10 10, 10 20, 20 20, 20 10, 10 10)))', 4326)),
+('ECO2', ST_GeomFromText('MULTIPOLYGON(((30 30, 30 40, 40 40, 40 30, 30 30)))', 4326)),
+('ECO3', ST_GeomFromText('MULTIPOLYGON(((50 50, 50 60, 60 60, 60 50, 50 50)))', 4326));
+
+CREATE TABLE small_carnivore_species (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    ecoregion_code TEXT NOT NULL
+);
+
+INSERT INTO small_carnivore_species (name, ecoregion_code) VALUES
+('Lion', 'ECO1'),
+('Tiger', 'ECO2'),
+('Wolf', 'ECO4');
+
+CREATE TABLE small_carnivore_fisso (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    ecoregion_code TEXT NOT NULL
+);
+
+INSERT INTO small_carnivore_fisso (name, ecoregion_code) VALUES
+('Fox', 'ECO1'),
+('Bear', 'ECO2'),
+('Puma', 'ECO3');
+
+select a.*, b.eco_code from small_carnivore_species a join wwf_terr_ecos_multigeom b on a.ecoregion_code=b.eco_code;
+select a.*, b.the_geom from small_carnivore_fisso a join wwf_terr_ecos_multigeom b on a.ecoregion_code=b.eco_code;
+select isvalid(the_geom) from wwf_terr_ecos_multigeom where isvalid(the_geom) is false;
+create table foo as select a.*, b.the_geom from small_carnivore_fisso a join wwf_terr_ecos_multigeom b on a.ecoregion_code=b.eco_code;

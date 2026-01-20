@@ -1,0 +1,11 @@
+Create extension mysql_fdw;
+Create server AMySQLServer foreign data wrapper mysql_fdw options (address '***', port '3306');
+Create user mapping for public server AMySQLServer options (username '***', password '***');
+Create foreign table AForeignTable (id integer) server AMySQLServer options (query 'Select id from ASchema.ATable');
+
+-- The original PoC was missing the definition for the local table ATable.
+-- This table is required for the final SELECT statement.
+CREATE TABLE ATable (id integer);
+INSERT INTO ATable (id) VALUES (1), (2), (3); -- Add some example data for the SELECT query
+
+Select id, (select true from AForeignTable where AForeignTable.id = ATable.id) from ATable;

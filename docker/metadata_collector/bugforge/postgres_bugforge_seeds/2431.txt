@@ -1,0 +1,41 @@
+CREATE TABLE adv_exrate (
+    ex_id INT,
+    comp_id INT,
+    adv_id INT,
+    curr_id INT,
+    exrate FLOAT
+);
+CREATE TABLE curr_master (
+    comp_id INT,
+    curr_id INT,
+    exchange_rate FLOAT
+);
+INSERT INTO adv_exrate (ex_id, comp_id, adv_id, curr_id, exrate) VALUES (1, 222222222, 1, 101, 1.2);
+INSERT INTO curr_master (comp_id, curr_id, exchange_rate) VALUES (222222222, 101, 1.25);
+INSERT INTO curr_master (comp_id, curr_id, exchange_rate) VALUES (222222222, 2, 0.9);
+CREATE OR REPLACE FUNCTION insert_adv_exrate(IN p_comp_id int4, IN p_advid int4,
+IN p_currid1 int4, OUT exid int4, OUT exrate float8) RETURNS record
+AS $$
+/*$BODY$*/
+BEGIN
+SELECT max(ex_id) INTO exid FROM adv_exrate WHERE comp_id = p_comp_id AND
+adv_id = p_advid;
+IF (coalesce(exid,0)=0) THEN
+exid:=1;
+ELSE
+exid:=exid+1;
+END IF;
+
+INSERT INTO adv_exrate (ex_id, comp_id, adv_id, curr_id, exrate)
+SELECT exid, p_comp_id, p_advid, curr_id, exchange_rate
+FROM curr_master
+WHERE comp_id = p_comp_id;
+
+SELECT exchange_rate INTO exrate FROM curr_master WHERE comp_id = p_comp_id AND
+curr_id = p_currid1;
+END;
+/*$BODY$*/
+$$ LANGUAGE 'plpgsql' VOLATILE;
+ALTER FUNCTION insert_adv_exrate(IN p_comp_id int4, IN p_advid int4, IN p_currid1
+int4, OUT exid int4, OUT exrate float8) OWNER TO postgres;
+SELECT * FROM insert_adv_exrate(222222222,1,2);

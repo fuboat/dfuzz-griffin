@@ -1,0 +1,8 @@
+CREATE SCHEMA IF NOT EXISTS appli3adm;
+CREATE TABLE appli3adm.test1(col1 bigint);
+INSERT INTO appli3adm.test1 SELECT generate_series(1,10000000);
+ANALYZE appli3adm.test1;
+EXPLAIN SELECT count(*) FROM appli3adm.test1;
+SELECT count(*) FROM appli3adm.test1;
+CREATE INDEX test_1_col1_idx ON appli3adm.test1(col1);
+SELECT version();

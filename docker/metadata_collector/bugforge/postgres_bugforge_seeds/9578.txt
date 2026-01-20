@@ -1,0 +1,14 @@
+create table foo(id) as values (1);
+select * from foo;
+create or replace function f() returns setof integer language sql as $$
+create temporary table temp_foo(id) as values (2);
+select id from foo;
+$$;
+select * from f();
+create or replace function f() returns setof integer language plpgsql as $$
+begin
+create temporary table foo(id) as values (2);
+return query select id from foo;
+end;
+$$;
+select * from f();

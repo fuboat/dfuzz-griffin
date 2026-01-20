@@ -1,0 +1,24 @@
+DROP SUBSCRIPTION IF EXISTS mysub;
+DROP PUBLICATION IF EXISTS mypub;
+DROP TRIGGER IF EXISTS trig_test_notify ON test;
+DROP FUNCTION IF EXISTS test_notify();
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (log text);
+CREATE PUBLICATION mypub FOR TABLE test;
+COMMIT;
+CREATE SUBSCRIPTION mysub CONNECTION 'postgresql://xxx' PUBLICATION mypub;
+CREATE OR REPLACE FUNCTION test_notify() RETURNS trigger AS
+$BODY$
+BEGIN
+PERFORM pg_notify('foo', NEW.log);
+RETURN NULL;
+END;
+$BODY$
+LANGUAGE 'plpgsql';
+CREATE TRIGGER trig_test_notify AFTER INSERT ON test FOR EACH ROW EXECUTE PROCEDURE test_notify();
+ALTER TABLE test ENABLE REPLICA TRIGGER trig_test_notify;
+LISTEN foo;
+INSERT INTO test VALUES ('bar');
+INSERT INTO test VALUES ('repl');
+SELECT * FROM test;
+NOTIFY foo, 'baz';

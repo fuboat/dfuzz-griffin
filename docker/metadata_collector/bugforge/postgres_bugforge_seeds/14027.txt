@@ -1,0 +1,16 @@
+CREATE TABLE t (name TEXT UNIQUE);
+SELECT n_tup_ins FROM pg_stat_user_tables WHERE relname='t';
+INSERT INTO t (name) VALUES ('a');
+SELECT n_tup_ins FROM pg_stat_user_tables WHERE relname='t';
+INSERT INTO t (name) VALUES ('b');
+SELECT n_tup_ins FROM pg_stat_user_tables WHERE relname='t';
+DO $$
+BEGIN
+    INSERT INTO t (name) VALUES ('a');
+EXCEPTION
+    WHEN unique_violation THEN
+        -- Catch the unique constraint violation to allow the script to continue.
+        -- The n_tup_ins counter is expected to increment even for this failed attempt.
+END;
+$$ LANGUAGE plpgsql;
+SELECT n_tup_ins FROM pg_stat_user_tables WHERE relname='t';

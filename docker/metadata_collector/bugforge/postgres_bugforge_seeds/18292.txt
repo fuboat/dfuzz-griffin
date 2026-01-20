@@ -1,0 +1,15 @@
+create table exeet_t2 (vkey int4);
+insert into exeet_t2 values (5);
+CREATE TABLE person (name text);
+insert into person values ('mike');
+CREATE TABLE hobbies_r (name text, person text);
+CREATE TABLE equipment_r (name text, hobby text);
+INSERT INTO hobbies_r (name, person) SELECT 'posthacking', p.name FROM person p;
+INSERT INTO equipment_r (name, hobby) VALUES ('advil', 'posthacking');
+CREATE FUNCTION hobbies(person) RETURNS setof public.hobbies_r AS 'select * from public.hobbies_r where person = $1.name' LANGUAGE SQL;
+CREATE FUNCTION equipment(public.hobbies_r) RETURNS setof public.equipment_r AS 'select * from public.equipment_r where hobby = $1.name' LANGUAGE SQL;
+create schema simple1;
+create function simple1.simpletarget(int) returns int language plpgsql as $$begin return $1;end$$;
+create function simpletarget(int) returns int language plpgsql as $$begin return $1 + 100;end$$;
+create or replace function simplecaller() returns int language plpgsql as $$declare sum int := 0;begin for n in 1..10 loop sum := sum + simpletarget(n);if n = 5 then set local search_path = 'simple1';end if;end loop;return sum;end$$;
+select (SELECT (p.hobbies).equipment.name FROM ONLY person p order by 1 limit 1) as c_11 from (select 1 as c_0 from exeet_t2 as ref_0 where '555' = ((select cast(simplecaller() as text)))) as subq_0;

@@ -1,0 +1,16 @@
+CREATE TABLE fktest_a(a_id integer NOT NULL PRIMARY KEY);
+CREATE TABLE fktest_b (b_id integer NOT NULL, a_id integer NOT NULL, PRIMARY KEY (b_id), FOREIGN KEY (a_id) REFERENCES fktest_a (a_id));
+INSERT INTO fktest_a VALUES(1);
+INSERT INTO fktest_a VALUES(2);
+INSERT INTO fktest_a VALUES(3);
+INSERT INTO fktest_b VALUES(1,3);
+INSERT INTO fktest_b VALUES(2,1);
+INSERT INTO fktest_b VALUES(3,2);
+INSERT INTO fktest_b VALUES(4,2);
+INSERT INTO fktest_b VALUES(5,3);
+ALTER TABLE fktest_b RENAME TO fkb;
+ALTER TABLE fkb RENAME b_id TO bid;
+ALTER TABLE fkb RENAME a_id TO aid;
+ALTER TABLE fktest_a RENAME TO fka;
+ALTER TABLE fka RENAME a_id TO aid;
+INSERT INTO fkb VALUES(6,4);

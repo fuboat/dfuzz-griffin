@@ -1,0 +1,7 @@
+CREATE TABLE bar (id serial, textcol text);
+INSERT INTO bar (textcol) SELECT 'value' || i FROM generate_series(1, 100000) i;
+INSERT INTO bar (textcol) VALUES ('baz');
+CREATE TABLE foo AS SELECT * FROM bar;
+CREATE INDEX foo_idx1 ON foo(textcol);
+ANALYZE foo;
+EXPLAIN SELECT 1 FROM foo WHERE textcol = 'baz';

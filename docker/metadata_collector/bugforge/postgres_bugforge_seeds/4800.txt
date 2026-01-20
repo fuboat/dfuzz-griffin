@@ -1,0 +1,5 @@
+CREATE TABLE foo (val character varying(16) not null, mask integer default 0);
+CREATE TABLE foo1 (CHECK (mask = 1)) INHERITS (foo);
+EXPLAIN select * from foo1 where mask >1;
+EXPLAIN select * from foo1 where (mask &2)::bool;
+EXPLAIN select * from foo where (mask&5)::bool;

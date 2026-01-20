@@ -1,0 +1,5 @@
+CREATE TABLE t11 (id INT PRIMARY KEY);
+INSERT INTO t11 SELECT generate_series(1, 100000);
+COMMIT;
+ANALYZE t11;
+explain (analyze,verbose,buffers,costs,timing) select id from t11 where id<10000;

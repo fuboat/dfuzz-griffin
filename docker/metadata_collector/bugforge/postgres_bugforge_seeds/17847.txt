@@ -1,0 +1,4 @@
+CREATE EXTENSION ltree;
+CREATE TABLE lt (t ltree);
+INSERT INTO lt SELECT format('%s.%s', i / 10, i % 10)::ltree FROM generate_series(1, 200) i;
+CREATE INDEX ltidx ON lt USING gist (t gist_ltree_ops(siglen=100));

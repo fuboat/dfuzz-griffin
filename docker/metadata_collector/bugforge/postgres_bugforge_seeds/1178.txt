@@ -1,0 +1,11 @@
+CREATE TABLE test1 (t text);
+INSERT INTO test1 VALUES ('foo'), ('ho there');
+PREPARE S0000123_000 (text) AS SELECT * FROM test1 WHERE t = $1;
+SELECT name FROM pg_prepared_statements WHERE name = 's0000123_000';
+EXECUTE S0000123_000 ('ho there');
+DEALLOCATE S0000123_000;
+PREPARE "S0000123_000" (text) AS SELECT * FROM test1 WHERE t = $1;
+SELECT name FROM pg_prepared_statements WHERE name = 'S0000123_000';
+EXECUTE "S0000123_000" ('ho there');
+DEALLOCATE "S0000123_000";
+DROP TABLE test1;

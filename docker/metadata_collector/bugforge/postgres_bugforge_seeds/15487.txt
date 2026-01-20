@@ -1,0 +1,10 @@
+DO $$
+BEGIN
+    CREATE EXTENSION postgis;
+EXCEPTION
+    WHEN SQLSTATE '0A000' THEN
+        RAISE NOTICE 'PostGIS extension is not available or not installed correctly. Please ensure the PostGIS package is installed for your PostgreSQL version and that its control file (e.g., postgis.control) is in the PostgreSQL extension directory.';
+    WHEN OTHERS THEN
+        RAISE;
+END;
+$$;

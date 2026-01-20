@@ -1,0 +1,9 @@
+create table parenttable (a numeric, b numeric);
+create table childtable () inherits (parenttable);
+alter table parenttable  add constraint parentconstraint_a check (a > 0);
+alter table parenttable  add constraint parentconstraint_b check (b > 0);
+select t.relname, c.conname, c.coninhcount, c.conislocal, c.connoinherit from pg_constraint c, pg_class t where c.conname like 'parentconstraint%' and c.conrelid = t.oid;
+alter table parenttable  alter column a set data type real ;
+select t.relname, c.conname, c.coninhcount, c.conislocal, c.connoinherit from pg_constraint c, pg_class t where c.conname like 'parentconstraint%' and c.conrelid = t.oid;
+drop table childtable;
+drop table parenttable;

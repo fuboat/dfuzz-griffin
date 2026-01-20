@@ -1,0 +1,7 @@
+SET client_encoding = 'SQL_ASCII';
+SET time zone 'GMT';
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (tswtz timestamp with time zone);
+INSERT INTO test (tswtz) VALUES ('2009-11-14 18:36:25.232694+00');
+SELECT * FROM test WHERE tswtz = '2009-11-14 18:36:25.232694+00';
+SELECT * FROM test WHERE tswtz::TEXT = '2009-11-14 18:36:25.232694+00';

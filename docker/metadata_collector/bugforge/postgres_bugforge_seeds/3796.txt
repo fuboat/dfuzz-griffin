@@ -1,0 +1,5 @@
+select version();
+drop table if exists test;
+create table test (test_id integer   , value   integer  );
+create        index test_value_id on test(value,test_id);
+select max(test_id) from test where value is null;

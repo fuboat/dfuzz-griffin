@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION slow_integer(i integer) RETURNS integer LANGUAGE sql AS 'SELECT i FROM pg_sleep(random()/1000000);' IMMUTABLE;
+DROP TABLE IF EXISTS bugtest;
+CREATE TABLE bugtest(i int primary key, j int not null, k int not null, counter bigint not null default 1);
+CREATE UNIQUE INDEX ON bugtest (slow_integer(j));
+CREATE UNIQUE INDEX ON bugtest (slow_integer(k));
+INSERT INTO bugtest(i, j, k) SELECT i, i, i FROM CAST(random()*100 AS int) AS sub(i) ON CONFLICT (slow_integer(k)) DO UPDATE SET counter=bugtest.counter+1;

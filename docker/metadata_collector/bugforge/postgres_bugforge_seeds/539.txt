@@ -1,0 +1,34 @@
+create table prim(
+a1 char(1) default '1' unique,
+a2 char(1) default '2' unique,
+a3 char(1) default '3' unique
+);
+create table ref1(
+t1 char(1) references prim(a1),
+t3 char(1) references prim(a3),
+d varchar(10)
+);
+create table ref2(
+t2 char(1) references prim(a2),
+d varchar(10)
+);
+create table ref3(
+t1 char(1) references prim(a1),
+t2 char(1) references prim(a2),
+d varchar(10)
+);
+create table ref4(
+t1 char(1) references prim(a1),
+t3 char(1) references prim(a3),
+d varchar(10)
+);
+insert into prim (a1,a2,a3) values ('1','2','3');
+insert into prim (a1,a2,a3) values ('4','5','6');
+insert into ref1(t1,t3,d)values('1','3','R111');
+insert into ref2(t2,d)values('5','R222');
+insert into ref3(t1,t2,d)values('4','5','R333');
+insert into ref4(t1,t3,d)values('1','3','R111');
+update ref1 set d='R11110';
+update ref2 set d='R22220';
+update ref3 set d='R33330';
+update ref4 set d='R44440';

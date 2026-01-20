@@ -1,0 +1,14 @@
+CREATE OR REPLACE FUNCTION comment_bug_example(string TEXT)
+RETURNS INT AS
+$PROC$
+DECLARE
+matched TEXT;
+BEGIN
+SELECT INTO matched substring(string, '.*/something/([0-9]+)/.*');
+IF matched IS NOT NULL THEN
+RETURN 1;
+ELSE
+RETURN 0;
+END IF;
+END;
+$PROC$ LANGUAGE 'plpgsql';

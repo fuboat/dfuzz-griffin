@@ -1,0 +1,10 @@
+CREATE EXTENSION mysql_fdw;
+CREATE EXTENSION postgis;
+CREATE FOREIGN DATA WRAPPER mysql_fdw_db1 HANDLER mysql_fdw_handler VALIDATOR mysql_fdw_validator;
+CREATE SERVER mysql_svr_db1 FOREIGN DATA WRAPPER mysql_fdw_db1 OPTIONS (host 'IPADDRESS', port '3306');
+CREATE USER MAPPING FOR username SERVER mysql_svr_db1 OPTIONS (username 'username', password 'password');
+CREATE FOREIGN TABLE public_zones (OGR_FID SERIAL NOT NULL, polygon_column public.geometry NOT NULL, name varchar(254) DEFAULT NULL) SERVER mysql_svr_db1 OPTIONS (dbname 'mysqldbname', table_name 'public_zones_view');
+select * from public.public_zones;
+select polygon_column from public.public_zones;
+select OGR_FID from public.public_zones;
+select name from public.public_zones;

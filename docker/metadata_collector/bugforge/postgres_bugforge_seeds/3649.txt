@@ -1,0 +1,2 @@
+CREATE TABLE dtt (id INT, serial TEXT);
+CREATE OR REPLACE FUNCTION test() RETURNS void AS 'DECLARE dtt integer; v varchar; BEGIN SELECT dtt.serial INTO v FROM dtt WHERE id = 1; END;' LANGUAGE plpgsql;

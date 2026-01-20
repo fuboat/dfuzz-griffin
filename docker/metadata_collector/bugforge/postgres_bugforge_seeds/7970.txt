@@ -1,0 +1,5 @@
+CREATE TABLESPACE TBS1 OWNER access LOCATION '/u03/tbs';
+CREATE TABLE public.SinhVien ( MaSV text, TenSV text, Sodt int ) tablespace TBS1;
+INSERT INTO public.SinhVien (MaSV,TenSV,Sodt) VALUES ('001','Nguyen Van',123456789),('002','Nguyen Ha',987654321);
+SELECT relname FROM pg_class WHERE reltablespace=(SELECT oid FROM pg_tablespace WHERE spcname='TBS1');
+SELECT relname FROM pg_class WHERE reltablespace=(SELECT oid FROM pg_tablespace WHERE spcname='tbs1');

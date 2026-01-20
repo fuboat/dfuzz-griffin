@@ -1,0 +1,14 @@
+CREATE EXTENSION IF NOT EXISTS citext;
+DROP TABLE IF EXISTS users;
+CREATE TABLE users (nickname CITEXT PRIMARY KEY, pass TEXT NOT NULL);
+INSERT INTO users VALUES ('larry', 'aaa');
+INSERT INTO users VALUES ('Tom', 'bbb');
+DROP TABLE IF EXISTS users_2;
+CREATE TABLE users_2 (nickname varchar(100) PRIMARY KEY, pass TEXT NOT NULL);
+INSERT INTO users_2 VALUES ('larry', 'aaa');
+INSERT INTO users_2 VALUES ('larry2', 'bbb');
+SELECT * FROM users_2 ORDER BY nickname;
+DROP TABLE IF EXISTS users_citext_collate;
+CREATE TABLE users_citext_collate (nickname CITEXT COLLATE "C" PRIMARY KEY, pass TEXT NOT NULL);
+DROP TABLE IF EXISTS users_varchar_collate;
+CREATE TABLE users_varchar_collate (nickname varchar(7) COLLATE "C" PRIMARY KEY, pass TEXT NOT NULL);

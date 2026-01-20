@@ -1,0 +1,6 @@
+VACUUM FREEZE VERBOSE;
+VACUUM VERBOSE;
+SELECT * FROM pg_replication_slots;
+SELECT * FROM pg_prepared_xacts;
+SELECT oid, datname, datfrozenxid, age(datfrozenxid), datminmxid, mxid_age(datminmxid) FROM pg_database ORDER BY age(datfrozenxid) DESC;
+SELECT * FROM pg_control_checkpoint();

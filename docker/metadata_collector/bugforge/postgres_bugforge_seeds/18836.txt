@@ -1,0 +1,7 @@
+CREATE EXTENSION IF NOT EXISTS postgres_fdw;
+CREATE SERVER server1 FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'localhost', port '5432');
+CREATE USER MAPPING FOR CURRENT_USER SERVER server1;
+CREATE TABLE public.foo();
+CREATE TABLE public.bar(foo public.foo);
+CREATE SCHEMA server1_foreign;
+IMPORT FOREIGN SCHEMA public FROM SERVER server1 INTO server1_foreign;

@@ -1,0 +1,5 @@
+CREATE TABLE customers (name TEXT, surname TEXT);
+INSERT INTO customers (name, surname) VALUES ('John', 'Doe'), ('Jane', 'Smith');
+SELECT name AS customer_name FROM customers;
+SELECT name AS customer_name, surname AS customer_name FROM customers;
+WITH dupe_cols AS (SELECT name AS customer_name, surname AS customer_name FROM customers) SELECT * FROM dupe_cols;

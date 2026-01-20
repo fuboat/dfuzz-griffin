@@ -1,0 +1,6 @@
+create function crightevaledge(text,text) returns int4 as '/devel/pg/sample.so' language 'C';
+create table test(descr text, path text);
+insert into test values('test1','test1.dat');
+insert into test values('test2','test2.mpg');
+insert into test values('test3','test3.pdf');
+select descr,crightevaledge('.*mpg',path) from test;

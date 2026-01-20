@@ -1,0 +1,4 @@
+select version();
+begin;
+CREATE DOMAIN qos_class_domain AS varchar(32) DEFAULT NULL CHECK (VALUE IS NULL OR VALUE IN ('be', 'cir', 'cbr'));
+ROLLBACK ;

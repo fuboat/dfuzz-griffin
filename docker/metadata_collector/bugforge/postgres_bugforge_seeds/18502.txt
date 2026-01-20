@@ -1,0 +1,6 @@
+CREATE TABLE my_table (id uuid primary key, data jsonb not null);
+CREATE UNIQUE INDEX ON my_table ((data ->> 'key'));
+CREATE VIEW my_view AS SELECT * FROM my_table;
+INSERT INTO my_view (id, data) VALUES ('990cc75c-2e60-4c0d-8bec-9ac976dc03bc'::uuid, '{"key": "value"}'::jsonb) ON CONFLICT ((data ->> 'key')) DO NOTHING;
+CREATE UNIQUE INDEX ON my_table ((id::text));
+INSERT INTO my_view (id, data) VALUES ('990cc75c-2e60-4c0d-8bec-9ac976dc03bc'::uuid, '{"key": "value"}'::jsonb) ON CONFLICT ((id::text)) DO NOTHING;

@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS tf CASCADE;
+DROP TABLE IF EXISTS tm CASCADE;
+DROP FUNCTION IF EXISTS tgtf();
+create table tm(idm serial not null primary key, vm varchar);
+create table tf(idf serial not null primary key, idm int not null references tm(idm) on delete cascade, vf varchar);
+create function tgtf() returns trigger as $$ begin return null; end $$ language plpgsql;
+create trigger tgf before delete on tf FOR EACH ROW EXECUTE PROCEDURE tgtf();
+insert into tm(vm) values('a'),('b'),('c');
+insert into tf(idm, vf) values(1, 'a1'),(1, 'a2'), (2, 'b1'), (2, 'b2'),(3, 'c1'),(3, 'c2');
+delete from tm where idm=1;
+select tf.idm, tf.vf, tm.idm from tf left join tm on tf.idm=tm.idm;

@@ -1,0 +1,85 @@
+CREATE SCHEMA ebatt;
+CREATE SCHEMA config;
+CREATE TABLE ebatt.aisle_grid_columns (
+    site_id TEXT NOT NULL,
+    area_id INT NOT NULL,
+    aisle_id INT NOT NULL,
+    aisle_grid_column INT NOT NULL,
+    aisle_zone_id INT,
+    beginning_aisle_grid_column_for_zone INT,
+    ending_aisle_grid_column_for_zone INT,
+    PRIMARY KEY (aisle_grid_column, aisle_id, area_id, site_id)
+);
+CREATE OR REPLACE FUNCTION config.add_aisle_zone(
+    aisle_zone_id INT,
+    aisle_id INT,
+    area_id INT,
+    site_id TEXT,
+    default_exchanger_id INT,
+    current_exchanger_id INT,
+    beginning_aisle_grid_column INT,
+    ending_aisle_grid_column INT,
+    row_height INT,
+    is_safety_guarded BOOLEAN,
+    is_enabled BOOLEAN
+)
+RETURNS VOID AS $$
+DECLARE
+    c INT;
+BEGIN
+    FOR c IN beginning_aisle_grid_column .. ending_aisle_grid_column LOOP
+        BEGIN
+            INSERT INTO ebatt.aisle_grid_columns (
+                site_id,
+                area_id,
+                aisle_id,
+                aisle_grid_column,
+                aisle_zone_id,
+                beginning_aisle_grid_column_for_zone,
+                ending_aisle_grid_column_for_zone
+            )
+            VALUES (
+                site_id,
+                area_id,
+                aisle_id,
+                c,
+                aisle_zone_id,
+                beginning_aisle_grid_column,
+                ending_aisle_grid_column
+            );
+        EXCEPTION
+            WHEN unique_violation THEN
+                -- Catch the unique constraint violation and allow the loop to continue.
+                -- This forces repeated error handling within a single function call,
+                -- which is intended to trigger the described portal management issue.
+                RAISE NOTICE 'Duplicate key for column %s, continuing loop.', c;
+        END;
+    END LOOP;
+END;
+$$ LANGUAGE plpgsql;
+SELECT config.add_aisle_zone(
+    aisle_zone_id := 3,
+    aisle_id := 1,
+    area_id := 1,
+    site_id := 'e435198e-f6b8-11dd-a076-0ba58160eb99',
+    default_exchanger_id := 2,
+    current_exchanger_id := 2,
+    beginning_aisle_grid_column := 15,
+    ending_aisle_grid_column := 24,
+    row_height := 4,
+    is_safety_guarded := TRUE,
+    is_enabled := TRUE
+);
+SELECT config.add_aisle_zone(
+    aisle_zone_id := 3,
+    aisle_id := 1,
+    area_id := 1,
+    site_id := 'e435198e-f6b8-11dd-a076-0ba58160eb99',
+    default_exchanger_id := 2,
+    current_exchanger_id := 2,
+    beginning_aisle_grid_column := 15,
+    ending_aisle_grid_column := 24,
+    row_height := 4,
+    is_safety_guarded := TRUE,
+    is_enabled := TRUE
+);

@@ -1,0 +1,20 @@
+CREATE TABLE test2 (
+id BIGINT,
+chunk_id BIGINT
+);
+CREATE TABLE test1 (
+id BIGINT
+);
+CREATE OR REPLACE FUNCTION "bug" () RETURNS pg_catalog.void AS
+$body$
+DECLARE
+row_test1 BIGINT;
+row_test2 BIGINT;
+BEGIN
+SELECT test1.id, test2.chunk_id
+FROM test1 JOIN test2 ON(test1.id = test2.chunk_id)
+LIMIT 1
+INTO row_test1, row_test2;
+END;
+$body$
+LANGUAGE 'plpgsql' VOLATILE CALLED ON NULL INPUT SECURITY DEFINER;

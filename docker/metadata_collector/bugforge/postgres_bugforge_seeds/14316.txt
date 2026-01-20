@@ -1,0 +1,30 @@
+CREATE TABLE public.bar (id integer NOT NULL, sortcolumn integer, CONSTRAINT pk_bar PRIMARY KEY (id));
+CREATE TABLE public.foo (id integer NOT NULL, barid integer, sortcolumn integer, CONSTRAINT pk_foo PRIMARY KEY (id), CONSTRAINT fk_second FOREIGN KEY (barid) REFERENCES public.bar (id) MATCH SIMPLE ON UPDATE CASCADE ON DELETE CASCADE);
+SELECT
+    id,
+    barid,
+    sortcolumn
+FROM (
+    SELECT
+        origin.id,
+        origin.barid,
+        origin.sortcolumn,
+        bar.sortcolumn AS _order_by_sortcolumn_
+    FROM
+        foo origin
+    INNER JOIN
+        bar ON origin.barId = bar.Id
+    UNION ALL
+    SELECT
+        a.id,
+        a.barid,
+        a.sortcolumn,
+        b.sortcolumn AS _order_by_sortcolumn_
+    FROM
+        foo AS a
+    INNER JOIN
+        bar AS b ON a.barid = b.id
+) AS union_combined_result
+ORDER BY
+    _order_by_sortcolumn_
+LIMIT 1;

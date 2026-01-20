@@ -1,0 +1,15 @@
+CREATE TABLE client_order (
+    id SERIAL PRIMARY KEY,
+    date_id INT,
+    value NUMERIC
+);
+
+INSERT INTO client_order (date_id, value)
+SELECT
+    20170300 + (s % 3),
+    random() * 1000
+FROM generate_series(1, 100000) s;
+
+CREATE INDEX idx_client_order_date_id ON client_order (date_id);
+
+SELECT COUNT(1) FROM client_order WHERE date_id = 20170301;

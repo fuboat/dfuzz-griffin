@@ -1,0 +1,22 @@
+CREATE TABLE or_followup (
+    of_season int,
+    of_p_deliver_etd date,
+    of_p_deliver_eta date,
+    of_style_cus character varying(35)
+);
+CREATE TABLE or_followup_archiv (
+    CONSTRAINT ck_of_old CHECK ((of_season < 24)) NO INHERIT
+) INHERITS (public.or_followup);
+ALTER TABLE or_followup ADD CONSTRAINT ck_of_new CHECK ((of_season >= 24)) NO INHERIT;
+ALTER TABLE or_followup ADD COLUMN of_id_off smallint, ADD COLUMN of_id_for_group smallint;
+ALTER TABLE or_followup DROP COLUMN of_style_cus;
+SELECT attname, atttypid::regtype, attisdropped, attinhcount, attislocal
+FROM pg_attribute
+WHERE attrelid = 'or_followup'::regclass
+  AND attnum > 0
+ORDER BY attnum;
+SELECT attname, atttypid::regtype, attisdropped, attinhcount, attislocal
+FROM pg_attribute
+WHERE attrelid = 'or_followup_archiv'::regclass
+  AND attnum > 0
+ORDER BY attnum;

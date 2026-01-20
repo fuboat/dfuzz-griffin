@@ -1,0 +1,6 @@
+create extension if not exists "unaccent";
+create text search configuration TEST_TSCFG (parser = DEFAULT);
+alter text search configuration TEST_TSCFG alter mapping for asciiword, word with UNACCENT, ITALIAN_STEM;
+select * from ts_debug('TEST_TSCFG','HôTeL HoTeL');
+drop text search configuration if exists TEST_TSCFG;
+drop extension if exists "unaccent" restrict;

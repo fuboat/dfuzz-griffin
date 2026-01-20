@@ -1,0 +1,4 @@
+create table t2 (vkey int4, c9 text, primary key(vkey));
+create view t4 as select 1 as c_2, 1 as c_3;
+create view t5 as select 1 as c_0, case when '1' ~<=~ ref_0.c9 then 1 else 1 end as c_3 from ((t2 as ref_0 inner join t2 as ref_1 on (ref_0.vkey = ref_1.vkey)) right outer join t2 as ref_2 on (ref_1.vkey = ref_2.vkey ));
+select ref_5.c_3 from (((select ref_1.c_3 as c_0 from t4 as ref_1) as subq_0 right outer join t5 as ref_5 on (subq_0.c_0 = ref_5.c_0)) right outer join t4 as ref_6 on (subq_0.c_0 = ref_6.c_2));

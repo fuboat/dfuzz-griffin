@@ -1,0 +1,7 @@
+CREATE schema test1;
+CREATE schema test2;
+CREATE TABLE test1.point (code char(16), test1 char(2), test2 char(3));
+CREATE TABLE test2.point (code2 char(16)) INHERITS (test1.point);
+ALTER TABLE test2.point NO INHERIT test1.point;
+ALTER TABLE test2.point INHERIT test1.point;
+ALTER TABLE test1.point DROP COLUMN test2 CASCADE;

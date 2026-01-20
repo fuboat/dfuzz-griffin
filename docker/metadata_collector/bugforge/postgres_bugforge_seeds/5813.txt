@@ -1,0 +1,53 @@
+CREATE EXTENSION IF NOT EXISTS dblink;
+DROP FUNCTION IF EXISTS TestFunction_buggy(character varying);
+DROP FUNCTION IF EXISTS TestFunction_fixed(character varying);
+DROP TABLE IF EXISTS "TestTableA";
+DROP TABLE IF EXISTS "TestTableB";
+CREATE TABLE "TestTableA"
+(
+"Name" character varying(50)[],
+"TableId" serial NOT NULL,
+CONSTRAINT "pk_tableID_A" PRIMARY KEY ("TableId")
+)
+WITH (
+OIDS=FALSE
+);
+ALTER TABLE "TestTableA" OWNER TO postgres;
+CREATE TABLE "TestTableB"
+(
+"TableId" serial NOT NULL,
+"Name" character varying(50)[],
+CONSTRAINT "pk_tableID_B" PRIMARY KEY ("TableId")
+)
+WITH (
+OIDS=FALSE
+);
+ALTER TABLE "TestTableB" OWNER TO postgres;
+INSERT INTO "TestTableB" ("Name") VALUES (ARRAY['Sample Name 1']), (ARRAY['Sample Name 2']);
+create or replace function TestFunction_buggy(pInput character varying) RETURNS VOID as
+$$
+DECLARE
+rec record;
+BEGIN
+RAISE NOTICE 'Attempting to call dblink with unquoted table name and non-existent column name (expecting error)...';
+BEGIN
+    SELECT * from dblink('dbname=' || current_database() || ' user=postgres', 'Select TableName from TestTableB LIMIT 1' )as rec(tablename character varying(50));
+EXCEPTION
+    WHEN SQLSTATE '42P01' THEN
+        RAISE NOTICE 'Caught expected error (SQLSTATE 42P01 - undefined_table): %', SQLERRM;
+    WHEN OTHERS THEN
+        RAISE NOTICE 'Caught unexpected error: % (SQLSTATE: %)', SQLERRM, SQLSTATE;
+END;
+END;
+$$ language plpgsql;
+SELECT TestFunction_buggy('test_buggy');
+create or replace function TestFunction_fixed(pInput character varying) RETURNS VOID as
+$$
+DECLARE
+rec record;
+BEGIN
+RAISE NOTICE 'Attempting to call dblink with quoted table name and correct column name...';
+SELECT * from dblink('dbname=' || current_database() || ' user=postgres', 'SELECT "Name" from "TestTableB" LIMIT 1' )as rec(retrieved_name character varying(50));
+END;
+$$ language plpgsql;
+SELECT TestFunction_fixed('test_fixed');

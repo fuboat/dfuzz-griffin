@@ -1,0 +1,9 @@
+select version();
+create table t ( j jsonb);
+insert into t (j) values ('{"a":[ ["b",{"x":1}], ["b",{"x":2}]]}');
+create index on t USING   gin(j jsonb_path_ops) ;
+select * from t where j @> '{"a":[[{"x":2}]]}'::jsonb;
+SET enable_seqscan = OFF;
+select * from t where j @> '{"a":[[{"x":2}]]}'::jsonb;
+explain analyse select * from t where j @> '{"a":[[{"x":2}]]}'::jsonb;
+drop table t;

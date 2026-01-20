@@ -1,0 +1,17 @@
+CREATE EXTENSION IF NOT EXISTS plpython3u;
+
+CREATE TABLE tablenamehere (
+    id INT PRIMARY KEY
+);
+
+INSERT INTO tablenamehere (id)
+SELECT generate_series(1, 1000);
+
+CREATE OR REPLACE FUNCTION get_foo(val INT) RETURNS INT[] AS $$
+    import time
+    # Simulate some work to make repeated execution noticeable
+    time.sleep(0.0001)
+    return [val, val + 1, val + 2, val + 3, val + 4]
+$$ LANGUAGE plpython3u STABLE;
+
+SELECT * FROM tablenamehere WHERE id = any(get_foo(21));

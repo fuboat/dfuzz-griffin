@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS test_temp;
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (funds float GENERATED ALWAYS AS (cast(funds_t AS double precision)) STORED, funds_t text, id bigserial not null);
+CREATE TABLE IF NOT EXISTS test_temp (LIKE test INCLUDING GENERATED);
+DROP TABLE IF EXISTS test_temp;
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (funds_t text, funds float GENERATED ALWAYS AS (cast(funds_t AS double precision)) STORED, id bigserial not null);
+CREATE TABLE IF NOT EXISTS test_temp (LIKE test INCLUDING GENERATED);
+DROP TABLE IF EXISTS test_temp;
+DROP TABLE IF EXISTS test;

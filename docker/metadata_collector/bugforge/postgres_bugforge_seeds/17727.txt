@@ -1,0 +1,46 @@
+CREATE SCHEMA IF NOT EXISTS sh0001;
+CREATE SCHEMA IF NOT EXISTS sh0002;
+CREATE SCHEMA IF NOT EXISTS sh0003;
+CREATE SCHEMA IF NOT EXISTS sh0004;
+CREATE SCHEMA IF NOT EXISTS sh0005;
+CREATE SCHEMA IF NOT EXISTS sh0010;
+CREATE SCHEMA IF NOT EXISTS sh0011;
+
+CREATE TABLE IF NOT EXISTS sh0001.assets (
+    id BIGINT PRIMARY KEY,
+    fingerprint TEXT
+);
+CREATE TABLE IF NOT EXISTS sh0002.assets (
+    id BIGINT PRIMARY KEY,
+    fingerprint TEXT
+);
+CREATE TABLE IF NOT EXISTS sh0003.assets (
+    id BIGINT PRIMARY KEY,
+    fingerprint TEXT
+);
+CREATE TABLE IF NOT EXISTS sh0004.assets (
+    id BIGINT PRIMARY KEY,
+    fingerprint TEXT
+);
+CREATE TABLE IF NOT EXISTS sh0005.assets (
+    id BIGINT PRIMARY KEY,
+    fingerprint TEXT
+);
+CREATE TABLE IF NOT EXISTS sh0010.assets (
+    id BIGINT PRIMARY KEY,
+    fingerprint TEXT
+);
+CREATE TABLE IF NOT EXISTS sh0011.assets (
+    id BIGINT PRIMARY KEY,
+    fingerprint TEXT
+);
+
+INSERT INTO sh0001.assets (id, fingerprint) VALUES (1, 'fp_a1'), (100, 'fp_b1');
+INSERT INTO sh0002.assets (id, fingerprint) VALUES (2, 'fp_a2'), (200, 'fp_b2');
+INSERT INTO sh0003.assets (id, fingerprint) VALUES (3, 'fp_a3'), (300, 'fp_b3');
+INSERT INTO sh0004.assets (id, fingerprint) VALUES (4, 'fp_a4'), (400, 'fp_b4');
+INSERT INTO sh0005.assets (id, fingerprint) VALUES (5, 'fp_a5'), (500, 'fp_b5');
+INSERT INTO sh0010.assets (id, fingerprint) VALUES (10, 'fp_a10'), (1000, 'fp_b10');
+INSERT INTO sh0011.assets (id, fingerprint) VALUES (11, 'fp_a11'), (1100, 'fp_b11');
+
+WITH union_table AS ( SELECT id, 'dummy', NOW(), 'dummy', NOW(), NOW(), NOW(), 'dummy', 'dummy', 'dummy', NOW(), NOW(), 'dummy', 'dummy', 'dummy', 'dummy', fingerprint, 'dummy', 'dummy', 'dummy', 'dummy', 'dummy', NOW(), 4000102944500000000 FROM sh0001.assets UNION ALL SELECT id, 'dummy', NOW(), 'dummy', NOW(), NOW(), NOW(), 'dummy', 'dummy', 'dummy', NOW(), NOW(), 'dummy', 'dummy', 'dummy', 'dummy', fingerprint, 'dummy', 'dummy', 'dummy', 'dummy', 'dummy', NOW(), 4000102944500000000 FROM sh0002.assets UNION ALL SELECT id, 'dummy', NOW(), 'dummy', NOW(), NOW(), NOW(), 'dummy', 'dummy', 'dummy', NOW(), NOW(), 'dummy', 'dummy', 'dummy', 'dummy', fingerprint, 'dummy', 'dummy', 'dummy', 'dummy', 'dummy', NOW(), 4000102944500000000 FROM sh0003.assets UNION ALL SELECT id, 'dummy', NOW(), 'dummy', NOW(), NOW(), NOW(), 'dummy', 'dummy', 'dummy', NOW(), NOW(), 'dummy', 'dummy', 'dummy', 'dummy', fingerprint, 'dummy', 'dummy', 'dummy', 'dummy', 'dummy', NOW(), 4000102944500000000 FROM sh0004.assets UNION ALL SELECT id, 'dummy', NOW(), 'dummy', NOW(), NOW(), NOW(), 'dummy', 'dummy', 'dummy', NOW(), NOW(), 'dummy', 'dummy', 'dummy', 'dummy', fingerprint, 'dummy', 'dummy', 'dummy', 'dummy', 'dummy', NOW(), 4000102944500000000 FROM sh0005.assets UNION ALL SELECT id, 'dummy', NOW(), 'dummy', NOW(), NOW(), NOW(), 'dummy', 'dummy', 'dummy', NOW(), NOW(), 'dummy', 'dummy', 'dummy', 'dummy', fingerprint, 'dummy', 'dummy', 'dummy', 'dummy', 'dummy', NOW(), 4000102944500000000 FROM sh0010.assets UNION ALL SELECT id, 'dummy', NOW(), 'dummy', NOW(), NOW(), NOW(), 'dummy', 'dummy', 'dummy', NOW(), NOW(), 'dummy', 'dummy', 'dummy', 'dummy', fingerprint, 'dummy', 'dummy', 'dummy', 'dummy', 'dummy', NOW(), 4000102944500000000 FROM sh0011.assets ) SELECT union_table::text FROM union_table WHERE id < 4000102944500000000 AND id > 0;

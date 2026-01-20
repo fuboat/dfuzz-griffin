@@ -1,0 +1,7 @@
+create table first (id int primary key );
+create table second (f2 int) inherits (first);
+create table third (ref_id int);
+alter table third add constraint third_ref_first foreign key (ref_id) references first;
+insert into first (id) values (1);
+insert into third (ref_id) values (1);
+select * from first;

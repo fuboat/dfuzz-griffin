@@ -1,0 +1,5 @@
+create table test (sd timestamp,anb varchar(16)) partition by range (sd);
+create table test_1 partition of test for values from ('2017-01-01') to ('2017-02-01');
+create index test_1_a on test_1 (anb,sd);
+insert into test values ('2017-01-01','12345');
+select min(sd), max(sd) from test where anb='12345';

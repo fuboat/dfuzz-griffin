@@ -1,0 +1,18 @@
+set search_path to default;
+show search_path;
+create or replace function get_count() returns int language plpgsql as $$ declare v_cnt int := 0; begin select count(*) into v_cnt from junk; return v_cnt; end; $$;
+create schema frick;
+create table frick.junk (id int);
+insert into frick.junk values (1), (2);
+create schema frack;
+create table frack.junk (id int);
+insert into frack.junk values (1), (2), (3), (4), (5);
+set search_path to public, frick;
+select * from get_count();
+set search_path to public, frack;
+select * from get_count();
+drop function get_count();
+drop table frick.junk;
+drop schema frick;
+drop table frack.junk;
+drop schema frack;

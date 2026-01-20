@@ -1,0 +1,16 @@
+CREATE TABLE tbl1 (val1 integer, val2 integer);
+CREATE TABLE tbl1_part (val1 integer) PARTITION BY RANGE (val1);
+SELECT 'init' FROM pg_create_logical_replication_slot('isolation_slot', 'test_decoding');
+BEGIN;
+SAVEPOINT sp1;
+CREATE TABLE tbl1_part_p1 PARTITION OF tbl1_part FOR VALUES FROM (0) TO (10);
+RELEASE SAVEPOINT sp1;
+CHECKPOINT;
+CREATE TABLE tbl1_part_p2 PARTITION OF tbl1_part FOR VALUES FROM (10) TO (20);
+COMMIT;
+BEGIN;
+TRUNCATE tbl1;
+CHECKPOINT;
+SELECT data FROM pg_logical_slot_get_changes('isolation_slot', NULL, NULL, 'skip-empty-xacts', '1', 'include-xids', '0');
+INSERT INTO tbl1_part VALUES (1);
+SELECT data FROM pg_logical_slot_get_changes('isolation_slot', NULL, NULL, 'skip-empty-xacts', '1', 'include-xids', '0');

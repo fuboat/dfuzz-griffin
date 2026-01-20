@@ -1,0 +1,21 @@
+DROP SCHEMA IF EXISTS test CASCADE;
+DROP ROLE IF EXISTS test;
+
+CREATE ROLE test WITH LOGIN PASSWORD 'test';
+
+DO $$
+BEGIN
+    EXECUTE 'GRANT CONNECT ON DATABASE ' || current_database() || ' TO test';
+    EXECUTE 'GRANT CREATE ON DATABASE ' || current_database() || ' TO test';
+END
+$$;
+
+SET search_path TO "$user", public;
+SET ROLE test;
+SHOW search_path;
+SELECT current_schema();
+CREATE SCHEMA test;
+SELECT current_schema();
+RESET ROLE;
+DROP SCHEMA test;
+DROP ROLE test;

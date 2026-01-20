@@ -1,0 +1,5 @@
+CREATE TABLE foo (col1 int);
+CREATE OR REPLACE FUNCTION get_foo_object (p_entity foo) RETURNS "foo" AS $$ BEGIN RETURN p_entity; END; $$ LANGUAGE plpgsql;
+SELECT get_foo_object((SELECT NULL::foo));
+ALTER TABLE foo add column col2 int;
+SELECT get_foo_object((SELECT NULL::foo));

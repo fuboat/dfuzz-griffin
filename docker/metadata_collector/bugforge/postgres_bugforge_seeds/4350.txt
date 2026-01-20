@@ -1,0 +1,5 @@
+CREATE ROLE test_perm LOGIN PASSWORD 'test_perm';
+CREATE OR REPLACE VIEW public.simple_select AS SELECT 1;
+CREATE OR REPLACE VIEW public.union_all AS SELECT 1 UNION ALL SELECT 2;
+select * from public.simple_select;
+select * from public.union_all;

@@ -1,0 +1,4 @@
+CREATE TABLE t(p point);
+INSERT INTO t SELECT point(g, g) FROM generate_series(1, 1000) g;
+INSERT INTO t VALUES ('(0,NaN)'::point);
+CREATE INDEX spgist_idx ON t USING spgist(p);

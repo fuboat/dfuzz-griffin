@@ -1,0 +1,4 @@
+CREATE TABLE test_insert (col1 char(8) NOT NULL, col2 TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP);
+INSERT INTO test_insert (col1, col2) VALUES ('a', '2010-04-30 00:00:00');
+INSERT INTO test_insert (col1, col2) SELECT DISTINCT 'b', timestamp '2010-04-30 00:00:00';
+INSERT INTO test_insert (col1, col2) SELECT DISTINCT 'c', timestamp '2010-04-30 00:00:00';

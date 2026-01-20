@@ -1,0 +1,41 @@
+DROP TABLE IF EXISTS history;
+DROP TABLE IF EXISTS coupon;
+DROP TABLE IF EXISTS free_text;
+
+CREATE TABLE history (
+    recloc TEXT,
+    version INT,
+    date_operation DATE,
+    id SERIAL PRIMARY KEY
+);
+
+CREATE TABLE coupon (
+    recloc TEXT,
+    version INT,
+    coupon_id SERIAL PRIMARY KEY
+);
+
+CREATE TABLE free_text (
+    recloc TEXT,
+    part INT,
+    text_id SERIAL PRIMARY KEY
+);
+
+INSERT INTO history (recloc, version, date_operation) VALUES
+('REC001', 1, '2024-02-13'),
+('REC002', 1, '2024-02-13'),
+('REC003', 2, '2024-02-14'),
+('REC001', 2, '2024-02-12');
+
+INSERT INTO coupon (recloc, version) VALUES
+('REC001', 1),
+('REC002', 1),
+('REC001', 2);
+
+INSERT INTO free_text (recloc, part) VALUES
+('REC001', 1),
+('REC002', 1),
+('REC003', 2);
+
+SET work_mem = '4MB';
+SELECT * FROM history h LEFT JOIN coupon cpn ON cpn.recloc = h.recloc AND cpn.version = h.version LEFT JOIN free_text i2 ON i2.recloc = cpn.recloc AND i2.part = 1 WHERE h.date_operation >= '2024-02-13' AND h.date_operation < '2024-02-14';

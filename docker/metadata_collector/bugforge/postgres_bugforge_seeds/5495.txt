@@ -1,0 +1,16 @@
+CREATE SCHEMA net;
+CREATE TABLE net.device(id serial PRIMARY KEY, parent_id integer, name varchar(100), ip_address inet);
+ALTER TABLE net.device ADD CONSTRAINT device_parent_id_fkey FOREIGN KEY (parent_id) REFERENCES net.device(id) ON UPDATE CASCADE;
+CREATE TABLE net.computer(parent_id integer NOT NULL) INHERITS (net.device);
+INSERT INTO net.device (id, name, ip_address) VALUES (1649, 'parent_device_1649', '10.0.0.1');
+INSERT INTO net.computer (id, parent_id, name, ip_address) VALUES (19947, 1649, 'pc-lit-digistyl', '213.250.201.222/30');
+-- The following INSERT statement demonstrates the reported FK violation:
+-- It references id=19947, which exists in net.computer (and thus net.device's aggregated view),
+-- but not in ONLY net.device, causing the FK check on net.device to fail.
+INSERT INTO net.computer (id, parent_id, name, ip_address) VALUES (20000, 19947, 'child_device_20000', '10.0.0.2');
+select id,parent_id,name,ip_address from net.device where id = 19947;
+select id,parent_id,name,ip_address from net.computer where id = 19947;
+select count(*) from only net.device;
+select count(*) from only net.computer;
+select count(*) from net.device;
+DROP SCHEMA net CASCADE;

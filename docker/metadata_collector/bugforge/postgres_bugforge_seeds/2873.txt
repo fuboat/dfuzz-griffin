@@ -1,0 +1,11 @@
+CREATE TABLE pg_foo (foo_field VARCHAR(20) NOT NULL);
+CREATE OR REPLACE FUNCTION test_foo(INTEGER) RETURNS SETOF pg_foo AS ' DECLARE isempty alias FOR $1; foovar pg_foo%rowtype; BEGIN FOR foovar IN SELECT ''has a value'' AS foo_field WHERE (0 = isempty) LOOP RETURN NEXT foovar; END LOOP; RETURN; END; ' LANGUAGE 'plpgsql';
+SELECT * FROM test_foo(0);
+SELECT * FROM test_foo(1);
+DROP FUNCTION test_foo(INTEGER);
+DROP TABLE pg_foo;
+CREATE DOMAIN dom_foo AS VARCHAR(20) NOT NULL;
+CREATE TABLE pg_foo (foo_field dom_foo);
+CREATE OR REPLACE FUNCTION test_foo(INTEGER) RETURNS SETOF pg_foo AS ' DECLARE isempty alias FOR $1; foovar pg_foo%rowtype; BEGIN FOR foovar IN SELECT ''has a value'' AS foo_field WHERE (0 = isempty) LOOP RETURN NEXT foovar; END LOOP; RETURN; END; ' LANGUAGE 'plpgsql';
+SELECT * FROM test_foo(0);
+SELECT * FROM test_foo(1);

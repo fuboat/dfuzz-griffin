@@ -1,0 +1,14 @@
+COMMIT;
+CREATE DATABASE foo;
+alter database foo set my.name = 'joe';
+SET statement_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SET check_function_bodies = false;
+SET client_min_messages = warning;
+CREATE EXTENSION IF NOT EXISTS plpgsql WITH SCHEMA pg_catalog;
+COMMENT ON EXTENSION plpgsql IS 'PL/pgSQL procedural language';
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+REVOKE ALL ON SCHEMA public FROM joe;
+GRANT ALL ON SCHEMA public TO joe;
+GRANT ALL ON SCHEMA public TO PUBLIC;

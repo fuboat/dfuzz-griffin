@@ -1,0 +1,7 @@
+BEGIN;
+CREATE TABLE table1 (col_a text, col_b int);
+CREATE TABLE table2 (col_b int, col_c text);
+CREATE VIEW tester1 AS SELECT A.col_a,B.col_b FROM table1 A, table2 B WHERE (b.col_b=a.col_b);
+CREATE VIEW tester2 AS SELECT A.col_a,B.col_b FROM table2 B INNER JOIN table1 A ON (b.col_b=a.col_b);
+ALTER TABLE table2 DROP COLUMN col_c RESTRICT;
+ROLLBACK;

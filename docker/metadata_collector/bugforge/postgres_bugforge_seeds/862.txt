@@ -1,0 +1,62 @@
+DROP VIEW IF EXISTS person_list;
+DROP TABLE IF EXISTS contact;
+DROP TABLE IF EXISTS address;
+DROP TABLE IF EXISTS person;
+
+CREATE TABLE person (
+    id SERIAL PRIMARY KEY,
+    sex TEXT,
+    salutation TEXT,
+    firstname TEXT,
+    secondname TEXT,
+    lastname TEXT,
+    birthday DATE,
+    number TEXT,
+    nip TEXT
+);
+
+CREATE TABLE address (
+    id SERIAL PRIMARY KEY,
+    personid INTEGER REFERENCES person(id),
+    street TEXT,
+    building TEXT,
+    apartament TEXT,
+    city TEXT,
+    country TEXT,
+    fromdate DATE,
+    todate DATE,
+    "primary" BOOLEAN
+);
+
+CREATE TABLE contact (
+    id SERIAL PRIMARY KEY,
+    personid INTEGER REFERENCES person(id),
+    howto TEXT,
+    "type" BPCHAR(3),
+    fromdate DATE,
+    todate DATE
+);
+
+INSERT INTO person (firstname, lastname, birthday) VALUES
+('John', 'Doe', '1980-01-01'),
+('Jane', 'Smith', '1990-05-15'),
+('Peter', 'Jones', '1975-11-20');
+
+INSERT INTO address (personid, street, building, apartament, city, country, fromdate, todate, "primary") VALUES
+(1, 'Main St', '100', 'A', 'Anytown', 'USA', '2000-01-01', NULL, TRUE), -- Valid address for John Doe
+(2, 'Second Ave', '20', NULL, 'Otherville', 'USA', '2001-01-01', '2002-12-31', TRUE), -- Invalid date range for Jane Smith
+(2, 'Third St', '30', 'B', 'Otherville', 'USA', '2003-01-01', NULL, FALSE), -- Not primary for Jane Smith
+(3, 'Fourth Rd', NULL, 'C', 'Nowhere', 'USA', '2000-01-01', NULL, TRUE); -- Building is NULL for Peter Jones, causing address subquery to return NULL
+
+INSERT INTO contact (personid, howto, "type", fromdate, todate) VALUES
+(1, '555-1234', 'cel', '2000-01-01', NULL),
+(1, 'john.doe@example.com', 'eml', '2000-01-01', NULL),
+(2, '555-5678', 'pho', '2000-01-01', NULL);
+
+CREATE VIEW person_list AS SELECT person.id, person.sex, person.salutation, person.firstname, person.secondname, person.lastname, person.birthday, person.number, person.nip, (SELECT ((((((((address.street || ' '::text) || btrim((address.building)::text, ' '::text)) || '/'::text) || btrim((address.apartament)::text, ' '::text)) || ', '::text) || address.city) || ', '::text) || (address.country)::text) FROM address WHERE (((address.personid = person.id) AND (((address.fromdate < '2003-01-02'::date) OR (address.todate IS NULL)) AND ((address.todate > '2003-01-02'::date) OR (address.todate IS NULL)))) AND (address."primary" = 't'::bool)) LIMIT 1) AS address, (SELECT contact.howto FROM contact WHERE (((contact.personid = person.id) AND ((contact."type" = 'cel'::bpchar) OR (contact."type" = 'pho'::bpchar))) AND (((contact.fromdate < '2003-01-02'::date) OR (contact.fromdate IS NULL)) AND ((contact.todate > '2003-01-02'::date) OR (contact.todate IS NULL)))) LIMIT 1) AS phone, (SELECT contact.howto FROM contact WHERE (((contact.personid = person.id) AND (contact."type" = 'eml'::bpchar)) AND (((contact.fromdate < '2003-01-02'::date) OR (contact.fromdate IS NULL)) AND ((contact.todate > '2003-01-02'::date) OR (contact.todate IS NULL)))) LIMIT 1) AS email FROM person;
+
+SELECT id, lastname, address FROM person_list;
+
+SELECT id, (lastname || '; ' || (address)::text)::text FROM person_list;
+
+SELECT id, (lastname || '; ' || COALESCE(address, '')) FROM person_list;

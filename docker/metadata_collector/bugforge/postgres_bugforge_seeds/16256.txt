@@ -1,0 +1,13 @@
+drop function if exists init_test;
+create function init_test(in pk_holder_size bigint, in fk_holder_size bigint) returns void language plpgsql as $$ begin perform setseed(0); drop table if exists pk_holder cascade; create unlogged table pk_holder (pk bigint primary key); insert into pk_holder select * from generate_series(0, pk_holder_size - 1); analyze pk_holder; drop table if exists fk_holder; create unlogged table fk_holder (fk bigint not null, serial bigint unique not null, constraint fk_holder_fk_fkey foreign key (fk) references pk_holder (pk) deferrable initially immediate); insert into fk_holder (fk, serial) select floor(random() * pk_holder_size), gs.v from generate_series(0, fk_holder_size - 1) as gs (v); analyze fk_holder; end; $$;
+drop function if exists update_pk;
+create function update_pk(in size bigint) returns void language plpgsql as $$ declare min_free_pk bigint; begin select max(pk) + 1 into min_free_pk from pk_holder; set constraints fk_holder_fk_fkey deferred; update pk_holder set pk = pk + min_free_pk where pk < size; update pk_holder set pk = pk - min_free_pk where pk >= min_free_pk; end; $$;
+drop function if exists update_fk;
+create function update_fk(in size bigint, in deferred boolean) returns void language plpgsql as $$ declare max_pk bigint; begin if deferred then set constraints fk_holder_fk_fkey deferred; end if; update fk_holder set fk = min + floor(random() * (max - min + 1)) from (select min(pk) as min, max(pk) as max from pk_holder) as boundaries where serial < size; end; $$;
+select init_test(1000000, 1000000);
+begin;
+select update_pk(2000);
+commit;
+begin;
+select update_fk(2000, true);
+commit;

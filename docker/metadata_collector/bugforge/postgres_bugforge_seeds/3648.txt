@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS vertices_tmp;
+DROP FUNCTION IF EXISTS assign_vertex_id();
+CREATE OR REPLACE FUNCTION assign_vertex_id() RETURNS void AS $$
+BEGIN
+    CREATE TABLE vertices_tmp(id serial);
+END;
+$$ LANGUAGE plpgsql;
+SELECT assign_vertex_id();

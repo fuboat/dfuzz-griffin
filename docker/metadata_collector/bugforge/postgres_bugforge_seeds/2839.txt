@@ -1,0 +1,5 @@
+create table tst (a int[]);
+insert into tst values ('{1}');
+insert into tst values (null);
+insert into tst values ('{2}');
+select z.a from tst z where exists (select 1 from (select generate_series(1,1) as s,* from (select z.a as arr0) qq) q where (q.arr0[q.s] is null));

@@ -1,0 +1,6 @@
+CREATE TABLE public.data_format_sps (dataformatid int4 NOT NULL, datatype int4 NOT NULL, signed bool NOT NULL, precision int4 NOT NULL, scale int4 NOT NULL, CONSTRAINT data_format_sps_pkey PRIMARY KEY (dataformatid));
+insert INTO data_format_sps(dataformatid, datatype, signed, precision, scale) VALUES (100,1,false,0,0);
+insert INTO data_format_sps(dataformatid, datatype, signed, precision, scale) VALUES (101,1,true,0,0);
+insert INTO data_format_sps(dataformatid, datatype, signed, precision, scale) VALUES (102,1,true,0,1);
+insert INTO data_format_sps(dataformatid, datatype, signed, precision, scale) VALUES (103,2,false,0,0);
+insert INTO data_format_sps(dataformatid, datatype, signed, precision, scale) VALUES (100,1,false,0,0) ON CONFLICT (dataformatid) DO NOTHING;

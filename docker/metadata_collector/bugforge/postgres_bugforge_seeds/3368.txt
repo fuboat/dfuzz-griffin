@@ -1,0 +1,9 @@
+CREATE EXTENSION IF NOT EXISTS plperl;
+CREATE TABLE afh_test (addrformat VARCHAR(10) NOT NULL, name VARCHAR(30) NOT NULL, dataareaid VARCHAR(3) NOT NULL, recid NUMERIC(10,0) NOT NULL);
+CREATE UNIQUE INDEX afh_test_idx ON afh_test (addrformat, dataareaid);
+CREATE OR REPLACE FUNCTION temp_func1() RETURNS trigger AS $body$ BEGIN IF NEW.dataareaid = 'lil' THEN RAISE EXCEPTION '% foutje %', NEW.dataareaid, NEW.name; ELSIF NEW.dataareaid = 'bol' THEN RAISE EXCEPTION '% nog een foutje %', NEW.dataareaid, NEW.name; END IF; RETURN NULL; END; $body$ LANGUAGE plpgsql;
+CREATE TRIGGER afh_test_tr BEFORE INSERT ON afh_test FOR EACH ROW EXECUTE FUNCTION temp_func1();
+CREATE TABLE addressformatheading (addrformat VARCHAR(10), name VARCHAR(30), dataareaid VARCHAR(3), recid NUMERIC(10,0));
+INSERT INTO addressformatheading (ADDRFORMAT, NAME, DATAAREAID, RECID) VALUES ('be', 'Address Belgium', 'lil', 501), ('fr', 'Address France', 'lil', 496), ('it', 'Italie', 'bol', 3138), ('be', 'Beglie', 'bol', 3187);
+CREATE OR REPLACE FUNCTION dbi_insert3() RETURNS integer AS $body$ use DBI; my $dbh = DBI->connect('dbi:Pg:dbname=postgres', '', '') or die DBI->errstr; my $sel = $dbh->prepare('SELECT addrformat, name, dataareaid, recid FROM addressformatheading'); $sel->execute; my $ins = $dbh->prepare('INSERT INTO afh_test (addrformat, name, dataareaid, recid) VALUES (?,?,?,?)'); my $fetch_tuple_sub = sub { $sel->fetchrow_arrayref }; my @tuple_status; my $rc = $ins->execute_for_fetch($fetch_tuple_sub, \@tuple_status); if (DBI->err) { elog(INFO, 'Master Error: ' . DBI->errstr); foreach my $error (grep { ref $_ } @tuple_status) { elog(INFO, 'Row Error: ' . $error->[1]); } } $dbh->disconnect; return 1; $body$ LANGUAGE plperl;
+SELECT dbi_insert3();

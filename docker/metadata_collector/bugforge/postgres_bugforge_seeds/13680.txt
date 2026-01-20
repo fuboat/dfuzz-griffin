@@ -1,0 +1,27 @@
+CREATE TABLE stats (
+id integer NOT NULL,
+day_time_col timestamp without time zone DEFAULT now() NOT NULL,
+at time without time zone DEFAULT '00:00:00'::time without time zone NOT NULL,
+data_col jsonb DEFAULT '{}'::jsonb NOT NULL
+);
+INSERT INTO stats (id, day_time_col, at, data_col) VALUES
+(1, current_date + '00:00:00'::time, '00:00:00'::time, '{"36": {"2285": {"c": 1}}, "61": {"4023": {"c": 1}}, "143": {"4916": {"c": 1}}}'::jsonb);
+INSERT INTO stats (id, day_time_col, at, data_col) VALUES
+(2, current_date + '01:00:00'::time, '00:00:00'::time, '{"36": {"1135": {"c": 1}}, "47": {"1364": {"c": 1}}, "54": {"5920": {"c": 1}}}'::jsonb);
+INSERT INTO stats (id, day_time_col, at, data_col) VALUES
+(3, current_date + '02:00:00'::time, '00:00:00'::time, '{"71": {"386": {"c": 1}}, "90": {"7145": {"c": 1}}, "94": {"8625": {"c": 1}}}'::jsonb);
+CREATE OR REPLACE FUNCTION public.recursive_stats_daily(d jsonb, i interval)
+RETURNS TABLE(day_time_col timestamp without time zone, data_col jsonb)
+LANGUAGE plpgsql
+AS $function$
+begin
+RETURN QUERY SELECT s.day_time_col, jsonb_object_agg(z, d->z || s.data_col->z) AS dd
+FROM stats s, jsonb_object_keys(s.data_col) z
+WHERE s.day_time_col::date = current_date AND s.day_time_col::time = '00:00:00'::time + i
+GROUP BY s.day_time_col;
+IF day_time_col::time < '23:00:00'::time THEN
+RETURN QUERY SELECT * FROM recursive_stats_daily(dd, i + '1h'::interval);
+END IF;
+END
+$function$;
+SELECT * FROM recursive_stats_daily('{}'::jsonb,'1h'::interval);

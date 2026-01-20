@@ -1,0 +1,6 @@
+CREATE ROLE "role-name";
+CREATE SEQUENCE public.some_table_id_seq;
+ALTER SEQUENCE public.some_table_id_seq OWNER TO "role-name";
+CREATE TABLE public.some_table (id bigint NOT NULL DEFAULT nextval('public.some_table_id_seq'::regclass));
+INSERT INTO public.some_table DEFAULT VALUES;
+SELECT * FROM public.some_table;

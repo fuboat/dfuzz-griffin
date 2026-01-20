@@ -1,0 +1,13 @@
+DROP SCHEMA IF EXISTS part_test CASCADE;
+CREATE SCHEMA part_test;
+CREATE TABLE part_test.measurement (city_id int not null, logdate date not null, peaktemp int, unitsales int) PARTITION BY RANGE (logdate);
+CREATE TABLE part_test.measurement_y2006m02 PARTITION OF part_test.measurement FOR VALUES FROM ('2006-02-01') TO ('2006-03-01');
+CREATE TABLE part_test.measurement_y2006m03 PARTITION OF part_test.measurement FOR VALUES FROM ('2006-03-01') TO ('2006-04-01');
+CREATE TABLE part_test.measurement2 (city_id int not null, logdate date not null, peaktemp int, unitsales int) PARTITION BY RANGE (logdate);
+CREATE TABLE part_test.measurement2_y2006m02 PARTITION OF part_test.measurement2 FOR VALUES FROM ('2006-02-01') TO ('2006-03-01');
+CREATE TABLE part_test.measurement2_y2006m03 PARTITION OF part_test.measurement2 FOR VALUES FROM ('2006-03-01') TO ('2006-04-01');
+SET enable_partitionwise_join = on;
+EXPLAIN (COSTS OFF) SELECT * FROM part_test.measurement m1 INNER JOIN part_test.measurement2 m2 ON m1.city_id = m2.city_id AND m1.logdate = m2.logdate WHERE m1.logdate = '2006-02-01'::date;
+EXPLAIN (COSTS OFF) SELECT * FROM part_test.measurement m1 INNER JOIN part_test.measurement2 m2 ON m1.city_id = m2.city_id AND m1.logdate = m2.logdate WHERE m1.logdate IN ('2006-02-01'::date, '2006-03-01'::date);
+EXPLAIN (COSTS OFF) SELECT * FROM part_test.measurement m1 INNER JOIN part_test.measurement2 m2 ON m1.city_id = m2.city_id AND m1.logdate = m2.logdate;
+SET enable_partitionwise_join = off;

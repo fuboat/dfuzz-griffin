@@ -1,0 +1,20 @@
+DROP MATERIALIZED VIEW IF EXISTS matview;
+CREATE MATERIALIZED VIEW matview AS SELECT * FROM pg_catalog.pg_class;
+
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+SELECT relispopulated FROM pg_catalog.pg_class WHERE relname = 'matview';
+COMMIT;
+
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+SELECT relispopulated FROM pg_catalog.pg_class WHERE relname = 'matview';
+REFRESH MATERIALIZED VIEW matview WITH NO DATA;
+SELECT relispopulated FROM pg_catalog.pg_class WHERE relname = 'matview';
+COMMIT;
+
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+SELECT relispopulated FROM pg_catalog.pg_class WHERE relname = 'matview';
+SELECT count(*) FROM matview;
+COMMIT;

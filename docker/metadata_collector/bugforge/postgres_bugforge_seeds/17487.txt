@@ -1,0 +1,14 @@
+create role testparallelrole;
+create role testparalleluser with login password '1';
+grant testparallelrole to testparalleluser;
+alter role testparalleluser set role testparallelrole;
+show role;
+SET max_parallel_workers_per_gather = 4;
+SET min_parallel_table_scan_size = 0;
+select count(*) from pg_class;
+drop role testparalleluser;
+SET max_parallel_workers_per_gather = 0;
+select count(*) from pg_class;
+SET max_parallel_workers_per_gather = 4;
+SET min_parallel_table_scan_size = 0;
+select count(*) from pg_class;

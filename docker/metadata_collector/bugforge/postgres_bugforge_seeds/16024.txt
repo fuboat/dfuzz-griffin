@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS loose;
+DROP TABLE IF EXISTS planet_osm_ways;
+CREATE TABLE planet_osm_ways (id bigint, nodes bigint[]);
+INSERT INTO planet_osm_ways (id, nodes) VALUES
+(1, '{1,2,3}'::bigint[]),
+(2, '{4,5,6}'::bigint[]),
+(3, '{7,8,9}'::bigint[]),
+(4, NULL),
+(5, '{}'::bigint[]);
+CREATE UNLOGGED TABLE loose (id bigint, node bigint, lat float, lon float, x integer, y integer);
+INSERT INTO loose (id, node)
+SELECT id, nodes[1] AS node
+FROM planet_osm_ways
+WHERE nodes && '{1, 10}'::bigint[];

@@ -1,0 +1,71 @@
+create collation mycol from "de-DE-x-icu";
+create cast (varchar as integer) with inout as implicit;
+create table testtab (
+a1  text not null collate "mycol",
+b2  text not null collate "mycol",
+c3  text not null collate "mycol",
+d4  varchar(6) null collate "mycol",
+e5  varchar(2) null collate "mycol",
+f6  varchar(3) null collate "mycol",
+g7  varchar(10) null collate "mycol",
+h8  varchar(10) null collate "mycol",
+i9  text null collate "mycol",
+j10  text null collate "mycol",
+k11  varchar(10) null collate "mycol",
+l12  text null collate "mycol",
+m13  varchar(10) null collate "mycol",
+n14  varchar(500) null collate "mycol",
+o15  varchar(80) null collate "mycol",
+p16  varchar(80) null collate "mycol",
+q17  varchar(10) null collate "mycol",
+r18  varchar(60) null collate "mycol",
+s19  varchar(10) null collate "mycol",
+t20  varchar(10) null collate "mycol",
+u21  text null collate "mycol",
+v22  varchar(1) null collate "mycol",
+w23  varchar(250) null collate "mycol",
+x24  varchar(1000) null collate "mycol",
+y25  varchar(1000) null collate "mycol",
+z26  varchar(1000) null collate "mycol",
+a27  varchar(1000) null collate "mycol",
+b28  varchar(1000) null collate "mycol",
+c29  varchar(1000) null collate "mycol",
+d30  varchar(1000) null collate "mycol",
+e31  varchar(1000) null collate "mycol",
+f32  varchar(1000) null collate "mycol",
+g33  int8 null,
+h34  varchar(2) null collate "mycol",
+i35  varchar(2) null collate "mycol",
+j36  varchar(2) null collate "mycol",
+k37  varchar(250) null collate "mycol",
+l38  varchar(250) null collate "mycol",
+m39  varchar(2) null collate "mycol",
+n40  timestamptz null,
+o41  timestamptz null,
+p42  int8 null,
+q43  int8 null,
+r44  int8 not null,
+constraint ak_1 unique (r44),
+constraint pk_1 primary key (a1)
+);
+COPY testtab (a1, b2, c3, d4, e5, f6, g7, h8, i9, j10, k11, l12, m13, n14, o15, p16, q17, r18, s19, t20, u21, v22, w23, x24, y25, z26, a27, b28, c29, d30, e31, f32, g33, h34, i35, j36, k37, l38, m39, n40, o41, p42, q43, r44) FROM STDIN CSV HEADER;
+a1,b2,c3,d4,e5,f6,g7,h8,i9,j10,k11,l12,m13,n14,o15,p16,q17,r18,s19,t20,u21,v22,w23,x24,y25,z26,a27,b28,c29,d30,e31,f32,g33,h34,i35,j36,k37,l38,m39,n40,o41,p42,q43,r44
+pk1,b1,c1,d1,e1,f1,g1,h1,Äpfel,Birnen,k1,l1,m1,n1,o1,p1,q1,r1,s1,t1,u1,v1,w1,x1,y1,z1,a27_1,b28_1,c29_1,d30_1,e31_1,f32_1,1,h1,i1,j1,k1,l1,m1,2023-01-01 00:00:00+00,2023-01-01 00:00:00+00,1,1,1
+pk2,b2,c2,d2,e2,f2,g2,h2,Bäume,Äste,k2,l2,m2,n2,o2,p2,q2,r2,s2,t2,u2,v2,w2,x2,y2,z2,a27_2,b28_2,c29_2,d30_2,e31_2,f32_2,2,h2,i2,j2,k2,l2,m2,2023-01-02 00:00:00+00,2023-01-02 00:00:00+00,2,2,2
+pk3,b3,c3,d3,e3,f3,g3,h3,Zebra,Affe,k3,l3,m3,n3,o3,p3,q3,r3,s3,t3,u3,v3,w3,x3,y3,z3,a27_3,b28_3,c29_3,d30_3,e31_3,f32_3,3,h3,i3,j3,k3,l3,m3,2023-01-03 00:00:00+00,2023-01-03 00:00:00+00,3,3,3
+pk4,b4,c4,d4,e4,f4,g4,h4,apfel,birne,k4,l4,m4,n4,o4,p4,q4,r4,s4,t4,u4,v4,w4,x4,y4,z4,a27_4,b28_4,c29_4,d30_4,e31_4,f32_4,4,h4,i4,j4,k4,l4,m4,2023-01-04 00:00:00+00,2023-01-04 00:00:00+00,4,4,4
+\.
+create index on testtab using btree (i9);
+analyze testtab;
+select count(*) from (
+select vou_d.* from (
+select
+r44,
+i9,
+j10,
+n14
+from
+testtab
+) vou_d
+order by i9 asc, j10 asc
+) a;

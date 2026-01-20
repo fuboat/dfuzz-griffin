@@ -1,0 +1,8 @@
+CREATE TABLE public."GroupedSummaryData_G4398" (id integer, "time" timestamp without time zone, "isValid" boolean, "summaryCount" integer, "dataStatusesInfo" smallint, "nodeStatusesInfo" smallint, "countsInfo" smallint, "timesInfo" smallint, "valuesInfo" smallint, "averagesInfo" smallint, "dataStatuses" bytea, "nodeStatuses" bytea, counts bytea, times bytea, "values" bytea, averages bytea);
+CREATE TABLE public."GroupedSummaryData_G4398_T5" () INHERITS (public."GroupedSummaryData_G4398");
+CREATE TABLE public."GroupedSummaryData_G4398_T5_GS1H_2017" () INHERITS (public."GroupedSummaryData_G4398_T5");
+CREATE TABLE public."GroupedSummaryData_G4398_T5_GS1H_2018" () INHERITS (public."GroupedSummaryData_G4398_T5");
+CREATE INDEX index_groupedsummarydata_g4398_t5_gs1h_2017 ON public."GroupedSummaryData_G4398_T5_GS1H_2017" USING btree (id, "time", "isValid");
+CREATE INDEX index_groupedsummarydata_g4398_t5_gs1h_2018 ON public."GroupedSummaryData_G4398_T5_GS1H_2018" USING btree (id, "time", "isValid");
+ANALYZE public."GroupedSummaryData_G4398_T5";
+SELECT * FROM public."GroupedSummaryData_G4398_T5" WHERE "id" = 38144 AND "time" >= '2017-10-31' AND "time" <= '2018-10-28' AND "isValid" = true ORDER BY "time" ASC;

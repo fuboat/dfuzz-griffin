@@ -1,0 +1,18 @@
+CREATE TABLE cma_user (
+    user_id INT PRIMARY KEY,
+    first_name TEXT,
+    last_name TEXT
+);
+
+INSERT INTO cma_user (user_id, first_name, last_name) VALUES
+(1, 'John', 'Doe'),
+(2, 'Jane', 'Smith'),
+(3, 'Barack', 'Obama'),
+(4, 'George', 'King'),
+(5, 'Alice', 'Lee'),
+(6, 'Bob', 'Miller'),
+(7, 'Charlie', 'Olsen'),
+(8, 'David', 'Quinn');
+
+SELECT user_id, last_name FROM cma_user WHERE LOWER(last_name)>='k' AND LOWER(last_name)<='o';
+SELECT user_id, last_name FROM cma_user WHERE LOWER(last_name) BETWEEN 'k' AND 'o';

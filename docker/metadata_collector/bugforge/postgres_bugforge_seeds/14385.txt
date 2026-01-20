@@ -1,0 +1,5 @@
+create table test (i integer, b boolean);
+insert into test (i) values (5), (null);
+update test set b = i is not null;
+select 'aaa' || i is not null || 'bbb' as v1, 'aaa' || b || 'bbb' as v2, 'aaa' || i is not null || 'bbb' = 'aaa' || b || 'bbb' as v1_eq_v2 from test;
+select 'aaa' || (i is not null) || 'bbb' as v1, 'aaa' || b || 'bbb' as v2, 'aaa' || (i is not null) || 'bbb' = 'aaa' || b || 'bbb' as v1_eq_v2 from test;

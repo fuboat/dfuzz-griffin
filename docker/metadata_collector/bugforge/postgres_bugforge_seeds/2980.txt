@@ -1,0 +1,6 @@
+CREATE TABLE simples (coluna varchar(10)) WITHOUT OIDS;
+ALTER TABLE simples ADD CONSTRAINT simples_coluna_check CHECK (coluna::text = 'girafa'::text OR coluna::text = 'bode'::text);
+INSERT INTO simples (coluna) VALUES ('girafa');
+INSERT INTO simples (coluna) VALUES ('bode');
+INSERT INTO simples (coluna) VALUES ('bode');
+UPDATE simples set coluna = 'girafa';

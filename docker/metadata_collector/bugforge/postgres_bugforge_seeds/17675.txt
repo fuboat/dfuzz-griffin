@@ -1,0 +1,4 @@
+CREATE DOMAIN year AS integer CONSTRAINT year_check CHECK (((VALUE >= 1900) AND (VALUE <= 2100)));
+COMMENT ON CONSTRAINT year_check ON DOMAIN year IS $$year check$$;
+CREATE TABLE t(x int, CONSTRAINT t_check CHECK(x>0));
+COMMENT ON CONSTRAINT t_check ON t IS $$t check$$;

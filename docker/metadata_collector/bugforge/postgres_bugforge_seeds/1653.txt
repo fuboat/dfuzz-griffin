@@ -1,0 +1,18 @@
+DROP TABLE IF EXISTS bilhete;
+
+CREATE TABLE bilhete (
+    id SERIAL PRIMARY KEY,
+    tm_arquivo INT,
+    cd_caixa_postal_principal INT,
+    dt_transacao TIMESTAMP
+);
+
+INSERT INTO bilhete (tm_arquivo, cd_caixa_postal_principal, dt_transacao) VALUES
+(10, 1304, '2005-04-01 00:00:00'),
+(20, 1304, '2005-04-01 12:30:00'),
+(30, 1304, '2005-04-01 23:59:59'),
+(40, 1304, '2005-04-02 00:00:00'), -- Data for the next day
+(50, 1305, '2005-04-01 10:00:00'); -- Different cd_caixa_postal_principal
+
+SELECT sum(tm_arquivo) FROM bilhete WHERE cd_caixa_postal_principal=1304 AND dt_transacao >= to_date('01042005000000', 'ddmmyyyyHH24MISS') AND dt_transacao < to_date('02042005000000', 'ddmmyyyyHH24MISS');
+SELECT sum(tm_arquivo) FROM bilhete WHERE cd_caixa_postal_principal=1304 AND dt_transacao >= to_date('01042005000000', 'ddmmyyyyHH24MISS') AND dt_transacao <= to_date('01042005235959', 'ddmmyyyyHH24MISS');

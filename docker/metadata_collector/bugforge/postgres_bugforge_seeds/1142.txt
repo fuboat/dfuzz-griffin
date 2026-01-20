@@ -1,0 +1,27 @@
+CREATE ROLE x LOGIN;
+SET SESSION AUTHORIZATION 'postgres';
+SELECT version();
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT ALL ON SCHEMA public TO PUBLIC;
+SET search_path = public, pg_catalog;
+CREATE TABLE private_data (id serial NOT NULL, a integer);
+REVOKE ALL ON TABLE private_data FROM PUBLIC;
+CREATE VIEW public_data AS SELECT private_data.id, private_data.a FROM private_data;
+REVOKE ALL ON public_data FROM PUBLIC;
+GRANT SELECT,RULE,UPDATE ON public_data TO x;
+CREATE TABLE private_log (old_val integer, new_val integer);
+REVOKE ALL ON TABLE private_log FROM PUBLIC;
+COPY private_data (id, a) FROM stdin;
+1	1
+\.
+CREATE RULE on_update AS ON UPDATE TO public_data DO INSTEAD UPDATE private_data SET a = new.a WHERE (private_data.id = old.id);
+SELECT pg_catalog.setval('private_data_id_seq', 1, true);
+COMMENT ON SCHEMA public IS 'Standard public schema';
+UPDATE public_data SET a=2 WHERE id = 1;
+SET SESSION AUTHORIZATION 'x';
+UPDATE public_data SET a=3 WHERE id = 1;
+SET SESSION AUTHORIZATION 'postgres';
+CREATE RULE log_public AS ON UPDATE TO private_data WHERE (new.a <> old.a) DO INSERT INTO private_log (old_val, new_val) VALUES (old.a, new.a);
+UPDATE public_data SET a=4 WHERE id = 1;
+SET SESSION AUTHORIZATION 'x';
+UPDATE public_data SET a=5 WHERE id = 1;

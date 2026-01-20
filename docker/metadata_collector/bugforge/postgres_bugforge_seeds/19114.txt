@@ -1,0 +1,19 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+
+DROP TABLE IF EXISTS my_table;
+
+CREATE TABLE my_table (
+    id SERIAL PRIMARY KEY,
+    embedding vector(3)
+);
+
+INSERT INTO my_table (embedding)
+SELECT ARRAY[random(), random(), random()]::vector
+FROM generate_series(1, 150);
+
+CREATE INDEX ON my_table USING hnsw (embedding vector_l2_ops);
+
+SET hnsw.ef_search = 40;
+
+SELECT embedding <=> CAST('[0.01, 0.23, -0.1]' as vector) AS distance FROM my_table WHERE TRUE order by distance desc LIMIT 100;
+SELECT embedding <=> CAST('[0.01, 0.23, -0.1]' as vector) AS distance FROM my_table WHERE TRUE order by distance asc LIMIT 100;

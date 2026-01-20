@@ -1,0 +1,55 @@
+DROP TABLE IF EXISTS or_followup_archiv;
+DROP TABLE IF EXISTS or_followup;
+
+CREATE TABLE or_followup (
+    id_of INT PRIMARY KEY,
+    of_season INT,
+    of_pr1_fac_netto NUMERIC(8,3),
+    of_pr1_fac_netusd NUMERIC(16,9),
+    of_pr2_fac_netto NUMERIC(8,3),
+    of_pr2_fac_netusd NUMERIC(16,9),
+    of_pr1_our_netto NUMERIC(8,3),
+    of_pr1_our_netusd NUMERIC(16,9),
+    of_pr2_our_netto NUMERIC(8,3),
+    of_pr2_our_netusd NUMERIC(16,9)
+);
+
+INSERT INTO or_followup (id_of, of_season, of_pr1_fac_netto, of_pr1_fac_netusd, of_pr2_fac_netto, of_pr2_fac_netusd, of_pr1_our_netto, of_pr1_our_netusd, of_pr2_our_netto, of_pr2_our_netusd)
+VALUES
+(77812, 35, 10.000, 10.000000000, 0.000, 0.000000000, 5.000, 5.000000000, 0.000, 0.000000000),
+(77813, 35, 1.000, 1.000000000, 0.000, 0.000000000, 1.000, 1.000000000, 0.000, 0.000000000),
+(77814, 36, 2.000, 2.000000000, 0.000, 0.000000000, 2.000, 2.000000000, 0.000, 0.000000000);
+
+CREATE TABLE or_followup_archiv () INHERITS (or_followup);
+
+CREATE INDEX idx_or_followup_archiv_of_season ON or_followup_archiv (of_season);
+
+INSERT INTO or_followup_archiv (id_of, of_season, of_pr1_fac_netto, of_pr1_fac_netusd, of_pr2_fac_netto, of_pr2_fac_netusd, of_pr1_our_netto, of_pr1_our_netusd, of_pr2_our_netto, of_pr2_our_netusd)
+VALUES
+(77815, 35, 11.000, 11.000000000, 0.000, 0.000000000, 6.000, 6.000000000, 0.000, 0.000000000);
+
+select version ();
+with qp_netto as (
+select
+77812::int                              as id_of        ,
+1.000000::numeric(8,6)                  as fac_to_us    ,
+6.9318647425014148::numeric(8,3)        as prfac_netto_1,
+0.0::numeric(8,3)                       as prfac_netto_2,
+1.000000::numeric(8,6)                  as our_to_us    ,
+6.88795000000000000000::numeric(8,3)    as prour_netto_1,
+0.0::numeric(8,3)                       as prour_netto_2
+)
+update  or_followup set
+of_pr1_fac_netto=coalesce(prfac_netto_1,0.0)
+,of_pr1_fac_netusd=coalesce(prfac_netto_1*fac_to_us,0.0)
+,of_pr2_fac_netto=coalesce(prfac_netto_2,0.0)
+,of_pr2_fac_netusd=coalesce(prfac_netto_2*fac_to_us,0.0)
+,of_pr1_our_netto=coalesce(prour_netto_1,0.0)
+,of_pr1_our_netusd=coalesce(prour_netto_1*our_to_us,0.0)
+,of_pr2_our_netto=coalesce(prour_netto_2,0.0)
+,of_pr2_our_netusd=coalesce(prour_netto_2*our_to_us,0.0)
+from qp_netto
+where
+or_followup.id_of=qp_netto.id_of
+and or_followup.of_season=35
+;

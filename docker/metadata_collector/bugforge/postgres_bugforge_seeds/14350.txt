@@ -1,0 +1,10 @@
+create table ttt(id serial, name text);
+create view ttt_v AS select ''::text AS str;
+CREATE FUNCTION tf_ttt() RETURNS trigger AS $tf_ttt$
+BEGIN
+INSERT INTO ttt (name) VALUES (NEW.str);
+RETURN NULL;
+END;
+$tf_ttt$ LANGUAGE plpgsql;
+CREATE TRIGGER t_ttt_v INSTEAD OF INSERT ON ttt_v FOR EACH ROW EXECUTE PROCEDURE tf_ttt();
+COPY ttt_v FROM stdin;

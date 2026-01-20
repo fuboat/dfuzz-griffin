@@ -1,0 +1,4 @@
+create sequence a;
+alter sequence a rename to b;
+select relname from pg_class where oid = 'b'::regclass;
+select version();

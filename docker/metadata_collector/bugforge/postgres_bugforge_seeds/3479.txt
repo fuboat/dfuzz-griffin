@@ -1,0 +1,12 @@
+create table tab (dt_tab date);
+create table tab_2 () inherits (tab);
+create table tab_1 () inherits (tab);
+alter table tab_2 add constraint constraint_x check (dt_tab >= '20070701');
+alter table tab_2 add constraint constraint_y check (dt_tab <= '20070731');
+alter table tab_1 add constraint constraint_x check (dt_tab >= '20070601');
+alter table tab_1 add constraint constraint_y check (dt_tab <= '20070630');
+explain select * from tab where dt_tab = '20070705';
+begin;
+lock table tab_1 in exclusive mode;
+TrUNCATE TABLE tab_1;
+explain select * from tab where dt_tab = '20070705';

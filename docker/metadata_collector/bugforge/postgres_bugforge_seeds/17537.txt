@@ -1,0 +1,9 @@
+CREATE TABLE tbl_test (id bigint, data text, ts timestamp);
+SET statement_timeout TO '0';
+SHOW statement_timeout;
+-- In a real scenario, the following INSERT would be running concurrently in a separate session.
+-- To demonstrate the bug, this statement must be running when pg_reload_conf() is executed.
+INSERT INTO tbl_test SELECT generate_series(1,100000000), md5(random()::text), clock_timestamp();
+-- This simulates changing postgresql.conf (e.g., statement_timeout = 10s) and reloading it in another session.
+SELECT pg_reload_conf();
+SHOW statement_timeout;

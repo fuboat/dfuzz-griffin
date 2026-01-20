@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS public.mnu;
+CREATE EXTENSION IF NOT EXISTS citext;
+SELECT '01' ~ '^[\d-]{2,8}$';
+CREATE TABLE IF NOT EXISTS public.mnu (mnunm character(10) COLLATE pg_catalog."default" NOT NULL, code character(8) COLLATE pg_catalog."default" NOT NULL CONSTRAINT "Only digits" CHECK (code ~ '^[\d-]{2,8}\s*$'), txt citext COLLATE pg_catalog."default" NOT NULL, ui_id bigint, action citext COLLATE pg_catalog."default", tip citext COLLATE pg_catalog."default", CONSTRAINT mnu_pkey PRIMARY KEY (mnunm, code, txt));
+INSERT INTO public.mnu (mnunm , code , txt , ui_id , action , tip) VALUES('p977main' , '01' , 'Tables def' , DEFAULT , '' , '');
+SELECT code, length(code), code ~ '^[\d-]{2,8}$' AS original_regex_behavior, code ~ '^[\d-]{2,8}\s*$' AS new_regex_behavior FROM public.mnu;

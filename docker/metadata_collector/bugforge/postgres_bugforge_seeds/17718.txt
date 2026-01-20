@@ -1,0 +1,13 @@
+CREATE ROLE testuser;
+CREATE ROLE testsuper SUPERUSER;
+CREATE DATABASE db1 OWNER testuser TEMPLATE template0;
+\c db1
+SET ROLE testsuper;
+CREATE EXTENSION pg_buffercache;
+REASSIGN OWNED BY testsuper TO testuser;
+\c postgres
+SELECT oid FROM pg_roles WHERE rolname = 'testsuper';
+DROP ROLE testsuper;
+DROP DATABASE IF EXISTS db1;
+DROP ROLE IF EXISTS testuser;
+DROP ROLE IF EXISTS testsuper;

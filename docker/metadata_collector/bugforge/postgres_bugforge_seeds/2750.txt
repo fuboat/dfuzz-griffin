@@ -1,0 +1,5 @@
+create table foo(f1 int primary key);
+create table bar(fx int references foo);
+select * from information_schema.key_column_usage where table_name = 'bar';
+alter table foo add constraint c1 check(f1 > 0);
+select * from information_schema.key_column_usage where table_name = 'bar';

@@ -1,0 +1,23 @@
+select current_timestamp at time zone 'PDT';
+
+DO $$
+BEGIN
+    PERFORM current_timestamp AT TIME ZONE 'WIT';
+EXCEPTION
+    WHEN SQLSTATE '22023' THEN
+        -- This error is expected as 'WIT' is not a recognized abbreviation for AT TIME ZONE.
+        -- We catch it to allow the rest of the script to execute and demonstrate the PoC's point.
+        RAISE NOTICE 'Expected error for AT TIME ZONE ''WIT'': %', SQLERRM;
+END $$;
+
+select * from pg_timezone_names where abbrev = 'WIT';
+
+DO $$
+BEGIN
+    PERFORM current_timestamp AT TIME ZONE 'zzz';
+EXCEPTION
+    WHEN SQLSTATE '22023' THEN
+        -- This error is expected as 'zzz' is not a recognized abbreviation for AT TIME ZONE.
+        -- We catch it to allow the rest of the script to execute and demonstrate the PoC's point.
+        RAISE NOTICE 'Expected error for AT TIME ZONE ''zzz'': %', SQLERRM;
+END $$;

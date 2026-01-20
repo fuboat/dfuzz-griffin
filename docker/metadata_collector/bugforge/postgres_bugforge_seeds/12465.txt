@@ -1,0 +1,4 @@
+create function b() returns int as $$ select 1 $$ language sql;
+create function a() returns int as $$ select public.b() $$ language sql;
+create schema qwr;
+create materialized view qwr.c as select a();

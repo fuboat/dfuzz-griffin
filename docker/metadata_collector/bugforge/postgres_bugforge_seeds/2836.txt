@@ -1,0 +1,8 @@
+DO $$
+DECLARE
+    path text;
+BEGIN
+    SELECT setting INTO path FROM pg_catalog.pg_settings WHERE name='search_path';
+    UPDATE pg_catalog.pg_settings SET setting=path WHERE name='search_path';
+    EXECUTE 'UPDATE pg_catalog.pg_settings SET setting=''' || path || ''' WHERE name=''search_path''';
+END $$ LANGUAGE plpgsql;

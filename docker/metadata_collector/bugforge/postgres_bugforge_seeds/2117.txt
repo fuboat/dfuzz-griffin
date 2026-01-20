@@ -1,0 +1,16 @@
+CREATE TABLE rachunki (
+    id SERIAL PRIMARY KEY,
+    wplyw INTEGER,
+    wydatek INTEGER,
+    okres INTEGER
+);
+
+INSERT INTO rachunki (wplyw, wydatek, okres) VALUES
+(10000, 5000, 1),
+(20000, 10000, 2),
+(30000, 15000, 3),
+(13740, 7000, 4),
+(5, 2, 5), -- This value, if originally 5.05, would be truncated to 5 when inserted into an INTEGER column.
+(100, 50, 6);
+
+SELECT sum(wplyw), sum(wydatek), sum(wplyw) - sum(wydatek) FROM rachunki WHERE okres < 6;

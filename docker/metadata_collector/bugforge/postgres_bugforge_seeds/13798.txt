@@ -1,0 +1,10 @@
+DROP FUNCTION IF EXISTS demo();
+DROP FUNCTION IF EXISTS reproduceBehavior();
+DROP TABLE IF EXISTS test;
+CREATE FUNCTION demo(OUT param1 text, OUT param2 text, OUT param3 text) AS $$ BEGIN param1 := 'foo'; param2 := 'bar'; param3 := 'baz'; END; $$ LANGUAGE plpgsql;
+SELECT demo();
+SELECT (demo()).*;
+CREATE TABLE test (i integer);
+INSERT into test (i) VALUES (0);
+CREATE FUNCTION reproduceBehavior(OUT message1 text, OUT message2 text, OUT message3 text, OUT message4 text) AS $$ DECLARE t integer; BEGIN SELECT i INTO t FROM test limit 1; IF t = 0 THEN UPDATE test SET i=1; message1 := 'The value of i is now 1'; END IF; IF t = 1 THEN UPDATE test SET i=2; message2 := 'The value of i is now 2'; END IF; IF t = 2 THEN UPDATE test SET i=3; message3 := 'The value of i is now 3'; END IF; IF t = 3 THEN UPDATE test SET i=4; message4 := 'The value of i is now 4'; END IF; RETURN; END; $$ LANGUAGE plpgsql;
+SELECT (reproduceBehavior()).*;

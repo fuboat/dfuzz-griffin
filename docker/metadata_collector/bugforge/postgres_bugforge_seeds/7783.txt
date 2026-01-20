@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS testtable;
+CREATE TABLE testtable (id serial NOT NULL, name character varying(50) NOT NULL, CONSTRAINT testtable_pkey PRIMARY KEY (id));
+INSERT INTO testtable (id, name) VALUES (1, 'Залог');
+SELECT *, lower(name), upper(name) FROM testtable WHERE lower(name) LIKE '%залог%';

@@ -1,0 +1,4 @@
+CREATE EXTENSION plperl;
+SET plperl.use_strict = false;
+CREATE OR REPLACE FUNCTION uses_global() RETURNS text LANGUAGE plperl AS $$ $global = 1; $other_global = 2; return 'test value'; $$;
+SELECT uses_global();

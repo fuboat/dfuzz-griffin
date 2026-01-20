@@ -1,0 +1,11 @@
+CREATE TABLE t1 AS SELECT v as id FROM generate_series(1,100000) as g(v);
+CREATE TABLE t2 AS SELECT v as id FROM generate_series(1,100000) as g(v);
+CREATE TABLE t3 AS SELECT v as id,v as value FROM generate_series(1,100000) as g(v);
+CREATE INDEX t1_id_key on t1(id);
+CREATE INDEX t2_id_key on t2(id);
+CREATE INDEX t3_id_key on t3(id);
+CREATE INDEX t3_value_key on t3(value);
+ANALYZE t1;
+ANALYZE t2;
+ANALYZE t3;
+EXPLAIN ANALYZE SELECT t3.*,t_all.* FROM t3 JOIN ( SELECT * FROM t1 UNION ALL SELECT * FROM t2 ) as t_all ON t_all.id=t3.id WHERE t3.value=100;

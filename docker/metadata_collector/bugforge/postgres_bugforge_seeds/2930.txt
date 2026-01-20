@@ -1,0 +1,8 @@
+CREATE TABLE a (id integer, join_id integer);
+CREATE TABLE b (id integer, join_id integer);
+INSERT INTO a (id) SELECT generate_series(1,10000);
+INSERT INTO b (id) SELECT generate_series(1,10000);
+ANALYZE a;
+ANALYZE b;
+EXPLAIN ANALYZE SELECT * FROM a LEFT JOIN b ON a.join_id = b.join_id;
+EXPLAIN ANALYZE SELECT * FROM a LEFT JOIN b ON a.join_id = b.join_id AND b.join_id IS NOT NULL;

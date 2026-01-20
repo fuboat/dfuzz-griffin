@@ -1,0 +1,6 @@
+CREATE EXTENSION IF NOT EXISTS plpython3u;
+set client_encoding = 'UTF8';
+CREATE OR REPLACE FUNCTION test_encoding() RETURNS varchar AS $$ import sys
+return sys.getdefaultencoding() + ', can change: ' + str( hasattr(sys, 'setdefaultencoding') ) $$ LANGUAGE plpython3u;
+show client_encoding;
+select test_encoding();

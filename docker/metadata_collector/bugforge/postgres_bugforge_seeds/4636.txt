@@ -1,0 +1,5 @@
+CREATE TABLE parent (id serial NOT NULL);
+CREATE TABLE child (id serial NOT NULL);
+ALTER TABLE child INHERIT parent;
+ALTER TABLE child ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE child ALTER COLUMN id SET DEFAULT nextval('child_id_seq'::regclass);

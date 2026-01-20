@@ -1,0 +1,6 @@
+CREATE TABLE t (i1 INT NOT NULL, i2 INT NOT NULL, t TEXT NOT NULL);
+ALTER TABLE t ADD PRIMARY KEY (i1, i2);
+ALTER TABLE t DROP COLUMN i1;
+ALTER TABLE t ADD COLUMN i3 INT NOT NULL;
+SELECT column_name, ordinal_position FROM information_schema.columns WHERE table_name = 't' ORDER BY ordinal_position;
+SELECT a.attname, a.attnum FROM pg_attribute a JOIN pg_class c ON a.attrelid = c.oid WHERE c.relname = 't' AND attnum > 0 ORDER BY attnum;

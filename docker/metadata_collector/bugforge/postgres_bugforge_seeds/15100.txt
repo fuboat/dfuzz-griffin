@@ -1,0 +1,14 @@
+CREATE SEQUENCE teszt_sor_azon_seq START 1;
+CREATE TABLE teszt (
+    sor_azon integer NOT NULL DEFAULT nextval('teszt_sor_azon_seq'::regclass),
+    szoveg character varying(100)
+) PARTITION BY RANGE (szoveg);
+CREATE TABLE teszt_a PARTITION OF teszt FOR VALUES FROM ('a%') TO ('b%');
+CREATE TABLE teszt_b PARTITION OF teszt FOR VALUES FROM ('b%') TO ('c%');
+CREATE TABLE teszt_c PARTITION OF teszt FOR VALUES FROM ('c%') TO ('z%');
+INSERT INTO teszt (szoveg) VALUES ('aladár');
+INSERT INTO teszt (szoveg) VALUES ('béla');
+INSERT INTO teszt (szoveg) VALUES ('cicu');
+SELECT * FROM teszt;
+INSERT INTO teszt (szoveg) VALUES ('cicu');
+SELECT * FROM teszt;

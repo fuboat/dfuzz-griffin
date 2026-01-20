@@ -1,0 +1,14 @@
+DO $$
+BEGIN
+    -- Check if wal_level is sufficient for logical decoding
+    IF current_setting('wal_level') != 'logical' THEN
+        RAISE EXCEPTION 'wal_level must be set to "logical" in postgresql.conf and server restarted to run this PoC.';
+    END IF;
+
+    -- Original PoC steps
+    SELECT pg_create_logical_replication_slot('test','test_decoding');
+    SELECT pg_drop_replication_slot('test');
+    SELECT pg_create_physical_replication_slot('test');
+    SELECT * FROM pg_replication_slots;
+END
+$$ LANGUAGE plpgsql;

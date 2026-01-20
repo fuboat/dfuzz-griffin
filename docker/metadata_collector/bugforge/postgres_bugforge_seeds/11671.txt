@@ -1,0 +1,23 @@
+CREATE EXTENSION IF NOT EXISTS unaccent;
+
+CREATE TABLE "user" (
+    id SERIAL PRIMARY KEY,
+    first_name TEXT,
+    last_name TEXT
+);
+
+INSERT INTO "user" (first_name, last_name) VALUES
+('Anna', 'Smith'),
+('André', 'Dupont'),
+('Anja', 'Müller'),
+('Alice', 'Johnson'),
+('Álvaro', 'García'),
+('Antoine', 'Martin'),
+('Agnès', 'Bernard'),
+('Amélie', 'Thomas'),
+('Alfred', 'Petit'),
+('Augustin', 'Robert');
+
+EXPLAIN ANALYZE SELECT first_name, last_name FROM "user" WHERE first_name = 'a';
+EXPLAIN ANALYZE SELECT first_name, last_name FROM "user" WHERE first_name = UNACCENT('a');
+EXPLAIN ANALYZE SELECT first_name, last_name FROM "user" WHERE first_name = (SELECT UNACCENT('a'));

@@ -1,0 +1,3 @@
+create temp table source as select source_id, 'source' as source_name from generate_series(1,1000) as source_id;
+create temp table link as select link_id, 'link' as link_name from generate_series(1,1000) as link_id;
+select * from source left join link on link_id = 1 + (random()*500)::int8 order by 1;

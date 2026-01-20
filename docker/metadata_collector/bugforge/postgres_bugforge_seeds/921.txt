@@ -1,0 +1,6 @@
+CREATE TABLE a (id int, ctime timestamp default now());
+CREATE TABLE a_log (id int, ctime timestamp);
+CREATE RULE a_rule as on insert to a do (insert into a_log (id, ctime) values (new.id, new.ctime));
+INSERT INTO a VALUES (1);
+SELECT * from a;
+SELECT * from a_log;

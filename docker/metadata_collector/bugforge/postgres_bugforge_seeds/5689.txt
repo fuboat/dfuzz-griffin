@@ -1,0 +1,14 @@
+CREATE TABLE jobs (
+    jobid VARCHAR(255) PRIMARY KEY,
+    lastupdatetime VARCHAR(255)
+);
+
+INSERT INTO jobs (jobid, lastupdatetime) VALUES ('1165', 'initial_timestamp');
+
+EXPLAIN UPDATE jobs SET lastupdatetime='1286028903' WHERE jobid='1165';
+
+UPDATE jobs SET lastupdatetime='1286028903' WHERE jobid='1165';
+
+COMMIT;
+
+REINDEX DATABASE "emailmarketer";

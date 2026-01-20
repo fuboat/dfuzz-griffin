@@ -1,0 +1,8 @@
+CREATE TABLE base (id SERIAL, email TEXT NOT NULL, PRIMARY KEY (id));
+CREATE TABLE derived1 (otherData INTEGER) INHERITS (base);
+CREATE TABLE derived2 (otherData2 BIGINT) INHERITS (base);
+EXPLAIN SELECT id FROM base WHERE email='foo(at)foo(dot)com';
+CREATE UNIQUE INDEX email_base_idx ON base(email);
+CREATE UNIQUE INDEX email_derived1_idx ON derived1(email);
+CREATE UNIQUE INDEX email_derived2_idx ON derived2(email);
+EXPLAIN SELECT id FROM base WHERE email='foo(at)foo(dot)com';

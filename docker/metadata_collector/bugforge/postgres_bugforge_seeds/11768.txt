@@ -1,0 +1,6 @@
+SELECT jsonb_exists('[2, 5, 9]'::jsonb, '5');
+SELECT jsonb_exists('[2,5,9]'::jsonb, '5');
+SELECT jsonb_exists('[2,"5",9]'::jsonb, '5');
+SELECT jsonb_exists('{"5":"cinco"}'::jsonb, '5');
+SELECT '{"5":"cinco"}'::jsonb;
+SELECT '[2,5,9]'::jsonb @> '[5]'::jsonb;

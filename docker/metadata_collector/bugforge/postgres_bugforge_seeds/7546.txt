@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS BigStuff (a serial primary key, b integer, c text, d text) WITH (autovacuum_enabled = FALSE);
+INSERT INTO BigStuff (b, c, d) SELECT i,md5(i::text),reverse(md5(i::text)) FROM generate_series(1,2000000) AS i;
+DELETE FROM BigStuff WHERE random() < 0.15;
+SELECT (pg_current_wal_lsn() = min(replay_lsn))::integer FROM pg_stat_replication;
+COMMIT;
+VACUUM verbose BigStuff;

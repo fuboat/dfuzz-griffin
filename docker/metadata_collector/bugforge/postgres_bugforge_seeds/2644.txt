@@ -1,0 +1,4 @@
+CREATE SCHEMA IF NOT EXISTS postgres;
+DROP SCHEMA public CASCADE;
+CREATE TABLE postgres.master_table (id INT PRIMARY KEY, data TEXT);
+CREATE TABLE postgres.detail_table (id INT PRIMARY KEY, master_id INT, description TEXT);

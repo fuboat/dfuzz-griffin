@@ -1,0 +1,70 @@
+DROP FUNCTION IF EXISTS FIRST(TSRANGE);
+DROP FUNCTION IF EXISTS NEXT(TSRANGE);
+DROP FUNCTION IF EXISTS LENGTH(TSRANGE);
+DROP FUNCTION IF EXISTS PERIOD(TIMESTAMP, TIMESTAMP);
+DROP TABLE IF EXISTS group_info;
+DROP TABLE IF EXISTS yearinfo;
+DROP TABLE IF EXISTS log_status;
+DROP TABLE IF EXISTS allocation_calculated_dates;
+DROP TABLE IF EXISTS allocation_calendar;
+
+CREATE TABLE allocation_calendar (
+    id INTEGER PRIMARY KEY,
+    year INTEGER,
+    weight NUMERIC,
+    daterange TSRANGE
+);
+
+CREATE TABLE allocation_calculated_dates (
+    acalid INTEGER REFERENCES allocation_calendar(id),
+    sid INTEGER,
+    tstime TIMESTAMP
+);
+
+CREATE TABLE log_status (
+    sid INTEGER,
+    tsrange TSRANGE
+);
+
+CREATE TABLE yearinfo (
+    id INTEGER PRIMARY KEY,
+    year_value INTEGER
+);
+
+CREATE TABLE group_info (
+    id INTEGER PRIMARY KEY,
+    group_name TEXT
+);
+
+INSERT INTO allocation_calendar (id, year, weight, daterange) VALUES
+(1, 2023, 100, '[2023-01-01 00:00:00, 2023-01-01 23:59:59]');
+
+INSERT INTO allocation_calculated_dates (acalid, sid, tstime) VALUES
+(1, 101, '2023-01-01 12:00:00');
+
+INSERT INTO log_status (sid, tsrange) VALUES
+(101, '[2023-01-01 00:00:00, 2023-01-01 23:59:59]');
+
+INSERT INTO yearinfo (id, year_value) VALUES
+(1, 2023);
+
+INSERT INTO group_info (id, group_name) VALUES
+(1, 'Group A');
+
+CREATE OR REPLACE FUNCTION FIRST(r TSRANGE) RETURNS TIMESTAMP AS $$
+SELECT lower(r);
+$$ LANGUAGE SQL IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION NEXT(r TSRANGE) RETURNS TIMESTAMP AS $$
+SELECT upper(r);
+$$ LANGUAGE SQL IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION LENGTH(r TSRANGE) RETURNS INTERVAL AS $$
+SELECT upper(r) - lower(r);
+$$ LANGUAGE SQL IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION PERIOD(start_ts TIMESTAMP, end_ts TIMESTAMP) RETURNS TSRANGE AS $$
+SELECT TSRANGE(start_ts, end_ts);
+$$ LANGUAGE SQL IMMUTABLE;
+
+EXPLAIN VERBOSE SELECT t.* FROM ( SELECT TRUE AS is_enrolled, acal.weight::REAL / (SELECT SUM(acal2.weight) FROM allocation_calendar AS acal2 WHERE acal.year=acal2.year)::REAL AS calc_weight, ( TRUNC(EXTRACT(EPOCH FROM LENGTH( PERIOD( GREATEST(FIRST(acal.daterange), acd.tstime), LEAST(NEXT(acal.daterange), FIRST_VALUE(acd.tstime) OVER nextdate) ) ))) / TRUNC(EXTRACT(EPOCH FROM LENGTH(acal.daterange))) ) AS calc_duration, NULL::integer AS group_id FROM allocation_calculated_dates AS acd INNER JOIN allocation_calendar AS acal ON acd.acalid=acal.id INNER JOIN log_status AS ls ON ls.sid=acd.sid AND ls.tsrange @> acd.tstime WINDOW nextdate AS ( PARTITION BY acd.sid, acd.acalid ORDER BY acd.tstime ASC ROWS BETWEEN 1 FOLLOWING AND 1 FOLLOWING ) ) AS t CROSS JOIN yearinfo AS yi LEFT JOIN group_info AS gi ON gi.id=t.group_id WHERE t.is_enrolled;

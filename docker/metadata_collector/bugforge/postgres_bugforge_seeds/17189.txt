@@ -1,0 +1,13 @@
+create table foo(a int, b int, c int, primary key(a,b));
+insert into foo values(10,20,30);
+analyze foo;
+explain select * from foo where a = 10 and b = 10;
+set enable_seqscan to off;
+explain select * from foo where a = 10 and b = 10;
+select version();
+create type ptt as (a int, b int);
+create table foo2(id ptt primary key, b int);
+insert into foo2 values ((10,20), 30);
+analyze foo;
+set enable_seqscan to off;
+explain select * from foo2 where id = (10,20);

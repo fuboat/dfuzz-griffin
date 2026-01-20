@@ -1,0 +1,33 @@
+DO
+$$
+DECLARE
+_dummy int;
+_start timestamp;
+_a_t   int[] := ARRAY[1,10,100,1000,10000,100000];
+_a_l   int[] := ARRAY[10,100,1000,10000,50000,100000,150000,200000,300000,400000,500000,600000,700000,800000,900000,1000000];
+_i_l   int;
+_i_t   int;
+BEGIN
+FOREACH _i_t IN ARRAY _a_t
+LOOP
+DROP TABLE IF EXISTS public.t1;
+CREATE TABLE public.t1 as (SELECT jsonb_build_object('a', jsonb_build_array(gen_random_uuid()::text,gen_random_uuid()::text)) doc FROM generate_series(1,_i_t));
+CREATE INDEX t1_idx ON public.t1 USING gin ((doc->'a') jsonb_ops);
+ANALYZE public.t1;
+FOREACH _i_l IN ARRAY _a_l
+LOOP
+BEGIN
+_start := clock_timestamp();
+WITH l1 AS (select gen_random_uuid()::text uuid FROM generate_series(1,_i_l))
+SELECT 1 INTO _dummy
+FROM t1
+WHERE t1.doc->'a' ?| (SELECT array_agg(uuid) FROM l1);
+EXCEPTION WHEN query_canceled THEN
+RAISE NOTICE 'Query for %/% took % s, before being canceled.',LPAD(_i_t::text,5,' '),LPAD(_i_l::text,7,' '),LPAD(EXTRACT(epoch FROM (clock_timestamp() - _start))::text,13,' ');
+RETURN;
+END;
+RAISE NOTICE 'Query for %/% took % s',LPAD(_i_t::text,5,' '),LPAD(_i_l::text,7,' '),LPAD(EXTRACT(epoch FROM (clock_timestamp() - _start))::text,13,' ');
+END LOOP;
+END LOOP;
+END;
+$$;

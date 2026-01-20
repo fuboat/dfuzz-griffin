@@ -1,0 +1,70 @@
+CREATE TABLE pg_log (
+    log_time timestamp(3) with time zone,
+    user_name text,
+    database_name text,
+    process_id integer,
+    connection_from text,
+    session_id text,
+    session_line_num bigint,
+    command_tag text,
+    session_start_time timestamp with time zone,
+    virtual_transaction_id text,
+    transaction_id bigint,
+    error_severity text,
+    sql_state_code text,
+    message text,
+    detail text,
+    hint text,
+    internal_query text,
+    internal_query_pos integer,
+    context text,
+    query text,
+    query_pos integer,
+    location text,
+    application_name text,
+    PRIMARY KEY (session_id, session_line_num)
+);
+
+-- Set the session timezone to 'PRC' (UTC+8) to simulate the environment
+-- where 'CST' is ambiguously interpreted as US Central Standard Time (UTC-6)
+-- instead of China Standard Time (UTC+8) during parsing.
+SET timezone TO 'PRC';
+
+-- First COPY: Demonstrates the bug with an ambiguous 'CST' timestamp.
+-- When parsed in a 'PRC' (UTC+8) context, '14:27:00.123 CST' is incorrectly
+-- interpreted as 14:27 UTC-6, which is 20:27 UTC. Displayed in 'PRC',
+-- this becomes 04:27 the next day.
+COPY pg_log FROM STDIN WITH (FORMAT CSV);
+2023-10-27 14:27:00.123 CST,testuser,testdb,12345,::1,session_bug_1,1,SELECT,2023-10-27 14:27:00.123 CST,virtual1,123,LOG,00000,Bug: 14:27 CST (intended UTC+8) parsed as UTC-6,detail message,hint message,internal query,1,context message,query text,1,location info,appname
+\.
+
+SELECT log_time, user_name, message FROM pg_log;
+
+TRUNCATE pg_log;
+
+-- Second COPY: Another instance demonstrating the bug with ambiguous 'CST'.
+COPY pg_log FROM STDIN WITH (FORMAT CSV);
+2023-10-27 14:28:00.123 CST,testuser,testdb,12345,::1,session_bug_2,1,SELECT,2023-10-27 14:28:00.123 CST,virtual2,124,LOG,00000,Bug: 14:28 CST (intended UTC+8) parsed as UTC-6,detail message,hint message,internal query,1,context message,query text,1,location info,appname
+\.
+
+SELECT log_time, user_name, message FROM pg_log;
+
+TRUNCATE pg_log;
+
+-- Third COPY: Demonstrates the fix by using an explicit numeric offset (+08).
+-- This ensures the timestamp is correctly interpreted as UTC+8.
+COPY pg_log FROM STDIN WITH (FORMAT CSV);
+2023-10-27 14:27:00.123 +08,testuser,testdb,12345,::1,session_fix_1,1,SELECT,2023-10-27 14:27:00.123 +08,virtual3,125,LOG,00000,Fix: 14:27 +08 (explicit UTC+8) parsed correctly,detail message,hint message,internal query,1,context message,query text,1,location info,appname
+\.
+
+SELECT log_time, user_name, message FROM pg_log;
+
+TRUNCATE pg_log;
+
+-- Fourth COPY: Demonstrates the fix by using a less ambiguous abbreviation like 'HKT' (Hong Kong Time, UTC+8).
+-- This also ensures correct parsing.
+COPY pg_log FROM STDIN WITH (FORMAT CSV);
+2023-10-27 14:28:00.123 HKT,testuser,testdb,12345,::1,session_fix_2,1,SELECT,2023-10-27 14:28:00.123 HKT,virtual4,126,LOG,00000,Fix: 14:28 HKT (less ambiguous UTC+8) parsed correctly,detail message,hint message,internal query,1,context message,query text,1,location info,appname
+\.
+
+SELECT log_time, user_name, message FROM pg_log;

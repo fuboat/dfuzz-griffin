@@ -1,0 +1,5 @@
+create table mtable (mvar char (2));
+create table c1 (check (mvar = 'aa')) inherits(mtable);
+create table c2 (check (mvar = 'bb')) inherits(mtable);
+explain select * from mtable where mvar = 'aa';
+explain select * from mtable where mvar = any (array['aa']);

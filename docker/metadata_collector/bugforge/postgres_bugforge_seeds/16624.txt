@@ -1,0 +1,17 @@
+CREATE TABLE partsupp (
+    ps_partkey INTEGER NOT NULL,
+    ps_suppkey INTEGER NOT NULL,
+    ps_availqty INTEGER,
+    ps_supplycost NUMERIC,
+    ps_comment VARCHAR(199)
+);
+
+INSERT INTO partsupp (ps_partkey, ps_suppkey, ps_availqty, ps_supplycost, ps_comment) VALUES
+(1486, 1, 100, 10.50, 'Comment 1'),
+(1487, 2, 200, 20.00, 'Comment 2'),
+(1486, 3, 150, 12.75, 'Comment 3'),
+(1488, 4, 300, 15.00, 'Comment 4'),
+(1486, 5, 50, 5.00, 'Comment 5');
+
+SELECT "ps_suppkey" FROM "partsupp" WHERE "ps_partkey" = 1486;
+SELECT "ps_suppkey" FROM "partsupp" WHERE "ps_partkey" + 1486 = 2972;

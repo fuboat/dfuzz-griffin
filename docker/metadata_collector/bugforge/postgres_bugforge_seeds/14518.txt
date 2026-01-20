@@ -1,0 +1,9 @@
+CREATE TABLE publication ( publication_id SERIAL PRIMARY KEY, content TEXT, fts TSVECTOR );
+INSERT INTO publication (content) VALUES ('Omnis dolor sit amet, consectetur adipiscing elit.'), ('Lorem ipsum dolor sit amet, consectetur adipiscing elit.'), ('Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'), ('Another document with Omnis word.'), ('No omnis here.');
+UPDATE publication SET fts = to_tsvector('english', content);
+CREATE INDEX idx_publication_fts ON publication USING GIN (fts);
+CREATE OR REPLACE FUNCTION x_get_tsquery(search_term TEXT) RETURNS TSQUERY LANGUAGE SQL AS $$ SELECT to_tsquery('english', search_term || ':*'); $$;
+EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS) SELECT pub.publication_id FROM publication pub WHERE pub.fts @@ to_tsquery('english', 'Omnis:*');
+EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS) SELECT pub.publication_id FROM publication pub WHERE pub.fts @@ x_get_tsquery('Omnis');
+SELECT to_tsquery('english', 'Omnis:*') = x_get_tsquery('Omnis');
+EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS) WITH query AS (SELECT x_get_tsquery('Omnis') AS tsquery) SELECT pub.publication_id FROM publication pub, query WHERE pub.fts @@ query.tsquery;

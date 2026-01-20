@@ -1,0 +1,3 @@
+CREATE DOMAIN range_domain AS tstzrange CONSTRAINT exclusive_upper CHECK ((NOT upper_inc(VALUE))) CONSTRAINT inclusive_lower CHECK (lower_inc(VALUE));
+CREATE TABLE cannot_analyze ( rng range_domain NOT NULL );
+ANALYZE cannot_analyze;

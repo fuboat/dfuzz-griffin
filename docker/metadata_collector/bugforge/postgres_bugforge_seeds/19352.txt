@@ -1,0 +1,7 @@
+create schema sh;
+create table sh.t(i int);
+alter table sh.t add constraint c check ( i >  0);
+select conname from pg_constraint where conrelid = 'sh.t'::regclass ;
+create table sh.t2 (i int);
+alter table sh.t2 add constraint c check ( i > 0);
+select conname from pg_constraint where conrelid = 'sh.t2'::regclass ;

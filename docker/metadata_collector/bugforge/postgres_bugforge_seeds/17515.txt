@@ -1,0 +1,8 @@
+BEGIN;
+CREATE TYPE my_composite_type AS ( col1 boolean, col2 boolean );
+CREATE DOMAIN my_domain AS my_composite_type NOT NULL;
+CREATE FUNCTION test_my_composite_type() RETURNS my_composite_type LANGUAGE sql AS $$ SELECT (true, true) $$;
+CREATE FUNCTION test_my_domain() RETURNS my_domain LANGUAGE sql AS $$ SELECT (true, true) $$;
+SELECT test_my_composite_type();
+SELECT test_my_domain();
+ROLLBACK;

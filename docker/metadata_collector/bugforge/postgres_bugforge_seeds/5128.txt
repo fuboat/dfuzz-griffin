@@ -1,0 +1,10 @@
+CREATE EXTENSION IF NOT EXISTS plpythonu;
+
+CREATE TYPE type1 AS (col1 TEXT, col2 TEXT);
+CREATE TYPE type2 AS (col1 TEXT, col2 TEXT, test_type type1);
+
+CREATE FUNCTION returnComposite(test_one TEXT, test_three TEXT) RETURNS type2 AS $$
+    return {'col1': test_one, 'col2': test_one, 'test_type': (test_three, test_three)}
+$$ LANGUAGE plpythonu;
+
+SELECT returnComposite('test1','test2');

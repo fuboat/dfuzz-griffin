@@ -1,0 +1,4 @@
+create table tbl1 (abc int);
+create index tbl1_abc on tbl1 ((abc is null));
+explain select * from tbl1 where (abc is null) = true;
+explain select * from tbl1 where (abc is null);

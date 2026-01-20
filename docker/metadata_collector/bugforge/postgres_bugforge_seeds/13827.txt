@@ -1,0 +1,33 @@
+DROP TABLE IF EXISTS nakupy_prodeje CASCADE;
+DROP TABLE IF EXISTS smlouvy CASCADE;
+DROP SEQUENCE IF EXISTS nakupy_prodeje_prikaz_id_seq;
+DROP SEQUENCE IF EXISTS smlouvy_smlouva_id_seq;
+CREATE SEQUENCE nakupy_prodeje_prikaz_id_seq;
+CREATE SEQUENCE smlouvy_smlouva_id_seq;
+CREATE TABLE nakupy_prodeje (
+    prikaz_id integer NOT NULL DEFAULT nextval('nakupy_prodeje_prikaz_id_seq'),
+    smlouva_id integer NOT NULL,
+    datum_realizace timestamp without time zone
+);
+ALTER TABLE ONLY nakupy_prodeje ADD CONSTRAINT nakupy_prodeje_pkey PRIMARY KEY (prikaz_id);
+CREATE INDEX nakupy_prodeje_datum_realizace ON nakupy_prodeje USING btree (datum_realizace);
+CREATE INDEX nakupy_prodeje_smlouva_id ON nakupy_prodeje USING btree (smlouva_id);
+CREATE TABLE smlouvy (
+    smlouva_id integer NOT NULL DEFAULT nextval('smlouvy_smlouva_id_seq'),
+    osoba_id integer NOT NULL
+);
+ALTER TABLE ONLY smlouvy ADD CONSTRAINT smlouvy_pkey PRIMARY KEY (smlouva_id);
+CREATE INDEX smlouvy_osoba_id ON smlouvy USING btree (osoba_id);
+INSERT INTO smlouvy (smlouva_id, osoba_id)
+SELECT s.smlouva_id,
+       CASE WHEN s.smlouva_id % 6 = 0 THEN 900316 ELSE s.smlouva_id + 100000 END AS osoba_id
+FROM generate_series(1, 1000) AS s(smlouva_id);
+INSERT INTO nakupy_prodeje (prikaz_id, smlouva_id, datum_realizace)
+SELECT n.prikaz_id AS prikaz_id,
+       (n.prikaz_id % 1000) + 1 AS smlouva_id, -- Link to smlouva_id from 1 to 1000
+       CASE WHEN n.prikaz_id % 3 = 0 THEN NULL ELSE '2023-01-01 00:00:00'::timestamp + (n.prikaz_id * interval '1 second') END AS datum_realizace
+FROM generate_series(1, 1000000) AS n(prikaz_id);
+ANALYZE nakupy_prodeje;
+ANALYZE smlouvy;
+EXPLAIN SELECT 1 FROM nakupy_prodeje n, smlouvy s WHERE n.smlouva_id=s.smlouva_id AND s.osoba_id=900316;
+EXPLAIN SELECT 1 FROM nakupy_prodeje n, smlouvy s WHERE n.smlouva_id=s.smlouva_id AND s.osoba_id=900316 AND n.datum_realizace IS NULL;

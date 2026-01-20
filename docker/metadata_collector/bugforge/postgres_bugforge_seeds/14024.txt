@@ -1,0 +1,10 @@
+CREATE EXTENSION IF NOT EXISTS tablefunc;
+CREATE TABLE cth(rowid text, rowdt timestamp, attribute text, val text);
+INSERT INTO cth VALUES('test1','01 March 2003','temperature','42');
+INSERT INTO cth VALUES('test1','01 March 2003','test_result','PASS');
+INSERT INTO cth VALUES('test1','01 March 2003','volts','2.6987');
+INSERT INTO cth VALUES('test2','02 March 2003','temperature','53');
+INSERT INTO cth VALUES('test2','02 March 2003','test_result','FAIL');
+INSERT INTO cth VALUES('test2','02 March 2003','test_startdate','01 March 2003');
+INSERT INTO cth VALUES('test2','02 March 2003','volts','3.1234');
+SELECT * FROM crosstab('SELECT rowid, rowdt, attribute, val FROM cth ORDER BY 1,2,3','SELECT DISTINCT attribute FROM cth ORDER BY 1') AS (rowid text, rowdt timestamp, temperature int4, test_result text, test_startdate timestamp, volts float8);

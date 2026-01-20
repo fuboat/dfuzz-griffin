@@ -1,0 +1,16 @@
+CREATE SCHEMA IF NOT EXISTS test;
+SET SEARCH_PATH=test;
+CREATE OR REPLACE FUNCTION test.func(table_name TEXT)
+RETURNS TABLE(id INTEGER) AS $$
+BEGIN
+EXECUTE 'DROP TABLE IF EXISTS results';
+EXECUTE 'CREATE TEMPORARY TABLE results AS (SELECT * FROM '||table_name||')';
+RETURN QUERY(SELECT * FROM results);
+END;
+$$ LANGUAGE plpgsql;
+WITH data AS (SELECT * FROM generate_series(1,4))
+SELECT * FROM test.func('data');
+DROP TABLE IF EXISTS dummy;
+CREATE TABLE dummy(id INTEGER);
+INSERT INTO dummy VALUES(1),(2),(3),(4),(5);
+SELECT * FROM test.func('dummy');

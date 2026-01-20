@@ -1,0 +1,32 @@
+DROP SCHEMA IF EXISTS test CASCADE;
+CREATE SCHEMA test;
+SET search_path TO test;
+CREATE TABLE a (
+id SERIAL PRIMARY KEY,
+num integer NOT NULL
+);
+CREATE TABLE b (
+id SERIAL PRIMARY KEY,
+a_id integer,
+num integer NOT NULL
+);
+ALTER TABLE ONLY b ADD CONSTRAINT b_fk FOREIGN KEY (a_id) REFERENCES a(id);
+CREATE OR REPLACE FUNCTION fn_chk_constraint (
+b_id integer,
+a_id integer
+) RETURNS boolean AS $$
+SELECT 0 = (
+SELECT count(*)
+FROM a
+JOIN b ON b.a_id = a.id AND b.num <> a.num
+WHERE a.id = a_id
+AND b.id = b_id
+)
+$$ LANGUAGE SQL IMMUTABLE RETURNS NULL ON NULL INPUT;
+INSERT INTO a (num) VALUES (10);
+INSERT INTO b (a_id, num) VALUES (NULL, 11);
+ALTER TABLE b ADD CONSTRAINT chk_constraint CHECK(fn_chk_constraint(id, a_id));
+SELECT * FROM b WHERE fn_chk_constraint(id, a_id) = FALSE;
+UPDATE b SET a_id = 1;
+SELECT * FROM b WHERE fn_chk_constraint(id, a_id) = FALSE;
+ALTER TABLE b DROP CONSTRAINT chk_constraint;

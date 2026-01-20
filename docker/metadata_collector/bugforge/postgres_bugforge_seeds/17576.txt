@@ -1,0 +1,7 @@
+create or replace function evt_warn() returns event_trigger as $$begin
+raise notice 'Event: ddl_command_end trigger fired!'; end; $$ language plpgsql;
+CREATE EVENT TRIGGER tg_test_proc_creation_trigger ON ddl_command_end
+EXECUTE FUNCTION public.evt_warn();
+create procedure evt_warn_proc() as $$begin raise notice 'Procedure created.'; end;$$ language plpgsql;
+drop event trigger tg_test_proc_creation_trigger;
+drop function evt_warn();

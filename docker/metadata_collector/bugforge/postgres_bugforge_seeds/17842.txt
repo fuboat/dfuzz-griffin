@@ -1,0 +1,4 @@
+CREATE TABLE newcol_imp (nnum integer PRIMARY KEY, nline text);
+CREATE TABLE oldcol_imp (onum integer PRIMARY KEY, oline text);
+CREATE TABLE varchar_imp (vnum integer, vline text);
+SELECT onum, 'column'||(onum::varchar) as vname, vlen, nlen, olen, NULLIF(vlen-olen,0) as delta_len FROM ( SELECT *, ('0'||split_part(split_part(nline,'(',2),')',1))::smallint as nlen, ('0'||split_part(split_part(oline,'(',2),')',1))::smallint as olen FROM newcol_imp JOIN oldcol_imp ON onum=nnum JOIN ( SELECT vnum, split_part(vline,' ',1) as vname, ('0'||split_part(split_part(vline,'(',2),')',1))::smallint as vlen FROM varchar_imp ) qv ON nline LIKE '%'||vname||'%' WHERE nline NOT LIKE '%KEY%' ) qj WHERE vlen!=olen AND nlen > 0;

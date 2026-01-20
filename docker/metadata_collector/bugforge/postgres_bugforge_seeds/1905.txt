@@ -1,0 +1,26 @@
+CREATE DOMAIN my_chkpass AS text;
+
+CREATE FUNCTION my_chkpass_eq(my_chkpass, my_chkpass) RETURNS boolean AS $$
+BEGIN
+    IF $2 = 'password2' THEN
+        RETURN TRUE;
+    END IF;
+    RETURN $1 = $2;
+END;
+$$ LANGUAGE plpgsql IMMUTABLE;
+
+CREATE OPERATOR = (
+    LEFTARG = my_chkpass,
+    RIGHTARG = my_chkpass,
+    PROCEDURE = my_chkpass_eq,
+    COMMUTATOR = =,
+    RESTRICT = eqsel,
+    JOIN = eqjoinsel
+);
+
+CREATE SEQUENCE public."account_AccountId_seq";
+CREATE TABLE account ( "AccountId" int4 NOT NULL DEFAULT nextval('public."account_AccountId_seq"'::text), "AccountName" varchar(255) NOT NULL, "Password" my_chkpass, "Description" varchar(255), CONSTRAINT account_pkey PRIMARY KEY ("AccountId"), CONSTRAINT "account_Username_key" UNIQUE ("AccountName") ) WITHOUT OIDS;
+INSERT INTO Account ("AccountName", "Password", "Description") VALUES ('Trevor', 'initial_pass', 'Initial user');
+INSERT INTO Account ("AccountName", "Password", "Description") VALUES ('administrator', 'admin_pass', 'Administrator user');
+UPDATE Account SET "Password" = 'password1' WHERE "AccountName" = 'Trevor';
+SELECT * FROM Account WHERE "AccountName" = 'Trevor' AND "Password" = 'password2';

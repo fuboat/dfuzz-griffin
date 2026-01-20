@@ -1,0 +1,18 @@
+DROP TABLE IF EXISTS public.test;
+CREATE TABLE public.test (
+  id varchar NOT NULL,
+  status varchar NOT NULL,
+  CONSTRAINT test__pkey PRIMARY KEY (id)
+);
+CREATE INDEX pending_test_4 ON public.test USING btree ((((status)::text <> 'invalid'::text)));
+INSERT INTO public.test (id, status)
+SELECT generate_series::text,
+       CASE (generate_series % 4)
+           WHEN 0 THEN 'valid'
+           WHEN 1 THEN 'invalid'
+           WHEN 2 THEN 'pending'
+           ELSE 'unknown'
+       END
+FROM generate_series(1, 156);
+SET enable_seqscan = off;
+EXPLAIN ANALYZE SELECT * FROM test WHERE status != 'invalid';

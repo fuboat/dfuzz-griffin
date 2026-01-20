@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS tree;
+CREATE TABLE tree(id int, parent_id int, name text);
+ALTER TABLE tree ADD PRIMARY KEY (id);
+INSERT INTO tree(id, parent_id, name) VALUES (1, NULL, 'Albert'), (2, 1, 'Bob'), (3, 1, 'Barbara'), (4, 1, 'Britney'), (5, 3, 'Clara'), (6, 3, 'Clement'), (7, 2, 'Craig'), (8, 5, 'Debby'), (9, 5, 'Dave'), (10, 9, 'Edwin');
+WITH RECURSIVE mtree(id, name) AS ( SELECT id, name FROM tree WHERE id = 1 UNION ALL SELECT t.id, t.name FROM tree AS t INNER JOIN mtree AS m ON t.parent_id = m.id ) SEARCH BREADTH FIRST BY id SET breadth SELECT (breadth)."*DEPTH*" FROM mtree m;

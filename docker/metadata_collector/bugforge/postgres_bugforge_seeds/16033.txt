@@ -1,0 +1,4 @@
+CREATE TABLE calculation ( id serial PRIMARY KEY, updated_xy timestamptz, xy text, types text[], failed text[] );
+INSERT INTO calculation (updated_xy, xy, types, failed) VALUES (NOW(), 'initial_xy', ARRAY['type_a', 'type_b'], ARRAY['error_x']);
+CREATE OR REPLACE FUNCTION array_distinct(anyarray) RETURNS anyarray AS $$ SELECT ARRAY(SELECT DISTINCT unnest($1) ORDER BY 1) $$ LANGUAGE sql;
+UPDATE calculation SET updated_xy = NOW(), xy = 'updated_xy', types = array_distinct(array_cat(types, ARRAY['new_type'])), failed = array_distinct(array_cat(failed, ARRAY['new_error']));

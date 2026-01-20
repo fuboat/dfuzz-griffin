@@ -1,0 +1,6 @@
+create table queue (id int generated always as identity, batch_id int not null);
+insert into queue (batch_id) values (1),(1),(2),(3);
+select * from queue;
+begin;
+select * from queue order by batch_id fetch first row with ties for update;
+select * from queue order by batch_id fetch first row with ties for update;

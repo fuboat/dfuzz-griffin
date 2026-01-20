@@ -1,0 +1,12 @@
+CREATE SEQUENCE test_seq;
+BEGIN;
+SAVEPOINT pre_id_fetch;
+DO $$
+BEGIN
+    PERFORM currval('test_seq');
+EXCEPTION
+    WHEN object_not_in_prerequisite_state THEN
+        NULL;
+END;
+$$ LANGUAGE plpgsql;
+ROLLBACK TO pre_id_fetch;

@@ -1,0 +1,53 @@
+drop table if exists t_range cascade;
+create table t_range (f1 bigint,f2 int , f3 integer, f4 varchar(100) ) partition by range ( f2 );
+create or replace function init_t_range_data(start_date int) returns void as $$
+DECLARE
+i int;
+sql text;
+pd int;
+BEGIN
+pd := start_date;
+for i in 1..11 loop
+sql:=format('create table if not exists t_range_%s PARTITION OF t_range for values from (%s) to (%s);', pd, pd, pd+1);
+execute sql;
+sql:=format('insert into t_range(f1,f2,f3,f4) select t, %s, mod(t,10000), md5(t::varchar) from generate_series(1,100000) t;', pd);
+execute sql;
+sql:=format('create index if not exists t_range_%s_f3_idx on t_range_%s(f3);',pd,pd);
+execute sql;
+sql:=format('create index if not exists t_range_%s_f1_idx on t_range_%s(f1);',pd,pd);
+execute sql;
+pd:=pd+1;
+end loop;
+pd := start_date;
+sql:=format('create table if not exists t_range_%s PARTITION OF t_range for values from (%s) to (%s);', pd+11, pd+11, pd+100);
+execute sql;
+sql:=format('insert into t_range(f1,f2,f3,f4) select t, %s, mod(t,10000), md5(t::varchar) from generate_series(1,100000) t;', pd+11);
+execute sql;
+sql:=format('create index if not exists t_range_%s_f3_idx on t_range_%s(f3);',pd+11,pd+11);
+execute sql;
+sql:=format('create index if not exists t_range_%s_f1_idx on t_range_%s(f1);',pd+11,pd+11);
+execute sql;
+END;
+$$ language plpgsql;
+BEGIN;
+select init_t_range_data(201701);
+select init_t_range_data(201601);
+select init_t_range_data(201801);
+select init_t_range_data(201901);
+select init_t_range_data(202001);
+select init_t_range_data(202101);
+select init_t_range_data(202201);
+select init_t_range_data(202301);
+select init_t_range_data(202401);
+select init_t_range_data(202501);
+COMMIT;
+vacuum (analyze, verbose) t_range;
+prepare fun3(int, int) as select * from t_range where f1=$1 and f2 = $2 + 2;
+execute fun3(3486,201703);
+execute fun3(3486,201703);
+execute fun3(3486,201703);
+execute fun3(3486,201703);
+execute fun3(3486,201703);
+execute fun3(3486,201703);
+execute fun3(3486,201703);
+execute fun3(3486,201703);

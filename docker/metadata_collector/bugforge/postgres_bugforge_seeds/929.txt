@@ -1,0 +1,8 @@
+DO $$
+BEGIN
+  FOR i IN 1..5000 LOOP
+    EXECUTE 'CREATE TABLE dud_table (f integer);';
+    EXECUTE 'DROP TABLE dud_table;';
+  END LOOP;
+END
+$$ LANGUAGE plpgsql;

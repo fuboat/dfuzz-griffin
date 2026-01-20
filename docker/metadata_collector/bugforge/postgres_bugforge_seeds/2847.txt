@@ -1,0 +1,23 @@
+CREATE TYPE ret_dv_sp_get_phase AS (BOOK_NO integer, USER_ID character varying, COMPANY_ID character varying, PHASE text, UPDATE_USER_ID character varying, UPDATE_DATE timestamp, AddInfo1 text, AddInfo2 text);
+CREATE TABLE T_PHASE (BOOK_NO integer, USER_ID character varying, COMPANY_ID character varying, PHASE text, UPDATE_USER_ID character varying, UPDATE_DATE timestamp, AddInfo1 text, AddInfo2 text);
+INSERT INTO T_PHASE VALUES (1, 'sandip', 'oms', 'PhaseA', 'admin', now(), NULL, NULL);
+INSERT INTO T_PHASE VALUES (4, 'sandip', 'oms', 'PhaseB', 'admin', now(), NULL, NULL);
+INSERT INTO T_PHASE VALUES (1, 'testUser', 'testCompany', 'PhaseC', 'admin', now(), NULL, NULL);
+INSERT INTO T_PHASE VALUES (4, 'testUser', 'testCompany', 'PhaseD', 'admin', now(), NULL, NULL);
+CREATE OR REPLACE FUNCTION sp_get_phase(p_userid character varying, p_companyid character varying, p_bookno_list character varying) RETURNS SETOF ret_dv_sp_get_phase AS $BODY$
+DECLARE
+    book_nos integer[];
+    query text;
+BEGIN
+    book_nos := string_to_array(p_bookno_list, ',')::integer[];
+    query := 'SELECT BOOK_NO, USER_ID, COMPANY_ID, PHASE, UPDATE_USER_ID, UPDATE_DATE, AddInfo1, AddInfo2 FROM T_PHASE WHERE (USER_ID = $1) AND (COMPANY_ID = $2) AND BOOK_NO = ANY($3)';
+    RETURN QUERY EXECUTE query USING p_userid, p_companyid, book_nos;
+END;
+$BODY$ LANGUAGE 'plpgsql' VOLATILE;
+SELECT * FROM sp_get_phase ('sandip', 'oms', '4');
+SELECT * FROM sp_get_phase ('sandip', 'oms', '1');
+SELECT * FROM sp_get_phase ('sandip', 'oms', '1,4');
+SELECT BOOK_NO, USER_ID, COMPANY_ID, PHASE, UPDATE_USER_ID, UPDATE_DATE, AddInfo1, AddInfo2 FROM T_PHASE WHERE (USER_ID = 'testUser') AND (COMPANY_ID = 'testCompany') AND BOOK_NO IN (1,4);
+DROP FUNCTION IF EXISTS sp_get_phase(character varying, character varying, character varying);
+DROP TABLE IF EXISTS T_PHASE;
+DROP TYPE IF EXISTS ret_dv_sp_get_phase;

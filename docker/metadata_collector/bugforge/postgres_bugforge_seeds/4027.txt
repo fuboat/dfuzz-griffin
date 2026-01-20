@@ -1,0 +1,4 @@
+SET standard_conforming_strings = 'on';
+CREATE TABLE user_data (name_first text, name text);
+select '\';
+create function foo (out r refcursor) as $bar$ begin open r for select * from user_data where name_first like name escape '\'; end; $bar$ language plpgsql;

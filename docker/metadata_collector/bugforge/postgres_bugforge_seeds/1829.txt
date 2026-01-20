@@ -1,0 +1,11 @@
+CREATE TABLE nmsdata (
+orgin_code char(17) NOT NULL DEFAULT to_char(now(), 'yyyymmddHH24MISSMS'::text),
+data text,
+datetime timestamp DEFAULT now(),
+bigo1 varchar(50),
+"year" char(4),
+data_gubun numeric DEFAULT 0
+);
+ALTER TABLE nmsdata OWNER TO postgres;
+GRANT ALL ON TABLE nmsdata TO postgres;
+GRANT ALL ON TABLE nmsdata TO public;

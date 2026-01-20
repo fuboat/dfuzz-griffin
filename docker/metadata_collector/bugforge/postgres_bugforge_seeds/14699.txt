@@ -1,0 +1,9 @@
+create table tbl(id int primary key, v text);
+create publication pub for table tbl;
+create function show_stmt() returns trigger language plpgsql as $$ declare r record; begin raise notice 'role: %, level: %, name: %, newtbl:', current_setting('session_replication_role'), tg_level, tg_name; for r in select * from newtbl loop raise notice '    %', r; end loop; return null; end $$;
+create trigger show_stmt after insert on tbl referencing new table as newtbl for each statement execute procedure show_stmt();
+alter table tbl enable always trigger show_stmt;
+create subscription sub connection 'dbname=test_src host=postgres-test01 port=5420' publication pub with (create_slot = false);
+insert into tbl values (1, 'one'), (2, 'two');
+insert into tbl values (3, 'three');
+select * From tbl;

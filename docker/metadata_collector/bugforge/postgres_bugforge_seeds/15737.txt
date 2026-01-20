@@ -1,0 +1,28 @@
+CREATE SCHEMA IF NOT EXISTS core;
+DROP TABLE IF EXISTS core.ContractRole CASCADE;
+DROP TABLE IF EXISTS core.ContractComponent CASCADE;
+DROP TABLE IF EXISTS core.Contract CASCADE;
+CREATE TABLE core.Contract (contract_id INT PRIMARY KEY);
+CREATE TABLE core.ContractComponent (contractcomponent_id INT PRIMARY KEY, contract_id INT REFERENCES core.Contract(contract_id) ON DELETE CASCADE);
+CREATE TABLE core.ContractRole (contractrole_id INT PRIMARY KEY, contractcomponent_id INT REFERENCES core.ContractComponent(contractcomponent_id) ON DELETE CASCADE, party_source_system_record_pk VARCHAR(255));
+INSERT INTO core.Contract (contract_id) VALUES (1), (2), (3), (4);
+INSERT INTO core.ContractComponent (contractcomponent_id, contract_id) VALUES (101, 1), (102, 1), (201, 2), (202, 2), (301, 3), (401, 4);
+INSERT INTO core.ContractRole (contractrole_id, contractcomponent_id, party_source_system_record_pk) VALUES (1001, 101, 'some_other_pk'), (2001, 201, '20000151686'), (2002, 202, 'another_pk_for_2'), (3001, 301, 'yet_another_pk'), (4001, 401, 'different_pk');
+SELECT 'Initial state (Contract):', contract_id FROM core.Contract;
+SELECT 'Initial state (ContractComponent):', contractcomponent_id, contract_id FROM core.ContractComponent;
+SELECT 'Initial state (ContractRole):', contractrole_id, contractcomponent_id, party_source_system_record_pk FROM core.ContractRole;
+WITH deletedata AS (
+SELECT cc.contractcomponent_id
+FROM core.contractrole cr
+JOIN core.contractcomponent cc ON cc.contractcomponent_id = cr.contractcomponent_id
+JOIN core.contract ct ON cc.contract_id = ct.contract_id
+WHERE cr.party_source_system_record_pk = '20000151686'
+), delcc AS (
+DELETE FROM core.contractcomponent WHERE contractcomponent_id IN (SELECT DISTINCT contractcomponent_id FROM deletedata)
+), delct AS (
+DELETE FROM core.contract WHERE contract_id IN (SELECT DISTINCT contract_id FROM deletedata)
+)
+SELECT DISTINCT contractcomponent_id FROM deletedata;
+SELECT 'After deletion (Contract):', contract_id FROM core.Contract;
+SELECT 'After deletion (ContractComponent):', contractcomponent_id, contract_id FROM core.ContractComponent;
+SELECT 'After deletion (ContractRole):', contractrole_id, contractcomponent_id, party_source_system_record_pk FROM core.ContractRole;

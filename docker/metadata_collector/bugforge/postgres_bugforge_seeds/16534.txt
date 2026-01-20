@@ -1,0 +1,17 @@
+CREATE EXTENSION cube;
+CREATE EXTENSION earthdistance;
+CREATE TABLE earthdisttest
+(
+id serial NOT NULL,
+gps earth NOT NULL,
+PRIMARY KEY (id)
+);
+CREATE INDEX idx_earthtest
+ON earthdisttest USING btree
+(latitude(gps) NULLS LAST);
+ALTER TABLE earthdisttest SET (autovacuum_vacuum_scale_factor = 0.0);
+ALTER TABLE earthdisttest SET (autovacuum_vacuum_threshold = 3);
+ALTER TABLE earthdisttest SET (autovacuum_analyze_scale_factor = 0.0);
+ALTER TABLE earthdisttest SET (autovacuum_analyze_threshold = 3);
+INSERT INTO earthdisttest (gps) VALUES (ll_to_earth(10,30)),
+(ll_to_earth(1,59)), (ll_to_earth(43,12)), (ll_to_earth(-10,23));

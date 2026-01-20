@@ -1,0 +1,4 @@
+CREATE TABLE test (period text NOT NULL, retailer_id int NOT NULL, order_lines int NOT NULL);
+CREATE INDEX ix_test ON test(period, retailer_id, order_lines);
+explain analyze select * from test where retailer_id = 0 and period = 'LAST_WEEK' order by order_lines desc;
+explain analyze select * from test where retailer_id = 0 and period = 'LAST_WEEK' order by order_lines desc NULLS LAST;

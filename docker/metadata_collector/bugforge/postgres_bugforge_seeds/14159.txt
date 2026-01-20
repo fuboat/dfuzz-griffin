@@ -1,0 +1,17 @@
+CREATE TABLE t_bit2 (
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    data TEXT DEFAULT 'some_data_for_testing'
+);
+
+INSERT INTO t_bit2 (data)
+SELECT 'some_data_for_testing_' || generate_series(1, 1000000);
+
+ANALYZE t_bit2;
+
+ALTER TABLE t_bit2 SET (parallel_workers = 0);
+SELECT COUNT(*) FROM t_bit2;
+ALTER TABLE t_bit2 SET (parallel_workers = 64);
+EXPLAIN SELECT COUNT(*) FROM t_bit2;
+SELECT COUNT(*) FROM t_bit2;
+ALTER TABLE t_bit2 SET (parallel_workers = 16);
+SELECT COUNT(*) FROM t_bit2;

@@ -1,0 +1,9 @@
+Create Table t(a int primary key, b int);
+Insert into t values(1,2);
+Insert into t values(2,3);
+START TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+Select * from t where a=1;
+Delete from t where a=2;
+Insert into t values(2,4);
+Select * from t where a=2;
+Commit;

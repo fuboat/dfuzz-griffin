@@ -1,0 +1,106 @@
+DROP TABLE IF EXISTS projects_project_permissions;
+DROP TABLE IF EXISTS projects_permissions_department;
+DROP TABLE IF EXISTS projects_projects;
+DROP TABLE IF EXISTS projects_sizes;
+DROP TABLE IF EXISTS projects_categories;
+DROP TABLE IF EXISTS personnel_employees;
+
+CREATE TABLE personnel_employees (
+    employee_serial INTEGER PRIMARY KEY,
+    known_name VARCHAR(255)
+);
+
+CREATE TABLE projects_sizes (
+    projects_sizes_serial INTEGER PRIMARY KEY,
+    size_name VARCHAR(255)
+);
+
+CREATE TABLE projects_categories (
+    project_category_serial INTEGER PRIMARY KEY,
+    category_name VARCHAR(255)
+);
+
+CREATE TABLE projects_projects (
+    project_serial INTEGER PRIMARY KEY,
+    project_name VARCHAR(255),
+    descriptions TEXT,
+    start_date DATE,
+    expected_end_date DATE,
+    task_type VARCHAR(255),
+    employee_cordinator INTEGER REFERENCES personnel_employees(employee_serial),
+    photo_mimetype VARCHAR(50),
+    projects_sizes_serial INTEGER REFERENCES projects_sizes(projects_sizes_serial),
+    project_category_serial INTEGER REFERENCES projects_categories(project_category_serial),
+    added_by INTEGER REFERENCES personnel_employees(employee_serial)
+);
+
+CREATE TABLE projects_permissions_department (
+    project_serial INTEGER REFERENCES projects_projects(project_serial),
+    department_serial INTEGER -- This column can be NULL, so it cannot be part of a PRIMARY KEY by itself or with project_serial if project_serial is not unique.
+);
+
+CREATE TABLE projects_project_permissions (
+    project_serial INTEGER REFERENCES projects_projects(project_serial),
+    employee_serial INTEGER REFERENCES personnel_employees(employee_serial),
+    PRIMARY KEY (project_serial, employee_serial)
+);
+
+INSERT INTO personnel_employees (employee_serial, known_name) VALUES
+(1, 'John Doe'),
+(2, 'Jane Smith');
+
+INSERT INTO projects_sizes (projects_sizes_serial, size_name) VALUES
+(101, 'Small'),
+(102, 'Medium');
+
+INSERT INTO projects_categories (project_category_serial, category_name) VALUES
+(201, 'Development'),
+(202, 'Marketing');
+
+INSERT INTO projects_projects (project_serial, project_name, descriptions, start_date, expected_end_date, task_type, employee_cordinator, photo_mimetype, projects_sizes_serial, project_category_serial, added_by) VALUES
+(1, 'Project Alpha', 'Description for Alpha', '2007-04-24', '2007-05-24', 'Feature', 1, 'image/jpeg', 101, 201, 1),
+(2, 'Project Beta', 'Description for Beta', '2007-04-25', '2007-06-25', 'Bugfix', 2, 'image/png', 102, 202, 2),
+(3, 'Project Gamma', 'Another project', '2007-04-24', '2007-05-24', 'Research', 1, NULL, 101, 201, 1);
+
+INSERT INTO projects_permissions_department (project_serial, department_serial) VALUES
+(1, 10),
+(2, NULL), -- This row will be matched by IS NULL
+(3, 20);
+
+INSERT INTO projects_project_permissions (project_serial, employee_serial) VALUES
+(1, 1),
+(3, 2);
+
+SELECT
+    pp.project_serial,
+    pp.project_name,
+    pp.descriptions,
+    pp.start_date,
+    pp.expected_end_date,
+    pp.task_type,
+    pe.known_name,
+    pp.photo_mimetype,
+    pc.category_name,
+    ps.size_name
+FROM
+    personnel_employees pe
+RIGHT OUTER JOIN
+    projects_projects pp ON pe.employee_serial = pp.employee_cordinator
+LEFT OUTER JOIN
+    projects_sizes ps ON pp.projects_sizes_serial = ps.projects_sizes_serial
+LEFT OUTER JOIN
+    projects_categories pc ON pp.project_category_serial = pc.project_category_serial
+LEFT OUTER JOIN
+    projects_permissions_department ppd ON pp.project_serial = ppd.project_serial
+LEFT OUTER JOIN
+    projects_project_permissions ppp ON pp.project_serial = ppp.project_serial
+WHERE
+    (
+        (ppp.employee_serial = 1) OR
+        (ppd.department_serial IS NULL) OR
+        (pp.employee_cordinator = 1) OR
+        (pp.added_by = 1)
+    )
+    AND (pp.start_date >= '2007-04-24' AND pp.start_date <= '2007-04-24')
+    AND (pp.project_name ILIKE '%%' OR pp.descriptions ILIKE '%%' OR pp.task_type ILIKE '%%')
+LIMIT 15 OFFSET 0;

@@ -1,0 +1,4 @@
+CREATE SCHEMA test_schema;
+CREATE FUNCTION int_eq(int, int) RETURNS BOOL LANGUAGE SQL IMMUTABLE AS $$ SELECT $1 = $2; $$;
+CREATE OPERATOR = (leftarg = int, rightarg = int, procedure = int_eq);
+ALTER OPERATOR = (int, int) SET SCHEMA test_schema;

@@ -1,0 +1,40 @@
+WITH
+_xml(raw_xml) AS
+(
+SELECT
+    '<SystemConfiguration Model="Test01">
+    <Component Name="Test 001">
+     <Attribute Name="TestAttribute001">attribute element value
+    001</Attribute>
+     <Attribute Name="TestAttribute002">attribute element value
+    002</Attribute>
+     <!--  <Attribute Name="Test Comment 001">Testing comment
+    001</Attribute>-->
+     <!--  <Attribute Name="Test Comment 002">Testing comment
+    002</Attribute>-->
+     <!--  <Attribute Name="Test Comment 002">Testing comment
+    003</Attribute>-->
+     <Attribute Name="TestAttribute003">attribute element value
+    003</Attribute>
+    </Component>
+    </SystemConfiguration>'::xml
+),
+_components(name, attribute_xml, comment_xml) AS
+(
+SELECT
+    root_components.fqdd,
+    root_components.attribute_xml,
+    root_components.comments
+FROM
+    _xml,
+    XMLTABLE
+    (
+    '//SystemConfiguration/Component'
+    PASSING raw_xml
+    COLUMNS
+        fqdd text PATH '@Name',
+        attribute_xml xml PATH 'Attribute/self::node()',
+        comments xml PATH 'comment()'
+    ) AS root_components
+)
+SELECT * FROM _components;

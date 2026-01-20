@@ -1,0 +1,4 @@
+CREATE TABLE my_table (id INT);
+BEGIN;
+WITH my_lock AS (SELECT pg_advisory_xact_lock(1)) INSERT INTO my_table VALUES (1);
+COMMIT;

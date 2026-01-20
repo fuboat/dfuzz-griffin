@@ -1,0 +1,17 @@
+CREATE EXTENSION btree_gist;
+CREATE TABLE try_gist2 (id serial NOT NULL, port varchar(30), phone varchar(30), CONSTRAINT try_gist2_pkey PRIMARY KEY (id)) WITHOUT OIDS;
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '');
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '');
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '');
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '');
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '');
+INSERT INTO try_gist2 (port, phone) VALUES ('e1_', '123');
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '456');
+INSERT INTO try_gist2 (port, phone) VALUES ('e2_', '');
+select * from try_gist2 where port='e0_' and phone='';
+create index ix_try_gist2 on try_gist2 using gist ((port::text),(phone::text) );
+set enable_seqscan=off;
+select * from try_gist2 where port::text='e0_'::text and phone::text=''::text;
+drop index ix_try_gist2;
+create index ix_try_gist2 on try_gist2 using gist ((phone::text),(port::text) );
+select * from try_gist2 where port::text='e0_'::text and phone::text=''::text;

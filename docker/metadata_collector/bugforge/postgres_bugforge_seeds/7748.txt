@@ -1,0 +1,6 @@
+CREATE USER testuser WITH PASSWORD 'secret';
+COMMIT;
+CREATE DATABASE testdb OWNER testuser;
+CREATE TABLE foobar (id integer);
+DROP OWNED BY testuser;
+SELECT version();

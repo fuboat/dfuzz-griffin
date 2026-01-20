@@ -1,0 +1,5 @@
+create table testa ( id serial, test text[] default '{"test","test2"}'::text[] );
+insert into testa values (default);
+select jsonb_populate_record(null::testa , to_jsonb(testa)) FROM testa;
+update testa set test = null;
+select jsonb_populate_record(null::testa , to_jsonb(testa)) FROM testa;

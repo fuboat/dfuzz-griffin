@@ -1,0 +1,32 @@
+CREATE EXTENSION IF NOT EXISTS hstore;
+
+CREATE TABLE domains (
+    id serial PRIMARY KEY,
+    name hstore
+);
+
+CREATE TABLE services (
+    id serial PRIMARY KEY,
+    params hstore,
+    shortname text
+);
+
+CREATE INDEX idx_domains_name_key ON domains ((name->'name'));
+CREATE INDEX idx_services_params_name_key ON services ((params->'name'));
+CREATE INDEX idx_services_shortname ON services (shortname);
+
+INSERT INTO domains (name) VALUES
+    ('"name"=>"somedomain", "other_key"=>"value1"'::hstore),
+    ('"name"=>"anotherdomain", "other_key"=>"value2"'::hstore),
+    ('"name"=>"somedomain", "other_key"=>"value3"'::hstore),
+    ('"name"=>"testdomain", "other_key"=>"value4"'::hstore);
+
+INSERT INTO services (params, shortname) VALUES
+    ('"name"=>"somedomain", "type"=>"email"'::hstore, 'exchange_accepted_domain'),
+    ('"name"=>"otherdomain", "type"=>"web"'::hstore, 'web_service'),
+    ('"name"=>"somedomain", "type"=>"calendar"'::hstore, 'exchange_accepted_domain'),
+    ('"name"=>"testdomain", "type"=>"ftp"'::hstore, 'ftp_service');
+
+EXPLAIN SELECT * from domains where (name->'name') = ('"name"=>"somedomain"'::hstore->'name');
+EXPLAIN SELECT * from domains where (name->'name') = ('"name"=>"somedomain"'::text::hstore->'name');
+EXPLAIN SELECT es.params FROM services es JOIN domains dm ON (dm.name->'name') = (es.params::hstore)->'name' WHERE es.shortname = 'exchange_accepted_domain';

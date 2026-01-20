@@ -1,0 +1,14 @@
+CREATE TABLE foos (id INT, "user" INT, type SMALLINT);
+CREATE TABLE items (id INT, type SMALLINT);
+INSERT INTO foos SELECT i, 123, 2 FROM generate_series(1, 100000) i;
+INSERT INTO items SELECT i, (i % 2) + 1 FROM generate_series(1, 200000) i;
+ANALYZE foos;
+ANALYZE items;
+CREATE INDEX fooindex ON foos ("user", type);
+CREATE INDEX items_id_type ON items (id, type);
+CREATE INDEX items_id_type1 ON items (id) WHERE type = 1;
+EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS) SELECT COUNT(*) FROM foos f JOIN items i ON (i.id=f.id) WHERE f.user = 123 AND f.type=2::smallint AND i.type=1;
+DROP INDEX items_id_type;
+EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS) SELECT COUNT(*) FROM foos f JOIN items i ON (i.id=f.id) WHERE f.user = 123 AND f.type=2::smallint AND i.type=1;
+DROP TABLE foos;
+DROP TABLE items;

@@ -1,0 +1,16 @@
+CREATE TABLE target (key int primary key, val text);
+INSERT INTO target VALUES (1, 'setup1');
+CREATE TABLE pa_target (key integer, val text) PARTITION BY LIST (key);
+CREATE TABLE part1 (key integer, val text);
+CREATE TABLE part2 (val text, key integer);
+CREATE TABLE part3 (key integer, val text);
+ALTER TABLE pa_target ATTACH PARTITION part1 FOR VALUES IN (1,4);
+ALTER TABLE pa_target ATTACH PARTITION part2 FOR VALUES IN (2,5,6);
+ALTER TABLE pa_target ATTACH PARTITION part3 DEFAULT;
+INSERT INTO pa_target VALUES (1, 'initial');
+INSERT INTO pa_target VALUES (2, 'initial');
+BEGIN ISOLATION LEVEL READ COMMITTED;
+MERGE INTO target t USING (SELECT 1 as key, 'merge1' as val) s ON s.key = t.key WHEN NOT MATCHED THEN INSERT VALUES (s.key, s.val) WHEN MATCHED THEN UPDATE set key = t.key + 1, val = t.val || ' updated by ' || s.val;
+BEGIN ISOLATION LEVEL READ COMMITTED;
+EXPLAIN ANALYZE MERGE INTO target t USING (SELECT 1 as key, 'merge2a' as val) s ON s.key = t.key WHEN NOT MATCHED THEN INSERT VALUES (s.key, s.val) WHEN MATCHED THEN UPDATE set key = t.key + 1, val = t.val || ' updated by ' || s.val WHEN NOT MATCHED BY SOURCE THEN UPDATE set key = t.key + 1, val = t.val || ' source not matched by merge2a' RETURNING merge_action(), t.*;
+COMMIT;

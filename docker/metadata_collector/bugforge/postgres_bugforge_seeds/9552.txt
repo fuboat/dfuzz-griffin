@@ -1,0 +1,4 @@
+create table t11(id int primary key, info text);
+insert into t11 select generate_series(1,100000),'test';
+explain select * from t11 where id=1;
+explain select id from t11 where id=1;

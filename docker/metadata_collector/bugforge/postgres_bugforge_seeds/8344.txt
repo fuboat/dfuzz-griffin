@@ -1,0 +1,15 @@
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'plpythonu') THEN
+        CREATE EXTENSION plpythonu;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'plpython2u') THEN
+        CREATE EXTENSION plpython2u;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'plpython3u') THEN
+        CREATE EXTENSION plpython3u;
+    END IF;
+END $$;
+SELECT * FROM pg_catalog.pg_pltemplate;
+SELECT * FROM pg_available_extensions;
+SELECT * FROM pg_language;

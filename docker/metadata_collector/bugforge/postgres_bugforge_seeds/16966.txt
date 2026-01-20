@@ -1,0 +1,13 @@
+drop table if exists public.a;
+drop table if exists public.b;
+create table public.b (id bpchar(16) not null, constraint b_pk primary key (id));
+create table public.a (id varchar not null, constraint a_pk primary key (id));
+insert into a select (ones.n + 10*tens.n + 100*hundreds.n + 1000*thousands.n + 10000*ten_thousands.n + 100000*hundred_thousands.n)::varchar from (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) ones(n), (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) tens(n), (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) hundreds(n), (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) thousands(n), (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) ten_thousands(n), (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) hundred_thousands(n) order by 1;
+insert into b select (ones.n + 10*tens.n + 100*hundreds.n + 1000*thousands.n + 10000*ten_thousands.n + 100000*hundred_thousands.n)::varchar from (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) ones(n), (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) tens(n), (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) hundreds(n), (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) thousands(n), (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) ten_thousands(n), (values(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) hundred_thousands(n) order by 1;
+analyze a;
+analyze b;
+set enable_hashjoin = off;
+set enable_mergejoin = off;
+set enable_seqscan = off;
+explain analyze select * from a join b on a.id = b.id where a.id in ('109244', '721345', '8911');
+explain analyze select * from a join b on a.id = b.id where b.id in ('109244', '721345', '8911');

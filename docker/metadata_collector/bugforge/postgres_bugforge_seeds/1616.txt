@@ -1,0 +1,40 @@
+CREATE EXTENSION btree_gist;
+--drop table try_gist2;
+CREATE TABLE try_gist2
+(
+id serial NOT NULL,
+port varchar(30),
+phone varchar(30),
+phonen numeric,
+CONSTRAINT try_gist2_pkey PRIMARY KEY (id)
+)
+WITHOUT OIDS;
+
+-- Insert 5 rows matching the specific query condition for the bug reproduction
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '');
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '');
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '');
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '');
+INSERT INTO try_gist2 (port, phone) VALUES ('e0_', '');
+
+-- Insert additional data to make the table larger and more diverse
+INSERT INTO try_gist2 (port, phone)
+SELECT
+    'e' || (i % 5)::text || '_', -- e.g., e0_, e1_, e2_, e3_, e4_
+    CASE
+        WHEN i % 10 = 0 THEN '' -- some more empty phones
+        WHEN i % 10 = 1 THEN 'A' || (100 + i)::text -- starts with A
+        WHEN i % 10 = 2 THEN 'a' || (200 + i)::text -- starts with a
+        ELSE (3000000 + i)::text -- numeric phones
+    END
+FROM generate_series(1, 95) AS i; -- Total 100 rows (5 + 95)
+
+select * from try_gist2 where port='e0_' and phone='';
+create index ix_try_gist2 on try_gist2 using gist (
+(port::text),(phone::text) );
+set enable_seqscan=off;
+select * from try_gist2 where port::text='e0_'::text and
+phone::text=''::text;
+update try_gist2 set phonen=case when (phone='' or phone similar to '[aA]%')
+then 0 else phone::numeric end;
+create index ix_try_gist2_n on try_gist2 using gist ( (port::text),phonen );

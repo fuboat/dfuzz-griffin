@@ -1,0 +1,38 @@
+DROP TABLE IF EXISTS _t_new11;
+DROP SCHEMA IF EXISTS core CASCADE;
+
+CREATE SCHEMA core;
+
+CREATE TABLE _t_new11 (
+    patient_snv_id INT PRIMARY KEY,
+    data_col TEXT
+);
+
+CREATE TABLE core.patient_snv (
+    patient_snv_id INT,
+    snv_id INT PRIMARY KEY,
+    other_data_col DATE
+);
+
+INSERT INTO _t_new11 (patient_snv_id, data_col)
+SELECT i, 'data_' || i
+FROM generate_series(1, 100000) AS i;
+
+INSERT INTO core.patient_snv (patient_snv_id, snv_id, other_data_col)
+SELECT i, i * 10, '2023-01-01'::DATE + (i % 365 || ' days')::INTERVAL
+FROM generate_series(50000, 150000) AS i;
+
+CREATE INDEX idx_core_patient_snv_patient_snv_id ON core.patient_snv (patient_snv_id);
+
+ANALYZE _t_new11;
+ANALYZE core.patient_snv;
+
+EXPLAIN (ANALYZE, VERBOSE, BUFFERS)
+SELECT tn.patient_snv_id, ps.snv_id
+FROM _t_new11 tn, core.patient_snv ps
+WHERE tn.patient_snv_id + 0 = ps.patient_snv_id;
+
+EXPLAIN (ANALYZE, VERBOSE, BUFFERS)
+SELECT tn.patient_snv_id, ps.snv_id
+FROM _t_new11 tn, core.patient_snv ps
+WHERE tn.patient_snv_id = ps.patient_snv_id;

@@ -1,0 +1,8 @@
+CREATE TABLE My_Table ( Item1 int, Item2 text );
+CREATE FUNCTION My_Table_Check() RETURNS trigger AS $My_Table_Check$ BEGIN RAISE NOTICE 'TG_NAME=%, TG WHEN=%', TG_NAME, TG_WHEN; RETURN NEW; END; $My_Table_Check$ LANGUAGE 'plpgsql';
+CREATE TRIGGER My_Table_Check_Trigger BEFORE INSERT ON My_Table FOR EACH ROW EXECUTE FUNCTION My_Table_Check();
+INSERT INTO My_Table VALUES (1234, 'Some random text');
+INSERT INTO My_Table VALUES (5678, 'The Quick Brown');
+DROP TRIGGER My_Table_Check_Trigger ON My_Table;
+DROP FUNCTION My_Table_Check();
+DROP TABLE My_Table;

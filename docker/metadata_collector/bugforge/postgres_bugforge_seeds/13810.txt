@@ -1,0 +1,9 @@
+CREATE FUNCTION test_cursor_to_xml() RETURNS xml AS $$
+DECLARE
+curs CURSOR FOR SELECT generate_series(1, 5);
+BEGIN
+OPEN curs;
+RETURN cursor_to_xml(curs, 10, TRUE, FALSE, '');
+END;
+$$ LANGUAGE plpgsql;
+SELECT test_cursor_to_xml();

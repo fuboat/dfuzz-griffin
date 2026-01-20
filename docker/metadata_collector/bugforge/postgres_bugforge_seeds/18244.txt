@@ -1,0 +1,15 @@
+CREATE TABLE t1 (c1 int);
+INSERT INTO t1 VALUES (1);
+CREATE INDEX ON t1 (hash_record(t1));
+ALTER TABLE t1 ADD COLUMN yo int DEFAULT -1;
+CREATE TABLE t_n (c1 int, c2 int);
+INSERT INTO t_n VALUES (1, 2);
+CREATE INDEX t_n_hash_record_idx ON t_n (hash_record(t_n.*));
+ALTER TABLE t_n DROP COLUMN c2;
+SELECT * FROM t_n WHERE hash_record(t_n) = hash_record(row(1));
+DROP TABLE IF EXISTS t_n;
+CREATE TABLE t_n (c4 int);
+INSERT INTO t_n VALUES (1), (2), (3);
+CREATE UNIQUE INDEX t_n_hash_record_idx_unique ON t_n (hash_record(t_n.*));
+ALTER TABLE t_n ADD COLUMN c5 int DEFAULT 0;
+REINDEX INDEX t_n_hash_record_idx_unique;

@@ -1,0 +1,52 @@
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS customer;
+
+CREATE TABLE customer (
+    c_custkey INTEGER PRIMARY KEY
+);
+
+CREATE TABLE orders (
+    o_orderkey INTEGER PRIMARY KEY,
+    o_custkey INTEGER,
+    o_comment TEXT
+);
+
+INSERT INTO customer (c_custkey) VALUES
+(1), (2), (3), (4), (5), (6), (7), (8), (9), (10);
+
+INSERT INTO orders (o_orderkey, o_custkey, o_comment) VALUES
+(101, 1, 'regular order comment'),
+(102, 1, 'special requests for customer 1'),
+(103, 2, 'another regular order'),
+(104, 3, 'special requests for customer 3'),
+(105, 5, 'just a comment'),
+(106, 6, 'order with no special requests'),
+(107, 7, 'another order'),
+(108, 8, 'special requests here'),
+(109, 9, 'standard order');
+
+-- To potentially trigger hash join issues, ensure some customers have no matching orders
+-- or only matching orders that are filtered out by the 'not like' clause.
+-- Customer 4 has no orders.
+-- Customer 10 has no orders.
+
+select
+c_count,
+count(*) as custdist
+from
+(
+select
+c_custkey,
+count(o_orderkey)
+from
+customer left outer join orders on
+c_custkey = o_custkey
+and o_comment not like '%special%requests'
+group by
+c_custkey
+) as c_orders (c_custkey, c_count)
+group by
+c_count
+order by
+custdist desc,
+c_count desc;

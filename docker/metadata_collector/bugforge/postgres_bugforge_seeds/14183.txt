@@ -1,0 +1,22 @@
+CREATE OR REPLACE FUNCTION int4ne_custom(int4, int4) RETURNS boolean AS $$
+    SELECT $1 <> $2;
+$$ LANGUAGE SQL IMMUTABLE;
+
+CREATE OPERATOR !! (
+    PROCEDURE = int4ne_custom,
+    LEFTARG = int4,
+    RIGHTARG = int4,
+    COMMUTATOR = !!
+);
+
+CREATE OPERATOR @@ (
+    PROCEDURE = int4eq,
+    LEFTARG = int4,
+    RIGHTARG = int4,
+    COMMUTATOR = @@,
+    NEGATOR = !!,
+    RESTRICT = eqsel,
+    JOIN = eqjoinsel,
+    HASHES,
+    MERGES
+);

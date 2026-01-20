@@ -1,0 +1,7 @@
+create table x (user varchar);
+create table y (x varchar);
+create view z as select x as user from y;
+\d z
+insert into y values ('zz');
+select user from z;
+select "user" from z;

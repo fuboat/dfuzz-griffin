@@ -1,0 +1,14 @@
+CREATE SCHEMA service;
+CREATE TABLE service.user (
+    user_id SERIAL PRIMARY KEY,
+    score INT,
+    rate INT
+);
+CREATE SEQUENCE service.rate_seq;
+INSERT INTO service.user (score) VALUES (10), (20), (5), (15);
+
+BEGIN;
+ALTER SEQUENCE service.rate_seq RESTART 1;
+UPDATE service.user u SET rate = sr.rate FROM ( SELECT user_id, nextval('service.rate_seq') as rate FROM ( SELECT user_id, score FROM service.user ORDER BY score DESC ) a ) sr WHERE u.user_id = sr.user_id;
+END;
+UPDATE service.user SET score=score+1;

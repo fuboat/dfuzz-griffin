@@ -1,0 +1,8 @@
+CREATE EXTENSION IF NOT EXISTS pageinspect;
+CREATE TABLE my_test_table (id SERIAL PRIMARY KEY, value TEXT);
+INSERT INTO my_test_table (value) SELECT 'some_long_value_' || generate_series(1, 2000000)::text;
+VACUUM ANALYZE my_test_table;
+SELECT * FROM bt_metap('my_test_table_pkey'::regclass);
+SELECT * FROM pgstatindex('my_test_table_pkey'::regclass);
+DROP TABLE my_test_table;
+DROP EXTENSION pageinspect;

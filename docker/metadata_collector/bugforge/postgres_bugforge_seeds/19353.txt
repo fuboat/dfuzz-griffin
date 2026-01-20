@@ -1,0 +1,6 @@
+create table items (id varchar(255) primary key, brands varchar array, markets varchar array);
+insert into items values ('Item1', '{Brand A,Brand B}', '{Market A}');
+insert into items values ('Item2', '{Brand B}', '{Market B,Market A}');
+insert into items values ('Item3', '{Brand A,Brand C}', '{Market B}');
+SELECT brands, markets, count(distinct id) count FROM items GROUP BY GROUPING SETS (brands, markets, ()) ORDER BY brands asc, markets asc;
+SELECT brands, unnest(markets) as market, count(distinct id) count FROM items GROUP BY GROUPING SETS (brands, market, ()) ORDER BY brands asc, market asc;

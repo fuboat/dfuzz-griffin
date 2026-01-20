@@ -1,0 +1,7 @@
+SET plan_cache_mode = force_generic_plan;
+CREATE TABLE t3(c0 TEXT);
+INSERT INTO t3(c0) VALUES('');
+PREPARE prepare_query (text, int4range, int4range) AS UPDATE t3 SET c0=$1 WHERE (((t3.c0) IN (t3.c0))OR(((t3.c0)) BETWEEN (((t3.c0)||((($2)-($3))))) AND (t3.c0)));
+EXECUTE prepare_query('', '[-993693027,1525305818]'::int4range, '[-168306621,-163656947)'::int4range);
+DEALLOCATE prepare_query;
+UPDATE t3 SET c0=''::text WHERE (((t3.c0) IN (t3.c0))OR(((t3.c0 )) BETWEEN (((t3.c0)||((('[-993693027,1525305818]'::int4range)-('[1600000000,1700000000)'::int4range))))) AND (t3.c0)));

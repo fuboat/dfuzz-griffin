@@ -1,0 +1,22 @@
+CREATE EXTENSION intarray;
+CREATE EXTENSION btree_gist;
+CREATE TABLE test (team_id integer, user_ids integer[]);
+DO $$
+DECLARE
+    i int := 0;
+    team int;
+    users int[];
+BEGIN
+    WHILE i < 4000 LOOP
+        team := (i % 100) + 1; -- team_id from 1 to 100
+        IF (i % 2) = 0 THEN
+            users := array[i + 1];
+        ELSE
+            users := array[i + 1, i + 2];
+        END IF;
+        INSERT INTO test (team_id, user_ids) VALUES (team, users);
+        i := i + 1;
+    END LOOP;
+END $$;
+ALTER TABLE test ADD CONSTRAINT unique_user_parties_on_team EXCLUDE USING gist (team_id WITH =, user_ids WITH &&);
+INSERT INTO test VALUES (10, array[1,2]);

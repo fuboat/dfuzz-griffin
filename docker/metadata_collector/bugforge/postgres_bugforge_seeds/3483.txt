@@ -1,0 +1,6 @@
+create temporary table tmp_foo( col1 int, col2 text ) on commit preserve rows;
+insert into tmp_foo select s.a, repeat('Testing', 5000) from generate_series(1,100) as s(a);
+drop table tmp_foo;
+create table foo( col1 int, col2 text );
+insert into foo select s.a, repeat('Testing',2000) from generate_series(1,100000) as s(a);
+select count(*) from foo;

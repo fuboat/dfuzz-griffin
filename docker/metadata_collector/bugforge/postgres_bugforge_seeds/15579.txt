@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS t;
+SET public.some_setting = 'default_value';
+CREATE TABLE t (x INT);
+ALTER TABLE t ADD COLUMN c VARCHAR(50) DEFAULT current_setting('public.some_setting');

@@ -1,0 +1,8 @@
+BEGIN;
+create extension pageinspect;
+create table test as select generate_series(1,1e4) as id;
+create index test_id_idx on test(id);
+COMMIT;
+reindex index concurrently test_id_idx;
+insert into test values (0);
+SELECT * FROM bt_metap('test_id_idx_ccnew');

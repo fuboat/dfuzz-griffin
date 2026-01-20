@@ -1,0 +1,6 @@
+CREATE TABLE gpx_files ( gpx_id bigint PRIMARY KEY );
+CREATE TABLE gps_points ( gpx_id bigint NOT NULL, capture_time timestamp NOT NULL, position point NOT NULL, altitude float, CONSTRAINT pk__gps_points PRIMARY KEY (gpx_id, capture_time), CONSTRAINT fk__gps_points__gpx_id FOREIGN KEY (gpx_id) REFERENCES gpx_files(gpx_id) );
+CREATE INDEX i__gps_points__position ON gps_points USING gist (box(position,position) box_ops);
+CREATE INDEX i__gps_points__position ON gps_points USING gist (position point_ops);
+select * from gps_points where position @ box '((5.6850162,45.278199),(5.7145111,45.307693))';
+select * from gps_points where box(position,position) @ box '((5.6850162,45.278199),(5.7145111,45.307693))';

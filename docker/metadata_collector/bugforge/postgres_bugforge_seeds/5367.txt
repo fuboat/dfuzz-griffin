@@ -1,0 +1,15 @@
+CREATE TEMP TABLE test (id integer) ON COMMIT DELETE ROWS;
+SELECT relid,schemaname,relname,seq_scan,seq_tup_read,n_tup_ins,n_tup_upd,n_tup_del,n_live_tup,n_dead_tup from pg_stat_all_tables where relname='test';
+begin;
+INSERT INTO test select 1 from generate_series(1,1000000);
+commit;
+SELECT relid,schemaname,relname,seq_scan,seq_tup_read,n_tup_ins,n_tup_upd,n_tup_del,n_live_tup,n_dead_tup from pg_stat_all_tables where relname='test';
+begin;
+INSERT INTO test select 1 from generate_series(1,1000000);
+commit;
+SELECT relid,schemaname,relname,seq_scan,seq_tup_read,n_tup_ins,n_tup_upd,n_tup_del,n_live_tup,n_dead_tup from pg_stat_all_tables where relname='test';
+begin;
+INSERT INTO test select 1 from generate_series(1,1000000);
+ANALYZE test;
+commit;
+SELECT * from pg_stats where tablename='test';

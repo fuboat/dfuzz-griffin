@@ -1,0 +1,4 @@
+create table test (a varchar);
+alter table test add constraint test_ck check ( a in ('a','b'));
+alter table test add constraint test_ck_2 check ( a = ANY (ARRAY['a'::character varying, 'b'::character varying] ));
+alter table test add constraint test_ck_3 check ( a = ANY (ARRAY['a'::text, 'b'] ));

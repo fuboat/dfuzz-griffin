@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS old_log;
+DROP TABLE IF EXISTS log;
+CREATE TABLE log (port integer, session character(32), account text, slot text, comment text NOT NULL, time timestamp without time zone DEFAULT ('now'::text)::timestamp(6) with time zone, extra text, addr text);
+CREATE TABLE old_log (port integer, session character(32), account text, slot text, comment text NOT NULL, time timestamp without time zone DEFAULT ('now'::text)::timestamp(6) with time zone, extra text, addr text);
+INSERT INTO log (port, session, account, slot, comment, time, extra, addr) VALUES (123, 'session1', 'acc1', 'slot1', 'comment1', '2009-12-01', 'extra1', 'addr1');
+INSERT INTO log (port, session, account, slot, comment, time, extra, addr) VALUES (456, 'session2', 'acc2', 'slot2', 'comment2', '2010-01-15', 'extra2', 'addr2');
+INSERT INTO log (port, session, account, slot, comment, time, extra, addr) VALUES (789, 'session3', 'acc3', 'slot3', 'comment3', '2010-03-01', 'extra3', 'addr3');
+INSERT INTO old_log SELECT * FROM log WHERE time < '2010-02-01';

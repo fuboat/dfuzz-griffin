@@ -1,0 +1,18 @@
+CREATE EXTENSION ltree;
+CREATE TABLE comment (path ltree);
+CREATE INDEX ON comment USING gist (path);
+DO $$
+DECLARE
+    i int := 1;
+    p text := '0';
+BEGIN
+    WHILE i < 1000 LOOP
+        -- Make path elements longer to increase memory pressure,
+        -- potentially triggering OOM or a more severe memory-related crash
+        -- if stack depth limit is a protective measure.
+        p := p || '.' || repeat('x', 50) || i::text;
+        i := i + 1;
+        INSERT INTO comment (path) VALUES (p::ltree);
+    END LOOP;
+END
+$$;

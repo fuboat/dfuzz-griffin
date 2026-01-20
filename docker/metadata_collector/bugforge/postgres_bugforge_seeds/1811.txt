@@ -1,0 +1,9 @@
+CREATE TABLE uniquewords_ (
+    word_ TEXT
+);
+
+INSERT INTO uniquewords_ (word_) VALUES ('apple');
+INSERT INTO uniquewords_ (word_) VALUES ('Apple');
+
+CREATE UNIQUE INDEX ix_uniquewords_word ON uniquewords_ USING btree (lower(word_));
+SELECT word_, Count(*) FROM uniquewords_ GROUP BY word_ HAVING Count(*) > 1;

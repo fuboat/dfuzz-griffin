@@ -1,0 +1,6 @@
+CREATE TABLE test_array (my_array BIGINT[]);
+INSERT INTO test_array (my_array) VALUES ('[40:41]={40,41}');
+UPDATE test_array SET my_array[1:2]='{1,2}';
+SELECT * FROM test_array;
+UPDATE test_array SET my_array[1:2]='{1,2}';
+SELECT * FROM test_array;

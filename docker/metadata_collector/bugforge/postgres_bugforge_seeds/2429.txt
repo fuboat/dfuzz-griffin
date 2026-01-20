@@ -1,0 +1,8 @@
+CREATE SCHEMA IF NOT EXISTS schema1;
+CREATE SCHEMA IF NOT EXISTS schema2;
+CREATE TABLE schema1.mytable (id int);
+CREATE TABLE schema2.mytable (id int);
+EXPLAIN SELECT * FROM schema1.mytable, schema2.mytable WHERE 1=0;
+EXPLAIN SELECT * FROM schema1.mytable AS mt1, schema2.mytable AS mt2 WHERE 1=0;
+DROP SCHEMA schema1 CASCADE;
+DROP SCHEMA schema2 CASCADE;

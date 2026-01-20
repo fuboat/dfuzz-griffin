@@ -1,0 +1,38 @@
+CREATE TABLE tariffsnames (id_tariff int4 PRIMARY KEY);
+INSERT INTO tariffsnames (id_tariff) VALUES (41);
+CREATE TABLE billingplans_freetalktime
+(
+plan_id int4 NOT NULL,
+tariff_id int4 NOT NULL,
+seconds int4 NOT NULL,
+accumulate int2 NOT NULL,
+period interval NOT NULL,
+description varchar(255),
+id serial NOT NULL
+);
+CREATE TABLE tariffs
+(
+id_tariffs_key serial NOT NULL,
+id_tariff int4 NOT NULL,
+prefix char(20) NOT NULL,
+description char(30) NOT NULL,
+voice_rate numeric(8,4) NOT NULL,
+from_day int2 NOT NULL,
+to_day int2 NOT NULL,
+from_hour int2,
+to_hour int2 NOT NULL,
+CONSTRAINT pk_tariffs PRIMARY KEY (id_tariffs_key),
+CONSTRAINT fk_tariffs_id_tariff FOREIGN KEY (id_tariff)
+REFERENCES tariffsnames (id_tariff) MATCH SIMPLE
+ON UPDATE CASCADE ON DELETE CASCADE
+);
+insert into billingplans_freetalktime values (5,41,12,0,'7 days','za proba',3);
+insert into tariffs values (1, 41, '359', 'descr', 12.3, 0, 6, 0, 23);
+select
+billingplans_freetalktime.id, billingplans_freetalktime.seconds,
+billingplans_freetalktime.accumulate, billingplans_freetalktime.period
+from (billingplans_freetalktime inner join tariffs
+on billingplans_freetalktime.tariff_id = tariffs.id_tariff)
+where billingplans_freetalktime.plan_id = 5
+and '3597' like tariffs.prefix||'%'
+order by length(tariffs.prefix) desc;

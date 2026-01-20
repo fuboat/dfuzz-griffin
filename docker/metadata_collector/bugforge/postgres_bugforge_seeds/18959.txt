@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS parent_table CASCADE;
+CREATE TABLE parent_table (id INT, jsondata JSONB) PARTITION BY RANGE (id);
+CREATE TABLE parent_table_p1 PARTITION OF parent_table FOR VALUES FROM (0) TO (100);
+CREATE INDEX IF NOT EXISTS idx_expr1 ON parent_table (((jsondata -> 'a' -> 'b')));
+CREATE INDEX IF NOT EXISTS idx_expr2 ON parent_table (((jsondata -> 'x' -> 'y')));

@@ -1,0 +1,19 @@
+DROP TABLE IF EXISTS orders;
+
+CREATE TABLE orders (
+    o_orderstatus VARCHAR(100),
+    o_clerk VARCHAR(100),
+    o_comment VARCHAR(255)
+);
+
+INSERT INTO orders (o_orderstatus, o_clerk, o_comment) VALUES
+('F_PENDING', 'Clerk#000000001', 'initial comment'),
+('P_COMPLETE', 'Clerk#000000002', 'another comment'),
+('F_SHIPPED', 'Clerk#000000003', 'shipping details'),
+('P_PENDING', 'Clerk#000000004', 'awaiting processing'),
+('F_PENDING', 'Clerk#000000001', 'duplicate initial comment'),
+('X_CANCELLED', 'Clerk#000000005', 'order cancelled'),
+('F_DELIVERED', 'Clerk#000000006', 'final delivery');
+
+SELECT "o_orderstatus", "o_clerk", "o_comment" FROM "orders" WHERE "o_orderstatus" LIKE '%' || 'F' UNION SELECT "o_orderstatus", "o_clerk", "o_comment" FROM "orders";
+SELECT "o_orderstatus", "o_clerk", "o_comment" FROM (SELECT "o_orderstatus", "o_clerk", "o_comment" FROM "orders" WHERE "o_orderstatus" LIKE '%' || 'F' UNION ALL SELECT "o_orderstatus", "o_clerk", "o_comment" FROM "orders") AS "t6" GROUP BY "o_orderstatus", "o_clerk", "o_comment";

@@ -1,0 +1,9 @@
+CREATE TABLE onek (unique1 int);
+CREATE TABLE inhpar (f1 int, f2 text[]);
+CREATE TABLE int4_tbl (f1 int);
+
+INSERT INTO onek (unique1) VALUES (1), (2), (3);
+INSERT INTO inhpar (f1, f2) VALUES (1, ARRAY['a', 'b']), (2, ARRAY['c', 'd']), (4, ARRAY['e', 'f']);
+INSERT INTO int4_tbl (f1) VALUES (10);
+
+EXPLAIN (VERBOSE, COSTS OFF) UPDATE inhpar SET (f1, f2[1]) = (SELECT 1, '1' FROM int4_tbl LIMIT 1) FROM onek p2 WHERE inhpar.f1 = p2.unique1;

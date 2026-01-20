@@ -1,0 +1,8 @@
+CREATE OR REPLACE FUNCTION f_imutable(OUT a int, out b int) AS $$
+BEGIN
+a := 1;
+b := 2;
+RAISE NOTICE 'call function f_imutable';
+END;
+$$ LANGUAGE plpgsql IMMUTABLE;
+SELECT (x.y).a, (x.y).b FROM generate_series(1,1), LATERAL (SELECT f_imutable()) AS x(y);

@@ -1,0 +1,52 @@
+DROP TABLE IF EXISTS comm_values;
+DROP TABLE IF EXISTS comm_flds;
+DROP TABLE IF EXISTS comm;
+DROP TABLE IF EXISTS evs;
+
+CREATE TABLE evs (
+    ev_id BIGINT PRIMARY KEY,
+    org_uuid UUID NOT NULL
+);
+
+CREATE TABLE comm (
+    comm_id BIGINT PRIMARY KEY,
+    comm_ev_id BIGINT NOT NULL REFERENCES evs(ev_id)
+);
+
+CREATE TABLE comm_flds (
+    comm_fld_id BIGINT PRIMARY KEY,
+    comm_id BIGINT NOT NULL REFERENCES comm(comm_id),
+    name TEXT NOT NULL
+);
+
+CREATE TABLE comm_values (
+    comm_value_id BIGSERIAL PRIMARY KEY,
+    comm_fld_id BIGINT NOT NULL REFERENCES comm_flds(comm_fld_id),
+    value TEXT NOT NULL,
+    position INTEGER NOT NULL
+);
+
+CREATE INDEX idx_comm_values1 ON comm_values (comm_fld_id);
+
+INSERT INTO evs (ev_id, org_uuid) VALUES
+(296115655, '9179fd37-1322-4957-8a99-7e2056388b4f'),
+(1, '00000000-0000-0000-0000-000000000000');
+
+INSERT INTO comm (comm_id, comm_ev_id) VALUES
+(101, 296115655),
+(102, 1);
+
+INSERT INTO comm_flds (comm_fld_id, comm_id, name) VALUES
+(201, 101, 'FieldA'),
+(202, 101, 'FieldB'),
+(203, 102, 'FieldC');
+
+INSERT INTO comm_values (comm_fld_id, value, position) VALUES
+(201, 'ValueA1', 1),
+(201, 'ValueA2', 2),
+(202, 'ValueB1', 1),
+(203, 'ValueC1', 1);
+
+SELECT cf.name AS field_name,cv.value AS field_value, cv.position AS POSITION FROM evs e JOIN comm c ON c.comm_ev_id = e.ev_id JOIN comm_flds cf ON cf.comm_id = c.comm_id JOIN comm_values cv ON cv.comm_fld_id = cf.comm_fld_id WHERE e.ev_id = 296115655 AND e.org_uuid = '9179fd37-1322-4957-8a99-7e2056388b4f';
+SELECT now(),schemaname, relname, last_analyze, last_autoanalyze FROM pg_stat_all_tables WHERE relname = 'comm_values';
+SELECT pg_size_pretty(pg_relation_size('idx_comm_values1'));

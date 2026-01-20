@@ -1,0 +1,6 @@
+create table test (i int primary key not null);
+create table test_ref (i int references test(i) on delete cascade);
+delete from test;
+insert into test values (1);
+insert into test_ref values (1);
+select * from test_ref;

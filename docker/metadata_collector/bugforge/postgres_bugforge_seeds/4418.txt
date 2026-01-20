@@ -1,0 +1,6 @@
+DO $$ BEGIN FOR i IN 1..200 LOOP EXECUTE format('CREATE TABLE a_%s (key INT8 PRIMARY KEY, dtstart INT8, CHECK(dtstart >= %s AND dtstart < %s))', i, i*1000, (i+1)*1000); END LOOP; END $$;
+DO $$ DECLARE sql TEXT := 'CREATE VIEW EventView AS '; BEGIN FOR i IN 1..200 LOOP sql := sql || 'SELECT * FROM a_' || i; IF i < 200 THEN sql := sql || ' UNION ALL '; END IF; END LOOP; EXECUTE sql; END $$;
+DO $$ BEGIN FOR i IN 1..200 LOOP EXECUTE format('CREATE TABLE b_%s (entryId INT8 PRIMARY KEY, dtstart INT8, annotation TEXT, CHECK(dtstart >= %s AND dtstart < %s))', i, i*1000, (i+1)*1000); END LOOP; END $$;
+DO $$ DECLARE sql TEXT := 'CREATE VIEW AnnotationView AS '; BEGIN FOR i IN 1..200 LOOP sql := sql || 'SELECT * FROM b_' || i; IF i < 200 THEN sql := sql || ' UNION ALL '; END IF; END LOOP; EXECUTE sql; END $$;
+SET constraint_exclusion = on;
+EXPLAIN SELECT e.*, a.annotation FROM EventView e, AnnotationView a WHERE e.dtstart BETWEEN 429496729600000 AND 444958611865600 AND a.dtstart BETWEEN 429496729600000 AND 444958611865600 AND a.dtstart = e.dtstart AND a.entryId = e.key;

@@ -1,0 +1,4 @@
+CREATE TABLE history (num INT);
+INSERT INTO history VALUES (1), (2), (3), (4), (5);
+COPY (SELECT * FROM history) TO STDOUT;
+COPY (SELECT * FROM history) TO '/tmp/foo.txt';

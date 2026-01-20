@@ -1,0 +1,15 @@
+DROP FUNCTION IF EXISTS get_user_and_role_plpgsql();
+DROP VIEW IF EXISTS benutzer_mit_rolle_vw;
+DROP TABLE IF EXISTS rollenhistorie;
+DROP TABLE IF EXISTS benutzer_ohne_alles_vw;
+CREATE TABLE benutzer_ohne_alles_vw ( pnr integer NOT NULL PRIMARY KEY, vorname character varying, nachname character varying, nutzerkennung character varying, passwort character varying, plz character varying, ort character varying, strasse character varying, hausnummer character varying, telefon_dienst character varying, email character varying, anzahl_tage_erinnerung integer, gebietsschutz boolean );
+CREATE TABLE rollenhistorie ( pnr integer NOT NULL, rolle character varying NOT NULL, seit timestamp without time zone NOT NULL, bis timestamp without time zone, CONSTRAINT rollenhistorie_pkey PRIMARY KEY (pnr, seit) );
+INSERT INTO benutzer_ohne_alles_vw (pnr, vorname) VALUES (1, 'TestUser1');
+INSERT INTO benutzer_ohne_alles_vw (pnr, vorname) VALUES (2, 'TestUser2');
+INSERT INTO rollenhistorie (pnr, rolle, seit, bis) VALUES (1, 'Admin', '2023-01-01 00:00:00', NULL);
+INSERT INTO rollenhistorie (pnr, rolle, seit, bis) VALUES (1, 'Editor', '2022-01-01 00:00:00', '2022-12-31 23:59:59');
+INSERT INTO rollenhistorie (pnr, rolle, seit, bis) VALUES (2, 'Viewer', '2023-01-01 00:00:00', NULL);
+CREATE OR REPLACE VIEW benutzer_mit_rolle_vw AS SELECT benutzer_ohne_alles_vw.pnr, benutzer_ohne_alles_vw.vorname, benutzer_ohne_alles_vw.nachname, benutzer_ohne_alles_vw.nutzerkennung, benutzer_ohne_alles_vw.passwort, benutzer_ohne_alles_vw.plz, benutzer_ohne_alles_vw.ort, benutzer_ohne_alles_vw.strasse, benutzer_ohne_alles_vw.hausnummer, benutzer_ohne_alles_vw.telefon_dienst, benutzer_ohne_alles_vw.email, benutzer_ohne_alles_vw.anzahl_tage_erinnerung, benutzer_ohne_alles_vw.gebietsschutz, rollenhistorie.rolle, rollenhistorie.seit, rollenhistorie.bis FROM benutzer_ohne_alles_vw NATURAL JOIN rollenhistorie WHERE rollenhistorie.bis IS NULL;
+CREATE OR REPLACE FUNCTION get_user_and_role_plpgsql() RETURNS SETOF benutzer_mit_rolle_vw AS $BODY$ DECLARE rec RECORD; BEGIN FOR rec IN Select * from benutzer_mit_rolle_vw LOOP RETURN NEXT rec; END LOOP; END;$BODY$ LANGUAGE 'plpgsql' VOLATILE;
+SELECT '--- EXPECTED BEHAVIOR (Direct View Query) ---'; SELECT pnr, rolle, bis FROM benutzer_mit_rolle_vw;
+SELECT '--- POTENTIALLY BUGGY BEHAVIOR (Function Query) ---'; SELECT pnr, rolle, bis FROM get_user_and_role_plpgsql();

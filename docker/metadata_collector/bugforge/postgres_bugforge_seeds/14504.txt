@@ -1,0 +1,12 @@
+CREATE TABLE test_tz_bug (id integer PRIMARY KEY, time_stamp timestamptz NOT NULL DEFAULT clock_timestamp());
+CREATE VIEW test_tz_bug_view AS SELECT x.id, x.time_stamp, x.time_stamp AT TIME ZONE 'UTC' AS time_stamp_at_utc FROM test_tz_bug AS x;
+WITH RECURSIVE src(id) AS (SELECT 1 UNION SELECT s.id+1 FROM src AS s WHERE s.id < 10000) INSERT INTO test_tz_bug(id) SELECT x.id FROM src AS x;
+SELECT * FROM test_tz_bug_view WHERE id = 5555;
+SELECT * FROM test_tz_bug_view WHERE time_stamp = '2017-01-18 17:25:41.459922+03';
+SELECT * FROM test_tz_bug_view WHERE time_stamp_at_utc = '2017-01-18 14:25:41.459922';
+CREATE INDEX test_tz_bug_time_stamp_idx ON test_tz_bug USING btree (time_stamp);
+ANALYZE test_tz_bug;
+SELECT * FROM test_tz_bug_view WHERE time_stamp_at_utc = '2017-01-18 14:25:41.459922';
+EXPLAIN ANALYZE SELECT * FROM test_tz_bug_view WHERE time_stamp_at_utc = '2017-01-18 14:25:41.459922';
+SELECT * FROM test_tz_bug_view WHERE (time_stamp_at_utc + '1s'::interval) = ('2017-01-18 14:25:41.459922'::timestamp + '1s'::interval);
+EXPLAIN ANALYZE SELECT * FROM test_tz_bug_view WHERE (time_stamp_at_utc + '1s'::interval) = ('2017-01-18 14:25:41.459922'::timestamp + '1s'::interval);

@@ -1,0 +1,5 @@
+CREATE TABLE t(c INT);
+INSERT INTO t VALUES (1);
+SELECT sub.c FROM (SELECT json_array(3, 2, t.c) AS c FROM t) AS sub RIGHT JOIN t ON FALSE;
+SELECT sub.c FROM (SELECT json_array(3, 2, t.c) AS c FROM t) AS sub;
+SELECT sub.c FROM (SELECT json_array(3, 2, 1) AS c FROM t) AS sub RIGHT JOIN t ON FALSE;

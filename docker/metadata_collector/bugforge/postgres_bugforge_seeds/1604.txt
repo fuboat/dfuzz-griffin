@@ -1,0 +1,20 @@
+CREATE TYPE SocketAddress AS(
+addr    INET,
+port    INT
+);
+CREATE TABLE BugTable(
+intValue        int     NOT NULL,
+clientAddr      SocketAddress   NOT NULL
+);
+CREATE FUNCTION BugTable_setClientAddr()
+RETURNS TRIGGER AS $$
+BEGIN
+NEW.clientAddr := (INET_CLIENT_ADDR(),INET_CLIENT_PORT());
+RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+CREATE TRIGGER BugTable_onInsert_setClientAddr
+BEFORE INSERT
+ON BugTable
+FOR EACH ROW EXECUTE PROCEDURE BugTable_setClientAddr();
+INSERT INTO BugTable(intValue) VALUES(0);

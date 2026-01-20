@@ -1,0 +1,9 @@
+CREATE TABLE datetimetest_log (id serial PRIMARY KEY UNIQUE NOT NULL, datetime timestamptz(0) NOT NULL DEFAULT NOW(), comment text NOT NULL);
+INSERT INTO datetimetest_log (id, datetime, comment) VALUES (1, '2016-04-11 09:51:35+12', 'Test #1');
+INSERT INTO datetimetest_log (id, datetime, comment) VALUES (2, '2016-04-11 09:51:37+12', 'Test #2');
+SELECT * FROM datetimetest_log;
+SELECT datetime AT TIME ZONE INTERVAL '+12:00' FROM datetimetest_log;
+SELECT datetime AT TIME ZONE '+12' FROM datetimetest_log;
+SELECT datetime AT TIME ZONE INTERVAL '-12:00' FROM datetimetest_log;
+SELECT datetime AT TIME ZONE '-12' FROM datetimetest_log;
+SELECT datetime AT TIME ZONE 'NZT' FROM datetimetest_log;

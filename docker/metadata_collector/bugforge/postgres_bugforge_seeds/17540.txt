@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS relation_tuple_transaction;
+CREATE TABLE relation_tuple_transaction (id INT, timestamp TIMESTAMP);
+INSERT INTO relation_tuple_transaction (id, timestamp)
+SELECT generate_series(1, 999900), '2020-01-01'::timestamp + (random() * 365 * INTERVAL '1 day');
+INSERT INTO relation_tuple_transaction (id, timestamp)
+SELECT generate_series(1, 100) + 999900, NOW() - (random() * 10 * INTERVAL '1 day');
+CREATE INDEX ON relation_tuple_transaction (timestamp);
+ANALYZE relation_tuple_transaction;
+PREPARE my_statement(timestamp) AS SELECT MIN(id), MAX(id) FROM relation_tuple_transaction WHERE timestamp >= $1;
+EXPLAIN ANALYZE EXECUTE my_statement(NOW() - INTERVAL '10 days');
+EXPLAIN ANALYZE EXECUTE my_statement(NOW() - INTERVAL '10 days');
+EXPLAIN ANALYZE EXECUTE my_statement(NOW() - INTERVAL '10 days');
+EXPLAIN ANALYZE EXECUTE my_statement(NOW() - INTERVAL '10 days');
+EXPLAIN ANALYZE EXECUTE my_statement(NOW() - INTERVAL '10 days');
+EXPLAIN ANALYZE EXECUTE my_statement(NOW() - INTERVAL '10 days');
+EXPLAIN ANALYZE EXECUTE my_statement(NOW() - INTERVAL '10 days');
+DEALLOCATE my_statement;

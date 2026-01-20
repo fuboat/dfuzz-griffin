@@ -1,0 +1,13 @@
+CREATE TABLE contract (id INT, name TEXT);
+INSERT INTO contract VALUES (1, 'Contract A');
+INSERT INTO contract VALUES (2, 'Contract B');
+CREATE OR REPLACE FUNCTION popa()
+RETURNS refcursor AS $$
+DECLARE
+c refcursor;
+BEGIN
+OPEN c FOR SELECT * FROM contract;
+RETURN c;
+END;
+$$ LANGUAGE plpgsql;
+SELECT popa();

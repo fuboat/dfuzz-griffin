@@ -1,0 +1,4 @@
+CREATE EXTENSION IF NOT EXISTS plpython3u;
+CREATE FUNCTION python_exception_bug() RETURNS void AS $$ raise plpy.spiexceptions.InvalidParameterValue() $$ LANGUAGE 'plpython3u';
+CREATE FUNCTION python_exception_sql() RETURNS text AS $$ BEGIN SELECT python_exception_bug(); RETURN 'cannot happen'; EXCEPTION WHEN invalid_parameter_value THEN RETURN 'expected behavior'; WHEN others THEN RETURN 'this is a bug'; END; $$ LANGUAGE 'plpgsql';
+SELECT python_exception_sql();

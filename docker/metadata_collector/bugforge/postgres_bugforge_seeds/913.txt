@@ -1,0 +1,26 @@
+create table a (id integer, value integer);
+create table b (id integer, value integer);
+insert into a (id, value) values (1,1);
+insert into a (id, value) values (2,2);
+insert into a (id, value) values (3,3);
+insert into b (id, value) values (1,1);
+insert into b (id, value) values (2,2);
+insert into b (id, value) values (3,3);
+create type ab as (a integer, b integer);
+create or replace function test() returns setof ab as '
+declare
+row ab%ROWTYPE;
+begin
+create temp table ab as
+select a.value as a_value, b.value as b_value
+from a left outer join b
+on a.id = b.id;
+for row in select * from ab loop
+return next row;
+end loop;
+drop table ab;
+return;
+end;
+' language 'plpgsql';
+select * from test();
+select * from test();

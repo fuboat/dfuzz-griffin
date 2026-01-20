@@ -1,0 +1,8 @@
+CREATE TABLE test_table (a text, b text);
+INSERT INTO test_table VALUES ('a', 'b');
+INSERT INTO test_table (a,b) SELECT 'a', NULL FROM generate_series(1, 300);
+INSERT INTO test_table VALUES ('b', 'a');
+SELECT a,b FROM test_table WHERE (a,b) > ('a','a') ORDER BY a,b;
+CREATE INDEX ON test_table (a,b);
+SELECT a,b FROM test_table WHERE (a,b) > ('a','a') ORDER BY a,b;
+SELECT a,b FROM test_table WHERE (a,b) > ('a','a');

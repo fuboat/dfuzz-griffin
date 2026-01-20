@@ -1,0 +1,6 @@
+CREATE TABLE TABLE1 (id INT, first_name VARCHAR(255));
+CREATE TABLE TABLE2 (id INT, last_name VARCHAR(255));
+INSERT INTO TABLE1 (id, first_name) VALUES (1, 'Alice'), (2, 'Bob'), (3, 'Charlie');
+INSERT INTO TABLE2 (id, last_name) VALUES (1, 'Smith'), (2, 'Jones'), (3, 'Alice');
+SELECT * FROM TABLE1 WHERE first_name IN (SELECT first_name FROM TABLE2);
+SELECT * FROM TABLE1 WHERE first_name IN (SELECT last_name FROM TABLE2);

@@ -1,0 +1,4 @@
+CREATE TABLE hello_tbl (txtcol text);
+INSERT INTO hello_tbl VALUES ('Hello'),('World');
+CREATE MATERIALIZED VIEW vw_hello AS
+SELECT string_agg(txtcol, '; ') FROM hello_tbl;

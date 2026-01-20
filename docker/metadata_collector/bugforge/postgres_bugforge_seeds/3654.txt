@@ -1,0 +1,7 @@
+CREATE USER "RadimTestUser" WITH PASSWORD 'password_1';
+SELECT usename FROM pg_user WHERE usename = 'radimtestuser';
+DROP USER "RadimTestUser";
+CREATE USER radim_rename_test WITH PASSWORD 'password_2';
+ALTER USER radim_rename_test RENAME TO "Radim_Rename_Test";
+SELECT usename FROM pg_user WHERE usename = 'radim_rename_test';
+DROP USER "Radim_Rename_Test";

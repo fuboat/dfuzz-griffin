@@ -1,0 +1,4 @@
+CREATE SEQUENCE actor_actor_id_seq;
+SELECT relname FROM pg_class WHERE oid = 'actor_actor_id_seq'::regclass;
+ALTER SEQUENCE actor_actor_id_seq RENAME TO actor_actor_id_seq_renamed;
+SELECT relname FROM pg_class WHERE oid = 'actor_actor_id_seq_renamed'::regclass;

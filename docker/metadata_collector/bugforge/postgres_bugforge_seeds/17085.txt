@@ -1,0 +1,22 @@
+CREATE TABLE transactions (
+    id INT PRIMARY KEY
+);
+
+CREATE TABLE tags (
+    id INT PRIMARY KEY,
+    tx_id INT
+);
+
+INSERT INTO transactions (id) VALUES
+(1),
+(2),
+(3);
+
+INSERT INTO tags (id, tx_id) VALUES
+(101, 1),
+(102, 2),
+(103, 999), -- This tag has an orphaned tx_id
+(104, 3),
+(105, 1000); -- Another orphaned tx_id
+
+DELETE FROM tags USING transactions WHERE NOT EXISTS(SELECT 1 FROM transactions WHERE tags.tx_id = transactions.id);

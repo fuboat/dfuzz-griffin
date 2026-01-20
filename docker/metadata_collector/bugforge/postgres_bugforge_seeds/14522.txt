@@ -1,0 +1,41 @@
+CREATE LANGUAGE plpythonu;
+
+DO $$
+from sys import path;
+import os
+
+pyapp = '/var/lib/postgresql/pyapp';
+if not pyapp in path:
+    path.append(pyapp);
+path = set(path);
+
+# Ensure the directory exists and create a dummy module file
+# for the plpythonu function to import.
+# This is necessary to allow the import to succeed and proceed
+# to the point where the described relfilenode error could occur.
+if not os.path.exists(pyapp):
+    os.makedirs(pyapp, exist_ok=True)
+
+dummy_module_path = os.path.join(pyapp, 'dummy_module.py')
+with open(dummy_module_path, 'w') as f:
+    f.write("def dummy_func(): return 'Hello from dummy_module'\n")
+
+$$ LANGUAGE plpythonu;
+
+CREATE OR REPLACE FUNCTION trigger_bug_func()
+RETURNS text
+LANGUAGE plpythonu
+AS $$
+import dummy_module
+# The bug is expected to occur "after the first invocation".
+# This function provides the context for the Python environment
+# where the internal PostgreSQL file access might fail.
+return dummy_module.dummy_func()
+$$;
+
+-- Call the function multiple times to trigger the "after the first invocation" condition.
+SELECT trigger_bug_func();
+SELECT trigger_bug_func();
+
+SELECT * FROM pg_database WHERE oid = 23417;
+SELECT * FROM pg_class WHERE relfilenode = 2659;

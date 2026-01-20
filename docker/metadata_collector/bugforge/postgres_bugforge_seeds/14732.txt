@@ -1,0 +1,27 @@
+CREATE SEQUENCE orders_o_orderkey_seq;
+CREATE TABLE orders (
+  o_orderkey      bigint                NOT NULL DEFAULT nextval('orders_o_orderkey_seq'::regclass),
+  o_custkey       bigint                NOT NULL,
+  o_orderstatus   character(1),
+  o_totalprice    double precision,
+  o_orderdate     date,
+  o_orderpriority character(15),
+  o_clerk         character(15),
+  o_shippriority  integer,
+  o_comment       character varying(79)
+);
+CREATE SEQUENCE orders1_o_orderkey_seq;
+CREATE TABLE orders1 (
+  o_orderkey      bigint                NOT NULL DEFAULT nextval('orders1_o_orderkey_seq'::regclass),
+  o_custkey       bigint                NOT NULL,
+  o_orderstatus   character(1),
+  o_totalprice    double precision,
+  o_orderdate     date,
+  o_orderpriority character(15),
+  o_clerk         character(15),
+  o_shippriority  integer,
+  o_comment       character varying(79)
+) PARTITION BY RANGE (o_orderdate);
+CREATE TABLE orders1_p1 PARTITION OF orders1 FOR VALUES FROM ('2000-01-01') TO ('2000-02-01');
+ALTER TABLE orders SET (parallel_workers = 32);
+ALTER TABLE orders1_p1 SET (parallel_workers = 32);

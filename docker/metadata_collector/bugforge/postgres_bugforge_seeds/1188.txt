@@ -1,0 +1,5 @@
+create table games (teamnr serial, player integer not null, win integer not null, lose integer not null);
+select teamnr, sum(win)/sum(lose) from games group by teamnr having sum(lose) > 0;
+insert into games values (1, 11, 3, 0);
+insert into games values (1, 12, 5, 2);
+insert into games values (2, 21, 6, 0);

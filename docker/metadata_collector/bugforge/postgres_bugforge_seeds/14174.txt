@@ -1,0 +1,5 @@
+create or replace function afn1(integer) returns int[] language plpgsql as $f$ declare r int[]; begin select into r array[$1,$1]; return r; end; $f$;
+create or replace function afn2(int[]) returns integer language plpgsql as $f$ begin return $1[1]; end; $f$;
+create or replace view v_test as select i, a from (select afn1(1) as a offset 0) s, lateral afn2(a) i;
+create function tstfn(integer) returns setof v_test language plpgsql as $f$ begin return query select * from v_test where i=$1; end; $f$;
+select * from tstfn(1);

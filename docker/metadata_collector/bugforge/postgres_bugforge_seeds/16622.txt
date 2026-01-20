@@ -1,0 +1,4 @@
+CREATE TABLE public.gtest1 (a integer NOT NULL, b integer GENERATED ALWAYS AS ((a * 2)) STORED);
+CREATE TABLE public.gtest1_1 () INHERITS (public.gtest1);
+ALTER TABLE public.gtest1 OWNER TO postgres;
+ALTER TABLE public.gtest1_1 OWNER TO postgres;

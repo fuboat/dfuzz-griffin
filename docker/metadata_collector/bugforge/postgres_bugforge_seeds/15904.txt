@@ -1,0 +1,7 @@
+CREATE TABLE customer (id INT, amount INT, date DATE, customer TEXT);
+INSERT INTO customer VALUES (1, 10, '2023-01-01', 'CustA');
+INSERT INTO customer VALUES (2, 20, '2023-01-02', 'CustA');
+INSERT INTO customer VALUES (3, 5, '2023-01-03', 'CustB');
+SELECT summary.* FROM (SELECT id, amount, date, SUM(amount) OVER (PARTITION BY customer ORDER BY date, id) as amount_summed FROM customer ORDER BY date DESC, id DESC) AS summary LIMIT 10;
+SELECT 1 LIMIT CASE WHEN 100.0 >= 0 THEN 10 ELSE NULL END;
+SELECT * FROM (VALUES (1, 'one'), (2, 'two')) vals (i, t) LIMIT 1;

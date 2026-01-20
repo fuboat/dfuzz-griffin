@@ -1,0 +1,18 @@
+CREATE TABLE d_article (
+    id SERIAL PRIMARY KEY,
+    order_at TIMESTAMP,
+    deleted BOOLEAN,
+    root_id INT,
+    parent_id INT
+);
+INSERT INTO d_article (order_at, deleted, root_id, parent_id)
+SELECT
+    '2022-01-01'::timestamp + (i * '1 second'::interval),
+    (i % 10 = 0),
+    (i % 1000),
+    (i % 1000)
+FROM generate_series(1, 4000000) AS i;
+DROP EXTENSION IF EXISTS btree_gist;
+CREATE EXTENSION btree_gist;
+CREATE INDEX d_article_gist_idx ON d_article USING btree_gist (order_at) WHERE deleted=false AND parent_id = root_id;
+EXPLAIN ANALYZE SELECT order_at FROM d_article WHERE deleted=false AND root_id = parent_id ORDER BY order_at <-> '2016-03-01' LIMIT 10;

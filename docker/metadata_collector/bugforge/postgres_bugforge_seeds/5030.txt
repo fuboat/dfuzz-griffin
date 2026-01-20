@@ -1,0 +1,20 @@
+CREATE TABLE foo (f1 int, f2 int);
+CREATE OR REPLACE FUNCTION test_foo() RETURNS SETOF foo AS $$
+DECLARE
+query varchar;
+BEGIN
+query := 'SELECT * FROM foo';
+RETURN QUERY EXECUTE query;
+END;
+$$ LANGUAGE plpgsql;
+SELECT * FROM test_foo();
+ALTER TABLE foo DROP COLUMN f2;
+CREATE OR REPLACE FUNCTION test_foo() RETURNS SETOF foo AS $$
+DECLARE
+query varchar;
+BEGIN
+query := 'SELECT * FROM foo';
+RETURN QUERY EXECUTE query;
+END;
+$$ LANGUAGE plpgsql;
+SELECT * FROM test_foo();

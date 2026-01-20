@@ -1,0 +1,5 @@
+CREATE FUNCTION square (p integer) RETURNS integer AS $$ BEGIN RETURN p * p; END; $$ LANGUAGE plpgsql;
+CREATE FUNCTION myfunc (p integer) RETURNS integer AS $$ BEGIN RETURN public.square(p) + 1; END; $$ LANGUAGE plpgsql;
+CREATE TABLE dewey (num integer);
+INSERT INTO dewey VALUES (10);
+CREATE MATERIALIZED VIEW myview AS (SELECT myfunc (num) FROM dewey);

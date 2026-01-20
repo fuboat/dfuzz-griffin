@@ -1,0 +1,85 @@
+CREATE SCHEMA admin;
+CREATE USER someuser WITH PASSWORD 'some_password';
+CREATE OR REPLACE FUNCTION admin.fn_show_functions(text)
+RETURNS setof text AS $$
+DECLARE
+v_schema alias for $1;
+v_schema_oid oid;
+v_function pg_catalog.pg_proc%rowtype;
+v_function_arg text;
+v_function_name_and_args text;
+BEGIN
+SELECT into v_schema_oid oid
+FROM pg_catalog.pg_namespace
+WHERE nspname = v_schema;
+IF found THEN
+FOR v_function IN SELECT * FROM pg_catalog.pg_proc
+WHERE pronamespace = v_schema_oid
+LOOP
+v_function_name_and_args := v_function.proname || '(';
+FOR i in 0..(v_function.pronargs - 1)
+LOOP
+SELECT into v_function_arg typname
+FROM pg_catalog.pg_type
+WHERE oid = v_function.proargtypes[i];
+IF v_function_arg is not null THEN
+v_function_name_and_args := v_function_name_and_args || v_function_arg || ', ';
+END IF;
+END LOOP;
+v_function_name_and_args := trim(trailing ', ' FROM v_function_name_and_args);
+v_function_name_and_args := v_function_name_and_args || ')';
+RETURN next v_function_name_and_args;
+END LOOP;
+END IF;
+RETURN;
+END;
+$$
+LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION admin.fn_revoke_all_functions_from(text, text)
+RETURNS void AS $$
+DECLARE
+v_user alias for $1;
+v_schema alias for $2;
+v_obj record;
+BEGIN
+FOR v_obj IN SELECT * FROM admin.fn_show_functions(v_schema) AS name
+LOOP
+RAISE NOTICE 'revoking function %', v_obj.name;
+EXECUTE 'REVOKE ALL ON FUNCTION ' ||
+quote_ident(v_schema) || '."' ||
+replace(v_obj.name, '(', '"(') || ' FROM ' ||
+quote_ident(v_user);
+END LOOP;
+END;
+$$
+LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION admin.fn_show_user_schemas()
+RETURNS setof text AS $$
+DECLARE
+v_schema pg_catalog.pg_namespace%rowtype;
+BEGIN
+FOR v_schema IN SELECT * FROM pg_catalog.pg_namespace
+WHERE NOT (nspname LIKE 'pg_%' OR nspname LIKE 'information_schema')
+LOOP
+RETURN next v_schema.nspname;
+END LOOP;
+END;
+$$
+LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION admin.fn_revoke_all(text)
+RETURNS void AS $$
+DECLARE
+v_user alias for $1;
+v_schema record;
+v_obj record;
+v_current_db text;
+BEGIN
+FOR v_schema IN SELECT * FROM admin.fn_show_user_schemas() AS name
+LOOP
+RAISE NOTICE 'revoking all functions from % in %', v_user, v_schema.name;
+PERFORM admin.fn_revoke_all_functions_from(v_user, v_schema.name);
+END LOOP;
+END;
+$$
+LANGUAGE plpgsql;
+SELECT * FROM admin.fn_revoke_all('someuser');

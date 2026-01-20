@@ -1,0 +1,9 @@
+SET pgaudit.log_catalog='on';
+SET pgaudit.log_level='log';
+SET pgaudit.log_parameter=on;
+SET pgaudit.log_statement_once=off;
+SET pgaudit.log='ddl,role';
+CREATE USER jamet WITH PASSWORD 'testfdwpass';
+CREATE EXTENSION IF NOT EXISTS postgres_fdw;
+CREATE SERVER foreign_server FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'localhost', dbname 'postgres', port '5432');
+CREATE USER MAPPING FOR jamet SERVER foreign_server OPTIONS (user 'jamet', password 'testfdwpass');

@@ -1,0 +1,8 @@
+BEGIN;
+CREATE TABLE t (id serial primary key, apps bigint[]);
+INSERT INTO t (apps) VALUES ('{1,2,3,4}');
+INSERT INTO t (apps) VALUES ('{1,2,3,4}');
+INSERT INTO t (apps) VALUES ('{1,2,3,NULL}');
+UPDATE t SET apps[4] = -1 WHERE apps[4] IS NULL;
+CREATE INDEX t_apps_idx ON t USING GIN(apps);
+COMMIT;

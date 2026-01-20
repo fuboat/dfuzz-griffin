@@ -1,0 +1,49 @@
+CREATE TABLE public.tenk1 (unique1 integer, unique2 integer, two integer, four integer, ten integer, twenty integer, hundred integer, thousand integer, twothousand integer, fivethous integer, tenthous integer, odd integer, even integer, stringu1 name, stringu2 name, string4 name);
+
+INSERT INTO public.tenk1 (
+    unique1, unique2, two, four, ten, twenty, hundred, thousand, twothousand, fivethous, tenthous, odd, even, stringu1, stringu2, string4
+)
+SELECT
+    i, -- unique1
+    10000 - i, -- unique2
+    i % 2, -- two
+    i % 4, -- four
+    i % 10, -- ten
+    i % 20, -- twenty
+    i % 100, -- hundred
+    i % 1000, -- thousand
+    i % 2000, -- twothousand
+    i % 5000, -- fivethous
+    i % 10000, -- tenthous
+    CASE WHEN i % 2 = 1 THEN i ELSE NULL END, -- odd
+    CASE WHEN i % 2 = 0 THEN i ELSE NULL END, -- even
+    ('stringu1_' || i)::name, -- stringu1
+    ('stringu2_' || (i % 100))::name, -- stringu2
+    ('string4_' || (i % 4))::name -- string4
+FROM generate_series(1, 1000) AS i;
+
+DELETE FROM tenk1;
+
+INSERT INTO public.tenk1 (
+    unique1, unique2, two, four, ten, twenty, hundred, thousand, twothousand, fivethous, tenthous, odd, even, stringu1, stringu2, string4
+)
+SELECT
+    i, -- unique1
+    10000 - i, -- unique2
+    i % 2, -- two
+    i % 4, -- four
+    i % 10, -- ten
+    i % 20, -- twenty
+    i % 100, -- hundred
+    i % 1000, -- thousand
+    i % 2000, -- twothousand
+    i % 5000, -- fivethous
+    i % 10000, -- tenthous
+    CASE WHEN i % 2 = 1 THEN i ELSE NULL END, -- odd
+    CASE WHEN i % 2 = 0 THEN i ELSE NULL END, -- even
+    ('stringu1_' || i)::name, -- stringu1
+    ('stringu2_' || (i % 100))::name, -- stringu2
+    ('string4_' || (i % 4))::name -- string4
+FROM generate_series(1, 1000) AS i;
+
+SELECT COUNT(*) FROM tenk1 t1 LEFT JOIN LATERAL (SELECT t1.twenty, t2.two FROM tenk1 t2) s ON t1.two = s.two WHERE s.twenty < 0;

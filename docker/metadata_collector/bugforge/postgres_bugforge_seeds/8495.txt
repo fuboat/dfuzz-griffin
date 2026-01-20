@@ -1,0 +1,23 @@
+CREATE OR REPLACE FUNCTION fill_2d_array( rows integer, cols integer)
+RETURNS integer AS
+$BODY$
+DECLARE
+img double precision[][];
+i integer; j integer;
+cont integer;
+BEGIN
+img  := ARRAY( SELECT 0 FROM generate_series(1, rows * cols) ) ;
+cont:= 0;
+For i IN 1..rows LOOP
+For j IN 1..cols LOOP
+img[i * cols + j] := (i * cols + j)::double precision;
+cont := cont + 1;
+END LOOP;
+END LOOP;
+return cont;
+END;
+$BODY$
+LANGUAGE plpgsql;
+ALTER FUNCTION fill_2d_array( integer, integer)
+OWNER TO postgres;
+SELECT fill_2d_array(700,1200);

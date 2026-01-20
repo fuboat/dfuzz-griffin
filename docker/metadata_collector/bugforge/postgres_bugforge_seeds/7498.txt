@@ -1,0 +1,25 @@
+select '1 5 hours'::interval = '1 day 5 hours'::interval;
+
+DO $$
+BEGIN
+    PERFORM '1 5 minutes'::interval;
+EXCEPTION
+    WHEN invalid_datetime_format THEN
+        NULL;
+END $$;
+
+DO $$
+BEGIN
+    PERFORM '1 5 months'::interval;
+EXCEPTION
+    WHEN invalid_datetime_format THEN
+        NULL;
+END $$;
+
+DO $$
+BEGIN
+    PERFORM '1 5 seconds'::interval;
+EXCEPTION
+    WHEN invalid_datetime_format THEN
+        NULL;
+END $$;

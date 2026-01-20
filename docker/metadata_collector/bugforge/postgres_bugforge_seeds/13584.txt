@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS public.t_tags_ident CASCADE;
+DROP SEQUENCE IF EXISTS public.t_tags_ident_id_seq CASCADE;
+CREATE SEQUENCE public.t_tags_ident_id_seq INCREMENT 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 41 CACHE 1;
+CREATE TABLE public.t_tags_ident (id smallint NOT NULL DEFAULT nextval('t_tags_ident_id_seq'::regclass), tag_name character varying(100) NOT NULL, comment text, reserve character varying(250) DEFAULT NULL::character varying, CONSTRAINT t_tags_ident_pk PRIMARY KEY (tag_name)) WITH (OIDS=FALSE);
+ALTER TABLE public.t_tags_ident OWNER TO postgres;
+INSERT INTO t_tags_ident (tag_name, "comment") VALUES ('tag1','initial comment for tag1'), ('tag2','initial comment for tag2');
+SELECT 'Initial sequence value after two inserts:' AS description, last_value FROM public.t_tags_ident_id_seq;
+INSERT INTO t_tags_ident (tag_name, "comment") VALUES ('tag1','comment1_updated'), ('tag2','comment2_updated'), ('tag3','comment3_inserted'), ('tag4','comment4_inserted') ON CONFLICT (tag_name) DO UPDATE SET "comment" = EXCLUDED.comment RETURNING id, tag_name;
+SELECT 'Sequence value after UPSERT (2 updated, 2 inserted):' AS description, last_value FROM public.t_tags_ident_id_seq;
+INSERT INTO t_tags_ident (tag_name, "comment") VALUES ('tag5','comment5_inserted');
+SELECT 'Sequence value after one more insert:' AS description, last_value FROM public.t_tags_ident_id_seq;
+SELECT * FROM t_tags_ident ORDER BY id;

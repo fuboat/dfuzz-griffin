@@ -1,0 +1,4 @@
+CREATE TABLE item_tree(id text PRIMARY KEY, parent_id text);
+INSERT INTO item_tree (id, parent_id) VALUES ('body', null), ('head', 'body'), ('mouth', 'head'), ('eye', 'head'), ('tooth', 'mouth'), ('tongue', 'mouth'), ('sclera', 'eye'), ('cornea', 'eye');
+WITH RECURSIVE t(id, parent_id) AS (SELECT id, parent_id FROM item_tree i WHERE parent_id IS NOT NULL AND id NOT IN (SELECT parent_id FROM item_tree WHERE parent_id IS NOT NULL) UNION ALL SELECT t.id, i.parent_id FROM item_tree i JOIN t ON i.id = t.parent_id) SELECT * FROM t ORDER BY id;
+SELECT * FROM (WITH RECURSIVE t(id, parent_id) AS (SELECT id, parent_id FROM item_tree i UNION ALL SELECT t.id, i.parent_id FROM item_tree i JOIN t ON i.id = t.parent_id) SELECT * FROM t ORDER BY id) t1 WHERE parent_id IS NOT NULL;

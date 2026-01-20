@@ -1,0 +1,18 @@
+DROP TRIGGER IF EXISTS tr ON ta1;
+DROP FUNCTION IF EXISTS f1 CASCADE;
+DROP FUNCTION IF EXISTS f2 CASCADE;
+DROP TABLE IF EXISTS ta1;
+DROP TABLE IF EXISTS ta2;
+CREATE TABLE ta1 ( c1 INTEGER, c2 text );
+INSERT INTO ta1 SELECT 30000000, array_to_string ( ARRAY_AGG ( t.c ), '' ) FROM ( SELECT chr ( CAST ( random() * 25 AS SMALLINT ) + 65 ) FROM ( SELECT generate_series ( 1, 30000000 ) ) t ) t ( c );
+SELECT CHAR_LENGTH ( c2 ), md5 ( c2 ) FROM ta1;
+CREATE TABLE ta2 ( c1 text, c2 text, c3 text, c4 text, c5 text, c6 text, c7 text, c8 text, c9 text, c10 text );
+CREATE FUNCTION f1 ( ) RETURNS trigger LANGUAGE plpgsql as $$ begin INSERT INTO ta2 SELECT c [ 1 ], c [ 2 ] FROM ( VALUES ( ARRAY [ md5 ( old.c2 ), md5 ( new.c2 ) ] ) ) t ( c ); RETURN NULL; end; $$;
+CREATE TRIGGER tr AFTER UPDATE ON ta1 FOR EACH ROW execute procedure f1 ( );
+UPDATE ta1 SET c1 = c1 WHERE c1 = 30000000;
+SELECT * FROM ta2;
+CREATE FUNCTION f2 ( ) RETURNS trigger LANGUAGE plpgsql as $$ begin INSERT INTO ta2 SELECT c [ 1 ], c [ 2 ], c [ 3 ], c [ 4 ], c [ 5 ], c [ 6 ], c [ 7 ], c [ 8 ], c [ 9 ], c [ 10 ] FROM ( VALUES ( ARRAY [ md5 ( old.c2 ), md5 ( new.c2 ), NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL ] ) ) t ( c ); RETURN NULL; end; $$;
+DROP TRIGGER tr ON ta1;
+CREATE TRIGGER tr AFTER UPDATE ON ta1 FOR EACH ROW execute procedure f2 ( );
+UPDATE ta1 SET c1 = c1 WHERE c1 = 30000000;
+SELECT * FROM ta2;

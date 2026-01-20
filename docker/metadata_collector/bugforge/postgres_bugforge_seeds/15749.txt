@@ -1,0 +1,22 @@
+CREATE TABLE "team_activity_data" (
+    team_id INT,
+    activity_id INT,
+    description TEXT,
+    timestamp TIMESTAMPTZ DEFAULT NOW()
+);
+INSERT INTO "team_activity_data" (team_id, activity_id, description)
+SELECT
+    (random() * 100)::INT,
+    generate_series,
+    'Activity ' || generate_series
+FROM generate_series(1, 1000000);
+CREATE VIEW "team_activity_views" AS
+SELECT
+    team_id,
+    activity_id,
+    description,
+    timestamp
+FROM "team_activity_data";
+SET max_parallel_workers_per_gather = 4;
+SET max_parallel_workers = 8;
+SELECT "team_activity_views".* FROM "team_activity_views" WHERE "team_activity_views"."team_id" = 50 LIMIT 100;

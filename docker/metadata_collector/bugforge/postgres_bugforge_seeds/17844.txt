@@ -1,0 +1,13 @@
+create extension pgcrypto;
+CREATE OR REPLACE FUNCTION generate_random_string(size INT) RETURNS TEXT AS $$ DECLARE characters TEXT := 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; bytes BYTEA := gen_random_bytes(size); l INT := length(characters); i INT := 0; output TEXT := ''; BEGIN WHILE i < size LOOP output := output || substr(characters, get_byte(bytes, i) % l + 1, 1); i := i + 1; END LOOP; RETURN output; END; $$ LANGUAGE plpgsql VOLATILE;
+create table test_json as select id, ('{"random_string":"' || generate_random_string(500) || '","id":' || id || '}')::text as big_json_column from generate_series(1,200000) gs(id);
+insert into test_json select * from test_json;
+analyze test_json;
+create table test_json2 as select id, ('{"random_string":"' || generate_random_string(500) || '","id":' || id || '}')::json as big_json_column from generate_series(1,100000) gs(id);
+alter table test_json2 add primary key(id);
+set work_mem = '128MB';
+set enable_hashjoin = off;
+set enable_mergejoin = off;
+set jit = off;
+set statement_timeout = 0;
+explain (analyze, buffers) select test_json.id, test_json2.id from test_json left join test_json2 on test_json2.id = ((test_json.big_json_column::json)->>'id')::int;

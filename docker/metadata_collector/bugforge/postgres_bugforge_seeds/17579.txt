@@ -1,0 +1,2 @@
+create table foo (id int);
+with cte_failure as (merge into foo as target using foo as source on target.id = source.id when matched then do nothing) select 'fail!';

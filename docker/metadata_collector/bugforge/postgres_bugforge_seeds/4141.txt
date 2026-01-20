@@ -1,0 +1,4 @@
+CREATE table foo (id serial, bar text);
+CREATE VIEW foo_view AS SELECT * from foo limit 10;
+CREATE RULE foo_delete AS ON DELETE TO foo_view do instead DELETE FROM foo f where f.id = old.id;
+SELECT version();

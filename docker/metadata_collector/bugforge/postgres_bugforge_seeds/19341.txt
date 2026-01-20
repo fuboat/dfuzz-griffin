@@ -1,0 +1,19 @@
+SELECT version();
+drop COLLATION if EXISTS test_nondeterministic;
+create collation test_nondeterministic (
+provider = icu,
+locale = 'und-u-ks-level2',
+deterministic = true
+);
+SELECT replace(
+'testx' COLLATE "test_nondeterministic",
+'x'     COLLATE "test_nondeterministic",
+'y') AS res1;
+SELECT replace(
+'xabcdx' COLLATE "test_nondeterministic",
+'x'      COLLATE "test_nondeterministic",
+'y') AS res2;
+SELECT replace(
+'testx' COLLATE "C",
+'x'     COLLATE "C",
+'y') AS res_C;

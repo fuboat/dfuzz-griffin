@@ -1,0 +1,31 @@
+CREATE TABLE email (
+    name TEXT,
+    addr TEXT,
+    city TEXT,
+    prov TEXT,
+    sic4c TEXT,
+    contact TEXT,
+    email TEXT,
+    wemail TEXT
+);
+
+INSERT INTO email (name, addr, city, prov, sic4c, contact, email, wemail) VALUES
+('Company A', '123 Main St', 'Montreal', 'QC', '241', 'John Doe', 'john@example.com', NULL),
+('Company B', '456 Oak Ave', 'Quebec City', 'QC', '291', 'Jane Smith', 'jane@example.com', NULL),
+('Monsanto Corp', '789 Pine Ln', 'Laval', 'QC', '762', 'Bob Johnson', 'bob@example.com', NULL),
+('Dow Chemical', '101 Elm Rd', 'Sherbrooke', 'QC', '781', 'Alice Brown', 'alice@example.com', NULL),
+('Helicopter Services', '202 Maple Dr', 'Longueuil', 'QC', '241', 'Charlie Green', 'charlie@example.com', NULL),
+('Finance Solutions', '303 Birch Ct', 'Gatineau', 'QC', '291', 'David White', 'david@example.com', NULL),
+('DVD Store', '404 Cedar Blvd', 'Saguenay', 'QC', '762', 'Eve Black', 'eve@example.com', NULL),
+('Sewing Supplies', '505 Spruce Pk', 'Trois-Rivières', 'QC', '781', 'Frank Blue', 'frank@example.com', NULL),
+('Company C', '606 Willow Way', 'Montreal', 'ON', '241', 'Grace Red', 'grace@example.com', NULL),
+('Another Company', '707 Poplar Pl', 'Montreal', 'QC', '999', 'Henry Yellow', 'henry@example.com', NULL),
+('Hydraulic Systems Inc.', '808 River Rd', 'Quebec City', 'QC', '241', 'Ivy Purple', 'ivy@example.com', NULL),
+('Movie Palace', '909 Hilltop', 'Laval', 'QC', '291', 'Jack Orange', 'jack@example.com', NULL),
+('Crane Operators', '111 Lakeview', 'Sherbrooke', 'QC', '762', 'Karen Pink', 'karen@example.com', NULL),
+('Ceramic Arts', '222 Mountain', 'Longueuil', 'QC', '781', 'Liam Grey', 'liam@example.com', NULL),
+('Financial Group', '333 Valley', 'Gatineau', 'QC', '241', 'Mia Gold', 'mia@example.com', NULL);
+
+COPY (SELECT name, addr, city, prov, sic4c, contact, email FROM (SELECT name, addr, city, prov, sic4c, contact, email FROM email WHERE prov LIKE 'QC') AS foo WHERE (sic4c LIKE '241' OR sic4c LIKE '291' OR sic4c LIKE '762' OR sic4c LIKE '781') EXCEPT SELECT name, addr, city, prov, sic4c, contact, email FROM email WHERE (name LIKE '%Monsanto%' OR name LIKE '%Dow%' OR name ILIKE '%helicopter%' OR name ILIKE '%hydraulic%' OR name ILIKE '%finance%' OR name ILIKE '%financial%' OR name ILIKE '%dvd%' OR name ILIKE '%sewing%' OR name ILIKE '%video%' OR name ILIKE '%movie%' OR name ILIKE '%crane%' OR name ILIKE '%ceramic%')) TO STDOUT WITH NULL AS '' CSV HEADER QUOTE AS '"' ESCAPE AS '"';
+
+UPDATE email SET wemail = 'on' WHERE (prov LIKE 'QC' AND (sic4c LIKE '241' OR sic4c LIKE '291' OR sic4c LIKE '762' OR sic4c LIKE '781') AND NOT (name LIKE '%Monsanto%' OR name LIKE '%Dow%' OR name ILIKE '%helicopter%' OR name ILIKE '%hydraulic%' OR name ILIKE '%finance%' OR name ILIKE '%financial%' OR name ILIKE '%dvd%' OR name ILIKE '%sewing%' OR name ILIKE '%video%' OR name ILIKE '%movie%' OR name ILIKE '%crane%' OR name ILIKE '%ceramic%'));

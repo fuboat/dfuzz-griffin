@@ -1,0 +1,3 @@
+CREATE TABLE aa (a INT, b INT, CHECK (a IS NULL AND b IS NULL OR a IS NOT NULL AND b IS NOT NULL));
+SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conrelid = 'aa'::regclass;
+SELECT pg_get_constraintdef(oid, true) FROM pg_constraint WHERE conrelid = 'aa'::regclass;

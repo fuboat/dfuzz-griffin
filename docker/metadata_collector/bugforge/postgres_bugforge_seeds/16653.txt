@@ -1,0 +1,2 @@
+CREATE TABLE test AS SELECT now() AS tstmp, 'value' AS val;
+WITH exp_days AS (SELECT ''::TEXT AS days WHERE '' ~ E'^[-]?\\d+$') SELECT test.* FROM test CROSS JOIN exp_days WHERE tstmp > date(current_date - CAST(exp_days.days || ' days' AS interval));

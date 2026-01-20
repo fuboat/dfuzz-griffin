@@ -1,0 +1,30 @@
+DROP TABLE IF EXISTS table1;
+DROP TABLE IF EXISTS table2;
+DROP TABLE IF EXISTS table3;
+
+CREATE TABLE table1 (table1_id INT PRIMARY KEY, data TEXT);
+CREATE TABLE table2 (table2_id INT PRIMARY KEY, data TEXT);
+CREATE TABLE table3 (table3_id INT PRIMARY KEY, data TEXT);
+
+INSERT INTO table1 (table1_id, data) VALUES (1, 'data_table1_1'), (2, 'data_table1_2');
+INSERT INTO table2 (table2_id, data) VALUES (1, 'data_table2_1'), (2, 'data_table2_2');
+INSERT INTO table3 (table3_id, data) VALUES (1, 'data_table3_1'), (2, 'data_table3_2');
+
+CREATE OR REPLACE Function fun1(Id int)
+RETURNS boolean as $executionStatus$
+DECLARE
+BEGIN
+DELETE FROM table1 where table1_id =  Id ;
+DELETE from table2 where table2_id =  Id ;
+DELETE from table3 where table3_id =  Id ;
+RETURN true;
+END;
+$executionStatus$ LANGUAGE plpgsql;
+
+-- This call is expected to demonstrate the issue with Pgpool-B/Pgpool-II
+SELECT fun1(1);
+
+-- These standalone DELETEs are expected to work correctly with Pgpool-B/Pgpool-II
+DELETE FROM table1 where table1_id =  1 ;
+DELETE from table2 where table2_id =  1 ;
+DELETE from table3 where table3_id =  1 ;

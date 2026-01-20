@@ -1,0 +1,7 @@
+create table t1(id int primary key, val double precision);
+insert into t1 select generate_series(1, 1000000), random() * 10000000;
+create or replace function takes_long(double precision) returns int as $$ select max(id) from t1 where val = $1; $$ language sql;
+create view v as select id, val, (select takes_long(val)) as whatever from t1;
+select * from v where id in (50000);
+select * from v where id in (select 50000);
+select id from v where id in (select 50000);

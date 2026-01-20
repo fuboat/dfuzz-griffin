@@ -1,0 +1,2 @@
+SELECT version();
+SELECT coalesce((SELECT 'ONE'), (SELECT 'TWO' WHERE '123' ~ ((xpath('/tag/text()','<tag>a</tag>'))[1]::TEXT)));

@@ -1,0 +1,26 @@
+BEGIN;
+CREATE TEMP TABLE test AS
+SELECT
+(
+SELECT
+jsonb_agg('["foofoofoo","foofoofoo","*","*","*","*","*","*","*","*",true,false]'::jsonb)
+FROM generate_series(1,1000)
+) AS data
+FROM generate_series(1, 10000);
+SELECT COUNT(*) FROM(
+SELECT
+jsonb_array_elements(data)->>0,
+jsonb_array_elements(data)->>1,
+jsonb_array_elements(data)->>2,
+jsonb_array_elements(data)->>3,
+jsonb_array_elements(data)->>4,
+jsonb_array_elements(data)->>5,
+jsonb_array_elements(data)->>6,
+jsonb_array_elements(data)->>7,
+jsonb_array_elements(data)->>8,
+jsonb_array_elements(data)->>9,
+(jsonb_array_elements(data)->>10)::boolean,
+(jsonb_array_elements(data)->>11)::boolean
+FROM test
+) AS t;
+ROLLBACK;

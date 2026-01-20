@@ -1,0 +1,5 @@
+create sequence x;
+select pg_sequence_last_value('x'::regclass);
+select * from x;
+select * from pg_sequences where sequencename = 'x';
+select has_sequence_privilege('x'::regclass, 'SELECT,USAGE'::text);

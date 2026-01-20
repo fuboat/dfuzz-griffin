@@ -1,0 +1,82 @@
+DROP TRIGGER IF EXISTS trg_process_call_event ON call_events;
+DROP FUNCTION IF EXISTS process_call_event();
+DROP TABLE IF EXISTS call_events;
+DROP TABLE IF EXISTS agent_statistics;
+DROP TABLE IF EXISTS cdr;
+
+CREATE TABLE agent_statistics (
+    agentid TEXT PRIMARY KEY,
+    report_date DATE
+);
+
+CREATE TABLE cdr (
+    id SERIAL PRIMARY KEY,
+    caller_id_name TEXT,
+    direction TEXT,
+    billsec INTEGER,
+    call_start_time TIMESTAMP -- Added for more realistic data, though not directly used in the PoC WHERE clauses
+);
+
+CREATE TABLE call_events (
+    id SERIAL PRIMARY KEY,
+    caller_id_name TEXT,
+    start_stamp TIMESTAMP
+);
+
+CREATE OR REPLACE FUNCTION process_call_event()
+RETURNS TRIGGER AS $$
+DECLARE
+    logdate DATE;
+    outbound BIGINT;
+    consult BIGINT;
+BEGIN
+    -- Initialize variables to avoid potential null issues if SELECT INTO finds no rows
+    logdate := NULL;
+    outbound := 0;
+    consult := 0;
+
+    -- Original PoC statements
+    SELECT report_date INTO logdate FROM agent_statistics WHERE agentid = NEW.caller_id_name AND report_date = DATE(NEW.start_stamp);
+
+    -- Check if logdate was found, otherwise subsequent queries might fail or yield unexpected results
+    IF logdate IS NULL THEN
+        RAISE NOTICE 'No matching report_date found for agent % on date %', NEW.caller_id_name, DATE(NEW.start_stamp);
+        RETURN NEW;
+    END IF;
+
+    SELECT COUNT(*) INTO outbound FROM cdr WHERE (caller_id_name = NEW.caller_id_name AND direction = 'outbound' AND DATE(NEW.start_stamp) = logdate);
+    SELECT COUNT(*) INTO consult FROM cdr WHERE (caller_id_name = NEW.caller_id_name AND direction = 'outbound' AND DATE(NEW.start_stamp) = logdate AND billsec > 0);
+
+    -- Add some output to observe the results of the PoC
+    RAISE NOTICE 'Processing call for agent: %, start_stamp: %', NEW.caller_id_name, NEW.start_stamp;
+    RAISE NOTICE '  logdate: %', logdate;
+    RAISE NOTICE '  outbound calls: %', outbound;
+    RAISE NOTICE '  consult calls: %', consult;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_process_call_event
+AFTER INSERT ON call_events
+FOR EACH ROW
+EXECUTE FUNCTION process_call_event();
+
+-- Sample Data for testing
+INSERT INTO agent_statistics (agentid, report_date) VALUES
+('agent123', '2023-10-26'),
+('agent456', '2023-10-27');
+
+INSERT INTO cdr (caller_id_name, direction, billsec, call_start_time) VALUES
+('agent123', 'outbound', 120, '2023-10-26 10:00:00'),
+('agent123', 'outbound', 30, '2023-10-26 10:05:00'),
+('agent123', 'inbound', 60, '2023-10-26 10:10:00'),
+('agent123', 'outbound', 0, '2023-10-26 10:15:00'), -- billsec = 0
+('agent123', 'outbound', 45, '2023-10-26 10:20:00'),
+('agent456', 'outbound', 90, '2023-10-27 11:00:00');
+
+-- Trigger the PoC logic by inserting into call_events
+INSERT INTO call_events (caller_id_name, start_stamp) VALUES
+('agent123', '2023-10-26 09:30:00'), -- Should find 3 outbound, 2 consult
+('agent456', '2023-10-27 12:00:00'), -- Should find 1 outbound, 1 consult
+('agent789', '2023-10-28 13:00:00'); -- Should find no agent_statistics entry, logdate will be NULL

@@ -1,0 +1,36 @@
+CREATE TABLE accounts (
+    id SERIAL PRIMARY KEY,
+    status TEXT NOT NULL DEFAULT 'active',
+    data TEXT
+);
+
+CREATE OR REPLACE FUNCTION is_account_active(account_id INT)
+RETURNS BOOLEAN AS $$
+BEGIN
+    RETURN TRUE;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION account_status_check_trigger_func()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        PERFORM is_account_active(OLD.id);
+        NEW.data := OLD.data || ' - status checked by trigger';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER account_status_trigger
+BEFORE UPDATE ON accounts
+FOR EACH ROW
+EXECUTE FUNCTION account_status_check_trigger_func();
+
+INSERT INTO accounts (status, data) VALUES ('active', 'initial data');
+
+-- This UPDATE statement is expected to trigger the segfault described in the bug report.
+UPDATE accounts SET status = 'pending' WHERE id = 1;
+
+-- This line addresses the original "function does not exist" error for the provided PoC fragment.
+SELECT is_account_active(1);

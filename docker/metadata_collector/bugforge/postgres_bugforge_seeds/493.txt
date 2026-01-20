@@ -1,0 +1,8 @@
+BEGIN;
+SELECT * FROM pg_language;
+COMMIT;
+REINDEX INDEX pg_language_oid_index;
+VACUUM verbose;
+BEGIN;
+SELECT * FROM pg_language;
+COMMIT;

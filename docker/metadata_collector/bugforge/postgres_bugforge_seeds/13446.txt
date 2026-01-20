@@ -1,0 +1,11 @@
+SET statement_timeout = 0;
+
+DROP TABLE IF EXISTS stringtest;
+
+CREATE TABLE stringtest (test text);
+
+INSERT INTO stringtest SELECT repeat('A', (1024*1024*1024 - 1));
+
+ALTER TABLE stringtest ADD test2 text;
+
+UPDATE stringtest SET test2 = test;

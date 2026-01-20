@@ -1,0 +1,17 @@
+CREATE ROLE nobody NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT LOGIN;
+CREATE TABLE tab1 (a int);
+REVOKE ALL ON tab1 FROM public;
+SET ROLE nobody;
+DO $$
+BEGIN
+    ALTER TABLE tab1 ADD COLUMN b int;
+EXCEPTION
+    WHEN insufficient_privilege THEN
+        -- This error is expected as 'nobody' does not have ownership or ALTER privileges.
+        -- The PoC demonstrates that a lock is acquired even before this error is raised.
+        NULL; -- Continue script execution after the expected privilege error
+END;
+$$ LANGUAGE plpgsql;
+RESET ROLE;
+DROP TABLE tab1;
+DROP ROLE nobody;

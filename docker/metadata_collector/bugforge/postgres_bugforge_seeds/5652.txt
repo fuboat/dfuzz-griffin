@@ -1,0 +1,30 @@
+DROP TABLE IF EXISTS moreover_documents CASCADE;
+
+CREATE TABLE moreover_documents (
+    id BIGSERIAL,
+    created_at TIMESTAMP NOT NULL,
+    data TEXT
+) PARTITION BY RANGE (created_at);
+
+CREATE TABLE moreover_documents_y2010m09 PARTITION OF moreover_documents
+FOR VALUES FROM ('2010-09-01 00:00:00') TO ('2010-10-01 00:00:00');
+
+CREATE TABLE moreover_documents_y2010m10 PARTITION OF moreover_documents
+FOR VALUES FROM ('2010-10-01 00:00:00') TO ('2010-11-01 00:00:00');
+
+CREATE TABLE moreover_documents_y2010m11 PARTITION OF moreover_documents
+FOR VALUES FROM ('2010-11-01 00:00:00') TO ('2010-12-01 00:00:00');
+
+CREATE INDEX ON moreover_documents (created_at DESC);
+
+INSERT INTO moreover_documents (created_at, data) VALUES
+('2010-09-15 10:00:00', 'data1_sep'),
+('2010-09-20 11:00:00', 'data2_sep'),
+('2010-10-05 12:00:00', 'data1_oct'),
+('2010-10-10 13:00:00', 'data2_oct'),
+('2010-11-01 14:00:00', 'data1_nov'),
+('2010-11-15 15:00:00', 'data2_nov'),
+('2010-11-25 16:00:00', 'data3_nov');
+
+explain select max(created_at) from moreover_documents;
+explain select max(created_at) from moreover_documents_y2010m09;

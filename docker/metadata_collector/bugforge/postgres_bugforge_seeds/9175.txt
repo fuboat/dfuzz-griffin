@@ -1,0 +1,52 @@
+CREATE TABLE tree_master (
+id serial NOT NULL,
+title character varying(255),
+CONSTRAINT tree_master_pkey PRIMARY KEY (id)
+);
+CREATE TABLE tree_detail
+(
+id serial NOT NULL,
+tree_master_id integer NOT NULL,
+tax_entry character varying(64) NOT NULL,
+_left integer,
+_right integer,
+_level integer,
+CONSTRAINT tree_detail_pkey PRIMARY KEY (id),
+CONSTRAINT tree_detail_tree_master_id_fkey FOREIGN KEY (tree_master_id)
+REFERENCES tree_master (id) MATCH SIMPLE
+ON UPDATE CASCADE ON DELETE CASCADE
+);
+CREATE OR REPLACE FUNCTION taxonomy_string(p_tree_detail tree_detail)
+RETURNS text AS
+$BODY$
+DECLARE
+    result_string text;
+BEGIN
+    SELECT
+        COALESCE(string_agg(tax_entry, '/'), '')
+    INTO
+        result_string
+    FROM
+        (
+            SELECT
+                tax_entry
+            FROM
+                tree_detail
+            WHERE
+                _left <= p_tree_detail._left
+                AND _right >= p_tree_detail._right
+                AND tree_master_id = p_tree_detail.tree_master_id
+            ORDER BY _level
+        ) u;
+    RETURN result_string;
+END;
+$BODY$
+LANGUAGE plpgsql IMMUTABLE;
+INSERT INTO tree_master VALUES (1, 'tree #1');
+INSERT INTO tree_detail VALUES (1, 1, '1-level-0', 1, 8, 0),
+(2, 1, '1-level-1', 2, 3, 1),
+(3, 1, '2-level-1', 4, 7, 1),
+(4, 1, '1-level-2', 5, 6, 2);
+CREATE INDEX tree_detail_tree_master_id_taxonomy_string_idx ON tree_detail
+USING btree (tree_master_id, taxonomy_string(tree_detail.*));
+REINDEX INDEX tree_detail_tree_master_id_taxonomy_string_idx;

@@ -1,0 +1,15 @@
+create temp table proc_test (some_val bigint);
+
+CREATE OR REPLACE PROCEDURE myrollbackproc(a INOUT bigint) AS $$
+BEGIN
+    INSERT INTO proc_test values(a);
+    BEGIN
+        ROLLBACK;
+    EXCEPTION
+        WHEN SQLSTATE '2D000' THEN
+            RAISE NOTICE 'Caught invalid transaction termination error for ROLLBACK.';
+    END;
+END;
+$$ LANGUAGE plpgsql;
+
+CALL myrollbackproc(3);

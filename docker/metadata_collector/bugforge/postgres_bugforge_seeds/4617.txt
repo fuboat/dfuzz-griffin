@@ -1,0 +1,18 @@
+DROP TABLE IF EXISTS egr_nis_person;
+
+CREATE TABLE egr_nis_person (
+    username VARCHAR(255) NOT NULL,
+    full_name VARCHAR(255),
+    start_date TIMESTAMP,
+    end_date TIMESTAMP
+);
+
+INSERT INTO egr_nis_person (username, full_name, start_date, end_date) VALUES
+('naseef', 'Naseef Khan', NOW() - INTERVAL '1 hour', NOW() + INTERVAL '1 hour'),
+('otheruser', 'Other User', NOW() - INTERVAL '1 hour', NOW() + INTERVAL '1 hour'),
+('naseef', 'Naseef Expired', NOW() - INTERVAL '2 hour', NOW() - INTERVAL '1 hour');
+
+create temporary table lookup_username (username varchar(255)) on commit drop;
+insert into lookup_username values ('naseef');
+CREATE UNIQUE INDEX lookup_username_idx ON lookup_username USING btree (username);
+SELECT enp.username, trim(enp.full_name) FROM egr_nis_person as enp JOIN lookup_username as lu ON lu.username = enp.username WHERE enp.start_date < now() + interval '30 seconds' AND enp.end_date > now() + interval '30 seconds';

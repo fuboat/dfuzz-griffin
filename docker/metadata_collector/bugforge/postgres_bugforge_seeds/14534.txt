@@ -1,0 +1,5 @@
+CREATE SCHEMA test;
+CREATE TABLE test.testtable (id bigserial NOT NULL PRIMARY KEY, t text NOT NULL);
+ALTER TABLE test.testtable RENAME TO _testtable;
+ALTER TABLE test._testtable RENAME TO testtable2;
+ALTER TABLE test.testtable2 RENAME TO _testtable;

@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS public.test CASCADE;
+DROP SEQUENCE IF EXISTS public.test_id_seq;
+CREATE SEQUENCE public.test_id_seq INCREMENT 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1;
+CREATE TABLE public.test (username text NOT NULL, fullname text, id bigint NOT NULL DEFAULT nextval('test_id_seq'::regclass), CONSTRAINT primary_test PRIMARY KEY (username));
+INSERT INTO test (Username,FullName) VALUES ('john','John H') ON CONFLICT(Username) DO UPDATE SET FullName='John P' WHERE test.Username='john';
+SELECT currval('test_id_seq');
+INSERT INTO test (Username,FullName) VALUES ('john','John H') ON CONFLICT(Username) DO UPDATE SET FullName='John P' WHERE test.Username='john';
+INSERT INTO test (Username,FullName) VALUES ('john','John H') ON CONFLICT(Username) DO UPDATE SET FullName='John P' WHERE test.Username='john';
+INSERT INTO test (Username,FullName) VALUES ('john','John H') ON CONFLICT(Username) DO UPDATE SET FullName='John P' WHERE test.Username='john';
+INSERT INTO test (Username,FullName) VALUES ('john','John H') ON CONFLICT(Username) DO UPDATE SET FullName='John P' WHERE test.Username='john';
+INSERT INTO test (Username,FullName) VALUES ('john','John H') ON CONFLICT(Username) DO UPDATE SET FullName='John P' WHERE test.Username='john';
+SELECT currval('test_id_seq');
+SELECT * FROM public.test;

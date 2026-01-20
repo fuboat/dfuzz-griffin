@@ -1,0 +1,29 @@
+DROP TABLE IF EXISTS b;
+DROP TABLE IF EXISTS a;
+DROP TABLE IF EXISTS c;
+
+CREATE TABLE a (
+    id INT PRIMARY KEY
+);
+
+CREATE TABLE c (
+    id INT PRIMARY KEY,
+    tag TEXT
+);
+
+CREATE TABLE b (
+    a_id INT REFERENCES a(id),
+    c_id INT REFERENCES c(id)
+);
+
+INSERT INTO a (id) VALUES (1), (2), (3);
+INSERT INTO c (id, tag) VALUES (101, '13880'), (102, 'other_tag'), (103, '13880');
+INSERT INTO b (a_id, c_id) VALUES (1, 101), (2, 102), (3, 103), (1, 103);
+
+ANALYZE;
+
+SET enable_indexscan = 'off';
+SELECT a.id FROM a JOIN b ON b.a_id = a.id JOIN c ON c.id = b.c_id WHERE c.tag = '13880';
+
+SET enable_indexscan = 'on';
+SELECT a.id FROM a JOIN b ON b.a_id = a.id JOIN c ON c.id = b.c_id WHERE c.tag = '13880';

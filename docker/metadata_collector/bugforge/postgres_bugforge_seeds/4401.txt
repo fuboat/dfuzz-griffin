@@ -1,0 +1,8 @@
+create table test_destination(id int, name text);
+create table test_source(id int, name text);
+insert into test_source(id, name) select generate_series(1,10000), 'new entry #'||generate_series(1,10000);
+insert into test_destination(id, name) select generate_series(1,10000), 'old entry #'||generate_series(1,10000);
+update test_destination d set name=s.name from test_source s where d.id=s.id;
+update test_destination d set name=s.name from test_source s where d.id=s.id;
+drop table test_source;
+drop table test_destination;

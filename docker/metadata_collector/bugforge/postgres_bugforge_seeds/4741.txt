@@ -1,0 +1,13 @@
+CREATE OR REPLACE FUNCTION test_function() RETURNS TRIGGER AS $function$
+BEGIN
+SELECT NULL INTO new.text;
+RETURN new;
+END;
+$function$ LANGUAGE plpgsql;
+DROP TABLE IF EXISTS test CASCADE;
+DROP DOMAIN IF EXISTS test_domain;
+CREATE DOMAIN test_domain AS varchar DEFAULT '' NOT NULL;
+CREATE TABLE test(id integer not null, text test_domain);
+CREATE TRIGGER test_trigger BEFORE INSERT ON test FOR EACH ROW EXECUTE PROCEDURE test_function();
+INSERT INTO test VALUES(1);
+SELECT * FROM test WHERE text IS null;

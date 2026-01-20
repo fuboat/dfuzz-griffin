@@ -1,0 +1,4 @@
+SET statement_timeout = 0;
+create table test666(id int primary key, number int);
+insert into test666 select generate_series(1, 10000000), generate_series(1, 10000000);
+select *,pg_current_wal_lsn() from pg_replication_slots;

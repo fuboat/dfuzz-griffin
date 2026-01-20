@@ -1,0 +1,9 @@
+CREATE TABLE hold (
+    holdnr INT PRIMARY KEY
+);
+
+CREATE TABLE alternativhold (
+    holdnr INT
+);
+
+CREATE CONSTRAINT TRIGGER "<unnamed>" AFTER INSERT OR UPDATE ON "alternativhold" NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE PROCEDURE "RI_FKey_check_ins" ('<unnamed>', 'nyalternativhold', 'hold', 'UNSPECIFIED', 'holdnr', 'holdnr');

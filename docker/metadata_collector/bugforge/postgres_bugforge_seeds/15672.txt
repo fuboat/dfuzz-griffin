@@ -1,0 +1,8 @@
+show server_version;
+create table users(user_id int, name varchar (64), unique (user_id, name)) partition by hash(user_id);
+create table users_000 partition of users for values with (modulus 2, remainder 0);
+create table users_001 partition of users for values with (modulus 2, remainder 1);
+alter table users alter column name type varchar(127);
+begin;
+drop table users;
+commit;

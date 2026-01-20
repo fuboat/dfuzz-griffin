@@ -1,0 +1,18 @@
+CREATE TABLE package (
+    id serial PRIMARY KEY,
+    name text NOT NULL,
+    description text,
+    version text
+);
+
+INSERT INTO package (name, description, version)
+SELECT
+    'package_' || i,
+    'Description for package ' || i || ' with some random text to increase size ' || md5(random()::text),
+    (floor(random() * 10) + 1) || '.' || (floor(random() * 10) + 1) || '.' || (floor(random() * 100) + 1)
+FROM generate_series(1, 100000) AS i;
+
+SELECT pg_size_pretty(pg_database_size(current_database())) As fulldbsize;
+SELECT pg_size_pretty(pg_total_relation_size('package')) As fulldbsize;
+
+DROP TABLE package;

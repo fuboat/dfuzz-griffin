@@ -1,0 +1,11 @@
+CREATE TABLE actions (
+    action_id SERIAL PRIMARY KEY,
+    action_name VARCHAR(255)
+);
+
+INSERT INTO actions (action_name)
+SELECT 'Action ' || generate_series
+FROM generate_series(1, 200);
+
+SELECT action_id FROM actions ORDER BY action_id;
+SELECT action_id FROM actions ORDER BY action_id LIMIT 100;

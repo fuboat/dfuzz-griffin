@@ -1,0 +1,61 @@
+DROP SCHEMA IF EXISTS files CASCADE;
+
+CREATE SCHEMA files;
+
+CREATE TABLE files.models_direct_row_asset_data (
+    barra_file_idx INT,
+    barrid INT,
+    row_id SERIAL PRIMARY KEY,
+    asset_data_col1 TEXT,
+    asset_data_col2 INT
+);
+
+CREATE TABLE files.models_direct_file (
+    idx INT PRIMARY KEY,
+    file_name_model_ver TEXT,
+    file_name_date DATE
+);
+
+CREATE TABLE files.temp_universe_instruments (
+    universe_hash BIGINT,
+    barrid INT,
+    instrument_id SERIAL PRIMARY KEY,
+    instrument_name TEXT
+);
+
+INSERT INTO files.models_direct_file (idx, file_name_model_ver, file_name_date) VALUES
+(1, '100', '2005-03-01'),
+(2, '100', '2005-04-15'),
+(3, '100', '2005-05-30'),
+(4, '100', '2005-07-15'),
+(5, '100', '2005-07-29'),
+(6, '100', '2005-08-01'),
+(7, '101', '2005-04-01');
+
+INSERT INTO files.temp_universe_instruments (universe_hash, barrid, instrument_name) VALUES
+(5188205190738336870, 1001, 'Inst_001'),
+(5188205190738336870, 1002, 'Inst_002'),
+(5188205190738336870, 1003, 'Inst_003'),
+(5188205190738336871, 1004, 'Inst_004');
+
+INSERT INTO files.models_direct_row_asset_data (barra_file_idx, barrid, asset_data_col1, asset_data_col2) VALUES
+(1, 1001, 'Data_A_1', 1),
+(1, 1001, 'Data_A_2', 2),
+(1, 1002, 'Data_B_1', 3),
+(2, 1001, 'Data_C_1', 4),
+(2, 1002, 'Data_D_1', 5),
+(3, 1001, 'Data_E_1', 6),
+(3, 1002, 'Data_F_1', 7),
+(4, 1001, 'Data_G_1', 8),
+(4, 1002, 'Data_H_1', 9),
+(5, 1001, 'Data_I_1', 10),
+(5, 1002, 'Data_J_1', 11),
+(1, 1001, 'Data_A_1', 1),
+(1, 1001, 'Data_A_2', 2);
+
+select count(*) from (SELECT rrr.* FROM files.models_direct_row_asset_data rrr INNER JOIN files.models_direct_file fff ON fff.idx = rrr.barra_file_idx INNER JOIN files.temp_universe_instruments uuu ON uuu.universe_hash = 5188205190738336870 AND uuu.barrid = rrr.barrid WHERE fff.file_name_model_ver = '100' AND fff.file_name_date BETWEEN '2005-03-01' AND '2005-07-30') a;
+select count(*) from (SELECT DISTINCT rrr.* FROM files.models_direct_row_asset_data rrr INNER JOIN files.models_direct_file fff ON fff.idx = rrr.barra_file_idx INNER JOIN files.temp_universe_instruments uuu ON uuu.universe_hash = 5188205190738336870 AND uuu.barrid = rrr.barrid WHERE fff.file_name_model_ver = '100' AND fff.file_name_date BETWEEN '2005-03-01' AND '2005-07-30') ad;
+select count(*) from (SELECT rrr.* FROM files.models_direct_row_asset_data rrr INNER JOIN files.models_direct_file fff ON fff.idx = rrr.barra_file_idx INNER JOIN files.temp_universe_instruments uuu ON uuu.universe_hash = 5188205190738336870 AND uuu.barrid = rrr.barrid WHERE fff.file_name_model_ver = '100' AND fff.file_name_date BETWEEN '2005-03-01' AND '2005-04-30') b;
+select count(*) from (SELECT DISTINCT rrr.* FROM files.models_direct_row_asset_data rrr INNER JOIN files.models_direct_file fff ON fff.idx = rrr.barra_file_idx INNER JOIN files.temp_universe_instruments uuu ON uuu.universe_hash = 5188205190738336870 AND uuu.barrid = rrr.barrid WHERE fff.file_name_model_ver = '100' AND fff.file_name_date BETWEEN '2005-03-01' AND '2005-04-30') bd;
+select count(*) from (SELECT rrr.* FROM files.models_direct_row_asset_data rrr INNER JOIN files.models_direct_file fff ON fff.idx = rrr.barra_file_idx INNER JOIN files.temp_universe_instruments uuu ON uuu.universe_hash = 5188205190738336870 AND uuu.barrid = rrr.barrid WHERE fff.file_name_model_ver = '100' AND fff.file_name_date BETWEEN '2005-05-01' AND '2005-07-30') c;
+select count(*) from (SELECT DISTINCT rrr.* FROM files.models_direct_row_asset_data rrr INNER JOIN files.models_direct_file fff ON fff.idx = rrr.barra_file_idx INNER JOIN files.temp_universe_instruments uuu ON uuu.universe_hash = 5188205190738336870 AND uuu.barrid = rrr.barrid WHERE fff.file_name_model_ver = '100' AND fff.file_name_date BETWEEN '2005-05-01' AND '2005-07-30') cd;

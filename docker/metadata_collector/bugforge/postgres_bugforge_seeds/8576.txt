@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS scenario;
+CREATE TABLE scenario
+(
+id serial NOT NULL,
+f1 character varying(1),
+f2 character varying(1)
+);
+CREATE INDEX index_scenario
+ON scenario
+USING btree
+(f1, f2, f1);
+SELECT COUNT(*) FROM scenario WHERE "f1" = 'A' AND "f2" = 'B';

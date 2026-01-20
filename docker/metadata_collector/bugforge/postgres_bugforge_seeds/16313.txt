@@ -1,0 +1,19 @@
+CREATE TABLE appregistry (
+    id serial primary key,
+    reg_section text,
+    reg_name text,
+    deleted char(1) default '0'
+);
+SELECT pa.attname,
+       CASE WHEN pc.relname = 'appregistry' THEN 0 END AS idx,
+       pa.attnotnull,
+       pg_get_expr(pd.adbin, pd.adrelid) AS adsrc,
+       pi.indisprimary,
+       pc.oid,
+       pa.attnum
+FROM pg_attribute pa
+JOIN pg_catalog.pg_class pc ON (pa.attrelid = pc.oid)
+LEFT JOIN pg_catalog.pg_attrdef pd ON (pd.adnum = pa.attnum) AND (pd.adrelid = pc.oid)
+LEFT JOIN pg_catalog.pg_index pi ON (pi.indrelid = pc.oid) AND (pa.attnum = any(pi.indkey))
+WHERE (pa.attnum > 0) AND ((pc.relname = 'appregistry'))
+ORDER BY idx, pa.attnum;

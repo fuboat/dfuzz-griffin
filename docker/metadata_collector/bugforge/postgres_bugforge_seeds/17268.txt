@@ -1,0 +1,98 @@
+DROP TABLE IF EXISTS zz;
+DROP EXTENSION IF EXISTS amcheck;
+
+CREATE TABLE zz (
+    id SERIAL PRIMARY KEY,
+    body TEXT
+);
+
+INSERT INTO zz (body) VALUES (repeat('a', 100000));
+
+DO $$
+DECLARE
+    table_oid OID;
+    toast_table_oid OID;
+    toast_index_name TEXT;
+    reindex_command TEXT;
+BEGIN
+    -- Get OID of the base table 'zz'
+    SELECT oid INTO table_oid
+    FROM pg_class
+    WHERE relname = 'zz' AND relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'public');
+
+    IF table_oid IS NULL THEN
+        RAISE EXCEPTION 'Table zz not found in public schema.';
+    END IF;
+
+    -- Get OID of the TOAST table associated with 'zz'
+    SELECT reltoastrelid INTO toast_table_oid
+    FROM pg_class
+    WHERE oid = table_oid;
+
+    IF toast_table_oid = 0 THEN -- 0 indicates no TOAST table
+        RAISE EXCEPTION 'No TOAST table found for table zz. It might not have TOASTable data yet.';
+    END IF;
+
+    -- Find the index name on the TOAST table
+    SELECT i.relname
+    INTO toast_index_name
+    FROM pg_class i
+    JOIN pg_index ix ON i.oid = ix.indexrelid
+    WHERE ix.indrelid = toast_table_oid
+      AND i.relkind = 'i' -- Ensure it's an index
+      AND i.relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'pg_toast'); -- Ensure it's in the pg_toast schema
+
+    IF toast_index_name IS NOT NULL THEN
+        reindex_command := 'REINDEX INDEX CONCURRENTLY pg_toast.' || quote_ident(toast_index_name) || ';';
+        EXECUTE reindex_command;
+    ELSE
+        RAISE EXCEPTION 'Could not find TOAST index for table zz.';
+    END IF;
+END $$;
+
+SELECT md5(body) FROM zz WHERE id = 1;
+
+CREATE EXTENSION amcheck;
+SET client_min_messages=debug1;
+
+DO $$
+DECLARE
+    table_oid OID;
+    toast_table_oid OID;
+    toast_index_name TEXT;
+    check_command TEXT;
+BEGIN
+    -- Get OID of the base table 'zz'
+    SELECT oid INTO table_oid
+    FROM pg_class
+    WHERE relname = 'zz' AND relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'public');
+
+    IF table_oid IS NULL THEN
+        RAISE EXCEPTION 'Table zz not found in public schema for amcheck.';
+    END IF;
+
+    -- Get OID of the TOAST table associated with 'zz'
+    SELECT reltoastrelid INTO toast_table_oid
+    FROM pg_class
+    WHERE oid = table_oid;
+
+    IF toast_table_oid = 0 THEN
+        RAISE EXCEPTION 'No TOAST table found for table zz for amcheck.';
+    END IF;
+
+    -- Find the index name on the TOAST table
+    SELECT i.relname
+    INTO toast_index_name
+    FROM pg_class i
+    JOIN pg_index ix ON i.oid = ix.indexrelid
+    WHERE ix.indrelid = toast_table_oid
+      AND i.relkind = 'i'
+      AND i.relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'pg_toast');
+
+    IF toast_index_name IS NOT NULL THEN
+        check_command := 'SELECT bt_index_check(' || quote_literal('pg_toast.' || quote_ident(toast_index_name)) || ', true);';
+        EXECUTE check_command;
+    ELSE
+        RAISE EXCEPTION 'Could not find TOAST index for table zz for amcheck.';
+    END IF;
+END $$;

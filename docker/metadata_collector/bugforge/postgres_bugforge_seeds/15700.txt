@@ -1,0 +1,5 @@
+SET statement_timeout = 0;
+CREATE TABLE public.a (b bytea);
+INSERT INTO public.a SELECT repeat('0', 1024 * 1024 * 100)::bytea FROM generate_series(1, 300);
+SELECT pg_size_pretty(sum(length(b))) FROM public.a;
+SELECT b FROM public.a;

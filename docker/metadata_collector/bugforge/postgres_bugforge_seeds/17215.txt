@@ -1,0 +1,18 @@
+CREATE EXTENSION IF NOT EXISTS ltree;
+CREATE TABLE ltreetest (
+    id serial PRIMARY KEY,
+    t ltree
+);
+INSERT INTO ltreetest (t) VALUES
+    ('1.2.3'),
+    ('1.2.4'),
+    ('1.2.5'),
+    ('12.3'),
+    ('12.4'),
+    ('12.5'),
+    ('1.2.3.4'),
+    ('1.2.3.5'),
+    ('12.3.4'),
+    ('12.3.5');
+CREATE INDEX ltreetest_t_idx ON ltreetest USING GIST (t);
+SELECT * FROM ltreetest WHERE t = '12.3' ORDER BY t ASC;

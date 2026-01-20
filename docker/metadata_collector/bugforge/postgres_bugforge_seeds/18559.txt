@@ -1,0 +1,9 @@
+alter system set plan_cache_mode to 'force_generic_plan';
+select pg_reload_conf();
+create table p( a int,b int) partition by range(a);
+create table p1 partition of p for values from (0) to (1);
+create table p2 partition of p for values from (1) to (2);
+prepare p1 as select * from p;
+alter table p detach partition p2 concurrently;
+execute p1;
+drop table p2;

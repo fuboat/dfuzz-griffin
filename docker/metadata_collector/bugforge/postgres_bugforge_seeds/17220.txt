@@ -1,0 +1,7 @@
+select version();
+create table test (col text);
+create index on test (col);
+alter index test_col_idx set (fillfactor=90);
+alter index test_col_idx reset (fillfactor);
+drop index test_col_idx;
+drop table test;

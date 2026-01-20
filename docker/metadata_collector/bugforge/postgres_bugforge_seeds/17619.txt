@@ -1,0 +1,3 @@
+CREATE TABLE lhs (id text, n bigint);
+CREATE TABLE rhs (id text, date1 date, date2 date, source text, payload text);
+explain analyze select n, id, rhs from lhs left join (select id, date1, date2, source,payload from rhs) as rhs using (id) where n > bigint E'3240754568';

@@ -1,0 +1,15 @@
+CREATE OR REPLACE FUNCTION demo(level integer DEFAULT 0) RETURNS integer language 'plpgsql' AS $$ BEGIN return (level); END; $$;
+SELECT demo();
+DROP FUNCTION IF EXISTS demo(int);
+CREATE OR REPLACE FUNCTION demo(level integer) RETURNS integer AS $BODY$ BEGIN return (level); END; $BODY$ LANGUAGE plpgsql VOLATILE COST 100;
+DO $$
+BEGIN
+    BEGIN
+        PERFORM demo();
+    EXCEPTION
+        WHEN undefined_function THEN
+            NULL;
+    END;
+END;
+$$ LANGUAGE plpgsql;
+DROP FUNCTION IF EXISTS demo(int);

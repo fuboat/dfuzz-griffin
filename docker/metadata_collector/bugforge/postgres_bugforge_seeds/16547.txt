@@ -1,0 +1,7 @@
+CREATE OR REPLACE PROCEDURE inout_proc(a in int, b inout int)
+LANGUAGE plpgsql AS $$
+BEGIN
+b = a + b;
+RETURN;
+END;
+$$;

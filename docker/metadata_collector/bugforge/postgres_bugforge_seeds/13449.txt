@@ -1,0 +1,5 @@
+create table t3(id int);
+insert into t3 select generate_series(1,10000000);
+create index idx_t3_id on t3(id);
+explain analyze select * from t3 where id>999999999999999999999999999999999;
+explain analyze select * from t3 where id=999999999999999999999999999999999;

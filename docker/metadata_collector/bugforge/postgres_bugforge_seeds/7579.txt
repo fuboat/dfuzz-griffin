@@ -1,0 +1,24 @@
+CREATE TABLE OrderItemReserves (
+    OrderItemReserveID INTEGER,
+    OrderItemID INTEGER,
+    ObjectStatusID INTEGER,
+    Amount INTEGER,
+    StoreGroupID INTEGER
+);
+
+CREATE TABLE OrderItems (
+    OrderItemID INTEGER,
+    SaleArticleID INTEGER
+);
+
+CREATE TABLE CatalogueSectionItems (
+    SaleArticleID INTEGER,
+    CatalogueSectionID INTEGER
+);
+
+CREATE TABLE CatalogueSections (
+    CatalogueSectionID INTEGER,
+    CatalogueID INTEGER
+);
+
+SELECT OIR.OrderItemReserveID FROM OrderItemReserves AS OIR INNER JOIN OrderItems AS OI ON (OI.OrderItemID = OIR.OrderItemID) LEFT OUTER JOIN (SELECT DISTINCT CSI.SaleArticleID FROM CatalogueSectionItems AS CSI INNER JOIN CatalogueSections AS CS ON (CS.CatalogueSectionID = CSI.CatalogueSectionID) WHERE CS.CatalogueID = 20083) AS CSI ON (CSI.SaleArticleID = OI.SaleArticleID) WHERE OIR.ObjectStatusID = 1 AND OIR.Amount > 0 AND (OIR.StoreGroupID = 5 OR (OIR.StoreGroupID = 6 AND CSI.SaleArticleID IS NOT NULL));

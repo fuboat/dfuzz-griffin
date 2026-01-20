@@ -1,0 +1,9 @@
+CREATE TABLE p_tbl (id int primary key);
+CREATE TABLE c1_tbl (LIKE p_tbl INCLUDING INDEXES, CHECK (id between 1 and 100)) INHERITS(p_tbl);
+CREATE TABLE c2_tbl (LIKE p_tbl INCLUDING INDEXES, CHECK (id between 101 and 200)) INHERITS(p_tbl);
+INSERT INTO c1_tbl SELECT generate_series(1,100);
+INSERT INTO c2_tbl SELECT generate_series(101,200);
+BEGIN;
+ALTER TABLE c1_tbl NO INHERIT p_tbl;
+SELECT * FROM p_tbl;
+COMMIT;

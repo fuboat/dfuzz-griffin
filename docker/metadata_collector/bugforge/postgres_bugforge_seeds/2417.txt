@@ -1,0 +1,14 @@
+CREATE TABLE user_profile (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    acc_lock VARCHAR(1)
+);
+
+INSERT INTO user_profile (username, acc_lock) VALUES
+('alice', 'Y'),
+('bob', 'N'),
+('charlie', NULL),
+('diana', ''),
+('eve', 'X');
+
+SELECT * FROM user_profile WHERE acc_lock <> 'Y';

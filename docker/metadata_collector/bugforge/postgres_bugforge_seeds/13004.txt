@@ -1,0 +1,50 @@
+DROP ROLE IF EXISTS r1;
+DROP ROLE IF EXISTS r3;
+CREATE ROLE r1 LOGIN PASSWORD 'password';
+CREATE ROLE r3 LOGIN PASSWORD 'password';
+DROP TABLE IF EXISTS test;
+CREATE TABLE test(id integer, r name);
+INSERT INTO test (id, r) VALUES (1, 'r1'), (2, 'r2'), (3, 'r3');
+
+-- Grant necessary table privileges to roles before enabling RLS and switching authorization.
+-- RLS policies filter rows, but basic table privileges are still required for access.
+GRANT SELECT, UPDATE, DELETE ON test TO r3;
+GRANT SELECT ON test TO r1;
+
+ALTER TABLE test ENABLE ROW LEVEL SECURITY;
+
+-- Policy for UPDATE operations for r3, allowing updates only on rows where r matches current_user.
+CREATE POLICY p4 ON test FOR UPDATE TO r3 USING (r = current_user);
+
+SET SESSION AUTHORIZATION 'r3';
+-- This UPDATE should now succeed because r3 has UPDATE privilege and a matching RLS policy.
+UPDATE test SET id=4 WHERE r='r3';
+
+-- This SELECT will now execute without a 'permission denied' error (due to GRANT SELECT),
+-- but will return no rows because no SELECT policy for r3 exists yet, triggering default-deny.
+SELECT * FROM test;
+
+SET SESSION AUTHORIZATION 'postgres';
+
+-- Policy for SELECT operations for r3, allowing r3 to see rows where r matches current_user.
+CREATE POLICY p1 ON test FOR SELECT TO r3 USING (r = current_user);
+-- Policy for DELETE operations for r3, allowing r3 to delete rows where r matches current_user.
+CREATE POLICY p_delete_r3 ON test FOR DELETE TO r3 USING (r = current_user);
+-- Policy for SELECT operations for r1, allowing r1 to see all rows as per the bug description's intent.
+CREATE POLICY p_select_r1 ON test FOR SELECT TO r1 USING (true);
+
+SET SESSION AUTHORIZATION 'r3';
+-- This SELECT should now work and return the row (4, 'r3') due to p1 policy.
+SELECT * FROM test;
+-- This DELETE should now work and delete the row (4, 'r3') due to p_delete_r3 policy.
+-- Explicitly adding WHERE clause to demonstrate policy effect.
+DELETE FROM test WHERE r = current_user;
+
+SET SESSION AUTHORIZATION 'r1';
+-- This SELECT should now work and return all remaining rows due to p_select_r1 policy.
+SELECT * FROM test;
+
+SET SESSION AUTHORIZATION 'postgres';
+DROP TABLE IF EXISTS test;
+DROP ROLE IF EXISTS r1;
+DROP ROLE IF EXISTS r3;

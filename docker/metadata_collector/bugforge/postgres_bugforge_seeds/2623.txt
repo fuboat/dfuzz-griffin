@@ -1,0 +1,18 @@
+CREATE DATABASE test WITH OWNER = postgres ENCODING = 'SQL_ASCII' TABLESPACE = pg_default;
+CREATE SEQUENCE city_seq;
+CREATE TABLE cities (id int4 not null DEFAULT nextval(('city_seq'::text)::regclass), name text, population real, altitude int);
+CREATE TABLE capitals (state char(2)) INHERITS (cities);
+create table suburb (city_id int4, name text);
+create index idx_cities_1 on cities using btree(id);
+create index idx_capitals_1 on capitals using btree(id);
+create index idx_suburb_1 on suburb using btree(city_id);
+create index idx_suburb_2 on suburb using btree(name);
+CREATE TRUSTED PROCEDURAL LANGUAGE plpgsql HANDLER plpgsql_call_handler;
+CREATE OR REPLACE FUNCTION populate() RETURNS void AS $BODY$ BEGIN FOR i IN 1..100000 LOOP insert into cities values(DEFAULT, null, null, null); insert into capitals values(DEFAULT, null, null, null, null); END LOOP; END; $BODY$ LANGUAGE 'plpgsql' VOLATILE;
+select (populate());
+analyze cities;
+analyze capitals;
+explain select * from suburb, only cities where suburb.name = 'abc' and city_id = id;
+explain select * from suburb, capitals where suburb.name = 'abc' and city_id = id;
+explain select * from cities where id = 12345;
+explain select * from suburb, cities where suburb.name = 'abc' and city_id = id;

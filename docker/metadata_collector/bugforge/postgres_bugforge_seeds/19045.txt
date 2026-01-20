@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS test_table;
+DROP COLLATION IF EXISTS CI_AS;
+CREATE COLLATION CI_AS (PROVIDER=icu, LOCALE='en-US-u-ks-level2', DETERMINISTIC=false);
+CREATE TABLE test_table (field1 varchar(256) COLLATE CI_AS);
+INSERT INTO test_table VALUES (U&'this is a string.');
+INSERT INTO test_table VALUES (U&'THIS IS A STRING.');
+SELECT * FROM test_table WHERE field1 = 'This is a string.';
+DROP TABLE IF EXISTS test_table;
+DROP COLLATION IF EXISTS CI_AS;
+CREATE COLLATION CI_AS (PROVIDER=icu, LOCALE='en-US-u-ks-level2', DETERMINISTIC=false, rules='');
+CREATE TABLE test_table (field1 varchar(256) COLLATE CI_AS);
+INSERT INTO test_table VALUES (U&'this is a string.');
+INSERT INTO test_table VALUES (U&'THIS IS A STRING.');
+SELECT * FROM test_table WHERE field1 = 'This is a string';

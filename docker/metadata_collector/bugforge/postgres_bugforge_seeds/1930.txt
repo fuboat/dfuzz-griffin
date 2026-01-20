@@ -1,0 +1,6 @@
+CREATE TABLE pobject (pid TEXT PRIMARY KEY);
+CREATE TABLE asientry (pid TEXT);
+INSERT INTO asientry (pid) VALUES ('AA0003403544');
+INSERT INTO pobject (pid) VALUES ('AA0003403544');
+ALTER TABLE asientry ADD CONSTRAINT asientry_r0 FOREIGN KEY (pid) REFERENCES pobject(pid);
+SELECT * FROM asientry, pobject WHERE pobject.pid = 'AA0003403544' AND pobject.pid = asientry.pid;

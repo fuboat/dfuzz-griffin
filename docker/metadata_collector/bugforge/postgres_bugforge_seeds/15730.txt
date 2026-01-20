@@ -1,0 +1,4 @@
+create function FVUA001(varchar,varchar) returns record as $BODY$
+select row($1,$2,null) $BODY$
+language sql volatile
+cost 100;

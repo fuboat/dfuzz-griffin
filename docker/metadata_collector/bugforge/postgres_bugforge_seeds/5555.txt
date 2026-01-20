@@ -1,0 +1,8 @@
+CREATE TABLE parents (parent_name TEXT NOT NULL UNIQUE);
+CREATE TABLE gen_1 () INHERITS (parents);
+INSERT INTO gen_1 (parent_name) VALUES ('adam');
+ALTER TABLE parents ADD COLUMN new_col TEXT;
+ALTER TABLE ONLY parents ALTER new_col SET NOT NULL;
+CREATE TABLE gen_2 () INHERITS (parents);
+INSERT INTO gen_1 (parent_name) VALUES ('eve');
+INSERT INTO gen_2 (parent_name, new_col) VALUES ('cain', 'up to no good');

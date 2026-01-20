@@ -1,0 +1,10 @@
+CREATE OR REPLACE FUNCTION "public"."data" (integer, integer) RETURNS integer AS
+$body$
+DECLARE
+vDATA integer;
+BEGIN
+RETURN 1;
+END;
+$body$
+LANGUAGE 'plpgsql' STABLE CALLED ON NULL INPUT SECURITY INVOKER;
+SELECT "public"."data"(1, 2);

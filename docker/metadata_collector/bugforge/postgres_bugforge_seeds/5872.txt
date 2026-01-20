@@ -1,0 +1,10 @@
+CREATE TABLE counter (cnt INTEGER NOT NULL);
+INSERT INTO counter VALUES (0);
+CREATE OR REPLACE FUNCTION increment_counter() RETURNS void AS $$ UPDATE counter SET cnt = cnt + 1; $$ LANGUAGE sql VOLATILE;
+CREATE OR REPLACE FUNCTION test() RETURNS void AS $$ SELECT increment_counter() FROM generate_series(1,10); $$ LANGUAGE sql VOLATILE;
+select test();
+select cnt from counter;
+update counter set cnt = 0;
+CREATE OR REPLACE FUNCTION test() RETURNS void AS $$ SELECT increment_counter() FROM generate_series(1,10); SELECT null::void; $$ LANGUAGE sql VOLATILE;
+select test();
+select cnt from counter;

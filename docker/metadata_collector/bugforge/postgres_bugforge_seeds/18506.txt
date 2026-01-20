@@ -1,0 +1,48 @@
+CREATE SCHEMA IF NOT EXISTS exampledb;
+
+CREATE TABLE exampledb.mt_project (
+    project_id INT PRIMARY KEY,
+    project_name TEXT
+);
+
+CREATE TABLE exampledb.vw_action_types_per_project (
+    project_id INT,
+    action_type TEXT,
+    PRIMARY KEY (project_id, action_type)
+);
+
+CREATE TABLE exampledb.vw_agencies_per_project (
+    project_id INT,
+    unique_values TEXT,
+    PRIMARY KEY (project_id, unique_values)
+);
+
+INSERT INTO exampledb.mt_project (project_id, project_name) VALUES
+(1, 'Project Alpha'),
+(2, 'Project Beta');
+
+INSERT INTO exampledb.vw_action_types_per_project (project_id, action_type) VALUES
+(1, 'Type A1'),
+(1, 'Type A2'),
+(2, 'Type B1');
+
+INSERT INTO exampledb.vw_agencies_per_project (project_id, unique_values) VALUES
+(1, 'Agency X'),
+(1, 'Agency Y'),
+(2, 'Agency P');
+
+CREATE OR REPLACE VIEW exampledb.vw_project_summary AS
+SELECT
+    p.project_id,
+    p.project_name,
+    ag.unique_values AS implementing_agencies
+FROM
+    exampledb.mt_project p
+INNER JOIN
+    exampledb.vw_action_types_per_project a
+ON
+    (p.project_id = a.project_id)
+INNER JOIN
+    exampledb.vw_agencies_per_project ag
+ON
+    (p.project_id = ag.project_id);

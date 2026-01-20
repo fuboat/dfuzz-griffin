@@ -1,0 +1,11 @@
+DO $$
+DECLARE rec RECORD;
+BEGIN FOR rec IN
+SELECT 'DROP schema ' || nspname || ' CASCADE' AS stmt
+FROM pg_catalog.pg_namespace
+WHERE nspname LIKE 'pg_temp%' OR nspname LIKE 'pg_toast_temp%'
+LOOP
+EXECUTE rec.stmt;
+END LOOP;
+END;
+$$

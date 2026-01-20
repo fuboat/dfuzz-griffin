@@ -1,0 +1,20 @@
+CREATE TABLE my_table (
+    Column1 TEXT,
+    column2 TEXT
+);
+
+INSERT INTO my_table (Column1, column2) VALUES
+    ('1,2,3', 'test_value'),
+    ('4,5', 'another_value'),
+    ('6', 'test_case');
+
+CREATE OR REPLACE FUNCTION public.fn_function_call(input_text TEXT)
+RETURNS TEXT AS $$
+BEGIN
+    RETURN 'function_output_for_' || input_text;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT regexp_split_to_table(Column1, E',')::INT AS column1 FROM my_table;
+
+SELECT CASE WHEN column2 NOT LIKE '%test%' THEN '123' ELSE public.fn_function_call(column2) END as a FROM my_table;

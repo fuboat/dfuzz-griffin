@@ -1,0 +1,7 @@
+CREATE TABLE proxy_last (id serial PRIMARY KEY, last_used timestamp);
+CREATE TABLE user_proxy (id serial PRIMARY KEY, proxy_last_id int, date timestamp);
+CREATE TABLE user_task (id serial PRIMARY KEY, user_proxy_id int);
+INSERT INTO proxy_last (id, last_used) VALUES (1, now());
+INSERT INTO user_proxy (id, proxy_last_id, date) VALUES (1, 1, now());
+INSERT INTO user_task (id, user_proxy_id) VALUES (420, 1);
+WITH mup AS (UPDATE user_proxy SET date = now() WHERE id = (SELECT user_proxy_id FROM user_task WHERE id = 420) RETURNING proxy_last_id) UPDATE proxy_last SET last_used = now() WHERE id = (SELECT proxy_last_id FROM mup);

@@ -1,0 +1,44 @@
+DROP TABLE IF EXISTS abc;
+CREATE TABLE abc (pk integer, test_id text);
+INSERT INTO abc VALUES (122,'ejife');
+CREATE OR REPLACE FUNCTION test_function() RETURNS integer
+AS $body$
+DECLARE
+abc_record abc;
+abc_records abc[] = array[]::abc[];
+abc_record2 abc;
+BEGIN
+FOR abc_record IN SELECT * FROM abc
+LOOP
+abc_records := abc_records || abc_record;
+FOR abc_record2 IN SELECT * FROM unnest(abc_records)
+LOOP
+RETURN abc_record2.pk;
+END LOOP;
+END LOOP;
+RETURN 1;
+END
+$body$
+LANGUAGE plpgsql;
+SELECT test_function();
+ALTER TABLE abc DROP COLUMN test_id;
+CREATE OR REPLACE FUNCTION test_function() RETURNS integer
+AS $body$
+DECLARE
+abc_record abc;
+abc_records abc[] = array[]::abc[];
+abc_record2 abc;
+BEGIN
+FOR abc_record IN SELECT * FROM abc
+LOOP
+abc_records := abc_records || abc_record;
+FOR abc_record2 IN SELECT * FROM unnest(abc_records)
+LOOP
+RETURN abc_record2.pk;
+END LOOP;
+END LOOP;
+RETURN 1;
+END
+$body$
+LANGUAGE plpgsql;
+SELECT test_function();

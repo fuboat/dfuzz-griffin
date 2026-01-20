@@ -1,0 +1,5 @@
+CREATE EXTENSION ltree;
+CREATE TABLE feature (feature_id serial PRIMARY KEY, hierarchy ltree, description text, category text, ok_community boolean, ok_property boolean, ok_land boolean, ok_structure boolean, ok_level boolean, ok_room boolean);
+INSERT INTO feature (hierarchy, description, ok_property, category, ok_community, ok_land, ok_structure, ok_level, ok_room) VALUES ('root_node', 'some unrelated description', TRUE, 'cat1', TRUE, TRUE, TRUE, TRUE, TRUE);
+INSERT INTO feature (hierarchy, description, ok_property, category, ok_community, ok_land, ok_structure, ok_level, ok_room) VALUES ('another_root', 'another item', TRUE, 'cat2', TRUE, TRUE, TRUE, TRUE, TRUE);
+SELECT feature_id, hierarchy, description, category, ok_community, ok_property, ok_land, ok_structure, ok_level, ok_room, (SELECT count(*) FROM feature WHERE f.hierarchy = subpath(hierarchy,0,-1) AND ok_property = TRUE) AS count FROM feature f WHERE ok_property = TRUE AND hierarchy @> ARRAY(SELECT hierarchy FROM feature WHERE description ILIKE '%pool%this%') AND nlevel(hierarchy) = 1 ORDER BY hierarchy ASC;

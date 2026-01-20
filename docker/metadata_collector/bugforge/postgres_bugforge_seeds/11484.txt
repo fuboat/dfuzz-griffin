@@ -1,0 +1,6 @@
+CREATE SCHEMA IF NOT EXISTS import;
+DROP TABLE IF EXISTS import.c070101_gestore_3459_wgs84u32n;
+CREATE TABLE import.c070101_gestore_3459_wgs84u32n (istat numeric(10,0));
+INSERT INTO import.c070101_gestore_3459_wgs84u32n VALUES (10), (20), (30);
+DO $$ BEGIN EXECUTE 'select istat::integer as istat from import.c070101_gestore_3459_wgs84u32n group by istat order by istat'; END $$;
+DO $$ BEGIN EXECUTE 'select istat as istat from import.c070101_gestore_3459_wgs84u32n group by istat order by istat'; END $$;

@@ -1,0 +1,2 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+SELECT decrypt(encrypt(''::bytea, '0123456789ABCDEF'::bytea, 'aes'), '0123456789ABCDEF'::bytea, 'aes');

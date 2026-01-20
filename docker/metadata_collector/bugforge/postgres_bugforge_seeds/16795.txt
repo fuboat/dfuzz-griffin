@@ -1,0 +1,7 @@
+create role backup replication login;
+grant pg_read_all_settings to backup;
+GRANT EXECUTE ON pg_catalog.pg_start_backup TO backup;
+select pg_start_backup('Daily backup');
+set role backup;
+select pg_start_backup('Daily backup');
+reset role;

@@ -1,0 +1,16 @@
+CREATE EXTENSION postgres_fdw;
+CREATE SERVER testserver1 FOREIGN DATA WRAPPER postgres_fdw;
+DO $d$
+BEGIN
+EXECUTE $$CREATE SERVER loopback FOREIGN DATA WRAPPER postgres_fdw OPTIONS (dbname '$$||current_database()||$$', port '$$||current_setting('port')||$$')$$;
+EXECUTE $$CREATE SERVER loopback2 FOREIGN DATA WRAPPER postgres_fdw OPTIONS (dbname '$$||current_database()||$$', port '$$||current_setting('port')||$$')$$;
+END;
+$d$;
+CREATE USER MAPPING FOR public SERVER testserver1 OPTIONS (user 'value', password 'value');
+CREATE USER MAPPING FOR CURRENT_USER SERVER loopback;
+create table loct1 (a int check (a in (1)), b text);
+begin;
+create foreign table remp1 (a int check (a in (1)), b text) server loopback options (table_name 'loct1');
+copy remp1 from stdin delimiter ',';
+1,f
+\.

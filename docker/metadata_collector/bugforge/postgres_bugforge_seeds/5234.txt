@@ -1,0 +1,5 @@
+create table a (i int, v text);
+create table b (j int, v text);
+create view v_using as select * from a left join b using (v);
+alter table a rename v to o;
+SELECT * FROM v_using;

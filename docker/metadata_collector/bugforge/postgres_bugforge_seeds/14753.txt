@@ -1,0 +1,17 @@
+select version();
+create table test as select 'first' as name from generate_series(1, 100000) n;
+insert into test (select 'second' as name from generate_series(0, 100000));
+insert into test (select 'third' as name from generate_series(0, 100000));
+analyze test;
+explain select * from test where name ~~ '%120%';
+create extension if not exists pg_trgm;
+create index test_upper_trgm_without_prefix on test using gist (upper(name) gist_trgm_ops) where name !~~ '$$%';
+analyze test;
+explain select * from test where name !~~ '$$%' and upper(name) ~~ '%120%';
+drop index test_upper_trgm_without_prefix;
+create index test_upper_trgm_without_upper_prefix on test using gist (upper(name) gist_trgm_ops) where upper(name) !~~ '$$%';
+analyze test;
+explain select * from test where upper(name) !~~ '$$%' and upper(name) ~~ '%120%';
+create index test_upper_trgm on test using gist (upper(name) gist_trgm_ops);
+analyze test;
+explain select * from test where upper(name) !~~ '$$%' and upper(name) ~~ '%120%';

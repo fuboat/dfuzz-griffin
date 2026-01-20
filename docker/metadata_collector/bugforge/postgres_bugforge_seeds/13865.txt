@@ -1,0 +1,4 @@
+create table xxx (properties json);
+insert into xxx values ('{"a": "1\u000023"}');
+select properties->'a' from xxx;
+COPY (SELECT properties->'a' FROM xxx) TO STDOUT;

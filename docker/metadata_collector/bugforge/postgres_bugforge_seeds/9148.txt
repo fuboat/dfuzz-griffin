@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS t_1;
+CREATE TABLE t_1 (id serial PRIMARY KEY, name text);
+INSERT INTO t_1 (name) VALUES ('test1'), ('test2');
+COMMIT;
+CREATE INDEX CONCURRENTLY t_1_index ON t_1 USING btree (name);
+SELECT * FROM pg_index WHERE indisvalid <> true;

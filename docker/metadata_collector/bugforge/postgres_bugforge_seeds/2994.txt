@@ -1,0 +1,9 @@
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = off;
+CREATE TABLE temp_supporttime (pid bigint, supportcaseid bigint, started timestamp with time zone, finished timestamp with time zone, "interval" interval);
+INSERT INTO temp_supporttime (pid, supportcaseid, started, finished, "interval") VALUES (11, 75, '2006-10-04 17:21:51.979709+02', '2006-10-04 17:26:57.494561+02', '00:05:05.514852');
+INSERT INTO temp_supporttime (pid, supportcaseid, started, finished, "interval") VALUES (11, 78, '2006-10-20 09:18:35.1616+02', '2006-10-23 17:53:02.136005+02', '3 days 08:34:26.974405');
+INSERT INTO temp_supporttime (pid, supportcaseid, started, finished, "interval") VALUES (11, 84, '2006-10-27 20:16:44.092926+02', '2006-10-30 21:59:16.71742+01', '3 days 02:42:32.624494');
+INSERT INTO temp_supporttime (pid, supportcaseid, started, finished, "interval") VALUES (11, 90, '2006-11-03 14:23:44.299795+01', '2006-11-18 17:35:57.545909+01', '15 days 03:12:13.246114');
+INSERT INTO temp_supporttime (pid, supportcaseid, started, finished, "interval") VALUES (11, 100, '2006-11-24 11:11:36.215094+01', '2007-01-02 12:35:17.223123+01', '39 days 01:23:41.008029');
+SELECT AVG("interval") FROM temp_supporttime;

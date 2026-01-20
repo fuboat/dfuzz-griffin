@@ -1,0 +1,3 @@
+EXPLAIN (VERBOSE) SELECT FROM information_schema.element_types WHERE object_type = 'TABLE';
+EXPLAIN (VERBOSE, COSTS OFF) SELECT (ss.a).x, (ss.a).n FROM (SELECT information_schema._pg_expandarray(ARRAY[1,2]) AS a) ss WHERE FALSE;
+EXPLAIN (VERBOSE, COSTS OFF) WITH ss AS MATERIALIZED (SELECT information_schema._pg_expandarray(ARRAY[1,2]) AS a) SELECT (ss.a).x, (ss.a).n FROM ss WHERE FALSE;

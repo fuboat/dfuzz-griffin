@@ -1,0 +1,10 @@
+CREATE TABLE xxx (id INT);
+CREATE FUNCTION f(xxx) RETURNS VOID AS $$
+BEGIN
+RAISE NOTICE '%', $1.id;
+END;
+$$ LANGUAGE PLPGSQL;
+INSERT INTO xxx VALUES (1), (2), (3), (4), (5);
+SELECT x.id, f(x) FROM xxx as x LIMIT 2;
+SELECT x.id, f(x) FROM xxx as x LIMIT 2 OFFSET 2;
+SELECT xxx.id, f(xxx) FROM (SELECT * FROM xxx as x LIMIT 2 OFFSET 2) as xxx;

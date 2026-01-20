@@ -1,0 +1,18 @@
+CREATE TABLE test ( i INT );
+CREATE OR REPLACE FUNCTION func()
+RETURNS void
+LANGUAGE plpgsql
+AS $function$
+DECLARE
+e TEXT;
+t TEXT;
+i INT;
+BEGIN
+i := 42;
+t := 'answer';
+EXECUTE 'SELECT $1' INTO e USING t;
+RAISE INFO  '%',e;
+EXECUTE 'ALTER TABLE test ALTER COLUMN i SET DEFAULT ' || i::text;
+END;
+$function$;
+SELECT func();

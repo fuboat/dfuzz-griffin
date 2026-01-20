@@ -1,0 +1,10 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE TABLE testtable (id UUID, title TEXT);
+CREATE OR REPLACE PROCEDURE TestingRollbackProc(_id uuid, _title text)
+AS $$
+BEGIN
+    INSERT INTO testtable values(_id, _title);
+    ROLLBACK;
+END;
+$$ LANGUAGE plpgsql;
+CALL TestingRollbackProc(uuid_generate_v4(), 'asdf');

@@ -1,0 +1,6 @@
+CREATE TABLE test_table (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE test_table ADD created_local_y text GENERATED ALWAYS AS (EXTRACT(isoyear FROM created_at AT TIME ZONE 'America/New_York')) STORED;
+ALTER TABLE test_table ADD created_local_w text GENERATED ALWAYS AS (EXTRACT(week FROM created_at AT TIME ZONE 'America/New_York')) STORED;
+ALTER TABLE test_table ADD created_local_working text GENERATED ALWAYS AS (EXTRACT(isoyear FROM created_at AT TIME ZONE 'America/New_York')::text || '|' || EXTRACT(week FROM created_at AT TIME ZONE 'America/New_York')::text) STORED;
+CREATE INDEX ON test_table ((EXTRACT(isoyear FROM created_at AT TIME ZONE 'America/New_York') || '|' || EXTRACT(week FROM created_at AT TIME ZONE 'America/New_York')));
+ALTER TABLE test_table ADD created_local_failing text GENERATED ALWAYS AS (EXTRACT(isoyear FROM created_at AT TIME ZONE 'America/New_York') || '|' || EXTRACT(week FROM created_at AT TIME ZONE 'America/New_York')) STORED;

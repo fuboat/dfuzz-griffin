@@ -1,0 +1,12 @@
+DROP MATERIALIZED VIEW IF EXISTS mv_original;
+DROP MATERIALIZED VIEW IF EXISTS mv_corrected;
+DROP TABLE IF EXISTS test_trim_bug;
+CREATE TABLE test_trim_bug (id serial primary key, foo text, bar text);
+INSERT INTO test_trim_bug (foo, bar) VALUES ('   abc   ', 'default1'), ('       ', 'default2'), (NULL, 'default3'), ('', 'default4');
+CREATE MATERIALIZED VIEW mv_original AS SELECT id, foo, bar, trim(foo) as trimmed_foo, coalesce(trim(foo), bar) as result_original FROM test_trim_bug;
+SELECT * FROM mv_original ORDER BY id;
+CREATE MATERIALIZED VIEW mv_corrected AS SELECT id, foo, bar, trim(foo) as trimmed_foo, coalesce(NULLIF(trim(foo), ''), bar) as result_corrected FROM test_trim_bug;
+SELECT * FROM mv_corrected ORDER BY id;
+DROP MATERIALIZED VIEW mv_original;
+DROP MATERIALIZED VIEW mv_corrected;
+DROP TABLE test_trim_bug;

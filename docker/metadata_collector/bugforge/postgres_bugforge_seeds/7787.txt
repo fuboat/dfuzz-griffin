@@ -1,0 +1,111 @@
+DROP TABLE IF EXISTS person CASCADE;
+DROP TABLE IF EXISTS person_dependent_relationship CASCADE;
+DROP TABLE IF EXISTS dependent_enrollment CASCADE;
+DROP TABLE IF EXISTS person_bene_election CASCADE;
+DROP TABLE IF EXISTS benefit_plan_desc CASCADE;
+DROP TABLE IF EXISTS AllowedDependents CASCADE;
+DROP TABLE IF EXISTS dependent_desc CASCADE;
+DROP TABLE IF EXISTS person_vitals CASCADE;
+DROP TABLE IF EXISTS Benefit_Calc_Rule_Desc CASCADE;
+
+CREATE TABLE person (
+    personid TEXT PRIMARY KEY
+);
+
+CREATE TABLE person_dependent_relationship (
+    personid TEXT NOT NULL,
+    dependentid TEXT NOT NULL,
+    effectivedate DATE NOT NULL,
+    enddate DATE NOT NULL,
+    createts TIMESTAMP WITH TIME ZONE NOT NULL,
+    endts TIMESTAMP WITH TIME ZONE NOT NULL
+);
+
+CREATE TABLE dependent_enrollment (
+    dependentid TEXT PRIMARY KEY,
+    createts TIMESTAMP WITH TIME ZONE NOT NULL,
+    effectivedate DATE NOT NULL,
+    benefitplanid TEXT NOT NULL,
+    dependentenrollpid TEXT,
+    selectedoption TEXT NOT NULL,
+    benefitsubclass TEXT NOT NULL
+);
+
+CREATE TABLE person_bene_election (
+    personid TEXT NOT NULL,
+    effectivedate DATE NOT NULL,
+    createts TIMESTAMP WITH TIME ZONE NOT NULL,
+    benefitsubclass TEXT NOT NULL,
+    selectedoption TEXT NOT NULL,
+    benefitelection TEXT NOT NULL
+);
+
+CREATE TABLE benefit_plan_desc (
+    benefitplanid TEXT PRIMARY KEY,
+    effectivedate DATE NOT NULL,
+    enddate DATE NOT NULL,
+    createts TIMESTAMP WITH TIME ZONE NOT NULL,
+    endts TIMESTAMP WITH TIME ZONE NOT NULL,
+    dependentagelimit INTEGER,
+    benefitcalcruleid TEXT
+);
+
+CREATE TABLE AllowedDependents (
+    dependentid TEXT PRIMARY KEY,
+    effectivedate DATE NOT NULL,
+    enddate DATE NOT NULL,
+    dependentrelationship TEXT NOT NULL
+);
+
+CREATE TABLE dependent_desc (
+    dependentid TEXT PRIMARY KEY,
+    effectivedate DATE NOT NULL,
+    enddate DATE NOT NULL,
+    dependentstatus TEXT NOT NULL
+);
+
+CREATE TABLE person_vitals (
+    personid TEXT PRIMARY KEY,
+    effectivedate DATE NOT NULL,
+    enddate DATE NOT NULL,
+    createts TIMESTAMP WITH TIME ZONE NOT NULL,
+    endTS TIMESTAMP WITH TIME ZONE NOT NULL,
+    birthdate DATE
+);
+
+CREATE TABLE Benefit_Calc_Rule_Desc (
+    benefitcalcruleid TEXT PRIMARY KEY,
+    EffectiveDate DATE NOT NULL,
+    EndDate DATE NOT NULL,
+    CreateTS TIMESTAMP WITH TIME ZONE NOT NULL,
+    EndTs TIMESTAMP WITH TIME ZONE NOT NULL
+);
+
+INSERT INTO person (personid) VALUES ('25237');
+
+INSERT INTO person_dependent_relationship (personid, dependentid, effectivedate, enddate, createts, endts)
+VALUES ('25237', 'dep1', CURRENT_DATE - INTERVAL '1 day', CURRENT_DATE + INTERVAL '1 day', CURRENT_TIMESTAMP - INTERVAL '1 day', CURRENT_TIMESTAMP + INTERVAL '1 day');
+
+INSERT INTO dependent_enrollment (dependentid, createts, effectivedate, benefitplanid, dependentenrollpid, selectedoption, benefitsubclass)
+VALUES ('dep1', TIMESTAMP WITH TIME ZONE '2199-12-31 +0', CURRENT_DATE, 'plan1', 'denrollpid1', 'Y', 'subclassA');
+
+INSERT INTO person_bene_election (personid, effectivedate, createts, benefitsubclass, selectedoption, benefitelection)
+VALUES ('25237', CURRENT_DATE, TIMESTAMP WITH TIME ZONE '2199-12-31 +0', 'subclassA', 'Y', 'E');
+
+INSERT INTO benefit_plan_desc (benefitplanid, effectivedate, enddate, createts, endts, dependentagelimit, benefitcalcruleid)
+VALUES ('plan1', CURRENT_DATE - INTERVAL '1 day', CURRENT_DATE + INTERVAL '1 day', CURRENT_TIMESTAMP - INTERVAL '1 day', CURRENT_TIMESTAMP + INTERVAL '1 day', 18, 'rule1');
+
+INSERT INTO AllowedDependents (dependentid, effectivedate, enddate, dependentrelationship)
+VALUES ('dep1', CURRENT_DATE - INTERVAL '1 day', CURRENT_DATE + INTERVAL '1 day', 'CH');
+
+INSERT INTO dependent_desc (dependentid, effectivedate, enddate, dependentstatus)
+VALUES ('dep1', CURRENT_DATE - INTERVAL '1 day', CURRENT_DATE + INTERVAL '1 day', 'A');
+
+INSERT INTO person_vitals (personid, effectivedate, enddate, createts, endTS, birthdate)
+VALUES ('dep1', CURRENT_DATE - INTERVAL '1 day', CURRENT_DATE + INTERVAL '1 day', CURRENT_TIMESTAMP - INTERVAL '1 day', CURRENT_TIMESTAMP + INTERVAL '1 day', CURRENT_DATE - INTERVAL '20 year');
+
+INSERT INTO Benefit_Calc_Rule_Desc (benefitcalcruleid, EffectiveDate, EndDate, CreateTS, EndTs)
+VALUES ('rule1', CURRENT_DATE - INTERVAL '1 day', CURRENT_DATE + INTERVAL '1 day', CURRENT_TIMESTAMP - INTERVAL '1 day', CURRENT_TIMESTAMP + INTERVAL '1 day');
+
+SELECT * FROM person p JOIN person_dependent_relationship pdr ON p.personid=pdr.personid AND CURRENT_DATE BETWEEN pdr.effectivedate AND pdr.enddate AND CURRENT_TIMESTAMP BETWEEN pdr.createts AND pdr.endts JOIN dependent_enrollment de ON pdr.dependentid=de.dependentid AND de.createts=TIMESTAMP WITH time ZONE '2199-12-31 +0' JOIN person_bene_election pbe ON pbe.personid = p.personid AND pbe.effectivedate = de.effectivedate AND pbe.createts = TIMESTAMP WITH time ZONE '2199-12-31 +0' AND pbe.benefitsubclass = de.benefitsubclass AND pbe.selectedoption = 'Y' AND pbe.benefitelection = 'E' LEFT JOIN /*CX_DEPENROLLAGELIMIT*/ (Select p.personid as userid , de.dependentid , de.benefitplanid , de.dependentenrollpid from dependent_enrollment de cross JOIN person p JOIN benefit_plan_desc bpd on bpd.benefitplanid = de.benefitplanid and de.effectivedate between bpd.effectivedate and bpd.enddate and current_timestamp between bpd.createts and bpd.endts JOIN AllowedDependents pdr on pdr.dependentid = de.dependentid and de.effectivedate between pdr.effectivedate and pdr.enddate JOIN dependent_desc dd ON dd.dependentid=de.dependentid AND dd.effectivedate <= dd.enddate AND de.effectivedate BETWEEN dd.effectivedate AND dd.enddate LEFT JOIN person_vitals pv on pdr.dependentid = pv.personid AND de.effectivedate BETWEEN pv.effectivedate AND pv.enddate AND current_timestamp BETWEEN pv.createts AND pv.endTS LEFT JOIN Benefit_Calc_Rule_Desc bcrd ON bcrd.benefitcalcruleid = bpd.benefitcalcruleid AND de.effectivedate between bcrd.EffectiveDate and bcrd.EndDate and current_timestamp between bcrd.CreateTS and bcrd.EndTs where de.selectedoption='Y' and (pdr.dependentrelationship not IN ('SP','DP','H','NA') AND (pv.birthdate IS NOT NULL AND (bpd.dependentagelimit IS not NULL and extract(years from age( de.EffectiveDate, pv.BirthDate))>bpd.dependentagelimit)) ) AND dd.dependentstatus<> 'D') cx ON cx.userid = p.personid AND cx.dependentid = de.dependentid AND cx.benefitplanid = de.benefitplanid WHERE p.personid='25237' AND cx.dependentid IS NULL;
+SELECT * FROM person p JOIN person_dependent_relationship pdr ON p.personid=pdr.personid AND CURRENT_DATE BETWEEN pdr.effectivedate AND pdr.enddate AND CURRENT_TIMESTAMP BETWEEN pdr.createts AND pdr.endts JOIN dependent_enrollment de ON pdr.dependentid=de.dependentid AND de.createts=TIMESTAMP WITH time ZONE '2199-12-31 +0' JOIN person_bene_election pbe ON pbe.personid = p.personid AND pbe.effectivedate = de.effectivedate AND pbe.createts = TIMESTAMP WITH time ZONE '2199-12-31 +0' AND pbe.benefitsubclass = de.benefitsubclass AND pbe.selectedoption = 'Y' AND pbe.benefitelection = 'E' LEFT JOIN /*CX_DEPENROLLAGELIMIT*/ (Select p.personid as userid , de.dependentid , de.benefitplanid , de.dependentenrollpid from dependent_enrollment de cross JOIN person p JOIN benefit_plan_desc bpd on bpd.benefitplanid = de.benefitplanid and de.effectivedate between bpd.effectivedate and bpd.enddate and current_timestamp between bpd.createts and bpd.endts JOIN AllowedDependents pdr on pdr.dependentid = de.dependentid and de.effectivedate between pdr.effectivedate and pdr.enddate JOIN dependent_desc dd ON dd.dependentid=de.dependentid AND dd.effectivedate <= dd.enddate AND de.effectivedate BETWEEN dd.effectivedate AND dd.enddate LEFT JOIN person_vitals pv on pdr.dependentid = pv.personid AND de.effectivedate BETWEEN pv.effectivedate AND pv.enddate AND current_timestamp BETWEEN pv.createts AND pv.endTS LEFT JOIN Benefit_Calc_Rule_Desc bcrd ON bcrd.benefitcalcruleid = bpd.benefitcalcruleid AND de.effectivedate between bcrd.EffectiveDate and bcrd.EndDate and current_timestamp between bcrd.CreateTS and bcrd.EndTs where de.selectedoption='Y' and (pdr.dependentrelationship not IN ('SP','DP','H','NA') AND (pv.birthdate IS NOT NULL AND (bpd.dependentagelimit IS not NULL and extract(years from age( de.EffectiveDate, pv.BirthDate))>bpd.dependentagelimit)) ) AND dd.dependentstatus<> 'D' and (bcrd.benefitcalcruleid = bpd.benefitcalcruleid or bcrd.benefitcalcruleid is null) ) cx ON cx.userid = p.personid AND cx.dependentid = de.dependentid AND cx.benefitplanid = de.benefitplanid WHERE p.personid='25237' AND cx.dependentid IS NULL;

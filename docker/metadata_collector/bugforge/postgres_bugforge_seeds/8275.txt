@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS tp_sales cascade;
+CREATE TABLE tp_sales (salesman_id INT4, salesman_name VARCHAR, sales_region VARCHAR, sales_amount INT4);
+create table tp_sales_p_india ( check (sales_region = 'INDIA')) inherits (tp_sales);
+create table tp_sales_p_rest (check (sales_region != 'INDIA')) inherits (tp_sales);
+CREATE OR REPLACE FUNCTION tp_sales_insert_trigger() RETURNS TRIGGER AS $$ BEGIN IF NEW.sales_region = 'INDIA' THEN INSERT INTO tp_sales_p_india VALUES (NEW.*); ELSE INSERT INTO tp_sales_p_rest VALUES (NEW.*); END IF; RETURN NULL; END; $$ LANGUAGE plpgsql;
+CREATE TRIGGER insert_tp_sales_trigger BEFORE INSERT ON tp_sales FOR EACH ROW EXECUTE PROCEDURE tp_sales_insert_trigger();
+INSERT INTO tp_sales VALUES (100,'Foo','INDIA',15000);
+INSERT INTO tp_sales VALUES (110,'Bar','UK',24000);
+CREATE view view_tp_sales as SELECT * FROM ONLY tp_sales;
+INSERT INTO view_tp_sales VALUES (120,'XYZ','INDIA',11000);
+INSERT INTO view_tp_sales VALUES (120,'ABC','HELLO',11000);
+select version();

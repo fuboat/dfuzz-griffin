@@ -1,0 +1,3 @@
+create or replace function dbo.test(AA text) returns varchar(4) as $$ BEGIN return AA; END; $$ language plpgsql;
+select dbo.test('text');
+alter function dbo.test(text) rename to test_rename;

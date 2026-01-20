@@ -1,0 +1,5 @@
+drop table if exists t2;
+create table t2 (order_key int, decimal_9_1 decimal(9,1), decimal_18_1 decimal(18,1));
+insert into t2 values (3, 901.8, null);
+select decimal_9_1, decimal_18_1, (case decimal_9_1 when null then 0 when decimal_9_1 then 1 end), case (case decimal_9_1 when null then 0 when decimal_9_1 then 1 end) when 1 then 2 when 0 then 3 end, case (case decimal_9_1 when decimal_18_1 then 0 when decimal_9_1 then 1 end) when 1 then 2 when 0 then 3 end from t2;
+select version();

@@ -1,0 +1,5 @@
+CREATE table myobject (name varchar(32) PRIMARY KEY, aproperty varchar(32), anotherproperty varchar(32));
+CREATE table myimage (name varchar(32) PRIMARY KEY, image oid, CONSTRAINT FK_obj_ima_1 FOREIGN KEY (name) REFERENCES myobject(name) ON UPDATE CASCADE ON DELETE CASCADE);
+CREATE VIEW myimage_obj AS select i.*, o.aproperty, o.anotherproperty from myimage i, myobject o where i.name = o.name;
+CREATE RULE myimage_ins AS ON INSERT TO myimage_obj DO INSTEAD (INSERT into myobject (name, aproperty, anotherproperty) values (NEW.name, NEW.aproperty, NEW.anotherproperty); INSERT into myimage (name, image) values (NEW.name, NEW.image););
+INSERT INTO myimage_obj (name, aproperty) values ('mygif', 'verybig');

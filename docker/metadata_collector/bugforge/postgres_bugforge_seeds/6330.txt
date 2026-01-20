@@ -1,0 +1,9 @@
+CREATE TABLE test (uid varchar(255) PRIMARY KEY, dt date);
+INSERT INTO test VALUES ('1', now()), ('2', now()), ('3', NULL);
+CREATE INDEX test_dt ON test(dt);
+ANALYZE test;
+-- This query incorrectly returns a row with NULL when the index is used
+SELECT * FROM test WHERE dt IS NULL AND dt >= '2011-01-01 +01:00:00';
+DROP INDEX test_dt;
+-- This query correctly returns zero rows after index is dropped
+SELECT * FROM test WHERE dt IS NULL AND dt >= '2011-01-01 +01:00:00';

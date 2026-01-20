@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS way_tags;
+CREATE TABLE way_tags (way bigint NOT NULL, key text NOT NULL, value text, PRIMARY KEY (way, key));
+CREATE INDEX way_tag_kv_idx ON way_tags USING btree (key, value);
+CREATE INDEX way_tag_wkv_idx ON way_tags USING btree (way, key, value);
+INSERT INTO way_tags (way, key, value) SELECT generate_series(1, 100000) AS way, 'key_' || (generate_series(1, 100000) % 500)::text AS key, 'value_' || (generate_series(1, 100000) % 20000)::text AS value;
+SELECT count(*) FROM way_tags;
+SELECT count(*) FROM (SELECT DISTINCT key FROM way_tags) AS foo;
+SELECT count(*) FROM (SELECT DISTINCT value FROM way_tags) AS foo;
+ALTER TABLE way_tags ALTER COLUMN way SET STATISTICS 5000;
+ALTER TABLE way_tags ALTER COLUMN key SET STATISTICS 5000;
+VACUUM ANALYZE;

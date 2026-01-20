@@ -1,0 +1,2 @@
+SELECT c.oid AS coid, n.oid AS noid, c.relname AS "Name", n.nspname AS "namespace" FROM pg_catalog.pg_class c LEFT OUTER JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind IN ('r', 'v', 'S');
+SELECT version();

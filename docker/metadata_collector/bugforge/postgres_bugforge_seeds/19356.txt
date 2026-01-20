@@ -1,0 +1,12 @@
+SET plan_cache_mode = force_generic_plan;
+CREATE TABLE t2(c0 int4range);
+INSERT INTO t2(c0) VALUES('[-1372225904,-410785016)'::int4range) ON CONFLICT DO NOTHING;
+PREPARE prepare_query (text, int4range, text, text, inet) AS UPDATE t2 SET c0=DEFAULT WHERE NOT (((((int4range(CAST($1 AS int), CAST($1 AS int)))&&(((t2.c0)-($2)))))AND((quote_literal($3) SIMILAR TO (($4)||($5))))));
+EXECUTE prepare_query('-2073583882', '[-1190073754,1650158810)'::int4range, '?', 'j&Q', '171.191.143.34');
+SELECT DISTINCT * FROM t2;
+DEALLOCATE prepare_query;
+PREPARE prepare_query (text, int4range, text, text, inet) AS SELECT ((((quote_literal($3) SIMILAR TO (($4)||($5))))));
+EXECUTE prepare_query('-2073583882', '[-1190073754,1650158810)'::int4range, '?', 'j&Q', '171.191.143.34');
+DEALLOCATE prepare_query;
+UPDATE t2 SET c0=DEFAULT WHERE NOT (((((int4range(CAST('-2073583882'::text AS int), CAST('-2073583882'::text AS int)))&&(((t2.c0)-('[-1190073754,1650158810)'::int4range)))))AND((quote_literal('?'::text) SIMILAR TO (('j&Q'::text)||('171.191.143.34'::inet))))));
+SELECT DISTINCT * FROM t2;

@@ -1,0 +1,9 @@
+drop table if exists atable;
+drop table if exists btable;
+create table atable (a int, b int);
+create table btable (c int, d int);
+insert into atable select generate_series(1,10) as a, generate_series(1,10) as b;
+insert into btable select generate_series(1,10) as c, generate_series(1,10) as d;
+Select d from btable where c = 10;
+select count(*) from atable where a in ( select atable.a from btable where c = 10);
+select count(*) from atable where a in ( select d from btable where c = 10);

@@ -1,0 +1,8 @@
+CREATE TABLE enduser (account character varying NOT NULL, active boolean NOT NULL DEFAULT 't'::bool, isp_id integer NOT NULL, speed_plan_id integer NOT NULL, service_plan_id integer NOT NULL, node_id integer NOT NULL, cm_macaddr macaddr NOT NULL);
+INSERT INTO enduser VALUES ('2', 't', 1, 1, 1, 1, '00:00:00:00:00:00');
+SELECT account, cm_macaddr FROM enduser WHERE account = '2';
+SELECT count(*) FROM enduser WHERE cm_macaddr IS NULL;
+INSERT INTO enduser VALUES ('3', 't', 1, 1, 1, 1, 'ff:ff:ff:ff:ff:ff');
+SELECT account, cm_macaddr FROM enduser WHERE account = '3';
+SELECT macaddr '00:00:00:00:00:00';
+DROP TABLE enduser;

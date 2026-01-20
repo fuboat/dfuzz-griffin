@@ -1,0 +1,12 @@
+CREATE TABLE film (length INT);
+INSERT INTO film (length) VALUES (100), (120), (150), (170), (180), (200);
+CREATE OR REPLACE FUNCTION nth_percentil(anyarray, int) RETURNS anyelement AS $$ SELECT $1[$2/100.0 * array_upper($1,1) + 1]; $$ LANGUAGE sql IMMUTABLE STRICT;
+SELECT nth_percentil(ARRAY(SELECT length FROM film ORDER BY 1),90);
+SELECT count(CASE WHEN length < 173 THEN 1 END)::float / count(*) * 100.0 FROM film;
+CREATE OR REPLACE FUNCTION median(anyarray) RETURNS float AS $$ SELECT ($1[round(array_upper($1,1)/2.0)] + $1[array_upper($1,1) - round(array_upper($1,1)/2.0) + 1]) / 2.0::float; $$ LANGUAGE sql IMMUTABLE STRICT;
+SELECT median(ARRAY[1,2]), median(ARRAY[1,2,3]), median(ARRAY[1,2,3,4]);
+SELECT median(ARRAY(SELECT length FROM film ORDER BY 1));
+CREATE TABLE sometable (somecolumn DOUBLE PRECISION);
+INSERT INTO sometable (somecolumn) VALUES (10.0), (20.0), (30.0), (40.0), (50.0);
+CREATE OR REPLACE FUNCTION percentile ( tbl text, col text, whr text, frc double precision ) RETURNS double precision AS $$ DECLARE cnt integer; rat double precision; pos double precision; res double precision; BEGIN EXECUTE 'SELECT count( '|| col ||' ) FROM '|| tbl ||' WHERE '|| whr INTO cnt; pos=frc*(cnt-1); rat=mod(pos::numeric,1); EXECUTE 'SELECT (SELECT '||col||' * '||(1-rat)::text || ' FROM '||tbl||' WHERE '|| whr || ' ORDER BY '||col||' ASC ' || 'OFFSET ' || floor(pos)::text || ' LIMIT 1 )' || ' + (SELECT '||col||' * '||rat::text || ' FROM '||tbl||' WHERE '|| whr || ' ORDER BY '||col||' ASC ' || 'OFFSET ' || ceil(pos)::text || ' LIMIT 1 )' INTO RES; RETURN res; END; $$ LANGUAGE PLPGSQL;
+SELECT percentile('sometable','somecolumn','true', 0.45);

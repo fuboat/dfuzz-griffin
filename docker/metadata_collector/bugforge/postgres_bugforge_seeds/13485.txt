@@ -1,0 +1,5 @@
+CREATE SCHEMA IF NOT EXISTS nsp;
+CREATE TYPE nsp.confidence_enum AS ENUM ('probably', 'conclusively', 'reliabily');
+CREATE TYPE nsp.direction_enum AS ENUM ('true', 'false');
+CREATE TYPE nsp.TraitInfluence AS ( traitId uuid, direction nsp.direction_enum, confidence nsp.confidence_enum );
+SELECT jsonb_populate_recordset(null::nsp.TraitInfluence, '[{"traitId":"c7fd7224-3f09-4a0a-941d-7a6a96d655b5", "direction": "true", "confidence": "probably"}]'::jsonb);

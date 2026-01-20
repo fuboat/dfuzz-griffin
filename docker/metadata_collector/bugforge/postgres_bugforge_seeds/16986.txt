@@ -1,0 +1,22 @@
+CREATE EXTENSION IF NOT EXISTS ltree;
+
+CREATE SCHEMA IF NOT EXISTS m3_dm;
+
+CREATE TABLE "m3_dm"."ltree_test" (
+"session_id" varchar COLLATE "pg_catalog"."default" NOT NULL,
+"session_event_path" "public"."ltree",
+CONSTRAINT "ltree_test_pkey" PRIMARY KEY ("session_id")
+);
+
+CREATE INDEX "ltree_test_session_event_path_idx" ON "m3_dm"."ltree_test"
+USING gist (
+"session_event_path" "public"."gist_ltree_ops"
+);
+
+insert into m3_dm.ltree_test
+values (
+'aaa',
+text2ltree(repeat('abcdefghi.',550)||'abcdefghi')
+);
+
+REINDEX TABLE m3_dm.ltree_test;

@@ -1,0 +1,11 @@
+ROLLBACK;
+CREATE TABLE movie (id serial primary key, fti tsvector);
+CREATE INDEX movie_fti_idx ON movie USING gin (fti);
+COMMIT;
+CREATE INDEX CONCURRENTLY pgcompactor_tmp1436 ON movie USING gin (fti);
+BEGIN;
+DROP INDEX public.movie_fti_idx;
+ALTER INDEX public.pgcompactor_tmp1436 RENAME TO movie_fti_idx;
+END;
+SELECT * from pg_indexes where indexdef like '%gin%';
+SELECT relfilenode from pg_class where relname='movie_fti_idx';

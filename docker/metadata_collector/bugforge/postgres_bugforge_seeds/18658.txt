@@ -1,0 +1,4 @@
+CREATE TABLE t(f1 int);
+SET default_transaction_isolation to 'SERIALIZABLE';
+SELECT 'INSERT INTO t VALUES(42);' FROM generate_series(1, 100) g;
+\gexec

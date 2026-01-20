@@ -1,0 +1,27 @@
+DROP TABLE IF EXISTS demo;
+CREATE TABLE demo(i int default nextval('demo') PRIMARY KEY);
+ALTER TABLE demo ADD COLUMN j int default nextval('demo_pkey');
+INSERT INTO demo (i, j) VALUES (1,1);
+
+-- The following INSERT statement is expected to fail at runtime
+-- because 'demo' and 'demo_pkey' are not sequences.
+-- We wrap it in a DO block with exception handling to demonstrate the runtime error
+-- and allow the rest of the PoC (the final SELECT statement) to execute.
+DO $$
+BEGIN
+    INSERT INTO demo (i, j) VALUES (DEFAULT, DEFAULT);
+EXCEPTION
+    WHEN wrong_object_type THEN
+        RAISE NOTICE 'Caught expected runtime error (SQLSTATE 42809): %', SQLERRM;
+    WHEN OTHERS THEN
+        RAISE NOTICE 'Caught unexpected error: %', SQLERRM;
+END;
+$$;
+
+SELECT DISTINCT refobjid::regclass::text, attname, pg_get_expr(adbin, adrelid)
+FROM pg_depend
+JOIN pg_attrdef ON (refobjid=adrelid AND refobjsubid=adnum)
+JOIN pg_attribute ON (refobjid=attrelid AND adnum=attnum)
+CROSS JOIN LATERAL regexp_replace(pg_get_expr(adbin, adrelid), 'nextval\(''(.*)''::.*', '\1') AS next_relation(next_relname)
+JOIN pg_class pc ON (next_relname = pc.oid::regclass::text)
+WHERE pc.relkind != 'S';

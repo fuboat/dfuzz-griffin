@@ -1,0 +1,23 @@
+DROP TABLE IF EXISTS events;
+
+CREATE TABLE events (
+    eventid BIGINT PRIMARY KEY,
+    processed INTEGER,
+    data TEXT
+);
+
+CREATE INDEX index_events_processed ON events (processed);
+
+INSERT INTO events (eventid, processed, data)
+SELECT
+    generate_series,
+    CASE WHEN generate_series % 100 = 0 THEN 0 ELSE 1 END,
+    'some data' || generate_series
+FROM generate_series(1, 100000);
+
+INSERT INTO events (eventid, processed, data) VALUES (132685185, 0, 'target event data');
+
+ANALYZE events;
+
+EXPLAIN ANALYZE SELECT * FROM events WHERE eventid = 132685185 AND processed = 0;
+EXPLAIN ANALYZE SELECT * FROM events WHERE eventid = 132685185 AND processed + 0 = 0;

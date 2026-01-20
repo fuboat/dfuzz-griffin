@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS tmp_count_window_bug_data;
+CREATE TABLE tmp_count_window_bug_data (c1 character varying(8), c2 character varying(8));
+INSERT INTO tmp_count_window_bug_data (c1, c2) VALUES ('A', 'AA'), ('A', 'AB'), ('B', 'BA'), ('B', 'BB'), ('B', 'BC'), ('B', 'BC'), ('B', 'BD');
+SELECT c1, COUNT(*) OVER(PARTITION BY c1), COUNT(*) OVER(PARTITION BY c1 ORDER BY c2) FROM tmp_count_window_bug_data;

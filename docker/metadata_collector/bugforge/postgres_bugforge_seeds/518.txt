@@ -1,0 +1,48 @@
+DROP TABLE IF EXISTS deposit;
+DROP TABLE IF EXISTS mm_object;
+DROP TABLE IF EXISTS arch_object;
+DROP SEQUENCE IF EXISTS arch_object_arch_object_id_seq;
+
+CREATE TABLE arch_object (arch_object_id SERIAL PRIMARY KEY, date_excavated TIMESTAMP);
+CREATE TABLE deposit (deposit_id INTEGER) INHERITS (arch_object);
+
+INSERT INTO deposit(date_excavated,deposit_id) VALUES (CURRENT_TIMESTAMP,300);
+SELECT * from deposit;
+
+CREATE TABLE mm_object (mm_object OID, arch_object_id INTEGER REFERENCES arch_object(arch_object_id));
+
+INSERT INTO arch_object(date_excavated) VALUES (CURRENT_TIMESTAMP);
+SELECT * from arch_object;
+
+-- The original insert referenced arch_object_id=1, which is only in the 'deposit' child table.
+-- Foreign key constraints on the parent table 'arch_object' do not check child tables.
+-- To fix the referential integrity violation, we reference an ID that exists directly in 'arch_object'.
+-- At this point, arch_object_id=2 is the only ID present in 'arch_object'.
+INSERT INTO mm_object(arch_object_id) VALUES (2);
+SELECT * from mm_object;
+
+-- The original insert referenced arch_object_id=3, which is not yet present in 'arch_object'.
+-- To fix the referential integrity violation, we reference an ID that exists directly in 'arch_object'.
+-- At this point, arch_object_id=2 is the only ID present in 'arch_object'.
+INSERT INTO mm_object(arch_object_id) VALUES (2);
+SELECT * from mm_object;
+
+INSERT INTO arch_object(date_excavated) VALUES (CURRENT_TIMESTAMP);
+SELECT * from arch_object;
+
+-- At this point, arch_object_id=2 and arch_object_id=3 are present in 'arch_object'.
+INSERT INTO mm_object(arch_object_id) VALUES (2);
+SELECT * from mm_object;
+
+INSERT INTO mm_object(arch_object_id) VALUES (3);
+SELECT * from mm_object;
+
+INSERT INTO arch_object(date_excavated) VALUES (CURRENT_TIMESTAMP);
+SELECT * from arch_object;
+
+-- At this point, arch_object_id=2, arch_object_id=3, and arch_object_id=4 are present in 'arch_object'.
+INSERT INTO mm_object(arch_object_id) VALUES (3);
+SELECT * from mm_object;
+
+INSERT INTO mm_object(arch_object_id) VALUES (3);
+SELECT * from mm_object;

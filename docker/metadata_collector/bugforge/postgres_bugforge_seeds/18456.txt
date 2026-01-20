@@ -1,0 +1,22 @@
+CREATE EXTENSION IF NOT EXISTS plpython3u;
+CREATE TABLE test (id SERIAL, number int);
+INSERT INTO test(number) VALUES (0);
+ALTER TABLE test ADD COLUMN doit boolean;
+CREATE OR REPLACE FUNCTION treeger()
+RETURNS trigger
+AS $BODY$
+plpy.warning(TD) # LOG 1
+plpy.execute("INSERT INTO test (number) VALUES (0)")
+plpy.warning(TD) # LOG 2
+return None
+$BODY$ LANGUAGE 'plpython3u';
+CREATE OR REPLACE TRIGGER treeger
+AFTER UPDATE
+ON test FOR EACH ROW
+EXECUTE PROCEDURE treeger();
+UPDATE test SET doit=true WHERE id=1;
+CREATE OR REPLACE TRIGGER treeger
+AFTER UPDATE OR INSERT
+ON test FOR EACH ROW
+EXECUTE PROCEDURE treeger();
+UPDATE test SET doit=true WHERE id=1;

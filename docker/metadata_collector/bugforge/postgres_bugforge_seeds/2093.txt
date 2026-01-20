@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS activity_tab;
+CREATE TABLE activity_tab (nick character varying(32), logon timestamp with time zone, logoff timestamp with time zone);
+INSERT INTO activity_tab (nick, logon, logoff) VALUES ('apa', '2005-11-01 00:00:00+01', '2005-11-01 23:00:00+01');
+INSERT INTO activity_tab (nick, logon, logoff) VALUES ('apa', '2005-11-02 00:00:00+01', '2005-11-02 23:00:00+01');
+INSERT INTO activity_tab (nick, logon, logoff) VALUES ('apa', '2005-11-03 00:00:00+01', '2005-11-04 23:00:00+01');
+SELECT LOWER(nick) AS "nick", SUM(logoff-logon) AS "time" FROM activity_tab GROUP BY LOWER(nick);
+SELECT LOWER(nick) AS "nick", justify_hours(SUM(logoff-logon)) AS "normalized_time" FROM activity_tab GROUP BY LOWER(nick);

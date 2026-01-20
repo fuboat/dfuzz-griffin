@@ -1,0 +1,39 @@
+CREATE SCHEMA wf;
+CREATE SCHEMA sys;
+CREATE SCHEMA kap;
+CREATE SEQUENCE sys.id_seq;
+CREATE TABLE sys.sec_user (id float);
+CREATE TABLE kap.training_permit (id int, sec_user_id float);
+CREATE TABLE wf.workflow (rec_id int);
+CREATE TABLE sys.sec_user_group (id int, group_id int, user_id float);
+INSERT INTO sys.sec_user (id) VALUES (10.0);
+INSERT INTO kap.training_permit (id, sec_user_id) VALUES (101, 10.0);
+INSERT INTO wf.workflow (rec_id) VALUES (101);
+CREATE TABLE wf.workflow_station (rec_id int, station_id int);
+INSERT INTO wf.workflow_station (rec_id, station_id) VALUES (101, 100);
+CREATE OR REPLACE FUNCTION wf.trg_after_update_workflow_station ()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $function$
+DECLARE
+selected_user_id float;
+BEGIN
+IF (NEW.station_id IS DISTINCT FROM OLD.station_id) THEN
+IF (NEW.station_id = 2105) THEN
+select su.id from sys.sec_user su into selected_user_id inner join kap.training_permit tp on su.id = tp.sec_user_id inner join wf.workflow w on w.rec_id = tp.id where w.rec_id = NEW.rec_id;
+perform from sys.sec_user_group where user_id = selected_user_id and group_id = 35;
+IF NOT FOUND THEN
+INSERT INTO sys.sec_user_group (id, group_id, user_id)
+VALUES (nextval('sys.id_seq'), 35, selected_user_id);
+END IF;
+END IF;
+END IF;
+RETURN NEW;
+END;
+$function$;
+CREATE TRIGGER trg_after_update_workflow_station_trigger
+AFTER UPDATE ON wf.workflow_station
+FOR EACH ROW
+EXECUTE FUNCTION wf.trg_after_update_workflow_station();
+UPDATE wf.workflow_station SET station_id = 2105 WHERE rec_id = 101;
+SELECT * FROM sys.sec_user_group;

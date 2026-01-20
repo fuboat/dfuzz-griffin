@@ -1,0 +1,17 @@
+CREATE SEQUENCE seq1;
+CREATE OR REPLACE FUNCTION myfun(seq_num BIGINT) RETURNS BIGINT AS
+$$
+SELECT seq_num * 2;
+$$ LANGUAGE sql IMMUTABLE;
+CREATE TABLE items (
+num_id BIGINT PRIMARY KEY DEFAULT NEXTVAL('seq1'),
+transformed_id BIGINT GENERATED ALWAYS AS (myfun(num_id)) STORED,
+description VARCHAR(100)
+);
+INSERT INTO items(description) VALUES ('first'), ('second');
+CREATE OR REPLACE FUNCTION myfun(seq_num BIGINT) RETURNS BIGINT AS
+$$
+SELECT seq_num * 3;
+$$ LANGUAGE sql IMMUTABLE;
+INSERT INTO items(description) VALUES ('third'), ('fourth');
+ALTER TABLE items ALTER COLUMN transformed_id DROP EXPRESSION;

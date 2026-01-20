@@ -1,0 +1,61 @@
+CREATE TABLE actions (id INTEGER PRIMARY KEY);
+CREATE TABLE class_types (id INTEGER PRIMARY KEY);
+CREATE TABLE classes (id INTEGER PRIMARY KEY);
+CREATE TABLE versions (id INTEGER PRIMARY KEY);
+INSERT INTO actions VALUES (1), (2), (3);
+INSERT INTO class_types VALUES (10), (11), (12);
+INSERT INTO classes VALUES (100), (101), (102);
+INSERT INTO versions VALUES (200), (201), (202);
+CREATE TABLE old_udc (
+    id INTEGER,
+    eclipse_id INTEGER,
+    action_type INTEGER,
+    source INTEGER,
+    tstamp TIMESTAMPTZ
+);
+CREATE TABLE newttype (type_id INTEGER);
+CREATE TABLE newv (v_id INTEGER);
+CREATE TABLE newt (t INTEGER);
+INSERT INTO old_udc (id, eclipse_id, action_type, source, tstamp)
+SELECT
+    i, i, (i % 3) + 1, (i % 3) + 100, now() - (i || ' days')::interval
+FROM generate_series(1, 100000) AS i;
+INSERT INTO newttype (type_id) SELECT (i % 3) + 10 FROM generate_series(1, 10) AS i;
+INSERT INTO newv (v_id) SELECT (i % 3) + 200 FROM generate_series(1, 10) AS i;
+INSERT INTO newt (t) SELECT (i % 3) + 100 FROM generate_series(1, 10) AS i;
+CREATE TABLE udc (
+    id INTEGER PRIMARY KEY,
+    eclipse_id INTEGER NOT NULL,
+    action_type_id INTEGER NOT NULL,
+    target_type_id INTEGER,
+    source_id INTEGER NOT NULL,
+    version_id INTEGER NOT NULL,
+    target_id INTEGER,
+    tstamp TIMESTAMPTZ NOT NULL,
+    FOREIGN KEY (action_type_id) REFERENCES actions (id) DEFERRABLE,
+    FOREIGN KEY (target_type_id) REFERENCES class_types (id) DEFERRABLE,
+    FOREIGN KEY (source_id) REFERENCES classes (id) DEFERRABLE,
+    FOREIGN KEY (version_id) REFERENCES versions (id) DEFERRABLE,
+    FOREIGN KEY (target_id) REFERENCES classes (id) DEFERRABLE
+);
+WITH numbered_newttype AS (
+    SELECT type_id, ROW_NUMBER() OVER (ORDER BY type_id) - 1 AS rn FROM newttype
+), numbered_newv AS (
+    SELECT v_id, ROW_NUMBER() OVER (ORDER BY v_id) - 1 AS rn FROM newv
+), numbered_newt AS (
+    SELECT t, ROW_NUMBER() OVER (ORDER BY t) - 1 AS rn FROM newt
+)
+INSERT INTO udc (id, eclipse_id, action_type_id, target_type_id, source_id, version_id, target_id, tstamp)
+SELECT
+    ou.id,
+    ou.eclipse_id,
+    ou.action_type,
+    nnt.type_id,
+    ou.source,
+    nnv.v_id,
+    nntt.t,
+    ou.tstamp
+FROM old_udc ou
+JOIN numbered_newttype nnt ON (ou.id - 1) % (SELECT COUNT(*) FROM newttype) = nnt.rn
+JOIN numbered_newv nnv ON (ou.id - 1) % (SELECT COUNT(*) FROM newv) = nnv.rn
+JOIN numbered_newt nntt ON (ou.id - 1) % (SELECT COUNT(*) FROM newt) = nntt.rn;

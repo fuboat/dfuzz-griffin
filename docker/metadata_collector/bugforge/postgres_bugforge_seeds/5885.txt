@@ -1,0 +1,19 @@
+CREATE TABLE "references"
+(
+attr_id numeric(20,0) NOT NULL,
+reference numeric(20,0) NOT NULL,
+object_id numeric(20,0) NOT NULL
+);
+CREATE INDEX xif01references
+ON "references"
+USING btree
+(reference, attr_id);
+CREATE INDEX xif02references
+ON "references"
+USING btree
+(object_id, attr_id, reference);
+explain analyze
+select *
+from "references" rs
+left join "references" vm on vm.reference = rs.reference and vm.attr_id = 20084
+where rs.object_id = 9129863193713091717;

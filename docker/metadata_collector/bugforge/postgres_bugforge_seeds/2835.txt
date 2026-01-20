@@ -1,0 +1,15 @@
+create table foo(a int);
+create table y(a int);
+insert into y values(1);
+create table yy(b int) inherits(y);
+create or replace function func() returns trigger as
+$func$
+begin
+insert into foo values(1);
+return null;
+end;
+$func$ language plpgsql;
+create trigger tr after update on y
+for each statement execute procedure func();
+update y set a = a + 1;
+select * from foo;

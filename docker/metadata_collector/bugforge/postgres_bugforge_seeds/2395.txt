@@ -1,0 +1,5 @@
+CREATE DOMAIN testdomainoid int CHECK(value >20);
+CREATE TABLE test_domain_oid ( col testdomainoid );
+INSERT INTO test_domain_oid VALUES (30);
+SELECT col FROM test_domain_oid;
+SELECT oid FROM pg_catalog.pg_type WHERE typname = 'testdomainoid';

@@ -1,0 +1,18 @@
+create database test2;
+\c test2
+create language 'plpgsql';
+create schema schema1;
+create schema schema2;
+create table schema1.table1 (column1 varchar(10));
+create table schema2.table1 (column1 varchar(10));
+create function public.f1() returns void as $$
+begin
+insert into table1 values (current_schema());
+end;
+$$ language plpgsql;
+set search_path=schema1,public;
+select f1();
+set search_path=schema2,public;
+select f1();
+select * from schema1.table1;
+select * from schema2.table1;

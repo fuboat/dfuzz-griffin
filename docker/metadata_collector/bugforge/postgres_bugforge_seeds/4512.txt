@@ -1,0 +1,27 @@
+DROP SCHEMA IF EXISTS prod CASCADE;
+CREATE SCHEMA prod;
+
+CREATE TABLE prod.man_insert_line2 (
+    "Feed" NUMERIC,
+    "GFI7" NUMERIC,
+    "GFI9" NUMERIC,
+    "Scraper Powder" NUMERIC,
+    torchtime NUMERIC
+);
+
+CREATE TABLE "Production_Line2" (
+    "Feed" NUMERIC,
+    "GFI7" NUMERIC,
+    "GFI9" NUMERIC,
+    "Scraper Powder" NUMERIC,
+    "Date" TIMESTAMP,
+    "AC_TorchTime" INTEGER
+);
+
+INSERT INTO prod.man_insert_line2 ("Feed", "GFI7", "GFI9", "Scraper Powder", torchtime) VALUES
+(10.0, 20.0, 30.0, 40.0, 70.0);
+
+INSERT INTO "Production_Line2" ("Feed", "GFI7", "GFI9", "Scraper Powder", "Date", "AC_TorchTime") VALUES
+(100.0, 200.0, 300.0, 400.0, '2008-02-17 10:00:00'::timestamp, 251500);
+
+UPDATE prod.man_insert_line2 SET "Feed" = (SELECT "Feed" FROM "Production_Line2" WHERE "Date" BETWEEN '2008-02-14 13:00:03'::timestamp + ((252000 - 6000) || ' second')::interval AND '2008-02-14 13:00:03'::timestamp + ((252000 + 6000) || ' second')::interval AND "AC_TorchTime" BETWEEN 252000 - 1000 AND 252000 LIMIT 1), "GFI7" = (SELECT "GFI7" FROM "Production_Line2" WHERE "Date" BETWEEN '2008-02-14 13:00:03'::timestamp + ((252000 - 6000) || ' second')::interval AND '2008-02-14 13:00:03'::timestamp + ((252000 + 6000) || ' second')::interval AND "AC_TorchTime" BETWEEN 252000 - 1000 AND 252000 LIMIT 1), "GFI9" = (SELECT "GFI9" FROM "Production_Line2" WHERE "Date" BETWEEN '2008-02-14 13:00:03'::timestamp + ((252000 - 6000) || ' second')::interval AND '2008-02-14 13:00:03'::timestamp + ((252000 + 6000) || ' second')::interval AND "AC_TorchTime" BETWEEN 252000 - 1000 AND 252000 LIMIT 1), "Scraper Powder" = (SELECT "Scraper Powder" FROM "Production_Line2" WHERE "Date" BETWEEN '2008-02-14 13:00:03'::timestamp + ((252000 - 6000) || ' second')::interval AND '2008-02-14 13:00:03'::timestamp + ((252000 + 6000) || ' second')::interval AND "AC_TorchTime" BETWEEN 252000 - 1000 AND 252000 LIMIT 1) WHERE torchtime = 70.0;

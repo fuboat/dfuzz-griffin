@@ -1,0 +1,37 @@
+CREATE TABLE customer (
+    id SERIAL PRIMARY KEY,
+    login_name TEXT,
+    cac_cert TEXT
+);
+
+CREATE TABLE person (
+    id SERIAL PRIMARY KEY,
+    "NESSOuserName" TEXT,
+    cac_cert TEXT
+);
+
+CREATE TABLE phone (
+    id SERIAL PRIMARY KEY,
+    phone_number TEXT
+);
+
+INSERT INTO customer (login_name, cac_cert) VALUES
+('old_login_A', 'cert_1'),
+('old_login_B', 'cert_2');
+
+INSERT INTO person ("NESSOuserName", cac_cert) VALUES
+('user_alpha', 'cert_1'),
+('user_beta', 'cert_2'),
+('user_gamma', 'cert_3');
+
+INSERT INTO phone (phone_number) VALUES
+('111-222-3333'),
+('444-555-6666');
+
+EXPLAIN UPDATE customer SET login_name =
+(SELECT "NESSOuserName" FROM person, phone
+WHERE person.cac_cert = customer.cac_cert);
+
+EXPLAIN UPDATE customer SET login_name =
+(SELECT "NESSOuserName" FROM person
+WHERE person.cac_cert = customer.cac_cert);

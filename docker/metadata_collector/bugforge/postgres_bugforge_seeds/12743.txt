@@ -1,0 +1,7 @@
+DROP VIEW IF EXISTS tempinicio;
+DROP TABLE IF EXISTS p11;
+DROP FUNCTION IF EXISTS inicio_actualizacion(xml);
+CREATE TABLE p11(p1c1 integer, p1c2 xml);
+CREATE OR REPLACE FUNCTION inicio_actualizacion(dato xml) RETURNS character varying AS $BODY$ DECLARE VAR TEXT; BEGIN DELETE FROM p11; EXECUTE 'CREATE OR REPLACE VIEW tempinicio AS WITH xml_import (xml_data) AS (SELECT XMLPARSE(DOCUMENT ' || quote_literal(dato::text) || ') ), otemp1 AS ( SELECT UNNEST(XPATH(' || quote_literal('/pl:entrada/pl:row') || ', xml_data, ARRAY[array[' || quote_literal('pl') || ', ' || quote_literal('http://xxx.yy.zz/') || ']] )) AS vector FROM xml_import ) SELECT CAST((XPATH(' || quote_literal('/row/p3c1/text()') || ', vector)::VARCHAR[])[1] AS integer) AS p1c1, XMLPARSE(CONTENT (XPATH(' || quote_literal('/row/p3c3/text()') || ', vector)::VARCHAR[])[1]) AS p1c2 FROM otemp1'; INSERT INTO p11 SELECT * FROM tempinicio; RETURN '00'; END; $BODY$ LANGUAGE plpgsql VOLATILE;
+SELECT inicio_actualizacion('<pl:entrada xmlns:pl="http://xxx.yy.zz/"><pl:row><p3c1>1</p3c1><p3c3><![CDATA[<a>a123b</a>]]></p3c3></pl:row><pl:row><p3c1>2</p3c1><p3c3><b>c345d</b></p3c3></pl:row></pl:entrada>'::xml);
+SELECT p1c1, p1c2::text FROM p11;

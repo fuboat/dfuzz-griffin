@@ -1,0 +1,28 @@
+CREATE EXTENSION plpythonu;
+BEGIN;
+CREATE FUNCTION pyfunction(tuple record)
+RETURNS "void"
+LANGUAGE "plpythonu"
+AS
+$$
+$$
+;
+CREATE FUNCTION mytrigger ()
+RETURNS "trigger"
+LANGUAGE "plpgsql"
+AS
+$$
+BEGIN
+PERFORM pyfunction(NEW);
+RETURN NEW;
+END;
+$$
+;
+CREATE TABLE mytable (mycol text) ;
+CREATE TRIGGER mytrigger
+AFTER INSERT
+ON mytable
+FOR EACH ROW
+EXECUTE FUNCTION mytrigger();
+INSERT INTO mytable SELECT 'test';
+ROLLBACK;

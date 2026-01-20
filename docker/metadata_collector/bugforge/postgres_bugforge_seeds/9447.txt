@@ -1,0 +1,9 @@
+CREATE TABLE my_table (
+    id serial PRIMARY KEY,
+    data text
+);
+
+INSERT INTO my_table (data) VALUES ('sample_data_1'), ('sample_data_2'), ('sample_data_3');
+
+select xmin,xmax,* from my_table where xmax=3389;
+select relname, relfrozenxid from pg_class where relname='my_table';

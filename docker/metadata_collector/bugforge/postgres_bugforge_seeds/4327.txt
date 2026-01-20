@@ -1,0 +1,9 @@
+create table a (A_primary_col int primary key);
+insert into a values (1),(2),(3);
+create table b (B_primary_col text primary key, a_reference int references a on delete cascade);
+insert into b values('A',1),('B',2),('C',3);
+DELETE FROM A;
+select * from a;
+select * from b;
+insert into a values (4);
+insert into b values('A',4);

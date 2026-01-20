@@ -1,0 +1,20 @@
+CREATE TABLE onek ( unique1 int4, unique2 int4, two int4, four int4, ten int4, twenty int4, hundred int4, thousand int4, twothousand int4, fivethous int4, tenthous int4, odd int4, even int4, stringu1 name, stringu2 name, string4 name );
+INSERT INTO onek VALUES
+(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 'AAAAAA', 'AAAAAA', 'AAAA'),
+(1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 'BBBBBB', 'BBBBBB', 'BBBB'),
+(2, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 'CCCCCC', 'CCCCCC', 'CCCC'),
+(3, 3, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 'DDDDDD', 'DDDDDD', 'DDDD'),
+(4, 4, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 'EEEEEE', 'EEEEEE', 'EEEE'),
+(5, 5, 0, 2, 1, 0, 0, 0, 0, 0, 0, 1, 0, 'FFFFFF', 'FFFFFF', 'FFFF'),
+(6, 6, 0, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0, 'GGGGGG', 'GGGGGG', 'GGGG'),
+(7, 7, 0, 3, 1, 0, 0, 0, 0, 0, 0, 1, 0, 'HHHHHH', 'HHHHHH', 'HHHH'),
+(8, 8, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 0, 'IIIIII', 'IIIIII', 'IIII'),
+(9, 9, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 0, 'JJJJJJ', 'JJJJJJ', 'JJJJ'),
+(10, 10, 0, 2, 2, 0, 0, 0, 0, 0, 0, 1, 0, 'KKKKKK', 'KKKKKK', 'KKKK'),
+(11, 11, 0, 3, 2, 0, 0, 0, 0, 0, 0, 1, 0, 'LLLLLL', 'LLLLLL', 'LLLL'),
+(12, 12, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1, 0, 'MMMMMM', 'MMMMMM', 'MMMM'),
+(13, 13, 0, 1, 3, 0, 0, 0, 0, 0, 0, 1, 0, 'NNNNNN', 'NNNNNN', 'NNNN'),
+(14, 14, 0, 2, 3, 0, 0, 0, 0, 0, 0, 1, 0, 'OOOOOO', 'OOOOOO', 'OOOO'),
+(15, 15, 0, 3, 3, 0, 0, 0, 0, 0, 0, 1, 0, 'PPPPPP', 'PPPPPP', 'PPPP');
+SET work_mem='64kB';
+select * from (values (1),(2)) v(a) left join lateral (select v.a, four, ten, count(*) from onek group by cube(four,ten)) s on true order by v.a,four,ten;

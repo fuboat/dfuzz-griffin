@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS t_outbound_number;
+DROP TABLE IF EXISTS t_outbound;
+CREATE TABLE t_outbound (id SERIAL PRIMARY KEY, id_outbound INT);
+CREATE TABLE t_outbound_number (id_outbound INT, id_status INT);
+INSERT INTO t_outbound (id_outbound) SELECT generate_series(1, 1000);
+INSERT INTO t_outbound_number (id_outbound, id_status) SELECT i, (CASE WHEN (i % 20) = 0 THEN 1 WHEN (i % 20) = 1 THEN 9 ELSE 0 END) FROM generate_series(1, 100000) AS i;
+CREATE INDEX t_on_id_status_1_or_9 ON t_outbound_number (id_outbound) WHERE id_status = 1 OR id_status = 9;
+CREATE INDEX t_outbound_id_key ON t_outbound (id);
+EXPLAIN ANALYZE SELECT id_outbound, (EXISTS (SELECT 1 FROM t_outbound_number ton WHERE (id_status = 1 OR id_status = 9) AND ton.id_outbound=tou.id_outbound)) FROM t_outbound tou ORDER BY id ASC;
+SET enable_seqscan = off;
+EXPLAIN ANALYZE SELECT id_outbound, (EXISTS (SELECT 1 FROM t_outbound_number ton WHERE (id_status = 1 OR id_status = 9) AND ton.id_outbound=tou.id_outbound)) FROM t_outbound tou ORDER BY id ASC;
+SET enable_seqscan = on;

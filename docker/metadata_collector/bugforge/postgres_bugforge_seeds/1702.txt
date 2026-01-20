@@ -1,0 +1,4 @@
+CREATE TYPE test1 AS (a text, b text);
+CREATE TYPE test2 AS (c test1, d test1);
+CREATE FUNCTION test3 () RETURNS test2 LANGUAGE 'plpgsql' AS $$ DECLARE result test2; BEGIN result := ROW (ROW ('1', '2'), ROW ('3', '4')); RETURN result; END; $$;
+SELECT * FROM test3();

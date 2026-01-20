@@ -1,0 +1,18 @@
+BEGIN;
+CREATE TABLE test (date timestamp not null default 'now', val varchar(64));
+INSERT INTO test (val) values ('test 1 at time T');
+INSERT INTO test (val) values ('test 2 at time T+1 min');
+SELECT * from test;
+ROLLBACK;
+BEGIN;
+CREATE TABLE test (date timestamp not null default now(), val varchar(64));
+INSERT INTO test (val) values ('test 1 at time T');
+INSERT INTO test (val) values ('test 2 at time T+1 min');
+SELECT * from test;
+ROLLBACK;
+BEGIN;
+CREATE TABLE test (date timestamp not null default CURRENT_TIMESTAMP, val varchar(64));
+INSERT INTO test (val) values ('test 1 at time T');
+INSERT INTO test (val) values ('test 2 at time T+1 min');
+SELECT * from test;
+ROLLBACK;

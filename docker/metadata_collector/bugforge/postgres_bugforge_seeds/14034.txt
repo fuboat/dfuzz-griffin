@@ -1,0 +1,8 @@
+CREATE TABLE public.table_a (id integer NOT NULL, value text, CONSTRAINT primary_key PRIMARY KEY (id));
+ALTER TABLE public.table_a OWNER TO postgres;
+CREATE TABLE public.table_b (id integer NOT NULL, value text, CONSTRAINT foreign_key FOREIGN KEY (id) REFERENCES public.table_a (id) MATCH SIMPLE ON UPDATE NO ACTION ON DELETE NO ACTION);
+ALTER TABLE public.table_b OWNER TO postgres;
+INSERT INTO table_a (id, value) VALUES (1, 'tableAValue');
+INSERT INTO table_b (id, value) VALUES (1, 'tableBValue');
+UPDATE table_a SET value = 'tableAValue' WHERE id = 1;
+SELECT TA.value AS ta_value, (SELECT TB.value FROM table_b TB where TA.id = TB.id) AS tb_value FROM table_a TA WHERE TA.id = 1 FOR UPDATE OF TA;

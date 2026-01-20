@@ -1,0 +1,8 @@
+CREATE SCHEMA tmp;
+CREATE OR REPLACE FUNCTION tmp.mail_account_to_amavis_user() RETURNS trigger AS $BODY$ DECLARE prio INTEGER; BEGIN IF NEW.username = 'alias' THEN prio := 3; ELSE prio := 6; END IF; INSERT INTO tmp.amavis_user (id, email, priority, policy_id) VALUES (NEW.id, NEW.email, prio, 1); RETURN NEW; END $BODY$ LANGUAGE plpgsql VOLATILE COST 100;
+ALTER FUNCTION tmp.mail_account_to_amavis_user() OWNER TO CURRENT_USER;
+CREATE TABLE tmp.mail_account ( id serial NOT NULL, username character varying(50) NOT NULL, "password" character varying(50) NOT NULL, email character varying(255), uid integer DEFAULT 8, gid integer DEFAULT 11, home character varying(100), CONSTRAINT mail_account_pkey PRIMARY KEY (id), CONSTRAINT mail_account_email UNIQUE (email) ) WITH ( OIDS=FALSE );
+ALTER TABLE tmp.mail_account OWNER TO CURRENT_USER;
+CREATE TABLE tmp.amavis_user ( id serial NOT NULL, priority integer NOT NULL DEFAULT 7, policy_id integer, email character varying(255) NOT NULL, CONSTRAINT amavis_user_pkey PRIMARY KEY (id), CONSTRAINT amavis_user_email_fkey FOREIGN KEY (email) REFERENCES tmp.mail_account (email) MATCH SIMPLE ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED ) WITH ( OIDS=FALSE );
+CREATE CONSTRAINT TRIGGER amavis_user AFTER INSERT ON tmp.mail_account DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE PROCEDURE tmp.mail_account_to_amavis_user();
+insert into tmp.mail_account(username,password,email) values ('test','pwd','test@mail.com');

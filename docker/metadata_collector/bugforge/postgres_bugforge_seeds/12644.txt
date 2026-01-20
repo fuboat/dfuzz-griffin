@@ -1,0 +1,18 @@
+CREATE TABLE jsonthings(d JSONB NOT NULL);
+INSERT INTO jsonthings VALUES ('{"name":"First","tags":["foo"]}');
+INSERT INTO jsonthings VALUES ('{"name":"Second","tags":["foo","bar"]}');
+INSERT INTO jsonthings VALUES ('{"name":"Third","tags":["bar","baz"]}');
+INSERT INTO jsonthings VALUES ('{"name":"Fourth","tags":["baz"]}');
+CREATE INDEX idx_jsonthings_name ON jsonthings USING GIN ((d->'name'));
+set enable_seqscan=off;
+EXPLAIN ANALYZE SELECT d FROM jsonthings WHERE jsonb_exists(d->'name', 'First');
+-- The original jsonb_exists(jsonb, text) function does not exist.
+-- We define a wrapper function that uses the '?' operator for equivalence.
+CREATE FUNCTION jsonb_exists_text_wrapper(jsonb, text) RETURNS boolean AS $$
+SELECT jsonb_exists($1, $2);
+$$ LANGUAGE SQL IMMUTABLE;
+EXPLAIN ANALYZE SELECT d FROM jsonthings WHERE jsonb_exists_text_wrapper(d->'name','First');
+-- The original CREATE OPERATOR had a type mismatch for PROCEDURE jsonb_exists with LEFTARG jsonb, RIGHTARG text.
+-- We now use the newly defined jsonb_exists_text_wrapper function which matches the (jsonb, text) signature.
+CREATE OPERATOR ### ( PROCEDURE = jsonb_exists_text_wrapper, LEFTARG = jsonb, RIGHTARG = text, RESTRICT = contsel, JOIN = contjoinsel);
+EXPLAIN ANALYZE SELECT d FROM jsonthings WHERE d->'name' ### 'First';

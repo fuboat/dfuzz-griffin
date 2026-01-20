@@ -1,0 +1,10 @@
+CREATE FUNCTION public.test_event_trigger() RETURNS event_trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+RAISE NOTICE 'test_event_trigger: % %', tg_event, tg_tag;
+END
+$$;
+CREATE EVENT TRIGGER regress_event_trigger3 ON ddl_command_start
+EXECUTE PROCEDURE public.test_event_trigger();
+COMMENT ON EVENT TRIGGER regress_event_trigger3 IS 'test comment';

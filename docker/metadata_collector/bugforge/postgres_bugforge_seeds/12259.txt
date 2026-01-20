@@ -1,0 +1,11 @@
+create schema blob01;
+create sequence blob01.osr_blob_id_seq;
+create table blob01.blob(f1 int default nextval('blob01.osr_blob_id_seq'));
+DROP TABLE blob01.blob;
+DROP SEQUENCE blob01.osr_blob_id_seq;
+set search_path = blob01;
+SET search_path = blob01, pg_catalog;
+CREATE SEQUENCE osr_blob_id_seq START WITH 1 INCREMENT BY 1 NO MINVALUE NO MAXVALUE CACHE 1;
+ALTER SEQUENCE osr_blob_id_seq OWNER TO postgres;
+CREATE TABLE blob (f1 integer DEFAULT nextval('osr_blob_id_seq'::regclass));
+ALTER TABLE blob OWNER TO postgres;

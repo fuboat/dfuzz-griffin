@@ -1,0 +1,5 @@
+create table t(a int, b int);
+alter table t alter column b type bigint;
+begin;
+savepoint savepoint_a;
+explain analyze select * from t;

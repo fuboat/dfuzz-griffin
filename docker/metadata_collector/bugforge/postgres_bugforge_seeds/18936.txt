@@ -1,0 +1,23 @@
+CREATE ROLE test;
+create table t1(c0 int);
+insert into t1(c0) values (2);
+select * from t1;
+GRANT CREATE ON SCHEMA public TO test;
+create table t0(c0 int);
+insert into t0(c0) values (1);
+select * from t1;
+CREATE OR REPLACE FUNCTION delete_func()
+RETURNS trigger AS $$
+BEGIN
+DELETE FROM t1;
+RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+CREATE TRIGGER tr2
+AFTER INSERT ON t0
+FOR EACH ROW
+EXECUTE FUNCTION delete_func();
+INSERT INTO t0(c0) VALUES (1);
+select * from t1;
+INSERT INTO t0(c0) VALUES (1);
+select * from t1;

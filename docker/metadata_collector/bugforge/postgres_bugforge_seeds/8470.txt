@@ -1,0 +1,23 @@
+DROP TABLE IF EXISTS tmp;
+CREATE TABLE tmp (id BIGSERIAL, vals BIGINT[]);
+DO $$
+DECLARE
+r_id BIGINT;
+n BIGINT;
+BEGIN
+FOR n IN 1..1000 LOOP
+BEGIN
+SELECT id INTO r_id FROM tmp WHERE array_length(vals, 1) < 100
+LIMIT 1 FOR UPDATE NOWAIT;
+EXCEPTION WHEN lock_not_available THEN
+r_id := NULL;
+END;
+IF r_id IS NULL THEN
+INSERT INTO tmp (vals) VALUES (ARRAY[n]::BIGINT[]);
+ELSE
+UPDATE tmp SET vals = array_append(vals, n::BIGINT) WHERE id =
+r_id;
+END IF;
+END LOOP;
+END;
+$$;

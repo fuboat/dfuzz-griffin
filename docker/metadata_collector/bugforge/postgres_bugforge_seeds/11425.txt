@@ -1,0 +1,18 @@
+DROP TRIGGER IF EXISTS trg_t_trace ON public.t;
+DROP FUNCTION IF EXISTS undo_t_trace();
+DROP TABLE IF EXISTS public.t;
+DROP TABLE IF EXISTS public.undo_t;
+CREATE TABLE public.t (c0 int, c1 text, c2 timestamp);
+CREATE TABLE public.undo_t (new_rec text);
+CREATE OR REPLACE FUNCTION undo_t_trace() RETURNS TRIGGER AS $$ BEGIN INSERT INTO public.undo_t (new_rec) VALUES (NEW::text); RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE TRIGGER trg_t_trace AFTER INSERT ON public.t FOR EACH ROW EXECUTE FUNCTION undo_t_trace();
+INSERT INTO public.t VALUES (1,'test',now());
+INSERT INTO public.t VALUES (2,'test',now());
+ALTER TABLE public.t ADD COLUMN c3 int;
+INSERT INTO public.t VALUES (3,'test',now(),1);
+SELECT new_rec FROM public.undo_t;
+INSERT INTO public.t VALUES (4,'test',now(),1);
+SELECT new_rec FROM public.undo_t;
+ALTER TABLE public.t DROP COLUMN c2;
+INSERT INTO public.t VALUES (5,now(),1);
+SELECT new_rec FROM public.undo_t;

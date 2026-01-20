@@ -1,0 +1,13 @@
+CREATE TABLE public.konten ( konto_id int4 not null, kontoname varchar(32) not null );
+CREATE TABLE public.abschlusstermine ( abschlussdatum date not null, abschlussart varchar(50) not null );
+INSERT INTO public.konten (konto_id, kontoname) VALUES (1, 'Testkonto 1');
+INSERT INTO public.konten (konto_id, kontoname) VALUES (2, 'Testkonto 2');
+INSERT INTO public.konten (konto_id, kontoname) VALUES (3, 'Testkonto 3');
+INSERT INTO public.konten (konto_id, kontoname) VALUES (4, 'Testkonto 4');
+INSERT INTO public.abschlusstermine (abschlussdatum, abschlussart) VALUES ('2006-12-31', 'Jahr');
+INSERT INTO public.abschlusstermine (abschlussdatum, abschlussart) VALUES ('2007-12-31', 'Jahr');
+INSERT INTO public.abschlusstermine (abschlussdatum, abschlussart) VALUES ('2008-12-31', 'Jahr');
+SELECT abschlussart, abschlussdatum, konto_id, kontoname FROM public.konten, public.abschlusstermine;
+create or replace function public.get_konten() returns setof int4 as $$BEGIN return next 1; return next 2; return next 3; return; END;$$ LANGUAGE plpgsql RETURNS NULL ON NULL INPUT STABLE;
+select * from public.get_konten();
+SELECT abschlussart, abschlussdatum, konto_id, kontoname FROM public.konten, public.abschlusstermine WHERE konto_id in (select * from public.get_konten());

@@ -1,0 +1,25 @@
+DROP TABLE IF EXISTS tags_local;
+
+CREATE TABLE tags_local (
+    id SERIAL PRIMARY KEY,
+    name TEXT
+);
+
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
+INSERT INTO tags_local (name)
+SELECT 'tag_' || generate_series(1, 100000)::text ||
+       CASE
+           WHEN random() < 0.01 THEN 'xx'
+           WHEN random() < 0.02 THEN 'prefix_xx_suffix'
+           ELSE ''
+       END;
+
+COMMIT;
+
+VACUUM ANALYZE tags_local;
+
+CREATE INDEX idx_tags_local_name_trgm ON tags_local USING GIN (lower(name) gin_trgm_ops);
+
+EXPLAIN ANALYZE SELECT id FROM tags_local WHERE lower(name) = 'xx';
+EXPLAIN ANALYZE SELECT id FROM tags_local WHERE lower(name) LIKE 'xx';

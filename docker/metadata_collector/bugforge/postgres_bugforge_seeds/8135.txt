@@ -1,0 +1,7 @@
+DROP ROLE IF EXISTS frank;
+CREATE ROLE frank WITH LOGIN;
+ALTER ROLE frank SET TimeZone = 'Europe/Amsterdam';
+SELECT current_setting('TimeZone');
+ALTER ROLE frank SET DateStyle = 'SQL, DMY';
+SELECT current_setting('DateStyle');
+WITH user_config AS (SELECT rolname, split_part(unnest(rolconfig), '=', 1) AS key, split_part(unnest(rolconfig), '=', 2) AS value FROM pg_roles) SELECT * FROM user_config WHERE rolname = 'frank' AND key ILIKE 'DateStyle';

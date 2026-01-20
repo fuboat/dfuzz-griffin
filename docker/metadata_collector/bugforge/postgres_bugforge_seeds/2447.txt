@@ -1,0 +1,3 @@
+CREATE TABLE parent ( id integer primary key);
+CREATE OR REPLACE FUNCTION rule_condition(parent_row parent ) RETURNS INTEGER AS $$ BEGIN RETURN 0; END; $$ LANGUAGE 'plpgsql';
+CREATE OR REPLACE RULE parent_rule AS ON INSERT TO parent WHERE 0=rule_condition(NEW) DO INSTEAD ();

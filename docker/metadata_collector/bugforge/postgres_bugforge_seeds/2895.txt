@@ -1,0 +1,9 @@
+\c template1
+CREATE DATABASE temp_db WITH ENCODING 'UNICODE';
+\c temp_db
+BEGIN;
+CREATE TABLE foo (bar text);
+INSERT INTO foo (bar) VALUES (E'\xF4\x80\x82\x86');
+SELECT * FROM foo WHERE bar ILIKE(E'%\xE2\x84\xA2%');
+\c template1
+DROP DATABASE temp_db;

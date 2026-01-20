@@ -1,0 +1,16 @@
+DROP TABLE IF EXISTS cliente;
+
+CREATE TABLE cliente (
+    id_cliente INT,
+    nome_cliente VARCHAR(100)
+);
+
+INSERT INTO cliente (id_cliente, nome_cliente) VALUES
+(1, 'Alice'),
+(2, 'Bob'),
+(1, 'Charlie'), -- Duplicate id_cliente
+(3, 'David'),
+(2, 'Eve'),     -- Duplicate id_cliente
+(4, 'Frank');
+
+SELECT id_cliente, count(*) as qde from cliente group by id_cliente having count(*) > 1;

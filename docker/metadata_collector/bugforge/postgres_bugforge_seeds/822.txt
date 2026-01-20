@@ -1,0 +1,8 @@
+DROP RULE IF EXISTS int_insert ON num_int;
+DROP RULE IF EXISTS real_insert ON num_real;
+DROP TABLE IF EXISTS num_int, num_real, tanga;
+CREATE TABLE num_int (id serial, valor int, dummy bool);
+CREATE TABLE num_real (id serial, valor real, dummy bool);
+CREATE RULE int_insert AS ON INSERT TO num_int WHERE NEW.dummy IS NULL DO INSERT INTO num_real (valor,dummy) SELECT NEW.valor,true;
+CREATE RULE real_insert AS ON INSERT TO num_real WHERE NEW.dummy IS NULL DO INSERT INTO num_int (valor,dummy) SELECT NEW.valor,true;
+INSERT INTO num_int (valor,dummy) values (7, NULL);

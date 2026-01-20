@@ -1,0 +1,4 @@
+create table parent(a text);
+create view child as select * from parent where false;
+create or replace rule "_RETURN" as on select to child do instead select * from (values('x')) as t(a);
+select * from parent;

@@ -1,0 +1,23 @@
+create table bla ( id serial primary key , name text not null unique ) ;
+create table bla2 ( id serial primary key , blaid int references bla , name text not null unique ) ;
+
+create or replace function blaa( p_name text ) returns int as $$
+declare
+  v_id int;
+begin
+  select id into v_id from bla where name = p_name;
+  if v_id is null then
+    insert into bla ( name ) values ( p_name );
+    select lastval() into v_id;
+  end if;
+  return v_id;
+end;
+$$ language plpgsql security definer ;
+
+select blaa( 'test' ) ;
+
+insert into bla2 ( blaid , name ) values ( blaa( 'muster' ) , 'muster' ) ;
+select lastval() ;
+
+insert into bla2 ( blaid , name ) values ( blaa( 'muster2' ) , blaa( 'muster3' ) ) ;
+select lastval() ;

@@ -1,0 +1,15 @@
+create role user1;
+create role user2 login;
+create table table1(id int primary key);
+create table table2(id int primary key, table1_id integer references table1(id));
+alter table table1 owner to user1;
+alter table table2 owner to user2;
+grant select,insert,update,delete on table1 to user2;
+grant select,insert,update,delete on table2 to user2;
+revoke all on schema public from public;
+grant usage on schema public to user2;
+grant usage on schema public to user1;
+SET ROLE user2;
+insert into table1 values(1);
+insert into table2(id, table1_id) values(1,1);
+RESET ROLE;

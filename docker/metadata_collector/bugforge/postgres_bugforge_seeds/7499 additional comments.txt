@@ -1,0 +1,11 @@
+create table tbl_owners_individual (id int not null primary key, str_last_name text not null);
+insert into tbl_owners_individual values (1, 'Kolesnik'), (83, 'GXXXXXXXXX'), (111, 'Kolesnik'), (175, 'GXXXXXXXXX');
+select id, str_last_name from tbl_owners_individual where id in (83,175,111,1) order by id;
+select id, str_last_name from tbl_owners_individual where id in (83,175,111,1) order by str_last_name;
+select id, str_last_name from tbl_owners_individual order by str_last_name offset 26 limit 1;
+select id, str_last_name from tbl_owners_individual order by str_last_name offset 26;
+select id, str_last_name from tbl_owners_individual order by str_last_name limit 1 offset 53;
+select id, str_last_name from tbl_owners_individual order by str_last_name offset 53;
+select id, str_last_name from tbl_owners_individual where str_last_name='Kolesnik' order by str_last_name limit 2 offset 2;
+select id, str_last_name from tbl_owners_individual order by str_last_name;
+select id, str_last_name from tbl_owners_individual order by str_last_name limit 2 offset 2;

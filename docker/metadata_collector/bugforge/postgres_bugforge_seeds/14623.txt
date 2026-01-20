@@ -1,0 +1,7 @@
+create table foobar (x text);
+insert into foobar values ('eldrazi scion'),('eldrazi scio');
+create extension pg_trgm;
+create index on foobar using gin (x gin_trgm_ops);
+select * from foobar where x ~ 'eldrazi (?!scion)';
+set enable_seqscan TO off;
+select * from foobar where x ~ 'eldrazi (?!scion)';

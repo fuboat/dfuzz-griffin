@@ -1,0 +1,56 @@
+DROP TABLE IF EXISTS example;
+CREATE TABLE example ( id SERIAL PRIMARY KEY, name varchar(40), content varchar(40) );
+INSERT INTO example ( name, content ) VALUES ( 'Test 1', 'Test 1' );
+INSERT INTO example ( name ) VALUES ( 'Test 2' );
+CREATE OR REPLACE FUNCTION show_problem() RETURNS SETOF example AS $$
+DECLARE
+    result_name varchar(40);
+    result_content varchar(40);
+BEGIN
+    SELECT example.name, example.content INTO result_name, result_content FROM example WHERE id=1;
+    IF result_content != NULL THEN
+        RAISE NOTICE '!= THEN part id=1';
+    ELSE
+        RAISE NOTICE '!= ELSE part id=1';
+    END IF;
+
+    SELECT example.name, example.content INTO result_name, result_content FROM example WHERE id=2;
+    IF result_content != NULL THEN
+        RAISE NOTICE '!= THEN part id=2';
+    ELSE
+        RAISE NOTICE '!= ELSE part id=2';
+    END IF;
+
+    SELECT example.name, example.content INTO result_name, result_content FROM example WHERE id=1;
+    IF result_content <> NULL THEN
+        RAISE NOTICE '<> THEN part id=1';
+    ELSE
+        RAISE NOTICE '<> ELSE part id=1';
+    END IF;
+
+    SELECT example.name, example.content INTO result_name, result_content FROM example WHERE id=2;
+    IF result_content <> NULL THEN
+        RAISE NOTICE '<> THEN part id=2';
+    ELSE
+        RAISE NOTICE '<> ELSE part id=2';
+    END IF;
+
+    SELECT example.name, example.content INTO result_name, result_content FROM example WHERE id=1;
+    IF result_content IS NOT NULL THEN
+        RAISE NOTICE 'IS NOT THEN part id=1';
+    ELSE
+        RAISE NOTICE 'IS NOT ELSE part id=1';
+    END IF;
+
+    SELECT example.name, example.content INTO result_name, result_content FROM example WHERE id=2;
+    IF result_content IS NOT NULL THEN
+        RAISE NOTICE 'IS NOT THEN part id=2';
+    ELSE
+        RAISE NOTICE 'IS NOT ELSE part id=2';
+    END IF;
+
+    RETURN QUERY Select * from example;
+    RETURN;
+END;
+$$ LANGUAGE plpgsql;
+SELECT * FROM show_problem();

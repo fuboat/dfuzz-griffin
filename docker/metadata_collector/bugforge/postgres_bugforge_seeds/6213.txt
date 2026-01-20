@@ -1,0 +1,18 @@
+CREATE OR REPLACE FUNCTION test_bug_param_issue(parm character varying(3)) RETURNS void AS
+$BODY$
+BEGIN
+EXECUTE 'COPY (SELECT $1) TO ''/tmp/test_bug_param_issue.txt'' CSV' USING parm;
+END;
+$BODY$
+LANGUAGE plpgsql VOLATILE COST 100;
+SELECT test_bug_param_issue('abc');
+CREATE OR REPLACE FUNCTION test_bug_column_issue(parm character varying(3)) RETURNS void AS
+$BODY$
+BEGIN
+EXECUTE 'COPY (SELECT parm) TO ''/tmp/test_bug_column_issue.txt'' CSV';
+END;
+$BODY$
+LANGUAGE plpgsql VOLATILE COST 100;
+SELECT test_bug_column_issue('abc');
+DROP FUNCTION IF EXISTS test_bug_param_issue(character varying);
+DROP FUNCTION IF EXISTS test_bug_column_issue(character varying);

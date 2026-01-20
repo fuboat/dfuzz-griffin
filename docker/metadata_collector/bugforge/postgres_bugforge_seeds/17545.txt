@@ -1,0 +1,7 @@
+CREATE TABLE test(a INTEGER);
+INSERT INTO test(a) SELECT NULL FROM generate_series(1, 1000);
+ANALYZE test;
+EXPLAIN SELECT FROM test x, test y WHERE x.a = y.a;
+EXPLAIN SELECT FROM test x, test y WHERE x.a IS NOT DISTINCT FROM y.a;
+EXPLAIN SELECT FROM test x, test y WHERE x.a = y.a OR (x.a IS NULL AND y.a IS NULL);
+EXPLAIN SELECT FROM test x, test y WHERE x.a IS DISTINCT FROM y.a;

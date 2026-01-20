@@ -1,0 +1,5 @@
+create table test1 ( val1 numeric(23,8), val2 numeric(23,8), product numeric(23,8) check( product = (val1 * val2)::numeric(23,8) ) );
+select (2.23567567*3.70000000)::numeric(23,8);
+insert into test1 values ( 3.70000000, 2.23567567, 8.27199998 );
+insert into test1 values ( 3.70000000, 2.23567567, 2.23567567*3.70000000 );
+insert into test1 values ( 3.70000000, 2.23567567, (2.23567567*3.70000000)::numeric(23,8) );

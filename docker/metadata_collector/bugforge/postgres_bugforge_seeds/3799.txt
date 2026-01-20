@@ -1,0 +1,10 @@
+CREATE TABLE test(id INT);
+ALTER SYSTEM SET logging_collector = 'on';
+ALTER SYSTEM SET log_destination = 'stderr';
+SELECT pg_reload_conf();
+SHOW log_destination;
+SELECT * FROM (SELECT * FROM test);
+ALTER SYSTEM SET log_destination = 'csvlog';
+SELECT pg_reload_conf();
+SHOW log_destination;
+SELECT * FROM (SELECT * FROM test);

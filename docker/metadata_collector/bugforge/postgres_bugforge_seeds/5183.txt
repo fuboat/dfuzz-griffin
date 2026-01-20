@@ -1,0 +1,37 @@
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE EXTENSION IF NOT EXISTS intarray;
+
+create table tmp (id integer not null primary key, t tsvector, i integer);
+insert into tmp values (1, 'word', 66);
+create index tmp_idx on tmp using gin (t, (ARRAY[i]) gin__int_ops);
+insert into tmp values (2, 'word', 86);
+set enable_seqscan to off;
+select * from tmp where t @@ 'word' and i =66;
+explain analyze select * from tmp where t @@ 'word' and i =66;
+drop table tmp;
+
+create table tmp (id integer not null primary key, t text, i integer, a int[]);
+insert into tmp values (1, 'word', 66, '{1,2,3}');
+create index tmp_idx on tmp using gin (t gin_trgm_ops, (ARRAY[i]) gin__int_ops, a gin__int_ops);
+insert into tmp values (2, 'word', 86, '{1,2,3}');
+set enable_seqscan to off;
+select * from tmp where t = 'word' and i=66 and a && '{1}';
+explain analyze select * from tmp where t = 'word' and i=66 and a && '{1}';
+drop table tmp;
+
+create table tmp (id integer not null primary key, t text, a int[]);
+insert into tmp values (1, 'word', '{1,2,3}');
+create index tmp_idx on tmp using gin (t gin_trgm_ops, a gin__int_ops);
+insert into tmp values (2, 'word', '{4,5,6}');
+set enable_seqscan to off;
+select * from tmp where t = 'word' and a && '{1}';
+explain analyze select * from tmp where t = 'word' and a && '{1}';
+drop table tmp;
+
+create table tmp (id integer not null primary key, i integer, a int[]);
+insert into tmp values (1, 66, '{1,2,3}');
+create index tmp_idx on tmp using gin ((ARRAY[i]) gin__int_ops, a gin__int_ops);
+insert into tmp values (2, 86, '{1,2,3}');
+set enable_seqscan to off;
+select * from tmp where i=66 and a && '{1}';
+explain analyze select * from tmp where i=66 and a && '{1}';

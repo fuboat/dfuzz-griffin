@@ -1,0 +1,18 @@
+drop schema public cascade;
+create schema public;
+BEGIN;
+CREATE TABLE apps (id bigserial NOT NULL, "type" varchar(32), primary key (id));
+CREATE TABLE content_items (id bigserial NOT NULL, "type" varchar(32), app_id integer, wall_post_id integer, foreign key (app_id) references apps on delete cascade, foreign key (wall_post_id) references content_items on delete set null, primary key (id));
+CREATE OR REPLACE FUNCTION content_item_deleted_trigger() RETURNS trigger AS $$ BEGIN DELETE FROM content_items WHERE content_items.id = OLD.wall_post_id; RETURN OLD; END $$ LANGUAGE plpgsql;
+CREATE TRIGGER content_item_deleted_trigger AFTER DELETE ON content_items FOR EACH ROW WHEN (OLD.wall_post_id is not null) EXECUTE PROCEDURE content_item_deleted_trigger();
+COMMIT;
+BEGIN;
+INSERT INTO apps (type) VALUES ('basecamp');
+INSERT INTO content_items (type, app_id, wall_post_id) VALUES ('wall_post', NULL, NULL);
+INSERT INTO content_items (type, app_id, wall_post_id) VALUES ('basecamp_post', 1, 1);
+COMMIT;
+BEGIN;
+DELETE FROM apps WHERE apps.id = 1;
+COMMIT;
+SELECT count(*) from content_items;
+SELECT count(*) from apps;

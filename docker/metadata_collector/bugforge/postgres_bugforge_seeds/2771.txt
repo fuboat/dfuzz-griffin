@@ -1,0 +1,3 @@
+CREATE TABLE TGroup (C_Group_ID CHAR(8) NOT NULL, C_Group_Name VARCHAR(50), C_Group_Parent CHAR(8) NOT NULL, CONSTRAINT TGroup_pkey PRIMARY KEY(C_Group_ID), CONSTRAINT TGroup_C_Group_Parent_fkey FOREIGN KEY (C_Group_Parent) REFERENCES TGroup(C_Group_ID) ON DELETE RESTRICT ON UPDATE RESTRICT NOT DEFERRABLE);
+INSERT INTO TGroup (C_Group_ID, C_Group_Name, C_Group_Parent) VALUES ('PARENT01', 'Parent Group', 'PARENT01');
+INSERT INTO TGroup (C_Group_ID, C_Group_Name, C_Group_Parent) VALUES ('CHILD001', 'Child Group', 'PARENT01');

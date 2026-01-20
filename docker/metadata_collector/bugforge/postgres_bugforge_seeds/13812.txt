@@ -1,0 +1,25 @@
+DROP TABLE IF EXISTS test_date_bug;
+CREATE TABLE test_date_bug (id serial NOT NULL, date1 timestamp with time zone NOT NULL DEFAULT current_timestamp, date2 timestamp with time zone NOT NULL DEFAULT 'infinity') WITH (OIDS=FALSE);
+DROP FUNCTION IF EXISTS test_date_bug_function(id_param bigint);
+CREATE OR REPLACE FUNCTION test_date_bug_function(id_param bigint) RETURNS void AS $$ BEGIN UPDATE test_date_bug SET date2 = 'now' WHERE id = id_param; END; $$ LANGUAGE 'plpgsql' VOLATILE SECURITY DEFINER SET search_path = public, pg_temp;
+INSERT INTO test_date_bug DEFAULT VALUES;
+INSERT INTO test_date_bug DEFAULT VALUES;
+INSERT INTO test_date_bug DEFAULT VALUES;
+SELECT test_date_bug_function(1);
+SELECT pg_sleep(2);
+SELECT test_date_bug_function(2);
+SELECT id, date1, date2 FROM test_date_bug ORDER BY id;
+--- Expected: date2 for id 1 and id 2 are the same due to 'now' caching.
+
+DROP TABLE IF EXISTS test_date_bug;
+CREATE TABLE test_date_bug (id serial NOT NULL, date1 timestamp with time zone NOT NULL DEFAULT current_timestamp, date2 timestamp with time zone NOT NULL DEFAULT 'infinity') WITH (OIDS=FALSE);
+DROP FUNCTION IF EXISTS test_date_bug_function(id_param bigint);
+CREATE OR REPLACE FUNCTION test_date_bug_function(id_param bigint) RETURNS void AS $$ BEGIN UPDATE test_date_bug SET date2 = now() WHERE id = id_param; END; $$ LANGUAGE 'plpgsql' VOLATILE SECURITY DEFINER SET search_path = public, pg_temp;
+INSERT INTO test_date_bug DEFAULT VALUES;
+INSERT INTO test_date_bug DEFAULT VALUES;
+INSERT INTO test_date_bug DEFAULT VALUES;
+SELECT test_date_bug_function(1);
+SELECT pg_sleep(2);
+SELECT test_date_bug_function(2);
+SELECT id, date1, date2 FROM test_date_bug ORDER BY id;
+--- Expected: date2 for id 1 and id 2 are different (sequential) due to now() being volatile.

@@ -1,0 +1,6 @@
+create type GENDER_ENUM as enum ('male', 'female', 'unknown');
+create sequence my_seq INCREMENT 1 MINVALUE 1 MAXVALUE 2147483647 START 1;
+create table my_table (id integer NOT NULL DEFAULT nextval('my_seq'), gender_type GENDER_ENUM NOT NULL, CONSTRAINT my_table_pkey PRIMARY KEY(id));
+insert into my_table (gender_type) values ('male');
+insert into my_table (gender_type) values ('female');
+insert into my_table (gender_type) values ('unknown');

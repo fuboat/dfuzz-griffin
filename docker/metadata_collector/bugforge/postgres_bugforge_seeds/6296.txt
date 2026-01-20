@@ -1,0 +1,4 @@
+CREATE EXTENSION IF NOT EXISTS pg_buffercache;
+SELECT pg_stat_reset_shared('bgwriter');
+SELECT * from pg_stat_bgwriter;
+SELECT usagecount, count(*), isdirty FROM public.pg_buffercache GROUP BY isdirty, usagecount ORDER BY isdirty, usagecount;

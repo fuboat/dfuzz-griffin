@@ -1,0 +1,45 @@
+CREATE SCHEMA IF NOT EXISTS html;
+CREATE SCHEMA IF NOT EXISTS management;
+
+CREATE TABLE html.placement_layouts (
+    id SERIAL PRIMARY KEY,
+    site_id INTEGER,
+    placement_id INTEGER,
+    layout_id INTEGER,
+    item_count INTEGER,
+    display_count INTEGER,
+    column_count INTEGER,
+    enabled BOOLEAN,
+    campaign_id INTEGER
+);
+
+CREATE TABLE management.object_versions (
+    revision SERIAL PRIMARY KEY,
+    site_id INTEGER,
+    canonical_id INTEGER,
+    object_type INTEGER,
+    object_id INTEGER,
+    start_version INTEGER,
+    end_version INTEGER
+);
+
+INSERT INTO management.object_versions (site_id, canonical_id, object_type, object_id, start_version, end_version) VALUES
+(150, 2202, 27, 1001, 1, -1),
+(150, 2202, 27, 1001, 2, 2147483647), -- This record would be "latest" if end_version was higher
+(150, 2203, 27, 1002, 1, -1),
+(150, 2204, 28, 1003, 1, -1), -- Different object_type
+(151, 2205, 27, 1004, 1, -1), -- Different site_id
+(150, 2206, 27, 1005, 1, 100), -- Different end_version
+(150, 2207, 27, 1006, 1, -1);
+
+INSERT INTO html.placement_layouts (site_id, placement_id, layout_id, item_count, display_count, column_count, enabled, campaign_id) VALUES
+(150, 16045, 2202, 5, 5, 1, TRUE, 10),
+(150, 16045, 2203, 3, 3, 1, TRUE, 11),
+(150, 16046, 2202, 2, 2, 1, TRUE, 12), -- Different placement_id
+(151, 16045, 2202, 1, 1, 1, TRUE, 13); -- Different site_id
+
+SELECT version();
+
+SELECT pl.id, pl.site_id, pl.placement_id, pl.layout_id, pl.item_count, pl.display_count, pl.column_count, pl.enabled, pl.campaign_id, ov.revision, ov.site_id, ov.canonical_id, ov.object_type, ov.object_id, ov.start_version, ov.end_version FROM html.placement_layouts pl, management.object_versions ov, (SELECT canonical_id, MIN(end_version) AS end_version FROM management.object_versions WHERE site_id=150 AND object_type=27 AND end_version IN (-1,2147483647) GROUP BY canonical_id) AS latest WHERE pl.site_id=150 AND pl.layout_id=ov.canonical_id AND ov.site_id=150 AND ov.object_type=27 AND ov.canonical_id=latest.canonical_id AND ov.end_version=latest.end_version AND pl.placement_id=16045 order by pl.placement_id desc;
+
+SELECT pl.id, pl.site_id, pl.placement_id, pl.layout_id, pl.item_count, pl.display_count, pl.column_count, pl.enabled, pl.campaign_id, ov.revision, ov.site_id, ov.canonical_id, ov.object_type, ov.object_id, ov.start_version, ov.end_version FROM html.placement_layouts pl, management.object_versions ov, (SELECT canonical_id, MIN(end_version) AS end_version FROM management.object_versions WHERE site_id=150 AND object_type=27 AND end_version IN (-1,2147483647) GROUP BY canonical_id) AS latest WHERE pl.site_id=150 AND pl.layout_id=ov.canonical_id AND ov.site_id=150 AND ov.object_type=27 AND ov.canonical_id=latest.canonical_id AND ov.end_version=latest.end_version AND pl.placement_id=16045 AND latest.canonical_id=2202 order by pl.placement_id desc;

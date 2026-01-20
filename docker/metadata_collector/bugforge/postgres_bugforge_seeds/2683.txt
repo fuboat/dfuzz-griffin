@@ -1,0 +1,22 @@
+CREATE EXTENSION plperl;
+
+CREATE OR REPLACE FUNCTION spi_test("varchar")
+RETURNS varchar AS
+$BODY$
+my $result = spi_exec_query($_[0]);
+my @row_keys = keys %{$result->{rows}};
+elog(WARNING, 'Column name: "' . $row_keys[0] . '" is UTF8: ' .
+(utf8::is_utf8($row_keys[0]) ? 'y' : 'n'));
+my $test_result = join(',', @row_keys) . '|';
+for my $row_key (@row_keys){
+$value = $result->{rows}[0]->{$row_key};
+elog(WARNING, 'Value: "' . $value . '" is UTF8: ' . (utf8::is_utf8($value)
+? 'y' : 'n'));
+$test_result .= $value . '|';
+}
+elog(WARNING, 'Result: "' . $test_result . '" is UTF8: ' .
+(utf8::is_utf8($test_result) ? 'y' : 'n'));
+return $test_result;
+$BODY$
+LANGUAGE 'plperl' VOLATILE;
+select spi_test('select ''val_'' AS "col_"');

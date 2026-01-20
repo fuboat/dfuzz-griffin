@@ -1,0 +1,14 @@
+CREATE TABLE prrhtab (
+    id SERIAL PRIMARY KEY,
+    data TEXT
+);
+
+INSERT INTO prrhtab (data) VALUES ('test data 1'), ('test data 2'), ('test data 3');
+
+SELECT count(*) FROM prrhtab;
+
+SELECT relname, relkind FROM pg_Class WHERE relfilenode=3818424;
+
+TRUNCATE TABLE prrhtab;
+
+SELECT count(*) FROM prrhtab;

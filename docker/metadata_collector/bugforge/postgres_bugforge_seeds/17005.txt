@@ -1,0 +1,4 @@
+create table public.test (id integer generated always as identity, name varchar(512));
+alter table public.test replica identity full;
+select * from pg_create_logical_replication_slot('testslot', 'test_decoding');
+insert into public.test (name) values (rpad('a', 512, 'a'));

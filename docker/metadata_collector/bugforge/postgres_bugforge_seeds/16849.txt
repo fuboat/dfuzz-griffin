@@ -1,0 +1,14 @@
+CREATE TABLE searched_table (
+    id SERIAL PRIMARY KEY,
+    searched_field VARCHAR(255)
+);
+
+INSERT INTO searched_table (searched_field) VALUES
+('091'),
+('092'),
+('093'),
+('another_value');
+
+CREATE INDEX idx_searched_field ON searched_table (searched_field);
+
+SELECT searched_field FROM searched_table WHERE searched_field = '092';

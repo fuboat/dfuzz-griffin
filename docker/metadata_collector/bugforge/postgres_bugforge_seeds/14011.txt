@@ -1,0 +1,5 @@
+Create table test_table (number integer);
+Create index on test_table (number);
+Insert into test_table (number) select generate_series(1,100000);
+Select count(distinct number) from test_table;
+Select count(1) from (select distinct number from test_table) a;

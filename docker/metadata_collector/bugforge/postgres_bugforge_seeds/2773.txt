@@ -1,0 +1,4 @@
+CREATE TABLE test (x SERIAL);
+SELECT pg_get_serial_sequence('test', 'x');
+CREATE INDEX i_test ON test(x);
+SELECT pg_get_serial_sequence('test', 'x');

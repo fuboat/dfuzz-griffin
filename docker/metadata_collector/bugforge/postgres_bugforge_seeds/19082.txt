@@ -1,0 +1,21 @@
+CREATE TABLE mentions (
+id BIGSERIAL PRIMARY KEY,
+account_id INT NOT NULL
+);
+
+CREATE INDEX idx_mentions_account_id ON mentions (account_id);
+
+CREATE TABLE statuses (
+    id BIGSERIAL PRIMARY KEY,
+    deleted_at TIMESTAMP NULL
+);
+
+CREATE INDEX idx_statuses_deleted_at ON statuses (deleted_at);
+
+INSERT INTO mentions (account_id) VALUES (101), (101), (102), (101), (103), (104), (105), (106), (107), (108), (109), (110), (111), (112), (113), (114), (115), (116), (117), (118), (119), (120);
+
+INSERT INTO statuses (deleted_at) VALUES (NULL), (NULL), (NOW()), (NULL), (NOW() - INTERVAL '1 day'), (NULL), (NULL), (NOW()), (NULL), (NOW() - INTERVAL '2 days'), (NULL), (NULL), (NOW()), (NULL), (NOW() - INTERVAL '3 days'), (NULL), (NULL), (NOW()), (NULL), (NOW() - INTERVAL '4 days');
+
+SELECT "mentions"."id" FROM "mentions" WHERE "mentions"."account_id" = 101 AND 1=1 ORDER BY "mentions"."id" ASC LIMIT 10;
+
+DELETE FROM "statuses" WHERE ("statuses"."id") IN (SELECT "statuses"."id" FROM "statuses" WHERE "statuses"."deleted_at" IS NULL AND "statuses"."id" IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17) ORDER BY "statuses"."id" DESC);

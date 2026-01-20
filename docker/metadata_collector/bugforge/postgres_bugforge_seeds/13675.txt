@@ -1,0 +1,7 @@
+create table distributors(did int primary key, dname varchar, is_active boolean);
+insert into distributors values(1,'hyl',false),(2,'aaa',true);
+select * from distributors;
+insert into distributors values (2,'bbb') on conflict (did) where is_active do update set dname=EXCLUDED.dname;
+select * from distributors;
+insert into distributors values (1,'hgdb') on conflict (did) where is_active do update set dname=EXCLUDED.dname;
+select * from distributors;

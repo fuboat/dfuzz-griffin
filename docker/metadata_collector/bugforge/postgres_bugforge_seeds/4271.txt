@@ -1,0 +1,28 @@
+DROP RULE IF EXISTS redirect ON foo;
+DROP TABLE IF EXISTS foo1;
+DROP TABLE IF EXISTS foo;
+
+CREATE TABLE foo(f1 INT, f2 INT, f3 INT);
+CREATE TABLE foo1() INHERITS (foo);
+
+-- Create an ON SELECT rule that uses foo1.*
+-- This rule will statically expand foo1.* to f1, f2, f3
+CREATE RULE redirect AS ON SELECT TO foo DO INSTEAD SELECT foo1.*;
+
+-- Add a column to foo. foo1 will inherit it.
+ALTER TABLE foo ADD COLUMN f4 INT;
+
+-- Re-create the rule. Now foo1.* will expand to f1, f2, f3, f4.
+-- This step should succeed.
+CREATE OR REPLACE RULE redirect AS ON SELECT TO foo DO INSTEAD SELECT foo1.*;
+
+-- Add and then drop a column from foo. foo1 will inherit the dropped column marker.
+ALTER TABLE foo ADD COLUMN f5 INT;
+ALTER TABLE foo DROP COLUMN f5;
+
+-- Attempt to re-create the rule.
+-- At this point, foo1 (due to inheritance from foo) contains a dropped column (f5).
+-- Creating an ON SELECT DO INSTEAD SELECT rule on a relation with dropped columns
+-- is equivalent to creating a view on such a relation, which triggers the
+-- "cannot convert relation containing dropped columns to view" error.
+CREATE OR REPLACE RULE redirect AS ON SELECT TO foo DO INSTEAD SELECT foo1.*;

@@ -1,0 +1,13 @@
+SHOW check_function_bodies;
+CREATE OR REPLACE FUNCTION bad_func()
+RETURNS VOID
+LANGUAGE plpgsql
+AS $$
+BEGIN
+CREATE TEMPORARY TABLE bad(i INTEGER) ON COMMIT DROP;
+INSERT INTO bad
+SELECT s.i FROM generate_series(1,10) AS s(i);
+COPY bad TO stdout;
+END;
+$$;
+select bad_func();

@@ -1,0 +1,10 @@
+drop table if exists test_gin;
+create table test_gin (id serial primary key, ar int4[]);
+create index test_gin_ix_ar on test_gin using gin (ar);
+insert into test_gin (ar) select ARRAY[i, i-1, i+1, i-2, i+2] from generate_series(1, 20000) as i;
+drop index test_gin_ix_ar;
+create index test_gin_ix_ar on test_gin using gin (ar);
+insert into test_gin (ar) select ARRAY[i, i-1, i+1, i-2, i+2] from generate_series(1, 100) as i, generate_series(1, 200) as j;
+insert into test_gin (ar) select ARRAY[i, i-1, i+1, i-2, i+2] from generate_series(1, 200) as j, generate_series(1, 100) as i;
+insert into test_gin (ar) select ARRAY[i, i-1, i+1, i-2, i+2] from generate_series(1, 200) as j, generate_series(1, 1000) as i;
+insert into test_gin (ar) select (select array_agg(k) from generate_series(i, i+200) as k) from generate_series(1, 200) as j, generate_series(1, 100) as i;

@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS t;
+CREATE TABLE t (c1 INT NOT NULL, c2 INT NOT NULL, c3 TEXT, c4 TEXT, c5 TEXT);
+CREATE UNIQUE INDEX ON t (c1, c2);
+INSERT INTO t (c1, c2, c3, c4, c5) SELECT i, i*2, 'text'||i, 'more'||i, 'data'||i FROM generate_series(1, 100000) s(i);
+ANALYZE t;
+EXPLAIN SELECT c1,c2 FROM t;

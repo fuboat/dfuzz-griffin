@@ -1,0 +1,17 @@
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+show default_statistics_target;
+show random_page_cost;
+drop table if exists sampledata2;
+create table sampledata2 as (with a as (select generate_series(1,50) as id) select id, random() rand, generate_series (timestamptz '2004-03-07', timestamptz '2004-03-17', interval '1 minute') ts from a);
+select * from sampledata2 limit 3;
+create index idx_idTs_btree on sampledata2 using btree(id, ts);
+create index idx_randTs_gist on sampledata2 using gist(rand, ts);
+analyze sampledata2;
+explain analyze select * from sampledata2 where id=42 and ts between '2004-03-07 00:22:00-03' and '2004-03-07 00:22:00-03';
+explain analyze select * from sampledata2 where id=42 and ts between '2004-03-07 00:22:00-03' and '2004-03-07 00:23:00-03';
+alter table sampledata2 alter column id set statistics 10000;
+alter table sampledata2 alter column rand set statistics 10000;
+alter table sampledata2 alter column ts set statistics 10000;
+analyze sampledata2;
+explain analyze select * from sampledata2 where id=42 and ts between '2004-03-07 00:22:00-03' and '2004-03-07 00:22:00-03';
+explain analyze select * from sampledata2 where id=42 and ts between '2004-03-07 00:22:00-03' and '2004-03-07 00:23:00-03';

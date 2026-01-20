@@ -1,0 +1,5 @@
+CREATE TABLE table_a (id serial primary key, field_only_in_parent_table text);
+INSERT INTO table_a (field_only_in_parent_table) VALUES ('value1'), ('value2');
+CREATE TABLE table_b (id serial primary key, name text);
+INSERT INTO table_b (name) VALUES ('Jane Doe'), ('Peter Pan');
+SELECT * FROM table_a WHERE field_only_in_parent_table IN (SELECT field_only_in_parent_table FROM table_b WHERE name = 'John Doe');

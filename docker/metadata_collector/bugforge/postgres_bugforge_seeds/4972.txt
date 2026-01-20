@@ -1,0 +1,6 @@
+select extract(epoch from now());
+select version();
+select ('today 01:23:45'::timestamp - 'today 01:23:42.3'::timestamp) between '-2.5 seconds'::interval and '2.5 seconds'::interval;
+select ('today 01:23:45'::timestamp - 'today 01:23:42.7'::timestamp) between '-2.5 seconds'::interval and '2.5 seconds'::interval;
+select ('today 01:23:45'::timestamp - 'today 01:23:47.3'::timestamp) between '-2.5 seconds'::interval and '2.5 seconds'::interval;
+select ('today 01:23:45'::timestamp - 'today 01:23:47.7'::timestamp) between '-2.5 seconds'::interval and '2.5 seconds'::interval;

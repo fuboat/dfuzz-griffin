@@ -1,0 +1,9 @@
+drop table if exists conv, conv_acc;
+select setseed(0);
+create temp table conv as (select id, 'meta' as meta from generate_series (1, 1000) id);
+create temp table conv_acc as ( select conv.id, acc_id from conv left join lateral ( select conv.id, floor(random()*1000) as acc_id from generate_series (1, 4) limit floor(random()*4+1)::int ) acc on true );
+create index conv_acc_id_index on conv_acc(id);
+analyze conv; analyze conv_acc;
+set random_page_cost to 1;
+EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS) select * from (select id from conv limit 10) limitconv left join ( with someccte as materialized (select 1/0) select id from conv_acc ca ) vca on vca.id = limitconv.id;
+EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS) select * from (select id from conv limit 10) limitconv left join ( select id from conv_acc ca ) vca on vca.id = limitconv.id;

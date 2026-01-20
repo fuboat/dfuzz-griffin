@@ -1,0 +1,36 @@
+CREATE SCHEMA info;
+
+CREATE FUNCTION info.f()
+RETURNS void AS
+$BODY$
+DECLARE
+tmp text;
+BEGIN
+tmp = md5(random()::text) || md5(random()::text);
+RETURN;
+END;
+$BODY$
+LANGUAGE 'plpgsql' VOLATILE;
+
+CREATE or replace FUNCTION info.memory_growth(i_max integer)
+RETURNS integer AS
+$BODY$
+DECLARE
+i integer;
+BEGIN
+i = 0;
+WHILE  i < i_max  LOOP
+BEGIN
+PERFORM info.f();
+EXCEPTION
+WHEN OTHERS THEN
+--
+END;
+PERFORM info.f();
+i = i + 1;
+END LOOP;
+RETURN i;
+END;$BODY$
+LANGUAGE 'plpgsql' VOLATILE;
+
+select info.memory_growth(100000);

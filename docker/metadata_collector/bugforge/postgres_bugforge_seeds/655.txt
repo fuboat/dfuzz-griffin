@@ -1,0 +1,3 @@
+create table bin(id int primary key, dat bytea not null);
+INSERT INTO bin VALUES (1, decode(repeat('ZXhhbXBsZQ==',1000), 'base64'));
+select octet_length(dat) from bin where id = 1;

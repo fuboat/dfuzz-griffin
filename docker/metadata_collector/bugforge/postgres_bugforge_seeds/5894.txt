@@ -1,0 +1,21 @@
+CREATE SCHEMA business;
+CREATE SCHEMA l10n;
+
+CREATE table business.prova
+(
+iSId SERIAL,
+cName varchar,
+CONSTRAINT _prova_PK PRIMARY KEY (iSId)
+);
+CREATE table l10n.Prova
+(
+iSId integer,
+cName varchar,
+CONSTRAINT _Prova_PK PRIMARY KEY (iSId)
+);
+CREATE OR REPLACE RULE _Prova_Ins AS ON INSERT
+TO business.Prova
+DO ALSO INSERT INTO l10n.Prova VALUES (NEW.iSId, NEW.cName);
+INSERT INTO business.Prova (cName) VALUES ('Prova_2');
+SELECT * from business.Prova;
+SELECT * from l10n.Prova;

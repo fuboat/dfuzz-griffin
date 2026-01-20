@@ -1,0 +1,17 @@
+CREATE TABLE public.a ( a int4);
+CREATE FUNCTION public.aa_func() RETURNS int4 AS 'BEGIN insert into a (a) values (1); RETURN 1; END;' LANGUAGE 'plpgsql' VOLATILE;
+SELECT * FROM aa_func();
+DROP TABLE a;
+CREATE TABLE public.a ( a int4);
+SELECT * FROM a;
+SELECT * FROM aa_func();
+DROP FUNCTION public.aa_func();
+CREATE FUNCTION public.aa_func() RETURNS int4 AS 'BEGIN insert into a (a) values (1); RETURN 1; END;' LANGUAGE 'plpgsql' VOLATILE;
+SELECT * FROM aa_func();
+SELECT * FROM a;
+DELETE FROM a;
+ALTER TABLE public.a ADD COLUMN b int4;
+ALTER TABLE public.a ALTER COLUMN b SET NOT NULL;
+ALTER TABLE public.a ALTER COLUMN b SET DEFAULT 0;
+SELECT * FROM aa_func();
+SELECT * FROM aa_func();

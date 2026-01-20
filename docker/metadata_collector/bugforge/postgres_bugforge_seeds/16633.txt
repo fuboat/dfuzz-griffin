@@ -1,0 +1,18 @@
+CREATE EXTENSION IF NOT EXISTS mysql_fdw;
+
+CREATE SERVER IF NOT EXISTS mysql_server
+FOREIGN DATA WRAPPER mysql_fdw
+OPTIONS (host '127.0.0.1', port '3306');
+
+CREATE USER MAPPING IF NOT EXISTS FOR CURRENT_USER
+SERVER mysql_server
+OPTIONS (username 'remote_user', password 'remote_password');
+
+CREATE FOREIGN TABLE IF NOT EXISTS mysql_foreign_table1 (
+    id INT,
+    name VARCHAR(255),
+    value TEXT
+) SERVER mysql_server
+OPTIONS (dbname 'remote_database', table_name 'remote_table_on_mariadb');
+
+SELECT * FROM mysql_foreign_table1 LIMIT 5;

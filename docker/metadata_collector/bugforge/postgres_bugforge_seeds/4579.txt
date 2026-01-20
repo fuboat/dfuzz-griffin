@@ -1,0 +1,8 @@
+CREATE TABLE test_table (
+    field NUMERIC
+);
+
+INSERT INTO test_table (field) VALUES (1234567.89);
+INSERT INTO test_table (field) VALUES (987654321.00);
+
+SELECT to_char(field, 'FM999G999G999G999') FROM test_table;

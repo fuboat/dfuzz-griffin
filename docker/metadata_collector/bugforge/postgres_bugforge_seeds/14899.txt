@@ -1,0 +1,5 @@
+create table cc(id int not null);
+insert into cc select generate_series(1,1000000);
+create index idx_cc on cc (id asc nulls first);
+explain (analyze,verbose,timing,costs,buffers) select * from cc order by id limit 1;
+explain (analyze,verbose,timing,costs,buffers) select * from cc order by id nulls first limit 1;

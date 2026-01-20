@@ -1,0 +1,35 @@
+CREATE SEQUENCE num_Tseq;
+CREATE TABLE partners (owner_tag int);
+CREATE TABLE tiers_sys (
+num_tiers int4 DEFAULT nextval('num_Tseq'::text) NOT NULL,
+owner_tag int4,
+valid bool DEFAULT 't'::bool,
+name varchar(100),
+is_customer bool,
+is_supplier bool,
+country varchar(2),
+dunsid varchar(13),
+iban varchar(35),
+vat_number varchar(20),
+status varchar(5),
+creation_date timestamp without time zone,
+creat_user int4,
+update_date timestamp without time zone,
+update_user int4,
+CONSTRAINT tiers_pkey PRIMARY KEY (num_tiers)
+);
+CREATE VIEW "tiers" AS SELECT * FROM tiers_sys
+WHERE (tiers_sys.owner_tag = ANY (SELECT partners.owner_tag FROM partners));
+CREATE RULE tiers_ins as on insert to tiers
+DO INSTEAD insert into tiers_sys(owner_tag,
+name, is_customer,is_supplier,country,dunsid,iban,vat_number,status
+) values (
+NEW.owner_tag, NEW.name, NEW.is_customer,NEW.is_supplier,NEW.country,
+NEW.dunsid, NEW.iban, NEW.vat_number, NEW.status
+);
+CREATE RULE tiers_upd as on update to tiers
+DO INSTEAD update  tiers_sys set
+valid = NEW.valid  ,name = NEW.name ,
+is_customer = NEW.is_customer,is_supplier = NEW.is_supplier ,
+country = NEW.country,dunsid = NEW.dunsid,iban = NEW.iban ,vat_number = NEW.vat_number,status=NEW.status
+where  num_tiers = OLD.num_tiers;

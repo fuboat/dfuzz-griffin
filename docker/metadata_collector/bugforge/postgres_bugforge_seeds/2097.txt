@@ -1,0 +1,16 @@
+CREATE TABLE event_contact (fkey_event INT, contact_name TEXT);
+CREATE TABLE event_object (object_id INT, object_fkey_event INT);
+
+INSERT INTO event_contact (fkey_event, contact_name) VALUES
+(101, 'Alice'),
+(102, 'Bob');
+
+INSERT INTO event_object (object_id, object_fkey_event) VALUES
+(1, 201),
+(2, 101),
+(3, 202);
+
+SELECT fkey_event AS F, fkey_event FROM event_contact
+UNION
+SELECT object_id, object_fkey_event FROM event_object
+ORDER BY fkey_event;

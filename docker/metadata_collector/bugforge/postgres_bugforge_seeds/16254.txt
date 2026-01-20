@@ -1,0 +1,89 @@
+CREATE SCHEMA IF NOT EXISTS cb;
+CREATE SCHEMA IF NOT EXISTS cbf;
+
+CREATE TABLE IF NOT EXISTS cb.rsp_tst (
+    muid TEXT,
+    txncode TEXT,
+    tsid INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS cbf.calc_batch_dt_range (
+    calc_batch_id INTEGER,
+    batch_group_id INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS cb.T (
+    proc_error_cd TEXT,
+    muid TEXT,
+    email TEXT,
+    check_dt_msk DATE,
+    cashback NUMERIC,
+    calc_batch_id INTEGER
+);
+
+TRUNCATE TABLE cb.rsp_tst;
+TRUNCATE TABLE cbf.calc_batch_dt_range;
+TRUNCATE TABLE cb.T;
+
+INSERT INTO cb.rsp_tst (muid, txncode, tsid) VALUES
+('muid1', '29', 1),
+('muid2', '18', 1),
+('muid3', '29', 2);
+
+INSERT INTO cbf.calc_batch_dt_range (calc_batch_id, batch_group_id) VALUES
+(101, 1),
+(102, 1),
+(103, 2);
+
+INSERT INTO cb.T (proc_error_cd, muid, email, check_dt_msk, cashback, calc_batch_id) VALUES
+('000', 'muid1', 'email1@example.com', '2023-01-15', 10.00, 101),
+('100', 'muid1', 'email1@example.com', '2023-01-16', 5.00, 101),
+('000', 'muid2', 'email2@example.com', '2023-01-17', 20.00, 102),
+('000', 'muid3', 'email3@example.com', '2023-01-18', 0.00, 103),
+('000', 'muid4', 'email4@example.com', '2023-01-19', 15.00, 101);
+
+DO $$
+DECLARE
+    v_tsid INTEGER := 1;
+    v_muid_ar TEXT[];
+    v_calc_batch_id_ar INTEGER[];
+    v_in_cnt BIGINT;
+    v_in_cnt_err BIGINT;
+    v_check_dt_min DATE := '2023-01-01';
+    v_check_dt_max DATE := '2023-01-31';
+BEGIN
+    SELECT array_agg(DISTINCT muid) INTO v_muid_ar FROM cb.rsp_tst WHERE txncode IN ('29', '18') AND tsid::int = v_tsid;
+    RAISE NOTICE 'v_muid_ar: %', v_muid_ar;
+
+    SELECT array_agg(DISTINCT calc_batch_id) INTO v_calc_batch_id_ar FROM cbf.calc_batch_dt_range WHERE batch_group_id = v_tsid;
+    RAISE NOTICE 'v_calc_batch_id_ar: %', v_calc_batch_id_ar;
+
+    -- This is the query that uses ANY operator, which was problematic in older PG versions
+    SELECT
+        COUNT(DISTINCT CASE WHEN proc_error_cd = '000' THEN 'ok@' END || muid || '@' || email),
+        COUNT(DISTINCT CASE WHEN proc_error_cd = '000' THEN NULL ELSE 'err@' END || muid || '@' || email)
+    INTO v_in_cnt, v_in_cnt_err
+    FROM cb.T co
+    WHERE
+        check_dt_msk BETWEEN v_check_dt_min AND v_check_dt_max AND
+        cashback <> 0 AND
+        calc_batch_id = ANY(v_calc_batch_id_ar) AND
+        muid = ANY (v_muid_ar);
+    RAISE NOTICE 'ANY query results: v_in_cnt = %, v_in_cnt_err = %', v_in_cnt, v_in_cnt_err;
+
+    -- This is the "older" query using IN (SELECT unnest()), which was reported to run without error
+    SELECT
+        COUNT(DISTINCT CASE WHEN proc_error_cd = '000' THEN 'ok@' END || muid || '@' || email),
+        COUNT(DISTINCT CASE WHEN proc_error_cd = '000' THEN NULL ELSE 'err@' END || muid || '@' || email)
+    INTO v_in_cnt, v_in_cnt_err
+    FROM cb.T co, cbf.calc_batch_dt_range rn
+    WHERE
+        1=1 AND
+        check_dt_msk BETWEEN v_check_dt_min AND v_check_dt_max AND
+        cashback <> 0 AND
+        co.calc_batch_id = rn.calc_batch_id AND
+        rn.batch_group_id = v_tsid AND
+        muid IN (SELECT unnest(v_muid_ar));
+    RAISE NOTICE 'UNNEST query results: v_in_cnt = %, v_in_cnt_err = %', v_in_cnt, v_in_cnt_err;
+
+END $$;

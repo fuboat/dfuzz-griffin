@@ -1,0 +1,5 @@
+CREATE SCHEMA nb;
+select version();
+CREATE TABLE nb.nb_basedtl (id integer NOT NULL, base_id integer NOT NULL, norm_id integer NOT NULL, CONSTRAINT pk_nb_basedtl PRIMARY KEY (id), CONSTRAINT unq_nb_basedtl UNIQUE (norm_id, base_id));
+select ctid,xmin,xmax, id, base_id, norm_id from nb.nb_basedtl where id = 11658502;
+select (select count(1) from nb.nb_basedtl), (select count(1) from (select id, count(1) from nb.nb_basedtl group by id having count(1) > 1 ) t );

@@ -1,0 +1,10 @@
+CREATE TABLE foo (x int PRIMARY KEY, y int);
+INSERT INTO foo VALUES (0,0);
+CREATE FUNCTION lock_0(int) returns int as $$ WITH locked as (SELECT 1 FROM foo WHERE x = $1 FOR UPDATE) SELECT 1 $$ LANGUAGE SQL;
+CREATE FUNCTION lock_1(int) returns int as $$ WITH locked as (UPDATE FOO SET y = y WHERE x = $1) SELECT 1 $$ LANGUAGE SQL;
+BEGIN;
+SELECT lock_0(0);
+COMMIT;
+BEGIN;
+SELECT lock_1(0);
+COMMIT;

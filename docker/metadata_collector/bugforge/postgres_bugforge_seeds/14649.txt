@@ -1,0 +1,5 @@
+create or replace function is_blank(data text) returns boolean language plpgsql as $$ begin return false; end $$;
+create or replace function has_content(data text) returns boolean language plpgsql as $$ begin return not is_blank(data); end $$;
+create schema g;
+create table g.people (id serial, name varchar(50) not null, check (has_content(name)));
+insert into g.people (name) values ('John');

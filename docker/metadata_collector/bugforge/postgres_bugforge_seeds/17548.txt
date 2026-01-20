@@ -1,0 +1,9 @@
+SET statement_timeout = 0;
+CREATE TABLE tbpart (id int, c1 int) PARTITION BY HASH (c1);
+CREATE TABLE tbpart_0 PARTITION OF tbpart FOR VALUES WITH (MODULUS 4, remainder 0);
+CREATE TABLE tbpart_1 PARTITION OF tbpart FOR VALUES WITH (MODULUS 4, remainder 1);
+CREATE TABLE tbpart_2 PARTITION OF tbpart FOR VALUES WITH (MODULUS 4, remainder 2);
+CREATE TABLE tbpart_3 PARTITION OF tbpart FOR VALUES WITH (MODULUS 4, remainder 3);
+INSERT INTO tbpart SELECT id, id FROM generate_series(1, 50000000) id;
+SET max_parallel_workers_per_gather = 0;
+SELECT id, COUNT(*) FROM tbpart GROUP BY id;

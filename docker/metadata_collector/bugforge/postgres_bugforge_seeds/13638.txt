@@ -1,0 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS plperl;
+create or replace function perl_test() returns text language plperl as $$ return "Český text ěščřžýáíé"; $$;
+create or replace function perl_test_err() returns text language plperl as $$ elog(ERROR, "Česká chyba ěščřžýáíé"); $$;
+SELECT perl_test();
+SELECT perl_test_err();

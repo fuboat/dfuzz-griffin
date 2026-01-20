@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS "Names";
+DROP SEQUENCE IF EXISTS "NameSeq";
+CREATE SEQUENCE "NameSeq";
+CREATE TABLE "Names" ( "NameId" bigint NOT NULL DEFAULT nextval('"NameSeq"') primary key, "Name" char(20), "FirstName" char(30), "SecondName" char(30) ) WITH ( OIDS = FALSE );
+SELECT nextval('"NameSeq"');

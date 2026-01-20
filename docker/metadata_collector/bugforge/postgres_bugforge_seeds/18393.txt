@@ -1,0 +1,5 @@
+CREATE TYPE user_tp AS (uid TEXT, email text, timestamp TIMESTAMP);
+create domain user_domain as public.user_tp;
+CREATE TABLE comps_tb (id SERIAL PRIMARY KEY, us user_domain NOT NULL);
+insert into public.comps_tb (us.uid, us.email) values ('213'::TEXT, 'email'::TEXT), ('321'::TEXT, 'email2'::TEXT);
+select id, (us).uid, (us).email from public.comps_tb;

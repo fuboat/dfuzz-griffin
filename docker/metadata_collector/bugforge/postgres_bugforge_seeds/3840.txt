@@ -1,0 +1,15 @@
+DROP TABLE IF EXISTS log;
+
+CREATE TABLE log (
+    id SERIAL PRIMARY KEY,
+    adate DATE,
+    data TEXT
+);
+
+INSERT INTO log (adate, data)
+SELECT
+    '2007-11-01'::date + (n % 25) * INTERVAL '1 day',
+    repeat('X', 1000)
+FROM generate_series(1, 600000) AS n;
+
+SELECT * FROM log WHERE adate BETWEEN '2007-11-01' AND '2007-11-25';

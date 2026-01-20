@@ -1,0 +1,9 @@
+CREATE TABLE tbl_owners_individual (id integer NOT NULL, str_first_name character(20), str_last_name character(20), dt_birth date, str_email character(40), str_sex character(1), int_icq bigint, str_nickname character(30), str_cellphone character(14), str_comment character(50));
+CREATE SEQUENCE tbl_owners_individual_id_seq INCREMENT BY 1 NO MAXVALUE NO MINVALUE CACHE 1;
+ALTER SEQUENCE tbl_owners_individual_id_seq OWNED BY tbl_owners_individual.id;
+SELECT pg_catalog.setval('tbl_owners_individual_id_seq', 51, true);
+ALTER TABLE tbl_owners_individual ALTER COLUMN id SET DEFAULT nextval('tbl_owners_individual_id_seq'::regclass);
+select id, str_last_name from tbl_owners_individual order by str_last_name;
+select id, ' ', regexp_replace(str_last_name,' ','') as lastname, ' ', regexp_replace(str_first_name,' ','') as firstname, ' ', age(dt_birth) as age from tbl_owners_individual order by str_last_name;
+select id, str_last_name from tbl_owners_individual order by str_last_name offset 53;
+select id, str_last_name from tbl_owners_individual order by str_last_name limit 1 offset 53;

@@ -1,0 +1,65 @@
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET client_min_messages = warning;
+SET row_security = off;
+CREATE EXTENSION IF NOT EXISTS plpgsql WITH SCHEMA pg_catalog;
+COMMENT ON EXTENSION plpgsql IS 'PL/pgSQL procedural language';
+CREATE TYPE public.customer_tier AS ENUM (
+'gold',
+'silver',
+'bronze'
+);
+CREATE FUNCTION public.get_customer_tier(total_purchase numeric) RETURNS
+public.customer_tier
+LANGUAGE plpgsql
+AS $$ declare declare result text; begin if total_purchase < 10 then
+result='bronze'; elsif total_purchase < 100 then result='silver'; else
+result='gold'; end if; return result::customer_tier; end;$$;
+SET default_tablespace = '';
+SET default_with_oids = false;
+CREATE TABLE public.customer (
+id integer NOT NULL,
+name text NOT NULL
+);
+CREATE TABLE public.product (
+id integer NOT NULL,
+name text,
+price numeric DEFAULT 0.00
+);
+CREATE TABLE public.purchase (
+id integer NOT NULL,
+product_id integer NOT NULL,
+customer_id integer NOT NULL,
+quantity integer DEFAULT 1
+);
+CREATE MATERIALIZED VIEW public.customer_rewards AS
+SELECT c.id AS customer_id,
+sum(((x.quantity)::numeric * p.price)) AS total_purchase,
+public.get_customer_tier(sum(((x.quantity)::numeric * p.price))) AS
+customer_tier
+FROM ((public.purchase x
+JOIN public.customer c ON ((c.id = x.customer_id)))
+JOIN public.product p ON ((p.id = x.id)))
+GROUP BY c.id
+WITH NO DATA;
+COPY public.customer (id, name) FROM stdin;
+1	c1
+2	c2
+\.
+COPY public.product (id, name, price) FROM stdin;
+1	p1	1.00
+2	p2	2.00
+3	p3	3.00
+\.
+COPY public.purchase (id, product_id, customer_id, quantity) FROM stdin;
+1	1	1	1
+2	2	2	2
+3	3	1	3
+4	2	1	2
+\.
+REFRESH MATERIALIZED VIEW public.customer_rewards;

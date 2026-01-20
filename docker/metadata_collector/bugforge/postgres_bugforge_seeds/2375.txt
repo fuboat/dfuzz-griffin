@@ -1,0 +1,22 @@
+BEGIN;
+CREATE TYPE composite AS (
+label varchar(20),
+data  varchar(1000) );
+CREATE TABLE test (
+id SERIAL PRIMARY KEY,
+contents  composite );
+INSERT INTO test (contents) VALUES (row('entry1', 'data for entry 1'));
+CREATE TYPE composite2 AS (
+label   varchar(20),
+data    varchar(1000) );
+CREATE FUNCTION composite_to_composite2_func(c composite) RETURNS composite2 AS $$
+    SELECT ROW(c.label, c.data)::composite2;
+$$ LANGUAGE SQL IMMUTABLE STRICT;
+CREATE CAST (composite as composite2) WITH FUNCTION composite_to_composite2_func AS IMPLICIT;
+SELECT contents::composite2 from test;
+ALTER TABLE test ALTER COLUMN contents type composite2;
+SELECT contents from test;
+UPDATE test SET contents = contents::composite2;
+DROP TYPE composite CASCADE;
+SELECT contents from test;
+ROLLBACK;

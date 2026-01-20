@@ -1,0 +1,6 @@
+create table t3(id int, info int[]);
+insert into t3 select generate_series(1,10000),array[1,2,3,4,5];
+create index idx_t3_info on t3 using gin(info);
+set enable_seqscan=off;
+explain analyze select * from t3 where info && array [1] ;
+explain analyze select * from t3 where info && array [1] limit 1;

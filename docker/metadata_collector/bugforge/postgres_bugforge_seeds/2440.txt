@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS table1;
+CREATE TABLE table1 ( table1_id INT PRIMARY KEY, value1 INT, value2 VARCHAR(50), split_anteil INT, afa_ende INT );
+INSERT INTO table1 (table1_id, value1, value2, split_anteil, afa_ende) VALUES (1, 100, 'A', 5000, 24061), (2, 200, 'A', 15000, 24061), (3, 300, 'B', 8000, 24061), (4, 400, 'B', 12000, 24061);
+DROP TABLE IF EXISTS tmp_table;
+SELECT MAX(table1_id) AS max_id, SUM(value1) AS value1_sum INTO tmp_table FROM table1 GROUP BY value2;
+UPDATE table1
+SET value1 = table1.value1 - T.value1_sum
+FROM tmp_table AS T
+WHERE table1.table1_id = T.max_id
+  AND table1.split_anteil < 10000
+  AND table1.afa_ende = 24061;
+DROP TABLE IF EXISTS tmp_table;
+DROP TABLE IF EXISTS table1;

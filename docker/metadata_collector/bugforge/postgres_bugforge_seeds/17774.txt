@@ -1,0 +1,95 @@
+CREATE EXTENSION IF NOT EXISTS citext;
+
+CREATE OR REPLACE FUNCTION public.large_val() RETURNS text LANGUAGE plpgsql AS $$ BEGIN RETURN repeat('a', 1000); END; $$;
+
+CREATE TABLE public.tab_core_types (
+    id serial primary key,
+    tsquery tsquery
+);
+
+INSERT INTO public.tab_core_types (tsquery)
+SELECT ('term' || generate_series(1, 50))::tsquery;
+
+CREATE OR REPLACE FUNCTION public.func_with_bad_set() RETURNS int4 LANGUAGE plpgsql AS $$ BEGIN RETURN 1; END; $$;
+
+CREATE TABLE public.brintest_multi (
+    int8col bigint,
+    int2col smallint,
+    int4col integer,
+    oidcol oid,
+    tidcol tid,
+    float8col double precision,
+    macaddr8col macaddr8,
+    inetcol inet,
+    cidrcol cidr,
+    datecol date,
+    timecol time,
+    timestampcol timestamp,
+    timetzcol timetz,
+    lsncol pg_lsn
+);
+
+INSERT INTO public.brintest_multi (
+    int8col, int2col, int4col, oidcol, tidcol, float8col, macaddr8col, inetcol, cidrcol, datecol, timecol, timestampcol, timetzcol, lsncol
+) SELECT
+    generate_series(1, 1000)::bigint,
+    (generate_series(1, 1000) % 32767)::smallint,
+    generate_series(1, 1000)::integer,
+    (generate_series(1, 1000) + 10000)::oid,
+    ('(' || generate_series(1, 1000) || ',' || generate_series(1, 1000) || ')')::tid,
+    random() * 1000,
+    ('00:00:00:00:00:' || to_char(generate_series(1, 1000), 'FM00'))::macaddr8,
+    ('192.168.0.' || (generate_series(1, 1000) % 255) || '/24')::inet,
+    ('10.0.' || (generate_series(1, 1000) % 255) || '.0/16')::cidr,
+    ('2023-01-01'::date + (generate_series(1, 1000) % 365)),
+    ('00:00:00'::time + (generate_series(1, 1000) * interval '1 second')),
+    ('2023-01-01 00:00:00'::timestamp + (generate_series(1, 1000) * interval '1 minute')),
+    ('2023-01-01 00:00:00+00'::timestamptz + (generate_series(1, 1000) * interval '1 second')),
+    ('0/1000000'::pg_lsn + (generate_series(1, 1000) * 1000))
+;
+
+CREATE INDEX brin_inet_idx ON public.brintest_multi USING brin (inetcol);
+
+update public.brintest_multi set
+  int8col = pg_catalog.hashint4extended(
+    cast(public.brintest_multi.int4col as int4),
+    cast(pg_catalog.pg_stat_get_bgwriter_requested_checkpoints() as int8)),
+  int2col = public.brintest_multi.int2col,
+  int4col = public.brintest_multi.int4col,
+  oidcol = pg_catalog.pg_my_temp_schema(),
+  tidcol = pg_catalog.currtid2(
+    cast(pg_catalog.ts_headline(
+      cast(pg_catalog.get_current_ts_config() as regconfig),
+      cast(public.large_val() as text),
+      (select tsquery from public.tab_core_types limit 1 offset 34)) as text),
+    cast(public.brintest_multi.tidcol as tid)),
+  float8col = public.brintest_multi.float8col,
+  macaddr8col = public.brintest_multi.macaddr8col,
+  inetcol = pg_catalog.set_masklen(
+    cast(pg_catalog.inet_server_addr() as inet),
+    cast(pg_catalog.pg_trigger_depth() as int4)),
+  cidrcol = pg_catalog.set_masklen(
+    cast(public.brintest_multi.cidrcol as cidr),
+    cast(pg_catalog.inet_client_port() as int4)),
+  datecol = pg_catalog.make_date(
+    cast(public.citext_pattern_cmp(
+      cast(public.citext(
+        cast(public.brintest_multi.inetcol as inet)) as public.citext),
+      cast(cast(null as public.citext) as public.citext)) as int4),
+    cast(pg_catalog.hashinet(
+      cast(pg_catalog.inet_server_addr() as inet)) as int4),
+    cast(public.func_with_bad_set() as int4)),
+  timecol = pg_catalog.time_in(
+    cast(cast(null as cstring) as cstring),
+    cast(public.brintest_multi.oidcol as oid),
+    cast(pg_catalog.hashint2(
+      cast(cast(coalesce(public.brintest_multi.int2col,
+      public.brintest_multi.int2col) as int2) as int2)) as int4)),
+  timestampcol = pg_catalog.timestamp(
+    cast(cast(null as "timestamp") as "timestamp"),
+    cast(public.brintest_multi.int4col as int4)),
+  timetzcol = pg_catalog.timetz(
+    cast(pg_catalog.transaction_timestamp() as timestamptz)),
+  lsncol = public.brintest_multi.lsncol
+returning
+pg_catalog.jsonb_build_object() as c0;

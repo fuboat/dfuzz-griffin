@@ -1,0 +1,27 @@
+DROP TABLE IF EXISTS n;
+
+CREATE TABLE n (
+    at TEXT,
+    sym TEXT,
+    diluted_earnings NUMERIC,
+    diluted_earnings_1 NUMERIC
+);
+
+INSERT INTO n (at, sym, diluted_earnings, diluted_earnings_1) VALUES
+('2023-01-01', 'ABC     ', -0.17, 11.55),
+('2023-01-01', 'ABC     ', -0.20, 12.00),
+('2023-01-01', 'ABC     ', -0.15, 11.00),
+('2022-12-31', 'XYZ     ', 0.50, 5.00),
+('2022-12-31', 'XYZ     ', 0.60, 6.00);
+
+REINDEX TABLE n;
+
+SELECT at,
+       MIN(diluted_earnings_1)::NUMERIC AS diluted_earnings_1min,
+       ROUND(AVG(diluted_earnings)::NUMERIC, 2) AS diluted_earnings_1avg,
+       MAX(diluted_earnings)::NUMERIC AS diluted_earnings_1max
+FROM n
+WHERE sym LIKE '___     '
+GROUP BY at
+ORDER BY at DESC
+LIMIT 1;

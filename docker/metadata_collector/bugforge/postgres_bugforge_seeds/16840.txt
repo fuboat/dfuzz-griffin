@@ -1,0 +1,9 @@
+CREATE TABLE dir (id SERIAL, volume_id BIGINT, path TEXT) PARTITION BY HASH (volume_id);
+CREATE TABLE dir_part_0 PARTITION OF dir FOR VALUES WITH (modulus 3, remainder 0);
+INSERT INTO dir (volume_id, path) VALUES (2, 'abc'), (2, 'def'), (2, 'ghi');
+SELECT * FROM dir WHERE volume_id=2 AND path='abc';
+SELECT * FROM dir WHERE volume_id=2 AND (path='abc' OR path='def');
+SELECT * FROM dir_part_0 WHERE volume_id=2 AND (path='abc' OR path='def');
+CREATE TABLE dir_part_1 PARTITION OF dir FOR VALUES WITH (modulus 3, remainder 1);
+CREATE TABLE dir_part_2 PARTITION OF dir FOR VALUES WITH (modulus 3, remainder 2);
+SELECT * FROM dir WHERE volume_id=2 AND (path='abc' OR path='def');

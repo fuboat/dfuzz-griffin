@@ -1,0 +1,2 @@
+CREATE TABLE foobar (id TEXT PRIMARY KEY);
+WITH RECURSIVE upserted AS (INSERT INTO foobar (id) VALUES ('a') ON CONFLICT (id) DO NOTHING RETURNING id) SELECT id from upserted;

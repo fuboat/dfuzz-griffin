@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS example_table;
+CREATE TABLE example_table (example_jsonb_column jsonb);
+INSERT INTO example_table (example_jsonb_column) VALUES ('{"sorting_param": 1.0}'::jsonb), ('{"sorting_param": 2.0}'::jsonb), ('{"sorting_param": null}'::jsonb), ('{"sorting_param": null}'::jsonb);
+SELECT example_jsonb_column->'sorting_param' FROM example_table ORDER BY example_jsonb_column->'sorting_param' ASC NULLS LAST;
+SELECT example_jsonb_column->>'sorting_param' FROM example_table ORDER BY example_jsonb_column->>'sorting_param' ASC NULLS LAST;

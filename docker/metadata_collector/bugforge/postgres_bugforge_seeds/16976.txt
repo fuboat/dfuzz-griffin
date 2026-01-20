@@ -1,0 +1,16 @@
+CREATE EXTENSION IF NOT EXISTS postgres_fdw;
+CREATE SCHEMA metadblucht;
+CREATE SCHEMA informix;
+CREATE SERVER o_oltp_app_water FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host '127.0.0.1', port '5432', dbname 'dummy_foreign_db', sslmode 'disable');
+CREATE USER MAPPING FOR CURRENT_USER SERVER o_oltp_app_water OPTIONS (user 'dummy_user', password 'dummy_password');
+CREATE TABLE metadblucht.c_eenheid (enh_id serial NOT NULL, dat_wijziging timestamp NOT NULL, gebr_wijziging varchar(255) NULL, CONSTRAINT pk_enh PRIMARY KEY (enh_id));
+INSERT INTO metadblucht.c_eenheid (enh_id, dat_wijziging, gebr_wijziging) VALUES (40, NOW(), 'initial_data');
+CREATE OR REPLACE FUNCTION metadblucht.pd_c_eenheid() RETURNS trigger LANGUAGE plpgsql AS $function$ BEGIN delete from informix.t_water_eenheid where enh_id = NEW.enh_id; RETURN OLD; END; $function$;
+create trigger td_c_eenheid before delete on metadblucht.c_eenheid for each row execute function metadblucht.pd_c_eenheid();
+CREATE FOREIGN TABLE informix.t_water_eenheid (enh_id int4 NOT NULL) SERVER o_oltp_app_water OPTIONS (table_name 'c_eenheid_metadblucht');
+start transaction;
+delete from metadblucht.c_eenheid where enh_id = 40;
+rollback;
+start transaction;
+delete from informix.t_water_eenheid  where enh_id = 40;
+rollback;

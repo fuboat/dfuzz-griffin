@@ -1,0 +1,10 @@
+CREATE USER test_owner;
+CREATE USER test_user;
+CREATE TABLE test_table ();
+ALTER TABLE test_table OWNER TO test_owner;
+SELECT grantee, privilege_type FROM information_schema.table_privileges WHERE table_name = 'test_table';
+GRANT SELECT ON test_table TO test_user;
+SELECT grantee, privilege_type FROM information_schema.table_privileges WHERE table_name = 'test_table';
+DROP TABLE test_table;
+DROP USER test_user;
+DROP USER test_owner;

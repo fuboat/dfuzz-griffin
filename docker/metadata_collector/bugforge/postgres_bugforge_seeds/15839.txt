@@ -1,0 +1,4 @@
+CREATE TABLE orders (ClientId INT, Moment TIMESTAMP, Value DECIMAL);
+INSERT INTO orders VALUES (100, '2023-01-10 10:00:00', 10.5), (100, '2023-01-10 11:00:00', 20.0), (100, '2023-01-11 09:00:00', 5.2), (101, '2023-01-10 12:00:00', 15.0);
+PREPARE my_prepared_query (INT, TIMESTAMP, TIMESTAMP, TEXT, INT, INT) AS SELECT * FROM orders WHERE ClientId=$1 AND Moment >= $2 AND Moment < $3 ORDER BY $4 DESC, ClientId LIMIT $5 OFFSET ($5-1)*$6;
+EXECUTE my_prepared_query(100, '2023-01-01 00:00:00', '2023-01-31 23:59:59', 'Value', 10, 1);

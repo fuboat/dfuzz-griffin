@@ -1,0 +1,14 @@
+SELECT '1.255.255.200/8'::inet < '1.0.0.0'::inet;
+CREATE TABLE inet_test (a inet);
+INSERT INTO inet_test VALUES ('1.255.255.200/8');
+SELECT * FROM inet_test WHERE a < '1.0.0.0'::inet;
+EXPLAIN SELECT * FROM inet_test WHERE a < '1.0.0.0'::inet;
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE INDEX inet_test_idx ON inet_test USING gist (a);
+SET enable_seqscan = false;
+SELECT * FROM inet_test WHERE a < '1.0.0.0'::inet;
+EXPLAIN SELECT * FROM inet_test WHERE a < '1.0.0.0'::inet;
+DROP INDEX inet_test_idx;
+CREATE INDEX inet_test_btree_idx ON inet_test USING btree (a);
+SELECT * FROM inet_test WHERE a < '1.0.0.0'::inet;
+EXPLAIN SELECT * FROM inet_test WHERE a < '1.0.0.0'::inet;

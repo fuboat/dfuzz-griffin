@@ -1,0 +1,61 @@
+drop table if exists p cascade;
+create table p (id int , info text, crt_time timestamp) partition by range (crt_time);
+create table p2020 partition of p FOR VALUES FROM ('2020-01-01') TO ('2021-01-01') partition by hash (id);
+create table p2021 partition of p FOR VALUES FROM ('2021-01-01') TO ('2022-01-01') partition by hash (id);
+do language plpgsql $$
+declare
+begin
+for i in 0..9999 loop
+execute format ('create table p2020_%s partition of p2020 FOR VALUES WITH (MODULUS 65537, REMAINDER %s)', i, i);
+end loop;
+end;
+$$;
+do language plpgsql $$
+declare
+begin
+for i in 10000..19999 loop
+execute format ('create table p2020_%s partition of p2020 FOR VALUES WITH (MODULUS 65537, REMAINDER %s)', i, i);
+end loop;
+end;
+$$;
+do language plpgsql $$
+declare
+begin
+for i in 20000..29999 loop
+execute format ('create table p2020_%s partition of p2020 FOR VALUES WITH (MODULUS 65537, REMAINDER %s)', i, i);
+end loop;
+end;
+$$;
+do language plpgsql $$
+declare
+begin
+for i in 30000..39999 loop
+execute format ('create table p2020_%s partition of p2020 FOR VALUES WITH (MODULUS 65537, REMAINDER %s)', i, i);
+end loop;
+end;
+$$;
+do language plpgsql $$
+declare
+begin
+for i in 40000..49999 loop
+execute format ('create table p2020_%s partition of p2020 FOR VALUES WITH (MODULUS 65537, REMAINDER %s)', i, i);
+end loop;
+end;
+$$;
+do language plpgsql $$
+declare
+begin
+for i in 50000..59999 loop
+execute format ('create table p2020_%s partition of p2020 FOR VALUES WITH (MODULUS 65537, REMAINDER %s)', i, i);
+end loop;
+end;
+$$;
+do language plpgsql $$
+declare
+begin
+for i in 60000..65536 loop
+execute format ('create table p2020_%s partition of p2020 FOR VALUES WITH (MODULUS 65537, REMAINDER %s)', i, i);
+end loop;
+end;
+$$;
+select count(*) from p;

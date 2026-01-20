@@ -1,0 +1,5 @@
+CREATE TABLE test_table_0 (a varchar(255), b varchar(255), c varchar(255));
+CREATE OR REPLACE FUNCTION test_function_0(a varchar, b varchar, c varchar) RETURNS INTEGER AS $$ BEGIN INSERT INTO test_table_0 (a, b, c) VALUES (a, b, c); RETURN 1; END $$ LANGUAGE 'plpgsql';
+SELECT test_function_0('a', 'b', 'c');
+DROP FUNCTION test_function_0(varchar, varchar, varchar);
+DROP TABLE test_table_0;

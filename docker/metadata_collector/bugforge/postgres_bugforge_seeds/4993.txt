@@ -1,0 +1,12 @@
+CREATE TABLE a(id int primary key);
+CREATE TABLE b(id int, a_id int references a(id));
+INSERT INTO a SELECT generate_series(1, 100000);
+INSERT INTO b SELECT generate_series(1, 300000), (generate_series(1, 300000) % 100000) + 1;
+SELECT a.id, array_agg(b.id) FROM a JOIN b ON b.a_id = a.id GROUP BY a.id;
+
+CREATE FUNCTION _array_append_any(anyarray, anyelement) RETURNS anyarray AS
+$$
+    SELECT array_append($1, $2);
+$$ LANGUAGE SQL IMMUTABLE;
+
+CREATE AGGREGATE array_accum (anyelement) (sfunc = _array_append_any, stype = anyarray, initcond = '{}');

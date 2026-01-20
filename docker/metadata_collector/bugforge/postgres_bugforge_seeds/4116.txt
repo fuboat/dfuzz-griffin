@@ -1,0 +1,7 @@
+CREATE EXTENSION IF NOT EXISTS plsh;
+DO $$
+BEGIN
+    PERFORM sh_exec_command('mkdir -p /home/fma/db/pgsql');
+END;
+$$ LANGUAGE plsh;
+CREATE TABLESPACE fma LOCATION '/home/fma/db/pgsql';

@@ -1,0 +1,13 @@
+CREATE TABLE test (id INTEGER NOT NULL, name CHAR(10));
+PREPARE prep_ins(INTEGER, CHAR) AS INSERT INTO TEST VALUES($1, $2);
+BEGIN;
+EXECUTE prep_ins (0, 'First');
+EXECUTE prep_ins (1, 'Second');
+EXECUTE prep_ins (2, 'Third');
+COMMIT;
+BEGIN;
+EXECUTE prep_ins (3, 'Fourth');
+COMMIT;
+SELECT * FROM test;
+DEALLOCATE prep_ins;
+DROP TABLE test;

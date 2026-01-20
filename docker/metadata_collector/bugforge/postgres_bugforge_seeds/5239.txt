@@ -1,0 +1,58 @@
+DROP TABLE IF EXISTS tm_polizas;
+
+CREATE TABLE tm_polizas (
+    cliente_id INT,
+    ramo_id INT,
+    inicio DATE,
+    final DATE
+);
+
+INSERT INTO tm_polizas (cliente_id, ramo_id, inicio, final)
+SELECT
+    (i % 1000) + 1 AS cliente_id,
+    (i % 10) + 100 AS ramo_id,
+    ('2000-01-01'::date + (i % 3650) * INTERVAL '1 day')::date AS inicio,
+    ('2000-01-01'::date + (i % 3650) * INTERVAL '1 day' + INTERVAL '1 year')::date AS final
+FROM generate_series(1, 5000000) AS s(i);
+
+WITH RECURSIVE data (cid, rid, fini, ffin) AS (
+SELECT
+    po1.cliente_id,
+    po1.ramo_id,
+    po1.inicio,
+    po1.final
+FROM tm_polizas po1
+INNER JOIN (
+    SELECT
+        pol.cliente_id,
+        pol.ramo_id,
+        MAX(pol.final) AS final
+    FROM tm_polizas pol
+    WHERE pol.final >= DATE '2009-01-01'
+    GROUP BY pol.cliente_id,
+             pol.ramo_id
+) x1
+ON x1.cliente_id = po1.cliente_id
+AND x1.ramo_id = po1.ramo_id
+AND x1.final = po1.final
+
+UNION ALL
+
+SELECT
+    po2.cliente_id,
+    po2.ramo_id,
+    po2.inicio,
+    data.ffin AS final
+FROM tm_polizas po2
+INNER JOIN data
+ON po2.cliente_id = data.cid
+AND po2.ramo_id = data.rid
+AND po2.final >= (data.fini - INTERVAL '90 days')
+)
+SELECT
+    cid AS cliente_id,
+    rid AS ramo_id,
+    MIN(fini) AS inicio,
+    MAX(ffin) AS final
+FROM data
+GROUP BY cid, rid;

@@ -1,0 +1,9 @@
+CREATE FUNCTION test () RETURNS integer AS 'select 1' LANGUAGE 'sql';
+BEGIN ISOLATION LEVEL SERIALIZABLE;
+SELECT test();
+DROP FUNCTION test ();
+CREATE FUNCTION test () RETURNS integer AS 'select 2' LANGUAGE 'sql';
+SELECT test();
+SELECT test();
+SELECT test();
+COMMIT;

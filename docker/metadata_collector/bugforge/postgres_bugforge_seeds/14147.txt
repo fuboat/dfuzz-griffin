@@ -1,0 +1,13 @@
+CREATE DATABASE db_a WITH ENCODING = 'UTF8' TEMPLATE = template1;
+CREATE ROLE joe LOGIN PASSWORD 'xxx';
+SET ROLE joe;
+CREATE TABLE public.test (id SERIAL, v TEXT, PRIMARY KEY(id)) WITH (oids = false);
+SET ROLE postgres;
+CREATE DATABASE db_b WITH ENCODING = 'UTF8' TEMPLATE = template1;
+CREATE EXTENSION postgres_fdw;
+GRANT USAGE ON FOREIGN DATA WRAPPER postgres_fdw TO joe;
+CREATE SERVER db_a FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'localhost', port '5432', dbname 'db_a');
+CREATE USER MAPPING FOR joe SERVER db_a OPTIONS (user 'joe', password 'xxx');
+CREATE FOREIGN TABLE public."test" (id INTEGER NOT NULL, v TEXT) SERVER db_a OPTIONS (schema_name 'public', table_name 'test');
+CREATE MATERIALIZED VIEW public.mv_test AS SELECT * FROM public.test;
+CREATE DATABASE db_c WITH ENCODING = 'UTF8' TEMPLATE = template1;

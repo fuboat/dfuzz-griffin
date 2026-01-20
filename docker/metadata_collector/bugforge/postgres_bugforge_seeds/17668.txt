@@ -1,0 +1,8 @@
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
+SELECT pg_stat_statements_reset();
+DROP FUNCTION IF EXISTS test(bigint);
+CREATE FUNCTION test(x bigint) RETURNS void LANGUAGE plpgsql AS $$ BEGIN PERFORM x; END; $$;
+SELECT test(1);
+SELECT queryid, query FROM pg_stat_statements WHERE query LIKE 'select test%';
+SELECT test(12345678910);
+SELECT queryid, query FROM pg_stat_statements WHERE query LIKE 'select test%';

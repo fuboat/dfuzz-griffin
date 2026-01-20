@@ -1,0 +1,17 @@
+DO
+$$
+DECLARE
+roles text[] := '{"job_scheduler","job_monitor"}';
+BEGIN
+END;
+$$;
+SELECT count(*)
+FROM pg_class
+CROSS JOIN generate_series(1,100);
+DO
+$$
+DECLARE
+something text[] := '{"jb_scheduler","job_monitr"}';
+BEGIN
+END;
+$$;

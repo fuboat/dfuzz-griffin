@@ -1,0 +1,23 @@
+SET search_path = public, pg_catalog;
+
+CREATE TYPE tsinterval;
+
+CREATE FUNCTION tsinterval_in(cstring) RETURNS tsinterval AS $$ SELECT NULL::tsinterval; $$ LANGUAGE sql IMMUTABLE STRICT;
+CREATE FUNCTION tsinterval_out(tsinterval) RETURNS cstring AS $$ SELECT NULL::cstring; $$ LANGUAGE sql IMMUTABLE STRICT;
+
+ALTER TYPE tsinterval SET (
+    INPUT = tsinterval_in,
+    OUTPUT = tsinterval_out,
+    INTERNALLENGTH = 32,
+    ALIGNMENT = int4,
+    STORAGE = PLAIN
+);
+
+CREATE SCHEMA IF NOT EXISTS kladr;
+SET search_path = kladr, pg_catalog;
+
+CREATE DOMAIN address_period_tsi AS public.tsinterval NOT NULL DEFAULT '(-infinity..infinity)';
+
+DROP DOMAIN IF EXISTS address_period_tsi;
+
+CREATE DOMAIN address_period_tsi AS public.tsinterval NOT NULL DEFAULT '(-infinity..infinity)'::tsinterval;

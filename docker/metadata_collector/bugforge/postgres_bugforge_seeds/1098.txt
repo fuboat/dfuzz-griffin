@@ -1,0 +1,10 @@
+CREATE TABLE users_quips (username character varying(32) PRIMARY KEY, balance numeric NOT NULL);
+CREATE TABLE group_members (member_username character varying(32) PRIMARY KEY, groupname character varying(32) NOT NULL);
+CREATE TABLE quips_transactions (user_from character varying(32) NOT NULL, user_to character varying(32) NOT NULL, amount numeric NOT NULL, timestamp timestamp without time zone NOT NULL, description character varying(255), FOREIGN KEY (user_from) REFERENCES users_quips(username) ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE, FOREIGN KEY (user_to) REFERENCES users_quips(username) ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE);
+INSERT INTO users_quips (username, balance) VALUES ('frontoffice_quips', 1000), ('student_a', 0), ('student_b', 0), ('student_c', 0);
+INSERT INTO group_members (member_username, groupname) VALUES ('student_a', 'freshers_04'), ('student_b', 'freshers_04'), ('student_c', 'freshers_04'), ('student_d', 'seniors_04');
+CREATE RULE quips_transfer_from AS ON INSERT TO quips_transactions DO UPDATE users_quips SET balance = (users_quips.balance - new.amount) WHERE ((users_quips.username)::text = (new.user_from)::text);
+CREATE RULE quips_transfer_to AS ON INSERT TO quips_transactions DO UPDATE users_quips SET balance = (users_quips.balance + new.amount) WHERE ((users_quips.username)::text = (new.user_to)::text);
+SELECT username, balance FROM users_quips ORDER BY username;
+INSERT INTO quips_transactions SELECT 'frontoffice_quips', member_username, 10, now(), 'Free Print Credit' FROM group_members WHERE groupname = 'freshers_04';
+SELECT username, balance FROM users_quips ORDER BY username;

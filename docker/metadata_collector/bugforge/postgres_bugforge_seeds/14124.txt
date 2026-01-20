@@ -1,0 +1,5 @@
+create table foo (x int, y int, unique (x, y));
+create table bar (z int, w int, foreign key (z, w) references foo (x, y) on update cascade);
+insert into foo values (42, 42);
+insert into bar values (42, 42);
+update foo set x = 27, y = 27;

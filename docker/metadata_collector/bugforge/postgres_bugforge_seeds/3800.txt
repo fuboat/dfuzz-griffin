@@ -1,0 +1,10 @@
+CREATE TABLE table_1 (set TEXT, value TEXT);
+CREATE TABLE table_2 (set TEXT, value TEXT);
+Insert into table_1 (set, value) values ('t1_v1', 't1_v1');
+Insert into table_1 (set, value) values ('t1_v2', 't1_v2');
+Insert into table_2 (set, value) values ('t2_v1', 't2_v1');
+Insert into table_2 (set, value) values ('t2_v2', 't2_v2');
+CREATE OR REPLACE VIEW table_view AS (Select * from table_1);
+SELECT * FROM table_view;
+CREATE OR REPLACE VIEW table_view AS (Select * from table_2);
+SELECT * FROM table_view;

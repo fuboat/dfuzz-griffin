@@ -1,0 +1,28 @@
+create or replace function bytea_import(p_path text, p_result out bytea)
+language plpgsql as $$
+declare
+l_oid oid;
+r record;
+begin
+p_result := '';
+select lo_import(p_path) into l_oid;
+for r in ( select data
+from pg_largeobject
+where loid = l_oid
+order by pageno ) loop
+p_result = p_result || r.data;
+end loop;
+perform lo_unlink(l_oid);
+end;$$;
+create table enc (file_name text PRIMARY KEY, blob bytea, file_size bigint);
+insert into enc values ( 'can_decode.txt', (select bytea_import('~/can_decode.txt')), 65536);
+insert into enc values ( 'can_not_decode.txt', (select bytea_import('~/can_not_decode.txt')), 65530);
+select file_name,md5(blob),file_size from enc;
+insert into enc values ( 'can_decode.txt enc', NULL , 65536);
+insert into enc values ( 'can_not_decode.txt enc', NULL , 65530);
+update enc set blob = (select pgp_sym_encrypt_bytea(blob, 'I AM THE PASSWORD') from enc where file_name = 'can_decode.txt') where file_name = 'can_decode.txt enc';
+update enc set blob = (select pgp_sym_encrypt_bytea(blob, 'I AM THE PASSWORD') from enc where file_name = 'can_not_decode.txt') where file_name = 'can_not_decode.txt enc';
+insert into enc values ( 'can_decode.txt de-enc', NULL , 65536);
+insert into enc values ( 'can_not_decode.txt de-enc', NULL , 65530);
+update enc set blob = (select pgp_sym_decrypt_bytea(blob, 'I AM THE PASSWORD') from enc where file_name = 'can_decode.txt enc') where file_name = 'can_decode.txt de-enc';
+update enc set blob = (select pgp_sym_decrypt_bytea(blob, 'I AM THE PASSWORD') from enc where file_name = 'can_not_decode.txt enc') where file_name = 'can_not_decode.txt de-enc';

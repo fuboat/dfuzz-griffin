@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS my_table;
+CREATE TABLE my_table (id INT);
+INSERT INTO my_table VALUES (1), (12), (3);
+SELECT count(*) FROM my_table WHERE id IS NULL;
+SELECT count(*) FROM my_table WHERE id = NULL;
+SELECT count(*) FROM my_table WHERE id IN (NULL);
+UPDATE my_table SET id = NULL WHERE id = 12;
+SELECT count(*) FROM my_table WHERE id IS NULL;
+SELECT count(*) FROM my_table WHERE id = NULL;
+SELECT count(*) FROM my_table WHERE id IN (NULL);

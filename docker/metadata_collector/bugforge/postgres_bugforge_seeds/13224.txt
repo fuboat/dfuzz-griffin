@@ -1,0 +1,18 @@
+CREATE TABLE master (
+id INTEGER PRIMARY KEY
+);
+CREATE TABLE detail (
+id_master INTEGER REFERENCES master (id),
+val TEXT,
+PRIMARY KEY (id_master)
+);
+SELECT * FROM pg_constraint WHERE conname = 'detail_id_master_fkey';
+INSERT INTO master VALUES (1);
+INSERT INTO detail VALUES (1, 'one');
+ALTER TABLE detail ALTER CONSTRAINT detail_id_master_fkey DEFERRABLE INITIALLY IMMEDIATE;
+SELECT * FROM pg_constraint WHERE conname = 'detail_id_master_fkey';
+BEGIN;
+SET CONSTRAINTS ALL DEFERRED;
+UPDATE master SET id = 2 WHERE id = 1;
+UPDATE detail SET id_master = 2 WHERE id_master = 1;
+COMMIT;

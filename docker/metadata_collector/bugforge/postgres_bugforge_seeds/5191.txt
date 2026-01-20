@@ -1,0 +1,5 @@
+BEGIN;
+SELECT now() AS first_call_now, current_timestamp AS first_call_current_timestamp, clock_timestamp() AS first_call_clock_timestamp;
+SELECT pg_sleep(2);
+SELECT now() AS second_call_now, current_timestamp AS second_call_current_timestamp, clock_timestamp() AS second_call_clock_timestamp;
+COMMIT;

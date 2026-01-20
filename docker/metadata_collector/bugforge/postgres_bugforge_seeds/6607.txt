@@ -1,0 +1,4 @@
+CREATE TABLE testt (id serial PRIMARY KEY, val text NOT NULL);
+INSERT INTO testt (val) VALUES ('1'), ('2'), ('3'), ('4'), ('5'), ('6'), ('7'), ('8'), ('9');
+INSERT INTO testt (id, val) SELECT nextval('testt_id_seq'::regclass), currval('testt_id_seq'::regclass) + val::integer FROM testt;
+SELECT * FROM testt WHERE id = (random()* 100000)::integer;

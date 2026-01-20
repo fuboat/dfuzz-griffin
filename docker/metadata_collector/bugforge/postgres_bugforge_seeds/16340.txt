@@ -1,0 +1,15 @@
+CREATE EXTENSION lo;
+
+CREATE TABLE lo_test_table (
+    id serial PRIMARY KEY,
+    my_lo_column oid
+);
+
+CREATE TRIGGER lo_cleanup_trigger
+BEFORE DELETE ON lo_test_table
+FOR EACH ROW
+EXECUTE FUNCTION lo_manage(my_lo_column);
+
+INSERT INTO lo_test_table (my_lo_column) VALUES (lo_create(100));
+
+DELETE FROM lo_test_table WHERE id = 1;

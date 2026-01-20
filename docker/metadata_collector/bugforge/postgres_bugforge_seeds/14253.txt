@@ -1,0 +1,9 @@
+SET statement_timeout = '0';
+
+create unlogged table tbl(id int primary key, info text, crt_time timestamp);
+insert into tbl select trunc(random()*100000000),'test',now() from generate_series(1,50000000) on conflict on constraint tbl_pkey do nothing;
+analyze tbl;
+select relpages from pg_class where relname='tbl';
+select relpages from pg_class where relname='tbl_pkey';
+explain (analyze,verbose,timing,costs,buffers) select id from tbl offset 1000000 limit 10;
+explain (analyze,verbose,timing,costs,buffers) select id from tbl limit 1000010;

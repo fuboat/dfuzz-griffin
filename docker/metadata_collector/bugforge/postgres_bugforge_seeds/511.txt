@@ -1,0 +1,5 @@
+create table t_a (a int, primary key (a));
+create table t_b (b int, c int, foreign key (b) references t_a (a) on update cascade, foreign key (c) references t_a (a) on update cascade);
+insert into t_a values (1);
+insert into t_b values (1, 1);
+update t_a set a=2;

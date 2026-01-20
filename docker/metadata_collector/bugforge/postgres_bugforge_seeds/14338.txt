@@ -1,0 +1,7 @@
+CREATE OR REPLACE FUNCTION public.bytea_to_text(bytea) RETURNS text LANGUAGE sql AS $function$ SELECT convert_from($1, current_setting('server_encoding')) $function$;
+CREATE TABLE city_text(data text);
+INSERT INTO city_text SELECT bytea_to_text(lo_get(16510));
+CREATE TABLE city_json(data json);
+CREATE TABLE city_jsonb(data jsonb);
+INSERT INTO city_json SELECT data::json FROM city_text;
+INSERT INTO city_jsonb SELECT data::jsonb FROM city_text;

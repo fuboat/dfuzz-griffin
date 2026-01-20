@@ -1,0 +1,10 @@
+CREATE TABLE foo (x integer);
+CREATE FUNCTION locktest() RETURNS void AS $$
+BEGIN
+LOCK TABLE foo IN SHARE ROW EXCLUSIVE MODE;
+RETURN;
+END;
+$$ LANGUAGE plpgsql;
+BEGIN;
+SELECT locktest();
+SELECT * FROM pg_locks;

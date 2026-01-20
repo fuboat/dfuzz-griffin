@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS testi3 CASCADE;
+DROP TABLE IF EXISTS testi4 CASCADE;
+CREATE TABLE testi3 (fk INT, id INT, flagged BOOLEAN);
+CREATE TABLE testi4 (fk INT);
+CREATE INDEX testi3_ix ON testi3 (flagged);
+INSERT INTO testi3 (fk, id, flagged) VALUES (1, 101, TRUE), (2, 102, TRUE), (3, 103, TRUE), (4, 104, FALSE), (5, 105, TRUE);
+INSERT INTO testi4 (fk) VALUES (1), (2), (3), (5), (6);
+ANALYZE testi3, testi4;
+SET max_parallel_workers_per_gather = 2;
+SELECT count(1) FROM (SELECT fk, id FROM testi3 WHERE flagged UNION ALL SELECT fk, id FROM testi3 WHERE false) as t LEFT OUTER JOIN testi4 USING (fk);
+SET max_parallel_workers_per_gather = 0;
+SELECT count(1) FROM (SELECT fk, id FROM testi3 WHERE flagged UNION ALL SELECT fk, id FROM testi3 WHERE false) as t LEFT OUTER JOIN testi4 USING (fk);

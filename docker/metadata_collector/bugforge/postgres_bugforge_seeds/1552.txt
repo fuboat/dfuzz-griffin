@@ -1,0 +1,5 @@
+CREATE TABLE packages (name text PRIMARY KEY);
+CREATE TABLE binary_packages (name text REFERENCES packages, version text, PRIMARY KEY(name, version));
+CREATE TABLE requirements (reqid bigint PRIMARY KEY, name text, version text, FOREIGN KEY (name, version) REFERENCES binary_packages);
+CREATE TABLE constraints (constid bigint PRIMARY KEY, reqid bigint REFERENCES requirements, type text, name text REFERENCES packages, version text DEFAULT '', relation character(2));
+explain analyze select 1 from only requirements where reqid='10';

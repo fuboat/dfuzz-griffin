@@ -1,0 +1,38 @@
+CREATE TABLE public.awsdms_ddl_audit (
+        id serial PRIMARY KEY,
+        log_time timestamp default current_timestamp,
+        log_user text,
+        transaction_id varchar(16),
+        ddl_tag text,
+        dummy_int int default 0,
+        dummy_text text default '',
+        schema_name text,
+        query_text text
+    );
+CREATE OR REPLACE FUNCTION public.awsdms_intercept_ddl()
+RETURNS event_trigger
+LANGUAGE plpgsql
+AS $function$
+declare _qry text;
+BEGIN
+if (tg_tag='CREATE TABLE' or tg_tag='ALTER TABLE' or tg_tag='DROP TABLE'
+or tg_tag = 'CREATE TABLE AS') then
+SELECT current_query() into _qry;
+insert into public.awsdms_ddl_audit
+values
+(
+default,current_timestamp,current_user,cast(TXID_CURRENT()as
+varchar(16)),tg_tag,0,'',current_schema,_qry
+);
+delete from public.awsdms_ddl_audit;
+end if;
+END;
+$function$;
+CREATE EVENT TRIGGER awsdms_intercept_ddl ON ddl_command_end
+EXECUTE FUNCTION public.awsdms_intercept_ddl();
+CREATE TABLE temp_initial_test_table(col int);
+DROP TABLE temp_initial_test_table;
+DROP EVENT TRIGGER awsdms_intercept_ddl CASCADE;
+CREATE TABLE post_drop_test_table(id int);
+DROP FUNCTION IF EXISTS public.awsdms_intercept_ddl();
+DROP TABLE IF EXISTS public.awsdms_ddl_audit CASCADE;

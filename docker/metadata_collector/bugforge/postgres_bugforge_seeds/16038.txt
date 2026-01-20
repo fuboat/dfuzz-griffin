@@ -1,0 +1,7 @@
+create schema if not exists test;
+drop table if exists test.testa;
+CREATE TABLE test.testa (code character varying(2) NOT NULL, namez character varying(255) NOT NULL, descr character varying(1024), wersja numeric(1,0), modt timestamp without time zone, crtt timestamp without time zone, crt integer, mod integer, CONSTRAINT test_pk PRIMARY KEY (code));
+INSERT INTO test.testa VALUES ('0', 'AA', NULL, NULL, '2018-02-19 09:40:38.776875', '2008-05-20 10:06:28.171', 1001, 1001);
+drop sequence if exists test.sq_testb;
+create SEQUENCE test.sq_testb;
+alter table test.testa add column idb numeric(10,0) NOT NULL DEFAULT nextval('test.sq_testb'), add column fk_tmpb varchar(20);

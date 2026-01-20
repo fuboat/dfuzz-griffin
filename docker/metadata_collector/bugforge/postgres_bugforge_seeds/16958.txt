@@ -1,0 +1,5 @@
+select version();
+create table t (a int, b int, c int);
+create unique index i on t(a) where t.b is null;
+insert into t (a, b) values (1, 1) on conflict (a) where t.b is null do update set c = 1 returning t.a, t.b, t.c;
+drop table t;

@@ -1,0 +1,4 @@
+select version();
+create temporary table xmlsample as select xmlelement(name test, 'test') as xml from generate_series(1,60000) as i (i);
+explain analyze select xmlagg(xml) as xml from xmlsample;
+explain analyze select string_agg(xml::text, '')::xml as xml from xmlsample;

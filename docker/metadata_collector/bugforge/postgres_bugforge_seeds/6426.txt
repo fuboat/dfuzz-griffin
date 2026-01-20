@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS V_FileMeta_L3;
+
+CREATE TABLE V_FileMeta_L3 (
+    FileId INT,
+    ESDT VARCHAR(50),
+    Source VARCHAR(50),
+    Archiveset INT,
+    StartTime TIMESTAMP WITH TIME ZONE,
+    EndTime TIMESTAMP WITH TIME ZONE
+);
+
+INSERT INTO V_FileMeta_L3 (FileId, ESDT, Source, Archiveset, StartTime, EndTime) VALUES
+(1, 'ESDT123', 'SOURCE1234', 61000, '2012-01-28 06:00:00Z', '2012-01-28 07:00:00Z'),
+(2, 'ESDT123', 'SOURCE1234', 61000, '2012-01-28 06:30:00Z', '2012-01-28 07:30:00Z'),
+(3, 'ESDT456', 'SOURCE1234', 61000, '2012-01-28 06:15:00Z', '2012-01-28 07:15:00Z'),
+(4, 'ESDT123', 'SOURCE1234', 61000, '2012-01-28 05:00:00Z', '2012-01-28 06:00:00Z'),
+(5, 'ESDT123', 'SOURCE1234', 61000, '2012-01-28 08:00:00Z', '2012-01-28 09:00:00Z');
+
+select FileId as "FileId", ESDT as "ESDT", 1 as "Position" from V_FileMeta_L3 where Archiveset = 61000 and ESDT= 'ESDT123' and Source = 'SOURCE1234' and ((StartTime between '2012-01-28 05:59:57.000000Z'::timestamp - '-135 minutes'::interval and '2012-01-28 07:41:27.000000Z'::timestamp + '100 days'::interval) or (EndTime between '2012-01-28 05:59:57.000000Z'::timestamp - '-135 minutes'::interval and '2012-01-28 07:41:27.000000Z'::timestamp + '100 days'::interval)) order by starttime limit 1;
+select FileId as "FileId", ESDT as "ESDT", 1 as "Position" from V_FileMeta_L3 where FileId in (select fileid from V_FileMeta_L3 where Archiveset = 61000 and ESDT= 'ESDT123' and Source = 'SOURCE1234' and ((StartTime between '2012-01-28 05:59:57.000000Z'::timestamp - '-135 minutes'::interval and '2012-01-28 07:41:27.000000Z'::timestamp + '100 days'::interval) or (EndTime between '2012-01-28 05:59:57.000000Z'::timestamp - '-135 minutes'::interval and '2012-01-28 07:41:27.000000Z'::timestamp + '100 days'::interval)) order by starttime) limit 1;

@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS testSchema.testTable;
+DROP SCHEMA IF EXISTS testSchema;
+CREATE SCHEMA testSchema;
+CREATE TABLE testSchema.testTable (timestampCol timestamp);
+INSERT INTO testSchema.testTable (timestampCol) VALUES (NULL);
+PREPARE testQuery_fail (unknown) AS UPDATE testSchema.testTable SET timestampCol = CASE WHEN timestampCol IS NULL THEN $1::timestamp ELSE NULL END;
+EXECUTE testQuery_fail('2023-01-01 10:00:00');
+DEALLOCATE testQuery_fail;
+PREPARE testQuery_ok (timestamp) AS UPDATE testSchema.testTable SET timestampCol = CASE WHEN timestampCol IS NULL THEN $1 ELSE NULL END;
+EXECUTE testQuery_ok('2023-01-02 11:00:00');
+SELECT * FROM testSchema.testTable;
+DEALLOCATE testQuery_ok;
+DROP TABLE testSchema.testTable;
+DROP SCHEMA testSchema;

@@ -1,0 +1,5 @@
+create table arr_test(strs text[]);
+insert into arr_test select array[i, i+1] from generate_series(1, 1000) i;
+create index strs_idx on arr_test using gin(strs);
+select * from arr_test where '2' = any(strs);
+select * from arr_test where array['2'] && strs;

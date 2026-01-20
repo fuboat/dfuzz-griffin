@@ -1,0 +1,23 @@
+SET check_function_bodies TO off;
+CREATE FUNCTION runtime_error() RETURNS void AS $BODY$
+DECLARE
+foo varchar;
+BEGIN
+foo := 'something';
+FOR bar IN SELECT 17 LOOP
+foo := bar.fred;
+END LOOP;
+RETURN;
+END
+$BODY$ LANGUAGE PLPGSQL VOLATILE;
+DO $$
+BEGIN
+FOR i IN 1..10000 LOOP -- Adjust loop count to observe memory growth, 10k is a starting point
+BEGIN
+PERFORM runtime_error();
+EXCEPTION WHEN OTHERS THEN
+NULL;
+END;
+END LOOP;
+END;
+$$;

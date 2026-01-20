@@ -1,0 +1,25 @@
+CREATE TABLE tbl (a TEXT, b TEXT);
+CREATE FUNCTION "buggy"() RETURNS VOID LANGUAGE plpgsql AS $$
+DECLARE
+t tbl%ROWTYPE;
+r RECORD;
+BEGIN
+SELECT a, b INTO t FROM (SELECT 'A' AS a, 'B' AS b) AS q;
+RAISE NOTICE 'non-strict t = %', t;
+RAISE NOTICE 'non-strict t.a = %', t.a;
+RAISE NOTICE 'non-strict t.b = %', t.b;
+SELECT a, b INTO STRICT t FROM (SELECT 'A' AS a, 'B' AS b) AS q;
+RAISE NOTICE 'STRICT t = %', t;
+RAISE NOTICE 'STRICT t.a = %', t.a;
+RAISE NOTICE 'STRICT t.b = %', t.b;
+SELECT a, b INTO r FROM (SELECT 'A' AS a, 'B' AS b) AS q;
+RAISE NOTICE 'non-strict r = %', r;
+RAISE NOTICE 'non-strict r.a = %', r.a;
+RAISE NOTICE 'non-strict r.b = %', r.b;
+SELECT a, b INTO STRICT r FROM (SELECT 'A' AS a, 'B' AS b) AS q;
+RAISE NOTICE 'STRICT r = %', r;
+RAISE NOTICE 'STRICT r.a = %', r.a;
+RAISE NOTICE 'STRICT r.b = %', r.b;
+END;
+$$;
+SELECT buggy();

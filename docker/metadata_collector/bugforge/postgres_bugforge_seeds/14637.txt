@@ -1,0 +1,37 @@
+DROP TABLE IF EXISTS radix_text_tbl;
+DROP TABLE IF EXISTS iexit;
+DROP TABLE IF EXISTS toyemp;
+
+CREATE TABLE radix_text_tbl (t TEXT);
+INSERT INTO radix_text_tbl (t) VALUES
+('Aztec Ct '),
+('aztec ct '),
+('Aztec Ct A'),
+('Aztec Ct Z'),
+('aztec ct a'),
+('aztec ct z'),
+('apple'),
+('zebra'),
+('Aztec Ct  '),
+('Aztec Ct   '),
+('Aztec Cq ');
+
+CREATE TABLE iexit (name TEXT, "#thepath" TEXT);
+INSERT INTO iexit (name, "#thepath") VALUES
+('Path A', '/a/b/c'),
+('Path B', '/x/y/z'),
+('Path C', '/1/2/3');
+
+CREATE TABLE toyemp (name TEXT);
+INSERT INTO toyemp (name) VALUES
+('sharon'),
+('Sharon'),
+('John'),
+('Mary');
+
+SELECT count(*) FROM radix_text_tbl WHERE t < 'Aztec Ct  ';
+SELECT count(*) FROM radix_text_tbl WHERE t ~<~ 'Aztec Ct  ';
+SELECT count(*) FROM radix_text_tbl WHERE t <= 'Aztec Ct  ';
+SELECT count(*) FROM radix_text_tbl WHERE t ~<=~ 'Aztec Ct  ';
+SELECT name, "#thepath" FROM iexit ORDER BY 1, 2;
+SELECT * FROM toyemp WHERE name = 'sharon';

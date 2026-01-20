@@ -1,0 +1,9 @@
+CREATE OR REPLACE FUNCTION foo() RETURNS text AS $$ BEGIN DELETE FROM bar; RETURN 'Table exists'; EXCEPTION WHEN undefined_table THEN RETURN 'Table missing'; END; $$ LANGUAGE plpgsql VOLATILE;
+DROP TABLE IF EXISTS bar;
+SELECT foo();
+CREATE TABLE bar(dummy int);
+SELECT foo();
+DROP TABLE bar;
+SELECT foo();
+CREATE TABLE bar(dummy int);
+SELECT foo();

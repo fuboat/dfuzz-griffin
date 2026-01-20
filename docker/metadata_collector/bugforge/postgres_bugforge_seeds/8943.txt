@@ -1,0 +1,92 @@
+DROP TABLE IF EXISTS location;
+DROP TABLE IF EXISTS post;
+
+CREATE TABLE post (
+    id BIGSERIAL PRIMARY KEY,
+    guid TEXT,
+    source_type TEXT,
+    post_time TIMESTAMP,
+    source_id TEXT,
+    title TEXT,
+    url TEXT,
+    picture_url TEXT,
+    video_url TEXT,
+    media_mime_type TEXT,
+    media_height INTEGER,
+    media_width INTEGER,
+    text TEXT,
+    user_icon_url TEXT,
+    user_id TEXT,
+    user_displayname TEXT,
+    user_fullname TEXT,
+    text_config_name TEXT,
+    feed_id INTEGER,
+    scraped_time TIMESTAMP,
+    original_source_id TEXT
+);
+
+CREATE TABLE location (
+    id BIGSERIAL PRIMARY KEY,
+    post_id BIGINT REFERENCES post(id)
+);
+
+-- Create indexes to help the optimizer, especially for the WHERE and ORDER BY clauses
+CREATE INDEX idx_post_feed_id ON post (feed_id);
+CREATE INDEX idx_post_post_time_scraped_time ON post (post_time DESC, scraped_time DESC);
+-- A combined index that might be considered for the specific query
+CREATE INDEX idx_post_feed_id_post_time_scraped_time ON post (feed_id, post_time DESC, scraped_time DESC);
+-- Index for the NOT EXISTS subquery conditions
+CREATE INDEX idx_post_source_type_original_source_id ON post (source_type, original_source_id);
+
+
+-- Insert sample data into post
+-- Data for feed_id = 8924 (few results, as per bug description)
+INSERT INTO post (guid, source_type, post_time, source_id, title, url, picture_url, video_url, media_mime_type, media_height, media_width, text, user_icon_url, user_id, user_displayname, user_fullname, text_config_name, feed_id, scraped_time, original_source_id) VALUES
+('guid_8924_1', 'facebook', '2023-01-15 10:00:00', 'src_8924_1', 'Title 8924_1', 'url_8924_1', NULL, NULL, NULL, NULL, NULL, 'Text 8924_1', NULL, 'user_8924_1', 'Display 8924_1', 'Full 8924_1', 'config_8924_1', 8924, '2023-01-15 10:05:00', NULL), -- Will NOT be excluded by NOT EXISTS
+('guid_8924_2', 'twitter_stream', '2023-01-15 11:00:00', 'src_8924_2', 'Title 8924_2', 'url_8924_2', NULL, NULL, NULL, NULL, NULL, 'Text 8924_2', NULL, 'user_8924_2', 'Display 8924_2', 'Full 8924_2', 'config_8924_2', 8924, '2023-01-15 11:05:00', 'original_id_8924_2'), -- Will BE excluded by NOT EXISTS
+('guid_8924_3', 'instagram', '2023-01-15 09:00:00', 'src_8924_3', 'Title 8924_3', 'url_8924_3', NULL, NULL, NULL, NULL, NULL, 'Text 8924_3', NULL, 'user_8924_3', 'Display 8924_3', 'Full 8924_3', 'config_8924_3', 8924, '2023-01-15 09:05:00', NULL); -- Will NOT be excluded by NOT EXISTS
+
+-- Data for other feed_ids (more results to simulate a larger dataset)
+INSERT INTO post (guid, source_type, post_time, source_id, title, url, picture_url, video_url, media_mime_type, media_height, media_width, text, user_icon_url, user_id, user_displayname, user_fullname, text_config_name, feed_id, scraped_time, original_source_id)
+SELECT
+    'guid_' || i,
+    CASE WHEN i % 5 = 0 THEN 'twitter_stream' ELSE 'facebook' END, -- Mix source_types
+    '2023-01-01 00:00:00'::timestamp + (i * '1 minute'::interval),
+    'src_' || i,
+    'Title ' || i,
+    'url_' || i,
+    NULL, NULL, NULL, NULL, NULL,
+    'Text ' || i,
+    NULL, 'user_' || i, 'Display ' || i, 'Full ' || i, 'config_' || i,
+    CASE WHEN i % 2 = 0 THEN 1000 ELSE 2000 END, -- Other feed_ids
+    '2023-01-01 00:00:00'::timestamp + (i * '1 minute'::interval) + '5 seconds'::interval,
+    CASE WHEN i % 5 = 0 THEN 'original_id_' || i ELSE NULL END -- Mix original_source_id for NOT EXISTS
+FROM generate_series(1, 1000) AS s(i);
+
+-- Insert sample data into location, linking some posts
+INSERT INTO location (post_id)
+SELECT id FROM post WHERE id % 2 = 0; -- Link roughly half of the posts to locations
+
+-- The original problematic query, now executable
+EXPLAIN (ANALYZE, BUFFERS, VERBOSE)
+SELECT
+    p.id, p.guid, source_type, post_time, source_id, title, url, picture_url,
+    video_url, media_mime_type, media_height, media_width, text, user_icon_url,
+    user_id, user_displayname, user_fullname, text_config_name, feed_id,
+    scraped_time AS t
+FROM
+    post AS p
+LEFT JOIN
+    location AS l ON l.post_id = p.id
+WHERE
+    feed_id = 8924
+AND NOT EXISTS (
+    SELECT 1
+    FROM post p1
+    WHERE p1.id = p.id
+    AND p1.source_type IN ('twitter_stream', 'twitter_search', 'twitter_lists', 'twitter_user', 'twitter_hashtag')
+    AND p1.original_source_id IS NOT NULL
+)
+ORDER BY
+    post_time DESC, scraped_time DESC
+LIMIT 1;

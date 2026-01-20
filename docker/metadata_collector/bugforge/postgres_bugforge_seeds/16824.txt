@@ -1,0 +1,5 @@
+create table sub ( subscription_id varchar(255) not null constraint pk_sub primary key, subscription_status varchar(255) );
+create table sub_item ( subscription_item_id varchar(255) not null constraint pk_sub_item primary key, subscription_id varchar(255) constraint fk_sub_item_sub_id references sub, item_ref varchar(255) );
+EXPLAIN ANALYZE SELECT s.subscription_id, s.*, si.* FROM sub s JOIN sub_item si ON s.subscription_id = si.subscription_id AND si.item_ref = '1001107599999910222001000' WHERE s.subscription_status = 'ACTIVE' AND s.SUBSCRIPTION_ID > '7ca1cf6b-2452-4d1b-bd03-1ba68b63b528' ORDER BY s.subscription_id LIMIT 50;
+SET enable_mergejoin = OFF;
+EXPLAIN ANALYZE SELECT s.subscription_id, s.*, si.* FROM sub s JOIN sub_item si ON s.subscription_id = si.subscription_id AND si.item_ref = '1001107599999910222001000' WHERE s.subscription_status = 'ACTIVE' AND s.SUBSCRIPTION_ID > '7ca1cf6b-2452-4d1b-bd03-1ba68b63b528' ORDER BY s.subscription_id LIMIT 50;

@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS blah_active;
+DROP TABLE IF EXISTS blah_storage;
+CREATE TABLE blah_active (f1 INT PRIMARY KEY, f2 TEXT, f3 TEXT);
+CREATE TABLE blah_storage (f1 INT PRIMARY KEY, f2 TEXT, f3 TEXT);
+INSERT INTO blah_active VALUES (1, 'val1', 'val2'), (2, 'val3', 'val4');
+CREATE TEMPORARY TABLE move_records_tmp (f1 INT);
+INSERT INTO move_records_tmp VALUES (1);
+BEGIN ISOLATION LEVEL SERIALIZABLE;
+INSERT INTO blah_storage (f1, f2, f3) SELECT f1, f2, f3 FROM blah_active WHERE f1 IN (SELECT f1 FROM move_records_tmp);
+DELETE FROM blah_active WHERE f1 IN (SELECT f1 FROM move_records_tmp);
+COMMIT;
+VACUUM FULL ANALYZE blah_active;

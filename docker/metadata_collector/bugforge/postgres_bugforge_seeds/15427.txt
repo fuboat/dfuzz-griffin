@@ -1,0 +1,15 @@
+CREATE TABLE radlogins (id BIGINT PRIMARY KEY);
+CREATE TABLE radextra (id BIGINT PRIMARY KEY);
+CREATE TABLE radlelink (
+rlid BIGINT REFERENCES radlogins (id) ON DELETE CASCADE,
+reid BIGINT REFERENCES radextra (id) ON DELETE CASCADE
+);
+INSERT INTO radlogins (id) SELECT generate_series(1, 1000);
+INSERT INTO radextra (id) SELECT generate_series(1, 1000);
+INSERT INTO radlelink (rlid, reid)
+SELECT
+ (random() * 999 + 1)::BIGINT,
+ (random() * 999 + 1)::BIGINT
+FROM generate_series(1, 500000);
+CREATE INDEX radlelink_rlreid_idx ON radlelink (rlid, reid);
+DROP INDEX radlelink_rlreid_idx;

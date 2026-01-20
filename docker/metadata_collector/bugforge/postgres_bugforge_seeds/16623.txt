@@ -1,0 +1,3 @@
+CREATE TABLE device_data_test (command_output json);
+INSERT INTO device_data_test (command_output) VALUES ('[{"name": "sample1","fvAp": [{"name": "fvAp1"},{"name": "fvAp1.1"}]},{"name": "sample2","fvAp": [{"name": "fvAp2"}]}]');
+SELECT json_array_elements(command_output)->>'name' AS name, json_array_elements(json_array_elements(command_output)->'fvAp')->>'name' AS appname FROM device_data_test;

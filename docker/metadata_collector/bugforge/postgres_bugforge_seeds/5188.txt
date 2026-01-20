@@ -1,0 +1,6 @@
+CREATE TABLE table1 ( tbl1_id integer NOT NULL, CONSTRAINT pk_table1 PRIMARY KEY (tbl1_id) );
+CREATE TABLE table1x ( CONSTRAINT pk_table1x PRIMARY KEY (tbl1_id) ) INHERITS (table1);
+CREATE TABLE table2 ( tbl1_id integer, CONSTRAINT fk_table1_of_table2 FOREIGN KEY (tbl1_id) REFERENCES table1 (tbl1_id) MATCH SIMPLE ON UPDATE RESTRICT ON DELETE RESTRICT );
+insert into table1x (tbl1_id) values (1);
+select * from table1;
+insert into table2 (tbl1_id) values (1);

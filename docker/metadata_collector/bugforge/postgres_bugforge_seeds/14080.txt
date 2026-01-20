@@ -1,0 +1,22 @@
+DROP TABLE IF EXISTS services;
+
+CREATE TABLE services (
+    id SERIAL PRIMARY KEY,
+    details JSONB
+);
+
+INSERT INTO services (details)
+SELECT
+    jsonb_build_object(
+        'version', jsonb_build_object(
+            'domains', jsonb_build_array(
+                'domain_' || (i % 5)::text || '_a',
+                'domain_' || (i % 5)::text || '_b',
+                'domain_' || (i % 5)::text || '_c'
+            )
+        )
+    )
+FROM generate_series(1, 405) AS s(i);
+
+select jsonb_array_elements(details->'version'->'domains'), id from services order by id limit 1 offset 400;
+select jsonb_pretty(details->'version'->'domains'), id from services order by id limit 1 offset 400;

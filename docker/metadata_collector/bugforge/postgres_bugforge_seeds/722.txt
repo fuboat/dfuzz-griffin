@@ -1,0 +1,8 @@
+CREATE TABLE employee(name text, status char(1));
+INSERT INTO employee VALUES('a', 'a');
+INSERT INTO employee VALUES('b', 'a');
+INSERT INTO employee VALUES('c', 'b');
+BEGIN;
+SELECT * FROM employee WHERE status='a' FOR UPDATE LIMIT 1;
+BEGIN;
+SELECT * FROM employee WHERE status='a' AND name='b' FOR UPDATE LIMIT 1;

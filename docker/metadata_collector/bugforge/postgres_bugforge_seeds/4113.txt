@@ -1,0 +1,10 @@
+begin;
+create table numeric_col_table (num_col numeric(6,0) primary key);
+create table int_col_table (int_col integer primary key not null);
+insert into numeric_col_table (num_col) values (1), (2), (3);
+insert into int_col_table (int_col) values (1), (2), (3);
+select * from numeric_col_table;
+select * from int_col_table;
+select * from int_col_table where int_col in (select num_col from numeric_col_table);
+select * from numeric_col_table where num_col in (select int_col from int_col_table);
+rollback;

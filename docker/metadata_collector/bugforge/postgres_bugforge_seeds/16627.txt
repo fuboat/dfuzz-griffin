@@ -1,0 +1,129 @@
+SET enable_nestloop TO 0;
+SET max_parallel_workers_per_gather TO 0;
+
+DROP TABLE IF EXISTS fb_campaigns CASCADE;
+DROP TABLE IF EXISTS fb_adsets CASCADE;
+DROP TABLE IF EXISTS fb_ad_activity_daily CASCADE;
+DROP TABLE IF EXISTS fb_ad_activity_daily_archive CASCADE;
+DROP TABLE IF EXISTS ca_ud_conversions CASCADE;
+
+CREATE TABLE fb_campaigns (
+    id BIGINT PRIMARY KEY,
+    account BIGINT,
+    buying_type INT
+);
+
+CREATE TABLE fb_adsets (
+    id BIGINT PRIMARY KEY,
+    campaign BIGINT REFERENCES fb_campaigns(id),
+    account BIGINT,
+    targeting_ios BOOLEAN,
+    targeting_android BOOLEAN
+);
+
+CREATE TABLE fb_ad_activity_daily (
+    logdate DATE,
+    account_id BIGINT,
+    campaign_id BIGINT,
+    campaign_group_id BIGINT REFERENCES fb_campaigns(id),
+    adgroup_id BIGINT,
+    relevance_score REAL,
+    positive_feedback REAL,
+    negative_feedback REAL,
+    spend NUMERIC(18, 4),
+    unique_actions_1d_view_app_custom_event_fb_mobile_purchase BIGINT,
+    unique_actions_28d_click_app_custom_event_fb_mobile_purchase BIGINT,
+    unique_actions_1d_view_mobile_app_install BIGINT,
+    unique_actions_28d_click_mobile_app_install BIGINT,
+    action_values_1d_view_app_custom_event_fb_mobile_purchase NUMERIC(18, 4),
+    action_values_28d_click_app_custom_event_fb_mobile_purchase NUMERIC(18, 4),
+    unique_actions_1d_view_link_click BIGINT,
+    unique_actions_28d_click_link_click BIGINT,
+    event_1 BIGINT,
+    event_2 BIGINT,
+    event_3 BIGINT,
+    event_4 BIGINT,
+    impressions BIGINT,
+    actions_1d_view_app_custom_event_fb_mobile_purchase BIGINT,
+    actions_28d_click_app_custom_event_fb_mobile_purchase BIGINT,
+    actions_1d_view_mobile_app_install BIGINT,
+    actions_28d_click_mobile_app_install BIGINT,
+    actions_1d_view_link_click BIGINT,
+    actions_28d_click_link_click BIGINT,
+    event_6 BIGINT,
+    event_8 BIGINT
+);
+
+CREATE TABLE fb_ad_activity_daily_archive (
+    logdate DATE,
+    account_id BIGINT,
+    campaign_id BIGINT,
+    campaign_group_id BIGINT REFERENCES fb_campaigns(id),
+    adgroup_id BIGINT,
+    relevance_score REAL,
+    positive_feedback REAL,
+    negative_feedback REAL,
+    spend NUMERIC(18, 4),
+    unique_actions_1d_view_app_custom_event_fb_mobile_purchase BIGINT,
+    unique_actions_28d_click_app_custom_event_fb_mobile_purchase BIGINT,
+    unique_actions_1d_view_mobile_app_install BIGINT,
+    unique_actions_28d_click_mobile_app_install BIGINT,
+    action_values_1d_view_app_custom_event_fb_mobile_purchase NUMERIC(18, 4),
+    action_values_28d_click_app_custom_event_fb_mobile_purchase NUMERIC(18, 4),
+    unique_actions_1d_view_link_click BIGINT,
+    unique_actions_28d_click_link_click BIGINT,
+    event_1 BIGINT,
+    event_2 BIGINT,
+    event_3 BIGINT,
+    event_4 BIGINT,
+    impressions BIGINT,
+    actions_1d_view_app_custom_event_fb_mobile_purchase BIGINT,
+    actions_28d_click_app_custom_event_fb_mobile_purchase BIGINT,
+    actions_1d_view_mobile_app_install BIGINT,
+    actions_28d_click_mobile_app_install BIGINT,
+    actions_1d_view_link_click BIGINT,
+    actions_28d_click_link_click BIGINT,
+    event_6 BIGINT,
+    event_8 BIGINT
+);
+
+CREATE TABLE ca_ud_conversions (
+    logdate DATE,
+    account BIGINT,
+    adgroup BIGINT
+);
+
+INSERT INTO fb_campaigns (id, account, buying_type) VALUES
+(1, 128091690677840, 10);
+
+INSERT INTO fb_adsets (id, campaign, account, targeting_ios, targeting_android) VALUES
+(101, 1, 128091690677840, TRUE, FALSE),
+(102, 1, 128091690677840, TRUE, TRUE);
+
+INSERT INTO fb_ad_activity_daily (
+    logdate, account_id, campaign_id, campaign_group_id, adgroup_id,
+    relevance_score, positive_feedback, negative_feedback, spend,
+    unique_actions_1d_view_app_custom_event_fb_mobile_purchase,
+    unique_actions_28d_click_app_custom_event_fb_mobile_purchase,
+    unique_actions_1d_view_mobile_app_install,
+    unique_actions_28d_click_mobile_app_install,
+    action_values_1d_view_app_custom_event_fb_mobile_purchase,
+    action_values_28d_click_app_custom_event_fb_mobile_purchase,
+    unique_actions_1d_view_link_click,
+    unique_actions_28d_click_link_click,
+    event_1, event_2, event_3, event_4, impressions,
+    actions_1d_view_app_custom_event_fb_mobile_purchase,
+    actions_28d_click_app_custom_event_fb_mobile_purchase,
+    actions_1d_view_mobile_app_install,
+    actions_28d_click_mobile_app_install,
+    actions_1d_view_link_click,
+    actions_28d_click_link_click,
+    event_6, event_8
+) VALUES
+('2019-11-05', 128091690677840, 101, 1, 201, 0.8, 0.9, 0.1, 10.50, 1, 0, 5, 0, 100.00, 0.00, 10, 0, 1, 2, 3, 4, 1000, 1, 0, 5, 0, 10, 0, 0, 0),
+('2019-11-05', 128091690677840, 102, 1, 202, 0.7, 0.8, 0.2, 20.30, 2, 0, 10, 0, 200.00, 0.00, 20, 0, 5, 6, 7, 8, 2000, 2, 0, 10, 0, 20, 0, 0, 0);
+
+INSERT INTO ca_ud_conversions (logdate, account, adgroup) VALUES
+('2019-11-05', 128091690677840, 201);
+
+select obj.none, obj.mobileos, sum(stats.spend) as spend, sum(stats.conversions) as conversions from ( select fa.id as adset , case when fa.targeting_ios is not null and fa.targeting_android is not null then 'iOS and Android' when fa.targeting_ios is not null and fa.targeting_android is null then 'iOS' when fa.targeting_ios is null and fa.targeting_android is not null then 'Android' when fa.targeting_ios is not null and fa.targeting_android is not null then 'Any' end as mobileos , 1 as none from fb_campaigns fc left join fb_adsets fa on fc.id=fa.campaign and fa.account in (128091690677840,205971526867688,183647115790295) where (fc.account is null or fc.account in (128091690677840,205971526867688,183647115790295)) and fa.account in (128091690677840,205971526867688,183647115790295) group by fa.id , case when fa.targeting_ios is not null and fa.targeting_android is not null then 'iOS and Android' when fa.targeting_ios is not null and fa.targeting_android is null then 'iOS' when fa.targeting_ios is null and fa.targeting_android is not null then 'Android' when fa.targeting_ios is not null and fa.targeting_android is not null then 'Any' end , 1 ) obj full outer join ( select a.campaign_id as adset , avg(cast(relevance_score as float4)) as relevance_score, avg(cast(positive_feedback as float4)) as positive_feedback, avg(cast(negative_feedback as float4)) as negative_feedback, sum(spend) as spend, sum(case when 1=0 then 0 else coalesce(unique_actions_1d_view_app_custom_event_fb_mobile_purchase,0) end+case when 28=0 then 0 else coalesce(unique_actions_28d_click_app_custom_event_fb_mobile_purchase,0) end) as mobile_purchases , sum(case when 1=0 then 0 else coalesce(unique_actions_1d_view_mobile_app_install,0) end+case when 28=0 then 0 else coalesce(unique_actions_28d_click_mobile_app_install,0) end) as mobile_app_install , sum(case when 1=0 then 0 else coalesce(action_values_1d_view_app_custom_event_fb_mobile_purchase,0) end+case when 28=0 then 0 else coalesce(action_values_28d_click_app_custom_event_fb_mobile_purchase,0) end) as action_value_app_custom_event_fb_mobile_purchase , sum(case when 1=0 then 0 else coalesce(unique_actions_1d_view_link_click,0) end+case when 28=0 then 0 else coalesce(unique_actions_28d_click_link_click,0) end) as link_clicks ,sum(event_1) as event_1,sum(event_2) as event_2,sum(event_3) as event_3,sum(event_4) as event_4,sum(impressions) as impressions, sum(case when 1=0 then 0 else coalesce(actions_1d_view_app_custom_event_fb_mobile_purchase,0) end+case when 28=0 then 0 else coalesce(actions_28d_click_app_custom_event_fb_mobile_purchase,0) end) as nu_mobile_purchases ,sum(event_6) as event_6,sum(event_8) as event_8, sum(case when 1=0 then 0 else coalesce(actions_1d_view_mobile_app_install,0) end+case when 28=0 then 0 else coalesce(actions_28d_click_mobile_app_install,0) end) as nu_mobile_app_install , sum(case when c.buying_type = 10 then actions_1d_view_mobile_app_install end) as conversions , sum(case when 1=0 then 0 else coalesce(actions_1d_view_link_click,0) end+case when 28=0 then 0 else coalesce(actions_28d_click_link_click,0) end) as nu_link_clicks from ( select * from fb_ad_activity_daily where logdate between '11/01/2019' and '11/17/2019' and account_id in (128091690677840,205971526867688,183647115790295) union all select * from fb_ad_activity_daily_archive where logdate between '11/01/2019' and '11/17/2019' and account_id in (128091690677840,205971526867688,183647115790295) ) a inner join fb_campaigns c on a.campaign_group_id=c.id left join ca_ud_conversions ud on a.logdate=ud.logdate and a.account_id=ud.account and a.adgroup_id=ud.adgroup where a.logdate between '11/01/2019' and '11/17/2019' and a.account_id in (128091690677840,205971526867688,183647115790295) group by a.campaign_id ) stats on obj.adset = stats.adset group by obj.none, obj.mobileos;

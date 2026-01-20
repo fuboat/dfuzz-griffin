@@ -1,0 +1,4 @@
+CREATE TABLE products (data JSON);
+INSERT INTO products(data) VALUES('{"id": 1, "name": "shoes", "in_stock": 5}');
+INSERT INTO products(data) VALUES('[1,2,3,4,5]');
+SELECT * FROM products WHERE (data->>'in_stock')::integer > 0;

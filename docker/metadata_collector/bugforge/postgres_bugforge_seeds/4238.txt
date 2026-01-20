@@ -1,0 +1,10 @@
+BEGIN;
+create table foo(f1 int);
+select relhasindex from pg_class where relname = 'foo';
+create index fooi on foo(f1);
+select relhasindex from pg_class where relname = 'foo';
+drop index fooi;
+select relhasindex from pg_class where relname = 'foo';
+COMMIT;
+VACUUM foo;
+select relhasindex from pg_class where relname = 'foo';

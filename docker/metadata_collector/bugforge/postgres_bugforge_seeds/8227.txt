@@ -1,0 +1,13 @@
+CREATE TABLE test( id int primary key, name text );
+CREATE TABLE test_item( id int primary key, test_id int references test(id) match full on update cascade on delete cascade, content text );
+CREATE OR REPLACE FUNCTION test_item_delete_lock() returns trigger AS $f$
+begin
+    return null;
+end;
+$f$ language plpgsql;
+CREATE TRIGGER test_item_delete_lock BEFORE DELETE ON test_item FOR EACH ROW EXECUTE PROCEDURE test_item_delete_lock();
+insert into test values (1, 'one');
+insert into test_item values (1, 1, 'for one');
+delete from test where id = 1;
+select * from test_item;
+select * from test;

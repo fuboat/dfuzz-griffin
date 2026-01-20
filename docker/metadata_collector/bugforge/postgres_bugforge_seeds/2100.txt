@@ -1,0 +1,7 @@
+CREATE TABLE l_modelcode (modeltext text, make text, model text, make_id int, model_id int);
+INSERT INTO l_modelcode VALUES ('sample_text', 'sample_make', 'sample_model', 1, 1);
+CREATE TABLE l_modeltext_working WITHOUT OIDS AS SELECT distinct modeltext as text, make, model, make_id, model_id from l_modelcode;
+CREATE TABLE l_modeltext_error_case_1 WITHOUT OIDS AS SELECT distinct modeltext as text, make, model, make_id, model_id from l_modelcode;
+CREATE TABLE l_modeltext_error_case_2 AS SELECT 1 as dummy_column;
+DROP TABLE IF EXISTS l_modeltext_working;
+DROP TABLE IF EXISTS l_modelcode;

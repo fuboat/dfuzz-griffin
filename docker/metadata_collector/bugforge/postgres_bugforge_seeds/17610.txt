@@ -1,0 +1,12 @@
+CREATE TYPE composite_type_1 AS (num int);
+CREATE TYPE composite_type_2 AS (num int);
+CREATE FUNCTION polymorphic_fuction(arg record) RETURNS int LANGUAGE plpgsql AS $$
+DECLARE
+    result_num int;
+BEGIN
+    EXECUTE 'SELECT ($1).num' INTO STRICT result_num USING arg;
+    RETURN result_num;
+END;
+$$;
+SELECT * FROM polymorphic_fuction(CAST(ROW(1) AS composite_type_1));
+SELECT * FROM polymorphic_fuction(CAST(ROW(2) AS composite_type_2));

@@ -1,0 +1,20 @@
+CREATE TABLE oya (id int primary key, v text) PARTITION BY RANGE (id);
+SELECT 'CREATE TABLE ko' || g || ' PARTITION OF oya FOR VALUES FROM (' || g * 10 - 10 || ') TO (' || g * 10 || ');' FROM generate_series(0, 3000) as g;
+\gexec
+COPY oya FROM '/home/postgres/dat.csv' CSV;
+SELECT * FROM oya LIMIT 3;
+SELECT * FROM oya WHERE id = 1;
+REINDEX TABLE ko1;
+SELECT * FROM oya WHERE id = 1;
+SELECT * FROM oya WHERE id = 15;
+REINDEX TABLE ko2;
+SELECT * FROM oya WHERE id = 15;
+DELETE FROM oya;
+INSERT INTO oya SELECT g, md5(g::text) FROM generate_series(0, 30000 - 1) as g;
+SELECT * FROM oya WHERE id = 25;
+SELECT * FROM oya WHERE id = 35;
+DELETE FROM oya;
+COPY oya FROM '/home/postgres/dat.csv' CSV;
+SELECT * FROM oya WHERE id = 45;
+REINDEX TABLE ko5;
+SELECT * FROM oya WHERE id = 45;

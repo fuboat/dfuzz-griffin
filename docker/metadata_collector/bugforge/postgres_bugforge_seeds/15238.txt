@@ -1,0 +1,5 @@
+create extension postgres_fdw;
+create server pg foreign data wrapper postgres_fdw;
+create foreign table a (a serial) server pg;
+ALTER FOREIGN TABLE public.a OWNER TO postgres;
+ALTER SEQUENCE public.a_a_seq OWNED BY public.a.a;

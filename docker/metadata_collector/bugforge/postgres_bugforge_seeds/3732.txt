@@ -1,0 +1,19 @@
+DROP TABLE IF EXISTS user_control;
+CREATE TABLE user_control
+(
+uci character varying(10) NOT NULL,
+ucname character varying(20),
+ucpwd character varying(10),
+ucrole character varying(20),
+CONSTRAINT user_control_pkey PRIMARY KEY (uci)
+)
+WITH (OIDS=FALSE);
+ALTER TABLE user_control OWNER TO postgres;
+GRANT ALL ON TABLE user_control TO postgres;
+-- Simulate the reported bug by inserting 'george' with trailing spaces
+INSERT INTO user_control (uci, ucname, ucpwd, ucrole) VALUES ('george    ', 'George', 'george', 'developer');
+INSERT INTO user_control (uci, ucname, ucpwd, ucrole) VALUES ('1234567890', 'Temp', '0', 'developer');
+-- This query is expected to return 0 rows due to trailing spaces in 'george'
+SELECT * FROM user_control WHERE uci = 'george';
+-- This query is expected to return 1 row
+SELECT * FROM user_control WHERE uci = '1234567890';

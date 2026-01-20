@@ -1,0 +1,11 @@
+create temporary table tmp_parent as select generate_series(1,1000000)*10+floor(random()*10)::int as "id",'Text'||((random()*100)::integer) as "description";
+create temporary table tmp_child as select * from tmp_parent where random()<0.1;
+create unique index tmp_a_idx on tmp_parent (id);
+create unique index tmp_b_idx on tmp_child (id);
+analyze tmp_parent;
+analyze tmp_child;
+select * from tmp_parent left outer join tmp_child on (tmp_parent.id=tmp_child.id) where tmp_parent.id=8000000;
+select * from tmp_parent left outer join tmp_child on (tmp_parent.id=tmp_child.id) where tmp_parent.id>=8000000 limit 100;
+explain analyze select * from tmp_parent left outer join tmp_child on (tmp_parent.id=tmp_child.id) where tmp_parent.id>=8000000 order by tmp_parent.id limit 100;
+select * from tmp_parent left outer join tmp_child on (tmp_parent.id=tmp_child.id and tmp_child.id>=8000000) where tmp_parent.id>=8000000 order by tmp_parent.id limit 100;
+explain analyze select * from tmp_parent left outer join tmp_child on (tmp_parent.id=tmp_child.id and tmp_child.id>=8000000) where tmp_parent.id>=8000000 order by tmp_parent.id limit 100;

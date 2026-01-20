@@ -1,0 +1,2 @@
+CREATE TABLE test (id integer, description character varying, CONSTRAINT test_pkey PRIMARY KEY (id));
+SELECT * FROM (SELECT id, 0 AS value FROM test WHERE description = 'abc') t1 FULL OUTER JOIN (SELECT id, 1 AS value FROM test WHERE description = 'def') t2 USING (id, value);

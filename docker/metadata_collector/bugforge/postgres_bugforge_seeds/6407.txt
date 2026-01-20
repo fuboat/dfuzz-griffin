@@ -1,0 +1,8 @@
+create extension btree_gin;
+create table tmp(id serial not null primary key, f1 integer, f2 text);
+insert into tmp (f1,f2) values (1,'a'),(2,'b'),(3,'c');
+create index tmp_f1_idx on tmp using gin (f1 int4_ops);
+create index tmp_f2_idx on tmp using gin (f2 text_ops);
+set enable_seqscan to off;
+select * from tmp where f1 in (1, 2);
+select * from tmp where f2 in ('a', 'd');

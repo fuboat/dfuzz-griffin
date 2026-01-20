@@ -1,0 +1,39 @@
+CREATE SCHEMA IF NOT EXISTS sdat_legacy;
+CREATE SCHEMA IF NOT EXISTS geom;
+
+CREATE TYPE geom.arc_result AS (x float, y float);
+
+CREATE OR REPLACE FUNCTION geom.ArcToStreight(p_line_id integer)
+RETURNS geom.arc_result AS $$
+BEGIN
+    -- This function is a placeholder to make the PoC executable.
+    -- It simulates returning composite types that are considered IS NULL,
+    -- matching the original PoC's observed 'not_null_count' of 0.
+    -- It does not reproduce the specific bug where IS NULL and IS NOT NULL are not exhaustive,
+    -- as that would require a non-standard behavior of the function itself.
+    IF p_line_id % 2 = 0 THEN
+        -- Return a SQL NULL composite type
+        RETURN NULL;
+    ELSE
+        -- Return a composite type where all fields are NULL.
+        -- In PostgreSQL, ROW(NULL, NULL) IS NULL evaluates to TRUE.
+        RETURN ROW(NULL, NULL)::geom.arc_result;
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TABLE IF NOT EXISTS sdat_legacy.lines (
+    line_id serial PRIMARY KEY,
+    mid_node integer,
+    some_other_data text
+);
+
+INSERT INTO sdat_legacy.lines (mid_node, some_other_data)
+SELECT
+    generate_series,
+    'data_' || generate_series
+FROM generate_series(1, 1000);
+
+SELECT count(*) FROM (select geom.ArcToStreight(line_id) as a from sdat_legacy.lines where mid_node is not null) foo;
+SELECT count(*) FROM (select geom.ArcToStreight(line_id) as a from sdat_legacy.lines where mid_node is not null) foo WHERE foo.a is null;
+SELECT count(*) FROM (select geom.ArcToStreight(line_id) as a from sdat_legacy.lines where mid_node is not null) foo WHERE foo.a is not null;

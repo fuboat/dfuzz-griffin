@@ -1,0 +1,3 @@
+create type e1 as enum ('foo','bar','baz');
+alter type e1 add value 'quux' after 'foo';
+select * from unnest(enum_range(null::e1)) order by 1;

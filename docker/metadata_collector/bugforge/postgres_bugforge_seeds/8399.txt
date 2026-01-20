@@ -1,0 +1,23 @@
+DO $$
+BEGIN
+    BEGIN
+        PERFORM cast('{{1,2}, {3}}' as integer[]);
+        RAISE NOTICE 'Unexpected: First cast (''{{1,2}, {3}}'') did NOT error.';
+    EXCEPTION
+        WHEN invalid_text_representation THEN
+            RAISE NOTICE 'First cast (''{{1,2}, {3}}''): Expected error caught: %', SQLERRM;
+        WHEN OTHERS THEN
+            RAISE NOTICE 'First cast (''{{1,2}, {3}}''): Unexpected error caught: %', SQLERRM;
+    END;
+
+    BEGIN
+        PERFORM cast('{{1}, {2,3}}' as integer[]);
+        RAISE NOTICE 'Unexpected: Second cast (''{{1}, {2,3}}'') did NOT error (expected error or silent padding). Result: %', cast('{{1}, {2,3}}' as integer[]);
+    EXCEPTION
+        WHEN invalid_text_representation THEN
+            RAISE NOTICE 'Second cast (''{{1}, {2,3}}''): Expected error caught (now consistent with first case): %', SQLERRM;
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Second cast (''{{1}, {2,3}}''): Unexpected error caught: %', SQLERRM;
+    END;
+
+END $$;

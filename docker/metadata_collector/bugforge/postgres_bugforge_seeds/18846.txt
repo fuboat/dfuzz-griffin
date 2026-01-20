@@ -1,0 +1,4 @@
+CREATE TABLE t1 (c1 INTEGER);
+INSERT INTO t1 (c1) VALUES (9);
+select ref_0.c1 as c_1 from (t1 as ref_0 full outer join ((select distinct ref_1.c1 as c_1 from t1 as ref_1) as subq_0 full outer join (select ref_3.c1 as c_3 from (t1 as ref_2 full outer join t1 as ref_3 on (ref_2.c1 = ref_3.c1 )) where (false::bool)) as subq_1 on (subq_0.c_1 = subq_1.c_3 )) on (ref_0.c1 = subq_1.c_3 ));
+select ref_0.c1 as c_1 from (t1 as ref_0 full outer join ((select distinct ref_1.c1 as c_1 from t1 as ref_1) as subq_0 full outer join (select ref_3.c1 as c_3 from (t1 as ref_2 full outer join t1 as ref_3 on (ref_2.c1 = ref_3.c1 )) where (false::bool)) as subq_1 on (subq_0.c_1 = subq_1.c_3 )) on (ref_0.c1 = subq_1.c_3 )) where ((ref_0.c1 ) > 0 );

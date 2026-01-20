@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS temp_data (tetrad INT, month TEXT, the_geom TEXT);
+INSERT INTO temp_data (tetrad, month, the_geom) VALUES (1, '10', 'POINT(1 1)');
+INSERT INTO temp_data (tetrad, month, the_geom) VALUES (1, '15', 'POINT(1 1)');
+INSERT INTO temp_data (tetrad, month, the_geom) VALUES (2, '5', 'POINT(2 2)');
+CREATE VIEW vc17_tetrad_months_bug AS
+SELECT mv.tetrad,
+sum(mv.month::integer) AS months_visited,
+mv.the_geom
+FROM (SELECT tetrad, month, the_geom FROM temp_data) mv
+GROUP BY mv.tetrad, mv.the_geom;
+DROP VIEW IF EXISTS vc17_tetrad_months_bug;
+DROP TABLE IF EXISTS temp_data;

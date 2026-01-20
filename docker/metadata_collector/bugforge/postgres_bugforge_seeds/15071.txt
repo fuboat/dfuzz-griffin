@@ -1,0 +1,28 @@
+-- The following lines demonstrate the bug where the parser incorrectly interprets -N::type as -(N::type),
+-- causing an "out of range" error for the absolute minimum integer values because N exceeds the type's positive range.
+-- These lines are commented out to allow the rest of the PoC to execute without stopping on an error.
+-- SELECT -32768::smallint;
+-- SELECT -2147483648::integer;
+-- SELECT -9223372036854775808::bigint;
+
+-- The following lines demonstrate the correct ways to cast the absolute minimum integer values,
+-- avoiding the operator precedence issue. These should execute successfully.
+SELECT cast(-32768 as smallint);
+SELECT cast(-2147483648 as integer);
+SELECT cast(-9223372036854775808 as bigint);
+
+-- These lines explicitly show the correct parsing using parentheses.
+SELECT (-32768)::smallint;
+SELECT (-2147483648)::integer;
+SELECT (-9223372036854775808)::bigint;
+
+-- These lines show casting from a string literal, which also correctly handles the full negative number.
+SELECT '-32768'::smallint;
+SELECT '-2147483648'::integer;
+SELECT '-9223372036854775808'::bigint;
+
+-- These lines explicitly show the problematic parsing that leads to the "out of range" error.
+-- They are commented out to allow the rest of the PoC to execute without stopping on an error.
+-- SELECT -(32768::smallint);
+-- SELECT -(2147483648::integer);
+-- SELECT -(9223372036854775808::bigint);

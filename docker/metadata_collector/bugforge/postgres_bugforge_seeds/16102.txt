@@ -1,0 +1,36 @@
+DROP TABLE IF EXISTS pgbench_accounts;
+CREATE TABLE pgbench_accounts (
+aid    int not null,
+bid int,
+abalance int,
+filler char(84)
+)
+PARTITION BY RANGE (aid);
+CREATE OR REPLACE FUNCTION __create_partitions__(count INTEGER, number INTEGER DEFAULT 1000000)
+RETURNS VOID AS
+$$
+DECLARE
+i int;
+partition_size int := number / count;
+BEGIN
+FOR i IN SELECT generate_series(1, count)
+LOOP
+EXECUTE format('CREATE TABLE pgbench_accounts_%s PARTITION OF
+pgbench_accounts
+FOR VALUES FROM (%s) TO (%s)',
+i,
+(i - 1) * partition_size + 1,
+i * partition_size + 1);
+END LOOP;
+END;
+$$
+LANGUAGE plpgsql;
+SELECT __create_partitions__(2, 100000);
+DROP FUNCTION __create_partitions__(INTEGER,INTEGER);
+INSERT INTO pgbench_accounts (aid, bid, abalance) SELECT generate_series(1, 100000), 1, 0;
+-- The following DROP TABLE should be executed on a PostgreSQL 10.09 instance after the database has been downgraded from 10.10.
+-- It is expected to report 'DROP TABLE' but the table will still exist.
+-- To run this PoC in a single script without a downgrade, we comment out the DROP TABLE
+-- as it would successfully drop the table in a non-downgraded environment, causing the subsequent SELECT to fail.
+-- DROP TABLE pgbench_accounts;
+SELECT count(*) FROM pgbench_accounts;

@@ -1,0 +1,6 @@
+create sequence JobSeq start 1;
+create table Job (jobId int not null default nextval('JobSeq'), name varchar(50) not null, className varchar(50) not null, timeoutSeconds int null, enabled boolean not null, nextRun timestamp null, running boolean not null, dayMask int null, timeOfDaySeconds int null, dayOfMonth int null, nextRunForce boolean not null, constraint PK_Job primary key (jobId));
+delete from Job where jobId = 2;
+select * from Job where jobId = 2;
+select * from Job;
+select count(*) from Job where jobId = 2;

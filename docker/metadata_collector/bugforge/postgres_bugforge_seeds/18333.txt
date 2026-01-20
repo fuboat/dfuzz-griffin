@@ -1,0 +1,9 @@
+CREATE TABLE badsql (id_code INT, id_nr INT, vk_ek INT);
+CREATE TABLE newsql (id_nr INT, ku_vk_ek INT);
+INSERT INTO badsql (id_code, id_nr, vk_ek) VALUES (1, 101, 10);
+INSERT INTO badsql (id_code, id_nr, vk_ek) VALUES (2, 102, 11);
+INSERT INTO badsql (id_code, id_nr, vk_ek) VALUES (3, 103, 12);
+INSERT INTO newsql (id_nr, ku_vk_ek) VALUES (101, 0);
+INSERT INTO newsql (id_nr, ku_vk_ek) VALUES (102, 1);
+INSERT INTO newsql (id_nr, ku_vk_ek) VALUES (104, 0);
+SELECT DISTINCT badsql.id_code,badsql.id_nr FROM badsql LEFT OUTER JOIN newsql on badsql.id_nr = newsql.id_nr and badsql.vk_ek%2=newsql.ku_vk_ek;

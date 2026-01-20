@@ -1,0 +1,6 @@
+create table test (t int, name varchar(10));
+alter table test add constraint uk_id UNIQUE  (t);
+BEGIN;
+alter table test DROP constraint uk_id ;
+BEGIN;
+\d test

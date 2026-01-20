@@ -1,0 +1,30 @@
+DROP TABLE IF EXISTS diar;
+DROP TABLE IF EXISTS prostredky;
+DROP TABLE IF EXISTS budovy;
+DROP TABLE IF EXISTS X_zamestnanci_skupiny;
+
+CREATE TABLE diar (
+    zamestnanci_id INT,
+    prostredky_id INT,
+    zacatek INT,
+    delka INT,
+    ukony_id INT
+);
+
+CREATE TABLE prostredky (
+    id INT PRIMARY KEY,
+    vhodnost_planovani INT,
+    budovy_id INT
+);
+
+CREATE TABLE budovy (
+    id INT PRIMARY KEY,
+    mesto_id INT
+);
+
+CREATE TABLE X_zamestnanci_skupiny (
+    skupinyzamestnancu_id INT,
+    zamestnanci_id INT
+);
+
+SELECT * FROM (SELECT d.zamestnanci_id,d.prostredky_id,d.zacatek,d.delka,p.budovy_id FROM diar AS d,prostredky AS p,budovy AS b,X_zamestnanci_skupiny AS x WHERE x.skupinyzamestnancu_id=7 AND x.zamestnanci_id=d.zamestnanci_id AND d.ukony_id=0 AND d.zamestnanci_id=777 AND d.zacatek>=1139927357 AND d.delka>=1800 AND d.prostredky_id=p.id AND p.vhodnost_planovani=0 AND p.budovy_id=b.id AND b.mesto_id=12702) AS d0,(SELECT d.zamestnanci_id,d.prostredky_id,d.zacatek,d.delka,p.budovy_id FROM diar AS d,prostredky AS p,budovy AS b,X_zamestnanci_skupiny AS x WHERE x.skupinyzamestnancu_id=5 AND x.zamestnanci_id=d.zamestnanci_id AND d.ukony_id=0 AND d.zamestnanci_id=19 AND d.zacatek>=1139927357 AND d.delka>=1800 AND d.prostredky_id=p.id AND p.vhodnost_planovani=0 AND p.budovy_id=b.id AND b.mesto_id=12702) AS d1,(SELECT d.zamestnanci_id,d.prostredky_id,d.zacatek,d.delka,p.budovy_id FROM diar AS d,prostredky AS p,budovy AS b,X_zamestnanci_skupiny AS x WHERE x.skupinyzamestnancu_id=5 AND x.zamestnanci_id=d.zamestnanci_id AND d.ukony_id=0 AND d.zamestnanci_id=19 AND d.zacatek>=1139927357 AND d.delka>=1800 AND d.prostredky_id=p.id AND p.vhodnost_planovani=0 AND p.budovy_id=b.id AND b.mesto_id=12702) AS d2,(SELECT d.zamestnanci_id,d.prostredky_id,d.zacatek,d.delka,p.budovy_id FROM diar AS d,prostredky AS p,budovy AS b,X_zamestnanci_skupiny AS x WHERE x.skupinyzamestnancu_id=5 AND x.zamestnanci_id=d.zamestnanci_id AND d.ukony_id=0 AND d.zamestnanci_id=19 AND d.zacatek>=1139927357 AND d.delka>=1800 AND d.prostredky_id=p.id AND p.vhodnost_planovani=0 AND p.budovy_id=b.id AND b.mesto_id=12702) AS d3 WHERE d1.zacatek<=(d0.zacatek+-257400) AND (d1.zacatek+d1.delka)>=(d0.zacatek+-255600) AND d0.budovy_id=d1.budovy_id AND d2.zacatek<=(d0.zacatek+-255600) AND (d2.zacatek+d2.delka)>=(d0.zacatek+-253800) AND d0.budovy_id=d2.budovy_id AND d3.zacatek<=(d0.zacatek+-253800) AND (d3.zacatek+d3.delka)>=(d0.zacatek+-252000) AND d0.budovy_id=d3.budovy_id ORDER BY d0.zacatek LIMIT 5;

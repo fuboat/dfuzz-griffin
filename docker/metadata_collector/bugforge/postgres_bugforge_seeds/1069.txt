@@ -1,0 +1,6 @@
+DROP DATABASE IF EXISTS mediagrk;
+CREATE DATABASE mediagrk WITH TEMPLATE = template0 ENCODING = 'ISO_8859_7';
+\c mediagrk
+CREATE TABLE test1 (code serial NOT NULL, compname character varying(100) NOT NULL);
+INSERT INTO test1 VALUES (1, '');
+SELECT lower(compname) from test1;

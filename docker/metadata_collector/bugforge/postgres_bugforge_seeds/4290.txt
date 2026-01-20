@@ -1,0 +1,10 @@
+select version();
+create table a (id serial primary key);
+create table b (id serial primary key, aid int not null references a);
+create table c (id serial primary key, aid int not null references a);
+create table d (id serial primary key, bid int not null references b, cid int references b);
+insert into a (id) values (default), (default);
+insert into b (aid) values (1), (2);
+insert into c (aid) values (1), (1), (2), (2);
+insert into d (bid) values (1), (2);
+select (select min(c.id) from c where c.aid = (select b.aid from b where b.id = d.bid)) as min_c_id, (select b.aid from b where b.id = d.bid) as b_aid, (select min(c.id) from c where c.aid = 1) as min_c_id_1, (select min(c.id) from c where c.aid = 2) as min_c_id_2 from d;

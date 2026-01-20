@@ -1,0 +1,40 @@
+create or replace procedure p1(in n1 numeric, out r1 integer) as $$
+declare
+    p2_out_val numeric; -- Declare a local variable to receive the output from p2
+begin
+    call p2(n1, p2_out_val); -- Call p2, passing the local variable
+    r1 := p2_out_val::integer; -- Assign the result to p1's OUT parameter, with explicit type cast
+    raise notice 'r1 of p1: %', r1;
+end;
+$$ language plpgsql;
+create or replace procedure p2(in n1 numeric, out r1 numeric) as $$
+begin
+    r1 := n1;
+    raise notice 'r1 of p2: %', r1;
+end;
+$$ language plpgsql;
+do $$
+declare
+    a numeric := 100;
+    b integer;
+begin
+    call p1(a, b);
+    raise notice 'b is: %', b;
+end;
+$$ language plpgsql;
+drop procedure p2;
+create or replace procedure p2(in n1 numeric, out r1 numeric) as $$
+begin
+    r1 := n1;
+    raise notice 'r1 of p2: %', r1;
+end;
+$$ language plpgsql;
+do $$
+declare
+    a numeric := 100;
+    b integer;
+begin
+    call p1(a, b);
+    raise notice 'b is: %', b;
+end;
+$$ language plpgsql;

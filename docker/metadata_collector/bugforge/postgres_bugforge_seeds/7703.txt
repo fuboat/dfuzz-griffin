@@ -1,0 +1,4 @@
+create table test (id serial);
+create index test_id_key on test(id);
+create table test_part_1 (like test including all) INHERITS (test);
+explain analyze select distinct min(id) from test;

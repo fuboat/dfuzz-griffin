@@ -1,0 +1,38 @@
+create schema s;
+create table s.test1(a int);
+create procedure s.transaction_test1()
+language plpgsql
+SET search_path = pg_catalog, pg_temp
+as $body$
+begin
+for i in 0..9 loop
+insert into s.test1 (a) values (i);
+if i % 2 = 0 then
+commit;
+else
+rollback;
+end if;
+end loop;
+end;
+$body$;
+call s.transaction_test1();
+select a from s.test1 order by 1;
+drop procedure s.transaction_test1();
+truncate table s.test1;
+create procedure s.transaction_test1()
+language plpgsql
+as $body$
+begin
+SET LOCAL search_path = pg_catalog, pg_temp;
+for i in 0..9 loop
+insert into s.test1 (a) values (i);
+if i % 2 = 0 then
+commit;
+else
+rollback;
+end if;
+end loop;
+end;
+$body$;
+call s.transaction_test1();
+select a from s.test1 order by 1;

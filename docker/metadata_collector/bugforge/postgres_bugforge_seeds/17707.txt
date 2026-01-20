@@ -1,0 +1,75 @@
+DROP TABLE IF EXISTS issue_detail CASCADE;
+DROP TABLE IF EXISTS issue CASCADE;
+CREATE TABLE issue (
+id bigserial,
+catalog_id bigint NOT NULL,
+submit_time timestamp WITH TIME ZONE NOT NULL,
+PRIMARY KEY (id, catalog_id, submit_time)
+) PARTITION BY LIST (catalog_id);
+CREATE TABLE issue_detail (
+id bigserial,
+catalog_id bigint NOT NULL,
+issue_id bigint NOT NULL,
+submit_time timestamp WITH TIME ZONE NOT NULL,
+PRIMARY KEY (id, catalog_id, submit_time),
+FOREIGN KEY (catalog_id, submit_time, issue_id) REFERENCES issue (catalog_id, submit_time, id)
+) PARTITION BY LIST (catalog_id);
+DO $$
+DECLARE
+i int := 1;
+j int := 0;
+start_date timestamp WITH TIME ZONE := '2020-01-01 00:00:00+00';
+end_date timestamp WITH TIME ZONE;
+catalog_id_limit int := 5; -- Simulate for a few catalog_ids to observe the trend, original problem up to 40+
+week_partition_limit int := 10; -- Simulate a subset of weekly partitions (original 166 per catalog_id)
+stmt text;
+current_time_start timestamptz;
+current_time_end timestamptz;
+duration interval;
+fk_check_start timestamptz;
+fk_check_end timestamptz;
+fk_duration interval;
+total_loop_start timestamptz := clock_timestamp();
+total_loop_end timestamptz;
+total_duration interval;
+catalog_partition_start timestamptz;
+catalog_partition_end timestamptz;
+catalog_duration interval;
+sub_partition_start timestamptz;
+sub_partition_end timestamptz;
+sub_duration interval;
+catalog_base_date timestamp WITH TIME ZONE := '2020-01-01 00:00:00+00';
+week_start_date timestamp WITH TIME ZONE;
+week_end_date timestamp WITH TIME ZONE;
+week_offset_days int;
+BEGIN
+RAISE NOTICE 'Starting partition creation simulation...'; 
+FOR i IN 1..catalog_id_limit LOOP
+RAISE NOTICE '--- Processing catalog_id = % ---', i;
+catalog_partition_start := clock_timestamp();
+stmt := format('CREATE TABLE issue_catalog%s PARTITION OF issue FOR VALUES IN (%s) PARTITION BY RANGE (submit_time);', i, i);
+EXECUTE stmt;
+stmt := format('CREATE TABLE issue_detail_catalog%s PARTITION OF issue_detail FOR VALUES IN (%s) PARTITION BY RANGE (submit_time);', i, i);
+EXECUTE stmt;
+catalog_partition_end := clock_timestamp();
+catalog_duration := catalog_partition_end - catalog_partition_start;
+RAISE NOTICE '  Catalog list partitions created in: %', catalog_duration;
+sub_partition_start := clock_timestamp();
+FOR j IN 0..week_partition_limit-1 LOOP
+week_offset_days := j * 7;
+week_start_date := catalog_base_date + (week_offset_days || ' days')::interval;
+week_end_date := catalog_base_date + ((week_offset_days + 7) || ' days')::interval;
+stmt := format('CREATE TABLE issue_catalog%s_week%s PARTITION OF issue_catalog%s FOR VALUES FROM (%L) TO (%L);', i, j, i, week_start_date, week_end_date);
+EXECUTE stmt;
+stmt := format('CREATE TABLE issue_detail_catalog%s_week%s PARTITION OF issue_detail_catalog%s FOR VALUES FROM (%L) TO (%L);', i, j, i, week_start_date, week_end_date);
+EXECUTE stmt;
+END LOOP;
+sub_partition_end := clock_timestamp();
+sub_duration := sub_partition_end - sub_partition_start;
+RAISE NOTICE '  % weekly sub-partitions created for catalog_id % in: %', week_partition_limit * 2, i, sub_duration;
+END LOOP;
+RAISE NOTICE 'Partition creation simulation finished.';
+total_loop_end := clock_timestamp();
+total_duration := total_loop_end - total_loop_start;
+RAISE NOTICE 'Total duration for % catalog_ids: %', catalog_id_limit, total_duration;
+END $$;

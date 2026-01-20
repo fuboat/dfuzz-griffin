@@ -1,0 +1,5 @@
+create table test (t TEXT, tt TEXT);
+insert into test values('a', 'b');
+insert into test values('a', null::TEXT);
+select t, count(tt) from test group by t;
+select t, count(distinct tt) from test group by t;

@@ -1,0 +1,33 @@
+DROP VIEW IF EXISTS cba;
+DROP TABLE IF EXISTS c;
+DROP TABLE IF EXISTS b;
+DROP TABLE IF EXISTS a;
+CREATE TABLE a (
+id_a serial primary key,
+v text
+);
+CREATE TABLE b (
+id_b serial primary key,
+id_a integer REFERENCES a (id_a),
+v text
+);
+CREATE TABLE c (
+id_c serial primary key,
+id_b integer references b (id_b),
+v text
+);
+INSERT INTO a (id_a, v) VALUES (DEFAULT, 'A');
+INSERT INTO b (id_a, v) VALUES (CURRVAL('a_id_a_seq'), 'B');
+INSERT INTO c (id_b, v) VALUES (CURRVAL('b_id_b_seq'), 'C');
+CREATE VIEW cba AS
+SELECT c.v AS vc, b.v AS vb, a.v AS va
+FROM c
+JOIN b USING (id_b)
+JOIN a USING (id_a);
+SELECT * FROM cba;
+ALTER TABLE c ADD id_a integer;
+UPDATE c
+SET id_a = b.id_a
+FROM b
+WHERE b.id_b = c.id_b;
+SELECT * FROM cba;

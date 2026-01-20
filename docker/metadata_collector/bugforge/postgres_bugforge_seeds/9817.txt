@@ -1,0 +1,16 @@
+CREATE TABLE test (id INTEGER NOT NULL, value TEXT NOT NULL, PRIMARY KEY(id));
+CREATE FUNCTION test_value_func (text, variadic text []) RETURNS bigint AS $body$ select sum(position(unnest in $1)) from unnest($2) $body$ LANGUAGE 'sql' IMMUTABLE CALLED ON NULL INPUT SECURITY INVOKER;
+truncate test;
+insert into test select generate_series(1, 1000000), md5(random()::text);
+CREATE INDEX test_idx ON public.test USING btree ((test_value_func(value, 'a', 'b')));
+select * from test where test_value_func(value, 'a', 'b') > 60;
+DROP INDEX test_idx;
+CREATE INDEX test_idx ON public.test USING btree ((test_value_func(value, VARIADIC ARRAY['a'::text, 'b'::text])));
+select * from test where test_value_func(value, 'a', 'b') > 60;
+select * from test where test_value_func(value, VARIADIC ARRAY['a'::text, 'b'::text])>60;
+DROP INDEX test_idx;
+CREATE INDEX test_idx ON public.test USING btree ((test_value_func(value, 'a', 'b')));
+select * from test where test_value_func(value, 'a', 'b') > 60;
+select * from test where test_value_func(value, VARIADIC ARRAY['a'::text, 'b'::text])>60;
+DROP TABLE test;
+DROP FUNCTION test_value_func(text, variadic text []);

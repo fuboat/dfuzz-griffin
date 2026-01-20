@@ -1,0 +1,5 @@
+create table table1(id int, value1 int);
+insert into table1 values (1, 10), (2, 20);
+select * from table1 order by 1;
+do $$declare n2 int; n5 int; begin with t1 as ( select * from table1 where id = 1 ), t2 as ( update table1 set value1 = 11 from t1 where table1.id = t1.id returning table1.id ), t3 as ( select count(*) as n2 from t2 ), t4 as ( select * from table1 ), t5 as ( update table1 set value1 = 22 from t4 where table1.id = t4.id returning table1.id ), t6 as ( select count(*) as n5 from t5 ) select t3.n2, t6.n5 from t3, t6 into n2, n5; end$$ ;
+select * from table1 order by 1;

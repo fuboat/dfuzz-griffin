@@ -1,0 +1,7 @@
+CREATE TABLE d2_search_history (search_id serial NOT NULL PRIMARY KEY, other_col text);
+ALTER TABLE d2_search_history RENAME TO d2_search_history_2019050;
+CREATE TABLE d2_search_history (search_id bigint NOT NULL DEFAULT nextval('d2_search_history_search_id_seq'::regclass), other_col text);
+CREATE SEQUENCE public.tmp_seq;
+ALTER TABLE public.d2_search_history_2019050 ALTER COLUMN search_id SET DEFAULT nextval('tmp_seq'::regclass);
+ALTER TABLE d2_search_history_2019050 DROP CONSTRAINT d2_search_history_pkey;
+DROP TABLE d2_search_history_2019050;

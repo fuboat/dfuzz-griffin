@@ -1,0 +1,18 @@
+create or replace procedure p ()
+as
+$$
+declare
+vsql varchar := 'aa';
+begin
+for i in 1..10
+loop
+raise notice '%',i;
+end loop;
+for i in 1..10
+loop
+raise notice '%',i;
+end loop;
+end;
+$$
+language plpgsql;
+CALL p();

@@ -1,0 +1,7 @@
+\c postgres;
+CREATE TABLE g (name TEXT);
+CREATE OR REPLACE FUNCTION testone() RETURNS text LANGUAGE plperl AS $$ spi_exec_query(qq{INSERT INTO g(name) VALUES ('abc')}); return "ok"; $$;
+CREATE OR REPLACE FUNCTION enamer() RETURNS TRIGGER LANGUAGE plperl AS $$ return; $$;
+CREATE TRIGGER trigtest BEFORE INSERT ON g FOR EACH ROW EXECUTE PROCEDURE enamer();
+\c postgres;
+select testone();

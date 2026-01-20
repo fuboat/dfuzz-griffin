@@ -1,0 +1,9 @@
+create table tbl (id int);
+create table rule_stat (msg text, id int);
+create rule rule_tbl as on insert to tbl do insert into rule_stat values('Rule triggered for ',new.id);
+insert into tbl select 1 except select id from tbl;
+table rule_stat;
+insert into tbl select 2 except select id from tbl where true;
+table rule_stat;
+insert into tbl select 1 except select id from tbl where false;
+table rule_stat;

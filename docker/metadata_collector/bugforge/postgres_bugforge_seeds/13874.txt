@@ -1,0 +1,9 @@
+CREATE TABLE json_test (id serial primary key, data jsonb);
+CREATE INDEX idb_json_test_data ON json_test USING GIN (data);
+INSERT INTO json_test (data) VALUES ('[ { "id": "id1" }, { "id": "id3" } ]');
+EXPLAIN SELECT * FROM json_test WHERE data @> '[{"id": "id2"}]';
+DROP TABLE json_test;
+CREATE TABLE json_test (id serial primary key, data jsonb);
+INSERT INTO json_test (data) VALUES ('[ { "id": "id1" }, { "id": "id3" } ]');
+CREATE INDEX idb_json_test_data ON json_test USING GIN (data);
+EXPLAIN SELECT * FROM json_test WHERE data @> '[{"id": "id2"}]';

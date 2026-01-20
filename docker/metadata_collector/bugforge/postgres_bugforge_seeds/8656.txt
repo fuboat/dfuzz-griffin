@@ -1,0 +1,47 @@
+CREATE SEQUENCE post_id_seq;
+CREATE TABLE other_table (id integer PRIMARY KEY);
+CREATE TABLE post (
+    id                   integer                  NOT NULL DEFAULT nextval('post_id_seq'::regclass),
+    col2                 integer                  NOT NULL,
+    col3                 timestamp with time zone NOT NULL,
+    col4                 character varying(100)   NOT NULL,
+    col5                 integer                  NOT NULL,
+    col6                 integer                  NOT NULL,
+    col7                 timestamp with time zone NOT NULL,
+    updated_at           timestamp with time zone NOT NULL,
+    col9                 timestamp with time zone NOT NULL,
+    col10                integer                  NOT NULL,
+    col11                integer                  NOT NULL,
+    col12                character varying(100)   NOT NULL,
+    version              integer                  NOT NULL,
+    created_at           timestamp with time zone NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE (col4),
+    FOREIGN KEY (col2) REFERENCES other_table(id) ON DELETE CASCADE
+);
+CREATE INDEX "post_col2_col3_idx" ON post (col2, col3);
+CREATE OR REPLACE FUNCTION on_insert()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $function$
+BEGIN
+NEW.version = 1;
+NEW.created_at = timezone('UTC', now());
+NEW.updated_at = NEW.created_at;
+RETURN NEW;
+END;
+$function$;
+CREATE OR REPLACE FUNCTION on_update()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $function$
+BEGIN
+NEW.version = OLD.version + 1;
+NEW.created_at = OLD.created_at;
+NEW.updated_at = timezone('UTC', now());
+RETURN NEW;
+END;
+$function$;
+CREATE TRIGGER t1 BEFORE INSERT ON post FOR EACH ROW EXECUTE PROCEDURE on_insert();
+CREATE TRIGGER t2 BEFORE UPDATE ON post FOR EACH ROW EXECUTE PROCEDURE on_update();
+SELECT id, count(*) FROM post GROUP BY id HAVING count(*) > 1;

@@ -1,0 +1,21 @@
+CREATE TYPE "buggy_enum_first" AS ENUM ( 'bug1', 'bug2', 'bug3' );
+CREATE TABLE "bug_table" (
+    "id" BIGINT NOT NULL,
+    "original_enum_field" "buggy_enum_first" DEFAULT 'bug1'::buggy_enum_first NOT NULL,
+    CONSTRAINT "test_table_pkey" PRIMARY KEY("id")
+) WITHOUT OIDS;
+
+INSERT INTO bug_table (id, original_enum_field) VALUES (1, 'bug1');
+
+CREATE FUNCTION buggy_procedure() RETURNS SETOF bug_table AS $$
+BEGIN
+    RETURN QUERY (SELECT * FROM bug_table);
+END;
+$$ LANGUAGE plpgsql STRICT SECURITY DEFINER;
+
+SELECT * FROM buggy_procedure();
+
+CREATE TYPE "buggy_enum_second" AS ENUM ( 'bug1', 'bug2', 'bug3' );
+ALTER TABLE bug_table ADD COLUMN new_enum_field "buggy_enum_second" DEFAULT 'bug1'::buggy_enum_second;
+
+SELECT * FROM buggy_procedure();

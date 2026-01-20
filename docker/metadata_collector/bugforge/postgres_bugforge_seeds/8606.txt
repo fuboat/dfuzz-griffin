@@ -1,0 +1,5 @@
+CREATE TABLE test (cislo integer);
+INSERT INTO test VALUES (10);
+CREATE FUNCTION long_test(_n bigint) RETURNS bigint AS $BODY$DECLARE _result bigint := 0; _i bigint := 2; BEGIN _n := !! _n; WHILE _i < _n LOOP IF _n % _i = 0 THEN _result := _result + 1; END IF; _i := _i + 1; END LOOP; RETURN _result; END;$BODY$ LANGUAGE plpgsql IMMUTABLE STRICT COST 100;
+CREATE MATERIALIZED VIEW test1 AS SELECT long_test(cislo) FROM test WITH NO DATA;
+CREATE MATERIALIZED VIEW test2 AS SELECT long_test(10) WITH NO DATA;

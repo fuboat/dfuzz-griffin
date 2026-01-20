@@ -1,0 +1,13 @@
+CREATE TABLE photometry_parent (id serial, flux1 double precision);
+DO $$
+DECLARE
+    i int;
+    table_name text;
+BEGIN
+    FOR i IN 1..100 LOOP -- Reduced number of child tables to prevent out-of-memory error during setup
+        table_name := 'photometry_child_' || i;
+        EXECUTE 'CREATE TABLE ' || quote_ident(table_name) || ' (LIKE photometry_parent INCLUDING ALL) INHERITS (photometry_parent)';
+    END LOOP;
+END;
+$$;
+SELECT 1 FROM photometry_parent WHERE flux1 > 1e20;

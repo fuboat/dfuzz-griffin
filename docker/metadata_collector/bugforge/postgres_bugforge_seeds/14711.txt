@@ -1,0 +1,13 @@
+CREATE SCHEMA testing;
+
+create table testing.test as select tsrange(d, null) ts from generate_series(timestamp '2000-01-01', timestamp '2018-01-01', interval '1 minute') s(d);
+explain analyze select * from testing.test where lower(ts)> '2017-06-17 20:00:00'::timestamp and upper_inf(ts);
+create index lower_rt_inf ON testing.test using btree(lower(ts)) where upper_inf(ts);
+analyze testing.test;
+explain analyze select * from testing.test where lower(ts)> '2017-06-17 20:00:00'::timestamp and upper_inf(ts);
+SELECT null_frac, n_distinct, correlation FROM pg_catalog.pg_stats WHERE tablename = 'lower_rt_inf';
+create index lower_rt_full ON testing.test using btree(lower(ts));
+analyze testing.test;
+explain analyze select * from testing.test where lower(ts)> '2017-06-17 20:00:00'::timestamp;
+
+DROP SCHEMA testing CASCADE;

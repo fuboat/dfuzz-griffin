@@ -1,0 +1,44 @@
+DROP TABLE IF EXISTS test CASCADE;
+DROP FUNCTION IF EXISTS test3 CASCADE;
+DROP FUNCTION IF EXISTS call_test3 CASCADE;
+
+CREATE TABLE test (
+    a   INTEGER NOT NULL,
+    b   INTEGER NOT NULL
+);
+
+CREATE OR REPLACE FUNCTION test3(IN src test) RETURNS test AS $$
+BEGIN
+    -- This function is defined when 'test' type only has 'a' and 'b'.
+    -- Therefore, its declared return type 'test' internally refers to (a, b).
+    -- When called, 'src' will be of the current 'test' type (a, b, c).
+    -- Returning 'src' (which has 'c') from a function declared to return 'test' (which was (a, b) at creation)
+    -- should cause a type mismatch error if the function's return type definition is stale.
+    RETURN src;
+END $$ LANGUAGE plpgsql;
+
+ALTER TABLE test ADD COLUMN c INTEGER NOT NULL DEFAULT 0;
+
+INSERT INTO test (a,b,c) VALUES (1,1,1);
+
+CREATE OR REPLACE FUNCTION call_test3() RETURNS VOID AS $$
+DECLARE
+    v_test_current test; -- Declared *after* 'c' is added, so v_test_current includes 'c'.
+    res_test_from_func test; -- Declared *after* 'c' is added, so res_test_from_func includes 'c'.
+BEGIN
+    SELECT * INTO v_test_current FROM test WHERE a = 1;
+
+    -- Call test3. v_test_current (which includes 'c') is passed.
+    -- The bug expects test3's return type definition ('test') to be stale (only 'a' and 'b').
+    -- Therefore, attempting to assign the result of test3 (which returns a record with 'c')
+    -- into res_test_from_func should trigger a type mismatch error, such as
+    -- "number of columns in rowtype does not match function result type".
+    SELECT test3(v_test_current) INTO res_test_from_func;
+
+    -- This RAISE EXCEPTION will only be reached if the bug (stale return type definition)
+    -- did not cause an error during the SELECT INTO statement.
+    PERFORM res_test_from_func.c;
+    RAISE EXCEPTION 'Access to res_test_from_func.c succeeded, value: %', res_test_from_func.c;
+END $$ LANGUAGE plpgsql;
+
+SELECT call_test3();

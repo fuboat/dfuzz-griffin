@@ -1,0 +1,11 @@
+CREATE TABLE a (id integer, val1 integer);
+CREATE TABLE b (id integer, val1 integer);
+INSERT INTO a SELECT 1,2;
+INSERT INTO b SELECT 1,3;
+BEGIN;
+SELECT * FROM a INNER JOIN b ON a.id = b.id WHERE a.id =1 FOR UPDATE OF a;
+UPDATE a SET val1 = 0 WHERE id = 1;
+UPDATE b SET val1 =0 WHERE id = 1;
+-- In a concurrent session, the following SELECT would be executed here:
+-- SELECT * FROM a INNER JOIN b ON a.id = b.id WHERE a.id =1 FOR UPDATE OF a;
+END;

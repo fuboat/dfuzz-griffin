@@ -1,0 +1,7 @@
+WITH updated_users AS (
+    UPDATE belot_user
+    SET permanent_ban = 1
+    WHERE fb_last_used_name = 'Robert Uradin'
+    RETURNING 1
+)
+SELECT COUNT(*) AS total FROM updated_users;

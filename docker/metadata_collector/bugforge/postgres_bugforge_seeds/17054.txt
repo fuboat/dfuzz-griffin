@@ -1,0 +1,18 @@
+create table test_replication (
+id int not null,
+value varchar(100),
+primary key (id)
+) partition by range (id);
+create table test_replication_p_1 partition of test_replication
+for values from (0) to (10);
+create table test_replication_p_2 partition of test_replication
+for values from (10) to (20);
+create publication test_publication for table test_replication;
+COMMIT;
+create subscription test_subscription CONNECTION 'host=localhost port=5432 user=postgres dbname=postgres' publication test_publication;
+insert into test_replication(id, value) values (1, 'a1');
+insert into test_replication(id, value) values (2, 'a1');
+insert into test_replication(id, value) values (3, 'a1');
+update test_replication set value = 'a2';
+vacuum test_replication;
+update test_replication set value = 'a3';

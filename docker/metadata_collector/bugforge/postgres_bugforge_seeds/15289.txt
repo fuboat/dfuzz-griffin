@@ -1,0 +1,8 @@
+PREPARE first_test (unknown) AS SELECT * FROM (SELECT 17 AS v UNION SELECT 42 AS v) AS fiducial WHERE ((v = $1) OR ($1 IS NULL));
+EXECUTE first_test(17);
+EXECUTE first_test(NULL);
+DEALLOCATE first_test;
+PREPARE second_test (integer) AS SELECT * FROM (SELECT 17 AS v UNION SELECT 42 AS v) AS fiducial WHERE (($1 IS NULL) OR (v = $1));
+EXECUTE second_test(17);
+EXECUTE second_test(NULL);
+DEALLOCATE second_test;

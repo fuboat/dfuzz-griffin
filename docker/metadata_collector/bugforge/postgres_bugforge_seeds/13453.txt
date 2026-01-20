@@ -1,0 +1,7 @@
+CREATE TABLE test (id integer);
+TRUNCATE test;
+ANALYZE test;
+SELECT * FROM pg_stats WHERE attname='id' AND tablename='test';
+SELECT count(*) FROM test;
+SELECT id, count(*) FROM test GROUP BY id ORDER BY id LIMIT 10 OFFSET 0;
+SELECT id, count(*) FROM test GROUP BY id ORDER BY id LIMIT 10 OFFSET 49990;

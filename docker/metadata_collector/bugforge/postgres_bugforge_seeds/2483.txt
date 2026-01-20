@@ -1,0 +1,5 @@
+create temporary table dummy (myfield integer);
+insert into dummy (myfield) values (1);
+insert into dummy (myfield) values (2);
+select myfield from dummy where myfield=1 union select myfield from dummy where myfield=2 order by myfield;
+select dummy.myfield from dummy where dummy.myfield=1 union select dummy.myfield from dummy where dummy.myfield=2 order by myfield;

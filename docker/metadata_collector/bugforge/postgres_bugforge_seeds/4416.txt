@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS table1;
+CREATE TABLE table1 (col1 TEXT);
+INSERT INTO table1 (col1) VALUES ('SM'), ('SMA'), ('SMB'), ('SMZ'), ('SM_'), ('SM~'), ('SMa'), ('SMz');
+SELECT * FROM table1 WHERE col1 BETWEEN 'SM' AND 'SM~';
+SELECT setting FROM pg_settings WHERE name = 'lc_collate';

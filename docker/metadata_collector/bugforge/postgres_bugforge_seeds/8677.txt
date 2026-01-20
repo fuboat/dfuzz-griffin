@@ -1,0 +1,21 @@
+create table t1
+(
+libelle varchar(100),
+cp char(5)
+);
+create table t2
+(
+id_t2 integer primary key,
+nom varchar(100),
+tab_t1 t1 array
+);
+insert into t2(id_t2, nom, tab_t1)
+values ( 1,'test1', ARRAY[ROW('toto', '1')::t1, ROW('titi', '1')::t1] );
+insert into t2(id_t2, nom, tab_t1)
+values ( 2,'test2', ARRAY[ROW('toto', '12')::t1, ROW('titi', '12')::t1] );
+insert into t2(id_t2, nom, tab_t1)
+values ( 3,'test3', ARRAY[ROW('toto', '123')::t1, ROW('titi', '123')::t1] );
+insert into t2(id_t2, nom, tab_t1)
+values ( 4,'test4', ARRAY[ROW('toto', '1234')::t1, ROW('titi', '1234')::t1] );
+insert into t2(id_t2, nom, tab_t1)
+values ( 5,'test5', ARRAY[ROW('toto', '12345')::t1, ROW('titi', '12345')::t1] );

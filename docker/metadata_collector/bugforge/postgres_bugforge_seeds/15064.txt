@@ -1,0 +1,12 @@
+create table items(item_id int);
+create table options(item_id int, v1 text);
+-- Session 1 (Primary):
+begin;
+alter table options add v2 int;
+-- Session 2 (Standby):
+begin;
+select * from items;
+-- Session 1 (Primary):
+alter table items add a text;
+-- Session 2 (Standby): (This statement is expected to hang or detect deadlock)
+select * from options;

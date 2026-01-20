@@ -1,0 +1,75 @@
+DROP PROCEDURE IF EXISTS open_multicursors(integer);
+DROP PROCEDURE IF EXISTS create_mass_tables(integer);
+DROP SEQUENCE IF EXISTS test_cursor_seq;
+DROP SEQUENCE IF EXISTS test_table_seq;
+DO $$
+DECLARE
+    i INT;
+BEGIN
+    FOR i IN 1..10 LOOP
+        EXECUTE format('DROP TABLE IF EXISTS test_table_%s CASCADE;', i);
+    END LOOP;
+END $$;
+CREATE OR REPLACE PROCEDURE create_mass_tables(num_tables INT)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    table_name text;
+    seq_num int;
+BEGIN
+    IF num_tables <= 0 THEN
+        RAISE EXCEPTION 'Number of tables must be a positive integer';
+    END IF;
+    DROP SEQUENCE IF EXISTS test_table_seq;
+    CREATE SEQUENCE test_table_seq START 1;
+    FOR i IN 1..num_tables LOOP
+        seq_num := nextval('test_table_seq');
+        table_name := format('test_table_%s', seq_num);
+        EXECUTE format('
+            CREATE TABLE IF NOT EXISTS %I (
+                id int,
+                data TEXT
+            ); INSERT INTO %I
+            VALUES(generate_series(1,3200),''aSdewqE12dShajKdaDsAd3_wr'');', table_name,
+            table_name);
+        IF i % 1000 = 0 THEN
+            RAISE NOTICE 'Progress: Created %/% tables', i, num_tables;
+        END IF;
+    END LOOP;
+    RAISE NOTICE 'Completed: % tables created', num_tables;
+END;
+$$;
+CREATE SEQUENCE test_cursor_seq START 1;
+CREATE OR REPLACE PROCEDURE open_multicursors(cursor_num integer)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    seq_num int;
+    cursor_name text;
+    target_table text;
+    i integer;
+BEGIN
+    -- Ensure target_table always refers to an existing table.
+    -- 'test_table_1' is guaranteed to exist after create_mass_tables(10).
+    target_table := 'test_table_1';
+
+    FOR i IN 1..cursor_num LOOP
+        seq_num := nextval('test_cursor_seq');
+        cursor_name := 'test_cursor_' || seq_num || '_1';
+
+        -- CRITICAL CHANGE: Combine DECLARE CURSOR and FETCH into a single EXECUTE string
+        -- This is necessary to trigger the bug described in the PoC.
+        EXECUTE format('DECLARE %I CURSOR FOR SELECT * FROM %I; FETCH 200 FROM %I;',
+                       cursor_name, target_table, cursor_name);
+    END LOOP;
+
+    -- Removed PERFORM pg_sleep(180000); as it caused statement timeout and is not relevant to the bug.
+
+    EXCEPTION
+        WHEN others THEN
+            -- Removed ROLLBACK; as it's not necessary in this context and an assertion failure crashes the server.
+            RAISE;
+END;
+$$;
+CALL create_mass_tables(10);
+CALL open_multicursors(1);

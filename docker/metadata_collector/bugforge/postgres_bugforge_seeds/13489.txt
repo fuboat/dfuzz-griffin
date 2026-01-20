@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS test1;
+DROP TABLE IF EXISTS test2;
+DROP TABLE IF EXISTS test3;
+CREATE TABLE test1(id integer, datas integer[], d2 integer[][], d3 integer[][][]);
+\d test1;
+SELECT att.attname, att.attndims FROM pg_attribute att, pg_class c WHERE c.relname='test1' AND att.attrelid = c.oid;
+CREATE TABLE test2 (LIKE test1);
+\d test2;
+SELECT att.attname, att.attndims FROM pg_attribute att, pg_class c WHERE c.relname='test2' AND att.attrelid = c.oid;
+CREATE TABLE test3 AS SELECT * FROM test1;
+\d test3;
+SELECT att.attname, att.attndims FROM pg_attribute att, pg_class c WHERE c.relname='test3' AND att.attrelid = c.oid;

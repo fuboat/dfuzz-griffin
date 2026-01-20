@@ -1,0 +1,7 @@
+CREATE TABLE ORDER_ITEM (ID INT, STATE INT, ORDER_ID INT);
+INSERT INTO ORDER_ITEM VALUES (1, 1, 1), (2, 1, 1), (3, 2, 1), (4, 1, 2), (5, 2, 2);
+CREATE VIEW P1V AS SELECT order_id AS id1, count(*) AS count1 FROM order_item WHERE state=1 GROUP BY order_id;
+CREATE VIEW P2V AS SELECT order_id AS id2, count(*) AS count2 FROM order_item WHERE state=2 GROUP BY order_id;
+SELECT * FROM p1v;
+SELECT * FROM p2v;
+SELECT id1, count1, count2 FROM p1v, p2v WHERE id1 = id2;

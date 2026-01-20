@@ -1,0 +1,11 @@
+create table tbl (part_key1 int, part_key2 int, part_key3 int, part_key4 int, values_columns varchar, primary key (part_key1, part_key2, part_key3, part_key4)) partition by list(part_key1);
+create table tbl_p1 partition of tbl for values in (1) partition by list(part_key2);
+create table tbl_p1_p2 partition of tbl_p1 for values in (1) partition by range (part_key3);
+create table tbl_p1_p2_p3 partition of tbl_p1_p2 for values from (0) to (100) partition by HASH(part_key4);
+create table tbl_p1_p2_p3_p4_0 partition of tbl_p1_p2_p3 (constraint tbl_p1_p2_p3_0_pkey primary key (part_key4)) for values with (modulus 4, remainder 0);
+create table tbl_p1_p2_p3_p4_1 partition of tbl_p1_p2_p3 (constraint tbl_p1_p2_p3_1_pkey primary key (part_key4)) for values with (modulus 4, remainder 1);
+create table tbl_p1_p2_p3_p4_2 partition of tbl_p1_p2_p3 (constraint tbl_p1_p2_p3_2_pkey primary key (part_key4)) for values with (modulus 4, remainder 2);
+create table tbl_p1_p2_p3_p4_3 partition of tbl_p1_p2_p3 (constraint tbl_p1_p2_p3_3_pkey primary key (part_key4)) for values with (modulus 4, remainder 3);
+insert into tbl values (1, 1, 1, 1, 'a');
+insert into tbl values (1, 1, 1, 2, 'b');
+insert into tbl values (1, 1, 1, 1, 'c') on conflict (part_key1, part_key2, part_key3, part_key4) do update set values_columns = excluded.values_columns;

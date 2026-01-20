@@ -1,0 +1,6 @@
+CREATE DATABASE failtest;
+\c failtest
+CREATE EXTENSION citext;
+CREATE TABLE foo(bar integer);
+REASSIGN OWNED BY ubik TO dev;
+SELECT relname FROM pg_class WHERE oid = 3079;

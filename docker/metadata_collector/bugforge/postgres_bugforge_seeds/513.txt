@@ -1,0 +1,8 @@
+CREATE TABLE xyzzy (rd_flg char(3), cntr integer);
+INSERT INTO xyzzy VALUES ('ABC',1);
+INSERT INTO xyzzy VALUES ('DEF',2);
+CREATE TABLE zzxxyy AS SELECT * FROM xyzzy UNION ALL SELECT * FROM xyzzy;
+SELECT * FROM xyzzy;
+SELECT * FROM zzxxyy;
+SELECT a.attname, format_type(a.atttypid, a.atttypmod) AS typmod_display, a.atttypmod FROM pg_attribute a WHERE a.attrelid = 'xyzzy'::regclass AND a.attname = 'rd_flg' AND a.attnum > 0;
+SELECT a.attname, format_type(a.atttypid, a.atttypmod) AS typmod_display, a.atttypmod FROM pg_attribute a WHERE a.attrelid = 'zzxxyy'::regclass AND a.attname = 'rd_flg' AND a.attnum > 0;

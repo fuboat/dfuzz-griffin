@@ -1,0 +1,39 @@
+DROP VIEW IF EXISTS products_view;
+DROP TABLE IF EXISTS products;
+
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    a TEXT,
+    b TEXT,
+    c TEXT,
+    d TEXT,
+    sku TEXT,
+    codfornecedor TEXT,
+    eanfor TEXT,
+    refprodfornecedor TEXT
+);
+
+INSERT INTO products (a, b, c, d, sku, codfornecedor, eanfor, refprodfornecedor) VALUES
+('match_a_sku', 'match_b_sku', 'match_c_sku', 'match_d_sku', '0-123-0-0-6024-20', 'non_match_code_1', 'non_match_ean_1', 'non_match_ref_1'),
+('match_a_code', 'match_b_code', 'match_c_code', 'match_d_code', 'non_match_sku_2', '0-123-0-0-6024-20', 'non_match_ean_2', 'non_match_ref_2'),
+('match_a_ean', 'match_b_ean', 'match_c_ean', 'match_d_ean', 'non_match_sku_3', 'non_match_code_3', '0-123-0-0-6024-20', 'non_match_ref_3'),
+('match_a_ref', 'match_b_ref', 'match_c_ref', 'match_d_ref', 'non_match_sku_4', 'non_match_code_4', 'non_match_ean_4', '0-123-0-0-6024-20');
+
+INSERT INTO products (a, b, c, d, sku, codfornecedor, eanfor, refprodfornecedor)
+SELECT
+    'a_' || generate_series,
+    'b_' || generate_series,
+    'c_' || generate_series,
+    'd_' || generate_series,
+    'sku_' || generate_series,
+    'code_' || generate_series,
+    'ean_' || generate_series,
+    'ref_' || generate_series
+FROM generate_series(1, 100000);
+
+CREATE VIEW products_view AS
+SELECT a, b, c, d, sku, codfornecedor, eanfor, refprodfornecedor
+FROM products;
+
+SELECT a,b,c,d FROM products_view WHERE sku='0-123-0-0-6024-20' OR lower(codfornecedor)=lower('0-123-0-0-6024-20') OR lower(eanfor)=lower('0-123-0-0-6024-20') OR lower(refprodfornecedor)=lower('0-123-0-0-6024-20');
+SELECT a,b,c,d FROM products_view WHERE sku='0-123-0-0-6024-20' OR lower(codfornecedor)=lower('0-123-0-0-6024-20') OR lower(eanfor)=lower('0-123-0-0-6024-20') OR lower(refprodfornecedor)=lower('0-123-0-0-6024-20') LIMIT 1;

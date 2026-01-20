@@ -1,0 +1,10 @@
+DROP SCHEMA IF EXISTS mariage CASCADE;
+CREATE SCHEMA mariage;
+CREATE TABLE mariage.comptes (nom varchar, mdp varchar);
+INSERT INTO mariage.comptes (nom, mdp) VALUES ('Test', 'xxxxxxx');
+PREPARE authn_dbd_1 (varchar) AS SELECT mdp FROM mariage.comptes WHERE nom = '$1';
+EXECUTE authn_dbd_1 ('Test');
+SELECT mdp FROM mariage.comptes WHERE nom = 'Test';
+DEALLOCATE authn_dbd_1;
+PREPARE authn_dbd_1 (varchar) AS SELECT mdp FROM mariage.comptes WHERE nom = $1;
+EXECUTE authn_dbd_1 ('Test');

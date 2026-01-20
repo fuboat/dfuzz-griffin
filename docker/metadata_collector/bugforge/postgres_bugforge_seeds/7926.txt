@@ -1,0 +1,2 @@
+CREATE TABLE bank_transactions (id serial NOT NULL, amount numeric(20,2), CONSTRAINT bank_transactions_pkey PRIMARY KEY (id));
+WITH RECURSIVE bank(id,amount) AS (SELECT ARRAY[id],amount::numeric(20,2) FROM bank_transactions UNION ALL SELECT b1.id||ARRAY[borg.id],(b1.amount+borg.amount)::numeric(20,2) FROM bank AS b1 LEFT JOIN bank_transactions AS borg ON borg.id>ALL(b1.id)) SELECT * from bank LIMIT 100;

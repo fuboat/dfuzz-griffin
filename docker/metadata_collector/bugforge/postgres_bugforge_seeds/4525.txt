@@ -1,0 +1,8 @@
+select version();
+CREATE TABLE locn (
+locn_key integer NOT NULL,
+public_phone text NOT NULL,
+CONSTRAINT public_phone_ch CHECK (((public_phone = ''::text) OR
+("substring"(public_phone, '(^[0-9]{10}(,[0-9]{10})*$)'::text) IS NOT NULL)))
+);
+insert into locn values(10, '1231231234');

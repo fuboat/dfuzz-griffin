@@ -1,0 +1,9 @@
+CREATE EXTENSION plpython3u;
+create or replace function test2(x numeric) returns numeric as $$ return int(x); $$ language plpython3u;
+select test2(1231312312313956756464);
+select 1231312312313956756464=test2(1231312312313956756464);
+create table test_table(id numeric(22) not null);
+insert into test_table(id) values (1234567890098765432199);
+create or replace function test(n int) returns numeric as $$ return int(plpy.execute('select id from test_table limit 1 offset '+str(n))[0]['id']); $$ language plpython3u;
+select test(0);
+select count(*) from test_table where id = test(0);

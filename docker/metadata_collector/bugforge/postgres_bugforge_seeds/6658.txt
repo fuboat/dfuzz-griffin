@@ -1,0 +1,23 @@
+DROP TABLE IF EXISTS helper;
+
+CREATE TABLE helper (
+    id SERIAL PRIMARY KEY,
+    start_number INT,
+    address TEXT,
+    suburb TEXT,
+    state TEXT,
+    postcode TEXT,
+    start_alpha TEXT,
+    end_number INT
+);
+
+INSERT INTO helper (start_number, address, suburb, state, postcode, start_alpha, end_number) VALUES
+(10, 'Main St', 'Anytown', 'CA', '12345', 'X', NULL),
+(NULL, 'Park Ave', 'Otherville', 'NY', '67890', 'Y', 5),
+(20, 'Elm St', 'Smalltown', 'TX', '54321', NULL, NULL),
+(30, 'Oak Ln', 'Bigcity', 'FL', '98765', 'Z', 100),
+(40, 'Pine Rd', 'Forestville', 'WA', '11223', 'W', NULL);
+
+EXPLAIN (ANALYZE, VERBOSE) SELECT id FROM (SELECT id, regexp_replace(btrim(((((((COALESCE(NULLIF(start_number, 0) || ' '::text, ''::text) || address) || ' '::text) || suburb) || ' '::text) || state) || ' '::text) || postcode), '  +'::text, ' '::text, 'g'::text) AS search_string FROM helper WHERE start_number IS NOT NULL AND start_alpha IS NOT NULL AND end_number IS NULL) AS _t WHERE search_string='something';
+
+EXPLAIN (ANALYZE, VERBOSE) SELECT id FROM helper WHERE start_number IS NOT NULL AND start_alpha IS NOT NULL AND end_number IS NULL AND regexp_replace(btrim(((((((COALESCE(NULLIF(start_number, 0) || ' '::text, ''::text) || address) || ' '::text) || suburb) || ' '::text) || state) || ' '::text) || postcode), '  +'::text, ' '::text, 'g'::text) = 'something';

@@ -1,0 +1,8 @@
+CREATE TABLE tst_sleep(instime timestamp);
+DO $$
+BEGIN
+  INSERT INTO tst_sleep VALUES(NOW());
+  PERFORM pg_sleep(5);
+  INSERT INTO tst_sleep VALUES(NOW());
+END$$ LANGUAGE plpgsql;
+SELECT * FROM tst_sleep;

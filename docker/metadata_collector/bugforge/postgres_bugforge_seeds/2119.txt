@@ -1,0 +1,17 @@
+CREATE SEQUENCE depot_dkt_id_seq;
+CREATE SEQUENCE p_kto_kto_id_seq;
+CREATE TABLE p_kto
+(
+kto_id int4 NOT NULL DEFAULT nextval('p_kto_kto_id_seq'::regclass) PRIMARY KEY
+);
+CREATE TABLE depot
+(
+dkt_id int4 NOT NULL DEFAULT nextval('depot_dkt_id_seq'::regclass),
+dkt_kto_id int4,
+CONSTRAINT depot_pkey PRIMARY KEY (dkt_id)
+);
+ALTER TABLE depot
+ADD CONSTRAINT c_dkt_kto_id FOREIGN KEY (dkt_kto_id) REFERENCES p_kto (kto_id) ON UPDATE RESTRICT ON DELETE CASCADE;
+INSERT INTO p_kto (kto_id) VALUES (101);
+INSERT INTO depot (dkt_kto_id) VALUES (101);
+DELETE FROM p_kto WHERE kto_id = 101;

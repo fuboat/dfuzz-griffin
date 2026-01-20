@@ -1,0 +1,18 @@
+create or replace function gen_hanzi(int) returns text as $$
+declare
+res text;
+begin
+if $1 >=1 then
+select string_agg(chr(19968+(random()*20901)::int), '') into res from
+generate_series(1,$1);
+return res;
+end if;
+return null;
+end;
+$$ language plpgsql strict;
+create table test(id int, info text);
+insert into test select generate_series(1,10000), gen_hanzi(100);
+create extension if not exists pg_trgm;
+create index idx_test_1 on test using gin (info gin_trgm_ops);
+explain (analyze,verbose,timing,costs,buffers) select * from test where info ~ '婐绷乂畳';
+explain (analyze,verbose,timing,costs,buffers) select * from test where info ~ '123';

@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS account_category CASCADE;
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE TABLE account_category (account_category_id varchar(38) NOT NULL PRIMARY KEY, sub_account_of varchar(38), account_category varchar(50) NOT NULL, account_category_full_description varchar(509));
+CREATE UNIQUE INDEX uk_account_category ON account_category USING btree (sub_account_of, upper(account_category::text));
+INSERT INTO account_category(account_category_id, sub_account_of, account_category) SELECT uuid_generate_v4(), NULL, 'INCOME';
+INSERT INTO account_category(account_category_id, sub_account_of, account_category) SELECT uuid_generate_v4(), NULL, 'INCOME';
+SELECT account_category_id, sub_account_of, account_category FROM account_category;

@@ -1,0 +1,21 @@
+DROP SCHEMA IF EXISTS agregados CASCADE;
+CREATE SCHEMA agregados;
+
+CREATE TABLE agregados.agreg_sig (
+    id SERIAL PRIMARY KEY,
+    data_dt_Data DATE NOT NULL,
+    some_other_column TEXT
+);
+
+INSERT INTO agregados.agreg_sig (data_dt_Data, some_other_column)
+SELECT
+    (DATE '2000-01-01' + (n % 3650) * INTERVAL '1 day')::DATE,
+    'Some random data for row ' || n
+FROM generate_series(1, 1000000) AS n;
+
+CREATE INDEX idx_agreg_sig_data_dt_data ON agregados.agreg_sig (data_dt_Data);
+
+ANALYZE agregados.agreg_sig;
+
+EXPLAIN ANALYZE SELECT * FROM agregados.agreg_sig WHERE data_dt_Data BETWEEN '20070901' AND '20070901';
+EXPLAIN ANALYZE SELECT * FROM agregados.agreg_sig WHERE data_dt_Data = '20070901';

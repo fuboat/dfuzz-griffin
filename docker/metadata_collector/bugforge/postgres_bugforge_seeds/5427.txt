@@ -1,0 +1,17 @@
+CREATE TYPE type_enum_service_type AS ENUM ('Banner', 'Ticker', 'Memo');
+CREATE TABLE services ( service_id integer NOT NULL, service_type type_enum_service_type NOT NULL, service_keyword character varying NOT NULL, service_time_created timestamp with time zone NOT NULL DEFAULT now() );
+CREATE OR REPLACE FUNCTION service_something(a_service_id integer) RETURNS void AS $$
+BEGIN
+    CASE service_type FROM services WHERE service_id = a_service_id
+        WHEN 'Banner' THEN RAISE NOTICE 'It is Banner!';
+        WHEN 'Ticker' THEN RAISE NOTICE 'It is Ticker!';
+        WHEN 'Memo' THEN RAISE NOTICE 'It is Memo!';
+        ELSE RAISE EXCEPTION 'It is strange!';
+    END CASE;
+    RETURN;
+END $$ LANGUAGE plpgsql VOLATILE SECURITY DEFINER COST 100;
+INSERT INTO services (service_id, service_type, service_keyword, service_time_created) VALUES (1, 'Banner', 'kw-banner', now());
+INSERT INTO services (service_id, service_type, service_keyword, service_time_created) VALUES (2, 'Banner', 'kw-banner', now());
+INSERT INTO services (service_id, service_type, service_keyword, service_time_created) VALUES (2, 'Banner', 'kw-banner', now());
+SELECT service_something(100);
+SELECT service_something(1);

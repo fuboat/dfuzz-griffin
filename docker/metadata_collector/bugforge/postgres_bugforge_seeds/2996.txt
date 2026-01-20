@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS test_time;
+CREATE TABLE test_time ( time TIMESTAMP );
+CREATE OR REPLACE FUNCTION timetest() RETURNS VOID AS $$ BEGIN FOR i IN 0..100000 LOOP INSERT INTO test_time VALUES ( timeofday()::timestamp ); END LOOP; END; $$ LANGUAGE plpgsql;
+SELECT timetest();
+SELECT to_char( time, 'DD-Mon-YYYY HH24:MI:SS.MS' ) FROM test_time;

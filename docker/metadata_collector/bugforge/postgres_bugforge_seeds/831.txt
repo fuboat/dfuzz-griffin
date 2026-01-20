@@ -1,0 +1,1 @@
+select ns.nspname as Schema, u.usename as Owner, ns.nspacl as ACL from pg_namespace ns, pg_user u where u.usesysid = ns.nspowner order by ns.nspname;

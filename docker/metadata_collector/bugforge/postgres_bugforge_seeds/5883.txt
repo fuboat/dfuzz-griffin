@@ -1,0 +1,9 @@
+CREATE TABLE test (a int, b int);
+INSERT INTO test VALUES (1, 2);
+CREATE FUNCTION run_test() RETURNS SETOF test AS $$
+    -- The original C-language SRF bug regarding inconsistent tuple descriptors
+    -- cannot be reproduced with a pure SQL function.
+    -- This SQL function replaces the non-existent C library call to make the PoC executable.
+    SELECT a, b FROM test;
+$$ LANGUAGE SQL VOLATILE;
+SELECT * FROM run_test();

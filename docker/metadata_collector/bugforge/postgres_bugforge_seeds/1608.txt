@@ -1,0 +1,5 @@
+create table test (test_id integer);
+insert into test (test_id) values (-2147483648);
+create function print_test_id (integer) returns integer AS ' DECLARE tmp ALIAS FOR $1; val integer; BEGIN select into val test_id from test where test_id = tmp; return val; END; ' LANGUAGE plpgsql;
+SELECT print_test_id(-2147483648);
+SELECT print_test_id((-2147483648)::int);

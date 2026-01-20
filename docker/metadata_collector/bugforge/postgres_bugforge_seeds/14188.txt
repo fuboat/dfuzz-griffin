@@ -1,0 +1,7 @@
+CREATE TABLE table1 (id integer primary key, name varchar);
+CREATE TABLE table2 (id integer primary key, home varchar);
+SELECT DISTINCT name FROM table1 t1 INNER JOIN table2 t2 ON (t1.id = t2.id) ORDER BY t1.name;
+SELECT DISTINCT name FROM table1 t1 INNER JOIN table2 t2 ON (t1.id = t2.id) ORDER BY name;
+SELECT DISTINCT * FROM table1 t1 INNER JOIN table2 t2 ON (t1.id = t2.id) ORDER BY NAME;
+SELECT DISTINCT * FROM table1 t1 INNER JOIN table2 t2 ON (t1.id = t2.id) ORDER BY t1.NAME;
+SELECT DISTINCT t1.*,t2.* FROM table1 t1 INNER JOIN table2 t2 ON (t1.id = t2.id) ORDER BY t1.NAME;

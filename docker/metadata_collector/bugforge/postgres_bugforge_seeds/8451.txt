@@ -1,0 +1,54 @@
+DROP EXTENSION IF EXISTS quantile;
+CREATE EXTENSION quantile;
+
+DROP TABLE IF EXISTS bb;
+DROP TABLE IF EXISTS ss;
+DROP TABLE IF EXISTS ee;
+
+CREATE TABLE ee (e INT PRIMARY KEY, h TEXT);
+CREATE TABLE ss (s INT PRIMARY KEY, e INT);
+CREATE TABLE bb (sessionid INT, s INT, e INT, time TIMESTAMPTZ);
+
+INSERT INTO ee (e, h) VALUES
+(1, 'blah_match_1'),
+(2, 'no_blah_match'),
+(3, 'blah_match_2'),
+(4, 'blah_match_3_for_null_d');
+
+INSERT INTO ss (s, e) VALUES
+(10, 1),
+(20, 3),
+(40, 4);
+
+INSERT INTO bb (sessionid, s, e, time) VALUES
+(100, 10, 1, '2023-01-01 10:00:00'),
+(100, 10, 1, '2023-01-01 10:05:00'),
+(101, 20, 3, '2023-01-01 11:00:00'),
+(101, 20, 3, '2023-01-01 11:01:00');
+
+COPY (
+    SELECT e,
+           quantile(EXTRACT(EPOCH FROM(d)), ARRAY[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1]) AS d
+    FROM (
+        SELECT e,
+               max(time)-min(time) AS d
+        FROM (
+            SELECT e FROM ee WHERE h ~* 'blah'
+        ) AS ee_i0
+        LEFT JOIN ss USING(e)
+        LEFT JOIN bb ON bb.s = ss.s AND bb.e = ss.e
+        GROUP BY e
+    ) AS i1
+    GROUP BY e
+) TO '/tmp/d.csv' WITH CSV;
+
+SELECT s,
+       quantile(EXTRACT(EPOCH FROM(d)), ARRAY[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1]) AS d
+FROM (
+    SELECT s,
+           max(time)-min(time) AS d
+    FROM bb
+    WHERE s = 440
+    GROUP BY s,e
+) AS i1
+GROUP BY s;

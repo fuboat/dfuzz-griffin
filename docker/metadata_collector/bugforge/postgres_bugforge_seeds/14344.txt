@@ -1,0 +1,5 @@
+CREATE TABLE string_agg_crash_test AS SELECT i AS id, states[mod(i,6) + 1] AS state, 'junk' || chr(mod(i, 26) + 1) AS junk FROM generate_series(1,100000) AS i, (SELECT '{NULL,MA,HI,IL,KS,NY,NJ}'::varchar[] AS states) AS s ;
+set max_parallel_workers_per_gather = 0;
+SELECT string_agg(DISTINCT state, ',' ORDER BY state) FROM string_agg_crash_test;
+set max_parallel_workers_per_gather = 0;
+SELECT string_agg(state, ',' ORDER BY state) FROM string_agg_crash_test;

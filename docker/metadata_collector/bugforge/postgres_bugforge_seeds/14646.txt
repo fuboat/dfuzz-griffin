@@ -1,0 +1,12 @@
+Begin;
+CREATE SCHEMA testjoinperf;
+CREATE TABLE testjoinperf.tempsmall (idsmall serial NOT NULL, smallrnd double precision, CONSTRAINT pk_tempsamll PRIMARY KEY (idsmall));
+CREATE TABLE testjoinperf.tempbig (idbig serial NOT NULL, idsmall integer, bigrnd double precision, CONSTRAINT pk_tempbig PRIMARY KEY (idbig), CONSTRAINT fk_tempsmall FOREIGN KEY (idsmall) REFERENCES testjoinperf.tempsmall (idsmall) MATCH SIMPLE ON UPDATE NO ACTION ON DELETE NO ACTION);
+insert into testjoinperf.tempsmall (idsmall, smallrnd) select a.a, random() from generate_series(1,50000) as a;
+insert into testjoinperf.tempbig (idbig, idsmall, bigrnd) select b.b, (b.b % 50000)+1 , random() from generate_series(1,1000000) as b;
+analyze testjoinperf.tempsmall;
+analyze testjoinperf.tempbig;
+analyze;
+explain analyze  select * from   testjoinperf.tempbig  join testjoinperf.tempsmall    using(idsmall) where idsmall between 48000 and 49000 limit 100;
+explain analyze  select * from   testjoinperf.tempsmall  join testjoinperf.tempbig      using(idsmall) where idsmall between 48000 and 49000 limit 100;
+rollback;

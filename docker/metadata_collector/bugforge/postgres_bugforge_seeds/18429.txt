@@ -1,0 +1,50 @@
+DROP SCHEMA IF EXISTS weird CASCADE;
+CREATE SCHEMA IF NOT EXISTS weird;
+CREATE TABLE weird.t (
+wd INT NOT NULL,
+wt INT NOT NULL,
+PRIMARY KEY (wd, wt)
+);
+INSERT INTO weird.t VALUES (4, 6);
+WITH c2 AS (
+SELECT arrayd.ad d, COALESCE(c.t, 0) t
+FROM UNNEST(ARRAY[4]) AS arrayd(ad)
+LEFT JOIN LATERAL (
+SELECT wt t FROM weird.t
+WHERE wd = arrayd.ad
+ORDER BY wt DESC LIMIT 1
+) c ON TRUE
+)
+SELECT 1 FROM c2 WHERE (14 - c2.t) / c2.d = (12 - c2.t) / c2.d;
+WITH c2 AS (
+SELECT wd d, wt t FROM weird.t
+)
+SELECT 1 FROM c2 WHERE (14 - c2.t) / c2.d = (12 - c2.t) / c2.d;
+SELECT 1 FROM (
+SELECT arrayd.ad d, COALESCE(c.t, 0) t
+FROM UNNEST(ARRAY[4]) AS arrayd(ad)
+LEFT JOIN LATERAL (
+SELECT wt t FROM weird.t
+WHERE wd = arrayd.ad
+ORDER BY wt DESC LIMIT 1
+) c ON TRUE
+) c2
+WHERE (14 - c2.t) / c2.d = (12 - c2.t) / c2.d;
+SELECT 1 FROM (
+SELECT arrayd.ad d, COALESCE(c.t, 0) t
+FROM UNNEST(ARRAY[4]) AS arrayd(ad)
+LEFT JOIN LATERAL (
+SELECT wt t FROM weird.t
+WHERE wd = arrayd.ad
+) c ON TRUE
+) c2
+WHERE (14 - c2.t) / c2.d = (12 - c2.t) / c2.d;
+SELECT 1 FROM (
+SELECT arrayd.ad d, c.t t
+FROM UNNEST(ARRAY[4]) AS arrayd(ad)
+LEFT JOIN LATERAL (
+SELECT wt t FROM weird.t
+WHERE wd = arrayd.ad
+) c ON TRUE
+) c2
+WHERE (14 - c2.t) / c2.d = (12 - c2.t) / c2.d;

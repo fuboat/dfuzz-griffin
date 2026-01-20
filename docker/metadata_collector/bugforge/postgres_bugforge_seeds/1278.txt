@@ -1,0 +1,16 @@
+CREATE TABLE test (id SERIAL, start_date DATE, testing INTEGER);
+INSERT INTO test (start_date, testing) VALUES ('2003-05-03', 1);
+SELECT * from test;
+ALTER TABLE test DROP COLUMN start_date;
+CREATE OR REPLACE FUNCTION dcTest(INTEGER) RETURNS INTEGER AS $$
+DECLARE
+tid ALIAS FOR $1;
+test_rec test%ROWTYPE;
+BEGIN
+SELECT INTO test_rec *
+FROM test
+WHERE id = tid;
+RETURN test_rec.testing;
+END;
+$$ LANGUAGE plpgsql;
+SELECT dcTest(1);

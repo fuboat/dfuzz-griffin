@@ -1,0 +1,3 @@
+SET statement_timeout TO '0';
+create table large_object_test( a int, lobj oid );
+insert into large_object_test select a.i,lo_from_bytea(0,E'\\xffffff0000000000') from generate_series(1,5000000) as a(i) ;

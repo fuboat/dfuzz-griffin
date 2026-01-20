@@ -1,0 +1,8 @@
+SET LOCAL lock_timeout = 12345; CREATE TEMPORARY TABLE temp_table (id INT); SHOW lock_timeout;
+SHOW lock_timeout;
+SET LOCAL lock_timeout = 456; SELECT 'x';
+SHOW lock_timeout;
+SET lock_timeout = 987; CREATE TEMPORARY TABLE temp_table2 (id INT); SHOW lock_timeout;
+SHOW lock_timeout;
+SET lock_timeout = 654; SELECT 'x';
+SHOW lock_timeout;

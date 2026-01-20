@@ -1,0 +1,15 @@
+DROP TABLE IF EXISTS photo CASCADE;
+DROP TABLE IF EXISTS cert CASCADE;
+DROP TABLE IF EXISTS user_profile CASCADE;
+DROP TABLE IF EXISTS interest_profile CASCADE;
+CREATE TABLE photo (id BIGINT PRIMARY KEY);
+CREATE TABLE cert (id BIGINT PRIMARY KEY, cert_domain TEXT, cert_type TEXT, right_id BIGINT, left_id BIGINT);
+CREATE TABLE user_profile (id BIGINT PRIMARY KEY);
+CREATE TABLE interest_profile (id BIGINT PRIMARY KEY);
+INSERT INTO photo (id) VALUES (1);
+INSERT INTO cert (id, cert_domain, cert_type, right_id, left_id) VALUES (100, 'photo', 'has-photo', 1, 99);
+INSERT INTO cert (id, cert_domain, cert_type, right_id, left_id) VALUES (101, 'photo', 'has-photo', 1, 19);
+INSERT INTO user_profile (id) VALUES (19);
+INSERT INTO interest_profile (id) VALUES (20);
+SELECT photo_0.id, cert_2.id, user_profile_3.id, interest_profile_4.id FROM photo AS photo_0 LEFT JOIN cert AS cert_2 ON ((cert_2.cert_domain = 'photo' AND cert_2.cert_type = 'has-photo' AND cert_2.right_id = photo_0.id )) LEFT JOIN user_profile AS user_profile_3 ON ((user_profile_3.id = cert_2.left_id )) LEFT JOIN interest_profile AS interest_profile_4 ON ((interest_profile_4.id = cert_2.left_id )) WHERE ( user_profile_3.id = 19 OR interest_profile_4.id = 19 );
+SELECT photo_0.id, cert_2.id, user_profile_3.id, interest_profile_4.id FROM photo AS photo_0 LEFT JOIN cert AS cert_2 ON ((cert_2.cert_domain = 'photo' AND cert_2.cert_type = 'has-photo' AND cert_2.right_id = photo_0.id )) LEFT JOIN user_profile AS user_profile_3 ON ((user_profile_3.id = cert_2.left_id )) LEFT JOIN interest_profile AS interest_profile_4 ON ((interest_profile_4.id = cert_2.left_id )) WHERE cert_2.left_id = 19;

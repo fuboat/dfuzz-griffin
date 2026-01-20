@@ -1,0 +1,6 @@
+create type the_row as (mfg text, id text);
+with recursive rec(w, i) as (
+select '(pow,xyzzy)'::the_row, 3
+union
+select w, i-1 from rec where i > 0
+) select * from rec;

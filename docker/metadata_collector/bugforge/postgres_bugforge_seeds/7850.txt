@@ -1,0 +1,61 @@
+CREATE TABLE APPSTARTEVT (
+    id INT,
+    day DATE,
+    week INT,
+    appfailure TEXT,
+    appname TEXT,
+    deviceid TEXT,
+    starttime TIMESTAMP,
+    devicemakemodel INT,
+    deviceplatformtype INT,
+    deviceversion INT,
+    operator INT
+);
+CREATE TABLE DIM_deviceMakeModel (
+    DIM_ID INT,
+    DIM_NAME TEXT
+);
+CREATE TABLE DIM_devicePlatformType (
+    DIM_ID INT,
+    DIM_NAME TEXT
+);
+CREATE TABLE DIM_deviceVersion (
+    DIM_ID INT,
+    DIM_NAME TEXT
+);
+CREATE TABLE DIM_operator (
+    DIM_ID INT,
+    DIM_NAME TEXT
+);
+INSERT INTO APPSTARTEVT (id, day, week, appfailure, appname, deviceid, starttime, devicemakemodel, deviceplatformtype, deviceversion, operator) VALUES
+(1, '2023-01-01', 1, 'none', 'AppA', 'dev1', '2023-01-01 10:00:00', 101, 201, 301, 401),
+(2, '2023-01-02', 1, 'crash', 'AppB', 'dev2', '2023-01-02 11:00:00', 102, 202, 302, 402),
+(3, '2023-01-03', 1, 'none', 'AppC', 'dev3', '2023-01-03 12:00:00', NULL, 203, 303, 403),
+(4, '2023-01-04', 1, 'hang', 'AppD', 'dev4', '2023-01-04 13:00:00', 104, NULL, 304, 404);
+INSERT INTO DIM_deviceMakeModel (DIM_ID, DIM_NAME) VALUES (101, 'MakeA'), (102, 'MakeB'), (103, 'MakeC');
+INSERT INTO DIM_devicePlatformType (DIM_ID, DIM_NAME) VALUES (201, 'PlatformX'), (202, 'PlatformY');
+INSERT INTO DIM_deviceVersion (DIM_ID, DIM_NAME) VALUES (301, 'Version1'), (302, 'Version2');
+INSERT INTO DIM_operator (DIM_ID, DIM_NAME) VALUES (401, 'OperatorP'), (402, 'OperatorQ');
+SELECT
+tbl.id,
+tbl.day,
+tbl.week,
+tbl.appfailure,
+tbl.appname,
+tbl.deviceid,
+ext6.DIM_NAME,
+ext7.DIM_NAME,
+ext8.DIM_NAME,
+ext9.DIM_NAME,
+tbl.starttime
+FROM
+APPSTARTEVT tbl
+left outer join DIM_deviceMakeModel ext6 on
+(ext6.DIM_ID=tbl.devicemakemodel)
+left outer join DIM_devicePlatformType ext7 on
+(ext7.DIM_ID=tbl.deviceplatformtype)
+left outer join DIM_deviceVersion ext8 on
+(ext8.DIM_ID=tbl.deviceversion)
+left outer join DIM_operator ext9 on (ext9.DIM_ID=tbl.operator)
+ORDER BY
+tbl.id ASC;

@@ -1,0 +1,37 @@
+DROP TABLE IF EXISTS pbdedup_party_1;
+DROP TABLE IF EXISTS pbdedup_party_2;
+DROP TABLE IF EXISTS pb_person;
+DROP TABLE IF EXISTS pbdedup_person_parts;
+CREATE TABLE pbdedup_party_1 (
+    party_id INT,
+    batch_no INT
+);
+CREATE TABLE pbdedup_party_2 (
+    party_id INT,
+    batch_no INT
+);
+CREATE TABLE pb_person (
+    party_id INT,
+    name TEXT
+);
+CREATE TABLE pbdedup_person_parts (
+    party_id INT,
+    part_info TEXT
+);
+INSERT INTO pbdedup_party_1 (party_id, batch_no)
+SELECT generate_series(1, 10000), 1;
+INSERT INTO pbdedup_party_2 (party_id, batch_no)
+SELECT generate_series(5000, 15000), 1;
+INSERT INTO pb_person (party_id, name)
+SELECT generate_series(1, 20000), 'Person ' || generate_series(1, 20000);
+INSERT INTO pbdedup_person_parts (party_id, part_info)
+SELECT generate_series(1, 12000), 'Part ' || generate_series(1, 12000);
+DELETE FROM pb_person WHERE party_id % 7 = 0;
+INSERT INTO pb_person (party_id, name)
+SELECT generate_series(20001, 20000 + 20000/7), 'New Person ' || generate_series(20001, 20000 + 20000/7);
+UPDATE pb_person SET name = 'Updated Person ' || party_id WHERE party_id % 5 = 0;
+ANALYZE pbdedup_party_1;
+ANALYZE pbdedup_party_2;
+ANALYZE pb_person;
+ANALYZE pbdedup_person_parts;
+SELECT * FROM (SELECT pbdedup_party_1.party_id FROM pbdedup_party_1 WHERE pbdedup_party_1.batch_no = 1 UNION SELECT pbdedup_party_2.party_id FROM pbdedup_party_2 WHERE pbdedup_party_2.batch_no = 1) as a, pb_person LEFT OUTER JOIN pbdedup_person_parts ON pb_person.party_id = pbdedup_person_parts.party_id WHERE a.party_id = pb_person.party_id;

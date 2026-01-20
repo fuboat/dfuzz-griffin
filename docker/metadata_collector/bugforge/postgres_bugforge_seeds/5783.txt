@@ -1,0 +1,30 @@
+CREATE EXTENSION plpython3u;
+DROP TABLE IF EXISTS plpython_type;
+CREATE TABLE plpython_type
+(id integer,
+txt_fld text,
+bool_fld boolean
+);
+DROP FUNCTION IF EXISTS plpython_test() CASCADE;
+CREATE OR REPLACE FUNCTION plpython_test()
+RETURNS trigger AS
+$Body$
+TD["new"]["bool_fld"] = "f"
+return "MODIFY"
+$Body$
+LANGUAGE plpython3u;
+CREATE TRIGGER plpython_trg
+BEFORE INSERT
+ON plpython_type
+FOR EACH ROW
+EXECUTE FUNCTION plpython_test();
+INSERT INTO plpython_type (id, txt_fld) VALUES (1,'test');
+CREATE OR REPLACE FUNCTION plpython_test()
+RETURNS trigger AS
+$Body$
+TD["new"]["bool_fld"] = False
+return "MODIFY"
+$Body$
+LANGUAGE plpython3u;
+INSERT INTO plpython_type (id, txt_fld) VALUES (2,'test');
+SELECT * FROM plpython_type;

@@ -1,0 +1,8 @@
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE TABLE t (a VARCHAR(50));
+INSERT INTO t VALUES ('foo');
+INSERT INTO t VALUES ('BAR');
+CREATE INDEX test_idx ON t USING gist(lower(a) gist_trgm_ops) INCLUDE (a);
+SET enable_seqscan=off;
+SELECT lower(a) FROM t;
+SELECT 1 FROM t WHERE lower(a) LIKE '%o%';

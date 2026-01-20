@@ -1,0 +1,3 @@
+drop table if exists a cascade;
+create or replace function execute_sql(text) returns void AS $$begin execute $1; return; end; $$ language plpgsql;
+select execute_sql('create table a (i integer); insert into a(i) values(1);');

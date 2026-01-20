@@ -1,0 +1,5 @@
+CREATE TABLE planets (pid SERIAL PRIMARY KEY, people INT, employed INT, owner TEXT, name TEXT, distance INT, type TEXT, fuel INT, ore INT, ship INT, updated TIMESTAMP, tech_level INT, ship_res INT, people_res INT, fuel_res INT, ore_res INT, growth INT, colonized BOOLEAN);
+INSERT INTO planets (people, employed, owner, name, distance, type, fuel, ore, ship, updated, tech_level, ship_res, people_res, fuel_res, ore_res, growth, colonized) VALUES (100, 50, 'user1', 'Mars', 1000, 'rocky', 100, 50, 10, NOW(), 5, 5, 5, 5, 5, 10, TRUE);
+CREATE OR REPLACE FUNCTION order_building(cur_pid INT, crewCosts INT, p_order INT) RETURNS BOOLEAN LANGUAGE plpgsql AS $$ BEGIN IF (SELECT people - employed FROM planets WHERE pid=cur_pid) < crewCosts * p_order THEN RETURN FALSE; END IF; RETURN TRUE; END; $$;
+SELECT order_building(1, 10, 5);
+SELECT (SELECT people - employed FROM planets WHERE pid=1) < 10 * 5;

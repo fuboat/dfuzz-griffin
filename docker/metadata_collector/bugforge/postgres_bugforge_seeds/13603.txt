@@ -1,0 +1,9 @@
+CREATE SEQUENCE products_specifications_id_seq;
+CREATE TABLE products_product (variant_ptr_id integer NOT NULL PRIMARY KEY);
+CREATE TABLE products_specifications (id integer NOT NULL DEFAULT nextval('products_specifications_id_seq'::regclass) PRIMARY KEY, name character varying(255) NOT NULL, product_id integer);
+INSERT INTO products_specifications (id, name, product_id) VALUES (5, '200 threads', 15);
+ALTER TABLE products_specifications ADD CONSTRAINT fk_product FOREIGN KEY (product_id) REFERENCES products_product(variant_ptr_id) DEFERRABLE INITIALLY DEFERRED;
+SELECT * FROM products_specifications WHERE product_id = 15;
+SELECT * FROM products_product WHERE variant_ptr_id = 15;
+UPDATE products_specifications SET product_id = 15 WHERE id = 5;
+SELECT * FROM products_specifications WHERE product_id = 15;

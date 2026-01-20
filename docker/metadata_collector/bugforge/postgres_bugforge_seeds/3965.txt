@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS pictures;
+CREATE TABLE pictures (id serial, safe text);
+INSERT INTO pictures (safe) VALUES (repeat('a', 10000));
+INSERT INTO pictures (safe) VALUES (repeat('b', 10000));
+ALTER TABLE pictures ADD CONSTRAINT pic_unique UNIQUE (safe);
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (x text unique);
+INSERT INTO test (x) VALUES (repeat('a', 50000));
+INSERT INTO test (x) VALUES (repeat('a', 50000) || 'b');

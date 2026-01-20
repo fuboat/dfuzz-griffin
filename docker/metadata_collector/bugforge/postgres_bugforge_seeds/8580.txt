@@ -1,0 +1,13 @@
+CREATE OR REPLACE FUNCTION public.foo() RETURNS void LANGUAGE plpgsql SET search_path = pg_catalog, public, pg_temp AS $$
+BEGIN
+    CREATE TEMPORARY TABLE zoo (id INT) ON COMMIT PRESERVE ROWS;
+    DELETE FROM zoo;
+    DROP TABLE zoo;
+END;
+$$;
+COMMIT;
+BEGIN;
+SELECT public.foo();
+ABORT;
+BEGIN;
+SELECT public.foo();

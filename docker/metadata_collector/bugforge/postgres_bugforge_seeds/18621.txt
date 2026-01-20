@@ -1,0 +1,67 @@
+DROP DATABASE IF EXISTS local;
+DROP DATABASE IF EXISTS remote;
+DROP USER IF EXISTS alice;
+DROP USER IF EXISTS bob;
+DROP USER IF EXISTS local;
+DROP USER IF EXISTS remote;
+
+CREATE USER alice SUPERUSER;
+CREATE USER bob SUPERUSER;
+CREATE USER local SUPERUSER;
+CREATE USER remote SUPERUSER;
+
+CREATE DATABASE local WITH OWNER local;
+CREATE DATABASE remote WITH OWNER remote;
+
+-- The following SQL block is intended to be executed while connected to the 'remote' database.
+-- For example, using psql: \c remote remote
+CREATE TABLE public.remote (i int, t text);
+
+CREATE SCHEMA alice AUTHORIZATION alice;
+CREATE SCHEMA bob AUTHORIZATION bob;
+
+CREATE FUNCTION public.multiply(i int) RETURNS int LANGUAGE plpgsql AS $body$
+BEGIN
+RETURN i * 1;
+END;$body$;
+
+CREATE FUNCTION alice.multiply(i int) RETURNS int LANGUAGE plpgsql AS $body$
+BEGIN
+RETURN i * 2;
+END;$body$;
+
+CREATE FUNCTION bob.multiply(i int) RETURNS int LANGUAGE plpgsql AS $body$
+BEGIN
+RETURN i * 3;
+END;$body$;
+
+CREATE FUNCTION public.remote_trigger() RETURNS trigger LANGUAGE plpgsql AS $body$
+BEGIN
+IF tg_when = 'BEFORE' AND tg_op IN ('INSERT', 'UPDATE') THEN
+NEW.i = multiply(NEW.i); -- This is the unqualified call that causes the error
+NEW.t = current_user;
+END IF;
+RETURN CASE WHEN tg_op = 'DELETE' THEN OLD ELSE NEW END;
+END;$body$;
+
+CREATE TRIGGER remote_before_trigger BEFORE INSERT OR UPDATE OR DELETE ON public.remote FOR EACH ROW EXECUTE FUNCTION public.remote_trigger();
+CREATE TRIGGER remote_after_trigger AFTER INSERT OR UPDATE OR DELETE ON public.remote FOR EACH ROW EXECUTE FUNCTION public.remote_trigger();
+
+INSERT INTO public.remote (i, t) VALUES (1, 'initial_remote_data');
+
+-- The following SQL block is intended to be executed while connected to the 'local' database.
+-- For example, using psql: \c local local
+CREATE SCHEMA fdw;
+CREATE EXTENSION postgres_fdw SCHEMA fdw;
+
+CREATE SERVER remote_server FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'localhost', port '5432', dbname 'remote');
+
+CREATE USER MAPPING FOR local SERVER remote_server OPTIONS (user 'remote');
+CREATE USER MAPPING FOR alice SERVER remote_server OPTIONS (user 'alice');
+CREATE USER MAPPING FOR bob SERVER remote_server OPTIONS (user 'bob');
+
+CREATE FOREIGN TABLE public.remote (i int, t text) SERVER remote_server OPTIONS (schema_name 'public', table_name 'remote');
+
+SELECT * FROM public.remote;
+
+INSERT INTO public.remote SELECT i, 'fdw_insert' FROM generate_series(1, 10) i;

@@ -1,0 +1,15 @@
+DROP FUNCTION IF EXISTS sp_crashpg();
+CREATE FUNCTION sp_crashpg() RETURNS varchar AS '
+DECLARE
+message varchar;
+counts int4;
+BEGIN
+message := repeat(''I am going to crash!'',200);
+raise notice ''No crash: %'',message;
+message := repeat(''I am going to crash!'',201);
+raise notice ''Crash here: %'',message;
+FOR counts IN 1..3 LOOP
+END LOOP;
+RETURN ''I told you so'';
+END;'
+LANGUAGE 'plpgsql';

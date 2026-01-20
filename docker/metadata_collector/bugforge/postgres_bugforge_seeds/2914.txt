@@ -1,0 +1,22 @@
+CREATE TABLE "Messages" ("Message_ID" SERIAL PRIMARY KEY, "Message_Text" TEXT, "Message_Date" TIMESTAMP, "Message_Posted_By" VARCHAR, "Message_Posted_To" VARCHAR, "Message_Context" TEXT, "Message_Reply_To" INTEGER, "Message_Replied_Date" TIMESTAMP, "Message_Subject" TEXT, "Message_InboxReadFlag" BOOLEAN, "Message_SentReadFlag" BOOLEAN, "Message_Inbox_DeleteFlag" BOOLEAN, "Message_Sent_DeleteFlag" BOOLEAN);
+CREATE TABLE "Client" ("Client_Depository_Client_ID" VARCHAR PRIMARY KEY, "Client_First_Name" VARCHAR, "Client_Last_Name" VARCHAR);
+CREATE TABLE "Portfolio_Manager" ("PM_Registration_No" VARCHAR PRIMARY KEY, "PM_User_Name" VARCHAR, "PM_Last_Name" VARCHAR);
+INSERT INTO "Client" ("Client_Depository_Client_ID", "Client_First_Name", "Client_Last_Name") VALUES ('INC00000000', 'John', 'Doe');
+INSERT INTO "Portfolio_Manager" ("PM_Registration_No", "PM_User_Name", "PM_Last_Name") VALUES ('11111', 'Jane', 'Smith');
+INSERT INTO "Messages" ("Message_Posted_By", "Message_Posted_To", "Message_Text") VALUES ('INC00000000', '11111', 'Test message');
+CREATE OR REPLACE VIEW "vw_getAllMessages" AS SELECT "Messages"."Message_ID", "Messages"."Message_Text", "Messages"."Message_Date", ("Client"."Client_First_Name"::text || ' '::text) || "Client"."Client_Last_Name"::text AS "Sender Name", ("Portfolio_Manager"."PM_User_Name"::text || ' '::text) || "Portfolio_Manager"."PM_Last_Name"::text AS "Receiver Name", "Messages"."Message_Posted_By", "Messages"."Message_Posted_To", "Messages"."Message_Context", "Messages"."Message_Reply_To", "Messages"."Message_Replied_Date", "Messages"."Message_Subject", "Messages"."Message_InboxReadFlag", "Messages"."Message_SentReadFlag", "Messages"."Message_Inbox_DeleteFlag", "Messages"."Message_Sent_DeleteFlag" FROM "Messages" JOIN "Client" ON "Messages"."Message_Posted_By"::text = "Client"."Client_Depository_Client_ID"::text JOIN "Portfolio_Manager" ON "Messages"."Message_Posted_To"::text = "Portfolio_Manager"."PM_Registration_No"::text ORDER BY "Messages"."Message_ID" DESC;
+ALTER TABLE "vw_getAllMessages" OWNER TO postgres;
+CREATE OR REPLACE FUNCTION "Get_Inbox"(p_posted_to "varchar", p_posted_by "varchar") RETURNS SETOF "vw_getAllMessages" AS $BODY$
+DECLARE
+    v_message_inbox_type alias for p_posted_by;
+BEGIN
+    IF v_message_inbox_type = ' ' OR v_message_inbox_type IS NULL THEN
+        RETURN QUERY SELECT * FROM "vw_getAllMessages" WHERE "Message_Posted_To" = p_posted_to ORDER BY "Message_ID" DESC;
+    ELSE
+        RETURN QUERY SELECT * FROM "vw_getAllMessages" WHERE "Message_Posted_To" = p_posted_to AND "Message_Posted_By" = v_message_inbox_type ORDER BY "Message_ID" DESC;
+    END IF;
+END;
+$BODY$ LANGUAGE 'plpgsql' VOLATILE;
+ALTER FUNCTION "Get_Inbox"("varchar", "varchar") OWNER TO postgres;
+SELECT * From "Get_Inbox"('INC00000000',' ');
+SELECT * from "Get_Inbox"('INC00000000', '11111');

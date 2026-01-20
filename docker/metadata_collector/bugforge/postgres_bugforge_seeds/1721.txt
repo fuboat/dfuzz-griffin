@@ -1,0 +1,9 @@
+CREATE DATABASE test WITH OWNER = postgres ENCODING = 'UNICODE' TABLESPACE = pg_default;
+\c test
+CREATE TABLE node (title text);
+INSERT INTO node (title) VALUES ('1 中文');
+SELECT title FROM node WHERE title > '1.1 ';
+SELECT '1 ' > '1.1';
+SELECT '1.1' > '1 ';
+SELECT '1 中文' > '1.1';
+SELECT '1.1' > '1 中文';

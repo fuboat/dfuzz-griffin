@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS search_test;
+CREATE TABLE search_test (id bigserial PRIMARY KEY, name_search tsvector default NULL, name_keywords varchar(255) default NULL);
+CREATE INDEX name_search_index ON search_test USING gist(name_search);
+create trigger name_search_update before update or insert on search_test for each row execute procedure tsvector_update_trigger(name_search, 'pg_catalog.english', name_keywords);
+SELECT * from search_test where name_search @@ to_tsquery('Noe');
+INSERT INTO search_test (name_keywords) VALUES ('Noe Valley');
+SELECT * from search_test where name_search @@ to_tsquery('Noe');
+DELETE from search_test where id = 1;
+INSERT INTO search_test (name_keywords) VALUES ('Noe Valley');
+SELECT * from search_test where name_search @@ to_tsquery('Noe');
+SELECT * from search_test where name_search @@ to_tsquery('Noe');

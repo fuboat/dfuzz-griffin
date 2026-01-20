@@ -1,0 +1,58 @@
+DROP TABLE IF EXISTS customer1;
+DROP TABLE IF EXISTS district1;
+DROP TABLE IF EXISTS history1;
+DROP TABLE IF EXISTS item1;
+DROP TABLE IF EXISTS new_orders1;
+DROP TABLE IF EXISTS order_line1;
+DROP TABLE IF EXISTS orders1;
+DROP TABLE IF EXISTS stock1;
+DROP TABLE IF EXISTS warehouse1;
+
+CREATE TABLE customer1 (id INT);
+CREATE TABLE district1 (id INT);
+CREATE TABLE history1 (id INT);
+CREATE TABLE item1 (id INT);
+CREATE TABLE new_orders1 (id INT);
+CREATE TABLE order_line1 (ol_w_id INT, ol_d_id INT, ol_o_id INT, ol_i_id INT);
+CREATE TABLE orders1 (id INT);
+CREATE TABLE stock1 (s_w_id INT, s_i_id INT, s_quantity INT);
+CREATE TABLE warehouse1 (id INT);
+
+INSERT INTO order_line1 (ol_w_id, ol_d_id, ol_o_id, ol_i_id) VALUES
+(82, 1, 3475, 100),
+(82, 1, 3476, 101),
+(82, 1, 3477, 102),
+(82, 1, 3490, 100),
+(82, 1, 3491, 101),
+(82, 1, 3492, 103),
+(82, 1, 3493, 104),
+(82, 1, 3494, 105);
+
+INSERT INTO stock1 (s_w_id, s_i_id, s_quantity) VALUES
+(82, 100, 5),
+(82, 101, 10),
+(82, 102, 15),
+(82, 103, 16),
+(82, 104, 1),
+(82, 105, 12),
+(82, 106, 20);
+
+ALTER TABLE customer1 SET (parallel_workers = 52);
+ALTER TABLE district1 SET (parallel_workers = 52);
+ALTER TABLE history1 SET (parallel_workers = 52);
+ALTER TABLE item1 SET (parallel_workers = 52);
+ALTER TABLE new_orders1 SET (parallel_workers = 52);
+ALTER TABLE order_line1 SET (parallel_workers = 52);
+ALTER TABLE orders1 SET (parallel_workers = 52);
+ALTER TABLE stock1 SET (parallel_workers = 52);
+ALTER TABLE warehouse1 SET (parallel_workers = 52);
+
+SELECT COUNT(DISTINCT (s_i_id))
+FROM order_line1, stock1
+WHERE ol_w_id = 82
+AND ol_d_id = 1
+AND ol_o_id < 3495
+AND ol_o_id >= 3475
+AND s_w_id= 82
+AND s_i_id=ol_i_id
+AND s_quantity < 17;

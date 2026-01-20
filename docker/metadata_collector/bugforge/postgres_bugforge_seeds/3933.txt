@@ -1,0 +1,21 @@
+CREATE TABLE AA (
+id_a integer,
+content_a char(20),
+PRIMARY KEY (id_a)
+);
+CREATE TABLE BB (
+id_b integer,
+id_a1 integer NOT NULL,
+id_a2 integer NOT NULL,
+id_a3 integer NOT NULL,
+content_b character(20),
+PRIMARY KEY (id_b),
+FOREIGN KEY (id_a1) REFERENCES AA(id_a) ON UPDATE CASCADE,
+FOREIGN KEY (id_a2) REFERENCES AA(id_a) ON UPDATE CASCADE,
+FOREIGN KEY (id_a3) REFERENCES AA(id_a) ON UPDATE CASCADE
+);
+INSERT INTO AA(id_a, content_a)
+VALUES (100, 'xyz');
+INSERT INTO BB(id_b, id_a1, id_a2, id_a3, content_b)
+VALUES (333, 100, 100, 100, 'abc');
+UPDATE AA SET id_a=222 WHERE id_a=100;

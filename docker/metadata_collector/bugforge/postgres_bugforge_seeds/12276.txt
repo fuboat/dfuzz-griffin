@@ -1,0 +1,77 @@
+SELECT version();
+CREATE TABLE orders
+(
+order_id integer NOT NULL,
+name text NOT NULL,
+CONSTRAINT orders_pk PRIMARY KEY (order_id)
+);
+CREATE TABLE order_lines
+(
+order_lines_id integer NOT NULL,
+order_id integer NOT NULL,
+value text NOT NULL,
+CONSTRAINT order_lines_pk PRIMARY KEY (order_lines_id),
+CONSTRAINT orders_fk FOREIGN KEY (order_id)
+REFERENCES orders (order_id) MATCH SIMPLE
+ON UPDATE CASCADE ON DELETE NO ACTION
+);
+CREATE TABLE users
+(
+user_id integer NOT NULL,
+order_id integer NOT NULL,
+foo text NOT NULL,
+bar text NOT NULL,
+CONSTRAINT users_pk PRIMARY KEY (user_id),
+CONSTRAINT order_fk FOREIGN KEY (order_id)
+REFERENCES orders (order_id) MATCH SIMPLE
+ON UPDATE CASCADE ON DELETE NO ACTION
+);
+INSERT INTO orders VALUES (100000, 'a');
+INSERT INTO orders VALUES (100001, 'b');
+INSERT INTO orders VALUES (100002, 'c');
+INSERT INTO order_lines VALUES (1, 100000, 'foo');
+INSERT INTO order_lines VALUES (2, 100000, 'bar');
+INSERT INTO order_lines VALUES (3, 100000, 'baz');
+INSERT INTO order_lines VALUES (4, 100001, 'foo');
+INSERT INTO order_lines VALUES (5, 100001, 'bar');
+INSERT INTO order_lines VALUES (6, 100001, 'baz');
+INSERT INTO order_lines VALUES (7, 100002, 'foo');
+INSERT INTO order_lines VALUES (8, 100002, 'bar');
+INSERT INTO order_lines VALUES (9, 100002, 'baz');
+INSERT INTO users VALUES (1, 100000, 'x', 'y');
+INSERT INTO users VALUES (2, 100000, 'x', 'y');
+INSERT INTO users VALUES (3, 100001, 'x', 'y');
+INSERT INTO users VALUES (4, 100001, 'x', 'y');
+INSERT INTO users VALUES (5, 100002, 'x', 'y');
+INSERT INTO users VALUES (6, 100002, 'x', 'y');
+DELETE
+FROM    order_lines
+WHERE   value = 'foo'
+AND     order_id IN (
+SELECT  order_id
+FROM    users
+WHERE   user_id = 1
+);
+SELECT 	*
+FROM 	order_lines
+WHERE 	value = 'foo';
+ALTER TABLE users RENAME COLUMN order_id TO order_id_bak;
+SELECT 	*
+FROM    order_lines
+WHERE   value = 'bar'
+AND     order_id IN (
+SELECT  order_id
+FROM    users
+WHERE   user_id = 1
+);
+DELETE
+FROM    order_lines
+WHERE   value = 'bar'
+AND     order_id IN (
+SELECT  order_id
+FROM    users
+WHERE   user_id = 1
+);
+SELECT 	*
+FROM 	order_lines
+WHERE 	value = 'bar';

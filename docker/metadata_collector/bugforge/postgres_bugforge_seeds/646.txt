@@ -1,0 +1,81 @@
+DROP INDEX IF EXISTS "i13gdinformesm_vol";
+DROP INDEX IF EXISTS "i9gdinformesm_atributo";
+DROP INDEX IF EXISTS "i12gdinformesm_codserv";
+DROP INDEX IF EXISTS "i11gdinformesm_glosario";
+DROP INDEX IF EXISTS "i10gdinformesm_uf";
+DROP INDEX IF EXISTS "i4informesm";
+DROP INDEX IF EXISTS "i3informesm";
+DROP INDEX IF EXISTS "i2informesm";
+DROP INDEX IF EXISTS "gdinformesm_codiinfo_key";
+DROP INDEX IF EXISTS "i6informesm";
+DROP INDEX IF EXISTS "i8informesm";
+DROP INDEX IF EXISTS "i7informesm";
+DROP INDEX IF EXISTS "i5informesm";
+DROP TABLE IF EXISTS "gdinformesm";
+DROP SEQUENCE IF EXISTS gdinformesm_codiinfo_seq;
+DROP VIEW IF EXISTS "gdinformes";
+
+DROP TABLE IF EXISTS gdmedicos;
+DROP TABLE IF EXISTS gdgrupmed;
+
+CREATE TABLE gdmedicos (
+    codmedico integer PRIMARY KEY,
+    clave text
+);
+
+CREATE TABLE gdgrupmed (
+    codgrupo integer,
+    codmed integer
+);
+
+INSERT INTO gdmedicos (codmedico, clave) VALUES (1, 'postgres');
+INSERT INTO gdgrupmed (codgrupo, codmed) VALUES (100, 1);
+
+
+CREATE SEQUENCE gdinformesm_codiinfo_seq;
+CREATE TABLE "gdinformesm" (
+"codiinfo" integer DEFAULT nextval('gdinformesm_codiinfo_seq'::text) NOT NULL,
+"fichero" character varying(50),
+"vol" character(4),
+"descripcion" character varying(30),
+"fecha" date,
+"hora" time DEFAULT 'now',
+"codserv" integer,
+"codmedico" integer,
+"tipo" integer,
+"validado" character(1) DEFAULT 'N' NOT NULL,
+"carpeta" integer,
+"glosario" integer,
+"uf" integer,
+"paciente" integer NOT NULL,
+"atributo" integer,
+"grupo" integer NOT NULL,
+"pgrupo" character(1) DEFAULT '-' NOT NULL,
+"potros" character(1) DEFAULT '-' NOT NULL,
+CONSTRAINT "gdinformesm_potros" CHECK ((((potros = 'r'::bpchar) OR (potros = 'w'::bpchar)) OR (potros = '-'::bpchar))),
+CONSTRAINT "gdinformesm_validado" CHECK ((((validado = 'S'::bpchar) OR (validado = 'N'::bpchar)) OR (validado = 'B'::bpchar))),
+CONSTRAINT "gdinformesm_pgrupo" CHECK ((((pgrupo = 'r'::bpchar) OR (pgrupo = 'w'::bpchar)) OR (pgrupo = '-'::bpchar)))
+);
+REVOKE ALL on "gdinformesm" from PUBLIC;
+GRANT ALL on "gdinformesm" to "postgres";
+CREATE INDEX "i5informesm" on "gdinformesm" using btree ( "paciente" "int4_ops" );
+CREATE INDEX "i7informesm" on "gdinformesm" using btree ( "grupo" "int4_ops", "pgrupo" "bpchar_ops" );
+CREATE INDEX "i8informesm" on "gdinformesm" using btree ( "potros" "bpchar_ops" );
+CREATE INDEX "i6informesm" on "gdinformesm" using btree ( "codmedico" "int4_ops" );
+CREATE UNIQUE INDEX "gdinformesm_codiinfo_key" on "gdinformesm" using btree ( "codiinfo" "int4_ops" );
+CREATE INDEX "i2informesm" on "gdinformesm" using btree ( "fichero" "varchar_ops" );
+CREATE INDEX "i3informesm" on "gdinformesm" using btree ( "descripcion" "varchar_ops" );
+CREATE INDEX "i4informesm" on "gdinformesm" using btree ( "carpeta" "int4_ops" );
+CREATE INDEX "i10gdinformesm_uf" on "gdinformesm" using btree ( "uf" "int4_ops" );
+CREATE INDEX "i11gdinformesm_glosario" on "gdinformesm" using btree ( "glosario" "int4_ops" );
+CREATE INDEX "i12gdinformesm_codserv" on "gdinformesm" using btree ( "codserv" "int4_ops" );
+CREATE INDEX "i9gdinformesm_atributo" on "gdinformesm" using btree ( "atributo" "int4_ops" );
+CREATE INDEX "i13gdinformesm_vol" on "gdinformesm" using btree ( "vol" "bpchar_ops" );
+
+REVOKE ALL on "gdinformes" from PUBLIC;
+GRANT ALL on "gdinformes" to PUBLIC;
+GRANT ALL on "gdinformes" to "postgres";
+CREATE VIEW "gdinformes" as SELECT gdinformesm.codiinfo, gdinformesm.fichero, gdinformesm.vol, gdinformesm.descripcion, gdinformesm.fecha, gdinformesm.hora, gdinformesm.codserv, gdinformesm.codmedico, gdinformesm.tipo, gdinformesm.validado, gdinformesm.carpeta, gdinformesm.glosario, gdinformesm.uf, gdinformesm.paciente, gdinformesm.atributo, gdinformesm.grupo, gdinformesm.pgrupo, gdinformesm.potros FROM gdinformesm WHERE (((gdinformesm.codmedico = (SELECT gdmedicos.codmedico FROM gdmedicos WHERE (gdmedicos.clave = text(getpgusername())))) OR (((gdinformesm.pgrupo = 'r'::bpchar) OR (gdinformesm.pgrupo = 'w'::bpchar)) AND (gdinformesm.grupo = ANY (SELECT gdgrupmed.codgrupo FROM gdgrupmed WHERE (gdgrupmed.codmed = (SELECT gdmedicos.codmedico FROM gdmedicos WHERE (gdmedicos.clave = text(getpgusername())))))))) OR ((gdinformesm.potros = 'r'::bpchar) OR (gdinformesm.potros = 'w'::bpchar)));
+CREATE RULE gdinformes_update AS ON UPDATE TO gdinformes DO INSTEAD UPDATE gdinformesm SET fichero = new.fichero, vol = new.vol, descripcion = new.descripcion, fecha = new.fecha, hora = new.hora, codserv = new.codserv, codmedico = new.codmedico, tipo = new.tipo, validado = new.validado, carpeta = new.carpeta, glosario = new.glosario, uf = new.uf, paciente = new.paciente, atributo = new.atributo, grupo = new.grupo, pgrupo = new.pgrupo, potros = new.potros WHERE ((gdinformesm.codiinfo = new.codiinfo) AND (((old.codmedico = (SELECT gdmedicos.codmedico FROM gdmedicos WHERE (gdmedicos.clave = text(getpgusername())))) OR ((old.pgrupo = 'w'::bpchar) AND (old.grupo = ANY (SELECT gdgrupmed.codgrupo FROM gdgrupmed WHERE (gdgrupmed.codmed = (SELECT gdmedicos.codmedico FROM gdmedicos WHERE (gdmedicos.clave = text(getpgusername())))))))) OR (old.potros = 'w'::bpchar)));
+CREATE RULE gdinformes_delete AS ON DELETE TO gdinformes DO INSTEAD DELETE FROM gdinformesm WHERE ((gdinformesm.codiinfo = old.codiinfo) AND (((old.codmedico = (SELECT gdmedicos.codmedico FROM gdmedicos WHERE (gdmedicos.clave = text(getpgusername())))) OR ((old.pgrupo = 'w'::bpchar) AND (old.grupo = ANY (SELECT gdgrupmed.codgrupo FROM gdgrupmed WHERE (gdgrupmed.codmed = (SELECT gdmedicos.codmedico FROM gdmedicos WHERE (gdmedicos.clave = text(getpgusername())))))))) OR (old.potros = 'w'::bpchar)));
+CREATE RULE gdinformes_insert AS ON INSERT TO gdinformes DO INSTEAD INSERT INTO gdinformesm (codiinfo, fichero, vol, descripcion, fecha, hora, codserv, codmedico, tipo, validado, carpeta, glosario, uf, paciente, atributo, grupo, pgrupo, potros) VALUES (nextval('gdinformesm_codiinfo_seq'::text), new.fichero, new.vol, new.descripcion, new.fecha, new.hora, new.codserv, new.codmedico, new.tipo, new.validado, new.carpeta, new.glosario, new.uf, new.paciente, new.atributo, new.grupo, new.pgrupo, new.potros);

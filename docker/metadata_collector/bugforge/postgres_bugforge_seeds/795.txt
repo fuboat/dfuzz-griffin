@@ -1,0 +1,7 @@
+CREATE TABLE test1 ( test1_id INTEGER , PRIMARY KEY (test1_id) );
+CREATE TABLE test2 ( test2_id INTEGER , test1_id INTEGER , PRIMARY KEY (test1_id) );
+insert into test1 values (1);
+insert into test1 values (2);
+insert into test2 values (1,1);
+select * from test1, test2 where test1.test1_id = test2.test2_id;
+select * from test1 left join test2 on (test1.test1_id = test2.test1_id) where test1.test1_id = test2.test1_id;

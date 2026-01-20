@@ -1,0 +1,5 @@
+CREATE EXTENSION plpython;
+CREATE TABLE items (field1 character varying(300), field2 varchar(16));
+CREATE FUNCTION test_func () RETURNS "trigger" AS '# Set field1 LONGER than 16 chars TD[''new''][''field1''] = ''aabaaaaaaaaaaaaaaa'' return ''MODIFY'' ' LANGUAGE plpython;
+CREATE TRIGGER test_trig BEFORE INSERT ON items FOR EACH ROW EXECUTE PROCEDURE test_func ();
+insert into items ( field2 ) values ( '' );

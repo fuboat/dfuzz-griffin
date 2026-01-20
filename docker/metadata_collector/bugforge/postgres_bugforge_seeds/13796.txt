@@ -1,0 +1,4 @@
+create type complex as (a1 int, a2 numeric, a3 text, a4 int, a5 int);
+create or replace function foo(arg complex) returns complex as $$ begin return ( select arg ); end; $$ language plpgsql;
+alter type complex drop attribute a4;
+select foo(row(1, 1.1, 'one', 111));

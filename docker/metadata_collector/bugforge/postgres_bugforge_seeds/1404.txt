@@ -1,0 +1,14 @@
+CREATE TABLE test(
+testfield VARCHAR(5)
+);
+CREATE OR REPLACE FUNCTION chtest()
+RETURNS text AS
+$$
+DECLARE
+BEGIN
+RETURN 'abcde';
+END;
+$$
+LANGUAGE 'plpgsql' VOLATILE;
+ALTER TABLE test ALTER COLUMN testfield
+SET DEFAULT chtest();

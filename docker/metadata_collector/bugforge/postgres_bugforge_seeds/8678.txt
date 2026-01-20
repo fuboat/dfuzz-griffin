@@ -1,0 +1,13 @@
+CREATE OR REPLACE FUNCTION _test1(OUT val1 float, OUT val2 float) AS
+$BODY$
+DECLARE
+    _val float;
+BEGIN
+    _val := random();
+    val1 := _val;
+    val2 := _val;
+END;
+$BODY$
+LANGUAGE plpgsql VOLATILE;
+SELECT * FROM _test1();
+SELECT (_test1()).*;

@@ -1,0 +1,58 @@
+create table base_table (
+id bigint primary key,
+dt timestamptz not null,
+data text
+);
+create view base_table_v as select * from base_table;
+create or replace function partition_router()
+returns trigger language plpgsql security definer as
+$function$
+declare
+v_partition_min_dt timestamptz;
+v_partition_max_dt timestamptz;
+v_partition_name text;
+v_row base_table;
+begin
+if tg_op = 'UPDATE' then
+raise exception 'update operation is not supported';
+end if;
+v_partition_min_dt := date_trunc('day', new.dt);
+v_partition_max_dt := date_trunc('day', new.dt + interval '1 day');
+v_partition_name := format('partition_table_%s',
+to_char(v_partition_min_dt, 'YYYY_MM_DD'));
+loop
+begin
+execute format($$
+insert into %I (id, dt, data)
+values ($1, $2, $3) on conflict do nothing
+returning id, dt, data
+$$, v_partition_name)
+using new.id, new.dt, new.data
+into v_row.id, v_row.dt, v_row.data;
+exit;
+exception when undefined_table then
+execute format($$
+create table if not exists %I (
+id   bigint primary key,
+dt   timestamptz null,
+data text not null
+check ('%s'::timestamptz <= dt and dt <
+'%s'::timestamptz)
+) inherits (base_table);
+$$, v_partition_name, v_partition_min_dt, v_partition_max_dt);
+end;
+end loop;
+return case when v_row.id is not null then v_row else null end;
+end;
+$function$;
+create trigger partition_router_trg
+instead of insert or update on base_table_v
+for each row execute procedure partition_router();
+-- To reproduce the error, the following statements must be run concurrently in separate sessions:
+-- Session 1 (T1):
+BEGIN;
+insert into base_table_v (id, dt, data) values (1, now(), 'Hello');
+COMMIT;
+-- Session 2 (T2):
+BEGIN;
+insert into base_table_v (id, dt, data) values (2, now(), 'World');

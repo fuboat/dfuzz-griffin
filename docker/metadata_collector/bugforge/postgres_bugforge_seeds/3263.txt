@@ -1,0 +1,54 @@
+DROP TABLE IF EXISTS onay_durum;
+DROP TABLE IF EXISTS onay;
+DROP TABLE IF EXISTS dokuman;
+
+CREATE TABLE onay (
+    seri_no INT PRIMARY KEY,
+    ad VARCHAR(255),
+    kull_ref VARCHAR(255),
+    sorumlu VARCHAR(255),
+    dokuman_id INT,
+    p_id VARCHAR(255)
+);
+
+CREATE TABLE dokuman (
+    seri_no INT PRIMARY KEY,
+    durum INT
+);
+
+CREATE TABLE onay_durum (
+    seri_no INT,
+    p_id VARCHAR(255),
+    durum INT
+);
+
+INSERT INTO onay (seri_no, ad, kull_ref, sorumlu, dokuman_id, p_id) VALUES (1, 'Test Dokuman A', 'user_a', 'manager_x', 101, 'yonetici');
+INSERT INTO onay (seri_no, ad, kull_ref, sorumlu, dokuman_id, p_id) VALUES (2, 'Test Dokuman B', 'user_b', 'manager_y', 102, 'editor');
+INSERT INTO onay (seri_no, ad, kull_ref, sorumlu, dokuman_id, p_id) VALUES (3, 'Test Dokuman C', 'user_c', 'manager_x', 103, 'yonetici');
+
+INSERT INTO dokuman (seri_no, durum) VALUES (101, 1);
+INSERT INTO dokuman (seri_no, durum) VALUES (102, 2);
+INSERT INTO dokuman (seri_no, durum) VALUES (103, 6);
+INSERT INTO dokuman (seri_no, durum) VALUES (104, 5);
+
+INSERT INTO onay_durum (seri_no, p_id, durum) VALUES (1, 'yonetici', 0);
+INSERT INTO onay_durum (seri_no, p_id, durum) VALUES (2, 'editor', 1);
+INSERT INTO onay_durum (seri_no, p_id, durum) VALUES (3, 'yonetici', 0);
+
+SELECT
+    onay.seri_no,
+    onay.ad AS baslik,
+    onay.kull_ref AS Kullanc_Referansi,
+    onay.sorumlu
+FROM
+    onay,
+    dokuman,
+    onay_durum
+WHERE
+    onay.p_id = 'yonetici'
+    AND onay.dokuman_id = dokuman.seri_no
+    AND onay_durum.seri_no = onay.seri_no
+    AND onay_durum.p_id = 'yonetici'
+    AND (dokuman.durum = 1 OR dokuman.durum = 2 OR dokuman.durum = 6 OR dokuman.durum = 7)
+    AND onay_durum.durum = 0
+    AND onay.seri_no > 0;

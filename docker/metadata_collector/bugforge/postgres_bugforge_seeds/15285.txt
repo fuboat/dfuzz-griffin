@@ -1,0 +1,11 @@
+CREATE COLLATION digitslast (provider = icu, locale = 'en@colReorder=latn-digit');
+CREATE TABLE t (b CHAR(4) NOT NULL COLLATE digitslast);
+insert into t select '0000' from generate_series (0, 1000) as f(x);
+insert into t select '0001' from generate_series (0, 1000) as f(x);
+insert into t select 'ABCD' from generate_series (0, 1000) as f(x);
+create index i on t(b);
+select * from t where b = '0000';
+explain analyze select * from t where b = '0000';
+drop index i;
+select * from t where b = '0000';
+select version();

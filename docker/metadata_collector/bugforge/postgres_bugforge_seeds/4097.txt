@@ -1,0 +1,33 @@
+CREATE TABLE "Zoekenclientbooster_data" (
+    iid INTEGER PRIMARY KEY,
+    data TEXT,
+    locked BOOLEAN
+);
+
+CREATE TABLE "Zoekenclientbooster_keys" (
+    id SERIAL PRIMARY KEY,
+    iid INTEGER,
+    name TEXT,
+    value_index TEXT
+);
+
+INSERT INTO "Zoekenclientbooster_data" (iid, data, locked) VALUES
+(1, '{"key": "value1"}', FALSE),
+(2, '{"key": "value2"}', TRUE),
+(3, '{"key": "value3"}', FALSE);
+
+INSERT INTO "Zoekenclientbooster_keys" (iid, name, value_index) VALUES
+(1, 'burgerservicenummer', '111111111'),
+(1, 'einddatum', '/2008|s04|s07/'),
+(1, 'medewerkeriid', '//'),
+(1, 'naam', '/jansen_a/'),
+(2, 'burgerservicenummer', '222222222'),
+(2, 'einddatum', '/2009|s01|s01/'),
+(2, 'medewerkeriid', '//'),
+(2, 'naam', '/jansen_b/'),
+(3, 'burgerservicenummer', '333333333'),
+(3, 'einddatum', '/2007|s12|s31/'),
+(3, 'medewerkeriid', '//'),
+(3, 'naam', '/pietersen/');
+
+SELECT "Zoekenclientbooster_data".data, "Zoekenclientbooster_data".iid, "Zoekenclientbooster_data".locked FROM "Zoekenclientbooster_data" inner join "Zoekenclientbooster_keys" as sortkeys on sortkeys.iid = "Zoekenclientbooster_data".iid and sortkeys.name='burgerservicenummer' inner join "Zoekenclientbooster_keys" as "searchkeyseinddatum" on sortkeys.iid = "searchkeyseinddatum".iid and "searchkeyseinddatum".name = 'einddatum' AND ("searchkeyseinddatum".value_index >= '/2008|s04|s07/') inner join "Zoekenclientbooster_keys" as "searchkeysmedewerkeriid" on sortkeys.iid = "searchkeysmedewerkeriid".iid and "searchkeysmedewerkeriid".name = 'medewerkeriid' AND ("searchkeysmedewerkeriid".value_index = '//') inner join "Zoekenclientbooster_keys" as "searchkeysnaam" on sortkeys.iid = "searchkeysnaam".iid and "searchkeysnaam".name = 'naam' AND ("searchkeysnaam".value_index LIKE '/jansen%/') WHERE sortkeys.name='burgerservicenummer' order by sortkeys.value_index ASC LIMIT 9 OFFSET 0;

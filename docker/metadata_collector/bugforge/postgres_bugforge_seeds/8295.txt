@@ -1,0 +1,8 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE SCHEMA IF NOT EXISTS root;
+CREATE TABLE root.sysuser (
+    user_id INT PRIMARY KEY,
+    user_login_pwd TEXT
+);
+INSERT INTO root.sysuser (user_id, user_login_pwd) VALUES (115, crypt('initial_password_for_poc', gen_salt('bf')));
+SELECT count(*) ct FROM root.sysuser WHERE user_id = 115 AND (user_login_pwd = crypt('testpass'::character varying, user_login_pwd)) = true;

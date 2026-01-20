@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (id BIGSERIAL NOT NULL PRIMARY KEY, value INT);
+CREATE UNIQUE INDEX ix_test ON test (value, (2));
+INSERT INTO test (value) VALUES (1);
+INSERT INTO test (value) VALUES (1) ON CONFLICT (value, (2)) DO NOTHING;
+INSERT INTO test (value) VALUES (1) ON CONFLICT (value, (2)) DO NOTHING;
+
+DROP FUNCTION IF EXISTS fn_test(INT);
+CREATE FUNCTION fn_test(n INT) RETURNS VOID AS $$
+    INSERT INTO test (value) VALUES (1) ON CONFLICT (value, (n)) DO NOTHING;
+$$ LANGUAGE 'sql';
+
+SELECT * FROM fn_test(2);

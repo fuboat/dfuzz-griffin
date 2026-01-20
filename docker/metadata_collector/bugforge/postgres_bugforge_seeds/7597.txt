@@ -1,0 +1,18 @@
+CREATE TABLE reference (
+    refid INT,
+    username TEXT
+);
+
+CREATE TABLE loguser (
+    refid INT,
+    ip TEXT,
+    manager TEXT
+);
+
+INSERT INTO reference (refid, username) VALUES (1, 'user1');
+INSERT INTO reference (refid, username) VALUES (2, 'user2');
+
+INSERT INTO loguser (refid, ip, manager) VALUES (1, '127.0.0.1', 'manager1');
+INSERT INTO loguser (refid, ip, manager) VALUES (3, '192.168.1.1', 'manager2');
+
+select 1 from reference where username = 'user1' and (refid, '127.0.0.1', 'manager1') not in (select refid, ip, manager from loguser);

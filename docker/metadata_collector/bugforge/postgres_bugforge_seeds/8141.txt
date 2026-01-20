@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS check_test;
+CREATE TABLE check_test ( id integer NOT NULL, col integer, CONSTRAINT unique_with_null_check1 CHECK (col >= 1 AND id < 20) );
+INSERT INTO check_test (id, col) VALUES (1, NULL);
+DO $$
+BEGIN
+    INSERT INTO check_test (id, col) VALUES (21, NULL);
+EXCEPTION
+    WHEN check_violation THEN
+        -- This block catches the expected check constraint violation,
+        -- allowing the script to continue execution without halting.
+END $$;

@@ -1,0 +1,34 @@
+DROP TABLE IF EXISTS position;
+
+CREATE TABLE position (
+    ID SERIAL PRIMARY KEY,
+    POSITION_STATE_ID INT,
+    TARGET_ID INT,
+    TIME TIMESTAMP
+);
+
+CREATE INDEX idx_position_state_target_time ON position (POSITION_STATE_ID, TARGET_ID, TIME);
+CREATE INDEX idx_position_time ON position (TIME);
+
+INSERT INTO position (POSITION_STATE_ID, TARGET_ID, TIME)
+SELECT
+    (random() * 5)::int + 1,
+    (random() * 100)::int + 1,
+    '2009-10-01 00:00:00'::timestamp + (random() * 60 * 24 * 30 * '1 second'::interval)
+FROM generate_series(1, 10000);
+
+INSERT INTO position (POSITION_STATE_ID, TARGET_ID, TIME) VALUES
+(2, 63, '2009-10-30 13:43:30'),
+(2, 63, '2009-10-30 13:43:32'),
+(2, 63, '2009-10-30 13:43:35'),
+(2, 63, '2009-11-01 00:00:00'),
+(2, 63, '2009-10-29 10:00:00');
+
+ANALYZE position;
+
+PREPARE testplan_literal (int, int) AS SELECT * FROM position WHERE position.POSITION_STATE_ID=$1 AND position.TARGET_ID=$2 AND position.TIME>='2009-10-30 13:43:32' ORDER BY position.ID DESC;
+EXPLAIN ANALYZE EXECUTE testplan_literal(2,63);
+PREPARE testplan_param (int, int, timestamp) AS SELECT * FROM position WHERE position.POSITION_STATE_ID=$1 AND position.TARGET_ID=$2 AND position.TIME>=$3 ORDER BY position.ID DESC;
+EXPLAIN ANALYZE EXECUTE testplan_param(2,63,'2009-10-30 13:43:32');
+DEALLOCATE PREPARE testplan_literal;
+DEALLOCATE PREPARE testplan_param;

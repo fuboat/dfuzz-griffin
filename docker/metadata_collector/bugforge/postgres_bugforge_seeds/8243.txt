@@ -1,0 +1,5 @@
+CREATE TABLE properties (value text);
+INSERT INTO properties (value) VALUES ('apple'), ('banana'), ('Apple'), ('orange');
+SELECT distinct(value) FROM properties ORDER BY value collate "C";
+SELECT distinct(value) AS foo FROM properties ORDER BY foo collate "C";
+SELECT distinct(value) collate "C" FROM properties ORDER BY 1;

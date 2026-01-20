@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS svg_data;
+CREATE TABLE svg_data (id SERIAL PRIMARY KEY, content TEXT);
+INSERT INTO svg_data (content) VALUES (repeat('a', 10000));
+ALTER TABLE svg_data ADD CONSTRAINT unique_content UNIQUE (content);

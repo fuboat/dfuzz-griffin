@@ -1,0 +1,10 @@
+CREATE ROLE admin;
+CREATE ROLE root;
+CREATE ROLE reader;
+CREATE ROLE users;
+SELECT groname, grosysid, grolist AS "Users in group" FROM pg_group;
+SELECT usename, usesysid, usecreatedb AS "create db", usesuper AS "root" FROM pg_user;
+DROP GROUP admin;
+DROP GROUP root;
+DROP GROUP reader;
+DROP GROUP users;

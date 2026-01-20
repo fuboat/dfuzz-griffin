@@ -1,0 +1,13 @@
+CREATE DATABASE test;
+\c test
+CREATE TYPE public.test_type;
+CREATE OR REPLACE FUNCTION public.test_type_in(cstring) RETURNS public.test_type LANGUAGE internal IMMUTABLE PARALLEL SAFE STRICT AS $function$int8in$function$;
+CREATE OR REPLACE FUNCTION public.test_type_out(public.test_type) RETURNS cstring LANGUAGE internal IMMUTABLE PARALLEL SAFE STRICT AS $function$int8out$function$;
+CREATE TYPE public.test_type(INPUT=test_type_in, OUTPUT=test_type_out, LIKE=bigint);
+CREATE CAST (bigint AS public.test_type) WITHOUT FUNCTION AS IMPLICIT;
+CREATE CAST (public.test_type AS bigint) WITHOUT FUNCTION AS IMPLICIT;
+CREATE OR REPLACE FUNCTION public.test_type_int_to_test_type(int) RETURNS public.test_type LANGUAGE SQL IMMUTABLE PARALLEL SAFE STRICT AS $function$ SELECT $1::bigint::test_type; $function$;
+CREATE CAST (int AS public.test_type) WITH FUNCTION public.test_type_int_to_test_type(int) AS IMPLICIT;
+CREATE FUNCTION f(data jsonb) RETURNS test_type[] AS $$ SELECT array_agg((e->>'item')::test_type) FROM jsonb_array_elements(data->'test') AS e $$ LANGUAGE SQL IMMUTABLE;
+CREATE TABLE test(data jsonb, numbers public.test_type[] GENERATED ALWAYS AS (f(data)) STORED);
+INSERT INTO test(data) VALUES ('{"test": [{"item": "1"}, {"item": "2"}, {"item": "3"}]}');

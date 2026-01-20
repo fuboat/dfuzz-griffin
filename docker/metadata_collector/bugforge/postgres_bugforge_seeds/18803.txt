@@ -1,0 +1,31 @@
+BEGIN;
+CREATE TABLE Users();
+CREATE TABLE Orders(MessageID text);
+CREATE TABLE Transfers (TransferID bigint);
+COMMIT;
+DO $$
+BEGIN
+EXECUTE $SQL$
+SELECT
+CASE WHEN $1 < 1
+THEN 1
+ELSE sum(1) OVER ()
+END AS Total,
+MessageID
+FROM (
+SELECT
+coalesce(
+ECR.MessageID,
+Orders.MessageID
+) AS MessageID
+FROM Orders
+LEFT JOIN LATERAL (
+SELECT
+Transfers.TransferID || Orders.MessageID AS MessageID
+FROM Transfers
+) ECR ON TRUE
+) Txn
+$SQL$
+USING 1;
+END
+$$;

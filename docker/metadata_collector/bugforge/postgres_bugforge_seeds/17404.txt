@@ -1,0 +1,4 @@
+create TABLE my_table (my_text TEXT);
+create VIEW my_view AS SELECT my_text COLLATE "C" FROM my_table;
+create OR REPLACE view my_view AS SELECT my_text COLLATE "C" FROM my_table;
+select table_schema, table_name, column_name, collation_name from information_schema.columns where collation_name is not null and table_name='my_view';

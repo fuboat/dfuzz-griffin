@@ -1,0 +1,3 @@
+CREATE TABLE base (id serial NOT NULL, name character varying(127) NOT NULL, nickname character varying(127) NOT NULL, email_address character varying(512) NOT NULL, useless_but_required_field text NOT NULL, CONSTRAINT base_pkey PRIMARY KEY (id)) WITH (OIDS=FALSE);
+CREATE TABLE inherited (CONSTRAINT inherited_pkey PRIMARY KEY (id)) INHERITS (base) WITH (OIDS=FALSE);
+ALTER TABLE inherited ALTER COLUMN useless_but_required_field DROP NOT NULL;

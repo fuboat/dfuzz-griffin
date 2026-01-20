@@ -1,0 +1,30 @@
+DROP TABLE IF EXISTS A;
+DROP TABLE IF EXISTS B;
+
+CREATE TABLE A (
+    idB INT,
+    category INT
+);
+
+CREATE TABLE B (
+    idB INT,
+    category INT
+);
+
+CREATE INDEX idx_a_idb_category ON A (idB, category);
+CREATE INDEX idx_b_idb_category ON B (idB, category);
+
+INSERT INTO A (idB, category)
+SELECT i, CASE WHEN i % 3 = 0 THEN 202 ELSE (random() * 4)::int + 201 END
+FROM generate_series(1, 100000) AS i;
+
+INSERT INTO B (idB, category)
+SELECT i, CASE WHEN i % 2 = 0 THEN 202 ELSE (random() * 4)::int + 201 END
+FROM generate_series(1, 150000) AS i;
+
+INSERT INTO B (idB, category)
+SELECT i, 202
+FROM generate_series(100001, 110000) AS i;
+
+select B.idB from B left join A on B.idB = A.idB and A.category=B.category where A.idB is null and B.category=202 limit 10;
+select B.idB from B where category=202 and idB not in (select distinct idB from A where category=202);

@@ -1,0 +1,8 @@
+CREATE TABLE foo ( id serial NOT NULL, name character varying(32), nick character varying(32), gender integer ) WITH (OIDS=FALSE);
+CREATE INDEX name_idx ON foo USING gin(to_tsvector('english'::regconfig, name)) WHERE gender = 1;
+CREATE INDEX nick_idx ON foo USING gin(to_tsvector('english'::regconfig, nick)) WHERE gender = 1;
+SELECT count(0) FROM foo WHERE gender=1;
+SELECT relname,relpages,relkind,reltuples FROM pg_class WHERE relname ~ 'name_idx';
+SELECT count(id) FROM foo WHERE gender = 1  and to_tsvector('english',name) @@ 'alex';
+SELECT count(id) FROM foo WHERE gender = 1  and to_tsvector('english',nick) @@ 'ali';
+EXPLAIN SELECT id FROM foo WHERE gender = 1  and to_tsvector('english',name) @@ 'alex' and to_tsvector('english',nick) @@ 'ali';

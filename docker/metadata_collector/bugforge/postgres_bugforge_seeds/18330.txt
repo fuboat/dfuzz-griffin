@@ -1,0 +1,86 @@
+CREATE TYPE top1_units_weights_state_v1_parallel AS (
+test jsonb
+);
+CREATE OR REPLACE FUNCTION agg_top1_units_weights_transition_v1_parallel(
+state top1_units_weights_state_v1_parallel,
+test jsonb
+) RETURNS top1_units_weights_state_v1_parallel AS $$
+begin
+RETURN state;
+END;
+$$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION agg_top1_units_weights_final_v1_parallel(
+state top1_units_weights_state_v1_parallel
+) RETURNS top1_units_weights_state_v1_parallel AS $$
+begin
+RAISE NOTICE 'agg_top1_units_weights_final_v1_parallel:% ', state;
+RETURN state;
+END;
+$$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION agg_top1_units_weights_combinefunc_v1_parallel(
+first top1_units_weights_state_v1_parallel,
+second top1_units_weights_state_v1_parallel
+) RETURNS top1_units_weights_state_v1_parallel AS $$
+begin
+RAISE NOTICE 'agg_top1_units_weights_combinefunc_v1_parallel:% ', first;
+RETURN first;
+END;
+$$ LANGUAGE plpgsql PARALLEL SAFE;
+CREATE OR REPLACE AGGREGATE agg_top1_units_weights_v1_parallel(jsonb) (
+sfunc       = agg_top1_units_weights_transition_v1_parallel,
+stype       = top1_units_weights_state_v1_parallel,
+finalfunc   = agg_top1_units_weights_final_v1_parallel,
+initcond    = '({})',
+COMBINEFUNC = agg_top1_units_weights_combinefunc_v1_parallel,
+parallel    = SAFE
+);
+CREATE TABLE public.test_jsonb_agg(
+test_jsonb jsonb not null
+);
+CREATE OR REPLACE FUNCTION random_between(low INT ,high INT)
+RETURNS INT AS
+$$
+BEGIN
+RETURN floor(random()* (high-low + 1) + low);
+END;
+$$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION random_int_array(dim integer, min integer, max integer) RETURNS integer[] AS $BODY$
+begin
+return (select array_agg(random_between(min,max)) from generate_series (0, dim));
+end
+$BODY$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION random_jsonb_array_of_array(dim integer, min integer, max integer) RETURNS jsonb AS $BODY$
+declare
+res jsonb = '[]'::jsonb;
+cnt integer = random_between(1,4);
+begin
+loop
+res = jsonb_build_array(random_int_array(dim,min,max)) || res;
+IF cnt > 3 THEN
+return res;
+END IF;
+cnt = cnt + 1;
+END LOOP;
+end
+$BODY$ LANGUAGE plpgsql;
+INSERT into test_jsonb_agg
+select
+jsonb_array as jsonb_array
+from (
+select
+random_jsonb_array_of_array(random_between(1,5), 1, 500) as jsonb_array
+from generate_series(0,100000)
+) as data_t;
+analyze test_jsonb_agg;
+explain (analyze,verbose,timing,costs,buffers)
+with test_speed as not MATERIALIZED(
+select test_jsonb as col
+from test_jsonb_agg
+limit 900000
+) select agg_top1_units_weights_v1_parallel(col) from test_speed;
+explain (analyze,verbose,timing,costs,buffers)
+with test_speed as not MATERIALIZED(
+select test_jsonb as col
+from test_jsonb_agg
+--limit 900000
+) select agg_top1_units_weights_v1_parallel(col) from test_speed;

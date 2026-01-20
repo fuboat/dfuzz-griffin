@@ -1,0 +1,2 @@
+CREATE TABLE test AS SELECT generate_series(1,500000) AS id, '{a,b}'::text[] AS first, '{a}'::text[] AS second;
+SELECT DISTINCT EXISTS(SELECT unnest(first) INTERSECT SELECT unnest(second)) FROM test;

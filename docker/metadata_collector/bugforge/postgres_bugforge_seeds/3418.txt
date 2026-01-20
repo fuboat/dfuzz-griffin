@@ -1,0 +1,29 @@
+DROP TABLE IF EXISTS dummy;
+SET statement_timeout = '0';
+
+create table dummy(
+id integer primary key,
+value varchar(10)
+);
+
+CREATE OR REPLACE FUNCTION "public"."test" (fi integer) RETURNS
+"pg_catalog"."void" AS
+$body$
+declare
+vi integer;
+idx integer := 0;
+begin
+while idx < fi loop
+idx := idx + 1;
+begin
+insert into dummy values (idx, idx::varchar);
+exception
+when others then
+raise exception '% %', idx, 'stop';
+end;
+end loop;
+end;
+$body$
+LANGUAGE 'plpgsql' VOLATILE CALLED ON NULL INPUT SECURITY DEFINER;
+
+select test(10000000);

@@ -1,0 +1,15 @@
+CREATE TABLE citation (citation_id int8 PRIMARY KEY);
+INSERT INTO citation (citation_id) VALUES (1);
+CREATE TABLE sentence
+(
+sentence_id serial NOT NULL,
+citation_id int8 NOT NULL,
+sen_offset int8 NOT NULL,
+sen_length int8 NOT NULL,
+sen_type varchar(10)[] NOT NULL,
+CONSTRAINT sentence_id PRIMARY KEY (sentence_id),
+CONSTRAINT citation_id FOREIGN KEY (sentence_id)
+REFERENCES citation (citation_id) MATCH SIMPLE
+ON UPDATE NO ACTION ON DELETE NO ACTION
+) ;
+INSERT INTO sentence (citation_id, sen_offset, sen_length, sen_type) VALUES (1,2,3,'{asd}');

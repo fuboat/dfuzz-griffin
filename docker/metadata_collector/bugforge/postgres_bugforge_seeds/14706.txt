@@ -1,0 +1,9 @@
+CREATE FUNCTION base_fn_in(cstring) RETURNS internal AS 'boolin' LANGUAGE internal;
+CREATE FUNCTION base_fn_out(internal) RETURNS cstring AS 'boolout' LANGUAGE internal;
+CREATE TYPE base_type (
+    INPUT = base_fn_in,
+    OUTPUT = base_fn_out,
+    INTERNALLENGTH = 1,
+    ALIGNMENT = char
+);
+DROP TYPE base_type;

@@ -1,0 +1,14 @@
+DROP TRIGGER IF EXISTS partition_table_trigger ON partition_table;
+DROP FUNCTION IF EXISTS partition_table_function();
+DROP TABLE IF EXISTS partition_table CASCADE;
+select version();
+CREATE TABLE partition_table (id serial NOT NULL, timestamp double precision);
+CREATE OR REPLACE FUNCTION partition_table_function() RETURNS TRIGGER AS $BODY$ DECLARE _tablename text; _partition_key character varying (6); _timestamp_epoch double precision; _start_week_timestamp timestamp; _end_week_timestamp timestamp; _start_week_epoch double precision; _end_week_epoch double precision; _result record; BEGIN _timestamp_epoch := NEW."timestamp"; _partition_key := to_char((to_timestamp(_timestamp_epoch) AT TIME ZONE 'UTC')::date, 'IYYYIW')::text; _tablename := 'partition_table_'||_partition_key; PERFORM 1 FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind = 'r' AND c.relname = _tablename AND n.nspname = 'public'; IF NOT FOUND THEN _start_week_timestamp := date_trunc('WEEK',(to_timestamp(_timestamp_epoch) AT TIME ZONE 'UTC')::date)::timestamp; _end_week_timestamp := (date_trunc('WEEK',(to_timestamp(_timestamp_epoch) AT TIME ZONE 'UTC')::timestamp)::timestamp + '1 week'); _start_week_epoch := extract(epoch from _start_week_timestamp); _end_week_epoch := extract(epoch from _end_week_timestamp); EXECUTE 'CREATE TABLE ' || quote_ident(_tablename) || ' (CHECK ("timestamp" >= ' || quote_literal(_start_week_epoch) || ' AND "timestamp" < '|| quote_literal(_end_week_epoch) || ')) INHERITS (partition_table)'; END IF; EXECUTE 'INSERT INTO ' || quote_ident(_tablename) || ' VALUES ($1.*)' USING NEW; RETURN NULL; EXCEPTION WHEN OTHERS THEN EXECUTE 'INSERT INTO ' || quote_ident(_tablename) || ' VALUES ($1.*)' USING NEW; RETURN NULL; END; $BODY$ LANGUAGE plpgsql;
+CREATE TRIGGER partition_table_trigger BEFORE INSERT ON partition_table FOR EACH ROW EXECUTE PROCEDURE partition_table_function();
+begin transaction;
+insert into partition_table(timestamp) values (1493731429);
+insert into partition_table(timestamp) values (1493731430);
+insert into partition_table(timestamp) values (1493731431);
+insert into partition_table(timestamp) values (1493731432);
+commit;
+select xmin,* from partition_table;

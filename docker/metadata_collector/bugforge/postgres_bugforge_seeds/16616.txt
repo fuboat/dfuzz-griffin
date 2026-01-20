@@ -1,0 +1,103 @@
+CREATE TYPE deltatype;
+
+CREATE FUNCTION deltatype_in(cstring) RETURNS deltatype IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_in';
+CREATE FUNCTION deltatype_out(deltatype) RETURNS cstring IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_out';
+CREATE FUNCTION deltatype_receive(internal) RETURNS deltatype IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_recv';
+CREATE FUNCTION deltatype_send(deltatype) RETURNS bytea IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_send';
+
+CREATE TYPE deltatype (
+    INPUT = deltatype_in,
+    OUTPUT = deltatype_out,
+    RECEIVE = deltatype_receive,
+    SEND = deltatype_send,
+    INTERNALLENGTH = 1,
+    ALIGNMENT = char,
+    PASSEDBYVALUE
+);
+
+CREATE FUNCTION deltatype_eq(deltatype, deltatype) RETURNS boolean IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_eq';
+CREATE FUNCTION deltatype_ne(deltatype, deltatype) RETURNS boolean IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_ne';
+CREATE FUNCTION deltatype_lt(deltatype, deltatype) RETURNS boolean IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_lt';
+CREATE FUNCTION deltatype_le(deltatype, deltatype) RETURNS boolean IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_le';
+CREATE FUNCTION deltatype_gt(deltatype, deltatype) RETURNS boolean IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_gt';
+CREATE FUNCTION deltatype_ge(deltatype, deltatype) RETURNS boolean IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_ge';
+CREATE FUNCTION deltatype_cmp(deltatype, deltatype) RETURNS integer IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'btcharcmp';
+
+CREATE OPERATOR = (
+    LEFTARG = deltatype,
+    RIGHTARG = deltatype,
+    FUNCTION = deltatype_eq,
+    COMMUTATOR = =,
+    NEGATOR = <>,
+    RESTRICT = eqsel,
+    JOIN = eqjoinsel
+);
+CREATE OPERATOR <> (
+    LEFTARG = deltatype,
+    RIGHTARG = deltatype,
+    FUNCTION = deltatype_ne,
+    COMMUTATOR = <>,
+    NEGATOR = =,
+    RESTRICT = neqsel,
+    JOIN = neqjoinsel
+);
+CREATE OPERATOR < (
+    LEFTARG = deltatype,
+    RIGHTARG = deltatype,
+    FUNCTION = deltatype_lt,
+    COMMUTATOR = >,
+    NEGATOR = >=,
+    RESTRICT = scalarltsel,
+    JOIN = scalarltjoinsel
+);
+CREATE OPERATOR <= (
+    LEFTARG = deltatype,
+    RIGHTARG = deltatype,
+    FUNCTION = deltatype_le,
+    COMMUTATOR = >=,
+    NEGATOR = >,
+    RESTRICT = scalarltsel,
+    JOIN = scalarltjoinsel
+);
+CREATE OPERATOR > (
+    LEFTARG = deltatype,
+    RIGHTARG = deltatype,
+    FUNCTION = deltatype_gt,
+    COMMUTATOR = <,
+    NEGATOR = <=,
+    RESTRICT = scalargtsel,
+    JOIN = scalargtjoinsel
+);
+CREATE OPERATOR >= (
+    LEFTARG = deltatype,
+    RIGHTARG = deltatype,
+    FUNCTION = deltatype_ge,
+    COMMUTATOR = <=,
+    NEGATOR = <,
+    RESTRICT = scalargtsel,
+    JOIN = scalargtjoinsel
+);
+
+CREATE OPERATOR CLASS deltatype_ops
+    DEFAULT FOR TYPE deltatype USING btree AS
+    OPERATOR 1 < (deltatype, deltatype),
+    OPERATOR 2 <= (deltatype, deltatype),
+    OPERATOR 3 = (deltatype, deltatype),
+    OPERATOR 4 >= (deltatype, deltatype),
+    OPERATOR 5 > (deltatype, deltatype),
+    FUNCTION 1 deltatype_cmp(deltatype, deltatype);
+
+CREATE FUNCTION text_to_deltatype(text) RETURNS deltatype IMMUTABLE STRICT LANGUAGE C AS 'deltatype_funcs', 'char_in';
+CREATE CAST (text AS deltatype) WITH FUNCTION text_to_deltatype(text) AS IMPLICIT;
+
+CREATE FUNCTION int_to_deltatype(integer) RETURNS deltatype IMMUTABLE STRICT LANGUAGE SQL AS $$ SELECT chr($1)::deltatype; $$;
+CREATE CAST (integer AS deltatype) WITH FUNCTION int_to_deltatype(integer) AS IMPLICIT;
+
+CREATE TABLE contract_index64s (block_num INTEGER, seq_no INTEGER, delta_type deltatype, code TEXT, scope TEXT, tab TEXT, primary_key INTEGER, payer TEXT, secondary_key INTEGER);
+INSERT INTO contract_index64s (block_num, seq_no, delta_type, code, scope, tab, primary_key, payer, secondary_key) VALUES (13698527, 0, 'removed'::deltatype, 'snatchgame', 'snatchgame', 'snatchgame', 0, 'snatchgame', 1);
+
+EXPLAIN select 'new'::deltatype <> 'old'::deltatype;
+EXPLAIN select * from contract_index64s where delta_type <> 0 limit 1;
+EXPLAIN select * from contract_index64s where delta_type <> 'new'::text limit 1;
+select * from contract_index64s where delta_type <> 'new'::deltatype limit 1;
+EXPLAIN select * from contract_index64s where delta_type <> 'new'::deltatype limit 1;

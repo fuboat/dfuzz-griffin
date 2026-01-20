@@ -1,0 +1,16 @@
+CREATE TABLE test2(txt varchar(8000));
+CREATE FUNCTION decode_test() RETURNS integer AS $$
+BEGIN
+INSERT INTO test2(txt) SELECT decode('30343134','hex')::varchar(8000);
+RETURN 0;
+END;
+$$ LANGUAGE plpgsql;
+SET bytea_output = 'escape';
+SELECT decode_test();
+SELECT * FROM test2;
+TRUNCATE TABLE test2;
+SET bytea_output = 'hex';
+SELECT decode_test();
+SELECT * FROM test2;
+DROP FUNCTION decode_test();
+DROP TABLE test2;

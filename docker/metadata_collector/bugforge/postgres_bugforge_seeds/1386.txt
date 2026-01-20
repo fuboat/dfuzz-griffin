@@ -1,0 +1,21 @@
+SET statement_timeout = 0;
+
+DROP TABLE IF EXISTS claim_summary;
+
+CREATE TABLE claim_summary (
+    cs_ch_serial BIGSERIAL PRIMARY KEY,
+    claim_id TEXT NOT NULL,
+    claim_date DATE NOT NULL,
+    amount NUMERIC(10, 2) NOT NULL,
+    description TEXT
+);
+
+INSERT INTO claim_summary (claim_id, claim_date, amount, description)
+SELECT
+    'CLAIM_' || LPAD(s::text, 8, '0'),
+    '2020-01-01'::date + (s % 3650)::int * INTERVAL '1 day',
+    (s % 100000)::numeric / 100 + 10.00,
+    'This is a sample description for claim number ' || s || ' which occurred on ' || ('2020-01-01'::date + (s % 3650)::int * INTERVAL '1 day')::text
+FROM GENERATE_SERIES(1, 20000000) s;
+
+SELECT * FROM claim_summary WHERE cs_ch_serial < 21778534;

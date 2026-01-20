@@ -1,0 +1,22 @@
+DROP OPERATOR IF EXISTS >=% (point, widget);
+DROP OPERATOR IF EXISTS <% (point, widget);
+DROP FUNCTION IF EXISTS pt_in_widget(point, widget);
+DROP FUNCTION IF EXISTS pt_not_in_widget(point, widget);
+DROP FUNCTION IF EXISTS widget_in(cstring);
+DROP FUNCTION IF EXISTS widget_out(widget);
+DROP TYPE IF EXISTS widget;
+
+create table exeet_t228 (vkey int4);
+
+CREATE FUNCTION widget_in(cstring) RETURNS widget AS 'MODULE_PATHNAME' LANGUAGE C STRICT IMMUTABLE;
+CREATE FUNCTION widget_out(widget) RETURNS cstring AS 'MODULE_PATHNAME' LANGUAGE C STRICT IMMUTABLE;
+
+CREATE TYPE widget (input = widget_in, output = widget_out, alignment = double);
+
+CREATE FUNCTION pt_in_widget(point, widget) RETURNS bool AS 'MODULE_PATHNAME' LANGUAGE C STRICT;
+CREATE FUNCTION pt_not_in_widget(point, widget) RETURNS bool AS 'MODULE_PATHNAME' LANGUAGE C STRICT;
+
+CREATE OPERATOR <% (leftarg = point, rightarg = widget, procedure = pt_in_widget, negator = >=%);
+CREATE OPERATOR >=% (leftarg = point, rightarg = widget, procedure = pt_not_in_widget, commutator = <%);
+
+select 1 from exeet_t228 as ref_0 where (ref_0.vkey >= (case when ('false' <> (select c1 from (select cast(subq_c0 as text) as c0, cast(subq_c1 as text) as c1 from (SELECT point '(1,2)' <% widget '(0,0,3)' AS t, point '(1,2)' <% widget '(0,0,1)' AS f) as subq(subq_c0, subq_c1)) order by c0 asc, c1 asc limit 1 offset 0)) then 0 else ref_0.vkey end)) and (not ('2147483648' = (select c0 from (select cast(subq_c0 as text) as c0 from (SELECT 0o20000000000) as subq(subq_c0)) order by c0 asc limit 1 offset 0)));

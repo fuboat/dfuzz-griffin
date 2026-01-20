@@ -1,0 +1,11 @@
+SELECT version();
+CREATE USER demo PASSWORD 'demo';
+CREATE TABLE data1(c1 NUMERIC, c2 VARCHAR(10));
+INSERT INTO data1 VALUES (generate_series(1, 1000000), 'data1');
+ANALYZE data1;
+SET force_parallel_mode = on;
+SET jit = on;
+EXPLAIN SELECT * FROM data1 d1, data1 d2;
+EXPLAIN ANALYZE SELECT * FROM data1 d1, data1 d2;
+SELECT pid, leader_pid FROM pg_stat_activity WHERE usename='demo';
+SELECT pg_cancel_backend(130342);

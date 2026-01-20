@@ -1,0 +1,9 @@
+CREATE SCHEMA IF NOT EXISTS test;
+CREATE SEQUENCE test.test_a_seq;
+CREATE TABLE test.test (
+a int4 NOT NULL DEFAULT nextval('test.test_a_seq'::regclass),
+CONSTRAINT pk PRIMARY KEY (a)
+);
+INSERT INTO test.test (a) SELECT generate_series(1, 10);
+SELECT * FROM test.test;
+UPDATE test.test SET a = a + 10 WHERE a >= 3;

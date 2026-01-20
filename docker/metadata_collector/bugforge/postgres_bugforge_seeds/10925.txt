@@ -1,0 +1,7 @@
+CREATE TABLE aa (a text);
+INSERT INTO aa VALUES ('John, Doe');
+INSERT INTO aa VALUES (E'\\h');
+COPY aa TO stdout WITH CSV;
+COPY aa TO stdout WITH CSV FORCE_QUOTE a;
+COPY aa TO stdout WITH CSV FORCE QUOTE a;
+COPY aa TO stdout (FORMAT CSV, FORCE_QUOTE (a));

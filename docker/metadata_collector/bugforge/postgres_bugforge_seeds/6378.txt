@@ -1,0 +1,4 @@
+SET statement_timeout = 0;
+CREATE TABLE iptest ( id serial PRIMARY KEY, ip inet );
+INSERT INTO iptest ( ip ) ( SELECT ( '192.' || a || '.' || b || '.' || c )::inet FROM generate_series( 0, 127 ) a, generate_series( 0, 255 ) b, generate_series( 0, 255 ) c );
+CREATE INDEX iptest_idx_1 ON iptest ( ip );

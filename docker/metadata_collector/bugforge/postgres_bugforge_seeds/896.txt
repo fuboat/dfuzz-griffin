@@ -1,0 +1,8 @@
+CREATE TABLE master (master_id serial NOT NULL PRIMARY KEY, description text NOT NULL);
+INSERT INTO master (description) VALUES ('Dummy data.');
+CREATE TABLE subordinate (subordinate_id serial NOT NULL PRIMARY KEY);
+ALTER TABLE subordinate ADD COLUMN master_id int REFERENCES master (master_id);
+INSERT INTO subordinate (master_id) VALUES (1);
+INSERT INTO subordinate (master_id) VALUES (2);
+DROP TABLE subordinate;
+DROP TABLE master;

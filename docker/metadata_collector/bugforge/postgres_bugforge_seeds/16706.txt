@@ -1,0 +1,2 @@
+CREATE TABLE TEST1 (id varchar(100) NOT NULL, name varchar(100) NOT NULL, status varchar(100) NOT NULL, CONSTRAINT test1_pkey PRIMARY KEY (id));
+INSERT INTO TEST1 AS t1 (ID, NAME, STATUS) VALUES ('4', 'default_name', '6') ON CONFLICT (id) DO UPDATE SET NAME = COALESCE(excluded.NAME, t1.NAME), STATUS = COALESCE(excluded.STATUS, t1.STATUS);

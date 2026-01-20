@@ -1,0 +1,10 @@
+CREATE TABLE test_1 ( name char(10), ku numeric(4) , ku_1 numeric(4) );
+INSERT INTO test_1 (name,ku,ku_1) VALUES ('Petrov', 1, 0);
+INSERT INTO test_1 (name,ku,ku_1) VALUES ('Ivanov', 2, 0);
+INSERT INTO test_1 (name,ku,ku_1) VALUES ('Sidorov', 3, 0);
+CREATE TABLE test_2 (kh numeric(13), ku numeric(4) , d_s timestamp );
+INSERT INTO test_2 (kh,ku,d_s) VALUES (1, 1, '2007-01-01');
+INSERT INTO test_2 (kh,ku,d_s) VALUES (1, 2, '2007-01-01');
+INSERT INTO test_2 (kh,ku,d_s) VALUES (1, 3, '2007-01-01');
+SELECT * FROM test_1 mt1, test_2 mt2 WHERE mt2.kh = 1 AND mt2.ku BETWEEN 1 AND 100 AND mt1.ku = mt2.ku AND mt1.ku = (SELECT min(t1.ku) FROM test_1 t1,test_2 t2 WHERE t1.ku_1 = mt1.ku_1 AND t2.kh = mt2.kh AND t2.d_s = mt2.d_s AND t1.ku = t2.ku );
+SELECT * FROM test_1 mt1, test_2 mt2 WHERE mt2.kh = 1 AND mt2.ku BETWEEN 1 AND 100 AND mt1.ku = mt2.ku AND mt1.ku = (SELECT min(t1.ku) FROM test_1 t1,test_2 t2 WHERE /* t1.ku_1 = mt1.ku_1 AND */ t2.kh = mt2.kh AND t2.d_s = mt2.d_s AND t1.ku = t2.ku );

@@ -1,0 +1,24 @@
+DROP TABLE IF EXISTS planet_osm_line;
+
+CREATE TABLE planet_osm_line (
+    osm_id BIGINT PRIMARY KEY,
+    way BYTEA,
+    highway TEXT,
+    tunnel TEXT,
+    covered TEXT,
+    construction TEXT,
+    localized_streetname TEXT,
+    oneway TEXT,
+    junction TEXT,
+    horse TEXT,
+    bicycle TEXT,
+    z_order INTEGER,
+    layer INTEGER
+);
+
+INSERT INTO planet_osm_line (osm_id, way, highway, tunnel, covered, construction, localized_streetname, oneway, junction, horse, bicycle, z_order, layer) VALUES
+(1, '\x01', 'motorway', 'no', 'no', 'no', 'Main Street', 'no', 'no', 'no', 'no', 100, 0),
+(2, '\x02', 'primary_link', 'yes', 'no', 'no', 'Link Road', 'yes', 'no', 'no', 'no', 90, 0),
+(3, '\x03', 'residential', 'no', 'no', 'no', NULL, 'no', 'roundabout', 'no', 'no', 80, 0);
+
+SELECT "way" AS geom,"construction","highway","name","tunnel" FROM (SELECT way, CASE WHEN substr(highway, length(highway)-4, 5) = '_link' THEN substr(highway, 0, length(highway)-4) ELSE highway END AS highway, CASE WHEN (tunnel = 'yes' OR tunnel = 'building_passage' OR covered = 'yes') THEN 'yes' ELSE 'no' END AS tunnel, construction, localized_streetname as name, CASE WHEN oneway IN ('yes', '-1') THEN oneway WHEN junction IN ('roundabout') AND (oneway IS NULL OR NOT oneway IN ('no', 'reversible')) THEN 'yes' ELSE NULL END AS oneway, horse, bicycle, z_order, layer, osm_id FROM planet_osm_line l JOIN (VALUES ('motorway', 380), ('trunk', 370), ('primary', 360), ('secondary', 350), ('tertiary', 340), ('residential', 330), ('unclassified', 330), ('road', 330), ('living_street', 320), ('pedestrian', 310), ('raceway', 300), ('motorway_link', 240), ('trunk_link', 230), ('primary_link', 220), ('secondary_link', 210), ('tertiary_link', 200), ('service', 150), ('construction', 10) ) AS ordertable (highway, prio) USING (highway) WHERE l.highway IN ('motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'residential', 'unclassified', 'road', 'service', 'pedestrian', 'raceway', 'living_street', 'construction') AND (localized_streetname IS NOT NULL OR oneway IN ('yes', '-1') OR junction IN ('roundabout')) ORDER BY z_order DESC, COALESCE(layer, 0), length(localized_streetname) DESC, localized_streetname DESC, l.osm_id DESC ) AS roads_text_name WHERE TRUE;

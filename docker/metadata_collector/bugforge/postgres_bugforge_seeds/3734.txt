@@ -1,0 +1,4 @@
+CREATE DOMAIN isoweek AS date CHECK (date_trunc('week', VALUE) = VALUE);
+CREATE TABLE test (x isoweek);
+INSERT INTO test VALUES ('2007-01-01');
+SELECT database_to_xml_and_xmlschema('t', 'f', '');

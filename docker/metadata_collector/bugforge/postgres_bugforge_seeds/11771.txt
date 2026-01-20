@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS t;
+CREATE TABLE t (t VARCHAR(64));
+INSERT INTO t (t) VALUES ('88652f64-6cca-4ffa-a756-000007406ba6');
+INSERT INTO t (t) VALUES ('bad guid');
+INSERT INTO t (t) VALUES ('88652f64-6cca-4ffa-a756');
+
+SELECT * FROM
+(
+    SELECT t::uuid FROM t
+    WHERE t ~ '^[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$'
+) x
+WHERE x.t::uuid = '88652f64-6cca-4ffa-a756-000007406ba6'::uuid;
+
+SELECT * FROM
+(
+    SELECT t::uuid FROM t
+    WHERE t ~ '^[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$'
+) x
+INNER JOIN t ON t.t::uuid = x.t::uuid
+WHERE x.t::uuid = '88652f64-6cca-4ffa-a756-000007406ba6'::uuid;

@@ -1,0 +1,22 @@
+CREATE EXTENSION IF NOT EXISTS plpythonu;
+
+CREATE FUNCTION sql_test() RETURNS TABLE (a INTEGER, b INTEGER) AS $$ SELECT 1, 2 UNION ALL SELECT 3, 4 $$ LANGUAGE sql IMMUTABLE ROWS 2;
+SELECT (sql_test()).*;
+CREATE FUNCTION plpgsql_test() RETURNS TABLE (a INTEGER, b INTEGER) AS $$ BEGIN RETURN QUERY SELECT 1, 2 UNION ALL SELECT 3, 4; END $$ LANGUAGE plpgsql IMMUTABLE ROWS 2;
+SELECT (plpgsql_test()).*;
+CREATE FUNCTION plpython_yield_test() RETURNS TABLE (a INTEGER, b INTEGER) AS $$ yield (1, 2)
+yield (3, 4) $$ LANGUAGE plpythonu IMMUTABLE ROWS 2;
+SELECT (plpython_yield_test()).*;
+CREATE FUNCTION plpython_return_test() RETURNS TABLE (a INTEGER, b INTEGER) AS $$ return [(1, 2), (3, 4)] $$ LANGUAGE plpythonu IMMUTABLE ROWS 2;
+SELECT (plpython_return_test()).*;
+SELECT (plpython_yield_test()).a;
+SELECT (plpython_yield_test()).b;
+SELECT (plpython_return_test()).a;
+SELECT (plpython_return_test()).b;
+CREATE FUNCTION plpython_return_test2() RETURNS TABLE (a INTEGER, b INTEGER) AS $$ return [(5, 6)] $$ LANGUAGE plpythonu IMMUTABLE ROWS 1;
+SELECT (plpython_return_test2()).*;
+EXPLAIN SELECT (plpython_return_test()).a;
+EXPLAIN SELECT (plpython_return_test()).*;
+EXPLAIN ANALYZE SELECT (plpython_return_test()).a;
+EXPLAIN ANALYZE SELECT (plpython_return_test()).*;
+EXPLAIN ANALYZE SELECT (plpython_return_test2()).*;

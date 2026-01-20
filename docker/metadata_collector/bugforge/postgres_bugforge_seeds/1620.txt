@@ -1,0 +1,15 @@
+CREATE TABLE bug_test (col1 text);
+CREATE EXTENSION plpythonu;
+CREATE FUNCTION trigger_function() RETURNS trigger AS $$ plpy.notice("columns in new: %r" % TD['new'].keys()) $$ LANGUAGE plpythonu;
+CREATE TRIGGER bug_test_trigger_ins AFTER INSERT ON bug_test FOR EACH ROW EXECUTE PROCEDURE trigger_function();
+INSERT INTO bug_test (col1) VALUES ('hi');
+ALTER TABLE bug_test ADD COLUMN col2 text;
+INSERT INTO bug_test (col1,col2) VALUES ('hi','ho');
+DROP TRIGGER bug_test_trigger_ins ON bug_test;
+CREATE TRIGGER bug_test_trigger_ins AFTER INSERT ON bug_test FOR EACH ROW EXECUTE PROCEDURE trigger_function();
+INSERT INTO bug_test (col1,col2) VALUES ('hi','ho');
+DROP TRIGGER bug_test_trigger_ins ON bug_test;
+DROP FUNCTION trigger_function();
+CREATE FUNCTION trigger_function() RETURNS trigger AS $$ plpy.notice("columns in new: %r" % TD['new'].keys()) $$ LANGUAGE plpythonu;
+CREATE TRIGGER bug_test_trigger_ins AFTER INSERT ON bug_test FOR EACH ROW EXECUTE PROCEDURE trigger_function();
+INSERT INTO bug_test (col1,col2) VALUES ('hi','ho');

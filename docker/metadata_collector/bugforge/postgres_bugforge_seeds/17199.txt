@@ -1,0 +1,39 @@
+CREATE TABLE tbl (col INT4);
+CREATE OR REPLACE FUNCTION stable_func()
+RETURNS INT4
+STABLE AS
+$code$
+BEGIN
+RETURN (SELECT COUNT(1) FROM tbl);
+END
+$code$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION volatile_func()
+RETURNS INT4
+VOLATILE AS
+$code$
+BEGIN
+RETURN (SELECT COUNT(1) FROM tbl);
+END
+$code$ LANGUAGE plpgsql;
+CREATE OR REPLACE PROCEDURE call_proc(t TEXT, cnt INT4)
+AS
+$code$
+BEGIN
+RAISE NOTICE '%', (t || ' -- count: ' || cnt::TEXT);
+END
+$code$ LANGUAGE plpgsql;
+DO
+$$
+DECLARE
+x INT4;
+BEGIN
+RAISE NOTICE '%', (VERSION());
+INSERT INTO tbl(col) VALUES (1);
+x := volatile_func();
+CALL call_proc('from_var_volatile_func', x);
+CALL call_proc('inline_volatile_func', volatile_func());
+x := stable_func();
+CALL call_proc('from_var_stable_func', x);
+CALL call_proc('inline_stable_func', stable_func());
+END
+$$;

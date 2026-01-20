@@ -1,0 +1,107 @@
+CREATE TABLE ka_object (
+    id BIGINT PRIMARY KEY,
+    parent_id BIGINT,
+    name VARCHAR(255),
+    system CHAR(1),
+    create_date TIMESTAMP,
+    type VARCHAR(255)
+);
+
+CREATE TABLE key (
+    id BIGINT PRIMARY KEY,
+    uid VARCHAR(255),
+    type_id BIGINT,
+    binding_ip_id BIGINT,
+    terminated CHAR(1)
+);
+
+CREATE TABLE key_type (
+    id BIGINT PRIMARY KEY,
+    class VARCHAR(255)
+);
+
+CREATE TABLE keytype_uidtype_reference (
+    keytype_id BIGINT
+);
+
+CREATE TABLE container (
+    id BIGINT PRIMARY KEY,
+    store_type VARCHAR(255)
+);
+
+CREATE TABLE client (
+    id BIGINT PRIMARY KEY
+);
+
+CREATE TABLE base_client (
+    id BIGINT PRIMARY KEY,
+    company_name VARCHAR(255)
+);
+
+CREATE TABLE ka_user (
+    id BIGINT PRIMARY KEY,
+    login VARCHAR(255),
+    email VARCHAR(255)
+);
+
+CREATE TABLE key_property (
+    id BIGINT PRIMARY KEY,
+    name VARCHAR(255),
+    value VARCHAR(255)
+);
+
+CREATE TABLE key_property_reference (
+    keytype_id BIGINT,
+    property_id BIGINT
+);
+
+CREATE TABLE key_value (
+    key_id BIGINT,
+    key_value_key_id BIGINT,
+    value VARCHAR(255)
+);
+
+INSERT INTO ka_object (id, parent_id, name, system, create_date, type) VALUES
+(1, NULL, 'RootObject', 'f', '2020-01-01 00:00:00', 'com.Object'),
+(33, 1, 'ResellerParent', 'f', '2020-01-01 00:00:00', 'com.Object'),
+(101, 33, 'ResellerA', 'f', '2020-01-01 00:00:00', 'com.Reseller'),
+(102, 33, 'TestResellerB', 'f', '2020-01-01 00:00:00', 'com.Reseller'),
+(201, 101, 'ClientContainer', 'f', '2020-01-01 00:00:00', 'com.Object'),
+(301, 201, 'KeyContainer', 'f', '2020-01-01 00:00:00', 'com.Object'),
+(401, 301, 'KeyObjectA', 'f', '2020-01-01 00:00:00', 'com.Object');
+
+INSERT INTO key (id, uid, type_id, binding_ip_id, terminated) VALUES
+(401, 'uid123', 301, 1, 'f'),
+(402, 'uid456', 301, 2, 't');
+
+INSERT INTO key_type (id, class) VALUES
+(301, 'SoftwareKey');
+
+INSERT INTO keytype_uidtype_reference (keytype_id) VALUES
+(301);
+
+INSERT INTO container (id, store_type) VALUES
+(301, 'Key');
+
+INSERT INTO client (id) VALUES
+(201);
+
+INSERT INTO base_client (id, company_name) VALUES
+(201, 'Company A'),
+(202, 'TEST Company B');
+
+INSERT INTO ka_user (id, login, email) VALUES
+(101, 'reseller_a_login', 'reseller_a@example.com'),
+(201, 'client_a_login', 'client_a@example.com');
+
+INSERT INTO key_property (id, name, value) VALUES
+(1, 'server_license_details', 'billing'),
+(2, 'other_property', 'value');
+
+INSERT INTO key_property_reference (keytype_id, property_id) VALUES
+(301, 1);
+
+INSERT INTO key_value (key_id, key_value_key_id, value) VALUES
+(401, 55, '2025-12-31');
+
+SELECT all_res.res_id reseller_id, 'keys' as descrip, count(info.company_name) as total, all_res.reseller_nm as reseller_name, all_res.email as reseller_email FROM (SELECT k.id AS key_id, (case when uidtype.keytype_id is null then null else k.uid end) AS key_guid, k.type_id as type_id, k.binding_ip_id AS binding_ip_id, ko_cl.id AS ko_cl_parents, bc.id AS bc_id, ko_key.name AS key_number, ko_type.name AS keytype, kt.class AS keytype_class, ko_r.name AS reseller_name, ko_r.id AS reseller_id, bc.company_name AS company_name, to_char(ko_key.create_date, 'yyyy MM dd HH24 mi') AS create_date, k.terminated AS key_terminated, ku.login AS login, sld.value AS sld, exp_date.value AS expiration_date, kus.email FROM key k INNER JOIN ka_object ko_key ON (k.id = ko_key.id) INNER JOIN ka_object ko_type ON (k.type_id = ko_type.id) INNER JOIN key_type kt ON (k.type_id = kt.id) LEFT OUTER JOIN keytype_uidtype_reference uidtype ON uidtype.keytype_id=kt.id INNER JOIN ka_object ko_c ON (ko_key.parent_id = ko_c.id) INNER JOIN container keys_c ON (keys_c.id = ko_c.id and store_type='Key') INNER JOIN ka_object ko_cl ON (ko_c.parent_id = ko_cl.id) INNER JOIN client client ON (ko_cl.id = client.id) INNER JOIN ka_object ko_clc ON (ko_cl.parent_id = ko_clc.id) INNER JOIN base_client bc ON (client.id = bc.id) INNER JOIN ka_object ko_r ON (ko_clc.parent_id = ko_r.id) INNER JOIN ka_user ku ON (bc.id = ku.id) INNER JOIN ka_user kus ON (ko_r.id = kus.id) LEFT OUTER JOIN (SELECT kpr.keytype_id, kp.value FROM key_property_reference kpr INNER JOIN key_property kp ON (kpr.property_id = kp.id) WHERE kp.name = 'server_license_details' AND kp.value = 'billing' ) AS sld ON (sld.keytype_id = ko_type.id) LEFT OUTER JOIN key_value exp_date ON (k.id = exp_date.key_id AND exp_date.key_value_key_id=55 ) WHERE ko_key.system='f' AND upper(bc.company_name) not like '%TEST%' AND k.terminated='f' ) AS info RIGHT OUTER JOIN (SELECT resellers.id as res_id, res.email as email, resellers.name as reseller_nm FROM ka_object resellers JOIN ka_user res ON (resellers.id = res.id) WHERE resellers.parent_id=33 AND type = 'com.Reseller' AND system='f' AND upper(resellers.name) NOT LIKE '%TEST%' ) AS all_res ON all_res.res_id = info.reseller_id GROUP BY info.reseller_id, reseller_nm, all_res.email, all_res.res_id;

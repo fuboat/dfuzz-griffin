@@ -1,0 +1,27 @@
+SET client_encoding = 'SQL_ASCII';
+SET check_function_bodies = false;
+SET client_min_messages = warning;
+COMMENT ON SCHEMA public IS 'Standard public schema';
+SET search_path = public, pg_catalog;
+CREATE FUNCTION test_trigger() RETURNS "trigger" AS '/tmp/test_trigger.so', 'test_trigger' LANGUAGE c;
+ALTER FUNCTION public.test_trigger() OWNER TO root;
+SET default_tablespace = '';
+SET default_with_oids = false;
+CREATE TABLE test_table1 (name character varying(30), groups character varying(60) NOT NULL);
+ALTER TABLE public.test_table1 OWNER TO root;
+CREATE TABLE test_table2 (groups character varying(60) NOT NULL);
+ALTER TABLE public.test_table2 OWNER TO root;
+COPY test_table1 (name, groups) FROM stdin;
+\.
+COPY test_table2 (groups) FROM stdin;
+\.
+ALTER TABLE ONLY test_table2 ADD CONSTRAINT test_table2_groups_key UNIQUE (groups);
+CREATE TRIGGER test_before BEFORE INSERT ON test_table1 FOR EACH ROW EXECUTE PROCEDURE test_trigger();
+ALTER TABLE ONLY test_table1 ADD CONSTRAINT test_constraint1_fk1 FOREIGN KEY (groups) REFERENCES test_table2(groups) ON UPDATE CASCADE ON DELETE CASCADE;
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+REVOKE ALL ON SCHEMA public FROM postgres;
+GRANT ALL ON SCHEMA public TO postgres;
+GRANT ALL ON SCHEMA public TO PUBLIC;
+select * from test_table1;
+insert into test_table1 values ('abcd', 'group');
+select * from test_table1;

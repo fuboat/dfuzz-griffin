@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS icutest;
+
+CREATE TABLE icutest(data text NOT NULL COLLATE "de-x-icu" PRIMARY KEY);
+
+INSERT INTO icutest VALUES ('MYTEST');
+
+SELECT * FROM icutest WHERE data ILIKE 'mytest';
+SELECT * FROM icutest WHERE lower(data) ILIKE 'mytest';
+SELECT * FROM icutest WHERE data ILIKE ('mytest' COLLATE "default");

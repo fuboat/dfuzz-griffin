@@ -1,0 +1,50 @@
+CREATE TABLE measurement
+(
+city_id   BIGSERIAL not null,
+logdate   date not null,
+peaktemp  int,
+unitsales int
+) PARTITION BY RANGE (logdate);
+ALTER TABLE measurement
+ADD PRIMARY KEY (city_id, logdate);
+CREATE TABLE measurement_drilldown
+(
+measurement_id BIGINT  NOT NULL,
+logdate        date not null,
+info_one       int,
+info_two      int,
+CONSTRAINT measurement_drilldown
+FOREIGN KEY(measurement_id, logdate)
+REFERENCES measurement(city_id, logdate)
+) PARTITION BY RANGE(logdate);
+CREATE TABLE measurement_y2006m02 PARTITION OF measurement
+FOR VALUES FROM ('2006-02-01') TO ('2006-03-01');
+CREATE TABLE measurement_y2006m03 PARTITION OF measurement
+FOR VALUES FROM ('2006-03-01') TO ('2006-04-01');
+CREATE TABLE measurement_drilldown_y2006m02 PARTITION OF
+measurement_drilldown
+FOR VALUES FROM ('2006-02-01') TO ('2006-03-01');
+CREATE TABLE measurement_drilldown_y2006m03 PARTITION OF
+measurement_drilldown
+FOR VALUES FROM ('2006-03-01') TO ('2006-04-01');
+INSERT INTO measurement
+VALUES (10, '2006-02-04', 35, 35);
+INSERT INTO measurement
+VALUES (11, '2006-02-07', 35, 35);
+INSERT INTO measurement
+VALUES (15, '2006-03-04', 322, 3335);
+INSERT INTO measurement_drilldown
+VALUES (10, '2006-02-04', 66, 66);
+INSERT INTO measurement_drilldown
+VALUES (15, '2006-03-04', 77, 77);
+ALTER TABLE measurement_drilldown
+DETACH PARTITION measurement_drilldown_y2006m02;
+ALTER TABLE measurement
+DETACH PARTITION measurement_y2006m02;
+ALTER TABLE measurement_drilldown
+ATTACH PARTITION measurement_drilldown_y2006m02
+FOR VALUES FROM ('2006-02-01') TO ('2006-03-01');
+select * from measurement;
+select * from measurement_drilldown;
+INSERT INTO measurement_drilldown
+VALUES (11, '2006-02-07', 88, 88);

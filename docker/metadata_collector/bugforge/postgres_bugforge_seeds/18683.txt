@@ -1,0 +1,7 @@
+create table public.mytable (id serial primary key, inserted_at timestamp default now(), updated_at timestamp default now());
+create table public.mytable2 (id serial primary key, inserted_at timestamp default now(), updated_at timestamp default now());
+drop publication if exists test_pub;
+select pg_drop_replication_slot('test_slot') WHERE EXISTS (SELECT 1 FROM pg_replication_slots WHERE slot_name = 'test_slot');
+select pg_create_logical_replication_slot('test_slot', 'pgoutput');
+insert into mytable2 (id) values (default);
+create publication test_pub for table mytable;

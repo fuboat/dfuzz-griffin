@@ -1,0 +1,2 @@
+SET transform_null_equals = 'on';
+CREATE VIEW test_view AS SELECT CASE n WHEN NULL THEN 1 WHEN 1 THEN 2 WHEN 2 THEN 3 END FROM (VALUES (NULL), (1), (2)) AS t(n);

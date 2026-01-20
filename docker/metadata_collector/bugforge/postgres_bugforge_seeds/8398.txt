@@ -1,0 +1,4 @@
+CREATE EXTENSION IF NOT EXISTS hstore;
+SELECT to_json(q) FROM (SELECT '' AS v) AS q;
+SELECT to_json(q) FROM (SELECT ARRAY[]::INT[] AS v) AS q;
+SELECT to_json(q) FROM (SELECT ''::HSTORE AS v) AS q;

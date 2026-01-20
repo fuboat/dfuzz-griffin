@@ -1,0 +1,93 @@
+DROP FUNCTION IF EXISTS formatDate(DATE);
+DROP FUNCTION IF EXISTS formatMoney(NUMERIC);
+DROP TABLE IF EXISTS aropen;
+DROP TABLE IF EXISTS cohead;
+
+CREATE TABLE cohead (
+    cohead_type VARCHAR(10),
+    cohead_number VARCHAR(20)
+);
+
+CREATE TABLE aropen (
+    aropen_doctype VARCHAR(10),
+    aropen_ordernumber VARCHAR(20),
+    aropen_docnumber VARCHAR(20),
+    aropen_docdate DATE,
+    aropen_duedate DATE,
+    aropen_amount NUMERIC(10, 2),
+    aropen_paid NUMERIC(10, 2),
+    aropen_cust_id VARCHAR(20),
+    aropen_open BOOLEAN,
+    AROPEN_PONUMBER VARCHAR(50)
+);
+
+CREATE OR REPLACE FUNCTION formatDate(p_date DATE) RETURNS TEXT AS $$
+BEGIN
+    RETURN to_char(p_date, 'YYYY-MM-DD');
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION formatMoney(p_amount NUMERIC) RETURNS TEXT AS $$
+BEGIN
+    RETURN to_char(p_amount, 'FM999,999,990.00');
+END;
+$$ LANGUAGE plpgsql;
+
+INSERT INTO cohead (cohead_type, cohead_number) VALUES
+('C', 'ORD100'),
+('X', 'ORD200');
+
+INSERT INTO aropen (aropen_doctype, aropen_ordernumber, aropen_docnumber, aropen_docdate, aropen_duedate, aropen_amount, aropen_paid, aropen_cust_id, aropen_open, AROPEN_PONUMBER) VALUES
+('I', 'ORD100', 'INV001', '2023-01-01', '2023-01-31', 100.00, 50.00, '123', TRUE, 'PO123'),
+('D', 'ORD200', 'DBN001', '2023-01-02', '2023-02-01', 200.00, 0.00, '123', TRUE, 'PO124'),
+('I', 'ORD300', 'INV002', '2023-01-03', '2023-02-02', 150.00, 10.00, '123', TRUE, 'PO125'),
+('C', 'ORD400', 'CRN001', '2023-01-04', '2023-02-03', 50.00, 0.00, '123', TRUE, 'PO126'),
+('I', 'ORD100', 'INV003', '2023-01-05', '2023-02-04', 300.00, 300.00, '123', TRUE, 'PO127'),
+('I', 'ORD100', 'INV004', '2023-01-06', '2023-02-05', 100.00, 50.00, '456', TRUE, 'PO128');
+
+SELECT
+    CASE
+        WHEN (a.aropen_doctype='I') THEN 'Invc.'
+        WHEN (a.aropen_doctype='D') THEN 'D/M'
+        WHEN (a.aropen_doctype='C') THEN 'C/M'
+        WHEN (a.aropen_doctype='R') THEN 'C/D'
+        ELSE 'Misc.'
+    END AS doctype,
+    CASE
+        WHEN EXISTS (SELECT 1 FROM cohead WHERE cohead_type = 'C' AND cohead_number = a.aropen_ordernumber AND a.aropen_doctype = 'I')
+        THEN 'R'
+        ELSE 'N'
+    END AS type,
+    a.AROPEN_PONUMBER,
+    a.aropen_docnumber,
+    formatDate(a.aropen_docdate) AS f_docdate,
+    CASE
+        WHEN (a.aropen_doctype='I') THEN formatDate(a.aropen_duedate)
+        ELSE ''
+    END AS f_duedate,
+    CASE
+        WHEN (a.aropen_doctype IN ('I', 'D')) THEN formatMoney(a.aropen_amount)
+        WHEN (a.aropen_doctype IN ('C', 'R')) THEN formatMoney(a.aropen_amount * -1)
+        ELSE formatMoney(a.aropen_amount)
+    END AS f_amount,
+    CASE
+        WHEN (a.aropen_doctype IN ('I', 'D')) THEN formatMoney(a.aropen_paid)
+        WHEN (a.aropen_doctype IN ('C', 'R')) THEN formatMoney(a.aropen_paid * -1)
+        ELSE formatMoney(a.aropen_paid)
+    END AS f_applied,
+    CASE
+        WHEN (a.aropen_doctype IN ('I', 'D')) THEN formatMoney(a.aropen_amount - a.aropen_paid)
+        WHEN (a.aropen_doctype IN ('C', 'R')) THEN formatMoney((a.aropen_amount - a.aropen_paid) * -1)
+        ELSE formatMoney(a.aropen_amount - a.aropen_paid)
+    END AS f_balance,
+    CASE
+        WHEN (a.aropen_doctype IN ('I', 'D')) THEN (a.aropen_amount - a.aropen_paid)
+        WHEN (a.aropen_doctype IN ('C', 'R')) THEN ((a.aropen_amount - a.aropen_paid) * -1)
+        ELSE (a.aropen_amount - a.aropen_paid)
+    END AS balance
+FROM
+    aropen a
+WHERE
+    ( (a.aropen_cust_id='123') AND (a.aropen_open) AND ((a.aropen_amount - a.aropen_paid) > 0) )
+ORDER BY
+    a.aropen_docdate;

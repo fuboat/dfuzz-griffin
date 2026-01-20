@@ -1,0 +1,71 @@
+SET client_min_messages TO NOTICE;
+DROP TABLE IF EXISTS groups;
+CREATE TABLE groups (
+groupname text,
+rel_id integer
+);
+COPY groups FROM stdin;
+group01 \N
+group02 \N
+group03 \N
+group04 \N
+group05 \N
+group06 \N
+group07 \N
+group08 \N
+group09 \N
+\.
+DROP FUNCTION IF EXISTS bugtest();
+CREATE FUNCTION bugtest() RETURNS BOOLEAN AS $$
+DECLARE
+_group RECORD;
+_count INTEGER;
+i INTEGER := 0;
+BEGIN
+SELECT count(*) INTO _count FROM groups;
+RAISE NOTICE '--- Starting loop with % records (expected iterations: %) ---', _count, _count;
+FOR _group IN SELECT * FROM groups LOOP     -- buggy without "ORDER BY"
+i := i + 1;
+RAISE NOTICE 'N. = %, name = %', i, _group.groupname;
+UPDATE groups SET rel_id = 1 WHERE groupname = _group.groupname;
+END LOOP;
+RAISE NOTICE '--- Loop finished, actual iterations: %, expected: % (Return: %) ---', i, _count, (i = _count);
+RETURN i = _count;
+END;
+$$ LANGUAGE plpgsql;
+SELECT '--- Scenario 1: Initial run with 9 rows (should be OK) ---';
+UPDATE groups SET rel_id = NULL;
+SELECT bugtest();
+SELECT groupname, rel_id FROM groups ORDER BY groupname;
+SELECT '--- Scenario 2: Adding 10th row, run with 10 rows (EXPECT BUG: i != _count, first 9 repeated) ---';
+INSERT INTO groups VALUES ('group10');
+UPDATE groups SET rel_id = NULL;
+SELECT bugtest();
+SELECT groupname, rel_id FROM groups ORDER BY groupname;
+SELECT '--- Scenario 3: Recreating function WITH ORDER BY (expected FIX) ---';
+DROP FUNCTION IF EXISTS bugtest();
+CREATE FUNCTION bugtest() RETURNS BOOLEAN AS $$
+DECLARE
+_group RECORD;
+_count INTEGER;
+i INTEGER := 0;
+BEGIN
+SELECT count(*) INTO _count FROM groups;
+RAISE NOTICE '--- Starting loop with % records (expected iterations: %) ---', _count, _count;
+FOR _group IN SELECT * FROM groups ORDER BY groupname LOOP     -- normal with "ORDER BY"
+i := i + 1;
+RAISE NOTICE 'N. = %, name = %', i, _group.groupname;
+UPDATE groups SET rel_id = 1 WHERE groupname = _group.groupname;
+END LOOP;
+RAISE NOTICE '--- Loop finished, actual iterations: %, expected: % (Return: %) ---', i, _count, (i = _count);
+RETURN i = _count;
+END;
+$$ LANGUAGE plpgsql;
+UPDATE groups SET rel_id = NULL;
+SELECT bugtest();
+SELECT groupname, rel_id FROM groups ORDER BY groupname;
+SELECT '--- Scenario 4: Adding 11th row, run with 11 rows (should be OK with ORDER BY) ---';
+INSERT INTO groups VALUES ('group11');
+UPDATE groups SET rel_id = NULL;
+SELECT bugtest();
+SELECT groupname, rel_id FROM groups ORDER BY groupname;

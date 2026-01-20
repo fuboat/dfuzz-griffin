@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS foo;
+CREATE TABLE foo ( id serial NOT NULL, name character varying(32), nick character varying(32), gender integer ) WITH (OIDS=FALSE);
+CREATE INDEX name_idx ON foo USING gin(to_tsvector('english'::regconfig, name)) WHERE gender = 1;
+CREATE INDEX nick_idx ON foo USING gin(to_tsvector('english'::regconfig, nick)) WHERE gender = 1;
+INSERT INTO foo (id, name, nick, gender) SELECT s, 'name'||s, 'nick'||s, 1 FROM generate_series(1, 50000) AS s;
+INSERT INTO foo (id, name, nick, gender) SELECT s + 50000, 'alex', 'nick'||s, 1 FROM generate_series(1, 50) AS s;
+INSERT INTO foo (id, name, nick, gender) SELECT s + 50050, 'name'||s, 'ali', 1 FROM generate_series(1, 50) AS s;
+INSERT INTO foo (id, name, nick, gender) SELECT s + 50100, 'alex', 'ali', 1 FROM generate_series(1, 10) AS s;
+INSERT INTO foo (id, name, nick, gender) SELECT s + 50110, 'other_name'||s, 'other_nick'||s, 2 FROM generate_series(1, 100) AS s;
+SELECT count(0) FROM foo WHERE gender = 1;
+SELECT relname, relpages, relkind, reltuples FROM pg_class WHERE relname ~ 'name_idx';
+SELECT count(id) FROM foo WHERE gender = 1 AND to_tsvector('english',name) @@ 'alex';
+SELECT count(id) FROM foo WHERE gender = 1 AND to_tsvector('english',nick) @@ 'ali';
+EXPLAIN (ANALYZE, VERBOSE) SELECT id FROM foo WHERE gender = 1 AND to_tsvector('english',name) @@ 'alex' AND to_tsvector('english',nick) @@ 'ali';

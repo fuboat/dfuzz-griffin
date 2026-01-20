@@ -1,0 +1,46 @@
+DROP TABLE IF EXISTS resume;
+DROP TABLE IF EXISTS area;
+
+CREATE TABLE area (
+    area_id INT PRIMARY KEY,
+    path TEXT NOT NULL
+);
+
+CREATE TABLE resume (
+    resume_id INT PRIMARY KEY,
+    area_id INT NOT NULL REFERENCES area(area_id),
+    is_finished SMALLINT NOT NULL,
+    disabled BOOLEAN NOT NULL,
+    access_type SMALLINT NOT NULL,
+    desireable_compensation_currency_code VARCHAR(3) NOT NULL,
+    desireable_compensation NUMERIC NOT NULL,
+    post TEXT NOT NULL,
+    employments INT[] NOT NULL
+);
+
+INSERT INTO area (area_id, path) VALUES
+(1, 'Europe.France.Paris.1806.North'),
+(2, 'Asia.Japan.Tokyo.1807.South'),
+(3, 'Europe.Germany.Berlin.1806.East'),
+(4, 'NorthAmerica.USA.NY.1808.West'),
+(5, 'Europe.Spain.Madrid.1806.Center');
+
+INSERT INTO resume (resume_id, area_id, is_finished, disabled, access_type, desireable_compensation_currency_code, desireable_compensation, post, employments) VALUES
+(101, 1, 1, FALSE, 1, 'RUR', 15000, 'Software Engineer', ARRAY[1, 2, 3]),
+(102, 2, 2, FALSE, 2, 'USD', 50000, 'Project Manager', ARRAY[1, 4]),
+(103, 1, 9, FALSE, 3, 'RUR', 25000, 'Senior Developer', ARRAY[2, 5]),
+(104, 3, 1, FALSE, 5, 'RUR', 10000, 'Junior Analyst', ARRAY[1, 2]),
+(105, 4, 1, TRUE, 1, 'USD', 70000, 'VP of Sales', ARRAY[3, 6]),
+(106, 3, 2, FALSE, 2, 'RUR', 35000, 'Team Lead', ARRAY[2, 7]),
+(107, 1, 1, FALSE, 1, 'RUR', 12000, 'Data Scientist', ARRAY[1, 2, 9]),
+(108, 3, 9, FALSE, 3, 'RUR', 28000, 'Руководитель отдела', ARRAY[2, 3]),
+(109, 1, 1, FALSE, 1, 'RUR', 18000, 'Software Engineer', ARRAY[1, 2, 3]),
+(110, 5, 2, FALSE, 2, 'RUR', 22000, 'Lead Developer', ARRAY[1, 2]);
+
+-- Original query (default plan)
+SELECT * FROM resume r INNER JOIN area a ON (r.area_id = a.area_id) WHERE (a.path LIKE '%.1806.%') AND r.is_finished IN(1, 2, 9) AND r.disabled = false AND r.access_type IN (1, 2, 3, 5) AND r.desireable_compensation_currency_code = 'RUR' AND r.desireable_compensation >= 1 AND r.desireable_compensation <= 30000 AND r.post NOT ILIKE '%Руководитель%' AND r.post NOT ILIKE '%Директор%' AND r.post NOT ILIKE '%Начальник%' AND r.post NOT ILIKE '%Заместитель руководителя%' AND r.post NOT ILIKE '%Заместитель начальника%' AND r.post NOT ILIKE '%Вице-президент%' AND r.post NOT ILIKE '%Заместитель директора%' AND r.post NOT ILIKE '%Управляющий%' AND r.post NOT ILIKE '%Заместитель управляющего%' AND 2 = ANY (employments);
+
+-- Query with forced Hash Join (by disabling Nested Loop)
+SET enable_nestloop = 0;
+SELECT * FROM resume r INNER JOIN area a ON (r.area_id = a.area_id) WHERE (a.path LIKE '%.1806.%') AND r.is_finished IN(1, 2, 9) AND r.disabled = false AND r.access_type IN (1, 2, 3, 5) AND r.desireable_compensation_currency_code = 'RUR' AND r.desireable_compensation >= 1 AND r.desireable_compensation <= 30000 AND r.post NOT ILIKE '%Руководитель%' AND r.post NOT ILIKE '%Директор%' AND r.post NOT ILIKE '%Начальник%' AND r.post NOT ILIKE '%Заместитель руководителя%' AND r.post NOT ILIKE '%Заместитель начальника%' AND r.post NOT ILIKE '%Вице-президент%' AND r.post NOT ILIKE '%Заместитель директора%' AND r.post NOT ILIKE '%Управляющий%' AND r.post NOT ILIKE '%Заместитель управляющего%' AND 2 = ANY (employments);
+SET enable_nestloop = 1; -- Reset to default for subsequent operations if any

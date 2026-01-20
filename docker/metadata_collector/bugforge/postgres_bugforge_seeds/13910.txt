@@ -1,0 +1,15 @@
+CREATE SEQUENCE test_data_id_seq;
+
+CREATE TABLE public.test_data
+(
+id integer NOT NULL DEFAULT nextval('test_data_id_seq'::regclass),
+field_one text,
+field_two text,
+field_three text,
+field_four text,
+field_five text,
+CONSTRAINT test_data_pkey PRIMARY KEY (id)
+)
+WITH (
+OIDS=FALSE
+);

@@ -1,0 +1,12 @@
+create table t (id integer);
+insert into t select s.val from generate_series(1, 10000000) as s(val);
+insert into t select g.val from generate_series(1, 10000000) as g(val);
+create index t_brin on t using BRIN(id);
+vacuum ANALYZE t;
+select reltuples from pg_class where relname='t_brin';
+vacuum t;
+select reltuples from pg_class where relname='t_brin';
+analyze t;
+select reltuples from pg_class where relname='t_brin';
+vacuum t;
+select reltuples from pg_class where relname='t_brin';

@@ -1,0 +1,84 @@
+SET statement_timeout = '0';
+DROP TABLE IF EXISTS test_a;
+CREATE TABLE test_a (aaa int);
+
+-- Temporary table to track progress across DO blocks
+CREATE TEMPORARY TABLE IF NOT EXISTS _progress_i (val int);
+TRUNCATE _progress_i;
+INSERT INTO _progress_i VALUES (0);
+
+-- Loop in batches to avoid a single massive transaction that might exhaust resources or hit internal limits.
+-- Each DO block represents a separate transaction, committing the constraints added within it.
+
+-- Batch 1: Add constraints 0 to 8191 (total 8192 constraints)
+DO $$
+DECLARE
+    current_val int;
+    target_val int := 8192;
+BEGIN
+    SELECT val INTO current_val FROM _progress_i;
+    WHILE current_val < target_val LOOP
+        EXECUTE format('ALTER TABLE test_a ADD CHECK (aaa > %s);', current_val);
+        current_val := current_val + 1;
+    END LOOP;
+    UPDATE _progress_i SET val = current_val;
+END
+$$;
+
+-- Batch 2: Add constraints 8192 to 16383 (total 8192 constraints)
+DO $$
+DECLARE
+    current_val int;
+    target_val int := 16384;
+BEGIN
+    SELECT val INTO current_val FROM _progress_i;
+    WHILE current_val < target_val LOOP
+        EXECUTE format('ALTER TABLE test_a ADD CHECK (aaa > %s);', current_val);
+        current_val := current_val + 1;
+    END LOOP;
+    UPDATE _progress_i SET val = current_val;
+END
+$$;
+
+-- Batch 3: Add constraints 16384 to 24575 (total 8192 constraints)
+DO $$
+DECLARE
+    current_val int;
+    target_val int := 24576;
+BEGIN
+    SELECT val INTO current_val FROM _progress_i;
+    WHILE current_val < target_val LOOP
+        EXECUTE format('ALTER TABLE test_a ADD CHECK (aaa > %s);', current_val);
+        current_val := current_val + 1;
+    END LOOP;
+    UPDATE _progress_i SET val = current_val;
+END
+$$;
+
+-- Batch 4: Add constraints 24576 to 32766 (total 8191 constraints)
+-- This brings the total number of constraints to 32767.
+DO $$
+DECLARE
+    current_val int;
+    target_val int := 32767;
+BEGIN
+    SELECT val INTO current_val FROM _progress_i;
+    WHILE current_val < target_val LOOP
+        EXECUTE format('ALTER TABLE test_a ADD CHECK (aaa > %s);', current_val);
+        current_val := current_val + 1;
+    END LOOP;
+    UPDATE _progress_i SET val = current_val;
+END
+$$;
+
+-- This is the 32768th check constraint. Adding it causes pg_class.relchecks to overflow from 32767 to -32768.
+ALTER TABLE test_a ADD CHECK ( aaa > 32768 );
+
+-- Verify the overflowed value in pg_class.
+SELECT relname, relchecks FROM pg_class WHERE relname = 'test_a';
+
+-- This is the 32769th check constraint. Expected to cause an error due to the overflowed relchecks value.
+ALTER TABLE test_a ADD CHECK ( aaa > 32769 );
+
+-- Verify relchecks value again. It should still be -32768, as the last ALTER command failed.
+SELECT relname, relchecks FROM pg_class WHERE relname = 'test_a';

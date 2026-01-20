@@ -1,0 +1,27 @@
+CREATE SCHEMA sputnik;
+CREATE TABLE sputnik.station24 (id CHARACTER(4) PRIMARY KEY);
+INSERT INTO sputnik.station24 (id) VALUES ('ABCD');
+CREATE TABLE sputnik.sputnik (
+id INTEGER,
+sequence BIGINT,
+strength INTEGER,
+time TIMESTAMP WITH TIME ZONE,
+tags TEXT ARRAY[1]
+);
+CREATE TABLE sputnik.ccc24 (
+station CHARACTER(4) NOT NULL REFERENCES sputnik.station24 (id),
+moment INTEGER NOT NULL,
+flags INTEGER NOT NULL
+) INHERITS (sputnik.sputnik);
+INSERT INTO sputnik.ccc24(id, moment, station, strength, sequence, flags, time, tags)
+SELECT
+    gs.i,
+    gs.i * 100,
+    'ABCD',
+    gs.i % 2000,
+    gs.i * 10000000000000 + gs.i,
+    gs.i % 2,
+    NULL,
+    NULL
+FROM generate_series(1, 100000) AS gs(i);
+UPDATE sputnik.ccc24 SET time = to_timestamp(moment);

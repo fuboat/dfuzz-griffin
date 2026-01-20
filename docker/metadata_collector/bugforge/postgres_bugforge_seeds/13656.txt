@@ -1,0 +1,4 @@
+create table foo ( a integer );
+create table bar ( b integer) inherits (foo);
+alter table foo add constraint foo_constraint check (true) not valid;
+alter table bar add constraint foo_constraint check (true) not valid;

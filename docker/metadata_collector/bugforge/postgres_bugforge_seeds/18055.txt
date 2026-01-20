@@ -1,0 +1,19 @@
+DROP TABLE IF EXISTS tbl1;
+CREATE TABLE tbl1 (val1 integer, val2 integer);
+CREATE TABLE user_cat (val1 integer) WITH (user_catalog_table = true);
+-- Ensure wal_level is set to 'logical' in postgresql.conf and the PostgreSQL server is restarted before running this PoC.
+SELECT 'init' FROM pg_create_logical_replication_slot('isolation_slot', 'test_decoding');
+BEGIN;
+SAVEPOINT sp1;
+INSERT INTO tbl1 VALUES (1);
+CHECKPOINT;
+SELECT data FROM pg_logical_slot_get_changes('isolation_slot', NULL, NULL, 'skip-empty-xacts', '1', 'include-xids', '0');
+TRUNCATE tbl1;
+COMMIT;
+BEGIN;
+INSERT INTO tbl1 VALUES (1);
+CHECKPOINT;
+SELECT data FROM pg_logical_slot_get_changes('isolation_slot', NULL, NULL, 'skip-empty-xacts', '1', 'include-xids', '0');
+COMMIT;
+SELECT data FROM pg_logical_slot_get_changes('isolation_slot', NULL, NULL, 'skip-empty-xacts', '1', 'include-xids', '0');
+SELECT data FROM pg_logical_slot_get_changes('isolation_slot', NULL, NULL, 'skip-empty-xacts', '1', 'include-xids', '0');

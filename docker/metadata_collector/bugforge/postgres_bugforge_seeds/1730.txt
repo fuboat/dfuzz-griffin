@@ -1,0 +1,10 @@
+DROP SCHEMA IF EXISTS cms CASCADE;
+DROP SCHEMA IF EXISTS archive CASCADE;
+CREATE SCHEMA cms;
+CREATE SCHEMA archive;
+CREATE TABLE cms.code_company (id_company_coded INT, uid_news_coded TEXT, fk_id_base_company_coded INT);
+ALTER TABLE cms.code_company ADD CONSTRAINT code_company_uid_news_coded_key UNIQUE(uid_news_coded, fk_id_base_company_coded);
+INSERT INTO cms.code_company (id_company_coded, uid_news_coded, fk_id_base_company_coded) VALUES (2, '118dd5bd-19be-416f-bf68-f9682147184c', 2), (3, '118dd5bd-19be-416f-bf68-f9682147184c', 3);
+CREATE TABLE archive.code_company () INHERITS (cms.code_company);
+INSERT INTO archive.code_company (id_company_coded, uid_news_coded, fk_id_base_company_coded) SELECT id_company_coded, uid_news_coded, fk_id_base_company_coded FROM cms.code_company WHERE uid_news_coded = '118dd5bd-19be-416f-bf68-f9682147184c';
+SELECT id_company_coded, uid_news_coded, fk_id_base_company_coded FROM cms.code_company ORDER BY id_company_coded, uid_news_coded;

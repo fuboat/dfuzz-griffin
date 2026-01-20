@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS test_dt;
+CREATE TABLE test_dt(datefld date);
+DROP FUNCTION IF EXISTS proc_test_dt1(date);
+CREATE OR REPLACE FUNCTION proc_test_dt1 (a date) RETURNS date AS $$ BEGIN DELETE FROM test_dt; INSERT INTO test_dt VALUES(a); RETURN a; END; $$ LANGUAGE plpgsql;
+SELECT proc_test_dt1('1900-01-01'::date);

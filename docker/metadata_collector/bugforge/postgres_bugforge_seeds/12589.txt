@@ -1,0 +1,6 @@
+select version();
+select setseed(1);
+select array(select floor(random()*40) from generate_series(1, 40));
+select setseed(-1);
+select array(select floor(random()*40) from generate_series(1, 40));
+select mod((random()*2147483648)::numeric(14,4), 1);

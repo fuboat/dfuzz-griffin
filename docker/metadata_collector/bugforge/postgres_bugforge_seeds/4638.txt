@@ -1,0 +1,12 @@
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+CREATE TABLE a(
+    n VARCHAR,
+    feature geometry(GeometryZ, -1)
+);
+
+INSERT INTO a(n, feature) VALUES ('1', GeomFromText('Point(1 1 0)', -1));
+INSERT INTO a(n, feature) VALUES ('2', GeomFromText('Point(2 2 0)', -1));
+
+SELECT array(SELECT n FROM a);
+SELECT array(SELECT feature FROM a);

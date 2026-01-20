@@ -1,0 +1,9 @@
+create domain d_text_not_null as text default '';
+create table person (name d_text_not_null);
+create table town (name d_text_not_null);
+insert into person(name) values ('test');
+insert into town(name) values ('test2');
+select * from person;
+update person set name = null;
+update person set name = (select name from town where name = 'wrong');
+select * from person;

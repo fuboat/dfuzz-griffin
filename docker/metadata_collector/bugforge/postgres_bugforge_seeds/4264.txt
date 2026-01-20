@@ -1,0 +1,29 @@
+CREATE SCHEMA IF NOT EXISTS p_log;
+
+DROP TABLE IF EXISTS p_log.creative_display_logs_012_2008_06_15;
+
+CREATE TABLE p_log.creative_display_logs_012_2008_06_15 (
+    v_guid UUID,
+    p_type TEXT,
+    g_id INT,
+    strat TEXT,
+    datetime TIMESTAMP,
+    ext_s_id INT,
+    t_id INT
+);
+
+INSERT INTO p_log.creative_display_logs_012_2008_06_15 (v_guid, p_type, g_id, strat, datetime, ext_s_id, t_id)
+SELECT
+    gen_random_uuid(),
+    'type_' || (i % 5),
+    i,
+    'strategy_' || (i % 10),
+    NOW() - (i || ' seconds')::interval,
+    i % 100,
+    i % 50
+FROM generate_series(1, 100000) AS s(i);
+
+ANALYZE p_log.creative_display_logs_012_2008_06_15;
+
+EXPLAIN SELECT count(distinct v_guid) as view_count, p_type FROM p_log.creative_display_logs_012_2008_06_15 GROUP BY p_type;
+SELECT attname, null_frac, avg_width, n_distinct, correlation FROM pg_stats WHERE tablename='creative_display_logs_012_2008_06_15' AND schemaname = 'p_log' AND attname IN ('g_id', 'p_type', 'strat', 'datetime', 'ext_s_id', 't_id');

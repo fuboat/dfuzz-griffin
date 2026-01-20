@@ -1,0 +1,63 @@
+CREATE TABLE contacts (
+    id SERIAL PRIMARY KEY,
+    tenant_id UUID NOT NULL,
+    status VARCHAR(50) NOT NULL
+);
+CREATE TABLE accounts_contacts (
+    account_id INT NOT NULL,
+    contact_id INT NOT NULL,
+    PRIMARY KEY (account_id, contact_id)
+);
+CREATE UNIQUE INDEX uq_accounts_contacts_account_id_contact_id ON accounts_contacts (account_id, contact_id);
+CREATE INDEX ix_contacts_tenant_id ON contacts (tenant_id);
+CREATE INDEX ix_accounts_contacts_contact_id ON accounts_contacts (contact_id);
+CREATE INDEX idx_contacts_status ON contacts (status);
+INSERT INTO contacts (id, tenant_id, status)
+SELECT
+    s.id,
+    '0199729c-3f1e-712f-8b71-f6545a96b225'::UUID,
+    CASE WHEN (s.id % 100) < 50 THEN 'ACTIVE' ELSE 'INACTIVE' END
+FROM generate_series(1, 1000000) AS s(id);
+INSERT INTO contacts (id, tenant_id, status)
+SELECT
+    generate_series(1000001, 2000000),
+    '0199729c-3f1e-712f-8b71-f6545a96b226'::UUID,
+    'ACTIVE';
+INSERT INTO accounts_contacts (account_id, contact_id)
+SELECT
+    (s.id - 1) % 1000 + 1,
+    s.id
+FROM generate_series(1, 1000000) AS s(id);
+INSERT INTO accounts_contacts (account_id, contact_id)
+SELECT
+    (s.id - 1) % 1000 + 1,
+    s.id
+FROM generate_series(1000001, 2000000) AS s(id);
+ANALYZE contacts;
+ANALYZE accounts_contacts;
+DO $$
+DECLARE
+    v_tenant_id UUID := '0199729c-3f1e-712f-8b71-f6545a96b225';
+    v_status VARCHAR := 'ACTIVE';
+    v_account_ids INT[];
+    i INT;
+BEGIN
+    SELECT ARRAY(SELECT generate_series(1, 1000)) INTO v_account_ids;
+    PREPARE my_performance_query (UUID, VARCHAR, INT[]) AS
+    SELECT accounts_contacts.account_id, count(contacts.id) AS count
+    FROM accounts_contacts
+    JOIN contacts ON contacts.id = accounts_contacts.contact_id
+    WHERE accounts_contacts.account_id = ANY($3)
+      AND contacts.tenant_id = $1
+      AND contacts.status = $2
+    GROUP BY accounts_contacts.account_id;
+    RAISE NOTICE 'Executing prepared statement multiple times to observe plan changes...';
+    FOR i IN 1..7 LOOP
+        RAISE NOTICE '--- Execution #% ---', i;
+        EXECUTE format('EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT) EXECUTE my_performance_query($1, $2, $3)')
+        USING v_tenant_id, v_status, v_account_ids;
+        EXECUTE my_performance_query(v_tenant_id, v_status, v_account_ids);
+    END LOOP;
+    DEALLOCATE PREPARE my_performance_query;
+END
+$$;

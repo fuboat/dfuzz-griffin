@@ -1,0 +1,6 @@
+CREATE TABLE "test" (id serial, first_name varchar(50), last_name varchar(50), primary key(id));
+INSERT INTO "test" ("first_name", "last_name") VALUES ('Test\\\\''n', 'Test''n');
+SELECT * FROM "test";
+SELECT * FROM "test" WHERE "first_name" = 'Test\\\\''n';
+SELECT * FROM "test" WHERE "first_name" LIKE 'Test\\\\''n';
+SELECT * FROM "test" WHERE "last_name" LIKE 'Test\\\\''n';

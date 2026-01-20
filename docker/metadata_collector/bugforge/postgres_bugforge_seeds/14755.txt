@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS users_roles;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS roles;
+CREATE TABLE users_roles (id INT, user_id INT, role_id INT);
+CREATE TABLE users (id INT);
+CREATE TABLE roles (id INT);
+SELECT me.id, me.user_id, me.role_id FROM users_roles me JOIN users "user" ON "user".id = me.user_id JOIN roles "Role" ON "Role".id = me.role_id;

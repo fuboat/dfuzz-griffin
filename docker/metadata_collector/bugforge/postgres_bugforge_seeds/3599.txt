@@ -1,0 +1,26 @@
+CREATE SCHEMA bugschema7 AUTHORIZATION postgres;
+CREATE SCHEMA bugschema8 AUTHORIZATION postgres;
+CREATE TABLE bugschema7.TableT (i integer) WITHOUT OIDS;
+ALTER TABLE bugschema7.TableT OWNER TO postgres;
+CREATE TABLE bugschema8.TableT (i integer) WITHOUT OIDS;
+ALTER TABLE bugschema7.TableT OWNER TO postgres;
+INSERT INTO bugschema7.TableT(i) VALUES (1);
+INSERT INTO bugschema8.TableT(i) VALUES (2);
+CREATE OR REPLACE FUNCTION getifromthisschema(character varying)
+RETURNS SETOF bigint AS
+$BODY$DECLARE
+p_schemaName		ALIAS FOR $1;
+result  integer;
+begin
+EXECUTE (' set search_path to ' || p_schemaName );
+FOR result in
+select i
+from TableT
+loop
+return next result;
+END LOOP;
+return;
+end$BODY$
+LANGUAGE 'plpgsql' VOLATILE;
+set search_path to bugschema7;
+select t1.i,t2.i,t3,t4 from TableT as t1, bugschema8.TableT as t2,public.getifromthisschema('bugschema7') as t3,public.getifromthisschema('bugschema8') as t4;

@@ -1,0 +1,48 @@
+CREATE TABLE operacje (
+    id_operacji INT PRIMARY KEY
+);
+
+CREATE TABLE numery (
+    id_numeru INT PRIMARY KEY,
+    numer TEXT
+);
+
+CREATE TABLE boki_numery (
+    id_nr_w_bok INT PRIMARY KEY,
+    id_numeru INT REFERENCES numery(id_numeru)
+);
+
+CREATE TABLE wydane_numery (
+    id_operacji INT REFERENCES operacje(id_operacji),
+    id_nr_w_bok INT REFERENCES boki_numery(id_nr_w_bok),
+    wydanie_zwrot CHAR(1),
+    PRIMARY KEY (id_operacji, id_nr_w_bok, wydanie_zwrot)
+);
+
+INSERT INTO operacje (id_operacji) VALUES (349736);
+
+INSERT INTO numery (id_numeru, numer) VALUES
+(1, '12345'),
+(2, '67890');
+
+INSERT INTO boki_numery (id_nr_w_bok, id_numeru) VALUES
+(101, 1),
+(102, 2);
+
+INSERT INTO wydane_numery (id_operacji, id_nr_w_bok, wydanie_zwrot) VALUES
+(349736, 101, 'W'),
+(349736, 102, 'Z');
+
+SELECT n1.numer AS wydany_nr, n2.numer AS zwrocony_nr
+FROM operacje o
+LEFT JOIN (
+    wydane_numery wt1
+    JOIN boki_numery bn1 USING(id_nr_w_bok)
+    JOIN numery n1 USING(id_numeru)
+) ON (wt1.id_operacji = o.id_operacji AND wt1.wydanie_zwrot = 'W')
+LEFT JOIN (
+    wydane_numery wt2
+    JOIN boki_numery bn2 USING(id_nr_w_bok)
+    JOIN numery n2 USING(id_numeru)
+) ON (wt2.id_operacji = o.id_operacji AND wt2.wydanie_zwrot = 'Z')
+WHERE o.id_operacji = 349736;

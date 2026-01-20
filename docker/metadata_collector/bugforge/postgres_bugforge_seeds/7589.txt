@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS obj;
+CREATE TABLE obj (id INT);
+INSERT INTO obj VALUES (1);
+COMMIT;
+SET statement_timeout TO '100ms';
+CREATE UNIQUE INDEX CONCURRENTLY obj_pkey ON obj (id);
+SET statement_timeout TO '0';
+CREATE UNIQUE INDEX CONCURRENTLY obj_pkey ON obj (id);
+SELECT version();

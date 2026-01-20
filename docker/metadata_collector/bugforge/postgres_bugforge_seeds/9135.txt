@@ -1,0 +1,61 @@
+BEGIN;
+DROP TABLE IF EXISTS liexWebmasterProducts CASCADE;
+DROP SEQUENCE IF EXISTS liexwebmasterproducts_lwpid_seq;
+CREATE SEQUENCE liexwebmasterproducts_lwpid_seq;
+CREATE TABLE liexWebmasterProducts (
+  lwpid integer NOT NULL DEFAULT nextval('liexwebmasterproducts_lwpid_seq'::regclass),
+  lwpname text,
+  lwpwebsiteid integer,
+  lwpnotforsale boolean NOT NULL,
+  lwpcreatedate timestamp without time zone NOT NULL DEFAULT now()
+);
+INSERT INTO liexWebmasterProducts (lwpwebsiteid, lwpnotforsale, lwpcreatedate, lwpname)
+SELECT
+    CASE WHEN s % 10 = 0 THEN 5935 ELSE s % 1000 + 1 END,
+    (s % 3 != 0),
+    '2020-01-01'::timestamp + (s * interval '1 minute'),
+    'Product ' || s
+FROM generate_series(1, 100000) s;
+CREATE INDEX i_liexwebmasterproducts_2 ON liexWebmasterProducts (lwpwebsiteid, lwpnotforsale, lwpcreatedate);
+COMMIT;
+VACUUM ANALYZE liexWebmasterProducts;
+EXPLAIN (ANALYZE, BUFFERS, COSTS OFF)
+SELECT *
+FROM liexWebmasterProducts this_
+WHERE
+    this_.lwpWebsiteId = 5935
+    AND this_.lwpnotForSale = FALSE
+ORDER BY this_.lwpCreateDate DESC LIMIT 1;
+SET enable_sort TO off;
+EXPLAIN (ANALYZE, BUFFERS, COSTS OFF)
+SELECT *
+FROM liexWebmasterProducts this_
+WHERE
+    this_.lwpWebsiteId = 5935
+    AND this_.lwpnotForSale = FALSE
+ORDER BY this_.lwpCreateDate DESC LIMIT 1;
+SET enable_sort TO on;
+BEGIN;
+DROP TABLE IF EXISTS test CASCADE;
+CREATE TABLE test AS
+SELECT lwpid, lwpwebsiteid, lwpnotforsale, lwpcreatedate
+FROM liexwebmasterproducts;
+COMMIT;
+CREATE INDEX CONCURRENTLY test_index_1 ON test(lwpwebsiteid, lwpnotforsale, lwpcreatedate);
+VACUUM ANALYZE test;
+EXPLAIN (ANALYZE, BUFFERS, COSTS OFF)
+SELECT *
+FROM test this_
+WHERE
+    this_.lwpWebsiteId = 5935
+    AND this_.lwpnotForSale = FALSE
+ORDER BY this_.lwpCreateDate DESC LIMIT 1;
+CREATE INDEX CONCURRENTLY test_index_2 ON test(lwpnotforsale, lwpwebsiteid, lwpcreatedate);
+VACUUM ANALYZE test;
+EXPLAIN (ANALYZE, BUFFERS, COSTS OFF)
+SELECT *
+FROM test this_
+WHERE
+    this_.lwpWebsiteId = 5935
+    AND this_.lwpnotForSale = FALSE
+ORDER BY this_.lwpCreateDate DESC LIMIT 1;

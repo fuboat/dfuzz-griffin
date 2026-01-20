@@ -1,0 +1,98 @@
+DROP TABLE IF EXISTS grupa_pojazdow_pojazd;
+DROP TABLE IF EXISTS grupa_pojazdow;
+DROP TABLE IF EXISTS firma1;
+DROP TABLE IF EXISTS pojazd_admin_multi;
+DROP TABLE IF EXISTS pojazd;
+DROP TABLE IF EXISTS marka;
+
+CREATE TABLE marka (
+    marka_id INT PRIMARY KEY,
+    nazwa VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE pojazd (
+    pojazd_id INT PRIMARY KEY,
+    marka_id INT NOT NULL REFERENCES marka(marka_id),
+    model VARCHAR(100),
+    nr_rejestracyjny VARCHAR(20)
+);
+
+CREATE TABLE pojazd_admin_multi (
+    pam_id SERIAL PRIMARY KEY, -- Added a surrogate primary key
+    pojazd_id INT NOT NULL REFERENCES pojazd(pojazd_id),
+    dscr TEXT,
+    datetime_to TIMESTAMP -- Removed from composite primary key to allow NULL values
+);
+
+CREATE TABLE firma1 (
+    firma1_id INT PRIMARY KEY,
+    nazwa VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE grupa_pojazdow (
+    grupa_pojazdow_id INT PRIMARY KEY,
+    firma1_id INT NOT NULL REFERENCES firma1(firma1_id)
+);
+
+CREATE TABLE grupa_pojazdow_pojazd (
+    grupa_pojazdow_id INT NOT NULL REFERENCES grupa_pojazdow(grupa_pojazdow_id),
+    pojazd_id INT NOT NULL REFERENCES pojazd(pojazd_id),
+    PRIMARY KEY (grupa_pojazdow_id, pojazd_id)
+);
+
+INSERT INTO marka (marka_id, nazwa) VALUES
+(1, 'Toyota'),
+(2, 'Honda'),
+(3, 'Ford');
+
+INSERT INTO pojazd (pojazd_id, marka_id, model, nr_rejestracyjny) VALUES
+(101, 1, 'Camry', 'ABC-123'),
+(102, 2, 'Civic', 'DEF-456'),
+(103, 1, 'Corolla', 'GHI-789'),
+(104, 3, 'Focus', 'JKL-012'),
+(105, 2, 'CR-V', 'MNO-345');
+
+INSERT INTO pojazd_admin_multi (pojazd_id, dscr, datetime_to) VALUES
+(101, 'Admin desc 1 for Camry', NULL),
+(101, 'Old desc for Camry', '2023-01-01 00:00:00'),
+(102, 'Admin desc 1 for Civic', NULL),
+(103, 'Admin desc 1 for Corolla', NULL),
+(104, 'Admin desc 1 for Focus', NULL),
+(105, 'Admin desc 1 for CR-V', NULL),
+(105, 'Another desc for CR-V', NULL);
+
+INSERT INTO firma1 (firma1_id, nazwa) VALUES
+(1, 'Company A'),
+(2, 'Company B'),
+(3, 'Company C');
+
+INSERT INTO grupa_pojazdow (grupa_pojazdow_id, firma1_id) VALUES
+(1, 1),
+(2, 2),
+(3, 1),
+(4, 3);
+
+INSERT INTO grupa_pojazdow_pojazd (grupa_pojazdow_id, pojazd_id) VALUES
+(1, 101),
+(1, 103),
+(2, 102),
+(3, 104),
+(1, 102),
+(4, 105);
+
+select distinct pam.dscr, p.pojazd_id, m.nazwa, model, nr_rejestracyjny,
+    ( select array_to_string(
+        array(
+            select distinct f.firma1_id || '::' || f.nazwa
+            FROM grupa_pojazdow_pojazd gpp
+            join grupa_pojazdow gp on gp.grupa_pojazdow_id = gpp.grupa_pojazdow_id
+            join firma1 f on gp.firma1_id = f.firma1_id
+            where gpp.pojazd_id = p.pojazd_id
+            order by f.firma1_id || '::' || f.nazwa
+        )
+    , '|' ) ) as firms
+from pojazd p
+join marka m on m.marka_id = p.marka_id
+join pojazd_admin_multi pam on (pam.pojazd_id = p.pojazd_id and pam.datetime_to is null)
+where dscr is not null
+order by p.pojazd_id;

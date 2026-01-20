@@ -1,0 +1,24 @@
+create extension "uuid-ossp";
+create extension "pg_stat_statements";
+create table test as (SELECT id as id, uuid_generate_v4() as uuid, uuid_generate_v1() as name FROM generate_series(1,(10^8)::int) as id);
+select pg_stat_statements_reset();
+select query, calls from pg_stat_statements;
+select * from test order by random() limit 1;
+select query, calls from pg_stat_statements;
+DO $$
+BEGIN
+    SET LOCAL statement_timeout='20s';
+    PERFORM * FROM test ORDER BY random() LIMIT 1;
+    PERFORM * FROM test ORDER BY random() LIMIT 1;
+    PERFORM * FROM test ORDER BY random() LIMIT 1;
+    PERFORM * FROM test ORDER BY random() LIMIT 1;
+    PERFORM * FROM test ORDER BY random() LIMIT 1;
+    PERFORM * FROM test ORDER BY random() LIMIT 1;
+EXCEPTION
+    WHEN SQLSTATE '57014' THEN
+        RAISE NOTICE 'Caught statement timeout error, continuing PoC execution.';
+    WHEN OTHERS THEN
+        RAISE NOTICE 'Caught unexpected error: %', SQLERRM;
+END $$ LANGUAGE plpgsql;
+SET statement_timeout TO DEFAULT;
+select query, calls, total_time from pg_stat_statements;

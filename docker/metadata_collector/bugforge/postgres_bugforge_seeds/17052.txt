@@ -1,0 +1,20 @@
+CREATE SCHEMA IF NOT EXISTS testSchema;
+CREATE TABLE testSchema.testTable (timestampCol timestamp);
+INSERT INTO testSchema.testTable (timestampCol) VALUES ('2023-01-01 00:00:00');
+-- This PREPARE statement originally failed due to PostgreSQL incorrectly inferring $1 as INTERVAL
+-- when declared as 'unknown' in the context of '$1 + interval '1 minute'',
+-- leading to a 'type interval cannot be assigned to type timestamp' error.
+-- It has been repaired by explicitly declaring the parameter type as TIMESTAMP.
+PREPARE testQuery_buggy (timestamp) AS UPDATE testSchema.testTable SET timestampCol = $1 + interval '1 minute';
+EXECUTE testQuery_buggy('2023-01-01 00:00:00'::timestamp);
+DEALLOCATE testQuery_buggy;
+-- This PREPARE statement works by explicitly specifying the parameter type as TIMESTAMP.
+PREPARE testQuery_fixed_type (timestamp) AS UPDATE testSchema.testTable SET timestampCol = $1 + interval '1 minute';
+EXECUTE testQuery_fixed_type('2023-01-01 00:00:00'::timestamp);
+DEALLOCATE testQuery_fixed_type;
+-- This PREPARE statement also works by explicitly casting the parameter to TIMESTAMP.
+PREPARE testQuery_fixed_cast (unknown) AS UPDATE testSchema.testTable SET timestampCol = cast($1 as timestamp) + interval '1 minute';
+EXECUTE testQuery_fixed_cast('2023-01-01 00:00:00'::timestamp);
+DEALLOCATE testQuery_fixed_cast;
+DROP TABLE testSchema.testTable;
+DROP SCHEMA testSchema CASCADE;

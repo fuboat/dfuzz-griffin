@@ -1,0 +1,6 @@
+CREATE EXTENSION pgcrypto;
+CREATE TABLE xx (yy TEXT, zz TEXT);
+INSERT INTO xx (yy) VALUES (encode(pgp_sym_encrypt('something', 'key', 'compress-algo=0, cipher-algo=bf, compress-level=6, convert-crlf=0, disable-mdc=0, sess-key=0, s2k-mode=3, s2k-digest-algo=sha1,unicode-mode=0'), 'hex'));
+SELECT pgp_sym_decrypt(decode(yy,'hex'), 'key', 'convert-crlf=0') FROM xx;
+INSERT INTO xx (zz) VALUES (encode(pgp_sym_encrypt('something_new', 'key', 'compress-algo=0, cipher-algo=bf, compress-level=6, convert-crlf=0, disable-mdc=0, sess-key=0, s2k-mode=3, s2k-digest-algo=sha1,unicode-mode=0'), 'hex'));
+SELECT pgp_sym_decrypt(decode(zz,'hex'), 'key', 'convert-crlf=0') FROM xx;

@@ -1,0 +1,10 @@
+CREATE TABLE my_table (id serial primary key, data jsonb);
+CREATE TABLE week_key_table (key text);
+INSERT INTO my_table (data) VALUES ('{ "key_figure": "Volume", "week01": "0", "week02": "0", "week03": "0"}');
+INSERT INTO week_key_table (key) VALUES ('week01'), ('week02'), ('week03');
+SELECT 'Casting Error Query (v16 behavior):';
+SELECT id, mytdata.key, mytdata.value::float::integer FROM my_table as myt, jsonb_each_text(myt.data) as mytdata WHERE mytdata.key IN ( SELECT key from week_key_table );
+SELECT 'Working Query (hardcoded keys):';
+SELECT id, mytdata.key, mytdata.value::float::integer FROM my_table as myt, jsonb_each_text(myt.data) as mytdata WHERE mytdata.key IN ( 'week01', 'week02', 'week03' );
+SELECT 'Workaround Query (MATERIALIZED CTE):';
+WITH elems AS MATERIALIZED ( SELECT myt.id, mytdata.key, mytdata.value FROM my_table AS myt, jsonb_each_text(myt.data) AS mytdata WHERE mytdata.key IN (SELECT key FROM week_key_table) ) SELECT id, key, value::float::integer FROM elems;

@@ -1,0 +1,13 @@
+CREATE TABLE topic$_dept (topic_value text);
+INSERT INTO topic$_dept (topic_value) VALUES ('SOLD');
+CREATE OR REPLACE FUNCTION ModifyTopicValue(dept_name text, old_val text, new_val text) RETURNS int AS $$
+DECLARE
+  v_count int;
+  sql_query text;
+BEGIN
+  sql_query := format('WITH upd AS ( UPDATE topic$_dept SET topic_value = %L WHERE topic_value = %L RETURNING 1 ) SELECT COUNT(*) FROM upd', new_val, old_val);
+  EXECUTE sql_query INTO v_count;
+  RETURN v_count;
+END;
+$$ LANGUAGE plpgsql;
+SELECT * FROM ModifyTopicValue('DEPT', 'SOLD', 'SOLD''');

@@ -1,0 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+SELECT encrypt('sdafgsdfgsdafgasdf', 'thelongkeyfoobar', 'aes');
+SELECT convert_from(decrypt('\x74a761b105fbc8f535f666e952e00018deb1349fbf27a87b', 'thelongkeyfoobar', 'aes'),'SQL_ASCII');
+SELECT encrypt('sdafgsdfgsdafgasdf', 'thelongkeyfoobar1234', 'aes');
+SELECT convert_from(decrypt('\x9e8f9e9319266c9722f5803684c29ab16ee98d100cbfe350', 'thelongkeyfoobar1234', 'aes'),'SQL_ASCII');

@@ -1,0 +1,6 @@
+BEGIN;
+CREATE TABLE b (id int4, PRIMARY KEY(id));
+CREATE TABLE a (id int4, other int4 references b on update cascade on delete cascade);
+INSERT INTO b VALUES (1);
+INSERT INTO a VALUES (1,1);
+COMMIT;

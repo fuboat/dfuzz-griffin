@@ -1,0 +1,23 @@
+CREATE SCHEMA IF NOT EXISTS system;
+CREATE TABLE IF NOT EXISTS system.system_user_information (
+    user_id INT PRIMARY KEY,
+    user_name VARCHAR(255),
+    deleted INT DEFAULT 0
+);
+INSERT INTO system.system_user_information (user_id, user_name) VALUES (1, 'testuser') ON CONFLICT (user_id) DO NOTHING;
+INSERT INTO system.system_user_information (user_id, user_name) VALUES (2, 'anotheruser') ON CONFLICT (user_id) DO NOTHING;
+CREATE OR REPLACE FUNCTION system.spsys_user_delete(int4)
+RETURNS pg_catalog.void AS
+$BODY$
+DECLARE
+USERID_IN alias for $1;
+username varchar;
+BEGIN
+select user_name from system.system_user_information where user_id =
+USERID_IN into username;
+update
+system.SYSTEM_USER_INFORMATION set deleted = 1 where USER_ID = USERID_IN;
+RETURN;
+END
+$BODY$
+LANGUAGE 'plpgsql' VOLATILE;

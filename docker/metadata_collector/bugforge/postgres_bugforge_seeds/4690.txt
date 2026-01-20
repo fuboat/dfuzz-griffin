@@ -1,0 +1,22 @@
+CREATE TABLE PDBFolder (
+    id SERIAL PRIMARY KEY,
+    ParentFolderIndex INT
+);
+CREATE INDEX idx_folder_parentfolderindex ON PDBFolder (ParentFolderIndex);
+CREATE TABLE FolderTree (
+    id SERIAL PRIMARY KEY,
+    FolderId INT,
+    Leaf INT
+);
+-- Populate PDBFolder with ~50,000 rows as per report
+INSERT INTO PDBFolder (ParentFolderIndex)
+SELECT generate_series(1, 50000) % 5000 + 1; -- Create some duplicate values for ParentFolderIndex
+-- Populate FolderTree with some 'Leaf = 1' entries
+INSERT INTO FolderTree (FolderId, Leaf)
+SELECT generate_series(1, 10000), (generate_series(1, 10000) % 10 = 0)::int; -- ~10% have Leaf = 1
+ANALYZE PDBFolder;
+ANALYZE FolderTree;
+EXPLAIN ANALYZE
+SELECT ParentFolderIndex FROM PDBFolder WHERE ParentFolderIndex IN (
+    SELECT FolderId FROM FolderTree WHERE Leaf = 1::int4
+);

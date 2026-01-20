@@ -1,0 +1,4 @@
+CREATE SCHEMA "common_references";
+CREATE TABLE "common_references"."zip_codes" ("id_zip_code" SERIAL,"city_name" CHAR(30) NOT NULL,"region_name" CHAR(30),"country_name" CHAR(30) NOT NULL,"zip_code" TEXT NOT NULL,"district_name" TEXT,CONSTRAINT "zip_codes_id_zip_code_key" UNIQUE("id_zip_code"));
+CREATE OR REPLACE FUNCTION "common_references"."get_zc_el" (integer) RETURNS SETOF "common_references"."zip_codes" AS'select * from common_references.zip_codes a where a.id_zip_code = $1;' LANGUAGE 'sql' VOLATILE RETURNS NULL ON NULL INPUT SECURITY INVOKER;
+select * from common_references.get_zc_el(1::integer);

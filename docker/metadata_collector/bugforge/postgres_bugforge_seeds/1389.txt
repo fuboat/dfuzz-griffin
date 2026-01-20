@@ -1,0 +1,14 @@
+SET statement_timeout TO 0;
+
+CREATE TABLE claim_summary (
+    cs_ch_serial BIGINT PRIMARY KEY,
+    data_payload TEXT
+);
+
+INSERT INTO claim_summary (cs_ch_serial, data_payload)
+SELECT
+    generate_series(1, 22000000),
+    md5(random()::text || random()::text || random()::text)
+;
+
+SELECT * FROM claim_summary WHERE cs_ch_serial < 21778534;

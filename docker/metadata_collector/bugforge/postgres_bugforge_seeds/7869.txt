@@ -1,0 +1,8 @@
+CREATE TABLE netblock (id INTEGER, ip_address inet NOT NULL);
+CREATE TABLE ipv4 (netblock_id integer);
+INSERT INTO netblock VALUES(1, '2605:ee00::/32');
+INSERT INTO netblock VALUES(2, '68.67.181.7/26');
+INSERT INTO ipv4 VALUES(2);
+CREATE OR REPLACE VIEW subnet AS SELECT ipv4.netblock_id AS id, set_masklen(n.ip_address, 32) - inet '0.0.0.0' AS cidr_address FROM ipv4 JOIN netblock n ON ipv4.netblock_id = n.id WHERE family(n.ip_address) = 4;
+select * from subnet;
+select * from subnet where cidr_address = 1145287943;

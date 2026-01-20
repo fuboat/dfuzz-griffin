@@ -1,0 +1,7 @@
+CREATE TABLE parted (part_key INT, changed_at TIMESTAMPTZ DEFAULT now()) PARTITION BY RANGE(part_key);
+CREATE TABLE parted_p0_9 PARTITION OF parted FOR VALUES FROM (0) TO (9);
+CREATE TABLE parted_p10_19 PARTITION OF parted FOR VALUES FROM (10) TO (19);
+CREATE FUNCTION parted_audit_trig() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN NEW.changed_at = now(); RETURN NEW; END; $$;
+CREATE TRIGGER a01_audit_trig BEFORE UPDATE ON parted FOR EACH ROW EXECUTE PROCEDURE parted_audit_trig();
+INSERT INTO parted(part_key) VALUES (1);
+UPDATE parted SET part_key = 11 WHERE part_key = 1;

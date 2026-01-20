@@ -1,0 +1,6 @@
+create user replicateme with replication encrypted password "insecure";
+create database test;
+\c test
+create table test2 (a int, b text);
+insert into test2 (select generate_series(0,5000000,1));
+update test2 set b='sljfdlksjaofjsaolfjsdlkofjdolasjfoldsjfoldsjaolfjdloksjfolajsdflkjsdlokfjslojdalkfjoldsjfoslafjolasljfdloas';

@@ -1,0 +1,9 @@
+CREATE TABLE demo ( pkey INTEGER PRIMARY KEY, key2 VARCHAR UNIQUE, key3 VARCHAR UNIQUE );
+INSERT INTO demo VALUES (1, 'val1', 'valA');
+BEGIN;
+SAVEPOINT before_bad_insert;
+INSERT INTO demo VALUES (2, 'val2', 'valA');
+ROLLBACK TO SAVEPOINT before_bad_insert;
+SELECT * FROM demo;
+ROLLBACK;
+DROP TABLE demo;

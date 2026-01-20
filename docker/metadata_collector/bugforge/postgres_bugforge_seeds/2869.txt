@@ -1,0 +1,11 @@
+select version();
+create table rel_null (idnull integer,nullfield varchar(1));
+create table rel_head (id integer, descripcion varchar(20));
+create table rel_det (id integer,iddet integer,idnull integer);
+insert into rel_null values (1000,'N');
+insert into rel_head values (10,'one');
+insert into rel_det values (10,1,1000);
+set join_collapse_limit to 8;
+select rh.*,rd.iddet from rel_head rh left join rel_det rd on rh.id = rd.id left join rel_null rn on rd.idnull = rn.idnull where COALESCE(rn.nullfield,'S') = 'S';
+set join_collapse_limit to 1;
+select rh.*,rd.iddet from rel_head rh left join rel_det rd on rh.id = rd.id left join rel_null rn on rd.idnull = rn.idnull where COALESCE(rn.nullfield,'S') = 'S';

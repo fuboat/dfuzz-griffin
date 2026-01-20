@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS dns;
+CREATE TABLE dns (customer_id integer NOT NULL, hits integer, primary key (customer_id));
+CREATE RULE replace_dns AS ON INSERT TO dns WHERE EXISTS (SELECT 1 FROM dns WHERE dns.customer_id = new.customer_id) DO INSTEAD UPDATE dns SET hits = hits + 1 WHERE dns.customer_id = new.customer_id;
+insert into dns (customer_id, hits) values (1,0);
+select * from dns;

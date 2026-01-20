@@ -1,0 +1,1 @@
+SELECT tam.name, tm.* FROM tam_main AS tm LEFT JOIN tam_occupation AS tam ON tam.id = tm.tam_occupation_id LEFT JOIN tam_type AS tap ON tap.id = tm.tam_type_id WHERE (NULL is null or (LOWER(tam.name) LIKE '%' || cast(NULL AS text) || '%' ) ) AND (NULL is null or tap.id = cast(NULL AS bigint));

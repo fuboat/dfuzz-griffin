@@ -1,0 +1,41 @@
+CREATE TABLE head_tb AS SELECT generate_series (1, 30) AS id;
+CREATE TABLE det_tb AS SELECT a.a header_id, b.b detail_id, rpad ('X', 1000, 'X') AS data FROM generate_series (1,30) AS a, generate_series (1, 5000) AS b;
+CREATE INDEX det_tb_n1 ON det_tb (header_id);
+CREATE UNIQUE INDEX det_tb_u1 ON det_tb (header_id, detail_id);
+DO LANGUAGE plpgsql
+$$
+DECLARE
+l_head_rec RECORD;
+l_det_rec RECORD;
+l_next_det_rec RECORD;
+BEGIN
+FOR l_head_rec IN
+SELECT id,
+LEAD (id) OVER (
+ORDER BY id
+RANGE BETWEEN UNBOUNDED PRECEDING
+AND UNBOUNDED FOLLOWING
+) next_id
+FROM head_tb
+ORDER BY id
+LOOP
+FOR l_det_rec IN
+SELECT *
+FROM det_tb
+WHERE header_id = l_head_rec.id
+LOOP
+BEGIN
+SELECT *
+INTO STRICT l_next_det_rec
+FROM det_tb
+WHERE detail_id = l_det_rec.detail_id
+AND header_id = l_head_rec.next_id;
+EXCEPTION
+WHEN NO_DATA_FOUND
+THEN
+NULL;
+END;
+END LOOP;
+END LOOP;
+END;
+$$;

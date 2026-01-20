@@ -1,0 +1,7 @@
+CREATE TABLE pacienti (rodne_cislo TEXT);
+CREATE INDEX i_pacienti_rodne_cislo ON pacienti (rodne_cislo varchar_pattern_ops);
+INSERT INTO pacienti (rodne_cislo) VALUES ('8203070007');
+INSERT INTO pacienti (rodne_cislo) SELECT generate_series(1000000000, 1000000000 + 100000 - 1)::text;
+ANALYZE pacienti;
+EXPLAIN ANALYZE SELECT * FROM pacienti WHERE rodne_cislo = '8203070007';
+EXPLAIN ANALYZE SELECT * FROM pacienti WHERE rodne_cislo LIKE '8203070007';

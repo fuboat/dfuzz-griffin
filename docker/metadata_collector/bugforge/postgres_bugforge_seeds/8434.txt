@@ -1,0 +1,14 @@
+create table t (col1 int, col2 int, col3 text);
+insert into t values (1, 4, 'A');
+insert into t values (2, 5, 'B');
+insert into t values (3, 6, 'C');
+BEGIN;
+UPDATE t SET col3 = 'c' WHERE col1 = 3 AND col2 = 6;
+COMMIT;
+BEGIN;
+SELECT col1, col2, col3 FROM t WHERE col1 = 3 AND col2 = 6 FOR UPDATE;
+UPDATE t SET col3 = 'c' WHERE col1 = 3 AND col2 = 6;
+COMMIT;
+BEGIN;
+UPDATE t SET col3 = 'c' WHERE col1 = 3 AND col2 = 6;
+COMMIT;

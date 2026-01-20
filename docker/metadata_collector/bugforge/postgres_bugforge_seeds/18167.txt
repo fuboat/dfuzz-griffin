@@ -1,0 +1,8 @@
+CREATE TABLESPACE tblspc1 LOCATION '/tmp/tblspc1';
+SET default_tablespace = 'tblspc1';
+CREATE DATABASE test TABLESPACE tblspc1;
+\c test
+SET default_tablespace = 'tblspc1';
+CREATE TABLE toto(id numeric) PARTITION BY LIST(id);
+CREATE TABLE toto_idx(id numeric, CONSTRAINT pk_id PRIMARY KEY(id) USING INDEX TABLESPACE tblspc1) PARTITION BY LIST(id);
+CREATE TABLE toto_explicit(id numeric) PARTITION BY LIST(id) TABLESPACE tblspc1;

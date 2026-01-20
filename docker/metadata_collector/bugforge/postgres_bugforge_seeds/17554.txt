@@ -1,0 +1,6 @@
+create table aa (id serial primary key,tt text);
+create or replace function fika1(p1 aa) returns boolean language sql as $body$ select (p1.id)::boolean; $body$;
+create or replace rule birkman as on insert to aa do select fika1(new);
+insert into aa (tt) values ('uu');
+insert into aa (tt) values ('vv');
+select * from aa order by id;

@@ -1,0 +1,65 @@
+DROP FUNCTION IF EXISTS function_plpgsql(date, int[]);
+DROP FUNCTION IF EXISTS function_sql(date, int[]);
+DROP FUNCTION IF EXISTS function_sql_hardcoded(date, int[]);
+DROP TABLE IF EXISTS table1 CASCADE;
+DROP TABLE IF EXISTS remote_table_for_fdw;
+DROP SERVER IF EXISTS broken_server CASCADE;
+DROP EXTENSION IF EXISTS postgres_fdw;
+
+CREATE EXTENSION IF NOT EXISTS postgres_fdw;
+
+CREATE TABLE remote_table_for_fdw (id serial PRIMARY KEY, date_col date, some_col int, col1 int, col2 text);
+
+CREATE SERVER broken_server FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'localhost', dbname 'postgres', port '5432');
+
+CREATE USER MAPPING FOR CURRENT_USER SERVER broken_server OPTIONS (user 'CURRENT_USER');
+
+CREATE TABLE table1 (id serial PRIMARY KEY, date_col date, some_col int, col1 int, col2 text);
+CREATE TABLE part$_table1_201707 () INHERITS (table1);
+ALTER TABLE part$_table1_201707 ADD CONSTRAINT part$_table1_201707_date_chk CHECK (date_col BETWEEN '2017-07-01'::date AND '2017-07-31'::date);
+
+CREATE FOREIGN TABLE part$_table1_201603 () INHERITS (table1) SERVER broken_server OPTIONS (schema_name 'public', table_name 'remote_table_for_fdw');
+ALTER TABLE part$_table1_201603 ADD CONSTRAINT part$_table1_201603_date_chk CHECK (date_col BETWEEN '2016-03-01'::date AND '2016-03-31'::date);
+
+CREATE OR REPLACE FUNCTION function_plpgsql(param1 date, param2 int[])
+RETURNS TABLE(col1 int, col2 text)
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $function$
+BEGIN
+RETURN QUERY
+WITH ct AS (SELECT unnest(param2) AS arr)
+SELECT t.col1, t.col2
+FROM table1 AS t
+WHERE date_col = param1
+AND some_col = ANY((SELECT array_agg(arr) FROM ct)::int[]);
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION function_sql(param1 date, param2 int[])
+RETURNS TABLE(col1 int, col2 text)
+LANGUAGE SQL
+SECURITY DEFINER
+AS $function$
+WITH ct AS (SELECT unnest(param2) AS arr)
+SELECT t.col1, t.col2
+FROM table1 AS t
+WHERE date_col = param1
+AND some_col = ANY((SELECT array_agg(arr) FROM ct)::int[]);
+$function$;
+
+CREATE OR REPLACE FUNCTION function_sql_hardcoded(param1 date, param2 int[])
+RETURNS TABLE(col1 int, col2 text)
+LANGUAGE SQL
+SECURITY DEFINER
+AS $function$
+WITH ct AS (SELECT unnest(param2) AS arr)
+SELECT t.col1, t.col2
+FROM table1 AS t
+WHERE date_col = '2017-07-30'::date
+AND some_col = ANY((SELECT array_agg(arr) FROM ct)::int[]);
+$function$;
+
+EXPLAIN ANALYZE SELECT * FROM function_sql('2017-07-30'::date, array[1,2]);
+EXPLAIN ANALYZE SELECT * FROM function_plpgsql('2017-07-30'::date, array[1,2]);
+EXPLAIN ANALYZE SELECT * FROM function_sql_hardcoded('2017-07-30'::date, array[1,2]);

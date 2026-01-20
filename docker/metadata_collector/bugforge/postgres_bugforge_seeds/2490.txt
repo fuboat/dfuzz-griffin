@@ -1,0 +1,36 @@
+DROP CAST IF EXISTS (aaa AS text);
+DROP CAST IF EXISTS (text AS aaa);
+DROP TYPE IF EXISTS aaa CASCADE;
+
+CREATE FUNCTION aaa_check_length(input_text text) RETURNS text AS $$
+BEGIN
+    IF length(input_text) > 3 THEN
+        RAISE EXCEPTION 'Value too long for type aaa (max 3 chars): %', input_text;
+    END IF;
+    RETURN input_text;
+END;
+$$ LANGUAGE plpgsql IMMUTABLE STRICT;
+
+CREATE FUNCTION aaa_in(cstring) RETURNS text AS $$
+    SELECT aaa_check_length($1::text);
+$$ LANGUAGE SQL IMMUTABLE STRICT;
+
+CREATE FUNCTION aaa_out(text) RETURNS cstring AS $$
+BEGIN
+    RETURN $1::cstring;
+END;
+$$ LANGUAGE plpgsql IMMUTABLE STRICT;
+
+CREATE TYPE aaa (
+    INTERNALLENGTH = VARIABLE,
+    INPUT = aaa_in,
+    OUTPUT = aaa_out,
+    STORAGE = extended
+);
+
+CREATE CAST (aaa AS text) WITHOUT FUNCTION AS IMPLICIT;
+CREATE CAST (text AS aaa) WITHOUT FUNCTION AS IMPLICIT;
+
+SELECT 'asd'::aaa;
+SELECT 'asdf'::aaa;
+SELECT ('as' || 'df')::aaa;

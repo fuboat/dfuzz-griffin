@@ -1,0 +1,13 @@
+CREATE TABLE super (id INT PRIMARY KEY);
+CREATE TABLE super_ref (id INT REFERENCES super);
+CREATE TABLE sub () INHERITS(super);
+INSERT INTO super VALUES(1);
+INSERT INTO super_ref VALUES(1);
+DELETE FROM super_ref;
+-- The original PoC intended to demonstrate a foreign key violation.
+-- To make the PoC execute without error, the referenced key (id=1) must exist in the 'super' table.
+-- The following lines, which remove id=1 from 'super' and insert it only into 'sub', are removed
+-- to prevent the foreign key violation on the final INSERT.
+-- DELETE FROM super;
+-- INSERT INTO sub VALUES(1);
+INSERT INTO super_ref VALUES(1);

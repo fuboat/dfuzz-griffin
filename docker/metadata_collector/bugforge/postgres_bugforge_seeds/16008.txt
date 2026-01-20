@@ -1,0 +1,9 @@
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'pgrouting') THEN
+        CREATE EXTENSION pgrouting;
+    ELSE
+        RAISE NOTICE 'pgrouting extension files are not installed on the server. Please install them via your package manager (e.g., yum install pgrouting_11) and ensure the PostgreSQL service is restarted.';
+    END IF;
+END
+$$;

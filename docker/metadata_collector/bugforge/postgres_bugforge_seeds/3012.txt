@@ -1,0 +1,9 @@
+CREATE TABLE ta (ta_id integer PRIMARY KEY);
+CREATE TABLE tb (ta_id integer NOT NULL, tb_id integer NOT NULL, type varchar NOT NULL, ts timestamp NOT NULL);
+INSERT INTO ta VALUES (1);
+INSERT INTO tb VALUES (1, 1, 'appear', '2007-02-15 00:00:00');
+INSERT INTO tb VALUES (1, 2, 'delete', '2007-02-15 00:00:01');
+INSERT INTO tb VALUES (1, 3, 'appear', '2007-02-15 00:00:02');
+SELECT * FROM ta LEFT JOIN ( SELECT ta_id, max(ts) AS ts, max(tb_id) AS tb_id FROM tb WHERE type = 'delete' GROUP BY ta_id ) AS last_delete USING (ta_id) JOIN tb AS appear ON appear.ta_id = ta.ta_id AND appear.tb_id = ( SELECT min(tb_id) FROM tb WHERE ta_id = ta.ta_id AND type != 'delete' AND coalesce(ts > last_delete.ts, true) );
+SET join_collapse_limit = 1;
+SELECT * FROM ta LEFT JOIN ( SELECT ta_id, max(ts) AS ts, max(tb_id) AS tb_id FROM tb WHERE type = 'delete' GROUP BY ta_id ) AS last_delete USING (ta_id) JOIN tb AS appear ON appear.ta_id = ta.ta_id AND appear.tb_id = ( SELECT min(tb_id) FROM tb WHERE ta_id = ta.ta_id AND type != 'delete' AND coalesce(ts > last_delete.ts, true) );

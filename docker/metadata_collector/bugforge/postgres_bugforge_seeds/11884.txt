@@ -1,0 +1,7 @@
+CREATE DATABASE test1;
+CREATE DATABASE test2;
+\c test1;
+CREATE SCHEMA s;
+CREATE EXTENSION citext SCHEMA s;
+SET search_path TO public, s;
+CREATE TABLE t (x citext CHECK (x IS DISTINCT FROM ''));

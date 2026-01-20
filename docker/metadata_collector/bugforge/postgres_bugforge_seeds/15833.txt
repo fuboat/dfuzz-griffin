@@ -1,0 +1,3 @@
+CREATE DOMAIN ddd AS text CONSTRAINT ccc CHECK (TRUE);
+COMMENT ON CONSTRAINT ccc ON DOMAIN ddd IS 'test';
+SELECT 'type', oid FROM pg_type WHERE typname = 'ddd' UNION ALL SELECT 'constraint', oid FROM pg_constraint WHERE conname = 'ccc';

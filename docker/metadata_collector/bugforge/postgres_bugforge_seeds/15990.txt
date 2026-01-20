@@ -1,0 +1,18 @@
+CREATE TABLE toasted(id serial primary key, data text);
+INSERT INTO toasted(data) VALUES((SELECT string_agg(random()::text, ':') FROM generate_series(1, 1000)));
+INSERT INTO toasted(data) VALUES((SELECT string_agg(random()::text, ':') FROM generate_series(1, 1000)));
+
+CREATE OR REPLACE PROCEDURE reproduce_snapshot_bug()
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_r record;
+BEGIN
+    FOR v_r IN SELECT data FROM toasted LOOP
+        PERFORM 1;
+        COMMIT;
+    END LOOP;
+END;
+$$;
+
+CALL reproduce_snapshot_bug();

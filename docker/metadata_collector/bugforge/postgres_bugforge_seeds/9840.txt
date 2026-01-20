@@ -1,0 +1,6 @@
+-- To execute this PoC, ensure max_prepared_transactions is set to a value greater than 0 in postgresql.conf and the PostgreSQL server is restarted.
+create table aa (a int);
+begin;
+insert into aa values (1);
+prepare transaction 'toto';
+select locktype, mode, gid, relation from pg_locks pl join pg_prepared_xacts ppx on ppx.transaction = split_part(pl.virtualtransaction, '/', 2)::xid;

@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS ccprocesses;
+DROP SEQUENCE IF EXISTS ccprocesses_id_seq;
+
+CREATE SEQUENCE ccprocesses_id_seq;
+
+CREATE TABLE ccprocesses (
+    id BIGINT DEFAULT nextval('ccprocesses_id_seq'),
+    name TEXT
+);
+
+SELECT pg_get_serial_sequence('ccprocesses', 'id');

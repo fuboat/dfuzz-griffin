@@ -1,0 +1,32 @@
+DROP TABLE IF EXISTS ns_VALUES;
+DROP TABLE IF EXISTS n_statuses;
+CREATE TABLE n_statuses ( n_id integer NOT NULL, s_id integer NOT NULL, msg character varying(1024) DEFAULT NULL::character varying, ns_timestamp bigint NOT NULL );
+CREATE TABLE ns_VALUES ( n_id integer NOT NULL, s_id integer NOT NULL, nv_timestamp bigint NOT NULL );
+CREATE INDEX n_statuses_n_id_FK ON n_statuses USING btree (n_id);
+CREATE INDEX n_statuses_n_id_TIMESTAMP_IDX ON n_statuses USING btree (n_id, ns_timestamp);
+CREATE INDEX n_statuses_TIMESTAMP_IDX ON n_statuses USING btree (ns_timestamp);
+CREATE INDEX ns_VALUES_n_id_FK ON ns_VALUES USING btree (n_id);
+CREATE INDEX ns_VALUES_n_id_TIMESTAMP_IDX ON ns_VALUES USING btree (n_id, nv_timestamp);
+DO $$
+DECLARE
+    i INT := 1;
+    target_id INT := 1147;
+    num_rows INT := 7000;
+BEGIN
+    WHILE i <= num_rows LOOP
+        INSERT INTO n_statuses (n_id, s_id, msg, ns_timestamp) VALUES (target_id, i, 'msg ' || i, i);
+        INSERT INTO ns_VALUES (n_id, s_id, nv_timestamp) VALUES (target_id, i, i);
+        INSERT INTO n_statuses (n_id, s_id, msg, ns_timestamp) VALUES (target_id + 1, i, 'other msg ' || i, i);
+        INSERT INTO ns_VALUES (n_id, s_id, nv_timestamp) VALUES (target_id + 1, i, i);
+        i := i + 1;
+    END LOOP;
+END
+$$ LANGUAGE plpgsql;
+SET statement_timeout TO '0';
+select name, setting from pg_settings where name like '%shared%' or name like '%mem%';
+select nsv.n_id, nsv.s_id, ns.msg, ns.ns_timestamp, ns.s_id, nsv.nv_timestamp FROM n_statuses ns INNER JOIN ns_VALUES nsv USING (n_id) where ns.n_id = 1147;
+SELECT count(*) FROM n_statuses ns where n_id = 1147;
+SELECT count(*) FROM ns_VALUES nsv where n_id = 1147;
+SELECT count(*) FROM n_statuses ns INNER JOIN ns_VALUES nsv ON ns.n_id = nsv.n_id where ns.n_id = 1147;
+select pg_size_pretty(pg_relation_size('n_statuses'));
+select pg_size_pretty(pg_relation_size('ns_VALUES'));

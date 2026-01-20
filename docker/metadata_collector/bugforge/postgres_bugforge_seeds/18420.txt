@@ -1,0 +1,4 @@
+create table table_3_utf8_undef (id SERIAL PRIMARY KEY, "col_varchar(20)_undef_signed" varchar(20));
+insert into table_3_utf8_undef ("col_varchar(20)_undef_signed") values ('3'), ('well'), ('-0');
+(SELECT (CEILING(0.248382)) AS "f1" FROM "table_3_utf8_undef" WHERE (NOT ('wxynhwi' IN (SELECT "col_varchar(20)_undef_signed" FROM "table_3_utf8_undef")))) UNION (SELECT (CEILING(0.567733)^CEIL(0.891845)) AS "f1" FROM "table_3_utf8_undef");
+(SELECT (CEILING(0.248382)) AS "f1" FROM "table_3_utf8_undef" WHERE FALSE) UNION (SELECT (CEILING(0.567733)^CEIL(0.891845)) AS "f1" FROM "table_3_utf8_undef");

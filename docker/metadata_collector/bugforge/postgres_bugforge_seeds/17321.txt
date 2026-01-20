@@ -1,0 +1,18 @@
+CREATE SCHEMA IF NOT EXISTS schema;
+
+CREATE TABLE schema.partitioned_table (
+    id SERIAL,
+    data TEXT,
+    created_at DATE NOT NULL
+) PARTITION BY RANGE (created_at);
+
+CREATE TABLE schema.partitioned_table_p202301
+    PARTITION OF schema.partitioned_table
+    FOR VALUES FROM ('2023-01-01') TO ('2023-02-01');
+
+INSERT INTO schema.partitioned_table (data, created_at) VALUES
+('sample data 1', '2023-01-10'),
+('sample data 2', '2023-01-20'),
+('sample data 3', '2023-01-25');
+
+EXPLAIN (ANALYZE, TIMING, COSTS, BUFFERS, VERBOSE) SELECT COUNT(*) FROM schema.partitioned_table;

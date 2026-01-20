@@ -1,0 +1,12 @@
+CREATE UNLOGGED TABLE t0(c0 int4range) WITH (parallel_workers=603);
+CREATE UNLOGGED TABLE t1(LIKE t0);
+CREATE UNLOGGED TABLE t2(LIKE t0);
+INSERT INTO t1(c0) VALUES('[-375401873,2116247747)'::int4range);
+INSERT INTO t2(c0) VALUES('(-1953761777,1783088849)'::int4range);
+INSERT INTO t1(c0) VALUES('[-219501997,1759101807)'::int4range);
+INSERT INTO t0(c0) VALUES('(-1689729305,835517253]'::int4range);
+ANALYZE t0, t1, t2;
+SET max_parallel_workers_per_gather = 0;
+EXPLAIN ANALYZE SELECT ALL t0.c0, t1.c0 FROM ONLY t0 RIGHT OUTER JOIN ONLY t1 ON (((((t0.c0)+(((t0.c0)+(t1.c0)))))*(((((t0.c0)+(t1.c0)))+(t1.c0))))) BETWEEN (t1.c0) AND (((((t0.c0)+(((t0.c0)+('[-1506176850,461487478)'::int4range)))))+(((t0.c0)+((('[74602774,1501850467)'::int4range)+(t0.c0))))))) JOIN (SELECT (+ (+ (+ (-1957636332))))::INT FROM ONLY t2  as sub0_t2, ONLY t1  as sub0_t1, ONLY t0  as sub0_t0) AS sub0 ON ((t0.c0)>(((((t0.c0)*((('(-2011769719,907690705)'::int4range)*(t0.c0)))))+(t0.c0)))) WHERE ((t1.c0)&&(t1.c0)) GROUP BY t0.c0, t1.c0 HAVING (t0.c0) BETWEEN (t0.c0) AND (t1.c0);
+SET max_parallel_workers_per_gather = 8;
+EXPLAIN ANALYZE SELECT ALL t0.c0, t1.c0 FROM ONLY t0 RIGHT OUTER JOIN ONLY t1 ON (((((t0.c0)+(((t0.c0)+(t1.c0)))))*(((((t0.c0)+(t1.c0)))+(t1.c0))))) BETWEEN (t1.c0) AND (((((t0.c0)+(((t0.c0)+('[-1506176850,461487478)'::int4range)))))+(((t0.c0)+((('[74602774,1501850467)'::int4range)+(t0.c0))))))) JOIN (SELECT (+ (+ (+ (-1957636332))))::INT FROM ONLY t2  as sub0_t2, ONLY t1  as sub0_t1, ONLY t0  as sub0_t0) AS sub0 ON ((t0.c0)>(((((t0.c0)*((('(-2011769719,907690705)'::int4range)*(t0.c0)))))+(t0.c0)))) WHERE ((t1.c0)&&(t1.c0)) GROUP BY t0.c0, t1.c0 HAVING (t0.c0) BETWEEN (t0.c0) AND (t1.c0);

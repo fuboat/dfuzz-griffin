@@ -1,0 +1,6 @@
+CREATE EXTENSION intarray;
+CREATE TABLE a AS SELECT '{1}'::int[] & '{2}'::int[] AS x;
+SELECT x, x = '{}', ARRAY_DIMS(x) FROM a;
+CREATE TABLE b AS SELECT '{1}'::int[] - '{1}'::int[] AS x;
+SELECT x, x = '{}', ARRAY_DIMS(x) FROM b;
+SELECT version();

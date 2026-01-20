@@ -1,0 +1,9 @@
+rollback;
+begin;
+create table t6();
+create table n(a numeric);
+create table t(a text);
+create table l();
+create table n2(n numeric);
+create table f();
+SELECT subq_3.c1 AS c8 FROM t6 AS sample_0 LEFT JOIN (n AS ref_1 RIGHT JOIN f AS sample_1 ON NULL LEFT JOIN (n2 AS sample_3 RIGHT JOIN t AS sample_4 ON NULL) ON ref_1.a = sample_3.n LEFT JOIN ((SELECT NULL AS c1 FROM l AS ref_2) AS subq_3 INNER JOIN pg_catalog.pg_stat_gssapi AS ref_4 ON NULL) ON ref_4.principal !~~ sample_4.a) ON NULL;

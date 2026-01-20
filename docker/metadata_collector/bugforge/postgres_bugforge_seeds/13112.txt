@@ -1,0 +1,22 @@
+CREATE TABLE _table (
+    _col1 INTEGER,
+    _col2 INTEGER,
+    _col3 INTEGER,
+    _col4 INTEGER,
+    _col5 INTEGER,
+    _col6 INTEGER
+);
+
+INSERT INTO _table (_col1, _col2, _col3, _col4, _col5, _col6) VALUES
+(1, 10, 100, 1000, 10000, 100000),
+(1, 10, 100, 1000, 10000, 100000),
+(2, 20, 200, 2000, 20000, 200000),
+(2, 20, 201, 2000, 20000, 200000),
+(3, 30, 300, 3000, 30000, 300000),
+(3, 31, 300, 3000, 30000, 300000),
+(4, 40, 400, 4000, 40000, 400000),
+(5, 50, 500, 5000, 50000, 500000),
+(5, 50, 500, 5000, 50000, 500001);
+
+SELECT DISTINCT _col1,_col2,_col3,_col4,_col5,_col6 FROM _table WHERE true;
+SELECT DISTINCT ON(_col1) _col1,_col2,_col3,_col4,_col5,_col6 FROM _table WHERE true;

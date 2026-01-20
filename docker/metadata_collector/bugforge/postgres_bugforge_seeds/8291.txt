@@ -1,0 +1,36 @@
+DROP FOREIGN TABLE IF EXISTS tbl_test;
+DROP USER MAPPING IF EXISTS FOR postgres SERVER myserver;
+DROP SERVER IF EXISTS myserver;
+DROP EXTENSION IF EXISTS postgres_fdw;
+
+DROP TABLE IF EXISTS public.tbl_test;
+CREATE TABLE public.tbl_test (field character varying, CONSTRAINT tbl_test_field_pkey PRIMARY KEY (field));
+ALTER TABLE public.tbl_test OWNER TO postgres;
+INSERT INTO public.tbl_test VALUES('Test Value');
+
+CREATE EXTENSION IF NOT EXISTS postgres_fdw;
+
+DO $$
+DECLARE
+    current_db_name text;
+BEGIN
+    SELECT current_database() INTO current_db_name;
+    EXECUTE format('CREATE SERVER myserver FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host %L, dbname %L, port %L)', 'localhost', current_db_name, '5432');
+END $$;
+
+CREATE USER MAPPING FOR postgres SERVER myserver OPTIONS (user 'postgres', password 'password');
+CREATE FOREIGN TABLE tbl_test (field character varying) SERVER myserver;
+
+SELECT * FROM tbl_test;
+
+ALTER USER MAPPING FOR postgres SERVER myserver OPTIONS (SET password 'badpass');
+
+SELECT umuser, umserver, umoptions FROM pg_catalog.pg_user_mapping WHERE umuser = (SELECT oid FROM pg_user WHERE usename = 'postgres');
+
+SELECT * FROM tbl_test;
+
+DROP FOREIGN TABLE IF EXISTS tbl_test;
+DROP USER MAPPING IF EXISTS FOR postgres SERVER myserver;
+DROP SERVER IF EXISTS myserver;
+DROP EXTENSION IF EXISTS postgres_fdw;
+DROP TABLE IF EXISTS public.tbl_test;

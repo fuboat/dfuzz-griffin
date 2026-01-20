@@ -1,0 +1,4 @@
+CREATE TABLE channels (id INT PRIMARY KEY, start_at TIMESTAMP, end_at TIMESTAMP, title TEXT);
+CREATE TABLE channels_products (channel_id INT, product_id INT);
+CREATE TABLE buyable_products (id INT PRIMARY KEY);
+CREATE VIEW site_channels AS SELECT channels.id, channels.start_at, channels.end_at, channels.title FROM channels LEFT JOIN channels_products cp ON cp.channel_id = channels.id LEFT JOIN buyable_products bp ON bp.id = cp.product_id GROUP BY channels.id;

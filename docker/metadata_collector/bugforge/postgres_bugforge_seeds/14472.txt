@@ -1,0 +1,5 @@
+BEGIN;
+CREATE OR REPLACE FUNCTION x_domain_test_check(integer[]) RETURNS boolean AS $$ BEGIN RETURN true; END; $$ LANGUAGE plpgsql IMMUTABLE;
+CREATE DOMAIN x_domain_test AS integer[] CHECK(x_domain_test_check(value));
+DO $$ DECLARE v_test x_domain_test; BEGIN v_test := '{}'::x_domain_test; v_test := v_test || 1; END; $$;
+ROLLBACK;

@@ -1,0 +1,8 @@
+create or replace procedure test_proc() language plpgsql as $procedure$
+begin
+    commit;
+    set transaction isolation level repeatable read;
+end $procedure$;
+call test_proc();
+create temporary table "#tmp"(c int) on commit drop;
+call test_proc();

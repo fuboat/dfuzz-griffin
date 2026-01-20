@@ -1,0 +1,37 @@
+CREATE TABLE "public"."student" (
+"id" int4 NOT NULL,
+"name" varchar(255),
+PRIMARY KEY ("id")
+);
+insert into "public"."student"(id,name) VALUES (1,'Zhang San');
+insert into "public"."student"(id,name) VALUES (2,'Li Si');
+CREATE OR REPLACE FUNCTION public.update_student(
+p_id integer,
+p_name character varying)
+RETURNS "pg_catalog"."void"
+LANGUAGE 'plpgsql'
+COST 100
+VOLATILE
+AS $BODY$
+BEGIN
+UPDATE public.student SET name = p_name
+WHERE id = p_id;
+END;
+$BODY$;
+SELECT public.update_student(1, 'John Doe');
+DROP FUNCTION public.update_student(integer, character varying);
+CREATE OR REPLACE FUNCTION public.update_student(
+_id integer,
+p_name character varying)
+RETURNS "pg_catalog"."void"
+LANGUAGE 'plpgsql'
+COST 100
+VOLATILE
+AS $BODY$
+BEGIN
+UPDATE public.student SET name = p_name
+WHERE id = _id;
+END;
+$BODY$;
+SELECT public.update_student(2, 'Jane Smith');
+SELECT * FROM public.student;

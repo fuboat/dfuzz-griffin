@@ -1,0 +1,12 @@
+CREATE SCHEMA foo1;
+SET search_path = 'foo1';
+CREATE EXTENSION ltree;
+CREATE SCHEMA foo2;
+SET search_path = 'foo2';
+DROP EXTENSION ltree;
+CREATE EXTENSION ltree;
+SHOW search_path;
+CREATE EXTENSION hstore;
+SET search_path = 'foo1';
+DROP EXTENSION hstore;
+CREATE EXTENSION hstore;

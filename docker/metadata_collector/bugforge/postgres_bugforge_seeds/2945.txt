@@ -1,0 +1,7 @@
+create or replace function "ifLow"() returns int immutable strict language plpgsql as $F$begin return 0; end$F$;
+create or replace function "ifHigh"() returns int immutable strict language plpgsql as $F$begin return 5; end$F$;
+create domain "D5" as int not null check(value between "ifLow"() and "ifHigh"());
+create or replace function "D5"(int) returns int immutable strict language plpgsql as $F$begin if($1<"ifLow"())then return "ifLow"(); elsif($1>"ifHigh"())then return "ifHigh"(); end if; return $1; end$F$;
+drop function "D5"(int);
+create or replace function "D5"(int) returns "D5" immutable strict language plpgsql as $F$begin if($1<"ifLow"())then return "ifLow"(); elsif($1>"ifHigh"())then return "ifHigh"(); end if; return $1; end$F$;
+select "D5"(3);

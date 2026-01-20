@@ -1,0 +1,10 @@
+CREATE TABLE table1 (id SERIAL NOT NULL, name VARCHAR, CONSTRAINT table1_pkey PRIMARY KEY (id));
+CREATE TABLE table2 (id SERIAL NOT NULL, name VARCHAR, CONSTRAINT table2_pkey PRIMARY KEY (id));
+CREATE TABLE table3 (id INTEGER NOT NULL);
+INSERT INTO table1 (id, name) SELECT generate_series(1, 10000), md5(random()::text);
+INSERT INTO table2 (id, name) SELECT generate_series(1, 10000), md5(random()::text);
+INSERT INTO table3 (id) VALUES (1538),(8836),(5486),(3464),(2673);
+ANALYZE;
+EXPLAIN ANALYZE SELECT id, name FROM (SELECT id, name FROM table1 UNION SELECT id, name FROM table2) AS q WHERE id IN (SELECT id FROM table3);
+EXPLAIN ANALYZE SELECT id, name FROM (SELECT id, name FROM table1 UNION SELECT id, name FROM table2) AS q WHERE id IN (1538,8836,5486,3464,2673);
+EXPLAIN ANALYZE SELECT id, name FROM table1 WHERE id IN (SELECT id FROM table3) UNION SELECT id, name FROM table2 WHERE id IN (SELECT id FROM table3);

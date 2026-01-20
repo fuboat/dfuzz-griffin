@@ -1,0 +1,13 @@
+CREATE TABLE page (
+    id SERIAL PRIMARY KEY,
+    domain TEXT,
+    path TEXT
+);
+
+CREATE OR REPLACE FUNCTION full_url(p page) RETURNS TEXT AS $$
+BEGIN
+    RETURN p.domain || p.path;
+END;
+$$ LANGUAGE plpgsql IMMUTABLE;
+
+CREATE INDEX page_full_url_idx ON page USING btree (full_url(page.*));

@@ -1,0 +1,9 @@
+select count(*)
+from (select ('<rec xmlns="http://foobar">' || repeat('<obj><col1>foo</col1><col2>bar</col2></obj>',10+(i%10)) || '</rec>')::xml as content
+      from generate_series(1,1000000) i) s
+CROSS JOIN LATERAL xmltable(xmlnamespaces('http://foobar' AS x),
+                 'x:obj'
+                 passing s.content
+                 columns col1 text path 'x:col1',
+                         col2 text path 'x:col2'
+);

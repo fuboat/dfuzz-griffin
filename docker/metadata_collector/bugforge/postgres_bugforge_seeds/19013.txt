@@ -1,0 +1,9 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+DROP SCHEMA IF EXISTS testing CASCADE;
+CREATE SCHEMA testing;
+CREATE TABLE testing.notifications (id uuid NOT NULL DEFAULT uuid_generate_v4(), employee_id uuid NOT NULL, seen_at timestamp with time zone, created_at timestamp with time zone DEFAULT now(), last_changed timestamp with time zone NOT NULL DEFAULT now(), file_id uuid NOT NULL, conversation_id uuid, document_id uuid, message_id uuid, CONSTRAINT notifications_pkey PRIMARY KEY (id)) TABLESPACE pg_default;
+ALTER TABLE ONLY testing.notifications REPLICA IDENTITY FULL;
+ALTER TABLE IF EXISTS testing.notifications OWNER to postgres;
+SELECT n.nspname AS schema_name, c.oid, c.relname AS table_name, c.relreplident, i.indisreplident,  idx_c.relname AS replica_identity_index_name, CASE c.relreplident WHEN 'd' THEN 'DEFAULT' WHEN 'n' THEN 'NOTHING' WHEN 'f' THEN 'FULL' WHEN 'i' THEN 'INDEX' END AS replica_identity_setting FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace LEFT JOIN pg_index i ON i.indrelid = c.oid AND i.indisreplident = TRUE LEFT JOIN pg_class idx_c ON idx_c.oid = i.indexrelid WHERE n.nspname = 'testing' AND c.relkind = 'r';
+CREATE TABLE testing.notifications2 (LIKE testing.notifications INCLUDING ALL);
+SELECT n.nspname AS schema_name, c.oid, c.relname AS table_name, c.relreplident, i.indisreplident,  idx_c.relname AS replica_identity_index_name, CASE c.relreplident WHEN 'd' THEN 'DEFAULT' WHEN 'n' THEN 'NOTHING' WHEN 'f' THEN 'FULL' WHEN 'i' THEN 'INDEX' END AS replica_identity_setting FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace LEFT JOIN pg_index i ON i.indrelid = c.oid AND i.indisreplident = TRUE LEFT JOIN pg_class idx_c ON idx_c.oid = i.indexrelid WHERE n.nspname = 'testing' AND c.relkind = 'r';

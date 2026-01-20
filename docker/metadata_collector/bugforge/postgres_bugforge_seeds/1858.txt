@@ -1,0 +1,24 @@
+CREATE SCHEMA IF NOT EXISTS Lindix;
+
+CREATE TABLE Lindix.Gebruikers (
+    uid TEXT PRIMARY KEY,
+    administratie_id INTEGER
+);
+
+CREATE TABLE Lindix.Administratie (
+    administratie_id INTEGER PRIMARY KEY,
+    schema TEXT
+);
+
+INSERT INTO Lindix.Gebruikers (uid, administratie_id) VALUES ('zon0023', 101);
+INSERT INTO Lindix.Administratie (administratie_id, schema) VALUES (101, 'target_schema');
+
+CREATE SCHEMA IF NOT EXISTS target_schema;
+
+CREATE VIEW target_schema.vwexternetoegang AS SELECT 'This is a dummy view' as message;
+
+CREATE SCHEMA IF NOT EXISTS testschema;
+
+SELECT set_config('search_path', '"' || t2.schema || '"', true) FROM Lindix.Gebruikers as t1, Lindix.Administratie as t2 WHERE t1.uid = 'zon0023' AND t1.administratie_id = t2.administratie_id;
+Select * from vwexternetoegang;
+Set search_path to "testschema";

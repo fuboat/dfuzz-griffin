@@ -1,0 +1,55 @@
+CREATE SCHEMA IF NOT EXISTS dev;
+
+CREATE TABLE public.tenants (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE public.freeswitch_nodes (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE dev.freeswitch_bug_events (
+    id SERIAL PRIMARY KEY,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    event TEXT NOT NULL,
+    tenant INTEGER REFERENCES public.tenants(id),
+    node INTEGER REFERENCES public.freeswitch_nodes(id)
+);
+
+INSERT INTO public.tenants (name) VALUES
+('Tenant A'),
+('Tenant B'),
+('Tenant C');
+
+INSERT INTO public.freeswitch_nodes (name) VALUES
+('Node X'),
+('Node Y'),
+('Node Z');
+
+INSERT INTO dev.freeswitch_bug_events (created_at, event, tenant, node)
+SELECT
+    '2023-01-01 00:00:00'::timestamp + (n * interval '1 minute'),
+    CASE (n % 3)
+        WHEN 0 THEN 'call received'
+        WHEN 1 THEN 'status changed'
+        ELSE 'other event'
+    END,
+    (n % 3) + 1,
+    (n % 3) + 1
+FROM generate_series(1, 1000) AS n;
+
+SELECT
+    freeswitch_bug_events.created_at::date,
+    freeswitch_nodes."name",
+    tenants."name",
+    count(*) FILTER(WHERE freeswitch_bug_events.event = 'call received'),
+    count(*) FILTER(WHERE freeswitch_bug_events.event = 'status changed')
+FROM
+    dev.freeswitch_bug_events
+JOIN
+    public.tenants ON freeswitch_bug_events.tenant = tenants.id
+JOIN
+    public.freeswitch_nodes ON freeswitch_bug_events.node = freeswitch_nodes.id
+GROUP BY CUBE (freeswitch_bug_events.created_at::date, freeswitch_nodes."name", tenants."name" );

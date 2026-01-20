@@ -1,0 +1,79 @@
+DROP FUNCTION IF EXISTS works_example(bigint);
+DROP FUNCTION IF EXISTS works_two_example(bigint);
+DROP FUNCTION IF EXISTS works_three_example(bigint, integer, text);
+DROP FUNCTION IF EXISTS broke_one_example(bigint, smallint);
+DROP FUNCTION IF EXISTS works_four_example(bigint, text);
+DROP FUNCTION IF EXISTS broke_two_example(bigint, smallint, text);
+DROP FUNCTION IF EXISTS broke_three_example(smallint);
+CREATE FUNCTION works_example (bigint) RETURNS bigint AS $$
+--works_example
+declare
+begin
+raise notice 'We are in works_example!!!';
+return 3;
+end;
+$$ LANGUAGE plpgsql IMMUTABLE;
+CREATE FUNCTION works_two_example (bigint) RETURNS integer AS $$
+--works_two_example
+declare
+begin
+raise notice 'We are in works_two_example!!!';
+return 2;
+end;
+$$ LANGUAGE plpgsql IMMUTABLE;
+CREATE FUNCTION works_three_example (bigint, integer, text) RETURNS integer AS $$
+--works_three_example
+declare
+begin
+raise notice 'We are in works_three_example!!!';
+return 3;
+end;
+$$ LANGUAGE plpgsql IMMUTABLE;
+CREATE FUNCTION broke_one_example (bigint, smallint) RETURNS bigint AS $$
+--broke_one_example
+declare
+begin
+raise notice 'We are in broke_one_example!!!';
+return 1;
+end;
+$$ LANGUAGE plpgsql IMMUTABLE;
+CREATE FUNCTION works_four_example (bigint, text) RETURNS smallint AS $$
+--works_four_example
+declare
+begin
+raise notice 'We are in works_four_example!!!';
+return 4;
+end;
+$$ LANGUAGE plpgsql IMMUTABLE;
+CREATE FUNCTION broke_two_example (bigint, smallint, text) RETURNS integer AS $$
+--broke_two_example
+declare
+begin
+raise notice 'We are in broke_two_example!!!';
+return 2;
+end;
+$$ LANGUAGE plpgsql IMMUTABLE;
+CREATE FUNCTION broke_three_example (smallint) RETURNS void AS $$
+--broke_three_example
+declare
+begin
+raise notice 'We are in broke_three_example!!!';
+end;
+$$ LANGUAGE plpgsql IMMUTABLE;
+SELECT '--- Attempting to call broke_one_example with integer literal (originally expected to fail, now fixed) ---';
+SELECT broke_one_example(1::bigint, 1::smallint);
+SELECT '--- Attempting to call broke_two_example with integer literal (originally expected to fail, now fixed) ---';
+SELECT broke_two_example(1::bigint, 1::smallint, 'test');
+SELECT '--- Attempting to call broke_three_example with integer literal (originally expected to fail, now fixed) ---';
+SELECT broke_three_example(1::smallint);
+SELECT '--- Calling broke_one_example with explicit smallint cast (expected to succeed) ---';
+SELECT broke_one_example(1::bigint, 1::smallint);
+SELECT '--- Calling broke_two_example with explicit smallint cast (expected to succeed) ---';
+SELECT broke_two_example(1::bigint, 1::smallint, 'test');
+SELECT '--- Calling broke_three_example with explicit smallint cast (expected to succeed) ---';
+SELECT broke_three_example(1::smallint);
+SELECT '--- Calling working examples ---';
+SELECT works_example(1::bigint);
+SELECT works_two_example(1::bigint);
+SELECT works_three_example(1::bigint, 1, 'text');
+SELECT works_four_example(1::bigint, 'text');

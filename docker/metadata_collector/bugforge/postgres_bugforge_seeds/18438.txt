@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS users;
+CREATE TABLE users (id SERIAL PRIMARY KEY, first_name VARCHAR(50), last_name VARCHAR(50));
+INSERT INTO users (first_name, last_name) VALUES ('aman', 'kumar');
+SELECT id FROM users WHERE concat(users.first_name, ' ', users.last_name) ILIKE '^am';
+SELECT id FROM users WHERE concat(users.first_name, ' ', users.last_name) ILIKE 'am.*';
+SELECT id FROM users WHERE concat(users.first_name, ' ', users.last_name) ILIKE '^am%';
+SELECT id FROM users WHERE concat(users.first_name, ' ', users.last_name) ILIKE 'am%' LIMIT 100;
+SELECT id FROM users WHERE concat(users.first_name, ' ', users.last_name) ~* '^am';

@@ -1,0 +1,4 @@
+CREATE TABLE xrecords (recid character(19) NOT NULL PRIMARY KEY, detail xml, data oid);
+DO $$ DECLARE xml_content_tags text := '<root><detail><update_date>2023-01-01</update_date></detail></root>'; target_text_length integer := 100 * 1024 * 1024; repeat_count integer := target_text_length - length(xml_content_tags); BEGIN IF repeat_count < 0 THEN repeat_count := 0; END IF; INSERT INTO xrecords (recid, detail) VALUES ('GU20190309070000020', ('<root><detail><update_date>2023-01-01</update_date>' || repeat('x', repeat_count) || '</detail></root>')::xml); END $$;
+SELECT length(detail::text) FROM xrecords WHERE recid='GU20190309070000020';
+UPDATE xrecords SET detail = XMLPARSE (DOCUMENT replace(text(detail),'<update_date>','<delete_date>2019-04-01 10:04:05</delete_date><update_date>')) WHERE recid='GU20190309070000020' AND text((xpath('/detail/delete_date/text()', detail))[1]) IS NULL;

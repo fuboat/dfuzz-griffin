@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS tenk1;
+CREATE TABLE tenk1 (unique1 int4, unique2 int4, two int4, stud_emp int4, ten int4, twenty int4, hundred int4, thousand int4, twothousand int4, fivethous int4, tenthous int4, odd int4, even int4, stringu1 name, stringu2 name, string4 name);
+INSERT INTO tenk1 (unique1, unique2, two, stud_emp, ten, twenty, hundred, thousand, twothousand, fivethous, tenthous, odd, even, stringu1, stringu2, string4) SELECT s, s, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 'a', 'b', 'c' FROM generate_series(1, 2000) s;
+VACUUM ANALYZE tenk1;
+SET work_mem = '64kB';
+SELECT COUNT(*) FROM tenk1 JOIN generate_series(1, 1300) g ON unique1 = g;

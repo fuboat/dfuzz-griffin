@@ -1,0 +1,47 @@
+DROP MATERIALIZED VIEW IF EXISTS transactions;
+DROP MATERIALIZED VIEW IF EXISTS recurring_payments;
+DROP TABLE IF EXISTS transactions_fwd;
+DROP TABLE IF EXISTS recurring_payments_fwd;
+
+CREATE TABLE recurring_payments_fwd (
+    id INT PRIMARY KEY,
+    org_id INT
+);
+
+CREATE TABLE transactions_fwd (
+    id INT PRIMARY KEY,
+    org_id INT,
+    usd_amount_cents INT,
+    recurring_payment_id INT,
+    status TEXT,
+    deleted_at TIMESTAMP,
+    amount_refunded_cents INT
+);
+
+INSERT INTO recurring_payments_fwd (id, org_id) VALUES
+(1, 1),
+(2, 1),
+(3, 2);
+
+INSERT INTO transactions_fwd (id, org_id, usd_amount_cents, recurring_payment_id, status, deleted_at, amount_refunded_cents) VALUES
+(101, 1, 1000, 1, 'paid', NULL, 0),
+(102, 1, 2000, 1, 'paid', NULL, 0),
+(103, 1, 3000, 2, 'paid', NULL, 0),
+(104, 1, 4000, 2, 'paid', '2023-01-01 00:00:00', 0),
+(105, 1, 5000, 1, 'pending', NULL, 0),
+(106, 1, 6000, 1, 'paid', NULL, 100),
+(107, 2, 7000, 3, 'paid', NULL, 0);
+
+WITH transactions AS ( SELECT * FROM transactions_fwd WHERE org_id = 1 ), recurring_payments AS ( SELECT * FROM recurring_payments_fwd WHERE org_id = 1 ) SELECT AVG(t.usd_amount_cents / 100) AS average_donation_usd FROM transactions t JOIN recurring_payments r ON r.id = t.recurring_payment_id WHERE t.status = 'paid' AND t.deleted_at IS NULL AND t.amount_refunded_cents = 0;
+
+SELECT count(*) FROM ( WITH transactions AS ( SELECT * FROM transactions_fwd WHERE org_id = 1 ), recurring_payments AS ( SELECT * FROM recurring_payments_fwd WHERE org_id = 1 ) SELECT AVG(t.usd_amount_cents / 100) AS average_donation_usd FROM transactions t JOIN recurring_payments r ON r.id = t.recurring_payment_id WHERE t.status = 'paid' AND t.deleted_at IS NULL AND t.amount_refunded_cents = 0 ) AS subquery_fwd;
+
+CREATE MATERIALIZED VIEW transactions AS SELECT * FROM transactions_fwd WHERE org_id = 1;
+CREATE MATERIALIZED VIEW recurring_payments AS SELECT * FROM recurring_payments_fwd WHERE org_id = 1;
+
+SELECT count(*) FROM ( WITH transactions AS ( SELECT * FROM transactions WHERE org_id = 1 ), recurring_payments AS ( SELECT * FROM recurring_payments WHERE org_id = 1 ) SELECT AVG(t.usd_amount_cents / 100) AS average_donation_usd FROM transactions t JOIN recurring_payments r ON r.id = t.recurring_payment_id WHERE t.status = 'paid' AND t.deleted_at IS NULL AND t.amount_refunded_cents = 0 ) AS subquery_mv;
+
+DROP MATERIALIZED VIEW IF EXISTS transactions;
+DROP MATERIALIZED VIEW IF EXISTS recurring_payments;
+DROP TABLE IF EXISTS transactions_fwd;
+DROP TABLE IF EXISTS recurring_payments_fwd;

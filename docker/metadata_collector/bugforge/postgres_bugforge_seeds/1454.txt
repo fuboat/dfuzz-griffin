@@ -1,0 +1,15 @@
+CREATE TABLE my_table (
+    id SERIAL PRIMARY KEY,
+    a1 TEXT
+);
+
+INSERT INTO my_table (a1) VALUES
+('hello world'),
+('test%data'),
+('another\\test'),
+('final\\\\value'),
+('percent%sign'),
+('backslash\\sign');
+
+SELECT * FROM my_table WHERE a1 LIKE '%\%%';
+SELECT * FROM my_table WHERE a1 LIKE '\%';

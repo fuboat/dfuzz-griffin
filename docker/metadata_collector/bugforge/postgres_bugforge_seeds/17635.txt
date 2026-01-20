@@ -1,0 +1,39 @@
+select version();
+create function pg_temp.f()
+returns table(z text)
+language plpgsql
+as $body$
+declare
+j                   int    not null := 0;
+n                   text   not null := '';
+name_texts constant text[] not null :=
+array['农民',    'bønder',   'фермеры',   'किसानों',   'dog house'];
+expected_identfier_texts constant text[] not null :=
+array['"农民"', '"bønder"', '"фермеры"', '"किसानों"', '"dog house"'];
+stmt constant text not null := 'deallocate ?';
+begin
+deallocate all;
+for j in array_lower(name_texts, 1)..array_upper(name_texts, 1) loop
+n := name_texts[j];
+assert quote_ident(n) = expected_identfier_texts[j], 'Actual != expected';
+assert quote_ident(n) = format('%I', n),             'quote_ident() != format()';
+begin
+execute replace(stmt, '?', n);
+exception
+when invalid_sql_statement_name then
+z := 'Does not need double quotes: '||n; return next;
+when syntax_error then
+z := 'Needs double quotes:         '||n; return next;
+end;
+end loop;
+end;
+$body$;
+select pg_temp.f();
+select quote_ident('bønder');
+create table bønder(n int);
+select exists(select 1 from pg_class where relname != quote_ident(relname))::text as "exotic name(s) found";
+create table "my table"(n int);
+select relname as "exotic names"
+from pg_class
+where relname != quote_ident(relname)
+order by 1;

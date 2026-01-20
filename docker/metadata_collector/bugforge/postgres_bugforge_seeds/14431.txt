@@ -1,0 +1,14 @@
+begin;
+create table a(foo varchar not null primary key);
+create table b(foo varchar not null primary key, constraint qux foreign key (foo) references a deferrable initially deferred);
+create function bar() returns trigger as $$ begin if TG_OP = 'INSERT' then insert into b(foo) values(new.foo); elsif TG_OP = 'DELETE' then delete from b where foo = old.foo; end if; return new; end; $$ language plpgsql;
+create trigger bar after insert or delete on a for each row execute procedure bar();
+commit;
+insert into a values('baz');
+begin;
+delete from a where foo = 'baz';
+drop trigger bar on a;
+drop function bar();
+SET CONSTRAINTS qux IMMEDIATE;
+alter table b drop constraint qux;
+commit;

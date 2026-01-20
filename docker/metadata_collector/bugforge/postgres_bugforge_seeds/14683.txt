@@ -1,0 +1,78 @@
+CREATE SEQUENCE monitoring_seq_num START 1;
+
+CREATE TABLE monitoring_log (
+    device_uuid UUID NOT NULL,
+    monitoring_type_uuid UUID NOT NULL,
+    timestamp DOUBLE PRECISION,
+    value TEXT,
+    seq_id BIGINT DEFAULT nextval('monitoring_seq_num')
+);
+
+CREATE TABLE cpl (
+    uuid UUID PRIMARY KEY,
+    created TIMESTAMP DEFAULT NOW(),
+    last_modified TIMESTAMP DEFAULT NOW(),
+    content_title_text TEXT,
+    content_title TEXT,
+    is_encrypted BOOLEAN,
+    duration_in_frames INTEGER,
+    duration_in_seconds INTEGER,
+    edit_rate_a INTEGER,
+    edit_rate_b INTEGER,
+    package_type TEXT,
+    physically_exists BOOLEAN,
+    available_on_courier BOOLEAN,
+    courier_uploaders TEXT,
+    seq_id BIGINT
+);
+
+CREATE TABLE cpl_metadata (
+    uuid UUID PRIMARY KEY,
+    created TIMESTAMP DEFAULT NOW(),
+    last_modified TIMESTAMP DEFAULT NOW(),
+    cpl_uuid UUID REFERENCES cpl(uuid),
+    name TEXT,
+    date TIMESTAMP,
+    content_kind TEXT,
+    credits_offset INTEGER,
+    intermission_offset INTEGER,
+    playback_mode TEXT,
+    rating_hardlocked BOOLEAN,
+    territory TEXT,
+    rating TEXT,
+    audio_type TEXT,
+    audio_language TEXT,
+    subtitled BOOLEAN,
+    subtitle_language TEXT,
+    accessibility TEXT,
+    aspect_ratio TEXT,
+    resolution TEXT,
+    studio TEXT,
+    facility TEXT,
+    motion_simulator_format TEXT,
+    ghostbusted BOOLEAN,
+    state TEXT,
+    is_master BOOLEAN,
+    is_edited BOOLEAN,
+    next_cpl_uuid UUID,
+    seq_id BIGINT
+);
+
+INSERT INTO monitoring_log (device_uuid, monitoring_type_uuid, timestamp, value) VALUES
+('135d016b-7a0b-43dc-b6aa-cd0a812dc533', '01bdc171-9869-5d51-bce7-3117c4f3dde4', 1495990490.0, '1');
+
+INSERT INTO cpl (uuid, content_title_text, is_encrypted, duration_in_frames, duration_in_seconds, edit_rate_a, edit_rate_b, package_type, physically_exists, available_on_courier, courier_uploaders, seq_id) VALUES
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'Test CPL Title 1', FALSE, 24000, 1000, 24, 1, 'DCP', TRUE, TRUE, 'uploader1', 14321150),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'Test CPL Title 2', FALSE, 48000, 2000, 24, 1, 'DCP', TRUE, TRUE, 'uploader2', 14321151),
+('c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'Test CPL Title 3', FALSE, 72000, 3000, 24, 1, 'DCP', TRUE, TRUE, 'uploader3', 14321152),
+('d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'Test CPL Title 4', FALSE, 96000, 4000, 24, 1, 'DCP', TRUE, TRUE, 'uploader4', 14321153);
+
+INSERT INTO cpl_metadata (uuid, cpl_uuid, name, date, content_kind, credits_offset, intermission_offset, playback_mode, rating_hardlocked, territory, rating, audio_type, audio_language, subtitled, subtitle_language, accessibility, aspect_ratio, resolution, studio, facility, motion_simulator_format, ghostbusted, state, is_master, is_edited, next_cpl_uuid, seq_id) VALUES
+('e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'Metadata 1', '2023-01-01', 'Feature', 100, 50, 'Standard', FALSE, 'US', 'PG', '5.1', 'en', FALSE, NULL, NULL, '1.85:1', '2K', 'Studio A', 'Facility X', NULL, FALSE, 'Approved', TRUE, FALSE, NULL, 14321150),
+('f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'Metadata 2', '2023-01-02', 'Feature', 120, 60, 'Standard', FALSE, 'CA', 'PG-13', '7.1', 'fr', TRUE, 'fr', NULL, '2.39:1', '4K', 'Studio B', 'Facility Y', NULL, FALSE, 'Approved', TRUE, FALSE, NULL, 14321151),
+('10eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', 'c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'Metadata 3', '2023-01-03', 'Feature', 130, 65, 'Standard', FALSE, 'UK', 'R', 'Stereo', 'en', FALSE, NULL, NULL, '1.85:1', '2K', 'Studio C', 'Facility Z', NULL, FALSE, 'Approved', TRUE, FALSE, NULL, 14321152),
+('20eebc99-9c0b-4ef8-bb6d-6bb9bd380a18', 'd0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'Metadata 4', '2023-01-04', 'Feature', 140, 70, 'Standard', FALSE, 'DE', 'G', '5.1', 'de', TRUE, 'de', NULL, '2.39:1', '4K', 'Studio D', 'Facility W', NULL, FALSE, 'Approved', FALSE, FALSE, NULL, 14321153);
+
+UPDATE monitoring_log SET timestamp=1495990491.0, value='0', seq_id=nextval('monitoring_seq_num') WHERE monitoring_log.device_uuid = '135d016b-7a0b-43dc-b6aa-cd0a812dc533' AND monitoring_log.monitoring_type_uuid = '01bdc171-9869-5d51-bce7-3117c4f3dde4';
+
+SELECT cpl_metadata.uuid AS cpl_metadata_uuid, cpl_metadata.created AS cpl_metadata_created, cpl_metadata.last_modified AS cpl_metadata_last_modified, cpl_metadata.cpl_uuid AS cpl_metadata_cpl_uuid, cpl_metadata.name AS cpl_metadata_name, cpl_metadata.date AS cpl_metadata_date, cpl_metadata.content_kind AS cpl_metadata_content_kind, cpl_metadata.credits_offset AS cpl_metadata_credits_offset, cpl_metadata.intermission_offset AS cpl_metadata_intermission_offset, cpl_metadata.playback_mode AS cpl_metadata_playback_mode, cpl_metadata.rating_hardlocked AS cpl_metadata_rating_hardlocked, cpl_metadata.territory AS cpl_metadata_territory, cpl_metadata.rating AS cpl_metadata_rating, cpl_metadata.audio_type AS cpl_metadata_audio_type, cpl_metadata.audio_language AS cpl_metadata_audio_language, cpl_metadata.subtitled AS cpl_metadata_subtitled, cpl_metadata.subtitle_language AS cpl_metadata_subtitle_language, cpl_metadata.accessibility AS cpl_metadata_accessibility, cpl_metadata.aspect_ratio AS cpl_metadata_aspect_ratio, cpl_metadata.resolution AS cpl_metadata_resolution, cpl_metadata.studio AS cpl_metadata_studio, cpl_metadata.facility AS cpl_metadata_facility, cpl_metadata.motion_simulator_format AS cpl_metadata_motion_simulator_format, cpl_metadata.ghostbusted AS cpl_metadata_ghostbusted, cpl_metadata.state AS cpl_metadata_state, cpl_metadata.is_master AS cpl_metadata_is_master, cpl_metadata.is_edited AS cpl_metadata_is_edited, cpl_metadata.next_cpl_uuid AS cpl_metadata_next_cpl_uuid, cpl_metadata.seq_id AS cpl_metadata_seq_id, cpl.uuid AS cpl_uuid, cpl.created AS cpl_created, cpl.last_modified AS cpl_last_modified, cpl.content_title_text AS cpl_content_title_text, cpl.content_title AS cpl_content_title, cpl.is_encrypted AS cpl_is_encrypted, cpl.duration_in_frames AS cpl_duration_in_frames, cpl.duration_in_seconds AS cpl_duration_in_seconds, cpl.edit_rate_a AS cpl_edit_rate_a, cpl.edit_rate_b AS cpl_edit_rate_b, cpl.package_type AS cpl_package_type, cpl.physically_exists AS cpl_physically_exists, cpl.available_on_courier AS cpl_available_on_courier, cpl.courier_uploaders AS cpl_courier_uploaders, cpl.seq_id AS cpl_seq_id, greatest(cpl.seq_id, cpl_metadata.seq_id) AS combined_seq_id FROM cpl_metadata JOIN cpl ON cpl_metadata.cpl_uuid = cpl.uuid WHERE cpl_metadata.is_master = true AND greatest(cpl.seq_id, cpl_metadata.seq_id) >= 14321152 ORDER BY combined_seq_id LIMIT 1000;

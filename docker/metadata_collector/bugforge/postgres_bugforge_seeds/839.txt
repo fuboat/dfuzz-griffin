@@ -1,0 +1,23 @@
+CREATE TABLE table1 (id INT PRIMARY KEY, name TEXT);
+CREATE TABLE table2 (id INT PRIMARY KEY, t1_id INT REFERENCES table1(id) ON DELETE CASCADE, name TEXT);
+INSERT INTO table1 (id, name) VALUES (123, 'test_t1');
+INSERT INTO table2 (id, t1_id, name) VALUES (1, 123, 'test_t2_1');
+INSERT INTO table2 (id, t1_id, name) VALUES (2, 123, 'test_t2_2');
+DO $$
+DECLARE i INT;
+BEGIN
+  RAISE NOTICE '--- Before DELETE ---';
+  SELECT COUNT(*) INTO i FROM table2 WHERE t1_id=123;
+  RAISE NOTICE 'rows selected: %',i;
+  DELETE FROM table1 WHERE id=123;
+  RAISE NOTICE '--- After DELETE, inside procedure ---';
+  SELECT COUNT(*) INTO i FROM table2 WHERE t1_id=123;
+  RAISE NOTICE 'rows selected: %',i;
+END$$;
+DO $$
+BEGIN
+  RAISE NOTICE '--- After procedure completes ---';
+END$$;
+SELECT COUNT(*) FROM table2 WHERE t1_id=123;
+DROP TABLE table2;
+DROP TABLE table1;

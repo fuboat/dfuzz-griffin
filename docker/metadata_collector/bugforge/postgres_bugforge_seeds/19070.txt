@@ -1,0 +1,14 @@
+CREATE DATABASE db1;
+CREATE DATABASE db2;
+\c db1
+CREATE TABLE users (id int, name text) PARTITION BY HASH (id);
+CREATE TABLE users_p0 PARTITION OF users FOR VALUES WITH (MODULUS 4, REMAINDER 0);
+CREATE TABLE users_p1 PARTITION OF users FOR VALUES WITH (MODULUS 4, REMAINDER 1);
+CREATE TABLE users_p2 PARTITION OF users FOR VALUES WITH (MODULUS 4, REMAINDER 2);
+CREATE TABLE users_p3 PARTITION OF users FOR VALUES WITH (MODULUS 4, REMAINDER 3);
+insert into users values (1, 'a'),(2, 'b'),(3, 'c'),(4, 'd');
+ALTER TABLE users detach partition users_p0 concurrently ;
+\d+ users_p0
+\q
+pg_dump -Fc db1 -U postgres -t users -t users_p0 > users.dump
+pg_restore users.dump -d db2 -U postgres

@@ -1,0 +1,4 @@
+SELECT trim(both '"' FROM E'\x223022'::bytea::text);
+SELECT ascii(E'\x223022'::bytea::text);
+SELECT to_ascii(E'\x223022'::bytea::text, 'UTF8');
+SELECT convert_from(E'\x223022', 'UTF8');

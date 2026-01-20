@@ -1,0 +1,83 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+CREATE TABLE IF NOT EXISTS x (
+    id UUID DEFAULT uuid_generate_v4(),
+    y TEXT
+);
+
+CREATE TABLE IF NOT EXISTS xxxxxxx_xxxxxx (
+    x_xx TEXT
+);
+INSERT INTO xxxxxxx_xxxxxx (x_xx) VALUES ('dummy_x_xx');
+
+CREATE TABLE IF NOT EXISTS xxxxxx (
+    xxxx_xxxxxxxxxxxxx_xx TEXT
+);
+INSERT INTO xxxxxx (xxxx_xxxxxxxxxxxxx_xx) VALUES ('dummy_xxxx_xxxxxxxxxxxxx_xx');
+
+CREATE TABLE IF NOT EXISTS xxxxxxx_xxxxxx_xxxxxxxxxxx (
+    xxxxxx_xxxxxxxxxxx_xxx_xx TEXT
+);
+INSERT INTO xxxxxxx_xxxxxx_xxxxxxxxxxx (xxxxxx_xxxxxxxxxxx_xxx_xx) VALUES ('dummy_xxxxxx_xxxxxxxxxxx_xxx_xx');
+
+CREATE TABLE IF NOT EXISTS xxxxxxx_xxxxxxxxxxx (
+    id UUID DEFAULT uuid_generate_v4()
+);
+INSERT INTO xxxxxxx_xxxxxxxxxxx (id) VALUES (uuid_generate_v4());
+
+CREATE TABLE IF NOT EXISTS xxxxxxxx_xxxxxx_xxxxx (
+    xxxxxx_xx TEXT,
+    xxxx_xxxxxxxxxxxxx_xx TEXT,
+    xxxxxx_xxxxxxxxxxx_xxx_xx TEXT,
+    xxxxxxxxxxx_xx UUID,
+    xxxxxxxx_xxxxxxxx_xxxxxx_xxxxx_xx UUID,
+    xxxx_xxxx TEXT
+);
+
+INSERT INTO x (y) VALUES ('');
+
+DROP FUNCTION IF EXISTS a() CASCADE;
+
+CREATE OR REPLACE FUNCTION a() RETURNS uuid AS $$
+DECLARE
+    b uuid;
+BEGIN
+    WITH
+        a AS (SELECT uuid_generate_v1() AS id),
+        xxxxxxxx_xxxxxx_xxxxx_xxxxxxx AS
+        (
+            INSERT INTO xxxxxxxx_xxxxxx_xxxxx(
+                xxxxxx_xx,
+                xxxx_xxxxxxxxxxxxx_xx,
+                xxxxxx_xxxxxxxxxxx_xxx_xx,
+                xxxxxxxxxxx_xx,
+                xxxxxxxx_xxxxxxxx_xxxxxx_xxxxx_xx,
+                xxxx_xxxx
+            )
+            VALUES (
+                ( SELECT x_xx FROM xxxxxxx_xxxxxx LIMIT 1 ),
+                ( SELECT xxxx_xxxxxxxxxxxxx_xx FROM xxxxxx LIMIT 1 ),
+                ( SELECT xxxxxx_xxxxxxxxxxx_xxx_xx FROM xxxxxxx_xxxxxx_xxxxxxxxxxx LIMIT 1 ),
+                ( SELECT id FROM xxxxxxx_xxxxxxxxxxx LIMIT 1 ),
+                ( SELECT id FROM x LIMIT 1 ),
+                'dummy_xxxx_xxxx_value'
+            )
+            RETURNING xxxx_xxxx
+        )
+    SELECT id INTO b FROM a;
+
+    RETURN b;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION xxxxxx_xxxxxx_xxxxxxxxxx() RETURNS trigger AS $$
+BEGIN
+    PERFORM a();
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER dummy_trigger
+AFTER INSERT ON x
+FOR EACH ROW
+EXECUTE FUNCTION xxxxxx_xxxxxx_xxxxxxxxxx();

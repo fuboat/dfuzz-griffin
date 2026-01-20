@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS mytable;
+create table mytable (id serial, other int);
+select last_value from mytable_id_seq;
+select (select count(*) from mytable), last_value from mytable_id_seq;
+insert into mytable (other) values (0);
+select (select count(*) from mytable), last_value from mytable_id_seq;
+insert into mytable (other) values (0);
+select (select count(*) from mytable), last_value from mytable_id_seq;
+insert into mytable (other) values (0);
+select (select count(*) from mytable), last_value from mytable_id_seq;

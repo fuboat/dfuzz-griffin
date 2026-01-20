@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS xxxx;
+CREATE TABLE xxxx (id INT, xxx INT);
+INSERT INTO xxxx (id, xxx) SELECT generate_series(1, 100), 618;
+select * from xxxx where xxx =618;
+select cmin,cmax,xmin,xmax,ctid,id from xxxx where xxx =618;
+select pg_last_wal_replay_lsn();
+select pg_current_wal_lsn();
+select max(age(datfrozenxid)) from pg_database ;
+select max(age(relfrozenxid)) from pg_class ;
+vacuum full xxxx ;
+select txid_visible_in_snapshot((2*2^32+2582467777)::int8,txid_current_snapshot());

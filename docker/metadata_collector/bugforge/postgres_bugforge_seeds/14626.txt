@@ -1,0 +1,2 @@
+SELECT array_agg(CASE WHEN a = ARRAY[]::text[] THEN ARRAY['N/A']::text[] ELSE a END) FROM ( VALUES (1, ARRAY[]::text[]), (1, ARRAY['1']::text[]) ) vals (v, a);
+SELECT array_agg(CASE WHEN a = ARRAY[]::text[] THEN ARRAY['N/A', NULL]::text[] ELSE a END) FROM ( VALUES (1, ARRAY[]::text[]), (1, ARRAY['1','2']::text[]) ) vals (v, a);

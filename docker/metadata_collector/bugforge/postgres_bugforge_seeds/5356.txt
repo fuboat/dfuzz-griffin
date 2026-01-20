@@ -1,0 +1,17 @@
+DROP SCHEMA IF EXISTS iss CASCADE;
+CREATE SCHEMA iss;
+CREATE EXTENSION IF NOT EXISTS citext;
+
+CREATE TABLE iss.citystateinfo (
+    citystateinfoid SERIAL PRIMARY KEY,
+    cityname CITEXT NOT NULL,
+    statecode VARCHAR(2) NOT NULL
+);
+
+INSERT INTO iss.citystateinfo (cityname, statecode) VALUES
+('Jacksonville', 'FL'),
+('Miami', 'FL'),
+('Orlando', 'FL');
+
+Select citystateinfoid from iss.citystateinfo where cityname = 'JACKSONVILLE' and statecode = 'FL';
+Select citystateinfoid from iss.citystateinfo where cityname = 'Jacksonville' and statecode = 'FL';

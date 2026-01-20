@@ -1,0 +1,12 @@
+CREATE TABLE public.a (a integer NOT NULL, b integer, CONSTRAINT a_pkey PRIMARY KEY (a)) WITH (OIDS = FALSE) TABLESPACE pg_default;
+ALTER TABLE public.a OWNER to postgres;
+CREATE TABLE public.b (a integer NOT NULL, b integer, CONSTRAINT b_pkey PRIMARY KEY (a), CONSTRAINT fk_b_b_a_a FOREIGN KEY (b) REFERENCES public.a (a) MATCH SIMPLE ON UPDATE NO ACTION ON DELETE NO ACTION) WITH (OIDS = FALSE) TABLESPACE pg_default;
+ALTER TABLE public.b OWNER to postgres;
+insert into a select s.a, s.a * 0.2 from generate_series(1, 1000) as s(a);
+insert into b select a, a from a;
+update b set b = null where a between 100 and 500;
+analyze a;
+analyze b;
+explain analyze select * from a inner join b on (b.b = a.a);
+explain analyze verbose select * from a inner join b on (a.a = b.b);
+explain analyze verbose select * from a inner join b on (a.a = b.b) where b.b is not null;

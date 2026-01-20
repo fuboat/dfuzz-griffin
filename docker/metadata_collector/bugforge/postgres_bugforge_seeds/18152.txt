@@ -1,0 +1,11 @@
+CREATE TABLE dealers AS SELECT id, (SELECT string_agg(CHR(65+(random() * 25)::integer), '') FROM generate_series(1, 4) WHERE id>0) name FROM generate_series(1, 1000) AS id;
+ALTER TABLE dealers ADD primary key (id);
+CREATE INDEX ON dealers(name);
+CREATE TABLE bikes AS SELECT generate_series AS id, (SELECT name FROM dealers WHERE dealers.id = (SELECT (random()*1000)::int WHERE generate_series>0)) AS dealer_name, (random()*12+50)::int as frame_size FROM generate_series(1, 100000);
+ALTER TABLE bikes ADD primary key (id);
+CREATE INDEX ON bikes(dealer_name);
+CREATE TABLE cars AS SELECT generate_series as id, (SELECT name FROM dealers WHERE dealers.id = (SELECT (random()*1000)::int WHERE generate_series>0)) AS dealer_name, (random()*7+14)::int as wheel_size FROM generate_series(1, 100000);
+ALTER TABLE cars ADD primary key (id);
+CREATE INDEX ON cars(dealer_name);
+EXPLAIN WITH targets AS (SELECT 'bike' AS vehicle, id, dealer_name, frame_size FROM bikes WHERE frame_size = 52 UNION ALL SELECT 'car' AS vehicle, id, dealer_name, null::int AS frame_size FROM cars) SELECT dealers.name dealer, targets.vehicle, targets.id FROM dealers JOIN targets ON dealers.name = targets.dealer_name WHERE dealers.id IN (54,12,456);
+EXPLAIN ANALYZE WITH targets AS (SELECT 'bike' AS vehicle, id, dealer_name, frame_size FROM bikes UNION ALL SELECT 'car' AS vehicle, id, dealer_name, null::int AS frame_size FROM cars) SELECT dealers.name dealer, targets.vehicle, targets.id FROM dealers JOIN targets ON dealers.name = targets.dealer_name WHERE dealers.id IN (54,12,456) AND (frame_size IS null OR frame_size = 52);

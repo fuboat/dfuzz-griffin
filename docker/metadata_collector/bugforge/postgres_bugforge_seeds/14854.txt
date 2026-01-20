@@ -1,0 +1,5 @@
+CREATE FUNCTION range_overlap_array_any(daterange, daterange[]) RETURNS boolean AS $$SELECT false;$$ LANGUAGE sql IMMUTABLE STRICT;
+CREATE FUNCTION range_overlap_array_any(daterange, text[]) RETURNS boolean AS $$SELECT false;$$ LANGUAGE sql IMMUTABLE STRICT;
+CREATE FUNCTION range_overlap_array_any(anyrange, anyrange) RETURNS boolean AS $$SELECT false;$$ LANGUAGE sql IMMUTABLE STRICT;
+SELECT range_overlap_array_any(daterange('2017-01-01', '2017-04-01'), array[daterange('2016-12-10', '2016-12-11')]);
+SELECT range_overlap_array_any(daterange('2017-01-01', '2017-04-01'), array['x'::text]);

@@ -1,0 +1,27 @@
+DROP TABLE IF EXISTS test;
+
+CREATE OR REPLACE FUNCTION compatTest() RETURNS void AS $$
+DECLARE
+createStmnt TEXT;
+BEGIN
+createStmnt:='CREATE TABLE test (val integer);INSERT INTO test (val) VALUES (1);';
+EXECUTE createStmnt;
+RETURN;
+END;
+$$ LANGUAGE plpgsql;
+SELECT compatTest();
+
+DROP TABLE IF EXISTS test;
+
+CREATE OR REPLACE FUNCTION compatTest() RETURNS void AS $$
+DECLARE
+createStmnt TEXT;
+BEGIN
+createStmnt:='CREATE TABLE test (val integer);';
+EXECUTE createStmnt;
+createStmnt:='INSERT INTO test (val) VALUES (1);';
+EXECUTE createStmnt;
+RETURN;
+END;
+$$ LANGUAGE plpgsql;
+SELECT compatTest();

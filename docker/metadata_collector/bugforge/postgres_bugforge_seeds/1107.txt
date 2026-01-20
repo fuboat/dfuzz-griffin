@@ -1,0 +1,8 @@
+SELECT '2023-01-02 10:00:00'::timestamp - '2023-01-01 08:00:00'::timestamp;
+SELECT EXTRACT(EPOCH FROM ('2023-01-02 10:00:00'::timestamp - '2023-01-01 08:00:00'::timestamp));
+SELECT date_part('epoch', ('2023-01-02 10:00:00'::timestamp - '2023-01-01 08:00:00'::timestamp));
+SELECT EXTRACT(EPOCH FROM '1 day 2 hours 3 seconds'::interval);
+SELECT date_part('epoch', '1 day 2 hours 3 seconds'::interval);
+SELECT date_part('days', '1 day 2 hours 3 seconds'::interval);
+SELECT date_part('hours', '1 day 2 hours 3 seconds'::interval);
+SELECT date_part('seconds', '1 day 2 hours 3 seconds'::interval);

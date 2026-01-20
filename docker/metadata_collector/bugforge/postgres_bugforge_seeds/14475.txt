@@ -1,0 +1,3 @@
+CREATE EXTENSION IF NOT EXISTS pg_bulkload;
+CREATE TABLE IF NOT EXISTS bulkload_target_table (id int, data text);
+SELECT * FROM pg_bulkload(ARRAY['TYPE=TUPLE','INPUT=/tmp/bulkload_input.txt','WRITER=DIRECT','OUTPUT=bulkload_target_table','ON_DUPLICATE_KEEP=TRUE','DUPLICATE_ERRORS=FALSE','DUPLICATE_BADFILE=/tmp/bulkload_bad.txt','LOGFILE=/tmp/bulkload.log','VERBOSE=TRUE','TRUNCATE=TRUE']);

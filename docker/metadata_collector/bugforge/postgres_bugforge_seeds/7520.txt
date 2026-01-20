@@ -1,0 +1,14 @@
+CREATE OR REPLACE FUNCTION test (v_string text) RETURNS varchar AS $$
+DECLARE
+    i_string text[];
+    v_result varchar := '';
+BEGIN
+    FOR i_string IN SELECT * FROM regexp_matches(v_string,E'[a-zA-Z0-9:\\s\\-\\.#%]*:[A-Za-z0-9\\s\\-\\.#%]+','g')
+    LOOP
+        v_result := v_result || i_string[1] || ';';
+    END LOOP;
+    RETURN v_result;
+END;
+$$ LANGUAGE plpgsql;
+SELECT test('1:Warehouse1;2:Warehouse2;');
+SELECT regexp_matches('1:Warehouse1;2:Warehouse2;',E'[a-zA-Z0-9:\\s\\-\\.#%]*:[A-Za-z0-9\\s\\-\\.#%]+','g');

@@ -1,0 +1,15 @@
+drop table if exists old_tbl1;
+create table old_tbl1 (col1 serial);
+drop table if exists old_tbl2;
+create table old_tbl2 (col2 serial);
+create or replace function ext1_dummy_func() returns integer language plpgsql as $$ begin return 1; end; $$;
+create extension ext1 from unpackaged;
+alter extension ext1 add table old_tbl1;
+alter extension ext1 add sequence old_tbl1_col1_seq;
+alter extension ext1 add table old_tbl2;
+drop table if exists new_tbl3;
+create table new_tbl3 (col3 serial);
+select pg_describe_object(classid,objid,objsubid), pg_describe_object(refclassid,refobjid,refobjsubid) from pg_depend where deptype <> 'n' and (pg_describe_object(classid,objid,objsubid) = 'table old_tbl1' or pg_describe_object(classid,objid,objsubid) = 'sequence old_tbl1_col1_seq') order by 1,2;
+drop table old_tbl2;
+drop table old_tbl1;
+alter extension ext1 update to '2';

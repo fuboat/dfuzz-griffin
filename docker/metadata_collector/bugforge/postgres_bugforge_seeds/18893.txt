@@ -1,0 +1,11 @@
+CREATE EXTENSION IF NOT EXISTS dblink;
+
+DO $$
+BEGIN
+  FOR i IN 1..100 LOOP
+    PERFORM dblink_exec('dbname=postgres', 'CREATE DATABASE t' || i);
+  END LOOP;
+END
+$$;
+
+CHECKPOINT;

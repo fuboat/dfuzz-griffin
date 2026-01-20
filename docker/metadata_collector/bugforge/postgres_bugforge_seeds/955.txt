@@ -1,0 +1,4 @@
+CREATE EXTENSION plperl;
+create or replace function perl_test (text, text) returns int as 'my ($A1, $A2) = @_;print "Argument 1 :$A1:\n";print "Argument 2 :$A2:\n";return 1;' language 'plperl';
+SELECT version();
+SELECT perl_test('a1', 'a2');

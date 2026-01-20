@@ -1,0 +1,28 @@
+begin;
+create function sql_to_date(integer) returns date as $$
+select $1::text::date
+$$ language sql immutable strict;
+create cast (integer as date) with function sql_to_date(integer) as
+assignment;
+create function cast_invoker(integer) returns date as $$
+begin
+return $1;
+end$$ language plpgsql;
+select cast_invoker(20150717);
+drop function cast_invoker(integer);
+drop function sql_to_date(integer) cascade;
+commit;
+begin;
+create function sql_to_date(integer) returns date as $$
+select $1::text::date
+$$ language sql immutable strict;
+create cast (integer as date) with function sql_to_date(integer) as
+assignment;
+create function cast_invoker(integer) returns date as $$
+begin
+return $1;
+end$$ language plpgsql;
+select cast_invoker(20150717);
+drop function cast_invoker(integer);
+drop function sql_to_date(integer) cascade;
+commit;

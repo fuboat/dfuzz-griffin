@@ -1,0 +1,18 @@
+CREATE TABLE kvstore (
+    deviceid INT,
+    locid INT,
+    value TEXT
+);
+
+INSERT INTO kvstore (deviceid, locid, value)
+SELECT
+    (n % 10) + 1 AS deviceid,
+    1400000 + n AS locid,
+    'value_' || n AS value
+FROM generate_series(1, 300000) AS n;
+
+CREATE INDEX idx_kvstore_deviceid_locid ON kvstore (deviceid, locid);
+CREATE INDEX idx_kvstore_locid ON kvstore (locid);
+
+SELECT * FROM kvstore WHERE deviceid = 7 AND (locid >= 1410929 AND locid <= 1690468) OR (locid = 1690469 AND locid <= 1690468);
+SELECT * FROM kvstore WHERE deviceid = 7 AND (locid >= 1410929 AND locid <= 1690468);

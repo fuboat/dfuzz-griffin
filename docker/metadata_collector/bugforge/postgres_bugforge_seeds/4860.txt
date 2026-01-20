@@ -1,0 +1,12 @@
+CREATE DATABASE bug_test;
+\c bug_test
+CREATE FUNCTION foo(int) RETURNS int AS 'select $1+1' LANGUAGE sql STRICT IMMUTABLE;
+CREATE SCHEMA s1;
+CREATE TABLE s1.t1 (f1 int);
+CREATE INDEX i1 ON s1.t1 (foo(f1));
+-- Now, one would normally run pg_dump bug_test > bug_test.dump from shell,
+-- then DROP DATABASE bug_test; CREATE DATABASE bug_test_restored; \c bug_test_restored;
+-- and finally pg_restore -d bug_test_restored bug_test.dump or psql -f bug_test.dump bug_test_restored
+-- After restore, check if the index exists using: \d s1.t1
+\c postgres
+DROP DATABASE bug_test;

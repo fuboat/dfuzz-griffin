@@ -1,0 +1,36 @@
+DROP TABLE IF EXISTS domains CASCADE;
+DROP SEQUENCE IF EXISTS domains_sid_seq;
+
+CREATE SEQUENCE domains_sid_seq;
+CREATE TABLE domains (
+    sid bigint NOT NULL DEFAULT nextval('domains_sid_seq'::regclass),
+    id bigint NOT NULL,
+    domain character varying NOT NULL,
+    sendonly boolean DEFAULT false,
+    spacedomain boolean DEFAULT false,
+    outboundchecks smallint DEFAULT 0,
+    normalised character varying
+);
+ALTER TABLE ONLY domains ADD CONSTRAINT domains_pkey PRIMARY KEY (sid);
+
+INSERT INTO domains (sid, id, domain) VALUES (266581, 3, 'mornet.net');
+INSERT INTO domains (sid, id, domain) VALUES (18662135, 3, 'mornet.net');
+
+-- Add a unique constraint as NOT VALID. This allows it to be defined even with existing duplicates.
+-- This simulates the state where a unique constraint is defined, but the table contains duplicates.
+ALTER TABLE domains ADD CONSTRAINT unique_domain_id UNIQUE (id, domain) NOT VALID;
+
+BEGIN;
+SET enable_indexscan TO false;
+SET enable_bitmapscan TO false;
+SELECT count(*), id, domain FROM domains GROUP BY id, domain HAVING count(*) > 1;
+ROLLBACK;
+
+SELECT sid,domain,id FROM domains WHERE domain = 'mornet.net' AND id = 3;
+
+SET enable_indexscan TO true;
+SET enable_bitmapscan TO true;
+
+-- Attempt to validate the constraint. This will fail with a unique_violation error (23505),
+-- demonstrating the issue that pg_restore would face when trying to recreate/validate the index.
+ALTER TABLE domains VALIDATE CONSTRAINT unique_domain_id;

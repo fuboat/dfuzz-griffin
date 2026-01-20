@@ -1,0 +1,10 @@
+CREATE SCHEMA IF NOT EXISTS nfhotel;
+CREATE TABLE nfhotel.blockade_types (id integer PRIMARY KEY);
+INSERT INTO nfhotel.blockade_types (id) VALUES (1);
+CREATE TABLE nfhotel.blockades (id serial PRIMARY KEY, saas_user_id integer NOT NULL, bl_name character varying(400) NOT NULL, bl_deleted integer DEFAULT 0, bl_type_id integer NOT NULL DEFAULT 1 REFERENCES nfhotel.blockade_types(id));
+CREATE TABLE nfhotel.blockades_optimized (blockade_id int, saas_user_id int);
+CREATE OR REPLACE FUNCTION nfhotel.on_blockades_changed() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF TG_OP = 'DELETE' THEN PERFORM count(*) FROM old_blockades oldb INNER JOIN nfhotel.blockades_optimized AS bo ON oldb.id = bo.blockade_id AND bo.saas_user_id = oldb.saas_user_id; DELETE FROM nfhotel.blockades_optimized AS bo USING old_blockades oldb WHERE oldb.id = bo.blockade_id AND bo.saas_user_id = oldb.saas_user_id; END IF; RETURN NULL; END; $$;
+CREATE TRIGGER blockades_optimized_on_delete AFTER DELETE ON nfhotel.blockades REFERENCING OLD TABLE AS old_blockades FOR EACH STATEMENT EXECUTE PROCEDURE nfhotel.on_blockades_changed();
+INSERT INTO nfhotel.blockades (saas_user_id, bl_name) VALUES (92, 'test_entry');
+INSERT INTO nfhotel.blockades_optimized (blockade_id, saas_user_id) VALUES (1, 92);
+DELETE FROM nfhotel.blockades WHERE saas_user_id = 92;

@@ -1,0 +1,6 @@
+CREATE LANGUAGE plperlu;
+CREATE OR REPLACE FUNCTION testfunction(OUT text) AS $$
+use URI;
+return URI->new('http://www.google.com/')->canonical->as_string;
+$$ LANGUAGE plperlu;
+SELECT testfunction();

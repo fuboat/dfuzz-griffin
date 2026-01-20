@@ -1,0 +1,112 @@
+DROP TABLE IF EXISTS accounts CASCADE;
+DROP TABLE IF EXISTS paygw_clients_profiles CASCADE;
+DROP TABLE IF EXISTS clients_balances CASCADE;
+DROP TABLE IF EXISTS clients CASCADE;
+DROP TABLE IF EXISTS rate_tables CASCADE;
+DROP TABLE IF EXISTS payment_terms CASCADE;
+
+CREATE TABLE clients (
+    id SERIAL PRIMARY KEY,
+    id_companies INTEGER,
+    id_companies_real INTEGER,
+    orig_rate_table INTEGER,
+    term_rate_table INTEGER,
+    id_payment_terms INTEGER,
+    type VARCHAR(10) NOT NULL DEFAULT '0',
+    name VARCHAR(255) NOT NULL DEFAULT 'Default Name'
+);
+
+CREATE TABLE clients_balances (
+    id SERIAL PRIMARY KEY,
+    id_clients INTEGER NOT NULL REFERENCES clients(id)
+);
+
+CREATE TABLE rate_tables (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL DEFAULT 'Default Rate'
+);
+
+CREATE TABLE payment_terms (
+    id SERIAL PRIMARY KEY,
+    description VARCHAR(255) NOT NULL DEFAULT 'Default Term'
+);
+
+CREATE TABLE paygw_clients_profiles (
+    id SERIAL PRIMARY KEY,
+    id_clients INTEGER NOT NULL REFERENCES clients(id),
+    id_companies INTEGER REFERENCES clients(id)
+);
+
+CREATE TABLE accounts (
+    id SERIAL PRIMARY KEY,
+    id_clients INTEGER NOT NULL REFERENCES clients(id),
+    name VARCHAR(255) NOT NULL DEFAULT '',
+    accname VARCHAR(255) NOT NULL DEFAULT '',
+    ani VARCHAR(255) NOT NULL DEFAULT ''
+);
+
+ALTER TABLE clients ADD CONSTRAINT fk_id_companies FOREIGN KEY (id_companies) REFERENCES clients(id);
+ALTER TABLE clients ADD CONSTRAINT fk_id_companies_real FOREIGN KEY (id_companies_real) REFERENCES clients(id);
+ALTER TABLE clients ADD CONSTRAINT fk_orig_rate_table FOREIGN KEY (orig_rate_table) REFERENCES rate_tables(id);
+ALTER TABLE clients ADD CONSTRAINT fk_term_rate_table FOREIGN KEY (term_rate_table) REFERENCES rate_tables(id);
+ALTER TABLE clients ADD CONSTRAINT fk_id_payment_terms FOREIGN KEY (id_payment_terms) REFERENCES payment_terms(id);
+
+INSERT INTO clients (id, id_companies, id_companies_real, orig_rate_table, term_rate_table, id_payment_terms, type, name) VALUES
+(1, NULL, NULL, NULL, NULL, NULL, '0', 'Client A'),
+(2, 1, 1, NULL, NULL, NULL, '0', 'Client B'),
+(3, 1, 2, NULL, NULL, NULL, '1', 'Client C'),
+(4, 2, 1, NULL, NULL, NULL, '0', 'Client X');
+
+SELECT setval('clients_id_seq', (SELECT MAX(id) FROM clients));
+
+INSERT INTO clients_balances (id_clients) VALUES (1), (2), (4);
+
+INSERT INTO rate_tables (id, name) VALUES (1, 'Rate A'), (2, 'Rate B');
+SELECT setval('rate_tables_id_seq', (SELECT MAX(id) FROM rate_tables));
+
+INSERT INTO payment_terms (id, description) VALUES (1, 'Net 30'), (2, 'Net 60');
+SELECT setval('payment_terms_id_seq', (SELECT MAX(id) FROM payment_terms));
+
+INSERT INTO paygw_clients_profiles (id_clients, id_companies) VALUES (1, 1), (2, 1), (4, 2);
+
+INSERT INTO accounts (id_clients, name, accname, ani) VALUES
+(1, 'account_x', 'accname_y', 'ani_z'),
+(1, 'account_y', 'x_accname', 'ani_a'),
+(2, 'account_z', 'accname_b', 'x_ani'),
+(4, 'another_account', 'accname_x', 'ani_c');
+
+UPDATE clients SET orig_rate_table = 1, term_rate_table = 2, id_payment_terms = 1 WHERE id = 1;
+UPDATE clients SET orig_rate_table = 2, term_rate_table = 1, id_payment_terms = 2 WHERE id = 2;
+UPDATE clients SET orig_rate_table = 1, term_rate_table = 1, id_payment_terms = 1 WHERE id = 4;
+
+SELECT *
+FROM clients c
+INNER JOIN clients_balances cb ON cb.id_clients = c.id
+LEFT JOIN clients com ON com.id = c.id_companies
+LEFT JOIN clients com_real ON com_real.id = c.id_companies_real
+LEFT JOIN rate_tables rt_orig ON rt_orig.id = c.orig_rate_table
+LEFT JOIN rate_tables rt_term ON rt_term.id = c.term_rate_table
+LEFT JOIN payment_terms pt ON pt.id = c.id_payment_terms
+LEFT JOIN paygw_clients_profiles cpgw ON (cpgw.id_clients = c.id AND
+cpgw.id_companies = c.id_companies_real)
+WHERE
+EXISTS (SELECT * FROM accounts WHERE (name LIKE 'x' OR accname LIKE 'x' OR
+ani LIKE 'x') AND id_clients = c.id)
+AND c."type" = '0'
+AND c."id" > 0
+ORDER BY c."name";
+SELECT *
+FROM clients c
+INNER JOIN clients_balances cb ON cb.id_clients = c.id
+INNER JOIN accounts a ON a.id_clients = c.id AND (a.name = 'x' OR
+a.accname = 'x' OR a.ani = 'x')
+LEFT JOIN clients com ON com.id = c.id_companies
+LEFT JOIN clients com_real ON com_real.id = c.id_companies_real
+LEFT JOIN rate_tables rt_orig ON rt_orig.id = c.orig_rate_table
+LEFT JOIN rate_tables rt_term ON rt_term.id = c.term_rate_table
+LEFT JOIN payment_terms pt ON pt.id = c.id_payment_terms
+LEFT JOIN paygw_clients_profiles cpgw ON (cpgw.id_clients = c.id AND
+cpgw.id_companies = c.id_companies_real)
+WHERE
+c."type" = '0' AND c.id > 0
+ORDER BY c."name";

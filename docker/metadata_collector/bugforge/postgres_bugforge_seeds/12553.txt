@@ -1,0 +1,18 @@
+create schema a;
+create table a.company (id integer primary key , name varchar (100) );
+create table a.company_objects(id serial, company_id integer references a.company(id) , obj_class varchar(100));
+create schema b;
+create table b.company (id integer primary key , name varchar (100) );
+create table b.company_objects(id serial, company_id integer references b.company(id) , obj_class varchar(100));
+create or replace function public.xxx( coid integer) returns integer as $$ DECLARE newid integer; BEGIN insert into company_objects(company_id, obj_class) values (coid, 'TEST') returning id into newid; return newid; END; $$ language plpgsql;
+set search_path to a;
+insert into company values (123,'A');
+set search_path to b;
+insert into company values (987,'B');
+set search_path to a, public;
+select xxx(123);
+set search_path to b, public;
+select xxx(987);
+drop schema a cascade;
+drop schema b cascade;
+drop function public.xxx(integer);

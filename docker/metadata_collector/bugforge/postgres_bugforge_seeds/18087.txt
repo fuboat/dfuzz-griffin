@@ -1,0 +1,7 @@
+BEGIN;
+SELECT pg_create_logical_replication_slot('test','pgoutput') WHERE current_setting('wal_level') = 'logical';
+CREATE TABLE t( a int);
+INSERT INTO t SELECT 1;
+COMMIT;
+VACUUM t;
+SELECT * FROM pg_check_visible('t');

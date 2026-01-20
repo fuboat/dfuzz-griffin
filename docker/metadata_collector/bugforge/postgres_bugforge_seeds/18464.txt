@@ -1,0 +1,6 @@
+create function testfunc(int) returns int strict immutable language sql as 'select $1+1';
+create table foo (f1 int, f2 int generated always as (testfunc(f1)) stored);
+insert into foo values(1),(10);
+table foo;
+create or replace function testfunc(int) returns int strict immutable language sql as 'select $1+2';
+table foo;

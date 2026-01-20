@@ -1,0 +1,43 @@
+CREATE TABLE phone (
+phone_id bigserial NOT NULL,
+"number" character varying(15),
+date_modified timestamp with time zone DEFAULT now(),
+region_id integer,
+last_visit interval,
+mailing_id integer[],
+client_db_id integer[],
+CONSTRAINT phone_pkey PRIMARY KEY (phone_id),
+CONSTRAINT phone_number_key UNIQUE (number)
+)
+WITH (OIDS=FALSE);
+ALTER TABLE phone OWNER TO "postgres";
+GRANT ALL ON TABLE phone TO "postgres";
+CREATE INDEX phone_client_db_id_idx ON phone USING gin (client_db_id);
+CREATE INDEX phone_mailing_id_idx ON phone USING gin (mailing_id);
+CREATE INDEX phone_number_idx ON phone USING btree ("number" COLLATE pg_catalog."default");
+CREATE INDEX phone_region_id_idx ON phone USING btree (region_id);
+CREATE SEQUENCE message_message_id_seq;
+CREATE TABLE message (
+message_id integer NOT NULL DEFAULT nextval('message_message_id_seq'::regclass),
+mailing_id integer,
+phone_id integer,
+message_status integer,
+date_added timestamp without time zone,
+date_modified timestamp without time zone,
+CONSTRAINT message_pkey PRIMARY KEY (message_id)
+)
+WITH (OIDS=FALSE);
+ALTER TABLE message OWNER TO "postgres";
+CREATE INDEX message_date_modified_idx ON message USING btree (date_modified);
+CREATE INDEX message_mailing_id_idx ON message USING btree (mailing_id);
+CREATE INDEX message_message_id_idx ON message USING btree (message_id);
+CREATE INDEX message_message_status_idx ON message USING btree (message_status);
+CREATE INDEX message_phone_id_idx ON message USING btree (phone_id);
+UPDATE phone p
+SET mailing_id = (
+SELECT array_agg(mailing_id)
+FROM message m
+WHERE m.phone_id = p.phone_id
+)
+WHERE
+p.phone_id BETWEEN 1 AND 1000;

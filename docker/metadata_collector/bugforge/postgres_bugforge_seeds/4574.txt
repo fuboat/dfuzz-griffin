@@ -1,0 +1,10 @@
+create temporary table foo ( nummer character(12) );
+insert into foo ( nummer) values( '1848' );
+select count(*) from foo where nummer = '1848' ;
+select count(*) from foo where nummer like '1848' ;
+drop table foo;
+create temporary table bar ( nummer character varying );
+insert into bar ( nummer) values( '1848' );
+select count(*) from bar where nummer = '1848' ;
+select count(*) from bar where nummer like '1848' ;
+drop table bar;

@@ -1,0 +1,46 @@
+CREATE TABLE buggy(
+inserted timestamptz not null
+)
+PARTITION BY RANGE (inserted);
+DO $BODY$
+DECLARE
+partname text;
+start date := date_trunc('week', '1999-12-31'::date);
+BEGIN
+FOR i IN 0..1000 LOOP
+partname := format('buggy_%s', to_char(start, 'IYYYIW'));
+EXECUTE format( $$CREATE TABLE %I PARTITION OF %I
+FOR VALUES FROM (%L) TO (%L)$$,
+partname,
+'buggy',
+start,
+start + 7
+);
+start := start + 7;
+END LOOP;
+END;
+$BODY$;
+EXPLAIN
+SELECT
+inserted
+FROM
+buggy b1
+LEFT JOIN
+buggy b2 USING (inserted)
+LEFT JOIN
+buggy b3 USING (inserted)
+LEFT JOIN
+buggy b4 USING (inserted
+);
+EXPLAIN
+SELECT
+inserted
+FROM
+buggy b1
+FULL OUTER JOIN
+buggy b2 USING (inserted)
+FULL OUTER JOIN
+buggy b3 USING (inserted)
+FULL OUTER JOIN
+buggy b4 USING (inserted)
+;

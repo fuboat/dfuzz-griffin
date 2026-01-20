@@ -1,0 +1,13 @@
+BEGIN;
+CREATE EXTENSION plpython3u;
+CREATE TABLE mytable (col1 INTEGER, col2 BOOLEAN, col3 TEXT);
+INSERT INTO mytable VALUES (1, TRUE , 'Text'), (2, NULL , 'Text'), (3, FALSE, NULL );
+CREATE FUNCTION myfunc (ts mytable[]) RETURNS VOID LANGUAGE plpython3u AS $plpythonu$
+from pprint import pformat
+plpy.notice(pformat(ts))
+if ts:
+plpy.notice(type(ts[0]))
+$plpythonu$;
+SELECT myfunc(array_agg(t)) FROM mytable AS t;
+SELECT myfunc(ARRAY[t]) FROM mytable AS t;
+ROLLBACK;

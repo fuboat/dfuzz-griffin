@@ -1,0 +1,10 @@
+CREATE EXTENSION IF NOT EXISTS lo;
+CREATE TABLE async_operations (idASYNC_OPERATION int4 PRIMARY KEY, result oid);
+CREATE TRIGGER t_async_operations_result BEFORE UPDATE OR DELETE ON async_operations FOR EACH ROW EXECUTE PROCEDURE lo_manage(result);
+INSERT INTO async_operations (idASYNC_OPERATION, result) VALUES (304837, lo_create(0));
+COMMIT;
+BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+SELECT result FROM async_operations WHERE idASYNC_OPERATION=304837;
+UPDATE async_operations SET result = lo_create(0) WHERE idASYNC_OPERATION=304837;
+SELECT loread(lo_open(result, 262144), 1000) FROM async_operations WHERE idASYNC_OPERATION=304837;
+COMMIT;

@@ -1,0 +1,6 @@
+create extension if not exists hstore;
+create table tmp_tbl (a hstore);
+insert into tmp_tbl select hstore(i::text, i::text) from generate_series(1, 100000) as i;
+analyze tmp_tbl;
+select count(*) from tmp_tbl;
+select relname, relpages, reltuples from pg_class where relname = 'tmp_tbl';

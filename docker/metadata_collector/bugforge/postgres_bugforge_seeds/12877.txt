@@ -1,0 +1,11 @@
+CREATE EXTENSION postgis;
+create table v001 ( edge bigint, vertex geometry(PointZ,4326) );
+insert into v001 values
+( 19757751000,st_geomfromtext('POINT Z (-87.63394 41.8868 0)',4326)),
+( 19757752000,st_geomfromtext('POINT Z (-87.63394 41.8868 0)',4326)),
+( 19757763000,st_geomfromtext('POINT Z (-87.63394 41.8868 0)',4326)),
+( 19791042000,st_geomfromtext('POINT Z (-87.63394 41.8868 -1)',4326)),
+( 721078263000,st_geomfromtext('POINT Z (-87.63394 41.8868 0)',4326)),
+( 721078269000,st_geomfromtext('POINT Z (-87.63394 41.8868 -1)',4326));
+select edge, st_astext( vertex ) from v001 order by vertex,edge;
+select array_agg( edge ) as edges, st_astext(vertex) from v001 group by vertex;

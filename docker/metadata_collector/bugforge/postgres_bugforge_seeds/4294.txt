@@ -1,0 +1,4 @@
+create table test (test xml);
+insert into test values ('<a xmlns="http://myns.com/ns"><b>text1</b><c>text2</c></a>');
+select xpath('/my:a/*[last()]', test, ARRAY[ARRAY['my', 'http://myns.com/ns']]) from test;
+select xpath('name(/my:a/*[last()])', test, ARRAY[ARRAY['my', 'http://myns.com/ns']]) from test;

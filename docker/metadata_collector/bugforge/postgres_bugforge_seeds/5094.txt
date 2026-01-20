@@ -1,0 +1,8 @@
+CREATE EXTENSION IF NOT EXISTS dblink;
+DROP TABLE IF EXISTS public.mytable;
+CREATE TABLE public.mytable (f1 int, f2 int);
+SELECT dblink_connect('remoteconn', 'dbname=' || current_database());
+SELECT dblink_send_query('remoteconn', 'INSERT INTO public.mytable (f1, f2) VALUES (1,2);');
+SELECT * FROM dblink_get_result('remoteconn') AS t(result text);
+SELECT dblink_disconnect('remoteconn');
+DROP TABLE public.mytable;

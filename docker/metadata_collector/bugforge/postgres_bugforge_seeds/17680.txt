@@ -1,0 +1,7 @@
+create type my_type as (a1 int, a2 varchar(50));
+create sequence s1;
+-- In a separate session, concurrently execute the following:
+-- session-1:
+select '(1, ''abc'')'::my_type, nextval('s1');
+-- session-2 (execute this while session-1 is executing or after session-1 has started processing the type):
+alter type my_type alter attribute a1 set data type text;

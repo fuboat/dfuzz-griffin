@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS mytable CASCADE;
+CREATE TABLE mytable (id SERIAL PRIMARY KEY, t timestamptz DEFAULT now(), msg text);
+INSERT INTO mytable (t, msg) SELECT now() - (random() * 30 * interval '1 day'), repeat('A', 10000) FROM generate_series(1, 5000);
+UPDATE mytable SET msg='deleted' FROM (SELECT id FROM mytable WHERE t < now() - interval '10d' AND msg <> 'deleted' LIMIT 1000) AS todel WHERE mytable.id=todel.id;
+VACUUM (FULL, ANALYZE, VERBOSE) mytable;

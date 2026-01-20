@@ -1,0 +1,7 @@
+CREATE TABLE test (mytime TIME (6) WITH TIME ZONE, mytimestamp TIMESTAMP (6) WITH TIME ZONE);
+SET time zone -5;
+INSERT INTO test VALUES ('00:00:00', '2006-02-01 00:00:00');
+select * from test where mytimestamp = timestamp with time zone '2006-02-01 05:00:00-00';
+select * from test where mytime = time with time zone '05:00:00-00';
+select timestamp with time zone '2006-02-01 05:00:00-00';
+select time with time zone '05:00:00-00';

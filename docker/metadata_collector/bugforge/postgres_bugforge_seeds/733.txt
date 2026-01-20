@@ -1,0 +1,14 @@
+create function inc_date (date, interval) returns date as '
+declare
+help date;
+begin
+help := $1 + $2;
+return help;
+end;
+' language 'plpgsql';
+select inc_date (date  '2002-10-25', interval '1 day');
+select inc_date (date  '2002-10-25', interval '2 days');
+select inc_date (date  '2002-10-25', interval '3 days');
+select inc_date (date  '2002-10-25', interval '4 days');
+select inc_date (date  '2002-10-25', interval '5 days');
+SELECT version();

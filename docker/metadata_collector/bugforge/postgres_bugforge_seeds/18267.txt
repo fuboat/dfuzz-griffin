@@ -1,0 +1,8 @@
+ALTER SYSTEM SET wal_level = 'logical';
+CREATE TABLE tab_1 (a int);
+SELECT pg_create_logical_replication_slot('slot1', 'pgoutput', false, false);
+CREATE PUBLICATION tap_pub;
+CREATE SUBSCRIPTION tap_sub CONNECTION '$publisher_connstr' PUBLICATION tap_pub WITH (enabled = true, create_slot = false, slot_name='slot1');
+INSERT INTO tab_1 SELECT generate_series(1, 1000);
+ALTER PUBLICATION tap_pub ADD TABLE tab_1;
+ALTER SUBSCRIPTION tap_sub REFRESH PUBLICATION;

@@ -1,0 +1,4 @@
+CREATE TABLE base ( id int primary key );
+CREATE MATERIALIZED VIEW mv AS SELECT * FROM base;
+CREATE TABLE d ( id int primary key );
+DELETE FROM d WHERE EXISTS ( SELECT * FROM mv WHERE mv.id = d.id );

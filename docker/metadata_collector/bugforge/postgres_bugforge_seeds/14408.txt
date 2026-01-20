@@ -1,0 +1,18 @@
+CREATE OR REPLACE FUNCTION trying_to_index_me()
+RETURNS VOID AS
+$BODY$
+BEGIN
+CREATE Temporary TABLE temp_data_to_index (
+id INTEGER NOT NULL,
+this_id UUID NOT NULL,
+that_id smallint NOT NULL,
+CONSTRAINT idx_temp_data_to_index_unique
+UNIQUE (id,this_id,that_id)
+);
+CREATE INDEX idx_temp_data_to_index_thisthat ON
+temp_data_to_index(this_id,that_id);
+DROP TABLE temp_data_to_index;
+END;
+$BODY$ LANGUAGE plpgsql VOLATILE COST 100;
+SELECT trying_to_index_me();
+SELECT trying_to_index_me();

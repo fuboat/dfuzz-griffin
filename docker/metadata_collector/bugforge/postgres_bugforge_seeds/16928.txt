@@ -1,0 +1,2 @@
+create table table_range(id serial, user_id int4, create_time timestamp(0) unique) partition by range(create_time);
+create table table_range_1 partition of table_range for values from ('2020-01-01') to ('2020-12-31');

@@ -1,0 +1,65 @@
+DROP VIEW IF EXISTS vensamblado;
+DROP TABLE IF EXISTS contenidocuestionario;
+DROP TABLE IF EXISTS opcion;
+DROP TABLE IF EXISTS pregunta;
+DROP TABLE IF EXISTS riesgo;
+DROP TABLE IF EXISTS cuestionario;
+
+CREATE TABLE cuestionario (
+    idcuestionario INTEGER PRIMARY KEY,
+    nombrecuestionario TEXT
+);
+
+CREATE TABLE riesgo (
+    idriesgo INTEGER PRIMARY KEY,
+    nombreriesgo TEXT,
+    resultado TEXT
+);
+
+CREATE TABLE pregunta (
+    idpregunta INTEGER PRIMARY KEY,
+    nombrepregunta TEXT,
+    tiporespuesta TEXT,
+    posicionrespuestas TEXT,
+    tipocontrol TEXT
+);
+
+CREATE TABLE opcion (
+    idopcion INTEGER PRIMARY KEY,
+    idpregunta INTEGER REFERENCES pregunta(idpregunta),
+    nombreopcion TEXT,
+    valor TEXT
+);
+
+CREATE TABLE contenidocuestionario (
+    idcuestionario INTEGER REFERENCES cuestionario(idcuestionario),
+    idriesgo INTEGER REFERENCES riesgo(idriesgo),
+    idpregunta INTEGER REFERENCES pregunta(idpregunta),
+    ordenpregunta INTEGER,
+    PRIMARY KEY (idcuestionario, idriesgo, idpregunta)
+);
+
+INSERT INTO cuestionario (idcuestionario, nombrecuestionario) VALUES
+(1, 'Cuestionario A'),
+(2, 'Cuestionario B');
+
+INSERT INTO riesgo (idriesgo, nombreriesgo, resultado) VALUES
+(101, 'Riesgo 1', 'Alto'),
+(102, 'Riesgo 2', 'Medio');
+
+INSERT INTO pregunta (idpregunta, nombrepregunta, tiporespuesta, posicionrespuestas, tipocontrol) VALUES
+(201, 'Pregunta 1', 'Multiple Choice', '1,2,3', 'Radio'),
+(202, 'Pregunta 2', 'Text', 'N/A', 'Input');
+
+INSERT INTO opcion (idopcion, idpregunta, nombreopcion, valor) VALUES
+(301, 201, 'Opcion A', 'A'),
+(302, 201, 'Opcion B', 'B'),
+(303, 202, 'Opcion C', 'C');
+
+INSERT INTO contenidocuestionario (idcuestionario, idriesgo, idpregunta, ordenpregunta) VALUES
+(1, 101, 201, 1),
+(1, 101, 202, 2),
+(2, 102, 201, 1);
+
+CREATE OR REPLACE VIEW vensamblado AS SELECT DISTINCT cuestionario.idcuestionario, cuestionario.nombrecuestionario, riesgo.idriesgo, riesgo.nombreriesgo, riesgo.resultado, pregunta.idpregunta, pregunta.nombrepregunta, pregunta.tiporespuesta, pregunta.posicionrespuestas, pregunta.tipocontrol, contenidocuestionario.ordenpregunta, opcion.idopcion, opcion.nombreopcion, opcion.valor FROM contenidocuestionario JOIN cuestionario ON contenidocuestionario.idcuestionario = cuestionario.idcuestionario JOIN riesgo ON contenidocuestionario.idriesgo = riesgo.idriesgo JOIN (pregunta JOIN opcion ON pregunta.idpregunta = opcion.idpregunta) ON contenidocuestionario.idpregunta = pregunta.idpregunta ORDER BY cuestionario.idcuestionario, riesgo.idriesgo, pregunta.idpregunta, contenidocuestionario.ordenpregunta, opcion.nombreopcion, cuestionario.nombrecuestionario, riesgo.nombreriesgo, riesgo.resultado, pregunta.nombrepregunta, pregunta.tiporespuesta, pregunta.posicionrespuestas, pregunta.tipocontrol, opcion.idopcion, opcion.valor;
+CREATE OR REPLACE VIEW vensamblado AS SELECT DISTINCT cuestionario.idcuestionario, cuestionario.nombrecuestionario, riesgo.idriesgo, riesgo.nombreriesgo, riesgo.resultado, pregunta.idpregunta, pregunta.nombrepregunta, pregunta.tiporespuesta, pregunta.posicionrespuestas, pregunta.tipocontrol, contenidocuestionario.ordenpregunta, opcion.idopcion, opcion.nombreopcion, opcion.valor FROM contenidocuestionario JOIN cuestionario ON contenidocuestionario.idcuestionario = cuestionario.idcuestionario JOIN riesgo ON contenidocuestionario.idriesgo = riesgo.idriesgo JOIN (pregunta JOIN opcion ON pregunta.idpregunta = opcion.idpregunta) ON contenidocuestionario.idpregunta = pregunta.idpregunta ORDER BY cuestionario.idcuestionario, riesgo.idriesgo, pregunta.idpregunta, contenidocuestionario.ordenpregunta, opcion.nombreopcion;

@@ -1,0 +1,15 @@
+CREATE TABLE disk_sample1 (objid bigint, ra double precision, dec double precision, ebv real, gmeanpsfmag real, rmeanpsfmag real, imeanpsfmag real, gkronmag real, rkronmag real);
+CREATE TABLE panstarrs1bestneighbour (original_ext_source_id bigint, source_id bigint);
+CREATE TABLE gaia_source (source_id bigint, phot_g_mean_mag real, phot_bp_mean_mag real, phot_rp_mean_mag real, pmra real, pmdec real, parallax real, parallax_error real);
+SET cursor_tuple_fraction TO 1;
+SET jit TO on;
+BEGIN;
+DECLARE "sqlutilcursor" CURSOR FOR
+SELECT phot_g_mean_mag, phot_bp_mean_mag, phot_rp_mean_mag,
+       g.source_id, pmra, pmdec, parallax, parallax_error,
+       d.ra, d.dec, d.ebv, d.gmeanpsfmag, rmeanpsfmag, imeanpsfmag, gkronmag, rkronmag
+FROM disk_sample1 AS d
+LEFT JOIN panstarrs1bestneighbour AS gaps1 ON (gaps1.original_ext_source_id = d.objid)
+LEFT JOIN gaia_source AS g ON (g.source_id = gaps1.source_id);
+FETCH FORWARD 100000 FROM "sqlutilcursor";
+COMMIT;

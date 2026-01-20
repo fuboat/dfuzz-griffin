@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS public.spatialindex;
+CREATE TABLE public.spatialindex (fid integer PRIMARY KEY, id character varying(250), the_geom text);
+INSERT INTO public.spatialindex (fid, id, the_geom) VALUES (10, 'id10', 'MULTIPOLYGON(((0 0,0 1,1 1,1 0,0 0)))');
+INSERT INTO public.spatialindex (fid, id, the_geom) VALUES (100, 'id100', 'MULTIPOLYGON(((2 2,2 3,3 3,3 2,2 2)))');
+INSERT INTO public.spatialindex (fid, id, the_geom) VALUES (1000, 'id1000', 'MULTIPOLYGON(((4 4,4 5,5 5,5 4,4 4)))');
+INSERT INTO public.spatialindex (fid, id, the_geom) VALUES (10001, 'id10001', 'MULTIPOLYGON(((6 6,6 7,7 7,7 6,6 6)))');
+INSERT INTO public.spatialindex (fid, id, the_geom) VALUES (10005, 'id10005', 'MULTIPOLYGON(((8 8,8 9,9 9,9 8,9 8)))');
+SELECT "fid", "the_geom" FROM "public"."spatialindex" WHERE ("fid" = '10') OR ("fid" = '100') OR ("fid" = '1000') OR ("fid" = '10001') OR ("fid" = '10005');

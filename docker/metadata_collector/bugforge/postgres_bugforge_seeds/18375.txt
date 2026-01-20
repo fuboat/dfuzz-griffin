@@ -1,0 +1,15 @@
+CREATE TABLE test (
+col1 bigint NOT NULL,
+col2 bigint NOT NULL,
+col3 integer NOT NULL,
+col4 integer NOT NULL,
+col5 character varying(254) NOT NULL
+);
+CREATE UNIQUE INDEX index1 ON test USING btree (col1, col2, col3, col4);
+CREATE INDEX index2 ON test USING btree (col2, upper((col5)::text) varchar_pattern_ops, col3, col1);
+CREATE STATISTICS stat1 (mcv) ON col2, col3 FROM test;
+CREATE STATISTICS stat2 (mcv) ON col2, col3, upper(col5::text) FROM test;
+CREATE STATISTICS stat3 (mcv) ON col1, col2, col3 FROM test;
+CREATE STATISTICS stat4 (mcv) ON col1, col2, col3, upper(col5::text) FROM test;
+ANALYZE test;
+DELETE FROM test WHERE (col3 IN (501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,519));

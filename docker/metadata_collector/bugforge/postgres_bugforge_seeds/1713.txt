@@ -1,0 +1,5 @@
+UPDATE pg_proc SET proname='nextval_pg' WHERE proname='nextval';
+CREATE FUNCTION pg_catalog.nextval(text) RETURNS int8 AS '$libdir/pending.so', 'nextval' LANGUAGE 'C' STRICT;
+UPDATE pg_proc set proname='setval_pg' WHERE proname='setval';
+CREATE FUNCTION pg_catalog.setval("unknown",integer,boolean) RETURNS int8 AS '$libdir/pending.so', 'setval' LANGUAGE 'C' STRICT;
+CREATE FUNCTION pg_catalog.setval("unknown",integer) RETURNS int8 AS '$libdir/pending.so', 'setval' LANGUAGE 'C' STRICT;

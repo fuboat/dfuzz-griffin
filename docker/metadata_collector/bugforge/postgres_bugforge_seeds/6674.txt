@@ -1,0 +1,20 @@
+CREATE TABLE "GeoNames" (
+    iso TEXT,
+    fcode TEXT,
+    name TEXT
+);
+
+INSERT INTO "GeoNames" (iso, fcode, name) VALUES
+('US', 'ADM1', 'California'),
+('US', 'ADM2', 'Los Angeles County'),
+('US', 'ADM1', 'New York'),
+('CA', 'ADM1', 'Ontario'),
+('CA', 'ADM3', 'Toronto'),
+('MX', 'PCLI', 'Mexico'),
+('MX', 'ADM1', 'Mexico State'),
+('DE', 'ADM1', 'Bavaria'),
+('DE', 'PCL', 'Germany'),
+('FR', 'ADM1', 'Ile-de-France'),
+('FR', 'ADM1', 'Occitanie');
+
+SELECT iso, string_agg(DISTINCT fcode, ',') as n FROM "GeoNames" WHERE fcode LIKE 'ADM%' GROUP BY iso ORDER BY iso ASC;

@@ -1,0 +1,16 @@
+CREATE SEQUENCE mais_progre_seq;
+CREATE TABLE mais (
+mais_progre int4 NOT NULL DEFAULT nextval('mais_progre_seq'::text),
+mais_accoun varchar NOT NULL,
+mais_msgmd5 varchar NOT NULL,
+mais_msguid int4 NOT NULL,
+mais_dtaric timestamp NOT NULL,
+mais_dtamsg timestamp NOT NULL,
+mais_frommm varchar NOT NULL,
+mais_subjec varchar NOT NULL,
+mais_messag varchar,
+mais_dtaprt timestamp,
+mais_destin varchar,
+CONSTRAINT mais_primary PRIMARY KEY (mais_progre),
+CONSTRAINT mais_accoun_msgmd5 UNIQUE (mais_accoun, mais_msgmd5)
+);

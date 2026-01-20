@@ -1,0 +1,31 @@
+CREATE DATABASE i18ntest ENCODING = 'UNICODE';
+\c i18ntest
+SELECT version();
+DROP TABLE IF EXISTS i18ntest;
+CREATE TABLE i18ntest(id text PRIMARY KEY, data text NOT NULL);
+BEGIN;
+\encoding LATIN1
+INSERT INTO i18ntest(id, data) VALUES('Pound sign', '');
+\encoding LATIN9
+INSERT INTO i18ntest(id, data) VALUES('Euro symbol', '&#164;');
+COMMIT;
+\encoding UNICODE
+SELECT id, data FROM i18ntest;
+\encoding LATIN1
+SELECT id, data FROM i18ntest;
+\encoding LATIN9
+SELECT id, data FROM i18ntest;
+BEGIN;
+\encoding UNICODE
+UPDATE i18ntest SET data = '' WHERE id = 'Pound sign';
+UPDATE i18ntest SET data = '\202' WHERE id = 'Euro symbol';
+COMMIT;
+\encoding UNICODE
+SELECT id, data FROM i18ntest;
+\encoding LATIN1
+SELECT id, data FROM i18ntest;
+\encoding LATIN9
+SELECT id, data FROM i18ntest;
+DROP TABLE IF EXISTS i18ntest;
+\c postgres
+DROP DATABASE IF EXISTS i18ntest;

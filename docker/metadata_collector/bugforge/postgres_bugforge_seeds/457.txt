@@ -1,0 +1,3 @@
+create table x(foo int primary key); create table y(foo int references x deferrable);
+begin; set constraints all deferred; insert into y values(2); insert into x values(2); set constraints all immediate; commit;
+begin; set constraints all deferred; delete from x; delete from y; insert into y values(2); insert into x values(2); select * from x; select * from y;set constraints all immediate;

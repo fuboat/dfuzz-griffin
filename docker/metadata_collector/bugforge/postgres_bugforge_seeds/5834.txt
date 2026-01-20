@@ -1,0 +1,5 @@
+create table test1 as select i,'aaaaaaaaaa'::text as t1 from generate_series(1,10000) g(i);
+analyze test1;
+create table test2 as select i,'aaaaaaaaaa'::text as t2 from generate_series(1,10000) g(i);
+analyze test2;
+explain analyze select * from test1 natural join test2;

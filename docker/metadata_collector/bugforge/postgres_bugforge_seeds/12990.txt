@@ -1,0 +1,7 @@
+CREATE TABLE table_A (id INT PRIMARY KEY, state TEXT);
+INSERT INTO table_A VALUES (1, 'initial');
+CREATE TABLE table_B (id SERIAL PRIMARY KEY, data TEXT);
+BEGIN;
+SELECT state FROM table_A WHERE id = 1 FOR SHARE;
+INSERT INTO table_B (data) VALUES ('placeholder_data');
+COMMIT;

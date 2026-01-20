@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS foo;
+CREATE TABLE foo (ind integer, inf text);
+INSERT INTO foo (ind, inf) VALUES (0, 'Test info');
+SELECT * FROM foo WHERE ind = (case when '0'<>'' then '0' else null end)::integer;
+SELECT * FROM foo WHERE ind = (case when '0'<>'' then '0' else null end)::integer;
+SELECT * FROM foo WHERE ind = '0'::integer;
+SELECT * FROM foo;

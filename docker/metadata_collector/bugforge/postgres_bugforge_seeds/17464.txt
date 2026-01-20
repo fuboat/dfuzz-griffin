@@ -1,0 +1,8 @@
+drop domain if exists xb;
+CREATE DOMAIN xb AS TEXT CHECK (VALUE = '男' OR VALUE ='女' OR VALUE = null);
+drop procedure if exists f3_basic(a_xb xb);
+CREATE OR REPLACE procedure f3_basic (a_xb xb) AS $$ BEGIN RAISE NOTICE 'a_xb = %',a_xb; END; $$ LANGUAGE PLPGSQL;
+call f3_basic('男');
+call f3_basic('她');
+drop procedure if exists f3_basic(a_xb xb);
+drop domain if exists xb;

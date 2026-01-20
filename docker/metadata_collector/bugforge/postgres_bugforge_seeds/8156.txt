@@ -1,0 +1,16 @@
+CREATE EXTENSION postgis;
+
+CREATE OR REPLACE FUNCTION st_astext(text)
+RETURNS text AS
+' SELECT ST_AsText($1::geometry);  '
+LANGUAGE sql IMMUTABLE STRICT
+COST 100;
+
+CREATE OR REPLACE FUNCTION st_astextNotImmut(text)
+RETURNS text AS
+' SELECT ST_AsText($1::geometry);  '
+LANGUAGE sql STRICT
+COST 100;
+
+SELECT st_astext('POINT(1 3 hi)');
+SELECT st_astextNotImmut('POINT(1 3 hi)');

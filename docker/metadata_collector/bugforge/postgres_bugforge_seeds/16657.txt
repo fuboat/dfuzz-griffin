@@ -1,0 +1,10 @@
+begin;
+drop table if exists public.replicate_timestamp_range_index;
+create table public.replicate_timestamp_range_index (id bigserial not null primary key, date_field date not null);
+create index date_field_idx on public.replicate_timestamp_range_index (date_field);
+insert into public.replicate_timestamp_range_index (date_field) values ('2202020-10-05');
+update public.replicate_timestamp_range_index set date_field = '2020-10-05' where id = 1;
+SET enable_seqscan = OFF;
+explain analyse select * FROM public.replicate_timestamp_range_index where date_field = '2020-10-05'::timestamp;
+drop table if exists public.replicate_timestamp_range_index;
+commit;

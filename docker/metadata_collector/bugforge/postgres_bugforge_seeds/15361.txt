@@ -1,0 +1,5 @@
+create table fk_parent(col2 varchar primary key);
+create table fk_child(col1 varchar references fk_parent(col2));
+SELECT conname FROM pg_constraint WHERE conrelid = 'fk_child'::regclass AND contype = 'f';
+alter table fk_child add column if not exists col1 varchar references fk_parent(col2);
+SELECT conname FROM pg_constraint WHERE conrelid = 'fk_child'::regclass AND contype = 'f';

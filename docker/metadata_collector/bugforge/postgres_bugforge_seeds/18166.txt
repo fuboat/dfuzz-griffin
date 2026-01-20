@@ -1,0 +1,24 @@
+CREATE TABLE svjul (
+    id BIGINT NOT NULL PRIMARY KEY,
+    data JSONB,
+    code TEXT,
+    enddate DATE
+);
+
+INSERT INTO svjul (id, data, code, enddate) VALUES
+(1, '{"OGRN": "12345", "SvUchetNO": {"DataPostUch": "2023-01-01"}, "DataVip": "2023-12-31"}', 'OLD_CODE_1', NULL),
+(2, '{"OGRN": "67890", "SvUchetNO": {"DataPostUch": "2023-02-01"}, "DataVip": "2023-11-30"}', 'OLD_CODE_2', NULL),
+(3, '{"OGRN": "11223", "SvUchetNO": {"DataPostUch": "2023-03-01"}, "DataVip": "2023-10-31"}', 'OLD_CODE_3', NULL),
+(4, '{"OGRN": "44556", "SvUchetNO": {"DataPostUch": "2023-04-01"}, "DataVip": "2023-09-30"}', 'OLD_CODE_4', NULL),
+(5, '{"OGRN": "12345", "SvUchetNO": {"DataPostUch": "2023-01-01"}, "DataVip": "2023-12-31"}', 'OLD_CODE_1', NULL);
+
+drop table if exists tempsvjul1;
+create table tempsvjul1 (id bigint not null, code text not null, datapostuch text, datavip text, constraint tempsvjul1_pkey primary key (id));
+insert into tempsvjul1(id, code, datapostuch, datavip) select id, data->>'OGRN', data -> 'SvUchetNO' ->> 'DataPostUch', data ->> 'DataVip' from svjul;
+create index idx_deduplicate_tempsvjul1_btree_codedpostdvipid on tempsvjul1 using btree (code, datapostuch desc, datavip desc, id desc);
+drop table if exists tempsvjul2;
+create table tempsvjul2(id bigint not null, constraint tempsvjul2_pkey primary key (id));
+insert into tempsvjul2(id) select distinct on (code) id from tempsvjul1 order by code, datapostuch desc, datavip desc, id desc;
+update svjul set code = coalesce((select tempsvjul1.code from tempsvjul1 where tempsvjul1.id = svjul.id), '???'), enddate = case when exists(select 1 from tempsvjul2 where tempsvjul2.id = svjul.id) then null else '2023-10-05'::date end;
+drop table tempsvjul1;
+drop table tempsvjul2;

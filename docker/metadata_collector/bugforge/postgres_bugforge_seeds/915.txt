@@ -1,0 +1,6 @@
+CREATE TABLE service(service_id int, val float8);
+INSERT INTO service VALUES(1,1.23);
+INSERT INTO service VALUES(2,2.34);
+CREATE OR REPLACE FUNCTION get_krd_info(INTEGER) RETURNS SETOF service AS 'DECLARE l_service_id ALIAS FOR $1; l_service service%ROWTYPE; BEGIN SELECT INTO l_service service.* FROM service WHERE service.service_id = l_service_id; RETURN NEXT l_service; RETURN; END;' LANGUAGE 'plpgsql';
+SELECT * FROM get_krd_info(1);
+SELECT * FROM get_krd_info(2);

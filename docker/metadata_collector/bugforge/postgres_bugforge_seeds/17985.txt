@@ -1,0 +1,8 @@
+create table t0 (c2 text);
+create table t2 (c10 text);
+create table t5 (vkey int4, pkey int4, c27 text, c28 text, c29 text, c30 text);
+insert into t0 values ('');
+insert into t2 values ('');
+insert into t5 values (1, 2, 'a', 'a', 'a', 'a'), (0, 1, '', '', 'a', 'L');
+select * from t5 where (t5.pkey >= t5.vkey) <> (t5.c30 = (select t5.c29 as c_0 from (t2 as ref_0 inner join t0 as ref_1 on (ref_0.c10 = ref_1.c2)) where ((case when (((ref_0.c10 like 'z~%') and (not (ref_0.c10 like 'z~%'))) and ((ref_0.c10 like 'z~%') is not null)) then t5.c28 else t5.c28 end) = (case when (((ref_1.c2 not like '_%%') and (not (ref_1.c2 not like '_%%'))) and ((ref_1.c2 not like '_%%') is not null)) then t5.c29 else t5.c27 end)) order by c_0 desc limit 1));
+select * from t5 where (t5.pkey >= t5.vkey) <> (t5.c30 = (select t5.c29 as c_0 from (t2 as ref_0 inner join t0 as ref_1 on (ref_0.c10 = ref_1.c2)) where (t5.c28 = (case when (((ref_1.c2 not like '_%%') and (not (ref_1.c2 not like '_%%'))) and ((ref_1.c2 not like '_%%') is not null)) then t5.c29 else t5.c27 end)) order by c_0 desc limit 1));

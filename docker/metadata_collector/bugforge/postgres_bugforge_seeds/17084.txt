@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (ad_id INT, advertiser_id INT, campaign_id INT, campaign_type_id INT, ad_group_id INT, target_id INT, device_type_id INT, country_code TEXT, block_format_type_id INT, category_group_id INT, geo_id INT);
+SET jit to off;
+SET max_parallel_workers_per_gather to 0;
+SET work_mem to '4MB';
+WITH t1 AS (SELECT ad_id, advertiser_id, campaign_id, campaign_type_id, ad_group_id, target_id, device_type_id, country_code, block_format_type_id, category_group_id, array_agg(geo_id) AS geo_ids FROM test GROUP BY ad_id, advertiser_id, campaign_id, campaign_type_id, ad_group_id, target_id, device_type_id, country_code, block_format_type_id, category_group_id), t2 AS (SELECT DISTINCT ad_group_id, country_code, device_type_id, target_id, block_format_type_id, category_group_id, geo_ids FROM t1) SELECT COUNT(*) FROM t2;
+SET work_mem to '64MB';
+WITH t1 AS (SELECT ad_id, advertiser_id, campaign_id, campaign_type_id, ad_group_id, target_id, device_type_id, country_code, block_format_type_id, category_group_id, array_agg(geo_id) AS geo_ids FROM test GROUP BY ad_id, advertiser_id, campaign_id, campaign_type_id, ad_group_id, target_id, device_type_id, country_code, block_format_type_id, category_group_id), t2 AS (SELECT DISTINCT ad_group_id, country_code, device_type_id, target_id, block_format_type_id, category_group_id, geo_ids FROM t1) SELECT COUNT(*) FROM t2;
+SET enable_hashagg to 0;
+SET work_mem to '4MB';
+WITH t1 AS (SELECT ad_id, advertiser_id, campaign_id, campaign_type_id, ad_group_id, target_id, device_type_id, country_code, block_format_type_id, category_group_id, array_agg(geo_id) AS geo_ids FROM test GROUP BY ad_id, advertiser_id, campaign_id, campaign_type_id, ad_group_id, target_id, device_type_id, country_code, block_format_type_id, category_group_id), t2 AS (SELECT DISTINCT ad_group_id, country_code, device_type_id, target_id, block_format_type_id, category_group_id, geo_ids FROM t1) SELECT COUNT(*) FROM t2;

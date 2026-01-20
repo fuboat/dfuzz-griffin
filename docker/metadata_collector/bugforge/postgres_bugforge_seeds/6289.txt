@@ -1,0 +1,27 @@
+CREATE TABLE connection_log_details (
+    connection_log_id INTEGER,
+    value TEXT
+);
+
+INSERT INTO connection_log_details (connection_log_id, value) VALUES
+(1, 'detail1'),
+(1, 'detail2'),
+(2, 'infoA'),
+(2, 'infoB'),
+(3, 'logX'),
+(3, 'logY');
+
+CREATE FUNCTION textcat_state_func(text, text) RETURNS text AS $$
+    SELECT COALESCE($1, '') || $2;
+$$ LANGUAGE SQL IMMUTABLE;
+
+CREATE AGGREGATE textcat_all(text) (
+    SFUNC = textcat_state_func,
+    STYPE = text
+);
+
+SELECT connection_log_details.connection_log_id, textcat_all(connection_log_details.value || '|') INTO TEMPORARY log FROM connection_log_details GROUP BY connection_log_details.connection_log_id LIMIT 2010;
+
+SELECT * FROM log;
+
+DROP TABLE log;

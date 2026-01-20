@@ -1,0 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS plpython3u;
+CREATE OR REPLACE FUNCTION test() RETURNS text[] AS $$
+return [[], "a"]
+$$ LANGUAGE plpython3u;
+SELECT test();

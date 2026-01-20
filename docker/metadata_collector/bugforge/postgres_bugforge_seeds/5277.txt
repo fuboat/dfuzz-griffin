@@ -1,0 +1,5 @@
+CREATE EXTENSION plperl;
+CREATE OR REPLACE FUNCTION foo(text) RETURNS text AS $$
+return $_[0];
+$$ LANGUAGE plperl;
+SELECT foo('a');

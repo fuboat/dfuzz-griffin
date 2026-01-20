@@ -1,0 +1,16 @@
+CREATE TABLE data (
+    ID SERIAL PRIMARY KEY,
+    "SensorID" INT,
+    "Value" TEXT,
+    "Timestamp" TIMESTAMP DEFAULT NOW()
+);
+
+INSERT INTO data ("SensorID", "Value") VALUES
+(18, 'Initial data for Sensor 18'),
+(3, 'Initial data for Sensor 3'),
+(18, 'More data for Sensor 18'),
+(1, 'Data for Sensor 1');
+
+CREATE INDEX idx_data_sensorid ON data ("SensorID");
+
+SELECT * FROM data WHERE "SensorID" = 18;

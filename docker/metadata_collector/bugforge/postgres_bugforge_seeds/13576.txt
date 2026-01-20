@@ -1,0 +1,17 @@
+drop database if exists db_test;
+create database db_test;
+\c db_test
+begin;
+drop table if exists t1;
+drop table if exists t2;
+create table t1 as select 1::integer as id;
+create table t2 as select * from t1;
+commit;
+begin;
+drop table if exists t1;
+drop table if exists t2;
+commit;
+begin;
+select count(*) as t1_count from t1;
+select count(*) as t2_count from t2;
+commit;

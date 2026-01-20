@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS links;
+
+CREATE TABLE links (
+    id SERIAL PRIMARY KEY,
+    score INTEGER NOT NULL,
+    created TIMESTAMP WITHOUT TIME ZONE NOT NULL
+);
+
+CREATE INDEX idx_links_score_created ON links (score, created);
+
+INSERT INTO links (score, created)
+SELECT
+    floor(random() * 201) - 100, -- score from -100 to 100
+    '2008-01-01'::timestamp + (random() * interval '2 year') -- created over 2 years
+FROM generate_series(1, 500000);
+
+ANALYZE links;
+
+EXPLAIN SELECT * FROM links WHERE (score, created) < (0, '2009-01-12T19:30:29.907378') ORDER BY "links"."score" DESC, "links"."created" DESC;
+EXPLAIN SELECT * FROM links WHERE score < 0 OR (score = 0 AND created < '2009-01-12T19:30:29.907378') ORDER BY "links"."score" DESC, "links"."created" DESC;

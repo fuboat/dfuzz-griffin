@@ -1,0 +1,42 @@
+CREATE SCHEMA IF NOT EXISTS hg_data_discovery_2017_04_10;
+
+DROP TABLE IF EXISTS hg_data_discovery_2017_04_10.GroupedFirmographics;
+CREATE TABLE hg_data_discovery_2017_04_10.GroupedFirmographics (
+    urls TEXT[],
+    ids TEXT[],
+    revenueRangeMin INT,
+    employeesRangeMin INT,
+    revenueRangeMax INT,
+    employeesRangeMax INT
+);
+
+DROP TABLE IF EXISTS hg_data_discovery_2017_04_10.GroupedInstallsWithoutDateSignalScore;
+CREATE TABLE hg_data_discovery_2017_04_10.GroupedInstallsWithoutDateSignalScore (
+    urls TEXT[],
+    productId INT,
+    signalScoreId INT
+);
+
+DROP TABLE IF EXISTS CB_RDPPKLCPQDVACOMSTEFANHGDATACOM_agg;
+CREATE TABLE CB_RDPPKLCPQDVACOMSTEFANHGDATACOM_agg (
+    url TEXT
+);
+
+INSERT INTO hg_data_discovery_2017_04_10.GroupedFirmographics (urls, ids, revenueRangeMin, employeesRangeMin, revenueRangeMax, employeesRangeMax) VALUES
+    (ARRAY['http://example.com/firm1', 'http://example.com/firm2'], ARRAY['id_A', 'id_B'], 100, 10, 1783792664, 4999000),
+    (ARRAY['http://example.com/firm3'], ARRAY['id_C'], 50, 5, 1783792664, 4999000),
+    (ARRAY['http://example.com/firm6'], ARRAY['id_D', 'id_E'], 200, 20, 1783792664, 4999000);
+
+INSERT INTO hg_data_discovery_2017_04_10.GroupedInstallsWithoutDateSignalScore (urls, productId, signalScoreId) VALUES
+    (ARRAY['http://example.com/firm1', 'http://example.com/firm4'], 562, 1),
+    (ARRAY['http://example.com/firm3'], 562, 2),
+    (ARRAY['http://example.com/firm5'], 563, 1),
+    (ARRAY['http://example.com/firm6'], 562, 3);
+
+INSERT INTO CB_RDPPKLCPQDVACOMSTEFANHGDATACOM_agg (url) VALUES
+    ('http://example.com/firm1'),
+    ('http://example.com/firm3'),
+    ('http://example.com/firm6');
+
+select count(company) as available,count(distinct matchedCompany) as matchedCompanies,count(distinct company) as companies from ( SELECT F.urlx as company, CB_RDPPKLCPQDVACOMSTEFANHGDATACOM_agg.url as matchedCompany from (select unnest(urls) as urlx from hg_data_discovery_2017_04_10.GroupedFirmographics where ( (TRUE AND TRUE AND revenueRangeMin >= 1 AND employeesRangeMin >= 1 AND revenueRangeMax <= 1783792664 AND employeesRangeMax <= 4999000 ) OR FALSE ) ) as I inner join ( select unnest(urls) as urlx from hg_data_discovery_2017_04_10.GroupedInstallsWithoutDateSignalScore where productId IN (562) and signalScoreId IN (1,2,3) ) as F using(urlx) left outer join CB_RDPPKLCPQDVACOMSTEFANHGDATACOM_agg on CB_RDPPKLCPQDVACOMSTEFANHGDATACOM_agg.url=F.urlx where TRUE and TRUE ) as P;
+select count(id) as people, count(company) as available,count(distinct matchedCompany) as matchedCompanies,count(distinct company) as companies from ( SELECT unnest(I.ids) as id, F.urlx as company, CB_RDPPKLCPQDVACOMSTEFANHGDATACOM_agg.url as matchedCompany from (select unnest(urls) as urlx, ids from hg_data_discovery_2017_04_10.GroupedFirmographics where ( (TRUE AND TRUE AND revenueRangeMin >= 1 AND employeesRangeMin >= 1 AND revenueRangeMax <= 1783792664 AND employeesRangeMax <= 4999000 ) OR FALSE ) ) as I inner join ( select unnest(urls) as urlx from hg_data_discovery_2017_04_10.GroupedInstallsWithoutDateSignalScore where productId IN (562) and signalScoreId IN (1,2,3) ) as F using(urlx) left outer join CB_RDPPKLCPQDVACOMSTEFANHGDATACOM_agg on CB_RDPPKLCPQDVACOMSTEFANHGDATACOM_agg.url=F.urlx where TRUE and TRUE ) as P;

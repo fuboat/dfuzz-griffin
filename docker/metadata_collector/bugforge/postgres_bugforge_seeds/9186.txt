@@ -1,0 +1,8 @@
+set log_min_error_statement = 'warning';
+select name, setting from pg_settings where name ~ 'log_min|verbo';
+CREATE OR REPLACE FUNCTION test_func(i_name text) RETURNS void AS $$ begin raise notice 'Hello, %', i_name; end; $$ language plpgsql;
+CREATE OR REPLACE FUNCTION test_call() RETURNS void AS $$ begin execute 'select test_func(''Maxim'')'; end; $$ language plpgsql;
+CREATE OR REPLACE FUNCTION test_call2() RETURNS void AS $$ begin perform test_func('Maxim'); end; $$ language plpgsql;
+SELECT test_func('Maxim');
+SELECT test_call();
+SELECT test_call2();

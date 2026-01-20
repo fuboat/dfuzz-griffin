@@ -1,0 +1,29 @@
+CREATE OR REPLACE FUNCTION checktime (tbl TEXT, col TEXT)
+RETURNS void
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  qry TEXT;
+  problem RECORD := NULL;
+BEGIN
+  qry := '
+    SELECT *
+    FROM ' || quote_ident(tbl) || '
+    WHERE ' || quote_ident(col) || '::TIME <> $tim$00:00:00$tim$';
+  EXECUTE qry INTO problem;
+  IF FOUND THEN
+    RAISE EXCEPTION data_exception USING
+      MESSAGE = tbl
+      || ' has a time part in column '
+      || col
+      || ' that is not 00:00:00'
+      , DETAIL = 'The row is: ' || problem;
+  END IF;
+END;
+$$;
+CREATE TABLE foo (stamp TIMESTAMP WITHOUT TIME ZONE, col2 INT NULL);
+INSERT INTO foo (stamp, col2) VALUES ('1979-01-01 00:01:00', NULL);
+SELECT checktime('foo', 'stamp');
+TRUNCATE foo;
+INSERT INTO foo (stamp, col2) VALUES ('1979-01-01 00:01:00', 1);
+SELECT checktime('foo', 'stamp');

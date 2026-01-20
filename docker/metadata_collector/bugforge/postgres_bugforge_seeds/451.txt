@@ -1,0 +1,11 @@
+CREATE SEQUENCE player1_serial START 1;
+CREATE TABLE player1 (id int4 DEFAULT nextval('player1_serial'::text) NOT NULL, name varchar(50) NOT NULL, password varchar(50), icqnumber varchar(20), emailaddress varchar(255), flatname varchar(50), PRIMARY KEY (id));
+CREATE UNIQUE INDEX player1_name_key ON player1 USING btree (name);
+ALTER TABLE player1 DISABLE TRIGGER ALL;
+INSERT INTO player1 (name, password) VALUES ('duplicate_name_entry', 'pass1');
+INSERT INTO player1 (name, password) VALUES ('duplicate_name_entry', 'pass2');
+INSERT INTO player1 (name, password) VALUES ('unique_entry_1', 'pass3');
+ALTER TABLE player1 ENABLE TRIGGER ALL;
+SELECT count(distinct name) FROM player1;
+SELECT count(name) FROM player1;
+REINDEX INDEX player1_name_key;

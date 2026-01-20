@@ -1,0 +1,12 @@
+CREATE TABLE last_golden_record (
+    customer_id INT,
+    birth_place TEXT
+);
+
+INSERT INTO last_golden_record (customer_id, birth_place) VALUES
+    (1, 'New York\nUSA'),
+    (2, 'London'),
+    (3, 'Paris\nFrance'),
+    (4, 'Tokyo');
+
+select customer_id, birth_place from last_golden_record lgr where birth_place like U&'%\000A%';

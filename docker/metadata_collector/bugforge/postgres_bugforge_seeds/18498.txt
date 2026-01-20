@@ -1,0 +1,16 @@
+CREATE TABLE test (id INT, data TEXT);
+CREATE OR REPLACE FUNCTION test_func()
+RETURNS trigger AS $$
+BEGIN
+RAISE LOG 'Before lock (pid %)', pg_backend_pid();
+LOCK TABLE test;
+RAISE LOG 'After lock (pid %)', pg_backend_pid();
+RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+CREATE TRIGGER test_trigger
+BEFORE INSERT ON test
+FOR EACH ROW
+EXECUTE FUNCTION test_func();
+INSERT INTO test VALUES (10, 'worker_2');
+INSERT INTO test VALUES (11, 'worker_1');

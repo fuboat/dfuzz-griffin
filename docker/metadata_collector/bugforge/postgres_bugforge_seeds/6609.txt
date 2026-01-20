@@ -1,0 +1,12 @@
+CREATE TABLE my_table (
+    my_column TEXT
+);
+
+INSERT INTO my_table (my_column) VALUES
+('123abc'),
+('ab456'),
+('78def'),
+('00ghi'),
+('xyz');
+
+SELECT (CASE WHEN substr(my_column, 1, 2) ~ '[0-9][0-9]' THEN substr(my_column, 1, 2)::int ELSE 99 END) FROM my_table;

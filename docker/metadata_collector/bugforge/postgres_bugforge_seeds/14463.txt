@@ -1,0 +1,14 @@
+CREATE FUNCTION myfunc(variadic ref refcursor[]) RETURNS SETOF refcursor AS $$
+DECLARE
+    local_ref1 refcursor;
+    local_ref2 refcursor;
+BEGIN
+    local_ref1 := ref[1];
+    OPEN local_ref1 FOR SELECT * FROM pg_class;
+    RETURN NEXT local_ref1;
+
+    local_ref2 := ref[2];
+    OPEN local_ref2 FOR SELECT * FROM pg_class;
+    RETURN NEXT local_ref2;
+END;
+$$ LANGUAGE plpgsql;

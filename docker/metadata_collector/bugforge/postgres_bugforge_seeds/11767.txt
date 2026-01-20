@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS test_table;
+CREATE TABLE test_table (id INT, varchar_col VARCHAR(50), date_col DATE);
+INSERT INTO test_table VALUES (1, 'sample_varchar', '2023-10-26');
+SELECT id, varchar_col, date_col, 'random string' as random FROM test_table;
+SELECT id, varchar_col, date_col, varchar 'random string' as random FROM test_table;

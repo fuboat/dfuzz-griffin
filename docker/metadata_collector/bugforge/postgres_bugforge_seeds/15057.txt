@@ -1,0 +1,9 @@
+CREATE OR REPLACE FUNCTION myFunction(a integer, b text, c double precision, d text)
+RETURNS text AS $$
+BEGIN
+    RETURN 'Function called with: ' || a || ', ' || b || ', ' || c || ', ' || d;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT myFunction(1, 'This is unknown type'::text, 90.01::double precision, 'Again a unknown type column'::text);
+SELECT pg_typeof('hello');

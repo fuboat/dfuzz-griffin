@@ -1,0 +1,15 @@
+CREATE OR REPLACE FUNCTION temp_test() RETURNS void AS $$
+BEGIN
+  CREATE TEMP TABLE session_info(
+    si_person int not null,
+    si_person_name varchar(40) not null,
+    si_server int not null
+  );
+  INSERT INTO session_info (si_person,si_person_name,si_server)
+  VALUES (1,'test',1);
+  RAISE EXCEPTION 'Something went wrong';
+END;
+$$ LANGUAGE 'plpgsql';
+GRANT EXECUTE ON FUNCTION temp_test() TO PUBLIC;
+SELECT temp_test();
+SELECT temp_test();

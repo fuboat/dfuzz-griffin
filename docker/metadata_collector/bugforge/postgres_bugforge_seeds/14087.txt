@@ -1,0 +1,27 @@
+CREATE EXTENSION IF NOT EXISTS btree_gin;
+
+CREATE TABLE articles (
+    id SERIAL PRIMARY KEY,
+    magazine_id INTEGER,
+    thumb_url TEXT,
+    description TEXT,
+    slug TEXT,
+    tags TEXT,
+    random_id SMALLINT
+);
+
+INSERT INTO articles (magazine_id, thumb_url, description, slug, tags, random_id) VALUES
+(16, 'http://example.com/thumb1.jpg', 'Description 1', 'slug-1', 'housing market analysis', 11420),
+(16, 'http://example.com/thumb2.jpg', 'Description 2', 'slug-2', 'housing prices forecast', 11425),
+(16, 'http://example.com/thumb3.jpg', 'Description 3', 'slug-3', 'economy and housing', 11430),
+(17, 'http://example.com/thumb4.jpg', 'Description 4', 'slug-4', 'tech innovations', 11400),
+(16, 'http://example.com/thumb5.jpg', 'Description 5', 'slug-5', 'real estate housing trends', 11423),
+(16, 'http://example.com/thumb6.jpg', 'Description 6', 'slug-6', 'affordable housing solutions', 11428),
+(16, 'http://example.com/thumb7.jpg', 'Description 7', 'slug-7', 'urban housing development', 11432),
+(15, 'http://example.com/thumb8.jpg', 'Description 8', 'slug-8', 'financial news', 11410),
+(16, 'http://example.com/thumb9.jpg', 'Description 9', 'slug-9', 'sustainable housing projects', 11426),
+(16, 'http://example.com/thumb10.jpg', 'Description 10', 'slug-10', 'global housing trends', 11429);
+
+CREATE INDEX MyIndex ON articles USING gin (to_tsvector('simple'::regconfig, tags), magazine_id int4_ops, random_id int2_ops);
+
+SELECT "articles"."id", "articles"."magazine_id", "articles"."thumb_url", "articles"."description", "articles"."slug", "articles"."tags" FROM "articles" WHERE (( (to_tsvector('pg_catalog.simple', "articles"."tags")) @@ (plainto_tsquery('pg_catalog.simple', 'housing'))) AND "articles"."magazine_id" = 16 AND "articles"."random_id" > 11422) ORDER BY "articles"."random_id" ASC LIMIT 49;

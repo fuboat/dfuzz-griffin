@@ -1,0 +1,20 @@
+CREATE SCHEMA david;
+CREATE TABLE david.featuregroup (
+featuregroup_id bigint NOT NULL,
+subject_id bigint NOT NULL,
+object_id bigint NOT NULL,
+group_id bigint NOT NULL,
+srcfeature_id bigint,
+fmin bigint,
+fmax bigint,
+strand integer,
+is_root integer DEFAULT 0 NOT NULL
+);
+CREATE FUNCTION public.create_point(bigint, bigint) RETURNS point
+LANGUAGE sql
+AS $_$SELECT point ($1, $2)$_$;
+CREATE FUNCTION public.boxrange(bigint, bigint) RETURNS box
+LANGUAGE sql IMMUTABLE
+AS $_$SELECT box (public.create_point(0, $1), public.create_point($2,500000000))$_$;
+CREATE INDEX bingroup_boxrange ON david.featuregroup
+USING gist (public.boxrange(fmin, fmax)) WHERE (is_root = 1);

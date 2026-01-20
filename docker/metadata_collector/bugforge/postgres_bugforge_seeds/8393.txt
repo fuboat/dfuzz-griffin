@@ -1,0 +1,8 @@
+CREATE OR REPLACE FUNCTION test_group_by()
+RETURNS TABLE (my_col varchar(5))
+AS $BODY$
+SELECT 'hello'::varchar(5);
+$BODY$ LANGUAGE sql STABLE;
+SELECT my_col
+FROM test_group_by()
+GROUP BY 1;

@@ -1,0 +1,10 @@
+CREATE TABLE t (a int) WITH (parallel_workers = 2);
+INSERT INTO t SELECT g FROM generate_series(1, 10000) g;
+CREATE FUNCTION f(i int) RETURNS int PARALLEL SAFE LANGUAGE plpgsql AS $$ BEGIN PERFORM pg_sleep(0.001); RETURN i; END; $$;
+SET parallel_setup_cost = 0;
+SET parallel_tuple_cost = 0;
+SELECT avg(f(a)) FROM t;
+BEGIN;
+INSERT INTO t VALUES(0);
+SELECT avg(f(a)) FROM t;
+END;

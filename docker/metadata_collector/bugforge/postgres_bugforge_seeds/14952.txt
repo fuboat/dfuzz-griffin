@@ -1,0 +1,8 @@
+CREATE TABLE identity_test (id bigint GENERATED ALWAYS AS IDENTITY, name text);
+COPY identity_test (name) FROM STDIN;
+foo
+\.
+CREATE TABLE serial_test (id bigserial, name text);
+COPY serial_test (name) FROM STDIN;
+foo
+\.

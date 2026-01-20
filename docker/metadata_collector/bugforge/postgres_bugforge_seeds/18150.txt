@@ -1,0 +1,11 @@
+CREATE EXTENSION btree_gist;
+CREATE TABLE t1(f_char char(32));
+CREATE INDEX ON t1 USING gist (f_char);
+INSERT INTO t1 SELECT i FROM generate_series(1,10000)i;
+SET enable_bitmapscan TO off;
+EXPLAIN ANALYZE SELECT * FROM t1 WHERE f_char = '1';
+SELECT * FROM t1 WHERE f_char = '1';
+SET enable_indexscan TO off;
+SET enable_indexonlyscan TO off;
+EXPLAIN ANALYZE SELECT * FROM t1 WHERE f_char = '1';
+SELECT * FROM t1 WHERE f_char = '1';

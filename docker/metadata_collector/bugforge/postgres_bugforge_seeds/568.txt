@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS routers_password CASCADE;
+DROP TABLE IF EXISTS routers_password_base CASCADE;
+CREATE TABLE routers_password_base (
+    obj_id integer NOT NULL,
+    userpwd text,
+    super text,
+    CONSTRAINT routers_password_userpwd_check CHECK (userpwd !~ '[[:space:]]'::text),
+    CONSTRAINT routers_password_super_check CHECK (super !~ '[[:space:]]'::text)
+);
+CREATE VIEW routers_password AS
+SELECT obj_id, userpwd, super
+FROM routers_password_base;
+CREATE RULE routers_password_test AS ON SELECT TO routers_password DO INSTEAD SELECT OLD.obj_id;
+SELECT version();

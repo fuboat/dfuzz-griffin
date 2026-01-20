@@ -1,0 +1,13 @@
+CREATE SCHEMA IF NOT EXISTS transaction;
+
+CREATE TABLE IF NOT EXISTS transaction.account (
+    id SERIAL PRIMARY KEY,
+    client_detail_id TEXT NOT NULL,
+    balance NUMERIC(15, 2) DEFAULT 0.00,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO transaction.account (client_detail_id, balance)
+VALUES ('163042', 500.00);
+
+SELECT * FROM transaction.account WHERE client_detail_id = '163042';

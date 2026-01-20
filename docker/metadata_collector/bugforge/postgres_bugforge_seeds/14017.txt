@@ -1,0 +1,24 @@
+CREATE SCHEMA IF NOT EXISTS relaties;
+CREATE OR REPLACE FUNCTION public."isnull"(
+text,
+text)
+RETURNS text AS
+$BODY$SELECT (CASE (SELECT $1
+is null) WHEN true THEN $2 ELSE $1 END) AS RESULT$BODY$
+LANGUAGE sql VOLATILE
+COST 100;
+ALTER FUNCTION public."isnull"(text, text)
+OWNER TO postgres;
+CREATE OR REPLACE FUNCTION relaties.update_insert_adressen()
+RETURNS trigger AS
+$BODY$
+BEGIN
+new.adres = trim(isnull(new.straat,''::text) || ' ' || isnull (
+new.huisnummer,''::text));
+return new;
+END;
+$BODY$
+LANGUAGE plpgsql VOLATILE
+COST 100;
+ALTER FUNCTION relaties.update_insert_adressen()
+OWNER TO postgres;

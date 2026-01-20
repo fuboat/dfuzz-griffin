@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS texts;
+CREATE TABLE texts ( id serial PRIMARY KEY, fulltext text );
+INSERT INTO texts (fulltext) VALUES ( 'The Amazon rainforest is a vast region. It is the world''s largest tropical rainforest. Various species inhabit it.' ), ( 'This is a very long text where the word amazon appears at the beginning, and then much much later, the word world appears. The distance between them is significant, preventing a single "cover" match under certain conditions of ts_headline. This demonstrates the issue where no highlight is returned for ID 2 initially. Another sentence here.' ), ( 'Amazon is a company at the beginning of the text. The world is a complex place at the end.' );
+SELECT id, ts_headline('english', "texts"."fulltext", to_tsquery('english', 'amazon & world'), 'StartSel=<<, StopSel=>>') AS "preview" FROM texts;
+SELECT id, ts_headline('english', "texts"."fulltext", to_tsquery('english', 'amazon & world'), 'MaxFragments=1, StartSel=<<, StopSel=>>') AS "preview" FROM texts;
+SELECT id, ts_headline('english', "texts"."fulltext", to_tsquery('english', 'amazon & world'), 'MaxFragments=2, StartSel=<<, StopSel=>>') AS "preview" FROM texts;
+SELECT id, ts_headline('english', "texts"."fulltext", to_tsquery('english', 'amazon & world'), 'MaxFragments=3, StartSel=<<, StopSel=>>') AS "preview" FROM texts;
+SELECT id, ts_headline('english', "texts"."fulltext", to_tsquery('english', 'amazon & world'), 'MaxFragments=4, StartSel=<<, StopSel=>>') AS "preview" FROM texts;
+SELECT id, ts_headline('english', "texts"."fulltext", to_tsquery('english', 'amazon & world'), 'MaxFragments=11, StartSel=<<, StopSel=>>') AS "preview" FROM texts;
+SELECT id, ts_headline('english', "texts"."fulltext", to_tsquery('english', 'amazon & world'), 'MaxFragments=14, StartSel=<<, StopSel=>>') AS "preview" FROM texts;

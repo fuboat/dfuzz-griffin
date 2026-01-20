@@ -1,0 +1,12 @@
+DROP DATABASE IF EXISTS foobar;
+CREATE DATABASE foobar;
+\c foobar
+CREATE EXTENSION IF NOT EXISTS postgres_fdw WITH SCHEMA public;
+CREATE SERVER remote_server FOREIGN DATA WRAPPER postgres_fdw OPTIONS (dbname 'foobar');
+CREATE USER MAPPING FOR postgres SERVER remote_server OPTIONS ("user" 'postgres');
+CREATE TABLE local1 (local12 character varying(40) NOT NULL, foobar text, local13 text, local19 text);
+CREATE SCHEMA remote;
+CREATE TABLE remote.remote4 (id bigint NOT NULL, code character varying(255) NOT NULL, a1 text, a2 text, a3 text, a4 text, a5 text, a6 text, a7 text, a8 text, a9 text);
+CREATE FOREIGN TABLE remote4 (id bigint NOT NULL, code character varying(255) NOT NULL, a1 text, a2 text, a3 text, a4 text, a5 text, a6 text, a7 text, a8 text, a9 text) SERVER remote_server OPTIONS (schema_name 'remote', table_name 'remote4');
+EXPLAIN VERBOSE SELECT local12,a3 FROM local1 JOIN remote4 ON (foobar=a7);
+EXPLAIN VERBOSE SELECT local12,a3 FROM local1 JOIN remote.remote4 ON (foobar=a7);

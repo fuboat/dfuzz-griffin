@@ -1,0 +1,7 @@
+SELECT datname, coalesce(rolname, (select rolname
+from pg_authid where oid=(select datdba from pg_database where
+datname='template0'))), pg_encoding_to_char(d.encoding), datcollate,
+datctype, datfrozenxid, datistemplate, datacl, datconnlimit, (SELECT spcname
+FROM pg_tablespace t WHERE t.oid = d.dattablespace) AS dattablespace FROM
+pg_database d LEFT JOIN pg_authid u ON (datdba = u.oid) WHERE datallowconn
+ORDER BY 1;

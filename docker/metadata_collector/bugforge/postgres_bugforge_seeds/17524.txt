@@ -1,0 +1,5 @@
+Select slot_name, pg_current_wal_lsn(), confirmed_flush_lsn,
+(pg_current_wal_lsn() - confirmed_flush_lsn) as lag from
+pg_replication_slots;
+select usename, client_addr, pg_current_wal_lsn(), flush_lsn,
+(pg_current_wal_lsn() - flush_lsn) as lag from pg_stat_replication;

@@ -1,0 +1,11 @@
+create table public.partitioned ( id integer not null, level1 integer not null, level2 integer not null, level3 integer not null, data1 integer not null, data2 integer not null) partition by list (level1);
+create table public.partitioned_1 partition of public.partitioned for values in (1) partition by list(level2);
+create table public.partitioned_1_1 partition of public.partitioned_1 for values in (1) partition by list(level3);
+create table public.partitioned_1_1_1 partition of public.partitioned_1_1 for values in (1);
+alter table partitioned drop column data1;
+create table public.partitioned_2 partition of public.partitioned for values in (2) partition by list(level2);
+create table public.partitioned_2_1 partition of public.partitioned_2 for values in (1) partition by list (level3);
+create table public.partitioned_2_1_1 partition of public.partitioned_2_1 for values in (1);
+insert into partitioned values(1,1,1,1,1);
+insert into partitioned values(2,2,1, 1,1);
+insert into partitioned_2 values(2,2,1, 1,1);

@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS "partsupp";
+DROP TABLE IF EXISTS "part";
+
+CREATE TABLE "partsupp" (
+    "ps_suppkey" INTEGER
+);
+
+CREATE TABLE "part" (
+    "p_partkey" INTEGER,
+    "p_brand" VARCHAR(255)
+);
+
+INSERT INTO "partsupp" ("ps_suppkey") VALUES (752), (100), (200);
+INSERT INTO "part" ("p_partkey", "p_brand") VALUES (-100, 'Brand  A'), (-80, 'Another  Brand'), (1, 'Brand B'), (50, 'Brand C');
+
+EXPLAIN ANALYZE SELECT * FROM (SELECT * FROM "partsupp" WHERE "ps_suppkey" = 752) AS "t37" INNER JOIN (SELECT * FROM "part" WHERE "p_partkey" + 77 <= 1 AND "p_brand" LIKE '%%  ') AS "t38" ON "t38"."p_partkey" - 177 < "t37"."ps_suppkey" FETCH next 1 rows only;
+EXPLAIN ANALYZE SELECT * FROM (SELECT * FROM "partsupp" WHERE "ps_suppkey" = 752) AS "t37" INNER JOIN (SELECT * FROM "part" WHERE "p_partkey" + 77 <= 1 AND "p_brand" LIKE '%%  ') AS "t38" ON "t38"."p_partkey" - 177 < 752 FETCH next 1 rows only;

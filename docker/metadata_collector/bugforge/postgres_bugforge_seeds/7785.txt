@@ -1,0 +1,16 @@
+create table a2 ( pk integer primary key, val2 integer );
+create table a1 ( pk integer primary key, val1 integer, pk_a2 integer );
+create table b ( pk integer primary key, val1 integer, val2 integer );
+create table c ( pk integer );
+insert into a2 select generate_series(1,10000), random()*1000;
+insert into a1 select s, random(), s%20000 from generate_series(1,990000) s;
+insert into b select generate_series(1100001, 2000000), random()*1000;
+insert into c select generate_series(980001, 1020000);
+analyze a1;
+analyze a2;
+analyze b;
+analyze c;
+create view ab_good as select a1.pk, val1 from a1 union all select pk, val1 from b;
+create view ab_bad as select a1.pk, val1, val2 from a1 left join a2 on (a2.pk = a1.pk) union all select pk, val1, val2 from b;
+explain analyze select ab.pk, ab.val1 from c left join ab_good ab on (ab.pk = c.pk);
+explain analyze select ab.pk, ab.val1, ab.val2 from c left join ab_bad ab on (ab.pk = c.pk);

@@ -1,0 +1,5 @@
+CREATE DATABASE source_db;
+COMMENT ON DATABASE source_db IS 'test';
+COMMENT ON DATABASE source_db IS null;
+CREATE DATABASE target_db;
+SELECT datname, description FROM pg_shdescription JOIN pg_database ON objoid = pg_database.oid WHERE datname in ('source_db', 'target_db');

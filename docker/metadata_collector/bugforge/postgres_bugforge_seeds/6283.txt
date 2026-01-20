@@ -1,0 +1,11 @@
+create table hoge(id integer,id2 integer);
+insert into hoge select generate_series(1,10);
+update hoge set id2=1 where id=5;
+update hoge set id2=10 where id=7;
+create index hoge_idx on hoge(id2);
+analyze hoge;
+set enable_bitmapscan to off;
+set enable_seqscan to off;
+select * from hoge where id2>0;
+explain analyze select * from hoge where id2>0 order by id2 desc;
+select * from hoge where id2>0 order by id2 desc;

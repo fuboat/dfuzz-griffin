@@ -1,0 +1,82 @@
+DROP TABLE IF EXISTS public.hitel CASCADE;
+DROP TABLE IF EXISTS public.hirdetmeny CASCADE;
+DROP DOMAIN IF EXISTS public.szamlaszam;
+DROP DOMAIN IF EXISTS public.deviza;
+DROP DOMAIN IF EXISTS public.osszeg;
+CREATE DOMAIN public.szamlaszam AS VARCHAR(50);
+CREATE DOMAIN public.deviza AS VARCHAR(3);
+CREATE DOMAIN public.osszeg AS NUMERIC(15,2);
+CREATE TABLE public.hirdetmeny (kod INTEGER PRIMARY KEY);
+CREATE TABLE public.hitel (
+    kod INTEGER NOT NULL,
+    szerzodes_szam VARCHAR(40) NOT NULL,
+    szerzodes_datum DATE NOT NULL,
+    lejarat_datum DATE,
+    lejarat_tipus CHAR(1),
+    szerzodeskod_merkint VARCHAR(20),
+    szerzodeskod_bag VARCHAR(20),
+    szerzodeskod_elementa VARCHAR(20),
+    szerzodeskod_eurobank VARCHAR(40),
+    ugyfelkod_merkint VARCHAR(20),
+    ugyfelkod_bag VARCHAR(20),
+    ugyfelkod_elementa VARCHAR(20),
+    ugyfelkod_eurobank VARCHAR(20),
+    szamlaszam public.szamlaszam,
+    folyoszamlaszam public.szamlaszam,
+    deviza public.deviza,
+    indulo_toke public.osszeg NOT NULL,
+    kulonbozet public.osszeg,
+    elszamolas_modja CHAR(1),
+    tamogatott BOOLEAN NOT NULL,
+    folyoszamla BOOLEAN NOT NULL,
+    bapo BOOLEAN NOT NULL,
+    konvertalt_errol INTEGER,
+    konvertalt_erre INTEGER,
+    hirdetmeny INTEGER,
+    hirdetmeny_forras VARCHAR(20),
+    szerzodeskod_flex VARCHAR(20),
+    ugyfelkod_flex VARCHAR(20),
+    ugyfelnev VARCHAR(80),
+    koveteles_huf public.osszeg,
+    koveteles public.osszeg,
+    CONSTRAINT hitel_pkey PRIMARY KEY(kod),
+    CONSTRAINT hitel_fk_hirdetmeny FOREIGN KEY (hirdetmeny) REFERENCES public.hirdetmeny(kod) ON DELETE NO ACTION ON UPDATE NO ACTION NOT DEFERRABLE,
+    CONSTRAINT hitel_fk_konvertalt_erre FOREIGN KEY (konvertalt_erre) REFERENCES public.hitel(kod) ON DELETE NO ACTION ON UPDATE NO ACTION NOT DEFERRABLE,
+    CONSTRAINT hitel_fk_konvertalt_errol FOREIGN KEY (konvertalt_errol) REFERENCES public.hitel(kod) ON DELETE NO ACTION ON UPDATE NO ACTION NOT DEFERRABLE
+);
+INSERT INTO public.hirdetmeny (kod) VALUES (1);
+INSERT INTO public.hitel (kod, szerzodes_szam, szerzodes_datum, lejarat_datum, lejarat_tipus, deviza, indulo_toke, tamogatott, folyoszamla, bapo, hirdetmeny) VALUES
+(1, 'S-001', '2023-01-01', NULL, NULL, 'HUF', 1000.00, TRUE, FALSE, FALSE, 1),
+(2, 'S-002', '2023-02-01', '2024-01-01', 'L', 'HUF', 2000.00, TRUE, FALSE, FALSE, 1),
+(3, 'S-003', '2023-03-01', '2024-03-01', 'C', 'HUF', 3000.00, TRUE, FALSE, FALSE, 1),
+(4, 'S-004', '2023-04-01', NULL, 'X', 'HUF', 4000.00, TRUE, FALSE, FALSE, 1);
+--- Original problematic query ---
+SELECT
+    h.szerzodes_szam,
+    CASE
+        WHEN h.lejarat_datum IS NULL AND h.lejarat_tipus IS NULL THEN 'Elo'
+        WHEN h.lejarat_tipus = 'L' THEN 'Felmondott'
+        ELSE 'Lezart'
+    END AS statusz,
+    h.lejarat_datum,
+    h.lejarat_tipus,
+    h.deviza,
+    COALESCE(h.koveteles, 0.00) AS koveteles,
+    COALESCE(h.koveteles_huf, 0.00) AS koveteles_huf,
+    'E' AS jelleg
+FROM public.hitel h;
+--- Corrected query using COALESCE as suggested ---
+SELECT
+    h.szerzodes_szam,
+    CASE
+        WHEN COALESCE(h.lejarat_datum, '1899-12-30') = '1899-12-30' AND h.lejarat_tipus IS NULL THEN 'Elo'
+        WHEN h.lejarat_tipus = 'L' THEN 'Felmondott'
+        ELSE 'Lezart'
+    END AS statusz,
+    h.lejarat_datum,
+    h.lejarat_tipus,
+    h.deviza,
+    COALESCE(h.koveteles, 0.00) AS koveteles,
+    COALESCE(h.koveteles_huf, 0.00) AS koveteles_huf,
+    'E' AS jelleg
+FROM public.hitel h;

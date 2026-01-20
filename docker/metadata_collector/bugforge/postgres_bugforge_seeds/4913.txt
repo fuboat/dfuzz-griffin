@@ -1,0 +1,14 @@
+CREATE TABLE log_event (
+    id BIGSERIAL PRIMARY KEY,
+    event_timestamp TIMESTAMP
+);
+
+INSERT INTO log_event (id, event_timestamp) VALUES (15723018, '2023-01-01 10:00:00');
+
+SELECT id, event_timestamp FROM log_event WHERE id = 15723018;
+SET enable_indexscan = off;
+SET enable_bitmapscan = off;
+SELECT id, event_timestamp FROM log_event WHERE id = 15723018;
+RESET enable_indexscan;
+RESET enable_bitmapscan;
+SELECT ctid, xmin, xmax, cmin, cmax, * FROM log_event WHERE id = 15723018;

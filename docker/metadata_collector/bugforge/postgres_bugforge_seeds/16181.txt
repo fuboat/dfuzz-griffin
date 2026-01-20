@@ -1,0 +1,23 @@
+CREATE SCHEMA admin;
+
+CREATE TABLE admin.roles (
+    role_id integer,
+    role_name text
+);
+
+CREATE OR REPLACE PROCEDURE admin.my_test(IN p_role_id integer DEFAULT 0)
+LANGUAGE 'plpgsql'
+AS $BODY$
+BEGIN
+    IF p_role_id = 0 THEN
+        PERFORM *
+        FROM admin.roles
+        ORDER BY role_name;
+    ELSE
+        PERFORM *
+        FROM admin.roles
+        WHERE role_id = p_role_id
+        ORDER BY role_name;
+    END IF;
+END;
+$BODY$;

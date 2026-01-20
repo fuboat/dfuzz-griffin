@@ -1,0 +1,7 @@
+CREATE TABLE table_1_partition (col1 INT, col2 INT, extra_col_t1 INT);
+CREATE TABLE table_2 (col1 INT, extra_col_t2 INT);
+CREATE TABLE table_3 (col1 INT, col2 INT, col3 INT);
+INSERT INTO table_1_partition (col1, col2, extra_col_t1) VALUES (1, 10, 100), (2, 20, 200), (3, 30, 300), (4, 40, 400), (5, 50, 500);
+INSERT INTO table_2 (col1, extra_col_t2) VALUES (1, 101), (2, 201), (4, 401), (6, 601), (7, 701);
+INSERT INTO table_3 (col1, col2, col3) VALUES (1, 10, 101), (2, 20, 201), (5, 50, 501), (8, 80, 801), (9, 90, 901);
+SELECT t1.col1, t1.col2, t2.col1 FROM table_1_partition t1 INNER JOIN table_2 t2 ON t1.col1 = t2.col1 WHERE (t1.col1, t2.col1, t1.col2) NOT IN (SELECT col1, col2, col3 FROM table_3 GROUP BY col1, col2, col3);

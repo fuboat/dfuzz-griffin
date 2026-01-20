@@ -1,0 +1,9 @@
+CREATE TABLE t_system_params (
+    param_name TEXT,
+    param_value TEXT
+);
+
+INSERT INTO t_system_params (param_name, param_value) VALUES
+('default_unit_key', NULL);
+
+SELECT coalesce(param_value,chr(0)) from t_system_params where param_name = 'default_unit_key';

@@ -1,0 +1,19 @@
+CREATE TYPE test_bug_type AS (value numeric(15,2), currency_id varchar);
+CREATE TABLE test_bug_table (id serial PRIMARY KEY, test_field test_bug_type);
+INSERT INTO test_bug_table (test_field) VALUES ('(15.50,USD)');
+DO $$
+DECLARE
+test_bug_var test_bug_type;
+BEGIN
+-- The original issue: SELECT test_field INTO test_bug_var attempts to assign the composite value
+-- as a whole to the first field of test_bug_var, leading to a type mismatch.
+-- The fix is to decompose the composite type using (column_name).*
+SELECT (test_field).* INTO test_bug_var FROM test_bug_table LIMIT 1;
+RAISE NOTICE 'Test after SELECT: %', test_bug_var;
+
+-- Similar issue with RETURNING INTO. Decompose the composite type.
+INSERT INTO test_bug_table (test_field) VALUES ('(35.80,EUR)') RETURNING (test_field).* INTO test_bug_var;
+RAISE NOTICE 'Test after RETURNING: %', test_bug_var;
+END;$$;
+DROP TABLE test_bug_table;
+DROP TYPE test_bug_type;

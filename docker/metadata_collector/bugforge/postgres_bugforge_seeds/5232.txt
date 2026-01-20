@@ -1,0 +1,15 @@
+CREATE EXTENSION plpython3u;
+
+CREATE OR REPLACE FUNCTION pyreplace(src text,s text)
+RETURNS text AS
+$BODY$
+try:
+    src=src.replace(s,'')
+    return src
+except Exception as e:
+    return str(e)
+$BODY$
+LANGUAGE 'plpython3u' VOLATILE
+COST 100;
+ALTER FUNCTION pyreplace(src text,s text) OWNER TO dgardner;
+SELECT * FROM pyreplace('this is a very long string','is');

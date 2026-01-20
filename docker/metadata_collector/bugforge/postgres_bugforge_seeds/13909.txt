@@ -1,0 +1,19 @@
+CREATE EXTENSION IF NOT EXISTS citext;
+
+CREATE OR REPLACE FUNCTION isnull(
+p_value citext
+,p_replacevalue citext = ''
+)
+RETURNS citext
+AS $$
+select case when p_value is null then p_replacevalue else p_value end
+$$ LANGUAGE sql IMMUTABLE COST 1;
+
+DO
+$$
+DECLARE
+m_text citext;
+BEGIN
+m_text = 'test' || (isnull(m_text,''));
+END;
+$$ LANGUAGE plpgsql ;

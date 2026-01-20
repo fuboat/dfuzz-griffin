@@ -1,0 +1,6 @@
+select version();
+create table t1(a int, b int);
+create table t2(a int, d int);
+create view v as select * from t1 t where a in (select a from t2 t);
+select pg_get_viewdef('v');
+SELECT t.a, t.b FROM t1 t WHERE (t.a IN (SELECT t.a FROM t2 t));

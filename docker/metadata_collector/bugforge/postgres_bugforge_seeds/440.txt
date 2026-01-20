@@ -1,0 +1,25 @@
+CREATE FUNCTION check_key() RETURNS TRIGGER AS $$
+DECLARE
+    key_value text;
+    _exists boolean;
+    key_column_name text;
+    target_table_name text;
+BEGIN
+    key_column_name := TG_ARGV[0];
+    target_table_name := TG_ARGV[1];
+
+    EXECUTE format('SELECT ($1).%I::text', key_column_name) INTO key_value USING NEW;
+
+    EXECUTE format('SELECT EXISTS(SELECT 1 FROM %I WHERE %I = %L)', target_table_name, key_column_name, key_value) INTO _exists;
+
+    IF _exists THEN
+        RAISE EXCEPTION 'integrity violation : duplicated key';
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_check_key BEFORE INSERT OR UPDATE
+ON bar
+FOR EACH ROW EXECUTE PROCEDURE check_key('id','foo');

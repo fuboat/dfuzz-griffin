@@ -1,0 +1,5 @@
+CREATE TABLE pgbench_accounts ( aid INT, bid INT, abalance INT, filler CHAR(84) );
+INSERT INTO pgbench_accounts SELECT i, 1, 0, repeat('a', 84) FROM generate_series(1, 1000000) AS s(i);
+CREATE TABLE empty_table AS SELECT * FROM pgbench_accounts LIMIT 0;
+SELECT * FROM empty_table EXCEPT SELECT * FROM pgbench_accounts;
+EXPLAIN ANALYZE SELECT * FROM empty_table EXCEPT SELECT * FROM pgbench_accounts;

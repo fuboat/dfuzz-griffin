@@ -1,0 +1,4 @@
+create table foo (foo_id SERIAL PRIMARY KEY, foo_text TEXT NOT NULL);
+CREATE type two_foos AS (foo1 foo, foo2 foo);
+CREATE type four_foos AS (two_foo1 two_foos, two_foo2 two_foos);
+DROP TABLE foo CASCADE;

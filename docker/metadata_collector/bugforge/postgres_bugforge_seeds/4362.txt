@@ -1,0 +1,4 @@
+CREATE TYPE pxgt_xid AS (xid bigint, xname text);
+CREATE FUNCTION pxgt_xid(text) RETURNS pxgt_xid AS $BODY$ select cast ( null as bigint ), $1; $BODY$ LANGUAGE 'sql' IMMUTABLE;
+CREATE CAST (text AS pxgt_xid) WITH FUNCTION pxgt_xid(text) AS IMPLICIT;
+select cast (text 'blabla' as pxgt_xid);

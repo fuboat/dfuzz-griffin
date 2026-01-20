@@ -1,0 +1,23 @@
+CREATE TABLE v00 (
+    id INT,
+    col1 TEXT,
+    col2 BOOLEAN
+);
+
+INSERT INTO v00 (id, col1, col2) VALUES
+(1, 'a', TRUE),
+(2, 'b', FALSE),
+(3, 'c', TRUE),
+(4, 'd', FALSE),
+(5, 'e', TRUE);
+
+WITH RECURSIVE ta01 AS NOT MATERIALIZED (
+    SELECT id, col1, col2, TRUE AS ident FROM v00 WHERE id = 1
+    UNION ALL
+    SELECT v.id, v.col1, v.col2, FALSE AS ident
+    FROM v00 v
+    JOIN ta01 ON v.id = ta01.id + 1
+    WHERE ta01.id < 3
+)
+DELETE FROM v00
+WHERE id IN (SELECT id FROM ta01);

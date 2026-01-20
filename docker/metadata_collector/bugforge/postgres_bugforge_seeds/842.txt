@@ -1,0 +1,25 @@
+select version();
+create function demo1() returns integer as '
+begin
+if false then
+return 1;
+elsif true then
+return 2;
+else
+return 3;
+end if;
+end;' language 'plpgsql';
+select demo1();
+create function demo2() returns integer as '
+begin
+if false then
+return 1;
+else
+if true then
+return 2;
+else
+return 3;
+end if;
+end if;
+end;' language 'plpgsql';
+select demo2();

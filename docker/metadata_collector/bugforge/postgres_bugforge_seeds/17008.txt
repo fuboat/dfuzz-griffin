@@ -1,0 +1,60 @@
+CREATE ROLE wedbmaster WITH LOGIN;
+CREATE ROLE read_only_user WITH LOGIN;
+CREATE ROLE readaccess WITH LOGIN;
+CREATE TABLE public.projects_var (id integer PRIMARY KEY);
+CREATE OR REPLACE FUNCTION public.projects_historydata_delete_master() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN RETURN NEW; END; $$;
+CREATE OR REPLACE FUNCTION public.projects_historydata_insert_child() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN RETURN NEW; END; $$;
+CREATE SEQUENCE public.projects_historydata_id_seq
+INCREMENT 1
+START 1
+MINVALUE 1
+MAXVALUE 9223372036854775807
+CACHE 1;
+ALTER SEQUENCE public.projects_historydata_id_seq OWNER TO wedbmaster;
+GRANT SELECT ON SEQUENCE public.projects_historydata_id_seq TO read_only_user;
+GRANT ALL ON SEQUENCE public.projects_historydata_id_seq TO wedbmaster;
+CREATE TABLE public.projects_historydata
+(
+id bigint NOT NULL DEFAULT nextval('projects_historydata_id_seq'::regclass),
+value double precision NOT NULL,
+value_at timestamp with time zone NOT NULL,
+var_id integer NOT NULL,
+created timestamp with time zone NOT NULL,
+CONSTRAINT projects_historydata_pkey PRIMARY KEY (id),
+CONSTRAINT projects_historydata_var_id_21f99477_fk_projects_var_id
+FOREIGN KEY (var_id)
+REFERENCES public.projects_var (id) MATCH SIMPLE
+ON UPDATE NO ACTION
+ON DELETE NO ACTION
+DEFERRABLE INITIALLY DEFERRED
+)
+WITH (
+autovacuum_enabled = TRUE
+)
+TABLESPACE pg_default;
+ALTER TABLE public.projects_historydata OWNER to wedbmaster;
+GRANT SELECT ON TABLE public.projects_historydata TO read_only_user;
+GRANT SELECT ON TABLE public.projects_historydata TO readaccess;
+GRANT ALL ON TABLE public.projects_historydata TO wedbmaster;
+CREATE INDEX projects_historydata_db9d0193
+ON public.projects_historydata USING btree
+(var_id ASC NULLS LAST)
+TABLESPACE pg_default;
+CREATE INDEX projects_historydata_var_id_value_at_idx
+ON public.projects_historydata USING btree
+(var_id ASC NULLS LAST, value_at ASC NULLS LAST)
+TABLESPACE pg_default;
+CREATE TRIGGER after_insert_projects_historydata_trigger
+AFTER INSERT
+ON public.projects_historydata
+FOR EACH ROW
+EXECUTE FUNCTION public.projects_historydata_delete_master();
+CREATE TRIGGER before_insert_projects_historydata_trigger
+BEFORE INSERT
+ON public.projects_historydata
+FOR EACH ROW
+EXECUTE FUNCTION public.projects_historydata_insert_child();
+INSERT INTO public.projects_var (id) VALUES (1);
+INSERT INTO public.projects_historydata (value, value_at, var_id, created) VALUES (1.0, NOW(), 1, NOW());
+INSERT INTO public.projects_historydata (value, value_at, var_id, created) VALUES (2.0, NOW(), 1, NOW());
+SELECT id, value FROM public.projects_historydata;

@@ -1,0 +1,10 @@
+create table t0 (vkey int4);
+create table t2 (vkey int4, pkey int4, c11 int4, c12 timestamp, c13 float8);
+create table t3 (pkey int4, c16 float8, c17 timestamp);
+insert into t0 values (29), (34);
+insert into t2 values (21, 31000, 34, make_timestamp(2073, 8, 26, 1, 50, 3), 0.0);
+insert into t2 values (38, 48000, -12, make_timestamp(2036, 7, 25, 22, 49, 37), 56.44);
+insert into t3 values (50000, 4.37, make_timestamp(2021, 4, 18, 12, 41, 57));
+CREATE INDEX i0 ON t2 USING btree (c13);
+select * from t0 where exists ( select ref_2.c13 as c_4 from ((t2 as ref_0 right outer join t2 as ref_1 on (ref_0.c13 = ref_1.c13)) left outer join t2 as ref_2 on (ref_0.c11 = ref_2.vkey)) where ref_0.c11 = ( select t0.vkey as c_0 from t3 as ref_4 where (case when (((ref_4.pkey in (select ref_2.pkey)) or (not (ref_4.pkey in (select ref_2.pkey)))) or ((ref_4.pkey in (select ref_2.pkey)) is null)) then ref_4.c17 else make_timestamp(2032, 9, 19, 6, 55, 5) end ) < ref_1.c12 order by c_0 asc limit 1) union all select t3.c16 from t3 where false);
+select * from t0 where exists ( select ref_2.c13 as c_4 from ((t2 as ref_0 right outer join t2 as ref_1 on (ref_0.c13 = ref_1.c13)) left outer join t2 as ref_2 on (ref_0.c11 = ref_2.vkey)) where ref_0.c11 = ( select t0.vkey as c_0 from t3 as ref_4 where (case when true then ref_4.c17 else make_timestamp(2032, 9, 19, 6, 55, 5) end ) < ref_1.c12 order by c_0 asc limit 1) union all select t3.c16 from t3 where false);

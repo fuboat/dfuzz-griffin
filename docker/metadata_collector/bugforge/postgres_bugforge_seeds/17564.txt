@@ -1,0 +1,25 @@
+DROP TABLE IF EXISTS results CASCADE;
+DROP TABLE IF EXISTS groups CASCADE;
+
+CREATE TABLE groups (
+    id SERIAL PRIMARY KEY
+);
+
+CREATE TABLE results (
+    id SERIAL PRIMARY KEY,
+    group_id INTEGER REFERENCES groups(id),
+    search_id INTEGER,
+    json_data JSONB
+);
+
+INSERT INTO groups (id) VALUES (1), (2), (3);
+INSERT INTO results (group_id, search_id, json_data) VALUES
+(1, 3336, '{"key": "value1"}'),
+(1, 3337, '{"key": "value2"}'),
+(2, 3336, '{"key": "value3"}'),
+(3, 3338, '{"key": "value4"}');
+
+EXPLAIN SELECT generate_subscripts(ARRAY[]::integer[], 1) AS id, unnest(ARRAY[]::jsonb[]) ->> 'timestamp' AS timestamp FROM results JOIN groups ON groups.id = results.group_id WHERE results.search_id = 3336 ORDER BY timestamp;
+SET enable_nestloop = FALSE;
+EXPLAIN SELECT generate_subscripts(ARRAY[]::integer[], 1) AS id, unnest(ARRAY[]::jsonb[]) ->> 'timestamp' AS timestamp FROM results JOIN groups ON groups.id = results.group_id WHERE results.search_id = 3336 ORDER BY timestamp;
+EXPLAIN SELECT * FROM (SELECT generate_subscripts(ARRAY[]::integer[], 1) AS id, unnest(ARRAY[]::jsonb[]) ->> 'timestamp' AS timestamp FROM results JOIN groups ON groups.id = results.group_id WHERE results.search_id = 3336) x ORDER BY timestamp;

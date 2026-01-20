@@ -1,0 +1,6 @@
+CREATE ROLE regress_dep_user1;
+CREATE ROLE regress_dep_user2;
+CREATE SCHEMA deptest;
+SELECT pg_create_physical_replication_slot('regress_pg_walinspect_slot');
+ALTER DEFAULT PRIVILEGES FOR ROLE regress_dep_user1 IN SCHEMA deptest GRANT ALL ON TABLES TO regress_dep_user2;
+SELECT pg_drop_replication_slot('regress_pg_walinspect_slot');

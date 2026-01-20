@@ -1,0 +1,10 @@
+BEGIN TRANSACTION;
+create table a ( id integer, text varchar(20) );
+INSERT INTO a VALUES(0,'test');
+INSERT INTO a VALUES(1,'test2');
+create table b ( id integer, a_id integer );
+INSERT INTO b VALUES(0,NULL);
+INSERT INTO b VALUES(1,NULL);
+INSERT INTO b VALUES(2,NULL);
+COMMIT;
+select * from a where a.id not in (select a_id from b);

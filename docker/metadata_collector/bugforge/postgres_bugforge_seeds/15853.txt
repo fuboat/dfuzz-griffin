@@ -1,0 +1,12 @@
+CREATE TABLE t(id SERIAL, value INT NOT NULL);
+CREATE TABLE t_bak (id INT NOT NULL DEFAULT nextval('t_id_seq'::regclass), value INT NOT NULL);
+DROP TABLE t CASCADE;
+DROP TABLE t_bak;
+CREATE TABLE t(id SERIAL, value INT NOT NULL);
+DROP SEQUENCE t_id_seq;
+CREATE SEQUENCE t_id_seq;
+ALTER TABLE T ALTER COLUMN ID SET DEFAULT NEXTVAL('t_id_seq'::regclass);
+CREATE TABLE t_bak (id INT NOT NULL DEFAULT nextval('t_id_seq'::regclass), value INT NOT NULL);
+DROP TABLE t CASCADE;
+DROP TABLE t_bak;
+DROP SEQUENCE t_id_seq;

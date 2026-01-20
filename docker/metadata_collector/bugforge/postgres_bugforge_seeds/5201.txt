@@ -1,0 +1,5 @@
+CREATE TABLE b (id serial primary key, name text, value int);
+CREATE TABLE a (description text) INHERITS (b);
+INSERT INTO b (name, value) VALUES ('test_b_row_1', 10);
+INSERT INTO b (name, value) VALUES ('test_b_row_2', 20);
+INSERT INTO a SELECT * FROM b;

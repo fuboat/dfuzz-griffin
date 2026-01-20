@@ -1,0 +1,10 @@
+CREATE EXTENSION plpython3u;
+
+CREATE OR REPLACE FUNCTION "public"."function1" () RETURNS varchar AS
+$body$
+import cx_Oracle
+connection = cx_Oracle.connect('xxx', 'xxx', 'xxx')
+$body$
+LANGUAGE 'plpython3u' VOLATILE CALLED ON NULL INPUT SECURITY INVOKER;
+
+select * from function1();

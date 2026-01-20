@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS test;
+CREATE TABLE test AS SELECT array[100]::integer[] AS f1 FROM generate_series(1,10000);
+ANALYZE test;
+EXPLAIN ANALYZE SELECT * FROM test WHERE f1 && array[100];
+CREATE EXTENSION intarray;
+EXPLAIN ANALYZE SELECT * FROM test WHERE f1 && array[100];

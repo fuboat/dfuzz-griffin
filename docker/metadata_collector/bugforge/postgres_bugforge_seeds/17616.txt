@@ -1,0 +1,10 @@
+create user alice;
+create schema a;
+create schema b;
+grant usage on schema b to alice;
+create table a.x (c int);
+create table b.x (c int);
+grant insert on table b.x to alice;
+set session authorization alice;
+set search_path = a, b;
+insert into x values (1);

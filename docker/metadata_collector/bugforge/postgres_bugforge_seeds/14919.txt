@@ -1,0 +1,4 @@
+create temp table a ( id integer, descr text);
+create temp table b ( b_id integer, descr text);
+select * from a where id=(select b_id from b where descr='A');
+select b_id from b where descr='A';

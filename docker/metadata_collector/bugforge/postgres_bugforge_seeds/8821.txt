@@ -1,0 +1,6 @@
+CREATE EXTENSION pg_trgm;
+CREATE TABLE car_makers (maker TEXT);
+INSERT INTO car_makers VALUES ('AUDI'), ('MINI');
+SELECT maker <-> 'MAZDA' FROM car_makers;
+SELECT similarity(maker, 'MAZDA') FROM car_makers;
+SELECT show_trgm('III');

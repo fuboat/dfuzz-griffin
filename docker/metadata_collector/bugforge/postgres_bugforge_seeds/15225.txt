@@ -1,0 +1,127 @@
+SET work_mem = '2GB';
+
+DROP TABLE IF EXISTS s_l_prijscomponent_eenheid_ssm CASCADE;
+DROP TABLE IF EXISTS l_prijscomponent_eenheid CASCADE;
+DROP TABLE IF EXISTS s_h_prijscomponent_ssm CASCADE;
+DROP TABLE IF EXISTS s_h_eenheid_ssm CASCADE;
+DROP TABLE IF EXISTS tijd CASCADE;
+
+CREATE TABLE tijd (
+    tijdkey TEXT PRIMARY KEY,
+    begindatum DATE NOT NULL,
+    einddatum DATE NOT NULL
+);
+
+CREATE TABLE s_h_eenheid_ssm (
+    id_h_eenheid INTEGER PRIMARY KEY,
+    id_s INTEGER,
+    dv_start_dts DATE NOT NULL,
+    dv_end_dts DATE NOT NULL,
+    inBezitbegindatum DATE,
+    inBeziteinddatum DATE,
+    bezitSoort TEXT,
+    bezitDetailsoort TEXT,
+    inExploitatiedatum DATE,
+    uitExploitatiedatum DATE
+);
+
+CREATE TABLE s_h_prijscomponent_ssm (
+    id_h_prijscomponent INTEGER PRIMARY KEY,
+    bedrag NUMERIC(23,2) NOT NULL,
+    dv_start_dts DATE NOT NULL,
+    dv_end_dts DATE NOT NULL,
+    soort TEXT,
+    begindatum DATE,
+    einddatum DATE
+);
+
+CREATE TABLE l_prijscomponent_eenheid (
+    id_l INTEGER PRIMARY KEY,
+    id_h_eenheid INTEGER NOT NULL REFERENCES s_h_eenheid_ssm(id_h_eenheid),
+    id_h_prijscomponent INTEGER NOT NULL REFERENCES s_h_prijscomponent_ssm(id_h_prijscomponent)
+);
+
+CREATE TABLE s_l_prijscomponent_eenheid_ssm (
+    id_l INTEGER PRIMARY KEY REFERENCES l_prijscomponent_eenheid(id_l),
+    dv_start_dts DATE NOT NULL,
+    dv_end_dts DATE NOT NULL
+);
+
+INSERT INTO tijd (tijdkey, begindatum, einddatum) VALUES
+('T1', '2023-01-01', '2023-01-31'),
+('T2', '2023-02-01', '2023-02-28');
+
+INSERT INTO s_h_eenheid_ssm (id_h_eenheid, id_s, dv_start_dts, dv_end_dts, inBezitbegindatum, inBeziteinddatum, bezitSoort, bezitDetailsoort, inExploitatiedatum, uitExploitatiedatum) VALUES
+(101, 1, '2022-12-01', '2023-03-01', '2022-12-15', '2023-02-15', 'EIG', NULL, '2022-12-20', '2023-02-20'),
+(102, 2, '2023-01-15', '2023-04-15', '2023-01-20', NULL, 'BEH', 'BEC', '2023-01-25', NULL);
+
+INSERT INTO s_h_prijscomponent_ssm (id_h_prijscomponent, bedrag, dv_start_dts, dv_end_dts, soort, begindatum, einddatum) VALUES
+(201, 100.50, '2022-12-01', '2023-03-01', 'NET', '2022-12-10', '2023-02-20'),
+(202, 200.75, '2023-01-01', '2023-04-01', 'GROSS', '2023-01-05', NULL);
+
+INSERT INTO l_prijscomponent_eenheid (id_l, id_h_eenheid, id_h_prijscomponent) VALUES
+(301, 101, 201),
+(302, 102, 201),
+(303, 101, 202);
+
+INSERT INTO s_l_prijscomponent_eenheid_ssm (id_l, dv_start_dts, dv_end_dts) VALUES
+(301, '2022-12-20', '2023-02-10'),
+(302, '2023-01-10', '2023-03-10'),
+(303, '2023-01-05', '2023-02-05');
+
+explain (analyze, costs, verbose, buffers, timing, summary, format xml)
+select
+coalesce(tijd.tijdkey,'Unknown') as calender_id
+,   coalesce(eenheid_pe.id_s,-1) as eenheid_id
+,   sum(prijscomponent_pe.bedrag)::numeric(23,2) as kg00225
+from tijd
+cross join s_h_eenheid_ssm eenheid_pe
+inner join l_prijscomponent_eenheid l_prijscomponent_eenheid_ps
+on eenheid_pe.id_h_eenheid = l_prijscomponent_eenheid_ps.id_h_eenheid
+inner join s_l_prijscomponent_eenheid_ssm
+s_l_prijscomponent_eenheid_ssm_ps
+on l_prijscomponent_eenheid_ps.id_l =
+s_l_prijscomponent_eenheid_ssm_ps.id_l
+and s_l_prijscomponent_eenheid_ssm_ps.dv_start_dts <= tijd.begindatum
+and s_l_prijscomponent_eenheid_ssm_ps.dv_end_dts > tijd.begindatum
+inner join s_h_prijscomponent_ssm prijscomponent_ps
+on l_prijscomponent_eenheid_ps.id_h_prijscomponent =
+prijscomponent_ps.id_h_prijscomponent
+inner join s_h_eenheid_ssm eenheid_ps
+on eenheid_pe.id_h_eenheid = eenheid_ps.id_h_eenheid
+inner join l_prijscomponent_eenheid l_prijscomponent_eenheid_pe
+on eenheid_pe.id_h_eenheid = l_prijscomponent_eenheid_pe.id_h_eenheid
+inner join s_l_prijscomponent_eenheid_ssm
+s_l_prijscomponent_eenheid_ssm_pe
+on l_prijscomponent_eenheid_pe.id_l =
+s_l_prijscomponent_eenheid_ssm_pe.id_l
+and s_l_prijscomponent_eenheid_ssm_pe.dv_start_dts <= tijd.einddatum
+and s_l_prijscomponent_eenheid_ssm_pe.dv_end_dts > tijd.einddatum
+inner join s_h_prijscomponent_ssm prijscomponent_pe
+on l_prijscomponent_eenheid_pe.id_h_prijscomponent =
+prijscomponent_pe.id_h_prijscomponent
+where eenheid_pe.dv_start_dts <= tijd.einddatum
+and eenheid_pe.dv_end_dts > tijd.einddatum
+and prijscomponent_ps.dv_start_dts <= tijd.einddatum
+and prijscomponent_ps.dv_end_dts > tijd.einddatum
+and eenheid_ps.dv_start_dts <= tijd.einddatum
+and eenheid_ps.dv_end_dts > tijd.einddatum
+and prijscomponent_pe.dv_start_dts <= tijd.einddatum
+and prijscomponent_pe.dv_end_dts > tijd.einddatum
+and ((prijscomponent_pe.soort = 'NET')
+and (prijscomponent_ps.begindatum <= Tijd.begindatum and
+(prijscomponent_ps.einddatum is null or prijscomponent_ps.einddatum >=
+Tijd.begindatum))
+and (eenheid_ps.inBezitbegindatum <= Tijd.einddatum and
+(eenheid_ps.inBeziteinddatum is null or eenheid_ps.inBeziteinddatum >=
+Tijd.einddatum)
+and (eenheid_ps.bezitSoort = 'EIG' or (eenheid_ps.bezitSoort = 'BEH' and
+eenheid_ps.bezitDetailsoort = 'BEC')))
+and (eenheid_pe.inExploitatiedatum <= Tijd.einddatum and
+(eenheid_pe.uitExploitatiedatum is null or eenheid_pe.uitExploitatiedatum >=
+Tijd.begindatum))
+)
+group by
+coalesce(tijd.tijdkey,'Unknown')
+, coalesce(eenheid_pe.id_s,-1)
+;

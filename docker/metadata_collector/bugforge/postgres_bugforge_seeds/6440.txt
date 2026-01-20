@@ -1,0 +1,19 @@
+create table results (id serial not null primary key, person integer, discipline integer, result integer);
+
+WITH RankedResults AS (
+    SELECT
+        person,
+        result,
+        ROW_NUMBER() OVER (PARTITION BY person, discipline ORDER BY result DESC) as rn
+    FROM
+        results
+)
+SELECT
+    person,
+    SUM(result)
+FROM
+    RankedResults
+WHERE
+    rn = 1
+GROUP BY
+    person;

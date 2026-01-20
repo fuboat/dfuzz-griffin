@@ -1,0 +1,29 @@
+CREATE SCHEMA llrp_command;
+
+CREATE LANGUAGE plperlu;
+
+CREATE OR REPLACE FUNCTION llrp_command.llrpenc_bytea(xml)
+RETURNS bytea AS
+$BODY$
+use strict;
+use RFID::LLRP::Builder qw(encode_message);
+my $llrp_xml = shift;
+my $llrp_bin = encode_message($llrp_xml);
+my $tmp = "";
+for(my $i = 0; $i < length($llrp_bin); $i = $i + 1)
+{
+my $val = substr($llrp_bin, $i, 1);
+$tmp = $tmp . sprintf("\\%03o",ord($val));
+}
+$llrp_bin = $tmp;
+return $llrp_bin;
+$BODY$
+LANGUAGE plperlu IMMUTABLE STRICT
+COST 100;
+
+ALTER FUNCTION llrp_command.llrpenc_bytea(xml)
+OWNER TO "LLRP";
+
+COMMENT ON FUNCTION llrp_command.llrpenc_bytea(xml) IS 'Encode a xml LLRP message in LLRP binary format and escape it into bytea';
+
+SELECT llrp_command.llrpenc_bytea('<llrp:SET_READER_CONFIG xmlns:llrp="http://www.llrp.org/ltk/schema/core/encoding/xml/1.0" Version="1" MessageID="2"><llrp:ResetToFactoryDefault>0</llrp:ResetToFactoryDefault><llrp:KeepaliveSpec><llrp:KeepaliveTriggerType>Periodic</llrp:KeepaliveTriggerType><llrp:PeriodicTriggerValue>30000</llrp:PeriodicTriggerValue></llrp:KeepaliveSpec></llrp:SET_READER_CONFIG>');

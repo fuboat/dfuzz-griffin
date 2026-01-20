@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS test CASCADE;
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+select octet_length(string_agg(gen_random_bytes(1024), null::bytea)::bytea) from generate_series(1,500 * 1024);
+create table test (tablespace_id numeric, b bytea);
+create table test_1() inherits (test);
+insert into test_1(tablespace_id, b) select 1, string_agg(gen_random_bytes(1024), null::bytea)::bytea b from generate_series(1,500 * 1024);
+create or replace function trg_fnc_test() returns trigger as $$ begin execute 'insert into test_' || new.tablespace_id || '(tablespace_id, b) values($1, $2)' using new.tablespace_id, new.b; return null; end;$$ language plpgsql;
+create trigger trg_test_before_insert before insert on test for each row execute procedure trg_fnc_test();
+insert into test(tablespace_id, b) select 1, string_agg(gen_random_bytes(1024), null::bytea)::bytea b from generate_series(1,500 * 1024);

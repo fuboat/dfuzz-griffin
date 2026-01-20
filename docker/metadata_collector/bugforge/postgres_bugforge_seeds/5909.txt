@@ -1,0 +1,15 @@
+CREATE ROLE t WITH LOGIN;
+CREATE TABLE public.temp_bug_table (
+    id int DEFAULT 1,
+    val text DEFAULT 'a'
+);
+SET ROLE t;
+SELECT pg_get_expr(adbin, NULL)
+FROM pg_catalog.pg_attrdef
+WHERE adrelid = 'public.temp_bug_table'::regclass AND adnum = (
+    SELECT attnum FROM pg_catalog.pg_attribute
+    WHERE attrelid = 'public.temp_bug_table'::regclass AND attname = 'val'
+);
+RESET ROLE;
+DROP TABLE public.temp_bug_table;
+DROP ROLE t;

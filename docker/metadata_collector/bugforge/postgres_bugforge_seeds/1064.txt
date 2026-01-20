@@ -1,0 +1,11 @@
+CREATE OR REPLACE FUNCTION public.test_temp()
+RETURNS int4 AS $$
+BEGIN
+  EXECUTE 'CREATE TEMPORARY TABLE itable(id int4, name varchar(100))';
+  INSERT INTO itable VALUES(1, 'test');
+  EXECUTE 'DROP TABLE itable';
+  RETURN 0;
+END;
+$$ LANGUAGE plpgsql VOLATILE;
+SELECT public.test_temp();
+SELECT public.test_temp();

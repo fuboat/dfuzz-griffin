@@ -1,0 +1,5 @@
+CREATE SCHEMA avm;
+CREATE SEQUENCE avm.avm_history_part_est_id_seq1;
+CREATE TABLE IF NOT EXISTS avm.avm_history_part (model_type character varying(4) COLLATE pg_catalog."default", model_id integer, est_date date NOT NULL, address_id integer, est integer, conf numeric(8,4), comps_used bigint, last smallint DEFAULT 0, est_id integer NOT NULL DEFAULT nextval('avm.avm_history_part_est_id_seq1'::regclass), est_smoothed integer, dipid character varying(20) COLLATE pg_catalog."default", fsd numeric(4,1)) PARTITION BY RANGE (est_date);
+CREATE TABLE avm.avm_history_201704 PARTITION OF avm.avm_history_part FOR VALUES FROM ('2017-04-01') TO ('2017-05-01');
+INSERT INTO avm.avm_history_part (model_type, model_id, est_date, address_id, est, conf, comps_used, last, est_smoothed, dipid, fsd) VALUES ('A', 11, '2017-04-30', 46846, 1270000, 0.2647, 7, 0, 1246000, 'NZ82047105', 39.9);

@@ -1,0 +1,17 @@
+CREATE SCHEMA IF NOT EXISTS blog;
+
+CREATE TABLE blog.blogs (
+    id_blog INT,
+    blog_url TEXT
+);
+
+INSERT INTO blog.blogs (id_blog, blog_url) VALUES (26, 'orders');
+INSERT INTO blog.blogs (id_blog, blog_url) VALUES (26, 'orders');
+INSERT INTO blog.blogs (id_blog, blog_url) VALUES (25, 'some_other_blog');
+INSERT INTO blog.blogs (id_blog, blog_url) VALUES (27, 'another_blog');
+
+SELECT * FROM blog.blogs WHERE id_blog = 26;
+SELECT * FROM blog.blogs WHERE blog_url = 'orders';
+EXPLAIN ANALYZE SELECT * FROM blog.blogs WHERE id_blog = 26;
+DELETE FROM blog.blogs WHERE blog_url = 'orders';
+INSERT INTO blog.blogs (id_blog, blog_url) VALUES (26, 'orders');

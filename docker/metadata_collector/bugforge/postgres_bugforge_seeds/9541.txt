@@ -1,0 +1,4 @@
+CREATE SCHEMA test;
+SET search_path='test,pg_catalog,"$user",public';
+CREATE FUNCTION test.LTRIM(CHAR,text) RETURNS text AS 'ltrim' LANGUAGE internal STRICT;
+SELECT '|' || TRIM(LEADING 'a' FROM 'abcd'::char(7)) || '|';

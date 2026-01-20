@@ -1,0 +1,10 @@
+create table tprep ( cola character(3) );
+insert into tprep values('aaa');
+BEGIN;
+PREPARE stmtopen_select (character(3)) AS SELECT cola FROM tprep WHERE cola = $1;
+DECLARE C1 CURSOR FOR SELECT cola FROM tprep WHERE cola = 'aaa';
+FETCH C1;
+CLOSE C1;
+COMMIT;
+DEALLOCATE stmtopen_select;
+DROP TABLE tprep;

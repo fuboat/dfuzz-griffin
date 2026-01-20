@@ -1,0 +1,57 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE TABLE public.profiles (
+    user_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    is_private BOOLEAN NOT NULL
+);
+INSERT INTO public.profiles (is_private) VALUES (TRUE), (FALSE);
+CREATE OR REPLACE FUNCTION public.is_user_private_direct(_user_id UUID)
+RETURNS BOOLEAN AS $$
+BEGIN
+    RETURN (
+        SELECT is_private
+        FROM public.profiles
+        WHERE user_id = _user_id
+    );
+END;
+$$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION public.is_user_private_workaround(_user_id UUID)
+RETURNS BOOLEAN AS $$
+DECLARE
+    v_is_private BOOLEAN;
+BEGIN
+    SELECT is_private
+    INTO v_is_private
+    FROM public.profiles
+    WHERE user_id = _user_id;
+    RETURN v_is_private;
+END;
+$$ LANGUAGE plpgsql;
+DO $$
+DECLARE
+    _test_user_id UUID;
+    _is_private_value BOOLEAN;
+    _result_in BOOLEAN;
+BEGIN
+    SELECT user_id, is_private INTO _test_user_id, _is_private_value FROM public.profiles WHERE is_private = TRUE LIMIT 1;
+    RAISE NOTICE 'Testing with _test_user_id: % (is_private: %)', _test_user_id, _is_private_value;
+    SELECT FALSE IN (
+        SELECT p.is_private
+        FROM public.profiles AS p
+        WHERE p.user_id = _test_user_id
+    ) INTO _result_in;
+    RAISE NOTICE 'Result for FALSE IN (subquery for TRUE is_private): %', _result_in;
+    SELECT user_id, is_private INTO _test_user_id, _is_private_value FROM public.profiles WHERE is_private = FALSE LIMIT 1;
+    RAISE NOTICE 'Testing with _test_user_id: % (is_private: %)', _test_user_id, _is_private_value;
+    SELECT FALSE IN (
+        SELECT p.is_private
+        FROM public.profiles AS p
+        WHERE p.user_id = _test_user_id
+    ) INTO _result_in;
+    RAISE NOTICE 'Result for FALSE IN (subquery for FALSE is_private): %', _result_in;
+END $$;
+SELECT
+    p.user_id,
+    p.is_private AS actual_private_status,
+    public.is_user_private_direct(p.user_id) AS direct_func_result,
+    public.is_user_private_workaround(p.user_id) AS workaround_func_result
+FROM public.profiles p;

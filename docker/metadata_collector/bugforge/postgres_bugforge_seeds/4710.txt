@@ -1,0 +1,9 @@
+CREATE TABLE test (id BIGINT);
+CREATE OR REPLACE FUNCTION test(in_row test) RETURNS bigint AS $$
+DECLARE
+    new_id bigint;
+BEGIN
+    INSERT INTO test (SELECT $1.*) RETURNING id INTO new_id;
+    RETURN new_id;
+END;
+$$ LANGUAGE 'plpgsql';

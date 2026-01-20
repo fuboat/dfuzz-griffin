@@ -1,0 +1,10 @@
+CREATE TABLE "Test_Table" (id INT);
+SHOW TIMEZONE;
+SELECT CURRENT_TIMESTAMP AS current_timestamp_with_tz, CAST(CURRENT_TIMESTAMP as text) AS current_timestamp_text, EXTRACT(HOUR FROM CURRENT_TIMESTAMP) AS hour_from_current_timestamp FROM "Test_Table";
+SET TIMEZONE TO 'UTC+2';
+SHOW TIMEZONE;
+SELECT CURRENT_TIMESTAMP AS current_timestamp_with_tz_plus2, CAST(CURRENT_TIMESTAMP as text) AS current_timestamp_text_plus2, EXTRACT(HOUR FROM CURRENT_TIMESTAMP) AS hour_from_current_timestamp_plus2 FROM "Test_Table";
+SET TIMEZONE TO 'UTC-2';
+SHOW TIMEZONE;
+SELECT CURRENT_TIMESTAMP AS current_timestamp_with_tz_minus2, CAST(CURRENT_TIMESTAMP as text) AS current_timestamp_text_minus2, EXTRACT(HOUR FROM CURRENT_TIMESTAMP) AS hour_from_current_timestamp_minus2 FROM "Test_Table";
+DROP TABLE "Test_Table";

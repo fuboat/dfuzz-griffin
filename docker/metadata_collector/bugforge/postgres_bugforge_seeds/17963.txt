@@ -1,0 +1,14 @@
+WITH RECURSIVE run(end_flag, tag) AS (
+SELECT true, 'non-rec-term'
+UNION ALL
+SELECT result.* FROM run,
+LATERAL (
+SELECT true, 'rec-term-branch-A' WHERE run.tag='non-rec-term'
+UNION ALL
+SELECT true, 'rec-term-branch-B' WHERE run.tag='rec-term-branch-A'
+UNION ALL
+SELECT false, 'rec-term-branch-C' WHERE run.tag='rec-term-branch-B'
+) AS result
+WHERE run.end_flag
+)
+SELECT * FROM run;

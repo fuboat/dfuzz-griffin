@@ -1,0 +1,4 @@
+create function multirange_test(a anycompatiblemultirange) returns anycompatible as 'select lower($1);' language sql;
+SELECT multirange_test(null::int4multirange);
+create function range_test(a anycompatiblerange) returns anycompatible as 'select lower($1);' language sql;
+SELECT range_test(null::int4range);

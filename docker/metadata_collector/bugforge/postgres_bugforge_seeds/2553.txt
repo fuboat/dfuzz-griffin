@@ -1,0 +1,3 @@
+create table information_asset_categories(ID integer not null, internal boolean not null, constraint information_asset_categories_PK primary key(ID));
+create table information_assets(ID integer not null, name varchar not null, category_ID integer, constraint information_assets_PK primary key(ID), constraint information_assets_categories_FK foreign key(category_ID) references information_asset_categories(ID));
+select ia.name, iac.internal from information_assets as ia left outer join information_asset_categories as iac on(ia.category_id = iac.id) and ia.id = 21;

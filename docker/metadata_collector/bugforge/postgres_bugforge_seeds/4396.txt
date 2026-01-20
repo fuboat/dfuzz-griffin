@@ -1,0 +1,12 @@
+CREATE TABLE releases (id SERIAL PRIMARY KEY, name TEXT);
+CREATE TABLE features (id SERIAL PRIMARY KEY, release_id INT REFERENCES releases(id) ON DELETE CASCADE, name TEXT);
+CREATE TABLE testcases (id SERIAL PRIMARY KEY, feature_id INT REFERENCES features(id) ON DELETE CASCADE, name TEXT);
+CREATE TABLE executions (id SERIAL PRIMARY KEY, testcase_id INT REFERENCES testcases(id) ON DELETE CASCADE, reporter TEXT, complete_units INT, failed_units INT, blocked_units INT, attempted_units INT, created TIMESTAMP DEFAULT NOW(), updated TIMESTAMP DEFAULT NOW(), remote_rpt TEXT, remote_addr TEXT, reported TIMESTAMP);
+CREATE TABLE execution_history (id SERIAL PRIMARY KEY, execution_id INT REFERENCES executions(id), reporter TEXT, complete_units INT, failed_units INT, blocked_units INT, attempted_units INT, created TIMESTAMP, remote_rpt TEXT, remote_addr TEXT, reported TIMESTAMP);
+CREATE OR REPLACE FUNCTION execution_history_func() RETURNS trigger AS $$ BEGIN IF (TG_OP = 'UPDATE') THEN INSERT INTO execution_history (execution_id, reporter, complete_units, failed_units, blocked_units, attempted_units, created, remote_rpt, remote_addr, reported) VALUES (OLD.id, OLD.reporter, OLD.complete_units, OLD.failed_units, OLD.blocked_units, OLD.attempted_units, OLD.updated, OLD.remote_rpt, OLD.remote_addr, OLD.reported); END IF; RETURN NEW; END; $$ LANGUAGE plpgsql VOLATILE COST 100;
+CREATE TRIGGER trg_execution_history AFTER UPDATE ON executions FOR EACH ROW EXECUTE FUNCTION execution_history_func();
+INSERT INTO releases (name) VALUES ('Release_A');
+INSERT INTO features (release_id, name) VALUES (1, 'Feature_X');
+INSERT INTO testcases (feature_id, name) VALUES (1, 'Testcase_Y');
+INSERT INTO executions (testcase_id, reporter, complete_units, failed_units, blocked_units, attempted_units, remote_rpt, remote_addr, reported) VALUES (1, 'User1', 10, 0, 0, 10, 'rpt1', '127.0.0.1', NOW());
+DELETE FROM releases WHERE id = 1;

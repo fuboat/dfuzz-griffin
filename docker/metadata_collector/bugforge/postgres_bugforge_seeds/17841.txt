@@ -1,0 +1,4 @@
+CREATE TABLE mytable (col1 text, col2 int, col3 text);
+INSERT INTO mytable VALUES ('faasdfagdf', 1234, NULL);
+COPY (SELECT col1, col2, col3, CURRENT_DATE as partitiondate FROM mytable) TO STDOUT WITH (DELIMITER '|', QUOTE '"', FORCE_QUOTE *, FORMAT CSV, HEADER);
+DROP TABLE mytable;

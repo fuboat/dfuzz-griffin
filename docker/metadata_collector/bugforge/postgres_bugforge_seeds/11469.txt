@@ -1,0 +1,25 @@
+CREATE EXTENSION IF NOT EXISTS plpython3u;
+
+CREATE OR REPLACE FUNCTION recur_test(a int) RETURNS VOID AS $$
+if a:
+    plpy.execute("select recur_test({0})".format(a-1))
+$$ LANGUAGE PLPYTHON3U;
+
+CREATE OR REPLACE FUNCTION test() RETURNS TEXT AS $$
+import sys
+return 'test'
+$$ LANGUAGE PLPYTHON3U;
+
+CREATE OR REPLACE FUNCTION test2() RETURNS TEXT AS $$
+g =  str(globals())
+import sys
+return 'test'
+$$ LANGUAGE PLPYTHON3U;
+
+SELECT test();
+SELECT test2();
+SELECT recur_test(2);
+SELECT test();
+SELECT test();
+SELECT recur_test(2);
+SELECT test2();

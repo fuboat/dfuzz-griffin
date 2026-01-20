@@ -1,0 +1,41 @@
+SET search_path = public;
+
+DROP FUNCTION IF EXISTS sp_test_buggy();
+
+CREATE OR REPLACE FUNCTION sp_test_buggy (  )
+RETURNS INTEGER AS'
+DECLARE
+my_value        integer;
+BEGIN
+CREATE TEMP TABLE my_unique_temp_buggy_table ( a integer );
+select a INTO my_value from my_unique_temp_buggy_table limit 1;
+drop table my_unique_temp_buggy_table;
+return 0;
+END;
+' LANGUAGE 'plpgsql';
+
+BEGIN;
+SELECT sp_test_buggy();
+SELECT sp_test_buggy();
+ROLLBACK;
+
+DROP FUNCTION IF EXISTS sp_test_fixed();
+
+CREATE OR REPLACE FUNCTION sp_test_fixed (  )
+RETURNS INTEGER AS'
+DECLARE
+my_value        integer;
+BEGIN
+CREATE TEMP TABLE IF NOT EXISTS my_unique_temp_fixed_table ( a integer ) ON COMMIT DELETE ROWS;
+select a INTO my_value from my_unique_temp_fixed_table limit 1;
+return 0;
+END;
+' LANGUAGE 'plpgsql' VOLATILE;
+
+BEGIN;
+SELECT sp_test_fixed();
+SELECT sp_test_fixed();
+ROLLBACK;
+
+DROP FUNCTION IF EXISTS sp_test_buggy();
+DROP FUNCTION IF EXISTS sp_test_fixed();

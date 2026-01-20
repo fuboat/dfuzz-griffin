@@ -1,0 +1,29 @@
+DROP TABLE IF EXISTS phpbb_users;
+DROP TABLE IF EXISTS phpbb_topics;
+DROP TABLE IF EXISTS phpbb_forums_watch;
+DROP TABLE IF EXISTS phpbb_topics_watch;
+CREATE TABLE phpbb_users (user_id int, user_name text);
+CREATE TABLE phpbb_topics (topic_id int, user_id int, forum_id int, topic_title text);
+CREATE TABLE phpbb_forums_watch (forum_id int, user_id int);
+CREATE TABLE phpbb_topics_watch (topic_id int, user_id int);
+INSERT INTO phpbb_users (user_id, user_name) VALUES (1, 'alexis');
+INSERT INTO phpbb_users (user_id, user_name) VALUES (2, 'john');
+INSERT INTO phpbb_topics (topic_id, user_id, forum_id, topic_title) VALUES (1, 1, 1, 'Misc');
+INSERT INTO phpbb_forums_watch (forum_id, user_id) VALUES (1, 1);
+SELECT 'The next SELECT finds 1 row. Perfect!' AS message;
+SELECT u.user_id, u.user_name, t.topic_title FROM phpbb_users u, phpbb_forums_watch fw, phpbb_topics t WHERE t.topic_id = 1 AND fw.forum_id = t.forum_id AND fw.user_id = u.user_id;
+SELECT 'The next SELECT finds 1 row. It now finds the same row as the previous SELECT!' AS message;
+SELECT u.user_id, u.user_name, t.topic_title
+FROM phpbb_users u
+JOIN phpbb_forums_watch fw ON fw.user_id = u.user_id
+JOIN phpbb_topics t ON fw.forum_id = t.forum_id
+LEFT JOIN phpbb_topics_watch tw ON tw.user_id = u.user_id AND tw.topic_id = t.topic_id
+WHERE t.topic_id = 1;
+INSERT INTO phpbb_topics_watch (topic_id, user_id) VALUES (0, 0);
+SELECT 'Make the phpbb_topics_watch table ''non-empty'' and it still works' AS message;
+SELECT u.user_id, u.user_name, t.topic_title
+FROM phpbb_users u
+JOIN phpbb_forums_watch fw ON fw.user_id = u.user_id
+JOIN phpbb_topics t ON fw.forum_id = t.forum_id
+LEFT JOIN phpbb_topics_watch tw ON tw.user_id = u.user_id AND tw.topic_id = t.topic_id
+WHERE t.topic_id = 1;

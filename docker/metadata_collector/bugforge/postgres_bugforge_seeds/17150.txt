@@ -1,0 +1,3 @@
+CREATE TABLE v0 ( v1 INT );
+CREATE VIEW v2 AS SELECT * FROM v0 WHERE v1 = 0;
+SELECT SUM(result) FROM ( SELECT ALL( true )::INT as result FROM v2 ORDER BY ( SELECT COUNT ( v1 ) ) ) as res;

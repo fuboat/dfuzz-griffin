@@ -1,0 +1,11 @@
+CREATE EXTENSION IF NOT EXISTS unaccent;
+CREATE TABLE IF NOT EXISTS public.test (entry text COLLATE pg_catalog."default" NOT NULL, CONSTRAINT test_pkey PRIMARY KEY (entry));
+INSERT INTO public.test (entry) VALUES ('ἀνήρ');
+INSERT INTO public.test (entry) VALUES ('πέντε');
+INSERT INTO public.test (entry) VALUES ('γίγας');
+INSERT INTO public.test (entry) VALUES ('γράφω');
+INSERT INTO public.test (entry) VALUES ('δύο');
+INSERT INTO public.test (entry) VALUES ('ἐγώ');
+INSERT INTO public.test (entry) VALUES ('θεός');
+CREATE OR REPLACE VIEW public.test_view AS SELECT test.entry, COALESCE(array_to_string(ts_lexize('unaccent'::regdictionary, replace(test.entry, 'ς'::text, 'σ'::text)), ''::text), replace(test.entry, 'ς'::text, 'σ'::text)) AS search_entry FROM test ORDER BY test.entry;
+SELECT entry, search_entry FROM public.test_view;

@@ -1,0 +1,25 @@
+CREATE SCHEMA core;
+
+CREATE TABLE core.accounts (
+    account_id INT PRIMARY KEY,
+    name TEXT
+);
+
+CREATE TABLE core.related_data (
+    data_id SERIAL PRIMARY KEY,
+    account_id INT REFERENCES core.accounts(account_id) ON DELETE CASCADE,
+    description TEXT
+);
+
+CREATE OR REPLACE FUNCTION core."removeAccount"(p_account_id INT)
+RETURNS VOID AS $$
+BEGIN
+    DELETE FROM core.accounts WHERE account_id = p_account_id;
+END;
+$$ LANGUAGE plpgsql;
+
+INSERT INTO core.accounts (account_id, name) VALUES (5130175, 'Vulnerable Account');
+INSERT INTO core.related_data (account_id, description) VALUES (5130175, 'Data related to vulnerable account');
+INSERT INTO core.related_data (account_id, description) VALUES (5130175, 'More data for vulnerable account');
+
+SELECT * FROM core."removeAccount"(5130175);

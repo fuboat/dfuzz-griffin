@@ -1,0 +1,32 @@
+DROP TABLE IF EXISTS table1;
+DROP TABLE IF EXISTS table2;
+
+CREATE TABLE table1 (
+    foo INT,
+    bar INT,
+    utc TIMESTAMP,
+    fk_id INT
+);
+
+CREATE TABLE table2 (
+    foo INT,
+    bar INT,
+    utc TIMESTAMP,
+    fk_id INT
+);
+
+INSERT INTO table1 (foo, bar, utc, fk_id) VALUES
+(1, 10, '2022-10-17 00:00:00', 637),
+(1, 20, '2022-10-17 01:00:00', 637),
+(2, 10, '2022-10-17 00:00:00', 637),
+(2, 10, '2022-10-17 02:00:00', 637),
+(3, 30, '2022-10-17 03:00:00', 637);
+
+INSERT INTO table2 (foo, bar, utc, fk_id) VALUES
+(1, 10, '2022-10-17 00:00:00', 637),
+(2, 10, '2022-10-17 02:00:00', 637),
+(4, 40, '2022-10-17 04:00:00', 637),
+(5, 50, '2022-10-17 05:00:00', 637);
+
+SELECT foo, bar FROM table1 WHERE fk_id = 637 AND utc > '2022-10-16' UNION SELECT foo, bar FROM table2 WHERE fk_id = 637 AND utc > '2022-10-16';
+SELECT foo, bar, utc FROM table1 WHERE fk_id = 637 AND utc > '2022-10-16' UNION SELECT foo, bar, utc FROM table2 WHERE fk_id = 637 AND utc > '2022-10-16';

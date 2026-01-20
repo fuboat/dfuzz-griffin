@@ -1,0 +1,5 @@
+CREATE TABLE teste (id INT, name TEXT, ts TIMESTAMP);
+INSERT INTO teste VALUES (1, 'TESTE', '1913-01-01 00:00:00'::timestamp);
+SELECT * FROM teste;
+DROP TABLE teste;
+PREPARE my_stmt (timestamp) AS SELECT date_trunc('day', $1);

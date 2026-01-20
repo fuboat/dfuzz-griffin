@@ -1,0 +1,6 @@
+CREATE TABLE tbl AS SELECT 9223372036854 * interval '1 second' col;
+SELECT * FROM tbl;
+SELECT count(*) FROM tbl;
+SELECT col - 9223372036854 * interval '1 second' FROM tbl;
+SELECT col FROM tbl WHERE col < interval '100000 year';
+SELECT version();

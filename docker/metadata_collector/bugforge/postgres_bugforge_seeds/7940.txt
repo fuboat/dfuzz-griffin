@@ -1,0 +1,31 @@
+DROP TABLE IF EXISTS smsserver_out;
+CREATE TABLE smsserver_out (
+    id serial NOT NULL,
+    type varchar(1) NOT NULL,
+    recipient varchar(16) NOT NULL,
+    text text NOT NULL,
+    wap_url text NOT NULL,
+    wap_expiry_date varchar(50),
+    wap_signal varchar(1),
+    create_date varchar(50) NOT NULL,
+    originator varchar(16) NOT NULL,
+    encoding varchar(1) NOT NULL,
+    status_report integer NOT NULL,
+    flash_sms integer NOT NULL,
+    src_port integer NOT NULL,
+    dst_port integer NOT NULL,
+    sent_date varchar(50),
+    ref_no varchar(64),
+    priority integer NOT NULL,
+    status varchar(1) NOT NULL,
+    errors integer NOT NULL,
+    gateway_id varchar(64) NOT NULL,
+    PRIMARY KEY (id)
+);
+INSERT INTO smsserver_out(id,type,recipient,text,wap_url,wap_expiry_date,wap_signal,create_date,originator,encoding,status_report,flash_sms,src_port,dst_port,sent_date,ref_no,priority,status,errors,gateway_id)
+VALUES (1, 'T', '1234567890123456', 'Test Message 1', 'http://example.com/1', NULL, NULL, '2023-01-01 10:00:00', 'App1', 'G', 0, 0, 0, 0, NULL, NULL, 5, 'P', 0, 'GW001'),
+       (2, 'U', '9876543210987654', 'Test Message 2', 'http://example.com/2', NULL, NULL, '2023-01-01 10:05:00', 'App2', 'E', 1, 1, 10, 20, NULL, NULL, 3, 'S', 0, 'GW002'),
+       (3, 'V', '1122334455667788', 'Test Message 3', 'http://example.com/3', NULL, NULL, '2023-01-01 10:10:00', 'App3', 'H', 0, 1, 30, 40, NULL, NULL, 1, 'F', 1, 'GW003');
+SELECT setval('smsserver_out_id_seq', (SELECT MAX(id) FROM smsserver_out));
+INSERT INTO smsserver_out(type,recipient,text,wap_url,create_date,originator,encoding,status_report,flash_sms,src_port,dst_port,priority,status,errors,gateway_id)
+VALUES ('X', '0000000000000000', 'New Message', 'http://example.com/new', '2023-01-01 11:00:00', 'AppNew', 'K', 0, 0, 0, 0, 0, 'N', 0, 'GWNew');

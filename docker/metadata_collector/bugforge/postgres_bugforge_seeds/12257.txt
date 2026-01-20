@@ -1,0 +1,78 @@
+DROP FUNCTION IF EXISTS pds_vehicle(bigint, character varying);
+DROP FOREIGN TABLE IF EXISTS pds_pojazd;
+DROP TABLE IF EXISTS pds_pojazd_local;
+DROP USER MAPPING IF EXISTS FOR CURRENT_USER SERVER pds_fdw_server;
+DROP SERVER IF EXISTS pds_fdw_server;
+
+CREATE EXTENSION IF NOT EXISTS postgres_fdw;
+
+CREATE SERVER pds_fdw_server FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'localhost', port '5432', dbname 'postgres');
+
+CREATE USER MAPPING FOR CURRENT_USER SERVER pds_fdw_server OPTIONS (user 'postgres');
+
+CREATE TABLE pds_pojazd_local
+(
+    pm bigint NOT NULL,
+    dv bigint NOT NULL,
+    av bigint NOT NULL,
+    pr bigint NOT NULL,
+    op character varying(30) NOT NULL,
+    wr timestamp without time zone NOT NULL,
+    vf timestamp without time zone NOT NULL,
+    vt timestamp without time zone NOT NULL,
+    st_numer character varying(2000),
+    st_rodzaj character varying(2000),
+    st_marka character varying(2000),
+    st_ubezp character varying(2000),
+    fk_kierpm bigint,
+    st_wynik character varying(2000)
+);
+
+INSERT INTO pds_pojazd_local (pm, dv, av, pr, op, wr, vf, vt, st_numer, st_rodzaj, st_marka, st_ubezp, fk_kierpm, st_wynik)
+VALUES
+(1015627, 1, 1, 1, 'OP1', '2023-01-01 00:00:00', '2023-01-01 00:00:00', '2024-01-01 00:00:00', 'RZ8193A', 'Rodzaj1', 'Marka1', 'Ubezp1', 100, 'Wynik1'),
+(1015628, 2, 2, 2, 'OP2', '2023-01-01 00:00:00', '2023-01-01 00:00:00', '2024-01-01 00:00:00', 'RZ8193B', 'Rodzaj2', 'Marka2', 'Ubezp2', 200, 'Wynik2');
+
+CREATE FOREIGN TABLE pds_pojazd
+(
+    pm bigint NOT NULL,
+    dv bigint NOT NULL,
+    av bigint NOT NULL,
+    pr bigint NOT NULL,
+    op character varying(30) NOT NULL,
+    wr timestamp without time zone NOT NULL,
+    vf timestamp without time zone NOT NULL,
+    vt timestamp without time zone NOT NULL,
+    st_numer character varying(2000),
+    st_rodzaj character varying(2000),
+    st_marka character varying(2000),
+    st_ubezp character varying(2000),
+    fk_kierpm bigint,
+    st_wynik character varying(2000)
+)
+SERVER pds_fdw_server
+OPTIONS (schema 'public', table_name 'pds_pojazd_local');
+
+ALTER FOREIGN TABLE pds_pojazd OWNER TO CURRENT_USER;
+
+CREATE OR REPLACE FUNCTION pds_vehicle(vehicle_pm bigint, vehicle_number character varying)
+RETURNS integer AS
+$BODY$
+DECLARE
+    v_pm bigint;
+BEGIN
+    SELECT pm INTO v_pm FROM pds_pojazd WHERE st_numer = vehicle_number AND pm = vehicle_pm LIMIT 1;
+    RETURN v_pm;
+END
+$BODY$
+LANGUAGE plpgsql VOLATILE
+COST 100;
+
+ALTER FUNCTION pds_vehicle(bigint, character varying) OWNER TO CURRENT_USER;
+
+SELECT pds_vehicle(1015627, 'RZ8193A');
+SELECT pds_vehicle(1015627, 'RZ8193A');
+SELECT pds_vehicle(1015627, 'RZ8193A');
+SELECT pds_vehicle(1015627, 'RZ8193A');
+SELECT pds_vehicle(1015627, 'RZ8193A');
+SELECT pds_vehicle(1015627, 'RZ8193A');

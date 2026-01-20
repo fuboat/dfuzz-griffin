@@ -1,0 +1,9 @@
+CREATE TABLE t (a INT, b INT, c INT, d INT);
+INSERT INTO t (a, b, c, d) VALUES (1, 10, 100, 1);
+INSERT INTO t (a, b, c, d) VALUES (2, 20, 200, 1);
+INSERT INTO t (a, b, c, d) VALUES (3, 10, 100, 2);
+INSERT INTO t (a, b, c, d) VALUES (4, 30, 300, 2);
+INSERT INTO t (a, b, c, d) VALUES (5, 20, 200, 1);
+INSERT INTO t (a, b, c, d) VALUES (6, 10, 100, 2);
+SELECT a, b, c FROM t WHERE d = 1 UNION DISTINCT SELECT a, b, c FROM t WHERE d = 2 ORDER BY b, c;
+SELECT b, c, a FROM t WHERE d = 1 UNION DISTINCT SELECT b, c, a FROM t WHERE d = 2 ORDER BY b, c;

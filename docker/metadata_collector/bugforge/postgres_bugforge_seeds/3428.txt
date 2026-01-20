@@ -1,0 +1,16 @@
+CREATE EXTENSION plperl;
+
+create table bug_demo_table ( xx char(2) );
+insert into bug_demo_table ( xx ) values ( 'AB' );
+CREATE FUNCTION bug_demo() RETURNS INTEGER AS $$
+my $sql = 'insert into bug_demo_table ( xx ) values ( $1 );' ;
+my $sth = spi_prepare( $sql, 'char' );
+spi_exec_prepared( $sth, 'CD' );
+my $sth = spi_prepare( $sql, 'text' );
+spi_exec_prepared( $sth, 'EF' );
+my $sth = spi_prepare( $sql, 'varchar' );
+spi_exec_prepared( $sth, 'GH' );
+return 1;
+$$ LANGUAGE 'plperl';
+select bug_demo();
+select * from bug_demo_table;

@@ -1,0 +1,6 @@
+CREATE TABLE test_f_files_steps ( id bigserial NOT NULL, file_id integer NOT NULL, class_id integer NOT NULL, step_id integer NOT NULL, "timestamp" bigint NOT NULL, infotext character varying, efm_uid integer, CONSTRAINT test_f_files_steps_pk PRIMARY KEY (id) );
+CREATE TABLE test_f_files_status ( id serial NOT NULL, class_id integer NOT NULL, file_name character varying NOT NULL, last_step_id integer NOT NULL, runs smallint, size bigint, "timestamp" bigint, plainday integer, success boolean, linecount integer, rejected integer, efm_uid integer NOT NULL, CONSTRAINT test_f_files_status_pk PRIMARY KEY (id, class_id) );
+EXPLAIN analyze select * from test_f_files_steps where id in (select id from (select id,class_id from test_f_files_steps EXCEPT select id,class_id from test_f_files_status)foo);
+select id from (select id,class_id from test_f_files_steps EXCEPT select id,class_id from test_f_files_status)foo;
+drop table test_f_files_steps;
+drop table test_f_files_status;

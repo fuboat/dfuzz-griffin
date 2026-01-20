@@ -1,0 +1,4 @@
+CREATE TABLE test1 (id int);
+CREATE OR REPLACE FUNCTION drop_trigger_test() RETURNS void AS $$ BEGIN DROP TRIGGER IF EXISTS invalid_trigger ON test1; END; $$ LANGUAGE plpgsql;
+SELECT drop_trigger_test();
+SELECT drop_trigger_test();

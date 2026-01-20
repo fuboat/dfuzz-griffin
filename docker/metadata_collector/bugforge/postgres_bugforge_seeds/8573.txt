@@ -1,0 +1,8 @@
+CREATE TABLE my_table (
+    col1 INT,
+    col2 INT
+);
+INSERT INTO my_table (col1, col2)
+SELECT i, i + 100
+FROM generate_series(1, 10000000) AS i;
+SELECT int4range(col1, col2) FROM my_table;

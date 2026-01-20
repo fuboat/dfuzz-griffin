@@ -1,0 +1,9 @@
+CREATE SCHEMA IF NOT EXISTS exclaim;
+SET search_path = exclaim, pg_catalog;
+SET check_function_bodies = false;
+CREATE TABLE bbb (foo integer, bar integer, baz character varying(25), ram character varying, pop character varying, lor character varying, tor numeric);
+INSERT INTO bbb VALUES (100, 123456, NULL, 'aaaa@aaaaaaaaT.aa,aaaa@aaaaaaaaT.aa', 'LL', 'LL', 1.00000000000000000000);
+INSERT INTO bbb VALUES (101, 123457, NULL, 'long_string_data_to_trigger_toast', 'very_long_string_repeated_to_ensure_toasting_occurs_...', 'repeated_data_...', 1.00000000000000000000);
+CREATE OR REPLACE FUNCTION testbbb(IN pid integer) RETURNS TABLE(foo integer, bar integer, baz character varying, ram character varying, pop character varying, lor character varying, tor numeric) AS $BODY$ BEGIN DROP TABLE IF EXISTS TempReport; CREATE TEMPORARY TABLE TempReport AS SELECT A.foo, A.bar, A.baz, A.ram, A.pop, A.lor, A.tor FROM bbb A WHERE A.bar=pid; RETURN QUERY SELECT T.foo, T.bar, T.baz, T.ram, T.pop, T.lor, T.tor FROM TempReport T; DROP TABLE IF EXISTS TempReport; END; $BODY$ LANGUAGE plpgsql VOLATILE COST 100 ROWS 1000;
+SELECT * from testbbb(123456);
+SELECT * from testbbb(123457);

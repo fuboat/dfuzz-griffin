@@ -1,0 +1,4 @@
+set standard_conforming_strings = on;
+create table t (v text not null);
+insert into t values ('!"#$%''()*+,-/:;=@[\]^_`{|}~0000&<>');
+select * from t where v like '!"#$\%''()*+,-/:;=@[\\]^_`{|}~0000&<>%' escape '\';

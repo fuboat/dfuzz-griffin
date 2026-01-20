@@ -1,0 +1,4 @@
+create table junk (val integer not null, val2 integer);
+create table junk_child () inherits (junk);
+alter table junk_child alter column val drop not null;
+insert into junk_child (val2) values (1);

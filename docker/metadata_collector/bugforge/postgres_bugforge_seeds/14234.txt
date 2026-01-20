@@ -1,0 +1,86 @@
+create or replace function MTDB_destroy (schemaNamePrefix varchar(100))
+returns int as $$
+declare
+curs1 cursor(prefix varchar) is select schema_name from information_schema.schemata where schema_name like prefix || '%';
+schemaName varchar(100);
+count integer;
+begin
+count := 0;
+open curs1(schemaNamePrefix);
+loop
+fetch curs1 into schemaName;
+if not found then exit; end if;
+count := count + 1;
+execute 'drop schema ' || schemaName || ' cascade;';
+end loop;
+close curs1;
+return count;
+end $$ language plpgsql;
+create or replace function MTDB_Initialize (schemaNamePrefix varchar(100), numberOfSchemas integer, numberOfTablesPerSchema integer, createViewForEachTable boolean)
+returns integer as $$
+declare
+currentSchemaId integer;
+currentTableId integer;
+currentSchemaName varchar(100);
+currentTableName varchar(100);
+currentViewName varchar(100);
+count integer;
+begin
+-- clear
+perform MTDB_Destroy(schemaNamePrefix);
+count := 0;
+currentSchemaId := 1;
+loop
+currentSchemaName := schemaNamePrefix || ltrim(currentSchemaId::varchar(10));
+execute 'create schema ' || currentSchemaName;
+currentTableId := 1;
+loop
+currentTableName := currentSchemaName || '.' || 'table' || ltrim(currentTableId::varchar(10));
+execute 'create table ' || currentTableName || ' (f1 integer, f2 integer, f3 varchar(100), f4 varchar(100), f5 varchar(100), f6 varchar(100), f7 boolean, f8 boolean, f9 integer, f10 integer)';
+if (createViewForEachTable = true) then
+currentViewName := currentSchemaName || '.' || 'view' || ltrim(currentTableId::varchar(10));
+execute 'create view ' || currentViewName || ' as ' || 'select t1.* from ' || currentTableName || ' t1 ' || ' inner join ' || currentTableName || ' t2 on (t1.f1 = t2.f1) ' || ' inner join ' || currentTableName || ' t3 on (t2.f2 = t3.f2) ' || ' inner join ' || currentTableName || ' t4 on (t3.f3 = t4.f3) ' || ' inner join ' || currentTableName || ' t5 on (t4.f4 = t5.f4) ' || ' inner join ' || currentTableName || ' t6 on (t5.f5 = t6.f5) ' || ' inner join ' || currentTableName || ' t7 on (t6.f6 = t7.f6) ' || ' inner join ' || currentTableName || ' t8 on (t7.f7 = t8.f7) ' || ' inner join ' || currentTableName || ' t9 on (t8.f8 = t9.f8) ' || ' inner join ' || currentTableName || ' t10 on (t9.f9 = t10.f9)';
+end if;
+currentTableId := currentTableId + 1;
+count := count + 1;
+if (currentTableId > numberOfTablesPerSchema) then exit; end if;
+end loop;
+currentSchemaId := currentSchemaId + 1;
+if (currentSchemaId > numberOfSchemas) then exit; end if;
+end loop;
+return count;
+END $$ language plpgsql;
+create or replace function MTDB_RunTests(schemaNamePrefix varchar(100), rounds integer)
+returns integer as $$
+declare
+curs1 cursor(prefix varchar) is select table_schema || '.' || table_name from information_schema.tables where table_schema like prefix || '%' and table_type = 'VIEW';
+currentViewName varchar(100);
+count integer;
+begin
+-- Temporarily disable statement_timeout to allow the planning and execution
+-- of complex views to complete without being canceled. This directly
+-- addresses the "canceling statement due to statement timeout" error.
+execute 'SET LOCAL statement_timeout = 0;';
+count := 0;
+loop
+rounds := rounds - 1;
+if (rounds < 0) then exit; end if;
+open curs1(schemaNamePrefix);
+loop
+fetch curs1 into currentViewName;
+if not found then exit; end if;
+-- The original 'select * from ' || currentViewName; can cause a statement timeout
+-- due to the complexity of the views and the large number of views.
+-- Limiting the select to 1 row allows the query to complete faster,
+-- preventing the timeout while still accessing the view's definition.
+execute 'select * from ' || currentViewName || ' limit 1;';
+count := count + 1;
+end loop;
+close curs1;
+end loop;
+-- Reset statement_timeout to its previous value after the tests.
+execute 'RESET statement_timeout;';
+return count;
+end $$ language plpgsql;
+select MTDB_Initialize('tenant', 100, 1000, true);
+select MTDB_RunTests('tenant', 1);

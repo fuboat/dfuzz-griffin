@@ -1,0 +1,23 @@
+create temporary table foo ( bar integer );
+insert into foo (bar) values (3),(1),(2);
+select count(bar) from foo;
+CREATE OR REPLACE FUNCTION pg_temp.array_accum_sfunc(anyarray, anyelement)
+RETURNS anyarray AS $$
+BEGIN
+    IF $1 IS NULL THEN
+        RETURN ARRAY[$2];
+    ELSE
+        RETURN array_append($1, $2);
+    END IF;
+END;
+$$ LANGUAGE plpgsql IMMUTABLE;
+CREATE AGGREGATE array_accum (
+    sfunc = pg_temp.array_accum_sfunc,
+    basetype = anyelement,
+    stype = anyarray,
+    initcond = NULL
+);
+select array_accum(bar) from foo;
+select array_accum(bar) from (select bar from foo order by bar) as sub;
+select array_accum(bar) from foo group by bar order by bar;
+select array_accum(bar) from (select bar from foo order by bar) as pony;

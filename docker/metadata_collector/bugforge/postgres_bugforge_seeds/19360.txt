@@ -1,0 +1,6 @@
+CREATE TABLE test_table (id int primary key, data text);
+CREATE PUBLICATION pub_name FOR TABLE test_table;
+CREATE SUBSCRIPTION sub_name
+CONNECTION 'host=localhost port=5432 dbname=postgres user=postgres password=password'
+PUBLICATION pub_name
+WITH (copy_data = true, origin = 'none', binary = false);

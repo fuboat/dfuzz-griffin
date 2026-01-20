@@ -1,0 +1,11 @@
+CREATE TABLE table_a (id int PRIMARY KEY, situation text NOT NULL);
+INSERT INTO table_a VALUES (23, 'Unknown');
+CREATE TABLE table_b (id int NOT NULL, sitation text NOT NULL, "when" timestamptz NOT NULL);
+CREATE FUNCTION log_func() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN set datestyle to 'sql'; set datestyle to 'european'; IF (TG_OP = 'UPDATE' and (OLD.situation!=NEW.situation)) THEN INSERT INTO table_B VALUES (OLD.id,NEW.situation,NOW()); END IF; RETURN NULL; END; $$;
+CREATE TRIGGER log_trig AFTER UPDATE ON table_a FOR EACH ROW EXECUTE FUNCTION log_func();
+UPDATE table_A SET situation='Started' WHERE id='23';
+SELECT * FROM table_a;
+SELECT * FROM table_b;
+UPDATE table_A SET situation='Waiting' WHERE id='23';
+SELECT * FROM table_a;
+SELECT * FROM table_b;

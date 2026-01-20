@@ -1,0 +1,15 @@
+DROP TABLE IF EXISTS the_table CASCADE;
+DROP CAST IF EXISTS (varchar AS hstore);
+DROP CAST IF EXISTS (text AS hstore);
+DROP EXTENSION IF EXISTS hstore;
+
+CREATE EXTENSION hstore;
+CREATE TABLE the_table (id serial PRIMARY KEY, hstore_field hstore);
+INSERT INTO the_table (hstore_field) VALUES ('key1=>val1,key2=>val2');
+
+CREATE CAST (varchar AS hstore) WITHOUT FUNCTION AS ASSIGNMENT;
+CREATE CAST (text AS hstore) WITHOUT FUNCTION AS ASSIGNMENT;
+
+PREPARE my_update (text, integer) AS UPDATE the_table SET hstore_field = $1 WHERE id = $2;
+EXECUTE my_update ('', 1);
+SELECT * FROM the_table;

@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS test_table (id INT PRIMARY KEY, note TEXT);
+CREATE OR REPLACE FUNCTION test_table_add (
+in_id   INT
+,in_note TEXT
+,OUT p_id INT
+) RETURNS INT LANGUAGE plpgsql VOLATILE SECURITY DEFINER AS $$
+BEGIN
+INSERT INTO test_table (id, note) VALUES (in_id, in_note)
+ON CONFLICT (id) DO UPDATE SET note = in_note;
+END;
+$$;
+SELECT test_table_add (1, 'ONE');

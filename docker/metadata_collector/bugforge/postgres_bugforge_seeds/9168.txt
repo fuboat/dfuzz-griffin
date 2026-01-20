@@ -1,0 +1,4 @@
+CREATE EXTENSION hstore;
+CREATE TABLE test_tables (properties hstore, "pingedAt" timestamp with time zone, id integer NOT NULL, "createdAt" timestamp with time zone NOT NULL, "updatedAt" timestamp with time zone NOT NULL);
+INSERT INTO "test_tables" ("createdAt","updatedAt","pingedAt","properties") VALUES ('2014-2-10 0:10:28','2014-2-10 0:10:28','2014-2-10 0:10:28','"drug bank" => "cache \"that stuff"');
+COPY (SELECT array_to_json(array_agg(row_to_json(t))) FROM (SELECT properties::hstore->'drug bank' as "drug bank", "pingedAt" FROM "test_tables" WHERE true) t) TO '/tmp/invalid_json_output';

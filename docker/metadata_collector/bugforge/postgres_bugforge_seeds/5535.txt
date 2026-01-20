@@ -1,0 +1,8 @@
+create table test ( pattern varchar(50) );
+insert into test (pattern) values ('\\w{12}');
+select * from test;
+select * from test where pattern like '\\w%';
+select * from test where pattern like E'\\w%';
+select * from test where pattern like '%w%';
+select * from test where pattern like E'\\w%' escape '#';
+select * from test where pattern like E'\\\\w%';

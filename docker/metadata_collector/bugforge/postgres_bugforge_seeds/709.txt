@@ -1,0 +1,15 @@
+CREATE TABLE table3(column1 integer);
+CREATE FUNCTION test2(table3) RETURNS TEXT AS '
+DECLARE
+rec ALIAS FOR $1;
+BEGIN
+RETURN rec.column1;
+END;' LANGUAGE 'plpgsql';
+CREATE FUNCTION test1() RETURNS TEXT AS '
+DECLARE
+rec table3;
+BEGIN
+SELECT * INTO rec FROM table3 LIMIT 1;
+RETURN test2(rec);
+END;' LANGUAGE 'plpgsql';
+select test1();

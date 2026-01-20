@@ -1,0 +1,7 @@
+CREATE DATABASE test2;
+\c test2
+CREATE LANGUAGE plpython2u;
+BEGIN;
+CREATE OR REPLACE FUNCTION test_none_3(a numeric[]) RETURNS numeric(12,4) AS $$ return 1; $$ LANGUAGE plpython2u;
+SELECT test_none_3('{NULL, NULL, NULL}'::numeric[]) FROM generate_series(1,244) ORDER BY generate_series DESC LIMIT 1;
+ROLLBACK;

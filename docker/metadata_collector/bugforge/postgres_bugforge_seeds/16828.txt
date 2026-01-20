@@ -1,0 +1,1 @@
+SELECT jsonb_path_query_array(col, '$.**.itemName') FROM (VALUES ('{"items": [{"itemName": "a", "items": [{"itemName": "b"}]}]}'::jsonb)) as t(col);

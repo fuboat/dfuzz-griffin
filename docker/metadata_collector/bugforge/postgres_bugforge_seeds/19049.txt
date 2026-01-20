@@ -1,0 +1,7 @@
+create table mv (t1 int, t2 int, s0 int, s1 int);
+create index on mv(s0, s1, t1 desc, t2 desc);
+insert into mv select f.t, f.t, 1 s0, 1 s1 from generate_series(1, 2 * pow(10, 4)::int) f(t);
+analyze mv;
+set enable_seqscan=0;
+explain (costs off) select distinct on(s0, s1) * from mv where t2 >= -1 and t1 < 10 order by s0, s1, t1 desc, t2 desc;
+select distinct on(s0, s1) * from mv where t2 >= -1 and t1 < 10 order by s0, s1, t1 desc, t2 desc;

@@ -1,0 +1,5 @@
+CREATE EXTENSION postgres_fdw;
+CREATE ROLE u5cuus46hhtdfs;
+CREATE SERVER redshift_dw FOREIGN DATA WRAPPER postgres_fdw OPTIONS (dbname 'reporting', host 'example.com', port '5439', sslmode 'require');
+ALTER SERVER redshift_dw OWNER TO u5cuus46hhtdfs;
+CREATE USER MAPPING FOR u5cuus46hhtdfs SERVER redshift_dw OPTIONS (password '', "user" 'user');

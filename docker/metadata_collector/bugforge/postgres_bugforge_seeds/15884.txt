@@ -1,0 +1,10 @@
+create table pages (page_id serial primary key, domain text unique not null);
+create table sections (section_id serial primary key, title text not null, page_id int references pages);
+create table texts (section_id int references sections, pos int not null, content text not null, primary key (section_id, pos));
+insert into pages (domain) values ('spanac.com');
+insert into pages (domain) values ('foo.com');
+insert into pages (domain) values ('bar.com');
+with s as (insert into sections (page_id, title) select page_id, 'first' from pages where domain = 'spanac.com' returning section_id), t1 as (insert into texts (section_id, pos, content) select section_id, 1, 'spanac one.one' from s) insert into texts (section_id, pos, content) select section_id, 2, 'spanac one.two' from s;
+with s as (insert into sections (page_id, title) select page_id, 'second' from pages where domain = 'spanac.com' returning section_id), t1 as (insert into texts (section_id, pos, content) select section_id, 1, 'spanac two.one' from s) insert into texts (section_id, pos, content) select section_id, 2, 'spanac two.two' from s;
+insert into sections (page_id, title) select page_id, 'empty' from pages where domain = 'foo.com';
+with secs as (select p.page_id, p.domain, s.section_id as sid, s.title as title from pages p left join sections s on p.page_id = s.page_id where p.domain = 'bar.com'), txt as (select sid, json_agg(json_build_object('Pos', pos, 'Text', content) order by pos asc) as txts from texts join secs on sid = section_id group by sid) select json_build_object('ID', s.page_id, 'Domain', domain, 'Sections', json_object_agg (s.title, json_build_object('ID', s.sid, 'Texts', t.txts) order by s.sid asc) FILTER (WHERE s.title IS NOT NULL)) from secs s left join txt t on s.sid = t.sid group by s.page_id, domain;

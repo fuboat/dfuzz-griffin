@@ -1,0 +1,36 @@
+DROP TABLE IF EXISTS fn_ledger;
+
+CREATE TABLE fn_ledger (
+    id UUID PRIMARY KEY,
+    provenance JSONB
+);
+
+CREATE INDEX ix_fn_ledger_provenance ON fn_ledger USING GIN (provenance);
+
+-- Insert a large number of rows to simulate a real-world table
+INSERT INTO fn_ledger (id, provenance)
+SELECT
+    gen_random_uuid(),
+    jsonb_build_object('locator', gen_random_uuid()::text)
+FROM generate_series(1, 10000);
+
+-- Insert specific rows that match the query conditions
+INSERT INTO fn_ledger (id, provenance) VALUES
+('00000025-fb46-46cd-b7eb-19e111fa1e87', '{"locator": "52ca2f03-8184-448f-9b9e-7a0ed99e6922"}'),
+('ffffffdb-23f6-4a6e-9385-86e5e32a9309', '{"locator": "9cdf7902-ba7d-4c07-9f92-451aeebe6e2d"}'),
+(gen_random_uuid(), '{"locator": "52ca2f03-8184-448f-9b9e-7a0ed99e6922"}'),
+(gen_random_uuid(), '{"locator": "52ca2f03-8184-448f-9b9e-7a0ed99e6922"}'),
+(gen_random_uuid(), '{"locator": "9cdf7902-ba7d-4c07-9f92-451aeebe6e2d"}'),
+(gen_random_uuid(), '{"locator": "f2d20507-a543-4c38-b3e3-c977ac407b42"}'),
+(gen_random_uuid(), '{"locator": "f2d20507-a543-4c38-b3e3-c977ac407b42"}'),
+(gen_random_uuid(), '{"locator": "f2d20507-a543-4c38-b3e3-c977ac407b42"}'),
+(gen_random_uuid(), '{"locator": "f2d20507-a543-4c38-b3e3-c977ac407b42"}'),
+(gen_random_uuid(), '{"locator": "f2d20507-a543-4c38-b3e3-c977ac407b42"}');
+
+
+explain analyze select * from fn_ledger where provenance @> '{"locator": "52ca2f03-8184-448f-9b9e-7a0ed99e6922"}' order by id;
+explain analyze select * from fn_ledger where provenance @> '{"locator": "52ca2f03-8184-448f-9b9e-7a0ed99e6922"}' order by id limit 1;
+select id, provenance->'locator' from fn_ledger where id in ('00000025-fb46-46cd-b7eb-19e111fa1e87','ffffffdb-23f6-4a6e-9385-86e5e32a9309');
+explain analyze select * from fn_ledger where fn_ledger.provenance @> '{"locator": "9cdf7902-ba7d-4c07-9f92-451aeebe6e2d"}' order by id limit 1;
+explain analyze select * from fn_ledger where fn_ledger.provenance @> '{"locator": "f2d20507-a543-4c38-b3e3-c977ac407b42"}' order by id limit 1;
+explain analyze select * from fn_ledger where fn_ledger.provenance @> '{"locator": "9cdf7902-ba7d-4c07-9f92-451aeebe6e2d"}' order by id limit 2;

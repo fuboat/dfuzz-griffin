@@ -1,0 +1,5 @@
+SELECT version();
+CREATE TYPE type1 AS (x int, y int);
+CREATE TABLE table1 (a int, b int);
+CREATE INDEX index1 ON table1 ( ( (a, b)::type1 ) );
+CREATE TABLE table2 ( LIKE table1 INCLUDING INDEXES );

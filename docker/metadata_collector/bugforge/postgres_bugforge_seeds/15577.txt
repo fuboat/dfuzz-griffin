@@ -1,0 +1,63 @@
+DROP SCHEMA IF EXISTS test CASCADE;
+
+CREATE SCHEMA test;
+
+CREATE TABLE test.table_a (
+    id serial PRIMARY KEY,
+    table_c_id integer,
+    "date" date
+);
+
+CREATE TABLE test.table_b (
+    id serial PRIMARY KEY,
+    t_active boolean,
+    target_id integer,
+    "date" date,
+    group_type text,
+    source_id integer
+);
+
+CREATE TABLE test.table_c (
+    id serial PRIMARY KEY,
+    table_d_id integer,
+    table_e_id integer
+);
+
+CREATE TABLE test.table_d (
+    id serial PRIMARY KEY,
+    "group" text
+);
+
+INSERT INTO test.table_d ("group") VALUES ('A'), ('B');
+INSERT INTO test.table_c (table_d_id, table_e_id) VALUES (1, 4), (1, 5), (2, 4);
+INSERT INTO test.table_a (table_c_id, "date") VALUES (1, '2018-08-31'::DATE), (2, '2018-08-31'::DATE), (1, '2018-08-30'::DATE);
+
+INSERT INTO test.table_b (t_active, target_id, "date", group_type, source_id)
+SELECT
+    TRUE,
+    1,
+    ('2018-08-10'::DATE + (n || ' days')::interval)::date,
+    'A',
+    NULL
+FROM generate_series(0, 22) n;
+
+INSERT INTO test.table_b (t_active, target_id, "date", group_type, source_id)
+SELECT
+    TRUE,
+    NULL,
+    ('2018-08-10'::DATE + (n || ' days')::interval)::date,
+    'B',
+    1
+FROM generate_series(0, 22) n;
+
+CREATE INDEX table_b_idx_target_id ON test.table_b (target_id) WHERE (t_active IS TRUE);
+CREATE UNIQUE INDEX table_a_uq_001 ON test.table_a (table_c_id, "date");
+CREATE VIEW test.table_b_active AS SELECT * FROM test.table_b WHERE (table_b.t_active IS TRUE);
+
+SELECT ta.id AS table_a_id, tc.id AS table_c_id, tba.id AS table_b_id FROM test.table_b_active tba INNER JOIN test.table_c tc ON tba.target_id = tc.id INNER JOIN test.table_d td ON tc.table_d_id = td.id LEFT JOIN test.table_a ta ON ta.table_c_id = tc.id AND ta.date = '2018-08-31' :: DATE WHERE tba.date BETWEEN '2018-08-10' :: DATE AND '2018-09-01' :: DATE AND td.group = 'A' AND tc.table_e_id = 4 AND ((tba.target_id = tc.id AND tba.group_type = 'A') OR tba.source_id = tc.id);
+
+EXPLAIN (COSTS FALSE, ANALYZE TRUE) SELECT ta.id AS table_a_id, tc.id AS table_c_id, tba.id AS table_b_id FROM test.table_b_active tba INNER JOIN test.table_c tc ON tba.target_id = tc.id INNER JOIN test.table_d td ON tc.table_d_id = td.id LEFT JOIN test.table_a ta ON ta.table_c_id = tc.id AND ta.date = '2018-08-31' :: DATE WHERE tba.date BETWEEN '2018-08-10' :: DATE AND '2018-09-01' :: DATE AND td.group = 'A' AND tc.table_e_id = 4 AND ((tba.target_id = tc.id AND tba.group_type = 'A') OR tba.source_id = tc.id);
+
+SET max_parallel_workers = 0;
+
+EXPLAIN (COSTS FALSE, ANALYZE TRUE) SELECT ta.id AS table_a_id, tc.id AS table_c_id, tba.id AS table_b_id FROM test.table_b_active tba INNER JOIN test.table_c tc ON tba.target_id = tc.id INNER JOIN test.table_d td ON tc.table_d_id = td.id LEFT JOIN test.table_a ta ON ta.table_c_id = tc.id AND ta.date = '2018-08-31' :: DATE WHERE tba.date BETWEEN '2018-08-10' :: DATE AND '2018-09-01' :: DATE AND td.group = 'A' AND tc.table_e_id = 4 AND ((tba.target_id = tc.id AND tba.group_type = 'A') OR tba.source_id = tc.id);

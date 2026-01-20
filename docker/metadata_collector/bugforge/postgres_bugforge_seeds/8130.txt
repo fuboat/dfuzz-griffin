@@ -1,0 +1,36 @@
+DROP TABLE IF EXISTS ambit_calendarsubscription;
+DROP TABLE IF EXISTS ambit_privateevent_calendars;
+DROP TABLE IF EXISTS ambit_privateevent;
+DROP TABLE IF EXISTS ambit_calendar;
+
+CREATE TABLE ambit_calendar (
+    id INTEGER PRIMARY KEY
+);
+
+CREATE TABLE ambit_privateevent (
+    id INTEGER PRIMARY KEY,
+    main_recurrence BOOLEAN
+);
+
+CREATE TABLE ambit_privateevent_calendars (
+    privateevent_id INTEGER REFERENCES ambit_privateevent(id),
+    calendar_id INTEGER REFERENCES ambit_calendar(id)
+);
+
+CREATE TABLE ambit_calendarsubscription (
+    calendar_id INTEGER REFERENCES ambit_calendar(id),
+    user_id INTEGER,
+    STATUS INTEGER
+);
+
+INSERT INTO ambit_calendar (id) VALUES (101), (102);
+INSERT INTO ambit_privateevent (id, main_recurrence) VALUES (201, FALSE), (202, TRUE), (203, FALSE);
+INSERT INTO ambit_privateevent_calendars (privateevent_id, calendar_id) VALUES (201, 101), (203, 101), (202, 102);
+INSERT INTO ambit_calendarsubscription (calendar_id, user_id, STATUS) VALUES
+(101, 1270, 1),
+(101, 1270, 8),
+(101, 1271, 1),
+(102, 1270, 15),
+(101, 1270, 20);
+
+SELECT * FROM ambit_privateevent_calendars AS a ,ambit_privateevent AS b ,ambit_calendarsubscription AS c ,ambit_calendar AS d WHERE c.calendar_id = d.id AND a.privateevent_id = b.id AND c.user_id = 1270 AND c.calendar_id = a.calendar_id AND c.STATUS IN (1 ,8 ,2 ,15 ,18 ,4 ,12 ,20) AND NOT b.main_recurrence = true;

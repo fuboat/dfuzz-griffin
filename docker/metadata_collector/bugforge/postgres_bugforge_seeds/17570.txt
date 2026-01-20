@@ -1,0 +1,8 @@
+CREATE TABLE t(a INT, b VARCHAR);
+INSERT INTO t(a, b)  SELECT i, i FROM generate_series(1,100) s(i);
+CREATE STATISTICS t_stats (mcv) ON (a), (b) FROM t;
+ANALYZE t;
+CREATE ROLE u;
+GRANT SELECT (a, b) ON t TO u;
+SET SESSION AUTHORIZATION u;
+SELECT * FROM t WHERE a = 1 AND b::int = 1;

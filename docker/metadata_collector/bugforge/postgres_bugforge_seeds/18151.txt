@@ -1,0 +1,6 @@
+CREATE TABLE event (event_id INT NOT NULL);
+CREATE OR REPLACE FUNCTION event_id_nextval() RETURNS integer LANGUAGE sql AS $$
+    SELECT COALESCE(MAX(event_id) + 1, 1) FROM event;
+$$;
+ALTER TABLE event ADD PRIMARY KEY (event_id);
+ALTER TABLE event ALTER COLUMN event_id SET DEFAULT event_id_nextval();

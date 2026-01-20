@@ -1,0 +1,11 @@
+select 'key.' || md5( s.i::text ) as key,
+'value.' || ( select string_agg( md5( (s.i + g.j)::text), '' )
+from generate_series(1, 10) as g(j)
+) as value
+from generate_series(1, 100) as s(i);
+select 'key.' || md5( s.i::text ) as key,
+'value.' || ( select string_agg( md5( (s.i)::text), '' )
+from generate_series(1, 20) as g(j)
+) as value
+from generate_series(1, 100) as s(i)
+GROUP BY s.i;

@@ -1,0 +1,25 @@
+CREATE SCHEMA IF NOT EXISTS network_1;
+
+CREATE TABLE network_1.sample_photo (
+    id serial PRIMARY KEY,
+    data jsonb
+);
+
+CREATE INDEX idx_sample_photo_data_gin ON network_1.sample_photo USING GIN (data jsonb_path_ops);
+
+INSERT INTO network_1.sample_photo (data) VALUES
+('{"photoID": 1, "name": "pic_a", "tags": ["nature", "landscape"]}'),
+('{"photoID": 2, "description": "sunset view", "location": "beach"}'),
+('{"photoID": 3, "camera": "canon", "settings": {"iso": 100}}'),
+('{"photoID": 4, "metadata": {"date": "2023-01-01"}, "size": "large"}'),
+('{"photoID": 5, "owner": "john_doe", "status": "published"}'),
+('{"photoID": 6, "name": "pic_b", "tags": ["city", "night"]}'),
+('{"photoID": 7, "description": "mountain hike", "location": "alps"}'),
+('{"photoID": 8, "camera": "nikon", "settings": {"aperture": "f/8"}}'),
+('{"photoID": 9, "metadata": {"date": "2023-02-15"}, "size": "medium"}'),
+('{"photoID": 10, "owner": "jane_doe", "status": "draft"}');
+
+VACUUM ANALYZE network_1.sample_photo;
+
+SELECT count(*) FROM network_1.sample_photo WHERE data ? 'photoID';
+SELECT count(*) FROM network_1.sample_photo WHERE data->>'photoID' IS NOT NULL;

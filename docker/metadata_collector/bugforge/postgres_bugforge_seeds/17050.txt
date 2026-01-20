@@ -1,0 +1,43 @@
+create table public.test_tuple_stream (
+id serial,
+nm text,
+dt timestamptz,
+num bigint
+);
+CREATE OR REPLACE PROCEDURE public.test_tuple_stream()
+LANGUAGE plpgsql
+AS $procedure$
+DECLARE
+  l_cur CURSOR FOR
+    SELECT id
+    FROM public.test_tuple_stream
+    ORDER BY id
+    FOR UPDATE;
+  current_id public.test_tuple_stream.id%TYPE;
+BEGIN
+  OPEN l_cur;
+  LOOP
+    FETCH l_cur INTO current_id;
+    EXIT WHEN NOT FOUND;
+
+    UPDATE public.test_tuple_stream
+    SET num = num + 1
+    WHERE id = current_id;
+
+    COMMIT;
+    START TRANSACTION;
+  END LOOP;
+  CLOSE l_cur;
+  COMMIT;
+END;
+$procedure$;
+insert into public.test_tuple_stream(nm, dt, num)
+values ('A', now(), 1);
+insert into public.test_tuple_stream(nm, dt, num)
+values ('B', now(), 1);
+insert into public.test_tuple_stream(nm, dt, num)
+values ('C', now(), 1);
+call public.test_tuple_stream();
+select *
+from public.test_tuple_stream
+order by id;

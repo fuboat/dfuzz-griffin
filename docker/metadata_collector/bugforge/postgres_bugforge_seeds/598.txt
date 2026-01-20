@@ -1,0 +1,11 @@
+CREATE TABLE t1 (id SERIAL PRIMARY KEY, index INT);
+CREATE TABLE t2 (id SERIAL PRIMARY KEY, index INT, value TEXT);
+INSERT INTO t1 (index) SELECT generate_series(1, 10000);
+INSERT INTO t2 (index, value) SELECT s.idx, CASE WHEN s.idx % 2 = 0 THEN 'even' ELSE 'odd' END FROM generate_series(1, 10000) AS s(idx);
+CREATE INDEX ix_t1_index ON t1 (index);
+CREATE INDEX ix_t2_index ON t2 (index);
+CREATE INDEX ix_t2_value ON t2 (value);
+EXPLAIN ANALYZE SELECT * FROM t1 WHERE t1.index IN (SELECT t2.index FROM t2);
+EXPLAIN ANALYZE SELECT t1.* FROM t1, t2 WHERE t1.index = t2.index;
+EXPLAIN ANALYZE SELECT * FROM t1 WHERE t1.index IN (SELECT t2.index FROM t2 WHERE t2.value='even');
+EXPLAIN ANALYZE SELECT t1.* FROM t1, t2 WHERE t1.index=t2.index AND t2.value='even';

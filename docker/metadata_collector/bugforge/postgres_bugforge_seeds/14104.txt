@@ -1,0 +1,20 @@
+CREATE TABLE users (
+    usrid INT PRIMARY KEY,
+    username TEXT
+);
+
+CREATE TABLE logs (
+    logid SERIAL PRIMARY KEY,
+    usrid INT REFERENCES users(usrid),
+    log_message TEXT,
+    date DATE
+);
+
+INSERT INTO users (usrid, username) VALUES (1, 'testuser');
+INSERT INTO logs (usrid, log_message, date) VALUES (1, 'logged in', '2023-01-01');
+INSERT INTO logs (usrid, log_message, date) VALUES (1, 'logged out', current_date);
+
+PREPARE usrrptplan (int) AS
+SELECT * FROM users u, logs l WHERE u.usrid=$1 AND u.usrid=l.usrid
+AND l.date = $2;
+EXECUTE usrrptplan(1, current_date);

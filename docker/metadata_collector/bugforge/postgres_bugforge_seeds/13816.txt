@@ -1,0 +1,84 @@
+DROP TABLE IF EXISTS shipment_order_sub_item CASCADE;
+DROP TABLE IF EXISTS shipment_order_item CASCADE;
+DROP TABLE IF EXISTS shipment_order CASCADE;
+DROP TABLE IF EXISTS court_department CASCADE;
+DROP TABLE IF EXISTS application_user CASCADE;
+
+CREATE TABLE application_user (
+    users_id BIGINT PRIMARY KEY
+);
+
+CREATE TABLE court_department (
+    department_id BIGINT PRIMARY KEY
+);
+
+CREATE TABLE shipment_order (
+    id BIGINT PRIMARY KEY,
+    court_department_id BIGINT REFERENCES court_department(department_id),
+    user_id BIGINT REFERENCES application_user(users_id)
+);
+
+CREATE TABLE shipment_order_item (
+    id BIGINT PRIMARY KEY,
+    order_id BIGINT REFERENCES shipment_order(id)
+);
+
+CREATE TABLE shipment_order_sub_item (
+    id BIGINT PRIMARY KEY,
+    shipment_order_item_id BIGINT REFERENCES shipment_order_item(id)
+);
+
+CREATE INDEX idx_shipment_order_sub_item_item_id ON shipment_order_sub_item (shipment_order_item_id);
+
+INSERT INTO application_user (users_id) VALUES (100), (101);
+
+INSERT INTO court_department (department_id) VALUES (1), (292), (32768), (999);
+
+INSERT INTO shipment_order (id, court_department_id, user_id) VALUES
+(610, 1, 100),
+(611, 292, 101),
+(612, 999, 100);
+
+INSERT INTO shipment_order_item (id, order_id) VALUES
+(1000, 610),
+(1001, 610),
+(1002, 611),
+(1003, 612);
+
+INSERT INTO shipment_order_sub_item (id, shipment_order_item_id) VALUES
+(1, 1000),
+(2, 1000),
+(3, 1001),
+(4, 1002),
+(5, 1003),
+(6, 1000);
+
+select
+*
+--count(this_.id) as y0_
+from
+--
+shipment_order_sub_item this_
+left outer join
+shipment_order_item orderitem1_
+on this_.shipment_order_item_id=orderitem1_.id
+where
+orderitem1_.id in (
+select
+oi_.id as y0_
+from
+shipment_order_item oi_
+inner join
+shipment_order order1_
+on oi_.order_id=order1_.id
+inner join
+court_department courtdepar3_
+on
+order1_.court_department_id=courtdepar3_.department_id
+inner join
+application_user user2_
+on order1_.user_id=user2_.users_id
+where
+order1_.id = 610
+and order1_.court_department_id in (1,292,32768 )
+);

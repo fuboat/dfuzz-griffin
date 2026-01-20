@@ -1,0 +1,3 @@
+PREPARE prepare_query (float8) AS SELECT CAST($1 AS VARCHAR) = CAST(-0.0::float8 AS VARCHAR);
+EXECUTE prepare_query(-0.0);
+EXECUTE prepare_query(-0.0::float8);

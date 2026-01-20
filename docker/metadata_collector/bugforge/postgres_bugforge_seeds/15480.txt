@@ -1,0 +1,10 @@
+SELECT version();
+DROP TYPE IF EXISTS myenum;
+CREATE TYPE myenum AS ENUM ('e', 'f', 'g');
+SELECT enum_range(NULL::myenum);
+SELECT ARRAY['a', 'b', 'c', 'd'] || enum_range(NULL::myenum)::text[] as ex1;
+SELECT CASE TRUE WHEN TRUE THEN ARRAY['a', 'b', 'c', 'd'] || ARRAY['e', 'f', 'g'] WHEN FALSE THEN ARRAY['a', 'b', 'c', 'd'] END as ex2;
+SELECT CASE TRUE WHEN TRUE THEN ARRAY['a', 'b', 'c', 'd'] || enum_range(NULL::myenum)::text[] WHEN FALSE THEN ARRAY['a', 'b', 'c', 'd'] END as ex3;
+SELECT CASE 'true' WHEN 'true' THEN ARRAY['a', 'b', 'c', 'd'] || enum_range(NULL::myenum)::text[] WHEN 'false' THEN ARRAY['a', 'b', 'c', 'd'] END as ex4;
+SELECT CASE 1 WHEN 1 THEN ARRAY['a', 'b', 'c', 'd'] || enum_range(NULL::myenum)::text[] WHEN 2 THEN ARRAY['a', 'b', 'c', 'd'] END as ex5;
+SELECT CASE WHEN TRUE THEN ARRAY['a', 'b', 'c', 'd'] || enum_range(NULL::myenum)::text[] ELSE ARRAY['a', 'b', 'c', 'd'] END as ex6;

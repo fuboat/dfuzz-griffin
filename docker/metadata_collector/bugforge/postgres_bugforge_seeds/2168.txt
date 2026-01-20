@@ -1,0 +1,36 @@
+DROP TABLE IF EXISTS t_documentword2;
+DROP TABLE IF EXISTS t_documentword;
+DROP TABLE IF EXISTS t_word2;
+
+CREATE TABLE t_documentword (
+    document_id INT,
+    word TEXT,
+    frequency INT
+);
+
+CREATE TABLE t_word2 (
+    id INT,
+    word TEXT
+);
+
+CREATE TABLE t_documentword2 (
+    document_id INT,
+    id INT,
+    frequency INT
+);
+
+INSERT INTO t_documentword (document_id, word, frequency) VALUES
+(1, 'apple', 5),
+(1, 'banana', 3),
+(2, 'apple', 2),
+(3, 'orange', 7);
+
+INSERT INTO t_word2 (id, word) VALUES
+(101, 'apple'),
+(102, 'banana'),
+(103, 'grape');
+
+INSERT INTO t_documentword2 (document_id, id, frequency)
+SELECT document_id, t_word2.id, frequency
+FROM t_documentword, t_word2
+WHERE t_documentword.word = t_word2.word;

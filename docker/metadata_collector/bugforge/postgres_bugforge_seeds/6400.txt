@@ -1,0 +1,4 @@
+CREATE SCHEMA tissue;
+CREATE TABLE tissue.biopsy (id_biopsy SERIAL PRIMARY KEY, f_user INTEGER, introduction_date DATE, description VARCHAR, weight NUMERIC, size NUMERIC);
+CREATE OR REPLACE FUNCTION tissue.insert_biopsy_data(p_user integer, in_date date, in_description varchar, in_weight numeric, in_size numeric) RETURNS integer AS $$ declare result integer; begin INSERT INTO tissue.biopsy (id_biopsy, f_user, introduction_date, description, weight, size) VALUES (DEFAULT, p_user, in_date, in_description, in_weight, in_size); SELECT id_biopsy FROM tissue.biopsy INTO result; Return result; end $$ LANGUAGE 'plpgsql' VOLATILE CALLED ON NULL INPUT SECURITY INVOKER COST 100;
+SELECT tissue.insert_biopsy_data(1, '2012-01-18'::date, 'test description', 70.5, 175.0);

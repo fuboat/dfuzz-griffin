@@ -1,0 +1,14 @@
+CREATE TABLE cities (
+city varchar(80) primary key,
+location point
+);
+CREATE TABLE weather (
+city varchar(80) references cities,
+temp_lo int,
+temp_hi int,
+prcp real,
+date date
+);
+INSERT INTO cities VALUES ('Berkeley', '0,0');
+INSERT INTO weather VALUES ('Berkeley', 45, 53, 0.0, '1994-11-28');
+INSERT INTO weather VALUES ('Berkeley', 45, 53, 0.0, '1994-11-28');

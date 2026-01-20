@@ -1,0 +1,34 @@
+DROP TABLE IF EXISTS delayed_jobs;
+DROP TABLE IF EXISTS delayed_job_groups;
+CREATE TABLE delayed_job_groups (
+id serial NOT NULL,
+on_completion_job text,
+on_completion_job_options text,
+queueing_complete boolean NOT NULL DEFAULT false,
+blocked boolean NOT NULL DEFAULT false,
+CONSTRAINT delayed_job_groups_pkey PRIMARY KEY (id)
+);
+CREATE TABLE delayed_jobs (
+id serial NOT NULL,
+priority integer DEFAULT 0,
+attempts integer DEFAULT 0,
+handler text,
+last_error text,
+run_at timestamp without time zone,
+locked_at timestamp without time zone,
+failed_at timestamp without time zone,
+locked_by character varying(255),
+queue character varying(255),
+created_at timestamp without time zone NOT NULL,
+updated_at timestamp without time zone NOT NULL,
+job_group_id integer,
+blocked boolean NOT NULL DEFAULT false,
+CONSTRAINT delayed_jobs_pkey PRIMARY KEY (id)
+);
+CREATE INDEX delayed_jobs_priority ON delayed_jobs USING btree (priority, run_at) WHERE failed_at IS NULL AND blocked = false;
+CREATE INDEX index_delayed_jobs_on_job_group_id ON delayed_jobs USING btree (job_group_id);
+INSERT INTO delayed_job_groups (id, blocked, on_completion_job, on_completion_job_options, queueing_complete) VALUES (920, false, '---!ruby/object:CompletionJob {}', NULL, false);
+INSERT INTO delayed_jobs (id, priority, attempts, handler, last_error, run_at, locked_at, failed_at, locked_by, queue, created_at, updated_at, job_group_id, blocked) VALUES (1, 0, 0, '---!ruby/object:FailingJob {}', NULL, '2013-09-20 00:08:40 UTC', NULL, NULL, NULL, NULL, '2013-09-20 00:08:40 UTC', '2013-09-20 00:08:40 UTC', 920, false);
+INSERT INTO delayed_jobs (id, priority, attempts, handler, last_error, run_at, locked_at, failed_at, locked_by, queue, created_at, updated_at, job_group_id, blocked) VALUES (2, 0, 0, '---!ruby/object:NoOpJob {}', NULL, '2013-09-20 00:08:41 UTC', NULL, NULL, NULL, NULL, '2013-09-20 00:08:41 UTC', '2013-09-20 00:08:41 UTC', 920, false);
+UPDATE delayed_jobs SET locked_at = '2013-09-20 00:08:47.540592', locked_by = 'host:box239 pid:11983' WHERE id IN (SELECT id FROM delayed_jobs WHERE blocked = false AND ((run_at <= '2013-09-20 00:08:47.540120' AND (locked_at IS NULL OR locked_at < '2013-09-19 20:08:47.540135') OR locked_by = 'host:box239 pid:11983') AND failed_at IS NULL) ORDER BY priority ASC, run_at ASC LIMIT 1 FOR UPDATE) RETURNING *;
+SELECT * FROM delayed_jobs;

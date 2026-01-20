@@ -1,0 +1,42 @@
+SELECT version();
+
+CREATE ROLE dbadmin LOGIN CREATEDB NOINHERIT PASSWORD 'Passw0rd';
+
+CREATE DATABASE d0 TEMPLATE template0 OWNER dbadmin;
+CREATE DATABASE d1 TEMPLATE template1 OWNER dbadmin;
+
+CREATE EXTENSION IF NOT EXISTS dblink;
+
+DO $$
+DECLARE
+    conn_name text := 'd0_conn';
+BEGIN
+    BEGIN
+        PERFORM dblink_connect(conn_name, 'dbname=d0 user=dbadmin password=Passw0rd');
+        PERFORM dblink_exec(conn_name, 'CREATE TABLE t_d0 (i int);');
+        RAISE NOTICE 'PoC Result (d0): Table t_d0 created successfully (UNEXPECTED SUCCESS).';
+    EXCEPTION
+        WHEN insufficient_privilege THEN
+            RAISE NOTICE 'PoC Result (d0): Caught expected permission denied error: %', SQLERRM;
+        WHEN OTHERS THEN
+            RAISE NOTICE 'PoC Result (d0): Caught unexpected error: %', SQLERRM;
+    END;
+    PERFORM dblink_disconnect(conn_name);
+END;
+$$ LANGUAGE plpgsql;
+
+DO $$
+DECLARE
+    conn_name text := 'd1_conn';
+BEGIN
+    BEGIN
+        PERFORM dblink_connect(conn_name, 'dbname=d1 user=dbadmin password=Passw0rd');
+        PERFORM dblink_exec(conn_name, 'CREATE TABLE t_d1 (i int);');
+        RAISE NOTICE 'PoC Result (d1): Table t_d1 created successfully (EXPECTED SUCCESS).';
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'PoC Result (d1): Caught unexpected error: %', SQLERRM;
+    END;
+    PERFORM dblink_disconnect(conn_name);
+END;
+$$ LANGUAGE plpgsql;

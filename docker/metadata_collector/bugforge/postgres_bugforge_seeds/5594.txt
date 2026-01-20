@@ -1,0 +1,54 @@
+DROP VIEW IF EXISTS examen;
+DROP TABLE IF EXISTS t_articles_stock;
+DROP TABLE IF EXISTS t_ressources;
+DROP TABLE IF EXISTS t_stocks;
+DROP TABLE IF EXISTS t_valeurs_stock;
+
+CREATE TABLE t_valeurs_stock (
+    article VARCHAR(50) PRIMARY KEY,
+    consommation_triennale NUMERIC,
+    min_reappro NUMERIC,
+    max_reappro NUMERIC,
+    dernier_prix_achat NUMERIC,
+    devise BPCHAR(3)
+);
+
+CREATE TABLE t_stocks (
+    stock_id SERIAL PRIMARY KEY,
+    article VARCHAR(50) REFERENCES t_valeurs_stock(article),
+    quantite_stock NUMERIC,
+    date_derniere_sortie TIMESTAMP WITHOUT TIME ZONE
+);
+
+CREATE TABLE t_ressources (
+    ressource_id SERIAL PRIMARY KEY,
+    article VARCHAR(50) REFERENCES t_valeurs_stock(article),
+    quantite NUMERIC
+);
+
+CREATE TABLE t_articles_stock (
+    article VARCHAR(50) PRIMARY KEY REFERENCES t_valeurs_stock(article),
+    nom TEXT
+);
+
+INSERT INTO t_valeurs_stock (article, consommation_triennale, min_reappro, max_reappro, dernier_prix_achat, devise) VALUES
+('ART-001', 15.5, 5, 100, 25.50, 'USD'),
+('ART-002', 8.0, 2, 50, 10.00, 'EUR'),
+('ART-003', 20.0, 10, 200, 50.00, 'USD');
+
+INSERT INTO t_stocks (article, quantite_stock, date_derniere_sortie) VALUES
+('ART-001', 100, '2023-01-15 10:00:00'),
+('ART-001', 50, '1970-01-01 00:00:00'),
+('ART-003', 200, '2022-05-20 12:30:00');
+
+INSERT INTO t_ressources (article, quantite) VALUES
+('ART-001', 40),
+('ART-001', 20),
+('ART-003', 80);
+
+INSERT INTO t_articles_stock (article, nom) VALUES
+('ART-001', 'This is a test article name for ART-001'),
+('ART-002', 'Short name'),
+('ART-003', 'Another very long article name for ART-003 that is too long to fit the criteria');
+
+CREATE OR REPLACE VIEW examen AS SELECT DISTINCT substr(t_valeurs_stock.article::text, 4) AS substr, round(t_valeurs_stock.consommation_triennale::numeric, 0) AS consommation_triennale, t_valeurs_stock.min_reappro, t_valeurs_stock.max_reappro, t_valeurs_stock.dernier_prix_achat, t_valeurs_stock.devise, sum(t_stocks.quantite_stock) AS stock_reseau, round((sum(t_ressources.quantite) / 4::double precision)::numeric, 0) AS total_ressources, max(t_stocks.date_derniere_sortie) AS dds, md5(t_articles_stock.nom::text) AS cle FROM t_valeurs_stock t_valeurs_stock JOIN t_stocks t_stocks ON t_valeurs_stock.article = t_stocks.article JOIN t_ressources t_ressources ON t_valeurs_stock.article = t_ressources.article JOIN t_articles_stock t_articles_stock ON t_valeurs_stock.article = t_articles_stock.article WHERE t_articles_stock.nom::text <> ''::text AND t_valeurs_stock.devise = 'USD'::bpchar AND t_valeurs_stock.consommation_triennale > 10::double precision AND t_stocks.date_derniere_sortie::timestamp without time zone > '1971-12-24 00:00:00'::timestamp without time zone AND char_length(t_articles_stock.nom::text) > 10 AND char_length(t_articles_stock.nom::text) < 40 GROUP BY t_valeurs_stock.article, t_valeurs_stock.consommation_triennale, t_valeurs_stock.min_reappro, t_valeurs_stock.max_reappro, t_valeurs_stock.dernier_prix_achat, t_valeurs_stock.devise, t_articles_stock.nom ORDER BY md5(t_articles_stock.nom::text), substr(t_valeurs_stock.article::text, 4), round(t_valeurs_stock.consommation_triennale::numeric, 0), t_valeurs_stock.min_reappro, t_valeurs_stock.max_reappro, t_valeurs_stock.dernier_prix_achat, t_valeurs_stock.devise, sum(t_stocks.quantite_stock), round((sum(t_ressources.quantite) / 4::double precision)::numeric, 0), max(t_stocks.date_derniere_sortie) LIMIT 26;

@@ -1,0 +1,38 @@
+drop table if exists CHANGEREQUESTS;
+create table CHANGEREQUESTS (CHANGEREQUESTID SERIAL not null, CHANGEREQUESTTYPE TEXT null, REASONFORCHANGE TEXT null, constraint PK_CHANGEREQUESTS primary key (CHANGEREQUESTID) );
+drop type if exists getchangerequests_type cascade;
+create type getchangerequests_type as (changerequestid int, changerequesttype text, reasonforchange text);
+create or replace function get_changerequests(text) returns setof getchangerequests_type as '
+declare
+rs_type	getchangerequests_type%rowtype;
+v_changerequesttype	alias for $1;
+from1 		text='''';
+where1 		text='''';
+insert1		text='''';
+begin
+create temporary table t_resultset (
+changerequestid 	int,
+changerequesttype 	text,
+reasonforchange 	text
+);
+insert1	= '' insert into t_resultset select changerequestid, changerequesttype, reasonforchange '';
+from1  = '' from changerequests c '';
+where1 = '' where changerequesttype = '' || quote_literal(v_changerequesttype);
+execute insert1 || from1 || where1;
+for rs_type in execute '' select * from t_resultset ''
+loop
+return next rs_type;
+end loop;
+drop table t_resultset;
+return;
+end' language 'plpgsql';
+INSERT INTO changerequests VALUES (2, 'MCR', '# 1');
+INSERT INTO changerequests VALUES (4, 'SWCR', 'TEST');
+INSERT INTO changerequests VALUES (5, 'SWCR', 'zvzxcv');
+INSERT INTO changerequests VALUES (1, 'MCR', 'First MCR');
+INSERT INTO changerequests VALUES (6, 'MCR', ' df');
+INSERT INTO changerequests VALUES (3, 'SWCR', repeat('TOAST_ME_WITH_REPEATED_TEXT_AND_ADA_CODE_SNIPPETS', 100));
+select * from get_changerequests('MCR');
+select * from get_changerequests('SWCR');
+update changerequests set reasonforchange = '' where changerequestid = 3;
+select * from get_changerequests('SWCR');

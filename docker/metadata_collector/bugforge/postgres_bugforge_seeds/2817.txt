@@ -1,0 +1,3 @@
+CREATE LANGUAGE plperl;
+CREATE OR REPLACE FUNCTION crash() RETURNS int4 AS $BODY$$rv = spi_exec_query("SELECT 1"); $query = spi_prepare('SELECT 1 WHERE 1 = $1','integer'); return 1;$BODY$ LANGUAGE 'plperl' VOLATILE;
+SELECT crash();

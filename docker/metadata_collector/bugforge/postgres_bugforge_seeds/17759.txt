@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS latest_position;
+CREATE TABLE latest_position (
+    id VARCHAR(12) NOT NULL,
+    latitude NUMERIC(11,8) NOT NULL,
+    longitude NUMERIC(11,8) NOT NULL,
+    point_text TEXT GENERATED ALWAYS AS (latitude::text || ' + ' || longitude::text) STORED
+);
+INSERT INTO latest_position VALUES ('1', -31.3848, 173.84848);
+SELECT * FROM latest_position;
+UPDATE latest_position SET latitude = -41.3848, longitude = 143.332211 WHERE id = '1';
+SELECT * FROM latest_position;
+MERGE INTO latest_position AS trg USING (VALUES('1'::varchar(12),-51.3312684::numeric(11,8),173.2041482::numeric(11,8))) AS src(id,latitude,longitude) ON trg.id = src.id WHEN MATCHED THEN UPDATE SET latitude = src.latitude, longitude = src.longitude;
+SELECT * FROM latest_position;

@@ -1,0 +1,16 @@
+CREATE SCHEMA draft;
+
+CREATE TABLE draft.Dummy1
+(
+cFlag    char (1) NOT NULL DEFAULT 'N',
+cField   varchar DEFAULT NULL,
+CONSTRAINT _Dummy1_CK1 CHECK (cFlag IN ('Y','N')),
+CONSTRAINT _Dummy1_CK2 CHECK ( cFlag = 'N' OR ( cFlag = 'Y' AND cField IS NOT NULL ) )
+);
+CREATE TABLE draft.Dummy2
+(
+cFlag    char (1) NOT NULL DEFAULT 'N',
+cField   varchar DEFAULT NULL,
+CONSTRAINT _Dummy2_CK1 CHECK (cFlag IN ('Y','N')),
+CONSTRAINT _Dummy2_CK2 CHECK ( CASE WHEN cFlag = 'N' THEN TRUE ELSE cField IS NOT NULL END )
+);

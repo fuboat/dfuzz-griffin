@@ -1,0 +1,3 @@
+create table datum (datum date);
+create table termin (datum date, titel varchar(64), i integer, enddatum date);
+create table t2 as select datum.datum,termin.titel from datum left join termin on datum.datum >= termin.datum and ((datum.datum - termin.datum) % i = 0) and (termin.enddatum >= datum.datum or termin.enddatum is null);

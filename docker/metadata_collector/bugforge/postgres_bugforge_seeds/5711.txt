@@ -1,0 +1,6 @@
+CREATE TABLE foo (id serial, some_col text);
+INSERT INTO foo (some_col) VALUES ('test');
+SELECT * FROM (SELECT id, some_col, (3959 * acos(LEAST(cos(radians(37.7438640)) * cos(radians(37.7438640)) * cos(radians(-97.4631299) - radians(-97.4631299)) + sin(radians(37.7438640)) * sin(radians(37.743864000)), 1.0))) AS distance FROM foo) AS distances WHERE distance < 10 ORDER BY distance;
+SELECT (cos(radians(37.7438640)) * cos(radians(37.7438640)) * cos(radians(-97.4631299) - radians(-97.4631299)) + sin(radians(37.7438640)) * sin(radians(37.743864000)));
+SELECT (cos(radians(37.7438640)) * cos(radians(37.7438640)) * cos(radians(-97.4631299) - radians(-97.4631299)) + sin(radians(37.7438640)) * sin(radians(37.743864000))) - 1;
+DROP TABLE foo;

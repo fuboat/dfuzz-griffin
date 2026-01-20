@@ -1,0 +1,9 @@
+CREATE TABLE student (id int primary key, name varchar(50));
+CREATE TABLE score (studentId int, studentname varchar(50), math int);
+CREATE OR REPLACE FUNCTION student_delete_trigger() RETURNS TRIGGER AS $$BEGIN DELETE FROM score where studentId = OLD.id; RETURN OLD;END;$$LANGUAGE plpgsql;
+CREATE TRIGGER delete_trigger AFTER DELETE ON student FOR EACH ROW EXECUTE PROCEDURE student_delete_trigger();
+CREATE TRIGGER delete_trigger_1 BEFORE update ON student FOR EACH ROW EXECUTE PROCEDURE student_delete_trigger();
+CREATE TRIGGER insert_trigger after insert ON student FOR EACH ROW EXECUTE PROCEDURE student_delete_trigger();
+CREATE TRIGGER truncate_trigger before truncate ON student FOR EACH STATEMENT EXECUTE PROCEDURE student_delete_trigger();
+select *from pg_trigger where tgrelid=(select oid from pg_class where relname='student');
+select *from information_schema.triggers where event_object_table='student';

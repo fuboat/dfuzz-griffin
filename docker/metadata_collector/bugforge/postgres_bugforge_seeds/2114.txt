@@ -1,0 +1,6 @@
+CREATE TABLE test_table (foo text, bar text, baz text);
+COPY test_table FROM STDIN WITH CSV HEADER DELIMITER AS ',' NULL AS 'NULL' QUOTE AS '"' ESCAPE AS '"';
+foo,bar,baz
+"value1","quoted string containing backslash and period \. which should not be end-of-copy","value3"
+"valueA","valueB","valueC"
+\.

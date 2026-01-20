@@ -1,0 +1,5 @@
+create unlogged table test(id serial8, info text, crt_time timestamp);
+alter sequence test_id_seq cache 10000000;
+create index idx_test on test using brin (id) with (pages_per_range =1);
+insert into test (info) select null from generate_series(1,10000000);
+explain analyze select * from test where id=1000;

@@ -1,0 +1,45 @@
+DROP TABLE IF EXISTS offerisincategory;
+DROP TABLE IF EXISTS destination;
+DROP TABLE IF EXISTS offer;
+
+CREATE TABLE offer (
+    pofferid INTEGER PRIMARY KEY,
+    fdestination INTEGER,
+    state INTEGER
+);
+
+CREATE TABLE destination (
+    pdestinationid INTEGER PRIMARY KEY,
+    key BIGINT
+);
+
+CREATE TABLE offerisincategory (
+    pfoffer INTEGER,
+    pfoffercategory INTEGER
+);
+
+INSERT INTO offer (pofferid, fdestination, state) VALUES
+(1, 101, 1),
+(2, 102, 0),
+(3, 101, 1),
+(4, 103, 1),
+(5, 102, 0),
+(6, 104, 1);
+
+INSERT INTO destination (pdestinationid, key) VALUES
+(101, 1616035000),
+(102, 1616036000),
+(103, 1616020000),
+(104, 1616045000);
+
+INSERT INTO offerisincategory (pfoffer, pfoffercategory) VALUES
+(1, 1011),
+(3, 1011),
+(4, 1012),
+(6, 1011);
+
+( SELECT DISTINCT o.pofferid FROM offer o, destination d WHERE o.fdestination = d.pdestinationid AND d.key >= 1616030000 AND d.key < 1616040000 ) INTERSECT ( SELECT DISTINCT o.pofferid FROM offer o, offerisincategory oic WHERE o.pofferid = oic.pfoffer AND oic.pfoffercategory = 1011 ) INTERSECT ( SELECT DISTINCT o.pofferid FROM offer o WHERE o.state = 1 );
+( SELECT DISTINCT o.pofferid FROM offer o WHERE o.state = 1 ) INTERSECT ( SELECT DISTINCT o.pofferid FROM offer o, offerisincategory oic WHERE o.pofferid = oic.pfoffer AND oic.pfoffercategory = 1011 ) INTERSECT ( SELECT DISTINCT o.pofferid FROM offer o, destination d WHERE o.fdestination = d.pdestinationid AND d.key >= 1616030000 AND d.key < 1616040000 );
+( SELECT DISTINCT count(o.pofferid) FROM offer o WHERE o.state = 1 );
+( SELECT DISTINCT count(o.pofferid) FROM offer o, offerisincategory oic WHERE o.pofferid = oic.pfoffer AND oic.pfoffercategory = 1011 );
+( SELECT DISTINCT count(o.pofferid) FROM offer o, destination d WHERE o.fdestination = d.pdestinationid AND d.key >= 1616030000 AND d.key < 1616040000 );

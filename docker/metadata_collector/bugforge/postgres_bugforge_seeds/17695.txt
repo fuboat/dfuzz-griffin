@@ -1,0 +1,9 @@
+create table test (i int);
+select pg_create_logical_replication_slot('s1'::text, 'test_decoding'::text);
+begin;
+insert into test values (1);
+select pg_create_logical_replication_slot('s2'::text, 'test_decoding'::text);
+checkpoint;
+commit;
+select pg_logical_slot_get_changes('s2'::text, null, null);
+select pg_logical_slot_get_changes('s1'::text, null, null);

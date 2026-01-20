@@ -1,0 +1,14 @@
+CREATE TABLE test_desc
+(
+  id integer,
+  f1 character(10),
+  f2 character(20)
+);
+CREATE INDEX test_desc_idx1
+  ON test_desc
+  USING btree
+  (f1, f2 desc);
+CREATE INDEX test_desc_idx2
+  ON test_desc
+  USING btree
+  (f1 desc, f2);

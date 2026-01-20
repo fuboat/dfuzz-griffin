@@ -1,0 +1,8 @@
+CREATE LANGUAGE plperl;
+CREATE FUNCTION encrypt_password(VARCHAR, VARCHAR) RETURNS VARCHAR AS '
+use Crypt::PasswdMD5;
+my($cleartext, $salt) = @_;
+my($crypttext);
+$crypttext = unix_md5_crypt($cleartext, $salt);
+return $crypttext;
+' LANGUAGE 'plperl';

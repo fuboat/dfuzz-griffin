@@ -1,0 +1,58 @@
+SET client_encoding = 'SQL_ASCII';
+SET check_function_bodies = false;
+SET client_min_messages = warning;
+CREATE TYPE custom_uuid;
+CREATE FUNCTION custom_uuid_in(cstring) RETURNS custom_uuid
+    AS 'uuid_in' LANGUAGE internal IMMUTABLE STRICT;
+CREATE FUNCTION custom_uuid_out(custom_uuid) RETURNS cstring
+    AS 'uuid_out' LANGUAGE internal IMMUTABLE STRICT;
+CREATE TYPE custom_uuid (
+    INPUT = custom_uuid_in,
+    OUTPUT = custom_uuid_out,
+    INTERNALLENGTH = 16,
+    ALIGNMENT = int4,
+    STORAGE = plain
+);
+CREATE CAST (text AS custom_uuid) WITH INOUT AS IMPLICIT;
+CREATE CAST (custom_uuid AS text) WITH INOUT AS IMPLICIT;
+CREATE CAST (uuid AS custom_uuid) WITHOUT FUNCTION AS IMPLICIT;
+CREATE CAST (custom_uuid AS uuid) WITHOUT FUNCTION AS IMPLICIT;
+CREATE FUNCTION custom_uuid_cmp(custom_uuid, custom_uuid) RETURNS integer
+    AS 'SELECT uuid_cmp($1::uuid, $2::uuid);'
+    LANGUAGE SQL IMMUTABLE STRICT;
+CREATE FUNCTION custom_uuid_lt(custom_uuid, custom_uuid) RETURNS boolean AS 'SELECT $1::uuid < $2::uuid;' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE FUNCTION custom_uuid_le(custom_uuid, custom_uuid) RETURNS boolean AS 'SELECT $1::uuid <= $2::uuid;' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE FUNCTION custom_uuid_eq(custom_uuid, custom_uuid) RETURNS boolean AS 'SELECT $1::uuid = $2::uuid;' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE FUNCTION custom_uuid_ge(custom_uuid, custom_uuid) RETURNS boolean AS 'SELECT $1::uuid >= $2::uuid;' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE FUNCTION custom_uuid_gt(custom_uuid, custom_uuid) RETURNS boolean AS 'SELECT $1::uuid > $2::uuid;' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE OPERATOR < (
+    LEFTARG = custom_uuid, RIGHTARG = custom_uuid, PROCEDURE = custom_uuid_lt, COMMUTATOR = >, NEGATOR = >=,
+    RESTRICT = scalarltsel, JOIN = scalarltjoinsel
+);
+CREATE OPERATOR <= (
+    LEFTARG = custom_uuid, RIGHTARG = custom_uuid, PROCEDURE = custom_uuid_le, COMMUTATOR = >=, NEGATOR = >,
+    RESTRICT = scalarltsel, JOIN = scalarltjoinsel
+);
+CREATE OPERATOR = (
+    LEFTARG = custom_uuid, RIGHTARG = custom_uuid, PROCEDURE = custom_uuid_eq, COMMUTATOR = =, NEGATOR = <>,
+    RESTRICT = eqsel, JOIN = eqjoinsel
+);
+CREATE OPERATOR >= (
+    LEFTARG = custom_uuid, RIGHTARG = custom_uuid, PROCEDURE = custom_uuid_ge, COMMUTATOR = <=, NEGATOR = <,
+    RESTRICT = scalargtsel, JOIN = scalargtjoinsel
+);
+CREATE OPERATOR > (
+    LEFTARG = custom_uuid, RIGHTARG = custom_uuid, PROCEDURE = custom_uuid_gt, COMMUTATOR = <, NEGATOR = <=,
+    RESTRICT = scalargtsel, JOIN = scalargtjoinsel
+);
+CREATE OPERATOR CLASS uuid_ops DEFAULT FOR TYPE custom_uuid USING btree AS
+    OPERATOR 1 <(custom_uuid, custom_uuid),
+    OPERATOR 2 <=(custom_uuid, custom_uuid),
+    OPERATOR 3 =(custom_uuid, custom_uuid),
+    OPERATOR 4 >=(custom_uuid, custom_uuid),
+    OPERATOR 5 >(custom_uuid, custom_uuid),
+    FUNCTION 1 custom_uuid_cmp(custom_uuid, custom_uuid);
+CREATE TABLE situation (id custom_uuid NOT NULL, nom character varying(100) NOT NULL, description text, texteexpositif text NOT NULL, resultatattendu text NOT NULL, bibliographie text, datecreation timestamp without time zone NOT NULL, idseminaire custom_uuid NOT NULL);
+ALTER TABLE ONLY situation ADD CONSTRAINT pk_situation PRIMARY KEY (id);
+INSERT INTO situation (id, nom, description, texteexpositif, resultatattendu, bibliographie, datecreation, idseminaire) VALUES ('47aa019e-8040-11d9-98e1-00e0180dcd8e', 'sdds', 'dsdsds', 'ds', 'dsds', 'dsdss', '2005-02-16 17:29:15.27033', '05a7c92a-4dbe-11d9-825d-00e0180dcd8e');
+SELECT * FROM situation WHERE id = '47aa019e-8040-11d9-98e1-00e0180dcd8e';

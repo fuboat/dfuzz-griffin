@@ -1,0 +1,4 @@
+DROP FUNCTION IF EXISTS test(text);
+DROP TABLE IF EXISTS my_table;
+CREATE TABLE my_table (value text);
+CREATE FUNCTION test(text) RETURNS TABLE (value text) AS $sql$ INSERT INTO my_table(value) VALUES($1) RETURNING *; $sql$ LANGUAGE sql;

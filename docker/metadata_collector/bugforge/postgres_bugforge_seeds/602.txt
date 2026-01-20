@@ -1,0 +1,21 @@
+CREATE TABLE state (
+    objectid SERIAL PRIMARY KEY,
+    name TEXT,
+    countryOId INTEGER
+);
+
+INSERT INTO state (name, countryOId) VALUES
+('北京', 39),
+('上海', 39),
+('广州', 39),
+('深圳', 39),
+('一', 39),
+('壹', 39),
+('乙', 39),
+('义', 39),
+('義', 39),
+('中', 39),
+('國', 39),
+('国', 39);
+
+SELECT objectid, name FROM state WHERE countryOId=39 AND name='一' ORDER BY name;

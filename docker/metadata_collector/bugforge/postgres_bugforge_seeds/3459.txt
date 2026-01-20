@@ -1,0 +1,9 @@
+CREATE SCHEMA "Seguretat" AUTHORIZATION postgres;
+COMMENT ON SCHEMA "Seguretat" IS 'Esquema on resideixen les funcions taules i procediments relacionants amb la segretat.';
+CREATE TABLE "Seguretat"."Usuarios" ("Nom" varchar(255) NOT NULL, "ID" numeric NOT NULL, "Cognom1" varchar(255) NOT NULL, CONSTRAINT "PK_Usuarios" PRIMARY KEY ("ID")) WITHOUT OIDS;
+ALTER TABLE "Seguretat"."Usuarios" OWNER TO postgres;
+COMMENT ON COLUMN "Seguretat"."Usuarios"."Nom" IS 'Nom del usuari';
+COMMENT ON COLUMN "Seguretat"."Usuarios"."ID" IS 'Identificador del usuari';
+COMMENT ON COLUMN "Seguretat"."Usuarios"."Cognom1" IS 'Primer cognom del usuari';
+select min("ID") as nid from "Seguretat"."Usuarios" as j where not exists ( select 1 from "Seguretat"."Usuarios" as k where k."ID"=j."ID");
+select * from( select min("ID") as nid from "Seguretat"."Usuarios" as j where not exists ( select 1 from "Seguretat"."Usuarios" as k where k."ID"=j."ID") ) as b;

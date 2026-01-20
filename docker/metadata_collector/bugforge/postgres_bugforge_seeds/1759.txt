@@ -1,0 +1,5 @@
+create domain display_text_d text constraint display_text_d_non_empty_chk check (VALUE ~ '[a-zA-Z0-9 ]');
+create table domain_test (d display_text_d not null);
+insert into domain_test (d) values (' ');
+insert into domain_test (d) values (' ');
+select * from domain_test;

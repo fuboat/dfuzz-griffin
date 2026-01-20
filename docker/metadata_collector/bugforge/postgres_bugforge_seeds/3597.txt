@@ -1,0 +1,5 @@
+CREATE TABLE table1 (id serial NOT NULL, col1 character varying(30), CONSTRAINT pk_table1 PRIMARY KEY (id));
+CREATE TABLE table2 (fk_table1 integer, type1 character(1), id serial NOT NULL, CONSTRAINT pk_table2 PRIMARY KEY (id));
+CREATE TABLE table3 (id serial NOT NULL, type2 integer, fk_table1 integer, CONSTRAINT pk_table3 PRIMARY KEY (id));
+CREATE VIEW view1 AS SELECT table1.id, table1.col1, table2.type1, NULL AS type2 FROM table1 JOIN table2 ON table2.fk_table1 = table1.id UNION ALL SELECT table1.id, table1.col1, NULL AS type1, table3.type2 FROM table1 JOIN table3 ON table3.fk_table1 = table1.id;
+CREATE OR REPLACE VIEW view1 AS SELECT table1.id, table1.col1, table2.type1, NULL AS type2 FROM table1 JOIN table2 ON table2.fk_table1 = table1.id UNION ALL SELECT table1.id, table1.col1, NULL::character(3) AS type1, table3.type2 FROM table1 JOIN table3 ON table3.fk_table1 = table1.id;

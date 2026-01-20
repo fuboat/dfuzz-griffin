@@ -1,0 +1,33 @@
+DROP SCHEMA IF EXISTS ab CASCADE;
+
+CREATE SCHEMA ab;
+CREATE TABLE ab.test (id integer NOT NULL);
+
+CREATE TEMPORARY TABLE temp_relfilenode (old_rfn oid);
+INSERT INTO temp_relfilenode (old_rfn)
+SELECT b.relfilenode FROM pg_class b JOIN pg_namespace c ON (c.oid = b.relnamespace) WHERE b.relname = 'test' AND c.nspname = 'ab';
+
+SELECT format_type(a.atttypid, a.atttypmod) FROM pg_attribute a JOIN pg_class b ON (a.attrelid = b.relfilenode) JOIN pg_namespace c ON (c.oid = b.relnamespace) WHERE b.relname = 'test' AND c.nspname = 'ab' AND a.attname = 'id';
+
+SELECT b.relfilenode AS initial_relfilenode FROM pg_class b, pg_namespace c WHERE c.oid = b.relnamespace AND b.relname='test' AND c.nspname='ab';
+
+ALTER TABLE ab.test ADD COLUMN time TIMESTAMP WITH TIME ZONE DEFAULT now();
+
+SELECT format_type(a.atttypid, a.atttypmod) FROM pg_attribute a JOIN pg_class b ON (a.attrelid = b.relfilenode) JOIN pg_namespace c ON (c.oid = b.relnamespace) WHERE b.relname = 'test' AND c.nspname = 'ab' AND a.attname = 'id';
+
+SELECT b.relfilenode AS new_relfilenode FROM pg_class b, pg_namespace c WHERE c.oid = b.relnamespace AND b.relname='test' AND c.nspname='ab';
+
+SELECT a.attname, a.attrelid AS current_attrelid_for_old_rfn FROM pg_attribute a WHERE a.attrelid = (SELECT old_rfn FROM temp_relfilenode) AND a.attrelid IN (SELECT oid FROM pg_class WHERE relname = 'test' AND relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'ab'));
+
+SELECT a.attname, a.attrelid AS current_attrelid_for_new_rfn FROM pg_attribute a WHERE a.attrelid = (SELECT b.relfilenode FROM pg_class b JOIN pg_namespace c ON (c.oid = b.relnamespace) WHERE b.relname = 'test' AND c.nspname = 'ab') AND a.attrelid IN (SELECT oid FROM pg_class WHERE relname = 'test' AND relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'ab'));
+
+UPDATE pg_attribute
+SET attrelid = (SELECT b.relfilenode FROM pg_class b JOIN pg_namespace c ON (c.oid = b.relnamespace) WHERE b.relname = 'test' AND c.nspname = 'ab')
+WHERE attname = 'id'
+AND attrelid = (SELECT old_rfn FROM temp_relfilenode)
+AND attrelid IN (SELECT oid FROM pg_class WHERE relname = 'test' AND relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'ab'));
+
+SELECT format_type(a.atttypid, a.atttypmod) FROM pg_attribute a JOIN pg_class b ON (a.attrelid = b.relfilenode) JOIN pg_namespace c ON (c.oid = b.relnamespace) WHERE b.relname = 'test' AND c.nspname = 'ab' AND a.attname = 'id';
+
+DROP TABLE temp_relfilenode;
+DROP SCHEMA ab CASCADE;

@@ -1,0 +1,4 @@
+BEGIN;
+CREATE SEQUENCE my_seq;
+WITH t AS (SELECT nextval('my_seq')) SELECT 1;
+SELECT currval('my_seq');

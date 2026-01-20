@@ -1,0 +1,39 @@
+DROP TABLE IF EXISTS capitals CASCADE;
+DROP TABLE IF EXISTS non_capitals CASCADE;
+DROP TABLE IF EXISTS cities CASCADE;
+
+-- Part 1: Parent PK does not enforce uniqueness for child inserts (child has no explicit PK)
+-- This demonstrates that a PRIMARY KEY defined on the parent table (cities.id)
+-- does not implicitly enforce uniqueness across all child tables and the parent table as a whole.
+CREATE TABLE cities (id SERIAL PRIMARY KEY, name VARCHAR(45));
+CREATE TABLE capitals (state CHAR(2)) INHERITS (cities);
+
+-- Insert a row with ID=1 into the parent table
+INSERT INTO cities (id, name) VALUES (1, 'Parent City');
+
+-- Insert a row with the same ID=1 into the child table (which has no explicit PK)
+-- This succeeds, demonstrating that the parent's PK does not prevent duplicates in children.
+INSERT INTO capitals (id, name, state) VALUES (1, 'Child Capital', 'FR');
+
+-- Insert another row with the same ID=1 into the child table
+-- This further demonstrates that the child table itself does not enforce uniqueness without its own PK.
+INSERT INTO capitals (id, name, state) VALUES (1, 'Another Child Capital', 'UK');
+
+-- Clean up for the next part of the demonstration
+DROP TABLE IF EXISTS capitals CASCADE;
+DROP TABLE IF EXISTS cities CASCADE;
+
+-- Part 2: Child tables with their own PKs still allow cross-child duplicates
+-- This demonstrates that even when child tables explicitly define their own primary keys on 'id',
+-- it is still possible to insert duplicate 'id' values across different child tables.
+CREATE TABLE cities (id SERIAL PRIMARY KEY, name VARCHAR(45));
+CREATE TABLE capitals (state CHAR(2), PRIMARY KEY (id)) INHERITS (cities);
+CREATE TABLE non_capitals (state CHAR(2), PRIMARY KEY (id)) INHERITS (cities);
+
+-- Insert ID=1 into the first child table
+INSERT INTO capitals (id, name, state) VALUES (1, 'Paris', 'FR');
+
+-- Insert ID=1 into the second child table
+-- This succeeds, demonstrating that primary keys on child tables do not prevent
+-- duplicate IDs across different child tables within the same inheritance hierarchy.
+INSERT INTO non_capitals (id, name, state) VALUES (1, 'London', 'UK');

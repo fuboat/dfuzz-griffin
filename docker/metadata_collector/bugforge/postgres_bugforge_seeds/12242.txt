@@ -1,0 +1,6 @@
+CREATE TABLE tbl_claim (claim_status TEXT, claim_key TEXT);
+INSERT INTO tbl_claim (claim_status, claim_key) VALUES ('status_A', '1140799265'), ('status_B', '2129945595'), ('status_concatenated', '11407992652129945595');
+SELECT claim_status, claim_key FROM tbl_claim WHERE claim_key IN ('1140799265'
+'2129945595');
+SELECT claim_status, claim_key FROM tbl_claim WHERE claim_key IN ('1140799265', '2129945595');
+DROP TABLE tbl_claim;

@@ -1,0 +1,3 @@
+CREATE TEXT SEARCH CONFIGURATION english_tag (COPY = english);
+ALTER TEXT SEARCH CONFIGURATION english_tag ADD MAPPING FOR tag WITH simple;
+SELECT * FROM ts_debug('english_tag', 'query <b>test</b>');

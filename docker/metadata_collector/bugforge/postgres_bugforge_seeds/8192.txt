@@ -1,0 +1,11 @@
+SET statement_timeout = 0;
+SET client_min_messages='debug2';
+SET trace_sort='on';
+DROP TABLE IF EXISTS t_vacuum;
+CREATE table t_vacuum (i_id_row integer, ts_time timestamp with time zone default now());
+ALTER TABLE t_vacuum set (autovacuum_enabled='off');
+BEGIN;
+INSERT INTO t_vacuum (i_id_row) SELECT * FROM generate_series(1,40000000);
+UPDATE t_vacuum set ts_time=now() WHERE i_id_row<20000000;
+COMMIT;
+VACUUM VERBOSE t_vacuum;

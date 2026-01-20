@@ -1,0 +1,11 @@
+create or replace procedure p1(a inout int) as $$
+declare
+a int;
+begin
+select 1 into a;
+rollback;
+select 1 into a;
+commit;
+end;
+$$ language plpgsql;
+CALL p1(1);

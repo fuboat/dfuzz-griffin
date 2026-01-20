@@ -1,0 +1,13 @@
+create or replace function array_test (text[],text[])
+returns text[] as '
+declare
+tmp text[];
+begin
+tmp := $1;
+tmp := tmp || $2;
+return tmp;
+end'
+language plpgsql
+stable;
+select array_test(array['foo','bar'],'{x}');
+select array_test(array['foo','bar'],'{}');

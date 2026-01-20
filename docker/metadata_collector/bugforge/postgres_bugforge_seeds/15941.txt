@@ -1,0 +1,29 @@
+DROP SCHEMA IF EXISTS gsd_objects_indexes CASCADE;
+
+CREATE SCHEMA gsd_objects_indexes;
+
+CREATE TABLE gsd_objects_indexes.dokument$besitzer$$l$besitzer$string20$a$_erstellungszeit$$l$er (
+    cid$$ BIGINT,
+    oid$$ BIGINT,
+    erstellungszeit$ TIMESTAMP
+);
+
+CREATE TABLE gsd_objects_indexes.dokument$empfaenger$$l$empfaenger$dokumentempfaenger$a (
+    oid$$ BIGINT
+);
+
+INSERT INTO gsd_objects_indexes.dokument$empfaenger$$l$empfaenger$dokumentempfaenger$a (oid$$) VALUES
+(100),
+(200),
+(339136263),
+(339136264);
+
+INSERT INTO gsd_objects_indexes.dokument$besitzer$$l$besitzer$string20$a$_erstellungszeit$$l$er (cid$$, oid$$, erstellungszeit$) VALUES
+(1, 339136263, '2019-03-21T14:30:47'),
+(2, 100, '2019-03-21T14:30:48'),
+(3, 200, '2019-03-20T10:00:00'),
+(4, 339136264, '2019-03-21T14:30:47'),
+(5, 100, '2010-03-21T14:30:47'),
+(6, 339136263, '2019-03-22T00:00:00');
+
+Select _$I.CID$$, _$I.OID$$, _$I.erstellungszeit$ From gsd_objects_indexes.dokument$besitzer$$l$besitzer$string20$a$_erstellungszeit$$l$er As _$I Where ( _$I.OID$$ In ( Select _$1.OID$$ From gsd_objects_indexes.dokument$empfaenger$$l$empfaenger$dokumentempfaenger$a As _$1 Group By _$1.OID$$ Having Count ( * ) > 0 ) ) And ( _$I.erstellungszeit$ >= '2019-03-21T14:30:47' And ( _$I.erstellungszeit$ > '2019-03-21T14:30:47' Or _$I.OID$$ > 339136262 ) );

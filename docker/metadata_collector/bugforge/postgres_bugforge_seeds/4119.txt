@@ -1,0 +1,6 @@
+CREATE TABLE words (word_id INT PRIMARY KEY, word TEXT);
+CREATE TABLE word_doc (doc_id INT PRIMARY KEY, word_id INT);
+INSERT INTO words (word_id, word) VALUES (65935, 'bioremediation');
+INSERT INTO word_doc (doc_id, word_id) VALUES (1, 65935);
+ALTER TABLE word_doc ADD FOREIGN KEY (word_id) REFERENCES words (word_id) ON UPDATE RESTRICT ON DELETE RESTRICT;
+SELECT * FROM words WHERE word_id = 65935;

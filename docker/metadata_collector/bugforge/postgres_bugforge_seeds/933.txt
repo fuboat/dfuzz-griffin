@@ -1,0 +1,4 @@
+create table triple (a int, b int, c int);
+create or replace function crashme() returns void as 'pgtest.so' language 'c';
+create or replace function dontcrashme() returns void as 'pgtest.so' language 'c';
+SELECT crashme();

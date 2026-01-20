@@ -1,0 +1,52 @@
+CREATE SCHEMA crm_import;
+
+CREATE TABLE crm_import.deals (
+    id bigint PRIMARY KEY,
+    etl_stage text,
+    load_date timestamp,
+    dt timestamp,
+    etl_protocol jsonb
+);
+
+CREATE OR REPLACE FUNCTION crm_import.etl_deals(p_data jsonb)
+RETURNS jsonb
+LANGUAGE plpgsql
+AS $function$
+BEGIN
+    -- This is a stub function for the PoC.
+    -- In a real scenario, this would contain the actual ETL logic.
+    RETURN jsonb_build_object('status', 'processed', 'data', p_data);
+END;
+$function$;
+
+CREATE OR REPLACE PROCEDURE crm_import.etlp_deals(IN i_id bigint DEFAULT NULL::bigint, IN i_limit integer DEFAULT null)
+LANGUAGE plpgsql
+AS $procedure$
+DECLARE
+    result jsonb;
+    COUNTER int := 0;
+    bulk_collection_cur CURSOR FOR
+        SELECT *
+        FROM crm_import.deals dew
+        WHERE COALESCE(dew.etl_stage,'NOT_LOADED') not IN ('LOADED', 'IGNORE')
+        AND (dew.id = i_id OR i_id IS null)
+        ORDER BY dew.load_date, dew.dt
+        FOR UPDATE;
+BEGIN
+    <<COLLECTION>>
+    BEGIN
+        FOR l_rec IN bulk_collection_cur
+        LOOP
+            COUNTER := COUNTER + 1;
+            RESULT := crm_import.etl_deals(row_to_json(l_rec.*)::jsonb);
+            UPDATE crm_import.deals dsp
+            SET etl_protocol = RESULT
+            WHERE CURRENT OF bulk_collection_cur;
+            RAISE NOTICE 'counter= %', counter;
+            IF i_limit IS NOT NULL AND mod(counter, i_limit) = 0 THEN
+                RAISE NOTICE 'COMMIT';
+                COMMIT;
+            END IF;
+        END LOOP;
+    END COLLECTION;
+END $procedure$;

@@ -1,0 +1,9 @@
+CREATE EXTENSION IF NOT EXISTS xml2;
+DROP TABLE IF EXISTS tag CASCADE;
+CREATE TABLE tag ( id SERIAL PRIMARY KEY, data TEXT );
+INSERT INTO tag ( data ) VALUES ( 'anything' );
+SELECT id, data FROM tag WHERE xpath_bool(data, '/*[/tag/name="test"]');
+DROP TABLE IF EXISTS tag CASCADE;
+CREATE TABLE tag ( id SERIAL PRIMARY KEY, data TEXT );
+INSERT INTO tag ( data ) VALUES ( '<?xml version="1.0" encoding="UTF-8"?><tag><name>test</name><description>testdesc</description><systemtag>1</systemtag><ownerid></ownerid></tag>' );
+SELECT id, xpath_nodeset(data, '/*[/tag/name="test" and /tag/systemtag=1]') AS data FROM tag WHERE xpath_bool(data, '/*[/tag/name="test" and /tag/systemtag=1]/..');

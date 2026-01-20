@@ -1,0 +1,6 @@
+CREATE TABLE mytable (xx INT, datefiled TIMESTAMP, received TIMESTAMP);
+CREATE INDEX mytable_received_idx ON mytable (received DESC);
+CREATE INDEX mytable_datefiled_idx ON mytable (datefiled);
+INSERT INTO mytable (xx, datefiled, received) SELECT generate_series(1, 100000), NOW() - (random() * 365 || ' days')::interval, NOW() - (random() * 365 || ' days')::interval;
+EXPLAIN ANALYZE SELECT xx FROM mytable e WHERE e.datefiled > CURRENT_DATE - '30 days'::interval ORDER BY received DESC LIMIT 50;
+EXPLAIN ANALYZE SELECT xx, count(*) over () FROM mytable e WHERE e.datefiled > CURRENT_DATE - '30 days'::interval ORDER BY received DESC LIMIT 50;

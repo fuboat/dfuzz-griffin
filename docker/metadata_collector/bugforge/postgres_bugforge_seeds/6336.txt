@@ -1,0 +1,12 @@
+CREATE FUNCTION foo_sql() RETURNS int AS $$ SELECT * FROM generate_series(1,5) $$ LANGUAGE sql STABLE;
+SELECT foo_sql();
+CREATE FUNCTION foo_plpgsql() RETURNS int AS $$ DECLARE retvar int; BEGIN retvar := generate_series(1,5); RETURN retvar; END; $$ LANGUAGE plpgsql STABLE;
+DO $$
+BEGIN
+    PERFORM foo_plpgsql();
+EXCEPTION
+    WHEN cardinality_violation THEN
+        RAISE NOTICE 'Caught expected cardinality_violation from foo_plpgsql().';
+    WHEN OTHERS THEN
+        RAISE NOTICE 'Caught unexpected error from foo_plpgsql(): %', SQLERRM;
+END $$;

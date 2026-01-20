@@ -1,0 +1,5 @@
+CREATE EXTENSION btree_gist;
+CREATE TEMP TABLE t (a text);
+CREATE INDEX idx ON t USING GIST (a);
+INSERT INTO t SELECT '' FROM generate_series(1, 500) g;
+INSERT INTO t SELECT (SELECT string_agg('text' || g, ' ') FROM generate_series(1, 600) g) FROM generate_series(1, 30);

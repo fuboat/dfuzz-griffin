@@ -1,0 +1,74 @@
+DROP TABLE IF EXISTS tuser_mst;
+DROP TABLE IF EXISTS tleave;
+DROP TABLE IF EXISTS torder_delivery_note;
+DROP TABLE IF EXISTS tretailer_mst;
+DROP TABLE IF EXISTS torder;
+
+CREATE TABLE torder (
+    order_no TEXT PRIMARY KEY,
+    retailer_code TEXT,
+    order_status TEXT,
+    parent_order_no TEXT,
+    dbr_code TEXT
+);
+
+CREATE TABLE tretailer_mst (
+    retailer_code TEXT PRIMARY KEY,
+    retailer_outlet TEXT
+);
+
+CREATE TABLE torder_delivery_note (
+    delivery_note_no TEXT PRIMARY KEY,
+    order_no TEXT REFERENCES torder(order_no),
+    assigned_to_username TEXT,
+    assigned_to_role TEXT,
+    date DATE,
+    total_value NUMERIC
+);
+
+CREATE TABLE tleave (
+    date DATE,
+    username TEXT,
+    role TEXT,
+    order_no TEXT -- Assuming this column exists based on the join condition
+);
+
+CREATE TABLE tuser_mst (
+    username TEXT PRIMARY KEY,
+    first_name TEXT
+);
+
+INSERT INTO torder (order_no, retailer_code, order_status, parent_order_no, dbr_code) VALUES
+('ORD001', 'RET001', 'dispatched', NULL, '304717'),
+('ORD002', 'RET001', 'delivered', NULL, '304717'),
+('ORD003', 'RET002', 'dn pending', NULL, '304717'),
+('ORD004', 'RET001', 'acknowledgement pending', NULL, '304717'),
+('ORD005', 'RET001', 'partially dispatched', NULL, '304717'),
+('ORD006', 'RET003', 'delivered', NULL, '304718'),
+('ORD007', 'RET001', 'partially delivered', NULL, '304717');
+
+INSERT INTO tretailer_mst (retailer_code, retailer_outlet) VALUES
+('RET001', 'Outlet A'),
+('RET002', 'Outlet B'),
+('RET003', 'Outlet C');
+
+INSERT INTO torder_delivery_note (delivery_note_no, order_no, assigned_to_username, assigned_to_role, date, total_value) VALUES
+('DN001', 'ORD001', 'user1', 'Sales', '2021-06-15', 100.50),
+('DN002', 'ORD002', 'user2', 'Delivery', '2021-06-16', 200.00),
+('DN003', 'ORD003', 'user1', 'Sales', '2021-06-14', 50.75),
+('DN004', 'ORD004', 'user3', 'Admin', '2021-06-17', 150.00),
+('DN005', 'ORD005', 'user1', 'Sales', '2021-06-15', 120.00),
+('DN006', 'ORD007', 'user2', 'Delivery', '2021-06-18', 90.00);
+
+INSERT INTO tleave (date, username, role, order_no) VALUES
+('2021-06-15', 'user1', 'DB', 'ORD001'),
+('2021-06-15', 'user1', 'DB', 'ORD005'),
+('2021-06-16', 'user2', 'DB', 'ORD002'),
+('2021-06-15', 'user4', 'Sales', 'ORD003');
+
+INSERT INTO tuser_mst (username, first_name) VALUES
+('user1', 'Alice'),
+('user2', 'Bob'),
+('user3', 'Charlie');
+
+SELECT DISTINCT("Order".order_no),"Order".retailer_code,"Order".order_status,OrderDeliveryNote.assigned_to_username,OrderDeliveryNote.assigned_to_role,OrderDeliveryNote.delivery_note_no, OrderDeliveryNote.date,OrderDeliveryNote.total_value,leave.date, leave.username, RetailerList.retailer_outlet,DSE_user.first_name, "Order".parent_order_no,CASE WHEN "Order"."order_status"='dispatched' then 3 WHEN "Order"."order_status"='partially dispatched' then 3 WHEN "Order"."order_status"='acknowledgement pending' then 4 WHEN "Order"."order_status"='delivered' then 2 WHEN "Order"."order_status"='dn pending' then 1 ELSE 0 END AS "Order__actionable" from torder "Order" join tretailer_mst as RetailerList on "Order".retailer_code=RetailerList.retailer_code join torder_delivery_note as OrderDeliveryNote on "Order".order_no=OrderDeliveryNote.order_no left join tleave leave on "Order".order_no=OrderDeliveryNote.order_no and leave.date='2021-06-15' and leave.role='DB' join tuser_mst DSE_user on OrderDeliveryNote.assigned_to_username=DSE_user.username where dbr_code='304717' AND (order_status IN (('delivered'),('dn pending'),('acknowledgement pending'),('partially delivered')) or ((order_status = 'dispatched' or order_status = 'partially dispatched') and leave.date = '2021-06-15')) group by "Order".order_no ,"Order".retailer_code,"Order".order_status,OrderDeliveryNote.assigned_to_username,OrderDeliveryNote.assigned_to_role,OrderDeliveryNote.delivery_note_no, OrderDeliveryNote.date,leave.date, leave.username, RetailerList.retailer_outlet,DSE_user.first_name, "Order".parent_order_no,OrderDeliveryNote.total_value order by OrderDeliveryNote.date desc limit 50;

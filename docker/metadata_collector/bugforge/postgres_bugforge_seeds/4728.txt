@@ -1,0 +1,3 @@
+CREATE TEMP TABLE test_table (col1 int, col2 int, col3 int);
+INSERT INTO test_table VALUES (1,1,2), (1,2,2);
+SELECT count(col1) OVER (PARTITION BY col1, col2, col3) FROM (SELECT * FROM test_table WHERE col1 = 1) AS r;

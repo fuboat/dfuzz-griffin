@@ -1,0 +1,18 @@
+CREATE SCHEMA IF NOT EXISTS postgres;
+
+CREATE TABLE IF NOT EXISTS postgres.pbcatedt (
+    pbe_name TEXT,
+    pbe_edit TEXT,
+    pbe_type TEXT,
+    pbe_cntr INTEGER,
+    pbe_work TEXT,
+    pbe_seqn INTEGER,
+    pbe_flag TEXT
+);
+
+INSERT INTO postgres.pbcatedt (pbe_name, pbe_edit, pbe_type, pbe_cntr, pbe_work, pbe_seqn, pbe_flag) VALUES
+('SampleName1', 'SampleEdit1', 'TypeA', 101, 'WorkData1', 1, 'FlagX'),
+('SampleName2', 'SampleEdit2', 'TypeB', 102, 'WorkData2', 2, 'FlagY'),
+('AnotherName', 'AnotherEdit', 'TypeA', 103, 'MoreWork', 1, 'FlagZ');
+
+select pbe_name, pbe_edit, pbe_type, pbe_cntr, pbe_work, pbe_seqn, pbe_flag from "postgres".pbcatedt order by pbe_name, pbe_seqn;

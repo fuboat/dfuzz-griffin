@@ -1,0 +1,3 @@
+CREATE TEMPORARY TABLE test (a int, b int[]);
+SELECT json_populate_record(NULL::test, '{"a": 5, "b": [1,2]}');
+SELECT json_populate_record(NULL::test, '{"a": 5, "b": "{1,2}"}');

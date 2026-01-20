@@ -1,0 +1,6 @@
+\timing on;
+CREATE TABLE t0(c0 INT8);
+CREATE TABLE t1(c1 INT8);
+INSERT INTO t1 SELECT * FROM generate_series(1, 100000000); -- IMPORTANT: Manually cancel this query after it starts execution (e.g., using Ctrl+C in psql).
+SELECT COUNT(*) FROM t0;
+SELECT COUNT(*) FROM t1;

@@ -1,0 +1,27 @@
+set client_min_messages=DEBUG1;
+
+CREATE TABLE jobs (
+    id BIGINT PRIMARY KEY,
+    job_reference TEXT,
+    updated_at TIMESTAMP,
+    created_at TIMESTAMP
+);
+
+INSERT INTO jobs (id, job_reference, updated_at, created_at) VALUES
+(1, 'ref_1', now(), now()),
+(2, 'ref_2', now(), now()),
+(26228724405, 'some_ref', now(), now()),
+(26192320674, 'another_ref', now(), now());
+
+REINDEX INDEX CONCURRENTLY jobs_pkey;
+
+select bt_index_parent_check('jobs_pkey', true, true);
+SELECT * FROM heap_page_item_attrs(get_raw_page('jobs', 33634183), 'jobs'::regclass) where lp=14;
+select ctid,id,updated_at,created_at from jobs where job_reference = 'some_ref';
+select id from jobs where id = 26228724405;
+SELECT * FROM heap_page_item_attrs(get_raw_page('jobs', 33634183), 'jobs'::regclass) where lp=26;
+SELECT t_ctid, raw_flags, combined_flags FROM heap_page_item_attrs(get_raw_page('jobs', 33634183), 'jobs'::regclass), LATERAL heap_tuple_infomask_flags(t_infomask, t_infomask2) where lp=26;
+SELECT * FROM heap_page_item_attrs(get_raw_page('jobs', 69306318), 'jobs'::regclass) where lp=15;
+select ctid,id,updated_at,created_at from jobs where ctid='(69306318,24)'::tid;
+select ctid,id,updated_at,created_at from jobs where id=26192320674;
+SELECT t_ctid, raw_flags, combined_flags FROM heap_page_item_attrs(get_raw_page('jobs', 69306318), 'jobs'::regclass), LATERAL heap_tuple_infomask_flags(t_infomask, t_infomask2) where lp=24;

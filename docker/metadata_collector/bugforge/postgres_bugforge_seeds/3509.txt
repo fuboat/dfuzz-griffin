@@ -1,0 +1,6 @@
+CREATE TABLE table1 (field1 bigint, field2 timestamp without time zone, field3 integer[], field4 text[], field5 text[], field6 text[], field7 text[], field8 integer[], field9text text[], field10 character(1)[], field11 real[], field12 bigint[], field13 timestamp without time zone[], field14 boolean[], field15 bytea[], field16 text[], field17 double precision[]);
+CREATE TABLE table2 (field1 bigint, field2 bigint, field3 character varying(200), field4 boolean);
+INSERT INTO table1 (field1, field2, field3, field4, field5, field6, field7, field8, field9text, field10, field11, field12, field13, field14, field15, field16, field17) VALUES (100, NOW(), ARRAY[1, 2, 3], ARRAY['value', 'another'], '{}', '{}', ARRAY['part1', 'part2', 'part3'], '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}');
+INSERT INTO table2 (field1, field2, field3, field4) VALUES (1, 100, 'value', TRUE);
+SELECT * FROM table1, table2 WHERE table2.field1 = 1 AND table2.field3 = 'value' AND table2.field2 = table1.field1;
+SELECT * FROM table1 WHERE 'value' = any (table1.field4) AND 1 = any (table1.field3);

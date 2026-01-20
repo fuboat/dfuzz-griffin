@@ -1,0 +1,15 @@
+create table t (a integer primary key);
+insert into t values (1), (2), (3);
+create role policy_role;
+grant select, insert, update, delete on t to policy_role;
+alter table t enable row level security;
+create policy t_aLess4 on t for update using (true) with check (a < 4);
+create policy t_select on t for select using (true);
+create policy t_insert on t for insert with check (true);
+set role policy_role;
+select * from t order by a;
+insert into t values (1) on conflict (a) do update set a = 0;
+set role postgres;
+set role policy_role;
+insert into t values (1) on conflict (a) do update set a = 0;
+select * from t order by a;

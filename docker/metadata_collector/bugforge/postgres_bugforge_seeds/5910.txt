@@ -1,0 +1,9 @@
+CREATE FUNCTION my_crash_func() RETURNS int LANGUAGE plpgsql AS $$ BEGIN RETURN 1; END; $$;
+CREATE TABLE my_crash_table (id int DEFAULT my_crash_func());
+DROP FUNCTION my_crash_func();
+CREATE ROLE t WITH LOGIN PASSWORD 'test_password';
+SET ROLE t;
+SELECT pg_get_expr(adbin, adrelid) FROM pg_attrdef WHERE adrelid = 'my_crash_table'::regclass AND adnum = 1;
+RESET ROLE;
+DROP TABLE my_crash_table;
+DROP ROLE t;

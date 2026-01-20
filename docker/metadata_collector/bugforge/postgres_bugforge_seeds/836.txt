@@ -1,0 +1,19 @@
+SET search_path = public, pg_catalog;
+CREATE TABLE tb2 ( c0 smallint NOT NULL, c1 character(2) NOT NULL) WITHOUT OIDS;
+CREATE TABLE tb0 ( c0 smallint NOT NULL, c1 character(2) NOT NULL) WITHOUT OIDS;
+CREATE TABLE tb1 ( c0 smallint NOT NULL, c1 character(2) NOT NULL) WITHOUT OIDS;
+COPY tb2 (c0, c1) FROM stdin;
+96 BN
+\.
+COPY tb0 (c0, c1) FROM stdin;
+\.
+COPY tb1 (c0, c1) FROM stdin;
+\.
+ALTER TABLE ONLY tb2 ADD CONSTRAINT tb2_pk PRIMARY KEY (c0);
+ALTER TABLE ONLY tb2 ADD CONSTRAINT tb2_u1 UNIQUE (c1);
+ALTER TABLE ONLY tb1 ADD CONSTRAINT tb2_pk PRIMARY KEY (c0);
+ALTER TABLE ONLY tb0 ADD CONSTRAINT tb0_fk1 FOREIGN KEY (c1) REFERENCES tb2(c1) ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE ONLY tb1 ADD CONSTRAINT tb1_fk1 FOREIGN KEY (c1) REFERENCES tb2(c1) ON UPDATE NO ACTION ON DELETE NO ACTION;
+-- The following two INSERT statements must be run concurrently in separate database sessions with autocommit disabled to trigger the deadlock:
+INSERT INTO tb0 (c0,c1) VALUES (1,'BN');
+INSERT INTO tb1 (c0,c1) VALUES (1,'BN');

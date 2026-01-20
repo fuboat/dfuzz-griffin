@@ -1,0 +1,8 @@
+CREATE EXTENSION IF NOT EXISTS ltree;
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE TABLE test AS SELECT _ ::TEXT ::ltree AS path, _ ::bit(4) AS flags FROM GENERATE_SERIES(1, 1024000) _;
+SELECT flags, COUNT(*) FROM test GROUP BY 1 ORDER BY 1;
+SET statement_timeout = 0; -- Disable statement timeout for potentially long-running index creation
+CREATE INDEX ON test USING gist(path, flags);
+SET statement_timeout = DEFAULT; -- Restore default statement timeout
+SELECT COUNT(*) FROM test WHERE flags = '0000';

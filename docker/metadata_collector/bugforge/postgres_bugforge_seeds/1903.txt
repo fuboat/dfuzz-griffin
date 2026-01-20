@@ -1,0 +1,16 @@
+DROP TABLE IF EXISTS public.t_test_inherits_1 CASCADE;
+DROP TABLE IF EXISTS public.t_test CASCADE;
+DROP SEQUENCE IF EXISTS public.t_test_id_info_seq;
+DROP SEQUENCE IF EXISTS public.t_test_inherits_1_id_info_seq;
+CREATE SEQUENCE public.t_test_id_info_seq;
+CREATE TABLE public.t_test (id_info integer NOT NULL DEFAULT nextval('public.t_test_id_info_seq'::text), descripcion text);
+ALTER TABLE public.t_test ADD PRIMARY KEY (id_info);
+CREATE SEQUENCE public.t_test_inherits_1_id_info_seq;
+CREATE TABLE public.t_test_inherits_1 (id_info integer NOT NULL DEFAULT nextval('public.t_test_inherits_1_id_info_seq'::text), descripcion text, id_parent integer) INHERITS (public.t_test);
+ALTER TABLE public.t_test_inherits_1 ADD PRIMARY KEY (id_info);
+ALTER TABLE public.t_test_inherits_1 ADD CONSTRAINT t_test_inherits_1_id_parent_fkey FOREIGN KEY (id_parent) REFERENCES public.t_test(id_info) ON UPDATE CASCADE ON DELETE CASCADE;
+INSERT INTO public.t_test (id_info, descripcion) VALUES (1, 'Row 1 from table "t_test"');
+INSERT INTO public.t_test_inherits_1 (id_info, descripcion, id_parent) VALUES (2, 'Row A from table with inherits', 1);
+INSERT INTO public.t_test_inherits_1 (id_info, descripcion, id_parent) VALUES (3, 'Row B from table with inherits', 1);
+SELECT max(id_info) FROM t_test;
+SELECT id_info FROM t_test ORDER BY id_info DESC LIMIT 1;

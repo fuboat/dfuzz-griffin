@@ -1,0 +1,7 @@
+CREATE TYPE some_enum AS ENUM('Value 1', 'Value 2');
+CREATE TABLE t1 ( col1 varchar(10), col2 some_enum, testboolean boolean, PRIMARY KEY(col1, col2) );
+CREATE TABLE t2 ( col1 varchar(10), col2 some_enum, PRIMARY KEY(col1, col2), FOREIGN KEY (col1, col2) REFERENCES t1(col1, col2) on update cascade on delete restrict );
+INSERT INTO t1 VALUES ('varcharval', 'Value 1');
+INSERT INTO t1 VALUES ('varcharval', 'Value 2');
+INSERT INTO t2 VALUES ('varcharval', 'Value 1');
+UPDATE t1 SET testboolean = false;

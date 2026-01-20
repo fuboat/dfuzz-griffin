@@ -1,0 +1,13 @@
+CREATE TABLE weather (
+    city TEXT,
+    temp_hi INTEGER,
+    temp_lo INTEGER,
+    date DATE
+);
+
+INSERT INTO weather (city, temp_hi, temp_lo, date) VALUES
+('San Francisco', 50, 40, '1994-11-27'),
+('Hayward', 52, 42, '1994-11-29');
+
+SELECT city, (temp_hi+temp_lo)/2 AS temp_avg, date FROM weather;
+SELECT city, (temp_hi+temp_lo)/2, date FROM weather;

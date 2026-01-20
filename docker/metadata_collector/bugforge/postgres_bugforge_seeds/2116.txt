@@ -1,0 +1,6 @@
+SET client_encoding TO 'EUC_JP';
+CREATE TABLE IF NOT EXISTS stock (id SERIAL, name TEXT);
+TRUNCATE TABLE stock;
+INSERT INTO stock (name) VALUES ('日本語');
+SELECT * FROM stock WHERE name = '日本語';
+SELECT * FROM stock WHERE name LIKE '日本語%';

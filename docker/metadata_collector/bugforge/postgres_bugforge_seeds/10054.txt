@@ -1,0 +1,6 @@
+CREATE TABLE history (id serial PRIMARY KEY, data text);
+INSERT INTO history (data) VALUES ('row1'), ('row2'), ('row3');
+COPY (SELECT * FROM history) TO STDOUT;
+COPY (SELECT * FROM history) TO '/tmp/foo.txt';
+COPY (SELECT * FROM history) TO 'foo.txt';
+COPY (SELECT * FROM history) TO /tmp/foo.txt;

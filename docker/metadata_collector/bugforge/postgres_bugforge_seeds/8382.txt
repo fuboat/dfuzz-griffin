@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS tab;
+
+CREATE TABLE tab (
+    primarykey TEXT PRIMARY KEY
+);
+
+INSERT INTO tab (primarykey) VALUES ('duplicatevalue');
+INSERT INTO tab (primarykey) VALUES ('another_unique_value');
+
+SELECT ctid,xmin,xmax,primarykey from tab where primarykey = 'duplicatevalue';

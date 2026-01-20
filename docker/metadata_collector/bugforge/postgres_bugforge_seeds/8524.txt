@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS foo (id SERIAL PRIMARY KEY, ed INTEGER, t TIMESTAMP DEFAULT now(), bar VARCHAR(32), listint integer[]);
+INSERT INTO foo (ed, bar) VALUES (6, 'cool') RETURNING *;
+PREPARE param_insert (integer, varchar) AS INSERT INTO foo (ed, bar) VALUES ($1, $2) RETURNING *;
+EXECUTE param_insert(6, 'Beatnuts, no escapin'' this!');
+DEALLOCATE param_insert;
+DROP TABLE IF EXISTS foo;

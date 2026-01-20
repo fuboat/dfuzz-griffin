@@ -1,0 +1,20 @@
+SET statement_timeout = '120s';
+
+CREATE TABLE data_node (id BIGINT PRIMARY KEY);
+CREATE TABLE data_entry (id BIGINT PRIMARY KEY, node_fk BIGINT NOT NULL, FOREIGN KEY (node_fk) REFERENCES data_node (id));
+CREATE INDEX node_ix ON data_entry USING BTREE (node_fk);
+
+INSERT INTO data_node (id) SELECT generate_series(1,10);
+INSERT INTO data_entry (id, node_fk) SELECT s, 2 FROM generate_series(1,10000000) s;
+
+ANALYZE data_node;
+ANALYZE data_entry;
+
+EXPLAIN ANALYZE SELECT * FROM data_node WHERE EXISTS (SELECT 1 FROM data_entry WHERE node_fk = data_node.id);
+
+SET enable_seqscan = false;
+
+EXPLAIN ANALYZE SELECT * FROM data_node WHERE EXISTS (SELECT 1 FROM data_entry WHERE node_fk = data_node.id);
+
+SET enable_seqscan = default;
+SET statement_timeout = default;

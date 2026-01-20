@@ -1,0 +1,3 @@
+CREATE TABLE "T_a" ( ak1 varchar(5) NOT NULL, CONSTRAINT pk1 PRIMARY KEY (ak1) );
+CREATE TABLE "T_b" ( ak1 varchar(5) NOT NULL, bk1 varchar(5) NOT NULL, bk2 varchar(5), CONSTRAINT fk1 FOREIGN KEY (ak1) REFERENCES "T_a" (ak1) ON UPDATE CASCADE ON DELETE CASCADE, CONSTRAINT cs1 UNIQUE (ak1, bk1, bk2) );
+CREATE TABLE "T_c" ( ak1 varchar(5) NOT NULL, bk1 varchar(5) NOT NULL, ck1 varchar(5) NOT NULL, bk2 varchar(5), CONSTRAINT pkc1 PRIMARY KEY (ak1, bk1, ck1), CONSTRAINT fkc1 FOREIGN KEY (ak1, bk1, bk2) REFERENCES "T_b" (ak1, bk1, bk2) ON UPDATE CASCADE ON DELETE CASCADE );

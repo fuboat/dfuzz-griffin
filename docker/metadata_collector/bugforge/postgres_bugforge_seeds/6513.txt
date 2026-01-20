@@ -1,0 +1,8 @@
+drop table if exists test;
+CREATE TABLE test (id integer primary key, value text);
+INSERT INTO test select i,(select array_agg(random()) from generate_series (1,1000))::text from generate_series (1,1000) as g(i);
+EXPLAIN (analyze, costs, buffers) select * from test;
+EXPLAIN (analyze, costs, buffers) select value from test;
+EXPLAIN (analyze, costs, buffers) select value||'a' from test;
+select * from test;
+select value||'a' from test;

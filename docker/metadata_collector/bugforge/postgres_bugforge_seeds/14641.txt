@@ -1,0 +1,14 @@
+create table t (id serial, amount money);
+insert into t (amount) select (random() * 1000)::integer from generate_series(1, 1000);
+create extension btree_gist;
+create index t_gist_idx on t using gist(id, amount);
+select p.id, p.amount, s.nearest from t as p
+left join lateral
+(
+select p.id, array_agg(l.id) as nearest from (
+select id from t where amount < p.amount
+order by amount <-> p.amount limit 10
+) l
+) s
+using(id)
+where p.id <= 500;

@@ -1,0 +1,8 @@
+CREATE TRUSTED LANGUAGE pltcl;
+
+CREATE OR REPLACE FUNCTION log_event() RETURNS trigger AS $$
+foreach fld [array names NEW] {
+    elog DEBUG "field=${fld}"
+}
+return NEW;
+$$ LANGUAGE pltcl;

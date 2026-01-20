@@ -1,0 +1,25 @@
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = off;
+SET check_function_bodies = false;
+SET client_min_messages = warning;
+SET escape_string_warning = off;
+SET search_path = public, pg_catalog;
+
+DROP RULE IF EXISTS "_INSERT" ON public."table";
+DROP VIEW IF EXISTS public."table";
+DROP INDEX IF EXISTS public."r_table#_id#key";
+ALTER TABLE IF EXISTS public."r_table" DROP CONSTRAINT IF EXISTS "r_table#pkey";
+DROP TABLE IF EXISTS public."r_table";
+DROP SEQUENCE IF EXISTS public."r_table#__id_entry#seq";
+DROP SEQUENCE IF EXISTS public."r_table#_id#seq";
+
+CREATE SEQUENCE "r_table#_id#seq" START WITH 1 INCREMENT BY 1 NO MAXVALUE NO MINVALUE CACHE 1 CYCLE;
+SET default_tablespace = '';
+SET default_with_oids = false;
+CREATE TABLE "r_table" ( _id bigint DEFAULT nextval('"r_table#_id#seq"'::regclass) NOT NULL, __version bigint NOT NULL, __latest boolean DEFAULT false NOT NULL, __op_type text NOT NULL, __timestamp timestamp without time zone NOT NULL, __id_entry bigint NOT NULL, number bigint NOT NULL, limited timestamp without time zone, "level" bigint DEFAULT 1 NOT NULL );
+CREATE VIEW "table" AS SELECT "r_table"._id, "r_table".number, "r_table".limited, "r_table"."level" FROM "r_table" WHERE (((("r_table".__id_entry, "r_table".__version) IN (SELECT "r_table".__id_entry, max("r_table".__version) AS __version FROM "r_table" GROUP BY "r_table".__id_entry)) AND ("r_table".__op_type <> 'DELETE'::text)) AND ("r_table".__latest = true));
+CREATE SEQUENCE "r_table#__id_entry#seq" START WITH 1 INCREMENT BY 1 NO MAXVALUE NO MINVALUE CACHE 1;
+ALTER TABLE ONLY "r_table" ADD CONSTRAINT "r_table#pkey" PRIMARY KEY (_id);
+CREATE UNIQUE INDEX "r_table#_id#key" ON "r_table" USING btree (_id);
+CREATE RULE "_INSERT" AS ON INSERT TO "table" DO INSTEAD INSERT INTO "r_table" (__version, __latest, __op_type, __timestamp, __id_entry, number, limited, "level") VALUES (0, true, 'INSERT'::text, now(), nextval('"r_table#__id_entry#seq"'::regclass), (SELECT new.number WHERE (NOT ((new.number, new.limited, new."level") IN (SELECT "table".number, "table".limited, "table"."level" FROM "table")))), new.limited, new."level");
+INSERT INTO "table" (number, level) VALUES(1, 1);

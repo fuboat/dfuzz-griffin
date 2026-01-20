@@ -1,0 +1,7 @@
+create function find (numeric,numeric,numeric,numeric) returns double precision as $$ select 	acos ( sin($1*pi()/180)*sin($3*pi()/180) + cos($1*pi()/180)*cos($3*pi()/180) *cos(($2-$4)*pi()/180) )*60*1.1515*180/pi(); $$ language SQL;
+\set VERBOSITY verbose
+select find(42.3202,-83.2687,42.3202,-83.2687);
+select find(42.320,-83.2687,42.3202,-83.2687);
+select find(42.3338,-83.1818,42.3338,-83.1818);
+\df+ find;
+drop function find(numeric,numeric,numeric,numeric);

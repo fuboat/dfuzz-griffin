@@ -1,0 +1,9 @@
+create function AAA(date) returns setof text as '
+declare
+_reads text;
+begin
+return next _reads;
+return;
+end;
+' language 'plpgsql';
+SELECT AAA(now()::date);

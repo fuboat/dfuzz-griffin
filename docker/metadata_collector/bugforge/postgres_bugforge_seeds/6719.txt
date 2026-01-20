@@ -1,0 +1,18 @@
+CREATE SCHEMA IF NOT EXISTS transactions;
+
+CREATE TABLE transactions.subscriber_504700_txns_y2012m05 (
+    transaction_id SERIAL PRIMARY KEY,
+    account_code VARCHAR(50) NOT NULL,
+    amount DECIMAL(10, 2),
+    transaction_date DATE
+);
+
+CREATE INDEX idx_subscriber_account_code ON transactions.subscriber_504700_txns_y2012m05 (account_code);
+
+INSERT INTO transactions.subscriber_504700_txns_y2012m05 (account_code, amount, transaction_date) VALUES
+('34016975_DAT_FR_HF', 100.00, '2012-05-01'),
+('ANOTHER_ACCOUNT', 200.00, '2012-05-02'),
+('34016975_DAT_FR_HF', 150.50, '2012-05-03'),
+('YET_ANOTHER', 75.25, '2012-05-04');
+
+EXPLAIN SELECT * FROM transactions.subscriber_504700_txns_y2012m05 lh WHERE lh.account_code LIKE '34016975\_DAT\_FR\_HF';

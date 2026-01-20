@@ -1,0 +1,11 @@
+create table test01(id int, info text);
+create table test02(id int, info text);
+insert into test01 values (1);
+select now();
+insert into test02 select generate_series(1,10000);
+delete from test02;
+vacuum verbose test02;
+vacuum verbose test02;
+select * from pg_stat_all_tables where relname ='test02';
+select * from test01;
+select * from test02;

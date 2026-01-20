@@ -1,0 +1,12 @@
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    user_login TEXT
+);
+
+INSERT INTO users (user_login) VALUES ('testuser');
+INSERT INTO users (user_login) VALUES ('résumé');
+INSERT INTO users (user_login) VALUES ('Jürgen');
+INSERT INTO users (user_login) VALUES ('Straße');
+
+SELECT * FROM users WHERE upper(user_login) LIKE '%';
+SELECT * FROM users WHERE lower(user_login) LIKE '%';

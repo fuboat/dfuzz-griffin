@@ -1,0 +1,6 @@
+create table silly (id serial, item varchar(20));
+create table action (item_id integer, whence timestamp);
+create rule silly_insert_r as on insert to silly do insert into action (item_id,whence) values (new.id,'now');
+insert into silly (item) VALUES ('first');
+select * from silly;
+select * from action;

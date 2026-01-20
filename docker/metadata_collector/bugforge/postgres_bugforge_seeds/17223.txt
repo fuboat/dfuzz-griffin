@@ -1,0 +1,11 @@
+CREATE TABLE branch (id int PRIMARY KEY);
+CREATE TABLE commits (id int PRIMARY KEY,branch_id int,CONSTRAINT commits_branch_fk FOREIGN KEY(branch_id) REFERENCES branch(id) ON DELETE CASCADE);
+CREATE TABLE build (id int PRIMARY KEY,name varchar(100),branch_id int,commit_id int,CONSTRAINT build_commits_fk FOREIGN KEY(commit_id) REFERENCES commits(id) ON DELETE SET NULL,CONSTRAINT build_branch_fk FOREIGN KEY(branch_id) REFERENCES branch(id) ON DELETE SET NULL);
+INSERT INTO branch VALUES (1);
+INSERT INTO commits VALUES (1, 1);
+INSERT INTO build VALUES (1, 'one', 1, 1);
+BEGIN;UPDATE build SET name = 'one';DELETE FROM branch;ROLLBACK;
+ALTER TABLE commits DROP CONSTRAINT commits_branch_fk;
+ALTER TABLE commits ADD CONSTRAINT commits_branch_fk FOREIGN KEY (branch_id) REFERENCES branch(id) ON DELETE CASCADE;
+BEGIN;UPDATE build SET name = 'one';DELETE FROM branch;ROLLBACK;
+BEGIN;UPDATE build SET name = 'one' WHERE id = 1;DELETE FROM branch WHERE id = 1;ROLLBACK;

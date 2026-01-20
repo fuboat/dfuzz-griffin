@@ -1,0 +1,8 @@
+create function fails( a int) returns int language plpgsql as $$ begin
+if ( CASE when a = 1 then true else false END )
+then return 1; else  return 0;  end if ;
+end $$;
+create function fails_not( a int) returns int language plpgsql as $$ begin
+if ( CASE when a = 1 then true else false END )
+then return 1; else  return 0;  end if ;
+end $$;

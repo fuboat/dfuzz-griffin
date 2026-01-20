@@ -1,0 +1,42 @@
+CREATE SCHEMA IF NOT EXISTS mail;
+CREATE TABLE mail.box (
+    uid bigint NOT NULL,
+    mid bigint NOT NULL,
+    tid bigint,
+    lids integer[] NOT NULL,
+    PRIMARY KEY (uid, mid),
+    CHECK (array_ndims(lids) = 1)
+);
+CREATE OR REPLACE FUNCTION mail.ulids(i_uid bigint, i_lids integer[])
+RETURNS bigint[]
+LANGUAGE sql
+IMMUTABLE STRICT
+AS $function$
+SELECT array_agg((i_uid << 32) | lid)
+FROM unnest(i_lids) lid;
+$function$;
+CREATE INDEX i_box_uid_lids ON mail.box USING gin (mail.ulids(uid, lids)) WITH (fastupdate=off);
+CREATE INDEX i_box_uid_tid ON mail.box USING btree (uid, tid);
+INSERT INTO mail.box (uid, mid, tid, lids) VALUES
+(9, 1, 100, ARRAY[1, 10, 20]),
+(9, 2, 100, ARRAY[2, 11, 21]),
+(9, 3, 100, ARRAY[3, 12, 22]),
+(9, 4, 100, ARRAY[4, 13, 23]),
+(9, 5, 100, ARRAY[5, 14, 24]),
+(8, 1, 101, ARRAY[5, 15, 25]),
+(10, 1, NULL, ARRAY[1,2,3]),
+(11, 1, 102, ARRAY[100,200,300]);
+ANALYZE mail.box;
+PREPARE has_lids (bigint, int) AS
+SELECT EXISTS (
+  SELECT 1 FROM mail.box
+  WHERE mail.ulids(uid, lids)
+  && mail.ulids($1::bigint, ARRAY[$2])
+  AND tid IS NOT NULL
+);
+EXPLAIN (ANALYZE, VERBOSE, BUFFERS) EXECUTE has_lids(9, 1);
+EXPLAIN (ANALYZE, VERBOSE, BUFFERS) EXECUTE has_lids(9, 2);
+EXPLAIN (ANALYZE, VERBOSE, BUFFERS) EXECUTE has_lids(9, 3);
+EXPLAIN (ANALYZE, VERBOSE, BUFFERS) EXECUTE has_lids(9, 4);
+EXPLAIN (ANALYZE, VERBOSE, BUFFERS) EXECUTE has_lids(9, 5);
+EXPLAIN (ANALYZE, VERBOSE, BUFFERS) EXECUTE has_lids(8, 5);

@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS frazione;
+CREATE TABLE frazione (id INTEGER NOT NULL, importo REAL NOT NULL);
+INSERT INTO frazione (id, importo) VALUES (549, 0.0);
+UPDATE frazione SET importo = 0.833 WHERE id = 549;
+SELECT * FROM frazione WHERE importo = 0.833;
+SELECT * FROM frazione WHERE importo = '0.833';
+SELECT '0.125'::numeric = '0.125'::real;
+SELECT '0.833'::numeric = '0.833'::real;
+SELECT pg_typeof(0.833);
+SELECT pg_typeof('0.833');

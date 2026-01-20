@@ -1,0 +1,10 @@
+CREATE TABLE text_search_vectors (
+    id SERIAL PRIMARY KEY,
+    document_text TEXT,
+    text_search_vector TSVECTOR
+);
+
+INSERT INTO text_search_vectors (document_text, text_search_vector) VALUES
+('This document contains the special string ''''ksan'' and a control panel.', '''ksan'' & panel');
+
+SELECT * FROM text_search_vectors WHERE text_search_vector @@ to_tsquery($$'''ksan' & panel$$);

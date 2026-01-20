@@ -1,0 +1,5 @@
+CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy');
+ALTER TYPE mood ADD VALUE 'autocommit enabled';
+BEGIN;
+ALTER TYPE mood ADD VALUE 'autocommit disabled';
+ROLLBACK;

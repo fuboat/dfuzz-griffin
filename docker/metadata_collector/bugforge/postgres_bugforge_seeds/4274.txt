@@ -1,0 +1,17 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+create or replace function test_uuid()
+returns varchar as
+$body$
+declare
+    generated_uuid varchar;
+begin
+raise notice 'uuid = %', uuid_generate_v4();
+raise notice 'uuid = %', uuid_generate_v4();
+raise notice 'uuid = %', uuid_generate_v4();
+generated_uuid := uuid_generate_v4();
+raise notice 'uuid = %', generated_uuid;
+return generated_uuid;
+end;
+$body$
+language 'plpgsql';
+select test_uuid();

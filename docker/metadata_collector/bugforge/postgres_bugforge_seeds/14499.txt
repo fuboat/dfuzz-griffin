@@ -1,0 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+drop table if exists test;
+create table test ( blob bytea );
+insert into test(blob) select string_agg(gen_random_bytes(1024), null::bytea)::bytea from generate_series(1, 1024 * 512) g;

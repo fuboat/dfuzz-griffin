@@ -1,0 +1,4 @@
+CREATE FUNCTION foo(date,char(10)) RETURNS integer AS 'DECLARE p1 alias for $1; p2 alias for $2; BEGIN RAISE NOTICE ''% %'',p1,p2; RETURN (''1''); END;' LANGUAGE plpgsql;
+SELECT foo('2002-05-02','236');
+SELECT foo('2002-05-02',NULL);
+SELECT version();

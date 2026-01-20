@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS table_2;
+DROP TABLE IF EXISTS table_1;
+CREATE TABLE table_1 (id integer UNIQUE NOT NULL, dsc text NOT NULL, passwd text NOT NULL);
+INSERT INTO table_1 VALUES (1,'System Admin','something');
+CREATE TABLE table_2 (ext_column integer) INHERITS (table_1);
+INSERT INTO table_2 VALUES (1,'Any User','AnyPasswd',123);
+SELECT * FROM table_2;
+SELECT * FROM table_1;

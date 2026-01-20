@@ -1,0 +1,5 @@
+CREATE OR REPLACE FUNCTION test(OUT integer, OUT numeric) AS $$ SELECT (1, 2.1) $$ LANGUAGE SQL;
+SELECT * FROM test();
+CREATE OR REPLACE FUNCTION test(OUT integer, OUT numeric) AS $$ SELECT 1, 2.1 $$ LANGUAGE SQL;
+SELECT * FROM test();
+SELECT version();

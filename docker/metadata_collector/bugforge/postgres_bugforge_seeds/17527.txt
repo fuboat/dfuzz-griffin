@@ -1,0 +1,5 @@
+CREATE TABLE t1 (data timestamp);
+PREPARE my_insert (text) AS INSERT INTO t1 (data) VALUES ($1::timestamp);
+EXECUTE my_insert ('2022-06-22');
+EXECUTE my_insert ('2022/06/22');
+DROP TABLE t1;

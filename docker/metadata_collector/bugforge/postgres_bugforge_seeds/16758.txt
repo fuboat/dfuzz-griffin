@@ -1,0 +1,3 @@
+create table xx (name text NOT NULL default '', PRIMARY KEY(name));
+create temporary table xx (like xx including DEFAULTS including CONSTRAINTS including INDEXES);
+select c.relname, n.nspname from pg_namespace n join pg_class c on n.oid=c.relnamespace where (c.relname LIKE 'x%') order by n.nspname, c.relname;

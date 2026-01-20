@@ -1,0 +1,7 @@
+create or replace function f1(int) returns setof record as $$
+declare
+begin
+set local statement_timeout='1ms';
+return query select count(*) as cnt, id from a where id<$1 group by id;
+end;
+$$ language plpgsql strict ;

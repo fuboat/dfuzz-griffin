@@ -1,0 +1,23 @@
+CREATE TABLE source_table (doc jsonb);
+DO $$
+DECLARE
+    i INT := 0;
+    json_doc JSONB := '{
+        "$": {"xmlns": "http://amf.openlib.org", "xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance", "xmlns:repec": "http://repec.openlib.org", "xsi:schemaLocation": "http://amf.openlib.org http://amf.openlib.org/2001/amf.xsd"}, "text": [{"$": {"id": "RePEc:zwi:ipaper:56"}, "date": [{"$": {"event": "created"}, "_": "2009-02"}], "file": [{"url": ["http://www.url.edu/documents/issuepapers/ip56.pdf"], "format": ["application/pdf"]}], "type": ["preprint"], "title": ["The Need for New Milk Pricing Policies"], "status": ["Number 56 18 pages"], "abstract": ["Long text string."], "ispartof": [{"collection": [{"$": {"ref": "RePEc:zwi:ipaper"}}]}], "keywords": ["milk, dairy, pricing, price gouging, New England"], "hasauthor": [{"person": [{"name": ["Adam Lastname"], "email": ["email(at)gmail(dot)com"], "ispartof": [{"organization": [{"name": ["University of Connecticut"]}]}]}]}, {"person": [{"name": ["Ronald Lastname"], "email": ["email(at)email(dot)com"], "ispartof": [{"organization": [{"name": ["University of Connecticut"]}]}]}]}]}], "mtime": "2014-05-31T03:59:33.000Z"}
+    }';
+BEGIN
+    -- Loop to insert data; scale '10000' to a higher number (e.g., 2600000 for 2.6M rows) to reproduce the crash reliably.
+    WHILE i < 10000 LOOP
+        INSERT INTO source_table (doc) VALUES (json_doc);
+        i := i + 1;
+    END LOOP;
+    -- Removed: COMMIT is not allowed inside a DO block, as the entire block runs within a single transaction.
+END
+$$;
+CREATE TABLE new_table as
+SELECT
+    jsonb_array_elements(doc->'text'->0->'hasauthor') doc_element,
+    doc->'text'->0->'$'->>'id' rid,
+    regexp_replace(doc->>'mtime','[TZ]',' ')::timestamp mtime
+FROM source_table
+WHERE (doc#>'{"text",0,"hasauthor"}') IS NOT NULL;

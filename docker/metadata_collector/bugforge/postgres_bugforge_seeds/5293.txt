@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS tbl_tracker;
+CREATE TABLE tbl_tracker (srep_timestamp timestamp);
+CREATE INDEX tbl_tracker_srepz_timestamp_idx ON tbl_tracker (srep_timestamp) WHERE srep_timestamp IS NOT NULL;
+INSERT INTO tbl_tracker (srep_timestamp) SELECT CASE WHEN random() < 0.2 THEN NULL ELSE '2010-01-19 00:00:00'::timestamp + (random() * '2 day'::interval) END FROM generate_series(1, 250000);
+VACUUM ANALYZE tbl_tracker;
+SELECT count(1) FROM tbl_tracker WHERE ((srep_timestamp >= '2010-01-20 00:00:00') AND (srep_timestamp < '2010-01-21 00:00:00'));
+SELECT count(1) FROM tbl_tracker WHERE ((srep_timestamp >= date_trunc('day', timestamp '2010-01-20 10:16:55') AND srep_timestamp < date_trunc('day', timestamp '2010-01-20 10:16:55') + INTERVAL '24 hour'));
+explain analyze SELECT count(1) FROM tbl_tracker WHERE ((srep_timestamp >= '2010-01-20 00:00:00') AND (srep_timestamp < '2010-01-21 00:00:00'));
+explain analyze SELECT count(1) FROM tbl_tracker WHERE ((srep_timestamp >= date_trunc('day', timestamp '2010-01-20 10:16:55') AND srep_timestamp < date_trunc('day', timestamp '2010-01-20 10:16:55') + INTERVAL '24 hour'));

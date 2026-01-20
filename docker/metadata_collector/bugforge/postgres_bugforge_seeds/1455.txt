@@ -1,0 +1,4 @@
+CREATE SCHEMA meta;
+CREATE TABLE meta.entity (lng_entity_pkeyi INT, lng_inherit_from_fkeyi_ref INT);
+CREATE TABLE public.text (id int);
+CREATE OR REPLACE FUNCTION meta.entity_inherit_from(int4) RETURNS varchar AS $$ DECLARE id_e ALIAS FOR $1; rez varchar; a int4; BEGIN SELECT INTO a lng_inherit_from_fkeyi_ref FROM meta.entity WHERE lng_entity_pkeyi=id_e; IF a IS NULL THEN rez= '' || id_e; ELSE rez=meta.entity_inherit_from(a) || ',' || id_e; END IF; RETURN rez; END; $$ LANGUAGE plpgsql VOLATILE;

@@ -1,0 +1,15 @@
+create database test;
+\c test
+create schema extschema;
+-- Prerequisite: Ensure the extension files 'testext.control' and 'testext--1.0.sql' are deployed to the PostgreSQL extension directory (e.g., /usr/share/postgresql/VERSION/extension/)
+-- The content of 'testext--1.0.sql' should be: CREATE TABLE testtbl (id serial primary key, data text); SELECT pg_catalog.pg_extension_config_dump('testtbl', '');
+create extension testext with schema extschema;
+create user u2;
+grant select on extschema.testtbl to u2;
+insert into extschema.testtbl (data) values ('asdf');
+create database test2;
+-- To fully reproduce the bug, after running the above SQL, execute the following shell command:
+-- pg_dump test | psql -1 test2
+-- Then connect to test2 and verify permissions:
+-- \c test2
+-- \dpp extschema.testtbl

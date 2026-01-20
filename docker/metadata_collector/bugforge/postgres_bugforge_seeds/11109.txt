@@ -1,0 +1,25 @@
+CREATE TABLE bigjson(f1 jsonb);
+-- ALTER TABLE bigjson ALTER COLUMN f1 SET STORAGE EXTERNAL;
+DO $$
+DECLARE
+    str1 TEXT := '124245etweetwet345gwtretwt43 qwrqwq qwre qwrsdflkas';
+    str2 TEXT := 'q4535 wqrqwrqwrqw2 wrqwrqwrq32232w kswe sfasrssdfsd';
+    full_json_obj JSONB;
+    json_array_elements JSONB;
+BEGIN
+    -- Efficiently construct the large JSONB array using jsonb_agg
+    SELECT jsonb_agg(elem)
+    INTO json_array_elements
+    FROM (
+        SELECT jsonb_build_array(str1, str2) AS elem
+        FROM generate_series(1, 50000)
+    ) AS s;
+
+    -- Add the final element
+    json_array_elements := json_array_elements || '["foo"]'::jsonb;
+
+    full_json_obj := jsonb_build_object('junk', json_array_elements);
+    INSERT INTO bigjson VALUES (full_json_obj);
+END $$;
+SELECT pg_size_pretty(pg_table_size('bigjson'));
+DROP TABLE bigjson;

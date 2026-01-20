@@ -1,0 +1,12 @@
+CREATE DATABASE testdb;
+\c testdb;
+CREATE TABLE empty_table (id INT);
+\timing on;
+SELECT * FROM pgbench_accounts AS a1 CROSS JOIN pgbench_accounts AS a2 CROSS JOIN empty_table;
+SELECT * FROM pgbench_accounts CROSS JOIN empty_table;
+explain SELECT * FROM pgbench_accounts CROSS JOIN empty_table;
+SELECT * FROM pgbench_accounts, empty_table;
+explain SELECT * FROM pgbench_accounts, empty_table;
+SELECT * FROM empty_table CROSS JOIN pgbench_accounts;
+explain SELECT * FROM empty_table CROSS JOIN pgbench_accounts;
+SELECT * FROM pgbench_accounts AS a1 INNER JOIN pgbench_accounts AS a2 ON a1.aid =a2.aid CROSS JOIN empty_table;

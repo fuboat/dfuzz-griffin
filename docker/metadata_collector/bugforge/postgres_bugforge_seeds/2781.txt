@@ -1,0 +1,14 @@
+CREATE TABLE admin_field_list (
+"key" bigint NOT NULL,
+field character varying(25) NOT NULL,
+added_by character varying(25) NOT NULL,
+add_date timestamp without time zone DEFAULT now() NOT NULL,
+mod_date timestamp without time zone,
+modified_by character varying(25)
+);
+CREATE SEQUENCE admin_field_list_key_seq
+START WITH 1
+INCREMENT BY 1
+NO MAXVALUE
+NO MINVALUE
+CACHE 1;

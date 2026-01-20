@@ -1,0 +1,9 @@
+CREATE TABLE my_table (id INT PRIMARY KEY, value TEXT);
+INSERT INTO my_table VALUES (1, 'initial');
+CREATE RULE no_update_rule AS ON UPDATE TO my_table DO INSTEAD NOTHING;
+CREATE OR REPLACE FUNCTION update_my_table() RETURNS VOID AS $$
+BEGIN
+    UPDATE my_table SET value = 'updated' WHERE id = 1;
+END;
+$$ LANGUAGE plpgsql;
+SELECT update_my_table();

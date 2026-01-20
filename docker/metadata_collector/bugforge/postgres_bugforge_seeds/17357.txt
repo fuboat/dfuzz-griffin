@@ -1,0 +1,5 @@
+create table elements ( id serial primary key, priority smallint default 0 );
+insert into elements (priority) values (1), (2), (3), (0), (0), (3), (2), (1), (0), (0), (0), (0), (0), (0), (0), (1), (1), (2), (2), (3);
+select *, row_number() over( partition by priority order by priority desc ) as n from elements;
+select * from ( select *, row_number() over( partition by priority order by priority desc ) as n from elements ) as tmp;
+select * from ( select *, row_number() over( partition by priority order by priority desc ) as n from elements ) as tmp WHERE n = 1 AND priority = 3;

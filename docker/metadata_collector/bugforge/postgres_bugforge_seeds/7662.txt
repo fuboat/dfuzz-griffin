@@ -1,0 +1,5 @@
+CREATE TABLE test_r(id INT PRIMARY KEY,val INT NOT NULL);
+CREATE OR REPLACE RULE "dup_add_test_r_rule" AS ON INSERT TO test_r WHERE EXISTS(SELECT 1 FROM test_r a WHERE a.id=NEW.id) DO INSTEAD (UPDATE test_r a SET val=a.val+NEW.val WHERE a.id=NEW.id);
+SELECT * FROM test_r;
+INSERT INTO test_r VALUES(1,10);
+SELECT * FROM test_r;

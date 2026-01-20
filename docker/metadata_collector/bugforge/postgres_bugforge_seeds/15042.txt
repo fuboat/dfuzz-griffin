@@ -1,0 +1,8 @@
+create type positivity as enum ('POSITIVE','NEGATIVE');
+create table test (id int, polarity positivity) partition by list (polarity);
+create table test_1 partition of test for values in ('POSITIVE');
+create table test_2 partition of test for values in ('NEGATIVE');
+explain select * from test where polarity = 'NEGATIVE';
+alter table test_1 add constraint test_1_check check(polarity='POSITIVE');
+alter table test_2 add constraint test_2_check check(polarity='NEGATIVE');
+explain select * from test where polarity = 'NEGATIVE';

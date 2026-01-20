@@ -1,0 +1,10 @@
+CREATE TABLE parent (pid integer PRIMARY KEY);
+CREATE TABLE child (id integer PRIMARY KEY, pid integer REFERENCES parent(pid) );
+INSERT INTO parent VALUES(1);
+INSERT INTO child VALUES(1,1);
+BEGIN;
+SELECT * FROM parent WHERE pid = 1 FOR UPDATE;
+BEGIN;
+UPDATE child set pid=1 where id = 1;
+UPDATE child set pid=1 where id = 1;
+UPDATE child set pid=1 where id = 1;

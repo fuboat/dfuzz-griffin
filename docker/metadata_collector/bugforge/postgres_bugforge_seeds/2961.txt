@@ -1,0 +1,7 @@
+SELECT X FROM (SELECT 42 AS X) AS FOO WHERE X NOT IN (7,NULL);
+CREATE TABLE test1 (test_id numeric(28,0));
+CREATE TABLE test2 (test_id numeric(28,0));
+INSERT INTO test1 (test_id) VALUES (1);
+INSERT INTO test2 (test_id) VALUES (2);
+INSERT INTO test2 (test_id) VALUES (NULL);
+SELECT test_id FROM test1 WHERE test_id NOT IN (SELECT test_id FROM test2);

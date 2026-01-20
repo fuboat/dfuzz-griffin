@@ -1,0 +1,18 @@
+CREATE SCHEMA IF NOT EXISTS mobilipay;
+CREATE TYPE bank_entity_type AS ENUM ('BANK', 'ORG_UNIT', 'BRANCH');
+CREATE TABLE bank_org_units (id SERIAL PRIMARY KEY, name VARCHAR(70) NOT NULL, parent_id INTEGER, tree_path TEXT, entity_type bank_entity_type NOT NULL);
+CREATE INDEX idx_bank_org_units_parent_id ON bank_org_units (parent_id);
+CREATE TYPE bank_entity_status_type AS ENUM ('ACTIVE', 'SUSPENDED');
+CREATE TABLE bank_entities (department VARCHAR(70) NULL, sub_department VARCHAR(70) NULL, street_name VARCHAR(70) NULL, building_number VARCHAR(16) NULL, postal_code VARCHAR(16) NULL, town_name VARCHAR(35) NULL, country_sub_division VARCHAR(35) NULL, country CHAR(2) NOT NULL, generic_email VARCHAR(120) NULL, main_contact_phone VARCHAR(20) NULL, main_contact_email VARCHAR(120) NULL, main_contact_name VARCHAR(70) NULL, event_notification BOOLEAN DEFAULT FALSE) INHERITS (bank_org_units);
+CREATE TYPE bank_status_type AS ENUM ('ACTIVE', 'SUSPENDED', 'TERMINATION');
+CREATE TABLE banks (bic VARCHAR(11) NOT NULL) INHERITS(bank_entities);
+CREATE TABLE bank_parent_companies (naso VARCHAR(70) NULL, bank_status bank_status_type NOT NULL) INHERITS(banks);
+ALTER TABLE bank_parent_companies ALTER COLUMN entity_type SET DEFAULT 'BANK';
+ALTER TABLE bank_parent_companies ADD CONSTRAINT bank_parent_companies_pkey PRIMARY KEY (id);
+ALTER TABLE bank_parent_companies ADD CONSTRAINT bank_parent_companies_parent_id_fkey FOREIGN KEY (parent_id) REFERENCES bank_org_units (id) ON DELETE RESTRICT;
+CREATE TABLE branches (referee integer REFERENCES bank_org_units (id) ON DELETE RESTRICT, branch_code INTEGER NOT NULL, entity_status bank_entity_status_type NOT NULL) INHERITS(banks);
+ALTER TABLE branches ALTER COLUMN entity_type SET DEFAULT 'BRANCH';
+ALTER TABLE branches ADD CONSTRAINT branches_pkey PRIMARY KEY (id);
+CREATE TABLE bank_org_units_tree (id SERIAL PRIMARY KEY, parent_id INTEGER NOT NULL REFERENCES bank_org_units (id) ON DELETE CASCADE, child_id INTEGER NOT NULL REFERENCES bank_org_units (id) ON DELETE CASCADE, depth INTEGER NOT NULL, UNIQUE (parent_id, child_id));
+CREATE OR REPLACE FUNCTION bank_org_units_tree_ai() RETURNS TRIGGER AS $$ BEGIN INSERT INTO bank_org_units (id, name, parent_id, tree_path, entity_type) VALUES (NEW.id, NEW.name, NEW.parent_id, NEW.tree_path, NEW.entity_type); INSERT INTO bank_org_units_tree (parent_id, child_id, depth) VALUES (NEW.id, NEW.id, 0); INSERT INTO bank_org_units_tree (parent_id, child_id, depth) SELECT x.parent_id, NEW.id, x.depth + 1 FROM bank_org_units_tree x WHERE x.child_id = NEW.parent_id; RETURN NEW; END; $$ LANGUAGE 'plpgsql';
+CREATE TRIGGER trigger_bank_parent_companies_tree_ai AFTER INSERT ON bank_parent_companies FOR EACH ROW EXECUTE PROCEDURE bank_org_units_tree_ai();

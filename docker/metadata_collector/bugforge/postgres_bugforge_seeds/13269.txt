@@ -1,0 +1,13 @@
+create table parent (parent_id bigint primary key);
+create table child (
+child_id bigint primary key,
+parent_id bigint constraint child_parent references parent (parent_id)
+);
+insert into parent (parent_id) values (1);
+insert into child (child_id, parent_id) values (2, 1);
+begin transaction;
+alter table child alter constraint child_parent deferrable initially deferred;
+set constraints all deferred;
+delete from parent;
+select pg_sleep(6);
+commit;

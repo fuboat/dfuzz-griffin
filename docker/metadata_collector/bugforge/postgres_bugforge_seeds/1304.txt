@@ -1,0 +1,41 @@
+CREATE TEMPORARY TABLE nav_content_structure (
+    nav_content_id INT PRIMARY KEY,
+    nav_content_tie_id INT,
+    nav_cannister_id INT,
+    nav_cannister_ord_num INT
+);
+
+CREATE TEMPORARY TABLE nav_content (
+    nav_content_id INT PRIMARY KEY,
+    nav_content_title TEXT
+);
+
+INSERT INTO nav_content_structure (nav_content_id, nav_content_tie_id, nav_cannister_id, nav_cannister_ord_num) VALUES
+(1, 2624, 101, NULL),
+(2, 2624, 102, NULL),
+(3, 2624, 101, NULL),
+(4, 2625, 103, NULL),
+(5, 2624, 102, NULL);
+
+INSERT INTO nav_content (nav_content_id, nav_content_title) VALUES
+(1, 'Content A'),
+(2, 'Content B'),
+(3, 'Content C'),
+(4, 'Content D'),
+(5, 'Content E');
+
+CREATE TEMPORARY SEQUENCE foo INCREMENT 1 MINVALUE 0 START 0;
+SELECT setval('foo', 0);
+
+UPDATE nav_content_structure
+SET nav_cannister_ord_num = nextval('foo')
+WHERE nav_content_id IN (
+    SELECT s.nav_content_id
+    FROM nav_content_structure s,
+         nav_content c
+    WHERE s.nav_content_tie_id = 2624
+      AND s.nav_cannister_id IS NOT NULL
+      AND c.nav_content_id = s.nav_content_id
+    ORDER BY s.nav_cannister_id, c.nav_content_title
+)
+AND nav_content_tie_id = 2624;

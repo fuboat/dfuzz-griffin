@@ -1,0 +1,5 @@
+create table test_in (id int primary key);
+insert into test_in select id from generate_series(1,1000000) gs(id);
+analyze test_in;
+explain analyze with ids as (select id from generate_series(1,1000) gs(id) limit 200) select * from test_in where id in (select id from ids);
+explain analyze with ids as (select id from generate_series(1,1000) gs(id) limit 201) select * from test_in where id in (select id from ids);

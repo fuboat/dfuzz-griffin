@@ -1,0 +1,8 @@
+create table reference(
+id              serial primary key,
+name            varchar(50) not null,
+description     varchar(50)
+);
+create table a(col1 integer references reference(id));
+insert into reference (id, name) values (7, 'Test Reference');
+insert into a (col1) values(7);

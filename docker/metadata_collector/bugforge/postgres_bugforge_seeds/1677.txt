@@ -1,0 +1,5 @@
+CREATE TABLE tuserprofileopp (internalkey int8 NOT NULL, CONSTRAINT tuserprofileopp_pkey PRIMARY KEY (internalkey));
+CREATE TABLE tprofileopp (internalkey int8 NOT NULL, CONSTRAINT tprofileopp_pkey PRIMARY KEY (internalkey));
+CREATE TABLE tgroupprofileopp (internalkey int8 NOT NULL, manager_id int8, CONSTRAINT tgroupprofileopp_pkey PRIMARY KEY (internalkey));
+select * from ( select internalKey, null::bigint as manager_id, 0 as clazz_ from TProfileOPP union select internalKey, null::bigint as manager_id, 1 as clazz_ from TUserProfileOPP union select internalKey, manager_id, 2 as clazz_ from TGroupProfileOPP ) this_;
+select * from ( select internalKey, null::bigint as manager_id, 0 as clazz_ from TProfileOPP union select internalKey, manager_id, 2 as clazz_ from TGroupProfileOPP ) this_;

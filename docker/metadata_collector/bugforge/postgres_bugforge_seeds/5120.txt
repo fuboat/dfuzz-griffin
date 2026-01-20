@@ -1,0 +1,61 @@
+DROP TABLE IF EXISTS instance_core_fact CASCADE;
+DROP TABLE IF EXISTS record_dimension CASCADE;
+DROP TABLE IF EXISTS originator_dimension CASCADE;
+DROP TABLE IF EXISTS date_dimension CASCADE;
+DROP TABLE IF EXISTS record_type_mv CASCADE;
+
+CREATE TABLE instance_core_fact (
+    "Instance Id" INT PRIMARY KEY,
+    record_key INT,
+    originator_key INT
+);
+
+CREATE TABLE record_dimension (
+    record_key INT PRIMARY KEY,
+    published_date_key INT,
+    "Sector" VARCHAR(50),
+    "Category" VARCHAR(50),
+    "Country" VARCHAR(50),
+    "Dataset - A" BOOLEAN,
+    "Dataset - C" BOOLEAN,
+    "Dataset - B" BOOLEAN
+);
+
+CREATE TABLE originator_dimension (
+    originator_key INT PRIMARY KEY,
+    "Area" VARCHAR(50),
+    "Originator Type" VARCHAR(50)
+);
+
+CREATE TABLE date_dimension (
+    date_key INT PRIMARY KEY,
+    "SQL Date" DATE
+);
+
+CREATE TABLE record_type_mv (
+    record_key INT,
+    "Type" VARCHAR(50)
+);
+
+INSERT INTO instance_core_fact ("Instance Id", record_key, originator_key) VALUES
+(1, 101, 201);
+
+INSERT INTO record_dimension (record_key, published_date_key, "Sector", "Category", "Country", "Dataset - A", "Dataset - C", "Dataset - B") VALUES
+(101, 301, 'Sector I', 'Cat 1', 'USA', TRUE, FALSE, FALSE);
+
+INSERT INTO originator_dimension (originator_key, "Area", "Originator Type") VALUES
+(201, 'National', 'NO DATA');
+
+INSERT INTO date_dimension (date_key, "SQL Date") VALUES
+(301, NOW() - INTERVAL '1 MONTH');
+
+INSERT INTO record_type_mv (record_key, "Type") VALUES
+(101, 'Cat 1 - yyy');
+
+SELECT fact_table."Instance Id" FROM instance_core_fact AS fact_table INNER JOIN record_dimension ON fact_table.record_key = record_dimension.record_key INNER JOIN originator_dimension ON fact_table.originator_key = originator_dimension.originator_key INNER JOIN date_dimension AS "date_dimension_Published Date" ON record_dimension.published_date_key = "date_dimension_Published Date".date_key INNER JOIN record_type_mv ON fact_table.record_key = record_type_mv.record_key WHERE record_dimension."Sector" = 'Sector I' AND record_dimension."Category" = 'Cat 1' AND record_dimension."Country" = 'USA' AND (record_dimension."Dataset - A" OR record_dimension."Dataset - C" OR record_dimension."Dataset - B") AND originator_dimension."Area" IN('National', 'Phoenix, AZ') AND "date_dimension_Published Date"."SQL Date" >= NOW() - INTERVAL '6 MONTH' AND record_type_mv."Type" IN('Cat 1 - yyy', 'Cat 1 - www', 'Cat 1 - zzz') AND originator_dimension."Originator Type" = 'NO DATA';
+
+BEGIN;
+DECLARE named_cursor CURSOR FOR SELECT fact_table."Instance Id" FROM instance_core_fact AS fact_table INNER JOIN record_dimension ON fact_table.record_key = record_dimension.record_key INNER JOIN originator_dimension ON fact_table.originator_key = originator_dimension.originator_key INNER JOIN date_dimension AS "date_dimension_Published Date" ON record_dimension.published_date_key = "date_dimension_Published Date".date_key INNER JOIN record_type_mv ON fact_table.record_key = record_type_mv.record_key WHERE record_dimension."Sector" = 'Sector I' AND record_dimension."Category" = 'Cat 1' AND record_dimension."Country" = 'USA' AND (record_dimension."Dataset - A" OR record_dimension."Dataset - C" OR record_dimension."Dataset - B") AND originator_dimension."Area" IN('National', 'Phoenix, AZ') AND "date_dimension_Published Date"."SQL Date" >= NOW() - INTERVAL '6 MONTH' AND record_type_mv."Type" IN('Cat 1 - yyy', 'Cat 1 - www', 'Cat 1 - zzz') AND originator_dimension."Originator Type" = 'NO DATA';
+FETCH ALL FROM named_cursor;
+CLOSE named_cursor;
+ROLLBACK;

@@ -1,0 +1,14 @@
+DROP DATABASE IF EXISTS regressdb;
+DROP TABLESPACE IF EXISTS tbs3;
+CREATE TABLESPACE tbs3 LOCATION '/tmp/tbs3_test';
+CREATE DATABASE regressdb WITH ENCODING 'UTF8' TABLESPACE 'tbs3' CONNECTION LIMIT = -1;
+\c regressdb
+CREATE TYPE public.vv2_t AS (name pg_catalog.text, type pg_catalog.text, shared pg_catalog.bool);
+\c postgres
+ALTER DATABASE regressdb SET TABLESPACE pg_default;
+\c regressdb
+DROP TYPE public.vv2_t;
+\c postgres
+ALTER DATABASE regressdb SET TABLESPACE tbs3;
+\c regressdb
+CREATE TYPE public.vv2_t AS (name pg_catalog.text, type pg_catalog.text, shared pg_catalog.bool);

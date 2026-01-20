@@ -1,0 +1,11 @@
+CREATE EXTENSION IF NOT EXISTS plpythonu;
+
+CREATE TYPE test_array AS (col1 TEXT[]);
+
+CREATE FUNCTION return_array(val1 TEXT, val2 TEXT) RETURNS test_array AS $$
+    # To work around the plpythonu limitation with direct Python list to PostgreSQL array conversion
+    # within composite types, format the array as a PostgreSQL array literal string.
+    return {'col1': '{%s,%s}' % (val1, val2)}
+$$ LANGUAGE plpythonu;
+
+SELECT return_array('test1','test2');

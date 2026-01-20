@@ -1,0 +1,29 @@
+create extension if not exists ltree;
+create table gist_ltree_test(id int, tree ltree);
+create index on gist_ltree_test using gist(tree);
+insert into gist_ltree_test (id, tree) select 1,
+string_agg('segment_'||i,'.')::ltree from generate_series(1,90) i;
+insert into gist_ltree_test (id, tree) select 2,
+string_agg('segment_'||i,'.')::ltree from generate_series(1,90) i;
+insert into gist_ltree_test (id, tree) select 3,
+string_agg('segment_'||i,'.')::ltree from generate_series(1,200) i;
+insert into gist_ltree_test (id, tree) select 4,
+string_agg('segment_'||i,'.')::ltree from generate_series(1,24) i;
+insert into gist_ltree_test (id, tree) select 5,
+string_agg('segment_'||i,'.')::ltree from generate_series(1,90) i;
+select id as gist_ltree_test from gist_ltree_test;
+drop table gist_ltree_test;
+create table gist_ltree_test2(id int, tree ltree);
+create index on gist_ltree_test2 using gist(tree);
+insert into gist_ltree_test2 (id, tree) select 1,
+string_agg('segment_'||i,'.')::ltree from generate_series(1,90) i;
+insert into gist_ltree_test2 (id, tree) select 2,
+string_agg('segment_'||i,'.')::ltree from generate_series(1,90) i;
+insert into gist_ltree_test2 (id, tree) select 4,
+string_agg('segment_'||i,'.')::ltree from generate_series(1,24) i;
+insert into gist_ltree_test2 (id, tree) select 3,
+string_agg('segment_'||i,'.')::ltree from generate_series(1,200) i;
+insert into gist_ltree_test2 (id, tree) select 5,
+string_agg('segment_'||i,'.')::ltree from generate_series(1,90) i;
+select id as gist_ltree_test2 from gist_ltree_test2;
+drop table gist_ltree_test2;

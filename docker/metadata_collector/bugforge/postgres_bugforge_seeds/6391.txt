@@ -1,0 +1,4 @@
+create table t (id int primary key, d1 date not null, d2 date not null);
+insert into t values (1, date_trunc('hours',now()), current_date), (2, localtimestamp::date, current_date), (3, now(), clock_timestamp()::DATE);
+select * from t;
+select localtimestamp::date, now()::date, clock_timestamp()::date;

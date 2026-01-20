@@ -1,0 +1,24 @@
+CREATE EXTENSION postgres_fdw;
+DO $d$
+BEGIN
+EXECUTE $$CREATE SERVER loopback FOREIGN DATA WRAPPER postgres_fdw OPTIONS (dbname '$$||current_database()||$$', port '$$||current_setting('port')||$$', async_capable 'true')$$;
+END;
+$d$;
+CREATE USER MAPPING FOR CURRENT_USER SERVER loopback;
+CREATE TABLE t(a int) PARTITION BY RANGE (a);
+CREATE TABLE pt1 (a int);
+INSERT INTO pt1 SELECT 1;
+CREATE FOREIGN TABLE fpt1 PARTITION OF t FOR VALUES FROM ( 0) TO (10) SERVER loopback OPTIONS (table_name 'public.pt1');
+CREATE TABLE public.non_existent_table(a int);
+CREATE FOREIGN TABLE fpt2 PARTITION OF t FOR VALUES FROM (10) TO (20) SERVER loopback OPTIONS (table_name 'public.non_existent_table');
+DROP TABLE public.non_existent_table;
+CREATE TABLE nt(a int);
+DO $$
+DECLARE
+    i INT;
+BEGIN
+    FOR i IN 1..400 LOOP
+        EXECUTE 'INSERT INTO t VALUES (15)';
+    END LOOP;
+END;
+$$;

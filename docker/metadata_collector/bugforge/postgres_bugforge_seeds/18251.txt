@@ -1,0 +1,2 @@
+DROP VIEW pg_catalog.pg_config;
+CREATE OR REPLACE VIEW public.my_pg_config_view AS SELECT pg_config.name, pg_config.setting FROM pg_config() pg_config(name, setting);

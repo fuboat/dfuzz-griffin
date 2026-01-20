@@ -1,0 +1,15 @@
+begin transaction;
+create type t as (id int, i int, j int);
+create function ctt(text, text)
+returns setof t
+as '$libdir/tablefunc', 'crosstab_hash' language c;
+select * from ctt($$ select * from (values (1, 'j', 123), (1, 'i', 0)) t $$,
+$$ select * from (values ('i'), ('j')) t $$);
+alter type t add attribute bla text;
+alter type t drop attribute bla;
+create table tab of t;
+select a.* from pg_class c, pg_attribute a where relname in ('t', 'tab') and
+c.oid = a.attrelid;
+select * from ctt($$ select * from (values (1, 'j', 123), (1, 'i', 0), (1, 'bla', 'test_bla')) t $$,
+$$ select * from (values ('i'), ('j'), ('bla')) t $$);
+rollback;

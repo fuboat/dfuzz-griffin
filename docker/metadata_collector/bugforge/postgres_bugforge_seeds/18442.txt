@@ -1,0 +1,8 @@
+create table t( a int, b int);
+insert into t select null,i from generate_series(1,100)i;
+insert into t select i,i from generate_series(1,100000)i;
+analyze t;
+create index on t(a,b);
+explain select * from t where a is null order by b;
+explain select * from t where a is null order by a, b;
+explain select * from t where a = 1 order by b;

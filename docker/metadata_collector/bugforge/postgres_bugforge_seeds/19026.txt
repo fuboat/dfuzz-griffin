@@ -1,0 +1,11 @@
+create function part_hashint4_noop(value int4, seed int8)
+returns int8 as $$
+create table t();
+select value + seed;
+$$ language sql strict immutable parallel safe;
+create operator class part_test_int4_ops for type int4 using hash as
+function 2 part_hashint4_noop(int4, int8);
+create table pt(i int) partition by hash (i part_test_int4_ops);
+create table p1 partition of pt for values with (modulus 4, remainder 0);
+insert into pt values (1);
+insert into pt values (1);

@@ -1,0 +1,43 @@
+DROP TABLE IF EXISTS functions;
+DROP TABLE IF EXISTS triggers;
+DROP TABLE IF EXISTS items;
+
+CREATE TABLE items (
+    itemid INTEGER PRIMARY KEY,
+    hostid INTEGER
+);
+
+CREATE TABLE triggers (
+    triggerid INTEGER PRIMARY KEY,
+    flags INTEGER
+);
+
+CREATE TABLE functions (
+    functionid INTEGER PRIMARY KEY,
+    triggerid INTEGER REFERENCES triggers(triggerid),
+    itemid INTEGER REFERENCES items(itemid)
+);
+
+INSERT INTO items (itemid, hostid) VALUES
+(1, 10406),
+(2, 10406),
+(3, 10407),
+(4, 10406);
+
+INSERT INTO triggers (triggerid, flags) VALUES
+(101, 0),
+(102, 4),
+(103, 1),
+(104, 0);
+
+INSERT INTO functions (functionid, triggerid, itemid) VALUES
+(1, 101, 1),
+(2, 101, 2),
+(3, 102, 1),
+(4, 103, 3),
+(5, 104, 4),
+(6, 101, 4);
+
+SELECT DISTINCT COUNT(DISTINCT t.triggerid) AS rowscount,i.hostid FROM triggers t,functions f,items i WHERE i.hostid=10406 AND f.triggerid=t.triggerid AND f.itemid=i.itemid AND t.flags IN (0,4) GROUP BY i.hostid;
+SET max_parallel_workers_per_gather = 0;
+SELECT DISTINCT COUNT(DISTINCT t.triggerid) AS rowscount,i.hostid FROM triggers t,functions f,items i WHERE i.hostid=10406 AND f.triggerid=t.triggerid AND f.itemid=i.itemid AND t.flags IN (0,4) GROUP BY i.hostid;

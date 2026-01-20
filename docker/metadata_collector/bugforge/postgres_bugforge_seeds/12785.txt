@@ -1,0 +1,27 @@
+DROP TABLE IF EXISTS highvaluelogs;
+DROP TABLE IF EXISTS hvforeachpoint;
+
+CREATE TABLE highvaluelogs (
+    logID INT PRIMARY KEY,
+    logtimestamp TIMESTAMP,
+    message TEXT
+);
+
+CREATE TABLE hvforeachpoint (
+    logID INT PRIMARY KEY,
+    point_value INT
+);
+
+INSERT INTO highvaluelogs (logID, logtimestamp, message) VALUES
+(1, '2023-01-01 10:00:00', 'Log entry 1'),
+(2, '2023-01-01 10:05:00', 'Log entry 2'),
+(3, '2023-01-01 10:10:00', 'Log entry 3'),
+(4, '2023-01-01 10:15:00', 'Log entry 4');
+
+INSERT INTO hvforeachpoint (logID, point_value) VALUES
+(1, 100),
+(2, 200),
+(3, 300),
+(5, 500); -- This one won't join
+
+SELECT * FROM highvaluelogs INNER JOIN (SELECT * FROM hvforeachpoint WHERE logID>0) AS SQL1 ON highvaluelogs.logID=SQL1.logID ORDER BY highvaluelogs.logtimestamp DESC;

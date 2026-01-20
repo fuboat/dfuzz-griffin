@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION noaccent(character varying) RETURNS character varying AS $BODY$select to_ascii($1, 'latin2')$BODY$ LANGUAGE sql IMMUTABLE STRICT COST 250;
+CREATE TABLE negativecostbugreport (id serial PRIMARY KEY, name character varying NOT NULL);
+CREATE INDEX negativecostbugreport_noaccent_idx ON negativecostbugreport USING btree (noaccent(name) COLLATE "C");
+INSERT INTO negativecostbugreport (name) SELECT 'B' || i FROM generate_series(1, 3000) i;
+ANALYZE negativecostbugreport;
+EXPLAIN SELECT distinct name FROM negativecostbugreport t_ WHERE noaccent(t_.name) LIKE 'B%' LIMIT 10;

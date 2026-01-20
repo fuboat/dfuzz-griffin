@@ -1,0 +1,3 @@
+create table foo(a int[]);
+insert into foo select array(select i from generate_series(1,10000) i);
+update foo set a = a||1;

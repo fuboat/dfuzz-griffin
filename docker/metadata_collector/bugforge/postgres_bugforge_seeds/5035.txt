@@ -1,0 +1,10 @@
+CREATE OR REPLACE FUNCTION table_exists(tblname text) RETURNS boolean AS '
+DECLARE
+exists boolean;
+BEGIN
+SELECT 1 INTO exists FROM pg_class WHERE relname = name($1);
+RETURN exists;
+END;
+' LANGUAGE 'plpgsql' IMMUTABLE;
+select table_exists('test_table');
+select 1 from pg_class where relname = 'test_table';

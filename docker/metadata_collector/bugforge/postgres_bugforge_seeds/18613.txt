@@ -1,0 +1,18 @@
+CREATE EXTENSION IF NOT EXISTS file_fdw;
+CREATE SERVER file_server FOREIGN DATA WRAPPER file_fdw;
+
+CREATE TEMPORARY TABLE temp_source_data (a int, b int);
+INSERT INTO temp_source_data VALUES (1, 10);
+INSERT INTO temp_source_data VALUES (2, NULL);
+INSERT INTO temp_source_data VALUES (3, 20);
+
+COPY temp_source_data TO '/tmp/data.csv' WITH (FORMAT 'csv', NULL '');
+
+CREATE FOREIGN TABLE t(a int, b int not null) SERVER file_server OPTIONS (filename '/tmp/data.csv', format 'csv', null '');
+
+SELECT * FROM t WHERE b IS NOT NULL;
+SELECT * FROM t WHERE b IS NULL;
+
+DROP FOREIGN TABLE t;
+DROP SERVER file_server;
+DROP EXTENSION file_fdw;

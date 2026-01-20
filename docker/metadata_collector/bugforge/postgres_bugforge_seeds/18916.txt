@@ -1,0 +1,44 @@
+DROP TABLE IF EXISTS job_stats_master CASCADE;
+
+CREATE TABLE job_stats_master (
+    id SERIAL,
+    ip_matching_id INT,
+    created_at DATE
+) PARTITION BY RANGE (created_at);
+
+CREATE TABLE job_stats_new_2025_03 PARTITION OF job_stats_master
+    FOR VALUES FROM ('2025-03-01') TO ('2025-04-01');
+
+CREATE TABLE job_stats_new_2025_04 PARTITION OF job_stats_master
+    FOR VALUES FROM ('2025-04-01') TO ('2025-05-01');
+
+INSERT INTO job_stats_new_2025_03 (ip_matching_id, created_at)
+SELECT
+    (random() * 500)::int,
+    '2025-03-01'::date + (random() * 30)::int
+FROM generate_series(1, 500);
+
+INSERT INTO job_stats_new_2025_04 (ip_matching_id, created_at)
+SELECT
+    (random() * 1000)::int,
+    '2025-04-01'::date + (random() * 29)::int
+FROM generate_series(1, 1000);
+
+ANALYZE job_stats_master;
+ANALYZE job_stats_new_2025_04;
+
+EXPLAIN ANALYZE SELECT DISTINCT ip_matching_id FROM job_stats_master WHERE ((created_at >= '2025-04-01'::date) AND (created_at < '2025-05-01'::date));
+ALTER TABLE job_stats_master ALTER ip_matching_id SET (n_distinct=-1);
+ANALYZE job_stats_master;
+ANALYZE job_stats_new_2025_04;
+EXPLAIN SELECT DISTINCT ip_matching_id FROM job_stats_master WHERE ((created_at >= '2025-04-01'::date) AND (created_at < '2025-05-01'::date));
+ALTER TABLE job_stats_master ALTER ip_matching_id RESET (n_distinct);
+ALTER TABLE job_stats_new_2025_04 ALTER ip_matching_id SET (n_distinct=-1);
+ANALYZE job_stats_master;
+ANALYZE job_stats_new_2025_04;
+EXPLAIN SELECT DISTINCT ip_matching_id FROM job_stats_master WHERE ((created_at >= '2025-04-01'::date) AND (created_at < '2025-05-01'::date));
+ALTER TABLE job_stats_master ALTER ip_matching_id SET (n_distinct=-1);
+ALTER TABLE job_stats_new_2025_04 ALTER ip_matching_id SET (n_distinct=-1);
+ANALYZE job_stats_master;
+ANALYZE job_stats_new_2025_04;
+EXPLAIN SELECT DISTINCT ip_matching_id FROM job_stats_master WHERE ((created_at >= '2025-04-01'::date) AND (created_at < '2025-05-01'::date));

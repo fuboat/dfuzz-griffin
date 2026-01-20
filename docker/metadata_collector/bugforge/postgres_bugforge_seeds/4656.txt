@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS booking_entries;
+DROP SEQUENCE IF EXISTS booking_entries_id_seq;
+CREATE SEQUENCE booking_entries_id_seq;
+CREATE TABLE booking_entries (id INT PRIMARY KEY DEFAULT nextval('booking_entries_id_seq'), booking_date TIMESTAMP, date TIMESTAMP);
+INSERT INTO booking_entries (booking_date, date) SELECT now(), now() FROM generate_series(1, 1000);
+SELECT nextval('booking_entries_id_seq');
+EXPLAIN UPDATE booking_entries SET date = now() WHERE id = currval('booking_entries_id_seq'::regclass);
+EXPLAIN UPDATE booking_entries SET booking_date = now() WHERE id = nextval('booking_entries_id_seq'::regclass)::int4;
+set enable_seqscan = false;
+EXPLAIN UPDATE booking_entries SET booking_date = now() WHERE id = 1;
+SELECT version();

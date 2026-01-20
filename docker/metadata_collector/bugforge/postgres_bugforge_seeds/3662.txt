@@ -1,0 +1,15 @@
+DROP FUNCTION IF EXISTS ranked_set(integer, date, date);
+DROP TYPE IF EXISTS ranked_set_type;
+DROP TABLE IF EXISTS sets;
+DROP FUNCTION IF EXISTS fund_return_in_period(integer, date, date, boolean);
+CREATE TYPE ranked_set_type AS (rank integer, scheme_code integer, return real);
+ALTER TYPE ranked_set_type OWNER TO postgres;
+CREATE TABLE sets (set_id INT, scheme_code INT);
+INSERT INTO sets (set_id, scheme_code) VALUES (10, 100);
+INSERT INTO sets (set_id, scheme_code) VALUES (10, 200);
+INSERT INTO sets (set_id, scheme_code) VALUES (10, 300);
+CREATE OR REPLACE FUNCTION fund_return_in_period(in_scheme_code integer, in_start_date date, in_end_date date, in_flag boolean) RETURNS real LANGUAGE plpgsql AS $$ BEGIN RETURN (in_scheme_code * 0.01) + (in_end_date - in_start_date) / 1000.0; END; $$;
+CREATE OR REPLACE FUNCTION ranked_set(given_set_id integer, given_start_date date, given_end_date date) RETURNS SETOF ranked_set_type AS $BODY$ DECLARE rec ranked_set_type; BEGIN CREATE TEMPORARY SEQUENCE s INCREMENT BY 1 START WITH 1; FOR rec in ( SELECT tt.scheme_code, tt.ret FROM ( SELECT sets.scheme_code, fund_return_in_period(sets.scheme_code, given_start_date, given_end_date, FALSE) as ret FROM sets WHERE sets.set_id = given_set_id ORDER BY ret DESC ) tt ) LOOP EXECUTE 'SELECT nextval(''s'')' INTO rec.rank; RETURN NEXT rec; END LOOP; DROP SEQUENCE s; END; $BODY$ LANGUAGE plpgsql VOLATILE;
+ALTER FUNCTION ranked_set(integer, date, date) OWNER TO postgres;
+SELECT * FROM ranked_set(10, ('2007-8-31'::date - interval '180 days')::date, '2007-8-31'::date);
+SELECT * FROM ranked_set(10, ('2007-8-31'::date - interval '180 days')::date, '2007-8-31'::date);

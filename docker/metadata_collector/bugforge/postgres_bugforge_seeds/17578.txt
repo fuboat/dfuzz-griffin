@@ -1,0 +1,16 @@
+create table test (id integer) partition by range(id);
+create table test_part_1000000 partition of test for values from (0) to (1000000);
+insert into test_part_1000000 select (random()*999999)::integer from generate_series(1, 10000000);
+create index test_id_key on only test(id);
+create index test_part_1000000_id_key on test_part_1000000(id);
+alter index test_id_key attach partition test_part_1000000_id_key;
+
+-- To reproduce the bug, execute the following two blocks of SQL concurrently in separate database sessions.
+
+-- Session One SQL:
+-- set deadlock_timeout to '1000s';
+-- reindex index CONCURRENTLY test_id_key;
+
+-- Session Two SQL:
+-- set deadlock_timeout to '1s';
+-- drop index test_part_1000000_id_key;

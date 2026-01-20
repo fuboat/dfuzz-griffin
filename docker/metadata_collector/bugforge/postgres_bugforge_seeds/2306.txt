@@ -1,0 +1,24 @@
+DROP TABLE IF EXISTS hierarchy;
+
+CREATE TABLE hierarchy (
+    id INT,
+    value TEXT
+);
+
+INSERT INTO hierarchy (id, value) VALUES (5076, 'unique_item_A');
+INSERT INTO hierarchy (id, value) VALUES (5077, 'duplicate_item_X');
+INSERT INTO hierarchy (id, value) VALUES (5077, 'duplicate_item_Y');
+INSERT INTO hierarchy (id, value) VALUES (5078, 'unique_item_B');
+INSERT INTO hierarchy (id, value) VALUES (5079, 'unique_item_C');
+
+select * from hierarchy where id >= 5077 order by id;
+select * from hierarchy where id = 5077;
+SELECT ctid, xmin, xmax, * FROM hierarchy WHERE id >= 5077 ORDER BY id;
+SET enable_seqscan TO on;
+SET enable_indexscan TO off;
+SELECT ctid, xmin, xmax, * FROM hierarchy WHERE id >= 5077;
+SELECT ctid, xmin, xmax, * FROM hierarchy WHERE id = 5077;
+SET enable_seqscan TO off;
+SET enable_indexscan TO on;
+SELECT ctid, xmin, xmax, * FROM hierarchy WHERE id >= 5077;
+SELECT ctid, xmin, xmax, * FROM hierarchy WHERE id = 5077;

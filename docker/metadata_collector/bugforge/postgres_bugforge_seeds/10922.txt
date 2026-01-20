@@ -1,0 +1,6 @@
+select version();
+CREATE TABLE test (currency money);
+INSERT INTO test(currency) SELECT '1.34'::float8::numeric::money;
+INSERT INTO test(currency) SELECT '1000.34'::float8::numeric::money;
+SELECT row_to_json(t) FROM (SELECT * FROM TEST) t;
+drop table test;

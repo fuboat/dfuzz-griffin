@@ -1,0 +1,4 @@
+create table a (a_id serial primary key, sth varchar);
+create table b (b_id serial primary key, a_id int references a(a_id), sth int);
+select * from b where a_id in (select a_id from a where b_id in (10,20));
+select a_id from a where a_id in (10,20);

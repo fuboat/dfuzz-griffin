@@ -1,0 +1,19 @@
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_replication_slots WHERE slot_name = 'regression_slot') THEN
+        PERFORM pg_drop_replication_slot('regression_slot');
+    END IF;
+END
+$$;
+
+SELECT pg_create_logical_replication_slot('regression_slot', 'test_decoding');
+CREATE TABLE t (x BIGINT);
+BEGIN;
+SAVEPOINT s;
+INSERT INTO t SELECT generate_series(1, 5000);
+RELEASE SAVEPOINT s;
+COMMIT;
+SELECT COUNT(*) FROM pg_logical_slot_peek_changes('regression_slot', NULL, NULL) WHERE data ~ 'INSERT';
+
+SELECT pg_drop_replication_slot('regression_slot');
+DROP TABLE t;

@@ -1,0 +1,6 @@
+create table test as select * from generate_series(1,100000) as g(val);
+create index test_val_special on test((val || ''));
+analyze test;
+select count(*) from test;
+explain analyze SELECT val FROM test WHERE (val || '')='something';
+explain analyze SELECT val FROM (SELECT val, (val || '') AS search_string FROM test) AS t1 WHERE search_string='something';

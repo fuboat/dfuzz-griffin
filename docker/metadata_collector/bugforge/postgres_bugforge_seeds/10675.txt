@@ -1,0 +1,11 @@
+CREATE TABLESPACE tmp LOCATION '/tmp/pg_tblspc_tmp';
+CREATE DATABASE test TABLESPACE tmp;
+-- Connect to database 'test' to execute subsequent commands for 'test'
+CREATE UNLOGGED TABLE test (id integer);
+INSERT INTO test SELECT * FROM generate_series(1,10000000);
+-- Connect to database 'postgres' (or another database not 'test') to execute ALTER DATABASE
+COMMIT;
+ALTER DATABASE test SET TABLESPACE pg_default;
+CHECKPOINT;
+SELECT oid,* FROM pg_tablespace WHERE oid=16558;
+SELECT relname FROM pg_class WHERE relfilenode=16560;

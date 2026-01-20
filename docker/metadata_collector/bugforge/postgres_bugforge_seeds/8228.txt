@@ -1,0 +1,2 @@
+SELECT *, CASE WHEN id = 2 THEN (SELECT (regexp_matches(l0_src.input_string,'^0*([1-9]\d+)$'))[1] LIMIT 1) ELSE input_string END::varchar(30) AS o_l2_a FROM ( VALUES (1,''), (2,'0000000049404'),(3,'FROM 10000000876') ) l0_src (id, input_string);
+SELECT *, CASE WHEN id = 2 THEN (SELECT (regexp_matches(l0_src.input_string,'^0*([1-9]\d+)$'))[1] LIMIT 1) ELSE input_string END::varchar AS o_l2_a FROM ( VALUES (1,''), (2,'0000000049404'),(3,'FROM 10000000876') ) l0_src (id, input_string);

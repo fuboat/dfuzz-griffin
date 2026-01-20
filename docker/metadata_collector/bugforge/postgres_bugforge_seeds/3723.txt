@@ -1,0 +1,5 @@
+CREATE TABLE foo (id INTEGER NOT NULL);
+CREATE UNIQUE INDEX foo_id ON foo (id);
+CREATE UNIQUE INDEX foo_exp ON foo ((1));
+DROP TABLE foo;
+SELECT indexrelid::regclass FROM pg_index i LEFT JOIN pg_class c ON i.indrelid=c.oid WHERE c.oid IS NULL;

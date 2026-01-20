@@ -1,0 +1,7 @@
+CREATE SEQUENCE public.zugriffe_seq;
+CREATE TABLE ms_vertreter (vertreternummer varchar(3) NOT NULL, name varchar(30), direktion varchar(3), CONSTRAINT pk_msvertreter PRIMARY KEY (vertreternummer));
+CREATE TABLE zugriffe (vertreternummer varchar(3) NOT NULL, kdnr varchar(6) NOT NULL, zugriff timestamp(0) NOT NULL, vorlage timestamp(0), notiz text NOT NULL, id int4 NOT NULL DEFAULT nextval('public.zugriffe_seq'::text), CONSTRAINT pk_zugriffe PRIMARY KEY (id));
+INSERT INTO ms_vertreter (vertreternummer, name, direktion) VALUES ('A01', 'SALESMAN', 'DIR');
+INSERT INTO zugriffe (vertreternummer, kdnr, zugriff, notiz) VALUES ('A01', 'C00001', '1996-12-31 23:59:59', 'Note 1');
+INSERT INTO zugriffe (vertreternummer, kdnr, zugriff, notiz) VALUES ('A01', 'C00002', '1997-01-01 00:00:00', 'Note 2');
+select b.vertreternummer, b.name, b.entries, n.total from ( select zugriffe.vertreternummer, ms_vertreter.name, 5 as entries from zugriffe inner join ms_vertreter on zugriffe.vertreternummer = ms_vertreter.vertreternummer where zugriffe.zugriff < timestamp '1997-01-01 00:00:00' ) as b inner join ( select t.vertreternummer, 20 as total from zugriffe as t ) as n on b.vertreternummer = n.vertreternummer;

@@ -1,0 +1,10 @@
+CREATE ROLE test_user LOGIN PASSWORD 'testpass';
+SET SESSION AUTHORIZATION test_user;
+SELECT 'As test_user, querying constraint_column_usage (expect 0 rows):';
+SELECT count(*) FROM information_schema.constraint_column_usage;
+SELECT 'As test_user, querying table_constraints (expect rows for comparison):';
+SELECT count(*) FROM information_schema.table_constraints;
+SET SESSION AUTHORIZATION postgres;
+SELECT 'As postgres (superuser), querying constraint_column_usage (expect rows):';
+SELECT count(*) FROM information_schema.constraint_column_usage;
+DROP ROLE test_user;

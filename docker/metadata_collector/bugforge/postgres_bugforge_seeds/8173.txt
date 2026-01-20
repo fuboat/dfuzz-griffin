@@ -1,0 +1,33 @@
+DROP TABLE IF EXISTS public.table1;
+
+CREATE TABLE public.table1 (
+    key INTEGER,
+    PRIMARY KEY(key)
+);
+
+COPY public.table1 FROM STDIN;
+1
+2
+3
+\.
+
+COPY public.table1 FROM STDIN;
+4
+5
+1
+\.
+
+COPY public.table1 FROM STDIN;
+1
+2
+\.
+
+COPY public.table1 FROM STDIN;
+4
+5
+\.
+
+COPY public.table1 FROM STDIN;
+6
+2
+\.

@@ -1,0 +1,53 @@
+DROP FUNCTION IF EXISTS f_trap_error();
+DROP FUNCTION IF EXISTS f_test_sql();
+DROP TABLE IF EXISTS trapped_error;
+DROP TABLE IF EXISTS dual;
+
+CREATE TABLE trapped_error (
+  trapped_error_id serial NOT NULL,
+  error_code int8
+);
+
+CREATE TABLE dual (
+  x int2
+);
+INSERT INTO dual VALUES(1);
+
+CREATE OR REPLACE FUNCTION f_test_sql()
+RETURNS int2 AS
+$BODY$
+  INSERT INTO trapped_error(error_code) VALUES(899);
+  SELECT x FROM dual; -- Changed to select specific column 'x' to match RETURNS int2
+$BODY$
+LANGUAGE 'sql' VOLATILE; -- Changed from IMMUTABLE to VOLATILE
+
+CREATE OR REPLACE FUNCTION f_trap_error()
+RETURNS int8 AS
+$BODY$DECLARE
+x integer;
+BEGIN
+x := 4;
+x := x / 1;
+INSERT INTO trapped_error(error_code) VALUES(999);
+SELECT f_test_sql() INTO x; -- Removed '*' as f_test_sql returns a single scalar value
+RETURN 1;
+EXCEPTION
+WHEN division_by_zero THEN
+RAISE NOTICE 'caught division_by_zero';
+INSERT INTO trapped_error(error_code) VALUES(2);
+RETURN 2;
+END;
+$BODY$
+LANGUAGE 'plpgsql' VOLATILE;
+
+TRUNCATE TABLE trapped_error;
+
+SELECT 'First run of f_trap_error()';
+SELECT f_trap_error();
+SELECT 'Content of trapped_error after first run:';
+SELECT * FROM trapped_error ORDER BY trapped_error_id;
+
+SELECT 'Second run of f_trap_error()';
+SELECT f_trap_error();
+SELECT 'Content of trapped_error after second run:';
+SELECT * FROM trapped_error ORDER BY trapped_error_id;

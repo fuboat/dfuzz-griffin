@@ -1,0 +1,19 @@
+CREATE SCHEMA IF NOT EXISTS performance;
+
+DROP TABLE IF EXISTS performance.vm_load CASCADE;
+
+CREATE TABLE performance.vm_load (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    vm_id INT,
+    load15 NUMERIC,
+    idle NUMERIC,
+    stat_time TIMESTAMPTZ
+);
+
+INSERT INTO performance.vm_load(vm_id,load15,idle,stat_time) values(1,0.0,90.0,'2024-01-01T00:00:00Z'::timestamptz);
+INSERT INTO performance.vm_load(id, vm_id,load15,idle,stat_time) OVERRIDING SYSTEM VALUE values(100,2,0.0,90.0,'2024-01-02T00:00:00Z'::timestamptz);
+SELECT setval(pg_get_serial_sequence('performance.vm_load', 'id'), 99, false);
+
+SELECT last_value, is_called FROM performance.vm_load_id_seq;
+
+INSERT INTO performance.vm_load(vm_id,load15,idle,stat_time) values(437,0.0,94.31128026560856,'2025-04-09T22:25:26.326639+00:00'::timestamptz);

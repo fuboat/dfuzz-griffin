@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS foo;
+CREATE TABLE foo (t VARCHAR);
+INSERT INTO foo (t) VALUES ('a'), ('a'), ('b'), ('b'), ('c');
+SELECT STRING_AGG(DISTINCT t::TEXT, ',' ORDER BY t::TEXT) FROM foo;

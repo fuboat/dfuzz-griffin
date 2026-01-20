@@ -1,0 +1,8 @@
+create table tr_test1(id1 int, primary key(id1));
+create table tr_test2(id2 int, id int, primary key(id2), foreign key (id) references tr_test1(id1) MATCH SIMPLE ON UPDATE RESTRICT ON DELETE RESTRICT);
+create table tr_test3(id3 int, id int, primary key(id3), foreign key (id) references tr_test2(id2) MATCH SIMPLE ON UPDATE RESTRICT ON DELETE RESTRICT);
+insert into tr_test1(id1) values (1);
+insert into tr_test2(id2,id) values (1,1);
+insert into tr_test2(id2,id) values (2,1);
+insert into tr_test3(id3,id) values (1,2);
+truncate tr_test1;

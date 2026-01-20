@@ -1,0 +1,23 @@
+CREATE TABLE measuredata (
+    measureid INT,
+    datavalue NUMERIC,
+    surveyyear INT
+);
+
+INSERT INTO measuredata (measureid, datavalue, surveyyear) VALUES
+(1, 10.5, 2013),
+(1, 12.0, 2013),
+(1, 11.2, 2013),
+(2, 5.1, 2013),
+(2, 6.0, 2013),
+(3, 20.0, 2014),
+(1, 15.0, 2013);
+
+SELECT
+    measureid,
+    datavalue,
+    percent_rank() OVER (PARTITION BY measureid ORDER BY datavalue) as pct_rank
+FROM
+    measuredata
+WHERE
+    surveyyear = 2013;

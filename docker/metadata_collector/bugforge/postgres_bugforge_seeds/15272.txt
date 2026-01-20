@@ -1,0 +1,7 @@
+CREATE EXTENSION IF NOT EXISTS unaccent;
+CREATE TEXT SEARCH DICTIONARY unaccent (TEMPLATE = simple);
+CREATE TABLE geoname (id serial primary key, nom text);
+INSERT INTO geoname (nom) VALUES ('Canal Llisa'), ('Torrent Llimois'), ('BARRANC DEL LLEMPO'), ('CASA LLECSIA'), ('BORDA DEL LLECSIA'), ('PONT DEL LLARG'), ('FONTANAL LLARG'), ('CASA LLARG'), ('CANAL DEL LLARG'), ('TORRENT DE LA LLAMPA');
+CREATE OR REPLACE FUNCTION f_unaccent(text) RETURNS text AS $$ SELECT lower(unaccent('unaccent', $1)) $$ LANGUAGE sql IMMUTABLE;
+SELECT upper(f_unaccent(nom)) FROM geoname LIMIT 10;
+CREATE INDEX geo_test ON geoname(upper(f_unaccent(nom)));

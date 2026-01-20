@@ -1,0 +1,25 @@
+CREATE TABLE public."user" (
+id integer NOT NULL,
+version integer NOT NULL,
+login character varying(190) NOT NULL,
+email character varying(190) NOT NULL,
+name character varying(255),
+password character varying(255),
+salt character varying(50),
+rands character varying(50),
+company character varying(255),
+org_id bigint NOT NULL,
+is_admin boolean NOT NULL,
+email_verified boolean,
+theme character varying(255),
+created timestamp without time zone NOT NULL,
+updated timestamp without time zone NOT NULL,
+help_flags1 bigint DEFAULT 0 NOT NULL
+);
+CREATE SEQUENCE public.user_id_seq1 AS integer START WITH 1 INCREMENT BY 1 NO MINVALUE NO MAXVALUE CACHE 1;
+ALTER TABLE ONLY public."user" ALTER COLUMN id SET DEFAULT nextval('public.user_id_seq1'::regclass);
+SELECT pg_catalog.setval('public.user_id_seq1', 1, false);
+ALTER TABLE ONLY public."user" ADD CONSTRAINT user_pkey1 PRIMARY KEY (id);
+CREATE UNIQUE INDEX "UQE_user_email" ON public."user" USING btree (email);
+CREATE UNIQUE INDEX "UQE_user_login" ON public."user" USING btree (login);
+ALTER TABLE "user" ALTER "login" TYPE VARCHAR(190), ALTER "email" TYPE VARCHAR(190), ALTER "name" TYPE VARCHAR(255), ALTER "password" TYPE VARCHAR(255), ALTER "salt" TYPE VARCHAR(50), ALTER "rands" TYPE VARCHAR(50), ALTER "company" TYPE VARCHAR(255), ALTER "theme" TYPE VARCHAR(255);

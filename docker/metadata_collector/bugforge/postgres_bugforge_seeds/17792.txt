@@ -1,0 +1,7 @@
+CREATE TABLE source (sid integer);
+INSERT INTO source VALUES (1);
+CREATE TABLE target (tid integer, tval integer);
+INSERT INTO target VALUES (1, 1);
+MERGE INTO target t USING source AS s ON t.tid = s.sid WHEN MATCHED THEN UPDATE SET tval = 0;
+MERGE INTO target t USING source AS s ON t.tid = s.sid WHEN MATCHED THEN DELETE;
+INSERT INTO target VALUES (1, 1);

@@ -1,0 +1,57 @@
+CREATE TABLE my_test_table (id TEXT, value TEXT);
+INSERT INTO my_test_table (id, value) VALUES ('01', 'First Value'), ('1', 'Second Value'), ('010', 'Third Value');
+CREATE OR REPLACE FUNCTION column_to_string(TEXT, TEXT, TEXT, TEXT, TEXT)
+RETURNS TEXT AS
+E'
+DECLARE
+string_res TEXT := NULL;
+r RECORD;
+BEGIN
+FOR r IN EXECUTE ''SELECT '' || QUOTE_IDENT($2) || '' AS t '' || ''
+FROM '' || QUOTE_IDENT($1) || ''
+WHERE '' || QUOTE_IDENT($3) || '' = '' ||
+$4||''::TEXT'' ||
+'' ORDER BY '' || QUOTE_IDENT($2) || '' ASC''
+LOOP
+IF r.t IS NOT NULL AND string_res IS NULL THEN
+string_res := r.t;
+ELSEIF r.t IS NOT NULL AND string_res IS NOT NULL THEN
+string_res := string_res || $5 || r.t;
+END IF;
+END LOOP;
+RETURN string_res;
+END;
+' LANGUAGE 'plpgsql' STABLE RETURNS NULL ON NULL INPUT SECURITY INVOKER;
+SELECT '--- Demonstrating the bug with the original function ---';
+SELECT column_to_string('my_test_table', 'value', 'id', '01', ',');
+SELECT column_to_string('my_test_table', 'value', 'id', '1', ',');
+SELECT column_to_string('my_test_table', 'value', 'id', '010', ',');
+SELECT '--- Demonstrating the fix with a modified function ---';
+CREATE OR REPLACE FUNCTION column_to_string_fixed(TEXT, TEXT, TEXT, TEXT, TEXT)
+RETURNS TEXT AS
+E'
+DECLARE
+string_res TEXT := NULL;
+r RECORD;
+BEGIN
+FOR r IN EXECUTE ''SELECT '' || QUOTE_IDENT($2) || '' AS t '' || ''
+FROM '' || QUOTE_IDENT($1) || ''
+WHERE '' || QUOTE_IDENT($3) || '' = '' ||
+quote_literal($4)||''::TEXT'' || -- FIX: Use quote_literal
+'' ORDER BY '' || QUOTE_IDENT($2) || '' ASC''
+LOOP
+IF r.t IS NOT NULL AND string_res IS NULL THEN
+string_res := r.t;
+ELSEIF r.t IS NOT NULL AND string_res IS NOT NULL THEN
+string_res := string_res || $5 || r.t;
+END IF;
+END LOOP;
+RETURN string_res;
+END;
+' LANGUAGE 'plpgsql' STABLE RETURNS NULL ON NULL INPUT SECURITY INVOKER;
+SELECT column_to_string_fixed('my_test_table', 'value', 'id', '01', ',');
+SELECT column_to_string_fixed('my_test_table', 'value', 'id', '1', ',');
+SELECT column_to_string_fixed('my_test_table', 'value', 'id', '010', ',');
+DROP FUNCTION column_to_string(TEXT, TEXT, TEXT, TEXT, TEXT);
+DROP FUNCTION column_to_string_fixed(TEXT, TEXT, TEXT, TEXT, TEXT);
+DROP TABLE my_test_table;

@@ -1,0 +1,14 @@
+DROP SCHEMA IF EXISTS schema_16 CASCADE;
+CREATE SCHEMA IF NOT EXISTS schema_16;
+CREATE OR REPLACE FUNCTION schema_16.myfoo(IN broken BOOL)
+RETURNS VOID AS '/usr/lib/postgresql/libmyfoo.so.1', 'run_foo'
+LANGUAGE C VOLATILE STRICT;
+CREATE OR REPLACE FUNCTION public.myfoo_broken()
+RETURNS VOID
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    PERFORM schema_16.myfoo(true);
+END;
+$$;
+SELECT public.myfoo_broken();

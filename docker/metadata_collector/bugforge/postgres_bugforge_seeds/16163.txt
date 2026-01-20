@@ -1,0 +1,14 @@
+CREATE SCHEMA dw;
+CREATE SCHEMA temp;
+CREATE TABLE dw.fact_registers_decret_date (id bigserial, dim_date_decret_date_id integer NOT NULL, CONSTRAINT fact_registers_decret_date_pk PRIMARY KEY (dim_date_decret_date_id, id)) PARTITION BY LIST (dim_date_decret_date_id);
+CREATE INDEX fact_registers_decret_date_idx ON dw.fact_registers_decret_date (dim_date_decret_date_id);
+CREATE TABLE dw.fact_registers_decret_date_20171231 PARTITION OF dw.fact_registers_decret_date FOR VALUES IN (20171231);
+CREATE TABLE dw.fact_registers_decret_date_20180131 PARTITION OF dw.fact_registers_decret_date FOR VALUES IN (20180131);
+CREATE TABLE dw.fact_registers_decret_date_20180228 PARTITION OF dw.fact_registers_decret_date FOR VALUES IN (20180228);
+CREATE TABLE dw.fact_registers_decret_date_20190131 PARTITION OF dw.fact_registers_decret_date FOR VALUES IN (20190131);
+CREATE TABLE dw.fact_registers_decret_date_20191112 PARTITION OF dw.fact_registers_decret_date FOR VALUES IN (20191112);
+CREATE TABLE temp.dim_dates (id integer, date_val date);
+INSERT INTO temp.dim_dates (id, date_val) VALUES (20191112, '2019-11-12');
+ANALYZE dw.fact_registers_decret_date;
+ANALYZE temp.dim_dates;
+EXPLAIN (ANALYZE, VERBOSE) SELECT frdd.* FROM dw.fact_registers_decret_date frdd JOIN temp.dim_dates dd ON frdd.dim_date_decret_date_id = dd.id;

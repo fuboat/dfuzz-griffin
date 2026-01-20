@@ -1,0 +1,5 @@
+CREATE FUNCTION test_ext_get_range(text)
+RETURNS int4range
+AS '$libdir/test_extensions', 'test_ext_get_range'
+LANGUAGE C STRICT IMMUTABLE;
+SELECT test_ext_get_range('[1,1]');

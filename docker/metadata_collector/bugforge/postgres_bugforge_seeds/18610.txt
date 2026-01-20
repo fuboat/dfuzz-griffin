@@ -1,0 +1,10 @@
+CREATE SCHEMA addr_nsp;
+CREATE FOREIGN DATA WRAPPER addr_fdw;
+CREATE SERVER addr_fserv FOREIGN DATA WRAPPER addr_fdw;
+CREATE TEXT SEARCH DICTIONARY addr_ts_dict (template=simple);
+CREATE TABLE addr_nsp.genftable (a int);
+CREATE PUBLICATION addr_pub FOR TABLE addr_nsp.genftable;
+select pg_last_wal_receive_lsn() from pg_publication as ref_1
+inner join pg_foreign_table as ref_2 on ( (select partclass from pg_partitioned_table limit 1) < (select indcollation from pg_index limit 1))
+inner join pg_aggregate as ref_4 on ( (select 1 from pg_stat_bgwriter limit 1) <> (select total_time from pg_stat_xact_user_functions limit 1) )
+right join pg_aggregate as ref_5 on ( ref_5.aggtransspace <= (9764) );

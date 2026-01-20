@@ -1,0 +1,6 @@
+CREATE TABLE pvactst (i INT);
+INSERT INTO pvactst SELECT i FROM generate_series(1,10000) i;
+DELETE FROM pvactst;
+VACUUM pvactst;
+DROP TABLE pvactst;
+VACUUM FULL pg_database;

@@ -1,0 +1,10 @@
+CREATE OR REPLACE FUNCTION testbug() RETURNS character varying LANGUAGE plpgsql AS $$declare l_ts timestamp(0); begin l_ts := 'now'::timestamp(0); return l_ts::varchar; end $$;
+SELECT testbug();
+SELECT testbug();
+SELECT testbug();
+DROP FUNCTION testbug();
+CREATE OR REPLACE FUNCTION testbug() RETURNS character varying LANGUAGE plpgsql AS $$declare l_ts timestamp(0); l_nu varchar; begin l_nu := 'now'; l_ts := l_nu::timestamp(0); return l_ts::varchar; end $$;
+SELECT testbug();
+SELECT testbug();
+SELECT testbug();
+DROP FUNCTION testbug();

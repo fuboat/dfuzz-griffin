@@ -1,0 +1,13 @@
+create table test(id serial primary key, a int, b int generated always as (a + 1) stored);
+insert into test(a) values (1);
+select * from test;
+begin;
+update test set a=2 where id=1;
+select * from test;
+-- The following 'begin;' and 'update' are intended to be run in a separate session concurrently.
+-- When run sequentially, the second 'update' will block until the first transaction commits.
+begin;
+update test set a=3 where id=1;
+end;
+end;
+select * from test;

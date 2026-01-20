@@ -1,0 +1,11 @@
+create table test1 (a text);
+insert into test1 values (repeat('daafadslksdfalkeshfalkhfalsdjfhalsjdfhaldjfhalkfhd',10000));
+BEGIN;
+declare testcur cursor with hold for select * from test1;
+COMMIT;
+BEGIN;
+delete from test1;
+COMMIT;
+DISCARD ALL;
+VACUUM test1;
+FETCH FIRST FROM testcur;

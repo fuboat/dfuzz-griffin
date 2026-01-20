@@ -1,0 +1,3 @@
+CREATE SEQUENCE ftp_log_seq;
+CREATE TABLE ftp_log_t (ftp_id integer DEFAULT nextval('ftp_log_seq') NOT NULL, ftp_log_source varchar(64) NOT NULL, ftp_from_site_id integer NOT NULL, ftp_file_status varchar(32) NOT NULL, ftp_file varchar(256) NOT NULL, ftp_file_size integer, ftp_log_date timestamp NOT NULL, ftp_file_date timestamp, ftp_insert_date timestamp NOT NULL, PRIMARY KEY (ftp_id));
+INSERT INTO ftp_log_t (ftp_log_source, ftp_from_site_id, ftp_file_status, ftp_file, ftp_log_date, ftp_file_date, ftp_file_size, ftp_insert_date) VALUES ('DD',300319,'ST','c:\Inetpub\FTPRoot\300319\300319TLOG07042002.zip','07-04-2002 14:30:36','2002-07-04 14:00',43514,'2002-07-05 08:22:43');

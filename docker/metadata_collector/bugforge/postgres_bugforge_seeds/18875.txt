@@ -1,0 +1,4 @@
+CREATE TABLE test_tsvector(t text, a tsvector);
+INSERT INTO test_tsvector (t, a) VALUES ('sample text for tsvector bug', to_tsvector('english', 'The quick brown fox jumps over the lazy dog. This is a test for tsvector binary copy alignment issue.'));
+COPY BINARY test_tsvector TO '/tmp/t.data';
+COPY BINARY test_tsvector FROM '/tmp/t.data';

@@ -1,0 +1,5 @@
+CREATE TABLE t(i int);
+INSERT INTO t SELECT 1 FROM generate_series(1, 10000000);
+SET maintenance_work_mem = '1GB';
+SET statement_timeout = '10h';
+CREATE INDEX hi ON t USING hash (i);

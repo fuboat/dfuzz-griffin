@@ -1,0 +1,7 @@
+begin;
+create table example(id serial, value text);
+create index "CaseSensitiveIndex" on example (value, id);
+create index not_case_sensitive on example (id, value);
+select pg_relation_size(indexrelname::regclass) from pg_stat_all_indexes where indexrelname = 'not_case_sensitive';
+select pg_relation_size(quote_ident(indexrelname)::regclass) from pg_stat_all_indexes where indexrelname = 'CaseSensitiveIndex';
+rollback;

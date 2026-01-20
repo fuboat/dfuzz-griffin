@@ -1,0 +1,11 @@
+create table foo (x int primary key);
+create table bar (x int primary key references foo on delete cascade);
+insert into foo values (1);
+insert into bar values (1);
+create function tf() returns trigger as $tf$ begin return null; end; $tf$ language 'plpgsql';
+create trigger trig before delete on bar for each row execute procedure tf();
+select * from foo;
+select * from bar;
+delete from foo;
+select * from foo;
+select * from bar;

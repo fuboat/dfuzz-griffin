@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS testcase;
+CREATE TABLE testcase (field1 integer, somefk integer, someswitch boolean, somefield integer);
+CREATE INDEX testcase_1 ON testcase (somefk);
+CREATE INDEX testcase_2 ON testcase (somefk) WHERE someswitch;
+CREATE INDEX testcase_3 ON testcase (somefk, somefield);
+INSERT INTO testcase (field1, somefk, someswitch, somefield) SELECT generate_series(1, 100000), (random() * 10)::int, (random() > 0.5), (random() * 100)::int;
+ANALYZE testcase;
+EXPLAIN (ANALYZE, VERBOSE, COSTS, BUFFERS) SELECT * FROM testcase WHERE somefk IN (1, 2) AND someswitch;
+EXPLAIN (ANALYZE, VERBOSE, COSTS, BUFFERS) SELECT * FROM testcase WHERE somefk IN (1) AND someswitch;

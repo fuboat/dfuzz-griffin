@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS my_table;
+CREATE TABLE my_table (
+    id serial PRIMARY KEY,
+    my_varchar_col varchar(127)
+);
+/* For this bug to manifest, 'my_table' needs to contain a very large number of rows (e.g., ~60 million)
+ * to create an index around 8GB, as described in the bug report. Without sufficient data, the hash index
+ * creation might succeed. */
+CREATE INDEX idx_hash_my_varchar ON my_table USING hash (my_varchar_col);
+CREATE INDEX idx_btree_my_varchar ON my_table USING btree (my_varchar_col);

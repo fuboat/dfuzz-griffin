@@ -1,0 +1,100 @@
+CREATE OR REPLACE FUNCTION setmdate() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN NEW.mdate = now(); RETURN NEW; END; $$;
+CREATE OR REPLACE FUNCTION deletelog() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN RETURN OLD; END; $$;
+CREATE OR REPLACE FUNCTION setaddressdefault() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN IF NEW.id % 2 = 0 THEN RAISE NOTICE 'Skipping update for ID % due to trigger logic', NEW.id; RETURN NULL; END IF; RETURN NEW; END; $$;
+CREATE OR REPLACE FUNCTION setaddressdefaultfirst() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN RETURN NEW; END; $$;
+CREATE TABLE company (id bigint PRIMARY KEY);
+CREATE TABLE contact (id bigint PRIMARY KEY);
+CREATE TABLE country (id bigint PRIMARY KEY);
+CREATE TABLE federalstate (id bigint PRIMARY KEY);
+CREATE TABLE vivenioorganisation (id bigint PRIMARY KEY);
+CREATE TABLE participant (id bigint PRIMARY KEY);
+CREATE TABLE address (
+id bigint NOT NULL,
+address1 character varying(255),
+address2 character varying(255),
+address3 character varying(255),
+cdate timestamp without time zone DEFAULT now(),
+city character varying(255),
+creator character varying(80),
+email character varying(255),
+fax character varying(255),
+internet character varying(255),
+mdate timestamp without time zone,
+modifier character varying(80),
+phone character varying(255),
+postalcode character varying(255),
+postbox character varying(255),
+sourceid bigint,
+standard integer DEFAULT 0,
+street character varying(255),
+usage integer,
+vers bigint,
+company bigint,
+contact bigint,
+country bigint,
+federalstate bigint,
+organisation bigint NOT NULL,
+participant bigint,
+CONSTRAINT address_pkey PRIMARY KEY (id),
+CONSTRAINT fk_address_company FOREIGN KEY (company)
+REFERENCES company (id) MATCH SIMPLE
+ON UPDATE NO ACTION ON DELETE CASCADE,
+CONSTRAINT fk_address_contact FOREIGN KEY (contact)
+REFERENCES contact (id) MATCH SIMPLE
+ON UPDATE NO ACTION ON DELETE CASCADE,
+CONSTRAINT fk_address_country FOREIGN KEY (country)
+REFERENCES country (id) MATCH SIMPLE
+ON UPDATE NO ACTION ON DELETE NO ACTION,
+CONSTRAINT fk_address_federalstate FOREIGN KEY (federalstate)
+REFERENCES federalstate (id) MATCH SIMPLE
+ON UPDATE NO ACTION ON DELETE NO ACTION,
+CONSTRAINT fk_address_organisation FOREIGN KEY (organisation)
+REFERENCES vivenioorganisation (id) MATCH SIMPLE
+ON UPDATE NO ACTION ON DELETE NO ACTION,
+CONSTRAINT fk_address_participant FOREIGN KEY (participant)
+REFERENCES participant (id) MATCH SIMPLE
+ON UPDATE NO ACTION ON DELETE CASCADE
+)
+WITH (
+OIDS=FALSE
+);
+CREATE INDEX index_address_city ON address USING btree (city COLLATE pg_catalog."default");
+CREATE INDEX index_address_company ON address USING btree (company);
+CREATE INDEX index_address_contact ON address USING btree (contact);
+CREATE INDEX index_address_country ON address USING btree (country);
+CREATE INDEX index_address_email ON address USING btree (email COLLATE pg_catalog."default");
+CREATE INDEX index_address_organisation ON address USING btree (organisation);
+CREATE INDEX index_address_participant ON address USING btree (participant);
+CREATE INDEX index_address_postalcode ON address USING btree (postalcode COLLATE pg_catalog."default");
+CREATE INDEX index_address_standard ON address USING btree (standard);
+CREATE INDEX index_address_usage ON address USING btree (usage);
+CREATE TRIGGER tcmdate
+BEFORE UPDATE ON address
+FOR EACH ROW
+EXECUTE PROCEDURE setmdate();
+CREATE TRIGGER tdeletelog
+BEFORE DELETE ON address
+FOR EACH ROW
+EXECUTE PROCEDURE deletelog();
+CREATE TRIGGER tsetdefault
+BEFORE INSERT OR UPDATE ON address
+FOR EACH ROW
+EXECUTE PROCEDURE setaddressdefault();
+CREATE TRIGGER tsetfirststandard
+BEFORE INSERT ON address
+FOR EACH ROW
+EXECUTE PROCEDURE setaddressdefaultfirst();
+INSERT INTO vivenioorganisation (id) VALUES (1), (2);
+INSERT INTO company (id) VALUES (1);
+INSERT INTO contact (id) VALUES (1);
+INSERT INTO country (id) VALUES (1);
+INSERT INTO federalstate (id) VALUES (1);
+INSERT INTO participant (id) VALUES (1);
+INSERT INTO address (id, email, organisation, company, contact, country, federalstate, participant) VALUES
+(1, 'initial1@example.com', 1, 1, 1, 1, 1, 1),
+(2, 'initial2@example.com', 1, 1, 1, 1, 1, 1),
+(3, 'initial3@example.com', 2, 1, 1, 1, 1, 1),
+(4, 'initial4@example.com', 2, 1, 1, 1, 1, 1);
+UPDATE address SET email = 'test@test.com';
+SELECT 'Total rows in address table:' AS description, COUNT(*) AS count FROM address;
+SELECT 'Rows with updated email:' AS description, COUNT(*) AS count FROM address WHERE email = 'test@test.com';

@@ -1,0 +1,28 @@
+CREATE VIEW test_view AS SELECT 1;
+-- Expected to be logged if log_statement = 'ddl' or 'all'
+DROP VIEW test_view;
+CREATE VIEW test_view AS SELECT 1;
+-- Not expected to be logged even if log_statement = 'ddl' or 'all'
+DO $$ BEGIN EXECUTE 'DROP VIEW test_view'; END $$;
+CREATE TABLE t1(c1 int, c2 char(30));
+CREATE OR REPLACE FUNCTION test_func() RETURNS int AS
+$BODY$
+DECLARE
+r int;
+BEGIN
+FOR r IN 1 .. 10
+LOOP
+-- These DML statements (insert, update, delete) are not logged
+-- if log_statement = 'all', only the 'SELECT test_func();' call is logged.
+insert into t1 values(1,'aaa');
+update t1 set c1=10;
+delete from t1;
+END LOOP;
+RETURN 1;
+END
+$BODY$
+LANGUAGE plpgsql;
+-- This top-level statement is logged.
+SELECT test_func();
+DROP FUNCTION test_func();
+DROP TABLE t1;

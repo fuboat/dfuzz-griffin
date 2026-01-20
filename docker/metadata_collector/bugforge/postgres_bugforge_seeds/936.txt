@@ -1,0 +1,47 @@
+DROP TABLE IF EXISTS public.dkj_probka;
+DROP TABLE IF EXISTS public.dkj_dostawa;
+DROP TABLE IF EXISTS public.dkj_kopalnia;
+
+CREATE TABLE public.dkj_probka (
+    nrproby SERIAL PRIMARY KEY,
+    wt NUMERIC,
+    ad NUMERIC,
+    vd NUMERIC,
+    vdaf NUMERIC,
+    std NUMERIC,
+    a NUMERIC,
+    b NUMERIC,
+    ri NUMERIC,
+    cl NUMERIC,
+    p NUMERIC,
+    alkalia NUMERIC
+);
+
+CREATE TABLE public.dkj_dostawa (
+    nrlistuprzew TEXT PRIMARY KEY,
+    datadostawy DATE,
+    tonaz NUMERIC,
+    wt NUMERIC,
+    ad NUMERIC,
+    vdaf NUMERIC,
+    ri NUMERIC,
+    std NUMERIC
+);
+
+CREATE TABLE public.dkj_kopalnia (
+    knazwa TEXT PRIMARY KEY
+);
+
+SELECT
+dkj_probka."nrproby", dkj_probka."wt", dkj_probka."ad", dkj_probka."vd", dkj_probka."vdaf",
+dkj_probka."std", dkj_probka."a", dkj_probka."b", dkj_probka."ri", dkj_probka."cl",
+dkj_probka."p", dkj_probka."alkalia",
+dkj_dostawa."nrlistuprzew", dkj_dostawa."datadostawy", dkj_dostawa."tonaz",
+dkj_dostawa."wt", dkj_dostawa."ad", dkj_dostawa."vdaf", dkj_dostawa."ri", dkj_dostawa."std",
+dkj_kopalnia."knazwa"
+FROM
+"public"."dkj_probka" dkj_probka,
+"public"."dkj_dostawa" dkj_dostawa,
+"public"."dkj_kopalnia" dkj_kopalnia
+ORDER BY
+dkj_probka."nrproby" ASC;

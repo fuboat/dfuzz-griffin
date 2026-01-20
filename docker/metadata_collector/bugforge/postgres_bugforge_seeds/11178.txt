@@ -1,0 +1,8 @@
+CREATE TABLE "TestJsonb" (testcolumn jsonb) WITH (OIDS=FALSE);
+ALTER TABLE "TestJsonb" OWNER TO postgres;
+INSERT INTO "TestJsonb" VALUES ('{"ID":"1"}');
+SELECT testcolumn->'ID' <@ '["1"]' FROM "TestJsonb";
+SELECT NOT(testcolumn->'ID' <@ '["1"]') FROM "TestJsonb";
+SELECT testcolumn->'ID' <@ '["2"]' FROM "TestJsonb";
+SELECT NOT((testcolumn->'ID' <@ '["2"]')::bool) FROM "TestJsonb";
+SELECT NOT((testcolumn->'ID' <@ '["2"]')::text)::bool FROM "TestJsonb";

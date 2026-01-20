@@ -1,0 +1,7 @@
+CREATE TABLE hosts (id SERIAL PRIMARY KEY, name TEXT UNIQUE);
+INSERT INTO hosts (name) VALUES ('www.babewarehouse.com');
+CREATE TABLE urls (id SERIAL PRIMARY KEY, protocol TEXT, host INTEGER, port INTEGER, file TEXT);
+CREATE UNIQUE INDEX unique_urls ON urls (protocol, host, port, file);
+INSERT INTO urls (protocol, host, port, file) VALUES ('http', 1186, -1, '/terms_of_service.php?mod_id=f53036a5d244b2326a3da1d7169df0ce');
+SELECT * FROM hosts WHERE name = 'www.babewarehouse.com' LIMIT 1;
+SELECT id FROM urls WHERE protocol = 'http' AND host = 1186 AND port = -1 AND file = '/terms_of_service.php?mod_id=f53036a5d244b2326a3da1d7169df0ce' LIMIT 1;

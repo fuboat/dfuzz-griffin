@@ -1,0 +1,41 @@
+DROP TABLE IF EXISTS itnfiscais;
+DROP TABLE IF EXISTS nfiscais;
+
+CREATE TABLE nfiscais (
+    cnnota VARCHAR(10) PRIMARY KEY,
+    nrnota VARCHAR(10),
+    nrnotaorigem VARCHAR(10),
+    cdfinalidade BPCHAR(3),
+    status BPCHAR(3),
+    cdnrnota VARCHAR(10)
+);
+
+CREATE TABLE itnfiscais (
+    cnnota VARCHAR(10),
+    cdproduto VARCHAR(10),
+    qtde NUMERIC,
+    vrpunit NUMERIC,
+    PRIMARY KEY (cnnota, cdproduto),
+    FOREIGN KEY (cnnota) REFERENCES nfiscais(cnnota)
+);
+
+INSERT INTO nfiscais (cnnota, nrnota, nrnotaorigem, cdfinalidade, status, cdnrnota) VALUES
+('N1', '009426', '009426', '5A7', '131', 'CD1A'),
+('N2', '009426', '009426', '5A7', '131', 'CD1B'),
+('N3', '009426', '009426', '5A7', '131', 'CD1C'),
+('N4', '009426', '009426', '5A8', '131', 'CD2A'),
+('N5', '009426', '009426', '5A8', '131', 'CD2B'),
+('N6', '009427', '009427', '5A7', '131', 'CD3A'),
+('N7', '009427', '009427', '5A8', '131', 'CD4A');
+
+INSERT INTO itnfiscais (cnnota, cdproduto, qtde, vrpunit) VALUES
+('N1', 'PROD_X', 10, 1.0),
+('N2', 'PROD_X', 10, 1.0),
+('N3', 'PROD_Y', 20, 2.0),
+('N4', 'PROD_X', -10, 1.0),
+('N5', 'PROD_Y', -20, 2.0),
+('N6', 'PROD_Z', 30, 3.0),
+('N7', 'PROD_W', -40, 4.0);
+
+SELECT * FROM ( (SELECT n.nrnota, i.cdproduto, i.qtde as batata, i.vrpunit, n.cdfinalidade, cdnrnota FROM nfiscais n JOIN itnfiscais i ON n.cnnota = i.cnnota WHERE n.cdfinalidade = '5A7'::bpchar AND n.status = '131'::bpchar) UNION (SELECT n.nrnotaorigem AS nrnota, i.cdproduto, i.qtde * (-1)::numeric AS batata, i.vrpunit, n.cdfinalidade, cdnrnota FROM nfiscais n JOIN itnfiscais i ON n.cnnota = i.cnnota WHERE n.cdfinalidade = '5A8'::bpchar AND n.status = '131'::bpchar)) q where nrnota = '009426';
+SELECT * FROM ( (SELECT n.nrnota, i.cdproduto, i.qtde as batata, i.vrpunit, n.cdfinalidade FROM nfiscais n JOIN itnfiscais i ON n.cnnota = i.cnnota WHERE n.cdfinalidade = '5A7'::bpchar AND n.status = '131'::bpchar) UNION (SELECT n.nrnotaorigem AS nrnota, i.cdproduto, i.qtde * (-1)::numeric AS batata, i.vrpunit, n.cdfinalidade FROM nfiscais n JOIN itnfiscais i ON n.cnnota = i.cnnota WHERE n.cdfinalidade = '5A8'::bpchar AND n.status = '131'::bpchar)) q where nrnota = '009426';

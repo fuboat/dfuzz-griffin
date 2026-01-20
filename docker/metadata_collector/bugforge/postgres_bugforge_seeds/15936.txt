@@ -1,0 +1,5 @@
+DROP DOMAIN IF EXISTS type_currency;
+CREATE DOMAIN type_currency AS numeric DEFAULT 0;
+CREATE TABLE tt (i int, t type_currency);
+INSERT INTO tt (i) VALUES (1);
+SELECT * FROM tt;

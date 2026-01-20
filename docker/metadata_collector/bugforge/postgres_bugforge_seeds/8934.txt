@@ -1,0 +1,4 @@
+create table uuidtest( aint integer, auuid uuid);
+insert into uuidtest VALUES (1, 'ab15ea27-8768-4cbe-a1fb-02a2a949a34d'), (1, '1c9e9ce5-d4d8-4a14-9eaf-929f27e09ba2');
+select * from uuidtest where auuid = ANY (ARRAY['1c9e9ce5-d4d8-4a14-9eaf-929f27e09ba2','ab15ea27-8768-4cbe-a1fb-02a2a949a34d']::uuid[]) and aint = 1;
+select * from uuidtest where auuid != ANY (ARRAY['1c9e9ce5-d4d8-4a14-9eaf-929f27e09ba2','ab15ea27-8768-4cbe-a1fb-02a2a949a34d']::uuid[]) and aint = 1;

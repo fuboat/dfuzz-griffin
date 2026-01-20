@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS test_addresses;
+
+CREATE TABLE test_addresses (
+    id SERIAL PRIMARY KEY,
+    address VARCHAR(255)
+);
+
+INSERT INTO test_addresses (address) VALUES ('Åland Islands');
+INSERT INTO test_addresses (address) VALUES ('Aland Islands');
+INSERT INTO test_addresses (address) VALUES ('Örebro');
+INSERT INTO test_addresses (address) VALUES ('Uppsala');
+
+SELECT * FROM test_addresses WHERE lower(address) LIKE '%å%';

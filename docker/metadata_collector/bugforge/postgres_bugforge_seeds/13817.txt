@@ -1,0 +1,90 @@
+DROP TABLE IF EXISTS shipment_order_sub_item CASCADE;
+DROP TABLE IF EXISTS shipment_order_item CASCADE;
+DROP TABLE IF EXISTS shipment_order CASCADE;
+DROP TABLE IF EXISTS court_department CASCADE;
+DROP TABLE IF EXISTS application_user CASCADE;
+
+CREATE TABLE application_user (
+    users_id INT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE court_department (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE shipment_order (
+    id INT PRIMARY KEY,
+    court_department_id INT NOT NULL REFERENCES court_department(department_id),
+    user_id INT NOT NULL REFERENCES application_user(users_id)
+);
+
+CREATE TABLE shipment_order_item (
+    id INT PRIMARY KEY,
+    order_id INT NOT NULL REFERENCES shipment_order(id),
+    item_name VARCHAR(100)
+);
+
+CREATE TABLE shipment_order_sub_item (
+    id BIGINT PRIMARY KEY,
+    shipment_order_item_id INT NOT NULL REFERENCES shipment_order_item(id),
+    sub_item_data TEXT
+);
+
+CREATE INDEX idx_shipment_order_court_department_id ON shipment_order(court_department_id);
+CREATE INDEX idx_shipment_order_user_id ON shipment_order(user_id);
+CREATE INDEX idx_shipment_order_item_order_id ON shipment_order_item(order_id);
+CREATE INDEX idx_shipment_order_sub_item_shipment_order_item_id ON shipment_order_sub_item(shipment_order_item_id);
+
+INSERT INTO application_user (users_id, username) VALUES
+(1, 'Alice'),
+(2, 'Bob'),
+(3, 'Charlie');
+
+INSERT INTO court_department (department_id, department_name) VALUES
+(1, 'Legal Dept A'),
+(292, 'Legal Dept B'),
+(32768, 'Legal Dept C'),
+(9999, 'Other Dept');
+
+INSERT INTO shipment_order (id, court_department_id, user_id) VALUES
+(610, 1, 1);
+
+INSERT INTO shipment_order (id, court_department_id, user_id)
+SELECT
+    s.id + 1000,
+    (ARRAY[1, 292, 32768, 9999])[floor(random() * 4) + 1],
+    (ARRAY[1, 2, 3])[floor(random() * 3) + 1]
+FROM generate_series(1, 100000) AS s(id);
+
+INSERT INTO shipment_order_item (id, order_id, item_name) VALUES
+(1000000, 610, 'Critical Item for Order 610');
+
+INSERT INTO shipment_order_item (id, order_id, item_name)
+SELECT
+    s.id + 1000000,
+    (SELECT id FROM shipment_order ORDER BY random() LIMIT 1),
+    'Item ' || (s.id + 1000000)::text
+FROM generate_series(1, 1000000) AS s(id);
+
+INSERT INTO shipment_order_sub_item (id, shipment_order_item_id, sub_item_data) VALUES
+(1, 1000000, 'Sub-item A for critical item'),
+(2, 1000000, 'Sub-item B for critical item');
+
+INSERT INTO shipment_order_sub_item (id, shipment_order_item_id, sub_item_data)
+SELECT
+    s.id + 2,
+    (SELECT id FROM shipment_order_item WHERE id != 1000000 ORDER BY random() LIMIT 1),
+    'Generic Sub-item ' || (s.id + 2)::text
+FROM generate_series(1, 5000000) AS s(id);
+
+ANALYZE application_user;
+ANALYZE court_department;
+ANALYZE shipment_order;
+ANALYZE shipment_order_item;
+ANALYZE shipment_order_sub_item;
+
+SET statement_timeout = 0;
+
+select * from shipment_order_sub_item this_ left outer join shipment_order_item orderitem1_ on this_.shipment_order_item_id=orderitem1_.id where orderitem1_.id in (select oi_.id as y0_ from shipment_order_item oi_ inner join shipment_order order1_ on oi_.order_id=order1_.id inner join court_department courtdepar3_ on order1_.court_department_id=courtdepar3_.department_id inner join application_user user2_ on order1_.user_id=user2_.users_id where order1_.id = 610 and order1_.court_department_id in (1,292,32768 ));

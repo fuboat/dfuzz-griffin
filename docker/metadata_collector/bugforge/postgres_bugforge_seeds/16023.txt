@@ -1,0 +1,34 @@
+CREATE SCHEMA schema1;
+CREATE TYPE schema1.customType AS (id INT, name TEXT);
+CREATE OR REPLACE FUNCTION schema1.function1(
+    parameter1 text,
+    parameter2 text,
+    parameter3 text
+)
+RETURNS record
+LANGUAGE 'plpgsql'
+VOLATILE SECURITY DEFINER
+AS $BODY$
+DECLARE
+    v_typeValue schema1.customType;
+BEGIN
+    RETURN (1, 'sample')::schema1.customType;
+END;
+$BODY$;
+ALTER FUNCTION schema1.function1(text, text, text) SET search_path=schema1, pg_temp;
+CREATE OR REPLACE FUNCTION schema1.function1(
+    parameter1 text,
+    parameter2 text,
+    parameter3 text
+)
+RETURNS record
+LANGUAGE 'plpgsql'
+VOLATILE SECURITY DEFINER
+SET search_path TO schema1, pg_temp
+AS $BODY$
+DECLARE
+    v_typeValue customType;
+BEGIN
+    RETURN (1, 'sample')::customType;
+END;
+$BODY$;

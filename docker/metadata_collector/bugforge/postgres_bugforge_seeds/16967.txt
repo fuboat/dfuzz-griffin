@@ -1,0 +1,45 @@
+SET statement_timeout = 0;
+
+create table demo (id int not null primary key, type varchar(5));
+create table log (data_after text, data_before text);
+
+CREATE OR REPLACE FUNCTION log_function() RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO log (data_after, data_before)
+    SELECT
+        format('%L', nt) AS data_after,
+        format('%L', ot) AS data_before
+    FROM
+        old_table AS ot
+    JOIN
+        new_table AS nt ON ot.id = nt.id
+    WHERE
+        format('%L', nt) IS DISTINCT FROM format('%L', ot);
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER log_trigger AFTER UPDATE ON demo REFERENCING OLD TABLE AS old_table NEW TABLE AS new_table FOR EACH STATEMENT EXECUTE PROCEDURE log_function();
+
+truncate demo;
+truncate log;
+
+insert into demo (id, type) select i, 'blue' from generate_series(1,10000) s(i);
+
+update demo set type = 'black' where type='red';
+
+update demo set type = 'black' where type='blue';
+
+truncate demo;
+truncate log;
+
+insert into demo (id, type) select i, 'blue' from generate_series(1,10000) s(i);
+
+update demo set type = 'black' where type='red';
+
+discard plans;
+
+update demo set type = 'black' where type='blue';
+
+select * from demo;
+select * from log;

@@ -1,0 +1,20 @@
+CREATE OR REPLACE FUNCTION public.test()
+RETURNS void
+LANGUAGE plpgsql
+AS $function$
+declare
+n int = 4;
+rt timestamp[];
+rt2 interval;
+begin
+execute $$select array_agg(g.i) from generate_series(now() - ('$1 month')::interval,now(),'1 month') g(i)$$ into rt using n;
+raise notice 'rt : %',rt;
+execute $$select array_agg(g.i) from generate_series(now() - ($1::varchar || ' month')::interval,now(),'1 month') g(i)$$ into rt using n;
+raise notice 'rt : %',rt;
+execute $$select ('$1 month')::interval $$ into rt2 using n;
+raise notice 'rt2 : %',rt2;
+execute $$select ($1::varchar || ' month')::interval $$ into rt2 using n;
+raise notice 'rt2 : %',rt2;
+end;
+$function$;
+select * from public.test();

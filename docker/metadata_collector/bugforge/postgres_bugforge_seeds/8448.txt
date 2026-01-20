@@ -1,0 +1,52 @@
+set client_encoding='UTF-8';
+create sequence id_seq start 100;
+create table test (
+  id bigint not null unique default nextval('id_seq'),
+  code varchar(3) not null,
+  note text
+);
+insert into test (code) values ('HUN'), ('ENG');
+create type t_10 as (
+  num integer,
+  note text
+);
+select n.id, g.i
+from test n
+, generate_series(1,15) g(i)
+where
+n.code = 'HUN'
+order by
+2;
+create or replace function update10()
+returns setof t_10
+language plpgsql
+volatile security definer
+as
+$BODY$
+declare
+  lRec record;
+  lSor t_10;
+begin
+  for lRec in
+    select n.id, g.i
+    from test n
+    , generate_series(1,15) g(i) /* 15 > 10 */
+    where
+    n.code = 'HUN'
+    order by
+    2
+    for update of n /* bug part 1 */
+  loop
+    lSor.num = lRec.i;
+    lSor.note = lRec.id::text || '-' || lRec.i::text;
+    /* exit loop after 10th step when update locked record in 1..10 step
+    otherwise returns all 15 record (example condition is lRec.i > 10 ) */
+    if lRec.i = 1 then
+      update test set note = lSor.note where id = lRec.id; /* bug part 2 */
+    end if;
+    return next lSor;
+  end loop;
+  return;
+end;
+$BODY$;
+select * from update10();

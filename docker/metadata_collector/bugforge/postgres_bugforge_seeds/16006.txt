@@ -1,0 +1,7 @@
+create table usertable(key VARCHAR PRIMARY KEY,field0 text,field1 text,field2 text,field3 text,field4 text,field5 text,field6 text,field7 text,field8 text,field9 text,timestamp timestamp NOT NULL DEFAULT NOW());
+ALTER TABLE usertable enable ROW LEVEL SECURITY;
+ALTER TABLE usertable force ROW LEVEL SECURITY;
+create function log_record(_tbl usertable) returns boolean language plpgsql immutable as $$ begin raise info 'log: %', $1; return true; end; $$;
+CREATE POLICY loggerPolicy ON usertable USING (log_record(usertable));
+insert into usertable values('key','field0','field1','field2','field3','field4','field5','field6','field7','field8','field9');
+update usertable set field0 = 'f0';

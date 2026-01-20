@@ -1,0 +1,11 @@
+CREATE TABLE numero (numero_id bigint NOT NULL, numero character varying(50) NOT NULL, primary key (numero_id));
+CREATE TABLE identite (identite_id bigint NOT NULL, numero_id bigint NOT NULL, procedure_id bigint NOT NULL, primary key (identite_id));
+CREATE TABLE habilitation (habilitation_id bigint NOT NULL, procedure_id bigint NOT NULL, type integer, groupe_id bigint, service_id bigint, utilisateur_id bigint, primary key (habilitation_id));
+CREATE OR REPLACE FUNCTION FILL_WITH_FAKE_DATA() RETURNS VARCHAR AS $$ declare i bigint; begin for i in 1..35000 loop insert into numero(numero_id,numero) values (i, '123'); end loop; for i in 1..300 loop insert into identite(identite_id,numero_id,procedure_id ) values (i,i,1); end loop; for i in 1..30 loop insert into habilitation(habilitation_id, procedure_id, groupe_id, service_id) values (i,2,50,null); end loop; return ' FILL_WITH_FAKE_DATA DONE'; end; $$ LANGUAGE plpgsql;
+select FILL_WITH_FAKE_DATA();
+drop FUNCTION FILL_WITH_FAKE_DATA();
+insert into identite(identite_id,numero_id,procedure_id ) values (25393,25393,1);
+insert into identite(identite_id,numero_id,procedure_id ) values (25384,25384,1);
+insert into habilitation(habilitation_id, procedure_id, groupe_id, service_id) values (31,1,50,null);
+insert into habilitation(habilitation_id, procedure_id, groupe_id, service_id) values (32,1,null,100);
+select n.numero_id, h.service_id, h.groupe_id from identite i, numero n, habilitation h where (h.service_id=100 or h.groupe_id=50) and n.numero_id in (25393, 25384) and i.procedure_id=h.procedure_id and i.numero_id=n.numero_id;

@@ -1,0 +1,2 @@
+select * from reservation_tbl where room_id = $1 and (start_dt, end_dt) overlaps ($2::timestamp, $3::timestamp);
+insert into reservation_tbl (room_id, account_id, start_dt, end_dt, note) values ($1, $2, $3::timestamp, $4::timestamp, $5);

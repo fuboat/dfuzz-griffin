@@ -1,0 +1,6 @@
+CREATE DATABASE test_bug_create;
+SELECT pg_terminate_backend(pg_backend_pid());
+
+CREATE DATABASE test_bug_drop;
+DROP DATABASE test_bug_drop;
+SELECT pg_terminate_backend(pg_backend_pid());

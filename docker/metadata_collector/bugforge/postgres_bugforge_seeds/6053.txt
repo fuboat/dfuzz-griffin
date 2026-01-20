@@ -1,0 +1,5 @@
+CREATE EXTENSION citext;
+CREATE TABLE test (fullname citext COLLATE pg_catalog."POSIX");
+INSERT INTO test(fullname) VALUES('test1'),('test2');
+SELECT DISTINCT fullname FROM test;
+SELECT DISTINCT fullname COLLATE pg_catalog."POSIX" FROM test;

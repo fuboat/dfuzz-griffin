@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS entry;
+CREATE TABLE entry (starteddatetime timestamp with time zone, endeddatetime timestamp with time zone, time bigint);
+INSERT INTO entry (starteddatetime, endeddatetime, time) VALUES ('2004-05-10 12:47:51.171-05', '2004-05-10 12:47:55.202-05', 4031), ('2004-05-10 12:47:51.171-05', '2004-05-10 12:47:55.265-05', 4094), ('2004-05-10 12:50:32.781-05', '2004-05-10 12:50:36.828-05', 4047), ('2004-05-10 14:10:54.171-05', '2004-05-10 14:10:56.218-05', 2047), ('2004-05-10 14:13:05.312-05', '2004-05-10 14:13:09.358-05', 4046);
+SELECT age(endeddatetime,starteddatetime) AS age_interval, time, date_part('second', age(endeddatetime,starteddatetime)) * 1000 AS calculated_milliseconds, (date_part('second', age(endeddatetime,starteddatetime)) * 1000) = time AS must_be_true, starteddatetime, endeddatetime FROM entry WHERE NOT ((date_part('second', age(endeddatetime,starteddatetime)) * 1000) = time);
+SELECT count(*) FROM entry;
+SELECT version();

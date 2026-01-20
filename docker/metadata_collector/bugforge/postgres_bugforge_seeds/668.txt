@@ -1,0 +1,15 @@
+create table tab_teste (codigo int primary key ,campo varchar(100));
+CREATE or replace FUNCTION fteste(int)
+RETURNS numeric
+AS '
+DECLARE
+curs3 CURSOR (key int) IS SELECT * from tab_teste where codigo = key;
+reg tab_teste%ROWTYPE;
+BEGIN
+OPEN curs3(1);
+FETCH curs3 INTO reg;
+CLOSE curs3;
+RETURN 0;
+END;'
+LANGUAGE 'plpgsql';
+select fteste(11);

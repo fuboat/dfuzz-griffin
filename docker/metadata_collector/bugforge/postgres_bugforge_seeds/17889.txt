@@ -1,0 +1,61 @@
+CREATE EXTENSION IF NOT EXISTS postgres_fdw;
+CREATE EXTENSION IF NOT EXISTS dblink;
+
+SELECT dblink_connect('db_test_1_conn', 'dbname=db_test_1 user=test_user password=1234');
+
+SELECT dblink_exec('db_test_1_conn', $$
+    CREATE SCHEMA schema_test;
+    GRANT ALL ON SCHEMA schema_test TO public;
+
+    CREATE TABLE schema_test.test_c_table (pk integer NOT NULL, other_id integer, def text NOT NULL, flag integer NOT NULL);
+    ALTER TABLE schema_test.test_c_table ADD CONSTRAINT test_c_table_pk PRIMARY KEY (pk);
+    GRANT ALL ON TABLE schema_test.test_c_table TO public;
+    INSERT INTO schema_test.test_c_table(pk, other_id, def, flag) VALUES (1, 1, 'cdef1', 1);
+
+    CREATE TABLE schema_test.test_a_table (pk integer NOT NULL, c_fk integer NOT NULL, def text, flag integer NOT NULL);
+    ALTER TABLE schema_test.test_a_table ADD CONSTRAINT test_a_table_pk PRIMARY KEY (pk);
+    ALTER TABLE schema_test.test_a_table ADD CONSTRAINT test_a_table_fk FOREIGN KEY (c_fk) REFERENCES schema_test.test_c_table(pk);
+    GRANT ALL ON TABLE schema_test.test_a_table TO public;
+    INSERT INTO schema_test.test_a_table(pk, c_fk, def, flag) VALUES (101, 1, 'adef2_101', 1);
+    INSERT INTO schema_test.test_a_table(pk, c_fk, def, flag) VALUES (102, 1, 'adef2_102', 1);
+
+    CREATE VIEW schema_test.test_a_table_view AS SELECT a.pk, a.c_fk, a.def, a.flag FROM schema_test.test_a_table a WHERE a.flag = 1;
+    GRANT ALL ON TABLE schema_test.test_a_table_view TO public;
+
+    CREATE TABLE schema_test.test_b_table (pk integer NOT NULL, a_fk integer NOT NULL, other_id integer NOT NULL, other_def text NOT NULL);
+    ALTER TABLE schema_test.test_b_table ADD CONSTRAINT test_b_table_pk PRIMARY KEY (pk);
+    ALTER TABLE schema_test.test_b_table ADD CONSTRAINT test_b_table_fk FOREIGN KEY (a_fk) REFERENCES schema_test.test_a_table(pk);
+    GRANT ALL ON TABLE schema_test.test_b_table TO public;
+    INSERT INTO schema_test.test_b_table(pk, a_fk, other_id, other_def) VALUES (1011, 101, 1, 'bdef-101-1');
+    INSERT INTO schema_test.test_b_table(pk, a_fk, other_id, other_def) VALUES (1012, 101, 2, 'bdef-101-2');
+    INSERT INTO schema_test.test_b_table(pk, a_fk, other_id, other_def) VALUES (1021, 102, 1, 'bdef-102-1');
+    INSERT INTO schema_test.test_b_table(pk, a_fk, other_id, other_def) VALUES (1022, 102, 2, 'bdef-102-2');
+
+    CREATE VIEW schema_test.test_b_table_view AS SELECT b.pk, b.a_fk, b.other_id, b.other_def FROM schema_test.test_b_table b INNER JOIN schema_test.test_a_table a ON b.a_fk = a.pk;
+    GRANT ALL ON TABLE schema_test.test_b_table_view TO public;
+$$);
+
+SELECT dblink_disconnect('db_test_1_conn');
+
+CREATE SCHEMA schema_test;
+GRANT ALL ON SCHEMA schema_test TO public;
+
+CREATE SERVER db_test_1_fdw FOREIGN DATA WRAPPER postgres_fdw OPTIONS (dbname 'db_test_1', host 'localhost', use_remote_estimate 'true');
+CREATE USER MAPPING FOR public SERVER db_test_1_fdw OPTIONS (password '1234', "user" 'test_fdw_user');
+
+CREATE FOREIGN TABLE schema_test.test_a_table_view_foreign (pk integer, c_fk integer, def text, flag integer) SERVER db_test_1_fdw OPTIONS (schema_name 'schema_test', table_name 'test_a_table_view');
+CREATE FOREIGN TABLE schema_test.test_b_table_view_foreign (pk integer, a_fk integer, other_id integer, other_def text) SERVER db_test_1_fdw OPTIONS (schema_name 'schema_test', table_name 'test_b_table_view', fetch_size '100');
+CREATE FOREIGN TABLE schema_test.test_c_table_foreign (pk integer, other_id integer, def text, flag integer) SERVER db_test_1_fdw OPTIONS (schema_name 'schema_test', table_name 'test_c_table');
+
+CREATE FUNCTION schema_test.test_function() RETURNS integer LANGUAGE plpgsql STABLE AS $$ BEGIN return 1; END; $$;
+
+CREATE VIEW schema_test.test_b_table_view AS WITH t_test AS (SELECT schema_test.test_function() AS other_id) SELECT b.pk, b.a_fk, b.other_id, b.other_def FROM schema_test.test_b_table_view_foreign b WHERE b.other_id = ( SELECT t.other_id FROM t_test t);
+GRANT ALL ON TABLE schema_test.test_b_table_view TO public;
+
+ALTER FOREIGN TABLE schema_test.test_b_table_view_foreign OPTIONS ( SET fetch_size '2' );
+
+SELECT a.def AS adef, b.other_def AS bdef, a.c_fk FROM schema_test.test_a_table_view_foreign a LEFT JOIN schema_test.test_b_table_view b ON b.a_fk = a.pk WHERE (SELECT c.def FROM schema_test.test_c_table_foreign c WHERE c.pk = a.c_fk) = 'cdef1';
+
+ALTER FOREIGN TABLE schema_test.test_b_table_view_foreign OPTIONS ( SET fetch_size '100' );
+
+SELECT a.def AS adef, b.other_def AS bdef, a.c_fk FROM schema_test.test_a_table_view_foreign a LEFT JOIN schema_test.test_b_table_view b ON b.a_fk = a.pk WHERE (SELECT c.def FROM schema_test.test_c_table_foreign c WHERE c.pk = a.c_fk) = 'cdef1';

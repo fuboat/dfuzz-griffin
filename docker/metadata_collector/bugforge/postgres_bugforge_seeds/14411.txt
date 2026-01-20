@@ -1,0 +1,42 @@
+DROP FUNCTION IF EXISTS user_permissions(integer);
+DROP TABLE IF EXISTS site_list_sites;
+DROP TABLE IF EXISTS site_lists;
+
+CREATE TABLE site_lists (
+    id SERIAL PRIMARY KEY,
+    organization_id INTEGER NOT NULL,
+    created_on TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE site_list_sites (
+    id SERIAL PRIMARY KEY,
+    site_list_id INTEGER NOT NULL,
+    site_id INTEGER NOT NULL,
+    CONSTRAINT fk_site_list
+        FOREIGN KEY(site_list_id)
+        REFERENCES site_lists(id)
+        ON DELETE CASCADE
+);
+
+CREATE OR REPLACE FUNCTION user_permissions(user_id integer)
+RETURNS TABLE(organization_id integer) AS $$
+BEGIN
+    RETURN QUERY VALUES (1), (2), (3), (4), (5);
+END;
+$$ LANGUAGE plpgsql;
+
+INSERT INTO site_lists (organization_id, created_on)
+SELECT
+    (i % 5) + 1,
+    NOW() - (i * INTERVAL '1 minute')
+FROM generate_series(1, 1000) AS i;
+
+INSERT INTO site_list_sites (site_list_id, site_id)
+SELECT
+    sl.id,
+    (random() * 100)::int + 1
+FROM site_lists sl
+CROSS JOIN generate_series(1, (random() * 5)::int + 1) AS s;
+
+SELECT t1.id, ( SELECT count ( * ) FROM site_list_sites t4 WHERE t1.id = t4.site_list_id ) AS sites_count FROM site_lists t1 WHERE t1.organization_id IN ( SELECT distinct organization_id FROM user_permissions ( 2385 )) ORDER BY t1.created_on DESC LIMIT 100 OFFSET 100;
+SELECT t1.id, ( SELECT count ( * ) FROM site_list_sites t4 WHERE t1.id = t4.site_list_id ) AS sites_count FROM site_lists t1 WHERE t1.organization_id IN ( SELECT distinct organization_id FROM user_permissions ( 2385 )) ORDER BY t1.created_on DESC LIMIT 100 OFFSET 200;

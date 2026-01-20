@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS tickets;
+DROP TABLE IF EXISTS users;
+CREATE TABLE users (id serial primary key);
+CREATE TABLE tickets (id serial primary key, number text, owner_id int, close_at date);
+INSERT INTO users (id) VALUES (1);
+INSERT INTO tickets (number, owner_id, close_at) VALUES ('85117', 1, NULL);
+SELECT format('<a href="https://zammad.thuis.local#ticket/zoom/%s">%s</a>',t.number,t.number) AS TicketID FROM tickets AS t, users AS u WHERE t.owner_id=u.id AND date(t.close_at) IS NULL AND t.owner_id=u.id ORDER BY t.close_at LIMIT 1;

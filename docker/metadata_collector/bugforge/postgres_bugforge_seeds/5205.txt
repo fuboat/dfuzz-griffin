@@ -1,0 +1,7 @@
+CREATE TABLE base (id INT PRIMARY KEY, date_crea TIMESTAMP, date_modif TIMESTAMP, auth_crea TEXT, auth_modif TEXT, ordre INT);
+CREATE TABLE asset (id INT, id_base INT);
+INSERT INTO base VALUES (196, '2009-03-16 11:57:44.391607', '2009-03-16 11:57:44.391607', 'sql', 'sql', 7);
+INSERT INTO asset VALUES (1, 196);
+SELECT id FROM asset EXCEPT (SELECT asset.id FROM asset JOIN base ON asset.id_base = base.id);
+ALTER TABLE ONLY asset ADD CONSTRAINT asset_id_base_fkey FOREIGN KEY (id_base) REFERENCES base(id);
+SELECT * FROM base WHERE id = 196;

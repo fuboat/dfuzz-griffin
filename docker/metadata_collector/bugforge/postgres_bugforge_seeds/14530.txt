@@ -1,0 +1,15 @@
+CREATE TABLE t(x) AS SELECT generate_series(1,10000);
+CREATE INDEX ON t(x);
+SELECT pg_create_logical_replication_slot('test_slot', 'pgoutput');
+DO $$
+BEGIN
+  FOR i IN 1..5000 LOOP
+    EXECUTE 'SAVEPOINT s';
+    UPDATE t SET x = x - 1 WHERE x = i;
+    EXECUTE 'RELEASE SAVEPOINT s';
+  END LOOP;
+END;
+$$;
+SELECT COUNT(*) FROM pg_logical_slot_get_changes('test_slot', NULL, NULL);
+SELECT pg_drop_replication_slot('test_slot');
+DROP TABLE t;

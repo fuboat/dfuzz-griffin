@@ -1,0 +1,10 @@
+create table Events (
+EventDt timestamp(6) with time zone not null,
+EventId integer not null,
+ProjectId smallint not null,
+LoggerId integer,
+Message text
+);
+create index IX_Events_ProjectId_LoggerId on Events (ProjectId, LoggerId);
+create statistics Events_ProjectLogger (dependencies) ON ProjectId, LoggerId
+FROM Events;

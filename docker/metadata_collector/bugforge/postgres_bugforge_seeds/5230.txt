@@ -1,0 +1,38 @@
+DROP TABLE IF EXISTS position;
+
+CREATE TABLE position (
+    id SERIAL PRIMARY KEY,
+    position_state_id INT NOT NULL,
+    target_id INT NOT NULL,
+    data TEXT
+);
+
+-- Insert a few matching rows with small IDs.
+-- These will be the "first" matches when ordered by ID DESC, but they have small IDs,
+-- meaning an Index Scan Backward on ID will have to scan many non-matching rows first.
+INSERT INTO position (position_state_id, target_id, data) VALUES
+(2, 18, 'Matching row with small ID 1'),
+(2, 18, 'Matching row with small ID 2'),
+(2, 18, 'Matching row with small ID 3');
+
+-- Insert a large number of non-matching rows with larger IDs.
+-- These rows will not satisfy the WHERE clause (position_state_id=2 AND target_id=18).
+INSERT INTO position (position_state_id, target_id, data)
+SELECT
+    CASE WHEN (i % 2 = 0) THEN 1 ELSE 3 END, -- Ensures position_state_id is not 2
+    CASE WHEN (i % 3 = 0) THEN 17 ELSE 19 END, -- Ensures target_id is not 18
+    md5(random()::text)
+FROM generate_series(1, 1000000) AS i; -- 1 million non-matching rows
+
+-- Create an index on the filtering columns.
+-- This index allows the optimizer to use a Bitmap Index Scan for the query without LIMIT 1,
+-- which can be efficient for finding all matching rows.
+CREATE INDEX idx_position_state_target ON position (position_state_id, target_id);
+
+-- Original PoC queries to demonstrate the performance regression.
+-- Query S1: Without LIMIT 1. Expected to use Bitmap Index Scan for filtering, then sort.
+SELECT * FROM position WHERE position.POSITION_STATE_ID=2 AND position.TARGET_ID=18 ORDER BY position.ID DESC;
+
+-- Query S2: With LIMIT 1. Expected to use Index Scan Backward on the primary key (ID)
+-- and apply filters, which is inefficient when matching rows have small IDs.
+SELECT * FROM position WHERE position.POSITION_STATE_ID=2 AND position.TARGET_ID=18 ORDER BY position.ID DESC LIMIT 1;

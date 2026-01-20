@@ -1,0 +1,8 @@
+CREATE TABLE sales3 ( dept_no int, sale_year int, sale_month int, sale_day int, amount int ) PARTITION BY RANGE(sale_year, sale_month);
+create table child1 partition of sales3 for values from ('2000','4') to ('2010','7');
+create table child2 partition of sales3 for values from ('2011','8') to ('2020','12');
+create table child3 partition of sales3 for values from ('2021','13') to ('2021','17');
+create table child4 partition of sales3 for values from ('2021','17') to ('2023','1000');
+explain select * from sales3 where sale_year='2001';
+explain select * from sales3 where sale_year='2001' and sale_month='5';
+explain select * from sales3 where sale_month='9';

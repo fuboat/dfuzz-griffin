@@ -1,0 +1,12 @@
+CREATE TABLE cat (nombre character varying(500));
+INSERT INTO cat (nombre) VALUES ('Politica Social');
+SELECT COUNT(*) FROM cat WHERE to_tsvector('english', nombre) @@ to_tsquery('english', 'politi:*');
+SELECT COUNT(*) FROM cat WHERE to_tsvector('spanish', nombre) @@ to_tsquery('spanish', 'politi:*');
+SELECT COUNT(*) FROM cat WHERE to_tsvector('spanish', nombre) @@ to_tsquery('spanish', 'polit:*');
+SELECT COUNT(*) FROM cat WHERE to_tsvector('english', nombre) @@ to_tsquery('english', 'polit:*');
+SELECT COUNT(*) FROM cat WHERE to_tsvector('spanish', nombre) @@ to_tsquery('spanish', 'politic:*');
+SELECT COUNT(*) FROM cat WHERE to_tsvector('english', nombre) @@ to_tsquery('english', 'politic:*');
+SELECT COUNT(*) FROM cat WHERE to_tsvector('spanish', nombre) @@ to_tsquery('spanish', 'politica:*');
+SELECT COUNT(*) FROM cat WHERE to_tsvector('english', nombre) @@ to_tsquery('english', 'politica:*');
+SELECT to_tsvector('english', nombre) , to_tsquery('english','politi:*') from cat;
+SELECT to_tsvector('spanish', nombre) , to_tsquery('spanish','politi:*') from cat;

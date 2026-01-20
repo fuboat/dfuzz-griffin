@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (id INT PRIMARY KEY, val TEXT);
+INSERT INTO test (id, val) VALUES (2, 'original_value_for_constraint_violation');
+BEGIN;
+INSERT INTO test (id, val) VALUES (2, 'this will be a unique key constraint error');
+INSERT INTO test (id, val) VALUES (4, 'this insert will fail because the transaction is aborted');
+COMMIT;
+BEGIN;
+INSERT INTO test (id, val) VALUES (5, 'this insert should succeed in a new transaction');
+COMMIT;
+SELECT * FROM test ORDER BY id;
+DROP TABLE IF EXISTS test;

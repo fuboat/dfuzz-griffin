@@ -1,0 +1,27 @@
+CREATE TABLE rule_bug_table (
+  id serial NOT NULL PRIMARY KEY,
+  archived boolean NOT NULL
+);
+
+INSERT INTO rule_bug_table (archived) VALUES (false);
+
+CREATE OR REPLACE RULE rule_bug_table__archive_instead_of_delete__rule
+  AS ON DELETE TO rule_bug_table
+  DO INSTEAD
+  UPDATE rule_bug_table
+  SET archived = true
+  WHERE rule_bug_table."id" = OLD."id"
+  RETURNING OLD.*;
+
+ALTER TABLE rule_bug_table ADD COLUMN select_allowed boolean NOT NULL DEFAULT (false);
+
+-- Recreate the rule after schema modification to update its internal column list for OLD.*
+CREATE OR REPLACE RULE rule_bug_table__archive_instead_of_delete__rule
+  AS ON DELETE TO rule_bug_table
+  DO INSTEAD
+  UPDATE rule_bug_table
+  SET archived = true
+  WHERE rule_bug_table."id" = OLD."id"
+  RETURNING OLD.*;
+
+DELETE FROM rule_bug_table WHERE id = 1 RETURNING *;

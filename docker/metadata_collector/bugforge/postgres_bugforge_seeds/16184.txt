@@ -1,0 +1,17 @@
+CREATE TABLE job_abstract (
+    id SERIAL PRIMARY KEY,
+    job_status INTEGER
+);
+
+INSERT INTO job_abstract (job_status) VALUES (0), (1), (0), (0), (2);
+
+UPDATE job_abstract a
+SET job_status = job_status
+WHERE (a.xmax :: TEXT :: BIGINT < (SELECT
+txid_snapshot_xmin(txid_current_snapshot()))) AND ((SELECT
+txid_snapshot_xmin(
+txid_current_snapshot())
+<= (SELECT
+txid_snapshot_xmax(
+txid_current_snapshot()))))
+AND job_status = 0 AND NOT xmax = 0;

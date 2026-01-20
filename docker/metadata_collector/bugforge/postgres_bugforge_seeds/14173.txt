@@ -1,0 +1,11 @@
+CREATE TABLE mtable (mvar TEXT, other_col INT);
+CREATE TABLE mtable_a (CHECK (mvar = 'a')) INHERITS (mtable);
+CREATE TABLE mtable_b (CHECK (mvar = 'b')) INHERITS (mtable);
+CREATE TABLE mtable_c (CHECK (mvar = 'c')) INHERITS (mtable);
+INSERT INTO mtable_a (mvar, other_col) VALUES ('a', 1);
+INSERT INTO mtable_b (mvar, other_col) VALUES ('b', 2);
+INSERT INTO mtable_c (mvar, other_col) VALUES ('c', 3);
+INSERT INTO mtable_c (mvar, other_col) VALUES ('c', 4);
+EXPLAIN SELECT * FROM mtable WHERE mvar = 'a' OR mvar = 'b';
+EXPLAIN SELECT * FROM mtable WHERE mvar IN ('a', 'b');
+EXPLAIN SELECT * FROM mtable WHERE mvar = ANY(ARRAY['a','b']);

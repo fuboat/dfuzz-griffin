@@ -1,0 +1,10 @@
+CREATE TABLE _test1 (a INTEGER);
+CREATE TABLE _test2 (a REAL);
+INSERT INTO _test1 VALUES (1);
+INSERT INTO _test1 VALUES (2);
+INSERT INTO _test2 VALUES (1);
+INSERT INTO _test2 VALUES (2);
+SELECT a, lag(a, 1)    OVER (ORDER BY a) FROM _test1;
+SELECT a, lag(a, 1, 0) OVER (ORDER BY a) FROM _test1;
+SELECT a, lag(a, 1)    OVER (ORDER BY a) FROM _test2;
+SELECT a, lag(a, 1, 0) OVER (ORDER BY a) FROM _test2;

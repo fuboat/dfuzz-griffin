@@ -1,0 +1,7 @@
+CREATE TABLESPACE tblspc_idx_ciclocal LOCATION '/tmp/test_tblspc';
+CREATE TABLE tbltest (id serial, constraint tbltest_pk primary key (id) USING INDEX TABLESPACE tblspc_idx_ciclocal);
+SELECT tablespace FROM pg_indexes WHERE indexname ='tbltest_pk';
+ALTER TABLE tbltest ALTER COLUMN id TYPE int2;
+SELECT tablespace FROM pg_indexes WHERE indexname ='tbltest_pk';
+DROP TABLE tbltest;
+DROP TABLESPACE tblspc_idx_ciclocal;

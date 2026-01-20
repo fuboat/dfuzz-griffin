@@ -1,0 +1,15 @@
+CREATE TABLE payees
+(
+payeenum serial NOT NULL,
+payeename character varying(127) NOT NULL,
+remarks text,
+CONSTRAINT payees_pkey PRIMARY KEY (payeenum),
+CONSTRAINT payees_payeename_key UNIQUE (payeename)
+);
+DO $$
+BEGIN
+  FOR i IN 1..1000 LOOP
+    INSERT INTO payees (payeename, remarks) VALUES (('test_name_' || i)::varchar(127), 'test remarks');
+  END LOOP;
+END
+$$;

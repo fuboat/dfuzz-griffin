@@ -1,0 +1,14 @@
+CREATE SCHEMA junk;
+SELECT version();
+CREATE TABLE junk.my_table (
+  my_table_id SERIAL NOT NULL PRIMARY KEY,
+  my_column INTEGER NOT NULL DEFAULT 0
+);
+CREATE OR REPLACE FUNCTION show_bug()
+RETURNS BOOLEAN AS $PROC$
+DECLARE
+  myColumn junk.my_table.my_column%TYPE;
+BEGIN
+  RETURN true;
+END;
+$PROC$ LANGUAGE 'plpgsql';

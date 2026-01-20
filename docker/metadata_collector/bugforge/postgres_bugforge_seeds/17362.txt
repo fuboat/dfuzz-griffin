@@ -1,0 +1,6 @@
+CREATE TABLE public.bad_strings (id uuid, value text);
+CREATE INDEX bad_strings_lower_idx ON public.bad_strings USING btree (lower((value COLLATE "fi-FI-x-icu")));
+set enable_seqscan = off;
+\set VERBOSITY verbose
+select id from bad_strings order by lower(value collate "fi-FI-x-icu") asc, id;
+select version();

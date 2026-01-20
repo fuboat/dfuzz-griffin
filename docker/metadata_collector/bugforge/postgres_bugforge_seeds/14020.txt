@@ -1,0 +1,82 @@
+DROP TABLE IF EXISTS offers_past_data;
+DROP TABLE IF EXISTS offers_testing;
+
+CREATE TABLE offers_testing (
+    id INTEGER PRIMARY KEY,
+    feed INTEGER,
+    product INTEGER,
+    grossprice NUMERIC
+);
+
+CREATE TABLE offers_past_data (
+    past_data_id SERIAL PRIMARY KEY,
+    id INTEGER,
+    feed INTEGER,
+    position INTEGER
+);
+
+INSERT INTO offers_testing (id, feed, product, grossprice) VALUES
+(4127918, 101, 2, 10.0);
+
+INSERT INTO offers_testing (id, feed, product, grossprice)
+SELECT
+    s.val + 1000000,
+    101,
+    2,
+    CASE WHEN (s.val % 3 = 0) THEN 10.0 ELSE 12.0 END
+FROM generate_series(100, 1000) AS s(val);
+
+INSERT INTO offers_testing (id, feed, product, grossprice) VALUES
+(10000000, 101, 3, 20.0),
+(10000001, 101, 3, 20.0),
+(10000002, 102, 2, 10.0),
+(10000003, 102, 2, 10.0);
+
+INSERT INTO offers_past_data (id, feed, position)
+SELECT id, feed, row_number() OVER (PARTITION BY product ORDER BY grossprice ASC) AS position
+FROM offers_testing;
+
+INSERT INTO offers_past_data (id, feed, position)
+SELECT id, feed, position FROM offers_past_data WHERE id = 4127918;
+INSERT INTO offers_past_data (id, feed, position)
+SELECT id, feed, position FROM offers_past_data WHERE id = 4127918;
+
+INSERT INTO offers_past_data (id, feed, position)
+SELECT id, feed, position FROM offers_past_data WHERE id IN (1000000 + 100, 1000000 + 101);
+INSERT INTO offers_past_data (id, feed, position)
+SELECT id, feed, position FROM offers_past_data WHERE id IN (1000000 + 100, 1000000 + 101);
+
+UPDATE offers_past_data a
+SET position = b.position
+FROM (
+    SELECT id, feed, row_number() OVER (PARTITION BY product ORDER BY grossprice ASC) AS position
+    FROM offers_testing
+) b
+WHERE a.id = b.id
+  AND a.feed = b.feed
+  AND a.position <> b.position;
+
+SELECT count(*) FROM offers_testing WHERE product = 2;
+SELECT id, grossprice FROM offers_testing WHERE product = 2 LIMIT 1;
+
+UPDATE offers_testing SET grossprice = 20 WHERE id = 4127918;
+
+UPDATE offers_past_data a
+SET position = b.position
+FROM (
+    SELECT id, feed, row_number() OVER (PARTITION BY product ORDER BY grossprice ASC) AS position
+    FROM offers_testing
+) b
+WHERE a.id = b.id
+  AND a.feed = b.feed
+  AND a.position <> b.position;
+
+UPDATE offers_past_data a
+SET position = b.position
+FROM (
+    SELECT id, feed, row_number() OVER (PARTITION BY product ORDER BY grossprice ASC) AS position
+    FROM offers_testing
+) b
+WHERE a.id = b.id
+  AND a.feed = b.feed
+  AND a.position <> b.position;

@@ -1,0 +1,8 @@
+create or replace function f() returns trigger as './f.so','f' language c strict;
+drop table if exists t cascade;
+create table t(x int, y int, z int);
+drop table t cascade;
+create table t(x int, z int);
+create trigger tf before insert or update on t for each row execute procedure f();
+insert into t values(4,5);
+update t set x=2;

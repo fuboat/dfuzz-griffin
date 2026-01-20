@@ -1,0 +1,20 @@
+create table t (id int, p_key int) partition by list (p_key);
+create table t1 partition of t for values in (1);
+create table t2 partition of t for values in (2);
+insert into t (id,p_key) values (1,1);
+create or replace function f()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS
+$function$
+BEGIN
+RAISE NOTICE 'TG_OP: %', TG_OP;
+RETURN NULL;
+END;
+$function$;
+CREATE TRIGGER f_trig
+AFTER INSERT or UPDATE or DELETE
+ON t
+FOR EACH ROW
+EXECUTE PROCEDURE f();
+update t set p_key = 2 where id = 1;

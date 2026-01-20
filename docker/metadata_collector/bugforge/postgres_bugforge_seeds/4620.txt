@@ -1,0 +1,22 @@
+DROP RULE IF EXISTS base_ins ON base;
+DROP TABLE IF EXISTS TC;
+DROP TABLE IF EXISTS base;
+CREATE TABLE base (
+id      serial PRIMARY KEY,
+owner   integer REFERENCES base(id),
+value   varchar(10));
+CREATE TABLE TC (
+parent  integer REFERENCES base(id),
+child   integer REFERENCES base(id),
+distance        smallint);
+CREATE OR REPLACE RULE base_ins AS ON INSERT TO base DO ALSO (
+INSERT INTO TC (parent, child, distance) VALUES
+(NEW.owner, NEW.id, 1);
+INSERT INTO TC (parent, child, distance)
+SELECT parent, NEW.id, distance+1
+FROM TC
+WHERE child=NEW.owner );
+CREATE OR REPLACE RULE base_ins AS ON INSERT TO base DO ALSO (
+SELECT NEW.id);
+CREATE OR REPLACE RULE base_ins AS ON INSERT TO base DO ALSO (
+SELECT NEW.id, NEW.id);

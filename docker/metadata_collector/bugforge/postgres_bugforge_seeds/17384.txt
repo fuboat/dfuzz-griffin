@@ -1,0 +1,16 @@
+CREATE TABLE mytable (
+    id SERIAL PRIMARY KEY,
+    large_data TEXT
+);
+
+INSERT INTO mytable (large_data)
+SELECT repeat('a', 10000) FROM generate_series(1, 10);
+
+REINDEX table mytable;
+VACUUM analyze mytable;
+REINDEX TABLE pg_statistic;
+VACUUM VERBOSE pg_statistic;
+VACUUM FULL VERBOSE pg_statistic;
+REINDEX INDEX pg_toast.pg_toast_2619_index;
+REINDEX SCHEMA pg_toast;
+SELECT pg_relation_size('pg_statistic'), pg_relation_size('pg_toast.pg_toast_2619_index');

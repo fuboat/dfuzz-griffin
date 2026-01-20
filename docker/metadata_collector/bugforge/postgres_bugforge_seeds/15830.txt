@@ -1,0 +1,34 @@
+CREATE TABLE h (
+    id INT,
+    val TEXT
+);
+
+INSERT INTO h (id, val)
+SELECT
+    (i % 10) + 1,
+    'value_' || i
+FROM generate_series(1, 10000) AS s(i);
+
+CREATE INDEX idx_h_1 ON h (id);
+
+ANALYZE h;
+
+ALTER TABLE h SET (autovacuum_enabled = off);
+
+DELETE FROM h WHERE ctid = ANY (ARRAY (SELECT ctid FROM h WHERE id = 2 LIMIT 100));
+
+SELECT * FROM pg_stat_all_indexes WHERE indexrelname = 'idx_h_1';
+
+EXPLAIN (ANALYZE, VERBOSE, TIMING, COSTS, BUFFERS) SELECT * FROM h WHERE id = 2;
+
+SELECT * FROM pg_stat_all_indexes WHERE indexrelname = 'idx_h_1';
+
+SELECT 1976 - 1088;
+SELECT 3064 - 2076;
+
+EXPLAIN (ANALYZE, VERBOSE, TIMING, COSTS, BUFFERS) SELECT * FROM h WHERE id = 2;
+
+SELECT * FROM pg_stat_all_indexes WHERE indexrelname = 'idx_h_1';
+
+SELECT 3952 - 3064;
+SELECT 2864 - 1976;

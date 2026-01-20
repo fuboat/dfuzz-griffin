@@ -1,0 +1,43 @@
+SET statement_timeout = 0;
+
+DROP PROCEDURE IF EXISTS stress();
+DROP PROCEDURE IF EXISTS create_test_table_paritions();
+DROP TABLE IF EXISTS test_table CASCADE;
+
+CREATE TABLE test_table (id bigint NOT NULL, category bigint NOT NULL) PARTITION BY LIST (category);
+
+CREATE OR REPLACE PROCEDURE create_test_table_paritions() AS $$
+DECLARE
+    counter INTEGER := 1;
+BEGIN
+    WHILE counter <= 20000 LOOP
+        EXECUTE 'CREATE TABLE test_table_' || counter || ' PARTITION OF test_table FOR VALUES IN (' || counter || ')';
+        COMMIT; -- Commit after each partition creation to release resources and prevent shared memory exhaustion during setup.
+        counter := counter + 1;
+    END LOOP;
+END
+$$ LANGUAGE plpgsql;
+
+CALL create_test_table_paritions();
+
+CREATE OR REPLACE PROCEDURE stress() AS $$
+DECLARE
+    counter INTEGER := 1;
+BEGIN
+    -- Use a prepared statement to reduce potential memory overhead from query plan caching,
+    -- as the same DELETE statement is executed 20,000 times with different literal values.
+    -- This helps in reducing general memory pressure, allowing the accumulation of locks
+    -- and transaction state to proceed further towards the OOM killer.
+    PREPARE delete_stmt(integer) AS DELETE FROM test_table WHERE category = $1;
+    
+    WHILE counter <= 20000 LOOP
+        EXECUTE delete_stmt(counter);
+        RAISE NOTICE '%', counter;
+        counter := counter + 1;
+    END LOOP;
+    
+    DEALLOCATE PREPARE delete_stmt;
+END
+$$ LANGUAGE plpgsql;
+
+CALL stress();

@@ -1,0 +1,12 @@
+DO $$ BEGIN DROP TABLE t1; EXCEPTION WHEN OTHERS THEN END; $$;
+create table t1(c1 int primary key);
+insert into t1 values (1);
+insert into t1 values (2);
+update t1 set c1 = c1 +1;
+select * from t1;
+DO $$ BEGIN DROP TABLE t1; EXCEPTION WHEN OTHERS THEN END; $$;
+create table t1(c1 int primary key);
+insert into t1 values (2);
+insert into t1 values (1);
+update t1 set c1 = c1 +1;
+select * from t1;

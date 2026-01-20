@@ -1,0 +1,26 @@
+BEGIN;
+DO $CODE$
+DECLARE
+versie text := '1.7';
+BEGIN
+RAISE NOTICE 'Dit is versie % van het rechten-script.', versie;
+END
+$CODE$;
+CREATE OR REPLACE FUNCTION pg_temp.RandomString(length integer) RETURNS text
+AS
+$CODE$
+DECLARE
+chars text[] :=
+'{2,3,4,5,6,7,8,9,A,B,C,D,E,F,G,H,I,J,K,L,M,N,P,Q,R,S,T,U,W,X,Y,Z,a,b,c,d,e,f,g,h,i,j,k,m,n,o,p,q,r,s,t,u,w,x,y,z}';
+BEGIN
+RETURN 'bar';
+END;
+$CODE$ LANGUAGE plpgsql;
+DO $CODE$
+DECLARE
+password varchar;
+BEGIN
+password := pg_temp.RandomString(12);
+END
+$CODE$;
+COMMIT;

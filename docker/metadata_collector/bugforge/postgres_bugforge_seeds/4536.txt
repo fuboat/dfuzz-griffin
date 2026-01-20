@@ -1,0 +1,12 @@
+CREATE OR REPLACE FUNCTION r()
+RETURNS void AS
+$BODY$begin
+raise notice 'Break the 1st%line...', chr(10);
+raise notice 'eol on 2nd line...%', chr(10);
+raise notice '3rd line';
+raise notice '4th line';
+end; $BODY$
+LANGUAGE 'plpgsql' VOLATILE
+COST 100;
+ALTER FUNCTION r() OWNER TO postgres;
+SELECT r();

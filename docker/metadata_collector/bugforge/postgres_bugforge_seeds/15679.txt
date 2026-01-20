@@ -1,0 +1,8 @@
+CREATE TABLE mytable (
+    my_id INT,
+    other_column TEXT
+);
+
+CREATE INDEX partial_hash ON mytable USING HASH(my_id) WHERE my_ID IS NOT NULL;
+CREATE INDEX full_btree ON mytable (my_id);
+CREATE INDEX partial_btree ON mytable (my_id) WHERE my_ID IS NOT NULL;

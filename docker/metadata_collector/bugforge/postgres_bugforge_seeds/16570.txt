@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS TBL;
+CREATE TABLE TBL ( TEXT1 CHARACTER(5), TEXT2 CHARACTER(5) );
+INSERT INTO TBL VALUES ('aaaaa', 'aaaaa'), ('aaaaa', '00000'), ('aaaaa', 'bbbbb'), ('aaaaa', '11111'), ('bbbbb', '22222'), ('00000', '22222'), ('ccccc', '22222'), ('11111', '22222');
+CREATE COLLATION digitslast (provider = icu, locale = 'en-u-kr-latn-digit');
+SELECT * FROM TBL;
+SELECT * FROM TBL ORDER BY TEXT1, TEXT2;
+SELECT * FROM TBL ORDER BY TEXT1 COLLATE digitslast;
+SELECT * FROM TBL ORDER BY TEXT2 COLLATE digitslast;
+SELECT * FROM TBL ORDER BY TEXT1 COLLATE digitslast, TEXT2 COLLATE digitslast;
+SELECT * FROM TBL ORDER BY TEXT2 COLLATE digitslast, TEXT1 COLLATE digitslast;

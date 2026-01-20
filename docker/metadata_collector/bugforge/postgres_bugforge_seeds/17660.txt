@@ -1,0 +1,1 @@
+WITH a(attributes) AS (SELECT '[{"id":9,"value":"a"},{"id":9,"value":"a$"}]'::jsonb) SELECT jsonb_path_query_array(attributes,'$[*] ? (!(@.id==9 && @.value like_regex "\$$"))') FROM a;

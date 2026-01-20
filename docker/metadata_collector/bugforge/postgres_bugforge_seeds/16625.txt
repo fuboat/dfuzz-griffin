@@ -1,0 +1,21 @@
+CREATE TABLE supplier (
+    s_suppkey INTEGER PRIMARY KEY,
+    s_name VARCHAR(25) NOT NULL,
+    s_address VARCHAR(40) NOT NULL,
+    s_nationkey INTEGER NOT NULL,
+    s_phone CHAR(15) NOT NULL,
+    s_acctbal NUMERIC(15, 2) NOT NULL,
+    s_comment VARCHAR(101) NOT NULL
+);
+
+INSERT INTO supplier (s_suppkey, s_name, s_address, s_nationkey, s_phone, s_acctbal, s_comment) VALUES
+(1, 'Supplier#000000001', 'Address1', 1, '11-111-111-1111', 1000.00, 'Comment for supplier 1'),
+(2, 'Supplier#000000002', 'Address2', 2, '22-222-222-2222', 2000.00, 'Comment for supplier 2'),
+(100, 'Supplier#000000100', 'Address100', 10, '10-100-100-1000', 10000.00, 'Comment for supplier 100'),
+(101, 'Supplier#000000101', 'Address101', 11, '11-101-101-1011', 10100.00, 'Comment for supplier 101'),
+(102, 'Supplier#000000102', 'Address102', 12, '12-102-102-1022', 10200.00, 'Comment for supplier 102'),
+(103, 'Supplier#000000103', 'Address103', 13, '13-103-103-1033', 10300.00, 'Comment for supplier 103'),
+(200, 'Supplier#000000200', 'Address200', 20, '20-200-200-2000', 20000.00, 'Comment for supplier 200');
+
+SELECT s_suppkey FROM supplier WHERE s_suppkey > 100;
+SELECT s_suppkey FROM supplier WHERE s_suppkey > 100 GROUP BY s_suppkey;

@@ -1,0 +1,22 @@
+CREATE TABLE my_table (
+    numeric_column NUMERIC(12,2)
+);
+
+INSERT INTO my_table (numeric_column) VALUES (123456.78);
+INSERT INTO my_table (numeric_column) VALUES (987654.32);
+INSERT INTO my_table (numeric_column) VALUES (0.00);
+INSERT INTO my_table (numeric_column) VALUES (NULL);
+
+SELECT numeric_column FROM my_table;
+SELECT numeric_column::real FROM my_table;
+
+CREATE TABLE sqlserver_source_data (
+    value_to_insert NUMERIC(12,2)
+);
+
+INSERT INTO sqlserver_source_data (value_to_insert) VALUES (11.22);
+INSERT INTO sqlserver_source_data (value_to_insert) VALUES (33.44);
+INSERT INTO sqlserver_source_data (value_to_insert) VALUES (55.66);
+
+INSERT INTO my_table (numeric_column)
+SELECT value_to_insert FROM sqlserver_source_data;

@@ -1,0 +1,24 @@
+DROP TABLE IF EXISTS obch_vyrobek;
+DROP TABLE IF EXISTS obch_vyrobce;
+
+CREATE TABLE obch_vyrobce (
+    id_vyrobce INT PRIMARY KEY,
+    nazev TEXT
+);
+
+CREATE TABLE obch_vyrobek (
+    id_vyrobku INT PRIMARY KEY,
+    id_vyrobce INT REFERENCES obch_vyrobce(id_vyrobce),
+    nazev TEXT,
+    aktivni BOOLEAN,
+    sukl TEXT,
+    v_katalogu BOOLEAN,
+    odhadovana_dostupnost DATE,
+    popis TEXT,
+    popis_od_vyrobce TEXT,
+    otc TEXT,
+    typ TEXT,
+    obr_m TEXT
+);
+
+EXPLAIN ANALYZE SELECT obch_vyrobek.id_vyrobku AS id_vyrobku, obch_vyrobek.id_vyrobce AS id_vyrobce, obch_vyrobce.nazev AS nazev_vyrobce, CASE obch_vyrobek.nazev ILIKE '%aloe%' WHEN true THEN 1 ELSE 0 END AS match_nazev_vyrobku FROM obch_vyrobek LEFT JOIN obch_vyrobce USING (id_vyrobce) WHERE (obch_vyrobek.aktivni AND ((obch_vyrobek.sukl IS NULL AND obch_vyrobek.v_katalogu) OR (obch_vyrobek.sukl IS NOT NULL) OR (obch_vyrobek.odhadovana_dostupnost IS NOT NULL))) AND (obch_vyrobek.nazev ILIKE '%aloe%' OR obch_vyrobek.popis ILIKE '%aloe%' OR coalesce(obch_vyrobek.popis_od_vyrobce,obch_vyrobek.popis) ILIKE '%aloe%' OR obch_vyrobce.nazev ILIKE '%aloe%') ORDER BY otc DESC, typ DESC, odhadovana_dostupnost DESC, obr_m DESC, match_nazev_vyrobku DESC, obch_vyrobek.nazev;

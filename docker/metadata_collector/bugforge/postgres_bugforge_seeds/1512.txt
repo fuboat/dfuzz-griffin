@@ -1,0 +1,12 @@
+CREATE TABLE foo (bar NUMERIC);
+INSERT INTO foo VALUES (1);
+-- In Session 1:
+BEGIN;
+SELECT * FROM foo WHERE bar = 1 FOR UPDATE;
+-- In Session 2:
+BEGIN;
+SAVEPOINT foo;
+SELECT * FROM foo WHERE bar = 1 FOR UPDATE; -- Run this and then immediately cancel it (e.g., Ctrl-C)
+ROLLBACK TO SAVEPOINT foo;
+-- Back in Session 1:
+ROLLBACK;

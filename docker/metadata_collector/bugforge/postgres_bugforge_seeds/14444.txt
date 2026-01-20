@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS table_2_9;
+DROP TABLE IF EXISTS messages_template;
+
+CREATE TABLE messages_template (familyid integer NOT NULL, uniqueid character varying NOT NULL, lasttime bigint NOT NULL, addid bigint NOT NULL, delid bigint NOT NULL, modid bigint NOT NULL, smash character varying NOT NULL, nametoken character varying NOT NULL, resultid character varying NOT NULL, exchthreadid character varying, fromchar character varying NOT NULL, fromname character varying, tochar character varying NOT NULL, date bigint NOT NULL, size bigint NOT NULL, title character varying NOT NULL, hasatt boolean NOT NULL, read boolean NOT NULL, importance smallint, mark smallint, status smallint, sensitivity smallint, categories character varying, recordings character varying, stid character varying);
+
+CREATE TABLE table_2_9 (mid bigserial primary key) inherits (messages_template);
+
+INSERT INTO table_2_9 ( date, mark, title, importance, resultid, familyid, uniqueid, hasatt, addid, delid, modid, smash, categories, read, tochar, exchthreadid, fromname, nametoken, lasttime, size, stid, recordings, sensitivity, fromchar, status ) VALUES ( 1678886400000, 1, repeat('Initial title for TOASTing. This string is intentionally long to exceed the in-line storage threshold and force PostgreSQL to store it out-of-line using TOAST. This is crucial for reproducing issues related to TOAST table corruption. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. ', 100), 0, 'result_id_123', 1, 'unique_id_abc', TRUE, 100, 0, 0, 'smash_value', repeat('category_data_', 50), FALSE, 'to@example.com', 'thread_xyz', 'Sender Name', 'name_token_1', 1678886300000, 5000, 'stid_value', 'recording_url_1', 0, 'from@example.com', 0 );
+
+UPDATE table_2_9 SET delid = 1 WHERE ((addid < 200 AND modid < 200 AND delid < 200) AND NOT (delid > -1 AND delid >= addid AND delid >= modid));
+
+VACUUM (ANALYZE) table_2_9;
+
+UPDATE table_2_9 SET date = 1678886500000, mark = 2, title = repeat('Updated title for TOASTing. This string is even longer than the initial one to ensure that the TOAST data is modified significantly, potentially leading to different chunking or storage patterns. This is vital for triggering the "unexpected chunk number" error during VACUUM. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. This text is repeated multiple times to guarantee a large size. ', 150), importance = 1, resultid = 'result_id_456', familyid = 2, uniqueid = 'unique_id_def', hasatt = FALSE, addid = 101, delid = 2, modid = 1, smash = 'smash_value_updated', categories = repeat('updated_category_data_', 75), read = TRUE, tochar = 'to_new@example.com', exchthreadid = 'thread_uvw', fromname = 'New Sender Name', nametoken = 'name_token_2', lasttime = 1678886400000, size = 6000, stid = 'stid_value_updated', recordings = 'recording_url_2', sensitivity = 1, fromchar = 'from_new@example.com', status = 1 WHERE mid = 1;
+
+UPDATE table_2_9 SET delid = 3 WHERE ((addid < 200 AND modid < 200 AND delid < 200) AND NOT (delid > -1 AND delid >= addid AND delid >= modid));
+
+VACUUM (ANALYZE) table_2_9;
+
+SELECT mid, date, mark, length(title) AS title_length, importance, resultid, familyid, uniqueid, hasatt, addid, delid, modid, smash, length(categories) AS categories_length, read, tochar, exchthreadid, fromname, nametoken, lasttime, size, stid, recordings, sensitivity, fromchar, status FROM table_2_9;

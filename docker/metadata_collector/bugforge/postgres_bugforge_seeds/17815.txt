@@ -1,0 +1,6 @@
+CREATE EXTENSION pageinspect;
+CREATE TABLE test_gist (p point, t text);
+CREATE INDEX test_gist_idx ON test_gist USING gist (p);
+CREATE INDEX test_gist_btree on test_gist(t);
+SELECT gist_page_items(get_raw_page('test_gist_idx', 0), 'test_gist_idx');
+DROP EXTENSION pageinspect;

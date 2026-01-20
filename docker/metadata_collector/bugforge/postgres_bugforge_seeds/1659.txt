@@ -1,0 +1,23 @@
+DROP TABLE IF EXISTS tablename;
+
+CREATE TABLE tablename (
+    pkcolumn INT PRIMARY KEY,
+    other_column TEXT
+);
+
+-- Attempting to insert NULL into a PRIMARY KEY column will result in an error
+-- (NOT NULL violation), demonstrating that PostgreSQL correctly enforces
+-- the NOT NULL constraint implied by PRIMARY KEY.
+-- This line is commented out because it would cause the script to stop,
+-- preventing the diagnostic SELECT from running.
+-- INSERT INTO tablename (pkcolumn, other_column) VALUES (NULL, 'This should fail');
+
+-- Insert valid data to populate the table for the diagnostic query.
+-- This ensures the SELECT statement has rows to inspect, and will show
+-- that no NULL values are present in the primary key column.
+INSERT INTO tablename (pkcolumn, other_column) VALUES (1, 'Sample data 1');
+INSERT INTO tablename (pkcolumn, other_column) VALUES (2, 'Sample data 2');
+
+-- The original diagnostic query, adapted to cast pkcolumn to text for the length() function.
+-- This query will show the primary key values, their lengths, and confirm they are not NULL.
+SELECT pkcolumn, length(pkcolumn::text), pkcolumn IS NULL FROM tablename;

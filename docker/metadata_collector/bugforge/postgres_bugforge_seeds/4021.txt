@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS t_account;
+CREATE TABLE t_account (id SERIAL PRIMARY KEY, Update_Timestamp timestamp, Update_Id uuid);
+INSERT INTO t_account (Update_Timestamp, Update_Id) VALUES ('2008-03-09 12:35:20.000000', NULL);
+INSERT INTO t_account (Update_Timestamp, Update_Id) VALUES ('2008-03-09 12:35:25.000000', '48012851-3aa4-9940-9ab4-b8333da6b45b');
+INSERT INTO t_account (Update_Timestamp, Update_Id) VALUES ('2008-03-09 12:35:30.000000', '58012851-3aa4-9940-9ab4-b8333da6b45b');
+SELECT * FROM t_account WHERE Update_Timestamp > '2008-03-09 12:35:10.309000' AND Update_Timestamp <= '2008-03-09 12:35:37.861000' AND Update_Id != '48012851-3aa4-9940-9ab4-b8333da6b45b';
+SELECT * FROM t_account WHERE Update_Timestamp > '2008-03-09 12:35:10.309000' AND Update_Timestamp <= '2008-03-09 12:35:37.861000';
+SELECT * FROM t_account WHERE Update_Timestamp > '2008-03-09 12:35:10.309000' AND Update_Timestamp <= '2008-03-09 12:35:37.861000' AND (Update_Id != '48012851-3aa4-9940-9ab4-b8333da6b45b' OR Update_Id IS NULL);

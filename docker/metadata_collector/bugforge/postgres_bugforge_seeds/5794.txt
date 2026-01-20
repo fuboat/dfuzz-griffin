@@ -1,0 +1,3 @@
+CREATE TABLE z (tag VARCHAR(30));
+EXPLAIN SELECT t.* FROM (SELECT CASE tag WHEN 'a' THEN 'a' ELSE CASE TRUE WHEN (tag LIKE 'abc%' OR tag LIKE 'def%' ) THEN 'b' ELSE 'c' END END AS stuff FROM z) AS t ORDER BY CASE TRUE WHEN t.stuff LIKE 'ghi%' THEN t.stuff ELSE 'z' END;
+SELECT t.* FROM (SELECT CASE tag WHEN 'a' THEN 'a' ELSE CASE TRUE WHEN (tag LIKE 'abc%' OR tag LIKE 'def%' ) THEN 'b' ELSE 'c' END END AS stuff FROM z) AS t ORDER BY CASE TRUE WHEN t.stuff LIKE 'ghi%' THEN t.stuff ELSE 'z' END;

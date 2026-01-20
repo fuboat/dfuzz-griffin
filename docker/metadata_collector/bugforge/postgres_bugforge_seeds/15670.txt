@@ -1,0 +1,6 @@
+create table test1 (id serial primary key, name text);
+create table test2 (id serial primary key);
+alter table test2 add column if not exists test1_fk integer not null references test1(id);
+alter table test2 add column if not exists test1_fk integer not null references test1(id);
+alter table test2 add column if not exists test1_fk integer not null references test1(id);
+select constraint_name from information_schema.key_column_usage where table_name='test2' and position_in_unique_constraint is not null;

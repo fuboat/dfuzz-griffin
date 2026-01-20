@@ -1,0 +1,33 @@
+DROP TABLE IF EXISTS customer_transactions_detail;
+DROP TABLE IF EXISTS test;
+
+CREATE TABLE customer_transactions_detail (
+    transaction_id INT PRIMARY KEY,
+    customer_id INT,
+    amount DECIMAL(10, 2)
+);
+
+CREATE TABLE test (
+    id INT PRIMARY KEY,
+    description VARCHAR(255)
+);
+
+INSERT INTO customer_transactions_detail (transaction_id, customer_id, amount) VALUES
+(1, 101, 100.00),
+(2, 102, 250.50),
+(3, 101, 120.00),
+(4, 103, 500.75);
+
+INSERT INTO test (id, description) VALUES
+(1, 'dummy_data_1'),
+(2, 'dummy_data_2');
+
+-- This DELETE statement demonstrates the described behavior:
+-- The subquery `(select transaction_id from test)` will resolve `transaction_id`
+-- from the outer query `customer_transactions_detail` because `test` table
+-- does not have a `transaction_id` column.
+-- If `test` has N rows, the subquery will effectively return the outer
+-- `customer_transactions_detail.transaction_id` N times.
+-- Thus, `transaction_id IN (transaction_id, transaction_id, ...)` will always be TRUE,
+-- leading to the deletion of all rows from `customer_transactions_detail`.
+DELETE FROM customer_transactions_detail WHERE transaction_id IN (SELECT transaction_id FROM test);

@@ -1,0 +1,19 @@
+DROP TABLE IF EXISTS xxx;
+CREATE TABLE xxx (
+    id INT,
+    value TEXT
+);
+
+INSERT INTO xxx (id, value) VALUES
+(1, 'data_row_1'),
+(2, 'data_row_2_original'),
+(2, 'data_row_2_duplicate'),
+(3, 'data_row_3'),
+(24613, 'specific_id_data_A'),
+(24613, 'specific_id_data_B');
+
+select id,count(*) from xxx group by id having count(*)>1;
+select * from xxx where id = 24613;
+select id from xxx order by id;
+reindex table xxx;
+SELECT xmin, xmax, cmin, cmax FROM xxx where id = 24613;

@@ -1,0 +1,23 @@
+CREATE TABLE test_table (value VARCHAR);
+INSERT INTO test_table VALUES ('a');
+INSERT INTO test_table VALUES ('b');
+CREATE OR REPLACE FUNCTION test() RETURNS SETOF test_table AS $BODY$
+BEGIN
+    -- The 'FOUND' variable is typically FALSE at the beginning of a PL/pgSQL function
+    -- if not explicitly set by a DML statement or SELECT INTO/PERFORM.
+    -- RETURN QUERY does not modify the 'FOUND' variable.
+
+    -- This first RETURN QUERY will add 'a' to the result set if it exists.
+    RETURN QUERY SELECT * FROM test_table WHERE value='a';
+
+    -- According to the bug description, 'FOUND' remains false (its initial state)
+    -- even after the above RETURN QUERY, because RETURN QUERY does not set 'FOUND'.
+    -- This causes the IF NOT FOUND block to execute, which is the unexpected behavior
+    -- leading to two rows being returned when 'a' is found.
+    IF NOT FOUND THEN
+        RETURN QUERY SELECT * FROM test_table WHERE value='b';
+    END IF;
+    RETURN;
+END;
+$BODY$ LANGUAGE 'plpgsql' VOLATILE;
+SELECT * FROM test();

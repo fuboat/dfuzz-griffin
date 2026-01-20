@@ -1,0 +1,35 @@
+CREATE SCHEMA IF NOT EXISTS gp_metadata;
+
+CREATE TABLE IF NOT EXISTS gp_metadata.status (
+    enviroment text PRIMARY KEY,
+    last_update timestamp
+);
+
+INSERT INTO gp_metadata.status (enviroment, last_update) VALUES ('gp_metadata_gpso', NOW()) ON CONFLICT (enviroment) DO NOTHING;
+
+CREATE OR REPLACE FUNCTION gp_metadata.load_functions(conn_name text) RETURNS void AS $$ SELECT 1; $$ LANGUAGE SQL;
+CREATE OR REPLACE FUNCTION gp_metadata.load_tables(conn_name text) RETURNS void AS $$ SELECT 1; $$ LANGUAGE SQL;
+CREATE OR REPLACE FUNCTION gp_metadata.load_views(conn_name text) RETURNS void AS $$ SELECT 1; $$ LANGUAGE SQL;
+CREATE OR REPLACE FUNCTION gp_metadata.load_columns(conn_name text) RETURNS void AS $$ SELECT 1; $$ LANGUAGE SQL;
+CREATE OR REPLACE FUNCTION gp_metadata.load_dependencies(conn_name text) RETURNS void AS $$ SELECT 1; $$ LANGUAGE SQL;
+CREATE OR REPLACE FUNCTION gp_metadata.load_from_tmp_to_main(object_type text, conn_name text) RETURNS void AS $$ SELECT 1; $$ LANGUAGE SQL;
+CREATE OR REPLACE FUNCTION gp_metadata.load_all_objects(conn_name text) RETURNS void AS $$ SELECT 1; $$ LANGUAGE SQL;
+
+CREATE EXTENSION IF NOT EXISTS dblink;
+SELECT dblink_connect('gp_metadata_gpso', 'dbname=greenplum_gpso');
+SELECT dblink_exec('gp_metadata_gpso', 'SET statement_timeout = 90000');
+SET statement_timeout = 600000;
+SELECT gp_metadata.load_functions('gp_metadata_gpso');
+SELECT gp_metadata.load_tables('gp_metadata_gpso');
+SELECT gp_metadata.load_views('gp_metadata_gpso');
+SELECT gp_metadata.load_columns('gp_metadata_gpso');
+SELECT gp_metadata.load_dependencies('gp_metadata_gpso');
+SELECT gp_metadata.load_from_tmp_to_main('functions','gp_metadata_gpso');
+SELECT gp_metadata.load_from_tmp_to_main('tables','gp_metadata_gpso');
+SELECT gp_metadata.load_from_tmp_to_main('views','gp_metadata_gpso');
+SELECT gp_metadata.load_from_tmp_to_main('dependencies','gp_metadata_gpso');
+SELECT gp_metadata.load_from_tmp_to_main('columns','gp_metadata_gpso');
+SELECT dblink_disconnect('gp_metadata_gpso');
+SELECT gp_metadata.load_all_objects('gp_metadata_gpso');
+SELECT gp_metadata.load_from_tmp_to_main('all_objects','gp_metadata_gpso');
+UPDATE gp_metadata.status SET last_update=NOW() WHERE enviroment='gp_metadata_gpso';

@@ -1,0 +1,18 @@
+create table kv(key bigint primary key, value bigint) partition by hash(key);
+CREATE TABLE kv_part_0 PARTITION OF kv FOR VALUES WITH (modulus 3, remainder 0);
+CREATE TABLE kv_part_1 PARTITION OF kv FOR VALUES WITH (modulus 3, remainder 1);
+CREATE TABLE kv_part_2 PARTITION OF kv FOR VALUES WITH (modulus 3, remainder 2);
+insert into kv values (0, 0);
+insert into kv values (1, 1);
+insert into kv values (2, 2);
+insert into kv values (3, 3);
+insert into kv values (4, 4);
+insert into kv values (5, 5);
+prepare query_many(bigint[]) as select * from kv where key = ANY($1);
+set plan_cache_mode to force_generic_plan;
+explain analyze execute query_many(ARRAY[0]);
+set plan_cache_mode to force_custom_plan;
+explain analyze execute query_many(ARRAY[0]);
+prepare query_one(bigint) as select * from kv where key = $1;
+set plan_cache_mode to force_generic_plan;
+explain analyze execute query_one(0);

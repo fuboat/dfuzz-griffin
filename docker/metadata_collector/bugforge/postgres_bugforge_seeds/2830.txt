@@ -1,0 +1,6 @@
+create table test(i integer);
+insert into test select * from generate_series(1,1000000);
+create index test_idx on test(i);
+prepare c as select count(*) from test;
+execute c;
+select count(1) from test;

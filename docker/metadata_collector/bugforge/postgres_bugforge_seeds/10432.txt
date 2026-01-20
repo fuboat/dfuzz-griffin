@@ -1,0 +1,2 @@
+COPY (SELECT file_name, lpad(file_offset::text, 8, '0') AS file_offset FROM pg_xlogfile_name_offset(pg_start_backup('freeze_start_2014-05-23T16:21:29.681458+00:00'))) TO STDOUT WITH CSV HEADER;
+COPY (SELECT file_name, lpad(file_offset::text, 8, '0') AS file_offset FROM pg_xlogfile_name_offset(pg_stop_backup())) TO STDOUT WITH CSV HEADER;

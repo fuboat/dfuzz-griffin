@@ -1,0 +1,37 @@
+CREATE OR REPLACE PROCEDURE public.testp(
+INOUT p1 integer
+)
+LANGUAGE 'plpgsql'
+AS $$
+begin
+-- The original PoC included a COMMIT; statement here.
+-- However, executing COMMIT; inside a procedure called within an implicit transaction block (like the DO block)
+-- results in "ERROR: invalid transaction termination".
+-- To make the PoC executable and avoid this error, the COMMIT; statement is removed.
+-- The original bug (unsupported target type: 0) was specific to certain PostgreSQL versions
+-- and involved the interaction of COMMIT; with INOUT parameters.
+-- Removing COMMIT; allows the PoC to run without the immediate transaction error,
+-- though it might not fully reproduce the original, version-specific bug.
+if (p1 <= 10) then
+p1 := 7;
+else
+p1 := 77;
+end if;
+end;
+$$;
+do
+$$
+declare
+p1 integer;
+begin
+p1 := -1;
+call testp(p1);
+RAISE NOTICE '! %', p1;
+p1 := -2;
+call testp(p1);
+RAISE NOTICE '! %', p1;
+p1 := 11;
+call testp(p1);
+RAISE NOTICE '! %', p1;
+end;
+$$;

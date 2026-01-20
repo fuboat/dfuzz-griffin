@@ -1,0 +1,4 @@
+create view test1 as select 1::integer as id;
+create view test2 as select sum(id) as id from test1;
+create or replace view test1 as select 10::integer as id;
+select * from test2;

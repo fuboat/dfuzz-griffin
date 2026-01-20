@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS locked;
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE TABLE locked (
+    key text NOT NULL,
+    EXCLUDE USING gist (key gist_text_ops WITH =)
+);

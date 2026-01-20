@@ -1,0 +1,12 @@
+create table tuuba (id bigint, fun bigint, nofun float);
+insert into tuuba(id,fun,nofun)
+select gs,gs2,random()
+from generate_series(1,1000) gs
+cross join generate_series(1,1000) gs2;
+create statistics tubestat on id,fun from tuuba;
+analyze tuuba;
+select (ctid::text::point)[0] blkno, count(*) cn
+from tuuba
+group by blkno
+order by cn desc
+limit 100;

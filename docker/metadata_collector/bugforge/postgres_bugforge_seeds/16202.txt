@@ -1,0 +1,4 @@
+CREATE EXTENSION tablefunc;
+CREATE TABLE t (id INTEGER);
+CREATE VIEW v AS SELECT * FROM crosstab ('SELECT id FROM public.t as t1', 'SELECT id FROM public.t as t2') ct (a integer, b integer);
+CREATE MATERIALIZED VIEW mv AS SELECT * FROM v;

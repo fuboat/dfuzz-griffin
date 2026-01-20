@@ -1,0 +1,143 @@
+DROP TABLE IF EXISTS zona CASCADE;
+DROP TABLE IF EXISTS sucursal CASCADE;
+DROP TABLE IF EXISTS liquidacion CASCADE;
+DROP TABLE IF EXISTS estado_negocio CASCADE;
+DROP TABLE IF EXISTS estado_juridico CASCADE;
+DROP TABLE IF EXISTS estado_juridico_negocio CASCADE;
+DROP TABLE IF EXISTS negocio_estado_negocio CASCADE;
+DROP TABLE IF EXISTS pago_periodo CASCADE;
+DROP TABLE IF EXISTS evaluacion_tarifa CASCADE;
+DROP TABLE IF EXISTS convenio CASCADE;
+DROP TABLE IF EXISTS usuario CASCADE;
+DROP TABLE IF EXISTS municipio CASCADE;
+DROP TABLE IF EXISTS localidad CASCADE;
+DROP TABLE IF EXISTS barrio CASCADE;
+DROP TABLE IF EXISTS negocio CASCADE;
+
+CREATE TABLE negocio (
+    negocio_id SERIAL PRIMARY KEY,
+    negocio_razonsocial VARCHAR(255) DEFAULT 'Test Negocio',
+    negocio_identificador VARCHAR(255) DEFAULT 'ID123',
+    negocio_direccion VARCHAR(255) DEFAULT 'Calle Falsa 123',
+    negocio_usuario_id INTEGER,
+    negocio_barrio_id INTEGER,
+    negocio_convenio_id INTEGER,
+    negocio_activo BOOLEAN DEFAULT TRUE,
+    negocio_utiliza_musica BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE barrio (
+    barrio_id SERIAL PRIMARY KEY,
+    barrio_localidad_id INTEGER
+);
+
+CREATE TABLE localidad (
+    localidad_id SERIAL PRIMARY KEY,
+    localidad_municipio_id INTEGER
+);
+
+CREATE TABLE municipio (
+    municipio_id SERIAL PRIMARY KEY,
+    municipio_sucursal_id INTEGER,
+    municipio_depende_mun_id INTEGER,
+    municipio_departamento_id INTEGER
+);
+
+CREATE TABLE usuario (
+    usuario_id SERIAL PRIMARY KEY,
+    usuario_nombre VARCHAR(255) DEFAULT 'Juan',
+    usuario_apellido VARCHAR(255) DEFAULT 'Perez'
+);
+
+CREATE TABLE convenio (
+    convenio_id SERIAL PRIMARY KEY,
+    convenio_nombre VARCHAR(255) DEFAULT 'Convenio A'
+);
+
+CREATE TABLE evaluacion_tarifa (
+    evaluacion_tarifa_id SERIAL PRIMARY KEY,
+    evaluacion_tarifa_negocio_id INTEGER,
+    evaluacion_tarifa_finalidad_musica_id INTEGER DEFAULT 1,
+    evaluacion_tarifa_nivel_socioeconomico_id INTEGER DEFAULT 1,
+    evaluacion_tarifa_categoria_id INTEGER DEFAULT 1,
+    evaluacion_tarifa_activo BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE pago_periodo (
+    pago_periodo_id SERIAL PRIMARY KEY,
+    pago_periodo_negocio_id INTEGER,
+    pago_periodo_activo BOOLEAN DEFAULT TRUE,
+    pago_periodo_estado_pago_id INTEGER DEFAULT 1,
+    pago_periodo_periodo VARCHAR(4) DEFAULT '2007'
+);
+
+CREATE TABLE negocio_estado_negocio (
+    negocio_estado_negocio_id SERIAL PRIMARY KEY,
+    negocio_estado_negocio_negocio_id INTEGER,
+    negocio_estado_negocio_activo BOOLEAN DEFAULT TRUE,
+    negocio_estado_negocio_estado_id INTEGER
+);
+
+CREATE TABLE estado_juridico_negocio (
+    estado_juridico_negocio_id SERIAL PRIMARY KEY,
+    estado_juridico_negocio_negocio_id INTEGER,
+    estado_juridico_negocio_activo BOOLEAN DEFAULT TRUE,
+    estado_juridico_negocio_estado_id INTEGER
+);
+
+CREATE TABLE estado_juridico (
+    estado_juridico_id SERIAL PRIMARY KEY,
+    estado_juridico_bloquea BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE estado_negocio (
+    estado_negocio_id SERIAL PRIMARY KEY,
+    estado_negocio_nombre VARCHAR(255) DEFAULT 'Activo'
+);
+
+CREATE TABLE liquidacion (
+    liquidacion_id SERIAL PRIMARY KEY,
+    liquidacion_negocio_id INTEGER,
+    liquidacion_activo BOOLEAN DEFAULT TRUE,
+    liquidacion_fecha_limite DATE DEFAULT '2007-09-27',
+    liquidacion_paga BOOLEAN DEFAULT FALSE,
+    liquidacion_validez DATE DEFAULT '2007-09-27',
+    liquidacion_anulado BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE sucursal (
+    sucursal_id SERIAL PRIMARY KEY,
+    sucursal_zona_id INTEGER
+);
+
+CREATE TABLE zona (
+    zona_id SERIAL PRIMARY KEY,
+    zona_nombre VARCHAR(255) DEFAULT 'Zona Test'
+);
+
+INSERT INTO usuario (usuario_id, usuario_nombre, usuario_apellido) VALUES (1, 'Juan', 'Perez');
+INSERT INTO convenio (convenio_id, convenio_nombre) VALUES (1, 'Convenio Test');
+INSERT INTO estado_juridico (estado_juridico_id, estado_juridico_bloquea) VALUES (1, FALSE);
+INSERT INTO estado_negocio (estado_negocio_id) VALUES (1);
+INSERT INTO municipio (municipio_id, municipio_sucursal_id, municipio_depende_mun_id, municipio_departamento_id) VALUES (1, 9, NULL, 101);
+INSERT INTO localidad (localidad_id, localidad_municipio_id) VALUES (1, 1);
+INSERT INTO barrio (barrio_id, barrio_localidad_id) VALUES (1, 1);
+
+INSERT INTO negocio (negocio_id, negocio_usuario_id, negocio_barrio_id, negocio_convenio_id, negocio_activo, negocio_utiliza_musica)
+VALUES (1, 1, 1, 1, TRUE, TRUE);
+
+INSERT INTO evaluacion_tarifa (evaluacion_tarifa_negocio_id, evaluacion_tarifa_activo) VALUES (1, TRUE);
+INSERT INTO pago_periodo (pago_periodo_negocio_id, pago_periodo_activo, pago_periodo_estado_pago_id, pago_periodo_periodo)
+VALUES (1, TRUE, 1, '2007');
+INSERT INTO estado_juridico_negocio (estado_juridico_negocio_negocio_id, estado_juridico_negocio_activo, estado_juridico_negocio_estado_id)
+VALUES (1, TRUE, 1);
+INSERT INTO negocio_estado_negocio (negocio_estado_negocio_negocio_id, negocio_estado_negocio_activo, negocio_estado_negocio_estado_id)
+VALUES (1, TRUE, 1);
+
+INSERT INTO liquidacion (liquidacion_negocio_id, liquidacion_activo, liquidacion_fecha_limite, liquidacion_paga, liquidacion_validez, liquidacion_anulado)
+VALUES (1, FALSE, '2007-09-28', FALSE, '2007-09-28', FALSE);
+
+INSERT INTO sucursal (sucursal_id, sucursal_zona_id) VALUES (9, 7);
+INSERT INTO zona (zona_id) VALUES (7);
+
+SELECT COUNT(DATOS.negocio_id) AS total FROM (SELECT negocio_razonsocial AS RAZON_SOCIAL,negocio_id, negocio_identificador AS IDENTIFICADOR, negocio_direccion AS DIRECCION, usuario_nombre||' '||(CASE WHEN usuario_apellido <>'' THEN usuario_apellido ELSE ' ' END) AS PROPIETARIO, convenio_nombre AS CONVENIO, ( CASE WHEN A.municipio_sucursal_id IS NOT NULL THEN A.municipio_sucursal_id WHEN A.municipio_depende_mun_id IS NOT NULL THEN ( SELECT Z.municipio_sucursal_id FROM municipio Z WHERE Z.municipio_id = ( SELECT J.municipio_depende_mun_id FROM municipio AS J WHERE J.municipio_id = A.municipio_id ) )END ) AS sucursal_id, A.municipio_departamento_id, A.municipio_id, localidad_id, barrio_id, negocio_convenio_id, evaluacion_tarifa_finalidad_musica_id, evaluacion_tarifa_nivel_socioeconomico_id, evaluacion_tarifa_categoria_id, estado_juridico_negocio_estado_id, negocio_estado_negocio_estado_id FROM negocio, barrio, localidad, municipio AS A, usuario, convenio, evaluacion_tarifa, pago_periodo, negocio_estado_negocio, estado_juridico_negocio, estado_juridico, estado_negocio WHERE negocio_id NOT IN ( SELECT liquidacion_negocio_id FROM liquidacion WHERE liquidacion_activo = true AND ( ( liquidacion_fecha_limite >= '2007-09-28' AND liquidacion_paga = 'f' ) OR (liquidacion_validez >= '2007-09-28' AND liquidacion_paga = 't') OR ( liquidacion_anulado = false ) ) ) AND estado_juridico_negocio_estado_id IN( SELECT estado_juridico_id FROM estado_juridico WHERE estado_juridico_bloquea = false ) AND negocio_activo = 't' AND negocio_utiliza_musica = 't' AND usuario_id = negocio_usuario_id AND negocio_barrio_id = barrio_id AND barrio_localidad_id = localidad_id AND localidad_municipio_id = A.municipio_id AND convenio_id = negocio_convenio_id AND evaluacion_tarifa_negocio_id = negocio_id AND evaluacion_tarifa_activo = 't' AND pago_periodo_negocio_id = negocio_id AND pago_periodo_activo = 't' AND pago_periodo_estado_pago_id = 1 AND pago_periodo_periodo = '2007' AND estado_juridico_negocio_negocio_id = negocio_id AND estado_juridico_negocio_activo = true AND estado_juridico_negocio_estado_id = estado_juridico_id AND negocio_estado_negocio_negocio_id = negocio_id AND negocio_estado_negocio_activo = true AND negocio_estado_negocio_estado_id = estado_negocio_id ) DATOS, sucursal, zona WHERE sucursal.sucursal_id = DATOS.sucursal_id AND sucursal_zona_id = zona_id AND sucursal_zona_id = 7 AND sucursal.sucursal_id = 9;

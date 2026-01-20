@@ -1,0 +1,5 @@
+CREATE ROLE testrole;
+BEGIN;
+CREATE TYPE enumtype as enum ('v1', 'v2');
+ALTER TYPE enumtype OWNER TO testrole;
+CREATE TABLE testtable (enumcolumn enumtype not null default 'v1');

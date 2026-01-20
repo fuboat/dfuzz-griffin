@@ -1,0 +1,20 @@
+create function foo (arg int)
+returns int
+language plpgsql
+as $$
+declare
+arg text;
+begin
+arg := '5';
+return bar(arg);
+end;
+$$;
+create function bar (arg text)
+returns int
+language plpgsql
+as $$
+begin
+return arg::int + 1;
+end;
+$$;
+select foo(1);

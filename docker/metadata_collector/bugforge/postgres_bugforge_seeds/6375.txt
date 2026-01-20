@@ -1,0 +1,5 @@
+SELECT to_tsquery('simple', 'normal@email.com');
+SELECT to_tsquery('simple', '-still-normal@email.com');
+SELECT to_tsquery('simple', '-not-normal-with-dash-@email.com');
+SELECT alias, description, token FROM ts_debug('english', '-myname@gmail.com');
+SELECT alias, description, token FROM ts_debug('english', '-myna-me-@gmail.com');

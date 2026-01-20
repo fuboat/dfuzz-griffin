@@ -1,0 +1,8 @@
+create table foo (key int, value bytea);
+INSERT INTO foo values ( 42, '\\314\\134'::bytea );
+analyze foo;
+INSERT INTO foo values ( 42, '\\314\\134' );
+analyze foo;
+select * from foo;
+set client_encoding to sqlascii;
+select * from foo;

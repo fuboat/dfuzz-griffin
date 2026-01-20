@@ -1,0 +1,4 @@
+select 1 = ANY(select unnest(ARRAY[1, 2]::integer[]));
+select ARRAY[1] && (select ARRAY[1, 2]::integer[]);
+select 1 = ANY(ARRAY[1, 2]::integer[]);
+select 1 in (select * from unnest(ARRAY[1, 2]::integer[]));

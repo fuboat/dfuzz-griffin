@@ -1,0 +1,35 @@
+DROP TABLE IF EXISTS ct_entry_chain;
+DROP TABLE IF EXISTS ct_entry;
+DROP TABLE IF EXISTS certificates;
+
+CREATE TABLE certificates (
+    id BIGINT PRIMARY KEY
+);
+
+CREATE TABLE ct_entry (
+    id BIGINT PRIMARY KEY,
+    certificate_chain_id BIGINT[]
+);
+
+CREATE TABLE ct_entry_chain (
+    ct_entry_id BIGINT NOT NULL,
+    certificate_id BIGINT NOT NULL,
+    PRIMARY KEY (ct_entry_id, certificate_id),
+    FOREIGN KEY (ct_entry_id) REFERENCES ct_entry(id),
+    FOREIGN KEY (certificate_id) REFERENCES certificates(id)
+);
+
+INSERT INTO certificates (id)
+SELECT generate_series(1, 10000);
+
+INSERT INTO ct_entry (id, certificate_chain_id)
+SELECT
+    gs.id,
+    ARRAY(SELECT generate_series(1, 1000))
+FROM
+    generate_series(1, 1000) AS gs(id);
+
+SET statement_timeout = 0;
+
+INSERT INTO ct_entry_chain (ct_entry_id, certificate_id)
+SELECT id, unnest(certificate_chain_id) FROM ct_entry;

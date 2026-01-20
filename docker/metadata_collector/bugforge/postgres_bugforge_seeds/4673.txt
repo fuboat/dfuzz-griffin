@@ -1,0 +1,27 @@
+ROLLBACK;
+BEGIN;
+CREATE TABLE bug_composite (
+column_a INT,
+column_b INT
+);
+CREATE TABLE bug_parent (
+id INT,
+info bug_composite
+);
+INSERT INTO bug_parent(id, info) VALUES (1, ROW(1, 2));
+CREATE OR REPLACE FUNCTION bug_update(r bug_parent) RETURNS void
+AS
+$BODY$
+BEGIN
+UPDATE bug_parent
+SET info = r.info
+WHERE id = r.id;
+END;
+$BODY$ LANGUAGE 'plpgsql' VOLATILE;
+SELECT bug_update(ROW(1, ROW(3, 5)));
+SELECT * FROM bug_parent;
+ALTER TABLE bug_composite ADD COLUMN column_c INT;
+SELECT * FROM bug_parent;
+SELECT bug_update(ROW(1, ROW(4, 6, 9)));
+SELECT * FROM bug_parent;
+SELECT version();

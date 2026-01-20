@@ -1,0 +1,35 @@
+DROP TABLE IF EXISTS base_a_artico;
+CREATE TABLE base_a_artico (
+    cdart TEXT
+);
+
+INSERT INTO base_a_artico (cdart) VALUES ('example_art_1'), ('example_art_2'), ('example_art');
+
+DROP TABLE IF EXISTS adp_d_rigpia;
+CREATE TABLE adp_d_rigpia (
+    dtfab DATE,
+    qtfan INTEGER,
+    qtpro INTEGER,
+    flsta TEXT,
+    cdart TEXT,
+    cddpu TEXT
+);
+
+INSERT INTO adp_d_rigpia (dtfab, qtfan, qtpro, flsta, cdart, cddpu) VALUES
+('2023-01-01', 10, 5, '', 'example_art', '01'),
+('2023-01-01', 15, 2, '', 'example_art', '02'),
+('2023-01-02', 20, 10, '', 'example_art', '03'),
+('2023-01-03', 5, 1, 'X', 'example_art', '01'),
+('2023-01-04', 5, 10, '', 'example_art', '01'),
+('2023-01-05', 10, 5, '', 'other_art', '01'),
+('2023-01-06', 10, 5, '', 'example_art', '04');
+
+SET datestyle='ISO';
+BEGIN;
+DECLARE articoli CURSOR FOR select cdart from base_a_artico ORDER BY cdart;
+FETCH ALL in articoli;
+DECLARE rigpia CURSOR FOR select dtfab,sum(qtfan-qtpro) from adp_d_rigpia where flsta='' and cdart='example_art' and qtfan>qtpro and cddpu not in ('04','05','06','07','08','09','91','92','93','94','95','96','97','98','A0','B8','C2','LF','SC') group by dtfab;
+FETCH ALL in rigpia;
+CLOSE rigpia;
+CLOSE articoli;
+END;

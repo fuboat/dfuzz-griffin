@@ -1,0 +1,2 @@
+WITH data_cte(str) AS (SELECT NULLIF(data_tmp.str, 'a') FROM (VALUES ('a')) data_tmp(str) WHERE FALSE) SELECT str::INTEGER FROM data_cte;
+WITH data_cte(str) AS (SELECT * FROM (VALUES ('1a'), ('2b')) data_tmp(str) WHERE FALSE) SELECT str::INTEGER FROM data_cte;

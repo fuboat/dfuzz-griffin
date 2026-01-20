@@ -1,0 +1,44 @@
+SET default_statistics_target = 1000;
+
+DROP TABLE IF EXISTS user_games;
+DROP TABLE IF EXISTS games;
+
+CREATE TABLE games (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE user_games (
+    user_id TEXT NOT NULL,
+    game_id INTEGER NOT NULL,
+    score INTEGER,
+    played_at TIMESTAMP DEFAULT NOW()
+);
+
+INSERT INTO games (name)
+SELECT 'Game ' || generate_series(1, 100000);
+
+INSERT INTO user_games (user_id, game_id, score)
+SELECT
+    CASE
+        WHEN s % 100 = 0 THEN '15202'
+        ELSE 'user_' || (s % 10000 + 1)
+    END,
+    (s % 100000) + 1,
+    (s % 1000) + 100
+FROM generate_series(1, 1000000) s;
+
+CREATE INDEX idx_user_games_user_id ON user_games (user_id);
+CREATE INDEX idx_user_games_game_id ON user_games (game_id);
+
+REINDEX TABLE user_games;
+REINDEX TABLE games;
+
+ANALYZE user_games;
+ANALYZE games;
+
+explain analyze SELECT * FROM user_games t1 JOIN games t2 ON (t1.game_id = t2.id) WHERE t1.user_id = '15202';
+
+select * from pg_stats where tablename = 'games' and attname = 'id';
+
+SELECT relname AS TableName, to_char(seq_scan, '999,999,999,999') AS TotalSeqScan, to_char(idx_scan, '999,999,999,999') AS TotalIndexScan, to_char(n_live_tup, '999,999,999,999') AS TableRows, pg_size_pretty(pg_relation_size(relname :: regclass)) AS TableSize FROM pg_stat_all_tables WHERE schemaname = 'public' and relname = 'games' ORDER BY relname ASC;

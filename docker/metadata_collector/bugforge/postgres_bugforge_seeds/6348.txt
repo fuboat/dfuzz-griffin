@@ -1,0 +1,55 @@
+DROP TABLE IF EXISTS saldo_detalle_cartera CASCADE;
+DROP TABLE IF EXISTS movimiento_contable CASCADE;
+
+CREATE TABLE movimiento_contable (
+    id_mov_contable INTEGER PRIMARY KEY,
+    proyecto VARCHAR(255)
+);
+
+CREATE TABLE saldo_detalle_cartera (
+    movimiento_contable INTEGER
+);
+
+ALTER TABLE saldo_detalle_cartera
+ADD CONSTRAINT fk_movimiento_contable
+FOREIGN KEY (movimiento_contable) REFERENCES movimiento_contable(id_mov_contable);
+
+INSERT INTO movimiento_contable (id_mov_contable, proyecto)
+SELECT
+    id,
+    CASE WHEN id % 10 = 0 THEN '185' ELSE '186' END
+FROM generate_series(1, 100000) AS id;
+
+INSERT INTO saldo_detalle_cartera (movimiento_contable)
+SELECT id
+FROM generate_series(1, 100000) AS id;
+
+DELETE FROM saldo_detalle_cartera WHERE saldo_detalle_cartera.movimiento_contable IN (SELECT s.movimiento_contable FROM saldo_detalle_cartera s INNER JOIN movimiento_contable m ON m.id_mov_contable = s.movimiento_contable AND m.proyecto = '185');
+
+DROP TABLE IF EXISTS saldo_detalle_cartera CASCADE;
+DROP TABLE IF EXISTS movimiento_contable CASCADE;
+
+CREATE TABLE movimiento_contable (
+    id_mov_contable INTEGER PRIMARY KEY,
+    proyecto VARCHAR(255)
+);
+
+CREATE TABLE saldo_detalle_cartera (
+    movimiento_contable INTEGER
+);
+
+ALTER TABLE saldo_detalle_cartera
+ADD CONSTRAINT fk_movimiento_contable
+FOREIGN KEY (movimiento_contable) REFERENCES movimiento_contable(id_mov_contable);
+
+INSERT INTO movimiento_contable (id_mov_contable, proyecto)
+SELECT
+    id,
+    CASE WHEN id % 10 = 0 THEN '185' ELSE '186' END
+FROM generate_series(1, 100000) AS id;
+
+INSERT INTO saldo_detalle_cartera (movimiento_contable)
+SELECT id
+FROM generate_series(1, 100000) AS id;
+
+DELETE FROM saldo_detalle_cartera USING movimiento_contable m WHERE saldo_detalle_cartera.movimiento_contable = m.id_mov_contable AND m.proyecto='185';

@@ -1,0 +1,4 @@
+CREATE TABLE docprimary (id integer NOT NULL, basedon integer, CONSTRAINT id_pk PRIMARY KEY (id));
+CREATE INDEX basedon_idx ON docprimary USING btree (basedon);
+SELECT d1.ID, d2.ID FROM DocPrimary d1 JOIN DocPrimary d2 ON d2.BasedOn=d1.ID WHERE (d1.ID=234409763) or (d2.ID=234409763);
+SELECT d1.ID, d2.ID FROM DocPrimary d1 JOIN DocPrimary d2 ON d2.BasedOn=d1.ID WHERE (d2.BasedOn=234409763) or (d2.ID=234409763);

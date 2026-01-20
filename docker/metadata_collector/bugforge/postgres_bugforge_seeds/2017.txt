@@ -1,0 +1,10 @@
+create table foo (f1 integer);
+insert into foo values (1);
+insert into foo values (2);
+create view v1 as select sum(f1) as sum from foo;
+select * from v1;
+select sum as s from v1;
+create view v2 as select f1*10 as tenX from foo;
+select * from v2;
+select tenX as t from v2;
+select version();

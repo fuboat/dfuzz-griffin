@@ -1,0 +1,18 @@
+DROP TABLE IF EXISTS offer_request_rating;
+DROP TABLE IF EXISTS company_data;
+DROP TABLE IF EXISTS offer_message_data;
+DROP TABLE IF EXISTS offer_request_data;
+CREATE TABLE offer_request_data (offer_request_id INT PRIMARY KEY, offer_text TEXT, offer_date DATE, activity_id INT, is_checked INT, is_spam INT);
+CREATE TABLE offer_message_data (offer_request_id INT, recipient_company_id INT, activity_id INT);
+CREATE TABLE company_data (company_id INT PRIMARY KEY, company_name TEXT);
+CREATE TABLE offer_request_rating (offer_request_id INT, rate INT);
+INSERT INTO offer_request_data (offer_request_id, offer_text, offer_date, activity_id, is_checked, is_spam) VALUES (1, 'Offer 1', '2023-01-01', 3239, 1, 0), (2, 'Offer 2', '2023-01-02', 3239, 1, 0), (3, 'Offer 3 (No Rating)', '2023-01-03', 3239, 1, 0), (4, 'Offer 4 (Filtered Out)', '2023-01-04', 1000, 1, 0);
+INSERT INTO offer_message_data (offer_request_id, recipient_company_id, activity_id) VALUES (1, 101, 3239), (2, 102, 3239), (3, 101, 3239);
+INSERT INTO company_data (company_id, company_name) VALUES (101, 'Company A'), (102, 'Company B');
+INSERT INTO offer_request_rating (offer_request_id, rate) VALUES (1, 5), (1, 4), (2, 3);
+-- Original query (results in NULL for 'Offer 3 (No Rating)' due to SUM(NULL) behavior):
+SELECT OFREQD.offer_request_id, OFREQD.offer_text, OFREQD.offer_date, CD.company_name, ( SUM( orr.rate ) ) AS offer_rating FROM offer_request_data AS OFREQD JOIN offer_message_data AS OFMD ON ( OFREQD.offer_request_id = OFMD.offer_request_id ) JOIN company_data AS CD ON ( OFMD.recipient_company_id = CD.company_id ) LEFT JOIN offer_request_rating orr ON orr.offer_request_id = OFREQD.offer_request_id WHERE ( OFREQD.activity_id = 3239 OR OFMD.activity_id=3239 ) AND OFREQD.is_checked = 1 AND OFREQD.is_spam=0 GROUP BY OFREQD.offer_request_id, OFREQD.offer_text, CD.company_name, OFREQD.offer_date ORDER BY offer_rating DESC OFFSET 0 LIMIT 10;
+-- Query using COUNT (works as expected, 0 for no rating):
+SELECT OFREQD.offer_request_id, OFREQD.offer_text, OFREQD.offer_date, CD.company_name, ( COUNT( orr.rate ) ) AS offer_rating FROM offer_request_data AS OFREQD JOIN offer_message_data AS OFMD ON ( OFREQD.offer_request_id = OFMD.offer_request_id ) JOIN company_data AS CD ON ( OFMD.recipient_company_id = CD.company_id ) LEFT JOIN offer_request_rating orr ON orr.offer_request_id = OFREQD.offer_request_id WHERE ( OFREQD.activity_id = 3239 OR OFMD.activity_id=3239 ) AND OFREQD.is_checked = 1 AND OFREQD.is_spam=0 GROUP BY OFREQD.offer_request_id, OFREQD.offer_text, CD.company_name, OFREQD.offer_date ORDER BY offer_rating DESC OFFSET 0 LIMIT 10;
+-- Corrected query using SUM(COALESCE(orr.rate, 0)) (returns 0 for no rating):
+SELECT OFREQD.offer_request_id, OFREQD.offer_text, OFREQD.offer_date, CD.company_name, ( SUM( COALESCE(orr.rate, 0) ) ) AS offer_rating FROM offer_request_data AS OFREQD JOIN offer_message_data AS OFMD ON ( OFREQD.offer_request_id = OFMD.offer_request_id ) JOIN company_data AS CD ON ( OFMD.recipient_company_id = CD.company_id ) LEFT JOIN offer_request_rating orr ON orr.offer_request_id = OFREQD.offer_request_id WHERE ( OFREQD.activity_id = 3239 OR OFMD.activity_id=3239 ) AND OFREQD.is_checked = 1 AND OFREQD.is_spam=0 GROUP BY OFREQD.offer_request_id, OFREQD.offer_text, CD.company_name, OFREQD.offer_date ORDER BY offer_rating DESC OFFSET 0 LIMIT 10;

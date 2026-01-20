@@ -1,0 +1,8 @@
+drop table if exists dog;
+drop table if exists person;
+create table person (id int not null, name text);
+alter table person add constraint person_pkey primary key (id);
+create table dog (owner_id int, name text);
+alter table dog add constraint dog_to_owner foreign key (owner_id) references person (id);
+select constraint_name, unique_constraint_name from information_schema.referential_constraints;
+select table_name, column_name from information_schema.constraint_column_usage where constraint_name='dog_to_owner';

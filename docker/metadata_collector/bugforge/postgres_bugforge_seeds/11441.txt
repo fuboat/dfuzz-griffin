@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS qqq_test;
+CREATE TABLE qqq_test(resume_id integer, is_finished integer);
+INSERT INTO qqq_test (resume_id, is_finished) SELECT generate_series(1, 1000000), (random() * 10)::int % 7;
+COMMIT;
+ANALYZE qqq_test;
+-- Scenario 1: Simple partial index, works as expected (Index Only Scan)
+CREATE INDEX qqq_test_1_key ON qqq_test(resume_id, is_finished) WHERE is_finished = 0;
+EXPLAIN ANALYZE SELECT * FROM qqq_test WHERE is_finished = 0 ORDER BY resume_id LIMIT 1;
+DROP INDEX qqq_test_1_key;
+-- Scenario 2: Partial index with ANY, but without is_finished in index columns, works as expected (Index Scan)
+CREATE INDEX qqq_test_3_key ON qqq_test(resume_id) WHERE (is_finished = ANY (ARRAY[0, 5]));
+EXPLAIN ANALYZE SELECT * FROM qqq_test WHERE is_finished = ANY (ARRAY[0, 5]) ORDER BY resume_id LIMIT 1;
+DROP INDEX qqq_test_3_key;
+-- Scenario 3: The problematic case - Partial index with ANY, with is_finished in index columns, leads to slow Sort+Limit
+CREATE INDEX qqq_test_2_key ON qqq_test(resume_id, is_finished) WHERE (is_finished = ANY (ARRAY[0, 5]));
+EXPLAIN ANALYZE SELECT * FROM qqq_test WHERE is_finished = ANY (ARRAY[0, 5]) ORDER BY resume_id LIMIT 1;
+DROP TABLE qqq_test;

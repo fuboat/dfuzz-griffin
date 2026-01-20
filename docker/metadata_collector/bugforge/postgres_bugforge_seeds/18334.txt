@@ -1,0 +1,63 @@
+DROP TABLE IF EXISTS fc;
+DROP TABLE IF EXISTS dc;
+DROP FUNCTION IF EXISTS func1(text);
+
+CREATE OR REPLACE FUNCTION func1(input_str text) RETURNS integer AS $$
+BEGIN
+    IF input_str = 'STR2' THEN
+        RETURN 100;
+    ELSIF input_str = 'STR3' THEN
+        RETURN 200;
+    ELSE
+        RETURN length(input_str);
+    END IF;
+END;
+$$ LANGUAGE plpgsql IMMUTABLE;
+
+CREATE TABLE dc (
+    id integer PRIMARY KEY,
+    vid integer,
+    p text,
+    aids integer[]
+);
+
+CREATE TABLE fc (
+    pid integer,
+    vid integer,
+    n text
+);
+
+INSERT INTO dc (id, vid, p, aids) VALUES
+(1, 100, 'STR1_suffix1', '{1,2,3}'), -- Will match dt1's aids condition if subquery returns 3
+(2, 100, 'STR1_suffix2', '{1,4,6}'),
+(3, 100, 'STR1', '{1,6,7}'),         -- Source for dt1's aids subquery (id=3)
+(4, 200, 'STR_other', '{8,9,5}'),   -- Will match dt2's aids condition if subquery returns 5
+(5, 200, '', '{11,12,13}');          -- Source for dt2's aids subquery (id=5)
+
+INSERT INTO fc (pid, vid, n) VALUES
+(1, 100, 'N1'),
+(2, 100, 'N2'),
+(3, 100, 'N3'),
+(4, 200, 'N4'),
+(5, 200, 'N5');
+
+set max_parallel_workers = 8;
+set work_mem = '20GB';
+WITH dt1 AS (
+  SELECT right(d.p, -length('STR1') - 1) || 'STR4' || f.n AS p1
+  FROM dc d
+  INNER JOIN fc f ON f.pid = d.id AND f.vid = d.vid
+  WHERE f.vid = func1('STR2')
+  AND d.aids && ARRAY[(SELECT id FROM dc WHERE p = 'STR1' AND vid = func1('STR2'))]
+  AND right(d.p, -length('STR1') - 1) || 'STR4' || f.n != ''
+), dt2 AS (
+  SELECT d.p || 'STR4' || f.n AS p2
+  FROM dc d
+  INNER JOIN fc f ON f.pid = d.id AND f.vid = d.vid
+  WHERE f.vid = func1('STR3')
+  AND d.aids && ARRAY[(SELECT id FROM dc WHERE p = '' AND vid = func1('STR3'))]
+  AND d.p || 'STR4' || f.n != ''
+)
+SELECT dt2.p2
+FROM dt1 RIGHT OUTER JOIN dt2 ON p1 = p2
+WHERE p1 IS NULL;

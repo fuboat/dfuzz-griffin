@@ -1,0 +1,35 @@
+DROP TABLE IF EXISTS table1 CASCADE;
+DROP TABLE IF EXISTS table2 CASCADE;
+DROP SEQUENCE IF EXISTS table1_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS table2_id_seq CASCADE;
+CREATE SEQUENCE table2_id_seq;
+CREATE TABLE table2 (
+    id integer NOT NULL DEFAULT nextval('table2_id_seq'),
+    name character varying(128) NOT NULL,
+    "timestamp" timestamp without time zone,
+    CONSTRAINT table2_pkey PRIMARY KEY (id)
+);
+CREATE UNIQUE INDEX table2_name_key ON table2 USING btree (name);
+CREATE INDEX table2_name_lower_index ON table2 USING btree (lower(name::text));
+CREATE SEQUENCE table1_id_seq;
+CREATE TABLE table1 (
+    id integer NOT NULL DEFAULT nextval('table1_id_seq'),
+    table2_id integer,
+    CONSTRAINT table1_pkey PRIMARY KEY (id)
+);
+CREATE INDEX table1_table2_id_index ON table1 USING btree (table2_id) WHERE (NOT (table2_id = 1));
+ALTER TABLE table1 ADD CONSTRAINT table1_table2_id_exists FOREIGN KEY (table2_id) REFERENCES table2(id);
+INSERT INTO table2 (id, name, "timestamp")
+SELECT g, 'name_' || g, now() - (g || ' minutes')::interval
+FROM generate_series(1, 100000) g;
+UPDATE table2 SET name = 'nicestring' WHERE id = 1000;
+INSERT INTO table2 (id, name, "timestamp") VALUES (2841962, 'some_other_name', now()) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name;
+INSERT INTO table1 (table2_id)
+SELECT (random() * 99999)::int + 1
+FROM generate_series(1, 500000) g;
+INSERT INTO table1 (table2_id) SELECT 1000 FROM generate_series(1, 50);
+INSERT INTO table1 (table2_id) SELECT 2841962 FROM generate_series(1, 50);
+ANALYZE table1;
+ANALYZE table2;
+EXPLAIN ANALYZE SELECT * FROM table1, table2 WHERE table1.table2_id = table2.id AND table2.id = 2841962;
+EXPLAIN ANALYZE SELECT * FROM table1, table2 WHERE table1.table2_id = table2.id AND lower(table2.name) = lower('nicestring');

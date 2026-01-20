@@ -1,0 +1,8 @@
+DROP DATABASE IF EXISTS lzzhang_db;
+CREATE DATABASE lzzhang_db;
+CREATE TABLE lzzhang_tab(id int);
+INSERT INTO lzzhang_tab VALUES(1);
+SELECT tup_fetched, stats_reset FROM pg_stat_database WHERE datname='lzzhang_db';
+SELECT pg_sleep(1);
+SELECT pg_stat_reset_single_table_counters('lzzhang_tab'::regclass::oid);
+SELECT tup_fetched, stats_reset FROM pg_stat_database WHERE datname='lzzhang_db';

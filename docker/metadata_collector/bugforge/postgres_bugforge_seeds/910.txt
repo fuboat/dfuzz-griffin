@@ -1,0 +1,5 @@
+CREATE TABLE main (f1 int4 NOT NULL, PRIMARY KEY(f1));
+CREATE TABLE derived (f2 int4) INHERITS (main);
+CREATE TABLE other (f3 int4, f1 int4 NOT NULL);
+explain analyze SELECT * FROM main WHERE f1=1;
+explain analyze SELECT * FROM main m, other o WHERE o.f3=1 AND o.f1=m.f1;

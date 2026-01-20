@@ -1,0 +1,105 @@
+CREATE DOMAIN Molecule AS TEXT;
+
+CREATE OR REPLACE FUNCTION molecule_lt(Molecule, Molecule) RETURNS boolean AS 'SELECT $1 < $2' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE OR REPLACE FUNCTION molecule_le(Molecule, Molecule) RETURNS boolean AS 'SELECT $1 <= $2' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE OR REPLACE FUNCTION molecule_eq(Molecule, Molecule) RETURNS boolean AS 'SELECT $1 = $2' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE OR REPLACE FUNCTION molecule_ge(Molecule, Molecule) RETURNS boolean AS 'SELECT $1 >= $2' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE OR REPLACE FUNCTION molecule_gt(Molecule, Molecule) RETURNS boolean AS 'SELECT $1 > $2' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE OR REPLACE FUNCTION molecule_ne(Molecule, Molecule) RETURNS boolean AS 'SELECT $1 <> $2' LANGUAGE SQL IMMUTABLE STRICT;
+
+CREATE OPERATOR &%<%& (
+    LEFTARG = Molecule,
+    RIGHTARG = Molecule,
+    PROCEDURE = molecule_lt,
+    COMMUTATOR = &%>%&,
+    NEGATOR = &%>=%&,
+    RESTRICT = scalarltsel,
+    JOIN = scalarltjoinsel
+);
+CREATE OPERATOR &%<=%& (
+    LEFTARG = Molecule,
+    RIGHTARG = Molecule,
+    PROCEDURE = molecule_le,
+    COMMUTATOR = &%>=%&,
+    NEGATOR = &%>%&,
+    RESTRICT = scalarlesel,
+    JOIN = scalarlejoinsel
+);
+CREATE OPERATOR &%=%& (
+    LEFTARG = Molecule,
+    RIGHTARG = Molecule,
+    PROCEDURE = molecule_eq,
+    COMMUTATOR = &%=%&,
+    NEGATOR = &%<>%&,
+    RESTRICT = eqsel,
+    JOIN = eqjoinsel
+);
+CREATE OPERATOR &%>=%& (
+    LEFTARG = Molecule,
+    RIGHTARG = Molecule,
+    PROCEDURE = molecule_ge,
+    COMMUTATOR = &%<=%&,
+    NEGATOR = &%<%&,
+    RESTRICT = scalargesel,
+    JOIN = scalargejoinsel
+);
+CREATE OPERATOR &%>%& (
+    LEFTARG = Molecule,
+    RIGHTARG = Molecule,
+    PROCEDURE = molecule_gt,
+    COMMUTATOR = &%<%&,
+    NEGATOR = &%<=%&,
+    RESTRICT = scalargtsel,
+    JOIN = scalargtjoinsel
+);
+CREATE OPERATOR &%<>%& (
+    LEFTARG = Molecule,
+    RIGHTARG = Molecule,
+    PROCEDURE = molecule_ne,
+    COMMUTATOR = &%<>%&,
+    NEGATOR = &%=%&,
+    RESTRICT = neqsel,
+    JOIN = neqjoinsel
+);
+
+CREATE OR REPLACE FUNCTION molecule_relevance_compare(Molecule, Molecule) RETURNS integer AS $$
+    SELECT CASE
+        WHEN $1 < $2 THEN -1
+        WHEN $1 = $2 THEN 0
+        ELSE 1
+    END;
+$$ LANGUAGE SQL IMMUTABLE STRICT COST 40000;
+
+CREATE OPERATOR CLASS molecule_btree_ops DEFAULT FOR TYPE Molecule USING btree AS
+    OPERATOR 1 &%<%&,
+    OPERATOR 2 &%<=%&,
+    OPERATOR 3 &%=%&,
+    OPERATOR 4 &%>=%&,
+    OPERATOR 5 &%>%&,
+    FUNCTION 1 molecule_relevance_compare(Molecule, Molecule);
+
+CREATE OR REPLACE FUNCTION molecule_contains(TEXT, Molecule) RETURNS boolean AS 'SELECT POSITION($1 IN $2) > 0' LANGUAGE SQL IMMUTABLE STRICT;
+CREATE OPERATOR |<| (
+    LEFTARG = TEXT,
+    RIGHTARG = Molecule,
+    PROCEDURE = molecule_contains
+);
+
+CREATE TABLE pbch (id serial, mol Molecule);
+CREATE TABLE real_table (id serial, val numeric);
+
+INSERT INTO pbch (mol) VALUES ('C1CC1'), ('BrC=CBr'), ('CCC'), ('BrBrBr');
+INSERT INTO real_table (id, val) VALUES (1, 0.5), (2, 0.9), (3, 0.1), (4, 0.7);
+
+CREATE INDEX ON pbch (mol);
+
+EXPLAIN SELECT mol FROM pbch WHERE 'Br' |<| mol ORDER BY mol;
+EXPLAIN SELECT * FROM pbch p, real_table r WHERE 'Br' |<| p.mol AND r.val < 0.8 AND p.id = r.id ORDER BY mol;
+SET enable_sort TO off;
+EXPLAIN SELECT * FROM pbch p, real_table r WHERE 'Br' |<| p.mol AND r.val < 0.8 AND p.id = r.id ORDER BY mol;
+ALTER FUNCTION molecule_relevance_compare(Molecule, Molecule) COST 40000;
+EXPLAIN SELECT molecule_relevance_compare(mol, 'C') FROM pbch;
+EXPLAIN SELECT * FROM pbch p JOIN real_table r ON p.id = r.id WHERE 'Br' |<| p.mol AND r.val < 0.8 ORDER BY mol;
+ALTER FUNCTION molecule_relevance_compare(Molecule, Molecule) COST 80000;
+EXPLAIN SELECT molecule_relevance_compare(mol, 'C') FROM pbch;
+EXPLAIN SELECT * FROM pbch p JOIN real_table r ON p.id = r.id WHERE 'Br' |<| p.mol AND r.val < 0.8 ORDER BY mol;

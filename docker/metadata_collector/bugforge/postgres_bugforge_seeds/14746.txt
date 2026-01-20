@@ -1,0 +1,9 @@
+create table a (id int primary key);
+create table b(aid int, crt_time timestamp, val numeric);
+create index idx_b_1 on b(aid, crt_time desc);
+insert into a select generate_series(0,999);
+insert into b select random()*999, clock_timestamp(), random() from generate_series(1,100000);
+explain select (t.b).aid,(t.b).val,(t.b).crt_time from (select (select b from b where b.aid=a.id order by crt_time desc limit 1) as b from a) t where (t.b).aid is not null;
+explain select (t.b).aid,(t.b).val,(t.b).crt_time from (select (select b from b where b.aid=a.id order by crt_time desc limit 1) as b from a limit 1000) t where (t.b).aid is not null;
+explain analyze select (t.b).aid,(t.b).val,(t.b).crt_time from (select (select b from b where b.aid=a.id order by crt_time desc limit 1) as b from a limit 1000) t where (t.b).aid is not null;
+explain analyze select (t.b).aid,(t.b).val,(t.b).crt_time from (select (select b from b where b.aid=a.id order by crt_time desc limit 1) as b from a) t where (t.b).aid is not null;

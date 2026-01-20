@@ -1,0 +1,4 @@
+create domain tstdom as integer not null;
+create table test (a tstdom);
+insert into test select (r).* from (select null::test as r) s;
+select * from test;

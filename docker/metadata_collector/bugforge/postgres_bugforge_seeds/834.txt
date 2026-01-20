@@ -1,0 +1,26 @@
+CREATE TABLE ctacte (
+    id SERIAL PRIMARY KEY,
+    numoble VARCHAR(255) NOT NULL
+);
+CREATE TABLE obligacion (
+    id SERIAL PRIMARY KEY,
+    numoble VARCHAR(255) NOT NULL,
+    objeto VARCHAR(255) NOT NULL
+);
+CREATE INDEX idx_ctacte_numoble ON ctacte (numoble);
+CREATE INDEX idx_obligacion_numoble ON obligacion (numoble);
+CREATE INDEX idx_obligacion_objeto ON obligacion (objeto);
+INSERT INTO ctacte (numoble) VALUES
+('2500001368995'),
+('2500001368996'),
+('2500001368997'),
+('2500001368998'),
+('2500001368999');
+INSERT INTO obligacion (numoble, objeto) VALUES
+('2500001368995', '00000007314'),
+('2500001368996', '00000007315'),
+('2500001368995', '00000007316'),
+('2500001368997', '00000007314'),
+('2500001368998', '00000007317');
+select * from ctacte where numoble in (select numoble from obligacion where numoble='2500001368995');
+select c.* from ctacte c inner join obligacion o on (c.numoble=o.numoble and o.objeto='00000007314');

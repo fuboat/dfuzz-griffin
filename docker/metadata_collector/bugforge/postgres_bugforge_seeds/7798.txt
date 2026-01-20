@@ -1,0 +1,12 @@
+CREATE TABLE cards ( id serial primary key, auswname varchar );
+CREATE TABLE cards_status_cache ( id INT PRIMARY KEY, response_ok VARCHAR );
+CREATE TABLE card_actions ( id serial PRIMARY KEY, card_id integer NOT NULL DEFAULT 0, uid VARCHAR );
+INSERT INTO cards ( id, auswname ) VALUES (1, 'test1');
+INSERT INTO card_actions (id, card_id) VALUES (5, 1);
+CREATE OR REPLACE RULE expire_cards_status_cache AS ON UPDATE TO card_actions DO ( SELECT id FROM cards WHERE (id = OLD.card_id) OR (id = NEW.card_id) FOR UPDATE OF cards; DELETE FROM cards_status_cache WHERE (id = OLD.card_id) OR (id = NEW.card_id); );
+BEGIN;
+SELECT id FROM cards WHERE id=1 FOR UPDATE;
+INSERT INTO cards_status_cache (id, response_ok) VALUES (1, 'resp1');
+COMMIT;
+UPDATE card_actions SET uid = 'abcdef01' WHERE card_actions.id = 5;
+SELECT * FROM cards_status_cache;

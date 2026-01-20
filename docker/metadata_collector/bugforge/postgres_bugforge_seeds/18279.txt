@@ -1,0 +1,4 @@
+CREATE TABLE email_stats (id varchar NOT NULL PRIMARY KEY, user_id integer NOT NULL, date date NOT NULL, count integer NOT NULL);
+CREATE UNIQUE INDEX user_id_date ON email_stats(user_id, date);
+INSERT INTO email_stats (id, user_id, date, count) VALUES ('2024-01-01_1', 1, '2024-01-01', 1);
+INSERT INTO email_stats (id, user_id, date, count) VALUES ('2024-01-01_1', 1, '2024-01-01', 1) ON CONFLICT (id) DO UPDATE SET count = email_stats.count + 1;

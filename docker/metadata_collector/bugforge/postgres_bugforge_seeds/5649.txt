@@ -1,0 +1,77 @@
+DROP TABLE IF EXISTS plan_s;
+DROP TABLE IF EXISTS service_types;
+DROP TABLE IF EXISTS services;
+DROP TABLE IF EXISTS resstat_2010_08;
+
+CREATE TABLE resstat_2010_08 (
+    id SERIAL PRIMARY KEY,
+    service_id INT NOT NULL,
+    tarif_id INT NOT NULL,
+    value DECIMAL(10, 2)
+);
+
+CREATE TABLE services (
+    id SERIAL PRIMARY KEY,
+    shortname TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE service_types (
+    shortname TEXT PRIMARY KEY,
+    abonent_service BOOLEAN NOT NULL
+);
+
+CREATE TABLE plan_s (
+    id SERIAL PRIMARY KEY,
+    shortname TEXT NOT NULL,
+    tarif_id INT NOT NULL,
+    plan_name TEXT
+);
+
+INSERT INTO services (id, shortname) VALUES
+(1, 'internet'),
+(2, 'tv'),
+(3, 'phone'),
+(4, 'mobile');
+
+INSERT INTO service_types (shortname, abonent_service) VALUES
+('internet', TRUE),
+('tv', FALSE),
+('phone', TRUE),
+('mobile', TRUE),
+('broadband', FALSE);
+
+INSERT INTO plan_s (shortname, tarif_id, plan_name) VALUES
+('internet', 101, 'Basic Internet'),
+('internet', 102, 'Premium Internet'),
+('phone', 201, 'Local Calls'),
+('phone', 202, 'International Calls'),
+('mobile', 301, 'Mobile Plan A'),
+('mobile', 302, 'Mobile Plan B'),
+('tv', 401, 'TV Basic');
+
+INSERT INTO resstat_2010_08 (service_id, tarif_id, value)
+SELECT
+    (i % 4) + 1 AS service_id,
+    CASE (i % 3)
+        WHEN 0 THEN 101
+        WHEN 1 THEN 201
+        WHEN 2 THEN 301
+    END AS tarif_id,
+    random() * 1000 AS value
+FROM generate_series(1, 100000) AS i;
+
+CREATE INDEX ON resstat_2010_08 (service_id);
+CREATE INDEX ON resstat_2010_08 (tarif_id);
+CREATE INDEX ON services (shortname);
+CREATE INDEX ON plan_s (shortname);
+CREATE INDEX ON plan_s (tarif_id);
+
+ANALYZE resstat_2010_08;
+ANALYZE services;
+ANALYZE service_types;
+ANALYZE plan_s;
+
+EXPLAIN ANALYZE SELECT * FROM resstat_2010_08
+JOIN services ON resstat_2010_08.service_id=services.id
+JOIN service_types ON service_types.shortname = services.shortname
+LEFT JOIN plan_s ON service_types.abonent_service=true AND plan_s.shortname=service_types.shortname AND resstat_2010_08.tarif_id=plan_s.tarif_id;

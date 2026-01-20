@@ -1,0 +1,8 @@
+create type type_mnemonic as enum ('ex', 'in');
+create table tbl_for_tst(id integer, type type_mnemonic[]);
+insert into tbl_for_tst(id, type) values (1, '{ex}'), (2, '{in}'), (3, '{ex}'), (4, '{in}');
+select * from tbl_for_tst;
+do $$ declare r tbl_for_tst; vtbl_for_tst jsonb; adata jsonb := '{"type":[]}'; begin select to_jsonb(e) into vtbl_for_tst from tbl_for_tst e where e.id = 1; r := jsonb_populate_record(r, vtbl_for_tst || adata); update tbl_for_tst e set type = r.type where e.id = 1; end; $$;
+select id, type, type = '{}' as res from tbl_for_tst;
+update tbl_for_tst set type = '{}' where id = 4;
+select id, type, type = '{}' as res from tbl_for_tst;

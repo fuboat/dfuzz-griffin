@@ -1,0 +1,7 @@
+BEGIN;
+CREATE table foo (id integer primary key);
+CREATE TABLE bar(id integer, foo_id integer);
+insert into foo (id) values (1);
+insert into bar(id,foo_id) values (1, 1);
+alter table bar add constraint foo_fkey foreign key (foo_id) references foo(id) deferrable initially deferred;
+COMMIT;

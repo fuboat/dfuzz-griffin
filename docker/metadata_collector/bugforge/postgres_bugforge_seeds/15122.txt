@@ -1,0 +1,17 @@
+CREATE OR REPLACE FUNCTION is_even(n integer) RETURNS boolean AS $BODY$
+BEGIN
+return n%2 = 0;
+END ; $BODY$  LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION is_even_positive(n integer) RETURNS boolean AS $BODY$
+BEGIN
+return is_even(n) and n > 0;
+END ; $BODY$  LANGUAGE plpgsql;
+CREATE TABLE test_check (
+n integer,
+CONSTRAINT even_chk CHECK (is_even(n)));
+CREATE TABLE test_check2(
+n integer,
+CONSTRAINT even_positive_chk CHECK (is_even_positive(n)));
+insert into test_check values (2);
+insert into test_check values (-2);
+insert into test_check2 values (2);

@@ -1,0 +1,13 @@
+create table transaction (
+transaction_id bigint not null,
+bc_id bigint,
+recipient_iln varchar(20) not null,
+transaction_date timestamp,
+transaction_type varchar(20),
+transaction_state varchar(20),
+productive char(2),
+remark varchar(255),
+origin char(2),
+cc_trans_id numeric(38),
+constraint xpktransaction primary key (transaction_id));
+SELECT * FROM transaction WHERE transaction_date >= to_timestamp('01.01.2002', 'DD.MM.YYYY') AND transaction_date < to_timestamp('01.01.2003', 'DD.MM.YYYY');

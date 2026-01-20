@@ -1,0 +1,41 @@
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS clients;
+
+CREATE TABLE orders (
+    id BIGSERIAL PRIMARY KEY,
+    merchant_id INTEGER NOT NULL,
+    order_value NUMERIC(10, 2),
+    order_date TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE clients (
+    id BIGSERIAL PRIMARY KEY,
+    merchant_id INTEGER NOT NULL,
+    client_name VARCHAR(255),
+    registration_date DATE
+);
+
+-- Insert a substantial amount of data to simulate a real-world scenario
+-- and make performance issues more apparent.
+INSERT INTO orders (merchant_id, order_value, order_date)
+SELECT
+    (i % 1000) + 1 AS merchant_id, -- merchant_id from 1 to 1000
+    (RANDOM() * 1000)::NUMERIC(10, 2) AS order_value,
+    NOW() - (i * INTERVAL '1 minute') AS order_date
+FROM generate_series(1, 500000) AS i;
+
+INSERT INTO clients (merchant_id, client_name, registration_date)
+SELECT
+    (i % 1000) + 1 AS merchant_id, -- merchant_id from 1 to 1000
+    'Client ' || i AS client_name,
+    (NOW() - (i * INTERVAL '1 day'))::DATE AS registration_date
+FROM generate_series(1, 500000) AS i;
+
+-- Create the index suggested in the bug description to mitigate the performance issue
+CREATE INDEX q ON clients (merchant_id, id);
+
+-- The problematic queries from the original PoC
+-- Replace 'XXXXXX' with a specific merchant_id for testing the performance.
+-- Using merchant_id = 500 as an example.
+SELECT id FROM orders WHERE merchant_id = 500 ORDER BY id DESC LIMIT 31;
+SELECT id FROM clients WHERE merchant_id = 500 ORDER BY id LIMIT 3;

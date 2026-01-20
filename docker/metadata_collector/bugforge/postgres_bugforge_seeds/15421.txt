@@ -1,0 +1,5 @@
+CREATE TABLE public.tmp (id integer NOT NULL, name text);
+INSERT INTO tmp VALUES(1, 'test');
+SELECT COUNT(id) AS "records_found" FROM "tmp" WHERE lower("tmp"."name") LIKE 't\\';
+SELECT COUNT(id) AS "records_found" FROM "tmp" WHERE lower("tmp"."name") LIKE 'te\\';
+SELECT COUNT(id) AS "records_found" FROM "tmp" WHERE lower("tmp"."name") LIKE 'rs\\';

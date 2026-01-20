@@ -1,0 +1,4 @@
+select distinct on (bug) bug from ( select * from (select 'string one' AS bug from generate_series(0,1)) s1 UNION select * from (select 'string two' bug from generate_series(0,0)) s2 ) x;
+select distinct on (bug) bug from ( select * from (select 'string one'::text AS bug from generate_series(0,1)) s1 UNION select * from (select 'string two' bug from generate_series(0,0)) s2 ) x;
+select distinct on (bug) bug from ( select * from (select 'string one' AS bug from generate_series(0,1)) s1 UNION select * from (select 'string two' bug) s2 ) x;
+select distinct on (bug) bug from ( select * from (select 'string one'::text AS bug from generate_series(0,1)) s1 UNION select * from (select 'string two' bug ) s2 ) x;

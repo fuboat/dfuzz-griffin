@@ -1,0 +1,9 @@
+begin;
+create table test (id int4 primary key);
+insert into test values (1);
+insert into test values (2);
+declare c scroll cursor for select * from test where (id = 1);
+fetch all from c;
+move backward all in c;
+fetch all from c;
+rollback;

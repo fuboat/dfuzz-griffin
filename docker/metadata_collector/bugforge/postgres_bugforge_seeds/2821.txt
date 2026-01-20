@@ -1,0 +1,1 @@
+select relation,transactionid,count(*) as waiting from pg_locks where not granted group by relation,transactionid;

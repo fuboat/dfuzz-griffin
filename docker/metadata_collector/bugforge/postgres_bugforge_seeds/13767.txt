@@ -1,0 +1,36 @@
+CREATE TABLE measurement_unit (
+    measurement_id INT PRIMARY KEY,
+    name TEXT
+);
+
+CREATE TABLE the_great_referencer (
+    id INT PRIMARY KEY,
+    fk_field INT REFERENCES measurement_unit(measurement_id)
+);
+
+CREATE OR REPLACE FUNCTION special_constraint_trigger(
+    referenced_col TEXT,
+    referencing_tbl TEXT,
+    referencing_col TEXT
+)
+RETURNS TRIGGER AS $$
+BEGIN
+    -- This dummy function exists just to satisfy the CREATE TRIGGER statement.
+    -- The actual logic of the trigger is not relevant for this specific bug.
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+DO LANGUAGE plpgsql $$
+DECLARE
+referencing_table TEXT = 'the_great_referencer';
+referencing_column TEXT = 'fk_field';
+referenced_column TEXT = 'measurement_id';
+BEGIN
+EXECUTE 'CREATE CONSTRAINT TRIGGER except_if_changes_break_references_77
+AFTER UPDATE OR DELETE ON measurement_unit
+DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE PROCEDURE
+special_constraint_trigger($1,$2,$3);' USING
+referenced_column, referencing_table, referencing_column;
+END;
+$$;

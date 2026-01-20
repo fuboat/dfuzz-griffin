@@ -1,0 +1,17 @@
+CREATE EXTENSION citext;
+CREATE TABLE test_citext AS SELECT id, md5(random() :: TEXT) :: citext AS name_citext, (random() * 10) :: INT AS flag FROM generate_Series(1, 100000) id;
+CREATE INDEX idx_test_citext_name_citext ON test_citext USING BTREE (name_citext text_pattern_ops);
+CREATE INDEX idx_test_citext_name_citext_lower ON test_citext USING BTREE (lower(name_citext) text_pattern_ops);
+ANALYZE test_citext;
+SET ENABLE_SEQSCAN = ON;
+EXPLAIN ANALYZE SELECT COUNT(*) FROM test_citext WHERE (name_citext LIKE ('kantwe' || '%') :: citext) AND COALESCE(flag, 0) < 2;
+EXPLAIN ANALYZE SELECT COUNT(*) FROM test_citext WHERE (lower(name_citext) LIKE ('kantwe' || '%')) AND COALESCE(flag, 0) < 2;
+EXPLAIN ANALYZE SELECT COUNT(*) FROM test_citext WHERE (name_citext LIKE ('kantwe' || '%'));
+EXPLAIN ANALYZE SELECT COUNT(*) FROM test_citext WHERE (lower(name_citext) LIKE ('kantwe' || '%'));
+SET ENABLE_SEQSCAN = OFF;
+EXPLAIN ANALYZE SELECT COUNT(*) FROM test_citext WHERE (name_citext LIKE ('kantwe' || '%') :: citext) AND COALESCE(flag, 0) < 2;
+EXPLAIN ANALYZE SELECT COUNT(*) FROM test_citext WHERE (lower(name_citext) LIKE ('kantwe' || '%')) AND COALESCE(flag, 0) < 2;
+EXPLAIN ANALYZE SELECT COUNT(*) FROM test_citext WHERE (name_citext LIKE ('kantwe' || '%'));
+EXPLAIN ANALYZE SELECT COUNT(*) FROM test_citext WHERE (lower(name_citext) LIKE ('kantwe' || '%'));
+EXPLAIN ANALYZE SELECT name_citext FROM test_citext WHERE name_citext = 'kantwe' :: TEXT;
+EXPLAIN ANALYZE SELECT name_citext FROM test_citext WHERE name_citext = 'kantwe';

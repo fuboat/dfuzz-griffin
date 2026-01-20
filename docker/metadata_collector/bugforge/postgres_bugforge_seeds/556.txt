@@ -1,0 +1,4 @@
+CREATE SEQUENCE umsatz_inr_seq;
+CREATE TABLE umsatz ( inr integer NOT NULL DEFAULT nextval('umsatz_inr_seq'::text), kdnr bigint DEFAULT 0, jahr integer DEFAULT 0, menge real DEFAULT 0, netto real DEFAULT 0, nettostamm real DEFAULT 0, kz character varying(2), kolltext character varying(30), agtext character varying(30), rabproz real DEFAULT 0 );
+INSERT INTO umsatz (kdnr) VALUES (123456789012345);
+SELECT * FROM umsatz WHERE kdnr = 2;

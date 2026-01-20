@@ -1,0 +1,6 @@
+ROLLBACK;
+CREATE TABLESPACE regress_tblspace LOCATION '@testtablespace@';
+CREATE TABLE test_default_tab_p(id bigint, val bigint) PARTITION BY LIST (id) TABLESPACE regress_tblspace;
+CREATE INDEX test_index2 on test_default_tab_p (val) TABLESPACE regress_tblspace;
+DROP TABLESPACE regress_tblspace;
+ALTER TABLE test_default_tab_p ALTER val TYPE bigint;

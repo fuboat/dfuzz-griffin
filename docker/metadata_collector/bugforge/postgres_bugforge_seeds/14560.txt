@@ -1,0 +1,13 @@
+create table source (id int, fk int, name character varying(10));
+create table target (id int, name character varying(10));
+alter table source add constraint pk_source primary key (id);
+alter table target add constraint pk_target primary key (id);
+insert into target values (99, 'valid_fk');
+insert into source values (1,99,'test');
+alter table source add constraint fk_test foreign key (fk) references target(id) not valid;
+update source set name = 'twice' where id = 1;
+update source set name = 'other' where id = 1;
+begin;
+update source set name = 'unknow2' where id = 4;
+update source set name = 'unknow3' where id = 4;
+commit;

@@ -1,0 +1,10 @@
+CREATE SCHEMA lobby2;
+CREATE TABLE lobby2.country (country_id integer PRIMARY KEY NOT NULL, country_sort_id integer NOT NULL, country_code character varying(2) NOT NULL, country_name character varying(100) NOT NULL, country_has_states boolean NOT NULL DEFAULT false, country_enable boolean NOT NULL DEFAULT true) WITH (OIDS=FALSE);
+INSERT INTO lobby2.country (country_id, country_sort_id, country_code, country_name, country_has_states, country_enable) VALUES (120, 100, 'AF', 'Afghanistan', false, true);
+INSERT INTO lobby2.country (country_id, country_sort_id, country_code, country_name, country_has_states, country_enable) VALUES (121, 200, 'AL', 'Albania', false, true);
+INSERT INTO lobby2.country (country_id, country_sort_id, country_code, country_name, country_has_states, country_enable) VALUES (355, 23700, 'US', 'United States', true, true);
+INSERT INTO lobby2.country (country_id, country_sort_id, country_code, country_name, country_has_states, country_enable) VALUES (356, 23800, 'UM', 'United States Minor Outlying Isl', false, true);
+CREATE TABLE lobby2.users (userId_pk integer PRIMARY KEY NOT NULL, homeCountryId_fk integer NOT NULL REFERENCES lobby2.country(country_id));
+INSERT INTO lobby2.users (userId_pk, homeCountryId_fk) VALUES (1, 120);
+INSERT INTO lobby2.country (country_id, country_sort_id, country_code, country_name, country_has_states, country_enable) VALUES (1, 1, '1', '1', false, false);
+UPDATE lobby2.users SET homeCountryId_fk=1 WHERE userId_pk=1;

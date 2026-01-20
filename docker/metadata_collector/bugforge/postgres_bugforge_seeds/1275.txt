@@ -1,0 +1,6 @@
+CREATE TABLE dupcli (empdpl TEXT, numdpl INTEGER, seriedpl TEXT, codclidpl INTEGER);
+CREATE TABLE clientes (empcli TEXT, codcli INTEGER);
+CREATE INDEX ON dupcli (empdpl, codclidpl);
+CREATE INDEX ON clientes (empcli, codcli);
+SELECT * FROM dupcli LEFT JOIN clientes ON (clientes.empcli = 'G01') AND (clientes.codcli = dupcli.codclidpl);
+SELECT * FROM dupcli LEFT JOIN clientes ON (clientes.empcli = dupcli.empdpl) AND (clientes.codcli = dupcli.codclidpl);

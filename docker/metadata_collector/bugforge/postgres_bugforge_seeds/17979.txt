@@ -1,0 +1,4 @@
+DROP TEXT SEARCH CONFIGURATION IF EXISTS public.vp_ts_config_test;
+CREATE EXTENSION pg_tsparser;
+CREATE TEXT SEARCH CONFIGURATION public.vp_ts_config_test (PARSER = tsparser);
+SELECT ts_headline('vp_ts_config_test', 'one.two', websearch_to_tsquery('three'), 'HighlightAll=TRUE, StartSel="<mark>", StopSel="</mark>"');

@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS test_statistics;
+CREATE TABLE test_statistics AS SELECT id, id % 100 AS a, id % 100 AS b FROM generate_series(1, 50000) gs(id);
+CREATE INDEX CONCURRENTLY ON test_statistics USING btree(id) WHERE a = 1 AND b = 1;
+ANALYZE test_statistics;
+SET enable_indexscan = off;
+EXPLAIN ANALYZE SELECT * FROM test_statistics WHERE a = 1 AND b = 1;
+CREATE STATISTICS test_statistics_a_b (dependencies) ON a, b FROM test_statistics;
+ANALYZE test_statistics;
+EXPLAIN ANALYZE SELECT * FROM test_statistics WHERE a = 1 AND b = 1;

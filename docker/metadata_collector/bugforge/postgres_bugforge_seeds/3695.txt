@@ -1,0 +1,15 @@
+CREATE FUNCTION nosuchfunc(val integer) RETURNS integer AS $$
+BEGIN
+  RETURN val * 2;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE FUNCTION foo() RETURNS int AS $$
+DECLARE x int;
+BEGIN
+  x := nosuchfunc(42);
+  RETURN x;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT foo();

@@ -1,0 +1,7 @@
+CREATE ROLE role1;
+CREATE USER user1;
+ALTER ROLE user1 SET ROLE TO role1;
+SELECT * FROM pg_roles WHERE rolname ='user1';
+DROP ROLE role1;
+SELECT * FROM pg_roles WHERE rolname ='user1';
+SELECT version();

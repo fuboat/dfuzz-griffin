@@ -1,0 +1,15 @@
+CREATE OR REPLACE FUNCTION func2() RETURNS int as $$
+BEGIN
+RAISE EXCEPTION 'ex -----';
+EXCEPTION
+WHEN OTHERS THEN
+RAISE INFO 'sql error msg %',sqlerrm;
+DECLARE
+v_msg VARCHAR(200) := sqlerrm;
+BEGIN
+RAISE INFO 'sql error msg %',sqlerrm;
+END;
+RETURN 0;
+END;
+$$ LANGUAGE plpgsql;
+SELECT func2();

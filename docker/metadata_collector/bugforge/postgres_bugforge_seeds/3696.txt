@@ -1,0 +1,12 @@
+CREATE SEQUENCE "sequence";
+CREATE TABLE data (
+id INTEGER PRIMARY KEY DEFAULT nextval('sequence'),
+ref_id INTEGER NULL REFERENCES data(id) ON DELETE CASCADE
+);
+CREATE RULE data_delete_rule
+AS ON DELETE TO data WHERE OLD.ref_id IS NOT NULL
+DO INSTEAD NOTHING;
+INSERT INTO data (ref_id) VALUES (NULL);
+INSERT INTO data (ref_id) SELECT id FROM data LIMIT 1;
+DELETE FROM data WHERE ref_id IS NULL;
+SELECT * FROM data;

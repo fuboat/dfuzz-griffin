@@ -1,0 +1,33 @@
+DO $$
+DECLARE
+  cur cursor for select 1;
+BEGIN
+  open cur;
+  DECLARE
+    cur cursor for select 2;
+  BEGIN
+    open cur;
+    close cur;
+  END;
+  close cur;
+END $$;
+DROP FUNCTION IF EXISTS func2();
+DROP FUNCTION IF EXISTS func1();
+CREATE OR REPLACE FUNCTION func1() RETURNS void AS $$
+DECLARE
+  cur cursor FOR SELECT 1;
+BEGIN
+  OPEN cur;
+  CLOSE cur;
+END;
+$$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION func2() RETURNS void AS $$
+DECLARE
+  cur cursor FOR SELECT 1;
+BEGIN
+  OPEN cur;
+  PERFORM func1();
+  CLOSE cur;
+END;
+$$ LANGUAGE plpgsql;
+SELECT func2();

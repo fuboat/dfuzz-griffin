@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS Postcodes;
+
+CREATE TABLE Postcodes (postcode CHAR(4), boundary POLYGON, boxbound BOX);
+
+CREATE INDEX idx_postcodes_boundary ON Postcodes USING GIST (boundary);
+
+INSERT INTO Postcodes (postcode, boundary, boxbound) VALUES
+('A001', '((0,0),(0,100),(100,100),(100,0),(0,0))', '((0,0),(100,100))'),
+('B002', '((10,10),(10,110),(110,110),(110,10),(10,10))', '((10,10),(110,110))'),
+('C003', '((200,200),(200,210),(210,210),(210,200),(200,200))', '((200,200),(210,210))');
+
+SELECT postcode FROM Postcodes WHERE boundary @> '(50,50)';
+
+SELECT postcode FROM Postcodes WHERE boxbound @> box('(40,40)', '(60,60)') AND boundary @> '(50,50)';

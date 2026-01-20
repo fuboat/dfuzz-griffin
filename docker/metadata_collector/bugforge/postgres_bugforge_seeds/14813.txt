@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS public.test (id bigint NOT NULL GENERATED ALWAYS AS IDENTITY, code text, CONSTRAINT test_pk PRIMARY KEY (id));
+SELECT pg_get_serial_sequence('public.test', 'id');

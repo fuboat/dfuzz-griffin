@@ -1,0 +1,11 @@
+CREATE TABLE seat(id serial, name varchar, is_sold int);
+INSERT INTO seat (id, name, is_sold) VALUES (1, 'Demo 1', 0);
+INSERT INTO seat (id, name, is_sold) VALUES (2, 'Demo 2', 0);
+INSERT INTO seat (id, name, is_sold) VALUES (3, 'Demo 3', 0);
+BEGIN;
+SELECT * FROM seat WHERE is_sold = 0 ORDER BY id LIMIT 1 FOR UPDATE;
+UPDATE seat SET is_sold = 1 WHERE id = 1;
+COMMIT;
+BEGIN;
+SELECT * FROM seat WHERE is_sold = 0 ORDER BY id LIMIT 1 FOR UPDATE;
+COMMIT;

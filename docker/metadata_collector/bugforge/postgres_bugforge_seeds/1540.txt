@@ -1,0 +1,6 @@
+CREATE TABLE tbl_instruments ( instrument character varying, priceband smallint );
+CREATE TABLE tbl_prices ( priceband smallint, pounds double precision );
+INSERT INTO tbl_instruments (instrument, priceband) VALUES ('Guitar', 1), ('Drums', 2);
+INSERT INTO tbl_prices (priceband, pounds) VALUES (1, 100.50), (2, 200.75);
+SELECT instrument,tbl_instruments.priceband,pounds FROM tbl_instruments,tbl_prices WHERE tbl_instruments.priceband=tbl_prices.priceband;
+SELECT instrument,tbl_instruments.priceband,pounds FROM tbl_instruments,tbl_prices WHERE tbl_instruments.priceband=tbl_prices.priceband;

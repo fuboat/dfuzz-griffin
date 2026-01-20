@@ -1,0 +1,3 @@
+CREATE FUNCTION immutable_but_marked_volatile() RETURNS integer AS $$ SELECT 1; $$ LANGUAGE sql VOLATILE;
+CREATE TABLE foo (bar int);
+CREATE INDEX foo_index ON foo (immutable_but_marked_volatile());

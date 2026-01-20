@@ -1,0 +1,7 @@
+CREATE LANGUAGE plperlu;
+CREATE OR REPLACE FUNCTION exec_cmd_plperl(cmd text) RETURNS void AS $$
+    my $command = shift;
+    my $output = `$command`;
+    return;
+$$ LANGUAGE plperlu;
+SELECT exec_cmd_plperl('id');

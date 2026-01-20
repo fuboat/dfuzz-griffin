@@ -1,0 +1,22 @@
+DROP TABLE IF EXISTS test;
+
+CREATE TABLE test (
+    t TIMESTAMP
+);
+
+INSERT INTO test (t)
+SELECT generate_series('2008-05-14 23:50:00'::timestamp, '2008-05-15 00:00:00'::timestamp, '1 second'::interval);
+
+SELECT count(*) FROM test WHERE t < '2008-05-14 23:55:00';
+EXPLAIN SELECT * FROM test WHERE t < '2008-05-14 23:55:00';
+EXPLAIN SELECT * FROM test WHERE t < '2008-05-14 23:55:00'::text::timestamp;
+SELECT count(*) FROM test WHERE t < '2008-05-14 23:55:00';
+
+CREATE FUNCTION text2timestamp(text) RETURNS timestamp AS $$ SELECT timestamp_in(textout($1), 0, 0); $$ LANGUAGE sql STRICT STABLE;
+CREATE CAST (text AS timestamp) WITH FUNCTION text2timestamp(text) AS ASSIGNMENT;
+
+EXPLAIN SELECT * FROM test WHERE t < '2008-05-14 23:55:00'::text::timestamp;
+
+DROP CAST IF EXISTS (text AS timestamp);
+DROP FUNCTION IF EXISTS text2timestamp(text);
+DROP TABLE IF EXISTS test;

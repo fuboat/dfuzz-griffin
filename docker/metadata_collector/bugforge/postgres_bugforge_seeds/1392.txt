@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS test_table;
+CREATE TABLE test_table (id SERIAL, col TEXT);
+INSERT INTO test_table (col) VALUES ('value ');
+INSERT INTO test_table (col) VALUES ('value');
+SELECT * FROM test_table;
+SELECT * FROM test_table WHERE col = 'value';
+SELECT id, '<' || col || '>' AS revealed_data FROM test_table;
+SELECT * FROM test_table WHERE trim(col) = 'value';

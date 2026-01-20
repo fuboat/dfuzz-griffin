@@ -1,0 +1,14 @@
+create table loct3 (f1 text collate "C" unique, f2 text, f3 varchar(10) unique);
+begin;
+CREATE EXTENSION postgres_fdw;
+CREATE SERVER testserver1 FOREIGN DATA WRAPPER postgres_fdw;
+DO $d$
+BEGIN
+EXECUTE $$CREATE SERVER loopback FOREIGN DATA WRAPPER postgres_fdw OPTIONS (dbname '$$||current_database()||$$', port '$$||current_setting('port')||$$')$$;
+END;
+$d$;
+CREATE USER MAPPING FOR public SERVER testserver1 OPTIONS (user 'postgres12', password 'postgres12');
+CREATE USER MAPPING FOR CURRENT_USER SERVER loopback OPTIONS (user 'postgres12', password 'postgres12');
+create foreign table ft3 (f1 text collate "C", f2 text, f3 varchar(10)) server loopback options (table_name 'loct3', use_remote_estimate 'true');
+SELECT FROM (SELECT FROM public.ft3 AS ref_3 WHERE NULL) AS subq_1 WHERE NULL LIMIT 1;
+rollback;

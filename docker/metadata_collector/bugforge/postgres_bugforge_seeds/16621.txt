@@ -1,0 +1,29 @@
+BEGIN;
+CREATE TABLE to_table(
+id int,
+partition_key int,
+PRIMARY KEY (id, partition_key)
+) PARTITION BY LIST (partition_key);
+CREATE TABLE to_table__default PARTITION OF to_table DEFAULT;
+INSERT INTO to_table__default VALUES (1, 1), (2, 2);
+CREATE TABLE from_table(
+id int,
+partition_key int,
+to_id int,
+FOREIGN KEY (to_id, partition_key) REFERENCES to_table (id, partition_key) DEFERRABLE INITIALLY DEFERRED
+);
+INSERT INTO from_table VALUES (1, 1, 1), (2, 2, 2);
+COMMIT;
+BEGIN;
+CREATE TABLE to_table__1 ( LIKE to_table );
+ALTER TABLE to_table__1 ADD CONSTRAINT to_table__partition_1__check CHECK (partition_key = 1);
+WITH move_tuples AS (
+DELETE FROM to_table__default
+WHERE partition_key = 1
+RETURNING *
+) INSERT INTO to_table__1 (
+SELECT *
+FROM move_tuples
+);
+ALTER TABLE to_table ATTACH PARTITION to_table__1 FOR VALUES IN (1);
+COMMIT;

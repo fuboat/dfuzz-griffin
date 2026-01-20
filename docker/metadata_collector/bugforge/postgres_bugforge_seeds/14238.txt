@@ -1,0 +1,7 @@
+CREATE TABLE spatialobject (spatialid integer PRIMARY KEY);
+INSERT INTO spatialobject (spatialid) SELECT generate_series(1, 1000);
+CREATE SEQUENCE geometricobject_geometricid_seq;
+CREATE TABLE geometricobject (geometricid integer NOT NULL DEFAULT nextval('geometricobject_geometricid_seq'::regclass), spatialid integer NOT NULL, geo_box box NOT NULL, PRIMARY KEY (geometricid), FOREIGN KEY (spatialid) REFERENCES spatialobject(spatialid) ON UPDATE CASCADE ON DELETE CASCADE);
+INSERT INTO geometricobject (spatialid, geo_box) SELECT (random() * 999 + 1)::integer, box(point(random()*1000, random()*1000), point(random()*1000+1, random()*1000+1)) FROM generate_series(1, 1000000);
+CREATE INDEX i_geo_spatialid ON geometricobject USING btree (spatialid);
+CREATE INDEX i_geo_box ON geometricobject USING gist (geo_box);

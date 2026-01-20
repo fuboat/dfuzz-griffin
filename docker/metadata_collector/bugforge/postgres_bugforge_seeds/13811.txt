@@ -1,0 +1,5 @@
+CREATE TABLE auction (id serial NOT NULL primary key, name text, type smallint, client_id integer, description text, category_id integer, dt_start timestamp(0) without time zone, dt_end timestamp(0) without time zone, status smallint DEFAULT 1);
+INSERT INTO "auction" ("id", "name", "type", "client_id", "description", "status", "category_id", "dt_start", "dt_end") VALUES (0, 'Аукцион1', 1, 1, 'Аукцион0', -1, 5, '2015-12-10 15:38:00', NULL), (1, 'Аукцион1', -1, 1, 'Аукцион1', 0, 5, '2015-12-10 15:38:00', NULL), (2, 'Аукцион2', 1, 1, 'Аукцион2', 1, 5, '2015-12-10 15:38:00', NULL), (3, 'Аукцион3', 1, 1, 'Аукцион3', 1, 5, '2015-12-10 15:38:00', NULL), (4, 'Аукцион4', 1, 1, 'Аукцион4', 3, 7, '2015-12-10 15:38:00', NULL), (5, 'Аукцион5', 1, 1, 'Аукцион5', 4, 5, '2015-12-10 15:38:00', NULL), (6, 'Аукцион6', 1, 1, 'Аукцион6', 5, 6, '2015-12-10 15:38:00', NULL), (7, 'Аукцион7', -1, 1, 'Аукцион7', 6, 6, '2015-12-10 15:38:00', NULL), (8, 'Аукцион7', 1, 1, 'Аукцион7', 7, 7, '2015-12-10 15:38:00', NULL);
+SELECT * FROM auction;
+UPDATE "auction" SET "type"=1, "client_id"=1, "dt_start"='2015-12-10 15:38:00', "status"=-1 WHERE "id"=0;
+SELECT * FROM auction;

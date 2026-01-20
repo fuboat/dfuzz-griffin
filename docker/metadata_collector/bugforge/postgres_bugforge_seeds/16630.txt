@@ -1,0 +1,31 @@
+CREATE TABLE test_output(tuple INT);
+
+DECLARE bug_cursor CURSOR WITH HOLD FOR SELECT generate_series AS tuple FROM generate_series(1, 1000);
+
+DO LANGUAGE plpgsql $$
+DECLARE
+    v_counter INT;
+    v_tuple test_output;
+BEGIN
+    WHILE TRUE LOOP
+        v_counter := 0;
+        EXECUTE 'FETCH bug_cursor' INTO v_tuple;
+
+        WHILE v_tuple IS NOT NULL AND v_counter < 100 LOOP
+            v_counter := v_counter + 1;
+            IF v_counter < 100 THEN
+                EXECUTE 'FETCH bug_cursor' INTO v_tuple;
+            ELSE
+                v_tuple := NULL;
+            END IF;
+        END LOOP;
+
+        IF v_counter > 0 THEN
+            EXECUTE 'COMMIT;';
+        ELSE
+            EXECUTE 'CLOSE bug_cursor;';
+            RETURN;
+        END IF;
+    END LOOP;
+END;
+$$;

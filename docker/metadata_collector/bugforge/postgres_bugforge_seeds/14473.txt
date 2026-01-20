@@ -1,0 +1,4 @@
+CREATE ROLE myname LOGIN PASSWORD 'mypassword' CONNECTION LIMIT 2;
+CREATE TABLE large_table (id int);
+INSERT INTO large_table SELECT generate_series(1, 1000000);
+SELECT count(*) FROM large_table;

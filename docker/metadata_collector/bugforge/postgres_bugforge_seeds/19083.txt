@@ -1,0 +1,26 @@
+SELECT current_database() AS database \gset
+SELECT current_user AS USER \gset
+\set host localhost
+SELECT setting AS port FROM pg_settings WHERE name='port' \gset
+CREATE extension postgres_fdw;
+CREATE server f_srv FOREIGN data wrapper postgres_fdw options (host :'host', port :'port', dbname :'database');
+CREATE USER mapping FOR :user server f_srv options (USER :'user');
+CREATE TABLE tc1 (a int, b int, c char(40)) partition by hash(c);
+CREATE TABLE tc1_ft (a int, b int, c char(40));
+CREATE TABLE tc1_p1 partition of tc1 FOR values WITH (modulus 2, remainder 0);
+CREATE FOREIGN TABLE tc1_p2 partition of tc1 FOR values WITH (modulus 2, remainder 1) server f_srv options (table_name 'tc1_ft');
+CREATE TABLE tc2 (a int, b int, c char(40)) partition by hash(c);
+CREATE TABLE tc2_ft (a int, b int, c char(40));
+CREATE TABLE tc2_p1 partition of tc2 FOR values WITH (modulus 2, remainder 0);
+CREATE FOREIGN TABLE tc2_p2 partition of tc2 FOR values WITH (modulus 2, remainder 1) server f_srv options (table_name 'tc2_ft');
+CREATE TABLE tv1 (a int, b int, c varchar(40)) partition by hash(c);
+CREATE TABLE tv1_ft (a int, b int, c varchar(40));
+CREATE TABLE tv1_p1 partition of tv1 FOR values WITH (modulus 2, remainder 0);
+CREATE FOREIGN TABLE tv1_p2 partition of tv1 FOR values WITH (modulus 2, remainder 1) server f_srv options (table_name 'tv1_ft');
+CREATE TABLE tv2 (a int, b int, c varchar(40)) partition by hash(c);
+CREATE TABLE tv2_ft (a int, b int, c varchar(40));
+CREATE TABLE tv2_p1 partition of tv2 FOR values WITH (modulus 2, remainder 0);
+CREATE FOREIGN TABLE tv2_p2 partition of tv2 FOR values WITH (modulus 2, remainder 1) server f_srv options (table_name 'tv2_ft');
+set enable_partitionwise_join TO ON;
+EXPLAIN(VERBOSE, COSTS OFF) SELECT tc1.a, tc2.a FROM tc1 JOIN tc2 ON tc1.c = tc2.c WHERE tc1.c='0002';
+EXPLAIN(VERBOSE, COSTS OFF) SELECT tv1.a, tv2.a FROM tv1 JOIN tv2 ON tv1.c = tv2.c WHERE tv1.c='0002';

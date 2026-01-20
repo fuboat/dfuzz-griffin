@@ -1,0 +1,16 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE SCHEMA demo_pg_bug_gencol;
+DROP FUNCTION IF EXISTS demo_pg_bug_gencol.text_stripping(IN a_string text , OUT a_stripped_string text);
+CREATE OR REPLACE FUNCTION demo_pg_bug_gencol.text_stripping(IN a_string text , OUT a_stripped_string text) RETURNS TEXT LANGUAGE SQL IMMUTABLE STRICT PARALLEL SAFE AS $fun1$ SELECT TRIM(BOTH '/' FROM a_string); $fun1$;
+DROP FUNCTION IF EXISTS demo_pg_bug_gencol.string2uuid(a_string text);
+CREATE OR REPLACE FUNCTION demo_pg_bug_gencol.string2uuid( a_string text) RETURNS uuid LANGUAGE SQL IMMUTABLE STRICT PARALLEL SAFE AS $$ SELECT uuid_generate_v5(uuid_ns_url(), demo_pg_bug_gencol.text_stripping(a_string)); $$;
+DROP TABLE IF EXISTS demo_pg_bug_gencol.a_table;
+CREATE TABLE demo_pg_bug_gencol.a_table (some_string text, some_hash text GENERATED ALWAYS AS (demo_pg_bug_gencol.string2uuid(demo_pg_bug_gencol.text_stripping(some_string))) STORED);
+INSERT INTO demo_pg_bug_gencol.a_table (some_string) SELECT concat('/', s, '/') FROM generate_series('1000/01/01'::Date,'1000/01/3'::date, '1 day' ) as s;
+SELECT * FROM demo_pg_bug_gencol.a_table;
+ALTER TABLE demo_pg_bug_gencol.a_table ALTER COLUMN some_hash DROP EXPRESSION;
+SELECT * FROM demo_pg_bug_gencol.a_table;
+INSERT INTO demo_pg_bug_gencol.a_table (some_string) SELECT concat('/', s, '/') FROM generate_series('2000/01/01'::Date,'2000/01/03'::date, '1 day' ) as s;
+SELECT * FROM demo_pg_bug_gencol.a_table;
+DROP FUNCTION IF EXISTS demo_pg_bug_gencol.text_stripping(IN a_string text , OUT a_stripped_string text);
+SELECT some_string, some_hash FROM demo_pg_bug_gencol.a_table;

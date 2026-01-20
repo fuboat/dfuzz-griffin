@@ -1,0 +1,6 @@
+set timezone to "PST8PDT";
+select * from pg_timezone_names where name = 'PST8PDT';
+show time zone;
+select (timestamp '2021-03-14 02:00:00')::timestamptz;
+select (timestamp '2021-03-14 03:00:00')::timestamptz;
+with a(hms) as (values ('01:59:59'),('02:00:00'),('02:00:01'),('02:59:59'),('03:00:00'),('03:00:01')) , b as (select '2021-03-14 '||hms as f from a) select f, f::timestamp, (f::timestamp)::timestamptz from b;

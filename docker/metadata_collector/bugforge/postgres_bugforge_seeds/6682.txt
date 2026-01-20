@@ -1,0 +1,8 @@
+CREATE TABLE tbl1 (col1 serial NOT NULL PRIMARY KEY, col2 int);
+SELECT pg_catalog.pg_extension_config_dump('tbl1','');
+CREATE SEQUENCE seq1;
+INSERT INTO tbl1 (col2) VALUES (1),(2),(3);
+SELECT setval('seq1', 10);
+INSERT INTO tbl1 (col2) VALUES (4);
+SELECT pg_catalog.pg_extension_config_dump('tbl1_col1_seq','');
+SELECT pg_catalog.pg_extension_config_dump('seq1','');

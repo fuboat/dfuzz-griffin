@@ -1,0 +1,8 @@
+CREATE AGGREGATE d(double precision ORDER BY anyelement) (SFUNC = ordered_set_transition_multi, STYPE = internal, FINALFUNC = rank_final);
+CREATE TABLE e (a text, b integer) PARTITION BY LIST (a);
+CREATE TABLE f (a text, b integer);
+CREATE TABLE g (a text, b integer);
+CREATE VIEW h AS SELECT XMLSERIALIZE(DOCUMENT '<foo><bar>42</bar></foo>' AS text);
+ALTER TABLE e ATTACH PARTITION f FOR VALUES IN ('a');
+ALTER TABLE e ATTACH PARTITION g FOR VALUES IN ('b');
+MERGE INTO e USING h ON a = xmlserialize WHEN NOT MATCHED THEN INSERT VALUES ('a', NULL);

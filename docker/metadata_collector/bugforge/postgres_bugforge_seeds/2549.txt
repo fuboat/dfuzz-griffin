@@ -1,0 +1,30 @@
+DROP TABLE IF EXISTS zamowienia;
+DROP TABLE IF EXISTS przelew;
+
+CREATE TABLE zamowienia (
+    id_zamowienia INT PRIMARY KEY,
+    id_przelewu INT,
+    id_klienta INT
+);
+
+CREATE TABLE przelew (
+    id_przelewu INT PRIMARY KEY,
+    id_klienta INT,
+    data DATE
+);
+
+INSERT INTO zamowienia (id_zamowienia, id_przelewu, id_klienta) VALUES
+(1, 3095, 4999),
+(2, 3096, 4999),
+(3, 3097, 5000),
+(4, 3095, 4999);
+
+INSERT INTO przelew (id_przelewu, id_klienta, data) VALUES
+(3095, 4999, '2023-01-01'),
+(3096, 5000, '2023-01-02'),
+(3098, 4999, '2023-01-03');
+
+select id_zamowienia,id_przelewu from zamowienia where id_klienta=4999;
+select id_przelewu from przelew where id_przelewu=3095;
+select id_przelewu,id_zamowienia from zamowienia natural join przelew where zamowienia.id_klienta=4999;
+select id_przelewu,id_zamowienia from zamowienia join przelew using (id_przelewu) where zamowienia.id_klienta=4999;

@@ -1,0 +1,10 @@
+CREATE TABLE foo (name TEXT, outgoing BIGINT[]);
+INSERT INTO FOO VALUES ('one', '{43, 67}');
+INSERT INTO FOO VALUES ('two', '{}');
+INSERT INTO FOO VALUES ('three', null);
+select * from foo;
+select * from foo where outgoing='{}';
+select * from foo where outgoing=null;
+select * from foo where outgoing != '{43,67}';
+select * from foo where array_length(outgoing,1)=2;
+select * from foo where array_length(outgoing,1)=0;

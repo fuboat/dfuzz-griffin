@@ -1,0 +1,8 @@
+DELETE FROM BASELINES
+WHERE ctid IN (
+    SELECT ctid
+    FROM BASELINES
+    WHERE file_id IN (SELECT file_id FROM files WHERE config_id = 1155042061)
+    LIMIT 4001
+);
+SELECT * FROM BASELINES WHERE file_id IN (SELECT file_id FROM files WHERE config_id = 1155042061) LIMIT 4001;

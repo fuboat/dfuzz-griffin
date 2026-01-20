@@ -1,0 +1,9 @@
+CREATE TABLE users (user_id integer, name text);
+CREATE TABLE settings (user_id integer, name text, value text);
+CREATE PUBLICATION users_pub FOR TABLE users WITH (publish = 'insert');
+CREATE PUBLICATION settings_pub FOR TABLE settings;
+CREATE TABLE s (trx_id integer, amount numeric);
+COPY s FROM '/path/to/a/very/large/data.csv';
+CREATE TABLE users (user_id integer, name text);
+CREATE TABLE settings (user_id integer, name text, value text);
+CREATE SUBSCRIPTION usr_stt_sub CONNECTION 'host=localhost port=5432 user=repl_user dbname=publisher_db password=repl_pass' PUBLICATION users_pub, settings_pub;

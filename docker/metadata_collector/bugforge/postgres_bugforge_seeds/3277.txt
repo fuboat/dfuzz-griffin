@@ -1,0 +1,60 @@
+DROP TABLE IF EXISTS onay_durum;
+DROP TABLE IF EXISTS onay;
+DROP TABLE IF EXISTS dokuman;
+
+CREATE TABLE dokuman (
+    seri_no INT PRIMARY KEY,
+    durum INT
+);
+
+CREATE TABLE onay (
+    seri_no INT PRIMARY KEY,
+    ad TEXT,
+    kull_ref TEXT,
+    sorumlu TEXT,
+    dokuman_id INT REFERENCES dokuman(seri_no),
+    p_id TEXT
+);
+
+CREATE TABLE onay_durum (
+    seri_no INT REFERENCES onay(seri_no),
+    p_id TEXT,
+    durum INT
+);
+
+INSERT INTO dokuman (seri_no, durum) VALUES
+(101, 1),
+(102, 2),
+(103, 3), -- Will not match the WHERE clause for durum
+(104, 6),
+(105, 7);
+
+INSERT INTO onay (seri_no, ad, kull_ref, sorumlu, dokuman_id, p_id) VALUES
+(1, 'Dokuman Baslik 1', 'Kullanici A', 'Sorumlu X', 101, 'yonetici'),
+(2, 'Dokuman Baslik 2', 'Kullanici B', 'Sorumlu Y', 102, 'yonetici'),
+(3, 'Dokuman Baslik 3', 'Kullanici C', 'Sorumlu Z', 103, 'yonetici'),
+(4, 'Dokuman Baslik 4', 'Kullanici D', 'Sorumlu W', 104, 'user'); -- Will not match p_id='yonetici'
+
+INSERT INTO onay_durum (seri_no, p_id, durum) VALUES
+(1, 'yonetici', 0),
+(2, 'yonetici', 0),
+(3, 'yonetici', 1), -- Will not match durum=0
+(4, 'user', 0); -- Will not match p_id='yonetici'
+
+SELECT
+    onay.seri_no,
+    onay.ad AS baslik,
+    onay.kull_ref AS Kullanc_Referansi,
+    onay.sorumlu
+FROM
+    onay,
+    dokuman,
+    onay_durum
+WHERE
+    onay.p_id = 'yonetici'
+    AND onay.dokuman_id = dokuman.seri_no
+    AND onay_durum.seri_no = onay.seri_no
+    AND onay_durum.p_id = 'yonetici'
+    AND (dokuman.durum = 1 OR dokuman.durum = 2 OR dokuman.durum = 6 OR dokuman.durum = 7)
+    AND onay_durum.durum = 0
+    AND onay.seri_no > 0;

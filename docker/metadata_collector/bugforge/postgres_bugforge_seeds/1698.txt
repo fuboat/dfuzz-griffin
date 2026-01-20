@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS table_two;
+DROP TABLE IF EXISTS table_one;
+CREATE TABLE table_one ( field1 VARCHAR(255) );
+CREATE TABLE table_two ( field1 VARCHAR(255) UNIQUE );
+INSERT INTO table_one (field1) VALUES ('value');
+INSERT INTO table_one (field1) VALUES ('value ');
+SELECT DISTINCT field1 FROM table_one;
+INSERT INTO table_two (field1) (SELECT field1 FROM table_one);

@@ -1,0 +1,11 @@
+CREATE TABLE any_table (any_numeric_field TEXT, something INTEGER);
+INSERT INTO any_table VALUES ('123.456', 2);
+INSERT INTO any_table VALUES ('789', 3);
+-- The original query failed because the '*' operator does not exist for TEXT * INTEGER.
+-- It has been repaired by explicitly casting 'any_numeric_field' to NUMERIC before multiplication.
+SELECT round(CAST(any_numeric_field AS NUMERIC)*something,2) FROM any_table;
+-- This demonstrates the user's workaround, requiring explicit casting to NUMERIC
+SELECT round(100.0 * CAST(any_numeric_field AS NUMERIC)) / 100.0 FROM any_table;
+-- This is a confirmed working example with correctly typed NUMERIC input
+SELECT round(100::numeric*100, 2);
+DROP TABLE any_table;

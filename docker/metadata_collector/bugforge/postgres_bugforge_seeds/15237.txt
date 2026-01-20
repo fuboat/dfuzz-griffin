@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS fvt_obj_operate_update_table_033;
+CREATE TABLE fvt_obj_operate_update_table_033 (
+  c_char character(102400),
+  c_varchar character varying(1024),
+  c_int integer UNIQUE,
+  c_dp double precision,
+  c_ts_without timestamp without time zone
+);
+INSERT INTO fvt_obj_operate_update_table_033 (c_int, c_dp) VALUES (20, 10.0);
+INSERT INTO fvt_obj_operate_update_table_033 (c_int, c_dp) VALUES (30, 20.0);
+UPDATE fvt_obj_operate_update_table_033 SET (c_int) = ROW(20) WHERE c_int = 20;
+UPDATE fvt_obj_operate_update_table_033 SET (c_int, c_dp) = (35, 1.11) WHERE c_int = 30;
+UPDATE fvt_obj_operate_update_table_033 SET (c_int) = ROW(15) WHERE c_int = 20;

@@ -1,0 +1,12 @@
+BEGIN;
+CREATE TEMPORARY TABLE tmp_xpath_test (x xml) ON COMMIT DROP;
+INSERT INTO tmp_xpath_test VALUES ('<foo><bar x="y">bar1</bar><bar x="y">bar2</bar></foo>'::xml);
+SELECT (xpath('/foo/bar[1]', t.x))[1] FROM tmp_xpath_test t;
+SELECT xpath('/bar/@x', (xpath('/foo/bar[1]', t.x))[1]) FROM tmp_xpath_test t;
+COMMIT;
+BEGIN;
+CREATE TEMPORARY TABLE tmp_xpath_test (x xml) ON COMMIT DROP;
+INSERT INTO tmp_xpath_test VALUES ('<a:foo xmlns:a="a:urn"><a:bar x="y">bar1</a:bar><a:bar x="y">bar2</a:bar></a:foo>'::xml);
+SELECT (xpath('/a:foo/a:bar[1]', t.x, ARRAY[ARRAY['a','a:urn']]))[1] FROM tmp_xpath_test t;
+SELECT xpath('/a:bar/@x', (xpath('/a:foo/a:bar[1]', t.x, ARRAY[ARRAY['a','a:urn']]))[1], ARRAY[ARRAY['a','a:urn']]) FROM tmp_xpath_test t;
+COMMIT;

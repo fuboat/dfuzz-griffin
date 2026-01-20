@@ -1,0 +1,12 @@
+CREATE DOMAIN domname AS integer NOT NULL;
+CREATE TABLE tblPrimary (colOtherColumn integer NOT NULL);
+INSERT INTO tblPrimary (colOtherColumn) VALUES (10);
+INSERT INTO tblPrimary (colOtherColumn) VALUES (20);
+INSERT INTO tblPrimary (colOtherColumn) VALUES (30);
+INSERT INTO tblPrimary (colOtherColumn) VALUES (40);
+CREATE TABLE tblJoin (colWithDomname domname, colOtherColumn integer);
+INSERT INTO tblJoin (colWithDomname, colOtherColumn) VALUES (1, 10);
+INSERT INTO tblJoin (colWithDomname, colOtherColumn) VALUES (2, 20);
+INSERT INTO tblJoin (colWithDomname, colOtherColumn) VALUES (3, 30);
+CREATE TABLE tblResult (colWithDomname domname, colOtherColumn integer);
+INSERT INTO tblResult (colWithDomname, colOtherColumn) SELECT tblJoin.colWithDomname, tblPrimary.colOtherColumn FROM tblPrimary LEFT JOIN tblJoin USING(colOtherColumn);

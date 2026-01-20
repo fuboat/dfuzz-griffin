@@ -1,0 +1,8 @@
+CREATE SCHEMA dimensions;
+CREATE SEQUENCE dimensions.hosts_2006_seq;
+CREATE TABLE dimensions.hosts_2006
+(
+id_host integer NOT NULL DEFAULT nextval('dimensions.hosts_2006_seq'::regclass),
+host character varying(255) NOT NULL DEFAULT ''::character varying,
+CONSTRAINT hosts_2006_pkey PRIMARY KEY (id_host)
+);

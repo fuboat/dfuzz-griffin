@@ -1,0 +1,11 @@
+create database d1;
+create database d2;
+create table t (c1 int, c2 int generated always as (c1 * 2) stored) partition by range (c1);
+create table t1 partition of t for values from (1) to (2);
+create table t2 partition of t for values from (2) to (3);
+insert into t (c1) values (1), (2);
+select * from t;
+-- The following commands should be run externally from the shell after the above SQL in 'd1' is executed:
+-- pg_dump d1 | psql d2
+-- After the dump/restore, connect to 'd2' and run the final select statement:
+select * from t;

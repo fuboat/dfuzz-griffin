@@ -1,0 +1,14 @@
+CREATE SCHEMA IF NOT EXISTS appcfg;
+CREATE SCHEMA IF NOT EXISTS cmdb;
+CREATE SCHEMA IF NOT EXISTS api;
+CREATE TABLE appcfg.cfg_msg (id_msg INT, id_src INT, msg_type TEXT, msg_version INT, id_class INT, descript TEXT);
+CREATE TABLE appcfg.cfg_data_src (id_src INT, src_name TEXT);
+CREATE TABLE cmdb.cfg_class (id_class INT, class_name TEXT);
+CREATE OR REPLACE VIEW appcfg.cfg_msg_v AS SELECT cfg_msg.id_msg, cfg_msg.id_src, cfg_src.src_name, cfg_msg.msg_type, cfg_msg.msg_version, cfg_msg.id_class, cfg_cls.class_name, cfg_msg.descript FROM ((appcfg.cfg_msg cfg_msg JOIN appcfg.cfg_data_src cfg_src ON (((cfg_msg.id_src)::integer = (cfg_src.id_src)::integer))) JOIN cmdb.cfg_class cfg_cls ON (((cfg_msg.id_class)::integer = (cfg_cls.id_class)::integer)));
+SET search_path TO api, public;
+SELECT view_definition FROM information_schema.views WHERE table_schema = 'appcfg' AND table_name = 'cfg_msg_v';
+SET search_path TO appcfg, public;
+SELECT view_definition FROM information_schema.views WHERE table_schema = 'appcfg' AND table_name = 'cfg_msg_v';
+DROP SCHEMA IF EXISTS appcfg CASCADE;
+DROP SCHEMA IF EXISTS cmdb CASCADE;
+DROP SCHEMA IF EXISTS api CASCADE;

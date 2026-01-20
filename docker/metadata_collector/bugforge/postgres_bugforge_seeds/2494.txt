@@ -1,0 +1,21 @@
+CREATE SCHEMA freeconet;
+CREATE TABLE freeconet.alias (mask text);
+CREATE OR REPLACE FUNCTION freeconet.dummy (
+)    RETURNS INT8 AS $$
+DECLARE
+rowvar freeconet.ALIAS%ROWTYPE;
+DECLARE curs1  SCROLL CURSOR  FOR SELECT * FROM freeconet.alias WHERE
+mask>='+4850X' LIMIT 100 ;
+BEGIN
+BEGIN
+OPEN curs1;
+FETCH curs1 INTO rowvar;
+EXCEPTION
+WHEN OTHERS THEN
+RAISE WARNING '.... Kod bledu = %', SQLSTATE;
+RETURN -1;   /* blad danych */
+END;
+RAISE WARNING ' mask=%',rowvar.mask;
+RETURN 1;
+END;
+$$ LANGUAGE 'plpgsql' VOLATILE;

@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS Clusters (
+    clusterID VARCHAR(255) PRIMARY KEY,
+    clusterName VARCHAR(255),
+    clusterType INT,
+    clusterState INT,
+    replicationState INT,
+    workingMode INT,
+    maxClusterBw INT,
+    gkType INT
+);
+INSERT INTO Clusters (clusterID, clusterName, clusterType, clusterState, replicationState, workingMode, maxClusterBw, gkType) VALUES('lab5md9181', 'lab5md9181', 1, 0, 0, 1, 0, 0);
+SET DateStyle TO 'ISO';
+SET geqo TO 'OFF';
+SELECT oid FROM pg_type WHERE typname='lo';
+SELECT version();

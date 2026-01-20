@@ -1,0 +1,9 @@
+CREATE SCHEMA shelf;
+CREATE SCHEMA ppdm;
+CREATE TABLE shelf.r_source (source text PRIMARY KEY);
+INSERT INTO shelf.r_source VALUES ('PPDM39RNEX');
+CREATE TABLE ppdm.r_source (source text PRIMARY KEY);
+INSERT INTO ppdm.r_source VALUES ('PPDM39RNEX');
+CREATE SEQUENCE shelf.id_sequence;
+CREATE TABLE ppdm.ppdm_rule_remark (rule_id integer, remark_type text, remark_seq_no integer, remark_date timestamp, source text REFERENCES ppdm.r_source(source));
+INSERT INTO ppdm.ppdm_rule_remark (rule_id, remark_type, remark_seq_no, remark_date, "source") VALUES (1, 'TYPE_A', nextval('shelf.id_sequence'), NOW(), 'PPDM39RNEX');

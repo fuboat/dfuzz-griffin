@@ -1,0 +1,10 @@
+create table thetable ( h float8);
+insert into thetable (h) values (620);
+insert into thetable (h) values (1000);
+create or replace function int_funct(thetable) returns int4 as 'select int4($1.h)' language 'sql';
+create or replace function ext_function_sql(thetable) returns int4 as 'select int_funct($1)' language 'sql';
+select ext_function_sql(p) from thetable p;
+create or replace function ext_function_plpgsql(thetable) returns int4 as 'BEGIN RETURN (SELECT int_funct($1)); END;' language 'plpgsql';
+select ext_function_plpgsql(p) from thetable p;
+create or replace function ext_function_alias(thetable) returns int4 as 'DECLARE tab_row ALIAS FOR $1; BEGIN RETURN (SELECT int_funct(tab_row)); END;' language 'plpgsql';
+select ext_function_alias(p) from thetable p;

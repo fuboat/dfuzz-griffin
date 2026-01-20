@@ -1,0 +1,14 @@
+create table tbl1(a int);
+create table tbl2(b int);
+create table tbl3(c int);
+select * from tbl1 left join
+(
+    select case when tbl1.a = 0 then 0 else subq_3.cc end
+    from (values(1)) as _base_dummy
+    cross join lateral (select 1 as dummy_val from tbl2 limit 1) subq_1
+    cross join lateral (
+        select tbl3.c as cc
+        from tbl3
+        cross join lateral (select tbl3.c as c_val, tbl1.a as a_val from (values(1)) as _dummy limit 1) subq_2
+    ) as subq_3
+) subq_4 on true;

@@ -1,0 +1,113 @@
+DROP TABLE IF EXISTS T_FM_SALEINFO;
+DROP TABLE IF EXISTS LS_T_FM_SALEINFOO;
+DROP TABLE IF EXISTS t_fm_business;
+DROP TABLE IF EXISTS t_fm_cfg_ecritem;
+DROP SEQUENCE IF EXISTS s_t_fm_saleinfo;
+
+CREATE SEQUENCE s_t_fm_saleinfo;
+
+CREATE TABLE LS_T_FM_SALEINFOO (
+    agenid INT,
+    busiid INT,
+    ecrno VARCHAR(50),
+    appregno VARCHAR(50),
+    rrstno VARCHAR(50),
+    patchno VARCHAR(50),
+    pluno VARCHAR(50),
+    saledate TIMESTAMP,
+    saleamount NUMERIC(18, 2),
+    nsalesum NUMERIC(18, 2),
+    salesum NUMERIC(18, 2),
+    remark VARCHAR(255),
+    recetime TIMESTAMP,
+    updatename VARCHAR(100),
+    lasttime TIMESTAMP,
+    code VARCHAR(50),
+    nrrstno VARCHAR(50),
+    customercode VARCHAR(50),
+    customername VARCHAR(100),
+    ipaddr VARCHAR(50)
+);
+
+CREATE TABLE t_fm_business (
+    agenid INT,
+    busiid INT,
+    code VARCHAR(50)
+);
+
+CREATE TABLE t_fm_cfg_ecritem (
+    agenid INT,
+    busiid INT,
+    pluno VARCHAR(50),
+    itemid INT
+);
+
+CREATE TABLE T_FM_SALEINFO (
+    id BIGINT PRIMARY KEY,
+    agenid INT,
+    busiid INT,
+    ecrno VARCHAR(50),
+    appregno VARCHAR(50),
+    rrstno VARCHAR(50),
+    patchno VARCHAR(50),
+    itemid INT,
+    saledate TIMESTAMP,
+    saleamount NUMERIC(18, 2),
+    saleprice NUMERIC(18, 2),
+    nsalesum NUMERIC(18, 2),
+    salesum NUMERIC(18, 2),
+    remark VARCHAR(255),
+    recetime TIMESTAMP,
+    updatename VARCHAR(100),
+    lasttime TIMESTAMP,
+    code VARCHAR(50),
+    nrrstno VARCHAR(50),
+    customercode VARCHAR(50),
+    customername VARCHAR(100),
+    ipaddr VARCHAR(50)
+);
+
+INSERT INTO LS_T_FM_SALEINFOO (agenid, busiid, ecrno, appregno, rrstno, patchno, pluno, saledate, saleamount, nsalesum, salesum, remark, recetime, updatename, lasttime, code, nrrstno, customercode, customername, ipaddr) VALUES
+(499, 101, 'ECR001', 'APP001', 'RRST001', 'PATCH001', 'PLU001', '2023-01-01 10:00:00', 100.00, 120.00, 120.00, 'Test Remark A', '2023-01-01 10:05:00', 'User A', '2023-01-01 10:05:00', 'CODE001', 'NRRST001', 'CUST001', 'Customer One', '192.168.1.1');
+
+INSERT INTO t_fm_business (agenid, busiid, code) VALUES
+(499, 101, 'CODE001');
+
+INSERT INTO t_fm_cfg_ecritem (agenid, busiid, pluno, itemid) VALUES
+(499, 101, 'PLU001', 201);
+
+INSERT INTO T_FM_SALEINFO(id,agenid,busiid,ecrno,appregno,rrstno,patchno,itemid,saledate,saleamount,saleprice,nsalesum,salesum,remark,recetime,updatename,lasttime,code,nrrstno,customercode,customername,ipaddr)
+SELECT
+    nextval('s_t_fm_saleinfo'),
+    a.agenid,
+    b.busiid,
+    a.ecrno,
+    a.appregno,
+    a.rrstno,
+    a.patchno,
+    c.itemid,
+    a.saledate,
+    a.saleamount,
+    a.nsalesum/a.saleamount,
+    a.nsalesum,
+    a.salesum,
+    a.remark,
+    a.recetime,
+    a.updatename,
+    a.lasttime,
+    a.code,
+    a.nrrstno,
+    a.customercode,
+    a.customername,
+    a.ipaddr
+FROM
+    LS_T_FM_SALEINFOO a,
+    t_fm_business b,
+    t_fm_cfg_ecritem c
+WHERE
+    c.agenid = b.agenid AND
+    c.busiid = b.busiid AND
+    c.pluno = a.pluno AND
+    b.agenid = a.agenid AND
+    b.code = a.code AND
+    a.agenid = 499;

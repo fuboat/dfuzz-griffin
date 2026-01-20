@@ -1,0 +1,13 @@
+CREATE TABLE "timetest" (
+"id" serial primary key,
+"timebegin" time,
+"timeend" time
+);
+insert into timetest (timebegin,timeend) values ('12:00:20','12:01:00');
+insert into timetest (timebegin,timeend) values ('14:00:20','14:02:00');
+insert into timetest (timebegin,timeend) values ('15:00:00','15:00:40');
+select sum(timeend-timebegin) as totaltime from timetest;
+select version();
+select time '10:01' - time '10:00';
+select sum(time '10:01' - time '10:00');
+select sum(cast(time '10:01' - time '10:00' as interval));

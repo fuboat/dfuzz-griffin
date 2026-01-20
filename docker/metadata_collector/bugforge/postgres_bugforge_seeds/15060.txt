@@ -1,0 +1,56 @@
+CREATE TABLE public.bug (id integer NOT NULL, text text, CONSTRAINT bug_pkey PRIMARY KEY (id)) WITH (OIDS=FALSE);
+ALTER TABLE public.bug OWNER TO postgres;
+
+CREATE OR REPLACE FUNCTION public.get_bug_id(in_text text) RETURNS integer AS $BODY$
+DECLARE
+    my_int int;
+BEGIN
+    SELECT INTO my_int id FROM bug WHERE text = in_text;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'row not found - BUG?';
+    END IF;
+    RETURN my_int;
+END;
+$BODY$ LANGUAGE plpgsql STABLE COST 100;
+ALTER FUNCTION public.get_bug_id(text) OWNER TO postgres;
+
+CREATE OR REPLACE FUNCTION test_bug() RETURNS text AS $BODY$
+DECLARE
+    my_int int;
+    my_text text;
+    result_message text;
+BEGIN
+    my_text := 'this is a bug';
+    INSERT INTO bug (id,text) VALUES (1,my_text);
+
+    -- This SELECT should succeed as it's within the same VOLATILE function's snapshot
+    SELECT INTO my_int id FROM bug WHERE text = my_text;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'internal row does not exist after insert - THIS IS UNEXPECTED';
+    END IF;
+
+    -- This call to get_bug_id() as a standalone statement should succeed
+    -- because it gets its own fresh snapshot.
+    PERFORM get_bug_id(my_text);
+
+    -- This is the problematic part: get_bug_id() called within an expression.
+    -- Due to STABLE function's snapshot behavior, it won't see the new row
+    -- and is expected to raise an exception. We catch it to allow the PoC to complete.
+    BEGIN
+        PERFORM id FROM bug WHERE id = get_bug_id(my_text);
+        -- If we reach here, it means get_bug_id did NOT raise an exception,
+        -- which would indicate the bug is NOT reproduced or behavior changed.
+        result_message := 'OK - Bug not reproduced (get_bug_id in expression succeeded)';
+    EXCEPTION
+        WHEN SQLSTATE 'P0001' THEN -- Catch the specific 'raise_exception' SQLSTATE
+            result_message := 'Bug reproduced: ' || SQLERRM;
+        WHEN OTHERS THEN
+            result_message := 'Unexpected error during bug reproduction check: ' || SQLERRM;
+    END;
+
+    RETURN result_message;
+END;
+$BODY$ LANGUAGE plpgsql VOLATILE COST 100;
+ALTER FUNCTION test_bug() OWNER TO postgres;
+
+SELECT test_bug();

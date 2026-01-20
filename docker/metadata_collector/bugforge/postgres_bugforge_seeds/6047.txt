@@ -1,0 +1,15 @@
+PREPARE p1_literal_now AS SELECT 'now'::timestamp;
+EXECUTE p1_literal_now;
+SELECT pg_sleep(0.01);
+EXECUTE p1_literal_now;
+DEALLOCATE p1_literal_now;
+PREPARE p1_func_now AS SELECT now()::timestamp;
+EXECUTE p1_func_now;
+SELECT pg_sleep(0.01);
+EXECUTE p1_func_now;
+DEALLOCATE p1_func_now;
+PREPARE p1_literal_today AS SELECT 'today'::timestamp;
+EXECUTE p1_literal_today;
+SELECT pg_sleep(0.01);
+EXECUTE p1_literal_today;
+DEALLOCATE p1_literal_today;

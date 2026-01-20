@@ -1,0 +1,9 @@
+SET auto_explain.log_min_duration = 0;
+SET auto_explain.log_analyze = true;
+SET auto_explain.log_nested_statements = true;
+CREATE SCHEMA IF NOT EXISTS billing;
+CREATE TABLE billing.test_table (report_id int8 NULL, date_id int4 NOT NULL);
+CREATE OR REPLACE PROCEDURE billing.test_delete_from_param(p_date_id int) LANGUAGE plpgsql AS $body$ BEGIN DELETE FROM billing.test_table WHERE date_id = p_date_id; END; $body$;
+CALL billing.test_delete_from_param(20240401);
+CREATE OR REPLACE PROCEDURE billing.test_delete_from_const(p_date_id int) LANGUAGE plpgsql AS $body$ BEGIN DELETE FROM billing.test_table WHERE date_id = 20240401; END; $body$;
+CALL billing.test_delete_from_const(20240401);

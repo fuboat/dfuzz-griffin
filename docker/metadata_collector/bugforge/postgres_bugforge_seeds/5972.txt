@@ -1,0 +1,39 @@
+DROP TABLE IF EXISTS cart;
+DROP TABLE IF EXISTS users;
+CREATE TABLE users (
+id SERIAL PRIMARY KEY,
+username character varying(32),
+email character varying(200),
+password character varying(32),
+status smallint DEFAULT 1 NOT NULL,
+rdate timestamp without time zone DEFAULT now() NOT NULL,
+last_action timestamp without time zone DEFAULT now() NOT NULL
+);
+CREATE TABLE cart (
+id SERIAL PRIMARY KEY,
+userid integer,
+dt timestamp without time zone DEFAULT now(),
+status integer DEFAULT 0,
+optional_firstname character varying(100),
+optional_lastname character varying(100),
+optional_email character varying(254)
+);
+ALTER TABLE ONLY cart ADD CONSTRAINT cart_userid_fkey FOREIGN KEY (userid) REFERENCES users(id);
+INSERT INTO users (username, email, password) VALUES
+('user1', 'example@example.com', 'pass1'),
+('user2', 'another@example.com', 'pass2');
+INSERT INTO cart (userid, status) VALUES
+(1, 0),
+(1, 0),
+(2, 0),
+(NULL, 0);
+SELECT id, userid, status FROM cart ORDER BY id;
+UPDATE cart SET status = 1 WHERE userid = (SELECT userid FROM users WHERE email = 'example@example.com');
+SELECT id, userid, status FROM cart ORDER BY id;
+UPDATE cart SET status = 0;
+SELECT id, userid, status FROM cart ORDER BY id;
+UPDATE cart SET status = 1 WHERE userid = (SELECT userid);
+SELECT id, userid, status FROM cart ORDER BY id;
+UPDATE cart SET status = 0;
+SELECT id, userid, status FROM cart ORDER BY id;
+UPDATE cart SET status = 1 WHERE userid=(SELECT cart.userid FROM cart, users WHERE cart.userid = users.id LIMIT 1);

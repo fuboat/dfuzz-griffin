@@ -1,0 +1,8 @@
+CREATE TABLE tbl1 (col1 int not null primary key, col2 int);
+CREATE EXTENSION phb;
+SELECT oid FROM pg_class WHERE relname = 'tbl1';
+SELECT extname, extconfig FROM pg_extension WHERE extname = 'phb';
+ALTER EXTENSION phb DROP TABLE tbl1;
+SELECT extname, extconfig FROM pg_extension WHERE extname = 'phb';
+DROP EXTENSION phb;
+DROP TABLE tbl1;

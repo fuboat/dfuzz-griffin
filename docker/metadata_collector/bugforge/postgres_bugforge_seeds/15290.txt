@@ -1,0 +1,17 @@
+CREATE TABLE coubs (
+    id SERIAL PRIMARY KEY,
+    type TEXT,
+    is_done BOOLEAN,
+    in_process BOOLEAN
+);
+
+INSERT INTO coubs (type, is_done, in_process)
+SELECT
+    CASE WHEN (random() < 0.5) THEN 'Coub::Simple' ELSE 'Coub::Complex' END,
+    (random() < 0.1),
+    (random() < 0.1)
+FROM generate_series(1, 100000);
+
+CREATE INDEX idx_coubs_type_done_process ON coubs (type, is_done, in_process);
+
+SELECT count(*) AS value FROM coubs WHERE type='Coub::Simple' AND is_done=false AND in_process=false;

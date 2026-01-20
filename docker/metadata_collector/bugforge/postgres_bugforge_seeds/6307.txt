@@ -1,0 +1,11 @@
+CREATE EXTENSION intarray;
+create table test (id integer primary key, sections integer[]);
+insert into test select i, array[(random()*20)::integer] as sections from (select * from generate_series(1,10000) as t(i)) as t;
+analyze test;
+create index test_gin_intarray on test using gin(sections gin__int_ops);
+UPDATE test set sections='{10,1000}'::integer[] where id=1;
+SELECT * from test where sections && '{1000}';
+SELECT * from test where sections && '{1000}';
+UPDATE test set sections='{10,2000}'::integer[] where id=3;
+SELECT * from test where sections && '{2000}';
+SELECT * from test where sections && '{2000}';

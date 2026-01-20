@@ -1,0 +1,17 @@
+CREATE SEQUENCE pid_seq;
+CREATE SEQUENCE bid_seq;
+CREATE SEQUENCE sid_seq;
+CREATE TABLE sbr (sid integer NOT NULL DEFAULT nextval('sid_seq'), bid integer NOT NULL DEFAULT nextval('bid_seq'), dummy integer);
+CREATE INDEX sbr_bid ON sbr (bid);
+CREATE INDEX sbr_sid ON sbr (sid);
+CREATE TABLE jc (id integer CONSTRAINT jc_pkey PRIMARY KEY, sid integer, bid integer, pid integer NOT NULL DEFAULT nextval('pid_seq'), apid integer, dummy integer);
+CREATE INDEX jc_sid ON jc (sid);
+CREATE INDEX jc_bid ON jc (bid);
+CREATE INDEX jc_pid ON jc (pid);
+CREATE INDEX jc_apid ON jc (apid);
+CREATE TABLE ap (id integer CONSTRAINT ap_pkey PRIMARY KEY, pid integer NOT NULL DEFAULT nextval('pid_seq'), dummy integer);
+CREATE INDEX ap_pid ON ap (pid);
+INSERT INTO ap SELECT dummy FROM generate_series(1,1000000) dummy;
+INSERT INTO sbr (sid, bid) SELECT dummy, dummy FROM generate_series(1,10) dummy;
+INSERT INTO jc (id, sid, apid) SELECT dummy, dummy, dummy FROM generate_series(1,10) dummy;
+SELECT COALESCE(ap.pid, jc.pid) AS pid FROM sbr JOIN jc ON jc.sid = sbr.sid LEFT JOIN ap ON ap.id = jc.apid WHERE sbr.bid IN (1,2,3) AND COALESCE(ap.pid, jc.pid) = 1 GROUP BY COALESCE(ap.pid, jc.pid) LIMIT 10;

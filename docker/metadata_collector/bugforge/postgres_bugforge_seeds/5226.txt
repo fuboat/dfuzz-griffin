@@ -1,0 +1,27 @@
+DROP TABLE IF EXISTS position;
+
+CREATE TABLE position (
+    ID BIGINT PRIMARY KEY,
+    POSITION_STATE_ID INTEGER,
+    TARGET_ID INTEGER,
+    SOME_OTHER_COLUMN TEXT
+);
+
+INSERT INTO position (ID, POSITION_STATE_ID, TARGET_ID, SOME_OTHER_COLUMN)
+SELECT
+    gs.id,
+    CASE
+        WHEN gs.id % 10 = 0 THEN 2
+        ELSE (gs.id % 5) + 1
+    END,
+    CASE
+        WHEN gs.id % 10 = 0 THEN 18
+        ELSE (gs.id % 20) + 1
+    END,
+    'Data for row ' || gs.id
+FROM generate_series(1, 500000) AS gs(id);
+
+CREATE INDEX idx_position_state_target_id_desc ON position (POSITION_STATE_ID, TARGET_ID, ID DESC);
+
+SELECT * FROM position WHERE position.POSITION_STATE_ID=2 AND position.TARGET_ID=18 ORDER BY position.ID DESC;
+SELECT * FROM position WHERE position.POSITION_STATE_ID=2 AND position.TARGET_ID=18 ORDER BY position.ID DESC LIMIT 1;

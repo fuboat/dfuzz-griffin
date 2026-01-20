@@ -1,0 +1,18 @@
+CREATE TABLE public.mview_refresh_log(
+mview regclass PRIMARY KEY,
+last_refresh timestamp without time zone
+);
+CREATE OR REPLACE FUNCTION public.log_mview_refresh()
+RETURNS event_trigger AS
+$$
+BEGIN
+INSERT INTO mview_refresh_log(mview, last_refresh)
+SELECT objid, now()
+FROM pg_event_trigger_ddl_commands()
+ON CONFLICT (mview) DO UPDATE SET last_refresh = EXCLUDED.last_refresh;
+END;
+$$ LANGUAGE plpgsql;
+CREATE EVENT TRIGGER log_mview_refresh_trig
+ON ddl_command_end
+WHEN TAG IN ('REFRESH MATERIALIZED VIEW')
+EXECUTE FUNCTION log_mview_refresh();

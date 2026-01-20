@@ -1,0 +1,6 @@
+CREATE EXTENSION IF NOT EXISTS file_fdw;
+CREATE SERVER pg_log_fdw FOREIGN DATA WRAPPER file_fdw;
+CREATE FOREIGN TABLE test_file_fdw_program_limit ( message text ) SERVER pg_log_fdw OPTIONS (program 'echo "test"', format 'csv');
+SELECT * FROM test_file_fdw_program_limit;
+SELECT * FROM test_file_fdw_program_limit LIMIT 2;
+SELECT * FROM test_file_fdw_program_limit LIMIT 0;

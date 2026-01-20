@@ -1,0 +1,20 @@
+BEGIN;
+CREATE TABLE test (a int);
+INSERT INTO test SELECT generate_series(1,10);
+ALTER TABLE test SET (parallel_workers = 4);
+LOAD 'auto_explain';
+SET auto_explain.log_analyze = on;
+SET client_min_messages = log;
+SET auto_explain.log_nested_statements = on;
+SET auto_explain.log_min_duration = 0;
+SET parallel_tuple_cost = 0;
+SET parallel_setup_cost = 0;
+SET max_parallel_workers_per_gather = 4;
+-- Normal query will use 4 workers
+SELECT test.a, count(*) FROM test GROUP BY test.a;
+CREATE OR REPLACE FUNCTION test_count() RETURNS TABLE (a int, n bigint) AS $$ BEGIN RETURN QUERY SELECT test.a, count(*) FROM test GROUP BY test.a; END; $$ LANGUAGE PLPGSQL;
+-- This query will not use parallel workers
+SELECT * FROM test_count();
+CREATE OR REPLACE FUNCTION test_count2() RETURNS TABLE (a int, n bigint) AS $$ BEGIN CREATE TEMPORARY TABLE test_count2_temp_table AS SELECT test.a, count(*) FROM test GROUP BY test.a; RETURN QUERY select * from test_count2_temp_table; END; $$ LANGUAGE PLPGSQL;
+-- The CREATE TABLE AS query will use parallel workers, but the RETURN QUERY statement will not
+SELECT * FROM test_count2();

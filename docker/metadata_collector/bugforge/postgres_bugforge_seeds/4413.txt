@@ -1,0 +1,11 @@
+create table alpha (alphaid bigint not null, betaid bigint null, itemcode char(1) not null);
+ALTER TABLE ONLY alpha ADD CONSTRAINT pk_alpha PRIMARY KEY (alphaid);
+create table beta (betaid bigint not null, datereceived date null);
+ALTER TABLE ONLY beta ADD CONSTRAINT pk_beta PRIMARY KEY (betaid);
+create index idx_alpha_betaid on alpha(betaid);
+insert into alpha values (22044, 92359002, 'U');
+insert into beta values (92359002, '2008-08-11');
+CREATE INDEX idx_beta_datereceived ON beta USING btree (datereceived);
+analyze alpha;
+analyze beta;
+explain select alpha.alphaid as aid, alpha.betaid as alphabetaid, beta.betaid as betaid, beta.datereceived, alpha.itemcode from alpha left join beta on beta.betaid = alpha.betaid where alpha.alphaid = 22044 and (beta.datereceived IS NULL OR (beta.betaid IS NULL AND alpha.itemcode='U'));

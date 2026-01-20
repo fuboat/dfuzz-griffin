@@ -1,0 +1,16 @@
+CREATE TABLE myTable (
+    id SERIAL PRIMARY KEY,
+    somedate DATE,
+    description TEXT
+);
+
+INSERT INTO myTable (somedate, description) VALUES
+('2008-07-17', 'Entry before target date'),
+('2008-07-18', 'First entry on target date'),
+('2008-07-18', 'Second entry on target date'),
+('2008-07-19', 'Entry after target date'),
+('2008-07-16', 'Another entry');
+
+SELECT * FROM myTable WHERE somedate = '2008-07-18';
+SELECT * FROM myTable WHERE somedate = CAST('2008-07-18' AS Date);
+SELECT * FROM myTable WHERE somedate BETWEEN '2008-07-18' AND '2008-07-18';

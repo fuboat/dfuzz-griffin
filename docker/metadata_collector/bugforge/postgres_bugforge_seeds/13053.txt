@@ -1,0 +1,3 @@
+CREATE TYPE x AS (id int);
+CREATE FUNCTION _x(text) RETURNS SETOF x AS $$ SELECT 1 WHERE $1='hi'; $$ LANGUAGE SQL;
+SELECT _x('{"(1)"}');

@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS group_type;
+CREATE TABLE group_type (group_type_id INT PRIMARY KEY, parent_type_id INT, name TEXT, type TEXT, choice TEXT, multiple BOOLEAN, self_ref TEXT);
+INSERT INTO group_type (group_type_id, parent_type_id, name, type, choice, multiple, self_ref) VALUES (1, NULL, 'Group A', 'Type1', 'Choice1', TRUE, 'RefA'), (2, 17, 'Group B', 'Type2', 'Choice2', FALSE, 'RefB'), (3, NULL, 'Group C', 'Type1', 'Choice3', TRUE, 'RefC'), (4, 1, 'Child D', 'Type3', 'Choice4', FALSE, 'RefD'), (5, 2, 'Child E', 'Type4', 'Choice5', TRUE, 'RefE'), (6, 17, 'Child F', 'Type2', 'Choice6', FALSE, 'RefF');
+SELECT g1.*, COUNT(g2.*) FROM group_type g1 LEFT JOIN group_type g2 ON g1.group_type_id = g2.parent_type_id WHERE g1.parent_type_id = NULL GROUP BY g1.name, g1.type, g1.choice, g1.multiple, g1.self_ref, g1.group_type_id, g1.parent_type_id;
+SELECT g1.*, g2.* FROM group_type g1 LEFT JOIN group_type g2 ON g1.group_type_id = g2.parent_type_id WHERE g1.parent_type_id = NULL;
+SELECT g1.*, COUNT(g2.*) FROM group_type g1 LEFT JOIN group_type g2 ON g1.group_type_id = g2.parent_type_id WHERE g1.parent_type_id IS NULL GROUP BY g1.name, g1.type, g1.choice, g1.multiple, g1.self_ref, g1.group_type_id, g1.parent_type_id;
+SELECT g1.*, g2.* FROM group_type g1 LEFT JOIN group_type g2 ON g1.group_type_id = g2.parent_type_id WHERE g1.parent_type_id IS NULL;
+SELECT g1.*, COUNT(g2.*) FROM group_type g1 LEFT JOIN group_type g2 ON g1.group_type_id = g2.parent_type_id WHERE g1.parent_type_id IS NOT DISTINCT FROM NULL GROUP BY g1.name, g1.type, g1.choice, g1.multiple, g1.self_ref, g1.group_type_id, g1.parent_type_id;
+SELECT g1.*, g2.* FROM group_type g1 LEFT JOIN group_type g2 ON g1.group_type_id = g2.parent_type_id WHERE g1.parent_type_id IS NOT DISTINCT FROM NULL;

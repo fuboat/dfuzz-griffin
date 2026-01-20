@@ -1,0 +1,3 @@
+create table test (j JSON, jb JSONB);
+create index j_ixd on test using gin(to_tsvector('english', j));
+create index jb_ixd on test using gin(to_tsvector('english', jb));

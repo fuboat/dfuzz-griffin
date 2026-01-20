@@ -1,0 +1,6 @@
+CREATE TABLE users (id SERIAL PRIMARY KEY, email TEXT NOT NULL, column_that_we_will_drop TEXT);
+CREATE OR REPLACE FUNCTION fun (_email text) RETURNS integer AS $$ WITH something_even_if_useless(a) AS (VALUES (1)) UPDATE users SET id = id WHERE EXISTS (SELECT * FROM something_even_if_useless) AND email = _email RETURNING id $$ LANGUAGE "sql";
+INSERT INTO users (email) VALUES ('a(at)b(dot)com');
+SELECT * FROM fun('a(at)b(dot)com');
+ALTER TABLE users DROP COLUMN column_that_we_will_drop;
+SELECT * FROM fun('a(at)b(dot)com');

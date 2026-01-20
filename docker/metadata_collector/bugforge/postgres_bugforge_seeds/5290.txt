@@ -1,0 +1,42 @@
+create sequence spb_word_seq;
+create table spb_word (id bigint not null primary key default nextval('spb_word_seq'), word varchar(410) not null unique);
+create sequence spb_wordnum_seq;
+create or replace function spb_getWord() returns text as $$
+declare
+rn int;
+letters varchar(255) :=   'ąćęłńóśźżjklmnopqrstuvwxyz';
+llen int := length(letters);
+res text := '';
+wordnum int;
+begin
+select nextval('spb_wordnum_seq') into wordnum;
+rn := 3 * (wordnum + llen * llen * llen);
+rn := (rn + llen) / (rn % llen + 1);
+rn := rn % (rn / 2 + 10);
+loop
+res := res || substring(letters, rn % llen, 1);
+rn := floor(rn / llen);
+exit when rn = 0;
+end loop;
+return res;
+end;
+$$ language plpgsql;
+create or replace function spb_runmeSimple2(cnt int) returns void as $$
+declare
+w varchar(410);
+wordId bigint;
+begin
+perform setval('spb_wordnum_seq', 1, false);
+truncate table spb_word cascade;
+for i in 1 .. cnt loop
+if i % 100 = 0 then raise notice 'i = %', i; end if;
+select spb_getWord() into w;
+wordId := NULL;
+select id into wordId from spb_word where word = w;
+if wordId is null then
+insert into spb_word (word) values (w);
+end if;
+end loop;
+end;
+$$ language plpgsql;
+select spb_runmeSimple2(100000);

@@ -1,0 +1,2 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+SELECT crypt(x::text, '$1$salt') FROM generate_series(1, 500) AS g(x);

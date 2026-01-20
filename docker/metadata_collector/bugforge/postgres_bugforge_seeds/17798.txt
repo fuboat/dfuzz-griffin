@@ -1,0 +1,8 @@
+CREATE TABLE bruttest(cnt int DEFAULT 0, t text);
+CREATE FUNCTION noop_tfunc() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RETURN NEW; END$$;
+CREATE TRIGGER brupdate_trigger BEFORE UPDATE ON bruttest FOR EACH ROW EXECUTE FUNCTION noop_tfunc();
+INSERT INTO bruttest(t) VALUES (repeat('x', 1000));
+UPDATE bruttest SET cnt = cnt + 1;
+UPDATE bruttest SET cnt = cnt + 1;
+UPDATE bruttest SET cnt = cnt + 1;
+UPDATE bruttest SET cnt = cnt + 1;

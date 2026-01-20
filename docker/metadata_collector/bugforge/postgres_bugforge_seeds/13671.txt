@@ -1,0 +1,8 @@
+CREATE EXTENSION IF NOT EXISTS ltree;
+CREATE TABLE public.comments (user_id INTEGER NOT NULL, description TEXT NOT NULL, path public.ltree NOT NULL, CONSTRAINT comments_idx PRIMARY KEY(user_id, description, path)) WITHOUT OIDS;
+COPY comments (user_id, description, path) FROM stdin;
+1	efbb974bcf5af8f2ba8f352225ecff63	0001
+2	8dcdb42684773f413b40d63f5ef0722e	0001.0001.0001
+SELECT a.pid, a.usename, a.application_name, a.state, a.query FROM pg_stat_activity a WHERE a.query LIKE 'COPY comments%';
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE query LIKE 'COPY comments%' AND pid <> pg_backend_pid();
+SELECT a.pid, a.state, a.query FROM pg_stat_activity a WHERE a.query LIKE 'COPY comments%';

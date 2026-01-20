@@ -1,0 +1,6 @@
+CREATE TABLE preferences (preference_field_id int);
+CREATE TABLE preference_fields (preference_field_id int);
+CREATE TABLE preferences_1326144465 (preference_field_id int);
+DELETE FROM preference_fields WHERE preference_field_id NOT IN (SELECT DISTINCT preference_field_id FROM preferences);
+ALTER TABLE preferences RENAME TO preferences_old;
+ALTER TABLE preferences_1326144465 RENAME TO preferences;

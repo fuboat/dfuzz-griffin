@@ -1,0 +1,7 @@
+create table foo(a int);
+prepare qwr(unknown) as select * from foo where a = $1;
+execute qwr('1');
+alter table foo alter column a type text;
+deallocate qwr;
+prepare qwr(unknown) as select * from foo where a = $1;
+execute qwr('1');

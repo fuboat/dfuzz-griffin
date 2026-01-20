@@ -1,0 +1,10 @@
+DROP RULE IF EXISTS testrule ON testview;
+DROP VIEW IF EXISTS testview;
+DROP TABLE IF EXISTS weather;
+CREATE TABLE weather (city varchar(80), temp_lo int, temp_hi int, prcp real, date date);
+INSERT INTO weather VALUES ('San Francisco', 46, 50, 0.25, '1994-11-27');
+CREATE VIEW testview AS SELECT temp_lo AS testcolumn FROM weather;
+CREATE RULE testrule AS ON INSERT TO testview DO INSTEAD SELECT NEW.testcolumn;
+INSERT INTO testview (testcolumn) VALUES (4);
+PREPARE my_insert_stmt(int) AS INSERT INTO testview (testcolumn) VALUES ($1);
+EXECUTE my_insert_stmt(5);

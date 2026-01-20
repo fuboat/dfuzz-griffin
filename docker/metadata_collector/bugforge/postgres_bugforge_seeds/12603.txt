@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS bug_test;
+create table Bug_test (businessunit integer, businessunitname character varying(15));
+INSERT INTO bug_test VALUES (10,'North');
+INSERT INTO bug_test VALUES (20,'NorthEast');
+INSERT INTO bug_test VALUES (100,'East');
+INSERT INTO bug_test VALUES (110,'SouthEast');
+INSERT INTO bug_test VALUES (2000,'South');
+INSERT INTO bug_test VALUES (2100,'SouthWest');
+INSERT INTO bug_test VALUES (10000,'West');
+INSERT INTO bug_test VALUES (10100,'NorthWest');
+SELECT DISTINCT businessunit AS bu_id, '('||businessunit::TEXT||')'||businessunitname as businessunit FROM bug_test ORDER BY businessunit;
+SELECT DISTINCT businessunit AS bu_id, '('||businessunit::TEXT||')'||businessunitname as businessunit FROM bug_test ORDER BY 1;
+DROP TABLE IF EXISTS bug_test;

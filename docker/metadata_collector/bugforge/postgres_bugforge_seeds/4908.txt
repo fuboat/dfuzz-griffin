@@ -1,0 +1,23 @@
+CREATE OR REPLACE FUNCTION temp_problem() RETURNS text LANGUAGE plpgsql AS $$
+BEGIN
+  RETURN '\';
+END; $$;
+CREATE OR REPLACE FUNCTION temp_rtrim_workaround() RETURNS text LANGUAGE plpgsql AS $$
+BEGIN
+  RETURN rtrim('\ ');
+END; $$;
+CREATE OR REPLACE FUNCTION temp_double_backslash() RETURNS text LANGUAGE plpgsql AS $$
+BEGIN
+  RETURN '\\';
+END; $$;
+CREATE OR REPLACE FUNCTION temp_dollar_quote_inner() RETURNS text LANGUAGE plpgsql AS $$
+BEGIN
+  RETURN $q$\$q$;
+END; $$;
+SELECT temp_rtrim_workaround();
+SELECT temp_double_backslash();
+SELECT temp_dollar_quote_inner();
+DROP FUNCTION IF EXISTS temp_problem();
+DROP FUNCTION IF EXISTS temp_rtrim_workaround();
+DROP FUNCTION IF EXISTS temp_double_backslash();
+DROP FUNCTION IF EXISTS temp_dollar_quote_inner();

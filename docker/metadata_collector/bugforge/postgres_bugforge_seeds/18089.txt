@@ -1,0 +1,38 @@
+DROP TABLE IF EXISTS nf_intz;
+DROP TABLE IF EXISTS id_genz;
+
+CREATE TABLE id_genz (
+    uq_id INT PRIMARY KEY
+);
+
+CREATE TABLE nf_intz (
+    intz_id INT,
+    other_data TEXT,
+    CONSTRAINT fk_id_genz FOREIGN KEY (intz_id) REFERENCES id_genz(uq_id) ON DELETE CASCADE
+);
+
+INSERT INTO id_genz (uq_id) VALUES (1), (2), (3), (4);
+
+INSERT INTO nf_intz (intz_id, other_data) VALUES
+(1, 'child_of_1_a'),
+(1, 'child_of_1_b'),
+(2, 'child_of_2_a'),
+(3, 'child_of_3_a');
+
+-- Simulate the deletion of a parent row.
+-- If the bug (index corruption preventing cascade) were active,
+-- child rows referencing uq_id=2 might remain.
+DELETE FROM id_genz WHERE uq_id = 2;
+
+-- Check for orphaned rows before reindexing.
+-- In a healthy system, this should return an empty set.
+-- If the bug is present, it might return '2'.
+SELECT intz_id FROM nf_intz WHERE intz_id NOT IN (SELECT uq_id FROM id_genz);
+
+-- Reindex tables as per the original PoC.
+REINDEX TABLE nf_intz;
+REINDEX TABLE id_genz;
+
+-- Check for orphaned rows after reindexing.
+-- This is to see if reindexing has any effect on the perceived orphaned rows.
+SELECT intz_id FROM nf_intz WHERE intz_id NOT IN (SELECT uq_id FROM id_genz);

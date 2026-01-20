@@ -1,0 +1,13 @@
+CREATE SCHEMA security;
+CREATE TYPE security.entities AS ENUM ('a','b');
+SET search_path = security, public;
+CREATE OR REPLACE FUNCTION sec_authorization_check_all(
+v_entity_name varchar
+) RETURNS setof security.entities AS $$
+SELECT 'a'::security.entities;
+$$ LANGUAGE sql;
+CREATE OR REPLACE FUNCTION sec_authorization_check_all(
+v_entity_name varchar
+) RETURNS setof entities AS $$
+SELECT 'a'::security.entities;
+$$ LANGUAGE sql;

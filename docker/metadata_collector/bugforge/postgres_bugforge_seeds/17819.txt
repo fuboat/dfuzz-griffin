@@ -1,0 +1,5 @@
+CREATE TABLE point_tbl(f1 point);
+CREATE INDEX gpointind ON point_tbl USING gist(f1);
+INSERT INTO point_tbl SELECT ('0,0') FROM generate_series(1, 185);
+INSERT INTO point_tbl VALUES (point(0, 'NaN'::float8));
+SET enable_seqscan=off; SELECT f1 <-> point '(0,0)' AS dist FROM point_tbl ORDER BY dist;

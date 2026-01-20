@@ -1,0 +1,37 @@
+DROP DATABASE IF EXISTS db_en; DROP DATABASE IF EXISTS db_cz; DROP DATABASE IF EXISTS db_join;
+DROP USER IF EXISTS fdw_user_en; DROP USER IF EXISTS fdw_user_cz;
+CREATE DATABASE db_en encoding UTF8 LC_COLLATE 'en_US.UTF-8' LC_CTYPE 'en_US.UTF-8' TEMPLATE template0;
+CREATE DATABASE db_cz encoding UTF8 LC_COLLATE 'cs_CZ.UTF-8' LC_CTYPE 'cs_CZ.UTF-8' TEMPLATE template0;
+CREATE DATABASE db_join encoding UTF8 LC_COLLATE 'en_US.UTF-8' LC_CTYPE 'en_US.UTF-8' TEMPLATE template0;
+\c db_en
+CREATE TABLE t_nuts (id INT PRIMARY KEY, label text);
+WITH w_labels AS (VALUES ('CZ0100'), ('CZ0201'), ('CZ0202'), ('CZ0203'), ('CZ0204'), ('CZ0205'), ('CZ0206'), ('CZ0207'), ('CZ0208'), ('CZ0209'), ('CZ020A'), ('CZ020B'), ('CZ020C'), ('CZ0311'), ('CZ0312'), ('CZ0313')) INSERT INTO t_nuts (id, label) SELECT row_number() OVER() AS id, w_labels.column1 as label FROM w_labels;
+VACUUM (FULL, ANALYZE) t_nuts;
+SELECT label, count(*) from t_nuts GROUP BY label ORDER BY label;
+\c db_cz
+CREATE TABLE t_nuts (id INT PRIMARY KEY, label text);
+WITH w_labels AS (VALUES ('CZ0100'), ('CZ0201'), ('CZ0202'), ('CZ0203'), ('CZ0204'), ('CZ0205'), ('CZ0206'), ('CZ0207'), ('CZ0208'), ('CZ0209'), ('CZ020A'), ('CZ020B'), ('CZ020C'), ('CZ0311'), ('CZ0312'), ('CZ0313')) INSERT INTO t_nuts (id, label) SELECT row_number() OVER() AS id, w_labels.column1 as label FROM w_labels;
+VACUUM (FULL, ANALYZE) t_nuts;
+SELECT label, count(*) from t_nuts GROUP BY label ORDER BY label;
+\c db_en
+CREATE USER fdw_user_en WITH PASSWORD 'fdw_pass_en';
+GRANT SELECT ON TABLE t_nuts TO fdw_user_en;
+\c db_join
+CREATE EXTENSION postgres_fdw;
+CREATE SERVER db_en_serv FOREIGN DATA WRAPPER postgres_fdw OPTIONS ( host 'localhost', port '5432', dbname 'db_en', use_remote_estimate 'True');
+CREATE USER MAPPING FOR CURRENT_USER SERVER db_en_serv OPTIONS ( user 'fdw_user_en', password 'fdw_pass_en');
+CREATE SCHEMA en;
+IMPORT FOREIGN SCHEMA public LIMIT TO (t_nuts) FROM SERVER db_en_serv INTO en;
+SELECT label, count(*) FROM en.t_nuts GROUP BY label ORDER BY label;
+\c db_cz
+CREATE USER fdw_user_cz WITH PASSWORD 'fdw_pass_cz';
+GRANT SELECT ON TABLE t_nuts TO fdw_user_cz;
+\c db_join
+CREATE SERVER db_cz_serv FOREIGN DATA WRAPPER postgres_fdw OPTIONS ( host 'localhost', port '5432', dbname 'db_cz', use_remote_estimate 'True');
+CREATE USER MAPPING FOR CURRENT_USER SERVER db_cz_serv OPTIONS ( user 'fdw_user_cz', password 'fdw_pass_cz');
+CREATE SCHEMA cz;
+IMPORT FOREIGN SCHEMA public LIMIT TO (t_nuts) FROM SERVER db_cz_serv INTO cz;
+SELECT label, count(*) FROM cz.t_nuts GROUP BY label ORDER BY label;
+EXPLAIN (VERBOSE) SELECT cz__t_nuts.label, count(*) FROM cz.t_nuts AS cz__t_nuts INNER JOIN en.t_nuts AS en__t_nuts ON (cz__t_nuts.label = en__t_nuts.label) GROUP BY cz__t_nuts.label;
+SELECT cz__t_nuts.label, count(*) FROM cz.t_nuts AS cz__t_nuts INNER JOIN en.t_nuts AS en__t_nuts ON (cz__t_nuts.label = en__t_nuts.label) GROUP BY cz__t_nuts.label;
+select version();

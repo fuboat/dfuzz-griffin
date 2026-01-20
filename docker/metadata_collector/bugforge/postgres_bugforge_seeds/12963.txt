@@ -1,0 +1,8 @@
+CREATE TABLE matches (seq integer NOT NULL, start_time integer NOT NULL, CONSTRAINT matches_pkey PRIMARY KEY (seq));
+CREATE TABLE matches_players (seq integer NOT NULL, player_num smallint NOT NULL, account_id integer, CONSTRAINT matches_players_pkey PRIMARY KEY (seq, player_num), CONSTRAINT matches_players_seq_fkey FOREIGN KEY (seq) REFERENCES matches (seq) MATCH SIMPLE ON UPDATE NO ACTION ON DELETE NO ACTION);
+INSERT INTO matches (seq, start_time) SELECT generate_series(1151575000, 1155067000), 1;
+INSERT INTO matches_players (seq, player_num, account_id) SELECT s.seq, 1, s.seq FROM generate_series(1151575000, 1155067000) AS s(seq);
+ANALYZE matches;
+ANALYZE matches_players;
+EXPLAIN ANALYZE SELECT * FROM matches JOIN matches_players ON matches.seq = matches_players.seq WHERE matches.seq > 1151575404 AND matches.seq < 1155066769;
+EXPLAIN ANALYZE SELECT * FROM matches JOIN matches_players ON matches.seq = matches_players.seq WHERE matches.seq > 1151575404 AND matches.seq < 1155066769 AND matches_players.seq > 1151575404 AND matches_players.seq < 1155066769;

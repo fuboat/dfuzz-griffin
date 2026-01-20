@@ -1,0 +1,15 @@
+DROP TABLE IF EXISTS test;
+DROP TYPE IF EXISTS test_enum;
+DROP FUNCTION IF EXISTS create_test_partitions;
+CREATE TYPE test_enum AS ENUM ('FIRST', 'SECOND');
+CREATE TABLE test (enum_col test_enum, timestamp_col timestamp, some_id int, status int) PARTITION BY RANGE (enum_col, timestamp_col);
+CREATE TABLE test_FIRST_1 PARTITION OF test FOR VALUES FROM ('FIRST', '2022-01-01') TO ('FIRST', '2022-01-02');
+CREATE TABLE test_FIRST_2 PARTITION OF test FOR VALUES FROM ('FIRST', '2022-01-02') TO ('FIRST', '2022-01-03');
+CREATE TABLE test_SECOND_1 PARTITION OF test FOR VALUES FROM ('SECOND', '2022-01-01') TO ('SECOND', '2022-01-02');
+CREATE TABLE test_SECOND_2 PARTITION OF test FOR VALUES FROM ('SECOND', '2022-01-02') TO ('SECOND', '2022-01-03');
+PREPARE my_prepared_statement(text, text, text) AS UPDATE test SET some_id = 5 WHERE timestamp_col >= CAST($1 AS timestamp(6)) AND timestamp_col < CAST($2 AS timestamp(6)) AND enum_col = $3::test_enum;
+EXPLAIN EXECUTE my_prepared_statement('2022-01-01 01:00:00', '2022-01-01 02:00:00', 'FIRST');
+EXPLAIN UPDATE test SET some_id = 5 WHERE timestamp_col >= CAST('2022-01-01 01:00:00' AS timestamp(6)) AND timestamp_col < CAST('2022-01-01 02:00:00' AS timestamp(6)) AND enum_col = 'FIRST'::test_enum;
+PREPARE my_prepared_statement_with_enum_inlined(text, text) AS UPDATE test SET some_id = 5 WHERE timestamp_col >= CAST($1 AS timestamp(6)) AND timestamp_col < CAST($2 AS timestamp(6)) AND enum_col = 'FIRST';
+EXPLAIN EXECUTE my_prepared_statement_with_enum_inlined('2022-01-01 01:00:00', '2022-01-01 02:00:00');
+EXPLAIN UPDATE test SET some_id = 5 WHERE timestamp_col >= CAST('2022-01-01 01:00:00' AS timestamp(6)) AND timestamp_col < CAST('2022-01-01 02:00:00' AS timestamp(6)) AND enum_col = 'FIRST'::test_enum;

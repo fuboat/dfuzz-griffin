@@ -1,0 +1,6 @@
+select upper(convert_from(convert_to('абв', 'utf8'), 'utf8')) = upper('абв');
+select upper(convert_from('абв'::bytea, 'utf8')), upper('абв');
+select convert_to(convert_from('абв'::bytea, 'utf8'), 'utf8') = convert_to('абв', 'utf-8');
+select upper(convert_from(convert_to('абв', 'utf8'), 'utf8'));
+select upper(convert_from(convert_to('абв', 'utf8'), 'utf8') collate "default");
+select oid::regprocedure from pg_proc where 'name'::regtype = any(proargtypes) and prorettype = 'text'::regtype;

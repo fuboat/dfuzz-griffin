@@ -1,0 +1,17 @@
+create table test (id int primary key, info text, crt_time timestamp);
+create or replace function func() returns void as $$
+declare
+  v_id int;
+begin
+  v_id := round(5000000*random());
+  update test set
+info=md5(random()::text),crt_time=clock_timestamp() where id=v_id;
+  if found then
+    return;
+  else
+    insert into test values
+(v_id,md5(random()::text),clock_timestamp());
+  end if;
+  return;
+end;
+$$ language plpgsql strict;

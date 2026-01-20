@@ -1,0 +1,35 @@
+DROP TABLE IF EXISTS karty;
+DROP TABLE IF EXISTS archiwum_pierwotne_transakcji;
+DROP TABLE IF EXISTS spooler;
+
+CREATE TABLE karty (
+    numer_oddzialu INTEGER,
+    nazwisko_posiadacza_karty VARCHAR(255),
+    imie_posiadacza_karty VARCHAR(255),
+    numer_karty BIGINT PRIMARY KEY
+);
+
+CREATE TABLE archiwum_pierwotne_transakcji (
+    "index" INTEGER PRIMARY KEY,
+    data_pliku DATE,
+    data_zaciagniecia DATE,
+    purchase_date DATE,
+    destination_currency_code VARCHAR(10),
+    account_number BIGINT
+);
+
+CREATE TABLE spooler (
+    index_pierwotny INTEGER PRIMARY KEY,
+    typ_operacji INTEGER
+);
+
+INSERT INTO karty (numer_oddzialu, nazwisko_posiadacza_karty, imie_posiadacza_karty, numer_karty) VALUES
+(101, 'Kowalski', 'Jan', 4408070000137888);
+
+INSERT INTO archiwum_pierwotne_transakcji ("index", data_pliku, data_zaciagniecia, purchase_date, destination_currency_code, account_number) VALUES
+(1, '2023-01-15', '2023-01-16', '2023-01-14', 'USD', 4408070000137888);
+
+INSERT INTO spooler (index_pierwotny, typ_operacji) VALUES
+(1, 1);
+
+SELECT K.numer_oddzialu, K.nazwisko_posiadacza_karty, K.imie_posiadacza_karty, K.numer_karty, A.data_pliku,A.data_zaciagniecia, S.typ_operacji, A.purchase_date, A.destination_currency_code FROM karty K, archiwum_pierwotne_transakcji A, spooler S WHERE ((A.index = S.index_pierwotny) AND (A.account_number = K.numer_karty) AND (S.typ_operacji=1)) AND (K.numer_karty = 4408070000137888);

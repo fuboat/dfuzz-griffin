@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS cikk;
+
+CREATE TABLE cikk (
+    id SERIAL PRIMARY KEY,
+    megjdatum timestamp with time zone
+);
+
+CREATE INDEX idx_cikk_megjdatum ON cikk (megjdatum);
+
+INSERT INTO cikk (megjdatum)
+SELECT generate_series('2000-01-01 00:00:00+00'::timestamptz, '2025-01-01 00:00:00+00'::timestamptz, '1 hour'::interval);
+
+ANALYZE cikk;
+
+explain select count(*) from cikk where megjdatum>'now'::timestamp without time zone;
+explain select count(*) from cikk where megjdatum>'2002-7-1';
+explain select count(*) from cikk where megjdatum>'2002-8-26';
+explain select count(*) from cikk where megjdatum>'now'::timestamp with time zone;
+
+DROP TABLE cikk;

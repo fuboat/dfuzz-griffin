@@ -1,0 +1,2 @@
+create table foo ( x int ) ;
+create function zzz( v foo ) returns void as $$ insert into foo(x) values (v.*) $$ language SQL ;

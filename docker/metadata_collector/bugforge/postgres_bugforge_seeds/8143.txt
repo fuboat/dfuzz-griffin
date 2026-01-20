@@ -1,0 +1,36 @@
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
+create table keywords (
+kw varchar(20),
+group_id integer,
+meta1 text
+);
+create table group_page_map (
+group_id integer,
+country varchar(10),
+state varchar(10),
+city varchar(10)
+);
+insert into keywords (kw, group_id, meta1)
+select rpad((num%10000)::text,10,'ABCDEFGHI'), num %
+1000,rpad(num::text,800,'x')
+from generate_series(1,100000) as num;
+insert into keywords (kw, group_id, meta1)
+select lpad(num::text,10,'ABCDEFGHI'), num % 10000,rpad(num::text,800,'x')
+from generate_series(1,1000) as num;
+insert into keywords (kw, group_id) values
+('ABCDEFGHIJ',3);
+insert into group_page_map (group_id, country, state, city)
+select num % 100, (num % 77)::text, (num % 171)::text, (num % 197)::text
+from generate_series(1,10000) as num;
+insert into group_page_map (group_id, country) values
+(3,'99'),(4, '99'), (5,'99'),(6,'99');
+create index tgm_kw_crash on keywords using gist (kw gist_trgm_ops);
+analyze keywords;
+checkpoint;
+set enable_hashjoin=false;
+set enable_bitmapscan=false;
+select k.kw from keywords k, group_page_map gp
+where gp.country = '99'
+and gp.state is null and gp.city is null and gp.group_id = k.group_id
+and k.kw like 'AB%' and k.kw like 'ABCD%';

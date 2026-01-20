@@ -1,0 +1,1 @@
+SELECT string_agg(Field1, ' ' || RowIndex::text || ' ' ORDER BY RowIndex) as VeryLongConcatenatedResultsFieldName FROM (SELECT 'testblah' as Field1, 1 as RowIndex UNION SELECT 'ITtest' as Field1, 2 as RowIndex UNION SELECT 'testfail' as Field1, 3 as RowIndex) t;

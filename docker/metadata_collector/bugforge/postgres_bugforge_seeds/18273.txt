@@ -1,0 +1,6 @@
+CREATE EXTENSION intarray;
+CREATE TABLE t(a int[]);
+\copy t from 'contrib/intarray/data/test__int.data'
+INSERT INTO t VALUES(array[1,2,101,102,201,202,2147483647]);
+INSERT INTO t VALUES(array[1,2,101,102,201,202,2147483647]);
+CREATE INDEX gist_idx ON t USING gist (a gist__int_ops);

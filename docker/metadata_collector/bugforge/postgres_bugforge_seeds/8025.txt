@@ -1,0 +1,105 @@
+create table states
+(
+param varchar primary key,
+state varchar not null
+);
+insert into states(param,state) select 'status_interval','3 hours';
+insert into states(param,state) select 'last_status','0';
+create table machines
+(
+machineid serial primary key,
+machinename varchar not null
+);
+create table progress
+(
+machineid serial primary key,
+keyname varchar not null,
+startdate timestamp not null,
+lastdate timestamp,
+lastenddate timestamp,
+currentprogress float not null,
+maxprogress float not null,
+lastmaxprogress float,
+currentdate timestamp not null,
+message varchar,
+remainingseconds int not null,
+importcomplete boolean not null,
+test varchar,
+test1 int,
+test2 int,
+test3 int,
+test4 varchar,
+test5 varchar
+);
+create or replace function getstatusinterval()
+returns interval
+language plpgsql
+as
+$$
+begin
+return (select state from states where param='status_interval')::interval;
+end
+$$;
+create or replace function getlaststatus()
+returns int
+as
+$$
+begin
+return (select state from states where param='last_status')::int;
+end
+$$
+language plpgsql;
+create or replace view vprogress
+as
+select
+p.machineid,
+p.keyname,
+p.startdate,
+p.lastdate,
+p.lastenddate,
+p.currentprogress,
+p.maxprogress,
+p.lastmaxprogress,
+p.currentdate,
+p.message,
+(p.currentprogress*100)::int as percent,
+getstatusinterval() as statusinterval,
+p.remainingseconds,
+p.importcomplete,
+p.test
+from progress p;
+create or replace view vinfo
+as
+select
+m.machineid,
+(select p.lastenddate from vprogress p where p.machineid = m.machineid) as
+lastenddate,
+getlaststatus() as laststatus
+from machines m
+;
+select * from vinfo;
+create or replace view vprogress
+as
+select
+p.machineid,
+p.keyname,
+p.startdate,
+p.lastdate,
+p.lastenddate,
+p.currentprogress,
+p.maxprogress,
+p.lastmaxprogress,
+p.currentdate,
+p.message,
+(p.currentprogress*100)::int as percent,
+getstatusinterval() as statusinterval,
+p.remainingseconds,
+p.importcomplete,
+p.test,
+p.test1,
+p.test2,
+p.test3,
+p.test4,
+p.test5
+from progress p;
+select * from vinfo;

@@ -1,0 +1,19 @@
+DROP USER IF EXISTS test_user;
+
+CREATE USER test_user SUPERUSER PASSWORD 'password';
+
+CREATE DATABASE import;
+CREATE DATABASE export;
+
+SET ROLE test_user;
+CREATE SCHEMA export_schema;
+CREATE TABLE export_schema.aa (id serial PRIMARY KEY, dat text);
+INSERT INTO export_schema.aa (dat) VALUES ('export data 1'), ('export data 2');
+
+SET ROLE test_user;
+CREATE EXTENSION postgres_fdw;
+CREATE SERVER export_server FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'localhost', dbname 'export', port '5432');
+CREATE USER MAPPING FOR test_user SERVER export_server OPTIONS (user 'test_user', password 'password');
+CREATE SCHEMA import_schema;
+CREATE FOREIGN TABLE import_schema.aa(id serial NOT NULL, dat text) SERVER export_server OPTIONS (table_name 'export_schema.aa');
+SELECT * FROM import_schema.aa;

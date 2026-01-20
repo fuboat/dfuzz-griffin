@@ -1,0 +1,15 @@
+DROP SUBSCRIPTION IF EXISTS test0_testpub;
+DROP PUBLICATION IF EXISTS testpub;
+DROP TABLE IF EXISTS testtbl;
+DROP FUNCTION IF EXISTS public.immutable_random(integer);
+DROP USER IF EXISTS test;
+
+CREATE USER test WITH PASSWORD 'test' SUPERUSER CREATEDB CREATEROLE LOGIN REPLICATION BYPASSRLS;
+CREATE TABLE testtbl (id int, name text);
+ALTER TABLE testtbl ADD CONSTRAINT testtbl_pkey PRIMARY KEY (id);
+CREATE PUBLICATION testpub FOR TABLE testtbl;
+INSERT INTO testtbl (id, name) VALUES (1, 'a');
+CREATE FUNCTION public.immutable_random(integer) RETURNS double precision LANGUAGE sql IMMUTABLE AS $function$ SELECT random(); $function$;
+CREATE INDEX ix_testtbl_random ON testtbl USING btree (immutable_random(id));
+COMMIT;
+CREATE SUBSCRIPTION test0_testpub CONNECTION 'port=5301 user=test dbname=test' PUBLICATION testpub;

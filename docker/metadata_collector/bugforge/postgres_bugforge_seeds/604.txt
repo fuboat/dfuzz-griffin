@@ -1,0 +1,4 @@
+CREATE TABLE phone (phn_id INT NOT NULL PRIMARY KEY, phn_country INT NULL, phn_area INT NULL, phn_number INT NULL, phn_ext INT NULL);
+INSERT INTO phone VALUES( 30, 90, 216, 4921002, NULL );
+SELECT '+'|| phn_country||'-'||phn_area||'-'||phn_number FROM phone WHERE phn_id=30;
+SELECT '+'||phn_country||'-'||phn_area||'-'||phn_number||' ext:'||phn_ext FROM phone WHERE phn_id=30;

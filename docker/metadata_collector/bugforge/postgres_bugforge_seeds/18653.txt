@@ -1,0 +1,10 @@
+CREATE TABLE p (a integer);
+INSERT INTO p VALUES(1);
+CREATE TABLE c1 () INHERITS (p);
+INSERT INTO c1 VALUES(10);
+CREATE TABLE c2 (a integer);
+INSERT INTO c2 VALUES(100);
+BEGIN;
+ALTER TABLE c1 NO INHERIT p;
+COMMIT;
+explain analyze select a from p group by a union all select a from p group by a;

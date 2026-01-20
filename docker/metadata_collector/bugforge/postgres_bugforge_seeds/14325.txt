@@ -1,0 +1,12 @@
+create database test;
+\c test
+create table test_parent(
+field1 int,
+field2 int not null
+);
+create table test(
+)inherits(test_parent);
+alter table test alter COLUMN field2 drop not null;
+insert into test(field1, field2)
+values(1,1),
+(1,null);

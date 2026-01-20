@@ -1,0 +1,7 @@
+create table test (id bigint);
+insert into test select generate_series(1,100000);
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE INDEX test__id ON test using gist(id);
+ANALYZE test;
+explain analyze select id from test WHERE id = 587;
+explain analyze select id from test WHERE id = 587::bigint;

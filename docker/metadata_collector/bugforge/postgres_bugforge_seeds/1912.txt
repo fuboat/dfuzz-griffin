@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS temp;
+DROP TABLE IF EXISTS foo;
+
+CREATE TABLE foo (
+    id INT,
+    value TEXT
+);
+
+INSERT INTO foo (id, value) VALUES
+(1, 'row1'),
+(2, 'row2'),
+(3, 'row3'),
+(4, 'row4');
+
+SELECT count(*) FROM foo;
+SELECT * INTO temp FROM foo;
+SELECT count(*) FROM temp;

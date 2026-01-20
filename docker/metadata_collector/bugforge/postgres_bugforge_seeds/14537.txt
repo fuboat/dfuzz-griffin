@@ -1,0 +1,35 @@
+CREATE DATABASE gist_weirdness WITH TEMPLATE = template0 ENCODING = 'UTF8' LC_COLLATE = 'en_US.utf8' LC_CTYPE = 'en_US.utf8';
+\c gist_weirdness
+CREATE EXTENSION IF NOT EXISTS plpgsql;
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE TABLE table_with_gist (
+id integer NOT NULL,
+status character varying(10),
+geompolygon geometry(Polygon,4326)
+);
+CREATE SEQUENCE table_with_gist_id_seq
+START WITH 1
+INCREMENT BY 1
+NO MINVALUE
+NO MAXVALUE
+CACHE 1;
+ALTER TABLE ONLY table_with_gist ALTER COLUMN id SET DEFAULT nextval('table_with_gist_id_seq'::regclass);
+CREATE INDEX incidents_geompolygon_idx ON table_with_gist USING gist (geompolygon);
+DO $$
+DECLARE
+i INT := 0;
+BEGIN
+WHILE i < 10000 LOOP
+INSERT INTO table_with_gist(status) VALUES (i::text);
+i := i + 1;
+END LOOP;
+END $$;
+DO $$
+DECLARE
+i INT := 0;
+BEGIN
+WHILE i < 1000 LOOP
+UPDATE table_with_gist SET status = (status::integer + 7)::text;
+i := i + 1;
+END LOOP;
+END $$;

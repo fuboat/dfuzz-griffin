@@ -1,0 +1,6 @@
+CREATE TABLE utf8_test(s varchar);
+CREATE OR REPLACE FUNCTION f_utf8_test( st VARCHAR) RETURNS INT AS $$ DECLARE quotedline varchar = quote_literal($1); BEGIN INSERT INTO utf8_test ( s ) VALUES (  quotedline); RETURN 0; END; $$ LANGUAGE plpgsql;
+select f_utf8_test('(Mozilla/4.0 (compatible; MSIE 6.0; Wind\xE0\xF0\xF1\xF2\xE2\xE5\xED\xED\xFB\xE9 \xE2\xFB\xF1\xF8\9\xE3\xEE\xF1\xF3\xE4xE4\xE6 \xCD\xC1 \xD0\xC1")');
+select f_utf8_test('(Mozilla/4.0 (compatible; MSIE 6.0; Wind\\xE0\\xF0\\xF1\\xF2\\xE2\\xE5\\xED\\xED\\xFB\\xE9 \\xE2\\xFB\\xF1\\xF8\\9\\xE3\\xEE\\xF1\\xF3\\xE4xE4\\xE6 \\xCD\\xC1 \\xD0\\xC1")');
+COPY utf8_test TO '/tmp/utf8_test.txt';
+COPY utf8_test FROM '/tmp/utf8_test.txt';

@@ -1,0 +1,8 @@
+CREATE TABLE products (id serial NOT NULL, product_name character varying(250) NOT NULL, product_price numeric NOT NULL, product_sku character varying(250), product_type_id integer NOT NULL, short_description character varying(250) NOT NULL, long_description text);
+CREATE INDEX idx_ft_products_long_description ON products USING gin(to_tsvector('english', long_description));
+CREATE INDEX idx_ft_products_name ON products USING gin(to_tsvector('english', product_name));
+analyze products;
+EXPLAIN SELECT product_name FROM products WHERE to_tsvector(product_name) @@ to_tsquery('album');
+EXPLAIN SELECT long_description FROM products WHERE to_tsvector(long_description) @@ to_tsquery('album');
+SELECT long_description FROM products WHERE long_description like '%album%';
+SELECT product_name FROM products WHERE lower(product_name) like '%album%';

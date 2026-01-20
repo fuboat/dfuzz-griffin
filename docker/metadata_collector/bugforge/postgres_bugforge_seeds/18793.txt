@@ -1,0 +1,56 @@
+DROP FUNCTION IF EXISTS public.get_balance_pivot_1c(integer);
+DROP TABLE IF EXISTS company_master_amounts;
+DROP TABLE IF EXISTS balance_types;
+DROP TABLE IF EXISTS company_master;
+
+CREATE TABLE company_master (
+    id INTEGER PRIMARY KEY,
+    kod VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE balance_types (
+    id SERIAL PRIMARY KEY,
+    guid UUID UNIQUE NOT NULL,
+    kod VARCHAR(50) NOT NULL,
+    sys_default INTEGER NOT NULL
+);
+
+CREATE TABLE company_master_amounts (
+    id SERIAL PRIMARY KEY,
+    company_master_id INTEGER NOT NULL REFERENCES company_master(id),
+    balance_types_guid UUID NOT NULL REFERENCES balance_types(guid),
+    miktar NUMERIC(18, 2) NOT NULL,
+    company_master_guid UUID NOT NULL
+);
+
+INSERT INTO company_master (id, kod) VALUES
+(3, 'Company A');
+
+INSERT INTO balance_types (guid, kod, sys_default) VALUES
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'has', 1),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'gumus', 2),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'usd', 3),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'eur', 4),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'trl', 5),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'gbp', 6),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', 'chf', 7),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a18', 'platin', 8),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a19', 'alloy', 9);
+
+INSERT INTO company_master_amounts (company_master_id, balance_types_guid, miktar, company_master_guid) VALUES
+(3, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 100.50, 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'),
+(3, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 200.75, 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'),
+(3, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 50.25, 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'),
+(3, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 10.00, 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'),
+(3, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 20.00, 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'),
+(3, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 30.00, 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'),
+(3, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a17', 40.00, 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'),
+(3, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a18', 50.00, 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'),
+(3, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a19', 60.00, 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'),
+(3, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 75.00, 'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12'); -- Another 'has' for same company_master_id but different company_master_guid
+
+CREATE EXTENSION IF NOT EXISTS tablefunc;
+
+CREATE OR REPLACE FUNCTION public.get_balance_pivot_1c(pintcompany_id integer) RETURNS TABLE(id integer, kod varchar(200), guid uuid, has numeric, gumus numeric, usd numeric, eur numeric, trl numeric, gbp numeric, chf numeric, platin numeric, alloy numeric) LANGUAGE 'plpgsql' COST 100 STABLE PARALLEL SAFE ROWS 1000 AS $BODY$ BEGIN RETURN QUERY SELECT idx, kodx::varchar(200), guidx, round(has_toplam::numeric,2) as has, round(gumus_toplam::numeric,2) as gumus, round(usd_toplam::numeric,2) as usd, round(eur_toplam::numeric,2) as eur, round(trl_toplam::numeric,2) as trl, round(gbp_toplam::numeric,2) as gbp, round(chf_toplam::numeric,2) as chf, round(platin_toplam::numeric,2) as platin, round(alloy_toplam::numeric,2) as alloy FROM crosstab(' SELECT cma.company_master_id as idx, cm.kod as kodx, cma.company_master_guid as guidx, bt.kod AS bt_kod, SUM(cma.miktar) as toplam_miktar FROM company_master_amounts AS cma LEFT OUTER JOIN balance_types as bt ON cma.balance_types_guid = bt.guid LEFT OUTER JOIN company_master as cm ON cm.id = cma.company_master_id WHERE cma.company_master_id = ' || pintcompany_id || ' GROUP BY cma.company_master_id, cm.kod, cma.company_master_guid, bt.kod ORDER BY cma.company_master_id, cm.kod, cma.company_master_guid, bt.kod '::TEXT, ' SELECT kod as kodx FROM balance_types ORDER BY sys_default DESC, kod, id '::TEXT) AS ct(idx integer, kodx character varying(200), guidx uuid, has_toplam numeric(22,6), gumus_toplam numeric(22,6), usd_toplam numeric(22,6), eur_toplam numeric(22,6), trl_toplam numeric(22,6), gbp_toplam numeric(22,6), chf_toplam numeric(22,6), platin_toplam numeric(22,6), alloy_toplam numeric(22,6)) ORDER BY kodx; END; $BODY$;
+
+SELECT * FROM get_balance_pivot_1c(3);

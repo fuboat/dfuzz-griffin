@@ -1,0 +1,8 @@
+CREATE ROLE user1;
+CREATE ROLE user2;
+CREATE TYPE foo AS (a integer, b integer);
+ALTER TYPE foo OWNER TO user1;
+SELECT t.typowner::regrole, c.relowner::regrole FROM pg_type t JOIN pg_class c ON t.typrelid = c.oid WHERE t.typname = 'foo';
+REASSIGN OWNED BY user1 TO user2;
+SELECT t.typowner::regrole, c.relowner::regrole FROM pg_type t JOIN pg_class c ON t.typrelid = c.oid WHERE t.typname = 'foo';
+ALTER TYPE foo RENAME ATTRIBUTE b TO c;

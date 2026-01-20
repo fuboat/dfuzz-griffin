@@ -1,0 +1,16 @@
+CREATE TABLE measurement (city_id int not null, logdate date not null, peaktemp int, unitsales int);
+CREATE TABLE measurement_y2004m02 (CHECK ( logdate >= DATE '2004-02-01' AND logdate < DATE '2004-03-01' )) INHERITS (measurement);
+CREATE TABLE measurement_y2004m03 (CHECK ( logdate >= DATE '2004-03-01' AND logdate < DATE '2004-04-01' )) INHERITS (measurement);
+CREATE TABLE measurement_y2005m11 (CHECK ( logdate >= DATE '2005-11-01' AND logdate < DATE '2005-12-01' )) INHERITS (measurement);
+CREATE TABLE measurement_y2005m12 (CHECK ( logdate >= DATE '2005-12-01' AND logdate < DATE '2006-01-01' )) INHERITS (measurement);
+CREATE TABLE measurement_y2006m01 (CHECK ( logdate >= DATE '2006-01-01' AND logdate < DATE '2006-02-01' )) INHERITS (measurement);
+ALTER TABLE measurement ADD COLUMN logdatet timestamp;
+ALTER TABLE measurement ADD COLUMN logdatett timestamptz;
+SET constraint_exclusion = on;
+EXPLAIN SELECT * FROM measurement WHERE logdate = '2006-01-01';
+SET constraint_exclusion = on;
+EXPLAIN SELECT * FROM measurement WHERE logdatet = '2006-01-01';
+SET constraint_exclusion = on;
+EXPLAIN SELECT * FROM measurement WHERE logdatet::date = '2006-01-01'::date;
+SET constraint_exclusion = on;
+EXPLAIN SELECT * FROM measurement WHERE CAST(logdatet AS DATE) = CAST('2006-01-01' AS DATE);

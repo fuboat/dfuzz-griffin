@@ -1,0 +1,11 @@
+drop table if exists test1;
+drop table if exists test2;
+create table test2 (id int primary key);
+create table test1 (id int primary key, test2_id int);
+insert into test2 (id) values (1);
+insert into test1 (id, test2_id) values (1, 1);
+alter table test1 disable trigger all;
+delete from test2 where id = 1;
+alter table test1 enable trigger all;
+alter table test1 add constraint test1_test2_id_fkey foreign key (test2_id) references test2(id) not valid;
+alter table test1 validate constraint test1_test2_id_fkey;

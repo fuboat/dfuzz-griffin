@@ -1,0 +1,9 @@
+CREATE TABLE test (testid int8 not null default 0, name varchar(255), primary key (testid));
+INSERT INTO test (testid, name) SELECT s, 'name_' || s::text FROM generate_series(1, 500000) s;
+VACUUM ANALYZE test;
+EXPLAIN SELECT * FROM test WHERE testid = 12345;
+EXPLAIN SELECT * FROM test WHERE testid = 12345::int8;
+CREATE TABLE test2 (testid int8 primary key);
+INSERT INTO test2 VALUES (12345);
+VACUUM ANALYZE test2;
+EXPLAIN SELECT * FROM test t1 INNER JOIN test2 t2 ON t1.testid=t2.testid;

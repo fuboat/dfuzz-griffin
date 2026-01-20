@@ -1,0 +1,7 @@
+DROP PROCEDURE IF EXISTS proc1();
+CREATE PROCEDURE proc1() LANGUAGE plpgsql AS $$
+BEGIN
+    CALL proc1();
+END;
+$$;
+CALL proc1();

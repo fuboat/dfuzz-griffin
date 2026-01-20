@@ -1,0 +1,8 @@
+CREATE EXTENSION postgis;
+BEGIN;
+CREATE TEMPORARY TABLE z_coo (x_t double precision, y_t double precision, location text);
+CREATE OR REPLACE FUNCTION insert_coords(x_ar double precision[],y_ar double precision[], loc_ar text[],srid_from integer,srid_to integer) RETURNS void AS $$ BEGIN FOR i IN 1..array_upper(x_ar,1) LOOP INSERT INTO z_coo VALUES(X(Transform(GeomFromEWKT('SRID=' || srid_from || ';POINT(' || x_ar[i] || ' ' || y_ar[i] || ')'),srid_to)), Y(Transform(GeomFromEWKT('SRID=' || srid_from || ';POINT(' || x_ar[i] || ' ' || y_ar[i] || ')'),srid_to)), loc_ar[i]); END LOOP; END; $$ LANGUAGE 'plpgsql' VOLATILE STRICT;
+SELECT insert_coords(ARRAY[2093904.76854,2169323.2479,2246585.31659,2280791.02076,2282685.64095], ARRAY[357063.46674,395585.38205,317382.48154,486791.34705,400196.04792], ARRAY['aaa','bbb','ccc','ddd','eee'], 2285,26911);
+COMMIT;
+SELECT * FROM z_coo;
+SELECT X(Transform(GeomFromEWKT('SRID=2285;POINT(2093904.76854 357063.46674)'),26911)), Y(Transform(GeomFromEWKT('SRID=2285;POINT(2093904.76854 357063.46674)'),26911));

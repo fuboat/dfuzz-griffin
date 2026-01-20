@@ -1,0 +1,10 @@
+select ts_headline(replace(strip(to_tsvector('dutch', 'Goede vrijdag'))::text,'''',''), plainto_tsquery('dutch', 'goede'));
+select ts_headline(replace(strip(to_tsvector('dutch', 'Goede vrijdag'))::text,'''',''), plainto_tsquery('dutch', 'goed'));
+select ts_headline(replace(strip(to_tsvector('english', 'Goede vrijdag'))::text,'''',''), to_tsquery('english', 'goed'));
+select ts_headline(replace(strip(to_tsvector('english', 'Goede vrijdag'))::text,'''',''), to_tsquery('english', 'goede'));
+select ts_headline(replace(strip(to_tsvector('simple', 'Goede vrijdag'))::text,'''',''), to_tsquery('simple', 'goed'));
+select ts_headline(replace(strip(to_tsvector('simple', 'Goede vrijdag'))::text,'''',''), to_tsquery('simple', 'goede'));
+select to_tsvector('dutch', 'Goede vrijdag');
+select to_tsvector('dutch', 'Goed vrijdag');
+select to_tsvector('english', 'Goed vrijdag');
+select to_tsvector('english', 'Goede vrijdag');

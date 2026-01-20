@@ -1,0 +1,14 @@
+create role r1 login;
+create role r2 login;
+grant all on database postgres to r1;
+grant all on database postgres to r2;
+\c postgres r1;
+create schema r1;
+grant all on schema r1 to r2;
+\c postgres r2;
+create table r1.t(id int);
+\c postgres postgres;
+create table r1.t1(id int);
+\c postgres r1;
+drop table r1.t;
+drop table r1.t1;

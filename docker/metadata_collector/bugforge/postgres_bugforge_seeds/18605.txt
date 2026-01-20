@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS example;
+CREATE TABLE example (id int);
+INSERT INTO example VALUES (1), (2), (3);
+BEGIN;
+DECLARE my_cursor CURSOR FOR SELECT * FROM example;
+FETCH ALL FROM my_cursor;
+COMMIT;
+BEGIN;
+DECLARE my_cursor CURSOR FOR SELECT * FROM example;
+FETCH ALL FROM my_cursor;
+END;

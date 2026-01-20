@@ -1,0 +1,17 @@
+CREATE TABLE cim (
+    utod_cim_id INT4,
+    other_data TEXT
+);
+
+INSERT INTO cim (utod_cim_id, other_data)
+SELECT
+    CASE WHEN generate_series % 10 = 0 THEN 0 ELSE generate_series END,
+    'data_' || generate_series
+FROM generate_series(1, 100000);
+
+ANALYZE cim;
+
+CREATE INDEX idx_of_field ON cim(utod_cim_id);
+EXPLAIN SELECT * FROM cim WHERE utod_cim_id=0;
+CREATE INDEX idx_of_field2 ON cim(int4(utod_cim_id));
+EXPLAIN SELECT * FROM cim WHERE int4(utod_cim_id)=0;

@@ -1,0 +1,10 @@
+CREATE SCHEMA test32;
+SET search_path = test32, pg_catalog, public;
+CREATE SEQUENCE _id INCREMENT 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1003480 CACHE 1;
+CREATE TABLE item (id integer NOT NULL DEFAULT nextval('test32._id'::regclass), code text, name text NOT NULL, ttype text) WITH ( OIDS=FALSE );
+CREATE TABLE _inventory (id integer NOT NULL DEFAULT nextval('test32._id'::regclass), name text NOT NULL, ttype text DEFAULT 'inventory'::text) INHERITS (item) WITH ( OIDS=FALSE );
+CREATE TABLE _service (id integer NOT NULL DEFAULT nextval('test32._id'::regclass), name text NOT NULL, ttype text DEFAULT 'service'::text) INHERITS (item) WITH ( OIDS=FALSE );
+INSERT INTO _inventory (id, name) VALUES (1002376,'test32');
+INSERT INTO _service (id, name) VALUES (1001498, 'Service1');
+Select row_to_json(_r) from ( select true as success,array_agg(row_to_json(result)) as rows from (Select _0."id" as "[id]" , _0."name" as "[name]" From "item" _0  Limit 10 OFFSET 0) result ) _r ;
+Select row_to_json(_r) from ( select true as success,array_agg(row_to_json(result)) as rows from (Select _0."id" as "[id]" , _0."name" as "[name]" From "item" _0 ) result ) _r ;

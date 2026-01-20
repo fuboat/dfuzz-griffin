@@ -1,0 +1,13 @@
+CREATE TABLE table1 (
+    id SERIAL PRIMARY KEY,
+    title TEXT
+);
+
+INSERT INTO table1 (title) VALUES
+('This is a test with ąžuolas'),
+('Another test with Ąžuolas'),
+('No match here'),
+('ąžuolas is a word'),
+('Ąžuolas is a word');
+
+SELECT * FROM table1 WHERE title ~* '\mą';

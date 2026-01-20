@@ -1,0 +1,8 @@
+create table t(a int);
+insert into t select generate_series from generate_series(1, 100000);
+analyze t;
+set jit to off;
+explain analyze SELECT ARRAY( SELECT DISTINCT unnest(array[]::integer[] || t.a) AS unnest) AS c1, ARRAY( SELECT DISTINCT unnest(((((array[]::integer[]))) || t.a)) AS unnest) AS c2 FROM t;
+set jit to on;
+explain analyze SELECT ARRAY( SELECT DISTINCT unnest(array[]::integer[] || t.a) AS unnest) AS c1, ARRAY( SELECT DISTINCT unnest(((((array[]::integer[]))) || t.a)) AS unnest) AS c2 FROM t;
+show jit_provider;

@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS paths;
+CREATE TABLE paths (dev_id bigint NOT NULL, valid_to bigint NOT NULL DEFAULT 9223372036854775807::bigint, name character varying(300) NOT NULL, dir bytea NOT NULL);
+CREATE UNIQUE INDEX paths_dev_id_key ON paths (dev_id, dir, name, valid_to);
+INSERT INTO paths (dev_id, valid_to, name, dir) VALUES (14, 486629, 'test1', E'Multimedia/Videos/clip1'::bytea);
+INSERT INTO paths (dev_id, valid_to, name, dir) VALUES (14, 486629, 'test2', E'Multimedia/Photos/pic1'::bytea);
+INSERT INTO paths (dev_id, valid_to, name, dir) VALUES (15, 486629, 'test3', E'Multimedia/Videos/clip2'::bytea);
+EXPLAIN (COSTS OFF) SELECT * FROM paths p WHERE p.dir::text LIKE E'Multimedia/Videos' || E'/%' AND p.dev_id = 14 AND p.valid_to >= 486629;
+EXPLAIN (COSTS OFF) SELECT * FROM paths p WHERE p.dir::text LIKE convert_to(E'Multimedia/Videos' || E'/%', 'UTF8')::text AND p.dev_id = 14 AND p.valid_to >= 486629;
+EXPLAIN (COSTS OFF) SELECT * FROM paths p WHERE p.dir::text LIKE E'Multimedia/Videos/%' AND p.dev_id = 14 AND p.valid_to >= 486629;
+EXPLAIN (COSTS OFF) SELECT * FROM paths p WHERE p.dir::text LIKE (E'Multimedia/Videos'::bytea || E'/%'::bytea)::text AND p.dev_id = 14 AND p.valid_to >= 486629;

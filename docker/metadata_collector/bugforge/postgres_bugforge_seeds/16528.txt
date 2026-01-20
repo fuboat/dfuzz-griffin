@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS array_order;
+CREATE TABLE array_order (a int[], b float[], c bool[]);
+INSERT INTO array_order VALUES (array[935,181,326,103],array[38766.318,54516.453,9546.79,276.63],array[false,true]);
+INSERT INTO array_order VALUES (array[935,181,326,103],array[38767.318,54517.453,9540.79,270.63],array[false,true]);
+INSERT INTO array_order VALUES (array[935,181,326,104],array[38767.348,54517.443,9540.49,270.43],array[true]);
+COMMIT;
+SELECT * FROM array_order;
+SELECT a , b, RANK() OVER (PARTITION BY c[0] ORDER BY a) Rank, DENSE_RANK() OVER (PARTITION BY c[0] ORDER BY a) "Dense Rank" FROM array_order ORDER BY 3;
+SELECT a , b, RANK() OVER (PARTITION BY a ORDER BY a) Rank, DENSE_RANK() OVER (PARTITION BY a ORDER BY a) "Dense Rank" FROM array_order ORDER BY 3;

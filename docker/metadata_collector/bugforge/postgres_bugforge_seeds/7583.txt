@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS bar;
+DROP TABLE IF EXISTS foo;
+create table foo(col1 int, col2 int);
+create table bar (like foo) inherits (foo);
+alter table foo drop col1;

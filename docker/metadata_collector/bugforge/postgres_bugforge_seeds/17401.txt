@@ -1,0 +1,10 @@
+BEGIN;
+create table public.simple_test (id int primary key);
+insert into public.simple_test(id) (select generate_series(1,1000));
+select now(),relfilenode from pg_class where relname='simple_test_pkey';
+COMMIT;
+reindex table concurrently public.simple_test;
+BEGIN;
+select count(*) from simple_test where id='3';
+select relfilenode from pg_class where relname='simple_test_pkey';
+COMMIT;

@@ -1,0 +1,10 @@
+CREATE TABLE num_center (type TEXT, currval INT);
+INSERT INTO num_center (type, currval) SELECT 'lock_row', i FROM generate_series(1, 100) s(i);
+BEGIN; -- Session A
+SELECT * FROM num_center WHERE type='lock_row' FOR UPDATE;
+INSERT INTO num_center(type, currval) VALUES ('test1', 100);
+BEGIN; -- Session B
+SELECT * FROM num_center WHERE type='lock_row' FOR UPDATE;
+COMMIT; -- Session A
+SELECT count(*) FROM num_center; -- Executed by Session B after Session A commits
+COMMIT; -- Session B

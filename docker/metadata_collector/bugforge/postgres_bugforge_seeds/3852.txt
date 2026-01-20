@@ -1,0 +1,15 @@
+create or replace function add_group(grp anyarray, ad anyelement, size int4)
+returns anyarray
+language plpgsql
+as $$
+begin
+if array_upper(grp, 1) < size then
+return grp||ad;
+end if;
+return grp;
+end;
+$$ immutable;
+create aggregate build_group(anyelement, int4) (
+SFUNC= add_group,
+STYPE = anyarray
+);

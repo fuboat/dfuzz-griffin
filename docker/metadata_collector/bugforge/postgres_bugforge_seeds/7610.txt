@@ -1,0 +1,5 @@
+CREATE TABLE a (id text, primary key (id));
+INSERT INTO a SELECT to_char(generate_series, 'FM0000000') from generate_series(1,1000000);
+ANALYZE a;
+EXPLAIN ANALYZE SELECT * from a where id like '0005000%';
+EXPLAIN ANALYZE SELECT * from a where id >= '0005000' and id < '0005001';

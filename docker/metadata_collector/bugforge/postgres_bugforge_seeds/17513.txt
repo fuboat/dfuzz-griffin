@@ -1,0 +1,8 @@
+CREATE TABLE cmdata(f1 text COMPRESSION lz4);
+INSERT INTO cmdata(f1) SELECT repeat('a', 2000) FROM generate_series(1,2);
+BEGIN;
+ALTER TABLE cmdata ALTER COLUMN f1 SET COMPRESSION pglz;
+COMMIT;
+VACUUM FULL cmdata;
+SELECT pg_column_compression(f1) FROM cmdata;
+DROP TABLE cmdata;

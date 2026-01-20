@@ -1,0 +1,17 @@
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+
+SELECT cron.schedule_in_database(
+'refresh_mv_explicit_user',
+'30 5 * * *',
+'REFRESH MATERIALIZED VIEW schema.my_view;',
+'my-db',
+current_user,
+true
+);
+
+SELECT cron.schedule_in_database(
+'refresh_mv_default_user',
+'30 5 * * *',
+'REFRESH MATERIALIZED VIEW schema.my_view;',
+'my-db'
+);

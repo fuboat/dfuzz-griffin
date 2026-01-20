@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS derived_timeslice CASCADE;
+DROP TABLE IF EXISTS base_timeslice CASCADE;
+CREATE TABLE base_timeslice ( timeslice_id integer NOT NULL, feature_id integer NOT NULL, valid_time_begin timestamp NOT NULL, interpretation text NOT NULL, sequence_number integer, CONSTRAINT pk_base_timeslice PRIMARY KEY (timeslice_id) );
+CREATE TABLE derived_timeslice ( timeslice_id integer NOT NULL, feature_id integer NOT NULL, name text NOT NULL, CONSTRAINT pk_derived_timeslice PRIMARY KEY (timeslice_id), CONSTRAINT uq_derived_timeslice_dup_time_ex EXCLUDE USING btree (feature_id WITH =, valid_time_begin WITH =, interpretation WITH =, (COALESCE(sequence_number::integer, (-1))) WITH =) DEFERRABLE INITIALLY DEFERRED ) INHERITS (base_timeslice);
+INSERT INTO derived_timeslice (timeslice_id, feature_id, valid_time_begin, interpretation, name) VALUES (51, 1, '2015-01-01', 'X', 'Test');
+BEGIN;
+INSERT INTO derived_timeslice (timeslice_id, feature_id, valid_time_begin, interpretation, name) VALUES (52, 1, '2015-01-01', 'X', 'Test');
+DELETE FROM derived_timeslice WHERE timeslice_id = 51;
+UPDATE derived_timeslice SET name = 'Updated' WHERE timeslice_id = 52;
+SELECT timeslice_id, valid_time_begin FROM derived_timeslice WHERE feature_id = 1;
+--COMMIT;
+SET CONSTRAINTS ALL IMMEDIATE;
+ROLLBACK;

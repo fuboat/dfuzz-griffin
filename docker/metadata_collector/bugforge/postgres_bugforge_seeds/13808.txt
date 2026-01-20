@@ -1,0 +1,19 @@
+drop table if exists daily_deposits;
+create table daily_deposits (id int, fdd timestamp, ldd timestamp, fda double precision, lda double precision);
+insert into daily_deposits (id, fdd, ldd, fda, lda) values (1,'2015-12-01 08:10:50','2015-12-01 10:10:50', 10, 9);
+insert into daily_deposits (id, fdd, ldd, fda, lda) values (1,'2015-12-02 10:10:50','2015-12-02 12:10:50', 10, 9);
+insert into daily_deposits (id, fdd, ldd, fda, lda) values (1,'2015-12-04 04:10:50','2015-12-04 08:10:50', 15, 20);
+insert into daily_deposits (id, fdd, ldd, fda, lda) values (2,'2015-12-01 08:10:50','2015-12-01 10:10:50', 5, 10);
+insert into daily_deposits (id, fdd, ldd, fda, lda) values (2,'2015-12-02 10:10:50','2015-12-02 12:10:50', 6, 12);
+insert into daily_deposits (id, fdd, ldd, fda, lda) values (2,'2015-12-03 04:10:50','2015-12-04 08:10:50', 9, 11);
+select * from daily_deposits;
+drop table if exists user_first_last;
+create table user_first_last (UserId int PRIMARY KEY, FirstLoginDate timestamp, LastLoginDate timestamp, FirstLoginAmt double precision, LastLoginAmt double precision);
+INSERT INTO user_first_last AS ufl (UserId, FirstLoginDate,LastLoginDate,FirstLoginAmt,LastLoginAmt)
+select id, fdd, ldd,fda, lda
+from daily_deposits
+ON CONFLICT (UserId) DO UPDATE SET
+    FirstLoginAmt = case when excluded.FirstLoginDate < ufl.FirstLoginDate then excluded.FirstLoginAmt else ufl.FirstLoginAmt END,
+    LastLoginAmt = case when excluded.LastLoginDate > ufl.LastLoginDate then excluded.LastLoginAmt else ufl.LastLoginAmt END,
+    FirstLoginDate = case when excluded.FirstLoginDate < ufl.FirstLoginDate then excluded.FirstLoginDate else ufl.FirstLoginDate END,
+    LastLoginDate = case when excluded.LastLoginDate > ufl.LastLoginDate then excluded.LastLoginDate else ufl.LastLoginDate END;

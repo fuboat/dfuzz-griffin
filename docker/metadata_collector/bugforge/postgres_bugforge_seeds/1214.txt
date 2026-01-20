@@ -1,0 +1,33 @@
+CREATE TABLE PatrolData (
+    Class VARCHAR(50),
+    Parameter VARCHAR(50),
+    DataVal NUMERIC,
+    Tstamp TIMESTAMP
+);
+
+CREATE TABLE Metrics (
+    MetricName VARCHAR(50),
+    Aggregate INTEGER
+);
+
+INSERT INTO PatrolData (Class, Parameter, DataVal, Tstamp) VALUES
+('A', 'P1', 10, '2023-01-01 10:00:00'),
+('A', 'P1', 20, '2023-01-01 10:05:00'),
+('B', 'P2', 15, '2023-01-01 11:00:00');
+
+INSERT INTO Metrics (MetricName, Aggregate) VALUES
+('P1', 1),
+('P2', 0),
+('P3', 1);
+
+CREATE OR REPLACE FUNCTION RSBMIN(ts TIMESTAMP) RETURNS TIMESTAMP AS $$
+BEGIN
+    RETURN ts;
+END;
+$$ LANGUAGE plpgsql IMMUTABLE;
+
+CREATE TEMPORARY TABLE OverallData (Class, Parameter, DataVal)
+AS SELECT Class, Parameter, SUM(DataVal)
+FROM PatrolData JOIN Metrics ON Parameter = MetricName
+WHERE Aggregate = 1
+GROUP BY Class, Parameter, RSBMIN(Tstamp);

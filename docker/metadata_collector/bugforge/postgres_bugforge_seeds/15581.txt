@@ -1,0 +1,4 @@
+CREATE SCHEMA IF NOT EXISTS z;
+CREATE TABLE IF NOT EXISTS z.user (id int, created_at date) PARTITION BY RANGE (created_at);
+CREATE TABLE z.user_20190110 PARTITION OF z.user FOR VALUES FROM ('20190110') TO ('20190111');
+create table if not exists z.user_20190110 partition of z.user for values from ('20190110') to ('20190111');

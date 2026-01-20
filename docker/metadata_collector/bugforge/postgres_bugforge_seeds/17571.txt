@@ -1,0 +1,15 @@
+DROP COLLATION IF EXISTS "und-sorttest-x-icu";
+
+CREATE COLLATION IF NOT EXISTS "und-sorttest-x-icu" (PROVIDER=icu, LOCALE='und-u-ks-level2-kc-false', DETERMINISTIC=FALSE);
+
+CREATE DATABASE sorttest WITH OWNER = postgres ENCODING = 'UTF8' LOCALE_PROVIDER = 'icu' ICU_LOCALE = 'und-sorttest-x-icu' CONNECTION LIMIT = -1 TEMPLATE = template0;
+
+CREATE TABLE sort_test (id BIGSERIAL PRIMARY KEY, sortableOne VARCHAR(50), sortableTwo VARCHAR(50), sortableThree INT);
+INSERT INTO sort_test (sortableOne, sortableTwo, sortableThree) VALUES ('Abc', 'B', 3), ('AbC', 'A', 3), ('AbC', 'B', 1), ('ABc', 'C', 3), ('AbC', 'C', 2), ('ABC', 'C', 1), ('ABc', 'A', 2);
+SELECT * FROM sort_test;
+SELECT * FROM sort_test ORDER BY sortableOne, sortableTwo;
+SELECT * FROM sort_test ORDER BY sortableOne COLLATE "und-sorttest-x-icu", sortableTwo;
+SELECT * FROM sort_test ORDER BY sortableOne, sortableTwo, sortableThree;
+SELECT * FROM sort_test ORDER BY sortableOne COLLATE "und-sorttest-x-icu", sortableTwo, sortableThree;
+SELECT * FROM sort_test WHERE sortableOne LIKE 'Ab%' ORDER BY sortableOne COLLATE "und-sorttest-x-icu", sortableTwo, sortableThree;
+SELECT * FROM sort_test WHERE sortableOne ILIKE 'ab%' ORDER BY sortableOne COLLATE "und-sorttest-x-icu", sortableTwo, sortableThree;

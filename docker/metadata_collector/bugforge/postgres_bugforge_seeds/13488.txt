@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS iprouteinterface;
+
+CREATE TABLE iprouteinterface (
+    routedest TEXT,
+    routemask TEXT
+);
+
+INSERT INTO iprouteinterface (routedest, routemask) VALUES
+('192.168.1.0', '255.255.255.0'),
+('10.0.0.0', '255.255.0.0'),
+('172.16.0.0', '255.255.255.128'),
+('192.168.1.1', '255.255.255.0'),
+('10.0.0.1', '255.255.0.0');
+
+SELECT inet(routedest), inet(routemask) FROM iprouteinterface GROUP BY routedest, routemask ORDER BY routedest LIMIT 3;
+SELECT inet(routedest), cidr(inet(routemask)) FROM iprouteinterface GROUP BY routedest, routemask ORDER BY routedest LIMIT 3;
+SELECT routedest, network(inet(routemask)) FROM iprouteinterface GROUP BY routedest, routemask ORDER BY routedest LIMIT 3;

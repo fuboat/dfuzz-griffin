@@ -1,0 +1,4 @@
+select jsonb('[2,3,1]') @> to_jsonb(1);
+select jsonb('[2,3,1]') @> to_jsonb(4);
+select jsonb('[2,3,1]') - 1;
+SELECT jsonb_agg(elem) FROM jsonb_array_elements(jsonb('[2,3,1]')) AS elem WHERE elem != to_jsonb(1);

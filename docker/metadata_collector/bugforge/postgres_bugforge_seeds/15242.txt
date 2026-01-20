@@ -1,0 +1,11 @@
+WITH sample_text AS (
+  SELECT TEXT '[{"id":11,"name":"Chocolate + Blueberry","sku":"11-CHOBLU"},{"id":11,"name":"Chocolate + Blueberry","sku":"11-CHOBLU"}]' AS txt
+)
+SELECT
+  json_array_length(st.txt::json),
+  elem.key,
+  elem.value
+FROM
+  sample_text st,
+  json_array_elements(st.txt::json) AS arr_elem_obj,
+  json_each(arr_elem_obj) AS elem;

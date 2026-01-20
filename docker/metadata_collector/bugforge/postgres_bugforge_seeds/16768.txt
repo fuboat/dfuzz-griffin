@@ -1,0 +1,9 @@
+CREATE SCHEMA test_schema AUTHORIZATION postgres;
+CREATE TABLE test_schema.accountinfo_test (login integer NOT NULL, balance real NOT NULL, CONSTRAINT accountinfo_test_pkey PRIMARY KEY (login)) TABLESPACE pg_default;
+ALTER TABLE test_schema.accountinfo_test OWNER to postgres;
+GRANT ALL ON TABLE test_schema.accountinfo_test TO postgres;
+GRANT SELECT ON TABLE test_schema.accountinfo_test TO PUBLIC;
+INSERT INTO "test_schema"."accountinfo_test" ("login", "balance") VALUES (2000, 100.0) ON CONFLICT ("login") DO UPDATE SET "login" = EXCLUDED."login", "balance" = EXCLUDED."balance" RETURNING "accountinfo_test"."login";
+SELECT * FROM test_schema.accountinfo_test;
+INSERT INTO "test_schema"."accountinfo_test" ("login", "balance") VALUES (2000, 200.0) ON CONFLICT ("login") DO UPDATE SET "login" = EXCLUDED."login", "balance" = EXCLUDED."balance" RETURNING "accountinfo_test"."login";
+SELECT * FROM test_schema.accountinfo_test;

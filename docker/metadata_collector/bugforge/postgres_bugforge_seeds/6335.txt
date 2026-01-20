@@ -1,0 +1,8 @@
+CREATE TABLE applicant_adv_subscription (user_id integer);
+CREATE TABLE resume (user_id integer, resume_id integer);
+CREATE TABLE resume_view_history (resume_id integer);
+CREATE INDEX applicant_adv_subscription_user_id_key ON applicant_adv_subscription (user_id);
+CREATE INDEX resume_user_id_key ON resume (user_id);
+CREATE INDEX resume_view_history_fk73b63ccd36b06a5 ON resume_view_history (resume_id);
+EXPLAIN ANALYZE SELECT * FROM applicant_adv_subscription aas WHERE aas.user_id IN (5112699) AND EXISTS (SELECT * FROM resume JOIN resume_view_history USING (resume_id) WHERE resume.user_id = aas.user_id);
+EXPLAIN ANALYZE SELECT * FROM applicant_adv_subscription aas WHERE aas.user_id IN (5112699, 7995496) AND EXISTS (SELECT * FROM resume JOIN resume_view_history USING (resume_id) WHERE resume.user_id = aas.user_id);

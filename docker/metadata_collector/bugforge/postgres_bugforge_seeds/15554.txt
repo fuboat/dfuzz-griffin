@@ -1,0 +1,19 @@
+create table a(u int);
+insert into a select * from generate_series(1,1000000);
+
+-- Ensure parallel mode is enabled before the query that is intended to be parallel.
+-- These settings encourage the planner to use parallel execution for the COPY query.
+set min_parallel_table_scan_size = 0;
+set parallel_setup_cost = 0;
+set parallel_tuple_cost = 0;
+
+-- This COPY command, with the preceding settings, is more likely to generate a parallel execution plan,
+-- thus increasing the chance of reproducing the "Broken pipe" error due to the described race condition.
+copy ( select sum(u) from a) to program 'ls';
+
+-- Reset settings to their defaults after the PoC.
+reset min_parallel_table_scan_size;
+reset parallel_setup_cost;
+reset parallel_tuple_cost;
+
+drop table a;

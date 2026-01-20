@@ -1,0 +1,12 @@
+SELECT version();
+CREATE EXTENSION plperl;
+CREATE OR REPLACE FUNCTION perl_shared() RETURNS void AS $$
+elog(INFO, $_SHARED{'stuff'});
+$_SHARED{'stuff'} = '1';
+for my $k (keys %_SHARED)
+{
+elog(INFO, $k);
+}
+$$ LANGUAGE plperl;
+SELECT perl_shared();
+SELECT perl_shared();

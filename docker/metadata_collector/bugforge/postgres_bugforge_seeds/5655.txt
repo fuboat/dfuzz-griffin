@@ -1,0 +1,10 @@
+drop type if exists t_person_test cascade;
+create type t_person_test as (fname text, finit char(1), mname text, minit char(1), lname text, suffix text);
+drop table if exists test;
+create table test ( p t_person_test);
+insert into test values (('Charles','C',null,null,'Dickens',null)::t_person_test), (null);
+select p, p is null as pnull from test;
+select * from test where p is null;
+select * from (select p, p is null as pnull from test) as t where t.pnull = false;
+select * from (select p, p is null as pnull from test) as t where t.pnull = true;
+select * from test where p is not null;

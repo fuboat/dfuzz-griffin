@@ -1,0 +1,21 @@
+DROP SCHEMA IF EXISTS ifck CASCADE;
+CREATE SCHEMA ifck;
+CREATE TABLE ifck.test_tipus (tipus character varying(2) NOT NULL, tipus_kod character varying(2) NOT NULL, CONSTRAINT pk_test_kod PRIMARY KEY (tipus));
+insert into ifck.test_tipus values ('GX', 'GG');
+insert into ifck.test_tipus values ('GY', 'GG');
+insert into ifck.test_tipus values ('EX', 'EE');
+CREATE TABLE ifck.test (tipus character varying(2) NOT NULL, status boolean NOT NULL, id character varying(20) NOT NULL, datum character varying(8) NOT NULL, CONSTRAINT fk_test_tipus FOREIGN KEY (tipus) REFERENCES ifck.test_tipus (tipus) MATCH SIMPLE ON UPDATE NO ACTION ON DELETE NO ACTION);
+insert into ifck.test values ('EX', true, '123456', '');
+insert into ifck.test values ('GX', true, '123456', '20000101');
+insert into ifck.test values ('GY', true, '123456', '20000101');
+insert into ifck.test values ('GX', true, '123454', '19991231');
+insert into ifck.test values ('GY', false, '123454', '');
+insert into ifck.test values ('GY', true, '123454', '19991231');
+CREATE OR REPLACE VIEW ifck.v_test AS SELECT t.*, tt.tipus_kod from ifck.test t JOIN ifck.test_tipus tt ON t.tipus::text = tt.tipus::text and status;
+-- The original v_test2 and v_test3 definitions filter out the problematic row with datum='',
+-- preventing the predicate pushdown bug from occurring as described.
+-- We will create a new view or use v_test directly to ensure the problematic row is visible to the outer WHERE clause.
+-- The row ('EX', true, '123456', '', 'EE') has datum='' and id='123456'. This row is present in ifck.v_test.
+-- To trigger the bug, we need a WHERE clause that would logically filter out this row by ID,
+-- but the datum::date cast is pushed down and evaluated first.
+select * from ifck.v_test where datum::date=datum::date and id='123454';

@@ -1,0 +1,4 @@
+create table tbl (uid int8 primary key, pid int8);
+insert into tbl select generate_series(1,1000000), random()*100000;
+explain select count(*) from tbl where uid = any (array(select uid from tbl limit 1000000));
+explain analyze select count(*) from tbl where uid = any (array(select uid from tbl limit 1000000));

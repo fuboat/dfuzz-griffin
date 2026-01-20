@@ -1,0 +1,7 @@
+CREATE EXTENSION plpythonu;
+CREATE TABLE IF NOT EXISTS test10 (a double precision);
+DO LANGUAGE plpythonu $$
+plan = plpy.prepare('INSERT INTO test10 (a) VALUES ($1)', ['double precision'])
+a = float('inf')
+plpy.execute(plan, [a])
+$$;

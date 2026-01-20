@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS testdata;
+
+CREATE TABLE testdata (
+    id INT PRIMARY KEY,
+    prg TEXT
+);
+
+INSERT INTO testdata (id, prg) VALUES (
+    1234,
+    'This is a long string designed to test the PostgreSQL ODBC driver''s handling of TEXT column data when retrieved via SQLGetData into a SQL_C_CHAR buffer. The string contains various characters, including some extended ASCII and multi-byte characters like éàçüöñß€£¥. This is to simulate conditions where character encoding conversions or buffer boundary conditions might lead to a crash. The string is intentionally made long to stress the driver''s data retrieval mechanisms and ensure it exceeds typical small buffer sizes. Repeated text to increase length: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Further repetition: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+);
+
+SELECT prg FROM testdata WHERE id=1234;

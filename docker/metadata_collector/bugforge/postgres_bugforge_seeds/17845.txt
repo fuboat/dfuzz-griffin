@@ -1,0 +1,6 @@
+create table a (id int primary key, info text, ts date);
+insert into a
+select distinct on (id) id, info, ts
+from (values (1,'a',date '2022-01-01'),(1,'b',date '2022-01-02'),(1,'c',date '2022-01-03')) as t (id,info,ts)
+order by id, ts desc
+on conflict (id) do update set info=excluded.info, ts=excluded.ts where a.ts < excluded.ts;

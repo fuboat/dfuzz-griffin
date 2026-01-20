@@ -1,0 +1,2 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+SELECT pgp_sym_decrypt_bytea(pgp_sym_encrypt_bytea(convert_to(repeat('a', 10000), 'UTF8'),'password','compress-algo=1,cipher-algo=aes256, compress-level=6'),'password','compress-algo=1,cipher-algo=aes256');

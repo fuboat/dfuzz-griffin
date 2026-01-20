@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS tbl;
+create table tbl(c1 int, c2 int, c3 int);
+create index idx_tbl on tbl (c1,c2);
+insert into tbl select random()*100, random()*10 from generate_series(1,100000);
+explain select c1,c2 , count(*) from tbl group by c2,c1;
+explain select c1,c2 , count(*) from tbl group by c1,c2;
+set enable_sort=off;
+explain select c1,c2 , count(*) from tbl group by c2,c1;

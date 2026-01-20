@@ -1,0 +1,8 @@
+DO $$
+BEGIN
+    SELECT 1/0;
+EXCEPTION
+    WHEN division_by_zero THEN
+        RAISE NOTICE 'Caught division by zero exception.';
+END;
+$$;

@@ -1,0 +1,6 @@
+CREATE FUNCTION test_bug_1486() RETURNS text AS $$
+-- This can't be a good way to solve this.
+BEGIN
+    RETURN 'This function should cause a parse error.';
+END;
+$$ LANGUAGE plpgsql;

@@ -1,0 +1,2 @@
+CREATE TABLE test_table (id serial NOT NULL, name character varying(100), CONSTRAINT domain_pkey PRIMARY KEY (id), CONSTRAINT domain_name_key UNIQUE (name));
+SELECT id, name, length(name) FROM test_table WHERE name LIKE 'samedata%';

@@ -1,0 +1,19 @@
+SELECT version();
+DROP TABLE IF EXISTS t1, t2, t3;
+CREATE TABLE t1(a INT PRIMARY KEY, b INT);
+CREATE TABLE t2(a INT, b INT);
+CREATE TABLE t3(a INT, b INT);
+INSERT INTO t1 VALUES(1,0),(2,0);
+INSERT INTO t2 VALUES(1,1),(2,2);
+INSERT INTO t3 VALUES(3,3);
+SET enable_hashjoin=off;
+EXPLAIN MERGE /*+ nestloop(t3 t1)) */ INTO t1 USING (SELECT t2.a AS a FROM t2 GROUP BY t2.a) AS t3 ON (t1.a = t3.a) WHEN MATCHED THEN UPDATE SET b = t1.b + 1 WHEN NOT MATCHED THEN INSERT (a,b) VALUES (1,1);
+-- Session 1:
+BEGIN;
+EXPLAIN MERGE /*+ nestloop(t3 t1)) */ INTO t1 USING (SELECT t2.a AS a FROM t2 GROUP BY t2.a) AS t3 ON (t1.a = t3.a) WHEN MATCHED THEN UPDATE SET b = t1.b + 1 WHEN NOT MATCHED THEN INSERT (a,b) VALUES (1,1);
+MERGE /*+ nestloop(t3 t1)) */ INTO t1 USING (SELECT t2.a AS a FROM t2 GROUP BY t2.a) AS t3 ON (t1.a = t3.a) WHEN MATCHED THEN UPDATE SET b = t1.b + 1 WHEN NOT MATCHED THEN INSERT (a,b) VALUES (1,1);
+COMMIT;
+-- Session 2 (execute this concurrently with Session 1's MERGE, after Session 1's BEGIN and before its COMMIT):
+BEGIN;
+EXPLAIN MERGE /*+ nestloop(t3 t1)) */ INTO t1 USING (SELECT t2.a AS a FROM t2 GROUP BY t2.a) AS t3 ON (t1.a = t3.a) WHEN MATCHED THEN UPDATE SET b = t1.b + 1 WHEN NOT MATCHED THEN INSERT (a,b) VALUES (1,1);
+MERGE /*+ nestloop(t3 t1)) */ INTO t1 USING (SELECT t2.a AS a FROM t2 GROUP BY t2.a) AS t3 ON (t1.a = t3.a) WHEN MATCHED THEN UPDATE SET b = t1.b + 1 WHEN NOT MATCHED THEN INSERT (a,b) VALUES (1,1);

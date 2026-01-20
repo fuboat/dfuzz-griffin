@@ -1,0 +1,8 @@
+CREATE TABLE timetest (time_stamp timestamp without time zone, time_stamp_with_zone timestamp with time zone);
+SET timezone = 'UTC';
+INSERT INTO timetest VALUES ('2006-09-23 20:01:00', '2006-09-23 22:01:00' AT TIME ZONE 'TST-2TDT,M3.5.0/0,M9.5.0/1');
+INSERT INTO timetest VALUES ('2006-09-23 22:01:00', '2006-09-23 22:01:00' AT TIME ZONE 'TST-2TDT,M3.5.0/0,M9.5.0/1');
+INSERT INTO timetest VALUES ('2006-09-23 21:01:00', '2006-09-23 21:01:00' AT TIME ZONE 'TST-2TDT,M3.5.0/0,M9.5.0/1');
+INSERT INTO timetest VALUES ('2006-09-23 23:01:00', '2006-09-23 23:01:00' AT TIME ZONE 'TST-2TDT,M3.5.0/0,M9.5.0/1');
+INSERT INTO timetest VALUES ('2006-09-24 00:01:00', '2006-09-24 00:01:00' AT TIME ZONE 'TST-2TDT,M3.5.0/0,M9.5.0/1');
+SELECT time_stamp, time_stamp_with_zone FROM timetest ORDER BY time_stamp_with_zone;

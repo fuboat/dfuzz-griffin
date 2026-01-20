@@ -1,0 +1,9 @@
+CREATE TABLE dummy_source (firmnr INT, werknr INT, invnum INT);
+INSERT INTO dummy_source VALUES (1, 10, 100);
+CREATE TEMP TABLE temp1 AS SELECT firmnr, werknr, 'I' as invper, invnum FROM dummy_source;
+CREATE TEMP TABLE temp2 (typed_char CHAR(1));
+INSERT INTO temp2 VALUES ('I');
+SELECT * FROM temp1 JOIN temp2 ON temp1.invper = temp2.typed_char;
+DROP TABLE dummy_source;
+DROP TABLE temp1;
+DROP TABLE temp2;

@@ -1,0 +1,63 @@
+CREATE TABLE disk_toppage_stats (
+machine	TEXT,
+jour	DATE,
+pourcent	SMALLINT DEFAULT 0,
+level	SMALLINT DEFAULT	0
+);
+CREATE TABLE disk_space (machine TEXT, jour DATE, pourcent INTEGER, fs TEXT);
+CREATE TABLE disk_limit (machine TEXT, fs TEXT, limite_jaune SMALLINT, limite_rouge SMALLINT);
+CREATE FUNCTION upd_disk_toppage_stats() RETURNS text AS '
+DECLARE
+res RECORD;
+res2 RECORD;
+res_lmt RECORD;
+nv_vert	CONSTANT SMALLINT := 0;
+nv_jaune CONSTANT SMALLINT := 1;
+nv_rouge CONSTANT SMALLINT := 2;
+-- Default value for levels
+def_lmt_jaune	CONSTANT SMALLINT := 80;
+def_lmt_rouge	CONSTANT SMALLINT := 90;
+lmt_jaune	SMALLINT;
+lmt_rouge	SMALLINT;
+level	SMALLINT;
+BEGIN
+FOR res IN select * from disk_toppage_stats LOOP
+--		RAISE NOTICE ''machine = %, jour = %'',res.machine,res.jour;
+--
+--	Update the maximum percentage for each machine.
+--
+EXECUTE ''UPDATE disk_toppage_stats SET pourcent=(select max(pourcent) FROM disk_space WHERE machine='' || quote_literal(res.machine) || '' AND jour='' || quote_literal(res.jour) || '') WHERE machine='' || quote_literal(res.machine);
+-- RAISE NOTICE ''------ machine=% -----'', res.machine;
+level := nv_vert;
+FOR res2 IN
+select * from disk_space
+where machine=res.machine
+and jour=(select jour from disk_toppage_stats where machine=res.machine)
+LOOP
+-- RAISE NOTICE ''fs = %, prc = %'',res2.fs,res2.pourcent;
+lmt_jaune := def_lmt_jaune;
+lmt_rouge := def_lmt_rouge;
+SELECT INTO res_lmt * FROM disk_limit
+WHERE machine=res.machine AND fs=res2.fs;
+IF FOUND THEN
+-- RAISE NOTICE ''****** TROUVE ! ******'';
+lmt_jaune := res_lmt.limite_jaune;
+lmt_rouge := res_lmt.limite_rouge;
+END IF;
+IF level = nv_vert THEN
+IF res2.pourcent >= lmt_jaune THEN
+level := nv_jaune;
+END IF;
+END IF;
+IF res2.pourcent >= lmt_rouge THEN
+level := nv_rouge;
+EXIT;
+END IF;
+END LOOP;
+EXECUTE ''UPDATE disk_toppage_stats SET level='' || quote_literal(level) || '' WHERE machine='' || quote_literal(res.machine);
+--RAISE NOTICE ''on est sortie avec un niveau %'',level;
+END LOOP;
+RETURN ''ok'';
+END;
+' LANGUAGE 'plpgsql';
+SELECT upd_disk_toppage_stats();

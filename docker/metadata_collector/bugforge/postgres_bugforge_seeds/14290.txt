@@ -1,0 +1,7 @@
+CREATE TABLESPACE t1 LOCATION '/tmp/pg_tblspc_t1';
+SHOW server_version;
+CREATE MATERIALIZED VIEW mvx1 AS SELECT * FROM generate_series(1,100000);
+SET temp_tablespaces = 't1';
+SET log_temp_files = 0;
+SET work_mem = '64kB';
+REFRESH MATERIALIZED VIEW mvx1;

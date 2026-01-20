@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS yrd_yield_room_details;
+CREATE TABLE yrd_yield_room_details (
+    yrd_yrd_key BIGINT PRIMARY KEY,
+    yrd_cuttoff VARCHAR(10)
+);
+INSERT INTO yrd_yield_room_details (yrd_yrd_key, yrd_cuttoff) VALUES (10060451491, 'OldValue');
+SELECT yrd_cuttoff FROM yrd_yield_room_details WHERE yrd_yrd_key=10060451491;
+UPDATE yrd_yield_room_details SET yrd_cuttoff='NC' WHERE yrd_yrd_key=10060451491;
+SELECT yrd_cuttoff FROM yrd_yield_room_details WHERE yrd_yrd_key=10060451491;

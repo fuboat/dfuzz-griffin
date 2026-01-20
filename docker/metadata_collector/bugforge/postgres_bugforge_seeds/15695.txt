@@ -1,0 +1,32 @@
+CREATE EXTENSION IF NOT EXISTS hstore;
+CREATE SCHEMA IF NOT EXISTS sch;
+CREATE TABLE sch.tab (
+    id int PRIMARY KEY,
+    updated_at timestamp,
+    updated_by text,
+    hstore_field hstore
+);
+CREATE SCHEMA IF NOT EXISTS "schema";
+CREATE VIEW "schema".table_view AS
+SELECT
+    id,
+    updated_at,
+    updated_by,
+    hstore_field
+FROM sch.tab;
+CREATE OR REPLACE RULE table_view__upd__rul AS ON UPDATE
+TO "schema".table_view
+DO INSTEAD (
+    UPDATE sch.tab
+    SET
+        updated_at = NEW.updated_at,
+        updated_by = NEW.updated_by,
+        hstore_field = NEW.hstore_field
+    WHERE id = OLD.id
+    AND
+    (
+        OLD.updated_at IS DISTINCT FROM NEW.updated_at OR
+        OLD.updated_by IS DISTINCT FROM NEW.updated_by OR
+        OLD.hstore_field IS DISTINCT FROM NEW.hstore_field
+    )
+);

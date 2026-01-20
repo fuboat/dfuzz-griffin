@@ -1,0 +1,14 @@
+CREATE TABLE public.audit (id bigserial NOT NULL, created_at timestamp NULL) PARTITION BY RANGE (created_at);
+CREATE TABLE public.a202001 PARTITION OF public.audit FOR VALUES FROM ('2020-01-01') TO ('2020-02-01');
+CREATE TABLE public.a202002 PARTITION OF public.audit FOR VALUES FROM ('2020-02-01') TO ('2020-03-01');
+CREATE TABLE public.a202003 PARTITION OF public.audit FOR VALUES FROM ('2020-03-01') TO ('2020-04-01');
+
+CREATE EXTENSION IF NOT EXISTS file_fdw;
+CREATE SERVER foreign_server FOREIGN DATA WRAPPER file_fdw;
+CREATE FOREIGN TABLE public.a202003_foreign (id bigint NOT NULL, created_at timestamp) SERVER foreign_server OPTIONS (filename '/tmp/a202003_foreign.csv', format 'csv');
+
+INSERT INTO public.audit (created_at) VALUES ('2020-03-15 10:00:00'), ('2020-03-15 10:01:00'), ('2020-03-15 10:02:00');
+
+insert into public.a202003_foreign select * from public.a202003;
+select count(*) from public.a202003;
+select count(*) from public.a202003_foreign;

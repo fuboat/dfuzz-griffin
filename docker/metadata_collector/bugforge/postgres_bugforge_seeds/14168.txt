@@ -1,0 +1,5 @@
+SET statement_timeout = 0;
+CREATE UNLOGGED TABLE test_y1999 (id INT, data TEXT);
+INSERT INTO test_y1999 SELECT generate_series(1, 10000000), md5(random()::text);
+ALTER TABLE test_y1999 SET LOGGED;
+DROP TABLE test_y1999;

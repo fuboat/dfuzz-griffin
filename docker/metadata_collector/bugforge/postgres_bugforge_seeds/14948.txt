@@ -1,0 +1,223 @@
+CREATE SCHEMA IF NOT EXISTS sf_tmp;
+CREATE SCHEMA IF NOT EXISTS sf_dim;
+CREATE SCHEMA IF NOT EXISTS m_dim;
+CREATE SCHEMA IF NOT EXISTS os_dim;
+
+CREATE TABLE sf_tmp.event (
+    sendid TEXT,
+    campaign_name TEXT,
+    event_type TEXT,
+    "Sendid" TEXT,
+    open_subscriber_key TEXT,
+    click_subscriber_key TEXT,
+    event_day_fk INTEGER
+);
+
+CREATE TABLE sf_dim.campaign (
+    campaign_id INTEGER,
+    campaign_name TEXT
+);
+
+CREATE TABLE sf_dim.event_type (
+    event_type_name TEXT
+);
+
+CREATE TABLE sf_dim.sendid (
+    sendID_id INTEGER,
+    sendid_name TEXT
+);
+
+CREATE TABLE sf_dim.subscriber (
+    subscriber_id INTEGER,
+    subscriber_name TEXT
+);
+
+CREATE TABLE m_dim.touchpoint (
+    touchpoint_id INTEGER,
+    ad_fk INTEGER,
+    region_fk SMALLINT,
+    visitor_id BIGINT,
+    customer_fk BIGINT,
+    number_of_touchpoints INTEGER,
+    promotion_discount_value NUMERIC,
+    day_fk INTEGER
+);
+
+CREATE TABLE m_dim.ad (
+    ad_id INTEGER,
+    channel_name TEXT,
+    ad_group_name TEXT
+);
+
+CREATE TABLE m_dim.acquisition_performance (
+    touchpoint_fk INTEGER,
+    performance_attribution_model_fk INTEGER,
+    number_of_first_net_orders NUMERIC,
+    contribution_margin_1_first_net_orders NUMERIC,
+    net_revenue_first_net_orders NUMERIC
+);
+
+CREATE TABLE m_dim.reactivation_performance (
+    touchpoint_fk INTEGER,
+    performance_attribution_model_fk INTEGER,
+    number_of_recurring_net_orders NUMERIC,
+    contribution_margin_1_recurring_net_orders NUMERIC,
+    net_revenue_recurring_net_orders NUMERIC
+);
+
+CREATE TABLE m_dim.converting_touchpoints_attribution (
+    touchpoint_fk INTEGER,
+    performance_attribution_model_fk INTEGER,
+    converting_click BOOLEAN
+);
+
+CREATE TABLE os_dim.customer (
+    customer_id BIGINT,
+    customer_segment_fk SMALLINT
+);
+
+INSERT INTO sf_tmp.event (sendid, campaign_name, event_type, "Sendid", open_subscriber_key, click_subscriber_key, event_day_fk) VALUES
+('send1', 'campaignA', 'Sent', 'send1', 'sub_open1', NULL, 20171120),
+('send1', 'campaignA', 'Open', 'send1', 'sub_open1', NULL, 20171120),
+('send1', 'campaignA', 'Click', 'send1', NULL, 'sub_click1', 20171120),
+('send2', 'campaignB', 'Bounce', 'send2', NULL, NULL, 20171120);
+
+INSERT INTO sf_dim.campaign (campaign_id, campaign_name) VALUES
+(101, 'campaignA'),
+(102, 'campaignB');
+
+INSERT INTO sf_dim.event_type (event_type_name) VALUES
+('Bounce'), ('Sent'), ('Open'), ('Click');
+
+INSERT INTO sf_dim.sendid (sendID_id, sendid_name) VALUES
+(1, 'send1'),
+(2, 'send2');
+
+INSERT INTO sf_dim.subscriber (subscriber_id, subscriber_name) VALUES
+(1001, 'sub_open1'),
+(1002, 'sub_click1');
+
+INSERT INTO m_dim.touchpoint (touchpoint_id, ad_fk, region_fk, visitor_id, customer_fk, number_of_touchpoints, promotion_discount_value, day_fk) VALUES
+(1, 1, 10, 1000000000000001, 2000000000000001, 1, 5.00, 20171120),
+(2, 2, 20, 1000000000000002, 2000000000000002, 2, 10.00, 20171120);
+
+INSERT INTO m_dim.ad (ad_id, channel_name, ad_group_name) VALUES
+(1, 'Email', 'send1'),
+(2, 'Email', 'send2'),
+(3, 'Social', 'adgroup3');
+
+INSERT INTO m_dim.acquisition_performance (touchpoint_fk, performance_attribution_model_fk, number_of_first_net_orders, contribution_margin_1_first_net_orders, net_revenue_first_net_orders) VALUES
+(1, 2, 1.0, 100.0, 500.0);
+
+INSERT INTO m_dim.reactivation_performance (touchpoint_fk, performance_attribution_model_fk, number_of_recurring_net_orders, contribution_margin_1_recurring_net_orders, net_revenue_recurring_net_orders) VALUES
+(1, 2, 0.5, 50.0, 250.0);
+
+INSERT INTO m_dim.converting_touchpoints_attribution (touchpoint_fk, performance_attribution_model_fk, converting_click) VALUES
+(1, 2, TRUE),
+(2, 2, FALSE);
+
+INSERT INTO os_dim.customer (customer_id, customer_segment_fk) VALUES
+(2000000000000001, 1),
+(2000000000000002, 2);
+
+SELECT
+20170920 AS day_fk,
+sendID_fk AS sendID_fk,
+campaign_fk AS campaign_fk,
+region_fk AS region_fk,
+customer_segment_fk AS customer_segment_fk,
+COUNT(DISTINCT visitor_id) AS visitors,
+COUNT(DISTINCT customer_fk) AS customers,
+sum(number_of_touchpoints) AS number_of_touchpoints,
+sum(number_of_converting_touchpoints) AS number_of_converting_touchpoints,
+sum(number_of_bounces) AS number_of_bounces,
+sum(number_of_sent) AS number_of_sent,
+sum(number_of_open) AS number_of_open,
+sum(number_of_clicks) AS number_of_clicks,
+COUNT(DISTINCT click_subscriber_fk) AS number_of_unique_clicks,
+COUNT(DISTINCT open_subscriber_fk) AS number_of_unique_opens,
+sum(number_of_net_orders) AS number_of_net_orders,
+sum(number_of_first_net_orders) AS number_of_first_net_orders,
+sum(number_of_recurring_net_orders) AS number_of_recurring_net_orders,
+sum(contribution_margin_1) AS contribution_margin_1,
+sum(net_revenue) AS net_revenue,
+sum(net_revenue_first_net_orders) AS net_revenue_first_net_orders,
+sum(net_revenue_recurring_net_orders) AS net_revenue_recurring_net_orders,
+sum(promotion_discount_value) AS promotion_discount_value
+FROM (
+SELECT
+si.sendID_id AS sendID_fk,
+cm.campaign_id AS campaign_fk,
+-1 :: SMALLINT AS region_fk,
+-1 :: SMALLINT AS customer_segment_fk,
+NULL AS visitor_id,
+NULL AS customer_fk,
+NULL AS number_of_touchpoints,
+NULL AS number_of_converting_touchpoints,
+CASE WHEN et.event_type_name = 'Bounce' THEN 1 ELSE 0 END AS number_of_bounces,
+CASE WHEN et.event_type_name = 'Sent' THEN 1 ELSE 0 END AS number_of_sent,
+CASE WHEN et.event_type_name = 'Open' THEN 1 ELSE 0 END AS number_of_open,
+CASE WHEN et.event_type_name = 'Click' THEN 1 ELSE 0 END AS number_of_clicks,
+csu.subscriber_id AS click_subscriber_fk,
+osu.subscriber_id AS open_subscriber_fk,
+NULL AS number_of_net_orders,
+NULL AS number_of_first_net_orders,
+NULL AS number_of_recurring_net_orders,
+NULL AS contribution_margin_1,
+NULL AS net_revenue,
+NULL AS net_revenue_first_net_orders,
+NULL AS net_revenue_recurring_net_orders,
+NULL AS promotion_discount_value
+FROM sf_tmp.event ev
+LEFT JOIN sf_dim.campaign cm ON ev.campaign_name = cm.campaign_name
+LEFT JOIN sf_dim.event_type et ON ev.event_type = et.event_type_name
+LEFT JOIN sf_dim.sendid si ON ev."Sendid" = si.sendid_name
+LEFT JOIN sf_dim.subscriber osu ON ev.open_subscriber_key = osu.subscriber_name
+LEFT JOIN sf_dim.subscriber csu ON ev.click_subscriber_key = csu.subscriber_name
+WHERE ev.event_day_fk = 20171120
+UNION ALL
+SELECT
+si.sendid_id AS sendID_fk,
+sendid_campaign_match.campaign_fk AS campaign_fk,
+t.region_fk,
+COALESCE(cu.customer_segment_fk, -10),
+t.visitor_id,
+t.customer_fk,
+t.number_of_touchpoints,
+conv.converting_click :: INTEGER AS number_of_converting_touchpoints,
+NULL AS number_of_bounces,
+NULL AS number_of_sent,
+NULL AS number_of_open,
+NULL AS number_of_clicks,
+NULL AS click_subscriber_fk,
+NULL AS open_subscriber_fk,
+coalesce(ap.number_of_first_net_orders, 0.0) + coalesce(rp.number_of_recurring_net_orders, 0.0) AS number_of_net_orders,
+ap.number_of_first_net_orders AS number_of_first_net_orders,
+rp.number_of_recurring_net_orders AS number_of_recurring_net_orders,
+coalesce(ap.contribution_margin_1_first_net_orders, 0.0) + coalesce(rp.contribution_margin_1_recurring_net_orders, 0.0) AS contribution_margin_1,
+coalesce(ap.net_revenue_first_net_orders, 0.0) + coalesce(rp.net_revenue_recurring_net_orders, 0.0) AS net_revenue,
+ap.net_revenue_first_net_orders AS net_revenue_first_net_orders,
+rp.net_revenue_recurring_net_orders AS net_revenue_recurring_net_orders,
+t.promotion_discount_value
+FROM m_dim.touchpoint t
+JOIN m_dim.ad ON ad.ad_id = t.ad_fk AND ad.channel_name = 'Email'
+LEFT JOIN sf_dim.sendid si ON si.sendid_name = ad.ad_group_name
+LEFT JOIN (
+SELECT DISTINCT
+ev.sendid,
+cm.campaign_id AS campaign_fk
+FROM sf_tmp.event ev
+LEFT JOIN sf_dim.campaign cm ON ev.campaign_name = cm.campaign_name
+WHERE EVENT_day_fk = 20171120 AND ev.sendid IS NOT NULL
+) sendid_campaign_match ON sendid_campaign_match.sendid = si.sendid_name
+LEFT JOIN os_dim.customer cu ON cu.customer_id = t.customer_fk
+LEFT JOIN m_dim.acquisition_performance ap ON ap.touchpoint_fk = t.touchpoint_id AND ap.performance_attribution_model_fk = 2
+LEFT JOIN m_dim.reactivation_performance rp ON rp.touchpoint_fk = t.touchpoint_id AND rp.performance_attribution_model_fk = 2
+LEFT JOIN m_dim.converting_touchpoints_attribution conv ON t.touchpoint_id = conv.touchpoint_fk AND conv.performance_attribution_model_fk = 2
+WHERE t.day_fk = 20171120 AND si.sendid_id IS NOT NULL AND campaign_fk IS NOT NULL
+) q
+GROUP BY
+sendID_fk,
+campaign_fk,
+region_fk,
+customer_segment_fk;

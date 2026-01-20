@@ -1,0 +1,15 @@
+create table emp (emp_id serial, department text, position text, sex text, salary numeric);
+begin;
+insert into emp (department, position, sex, salary) values ('marketing', 'junior', 'F', 20000);
+insert into emp (department, position, sex, salary) values ('marketing', 'junior', 'F', 25000);
+insert into emp (department, position, sex, salary) values ('marketing', 'junior', 'M', 25000);
+insert into emp (department, position, sex, salary) values ('it', 'senior', 'M', 125000);
+insert into emp (department, position, sex, salary) values ('sales', 'normal', 'M', 50000);
+insert into emp (department, position, sex, salary) values ('sales', 'junior', 'F', 30000);
+insert into emp (department, position, sex, salary) values ('sales', 'junior', 'F', 30000);
+commit;
+create view v_emp_stats as select department, position, sex, avg(salary) from emp group by cube (department, position, sex);
+create materialized view mv_emp_stats as select department, position, sex, avg(salary) from emp group by cube (department, position, sex);
+select * from v_emp_stats where department is not null and position is null;
+select * from mv_emp_stats where department is not null and position is null;
+with emp_data as (select department, position, sex, avg(salary) from emp group by cube (department, position, sex)) select * from emp_data where department is not null and position is null;

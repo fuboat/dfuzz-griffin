@@ -1,0 +1,11 @@
+create table abc (a integer, b text);
+insert into abc select (random()*(10^4))::integer, (random()*(10^4))::text from generate_series(1,100000);
+create index on abc(a, lower(b));
+ALTER TABLE abc enable ROW LEVEL SECURITY;
+ALTER TABLE abc FORCE ROW LEVEL SECURITY;
+CREATE POLICY abc_id_iso_ply on abc to CURRENT_USER USING (a = (current_setting('app.a'::text))::int);
+explain analyse select * from abc where a=1 and lower(b)='1234';
+set app.a=1;
+explain analyse select * from abc where a=1 and lower(b)='1234';
+create index on abc(a, b);
+explain analyse select * from abc where a=1 and b='1234';

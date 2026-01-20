@@ -1,0 +1,10 @@
+WITH RECURSIVE t AS (
+    SELECT 1 AS id, a::varchar AS b FROM ( SELECT 'a'::varchar(20) AS a ) AS x
+    UNION ALL
+    SELECT id + 1, 'a'::varchar AS b FROM t WHERE id < 5
+)
+SELECT * FROM t;
+CREATE TABLE tm1(a varchar(20));
+SELECT a, a::varchar FROM tm1;
+CREATE TABLE t(n) AS SELECT '5.5'::numeric(20, 2);
+SELECT n::numeric FROM t;

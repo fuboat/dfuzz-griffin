@@ -1,0 +1,39 @@
+CREATE EXTENSION IF NOT EXISTS dblink;
+
+CREATE TABLE public.test (id serial NOT NULL, value integer NOT NULL, ctime timestamp NOT NULL DEFAULT now()) PARTITION BY RANGE (ctime);
+
+CREATE OR REPLACE FUNCTION week_table_suffix_from_ts(ts timestamp with time zone) RETURNS text LANGUAGE plpgsql AS $$
+DECLARE
+    table_suffix text := replace(substring((date_trunc('week', ts))::text from 1 for 10),'-','');
+BEGIN
+    RETURN table_suffix;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION test_trigger_func() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+    table_prefix    text    := 'test_';
+    table_suffix    text    := week_table_suffix_from_ts(now());
+    table_name      text    := 'creatives_' || table_suffix;
+    table_exists    boolean;
+    create_stmt     text;
+    conn_str        text;
+BEGIN
+    EXECUTE format('SELECT EXISTS (SELECT 1 FROM pg_tables WHERE schemaname = $1 AND tablename = $2)') INTO table_exists USING 'public', table_name;
+
+    IF NOT table_exists THEN
+        create_stmt := format('CREATE TABLE IF NOT EXISTS %I PARTITION OF public.test FOR VALUES FROM (%L) TO (%L)', table_name, date_trunc('week', now()), date_trunc('week', now() + interval '1 week'));
+
+        -- Execute the DDL in a separate session using dblink to avoid "object_in_use" error.
+        -- This requires the dblink extension to be installed and appropriate pg_hba.conf settings
+        -- for the current user to connect to the current database without a password.
+        conn_str := 'host=localhost port=' || current_setting('port') || ' dbname=' || current_database() || ' user=' || current_user || ' options=''-c search_path=public''';
+        PERFORM dblink_exec(conn_str, create_stmt);
+    END IF;
+    RETURN NULL;
+END;
+$$;
+
+CREATE TRIGGER test_trigger BEFORE INSERT ON public.test FOR EACH STATEMENT EXECUTE PROCEDURE test_trigger_func();
+
+INSERT INTO public.test (value) VALUES (1);

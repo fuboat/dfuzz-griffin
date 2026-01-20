@@ -1,0 +1,25 @@
+CREATE TABLE "Clearinghouse" (
+    "Type" character varying(50),
+    "Training Material" character varying(75),
+    "Category" character varying(50),
+    "Section Found In" character varying(50),
+    "Clock Hours" real,
+    "Notes" character varying(50),
+    "Price" double precision,
+    "# books" character varying(10),
+    "RefNumber" character varying(30) not null
+);
+ALTER TABLE "Clearinghouse" ADD CONSTRAINT clearinghouse_old_pk PRIMARY KEY ("RefNumber");
+ALTER TABLE "Clearinghouse" ADD CONSTRAINT refnumber_ck CHECK ("RefNumber" ~ '^[A-Z0-9.]+$');
+INSERT INTO "Clearinghouse" ("Type", "Training Material", "Category", "Section Found In", "Clock Hours", "Notes", "Price", "# books", "RefNumber")
+VALUES (
+    'Video',
+    'Three R''s for Special Education',
+    'School Age',
+    'Uniqueness and Cultural Awareness',
+    0.5,
+    'total',
+    49.95,
+    '1',
+    'V207.030'
+);

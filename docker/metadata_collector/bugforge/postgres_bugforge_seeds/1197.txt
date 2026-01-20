@@ -1,0 +1,22 @@
+DROP TABLE IF EXISTS main_objects;
+
+CREATE TABLE main_objects (
+    object_id SERIAL PRIMARY KEY,
+    name TEXT
+);
+
+CREATE INDEX idx_main_objects_name ON main_objects (name COLLATE "C");
+
+INSERT INTO main_objects (name) VALUES
+    (''),
+    (NULL),
+    ('Мебель'),
+    ('Модемы'),
+    ('Мебель'),
+    ('Модемы'),
+    ('МЕБЕЛЬ'),
+    ('модемы'),
+    ('Мобель');
+
+SELECT object_id, name FROM main_objects WHERE name='';
+SELECT object_id, name FROM main_objects WHERE name='Мебель';

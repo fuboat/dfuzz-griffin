@@ -1,0 +1,6 @@
+create extension pg_trgm;
+create table mytable(myid int8 primary key, mytext text);
+insert into mytable select g,md5(g::text) from generate_series(1,100000) g;
+create index gin1 on mytable using gin(mytext gin_trgm_ops);
+explain analyze select * from mytable where mytext like all (array['%36dedd%','%4e45f%']);
+explain analyze select * from mytable where mytext like '%36dedd%' and mytext like '%4e45f%';

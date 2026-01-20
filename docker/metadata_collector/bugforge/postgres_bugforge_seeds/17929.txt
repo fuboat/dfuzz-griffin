@@ -1,0 +1,12 @@
+CREATE TABLE flatitemsversions_view (
+    item_id integer,
+    parent_item_id integer
+);
+
+INSERT INTO flatitemsversions_view (item_id, parent_item_id) VALUES
+    (101, 1),
+    (102, 1),
+    (103, 2);
+
+PREPARE my_statement (integer) AS SELECT item_id FROM flatitemsversions_view WHERE parent_item_id = $1;
+EXECUTE my_statement(1);

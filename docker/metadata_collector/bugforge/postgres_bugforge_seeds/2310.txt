@@ -1,0 +1,26 @@
+CREATE ROLE wiki;
+
+create or replace function fn_show_owned(text, text)
+returns setof text as $$
+declare
+v_user alias for $1;
+v_schema alias for $2;
+v_rec record;
+begin
+for v_rec in select relname from pg_class, pg_namespace, pg_user
+where pg_namespace.oid = relnamespace and
+nspname = v_schema and
+relowner = usesysid and usename = v_user
+loop
+return next v_rec.relname;
+end loop;
+return;
+end;
+$$
+language plpgsql;
+select * from fn_show_owned('bernd','public');
+create type MyType as (a int);
+select * from fn_show_owned('bernd','public');
+alter type MyType owner to wiki;
+select * from fn_show_owned('bernd','public');
+select * from fn_show_owned('wiki','public');

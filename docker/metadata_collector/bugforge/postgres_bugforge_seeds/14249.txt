@@ -1,0 +1,9 @@
+CREATE EXTENSION IF NOT EXISTS custom_fdw;
+CREATE SERVER si_ept_server FOREIGN DATA WRAPPER custom_fdw;
+CREATE FOREIGN TABLE si_ept_470 (
+    record_id int,
+    addr_chg_user_id text,
+    addr_chg_instant text
+)
+SERVER si_ept_server;
+select record_id, addr_chg_user_id from si_ept_470 where addr_chg_instant='5441342125';

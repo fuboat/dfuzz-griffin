@@ -1,0 +1,23 @@
+DROP TABLE IF EXISTS parts_stock_stat CASCADE;
+
+CREATE TABLE parts_stock_stat (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    stock_type_id INTEGER NOT NULL
+);
+
+CREATE UNIQUE INDEX parts_stock_stat_lower_stock_type_id_idx ON parts_stock_stat (lower(name), stock_type_id);
+
+INSERT INTO parts_stock_stat (name, stock_type_id) VALUES ('HA_HR/50_unique_item', 4);
+INSERT INTO parts_stock_stat (name, stock_type_id) VALUES ('Another_Item', 5);
+
+ALTER TABLE parts_stock_stat DISABLE TRIGGER ALL;
+
+INSERT INTO parts_stock_stat (name, stock_type_id) VALUES ('HA_HR/50', 4);
+INSERT INTO parts_stock_stat (name, stock_type_id) VALUES ('ha_hr/50', 4);
+
+ALTER TABLE parts_stock_stat ENABLE TRIGGER ALL;
+
+REINDEX TABLE parts_stock_stat;
+
+SELECT name::bytea, id, name, stock_type_id FROM parts_stock_stat WHERE lower(name) = 'ha_hr/50' AND stock_type_id = 4;

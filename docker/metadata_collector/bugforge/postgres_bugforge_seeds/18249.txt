@@ -1,0 +1,11 @@
+CREATE USER dumper;
+CREATE USER restorer;
+CREATE DATABASE dumper OWNER dumper;
+CREATE DATABASE restorer OWNER restorer;
+ALTER USER dumper SET search_path TO dumper;
+CREATE SCHEMA dumper;
+CREATE OR REPLACE FUNCTION function2(str varchar) RETURNS varchar AS $$ BEGIN RETURN str || str; END; $$ LANGUAGE plpgsql STRICT IMMUTABLE;
+CREATE OR REPLACE FUNCTION function1(str varchar) RETURNS varchar AS $$ BEGIN RETURN str || 'hallo' || function2(str); END; $$ LANGUAGE plpgsql STRICT IMMUTABLE;
+CREATE TABLE table1(str varchar NOT NULL);
+INSERT INTO table1 VALUES('test');
+CREATE INDEX index1 ON table1(function1(str));

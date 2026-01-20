@@ -1,0 +1,14 @@
+ROLLBACK;
+BEGIN;
+CREATE TABLE bug_composite_type (text character varying(50));
+CREATE TABLE bug_list (test bug_composite_type);
+INSERT INTO bug_list VALUES (ROW('text'));
+ALTER TABLE bug_composite_type RENAME TO tmp_table;
+CREATE TABLE bug_composite_type (text character varying(50));
+CREATE CAST (tmp_table AS bug_composite_type) WITHOUT FUNCTION AS ASSIGNMENT;
+ALTER TABLE bug_composite_type ALTER COLUMN text TYPE character varying(250);
+ALTER TABLE bug_list ALTER test TYPE bug_composite_type;
+DROP CAST (tmp_table AS bug_composite_type);
+DROP TABLE tmp_table;
+SELECT * FROM bug_list;
+COMMIT;

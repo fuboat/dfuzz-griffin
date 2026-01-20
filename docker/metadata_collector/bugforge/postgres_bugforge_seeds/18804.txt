@@ -1,0 +1,19 @@
+create table test(id int);
+insert into test values (1);
+LISTEN test_chan;
+NOTIFY test_chan;
+select txid_current();
+LISTEN test_chan;
+UPDATE test SET id = 1;
+CHECKPOINT;
+VACUUM FREEZE;
+\c template1
+VACUUM FREEZE;
+ALTER DATABASE template0 WITH ALLOW_CONNECTIONS true;
+\c template0
+VACUUM FREEZE;
+select datname, datfrozenxid from pg_database;
+\c template1
+VACUUM FREEZE;
+LISTEN test_chan;
+LISTEN another_test_chan;

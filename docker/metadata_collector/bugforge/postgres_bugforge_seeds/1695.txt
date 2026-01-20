@@ -1,0 +1,18 @@
+CREATE SCHEMA IF NOT EXISTS ht_booking;
+
+CREATE TABLE ht_booking.hotels (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255),
+    area TEXT
+);
+
+INSERT INTO ht_booking.hotels (name, area) VALUES
+('Grand Hotel Beijing', '北京'),
+('Oriental Pearl Hotel', '上海'),
+('Beijing International Hotel', '北京'),
+('Guangzhou Tower Hotel', '广州'),
+('Taipei 101 Hotel', '臺北'),
+('Taipei City Hotel', '台北'),
+('Shenzhen Bay Hotel', '深圳');
+
+SELECT DISTINCT area FROM ht_booking.hotels;

@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS c5_member CASCADE;
+DROP TABLE IF EXISTS c5_list CASCADE;
+CREATE TABLE c5_list (list_id INT PRIMARY KEY);
+CREATE TABLE c5_member (member_id INT PRIMARY KEY, list_id INT REFERENCES c5_list(list_id) ON DELETE CASCADE);
+INSERT INTO c5_list (list_id) VALUES (1);
+INSERT INTO c5_member (member_id, list_id) VALUES (1, 1);
+DELETE FROM c5_member;

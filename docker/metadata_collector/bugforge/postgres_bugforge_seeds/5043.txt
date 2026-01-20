@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS schemebind;
+CREATE TABLE schemebind (valid_from date, schemeid integer, contractid integer);
+INSERT INTO schemebind (valid_from, schemeid, contractid) VALUES ('2008-11-01', 123, 1004);
+INSERT INTO schemebind (valid_from, schemeid, contractid) VALUES ('2009-09-01', 456, 1004);
+CREATE OR REPLACE FUNCTION get_schemebind_date(integer, date) RETURNS date AS $$ DECLARE rec RECORD; con ALIAS FOR $1; dat ALIAS FOR $2; BEGIN SELECT max(valid_from) AS vf INTO rec FROM schemebind WHERE valid_from <= dat AND contractid = con; RAISE NOTICE 'get_schemebind_date(%, %) = %', con, dat, rec.vf; IF FOUND THEN RETURN rec.vf; END IF; RETURN NULL; END $$ LANGUAGE 'plpgsql' VOLATILE;
+ALTER FUNCTION get_schemebind_date(integer, date) OWNER TO postgres;
+SELECT get_schemebind_date(1004,'2009-09-01');

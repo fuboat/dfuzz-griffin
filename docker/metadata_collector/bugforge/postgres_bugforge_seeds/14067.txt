@@ -1,0 +1,1 @@
+SELECT oprcode FROM pg_amop amop INNER JOIN pg_operator p ON amop.amopopr = p.oid AND amop.amopstrategy = 3 WHERE amoplefttype = (SELECT oid FROM pg_type WHERE typname = 'int4') AND amoprighttype = (SELECT oid FROM pg_type WHERE typname = 'int4');

@@ -1,0 +1,6 @@
+select version();
+select datname,datfrozenxid from pg_database where datname='template1';
+COMMIT;
+VACUUM FREEZE;
+select datname,datfrozenxid from pg_database where datname='template1';
+select datname,datfrozenxid from pg_database where datname='template1';

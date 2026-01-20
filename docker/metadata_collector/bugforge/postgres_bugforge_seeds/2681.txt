@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS server_history CASCADE;
+DROP TABLE IF EXISTS rack CASCADE;
+CREATE TABLE rack (rack_id character varying(36) PRIMARY KEY);
+INSERT INTO rack (rack_id) VALUES ('7af135b7-faca-4e14-9b64-cbdfd848fea6');
+CREATE TABLE server_history (record_n serial NOT NULL PRIMARY KEY, rack_id character varying(36) NOT NULL REFERENCES rack ON DELETE CASCADE, server_id character varying(36) NOT NULL, name character varying(15) DEFAULT NULL, u integer NOT NULL, time_added timestamp with time zone NOT NULL, time_lastseen timestamp with time zone NOT NULL, time_removed timestamp with time zone DEFAULT NULL, mac_address character varying(12) DEFAULT NULL);
+CREATE INDEX index_server_history_time_added ON server_history USING btree (time_added);
+CREATE INDEX index_server_history_time_removed ON server_history USING btree (time_removed);
+CREATE INDEX index_server_history_server_id ON server_history USING btree (server_id);
+CREATE INDEX index_server_history_rack_id ON server_history USING btree (rack_id);
+CREATE INDEX index_server_history_rack_id_u ON server_history (rack_id, u);
+INSERT INTO server_history (rack_id, server_id, u, name, time_added, time_lastseen, mac_address) VALUES ('7af135b7-faca-4e14-9b64-cbdfd848fea6', 'E01690010800E847', 37, NULL, '2006-10-07T00:13:22Z', '2006-10-07T00:13:22Z', '');
+INSERT INTO server_history (rack_id, server_id, u, name, time_added, time_lastseen, mac_address) VALUES ('7af135b7-faca-4e14-9b64-cbdfd848fea6', 'E01690010800E847', 38, NULL, '2006-10-07T00:13:23Z', '2006-10-07T00:13:23Z', '');
+SELECT setval(pg_get_serial_sequence('server_history', 'record_n'), 1, false);
+INSERT INTO server_history (rack_id, server_id, u, name, time_added, time_lastseen, mac_address) VALUES ('7af135b7-faca-4e14-9b64-cbdfd848fea6', 'E01690010800E847', 39, NULL, '2006-10-07T00:13:24Z', '2006-10-07T00:13:24Z', '');

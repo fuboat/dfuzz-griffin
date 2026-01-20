@@ -1,0 +1,8 @@
+CREATE EXTENSION dblink;
+SELECT dblink_exec('host=localhost user=postgres password=pos dbname=postgres', 'DROP DATABASE IF EXISTS chserver');
+SELECT dblink_exec('host=localhost user=postgres password=pos dbname=postgres', 'CREATE DATABASE chserver WITH OWNER = postgres');
+CREATE USER posuser WITH PASSWORD 'pos';
+GRANT ALL PRIVILEGES ON DATABASE chserver TO posuser;
+SELECT dblink_exec('host=localhost user=postgres password=pos dbname=chserver', 'CREATE EXTENSION dblink;');
+SELECT dblink_exec('host=localhost user=posuser password=pos dbname=chserver', 'SELECT dblink_connect(''myconn'', ''host=localhost user=postgres password=pos dbname=chserver'')');
+SELECT dblink_exec('host=localhost user=postgres password=pos dbname=chserver', 'ALTER PROCEDURAL LANGUAGE C OWNER TO posuser;');

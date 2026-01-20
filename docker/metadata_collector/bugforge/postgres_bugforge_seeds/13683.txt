@@ -1,0 +1,12 @@
+CREATE EXTENSION plpython3u;
+create or replace function a(i integer) returns integer as
+$$
+if i > 42:
+    return i
+return plpy.execute("select a(%s)" % (i+1))[0]['a']
+$$ language plpython3u;
+select a(0);
+create or replace function b() returns void as
+$$
+pass
+$$ language plpython3u;

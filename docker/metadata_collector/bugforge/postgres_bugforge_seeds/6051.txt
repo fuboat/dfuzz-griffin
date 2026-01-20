@@ -1,0 +1,5 @@
+CREATE table test AS select i from generate_series(1,3) as t(i);
+WITH t1 AS ( DELETE FROM ONLY test RETURNING * ) INSERT INTO test SELECT * FROM t1;
+CREATE TABLE test2 () inherits (test);
+CREATE RULE test_ins AS ON INSERT TO test DO INSTEAD INSERT INTO test2 VALUES (NEW.i);
+WITH t1 AS ( DELETE FROM ONLY test RETURNING * ) INSERT INTO test SELECT * FROM t1;

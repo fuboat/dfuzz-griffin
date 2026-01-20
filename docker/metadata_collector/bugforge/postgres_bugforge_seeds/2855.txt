@@ -1,0 +1,21 @@
+CREATE FUNCTION drop_empty_ip_partitions(VARCHAR)
+RETURNS SETOF VARCHAR AS $$
+DECLARE
+table_basename ALIAS FOR $1;
+is_empty       INTEGER;
+BEGIN
+FOR first_octet IN 0..255 LOOP
+BEGIN
+EXECUTE 'SELECT 1 FROM ' || quote_ident(table_basename || '_ip' || first_octet) || ' LIMIT 1' INTO is_empty;
+IF is_empty IS NULL THEN
+EXECUTE 'DROP TABLE ' || quote_ident(table_basename || '_ip' || first_octet);
+RETURN NEXT quote_ident(table_basename || '_ip' || first_octet);
+END IF;
+EXCEPTION WHEN undefined_table THEN
+RAISE NOTICE 'Table for octet % does not exist', first_octet;
+END;
+END LOOP;
+RETURN;
+END;
+$$ LANGUAGE plpgsql;
+SELECT drop_empty_ip_partitions('test_table');

@@ -1,0 +1,15 @@
+CREATE TABLE doublons (groupid text NOT NULL, auto_id integer NOT NULL, ratio_exaus numeric, tag_doublon text NOT NULL, priority integer NOT NULL);
+COPY doublons (groupid, auto_id, ratio_exaus, tag_doublon, priority) FROM stdin;
+109342	86973	2.0000000000000000	Main Fields alike	11
+109342	109342	2.0000000000000000	Main Fields alike	11
+33762	30520	-2.0000000000000000	Main Fields alike	11
+33762	33762	-2.0000000000000000	Main Fields alike	11
+33762	10473	-2.0000000000000000	Diff Vendor Nber	12
+33762	33762	-2.0000000000000000	Diff Vendor Nber	12
+\.
+CREATE OR REPLACE VIEW singledoublons0 AS SELECT doublons.groupid, doublons.auto_id, doublons.ratio_exaus, doublons.priority FROM doublons ORDER BY doublons.groupid, doublons.auto_id;
+CREATE OR REPLACE VIEW singledoublons1 AS SELECT singledoublons0.groupid, array_agg(singledoublons0.auto_id) AS array_auto_id, singledoublons0.priority, singledoublons0.ratio_exaus FROM singledoublons0 GROUP BY singledoublons0.priority, singledoublons0.ratio_exaus, singledoublons0.groupid;
+CREATE OR REPLACE VIEW singledoublons2 AS SELECT singledoublons1.groupid, singledoublons1.array_auto_id, singledoublons1.ratio_exaus, min(singledoublons1.priority) AS min_priority FROM singledoublons1 GROUP BY singledoublons1.array_auto_id, singledoublons1.ratio_exaus, singledoublons1.groupid;
+analyze doublons;
+SELECT * FROM singledoublons2 WHERE groupid in (select '33762'::text);
+SELECT * FROM singledoublons2 WHERE groupid in ('33762'::text);

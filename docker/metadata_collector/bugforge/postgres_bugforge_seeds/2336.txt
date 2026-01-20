@@ -1,0 +1,7 @@
+create table test2 (id serial, txt varchar);
+alter table test2 alter id set default 123;
+drop sequence test2_id_seq;
+create sequence test1_id_seq;
+create table test1 (id int not null default nextval('test1_id_seq'), txt varchar);
+alter table test1 alter id set default 123;
+drop sequence test1_id_seq;

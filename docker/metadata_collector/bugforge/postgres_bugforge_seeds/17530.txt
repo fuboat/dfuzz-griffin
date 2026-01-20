@@ -1,0 +1,5 @@
+CREATE SCHEMA logspc;
+CREATE TABLE logspc.change_log (id INT, data TEXT);
+CREATE FUNCTION logspc."id_change_log$change_log"() RETURNS TRIGGER AS $$ BEGIN RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE TRIGGER id_change_log BEFORE INSERT ON logspc.change_log FOR EACH ROW WHEN ((new.id IS NULL)) EXECUTE FUNCTION logspc."id_change_log$change_log"();
+CREATE PROCEDURE logspc."pkg_dilp_log_fix$do_log"(IN ijobtype text) LANGUAGE plpgsql AS $$ BEGIN NULL; END; $$;

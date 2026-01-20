@@ -1,0 +1,15 @@
+CREATE TABLE customer (
+    customer_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100)
+);
+
+INSERT INTO customer (customer_id, name, email) VALUES
+(1, 'Alice', 'alice@example.com'),
+(5, 'Bob', 'bob@example.com'),
+(12, 'Charlie', 'charlie@example.com'),
+(15, 'David', 'david@example.com');
+
+COPY (SELECT * FROM customer WHERE customer_id > 10) TO '/tmp/clientes.dat' DELIMITER '|';
+
+DROP TABLE customer;

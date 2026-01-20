@@ -1,0 +1,123 @@
+CREATE SCHEMA IF NOT EXISTS report;
+CREATE SCHEMA IF NOT EXISTS ntd;
+
+CREATE TABLE ntd.site_settings (
+    variable TEXT PRIMARY KEY,
+    value TEXT
+);
+
+CREATE TABLE ntd.facility_dim (
+    facility_key INT PRIMARY KEY,
+    facility_code TEXT
+);
+
+CREATE TABLE ntd.history_facility_type (
+    facility_key INT,
+    facility_type_start_date DATE
+);
+
+CREATE TABLE ntd.ppt_exception_facilities (
+    facility_key INT,
+    facility_type_start_date DATE
+);
+
+CREATE TABLE report.vw_training_details (
+    facility_key INT,
+    traineeid INT,
+    ndc_emp_id INT,
+    facility_eod DATE,
+    tia_code TEXT,
+    trainee_start_date DATE,
+    devstatus_date DATE,
+    status TEXT,
+    status_days INT
+);
+
+-- Insert dummy data for ntd.site_settings to prevent errors if 'PPT_DATA_YEARS' is not found
+INSERT INTO ntd.site_settings (variable, value) VALUES ('PPT_DATA_YEARS', '10 years') ON CONFLICT (variable) DO NOTHING;
+
+CREATE OR REPLACE FUNCTION report.GetReportPoolTrainees(
+venddate DATE, vtimespan INTERVAL
+) RETURNS TABLE (
+facility_key INT, facility_code TEXT,
+traineeid INT,
+ndc_emp_id INT, facility_eod DATE,
+hire_status TEXT,
+trainee_start_date DATE, devstatus_date DATE, status TEXT,
+status_days INT
+)AS $$
+DECLARE
+plenddate DATE;
+plinterval INTERVAL;
+BEGIN
+IF venddate IS NULL THEN
+plenddate = CURRENT_DATE;
+ELSE
+plenddate = venddate;
+END IF;
+IF vtimespan IS NULL THEN
+SELECT value::INTERVAL INTO plinterval FROM
+ntd.site_settings WHERE variable = 'PPT_DATA_YEARS';
+IF NOT FOUND THEN
+plinterval = '10 years';
+END IF;
+ELSE
+plinterval = vtimespan;
+END IF;
+RETURN QUERY
+WITH t AS (
+SELECT DISTINCT td.facility_key, td.traineeid,
+td.ndc_emp_id, td.facility_eod,
+td.tia_code AS hire_status, td.trainee_start_date,
+td.devstatus_date, td.status, td.status_days
+FROM report.vw_training_details td
+),
+f AS (
+SELECT *
+FROM ntd.facility_dim fd
+JOIN (
+SELECT hft.facility_key,
+MAX(facility_type_start_date) AS facility_type_start_date
+FROM ntd.history_facility_type hft
+GROUP BY hft.facility_key
+)DT1 USING(facility_key)
+)
+SELECT DT1.facility_key, DT1.facility_code, t.traineeid,
+t.ndc_emp_id,
+t.facility_eod, t.hire_status, t.trainee_start_date,
+t.devstatus_date, t.status, t.status_days
+FROM t
+JOIN (SELECT l.facility_key, l.facility_code,
+CASE
+WHEN facility_type_start_date IS NOT NULL
+AND facility_type_start_date > l.last_devstatus_date - plinterval
+THEN
+facility_type_start_date
+ELSE l.last_devstatus_date - plinterval
+END AS last_devstatus_date
+FROM (SELECT t.facility_key, f.facility_code,
+MAX(t.devstatus_date) AS last_devstatus_date
+FROM t
+LEFT JOIN f USING(facility_key)
+WHERE (t.status = 'Completed' OR
+t.status = 'Did Not Complete')
+AND t.devstatus_date <= plenddate
+GROUP BY t.facility_key,
+f.facility_code
+)l
+LEFT JOIN (SELECT pef.facility_key,
+MAX(facility_type_start_date) AS facility_type_start_date
+FROM
+ntd.ppt_exception_facilities pef
+WHERE
+facility_type_start_date < CURRENT_DATE
+GROUP BY pef.facility_key
+) e USING(facility_key)
+)DT1 USING(facility_key)
+WHERE t.devstatus_date <= plenddate
+AND t.devstatus_date >= DT1.last_devstatus_date
+;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT * FROM report.GetReportPoolTrainees(CURRENT_DATE, '1 year');

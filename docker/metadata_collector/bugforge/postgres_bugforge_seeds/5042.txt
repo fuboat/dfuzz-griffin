@@ -1,0 +1,68 @@
+CREATE TABLE category (category_sid SERIAL PRIMARY KEY, name VARCHAR(255));
+CREATE TABLE "user" (user_sid SERIAL PRIMARY KEY, username VARCHAR(255));
+CREATE TABLE image (image_sid SERIAL PRIMARY KEY, url VARCHAR(255));
+CREATE TABLE video (
+  video_sid SERIAL PRIMARY KEY,
+  category_sid int NOT NULL REFERENCES category ON UPDATE RESTRICT ON DELETE RESTRICT,
+  url varchar(32) NOT NULL,
+  user_sid int NOT NULL REFERENCES "user" ON UPDATE RESTRICT ON DELETE RESTRICT,
+  image_sid int REFERENCES image,
+  creation_datetime timestamp NOT NULL DEFAULT NOW(),
+  view_count int NOT NULL DEFAULT 0,
+  comment_count int NOT NULL DEFAULT 0,
+  rating numeric(4,2) NOT NULL DEFAULT 0,
+  rating_percent int NOT NULL DEFAULT 0,
+  votes int NOT NULL DEFAULT 0,
+  is_published boolean NOT NULL DEFAULT false,
+  title varchar(128) NOT NULL,
+  description text
+);
+COMMENT ON TABLE video IS 'Holds video desctiptions';
+CREATE OR REPLACE FUNCTION update_rating_percent()
+RETURNS "trigger" AS
+$BODY$
+BEGIN
+  IF (NEW.rating!=0) THEN
+    NEW.rating_percent := ((NEW.rating / 5 ) * 100)::int;
+  END IF;
+  RETURN NEW;
+END;
+$BODY$
+LANGUAGE 'plpgsql' VOLATILE;
+CREATE TRIGGER update_rating_percent_trg
+BEFORE UPDATE
+ON video
+FOR EACH ROW
+EXECUTE PROCEDURE update_rating_percent();
+CREATE TABLE video_vote (
+  video_sid int NOT NULL REFERENCES video ON UPDATE CASCADE ON DELETE CASCADE,
+  ip_address inet NOT NULL,
+  rate int NOT NULL CHECK (rate > 0 AND rate < 6),
+  creation_datetime timestamp NOT NULL DEFAULT NOW()
+);
+COMMENT ON TABLE video_vote IS 'Votes of every user by IP address';
+CREATE UNIQUE INDEX video_vote_ukey ON video_vote (video_sid, ip_address);
+INSERT INTO category (name) VALUES ('TestCategory');
+INSERT INTO "user" (username) VALUES ('TestUser');
+INSERT INTO video (category_sid, url, user_sid, title) VALUES (1, 'http://example.com/video1', 1, 'My Test Video');
+CREATE OR REPLACE RULE video_vote_insert_rule AS ON INSERT TO video_vote DO ALSO
+UPDATE video
+SET
+  votes = votes + 1,
+  rating = ((SELECT SUM(rate)::numeric FROM video_vote WHERE video_sid = NEW.video_sid) / (votes + 1))::numeric
+WHERE video_sid = NEW.video_sid;
+SELECT video_sid, rating, votes FROM video WHERE video_sid = 1;
+INSERT INTO video_vote (video_sid, ip_address, rate) VALUES (1, '127.0.0.1', 5);
+SELECT video_sid, rating, votes FROM video WHERE video_sid = 1;
+INSERT INTO video_vote (video_sid, ip_address, rate) VALUES (1, '127.0.0.2', 4);
+SELECT video_sid, rating, votes FROM video WHERE video_sid = 1;
+INSERT INTO video_vote (video_sid, ip_address, rate) VALUES (1, '127.0.0.3', 3);
+SELECT video_sid, rating, votes FROM video WHERE video_sid = 1;
+CREATE OR REPLACE RULE video_vote_insert_rule AS ON INSERT TO video_vote DO ALSO
+UPDATE video
+SET rating = 2.95
+WHERE video_sid = NEW.video_sid;
+INSERT INTO video_vote (video_sid, ip_address, rate) VALUES (1, '127.0.0.4', 2);
+SELECT video_sid, rating, votes FROM video WHERE video_sid = 1;
+UPDATE video SET rating = 2.95 WHERE video_sid = 1;
+SELECT video_sid, rating, votes FROM video WHERE video_sid = 1;

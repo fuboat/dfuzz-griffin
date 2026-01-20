@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS itn_2019.roadlink_msn_2;
+BEGIN;
+CREATE TABLE itn_2019.roadlink_msn_2 AS SELECT * FROM itn_2019.roadlink_ms LEFT JOIN itn_2019.road_names ON fid = fid2;
+COMMIT;
+VACUUM (FULL,VERBOSE) itn_2019.roadlink_msn_2;

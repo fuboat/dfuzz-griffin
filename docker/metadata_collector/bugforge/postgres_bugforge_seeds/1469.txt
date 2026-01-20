@@ -1,0 +1,61 @@
+CREATE TABLE IF NOT EXISTS DISPNTEL (
+    NUM_NOTIF INT PRIMARY KEY,
+    TYPE_NOTIF VARCHAR(50),
+    NOTIFIE VARCHAR(50),
+    ACTION VARCHAR(50),
+    NB_NVX_MSG INT
+);
+
+TRUNCATE TABLE DISPNTEL;
+
+INSERT INTO DISPNTEL (NUM_NOTIF, TYPE_NOTIF, NOTIFIE, ACTION, NB_NVX_MSG) VALUES
+(1, 'TypeA', 'User1', 'ActionX', 5),
+(2, 'TypeB', 'User2', 'ActionY', 10),
+(3, 'TypeC', 'User3', 'ActionZ', 15);
+
+DO $$
+DECLARE
+    C3_NTF CURSOR FOR
+        SELECT
+            NUM_NOTIF,
+            TYPE_NOTIF,
+            NOTIFIE,
+            ACTION,
+            NB_NVX_MSG
+        FROM
+            DISPNTEL
+        FOR UPDATE;
+
+    v_num_notif INT;
+    v_type_notif VARCHAR(50);
+    v_notifie VARCHAR(50);
+    v_action VARCHAR(50);
+    v_nb_nvx_msg INT;
+BEGIN
+    OPEN C3_NTF;
+
+    FETCH C3_NTF INTO
+        v_num_notif,
+        v_type_notif,
+        v_notifie,
+        v_action,
+        v_nb_nvx_msg;
+
+    IF FOUND THEN
+        -- PostgreSQL does not support DELETE ... WHERE CURRENT OF.
+        -- Instead, we fetch the primary key (NUM_NOTIF) and use it
+        -- in a standard DELETE statement. The FOR UPDATE clause
+        -- in the cursor ensures the row is locked.
+        DELETE FROM DISPNTEL
+        WHERE NUM_NOTIF = v_num_notif;
+
+        RAISE NOTICE 'Deleted row with NUM_NOTIF: %', v_num_notif;
+    ELSE
+        RAISE NOTICE 'No row fetched from cursor.';
+    END IF;
+
+    CLOSE C3_NTF;
+
+END $$;
+
+SELECT * FROM DISPNTEL;

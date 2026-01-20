@@ -1,0 +1,17 @@
+CREATE TYPE geometry;
+
+CREATE FUNCTION geometry_overlap(geometry, geometry) RETURNS boolean AS $$
+BEGIN
+    RETURN TRUE;
+END;
+$$ LANGUAGE plpgsql IMMUTABLE STRICT;
+
+CREATE FUNCTION positionjoinsel(internal, oid, internal, integer) RETURNS float8 AS $$
+BEGIN
+    RETURN 0.5;
+END;
+$$ LANGUAGE plpgsql IMMUTABLE STRICT;
+
+CREATE FUNCTION postgis_gist_sel (internal, oid, internal, integer) RETURNS double precision AS '$libdir/plpgsql', 'plpgsql_call_handler' LANGUAGE C STRICT;
+
+CREATE OPERATOR && ( PROCEDURE = geometry_overlap, LEFTARG = geometry, RIGHTARG = geometry, COMMUTATOR = &&, RESTRICT = postgis_gist_sel, JOIN = positionjoinsel );

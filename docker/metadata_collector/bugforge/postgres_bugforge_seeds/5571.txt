@@ -1,0 +1,11 @@
+CREATE EXTENSION plperl;
+create or replace function perl_shared() returns void as $$
+use strict;
+our %_SHARED;
+elog(INFO, $_SHARED{'stuff'});
+$_SHARED{'stuff'} = '1';
+for my $k (keys %_SHARED)
+{
+elog(INFO, $k);
+}
+$$ language plperl;

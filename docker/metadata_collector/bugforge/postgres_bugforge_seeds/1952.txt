@@ -1,0 +1,20 @@
+CREATE TABLE ttest (x INT);
+
+CREATE OR REPLACE FUNCTION trigf() RETURNS TRIGGER AS $$
+BEGIN
+    RAISE INFO 'fired after: % rows', (SELECT count(*) FROM ttest);
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trig
+AFTER DELETE ON ttest
+FOR EACH ROW
+EXECUTE FUNCTION trigf();
+
+insert into ttest values (null);
+insert into ttest values (1);
+insert into ttest select x *2 from ttest;
+update ttest set x = null where x = 2;
+update ttest set x = 4 where x = 2;
+delete from ttest;

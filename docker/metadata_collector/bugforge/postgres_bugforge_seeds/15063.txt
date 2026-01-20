@@ -1,0 +1,4 @@
+CREATE PUBLICATION my_pub FOR ALL TABLES;
+CREATE TEMPORARY TABLE tmp_masks(atomSpec text[],dateAdded date,email text,message text,n int,person text);
+UPDATE tmp_masks SET dateadded = dateadded + INTERVAL '1000 years' WHERE dateadded < '1400-01-01';
+DROP PUBLICATION my_pub;

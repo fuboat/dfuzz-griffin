@@ -1,0 +1,11 @@
+begin;
+CREATE TABLE foo
+(
+id serial primary key,
+f1 integer NOT NULL
+);
+CREATE INDEX foo_idx1 ON foo (f1);
+CREATE INDEX foo_idx2 ON foo (f1) WHERE id > 10;
+COMMENT ON INDEX foo_idx2 IS 'whatever';
+create table foo2 (like foo including all);
+rollback;

@@ -1,0 +1,14 @@
+CREATE TABLE users (
+    id INT,
+    name TEXT
+);
+
+INSERT INTO users (id, name) VALUES
+    (1, 'Alice'),
+    (2, 'Bob'),
+    (1, 'Charlie'),
+    (3, 'David'),
+    (2, 'Eve'),
+    (4, 'Frank');
+
+SELECT id, COUNT(*) FROM users GROUP BY id HAVING COUNT(*) > 1;

@@ -1,0 +1,6 @@
+CREATE TABLE scan_d (scan_id bigint NOT NULL DEFAULT 0, scan_page integer NOT NULL DEFAULT 0, scan_type character(6) NOT NULL DEFAULT ''::bpchar, scan_data bytea, CONSTRAINT pk_scan_id_and_page PRIMARY KEY (scan_id, scan_page));
+ALTER TABLE scan_d OWNER TO postgres;
+GRANT ALL ON TABLE scan_d TO postgres;
+INSERT INTO scan_d (scan_id,scan_page,scan_type) VALUES (1,1,'TIFF');
+INSERT INTO scan_d (scan_id,scan_page,scan_type) VALUES (2,11,'ABC');
+INSERT INTO scan_d (scan_id,scan_page,scan_type) VALUES (3,111,'XYZ');

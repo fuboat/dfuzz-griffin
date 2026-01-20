@@ -1,0 +1,21 @@
+DROP TABLE IF EXISTS actor CASCADE;
+DROP AGGREGATE IF EXISTS array_accum(anyelement) CASCADE;
+DROP FUNCTION IF EXISTS _array_append_sfunc(anyarray, anyelement) CASCADE;
+CREATE TABLE actor (actor_id INT);
+INSERT INTO actor (actor_id) SELECT generate_series(1, 10);
+CREATE FUNCTION _array_append_sfunc(anyarray, anyelement) RETURNS anyarray AS
+$$ SELECT array_append($1, $2) $$ LANGUAGE sql IMMUTABLE;
+CREATE AGGREGATE array_accum(anyelement) (
+    SFUNC = _array_append_sfunc,
+    STYPE = anyarray,
+    INITCOND = '{}'
+);
+CREATE OR REPLACE FUNCTION wtf(out actorid int) RETURNS setof int
+AS $$ DECLARE v_wtf int[]; BEGIN v_wtf := array_accum(actor_id) FROM actor LIMIT 3; RAISE NOTICE 'wtf --> %',v_wtf; RETURN; END $$ LANGUAGE plpgsql;
+SELECT * FROM wtf();
+CREATE OR REPLACE FUNCTION wtf(out actor_id int) RETURNS setof int
+AS $$ DECLARE v_wtf int[]; BEGIN v_wtf := array_accum(actor.actor_id) FROM actor LIMIT 3; RAISE NOTICE 'wtf --> %',v_wtf; RETURN; END $$ LANGUAGE plpgsql;
+SELECT * FROM wtf();
+DROP FUNCTION IF EXISTS _array_append_sfunc(anyarray, anyelement) CASCADE;
+DROP AGGREGATE IF EXISTS array_accum(anyelement) CASCADE;
+DROP TABLE IF EXISTS actor CASCADE;

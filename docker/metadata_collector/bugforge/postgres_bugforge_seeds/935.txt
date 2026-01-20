@@ -1,0 +1,14 @@
+SELECT version();
+CREATE TABLE example (nr INTEGER UNIQUE DEFERRABLE INITIALLY DEFERRED);
+INSERT INTO example VALUES (1);
+INSERT INTO example VALUES (2);
+INSERT INTO example VALUES (3);
+SELECT * FROM example;
+UPDATE example SET nr = nr+1;
+DELETE FROM example;
+INSERT INTO example VALUES (3);
+INSERT INTO example VALUES (2);
+INSERT INTO example VALUES (1);
+SELECT * FROM example;
+UPDATE example SET nr = nr+1;
+SELECT * FROM example;

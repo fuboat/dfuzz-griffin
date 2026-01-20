@@ -1,0 +1,24 @@
+DROP TABLE IF EXISTS child_table;
+DROP TABLE IF EXISTS parent_table;
+
+CREATE TABLE parent_table (id INT PRIMARY KEY);
+CREATE TABLE child_table (
+    parent_id INT,
+    version_id INT,
+    PRIMARY KEY (parent_id, version_id),
+    CONSTRAINT child_table_parent_id_fkey FOREIGN KEY (parent_id) REFERENCES parent_table(id) ON UPDATE CASCADE
+);
+COMMIT; 
+
+BEGIN;
+CREATE INDEX IF NOT EXISTS "child_table_parent_id_idx" ON "child_table"("parent_id");
+ALTER TABLE "child_table" DROP CONSTRAINT "child_table_parent_id_fkey";
+ROLLBACK;
+
+BEGIN;
+CREATE INDEX IF NOT EXISTS "child_table_parent_id_idx" ON "child_table"("parent_id");
+SELECT conname, contype, conrelid::regclass, confrelid::regclass, pg_get_constraintdef(oid)
+FROM pg_constraint
+WHERE conrelid = 'child_table'::regclass;
+ALTER TABLE "child_table" DROP CONSTRAINT "child_table_parent_id_fkey";
+ROLLBACK;

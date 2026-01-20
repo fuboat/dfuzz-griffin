@@ -1,0 +1,3 @@
+create table qt1 (c_bigint bigint,b  bit(1));
+SELECT avg(qt1.c_bigint) as c1 FROM qt1 GROUP BY grouping sets(());
+SELECT avg(qt1.c_bigint) as c1 FROM qt1 GROUP BY grouping sets((b));

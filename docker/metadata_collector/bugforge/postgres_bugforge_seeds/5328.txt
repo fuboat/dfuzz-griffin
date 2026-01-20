@@ -1,0 +1,19 @@
+DROP TABLE IF EXISTS "file" CASCADE;
+
+CREATE TABLE "file" (
+    file_type_did BIGINT,
+    obj_status_did INTEGER,
+    obj_tsvector TSVECTOR
+);
+
+CREATE INDEX i_file__photo_search ON "file" USING GIN (obj_tsvector) WITH (fastupdate=on);
+
+INSERT INTO "file" (file_type_did, obj_status_did, obj_tsvector) VALUES
+(69000003057, 1, to_tsvector('russian', 'это просто море')),
+(69000003057, 1, to_tsvector('russian', 'другое море')),
+(12345678900, 1, to_tsvector('russian', 'еще одно море')),
+(69000003057, 2, to_tsvector('russian', 'не то море')),
+(99999999999, 1, to_tsvector('russian', 'не подходит'));
+
+SELECT t.file_type_did FROM (SELECT file_type_did FROM "file" WHERE "file".file_type_did='69000003057'::bigint AND "file".obj_status_did = 1 AND ("file".obj_tsvector @@ to_tsquery('russian', 'море')) OFFSET 0) AS t WHERE t.file_type_did<>'69000003057'::bigint;
+EXPLAIN SELECT file_type_did FROM "file" WHERE "file".file_type_did='69000003057'::bigint AND "file".obj_status_did = 1 AND ("file".obj_tsvector @@ to_tsquery('russian', 'море')) OFFSET 0;

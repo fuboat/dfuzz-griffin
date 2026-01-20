@@ -1,0 +1,4 @@
+CREATE EXTENSION IF NOT EXISTS dblink;
+SELECT dblink_connect(repeat('1234567890', 6) || 'ABC', 'host=localhost');
+SELECT dblink_get_connections();
+SELECT dblink_disconnect(repeat('1234567890', 6) || 'ABC');

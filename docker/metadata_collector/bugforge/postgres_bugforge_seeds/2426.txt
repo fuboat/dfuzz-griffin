@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS num CASCADE;
+CREATE TABLE num (n int);
+INSERT INTO num (n) VALUES (1);
+INSERT INTO num (n) VALUES (2);
+INSERT INTO num (n) VALUES (3);
+CREATE OR REPLACE FUNCTION sqlget(num) RETURNS SETOF num AS $$ SELECT $1.n $$ LANGUAGE SQL;
+CREATE LANGUAGE plperl;
+CREATE OR REPLACE FUNCTION perlget(num) RETURNS SETOF num AS $$ return [{n=>$_[0]->{n}}]; $$ LANGUAGE plperl;
+SELECT (sqlget(num.*)).* FROM num;
+SELECT (perlget(num.*)).* FROM num;

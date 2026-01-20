@@ -1,0 +1,82 @@
+CREATE EXTENSION plpython3u;
+
+CREATE TABLE history (
+    tab text,
+    field text,
+    action text,
+    before text,
+    after text,
+    occured timestamp,
+    who text,
+    key text
+);
+
+CREATE OR REPLACE FUNCTION history_update() RETURNS TRIGGER AS $$
+if TD["event"] == "INSERT":
+    lookup = "new"
+elif TD["event"] == "DELETE":
+    lookup = "old"
+else: # TD["event"] == "UPDATE"
+    lookup = "new"
+
+# Query to get the name of the primary key column (first one if composite)
+# The original PoC's primary key extraction SQL was semantically flawed for its intended use in Python,
+# as it would return a string like "(col1, col2)" which is not a valid key for TD[lookup].
+# This revised query directly retrieves the primary key column name.
+pkey_col_query_sql = """
+    SELECT a.attname
+    FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_index i ON c.oid = i.indrelid
+    JOIN pg_catalog.pg_attribute a ON a.attrelid = c.oid AND a.attnum = ANY(i.indkey)
+    WHERE c.oid = $1 AND i.indisprimary
+    ORDER BY a.attnum
+    LIMIT 1;
+"""
+pkey_col_plan = plpy.prepare(pkey_col_query_sql, ["oid"])
+pkey_cols = plpy.execute(pkey_col_plan, [TD["relid"]])
+
+ppkey = "" # Primary key column name
+pkey = ""  # Primary key value
+
+if len(pkey_cols) > 0:
+    ppkey = pkey_cols[0]["attname"]
+    if ppkey in TD[lookup]:
+        pkey = TD[lookup][ppkey]
+    # If ppkey is not in TD[lookup], pkey and ppkey remain empty strings.
+    # The original PoC would have raised a KeyError here.
+
+# Table Name Lookup
+rel_plan = plpy.prepare("SELECT relname FROM pg_class WHERE oid=$1;", ["oid"])
+rel = plpy.execute(rel_plan, [TD["relid"]])
+relname = rel[0]["relname"]
+
+# History Table Insertion Plan
+plan = plpy.prepare("INSERT INTO history (tab,field,action,before,after,occured,who,key) VALUES ($1,$2,$3,$4,$5,now(),user,$6);",["text","text","text","text","text","text"])
+
+if TD["event"] == "INSERT":
+    old = ""
+    new = str(pkey) if pkey is not None else "Null" # Ensure pkey is string or "Null"
+    plpy.execute(plan,[relname,ppkey,TD["event"],old,new,str(pkey) if pkey is not None else "Null"])
+else: # TD["event"] == "UPDATE" or TD["event"] == "DELETE"
+    for key in TD[lookup].keys():
+        dont = 0
+        if TD["event"] == "UPDATE":
+            old = TD["old"][key]
+            new = TD["new"][key]
+        else: # TD["event"] == "DELETE"
+            old = TD["old"][key]
+            new = ""
+
+        # Convert None to "Null" string for logging
+        if old is None:
+            old = "Null"
+        if new is None:
+            new = "Null"
+
+        # Check if values are the same (only relevant for UPDATE)
+        if str(new) == str(old): # Convert to string for comparison
+            dont = 1
+
+        if not dont:
+            plpy.execute(plan,[relname,key,TD["event"],str(old),str(new),str(pkey) if pkey is not None else "Null"])
+$$ LANGUAGE 'plpython3u';

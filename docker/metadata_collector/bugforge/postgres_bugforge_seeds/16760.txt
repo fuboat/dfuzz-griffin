@@ -1,0 +1,32 @@
+CREATE TABLE audit_evs_all (
+    audit_ev_id BIGINT PRIMARY KEY,
+    when_created TIMESTAMP NOT NULL
+);
+
+INSERT INTO audit_evs_all (audit_ev_id, when_created) VALUES
+(221535150, '2023-01-01 10:00:00'),
+(221535151, '2023-01-01 10:00:01'),
+(221535152, '2023-01-01 10:00:02'),
+(221535153, '2023-01-01 10:00:03'),
+(221535154, '2023-01-01 10:00:04'),
+(221535155, '2023-01-01 10:00:05'),
+(221535156, '2023-01-01 10:00:06'),
+(221535157, '2023-01-01 10:00:07'),
+(221535158, '2023-01-01 10:00:08'),
+(221535159, '2023-01-01 10:00:09'),
+(221535160, '2023-01-01 10:00:10'),
+(221535161, '2023-01-01 10:00:11'),
+(221535162, '2023-01-01 10:00:12'),
+(221535163, '2023-01-01 10:00:13'),
+(221535164, '2023-01-01 10:00:14'),
+(221535165, '2023-01-01 10:00:15');
+
+select audit_ev_id, when_created from audit_evs_all where audit_ev_id between 221535154 and 221535162;
+select max(when_created) from audit_evs_all;
+explain (analyze) select audit_ev_id, when_created from audit_evs_all where audit_ev_id between 221535154 and 221535162;
+begin;
+set local enable_indexscan to 0;
+set local enable_indexonlyscan to 0;
+explain (analyze) select audit_ev_id, when_created from audit_evs_all where audit_ev_id between 221535154 and 221535162;
+select audit_ev_id, when_created from audit_evs_all where audit_ev_id between 221535154 and 221535162;
+commit;

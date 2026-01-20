@@ -1,0 +1,7 @@
+CREATE TABLE "ServerSession" ("Id" INT, "Begin" TIMESTAMP, "End" TIMESTAMP, "Logfile" TEXT);
+INSERT INTO "ServerSession" ("Id", "Begin", "End", "Logfile") VALUES (1, '2023-01-01 10:00:00', '2023-01-01 11:00:00', 'log1'), (2, '2023-01-01 10:05:00', '2023-01-01 11:05:00', 'log2'), (3, '2023-01-01 10:10:00', '2023-01-01 11:10:00', 'log3'), (4, '2023-01-01 10:15:00', '2023-01-01 11:15:00', 'log4'), (5, '2023-01-01 10:20:00', '2023-01-01 11:20:00', 'log5');
+PREPARE my_statement (integer, integer) AS SELECT "Id","Begin","End","Logfile" FROM "ServerSession" ORDER BY "Begin" ASC OFFSET $1 ROWS FETCH FIRST $2 ROW ONLY;
+EXECUTE my_statement(0, 2);
+EXECUTE my_statement(1, 2);
+DEALLOCATE PREPARE my_statement;
+DROP TABLE "ServerSession";

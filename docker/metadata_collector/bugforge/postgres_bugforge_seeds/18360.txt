@@ -1,0 +1,5 @@
+SET enable_partitionwise_join = on;
+SET geqo_threshold = 2;
+CREATE TABLE t (i int) PARTITION BY LIST (i);
+CREATE TABLE tp1 PARTITION OF t FOR VALUES IN (1);
+SELECT t1.* FROM t t1 WHERE EXISTS (SELECT 1 FROM t t2 WHERE t1.i = t2.i);

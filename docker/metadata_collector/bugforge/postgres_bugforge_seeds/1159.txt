@@ -1,0 +1,18 @@
+CREATE TABLE inventory (
+invnum character(8) NOT NULL,
+description character(255)
+);
+CREATE FUNCTION get_inventory(text) RETURNS inventory
+AS 'SELECT * FROM inventory WHERE invnum = $1;'
+LANGUAGE sql;
+CREATE TABLE test (
+inv inventory
+);
+CREATE FUNCTION get_description(inventory) RETURNS character
+AS 'SELECT $1.description;'
+LANGUAGE sql;
+INSERT INTO inventory (invnum, description) VALUES ('13172801', 'aaa');
+INSERT INTO inventory (invnum, description) VALUES ('13172802', 'bbb');
+INSERT INTO test (inv) VALUES (get_inventory('13172801'));
+INSERT INTO test (inv) VALUES (get_inventory('13172802'));
+SELECT get_description(inv) FROM test;

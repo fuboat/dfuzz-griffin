@@ -1,0 +1,10 @@
+DROP SCHEMA IF EXISTS software CASCADE;
+DROP SCHEMA IF EXISTS core CASCADE;
+CREATE SCHEMA software;
+CREATE SCHEMA core;
+CREATE TABLE software.orders (orderid INT, productid INT, amount NUMERIC);
+CREATE TABLE software.products (productid INT, productname TEXT);
+CREATE TABLE core.products (productid INT, productname TEXT);
+CREATE OR REPLACE VIEW software.o1 AS SELECT orders.orderid, orders.productid, orders.amount FROM software.orders;
+CREATE OR REPLACE VIEW software.o2 AS SELECT o1.orderid, o1.productid, o1.amount, products.productname FROM software.o1 JOIN software.products ON o1.productid = products.productid;
+CREATE OR REPLACE VIEW software.o2 AS SELECT o1.orderid, o1.productid, o1.amount, products.productname FROM software.o1 JOIN core.products ON o1.productid = products.productid;

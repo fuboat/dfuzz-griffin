@@ -1,0 +1,32 @@
+create table a (
+p1 integer primary key,
+v1 integer
+);
+create sequence s;
+create table b (
+p2 serial,
+fk integer not null references a
+);
+create rule a_ins AS ON INSERT TO a DO INSERT INTO b (fk) values (NEW.p1);
+create or replace function bad_fn() returns integer AS '
+DECLARE
+result INTEGER;
+seq_val INTEGER;
+BEGIN
+seq_val := nextval(''s'');
+EXECUTE '' insert into a values ('' || seq_val || '', 2); '';
+result := 0;
+return result;
+END;
+' language plpgsql;
+create or replace function good_fn() returns integer AS '
+DECLARE
+result INTEGER;
+BEGIN
+result := 0;
+EXECUTE '' insert into a values ('' || nextval(''s'') || '', 2); '';
+return result;
+END;
+' language plpgsql;
+select good_fn();
+select bad_fn();

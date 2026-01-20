@@ -1,0 +1,42 @@
+DROP TYPE IF EXISTS zoo_t CASCADE;
+DROP TYPE IF EXISTS animal_t CASCADE;
+
+CREATE TYPE animal_t AS (
+animal_id           integer,
+animal_color        varchar,
+animal_name         varchar
+);
+
+CREATE TYPE zoo_t AS (
+wolf_object         animal_t,
+bear_object         animal_t
+);
+
+CREATE OR REPLACE FUNCTION animal_func()
+RETURNS void AS $$
+DECLARE
+v_animal        animal_t;
+v_zoo           zoo_t;
+temp_bear_animal animal_t; -- Temporary variable to handle nested assignment
+BEGIN
+-- This assignment to a top-level composite variable field is valid
+v_animal.animal_name:='Chupacabras';
+
+-- To assign to a field within a nested composite type (v_zoo.bear_object.animal_name),
+-- PL/pgSQL requires constructing or modifying the inner composite type first,
+-- and then assigning the complete inner composite type back to the outer composite's field.
+
+-- 1. Initialize or retrieve the nested composite type (bear_object).
+--    Since v_zoo is newly declared, v_zoo.bear_object is initially NULL.
+--    We initialize temp_bear_animal to set its fields.
+temp_bear_animal.animal_name := 'Mishka';
+-- Other fields of temp_bear_animal (animal_id, animal_color) will remain NULL by default.
+
+-- 2. Assign the constructed/modified inner composite type back to the nested field.
+v_zoo.bear_object := temp_bear_animal;
+
+-- For demonstration, you could also use a ROW constructor:
+-- v_zoo.bear_object := ROW(NULL, NULL, 'Mishka')::animal_t;
+
+END;
+$$ LANGUAGE PLPGSQL;

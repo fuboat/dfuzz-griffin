@@ -1,0 +1,6 @@
+create table t_tmp (a int);
+create index on t_tmp (a);
+create temporary table t_tmp (like t_tmp including all);
+select * from pg_catalog.pg_indexes where tablename like 't_tmp%';
+drop table t_tmp;
+drop table t_tmp;

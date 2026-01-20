@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS inf_information;
+DROP TABLE IF EXISTS auct_sys_infogruppe;
+CREATE TABLE auct_sys_infogruppe (inf_id INT, inf_name TEXT);
+CREATE TABLE inf_information (inf_alias TEXT, infgrp_id INT, inf_data TEXT);
+INSERT INTO auct_sys_infogruppe (inf_id, inf_name) SELECT generate_series(1, 10000), 'group_' || generate_series(1, 10000);
+INSERT INTO inf_information (inf_alias, infgrp_id, inf_data) SELECT CASE WHEN (i % 1000) = 0 THEN 'asdfasdf' ELSE 'other_alias_' || i END, (i % 10000) + 1, 'data_' || i FROM generate_series(1, 100000) AS i;
+CREATE INDEX xak1inf_information ON inf_information (inf_alias);
+CREATE INDEX ON inf_information (infgrp_id);
+CREATE INDEX xpkauct_sys_infogruppe ON auct_sys_infogruppe (inf_id);
+EXPLAIN SELECT * FROM inf_information, auct_sys_infogruppe WHERE inf_alias = 'asdfasdf' AND infgrp_id = auct_sys_infogruppe.inf_id;
+ANALYZE inf_information;
+ANALYZE auct_sys_infogruppe;
+EXPLAIN SELECT * FROM inf_information, auct_sys_infogruppe WHERE inf_alias = 'asdfasdf' AND infgrp_id = auct_sys_infogruppe.inf_id;

@@ -1,0 +1,15 @@
+CREATE TABLE ir_translation (
+    id serial PRIMARY KEY,
+    src text,
+    lang text,
+    value text
+);
+
+INSERT INTO ir_translation (src, lang, value) VALUES
+    ('a', 'en', 'Hello'),
+    ('b', 'fr', 'Bonjour'),
+    ('a', 'es', 'Hola');
+
+CREATE INDEX ir_translation_src_hash_idx ON ir_translation USING HASH (src);
+
+SELECT * FROM ir_translation WHERE src = 'a';

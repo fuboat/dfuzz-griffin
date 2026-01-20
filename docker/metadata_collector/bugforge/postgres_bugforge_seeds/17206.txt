@@ -1,0 +1,11 @@
+CREATE FUNCTION _array_cat_anyarray_anyarray(anyarray, anyarray)
+RETURNS anyarray
+LANGUAGE internal IMMUTABLE PARALLEL SAFE
+AS 'array_cat';
+
+CREATE AGGREGATE array_accum (anyarray)
+(
+sfunc = _array_cat_anyarray_anyarray,
+stype = anyarray,
+initcond = '{}'
+);

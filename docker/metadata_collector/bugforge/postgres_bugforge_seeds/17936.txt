@@ -1,0 +1,39 @@
+DROP INDEX IF EXISTS t1_a_idx;
+DROP INDEX IF EXISTS t2_a_idx;
+DROP TABLE IF EXISTS t1;
+DROP TABLE IF EXISTS t2;
+DROP OPERATOR CLASS IF EXISTS my_bpchar_opc USING btree;
+DROP OPERATOR FAMILY IF EXISTS my_bpchar_ops USING btree;
+DROP FUNCTION IF EXISTS my_bpchar_cmp(bpchar, bpchar);
+
+CREATE OR REPLACE FUNCTION my_bpchar_cmp(bpchar, bpchar) RETURNS int4 AS $$
+    SELECT pg_catalog.bttextcmp($1::text, $2::text)
+$$ LANGUAGE SQL IMMUTABLE STRICT PARALLEL SAFE;
+
+CREATE OPERATOR FAMILY my_bpchar_ops USING btree;
+
+CREATE OPERATOR CLASS my_bpchar_opc FOR TYPE bpchar USING btree FAMILY my_bpchar_ops AS
+    OPERATOR 1 < (bpchar, bpchar),
+    OPERATOR 2 <= (bpchar, bpchar),
+    OPERATOR 3 = (bpchar, bpchar),
+    OPERATOR 4 >= (bpchar, bpchar),
+    OPERATOR 5 > (bpchar, bpchar),
+    FUNCTION 1 my_bpchar_cmp(bpchar, bpchar);
+
+CREATE TABLE t1( a bpchar(10), b varchar(10));
+CREATE TABLE t2( a bpchar(10), b bpchar(10));
+
+INSERT INTO t1 SELECT '1'::bpchar, '1';
+INSERT INTO t2 SELECT '1'::bpchar, '1' FROM generate_series(1,1000000)i;
+
+CREATE INDEX t1_a_idx ON t1(a my_bpchar_opc);
+CREATE INDEX t2_a_idx ON t2(a my_bpchar_opc);
+
+SET enable_hashjoin TO off;
+SET enable_mergejoin TO off;
+SET enable_seqscan TO off;
+SET enable_material TO off;
+SET enable_memoize TO off;
+
+EXPLAIN SELECT * FROM t1,t2 WHERE t1.a = t2.a;
+EXPLAIN ANALYZE SELECT * FROM t1,t2 WHERE t1.a = t2.a;

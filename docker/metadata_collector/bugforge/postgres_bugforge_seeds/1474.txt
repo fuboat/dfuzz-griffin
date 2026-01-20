@@ -1,0 +1,20 @@
+CREATE TABLE b_first (
+id integer NOT NULL PRIMARY KEY
+);
+CREATE TABLE a_second (
+id integer NOT NULL PRIMARY KEY,
+ref integer NOT NULL
+);
+ALTER TABLE a_second
+ADD CONSTRAINT the_link FOREIGN KEY (ref)
+REFERENCES b_first(id);
+COPY b_first (id) FROM stdin;
+1
+2
+3
+\.
+COPY a_second (id, ref) FROM stdin;
+1   1
+2   2
+3   3
+\.

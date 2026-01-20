@@ -1,0 +1,7 @@
+CREATE SCHEMA IF NOT EXISTS myschema;
+DROP FUNCTION IF EXISTS myschema.my_6_argument_function(character, character, character, character, character);
+CREATE FUNCTION myschema.my_6_argument_function(character, character, character, character, character) RETURNS character AS '/lib/x86_64-linux-gnu/libc.so.6', 'my_6_arg_function_impl' LANGUAGE C STRICT;
+SELECT myschema.my_6_argument_function('a', 'b', 'c', 'd', 'e');
+DROP FUNCTION IF EXISTS myschema.myfunction(character, character);
+CREATE FUNCTION myschema.myfunction(character, character) RETURNS character AS '/lib/x86_64-linux-gnu/libc.so.6', 'my_function_impl' LANGUAGE C STRICT;
+CREATE FUNCTION myschema.myfunction(character, character) RETURNS character AS '/lib/x86_64-linux-gnu/libc.so.6', 'my_function_impl' LANGUAGE C STRICT;

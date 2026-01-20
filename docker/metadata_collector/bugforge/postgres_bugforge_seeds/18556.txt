@@ -1,0 +1,62 @@
+CREATE SCHEMA IF NOT EXISTS some_schema;
+DROP TABLE IF EXISTS some_schema.source_table;
+CREATE TABLE some_schema.source_table (
+_id jsonb NOT NULL,
+operation_type text,
+full_document jsonb,
+ns_db text,
+ns_coll text,
+to_db text,
+to_coll text,
+document_key jsonb NOT NULL,
+update_description_updated_fields jsonb,
+update_description_removed_fields text[],
+cluster_time jsonb,
+txn_number bigint,
+lsid_id text,
+lsid_uid text,
+kafka_topic text NOT NULL,
+kafka_partition integer NOT NULL,
+kafka_offset bigint NOT NULL,
+kafka_timestamp timestamp with time zone NOT NULL,
+PRIMARY KEY (document_key)
+);
+CREATE UNIQUE INDEX source_table_kafka_offset_idx ON some_schema.source_table (kafka_offset DESC);
+INSERT INTO some_schema.source_table (
+_id, operation_type, full_document, ns_db, ns_coll, to_db, to_coll, document_key,
+update_description_updated_fields, update_description_removed_fields, cluster_time, txn_number,
+lsid_id, lsid_uid, kafka_topic, kafka_partition, kafka_offset, kafka_timestamp
+)
+SELECT
+('{"_id": "val' || g || '"}')::jsonb,
+'insert',
+('{"data": "some_data_' || g || '"}')::jsonb,
+'db', 'coll', 'to_db', 'to_coll',
+('{"_id": "val' || g || '"}')::jsonb,
+NULL, NULL, NULL, g,
+'lsid_id', 'lsid_uid', 'topic', 0, g, NOW() - (g || ' seconds')::interval
+FROM generate_series(1, 100000) AS g;
+INSERT INTO some_schema.source_table (
+_id, operation_type, full_document, ns_db, ns_coll, to_db, to_coll, document_key,
+update_description_updated_fields, update_description_removed_fields, cluster_time, txn_number,
+lsid_id, lsid_uid, kafka_topic, kafka_partition, kafka_offset, kafka_timestamp
+) VALUES
+(
+('{"_id": "xyz"}')::jsonb, 'insert', ('{"data": "xyz_data"}')::jsonb,
+'db', 'coll', 'to_db', 'to_coll', ('{"_id": "xyz"}')::jsonb,
+NULL, NULL, NULL, 100001, 'lsid_id', 'lsid_uid', 'topic', 0, 100001, NOW()
+),
+(
+('{"_id": "pdq"}')::jsonb, 'insert', ('{"data": "pdq_data"}')::jsonb,
+'db', 'coll', 'to_db', 'to_coll', ('{"_id": "pdq"}')::jsonb,
+NULL, NULL, NULL, 100002, 'lsid_id', 'lsid_uid', 'topic', 0, 100002, NOW()
+);
+SET parallel_tuple_cost = 0;
+SET max_parallel_workers_per_gather = 8;
+CREATE TEMP TABLE parallel_bonk AS (
+SELECT
+document_key,
+full_document
+FROM some_schema.source_table
+WHERE document_key IN ('{"_id": "xyz"}'::jsonb, '{"_id": "pdq"}'::jsonb)
+);

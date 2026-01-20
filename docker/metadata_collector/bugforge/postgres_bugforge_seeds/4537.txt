@@ -1,0 +1,15 @@
+CREATE SCHEMA agd AUTHORIZATION postgres;
+GRANT ALL ON SCHEMA agd TO postgres;
+CREATE ROLE agd_select;
+GRANT USAGE ON SCHEMA agd TO agd_select;
+CREATE ROLE r227602 LOGIN ENCRYPTED PASSWORD 'md5a4d27e81e0dc6b9828cf2dc84565fb59' NOSUPERUSER NOINHERIT NOCREATEDB NOCREATEROLE;
+GRANT agd_select TO r227602;
+CREATE SEQUENCE agd.clanalis_nr_analista_seq;
+CREATE TABLE agd.clanalis ( nr_analista numeric(10) NOT NULL DEFAULT nextval('agd.clanalis_nr_analista_seq'::regclass), funcionario integer NOT NULL, CONSTRAINT pk_clanalis PRIMARY KEY (nr_analista) ) WITH (OIDS=FALSE);
+ALTER TABLE agd.clanalis OWNER TO postgres;
+GRANT ALL ON TABLE agd.clanalis TO postgres;
+GRANT SELECT ON TABLE agd.clanalis TO agd_select;
+SET ROLE r227602;
+SET ROLE agd_select;
+SELECT * FROM agd.clanalis;
+RESET ROLE;

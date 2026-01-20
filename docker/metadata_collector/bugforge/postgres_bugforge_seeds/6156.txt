@@ -1,0 +1,5 @@
+CREATE OR REPLACE FUNCTION get_payment_details_by_receipt(p_mann_bill_no text, p_corp_id integer) RETURNS SETOF refcursor AS $BODY$ declare ref1 refcursor; begin open ref1 for select 1; return next ref1; return; end $BODY$ LANGUAGE 'plpgsql' VOLATILE;
+BEGIN;
+SELECT * FROM get_payment_details_by_receipt('123', 1);
+FETCH ALL FROM "<unnamed portal 1>";
+COMMIT;

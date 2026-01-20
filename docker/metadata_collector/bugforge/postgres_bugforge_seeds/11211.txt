@@ -1,0 +1,6 @@
+CREATE TABLE vorgangt (id serial, text text);
+INSERT INTO vorgangt (text) VALUES ('This text has #MATCH123 in it.');
+INSERT INTO vorgangt (text) VALUES ('No match here.');
+INSERT INTO vorgangt (text) VALUES ('Another text with #ANOTHERMATCH in it.');
+SELECT vorgangt.id, (regexp_matches(vorgangt.text, '#\w{5,26}', 's'))[1] AS sernr, regexp_replace(vorgangt.text, '\n', '', 'g') AS text_in_einer_zeile FROM vorgangt ORDER BY 1;
+SELECT vorgangt.id, (SELECT regexp_matches(vorgangt.text, '#\w{5,26}', 's'))[1] AS sernr, regexp_replace(vorgangt.text, '\n', '', 'g') AS text_in_einer_zeile FROM vorgangt ORDER BY 1;

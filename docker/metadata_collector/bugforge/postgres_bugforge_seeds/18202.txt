@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS public.reproduce_issue;
+CREATE TABLE public.reproduce_issue (id integer primary key);
+CREATE OR REPLACE FUNCTION public.func_reproduce_issue() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RETURN NEW; END; $$;
+CREATE CONSTRAINT TRIGGER cons_trigger_reproduce_issue AFTER INSERT ON public.reproduce_issue FOR EACH ROW EXECUTE PROCEDURE public.func_reproduce_issue();
+SELECT conname FROM pg_constraint WHERE conname = 'cons_trigger_reproduce_issue';
+ALTER TRIGGER cons_trigger_reproduce_issue ON public.reproduce_issue RENAME TO new_name_cons_trigger_reproduce_issue;
+SELECT conname FROM pg_constraint WHERE conname = 'new_name_cons_trigger_reproduce_issue';
+SELECT conname FROM pg_constraint WHERE conname = 'cons_trigger_reproduce_issue';

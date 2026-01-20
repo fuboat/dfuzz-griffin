@@ -1,0 +1,6 @@
+create table t_native_range (f1 bigint,f2 timestamp default now(), f3 text) partition by range ( f2 );
+create table t_native_range_201901 partition of t_native_range for values from ('2019-01-01') to ('2019-02-01');
+create table t_native_range_201902 partition of t_native_range for values from ('2019-02-01') to ('2019-03-01');
+create table t_native_range_201903 partition of t_native_range for values from ('2019-03-01') to ('2019-04-01');
+CREATE INDEX t_native_range_f1_idx ON t_native_range (f1);
+CREATE INDEX t_native_range_f3_idx ON t_native_range (f3);

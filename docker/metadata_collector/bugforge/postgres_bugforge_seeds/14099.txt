@@ -1,0 +1,16 @@
+CREATE OR REPLACE FUNCTION _test_seq() RETURNS integer AS
+$BODY$
+BEGIN
+BEGIN
+CREATE TEMP SEQUENCE tt_seq;
+EXCEPTION WHEN OTHERS THEN
+ALTER SEQUENCE tt_seq START 1;
+--PERFORM setval('tt_seq', 1);
+END;
+PERFORM nextval('tt_seq');
+PERFORM nextval('tt_seq');
+PERFORM nextval('tt_seq');
+RETURN currval('tt_seq');
+END;
+$BODY$ LANGUAGE plpgsql VOLATILE;
+SELECT * FROM _test_seq();

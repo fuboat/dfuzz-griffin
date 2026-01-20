@@ -1,0 +1,9 @@
+create table test (id serial,name text);
+insert into test (name) values ('name1');
+insert into test (name) values ('name2');
+insert into test (name) values ('name3');
+insert into test (name) values ('name4');
+select * from test;
+select * from test_id_seq;
+-- Simulate crash here: kill -9 the postgres process and restart the database
+select * from test_id_seq;

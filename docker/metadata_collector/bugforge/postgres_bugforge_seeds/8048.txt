@@ -1,0 +1,26 @@
+DROP TABLE IF EXISTS "User_Full_Text_Search";
+DROP TABLE IF EXISTS "User_Full_Text_Search_2";
+CREATE TABLE "User_Full_Text_Search" (
+"Email" varchar(50),
+"UserId" varchar(50),
+"Full_Text_Search" varchar(4096)
+) WITH (OIDS=FALSE);
+ALTER TABLE "User_Full_Text_Search" OWNER TO "postgres";
+CREATE INDEX IX_FullText ON "User_Full_Text_Search" USING gin(to_tsvector('italian', "Full_Text_Search"));
+CREATE TABLE "User_Full_Text_Search_2" (
+"Email" varchar(50),
+"UserId" varchar(50),
+"Full_Text_Search" varchar(4096),
+"tsv" TSVECTOR
+) WITH (OIDS=FALSE);
+ALTER TABLE "User_Full_Text_Search_2" OWNER TO "postgres";
+CREATE INDEX IX_FullText_2 ON "User_Full_Text_Search_2" USING gin("tsv");
+CREATE TRIGGER "tsvectorupdate" BEFORE INSERT OR UPDATE ON "User_Full_Text_Search_2"
+FOR EACH ROW
+EXECUTE PROCEDURE "tsvector_update_trigger"('tsv', 'pg_catalog.italian', 'Full_Text_Search');
+select "UserId","Email" from "User_Full_Text_Search"
+where to_tsvector('italian',"Full_Text_Search") @@ to_tsquery('italian', 'test|developer')
+GROUP BY "UserId","Email";
+select "UserId","Email" from "User_Full_Text_Search_2"
+where "tsv" @@ to_tsquery('italian', 'test|developer')
+GROUP BY "UserId","Email";

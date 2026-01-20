@@ -1,0 +1,6 @@
+CREATE TABLE stubs (id INTEGER, stub_id INTEGER, nodecount INTEGER, platform_id INTEGER, return_count INTEGER);
+CREATE TABLE logdata (email TEXT, stub_marks TEXT, os_type TEXT, cpu_type TEXT, version TEXT);
+CREATE TABLE id_lookup (id INTEGER, email TEXT);
+CREATE TABLE all_stubs (stub_id INTEGER, stub_marks TEXT);
+CREATE TABLE platform (platform_id INTEGER, os_type TEXT, cpu_type TEXT, version TEXT);
+EXPLAIN ANALYZE INSERT INTO stubs(id, stub_id, nodecount, platform_id, return_count) SELECT I.id, A.stub_id, LENGTH(L.email), P.platform_id, count(*) FROM logdata L, id_lookup I, all_stubs A, platform P WHERE lower(L.email) = lower(I.email) AND L.stub_marks = A.stub_marks AND L.os_type = P.os_type AND L.cpu_type = P.cpu_type AND L.version = P.version GROUP BY I.id, A.stub_id, LENGTH(L.email), P.platform_id;

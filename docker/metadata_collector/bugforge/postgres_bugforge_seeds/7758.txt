@@ -1,0 +1,16 @@
+CREATE FUNCTION text_natsort_gt(text, text) RETURNS boolean AS 'SELECT bttext_pattern_cmp($1,$2) > 0' LANGUAGE 'sql' IMMUTABLE STRICT COST 1;
+CREATE FUNCTION text_natsort_lt(text, text) RETURNS boolean AS 'SELECT bttext_pattern_cmp($1,$2) < 0' LANGUAGE 'sql' IMMUTABLE STRICT COST 1;
+CREATE OPERATOR #<#(
+PROCEDURE = text_natsort_lt,
+LEFTARG = text,
+RIGHTARG = text,
+COMMUTATOR = #>#,
+RESTRICT = scalarltsel,
+JOIN = scalarltjoinsel);
+CREATE OPERATOR #>#(
+PROCEDURE = text_natsort_gt,
+LEFTARG = text,
+RIGHTARG = text,
+COMMUTATOR = #<#,
+RESTRICT = scalargtsel,
+JOIN = scalargtjoinsel);

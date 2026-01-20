@@ -1,0 +1,16 @@
+create unlogged table datapoints (id bigint, tag text, day date, count bigint) partition by hash (id);
+create unlogged table aggregated_datapoints (like datapoints, primary key (id, tag, day)) partition by hash (id);
+do $do$ declare i smallint; begin for i in select generate_series(0, 15) loop execute $$ create unlogged table datapoints_$$ || i || $$ partition of datapoints for values with (modulus 16, remainder $$ || i || $$); create unlogged table aggregated_datapoints_$$ || i || $$ partition of aggregated_datapoints for values with (modulus 16, remainder $$ || i || $$); $$; end loop; end $do$;
+set work_mem = '128MB';
+set max_parallel_workers = 16;
+set max_parallel_workers_per_gather = 16;
+SET parallel_leader_participation = 'off';
+set enable_partitionwise_aggregate = 'on';
+begin;
+insert into datapoints select (random()*(16*10))::int, ((random()*(16*10))::int)::text, to_timestamp((random()*16)::int)::date, (random()*100)::int from generate_series(1, 10000 * 16);
+explain analyse select id, tag, day, sum(count) from datapoints group by id, tag, day;
+rollback;
+begin;
+insert into datapoints select (random()*(16*10))::int, ((random()*(16*10))::int)::text, to_timestamp((random()*16)::int)::date, (random()*100)::int from generate_series(1, 10000 * 16);
+explain analyse insert into aggregated_datapoints select id, tag, day, sum(count) from datapoints group by id, tag, day;
+rollback;

@@ -1,0 +1,4 @@
+drop table if exists testtable cascade;
+SELECT generate_series::int4 as id, null::int4 a, null::int4 b, null::int4 c, null::int4 d, null::int4 e, null::int4 f, null::int4 g, null::int4 h, null::int4 i, null::int4 j, null::int4 k, null::int4 l, null::int4 m, null::int4 n, null::int4 o, null::int4 p, null::int4 q, null::int4 r, null::int4 s, null::int4 t, null::int4 u, null::int4 v, null::int4 w, null::int4 x, null::int4 y, null::int4 z into testtable FROM generate_series(1,6000000,1);
+select count(id) FROM testtable t WHERE t.z IS NULL;
+select count(id) FROM testtable t WHERE t.a IS NULL;

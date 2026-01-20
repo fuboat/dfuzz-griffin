@@ -1,0 +1,9 @@
+CREATE DOMAIN test_domain AS TEXT CONSTRAINT some_check CHECK (TRUE);
+CREATE TYPE test_composite AS (num INT, word test_domain);
+CREATE TABLE test_table (val test_composite);
+
+DROP TABLE test_table;
+
+ALTER DOMAIN test_domain VALIDATE CONSTRAINT some_check;
+
+CREATE TABLE test_table (val test_composite);

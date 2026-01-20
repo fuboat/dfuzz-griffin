@@ -1,0 +1,4 @@
+CREATE TABLE public.test (fld1 varchar(25) NOT NULL, fld2 varchar(25), fld3 varchar(25), CONSTRAINT pk1 PRIMARY KEY (fld1));
+CREATE TABLE public.test2 (pk2 int8 NOT NULL, fk1 varchar(25), CONSTRAINT pk22 PRIMARY KEY (pk2), CONSTRAINT fk11 FOREIGN KEY (fk1) REFERENCES public.test (fld1) ON UPDATE RESTRICT ON DELETE RESTRICT);
+CREATE TABLE public.test3 (fld_1 varchar(25) NOT NULL, fld_2 varchar(25) NOT NULL, fld_3 int8 NOT NULL, CONSTRAINT pk3 PRIMARY KEY (fld_1), CONSTRAINT fk3_1 FOREIGN KEY (fld_2) REFERENCES public.test (fld1) ON UPDATE RESTRICT ON DELETE RESTRICT, CONSTRAINT fk3_2 FOREIGN KEY (fld_3) REFERENCES public.test2 (pk2) ON UPDATE RESTRICT ON DELETE RESTRICT);
+select * from information_schema.constraint_column_usage;

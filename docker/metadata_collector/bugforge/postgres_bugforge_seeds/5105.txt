@@ -1,0 +1,41 @@
+DROP FUNCTION IF EXISTS xyz_max();
+DROP FUNCTION IF EXISTS xyz_direct();
+DROP TABLE IF EXISTS lo_prod_req;
+CREATE TABLE lo_prod_req (tanum integer);
+CREATE OR REPLACE FUNCTION xyz_max() RETURNS void AS
+$BODY$
+DECLARE
+  x integer;
+BEGIN
+  SELECT max(tanum)
+  INTO STRICT x
+  FROM lo_prod_req
+  WHERE tanum = 1234567;
+  RAISE NOTICE 'Test 1 (MAX): Succeeded, x = %', x;
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    RAISE NOTICE 'Test 1 (MAX): NO_DATA_FOUND exception was caught (unexpected for MAX)';
+END;
+$BODY$
+LANGUAGE 'plpgsql';
+SELECT xyz_max();
+CREATE OR REPLACE FUNCTION xyz_direct() RETURNS void AS
+$BODY$
+DECLARE
+  x integer;
+BEGIN
+  SELECT tanum
+  INTO STRICT x
+  FROM lo_prod_req
+  WHERE tanum = 1234567 LIMIT 1;
+  RAISE NOTICE 'Test 2 (DIRECT): Succeeded, x = %', x;
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    RAISE NOTICE 'Test 2 (DIRECT): NO_DATA_FOUND exception was caught (expected)';
+END;
+$BODY$
+LANGUAGE 'plpgsql';
+SELECT xyz_direct();
+DROP FUNCTION IF EXISTS xyz_max();
+DROP FUNCTION IF EXISTS xyz_direct();
+DROP TABLE IF EXISTS lo_prod_req;

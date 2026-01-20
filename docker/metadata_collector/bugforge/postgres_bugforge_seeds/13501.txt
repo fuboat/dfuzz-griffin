@@ -1,0 +1,41 @@
+DROP SCHEMA IF EXISTS merge CASCADE;
+CREATE SCHEMA merge;
+
+CREATE TABLE merge.organization (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    school_id INTEGER
+);
+
+CREATE TABLE merge.account (
+    id SERIAL PRIMARY KEY,
+    account_name VARCHAR(100),
+    school_id INTEGER
+);
+
+CREATE TABLE merge.sd3_hierarchy (
+    id SERIAL PRIMARY KEY,
+    hierarchy_name VARCHAR(100),
+    school_id INTEGER
+);
+
+INSERT INTO merge.organization (name, school_id) VALUES
+('Org A', 1000056),
+('Org B', 1000057),
+('Org C', 1000058);
+
+INSERT INTO merge.account (account_name, school_id) VALUES
+('Acc X', 1000056),
+('Acc Y', 1000057),
+('Acc Z', NULL);
+
+INSERT INTO merge.sd3_hierarchy (hierarchy_name, school_id) VALUES
+('Hie P', 1000056),
+('Hie Q', 1000059),
+('Hie R', NULL);
+
+select * from merge.organization where school_id = 1000056;
+select * from merge.account where school_id = 1000056;
+select * from merge.sd3_hierarchy where school_id = 1000056;
+select * from merge.organization where school_id not in (select school_id from merge.account) or school_id not in (select school_id from merge.sd3_hierarchy);
+select * from merge.organization where school_id not in (select school_id from merge.account where school_id IS NOT NULL) or school_id not in (select school_id from merge.sd3_hierarchy where school_id IS NOT NULL);

@@ -1,0 +1,11 @@
+create table abc (a varchar(5),r int);
+insert into abc VALUES ('FV','1');
+insert into abc VALUES ('WZ','2');
+insert into abc VALUES ('RW','3');
+insert into abc VALUES ('PF','4');
+select * from abc;
+BEGIN;
+DECLARE aaa SCROLL CURSOR FOR SELECT DISTINCT ON (r) r,a FROM abc WHERE a!='';
+FETCH ALL FROM aaa;
+MOVE BACKWARD 26 IN aaa;
+FETCH ALL FROM aaa;

@@ -1,0 +1,11 @@
+create table R(a int);
+create table S(a int, b int);
+create table T(a int, b int);
+insert into R values (1);
+insert into R values (2);
+insert into S values (2,20);
+insert into S values (1,10);
+insert into T values (2,20);
+insert into T values (1,10);
+select a from R where exists (select b from S where S.a=R.a AND S.b in (select b from T where a=S.a));
+select a from R where exists (select b from S where S.a=R.a AND S.b in (select b from T where a=R.a));

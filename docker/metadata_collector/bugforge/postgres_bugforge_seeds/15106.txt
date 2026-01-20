@@ -1,0 +1,7 @@
+create or replace function debug() returns trigger as $$ declare begin raise notice '%', TG_NAME; return new; end; $$ language plpgsql;
+create table digoal (id int);
+create view v_digoal as select * from digoal;
+create trigger tg03 after insert on v_digoal for each statement execute procedure debug();
+insert into v_digoal values (2);
+create trigger tg04 instead of insert on v_digoal for each row EXECUTE PROCEDURE debug();
+insert into v_digoal values (2);

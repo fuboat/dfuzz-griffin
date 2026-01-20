@@ -1,0 +1,14 @@
+CREATE TABLE processor_callbacks (id serial PRIMARY KEY, payload json NOT NULL);
+INSERT INTO processor_callbacks (payload) SELECT json_build_object('params', 'word' || (random() * 10000)::int || ' another word') FROM generate_series(1, 1000);
+CREATE INDEX payload_index ON processor_callbacks USING GIN (to_tsvector('english'::regconfig, payload ->> 'params'));
+CREATE TABLE test AS SELECT payload FROM processor_callbacks ORDER BY id DESC LIMIT 100;
+CREATE INDEX test_gin ON test USING GIN (to_tsvector('english'::regconfig, payload ->> 'params'));
+ANALYZE test;
+SELECT reltuples FROM pg_class WHERE relname='test_gin';
+COMMIT;
+VACUUM FULL test;
+SELECT reltuples FROM pg_class WHERE relname='test_gin';
+ANALYZE test;
+SELECT reltuples FROM pg_class WHERE relname='test_gin';
+DROP TABLE test;
+DROP TABLE processor_callbacks;

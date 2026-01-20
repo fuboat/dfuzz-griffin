@@ -1,0 +1,12 @@
+CREATE DATABASE test_db;
+CREATE USER test_user;
+\c test_db test_user
+CREATE TABLE test (id integer primary key);
+CREATE TABLE test_fk (id integer primary key, testid integer, constraint fk1 foreign key (testid) references test(id));
+REVOKE UPDATE ON test FROM test_user ;
+INSERT INTO test VALUES (1);
+INSERT INTO test_fk VALUES (1,1);
+\c - postgres
+ALTER TABLE test OWNER TO postgres;
+\c - test_user
+INSERT INTO test_fk VALUES (1,1);

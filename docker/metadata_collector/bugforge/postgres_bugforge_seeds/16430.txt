@@ -1,0 +1,14 @@
+CREATE SEQUENCE resource_surrogate_id_uniquifier_sequence AS integer START WITH 0 INCREMENT BY 1 MINVALUE 0 MAXVALUE 79999 CYCLE CACHE 5;
+CREATE OR REPLACE FUNCTION upsert_resource() RETURNS integer AS $$
+DECLARE
+    _version integer;
+BEGIN
+    _version = nextval('resource_surrogate_id_uniquifier_sequence');
+    RETURN _version;
+END;
+$$ LANGUAGE plpgsql;
+SELECT upsert_resource();
+SELECT upsert_resource();
+ALTER SEQUENCE resource_surrogate_id_uniquifier_sequence CACHE 100000;
+SELECT upsert_resource();
+SELECT upsert_resource();

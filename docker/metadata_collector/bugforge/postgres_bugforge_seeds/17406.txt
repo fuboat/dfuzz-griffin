@@ -1,0 +1,24 @@
+CREATE EXTENSION IF NOT EXISTS ltree;
+
+CREATE TABLE v3_region (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    map_center_y NUMERIC,
+    map_center_x NUMERIC,
+    ltree_path ltree NOT NULL
+);
+
+INSERT INTO v3_region (name, map_center_y, map_center_x, ltree_path) VALUES
+('Region A', 10.0, 20.0, 'A'),
+('Region B', 11.0, 21.0, 'A.B'),
+('Region C', 12.0, 22.0, 'A.C'),
+('Region D', 13.0, 23.0, 'A.B.D'),
+('Region E', 14.0, 24.0, 'E'),
+('Region F', 15.0, 25.0, 'E.F');
+
+CREATE INDEX v3_region_ltree_path_idx ON v3_region USING GIST (ltree_path);
+
+SELECT r.id, r.name, r.map_center_y, r.map_center_x,
+COALESCE ((SELECT string_agg(id::TEXT, ',') FROM v3_region AS r2
+WHERE r2.id != r.id AND r2.ltree_path <@ r.ltree_path), '') AS children
+FROM v3_region AS r;

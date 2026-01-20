@@ -1,0 +1,9 @@
+SELECT E'\xEF\x98\xB6' = E'\xEF\x98\xB8';
+SELECT E'\xEF\x98\xB6' = E'\xEF\x98\xB7';
+SELECT E'\xEF\x98\xB6' = E'\xEF\x98\xB9';
+SELECT E'\xEF\x98\xB7' = E'\xEF\x98\xB8';
+SELECT E'\xEF\x98\xB7' = E'\xEF\x98\xB9';
+SELECT E'\xEF\x98\xB8' = E'\xEF\x98\xB9';
+CREATE TABLE mytable (word VARCHAR PRIMARY KEY);
+INSERT INTO mytable (word) VALUES (E'n\xEF\x98\xB7q');
+INSERT INTO mytable (word) VALUES (E'n\xEF\x98\xB9q');

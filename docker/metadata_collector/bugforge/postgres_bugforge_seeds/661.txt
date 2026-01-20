@@ -1,0 +1,7 @@
+CREATE TABLE my_data (id INT);
+INSERT INTO my_data VALUES (1);
+CREATE VIEW "AlbumList" AS SELECT id FROM my_data;
+DELETE FROM pg_class WHERE relname = 'AlbumList';
+SELECT * FROM "AlbumList";
+CREATE VIEW "Foo" AS SELECT 1;
+CREATE VIEW Foo AS SELECT 2;

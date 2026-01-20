@@ -1,0 +1,14 @@
+CREATE ROLE dbowner LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE;
+CREATE ROLE db_group NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE;
+CREATE ROLE appuser LOGIN ENCRYPTED PASSWORD 'mdblahblahblah' NOSUPERUSER NOINHERIT NOCREATEDB NOCREATEROLE;
+GRANT db_group TO appuser;
+CREATE TABLE foo (id serial NOT NULL, data1 varchar(32), CONSTRAINT foo_pkey PRIMARY KEY (id)) WITHOUT OIDS;
+ALTER TABLE foo OWNER TO dbowner;
+GRANT ALL ON TABLE foo TO dbowner;
+GRANT SELECT, UPDATE, INSERT, DELETE ON TABLE foo TO db_group;
+GRANT SELECT, UPDATE ON foo_id_seq TO db_group;
+INSERT into foo (data1) values ('some stuff');
+GRANT SELECT, INSERT, UPDATE ON foo TO appuser;
+INSERT into foo (data1) values ('some stuff');
+GRANT SELECT, UPDATE ON foo_id_seq TO appuser;
+INSERT into foo (data1) values ('some stuff');

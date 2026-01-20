@@ -1,0 +1,7 @@
+CREATE TABLE history (num int, data text);
+INSERT INTO history VALUES (1, 'Data line 1');
+INSERT INTO history VALUES (2, 'Data line 2');
+INSERT INTO history VALUES (3, 'Data line 3');
+COPY (SELECT * FROM history) TO STDOUT;
+COPY (SELECT * FROM history) TO '/tmp/foo.txt';
+COPY (SELECT * FROM history WHERE num=2) TO '/tmp/foo_filtered.txt';

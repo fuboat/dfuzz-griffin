@@ -1,0 +1,7 @@
+CREATE TABLE t(i int, j int);
+CREATE INDEX idx on t((i + 0));
+SELECT * FROM t,
+(SELECT i + 0 AS i FROM
+(SELECT i FROM t UNION ALL SELECT i + 1 FROM t) AS t1
+) AS t2
+WHERE t2.i = t.j;

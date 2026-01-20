@@ -1,0 +1,7 @@
+CREATE ROLE replication_test_user WITH LOGIN REPLICATION;
+GRANT EXECUTE ON FUNCTION pg_replication_origin_create(text) TO replication_test_user;
+SET ROLE replication_test_user;
+SELECT pg_replication_origin_create('test');
+RESET ROLE;
+REVOKE EXECUTE ON FUNCTION pg_replication_origin_create(text) FROM replication_test_user;
+DROP ROLE replication_test_user;

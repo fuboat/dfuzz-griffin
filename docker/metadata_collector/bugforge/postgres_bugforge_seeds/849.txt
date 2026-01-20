@@ -1,0 +1,4 @@
+CREATE TABLE oplaty_bif_nad_yyyymmdd (nadawca text, count int, kwota numeric, data text);
+CREATE VIEW "smnad_200212" (nadawca, licznik, kwota) AS (SELECT o.nadawca, sum(o.count), (sum(o.kwota))::numeric(15,2) FROM oplaty_bif_nad_yyyymmdd o WHERE (text(o.data) ~~ '2002-12-%'::text) GROUP BY o.nadawca) UNION (SELECT 'Razem:' AS nadawca, sum(o.count), (sum(o.kwota))::numeric(15,2) FROM oplaty_bif_nad_yyyymmdd o WHERE (text(o.data) ~~ '2002-12-%'::text));
+DROP VIEW "smnad_200212";
+CREATE VIEW "smnad_200212" as ((SELECT o.nadawca, sum(o.count) AS count_sum, (sum(o.kwota))::numeric(15,2) AS kwota_sum FROM oplaty_bif_nad_yyyymmdd o WHERE (text(o.data) ~~ '2002-12-%'::text) GROUP BY o.nadawca) UNION (SELECT 'Razem:' AS nadawca, sum(o.count) AS count_sum, (sum(o.kwota))::numeric(15,2) AS kwota_sum FROM oplaty_bif_nad_yyyymmdd o WHERE (text(o.data) ~~ '2002-12-%'::text)));

@@ -1,0 +1,8 @@
+create table test (t text, ts_vec tsvector);
+insert into test (t) values ('apple'), ('banana'), ('cherry');
+update test set ts_vec = to_tsvector('english', t);
+create index on test using gin(ts_vec);
+analyze test;
+set enable_seqscan = off;
+set gin_fuzzy_search_limit = 1000;
+select t from test where ts_vec @@ to_tsquery('english', 'apple');

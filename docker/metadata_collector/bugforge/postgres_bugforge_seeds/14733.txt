@@ -1,0 +1,7 @@
+CREATE SCHEMA test;
+CREATE TABLE test.e_customer (id SERIAL PRIMARY KEY, name VARCHAR NOT NULL);
+INSERT INTO test.e_customer (name) VALUES ('John'), ('Jane');
+CREATE TABLE test.e_order (id SERIAL PRIMARY KEY, e_customer_id INTEGER REFERENCES test.e_customer (id), amount NUMERIC NOT NULL);
+INSERT INTO test.e_order (e_customer_id, amount) VALUES (1, 1000);
+INSERT INTO test.e_order (amount) VALUES (2000);
+SELECT o.id, c.name, o.amount FROM test.e_order o, test.e_customer c WHERE o.e_customer_id = c.id OR o.e_customer_id IS NULL ORDER BY o.id ASC;

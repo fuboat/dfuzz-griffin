@@ -1,0 +1,6 @@
+CREATE TABLE my_table (
+id SERIAL PRIMARY KEY,
+oidvector_col oidvector
+);
+INSERT INTO my_table (oidvector_col) VALUES ('12345 67890 54321');
+SELECT unnest(ARRAY(SELECT oidvector_col)) from my_table;

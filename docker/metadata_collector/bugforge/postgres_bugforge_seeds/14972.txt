@@ -1,0 +1,73 @@
+CREATE SCHEMA IF NOT EXISTS test_agg;
+CREATE TABLE test_agg.some_agg (id bigserial PRIMARY KEY, key_a integer NOT NULL, key_b integer NOT NULL, value integer NOT NULL, UNIQUE (key_a, key_b));
+CREATE OR REPLACE FUNCTION test_agg.append_agg(request jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE
+    input_count integer;
+    updated_count integer := 0;
+    inserted_count integer;
+    joined_count integer;
+    joined_count_data jsonb;
+    joined_data text;
+    input_data text;
+    agg_data text;
+BEGIN
+    -- convert the input data (json -> table)
+    CREATE TEMP TABLE _tt_input AS
+    SELECT (i->>'a')::integer AS a, (i->>'b')::integer AS b, (i->>'x')::integer AS x
+    FROM jsonb_array_elements(request) AS i;
+    ALTER TABLE _tt_input ADD PRIMARY KEY (a, b);
+    SELECT count(*) INTO input_count FROM _tt_input;
+
+    <<append_loop>>
+    LOOP
+        -- update existed agg rows
+        WITH joined AS (
+            SELECT agg.id, src.*
+            FROM test_agg.some_agg AS agg
+            JOIN _tt_input AS src ON (agg.key_a = src.a) AND (agg.key_b = src.b)
+            ORDER BY agg.key_a, agg.key_b
+            FOR UPDATE
+        ), updated AS (
+            UPDATE test_agg.some_agg AS agg
+            SET value = agg.value + src.x
+            FROM joined AS src
+            WHERE (agg.key_a = src.a) AND (agg.key_b = src.b)
+        ), cleaned AS (
+            DELETE FROM _tt_input
+            WHERE (a, b) IN (SELECT x.a, x.b FROM joined AS x)
+        )
+        SELECT (SELECT jsonb_build_object('count', foo.c, 'data', foo.d) FROM (SELECT count(*), jsonb_agg((x.*)::text) FROM joined AS x) AS foo(c, d)),
+               (SELECT jsonb_agg(row(x.*)::text) FROM joined AS x)::text,
+               (SELECT jsonb_agg(row(x.*)::text) FROM _tt_input AS x)::text,
+               (SELECT jsonb_agg(row(x.*)::text) FROM test_agg.some_agg AS x)::text
+        INTO joined_count_data, joined_data, input_data, agg_data;
+
+        -- end WITH
+        joined_count := (joined_count_data->>'count')::integer;
+        updated_count := updated_count + joined_count;
+
+        IF (joined_count > input_count) THEN
+            RAISE NOTICE E'\n *** joined data (first time):\n%', joined_count_data->>'data';
+            RAISE NOTICE E'\n *** joined data (next time):\n%', joined_data;
+            RAISE NOTICE E'\n *** input data:\n%', input_data;
+            RAISE NOTICE E'\n *** overall agg data:\n%', agg_data;
+            SELECT pg_sleep(10);
+        END IF;
+
+        -- try to insert new ones
+        BEGIN
+            INSERT INTO test_agg.some_agg(key_a, key_b, value)
+            SELECT a, b, x FROM _tt_input;
+            GET DIAGNOSTICS inserted_count := ROW_COUNT;
+            EXIT append_loop;
+        EXCEPTION
+            WHEN unique_violation THEN
+                NULL;
+        END;
+    END LOOP append_loop;
+
+    DROP TABLE _tt_input;
+    RETURN jsonb_build_object('i', inserted_count, 'u', updated_count);
+END $$;
+
+SELECT test_agg.append_agg(to_jsonb(ARRAY(SELECT jsonb_build_object('a', x.i / 3, 'b', x.i % 3, 'x', x.i) FROM generate_series(1, 10) AS x(i))));

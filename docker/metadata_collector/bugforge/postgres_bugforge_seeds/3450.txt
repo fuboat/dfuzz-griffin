@@ -1,0 +1,10 @@
+CREATE TABLE test1 ( id SERIAL, name TEXT, PRIMARY KEY(id));
+INSERT INTO test1(name) VALUES('Marc');
+INSERT INTO test1(name) VALUES('Chris');
+INSERT INTO test1(name) VALUES('Bob');
+INSERT INTO test1(name) VALUES('Robert');
+INSERT INTO test1(name) VALUES('Sally');
+INSERT INTO test1(name) VALUES('Paul');
+CREATE OR REPLACE FUNCTION get_name_id(text) RETURNS INTEGER AS $$ DECLARE search_name ALIAS FOR $1; return_id RECORD; tbl_oid RECORD; BEGIN CREATE TEMPORARY TABLE t_name AS SELECT id, name FROM test1 WHERE name = search_name; SELECT INTO tbl_oid OID FROM pg_class WHERE relname = 't_name'; CREATE TEMPORARY TABLE t_id AS SELECT id FROM t_name; SELECT INTO return_id id FROM t_id; DROP TABLE t_id; DROP TABLE t_name; RETURN return_id.id; END; $$ LANGUAGE plpgsql;
+SELECT get_name_id('Marc');
+SELECT get_name_id('Marc');

@@ -1,0 +1,9 @@
+CREATE TABLE testing (value int);
+\dp testing
+SELECT relacl FROM pg_class WHERE relname = 'testing';
+REVOKE ALL ON TABLE testing FROM current_user;
+SELECT relacl FROM pg_class WHERE relname = 'testing';
+\dp testing
+TABLE testing;
+SELECT array_to_string(c.relacl, E'\n') FROM pg_class c WHERE c.relname = 'testing';
+DROP TABLE testing;

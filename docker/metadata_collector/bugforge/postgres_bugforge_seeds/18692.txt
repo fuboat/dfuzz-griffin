@@ -1,0 +1,4 @@
+create extension if not exists pg_trgm;
+create table contains_trgm (trgm_column varchar(200));
+create index gist_index on contains_trgm using gist (trgm_column public.gist_trgm_ops (siglen=32));
+alter table contains_trgm alter column trgm_column type varchar(768);

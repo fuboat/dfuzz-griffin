@@ -1,0 +1,2 @@
+SELECT version();
+WITH test_cte AS (SELECT 5000000000.25 AS very_big_number, 50000000.86 AS big_number, 50000.59 AS some_number, 500.56 AS small_number) SELECT very_big_number::bigint AS very_big_integer, big_number::integer AS big_integer, some_number::integer AS some_integer, small_number::integer AS small_integer FROM test_cte;

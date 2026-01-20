@@ -1,0 +1,12 @@
+DROP MATERIALIZED VIEW IF EXISTS view_test;
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (id int, name text);
+INSERT INTO test (id, name) VALUES (1, 'steve');
+INSERT INTO test (id, name) VALUES (2, 'adam');
+INSERT INTO test (id, name) VALUES (3, 'jim');
+INSERT INTO test (id, name) VALUES (4, 'steve');
+INSERT INTO test (id, name) VALUES (5, 'adam');
+INSERT INTO test (id, name) VALUES (6, 'sean');
+CREATE MATERIALIZED VIEW view_test AS (SELECT * FROM test ORDER BY name);
+SELECT distinct name FROM view_test;
+SELECT distinct name FROM view_test ORDER BY name;

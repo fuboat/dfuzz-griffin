@@ -1,0 +1,23 @@
+DROP TABLE IF EXISTS lineitem;
+
+CREATE TABLE lineitem (
+    l_shipmode VARCHAR(25),
+    l_shipinstruct VARCHAR(25)
+);
+
+INSERT INTO lineitem (l_shipmode, l_shipinstruct) VALUES
+('MAIL', 'COLLECT COD              '),
+('TRUCK', 'DELIVER FAST'),
+('MAIL', 'DELIVER FAST'),
+(NULL, 'DELIVER FAST'),
+('TRUCK', NULL),
+(NULL, NULL),
+('AIR', 'DELIVER FAST'),
+('AIR', 'COLLECT COD              '),
+('SHIP', 'DELIVER FAST'),
+('SHIP', 'COLLECT COD              '),
+('RAIL', 'DELIVER FAST'),
+('RAIL', 'COLLECT COD              ');
+
+SELECT DISTINCT d0.lineitem_l_shipmode FROM (SELECT lineitem.l_shipmode AS lineitem_l_shipmode FROM lineitem WHERE lineitem.l_shipinstruct IS DISTINCT FROM 'COLLECT COD              ') AS d0 WHERE d0.lineitem_l_shipmode IS DISTINCT FROM 'MAIL';
+SELECT d0.lineitem_l_shipmode FROM (SELECT lineitem.l_shipmode AS lineitem_l_shipmode FROM lineitem WHERE lineitem.l_shipinstruct IS DISTINCT FROM 'COLLECT COD              ') AS d0 WHERE d0.lineitem_l_shipmode IS DISTINCT FROM 'MAIL' GROUP BY d0.lineitem_l_shipmode;

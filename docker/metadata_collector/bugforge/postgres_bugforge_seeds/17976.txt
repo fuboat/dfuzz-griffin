@@ -1,0 +1,8 @@
+create table t0 (c2 text);
+create table t1 (pkey int4, c4 int4, c5 text, c6 int4, c8 float8, c9 int4);
+create table t2 (c10 text, c12 timestamp);
+CREATE VIEW t3 AS SELECT '1' AS c_0 FROM (( SELECT ref_0.c2 AS c_0 FROM t0 ref_0 GROUP BY ref_0.c2) subq_0 FULL JOIN t2 ref_1 ON ((subq_0.c_0 = ref_1.c10))) WHERE (ref_1.c12 > ref_1.c12);
+CREATE VIEW t4 AS SELECT ref_1.c9 AS c_2, ref_1.c8 AS c_3, ref_1.c4 AS c_4, 1 AS c_6, ref_1.c6 AS c_9 FROM (t3 ref_0 RIGHT JOIN t1 ref_1 ON ((ref_0.c_0 = ref_1.c5)));
+insert into t1 values (11000, 0, null::text, 0, 0.0, 15);
+select count(*) as c_6 from (t1 as ref_15 left outer join t4 as ref_16 on (ref_15.pkey = ref_16.c_2)) where (case when (((ref_16.c_9 >= ref_16.c_4) or (not (ref_16.c_9 >= ref_16.c_4))) or ((ref_16.c_9 >= ref_16.c_4) is null)) then ref_16.c_3 else ref_16.c_3 end ) = pg_catalog.dcbrt(case when (((ref_15.c5 like '7%z') and (not (ref_15.c5 like '7%z'))) and ((ref_15.c5 like '7%z') is not null)) then ref_16.c_6 else ref_15.c8 end);
+select count(*) as c_6 from (t1 as ref_15 left outer join t4 as ref_16 on (ref_15.pkey = ref_16.c_2)) where (case when true then ref_16.c_3 else ref_16.c_3 end ) = pg_catalog.dcbrt(case when (((ref_15.c5 like '7%z') and (not (ref_15.c5 like '7%z'))) and ((ref_15.c5 like '7%z') is not null)) then ref_16.c_6 else ref_15.c8 end);

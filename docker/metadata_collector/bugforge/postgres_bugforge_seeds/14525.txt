@@ -1,0 +1,5 @@
+CREATE TYPE my_composite_type AS (col1 int, col2 text);
+CREATE FUNCTION f() RETURNS my_composite_type AS $$ SELECT (1, 'test')::my_composite_type; $$ LANGUAGE SQL;
+SELECT (f).* FROM f() AS f;
+SELECT f();
+SELECT (f).* FROM (SELECT f() AS f) a;

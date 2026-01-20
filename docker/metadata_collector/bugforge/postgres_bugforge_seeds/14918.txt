@@ -1,0 +1,37 @@
+CREATE SEQUENCE search_results_id_seq;
+CREATE TABLE public.search_results (
+    id integer NOT NULL DEFAULT nextval('search_results_id_seq'::regclass),
+    practice_id integer,
+    speciality_id integer,
+    profile_id integer NOT NULL,
+    agenda_ids character varying(255)[],
+    name character varying(255),
+    latitude double precision,
+    longitude double precision,
+    created_at timestamp without time zone,
+    updated_at timestamp without time zone,
+    searchable boolean NOT NULL DEFAULT false,
+    rank integer NOT NULL DEFAULT 0,
+    zipcode character varying(255),
+    country character varying(2),
+    visit_motive_label_ids integer[] NOT NULL DEFAULT '{}'::integer[],
+    external_availabilities_service boolean NOT NULL DEFAULT false,
+    profile_practice_detail_id integer,
+    visit_motive_ids integer[] DEFAULT '{}'::integer[],
+    name_search_only boolean NOT NULL DEFAULT false,
+    top_specialities character varying[] NOT NULL DEFAULT '{}'::character varying[]
+);
+ALTER TABLE ONLY public.search_results ADD CONSTRAINT search_results_pkey PRIMARY KEY (id);
+CREATE INDEX index_search_results_on_practice_id ON public.search_results USING btree (practice_id);
+CREATE INDEX index_search_results_on_profile_id ON public.search_results USING btree (profile_id);
+CREATE INDEX index_search_results_on_profile_practice_detail_id ON public.search_results USING btree (profile_practice_detail_id);
+CREATE INDEX index_search_results_on_speciality_id ON public.search_results USING btree (speciality_id);
+CREATE INDEX tsvector_on_search_results ON public.search_results USING gin (to_tsvector('english'::regconfig, COALESCE(name, ''::character varying)::text));
+INSERT INTO public.search_results (profile_id, searchable, rank) VALUES (1, true, 0);
+INSERT INTO public.search_results (profile_id, searchable, rank) VALUES (2, true, 0);
+BEGIN;
+DELETE FROM public.search_results;
+INSERT INTO public.search_results (profile_id, searchable, rank) VALUES (3, true, 0);
+INSERT INTO public.search_results (profile_id, searchable, rank) VALUES (4, true, 0);
+COMMIT;
+SELECT search_results.* FROM public.search_results WHERE search_results.profile_id = 3 ORDER BY array_length(agenda_ids, 1) desc nulls last, practice_id;

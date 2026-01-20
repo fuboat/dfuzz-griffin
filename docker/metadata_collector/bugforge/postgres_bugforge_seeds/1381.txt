@@ -1,0 +1,6 @@
+CREATE EXTENSION IF NOT EXISTS plperl;
+create table tbl ( id integer primary key, n integer );
+create function trg() returns trigger as $$ undef $_TD->{new}{n}; return 'MODIFY'; $$ language 'plperl';
+create trigger trg before insert on tbl for each row execute procedure trg();
+insert into tbl values (1, null);
+insert into tbl values (2, 0);

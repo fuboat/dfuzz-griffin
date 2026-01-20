@@ -1,0 +1,12 @@
+create table my_table1 (co_1 integer, co_2 character varying(20));
+create table my_table2 (co_1 char, co_2 double precision);
+create type my_type as (rc_tb1 my_table1, rc_tb2 my_table2);
+create or replace function fc_test(inout p_my_type my_type) as $$
+begin
+    p_my_type := ROW(
+        ROW(1, 'Teeeeeeeeeest')::my_table1,
+        ROW('T', 10.56)::my_table2
+    );
+end;
+$$ language plpgsql;
+select fc_test(null);

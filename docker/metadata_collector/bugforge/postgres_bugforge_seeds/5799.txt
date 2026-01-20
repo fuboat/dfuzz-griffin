@@ -1,0 +1,2 @@
+CREATE OR REPLACE FUNCTION ST_RelateMatch(text, text) RETURNS bool AS '$libdir/postgis-2.0', 'ST_RelateMatch' LANGUAGE 'C' IMMUTABLE STRICT COST 100;
+SELECT a, b, ST_RelateMatch(a,b) FROM ( SELECT '101202FFF' as a, 'TTTTTTFFF' as b) as f;

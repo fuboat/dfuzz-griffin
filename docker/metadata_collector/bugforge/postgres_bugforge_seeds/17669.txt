@@ -1,0 +1,13 @@
+create table t (a int, b text);
+alter table t alter column b set storage external;
+insert into t values (1, repeat('a',3000));
+create function f() returns text as $$
+declare
+s text;
+begin
+select b into s from t where a = 1;
+truncate t;
+return s;
+end;
+$$ language plpgsql;
+select f();

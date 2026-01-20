@@ -1,0 +1,5 @@
+drop table if exists test;
+CREATE TABLE test (id serial NOT NULL, lastname character varying(255) NOT NULL, firstname character varying(255), middlename character varying(255), birthdate date, listid integer, CONSTRAINT test_pkey PRIMARY KEY (id)) WITH (OIDS=FALSE);
+insert into test select a, a::character varying, a::character varying, a::character varying, now()::date + a, a from generate_series(1,10000) t(a);
+CREATE OR REPLACE FUNCTION create_test_child() RETURNS void AS $$ DROP TABLE IF EXISTS test_child; CREATE TABLE test_child AS SELECT test.* FROM test as test; $$ LANGUAGE sql VOLATILE;
+select create_test_child();

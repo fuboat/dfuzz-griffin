@@ -1,0 +1,25 @@
+select version();
+CREATE TABLE table1 (id int, chm_season int);
+CREATE TABLE table2 (id int, cs_season int, id_cs serial);
+create table q_tbl_archiv as
+with
+qseason as (
+select table_name,column_name, ordinal_position
+,replace(column_name,'_season','') as col_qualifier
+from information_schema.columns
+where
+column_name like '%_season'
+and ordinal_position < 10
+and table_name in (
+'table1'
+,'table2'
+)
+order by table_name
+)
+select qs.*,c.column_name as id_column, c.column_default as id_default
+from
+qseason qs
+left join information_schema.columns c on c.table_name=qs.table_name and
+c.column_name like 'id_%'
+;
+select * from q_tbl_archiv;

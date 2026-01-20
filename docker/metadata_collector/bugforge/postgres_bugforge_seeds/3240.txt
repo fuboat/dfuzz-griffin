@@ -1,0 +1,12 @@
+DROP SEQUENCE IF EXISTS seq;
+CREATE SEQUENCE seq START WITH 10;
+SELECT nextval('seq');
+SELECT currval('seq');
+SELECT currval('seq'), nextval('seq');
+SELECT currval('seq');
+SELECT nextval('seq'), currval('seq');
+DROP TABLE IF EXISTS foo;
+CREATE TABLE foo (c1 integer, c2 integer);
+INSERT INTO foo VALUES (1, 1);
+UPDATE foo SET c1=c1+1, c2=c1;
+SELECT c1, c2 FROM foo;

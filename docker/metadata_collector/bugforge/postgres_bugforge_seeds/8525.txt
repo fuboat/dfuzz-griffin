@@ -1,0 +1,28 @@
+CREATE EXTENSION IF NOT EXISTS ltree;
+
+DROP TABLE IF EXISTS locations;
+CREATE TABLE locations (
+    id SERIAL PRIMARY KEY,
+    ancestry TEXT
+);
+
+INSERT INTO locations (ancestry) VALUES
+('71/A/B'),
+('71/C'),
+('X/Y'),
+('71'),
+('71/D/E/F'),
+(''),
+('71/G'),
+('other/path/1'),
+('another/branch');
+
+INSERT INTO locations (ancestry)
+SELECT '71/' || generate_series(1, 500)::text || '/' || md5(random()::text)
+UNION ALL
+SELECT 'non_matching/' || generate_series(1, 500)::text || '/' || md5(random()::text);
+
+ANALYZE locations;
+
+explain (analyze) select * from locations where text2ltree(coalesce(replace(ancestry, '/', '.'), '')) || id::text <@ '71';
+explain (analyze) select * from locations where text2ltree(coalesce(replace(ancestry, '/', '.'), '')) || id::text <@ array['71']::ltree[];

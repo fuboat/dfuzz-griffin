@@ -1,0 +1,10 @@
+CREATE EXTENSION IF NOT EXISTS plpythonu;
+CREATE TABLE table1 (int_field INT);
+INSERT INTO table1 (int_field) VALUES (1);
+CREATE OR REPLACE FUNCTION public.test() RETURNS int4 AS $BODY$
+from os import chdir
+chdir('/tmp')
+test=plpy.execute('SELECT int_field FROM table1;')[0]['int_field']
+return test
+$BODY$ LANGUAGE 'plpythonu' VOLATILE;
+SELECT test();

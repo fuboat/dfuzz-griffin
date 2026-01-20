@@ -1,0 +1,10 @@
+CREATE COLLATION coll (provider = icu, deterministic = false, locale = '@colStrength=secondary');
+CREATE TABLE test (a integer, b text COLLATE coll) PARTITION BY HASH (b);
+CREATE TABLE test_0 (a integer, b text COLLATE coll);
+CREATE TABLE test_1 (a integer, b text COLLATE coll);
+ALTER TABLE ONLY test ATTACH PARTITION test_0 FOR VALUES WITH (modulus 2, remainder 0);
+ALTER TABLE ONLY test ATTACH PARTITION test_1 FOR VALUES WITH (modulus 2, remainder 1);
+INSERT INTO test VALUES (1, 'def');
+SELECT tableoid::regclass::text as part, hashtext(b) as hash, * FROM test;
+EXPLAIN SELECT * FROM test WHERE b='def';
+SELECT * FROM test WHERE b='def';

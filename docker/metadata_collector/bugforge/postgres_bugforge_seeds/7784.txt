@@ -1,0 +1,50 @@
+CREATE SCHEMA IF NOT EXISTS financiero;
+CREATE SCHEMA IF NOT EXISTS general;
+CREATE SCHEMA IF NOT EXISTS inventarios;
+CREATE TABLE general.mesa (nrocuenta INT);
+CREATE TABLE financiero.cargos (valoru REAL,idmesa INT,cedula character varying(20),idproducto INT,cant INT,nrocuenta INT,valor_iva INT,iva REAL);
+CREATE TABLE inventarios.productos(
+  idproducto integer NOT NULL,
+  nombre character varying(200),
+  valor integer,
+  iva real DEFAULT 1.16,
+  CONSTRAINT pk_producto PRIMARY KEY (idproducto)
+) WITH (OIDS=FALSE);
+-- ALTER TABLE inventarios.productos OWNER TO dba; -- Removed: Role 'dba' does not exist.
+INSERT INTO inventarios.productos (idproducto, nombre, valor, iva) VALUES (1, 'Test Product', 100, 1.16);
+CREATE OR REPLACE FUNCTION financiero.marchar(pidproducto int,pcant int,pnrocuenta int,pcedula character varying(20)) RETURNS character varying(100) AS $$
+DECLARE
+valores inventarios.productos%ROWTYPE;
+mesa general.mesa%ROWTYPE;
+nromesa int;
+valorTOTAL real;
+valorIVA integer;
+salida character varying(100);
+BEGIN
+/*
+Busca dentro de la tabla de numero de cuenta la asociacion con la mesa
+si no la encuentra pone 0
+*/
+SELECT * INTO mesa FROM general.mesa WHERE nrocuenta = pnrocuenta;
+IF (mesa.nrocuenta IS NULL) THEN
+nromesa := 0;
+ELSE
+nromesa := mesa.nrocuenta;
+END IF;
+/* consulta el valor del producto */
+SELECT INTO valores * FROM inventarios.productos  WHERE
+idproducto=pidproducto;
+RAISE NOTICE 'valores.iva (%)', valores.iva; -- Fixed: Removed BOM (U+FEFF) character before 'valores.iva'
+valorTOTAL := valores.valor * valores.iva * pcant;
+salida := cast(valores.idproducto  as character varying(5))|| '|' ||
+valores.nombre || '|' || CAST(valores.valor AS character varying(10)) || '|'
+|| CAST(pcant  AS character varying(10)) ;
+/*crea el cargo*/
+INSERT INTO
+financiero.cargos(valoru,idmesa,cedula,idproducto,cant,nrocuenta,valor_iva,iva)
+VALUES
+(valorTOTAL,nromesa,pcedula,pidproducto,pcant,pnrocuenta,0,valores.iva);
+RETURN salida;
+END;
+$$ LANGUAGE plpgsql;
+select financiero.marchar(1,1,1,'1');

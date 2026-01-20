@@ -1,0 +1,7 @@
+CREATE TABLE users (user_id INT PRIMARY KEY, last_login_date DATE);
+INSERT INTO users (user_id, last_login_date) VALUES (1, '2023-01-01');
+INSERT INTO users (user_id, last_login_date) VALUES (2, NULL);
+INSERT INTO users (user_id, last_login_date) VALUES (3, '2023-03-01');
+CREATE VIEW my_view AS SELECT user_id, last_login_date FROM users;
+SELECT * FROM my_view WHERE user_id IN (SELECT user_id FROM users);
+SELECT * FROM my_view WHERE user_id IN (SELECT user_id FROM users WHERE last_login_date IS NULL);

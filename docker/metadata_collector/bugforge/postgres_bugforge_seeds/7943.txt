@@ -1,0 +1,53 @@
+create type s as ("URI" text, x int);
+create table t( i int, "some" s[]);
+create view v as select i::text as "URI", i, "some" from t;
+create table table_updated (i int, old v, new v);
+create or replace function fast_select(out i int, out index int, out old s, out s_changed s, out new s, out is_new bool) returns setof record as $$
+declare _old s[];
+declare _new s[];
+declare _i1 int;
+declare _i2 int;
+declare _t1 s;
+declare _t2 s;
+declare _t3 s;
+declare _b bool;
+declare r_row record;
+begin
+for r_row in
+    SELECT
+        sq.i AS loop_i,
+        sq.xx AS loop_xx,
+        cast(sq.old[xx] as s) AS loop_t1,
+        (select n from unnest(sq.new) n where n."URI" = sq.old[xx]."URI") AS loop_t2,
+        sq.new[xx] AS loop_t3,
+        (not exists(select o from unnest(sq.old) o where o."URI" = sq.new[xx]."URI") AND sq.new[xx]::text IS NOT NULL) AS loop_b
+    FROM
+    (
+        SELECT
+            t.i,
+            (t.old)."some" AS old,
+            (t.new)."some" AS new,
+            unnest((SELECT array_agg(x) FROM generate_series(1, CASE WHEN
+            coalesce(array_upper((t.old)."some", 1), 0) >
+            coalesce(array_upper((t.new)."some", 1),0) THEN array_upper((t.old)."some",
+            1) ELSE array_upper((t.new)."some", 1) END) x)) as xx
+        FROM "table_updated" t
+    ) sq
+loop
+_i1 = r_row.loop_i;
+_i2 = r_row.loop_xx;
+_t1 = r_row.loop_t1;
+_t2 = r_row.loop_t2;
+_t3 = r_row.loop_t3;
+_b = r_row.loop_b;
+
+i = _i1;
+index = _i2;
+old = _t1;
+s_changed = _t2;
+new = _t3;
+is_new = _b;
+return next;
+end loop;
+end
+$$ language plpgsql;

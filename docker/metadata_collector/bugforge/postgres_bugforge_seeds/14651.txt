@@ -1,0 +1,53 @@
+CREATE SCHEMA IF NOT EXISTS hmi;
+
+CREATE TABLE hmi.rdvtrack_fd05 (
+    id serial PRIMARY KEY,
+    large_text_column text
+);
+
+INSERT INTO hmi.rdvtrack_fd05 (large_text_column)
+SELECT repeat('a', 10000) FROM generate_series(1, 500);
+
+DO $$
+DECLARE
+    v_toast_relname text;
+    v_main_table_oid oid;
+BEGIN
+    -- Get the OID of the main table 'hmi.rdvtrack_fd05'
+    SELECT c.oid INTO v_main_table_oid
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE c.relname = 'rdvtrack_fd05' AND n.nspname = 'hmi';
+
+    IF v_main_table_oid IS NULL THEN
+        RAISE EXCEPTION 'Main table hmi.rdvtrack_fd05 not found. This should not happen after creation.';
+    END IF;
+
+    -- Get the TOAST relation name for the main table
+    SELECT reltoastrelid::regclass::text INTO v_toast_relname
+    FROM pg_class
+    WHERE oid = v_main_table_oid;
+
+    IF v_toast_relname IS NULL THEN
+        RAISE EXCEPTION 'No TOAST table found for hmi.rdvtrack_fd05. Ensure the table contains large data that triggers TOASTing.';
+    END IF;
+
+    -- Original PoC step 1: Identify the main table from a TOAST table OID.
+    PERFORM relname FROM pg_class WHERE reltoastrelid = v_toast_relname::regclass;
+
+    -- Original PoC step 2: Count rows in the main table.
+    PERFORM count(*) FROM hmi.rdvtrack_fd05;
+
+    -- Original PoC step 3: Set zero_damaged_pages.
+    SET zero_damaged_pages = on;
+
+    -- Original PoC step 4: VACUUM FULL the TOAST table.
+    EXECUTE 'VACUUM FULL ' || v_toast_relname;
+
+    -- Original PoC step 5: REINDEX the TOAST table.
+    EXECUTE 'REINDEX TABLE ' || v_toast_relname;
+
+END $$;
+
+DROP TABLE IF EXISTS hmi.rdvtrack_fd05;
+DROP SCHEMA IF EXISTS hmi;

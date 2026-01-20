@@ -1,0 +1,7 @@
+CREATE OR REPLACE FUNCTION raise_non_ascii_error() RETURNS void AS $$
+BEGIN
+    RAISE EXCEPTION 'Это тестовая ошибка с русскими символами.';
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT raise_non_ascii_error();

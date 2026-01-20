@@ -1,0 +1,8 @@
+\set VERBOSITY verbose;
+create table foobar (id int, info text);
+create view test_me as select id as foo, info as bar from foobar;
+create rule test_me_ins as on insert to test_me do instead insert into foobar values (new.foo,new.bar) returning (id,info);
+create rule test_me_ins as on insert to test_me do instead insert into foobar values (new.foo,new.bar) returning *;
+insert into test_me VALUES (1,'hello');
+insert into test_me VALUES (2,'world') returning bar;
+select * from test_me;

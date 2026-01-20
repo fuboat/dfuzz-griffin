@@ -1,0 +1,24 @@
+DROP TABLE IF EXISTS student_year_rlt;
+CREATE TABLE student_year_rlt (
+    user_id INT NOT NULL,
+    school_year_id INT NOT NULL,
+    PRIMARY KEY (user_id, school_year_id)
+);
+INSERT INTO student_year_rlt (user_id, school_year_id) VALUES (792, 6);
+INSERT INTO student_year_rlt (user_id, school_year_id) VALUES (793, 7);
+INSERT INTO student_year_rlt (user_id, school_year_id) VALUES (792, 6);
+
+DROP TABLE IF EXISTS bm_student_answers;
+CREATE TABLE bm_student_answers (
+    user_id INT NOT NULL,
+    bm_publication_id INT NOT NULL,
+    bm_question_id INT NOT NULL,
+    school_id INT NOT NULL,
+    PRIMARY KEY (user_id, bm_publication_id, bm_question_id, school_id)
+);
+INSERT INTO bm_student_answers (user_id, bm_publication_id, bm_question_id, school_id) VALUES (101, 10944, 38270, 10437);
+INSERT INTO bm_student_answers (user_id, bm_publication_id, bm_question_id, school_id) VALUES (102, 10945, 38271, 10438);
+INSERT INTO bm_student_answers (user_id, bm_publication_id, bm_question_id, school_id) VALUES (101, 10944, 38270, 10437);
+
+SELECT * FROM student_year_rlt WHERE user_id = 792 AND school_year_id = 6;
+SELECT * FROM bm_student_answers WHERE user_id = 101 AND bm_publication_id = 10944 AND bm_question_id = 38270 AND school_id = 10437;

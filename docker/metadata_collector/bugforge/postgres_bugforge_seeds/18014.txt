@@ -1,0 +1,23 @@
+CREATE SCHEMA testxmlschema;
+DO $$
+DECLARE
+    _sql text;
+BEGIN
+    FOR i IN 1..30 LOOP
+        _sql := format('CREATE TABLE testxmlschema.test_%s (a int);', i);
+        EXECUTE _sql;
+    END LOOP;
+END $$;
+SET parallel_setup_cost = 1;
+SET min_parallel_table_scan_size = '1kB';
+SELECT schema_to_xmlschema('testxmlschema', true, false, '');
+DO $$
+DECLARE
+    _sql text;
+BEGIN
+    FOR i IN 1..30 LOOP
+        _sql := format('DROP TABLE testxmlschema.test_%s;', i);
+        EXECUTE _sql;
+    END LOOP;
+END $$;
+DROP SCHEMA testxmlschema;

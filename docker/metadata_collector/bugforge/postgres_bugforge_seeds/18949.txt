@@ -1,0 +1,6 @@
+CREATE TABLE hash_sales (
+    id INT,
+    sale_date DATE,
+    amount NUMERIC,
+    PRIMARY KEY (sale_date, id)
+) PARTITION BY hash(sale_date);

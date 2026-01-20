@@ -1,0 +1,18 @@
+CREATE EXTENSION plperlu;
+
+CREATE FUNCTION perl_test(IN data text, OUT v1 text, OUT v2 integer, OUT v3 integer, OUT v4 json, OUT v5 json) RETURNS record AS $BODY$
+use strict;
+use warnings;
+my $res = { v1 => 'content' };
+return $res;
+$BODY$ LANGUAGE plperlu VOLATILE STRICT;
+
+SELECT count(perl_test('')) FROM generate_series(1, 1000000);
+
+CREATE FUNCTION plpgsql_test(IN data text, OUT v1 text, OUT v2 integer, OUT v3 integer, OUT v4 json, OUT v5 json) RETURNS record AS $BODY$
+BEGIN
+  v1 := 'content';
+END;
+$BODY$ LANGUAGE plpgsql VOLATILE STRICT;
+
+SELECT count(plpgsql_test('')) FROM generate_series(1, 1000000);

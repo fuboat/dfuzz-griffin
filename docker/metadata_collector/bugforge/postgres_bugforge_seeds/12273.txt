@@ -1,0 +1,10 @@
+DROP FUNCTION IF EXISTS __is_numeric_test(double precision);
+DROP FUNCTION IF EXISTS is_numeric(text);
+DROP FUNCTION IF EXISTS __is_numeric_test_work(text);
+DROP FUNCTION IF EXISTS __is_numeric_test_does_not_work(text);
+CREATE OR REPLACE FUNCTION is_numeric(text) RETURNS BOOLEAN AS $$ BEGIN PERFORM $1::numeric; RETURN TRUE; EXCEPTION WHEN invalid_text_representation THEN RETURN FALSE; END; $$ LANGUAGE plpgsql IMMUTABLE;
+CREATE OR REPLACE FUNCTION __is_numeric_test(a_double_param double precision) RETURNS double precision AS $BODY$ BEGIN RETURN a_double_param; END; $BODY$ LANGUAGE plpgsql VOLATILE;
+CREATE OR REPLACE FUNCTION __is_numeric_test_work(a_text_param text) RETURNS double precision AS $BODY$ BEGIN RETURN __is_numeric_test((CASE WHEN is_numeric(a_text_param) THEN a_text_param::double precision ELSE 0.0::double precision END)); END; $BODY$ LANGUAGE plpgsql VOLATILE;
+CREATE OR REPLACE FUNCTION __is_numeric_test_does_not_work(a_text_param text) RETURNS double precision AS $BODY$DECLARE ret double precision; BEGIN SELECT __is_numeric_test INTO ret FROM __is_numeric_test((CASE WHEN is_numeric(a_text_param) THEN a_text_param::double precision ELSE 0.0::double precision END)); RETURN ret; END; $BODY$ LANGUAGE plpgsql VOLATILE;
+SELECT * FROM __is_numeric_test_work('');
+SELECT * FROM __is_numeric_test_does_not_work('');

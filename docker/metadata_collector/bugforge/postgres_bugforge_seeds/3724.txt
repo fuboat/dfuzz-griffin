@@ -1,0 +1,23 @@
+DROP TABLE IF EXISTS topic_version_page;
+
+CREATE TABLE topic_version_page (
+    topic_version_id INT NOT NULL,
+    page_id INT NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Simulate the existence of duplicates that the original PoC is trying to find.
+-- The bug report implies a unique index *should* be on (topic_version_id, page_id),
+-- but duplicates exist anyway due to a bug or corruption.
+-- For this PoC, we insert duplicates directly to demonstrate the SELECT statements' purpose.
+INSERT INTO topic_version_page (topic_version_id, page_id) VALUES
+(263, 161335682),
+(263, 161335682), -- This is a duplicate for topic_version_id=263, page_id=161335682
+(263, 194359108),
+(263, 194359108), -- This is a duplicate for topic_version_id=263, page_id=194359108
+(263, 123456789),
+(222, 987654321);
+
+-- Original PoC queries to find duplicates
+select page_id, count(*) from topic_version_page where topic_version_id = 263 group by 1 having count(*) > 1;
+select * from topic_version_page where topic_version_id = 263 and page_id in (161335682, 194359108);

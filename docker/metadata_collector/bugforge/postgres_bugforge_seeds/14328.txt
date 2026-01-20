@@ -1,0 +1,9 @@
+CREATE TABLE t1 (_pk serial, t1c1 integer, t1c2 integer, t1c3 text);
+CREATE TABLE t2 (_pk serial, t2c1 text, t2c2 integer);
+INSERT INTO t1 (t1c1, t1c2, t1c3) VALUES(123456789, 100, 'string_value_1');
+INSERT INTO t2 (t2c1, t2c2) VALUES('string_value_2', 100);
+BEGIN;
+UPDATE t1 SET t1c3 = 'string_value_1' WHERE t1c1 = 123456789;
+BEGIN;
+WITH cte1 AS (SELECT t2c2 FROM t2 WHERE t2c1 = 'string_value_2'), cte2 AS (SELECT * FROM t1 WHERE t1c1 = 123456789 AND t1c2 = (SELECT t2c2 FROM cte1) FOR UPDATE) SELECT * FROM cte2;
+COMMIT;

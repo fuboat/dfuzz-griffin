@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS images ( image BYTEA );
+TRUNCATE TABLE images;
+INSERT INTO images VALUES (decode('ACED0005', 'hex'));
+SELECT image FROM images;
+SELECT encode(image, 'hex') AS stored_hex FROM images;

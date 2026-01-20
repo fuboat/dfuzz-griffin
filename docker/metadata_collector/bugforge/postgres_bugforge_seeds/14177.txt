@@ -1,0 +1,7 @@
+DROP VIEW IF EXISTS v1, v2;
+DROP TABLE IF EXISTS t;
+CREATE TABLE t (a CHARACTER VARYING);
+CREATE VIEW v1 AS SELECT a FROM t WHERE t.a IN ('b','c');
+CREATE VIEW v2 AS SELECT t.a FROM t WHERE t.a::text = ANY (ARRAY['b'::character varying, 'c'::character varying]::text[]);
+SELECT pg_get_viewdef('v1'::regclass);
+SELECT pg_get_viewdef('v2'::regclass);

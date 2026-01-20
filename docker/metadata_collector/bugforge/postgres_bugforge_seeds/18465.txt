@@ -1,0 +1,18 @@
+select version();
+CREATE TABLE b (col_int int);
+CREATE TABLE cc (col_int int);
+INSERT INTO b values (1);
+INSERT INTO cc values (null), (1), (2);
+SET enable_hashagg = ON;
+SET enable_sort = OFF;
+SELECT (  SELECT  DISTINCT  MIN( col_int  )  FROM B  AS SUBQUERY1_t1  WHERE SUBQUERY1_t1 .col_int  = table1 .col_int  ), table1 .col_int  FROM CC  AS table1    ;
+EXPLAIN SELECT (  SELECT  DISTINCT  MIN( col_int  )  FROM B  AS SUBQUERY1_t1  WHERE SUBQUERY1_t1 .col_int  = table1 .col_int  ), table1 .col_int  FROM CC  AS table1    ;
+SET enable_hashagg = OFF;
+SET enable_sort = ON;
+SELECT (  SELECT  DISTINCT  MIN( col_int  )  FROM B  AS SUBQUERY1_t1  WHERE SUBQUERY1_t1 .col_int  = table1 .col_int  ), table1 .col_int  FROM CC  AS table1    ;
+EXPLAIN SELECT (  SELECT  DISTINCT  MIN( col_int  )  FROM B  AS SUBQUERY1_t1  WHERE SUBQUERY1_t1 .col_int  = table1 .col_int  ), table1 .col_int  FROM CC  AS table1    ;
+TRUNCATE TABLE cc;
+INSERT INTO cc values (1), (2), (null);
+SET enable_hashagg = ON;
+SET enable_sort = OFF;
+SELECT (  SELECT  DISTINCT  MIN( col_int  )  FROM B  AS SUBQUERY1_t1  WHERE SUBQUERY1_t1 .col_int  = table1 .col_int  ), table1 .col_int  FROM CC  AS table1    ;

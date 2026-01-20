@@ -1,0 +1,11 @@
+CREATE TABLE myTable (aColumn text, queryCol text);
+INSERT INTO myTable (aColumn, queryCol) VALUES ('row1', 'https://example.com/path/to/resource?param=value');
+INSERT INTO myTable (aColumn, queryCol) VALUES ('row2', 'ftp://another.com/file.txt');
+INSERT INTO myTable (aColumn, queryCol) VALUES ('row3', 'http://test.org/another/path?q=1');
+INSERT INTO myTable (aColumn, queryCol) VALUES ('row4', 'just some text');
+-- Buggy query: Rows without a regex match are dropped entirely.
+SELECT aColumn, (regexp_matches(queryCol, '(https?)://(.*?)/(.*?)\?(.*?)'))[3] AS extracted_path FROM myTable;
+-- Workaround: Wrap regexp_matches in a scalar subquery with LIMIT 1.
+-- This ensures a single value (or NULL) is returned per row, preserving all rows.
+SELECT t.aColumn, (SELECT (regexp_matches(t.queryCol, '(https?)://(.*?)/(.*?)\?(.*?)'))[3] LIMIT 1) AS extracted_path FROM myTable t;
+DROP TABLE myTable;

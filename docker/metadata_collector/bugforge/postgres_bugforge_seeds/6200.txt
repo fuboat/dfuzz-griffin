@@ -1,0 +1,22 @@
+CREATE SEQUENCE points2_id_seq;
+CREATE TABLE "public".points2 (
+    id integer NOT NULL DEFAULT nextval('points2_id_seq'::regclass),
+    identifier text NOT NULL,
+    scope_id integer NOT NULL,
+    class_number smallint NOT NULL,
+    authorization_id integer NOT NULL,
+    sum_json text NOT NULL,
+    amended_at timestamp without time zone NOT NULL
+);
+ALTER TABLE ONLY "public".points2
+    ADD CONSTRAINT points2_pkey PRIMARY KEY (id);
+CREATE FUNCTION identifier_hash(text) RETURNS bigint IMMUTABLE LANGUAGE SQL AS $$
+SELECT ('x' || md5($1))::bit(64)::bigint;
+$$;
+CREATE INDEX points2_special ON "public".points2 USING btree (identifier_hash(identifier), scope_id, class_number, authorization_id);
+SELECT * FROM "public".points2 WHERE
+(identifier_hash(identifier) = identifier_hash('1104131405')
+AND identifier = '1104131405'
+AND scope_id = 0
+AND authorization_id = 0
+AND class_number = 25);

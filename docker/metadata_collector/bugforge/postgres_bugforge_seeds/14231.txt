@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS test1 (id serial not null, value text);
+CREATE OR REPLACE FUNCTION test1()
+RETURNS void AS $$
+BEGIN
+BEGIN
+INSERT INTO test1 (value) values (random()::text);
+EXCEPTION WHEN unique_violation THEN
+-- JUST having this exception handling block causes it to fail
+END;
+END;
+$$ LANGUAGE plpgsql;
+explain analyze SELECT test1() FROM generate_series(1, 50000);

@@ -1,0 +1,7 @@
+CREATE TABLE run_history ( pseq_id integer NOT NULL, params_id integer NOT NULL, porigin_id integer, pmodelset_id integer, ran_on timestamp without time zone DEFAULT now() );
+CREATE INDEX run_history_search_q ON run_history USING btree (pseq_id);
+CREATE OR REPLACE FUNCTION get_run_timestamp(q integer, p integer, o integer, m integer) RETURNS timestamp LANGUAGE plpgsql AS $$ DECLARE z timestamp; BEGIN SELECT into z ran_on FROM run_history WHERE pseq_id=q AND params_id=p AND (CASE WHEN o IS NULL THEN true ELSE porigin_id=o END) AND (CASE WHEN m IS NULL THEN true ELSE pmodelset_id=m END); RETURN z; END; $$;
+INSERT INTO run_history (pseq_id, params_id, porigin_id, pmodelset_id) VALUES (1, 2, NULL, NULL);
+SELECT get_run_timestamp(1, 2, NULL, NULL);
+DROP INDEX run_history_search_q;
+SELECT get_run_timestamp(1, 2, NULL, NULL);

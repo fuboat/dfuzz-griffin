@@ -1,0 +1,12 @@
+CREATE SCHEMA IF NOT EXISTS bpd;
+DROP TABLE IF EXISTS bpd.group CASCADE;
+CREATE TABLE bpd.group (id INT PRIMARY KEY, data TEXT);
+CREATE VIEW bpd.vgroup AS SELECT id, data FROM bpd.group;
+CREATE OR REPLACE FUNCTION bpd.test_rowtype_null_check(p_id INT) RETURNS TEXT AS $$ DECLARE egroupT bpd.group%ROWTYPE; egroupV bpd.vgroup%ROWTYPE; result_group TEXT; result_view TEXT; BEGIN DELETE FROM bpd.group WHERE id = p_id; SELECT * INTO egroupT FROM bpd.group WHERE id = p_id; SELECT * INTO egroupV FROM bpd.vgroup WHERE id = p_id; IF (egroupT IS NOT NULL) THEN result_group := 'group_rowtype_is_not_null (bug)'; ELSE result_group := 'group_rowtype_is_null (correct)'; END IF; IF (egroupV IS NOT NULL) THEN result_view := 'view_rowtype_is_not_null (bug)'; ELSE result_view := 'view_rowtype_is_null (correct)'; END IF; RETURN 'Table RowType: ' || result_group || '; View RowType: ' || result_view; END; $$ LANGUAGE plpgsql;
+SELECT '--- Before ALTER TABLE ---';
+SELECT bpd.test_rowtype_null_check(100);
+ALTER TABLE bpd.group ADD COLUMN new_column INT;
+CREATE OR REPLACE FUNCTION bpd.test_rowtype_null_check(p_id INT) RETURNS TEXT AS $$ DECLARE egroupT bpd.group%ROWTYPE; egroupV bpd.vgroup%ROWTYPE; result_group TEXT; result_view TEXT; BEGIN DELETE FROM bpd.group WHERE id = p_id; SELECT * INTO egroupT FROM bpd.group WHERE id = p_id; SELECT * INTO egroupV FROM bpd.vgroup WHERE id = p_id; IF (egroupT IS NOT NULL) THEN result_group := 'group_rowtype_is_not_null (bug)'; ELSE result_group := 'group_rowtype_is_null (correct)'; END IF; IF (egroupV IS NOT NULL) THEN result_view := 'view_rowtype_is_not_null (bug)'; ELSE result_view := 'view_rowtype_is_null (correct)'; END IF; RETURN 'Table RowType: ' || result_group || '; View RowType: ' || result_view; END; $$ LANGUAGE plpgsql;
+SELECT '--- After ALTER TABLE ---';
+SELECT bpd.test_rowtype_null_check(100);
+DROP SCHEMA bpd CASCADE;

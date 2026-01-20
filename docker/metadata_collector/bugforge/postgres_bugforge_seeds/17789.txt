@@ -1,0 +1,17 @@
+CREATE EXTENSION postgres_fdw;
+DO $d$
+BEGIN
+EXECUTE $$CREATE SERVER loopback FOREIGN DATA WRAPPER
+postgres_fdw
+OPTIONS (dbname '$$||current_database()||$$',
+port '$$||current_setting('port')||$$'
+)$$;
+END;
+$d$;
+CREATE USER MAPPING FOR CURRENT_USER SERVER loopback;
+ALTER SERVER loopback OPTIONS (application_name 'postgres_fdw %d/%u');
+CREATE TABLE t1 (a int);
+INSERT INTO t1 SELECT * FROM generate_series(1, 66) i;
+CREATE FOREIGN TABLE ft1 (b int) INHERITS (t1)
+SERVER LOOPBACK OPTIONS (table_name 'anytable');
+VACUUM ANALYZE t1;

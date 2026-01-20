@@ -1,0 +1,18 @@
+CREATE TABLE the_table (
+    id INT,
+    value_col INT
+);
+
+INSERT INTO the_table (id, value_col)
+SELECT
+    s.i,
+    (s.i % 100) + 1
+FROM generate_series(1, 100000) AS s(i);
+
+INSERT INTO the_table (id, value_col) VALUES (41, 1);
+INSERT INTO the_table (id, value_col) VALUES (41, 2);
+INSERT INTO the_table (id, value_col) VALUES (41, 3);
+
+SELECT * FROM the_table WHERE id=41 LIMIT 1;
+SELECT * FROM the_table WHERE id=41 ORDER BY 1 LIMIT 1;
+SELECT * FROM the_table LIMIT 1;

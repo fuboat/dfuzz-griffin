@@ -1,0 +1,4 @@
+CREATE SCHEMA IF NOT EXISTS javascript;
+CREATE TABLE javascript.pages (received_at TIMESTAMP, anonymous_id TEXT);
+INSERT INTO javascript.pages (received_at, anonymous_id) VALUES ('2023-01-01 10:00:00', 'user1'), ('2023-01-01 10:05:00', 'user1'), ('2023-01-01 10:10:00', 'user2'), ('2023-01-01 10:15:00', 'user1'), ('2023-01-01 10:20:00', 'user2');
+SELECT *, P2.received_at - LAG(P2.received_at) OVER (PARTITION BY anonymous_id ORDER BY P2.received_at DESC) AS time_diff FROM javascript.pages P2;

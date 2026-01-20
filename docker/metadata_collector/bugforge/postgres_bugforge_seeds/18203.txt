@@ -1,0 +1,14 @@
+alter system set wal_level to 'logical';
+create database source;
+create database destin;
+\c source
+create table no_col();
+insert into no_col default values;
+insert into no_col default values;
+insert into no_col default values;
+insert into no_col default values;
+insert into no_col default values;
+CREATE PUBLICATION no_col_pub for table no_col;
+\c destin
+create table no_col();
+CREATE SUBSCRIPTION no_col_sub CONNECTION 'host=localhost port=5432 user=postgres dbname=source password=' PUBLICATION no_col_pub WITH (CREATE_SLOT = TRUE, ENABLED = TRUE, COPY_DATA = TRUE);

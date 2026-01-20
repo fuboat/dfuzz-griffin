@@ -1,0 +1,11 @@
+create table floor_test (test bigint not null);
+insert into floor_test (test) values (8);
+insert into floor_test (test) values (12);
+insert into floor_test (test) values (136);
+select * from floor_test where mod(floor(test / 128)::bigint,2)=1;
+select * from floor_test where mod(trunc(test / 128,0),2)=1;
+select * from floor_test where mod(floor(test / 4)::bigint,2)=1;
+select * from floor_test where mod(trunc(test / 4,0),2)=1;
+SELECT version();
+delete from floor_test;
+drop table floor_test;

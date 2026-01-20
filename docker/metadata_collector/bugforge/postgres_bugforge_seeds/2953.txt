@@ -1,0 +1,29 @@
+CREATE TABLE account_category (
+    id SERIAL PRIMARY KEY,
+    account_category_full_description TEXT
+);
+
+INSERT INTO account_category (account_category_full_description) VALUES
+('JOHN'),
+('MICHAEL'),
+('DAVID'),
+('MICHAEL'),
+('SARAH'),
+('EMILY'),
+('MICHAEL'),
+('PETER'),
+('ANNA'),
+('ROBERT'),
+('MICHAEL'),
+('LINDA'),
+('CHRIS'),
+('MICHAEL'),
+('JESSICA'),
+('MARK'),
+('NANCY'),
+('MICHAEL'),
+('PAUL'),
+('KAREN');
+
+SELECT * FROM account_category WHERE account_category_full_description <> 'MICHAEL';
+SELECT * FROM account_category WHERE account_category_full_description < 'MICHAEL' OR account_category_full_description > 'MICHAEL';

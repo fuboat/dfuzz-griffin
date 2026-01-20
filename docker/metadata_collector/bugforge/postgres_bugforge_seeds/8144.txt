@@ -1,0 +1,87 @@
+DROP TABLE IF EXISTS oitems;
+DROP TABLE IF EXISTS party_rels;
+
+CREATE TABLE party_rels (
+    first_party_id INT,
+    second_party_id INT,
+    relationship_type_id INT
+);
+
+CREATE TABLE oitems (
+    org_id INT,
+    item_id INT,
+    seq_id INT,
+    complete BOOLEAN
+);
+
+INSERT INTO party_rels (first_party_id, second_party_id, relationship_type_id) VALUES
+(1000, 2000, 1009),
+(2000, 20150, 1009),
+(3000, 1000, 1009),
+(4000, 3000, 1009),
+(5000, 4000, 1009),
+(6000, 7000, 1010); -- Some unrelated data
+
+INSERT INTO oitems (org_id, item_id, seq_id, complete) VALUES
+(20150, 101, 1, TRUE),
+(20150, 102, 2, FALSE),
+(20150, 103, 3, TRUE),
+(2000, 101, 1, TRUE), -- Item 101 for parent org 2000
+(2000, 104, 4, FALSE),
+(1000, 101, 1, TRUE), -- Item 101 for parent org 1000
+(1000, 105, 5, TRUE),
+(3000, 101, 1, FALSE), -- Item 101 for parent org 3000
+(4000, 101, 1, TRUE), -- Item 101 for parent org 4000
+(7000, 201, 1, TRUE); -- Some unrelated data
+
+-- Query 1: 'working' - WHERE clause filters before rank() calculation
+with recursive parent_orgs(parent_org_id, org_id) as (
+    select pr.first_party_id, pr.second_party_id
+    from party_rels pr
+    where pr.relationship_type_id in (1009, 1010, 1011, 1012, 1013)
+),
+ancestor_orgs(ancestor_org_id, org_id, depth) as (
+    select org_id, org_id, 0 from parent_orgs
+    union all
+    select p.parent_org_id, a.org_id, a.depth + 1
+    from ancestor_orgs a
+    join parent_orgs p on p.org_id = a.ancestor_org_id
+)
+select
+    ao.org_id,
+    oi.item_id,
+    oi.seq_id,
+    oi.complete,
+    ao.ancestor_org_id,
+    ao.depth,
+    rank() over (partition by oi.item_id order by ao.depth) as rank_value
+from ancestor_orgs ao
+join oitems oi on oi.org_id = ao.ancestor_org_id
+where ao.org_id = 20150;
+
+-- Query 2: 'crazy rank values' - rank() calculated on full set, then filtered
+with recursive parent_orgs(parent_org_id, org_id) as (
+    select pr.first_party_id, pr.second_party_id
+    from party_rels pr
+    where pr.relationship_type_id in (1009, 1010, 1011, 1012, 1013)
+),
+ancestor_orgs(ancestor_org_id, org_id, depth) as (
+    select org_id, org_id, 0 from parent_orgs
+    union all
+    select p.parent_org_id, a.org_id, a.depth + 1
+    from ancestor_orgs a
+    join parent_orgs p on p.org_id = a.ancestor_org_id
+),
+visible_org_items(org_id, item_id, seq_id, complete, ancestor_org_id, depth, rank_value) as (
+    select
+        ao.org_id,
+        oi.item_id,
+        oi.seq_id,
+        oi.complete,
+        ao.ancestor_org_id,
+        ao.depth,
+        rank() over (partition by oi.item_id order by ao.depth)
+    from ancestor_orgs ao
+    join oitems oi on oi.org_id = ao.ancestor_org_id
+)
+select * from visible_org_items where org_id = 20150;

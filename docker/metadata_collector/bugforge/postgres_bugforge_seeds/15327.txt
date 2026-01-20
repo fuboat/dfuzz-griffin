@@ -1,0 +1,3 @@
+CREATE SCHEMA test_schema;
+CREATE FUNCTION custom_eq(int, int) RETURNS BOOL LANGUAGE SQL IMMUTABLE AS $$ SELECT $1 = $2; $$;
+ALTER FUNCTION custom_eq(int, int) SET SCHEMA test_schema;

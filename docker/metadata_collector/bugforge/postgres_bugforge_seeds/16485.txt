@@ -1,0 +1,9 @@
+CREATE TYPE composite_type AS (i integer, i2 integer);
+CREATE TABLE composite_type_table (col composite_type[]);
+INSERT INTO composite_type_table VALUES (ARRAY['(1,2)'::composite_type]);
+\copy composite_type_table to dump.raw BINARY
+drop type composite_type cascade;
+drop table composite_type_table;
+CREATE TYPE composite_type AS (i integer, i2 integer);
+CREATE TABLE composite_type_table (col composite_type[]);
+\copy composite_type_table from dump.raw BINARY

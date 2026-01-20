@@ -1,0 +1,97 @@
+DROP VIEW IF EXISTS alert_to_category;
+DROP VIEW IF EXISTS alert_cruise_all;
+DROP TABLE IF EXISTS alert_cabin_class;
+DROP TABLE IF EXISTS alert_cabin_type;
+DROP TABLE IF EXISTS alert_cabin_category;
+DROP TABLE IF EXISTS alert_cruise;
+DROP TABLE IF EXISTS cabin_category;
+DROP TABLE IF EXISTS cabin_type;
+DROP TABLE IF EXISTS cabin_class;
+DROP TABLE IF EXISTS price;
+
+CREATE TABLE price (id_price serial primary key);
+CREATE TABLE cabin_class (id_cabin_class serial primary key, cabin_class_name text not null);
+CREATE TABLE cabin_type (id_cabin_type serial primary key, id_cabin_class integer references cabin_class not null, cabin_type_name text not null, cabin_type_code text not null);
+CREATE TABLE cabin_category (id_cabin_category serial primary key, id_cabin_type integer references cabin_type not null, cabin_cat_name text, cabin_cat_code text);
+CREATE TABLE alert_cruise (id_alert_cruise serial primary key, enabled boolean default true not null, md5_code text DEFAULT md5(now()::text || random()::text));
+CREATE TABLE alert_cabin_category (id_alert_cruise integer references alert_cruise, id_cabin_category integer references cabin_category not null);
+CREATE TABLE alert_cabin_type (id_alert_cruise integer references alert_cruise, id_cabin_type integer references cabin_type not null);
+CREATE TABLE alert_cabin_class (id_alert_cruise integer references alert_cruise, id_cabin_class integer references cabin_class not null);
+
+CREATE VIEW alert_cruise_all AS
+SELECT c.type, c.type_name, c.id_alert_cruise, c.id_specific_type, ac.enabled
+FROM (
+    SELECT 'class' AS type, cl.cabin_class_name AS type_name, acc.id_alert_cruise, acc.id_cabin_class AS id_specific_type
+    FROM alert_cabin_class acc JOIN cabin_class cl USING (id_cabin_class)
+    UNION ALL
+    SELECT 'type' AS type, cl.cabin_class_name || CASE WHEN cl.cabin_class_name = ct.cabin_type_name THEN '' ELSE ' ~ ' || ct.cabin_type_name END AS type_name, act.id_alert_cruise, act.id_cabin_type AS id_specific_type
+    FROM alert_cabin_type act JOIN cabin_type ct USING (id_cabin_type) JOIN cabin_class cl USING (id_cabin_class)
+    UNION ALL
+    SELECT 'category' AS type, cl.cabin_class_name || CASE WHEN cl.cabin_class_name = ct.cabin_type_name THEN '' ELSE ' ~ ' || ct.cabin_type_name END || ' ~ ' || cc.cabin_cat_code AS type_name, accat.id_alert_cruise, accat.id_cabin_category AS id_specific_type
+    FROM alert_cabin_category accat JOIN cabin_category cc USING (id_cabin_category) JOIN cabin_type ct USING (id_cabin_type) JOIN cabin_class cl USING (id_cabin_class)
+) AS c JOIN alert_cruise ac USING (id_alert_cruise);
+
+CREATE VIEW alert_to_category AS
+SELECT
+    ac.*, -- This will include type, type_name, id_alert_cruise, id_specific_type, enabled
+    cl.cabin_class_name,
+    ct.cabin_type_name,
+    cc.cabin_cat_name,
+    cc.id_cabin_category,
+    cc.cabin_cat_code,
+    CASE
+        WHEN ac.type='class' THEN cl.cabin_class_name
+        WHEN ac.type='type' THEN ct.cabin_type_name
+        WHEN ac.type='category' THEN ct.cabin_type_name || ' ' || cc.cabin_cat_code
+    END AS cabin_name
+FROM alert_cruise_all ac
+LEFT JOIN cabin_class cl ON (
+    (ac.type = 'class' AND cl.id_cabin_class = ac.id_specific_type)
+    OR (ac.type = 'type' AND cl.id_cabin_class = (SELECT id_cabin_class FROM cabin_type WHERE id_cabin_type = ac.id_specific_type))
+    OR (ac.type = 'category' AND cl.id_cabin_class = (SELECT ct2.id_cabin_class FROM cabin_type ct2 JOIN cabin_category cc2 USING (id_cabin_type) WHERE cc2.id_cabin_category = ac.id_specific_type))
+)
+JOIN cabin_type ct ON (
+    (ac.type = 'class' AND ct.id_cabin_class = cl.id_cabin_class)
+    OR (ac.type = 'type' AND ct.id_cabin_type = ac.id_specific_type)
+    OR (ac.type = 'category' AND ct.id_cabin_type = (SELECT id_cabin_type FROM cabin_category WHERE id_cabin_category = ac.id_specific_type))
+)
+JOIN cabin_category cc ON (
+    (ac.type = 'category' AND cc.id_cabin_category = ac.id_specific_type)
+    OR (ac.type != 'category' AND ct.id_cabin_type = cc.id_cabin_type)
+);
+
+-- Sample Data to make the PoC runnable and produce output
+INSERT INTO price (id_price) VALUES (1), (2), (3), (4), (5);
+INSERT INTO cabin_class (id_cabin_class, cabin_class_name) VALUES (1, 'Economy'), (2, 'Business'), (3, 'First');
+INSERT INTO cabin_type (id_cabin_type, id_cabin_class, cabin_type_name, cabin_type_code) VALUES
+(101, 1, 'Interior', 'INT'),
+(102, 1, 'Oceanview', 'OCV'),
+(201, 2, 'Suite', 'SUI'),
+(301, 3, 'Luxury', 'LUX');
+INSERT INTO cabin_category (id_cabin_category, id_cabin_type, cabin_cat_name, cabin_cat_code) VALUES
+(1001, 101, 'Standard Interior', 'SI'),
+(1002, 101, 'Large Interior', 'LI'),
+(1003, 102, 'Standard Oceanview', 'SOV'),
+(2001, 201, 'Junior Suite', 'JS'),
+(2002, 201, 'Grand Suite', 'GS');
+INSERT INTO alert_cruise (id_alert_cruise, enabled, md5_code) VALUES
+(1, true, 'md5_1'),
+(2, true, 'md5_2'),
+(3, true, 'md5_3'),
+(4, false, 'md5_4'),
+(5, true, 'md5_5');
+INSERT INTO alert_cabin_class (id_alert_cruise, id_cabin_class) VALUES (1, 1), (4, 2); -- Economy, Business
+INSERT INTO alert_cabin_type (id_alert_cruise, id_cabin_type) VALUES (2, 101), (5, 201); -- Interior (Economy), Suite (Business)
+INSERT INTO alert_cabin_category (id_alert_cruise, id_cabin_category) VALUES (3, 1001); -- Standard Interior (Interior, Economy)
+
+-- First SELECT statement (original problematic query, now repaired)
+SELECT first_value(max(p.id_price)) OVER () AS id_price1, ac.cabin_name
+FROM alert_to_category ac
+JOIN price p ON (p.id_price = ac.id_alert_cruise)
+GROUP BY ac.cabin_name;
+
+-- Second SELECT statement (original problematic query, now repaired)
+SELECT first_value(max(p.id_price)) OVER () AS id_price1, ac.cabin_name
+FROM alert_to_category ac
+JOIN price p ON (p.id_price = ac.id_alert_cruise) -- Fixed: changed p.id_cruise=ac.id_cruise to p.id_price=ac.id_alert_cruise
+GROUP BY ac.cabin_name;

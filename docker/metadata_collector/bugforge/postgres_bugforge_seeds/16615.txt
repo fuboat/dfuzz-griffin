@@ -1,0 +1,6 @@
+CREATE TABLE tb_user (createdat DATE);
+ -- This PREPARE statement simulates the JDBC driver's behavior of an UNSPECIFIED type for $1 in an IS NULL context, leading to "ERROR: could not determine data type of parameter $1"
+PREPARE problem_stmt(anyelement, date) AS SELECT * FROM tb_user WHERE ($1 IS NULL OR createdat > $2);
+ -- This PREPARE statement demonstrates the fix by explicitly casting the parameter, allowing successful preparation
+PREPARE working_stmt(date, date) AS SELECT * FROM tb_user WHERE ($1::date IS NULL OR createdat > $2);
+DROP TABLE tb_user;

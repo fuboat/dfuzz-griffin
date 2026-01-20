@@ -1,0 +1,2 @@
+CREATE TABLE foo(id BIGINT);
+SELECT * FROM (SELECT id FROM (SELECT id FROM foo UNION ALL SELECT id FROM foo) t UNION ALL SELECT id FROM foo) AS eop JOIN foo p ON p.id = eop.id;

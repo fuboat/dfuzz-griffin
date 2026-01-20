@@ -1,0 +1,24 @@
+CREATE SCHEMA IF NOT EXISTS ternopil;
+
+CREATE TABLE ternopil.offices_documents (
+    id BIGSERIAL PRIMARY KEY,
+    sum BIGINT,
+    commit_date DATE
+);
+
+INSERT INTO ternopil.offices_documents (sum, commit_date)
+SELECT
+    (random() * 9223372036854775807)::bigint,
+    ('2015-01-01'::date + (n / 10.0 * '1 day'::interval))::date
+FROM generate_series(0, 365 * 5 * 10 - 1) AS n;
+
+INSERT INTO ternopil.offices_documents (sum, commit_date)
+SELECT
+    (random() * 9223372036854775807)::bigint,
+    ('2017-01-01'::date + (n * '1 hour'::interval))::date
+FROM generate_series(0, 365 * 24 * 5) AS n;
+
+CREATE INDEX idx_offices_documents_commit_date ON ternopil.offices_documents (commit_date);
+
+SELECT sum(sum) FROM ternopil.offices_documents WHERE commit_date BETWEEN '2017-06-01' AND '2017-12-31';
+SELECT sum(sum) FROM ternopil.offices_documents WHERE commit_date BETWEEN '2017-12-01' AND '2017-12-31';

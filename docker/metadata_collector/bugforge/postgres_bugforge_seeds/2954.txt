@@ -1,0 +1,3 @@
+create domain "DInt" as int not null;
+create or replace function test() returns "DInt" immutable strict language plpgsql as $F$begin return 1; end$F$;
+select test() is null;

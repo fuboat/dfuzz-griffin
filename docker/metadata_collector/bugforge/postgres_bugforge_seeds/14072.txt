@@ -1,0 +1,11 @@
+CREATE COLLATION locale_eranea (LOCALE = 'en_US.utf8');
+
+select length('   '::char(3)) as char_len, char_length('   '::char(3)) as char_charlen, octet_length('   '::char(3)) as char_octetlen, length('   '::varchar(3)) as varchar_len;
+create table test_collation (c1 char(3), c2 varchar(3));
+insert into test_collation values (' ', ' ');
+insert into test_collation values (E'\xEC\x82\x80', E'\xEC\x82\x80');
+insert into test_collation values (' ' || E'\uC080', ' ' || E'\uC080');
+select c2, c2::bytea from test_collation order by c2 collate "en_US.utf8";
+select c2, c2::bytea from test_collation order by c2 collate "locale_eranea";
+select c1, c1::bytea from test_collation order by c1 collate "en_US.utf8";
+select c1, c1::bytea from test_collation order by c1 collate "locale_eranea";

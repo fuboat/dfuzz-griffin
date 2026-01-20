@@ -1,0 +1,6 @@
+create table tbl_test_escaping (test_id int4 not null, test_name varchar(100), test_comment text, constraint prk_test_id primary key (test_id));
+insert into tbl_test_escaping values (1, 'Testname', 'test "\te%s_t <\''\>');
+select * from tbl_test_escaping where test_comment = 'test "\te%s_t <\''\>';
+select * from tbl_test_escaping where test_comment like '%<\''\>%';
+select * from tbl_test_escaping where test_comment like '%<\''\>%' escape '';
+select * from tbl_test_escaping where test_comment like '%<\\''\\>%';

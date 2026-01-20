@@ -1,0 +1,21 @@
+SET jit_above_cost = 1;
+CREATE TABLE IF NOT EXISTS t1 (
+int_id BIGINT primary key,
+text_id varchar
+);
+CREATE UNIQUE INDEX index_1 ON t1 (text_id);
+CREATE TABLE IF NOT EXISTS t2
+(
+ext_id       bigint,
+text_id     varchar,
+int_id         bigint,
+a         bigint,
+b       bigint,
+c       bigint,
+d       bigint,
+e       bigint,
+f     bigint
+);
+INSERT INTO t2 (ext_id, text_id) VALUES (0,0);
+CREATE INDEX index_2 on t2 (text_id);
+UPDATE t2 SET int_id = t1.int_id FROM t1 WHERE t2.text_id = t1.text_id;

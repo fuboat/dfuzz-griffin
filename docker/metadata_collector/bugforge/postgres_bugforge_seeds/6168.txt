@@ -1,0 +1,9 @@
+CREATE EXTENSION IF NOT EXISTS plpgsql;
+CREATE EXTENSION IF NOT EXISTS dblink;
+
+CREATE FUNCTION my_warn (msg varchar) returns int AS $$ BEGIN raise WARNING '%', msg; return 0; END; $$ language 'plpgsql';
+SELECT dblink_connect_u('1', 'hostaddr=127.0.0.1 port=5432 dbname=cic_db user=isdb1 password=foo');
+SELECT dblink_send_query ('1', $$select my_warn ('my_warn test')$$, true);
+SELECT * FROM dblink_get_result('1') AS t1(f1 int);
+SELECT dblink_disconnect('1');
+DROP FUNCTION my_warn(msg varchar);

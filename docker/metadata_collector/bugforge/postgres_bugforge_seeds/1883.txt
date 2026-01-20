@@ -1,0 +1,5 @@
+create schema sch1;
+create table sch1.test (id serial primary key, name char(1)) without oids;
+insert into sch1.test (name) values ('a');
+alter schema sch1 rename to sch2;
+insert into sch2.test (name) values ('b');

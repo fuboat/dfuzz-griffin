@@ -1,0 +1,20 @@
+CREATE EXTENSION plpython3u;
+
+CREATE or replace FUNCTION py_leak() RETURNS void
+LANGUAGE plpython3u
+AS $$
+results = plpy.execute("""select generate_series(0, 1000000)""")
+slice_creates_leak = results[:]
+for r in slice_creates_leak:
+pass
+return
+$$;
+
+CREATE or replace FUNCTION py_no_leak() RETURNS void
+LANGUAGE plpython3u
+AS $$
+results = plpy.execute("""select generate_series(0, 1000000)""")
+for noleak in results:
+pass
+return
+$$;

@@ -1,0 +1,15 @@
+CREATE TABLE Noticia (
+    id SERIAL PRIMARY KEY,
+    data DATE
+);
+
+INSERT INTO Noticia (data) VALUES
+    (CURRENT_DATE - 15),
+    (CURRENT_DATE - 12),
+    (CURRENT_DATE - 11),
+    (CURRENT_DATE - 10),
+    (CURRENT_DATE - 9),
+    (CURRENT_DATE);
+
+SELECT * FROM Noticia WHERE data >= CURRENT_DATE - 10;
+SELECT * FROM Noticia WHERE data >= CURRENT_DATE - 11;

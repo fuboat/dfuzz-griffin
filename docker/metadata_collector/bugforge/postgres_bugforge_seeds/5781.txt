@@ -1,0 +1,4 @@
+CREATE EXTENSION unaccent;
+CREATE TABLE foo ();
+ALTER FUNCTION unaccent(text) IMMUTABLE;
+CREATE INDEX bar ON foo ( unaccent('baz') );

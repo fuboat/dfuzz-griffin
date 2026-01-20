@@ -1,0 +1,55 @@
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+CREATE TABLE do_buildings (
+    "IDHU" INT PRIMARY KEY,
+    geom GEOMETRY(Point, 4326)
+);
+CREATE INDEX ON do_buildings USING spgist (geom);
+
+CREATE TABLE do_data (
+    "IDHU" INT PRIMARY KEY,
+    data_value TEXT
+);
+
+CREATE TABLE do_laerm (
+    idhu INT,
+    layer TEXT,
+    dba NUMERIC,
+    geom GEOMETRY(Point, 4326)
+);
+CREATE INDEX ON do_laerm USING spgist (geom);
+CREATE INDEX ON do_laerm (layer);
+
+INSERT INTO do_buildings ("IDHU", geom) VALUES
+(1, ST_SetSRID(ST_MakePoint(10, 20), 4326)),
+(2, ST_SetSRID(ST_MakePoint(15, 25), 4326)),
+(3, ST_SetSRID(ST_MakePoint(100, 200), 4326)),
+(4, ST_SetSRID(ST_MakePoint(105, 205), 4326));
+
+INSERT INTO do_data ("IDHU", data_value) VALUES
+(1, 'some_data_1'),
+(2, 'some_data_2'),
+(3, 'some_data_3'),
+(4, 'some_data_4');
+
+INSERT INTO do_laerm (idhu, layer, dba, geom) VALUES
+(1, 'str_isof_den', 50.5, ST_SetSRID(ST_MakePoint(10.1, 20.1), 4326)),
+(2, 'another_layer', 60.0, ST_SetSRID(ST_MakePoint(15.2, 25.2), 4326)),
+(1, 'str_isof_den', 55.0, ST_SetSRID(ST_MakePoint(10.0, 20.0), 4326)),
+(3, 'str_isof_den', 70.0, ST_SetSRID(ST_MakePoint(100.1, 200.1), 4326)),
+(4, 'str_isof_den', 75.0, ST_SetSRID(ST_MakePoint(105.1, 205.1), 4326));
+
+SELECT b.idhu, layer, max(dba)
+FROM (SELECT b."IDHU" AS idhu, (array_agg(geom))[1] AS geom
+FROM do_buildings b JOIN do_data d ON b."IDHU"::text =
+d."IDHU"::text
+GROUP BY 1 LIMIT 100) b
+CROSS JOIN unnest('{str_isof_den}'::text[]) AS lyr
+CROSS JOIN LATERAL (
+SELECT idhu, layer, dba
+FROM do_laerm l
+WHERE layer =lyr AND (b.geom && l.geom AND ST_Intersects(l.geom,
+b.geom))
+LIMIT 1
+) AS target
+GROUP by 1, 2;

@@ -1,0 +1,20 @@
+CREATE EXTENSION IF NOT EXISTS plperl;
+create table bug_demo_table ( x timestamp );
+create function bug_demo() returns integer as $$
+use strict;
+use Data::Dumper;
+my $sql = 'insert into bug_demo_table ( x ) ';
+$sql .= 'values ( $1 );' ;
+my $sth = spi_prepare( $sql, 'timestamp' );
+my $var = '2007-01-01 01:01:01.000';
+elog(NOTICE, "\n". Dumper($var). "\n");
+$var = undef;
+elog(NOTICE, "\n". Dumper($var). "\n");
+spi_exec_prepared( $sth, $var );
+return 1;
+$$ LANGUAGE 'plperl';
+select bug_demo();
+select * from bug_demo_table;
+drop table bug_demo_table cascade;
+drop function bug_demo() cascade;
+DROP EXTENSION IF EXISTS plperl CASCADE;

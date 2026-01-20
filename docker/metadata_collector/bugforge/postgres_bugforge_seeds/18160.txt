@@ -1,0 +1,7 @@
+create user u1 with createdb password 'u1pwd';
+COMMIT;
+create database u1db with owner u1;
+-- The following commands should be executed by user 'u1' connected to database 'u1db'
+create table public.t1 (id int);
+alter table public.t1 owner to u1;
+create table public.t1 (id int);

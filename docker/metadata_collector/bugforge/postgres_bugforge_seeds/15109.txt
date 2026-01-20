@@ -1,0 +1,14 @@
+CREATE OR REPLACE FUNCTION xxx(flag boolean) RETURNS JSONB LANGUAGE plpgsql AS $$
+DECLARE
+    row record;
+BEGIN
+    IF flag = true THEN
+        SELECT 1::bigint::text AS i INTO row;
+    ELSE
+        SELECT 1::text AS i INTO row;
+    END IF;
+    RETURN JSONB_BUILD_OBJECT('foo', row.i);
+END
+$$;
+select xxx(false);
+select xxx(true);

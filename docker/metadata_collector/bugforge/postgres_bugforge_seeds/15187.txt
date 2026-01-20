@@ -1,0 +1,18 @@
+DROP TABLE IF EXISTS test20180502;
+CREATE TABLE test20180502 (
+    c1 int NOT NULL,
+    c2 character(10000) DEFAULT 'AAAAA',
+    PRIMARY KEY(c1)
+);
+DO $$
+DECLARE
+    i INT := 1;
+    max_rows INT := 60000;
+BEGIN
+    WHILE i <= max_rows LOOP
+        INSERT INTO test20180502 (c1) VALUES (i);
+        i := i + 1;
+    END LOOP;
+END
+$$;
+SELECT count(*) FROM test20180502;

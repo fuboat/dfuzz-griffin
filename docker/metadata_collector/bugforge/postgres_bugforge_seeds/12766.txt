@@ -1,0 +1,4 @@
+create table t1 (a integer);
+create function f1() returns integer language sql stable as $f$ select a from public.t1 limit 1; $f$;
+create table t2 (b integer);
+create materialized view m1 as select f1(), b from t2;

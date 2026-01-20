@@ -1,0 +1,8 @@
+select version();
+drop table if exists t1;
+drop procedure if exists p1(integer, refcursor);
+create table t1 (key serial, name text);
+create or replace procedure p1(v_cnt int, v_ResultSet inout refcursor = null) as $$ begin insert into t1 (name) values('name_test'); open v_ResultSet for select * from t1; end; $$ language plpgsql security definer;
+do $$ declare v_ResultSet refcursor; v_cnt integer; begin call p1(v_cnt:=v_cnt, v_ResultSet := v_ResultSet); raise notice '%', v_ResultSet; end;$$;
+do $$ declare v_ResultSet refcursor; v_cnt integer; begin call p1(v_cnt, v_ResultSet); raise notice '%', v_ResultSet; end;$$;
+do $$ declare v_ResultSet refcursor; v_cnt integer; begin call p1(v_cnt=>v_cnt, v_ResultSet => v_ResultSet); raise notice '%', v_ResultSet; end;$$;

@@ -1,0 +1,26 @@
+CREATE TABLE p (
+id serial NOT NULL,
+kat ltree NOT NULL,
+name text,
+id_pricelist integer,
+manufactur character varying(50),
+weight character varying(20),
+price double precision,
+stock text,
+id_pricelist_int integer,
+manufactur_code character varying(50) NOT NULL
+);
+COPY p (id, kat, name, id_pricelist, manufactur, weight, price, stock, id_pricelist_int, manufactur_code) FROM stdin;
+1364380  root.tillbeh___ouml____r.h___ouml____gtalare Speaker Soundwave 3000P 5.1 20W SUB 5W Center 4x5W Satelite RMS   15 TRUST    498   13 15 12951
+1364353  root.tillbeh___ouml____r.h___ouml____gtalare Speaker Soundwave 350P 2x2W RMS 350W PMPO Retail   15 TRUST    130   4  16 13026
+1364354  root.tillbeh___ouml____r.h___ouml____gtalare Speaker SoundWave 450P 2x3W RMS 450W PMPO Retail   15 TRUST    166   9  16 13028
+1364352  root.tillbeh___ouml____r.h___ouml____gtalare Speaker SoundWave 200P 2x2W RMS Retail    15 TRUST    137   8  16 12558
+1366057  root.tillbeh___ouml____r.h___ouml____gtalare Trust Speakers SoundWave 100p 16 TRUST    68 2003-12-17  16 12605
+1364378  root.tillbeh___ouml____r.h___ouml____gtalare Speaker SoundWave 1000P Retail   15 TRUST    177   19 15 12616
+1364379  root.tillbeh___ouml____r.h___ouml____gtalare Speaker SoundWave 2000P 5.1 Retail  15 TRUST    353   2  15 12618
+1367533  root.tillbeh___ouml____r.h___ouml____gtalare Hvgtalare i trd, 300W PMPO, aktiv   18 MEGAPART    80 918   18 SP-100
+1367534  root.tillbeh___ouml____r.h___ouml____gtalare Hvgtalare i trd, 300W PMPO, aktiv, svart  18 MEGAPART    80 0  18 SP-101
+1367535  root.tillbeh___ouml____r.h___ouml____gtalare Subwooferpaket i trd, 800W PMPO, 20W RMS  18 MEGAPART    200   211   18 SP-300
+\.
+EXPLAIN ANALYZE select a.manufactur from p a where kat ~ 'root.tillbeh___ouml____r.h___ouml____gtalare.*' group by manufactur order by lower(manufactur);
+EXPLAIN ANALYZE select a.manufactur from p a where kat ~ 'root.tillbeh___ouml____r.h___ouml____gtalare.*' group by manufactur order by lower(manufactur);

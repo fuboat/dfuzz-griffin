@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS test_intarray_table;
+CREATE TABLE test_intarray_table (
+id text NOT NULL PRIMARY KEY,
+intarray_column integer[]
+);
+INSERT INTO test_intarray_table (id, intarray_column) VALUES ('x', '{}');
+CREATE EXTENSION IF NOT EXISTS intarray;
+CREATE INDEX intarray_index ON test_intarray_table USING gist (intarray_column gist__int_ops);
+SET ENABLE_SEQSCAN TO OFF;
+SELECT * FROM test_intarray_table WHERE "intarray_column" = '{}';

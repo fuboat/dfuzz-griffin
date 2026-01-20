@@ -1,0 +1,16 @@
+DROP FUNCTION IF EXISTS get_this_column(text);
+DROP TABLE IF EXISTS "thisTable";
+CREATE TABLE "thisTable" ("thisColumn" varchar);
+INSERT INTO "thisTable" ("thisColumn") VALUES ('abcde'), ('Abcdef'), ('aBCdef'), ('Xyz'), ('ABCtest'), ('abced'), ('testABC'), ('abcdefgh');
+CREATE INDEX ON "thisTable" (upper("thisColumn") text_pattern_ops);
+CREATE OR REPLACE FUNCTION get_this_column(c text)
+RETURNS SETOF text AS
+$BODY$
+SELECT "thisColumn" FROM "thisTable" WHERE upper("thisColumn") like $1 limit 10;
+$BODY$
+LANGUAGE 'sql' VOLATILE
+COST 100
+ROWS 1000;
+ALTER FUNCTION get_this_column(text) OWNER TO postgres;
+EXPLAIN ANALYZE SELECT "thisColumn" FROM "thisTable" WHERE upper("thisColumn") like 'ABC%';
+EXPLAIN ANALYZE SELECT * FROM get_this_column('ABC');

@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS "users" (id int);
+CREATE TABLE IF NOT EXISTS "organizations" (id int);
+CREATE TABLE IF NOT EXISTS "greetings" (id int, user_id int);
+ALTER TABLE "users" ADD COLUMN "fo_mapping_id" integer;
+SELECT id FROM greetings WHERE user_id=284 LIMIT 1;
+ALTER TABLE "organizations" ADD COLUMN "default_foid" integer;
+SELECT attname FROM pg_attribute WHERE attrelid = '"users"'::regclass AND attname = 'fo_mapping_id';
+SELECT attname FROM pg_attribute WHERE attrelid = '"organizations"'::regclass AND attname = 'default_foid';

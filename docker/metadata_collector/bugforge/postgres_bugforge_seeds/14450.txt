@@ -1,0 +1,35 @@
+CREATE TABLE my_table (
+    id INTEGER PRIMARY KEY,
+    value TEXT
+);
+
+INSERT INTO my_table (id, value) VALUES
+(1, 'data_one'),
+(2, 'data_two'),
+(3, 'data_three'),
+(4, 'data_four'),
+(5, 'data_five');
+
+CREATE OR REPLACE FUNCTION original_fun(p_id INTEGER)
+RETURNS TIMESTAMP AS $$
+BEGIN
+    IF p_id % 2 = 0 THEN
+        RETURN NOW();
+    ELSE
+        RETURN '2023-01-01 10:00:00'::timestamp + (p_id * INTERVAL '1 minute');
+    END IF;
+END;
+$$ LANGUAGE plpgsql VOLATILE;
+
+CREATE OR REPLACE FUNCTION new_fun(p_id INTEGER)
+RETURNS TIMESTAMP AS $$
+BEGIN
+    RETURN '2023-01-01 10:00:00'::timestamp + (p_id * INTERVAL '1 minute');
+END;
+$$ LANGUAGE plpgsql STABLE;
+
+SELECT a.id, original_fun(a.id), new_fun(a.id)
+FROM my_table a
+WHERE COALESCE(original_fun(a.id), '1900-01-01 00:00:00'::timestamp) != COALESCE(new_fun(a.id), '1900-01-01 00:00:00'::timestamp);
+
+SELECT original_fun(2), new_fun(2);

@@ -1,0 +1,13 @@
+create table uops_imp2 (cline varchar);
+copy uops_imp2 from STDIN;
+<root>
+  <item id="1">First line</item>
+  <item id="2">Second line</item>
+  <item id="3">Third line</item>
+  <item id="4">Fourth line</item>
+  <item id="5">Fifth line</item>
+</root>
+\.
+select version ();
+select * from uops_imp2 offset 0 limit 6;
+select count(*) from uops_imp2;

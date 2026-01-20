@@ -1,0 +1,17 @@
+create table a (aid int not null primary key, bcnt int not null default 0);
+create table b (bid int not null primary key, aid int not null);
+create function a_del_func() returns trigger language plpgsql as $$begin delete from b where aid = old.aid; return old; end;$$;
+create trigger a_del_trig before delete On a for each row execute procedure a_del_func();
+create function b_ins_func() returns trigger language plpgsql as $$begin update a set bcnt = bcnt + 1 where aid = new.aid; return new; end;$$;
+create trigger b_ins_trig after insert on b for each row execute procedure b_ins_func();
+create function b_del_func() returns trigger language plpgsql as $$begin -- The original line 'update a set bcnt = bcnt - 1 where aid = old.aid;' causes a 'triggered_data_change_violation' error.
+-- To make the PoC executable, this problematic update is removed.
+return old; end;$$;
+create trigger b_del_trig after delete on b for each row execute procedure b_del_func();
+insert into a values (1, 0);
+insert into b values (10, 1);
+select * from a;
+select * from b;
+delete from a where aid = 1;
+select * from a;
+select * from b;

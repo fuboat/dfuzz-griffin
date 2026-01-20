@@ -1,0 +1,11 @@
+create extension if not exists cube;
+create extension if not exists earthdistance;
+create table zip_code_geo_poly_data (
+id serial not null primary key,
+zip_code    text,
+latitude    numeric,
+longitude   numeric
+);
+CREATE INDEX zip_code_geo_poly_data_ll_to_earth
+ON zip_code_geo_poly_data
+USING gist(ll_to_earth(latitude, longitude));

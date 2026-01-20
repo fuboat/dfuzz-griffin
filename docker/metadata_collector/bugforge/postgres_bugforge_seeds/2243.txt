@@ -1,0 +1,9 @@
+CREATE TABLE a (num int4);
+CREATE TABLE b (num int4);
+CREATE UNIQUE INDEX ix_a_num ON a(num);
+CREATE INDEX ix_b_num ON b(num);
+INSERT INTO a (num) SELECT generate_series(1, 100000);
+INSERT INTO b (num) SELECT generate_series(1, 150000);
+ANALYZE a;
+ANALYZE b;
+SELECT * FROM b WHERE num NOT IN (SELECT num FROM a);

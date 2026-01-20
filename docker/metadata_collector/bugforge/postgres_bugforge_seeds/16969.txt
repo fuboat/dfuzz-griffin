@@ -1,0 +1,6 @@
+CREATE TABLE test(id int NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY,name text NOT NULL);
+INSERT INTO test (name) VALUES ('Adam');
+INSERT INTO test (name) VALUES ('Adam'), ('Eve');
+INSERT INTO test (id, name) VALUES (DEFAULT, 'Adam');
+INSERT INTO test (id, name) VALUES (DEFAULT, 'Adam'), (DEFAULT, 'Eve');
+INSERT INTO test (id, name) OVERRIDING SYSTEM VALUE VALUES (DEFAULT, 'Adam'), (DEFAULT, 'Eve');

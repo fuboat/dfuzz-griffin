@@ -1,0 +1,4 @@
+CREATE TABLE uuidtab(id uuid NOT NULL, num int, PRIMARY KEY (id));
+INSERT INTO uuidtab VALUES('8555b4c4-5b3d-41ab-9f0f-c71120a583b1',10);
+PREPARE test_uuid_query(text) AS SELECT * FROM uuidtab WHERE id = $1::uuid;
+EXECUTE test_uuid_query('8555b4c4-5b3d-41ab-9f0f-c71120a583b1');

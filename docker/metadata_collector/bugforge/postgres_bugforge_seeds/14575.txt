@@ -1,0 +1,12 @@
+create database tmp1 with template template0;
+create table public.test(c0 serial unique check(c0>0), c1 serial unique check(c1>0), c2 serial unique check(c2>0), c3 serial unique check(c3>0), c4 serial, c5 serial, c6 serial, c7 serial, c8 serial, c9 serial, c10 serial, c11 serial, c12 serial, c13 serial, c14 serial, c15 serial, c16 serial, c17 serial, c18 serial, c19 serial, c20 serial, c21 serial, c22 serial, c23 serial, c24 serial, c25 serial, c26 serial, c27 serial, c28 serial, c29 serial, c30 serial, c31 serial, c32 serial, c33 serial, c34 serial, c35 serial, c36 serial, c37 serial, c38 serial, c39 serial);
+create schema s1;
+select pg_size_pretty(pg_xlog_location_diff(pg_current_xlog_insert_location(),sent_location)), pg_size_pretty(pg_xlog_location_diff(pg_current_xlog_insert_location(),replay_location)) from pg_stat_replication;
+create table if not exists s1.test1 (like public.test including all);
+select count(*) from pg_class;
+checkpoint;
+create database test with template tmp1;
+drop schema s1 cascade;
+create database test1 with template tmp1;
+drop database test;
+drop database test1;

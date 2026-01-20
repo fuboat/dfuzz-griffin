@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS mytest;
+DROP EXTENSION IF EXISTS pg_trgm;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+WITH q1 AS (SELECT repeat('x',250*1024*1024) AS mydata) SELECT count(*) FROM q1 WHERE lower(mydata) LIKE '%a%';
+CREATE TABLE mytest AS WITH q1 AS (SELECT repeat('x',260*1024*1024) AS mydata) SELECT * FROM q1;
+SELECT count(*) FROM mytest WHERE lower(mydata) LIKE '%a%';
+CREATE INDEX ON mytest USING gin(lower(mydata) gin_trgm_ops);
+DROP TABLE IF EXISTS mytest;
+DROP EXTENSION IF EXISTS pg_trgm;

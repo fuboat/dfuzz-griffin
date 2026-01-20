@@ -1,0 +1,9 @@
+CREATE DOMAIN i AS int;
+CREATE FUNCTION f1() RETURNS i LANGUAGE SQL RETURN 1;
+CREATE FUNCTION f2() RETURNS i LANGUAGE SQL RETURN 2;
+CREATE FUNCTION f3() RETURNS i LANGUAGE SQL RETURN 3;
+CREATE FUNCTION f4() RETURNS i LANGUAGE SQL RETURN 4;
+CREATE FUNCTION f5() RETURNS i LANGUAGE SQL RETURN 5;
+SELECT f1();
+SELECT pp.oid, proname, pronamespace, proowner, prolang, prorettype FROM pg_proc pp INNER JOIN pg_namespace pn ON (pp.pronamespace = pn.oid) WHERE pn.nspname='public' AND proname IN ('f1', 'f2', 'f3', 'f4', 'f5');
+DROP DOMAIN i CASCADE;

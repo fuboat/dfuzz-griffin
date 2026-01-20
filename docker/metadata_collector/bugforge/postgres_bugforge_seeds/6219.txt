@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS service_point_observations;
+
+CREATE TABLE service_point_observations (
+    observation_start timestamp
+);
+
+INSERT INTO service_point_observations (observation_start) VALUES
+    ('2011-01-01 00:00:00'),
+    ('2011-01-01 12:00:00'),
+    ('2011-01-02 00:00:00'),
+    ('2011-01-02 12:00:00'),
+    ('2011-01-03 00:00:00'),
+    ('2011-01-03 12:00:00'),
+    ('2011-01-04 00:00:00'),
+    ('2010-12-31 00:00:00'),
+    ('2010-12-30 00:00:00');
+
+SELECT date_part('isoyear', observation_start), observation_start FROM service_point_observations WHERE observation_start >= '2011-01-01' AND observation_start < '2011-01-02' LIMIT 5;
+SELECT date_part('isoyear', observation_start), observation_start FROM service_point_observations WHERE observation_start >= '2011-01-02' AND observation_start < '2011-01-03' LIMIT 5;
+SELECT date_part('isoyear', observation_start), observation_start FROM service_point_observations WHERE observation_start >= '2011-01-03' AND observation_start < '2011-01-04' LIMIT 5;

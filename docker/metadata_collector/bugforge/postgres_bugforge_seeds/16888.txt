@@ -1,0 +1,36 @@
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS customer;
+
+CREATE TABLE orders (
+    o_custkey INTEGER,
+    o_orderstatus CHAR(1),
+    o_comment TEXT
+);
+
+CREATE TABLE customer (
+    c_custkey INTEGER,
+    c_name VARCHAR(25),
+    c_nationkey INTEGER,
+    c_acctbal NUMERIC(15, 2)
+);
+
+INSERT INTO customer (c_custkey, c_name, c_nationkey, c_acctbal) VALUES
+(1, 'Customer#000000001', 1, 1000.00),
+(2, 'Customer#000000005', 2, 2000.50),
+(3, 'Customer#000000005', 3, 3000.75),
+(4, 'Customer#000000005', 5, 4000.00),
+(5, 'Customer#000000006', 1, 500.00),
+(6, 'Customer#000000005', 4, 2000.50),
+(7, 'Customer#000000005', 1, 3000.75);
+
+INSERT INTO orders (o_custkey, o_orderstatus, o_comment) VALUES
+(1, 'P', 'Pending comment'),
+(2, 'F', 'Finished comment 1'),
+(3, 'F', 'Finished comment 2'),
+(4, 'F', 'Finished comment 3'),
+(5, 'O', 'Open comment'),
+(6, 'F', 'Finished comment 4'),
+(7, 'F', 'Finished comment 5');
+
+SELECT   "t13"."c_acctbal" FROM     (SELECT     "t11"."o_comment", "t12"."c_nationkey", "t12"."c_acctbal" FROM       (SELECT * FROM   "orders" WHERE  "o_orderstatus" = 'F') AS "t11" INNER JOIN (SELECT * FROM   "customer" WHERE  "c_nationkey" <= 4 AND    "c_name" = 'Customer#000000005') AS "t12" ON         "t11"."o_custkey" > "t12"."c_custkey" GROUP BY   "t11"."o_comment", "t12"."c_nationkey", "t12"."c_acctbal") AS "t13" GROUP BY "t13"."c_acctbal" offset 8 rows FETCH next 18 rows only;
+SELECT     "t23"."c_acctbal" FROM       (SELECT * FROM   "orders" WHERE  "o_orderstatus" = 'F') AS "t22" INNER JOIN (SELECT * FROM   "customer" WHERE  "c_nationkey" <= 4 AND    "c_name" = 'Customer#000000005') AS "t23" ON         "t22"."o_custkey" > "t23"."c_custkey" GROUP BY   "t23"."c_acctbal" offset 8 rows FETCH next 18 rows only;

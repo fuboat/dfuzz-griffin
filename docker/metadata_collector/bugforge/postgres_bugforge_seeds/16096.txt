@@ -1,0 +1,4 @@
+CREATE TABLE ma_table (classe INT, valeur INT);
+INSERT INTO ma_table VALUES (2, 100), (2, 200), (1, 10), (1, 20);
+INSERT INTO ma_table ( SELECT 1, SUM(valeur) FROM ma_table WHERE classe = 2);
+INSERT INTO ma_table ( SELECT 1, SUM(valeur) FROM ma_table WHERE classe = 2); SELECT * FROM ma_table WHERE classe = 1;

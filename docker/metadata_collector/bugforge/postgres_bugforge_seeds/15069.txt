@@ -1,0 +1,13 @@
+create table test_t (a varchar(10), b varchar (20), c int);
+insert into test_t (a,b,c) values ('a', 'a', 1);
+insert into test_t (a,b,c) values (' a', 'a', 2);
+insert into test_t (a,b,c) values ('\ta', 'a', 4);
+insert into test_t (a,b,c) values ('\t a', 'a', 8);
+insert into test_t (a,b,c) values ('b', 'b', 1);
+insert into test_t (a,b,c) values (' b', 'b', 2);
+insert into test_t (a,b,c) values ('\tb', 'b', 4);
+insert into test_t (a,b,c) values ('\t b', 'b', 8);
+select keyword, sum(t.c) as cc from ( select upper(regexp_replace(a, '\\s+', '')) as keyword, c from test_t ) t group by keyword;
+select upper(regexp_replace(a, '\\s+', '')) as keyword, sum(c) from test_t group by upper(regexp_replace(a, '\\s+', ''));
+select keyword, sum(t.c) as cc from ( select upper(regexp_replace(b, '\\s+', '')) as keyword, c from test_t ) t group by keyword;
+select upper(regexp_replace(b, '\\s+', '')) as keyword, sum(c) from test_t group by upper(regexp_replace(b, '\\s+', ''));

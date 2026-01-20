@@ -1,0 +1,16 @@
+CREATE EXTENSION plperl;
+create table mytable ( id integer );
+CREATE OR REPLACE FUNCTION mytrigger() RETURNS trigger AS $BODY$
+return undef
+$BODY$ LANGUAGE plperl VOLATILE COST 100;
+CREATE TRIGGER "insert" BEFORE INSERT ON mytable FOR EACH ROW EXECUTE PROCEDURE mytrigger();
+CREATE OR REPLACE FUNCTION myfunc() RETURNS text AS $BODY$
+package foo;
+sub foo {
+  main::spi_exec_query(q{INSERT INTO mytable VALUES (1) RETURNING id});
+};
+package main;
+foo::foo();
+return;
+$BODY$ LANGUAGE plperl VOLATILE COST 100;
+select * from myfunc();

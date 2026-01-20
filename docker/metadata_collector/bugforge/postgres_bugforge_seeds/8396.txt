@@ -1,0 +1,5 @@
+create table plant (plant_id character varying( 6 ), city character varying( 25 ), constraint p_pk_pid primary key ( plant_id ));
+insert into plant ( plant_id, city ) values ( '14 ST', 'San Francisco' ), ( 'FOLSOM', 'San Francisco' ), ( 'CHAVEZ', 'San Francisco' ), ( 'HEINZ', 'Berkeley' );
+create view plant_extend as select plant_id as plant_id, row_number() over ( partition by city order by plant_id ) as plant_number, count(*) over ( partition by city ) as of_plants_in_city, city as city from plant;
+select * from plant_extend where plant_id = 'FOLSOM';
+select plant_id as plant_id, row_number() over ( partition by city order by plant_id ) as plant_number, count(*) over ( partition by city ) as of_plants_in_city, city as city from plant where plant_id = 'FOLSOM';

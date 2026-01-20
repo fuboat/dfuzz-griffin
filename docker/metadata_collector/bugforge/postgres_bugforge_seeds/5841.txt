@@ -1,0 +1,4 @@
+create table t (foo varchar, bar integer);
+insert into t values ('a', 1), ('b', 2), ('c', 1);
+select *, 1+rank() over (partition by bar) from t;
+select *, rank() over (partition by bar) + 1 from t;

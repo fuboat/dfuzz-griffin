@@ -1,0 +1,10 @@
+CREATE TABLE test1 (een bigint PRIMARY KEY, twee int UNIQUE NOT NULL, data text);
+explain select * from test1 where een > 0 and een < 1000;
+explain select * from test1 where een = 99;
+explain select * from test1 where twee < 1000;
+explain select * from test1 where twee > 0 and twee < 1000;
+explain select * from test1 where twee = 99;
+explain select * from test1 where een > 0 and een < 1000;
+explain select * from test1 where een = 99;
+ANALYSE;
+explain select * from test1 where twee < 1000;

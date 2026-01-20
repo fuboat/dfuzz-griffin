@@ -1,0 +1,7 @@
+CREATE UNLOGGED TABLE filler(a int, b text STORAGE plain);
+INSERT INTO filler SELECT g, repeat('x', 1000) FROM generate_series(1, 50000) g;
+CREATE TEMP TABLE tbl(a int);
+INSERT INTO tbl SELECT g FROM generate_series(1, 200000) g;
+INSERT INTO tbl SELECT g FROM generate_series(1, 200000) g;
+DROP TABLE filler;
+INSERT INTO tbl SELECT g from generate_series(1, 200000) g;

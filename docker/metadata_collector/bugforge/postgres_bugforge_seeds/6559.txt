@@ -1,0 +1,16 @@
+CREATE TYPE rec_t AS (val INTEGER);
+CREATE TABLE tbl (rec rec_t, val INTEGER);
+INSERT INTO tbl (val) VALUES (NULL);
+INSERT INTO tbl (rec.val) VALUES (NULL);
+CREATE LANGUAGE plpython3u;
+CREATE OR REPLACE FUNCTION trg() RETURNS trigger
+LANGUAGE plpython3u
+AS $$
+    return TD["new"]
+$$;
+CREATE TRIGGER "!trg()"
+BEFORE INSERT OR UPDATE ON tbl
+FOR EACH ROW
+EXECUTE PROCEDURE trg();
+INSERT INTO tbl (val) VALUES (NULL);
+INSERT INTO tbl (rec.val) VALUES (NULL);

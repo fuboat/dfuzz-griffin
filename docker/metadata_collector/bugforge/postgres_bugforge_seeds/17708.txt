@@ -1,0 +1,25 @@
+CREATE TABLE tree (
+    id INT PRIMARY KEY,
+    link INT,
+    data TEXT
+);
+
+INSERT INTO tree (id, link, data) VALUES
+(1, NULL, 'Node 1'),
+(2, 1, 'Node 2'),
+(3, 1, 'Node 3'),
+(4, 2, 'Node 4'),
+(5, 2, 'Node 5'),
+(6, 3, 'Node 6');
+
+WITH RECURSIVE search_tree(id, link, data) AS (
+    SELECT t.id, t.link, t.data
+    FROM tree t
+    WHERE t.link IS NULL -- Start with root nodes
+    UNION ALL
+    SELECT t.id, t.link, t.data
+    FROM tree t
+    JOIN search_tree st ON t.link = st.id
+    WHERE t.id < 7 -- Added a condition to prevent infinite recursion if data allows, or just to limit results
+) SEARCH DEPTH FIRST BY id SET ordercol
+SELECT id, link, data, ordercol FROM search_tree;

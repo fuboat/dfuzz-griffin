@@ -1,0 +1,14 @@
+CREATE SCHEMA IF NOT EXISTS rpcworker;
+
+CREATE TABLE rpcworker.Requests (
+    RequestID SERIAL PRIMARY KEY,
+    state TEXT NOT NULL DEFAULT 'UNCLAIMED',
+    Claimed BOOLEAN DEFAULT NULL
+);
+
+INSERT INTO rpcworker.Requests (state, Claimed) VALUES ('UNCLAIMED', NULL);
+INSERT INTO rpcworker.Requests (state, Claimed) VALUES ('UNCLAIMED', NULL);
+INSERT INTO rpcworker.Requests (state, Claimed) VALUES ('CLAIMED', TRUE);
+
+SELECT Requests.RequestID FROM rpcworker.Requests WHERE state = 'UNCLAIMED' AND Requests.Claimed IS NULL ORDER BY Requests.RequestID LIMIT 1 FOR UPDATE;
+SELECT Requests.RequestID FROM rpcworker.Requests WHERE state = 'UNCLAIMED' AND Requests.Claimed IS NULL ORDER BY Requests.RequestID LIMIT 1;

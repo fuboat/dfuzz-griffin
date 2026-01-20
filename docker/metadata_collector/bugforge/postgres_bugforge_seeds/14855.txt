@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS sometable;
+
+CREATE TABLE sometable (
+    a INT,
+    b TEXT,
+    c TEXT
+);
+
+INSERT INTO sometable (a, b, c)
+SELECT
+    generate_series(1, 10000),
+    md5(random()::text),
+    md5(random()::text)
+FROM generate_series(1, 10000);
+
+CREATE INDEX idx_sometable_a_b ON sometable (a, b);
+
+ANALYZE sometable;
+
+SELECT a,b FROM sometable WHERE a=123;

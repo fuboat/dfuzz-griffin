@@ -1,0 +1,18 @@
+WITH RECURSIVE x ( x ) AS (
+    SELECT 1
+    UNION ALL
+    SELECT combined_x.x
+    FROM (
+        ( SELECT x_inner.x
+          FROM ( ( SELECT 4 AS x ) UNION ALL ( SELECT 5 AS x ) ) AS x_inner
+          WHERE x_inner.x BETWEEN 1 AND 2 AND x_inner.x < ( SELECT 3 GROUP BY DISTINCT ROLLUP ( x_inner.x , x_inner.x ) , ROLLUP ( x_inner.x , x_inner.x ) )
+        )
+        UNION ALL
+        ( SELECT x_cte.x
+          FROM x AS x_cte OFFSET 0 LIMIT 5
+        )
+    ) AS combined_x
+    GROUP BY ROLLUP ( ( combined_x.x , combined_x.x , combined_x.x ) , ( ( SELECT TRIM ( TRAILING ' ' FROM SUBSTRING ( VERSION ( ) FROM '^[^0-9]*' ) ) WHERE ( combined_x.x IS NOT NULL ) ) , combined_x.x ) )
+) CYCLE x SET BOOLEAN USING VALUES
+SELECT FROM x GROUP BY DISTINCT CUBE ( x , x , x ) ;
+RESET ALL ;

@@ -1,0 +1,7 @@
+CREATE TABLE offices(id SERIAL8 UNIQUE PRIMARY KEY, street VARCHAR(128));
+CREATE TABLE employees(id SERIAL8 UNIQUE PRIMARY KEY, name VARCHAR(128));
+CREATE TABLE employee_offices (
+    employee_id BIGINT REFERENCES employees(id) ON UPDATE CASCADE,
+    office_id BIGINT REFERENCES offices(id) ON UPDATE CASCADE,
+    PRIMARY KEY (employee_id, office_id)
+);

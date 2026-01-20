@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS messages CASCADE;
+DROP SEQUENCE IF EXISTS messages_id_seq;
+CREATE SEQUENCE messages_id_seq;
+CREATE TABLE messages (id integer NOT NULL DEFAULT nextval('messages_id_seq'::regclass), sender_id integer NOT NULL, rcptto_id integer NOT NULL, subject text, body text, read boolean NOT NULL DEFAULT false, deleted boolean NOT NULL DEFAULT false, created_at timestamp without time zone, updated_at timestamp without time zone, CONSTRAINT messages_pkey PRIMARY KEY (id));
+INSERT INTO messages (sender_id, rcptto_id, created_at) VALUES (1, 10, now());
+INSERT INTO messages (sender_id, rcptto_id, created_at) VALUES (2, 20, now());
+INSERT INTO messages (sender_id, rcptto_id, created_at) VALUES (3, 30, now());
+EXPLAIN SELECT * FROM messages WHERE (messages."id" = 111111);
+EXPLAIN SELECT * FROM messages WHERE (messages."id" = 11111111111111111111111111111111111111111111111111);

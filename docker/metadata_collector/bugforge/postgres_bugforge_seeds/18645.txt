@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS public.foo
+(
+device_key uuid NOT NULL,
+message_created_date_time timestamp with time zone NOT NULL DEFAULT CURRENT_TIMESTAMP,
+message_id bigint NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 9223372036854775807 CACHE 1 )
+) PARTITION BY LIST (device_key);
+create table foo_1 (like foo including all excluding identity);
+alter table foo attach partition foo_1 for values in
+('A1BBF163-6375-4C3D-8846-CDFABCBA7580');
+create table foo_2 (like foo including all excluding identity);
+alter table foo attach partition foo_2 for values in
+('B1BBF163-6375-4C3D-8846-CDFABCBA7580');

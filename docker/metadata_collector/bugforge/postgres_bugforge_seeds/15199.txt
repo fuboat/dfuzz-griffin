@@ -1,0 +1,7 @@
+select oid, ctid, xmin, xmax, cmin, cmax from pg_authid where xmin::text::bigint > (select relfrozenxid::text::bigint from pg_class where relname='pg_authid');
+select relfrozenxid from pg_catalog.pg_class where relname = 'pg_authid';
+CREATE ROLE "testrole";
+vacuum freeze pg_authid;
+drop role "testrole";
+vacuum freeze pg_authid;
+select relfrozenxid::text::bigint from pg_class where relname='pg_authid';

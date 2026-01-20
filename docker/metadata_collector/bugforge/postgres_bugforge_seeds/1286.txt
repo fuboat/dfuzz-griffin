@@ -1,0 +1,7 @@
+CREATE TABLE movimenti (
+    TYPE_REF INTEGER,
+    IDREF INTEGER,
+    IDMOVIMENT INTEGER
+);
+
+CREATE INDEX "MOVIMENTII5" ON movimenti USING btree (upper(((to_char(TYPE_REF, 'S0000000000'::text) || to_char(IDREF, 'S0000000000'::text)) || to_char(IDMOVIMENT, 'S0000000000'::text))));

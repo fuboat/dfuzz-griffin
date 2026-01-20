@@ -1,0 +1,9 @@
+create table if not exists ngx_char  (
+charcol char(10) not null,
+varcharcol varchar(10) not null
+);
+truncate table ngx_char;
+insert into ngx_char (charcol, varcharcol) values ('A', 'A');
+insert into ngx_char (charcol, varcharcol) values ('A    ', 'A   ');
+select charcol || 'B', varcharcol || 'C' from ngx_char;
+select * from ngx_char where charcol = varcharcol;

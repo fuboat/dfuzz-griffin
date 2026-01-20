@@ -1,0 +1,27 @@
+CREATE TABLE nop_seed (paid_thru date);
+INSERT INTO nop_seed (paid_thru) VALUES ('2023-01-01');
+
+CREATE TABLE subscriptions (id serial primary key, member_id integer, end_date date, void boolean, subscription_type text);
+INSERT INTO subscriptions (id, member_id, end_date, void, subscription_type) VALUES (1, 1, '2022-12-15', false, 'TYPE_VM');
+
+CREATE TABLE mop (id integer primary key, payment_method text);
+INSERT INTO mop (id, payment_method) VALUES (1, 'Credit Card');
+
+CREATE TABLE members_cancel_pending (id integer primary key, alias text, firstname text, lastname text, emailaddress text, membertype text, mail_option_lvl integer);
+INSERT INTO members_cancel_pending (id, alias, firstname, lastname, emailaddress, membertype, mail_option_lvl) VALUES (1, 'testalias', 'John', 'Doe', 'john.doe@example.com', 'v', 1);
+
+CREATE TABLE subscription_types (subscription_type text primary key, sub_class text);
+INSERT INTO subscription_types (subscription_type, sub_class) VALUES ('TYPE_VM', 'VM');
+
+CREATE OR REPLACE FUNCTION current_month_text(p_date date) RETURNS text LANGUAGE plpgsql AS $$ BEGIN RETURN to_char(p_date, 'Month'); END; $$;
+
+CREATE OR REPLACE FUNCTION first_of_another_month(p_date date) RETURNS date LANGUAGE plpgsql AS $$ BEGIN RETURN date_trunc('month', p_date)::date; END; $$;
+
+CREATE OR REPLACE FUNCTION first_of_month() RETURNS date LANGUAGE plpgsql AS $$ BEGIN RETURN date_trunc('month', now())::date; END; $$;
+
+CREATE OR REPLACE VIEW vip_decline_mailers_base AS SELECT m.id, m.alias, m.firstname, m.lastname, m.emailaddress, CASE WHEN s.void = false THEN s.end_date ELSE (s.end_date - '1 mon'::interval)::date END AS paid_thru, mop.payment_method, m.mail_option_lvl, now()::date AS "current_date" FROM nop_seed, subscriptions s JOIN mop ON mop.id = s.member_id JOIN members_cancel_pending m ON m.id = s.member_id AND m.membertype::text = 'v'::text JOIN subscription_types st ON s.subscription_type = st.subscription_type WHERE (s.end_date < nop_seed.paid_thru OR s.void = true) AND st.sub_class::text = 'VM'::text;
+select count(*) from vip_decline_mailers_base;
+CREATE OR REPLACE VIEW vip_mailer_unpaid_current AS SELECT vip_decline_mailers_base.id, vip_decline_mailers_base.alias, vip_decline_mailers_base.firstname, vip_decline_mailers_base.lastname, vip_decline_mailers_base.emailaddress, vip_decline_mailers_base.paid_thru, vip_decline_mailers_base.payment_method, vip_decline_mailers_base.mail_option_lvl, vip_decline_mailers_base."current_date", current_month_text(now()::date) AS current_month_text FROM vip_decline_mailers_base WHERE vip_decline_mailers_base.mail_option_lvl > 0 AND vip_decline_mailers_base.paid_thru >= first_of_another_month((now()::date - '1 mon'::interval)::date) AND vip_decline_mailers_base.paid_thru <= (first_of_month() - 1);
+select count(*) from vip_mailer_unpaid_current;
+explain select count(*) from vip_decline_mailers_base;
+explain select count(*) from vip_mailer_unpaid_current;

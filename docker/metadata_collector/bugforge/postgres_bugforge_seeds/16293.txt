@@ -1,0 +1,6 @@
+create table tt (f1 int, f2 text) partition by list(f1);
+create table t1 partition of tt for values in (1);
+create table tother partition of tt default;
+alter table tother add check (f2 ~ '^[a-z]{100000,}$');
+insert into tt values (1, 'f');
+insert into tt values (3, repeat('1', 100000));

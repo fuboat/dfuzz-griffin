@@ -1,0 +1,11 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE SCHEMA IF NOT EXISTS uuid;
+CREATE SCHEMA IF NOT EXISTS utc;
+CREATE TABLE public.party (party_id uuid, date_updated timestamptz, user_updated text, organization uuid);
+CREATE OR REPLACE FUNCTION uuid.nextval(arg text) RETURNS uuid AS $$ BEGIN RAISE NOTICE '***** uuid.nextval called with text: %', arg; RETURN gen_random_uuid(); END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION uuid.nextval(arg regclass) RETURNS uuid AS $$ BEGIN RAISE NOTICE '***** uuid.nextval called with regclass: %', arg; RETURN gen_random_uuid(); END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION utc.get_timestamp() RETURNS timestamptz AS $$ BEGIN RETURN now() AT TIME ZONE 'UTC'; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION uuid.v4() RETURNS uuid AS $$ BEGIN RETURN gen_random_uuid(); END; $$ LANGUAGE plpgsql;
+INSERT INTO public.party VALUES ( uuid.nextval('party'), utc.get_timestamp(), SESSION_USER::regrole, uuid.v4() );
+INSERT INTO public.party SELECT uuid.nextval('party'::regclass) AS party, utc.get_timestamp() AS date_upated, SESSION_USER::regrole AS user_updated, uuid.v4() AS organization;
+INSERT INTO public.party SELECT d_party AS party, utc.get_timestamp() AS date_upated, SESSION_USER::regrole AS user_updated, uuid.v4() AS organization FROM uuid.nextval('party'::regclass) AS d_party;

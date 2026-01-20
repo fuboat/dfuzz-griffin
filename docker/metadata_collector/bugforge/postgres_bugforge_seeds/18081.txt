@@ -1,0 +1,31 @@
+CREATE OR REPLACE PROCEDURE proc(param text default 'n/a')
+LANGUAGE plpgsql
+AS $procedure$
+BEGIN
+raise info 'proc(%)', param;
+END;
+$procedure$;
+CREATE OR REPLACE PROCEDURE test1()
+LANGUAGE plpgsql
+AS $procedure$
+BEGIN
+call proc();
+END;
+$procedure$;
+CREATE OR REPLACE PROCEDURE proc()
+LANGUAGE plpgsql
+AS $procedure$
+BEGIN
+raise info 'proc()';
+END;
+$procedure$;
+DROP PROCEDURE proc(text);
+CREATE OR REPLACE PROCEDURE test2()
+LANGUAGE plpgsql
+AS $procedure$
+BEGIN
+call proc();
+END;
+$procedure$;
+CALL test2();
+CALL test1();

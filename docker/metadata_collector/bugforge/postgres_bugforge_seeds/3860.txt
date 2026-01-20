@@ -1,0 +1,10 @@
+select xpath('/a', xmlelement(name a, xmlagg(el) )) as el from ( values ( xmlelement(name b, 0) ), ( xmlelement(name c, 0.1) ) ) as t(el);
+select xpath('/root', xmlelement(name root, xmlagg(el)) ) as el from ( values ( xmlelement(name b, 0) ), ( xmlelement(name c, 0.1) ) ) as t(el);
+select xpath('/root/c', xmlelement(name root, xmlagg(el))) as el from ( values ( xmlelement(name b, 0) ), ( xmlelement(name c, 0.1::float4) ) ) as t(el);
+select xpath('/root/b', xmlelement(name root, xmlagg(el))) as el from ( values ( xmlelement(name b, 0) ), ( xmlelement(name c, 0.1::float8) ) ) as t(el);
+select xpath('/root/c', xmlelement(name root, xmlagg(el))) as el from ( values ( xmlelement(name b, 0) ), ( xmlelement(name c, 0.1::float4) ) ) as t(el);
+select xpath('/a',xmlelement(name a, xmlagg(el) )) as el from ( values ( xmlelement(name b, 0) ), ( xmlelement(name c, 0.1) ) ) as t(el);
+select xpath('/a/b',xmlelement(name a, xmlagg(el) )) as el from ( values ( xmlelement(name b, 0.1) ), ( xmlelement(name c, 0.1) ) ) as t(el);
+select xpath('/a/c', xmlelement(name a, xmlelement(name b, 0), xmlelement(name c, 0.1) ));
+select xmlelement(name a, xmlagg(el) ) as el from ( values ( xmlelement(name b, 0) ), ( xmlelement(name c, 0.1) ) ) as t(el);
+select xpath('/a/c', xmlelement(name a, xmlconcat2( xmlelement(name b, 0), xmlelement(name c, 0.1)) ));

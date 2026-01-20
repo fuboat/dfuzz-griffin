@@ -1,0 +1,56 @@
+DO $$
+BEGIN
+    -- Create tables
+    CREATE TABLE test_table_with_partition(
+        id Serial NOT NULL,
+        name Character varying(128) NOT NULL,
+        category_id Integer NOT NULL
+    );
+
+    CREATE TABLE test_table_without_partition(
+        id Serial NOT NULL,
+        name Character varying(128) NOT NULL,
+        category_id Integer NOT NULL
+    );
+
+    CREATE INDEX test_table_without_partition_idx ON test_table_without_partition (category_id);
+
+    -- Create 100 inherited partitions
+    FOR i IN 1..100 LOOP
+        EXECUTE 'CREATE TABLE test_table_partition_'||i||' ( CHECK ( category_id = '||i||' ) ) INHERITS (test_table_with_partition)';
+        EXECUTE 'CREATE INDEX test_table_partition_idx_'||i||' ON test_table_partition_'||i||' (category_id)';
+    END LOOP;
+
+    -- Insert data into one partition and the non-partitioned table
+    FOR i IN 1..1000 LOOP
+        EXECUTE 'INSERT INTO test_table_partition_1(name, category_id) VALUES('||i||',1)';
+        EXECUTE 'INSERT INTO test_table_without_partition(name, category_id) VALUES('||i||',1)';
+    END LOOP;
+END
+$$ LANGUAGE plpgsql;
+
+-- Set constraint_exclusion as mentioned in the bug description
+SET constraint_exclusion = 'partition';
+
+-- Prepare the statement for the partitioned table
+PREPARE stmt_with_partition (integer, integer, character varying) AS
+SELECT * FROM test_table_with_partition WHERE category_id = $1 AND id = $2 AND name = $3;
+
+-- Prepare the statement for the non-partitioned table
+PREPARE stmt_without_partition (integer, integer, character varying) AS
+SELECT * FROM test_table_without_partition WHERE category_id = $1 AND id = $2 AND name = $3;
+
+-- Execute the prepared statements with sample values
+-- For test_table_partition_1, category_id is 1.
+-- id and name will range from 1 to 1000 based on the insert loop.
+EXECUTE stmt_with_partition (1, 1, '1');
+EXECUTE stmt_with_partition (1, 500, '500');
+EXECUTE stmt_with_partition (1, 1000, '1000');
+
+EXECUTE stmt_without_partition (1, 1, '1');
+EXECUTE stmt_without_partition (1, 500, '500');
+EXECUTE stmt_without_partition (1, 1000, '1000');
+
+-- Deallocate the prepared statements
+DEALLOCATE stmt_with_partition;
+DEALLOCATE stmt_without_partition;

@@ -1,0 +1,53 @@
+CREATE TABLE foo (
+bar TEXT,
+baz TEXT
+);
+CREATE OR REPLACE FUNCTION foo_trigger_proc() RETURNS TRIGGER LANGUAGE PLPGSQL AS $$BEGIN RETURN NEW; END$$;
+CREATE TRIGGER foo_trigger BEFORE INSERT OR UPDATE OF bar ON foo FOR EACH ROW EXECUTE PROCEDURE foo_trigger_proc();
+
+DO $$
+BEGIN
+    RAISE NOTICE '--- Attempting ALTER TABLE foo ALTER bar TYPE VARCHAR; (expected to fail) ---';
+    ALTER TABLE foo ALTER bar TYPE VARCHAR;
+    RAISE NOTICE 'ALTER TABLE foo ALTER bar TYPE VARCHAR; succeeded unexpectedly.';
+EXCEPTION
+    WHEN feature_not_supported THEN -- SQLSTATE 0A000
+        RAISE NOTICE 'Caught expected error for ALTER TABLE foo ALTER bar TYPE VARCHAR;: %', SQLERRM;
+    WHEN OTHERS THEN
+        RAISE NOTICE 'Caught unexpected error for ALTER TABLE foo ALTER bar TYPE VARCHAR;: %', SQLERRM;
+END$$;
+
+DO $$
+BEGIN
+    RAISE NOTICE '--- Attempting ALTER TABLE foo ALTER baz TYPE VARCHAR; (expected to succeed) ---';
+    ALTER TABLE foo ALTER baz TYPE VARCHAR;
+    RAISE NOTICE 'ALTER TABLE foo ALTER baz TYPE VARCHAR; succeeded.';
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE NOTICE 'ALTER TABLE foo ALTER baz TYPE VARCHAR; failed unexpectedly: %', SQLERRM;
+END$$;
+
+DO $$
+BEGIN
+    RAISE NOTICE '--- Attempting ALTER TABLE foo DROP bar; (expected to fail due to trigger dependency) ---';
+    ALTER TABLE foo DROP bar;
+    RAISE NOTICE 'ALTER TABLE foo DROP bar; succeeded unexpectedly.';
+EXCEPTION
+    WHEN dependent_objects_still_exist THEN -- SQLSTATE 2BP01
+        RAISE NOTICE 'Caught expected error for ALTER TABLE foo DROP bar;: %', SQLERRM;
+    WHEN OTHERS THEN
+        RAISE NOTICE 'Caught unexpected error for ALTER TABLE foo DROP bar;: %', SQLERRM;
+END$$;
+
+DO $$
+BEGIN
+    RAISE NOTICE '--- Attempting ALTER TABLE foo DROP bar CASCADE; (expected to succeed) ---';
+    ALTER TABLE foo DROP bar CASCADE;
+    RAISE NOTICE 'ALTER TABLE foo DROP bar CASCADE; succeeded.';
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE NOTICE 'ALTER TABLE foo DROP bar CASCADE; failed unexpectedly: %', SQLERRM;
+END$$;
+
+DROP TABLE IF EXISTS foo CASCADE;
+DROP FUNCTION IF EXISTS foo_trigger_proc();

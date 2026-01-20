@@ -1,0 +1,100 @@
+CREATE TABLE cisbanka (
+    id_cisbanka INTEGER PRIMARY KEY,
+    kod TEXT
+);
+
+CREATE TABLE cisdealer (
+    id_cisdealer INTEGER PRIMARY KEY,
+    snaz TEXT,
+    id_cisfakt INTEGER
+);
+
+CREATE TABLE cisfakt (
+    id_cisfakt INTEGER PRIMARY KEY,
+    ico TEXT,
+    cislo_uctu TEXT,
+    id_cisbanka INTEGER
+);
+
+CREATE TABLE cisoprava (
+    id_cisoprava INTEGER PRIMARY KEY,
+    popis TEXT
+);
+
+CREATE TABLE cisopravaceny (
+    cena_bezdph NUMERIC,
+    cena NUMERIC,
+    kdph NUMERIC,
+    id_cismtop INTEGER,
+    platnost_od DATE,
+    platnost_do DATE
+);
+
+CREATE TABLE cispobocka (
+    id_cispobocka INTEGER PRIMARY KEY,
+    stredisko TEXT
+);
+
+CREATE TABLE cismtop (
+    id_cismtop INTEGER PRIMARY KEY,
+    id_cisoprava INTEGER,
+    id_cismttyp INTEGER
+);
+
+CREATE TABLE cismttyp (
+    id_cismttyp INTEGER PRIMARY KEY,
+    id_cisvyrobca INTEGER
+);
+
+CREATE TABLE cisvyrobca (
+    id_cisvyrobca INTEGER PRIMARY KEY,
+    znacka TEXT
+);
+
+CREATE TABLE zakazka (
+    id_zakazka INTEGER PRIMARY KEY,
+    id_cispobocka INTEGER,
+    cislo TEXT,
+    d_prijem DATE,
+    id_ciszaruka INTEGER,
+    id_cismttyp INTEGER,
+    id_cisdealer INTEGER
+);
+
+CREATE TABLE zakazkaoprava (
+    id_zakazka INTEGER,
+    id_cisoprava INTEGER
+);
+
+CREATE TABLE zakazkauct (
+    id_zakazka INTEGER,
+    storno BOOLEAN,
+    d_export TEXT,
+    typ_platby TEXT
+);
+
+CREATE VIEW "faksluexport" AS SELECT "zakazkaoprava"."id_zakazka" as idzakazka,
+"cisopravaceny"."cena_bezdph" as p_cena,
+"cisopravaceny"."cena" as p_cena_c,"cisopravaceny"."kdph" as kdph,
+"zakazka"."id_cispobocka" as pobocka, "cispobocka"."stredisko" as stredisko,"cisoprava"."popis" as "snaz",
+"cisdealer"."snaz" as snazo,"cisfakt"."ico" as ico,"cisfakt"."cislo_uctu" as cbu,"zakazka"."cislo" as "zakazka","cisbanka"."kod" as skb,"cisvyrobca"."znacka" as znacka,
+"zakazka"."id_ciszaruka" as zaruka,
+"zakazkauct"."storno" as storno
+FROM "cisoprava","zakazkaoprava","cisopravaceny","cisdealer", "zakazka", "cisfakt",
+"zakazkauct","cispobocka","cisbanka","cisvyrobca","cismtop","cismttyp"
+WHERE "zakazkaoprava"."id_cisoprava"="cisoprava"."id_cisoprava" AND
+"cisoprava"."id_cisoprava"="cismtop"."id_cisoprava"
+AND "cismtop"."id_cismtop"="cisopravaceny"."id_cismtop"
+AND "cisfakt"."id_cisbanka"="cisbanka"."id_cisbanka"
+AND "zakazka"."id_zakazka"="zakazkaoprava"."id_zakazka"
+AND "cisopravaceny"."platnost_od"<="zakazka"."d_prijem"
+AND ("cisopravaceny"."platnost_do">"zakazka"."d_prijem" OR "cisopravaceny"."platnost_do" IS NULL)
+AND "cismtop"."id_cismttyp"="zakazka"."id_cismttyp"
+AND "cismtop"."id_cismttyp"="cismttyp"."id_cismttyp"
+AND "cisvyrobca"."id_cisvyrobca"="cismttyp"."id_cisvyrobca"
+AND "zakazka"."id_zakazka"="zakazkauct"."id_zakazka" AND
+"zakazka"."id_cisdealer"="cisdealer"."id_cisdealer"
+AND "cisfakt"."id_cisfakt"="cisdealer"."id_cisfakt" AND "zakazkauct"."d_export"='1'
+AND "zakazkauct"."typ_platby"='0'
+AND "zakazka"."id_cispobocka"="cispobocka"."id_cispobocka"
+ORDER BY idzakazka,p_cena DESC;

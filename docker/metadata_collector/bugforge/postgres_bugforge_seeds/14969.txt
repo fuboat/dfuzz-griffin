@@ -1,0 +1,35 @@
+DROP TABLE IF EXISTS tier;
+DROP TABLE IF EXISTS relation;
+
+CREATE TABLE relation (
+    id INT PRIMARY KEY,
+    tier_ids INT[]
+);
+
+CREATE TABLE tier (
+    id INT PRIMARY KEY,
+    name TEXT
+);
+
+INSERT INTO relation (id, tier_ids) VALUES
+(1001, ARRAY[10, 20, 30]),
+(1002, ARRAY[40]),
+(1003, NULL),
+(1004, ARRAY[]::INT[]);
+
+INSERT INTO tier (id, name) VALUES
+(10, 'Tier A'),
+(20, 'Tier B'),
+(30, 'Tier C'),
+(40, 'Tier D'),
+(50, 'Tier E');
+
+SELECT t.id, t.name
+FROM relation r
+LEFT JOIN LATERAL (
+    SELECT unnested_value AS tier_id
+    FROM UNNEST(r.tier_ids) AS unnested_value
+    WHERE CARDINALITY(r.tier_ids) > 1
+) AS d ON TRUE
+INNER JOIN tier t ON t.id = d.tier_id
+WHERE r.id = 1001;

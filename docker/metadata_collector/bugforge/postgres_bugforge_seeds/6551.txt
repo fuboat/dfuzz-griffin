@@ -1,0 +1,26 @@
+create table t (c integer);
+create function p(out x1 integer, out x2 integer, out x3 integer) as $$
+begin
+insert into t values (1);
+get diagnostics x1 = row_count;
+insert into t values (2);
+get diagnostics x2 = row_count;
+insert into t values (3);
+get diagnostics x3 = row_count;
+end;
+$$ language plpgsql;
+select * from p();
+create function p_workaround(out x1 integer, out x2 integer, out x3 integer) as $$
+declare
+tmpvar integer;
+begin
+insert into t values (1);
+get diagnostics tmpvar = row_count;
+x1 := tmpvar;
+insert into t values (2);
+get diagnostics x2 = row_count;
+insert into t values (3);
+get diagnostics x3 = row_count;
+end;
+$$ language plpgsql;
+select * from p_workaround();

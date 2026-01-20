@@ -1,0 +1,8 @@
+CREATE TABLE table1 (id INT PRIMARY KEY, data TEXT);
+CREATE TABLE table2 (id INT PRIMARY KEY, data TEXT);
+CREATE TABLE table3 (id INT PRIMARY KEY, data TEXT);
+CREATE TABLE table4 (id INT PRIMARY KEY, data TEXT);
+
+CREATE PUBLICATION big_tables FOR TABLE table1, table2, table3, table4;
+COMMIT;
+CREATE SUBSCRIPTION sub_name CONNECTION 'host=master.server dbname=db_name user=db_user password=db_password' PUBLICATION big_tables;

@@ -1,0 +1,12 @@
+CREATE TABLE table_a
+(
+ta_col_a	INTEGER
+);
+CREATE TABLE table_b
+(
+tb_col_a	INTEGER
+);
+INSERT INTO table_a ( ta_col_a ) VALUES ( 50 );
+SELECT table_a.* FROM table_a, table_b WHERE table_a.ta_col_a > 0;
+INSERT INTO table_b ( tb_col_a ) VALUES ( 50 );
+SELECT table_a.* FROM table_a, table_b WHERE table_a.ta_col_a > 0;

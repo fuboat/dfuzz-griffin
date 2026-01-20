@@ -1,0 +1,4 @@
+CREATE TABLE objects (id character varying(28), name character varying(50), altname character varying(50), type character varying(3), domainid character varying(28), status smallint, dbver integer, created timestamp without time zone, lastmodified timestamp without time zone, assignedto character varying(28));
+CREATE INDEX ix_objects_id ON objects USING btree (id);
+explain select * from objects where id like 'W7iM5uvo23pHqzckPWbuRPTSxDk_';
+explain select * from objects where id like 'W7iM5uvo23pHqzckPWbuRPTSxDk_' and id>'W7iM5uvo23pHqzckPWbuRPTSxDk' and id<'W7iM5uvo23pHqzckPWbuRPTSxDl';

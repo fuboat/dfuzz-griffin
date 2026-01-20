@@ -1,0 +1,3 @@
+CREATE TABLE testtable(a serial PRIMARY KEY, b bigint, c bigint);
+CREATE UNIQUE INDEX super_unique_idx ON testtable( COALESCE(b, 0), COALESCE(c, 0));
+INSERT INTO testtable(b, c) VALUES (1, 2) ON CONFLICT ((COALESCE(b, 0)), (COALESCE(c, 0))) DO NOTHING;

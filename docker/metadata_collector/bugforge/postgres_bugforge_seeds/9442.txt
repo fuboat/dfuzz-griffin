@@ -1,0 +1,3 @@
+CREATE OR REPLACE FUNCTION upd_perm_trigger_fun() RETURNS event_trigger AS $$ BEGIN RAISE NOTICE 'Event Trigger Fired'; END; $$ LANGUAGE plpgsql;
+DROP EVENT TRIGGER IF EXISTS upd_perm_event_trigger;
+CREATE EVENT TRIGGER upd_perm_event_trigger ON ddl_command_end WHEN TAG IN ('CREATE TABLE', 'CREATE SEQUENCE', 'CREATE SCHEMA') EXECUTE PROCEDURE upd_perm_trigger_fun();

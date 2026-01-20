@@ -1,0 +1,4 @@
+create table parent_table (someint integer not null);
+create table child_table (id integer) inherits (parent_table);
+alter table only child_table alter column someint drop not null;
+insert into child_table (someint) values (null);

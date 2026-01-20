@@ -1,0 +1,12 @@
+CREATE TABLE users (id serial PRIMARY KEY, name varchar, date timestamp);
+CREATE TABLE orders (id serial PRIMARY KEY, name varchar, user_id int REFERENCES users (id));
+INSERT INTO users (id, name) VALUES (1, 'foo');
+INSERT INTO orders (id, name, user_id) VALUES (1, 'order 1', 1);
+COMMIT;
+BEGIN ISOLATION LEVEL REPEATABLE READ;
+UPDATE orders SET name = 'order of foo', user_id = 1 WHERE id = 1;
+UPDATE orders SET name = 'order of foo (2)', user_id = 1 WHERE id = 1;
+COMMIT;
+BEGIN ISOLATION LEVEL REPEATABLE READ;
+UPDATE users SET date = now() WHERE id = 1;
+COMMIT;

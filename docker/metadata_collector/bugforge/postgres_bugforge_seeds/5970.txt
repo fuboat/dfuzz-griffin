@@ -1,0 +1,4 @@
+create table test_collation (id int, name varchar);
+insert into test_collation values (1, 'abc'), (2,'bcd');
+select * from test_collation tc intersect select * from test_collation tc;
+select tc from test_collation tc intersect select tc from test_collation tc;

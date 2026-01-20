@@ -1,0 +1,54 @@
+CREATE TABLE TestBug (Date DATE, Symbol VARCHAR(10), Peg NUMERIC(8, 3), RS03 SMALLINT, RS12 SMALLINT);
+INSERT INTO TestBug VALUES ('5/18/06', 'ABAX', 1.38, 78, 95);
+INSERT INTO TestBug VALUES ('5/18/06', 'IRIX', NULL, 97, 92);
+INSERT INTO TestBug VALUES ('5/18/06', 'SCSC', 1.31, 59, 65);
+CREATE TYPE row_TestBug AS (idx INT, str VARCHAR(512));
+CREATE OR REPLACE FUNCTION fn_TestBug(d DATE) RETURNS SETOF row_TestBug AS $$
+DECLARE
+    varSym VARCHAR(10)  := '';
+    v_peg VARCHAR(5) := ''; -- Renamed from 'peg'
+    numPeg NUMERIC(8, 3) := NULL;
+    varPeg VARCHAR(9) := NULL;
+    v_rs03 VARCHAR(3) := ''; -- Renamed from 'rs03'
+    intRs03 INT := NULL;
+    varRs03 VARCHAR(8) := NULL;
+    v_rs12 VARCHAR(3) := ''; -- Renamed from 'rs12'
+    intRs12 INT := NULL;
+    varRs12 VARCHAR(8) := NULL;
+    str VARCHAR(512) := '';
+    i INT := 0;
+    rtn row_TestBug;
+    rec RECORD;
+BEGIN
+    FOR rec IN SELECT Symbol, RS03, RS12, Peg FROM TestBug WHERE Date=d ORDER BY RS12 DESC LOOP
+        varSym := rec.Symbol;
+        varSym := RTRIM(varSym) || REPEAT(' ', 8 - LENGTH(RTRIM(varSym)));
+
+        v_rs03 := ' NA'; -- Use renamed variable
+        IF (rec.RS03 IS NOT NULL) THEN
+            IF (rec.RS03 > 0) THEN
+                v_rs03 := CAST(rec.RS03 AS VARCHAR); -- Use renamed variable
+            END IF;
+        END IF;
+
+        v_rs12 := ' NA'; -- Use renamed variable
+        IF (rec.RS12 IS NOT NULL) THEN
+            IF (rec.RS12 > 0) THEN
+                v_rs12 := CAST(rec.RS12 AS VARCHAR); -- Use renamed variable
+            END IF;
+        END IF;
+
+        v_peg := '  NA'; -- Use renamed variable
+        IF (rec.Peg IS NOT NULL) THEN
+            v_peg := CAST(CAST(rec.Peg AS NUMERIC(5, 2)) AS VARCHAR); -- Use renamed variable
+        END IF;
+
+        str := varSym || ' 3-Mo RS:' || v_rs03 || '  12-Mo RS:' || v_rs12 || '  PEG: ' || v_peg; -- Use renamed variables
+        rtn := ROW(i, str);
+        RETURN NEXT rtn;
+        i := i + 1;
+    END LOOP;
+    RETURN;
+END;
+$$ LANGUAGE plpgsql;
+SELECT str FROM fn_TestBug('2006/05/18');

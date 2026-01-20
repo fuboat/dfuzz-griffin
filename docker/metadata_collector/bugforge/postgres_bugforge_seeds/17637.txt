@@ -1,0 +1,32 @@
+drop table if exists test;
+drop table if exists tmap;
+create table test(
+id int8,
+vf float8,
+vb bool
+);
+create table tmap(
+id int8,
+mapped_to int8
+);
+insert into tmap values(1, 1);
+insert into tmap values(2, 2);
+insert into test
+with tmp as (select 1::int8 id, '123.4'::text v)
+select t.id,
+case m.mapped_to when 1 then v::float8 else null end,
+case m.mapped_to when 2 then (NULLIF(v, '123.4'))::bool else null end
+from tmp t
+join tmap m on m.id = t.id;
+drop table if exists test;
+create table test(
+id int8,
+vf float8,
+vb bool
+);
+insert into test
+with tmp as (select 1::int8 id, '123.4'::text v)
+select t.id,
+case t.id when 1 then v::float8 else null end,
+case t.id when 2 then (NULLIF(v, '123.4'))::bool else null end
+from tmp t;

@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS mytab;
+DROP TYPE IF EXISTS mytype;
+
+create type mytype AS (a int, b text);
+create table mytab(x int, y mytype);
+insert into mytab values(1, (1, 'abcd'));
+do $$
+declare
+tmp mytype;
+begin
+select y into strict tmp from mytab;
+raise notice '%,%', (tmp).a, (tmp).b;
+end;
+$$;

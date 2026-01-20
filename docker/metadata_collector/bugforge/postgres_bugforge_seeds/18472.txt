@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS public.tab1 ( a integer NOT NULL, b integer NOT NULL );
+CREATE TABLE IF NOT EXISTS public.tab2 ( a_ref integer NOT NULL, c integer NOT NULL );
+INSERT INTO public.tab1 VALUES (1,1),(2,2),(3,3);
+INSERT INTO public.tab2 VALUES (1,5),(1,6),(1,7),(2,8),(2,9),(3,10);
+BEGIN;
+SELECT * FROM public.tab1 t1, LATERAL (SELECT * FROM public.tab2 WHERE "a"="a_ref" LIMIT 1) t2 ORDER BY b ASC LIMIT 1 FOR UPDATE;
+SELECT * FROM public.tab2 FOR UPDATE SKIP LOCKED;
+SELECT * FROM public.tab1 t1, LATERAL (SELECT * FROM public.tab2 WHERE "a"="a_ref") t2 ORDER BY b ASC LIMIT 1 FOR UPDATE;
+SELECT * FROM public.tab1 t1, LATERAL (SELECT * FROM public.tab2 WHERE "a"="a_ref" LIMIT 1) t2 LIMIT 1 FOR UPDATE;

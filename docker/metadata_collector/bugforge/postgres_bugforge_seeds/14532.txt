@@ -1,0 +1,14 @@
+create extension btree_gin;
+create table tbl(id int, t timestamp);
+insert into tbl select 1,now() from generate_series(1,10000);
+create index idx_tbl_1 on tbl using gin (id,t);
+explain select * from tbl where t>current_date;
+set enable_seqscan=off;
+explain select * from tbl where t>current_date;
+create index idx_tbl_2 on tbl using btree(t);
+explain select * from tbl where t>current_date;
+drop index idx_tbl_2;
+set enable_seqscan=on;
+explain select * from tbl where t>(current_date)::timestamp;
+set enable_seqscan=off;
+explain select * from tbl where t>(current_date)::timestamp;

@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION test_ext_set_range(val int4range)
+RETURNS text
+AS 'test_ext', 'test_ext_set_range'
+LANGUAGE C STRICT IMMUTABLE;
+
+SELECT test_ext_set_range('[1,2]'::int4range);

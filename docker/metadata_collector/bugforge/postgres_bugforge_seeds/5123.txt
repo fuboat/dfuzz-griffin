@@ -1,0 +1,5 @@
+CREATE TABLE t (id serial NOT NULL, CONSTRAINT pkey_t PRIMARY KEY (id)) WITH (OIDS=FALSE);
+INSERT INTO t VALUES(default);
+INSERT INTO t VALUES(default);
+INSERT INTO t VALUES(default);
+SELECT id, first_value(id) over(order by id), last_value(id) over(order by id) FROM t;

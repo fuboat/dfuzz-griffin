@@ -1,0 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS intarray;
+SELECT NULLIF('{1,2,3}'::integer[] - '{3,2,1}'::integer[], '{}'::integer[]);
+SELECT '{1,2,3}'::integer[] - '{3,2,1}'::integer[];
+SELECT array_dims('{1,2,3}'::integer[] - '{3,2,1}'::integer[]);
+SELECT array_dims('{}'::integer[]);

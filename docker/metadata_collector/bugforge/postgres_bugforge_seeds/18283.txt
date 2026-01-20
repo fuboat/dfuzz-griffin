@@ -1,0 +1,22 @@
+create table t1 (
+c1 character varying(100),
+c2 character varying(100),
+c3 character varying(100),
+c4 character varying(100),
+c5 character varying(100),
+c6 character varying(100)
+);
+create function randomtext(len int) returns text as $$
+select string_agg(md5(random()::text),'') from generate_series(1,$1/32)
+$$ language sql;
+insert into t1 select
+randomtext(34),randomtext(34),randomtext(34),randomtext(34),randomtext(34),'RST'
+from generate_series(1,1000000);
+SET statement_timeout = 0;
+BEGIN;
+create table t2(a int);
+select pg_backend_pid();
+update t1 set c2=randomtext(34) where c6='RST';
+update t1 set c2=randomtext(34) where c6='RST';
+COMMIT;
+vacuum full t1;

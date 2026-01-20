@@ -1,0 +1,5 @@
+create table test (i integer);
+create index test_idx on test(i);
+prepare c as insert into test values (1);
+alter table test alter i type bigint;
+execute c;

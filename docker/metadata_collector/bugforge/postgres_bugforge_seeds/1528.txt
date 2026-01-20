@@ -1,0 +1,11 @@
+create table t1 ( a smallint primary key, b smallint );
+create table t2 ( a smallint primary key, b smallint );
+insert into t1 values (1, 1);
+insert into t1 values (2, 2);
+insert into t2 values (1, 4);
+insert into t2 values (2, 8);
+select id, min(b) from ( select 1 as id, max(b) as b from t1 union select 2 as id, max(b) from t2 ) as q1 group by id ;
+create view qry1 as select id, min(b) from ( select 1 as id, max(b) as b from t1 union select 2 as id, max(b) from t2 ) as q1 group by id ;
+select * from qry1 where id = 1;
+select * from qry1 where id = 2;
+select * from qry1;

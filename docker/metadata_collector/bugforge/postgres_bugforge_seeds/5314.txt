@@ -1,0 +1,25 @@
+ROLLBACK;
+BEGIN;
+CREATE TABLE bug_level_tree(
+field BIGINT
+);
+CREATE TABLE bug_level_two(
+field bug_level_tree
+);
+CREATE TABLE bug_level_one(
+id BIGINT,
+field bug_level_two
+);
+CREATE FUNCTION bug_procedure(in_text text) RETURNS text AS $$
+DECLARE
+  in_row bug_level_one; -- Declare a local variable of the composite type
+BEGIN
+  -- This assignment attempts to assign a scalar (text) to a composite type variable,
+  -- which triggers the "cannot assign non-composite value to a row variable" error
+  -- as described in the bug report.
+  in_row := in_text;
+  RETURN 'Function would have executed if assignment succeeded.';
+END;
+$$ LANGUAGE plpgsql;
+SELECT '(1,)'::bug_level_one;
+SELECT bug_procedure('(1,)');

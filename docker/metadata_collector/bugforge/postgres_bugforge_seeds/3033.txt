@@ -1,0 +1,24 @@
+DROP TABLE IF EXISTS emp7;
+CREATE TABLE emp7 (empno INT NOT NULL, ename CHAR(10), job CHAR(9), mgr INT, hiredate DATE, sal FLOAT, comm FLOAT, deptno INT);
+CREATE UNIQUE INDEX pkemp7 ON emp7(empno);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(1,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(2,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(3,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(4,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(5,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(6,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(7,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(8,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(9,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(10,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(11,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(12,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(13,'SMITH',10);
+INSERT INTO emp7 (empno, ename, deptno) VALUES(14,'SMITH',10);
+-- First run of the query (expected to be fast)
+SELECT COUNT(*) FROM emp7 emp1, emp7 emp2, emp7 emp3, emp7 emp4, emp7 emp5, emp7 emp6, emp7 emp7_7 WHERE emp7_7.deptno=10;
+-- Simulate large number of inserts and then deletes, which creates dead tuples and can lead to stale statistics
+INSERT INTO emp7 (empno, ename, deptno) SELECT generate_series(10000, 20000), 'SMITH2', 10;
+DELETE FROM emp7 WHERE ename = 'SMITH2';
+-- Second run of the query (expected to be slow or hang due to performance regression)
+SELECT COUNT(*) FROM emp7 emp1, emp7 emp2, emp7 emp3, emp7 emp4, emp7 emp5, emp7 emp6, emp7 emp7_7 WHERE emp7_7.deptno=10;

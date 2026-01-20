@@ -1,0 +1,13 @@
+drop view if exists v1;
+drop table if exists t1;
+drop table if exists t2;
+create table t1(i int, j int);
+create table t2(a int, b int, c int, d int);
+create or replace rule t1_r as on insert to t1 do also insert into t2(c,d) values (new.i, new.j);
+insert into t1 values (1,default);
+insert into t1 values (1,default),(2, default);
+drop rule t1_r on t1;
+create view v1 as select * from t1;
+create or replace rule v1_r as on insert to v1 do also insert into t2(c,d) values (new.i, new.j);
+insert into v1 values (1,default);
+insert into v1 values (1,default),(2, default);

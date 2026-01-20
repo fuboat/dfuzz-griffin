@@ -1,0 +1,78 @@
+create table public.t (
+c1 int primary key,
+c2 text,
+crt_time timestamp
+);
+CREATE TABLE public.undo_t (
+id serial8 primary key,
+xid int8,
+relid oid,
+table_schema text,
+table_name text,
+when_tg text,
+level text,
+op text,
+encoding name,
+old_rec public.t,
+new_rec public.t,
+crt_time timestamp without time zone DEFAULT now(),
+username text,
+client_addr inet,
+client_port int
+);
+CREATE OR REPLACE FUNCTION public.undo_t_trace()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $BODY$
+DECLARE
+v_new_rec public.t;
+v_old_rec public.t;
+v_username text := session_user;
+v_client_addr inet := inet_client_addr();
+v_client_port int := inet_client_port();
+v_xid bigint := txid_current();
+v_encoding name := pg_client_encoding();
+BEGIN
+case TG_OP
+when 'DELETE' then
+v_old_rec := OLD;
+insert into public.undo_t (xid, relid, table_schema, table_name, when_tg, level, op, encoding, old_rec, username, client_addr, client_port)
+values (v_xid, tg_relid, tg_table_schema, tg_table_name, tg_when, tg_level, tg_op, v_encoding, v_old_rec, v_username, v_client_addr, v_client_port);
+when 'INSERT' then
+raise notice '%', NEW;
+v_new_rec := NEW;
+raise notice '%', v_new_rec;
+insert into public.undo_t (xid, relid, table_schema, table_name, when_tg, level, op, encoding, new_rec, username, client_addr, client_port)
+values (v_xid, tg_relid, tg_table_schema, tg_table_name, tg_when, tg_level, tg_op, v_encoding, v_new_rec, v_username, v_client_addr, v_client_port);
+when 'UPDATE' then
+v_old_rec := OLD;
+v_new_rec := NEW;
+insert into public.undo_t (xid, relid, table_schema, table_name, when_tg, level, op, encoding, old_rec, new_rec, username, client_addr, client_port)
+values (v_xid, tg_relid, tg_table_schema, tg_table_name, tg_when, tg_level, tg_op, v_encoding, v_old_rec, v_new_rec, v_username, v_client_addr, v_client_port);
+when 'TRUNCATE' then
+insert into public.undo_t (xid, relid, table_schema, table_name, when_tg, level, op, encoding, old_rec, username, client_addr, client_port)
+select v_xid, tg_relid, tg_table_schema, tg_table_name, tg_when, tg_level, tg_op, v_encoding, t, v_username, v_client_addr, v_client_port
+from public.t;
+else
+return null;
+end case;
+RETURN null;
+END;
+$BODY$ strict volatile;
+CREATE TRIGGER tg1 AFTER DELETE or INSERT or UPDATE ON public.t FOR EACH ROW
+EXECUTE PROCEDURE undo_t_trace();
+CREATE TRIGGER tg2 BEFORE TRUNCATE ON public.t FOR EACH STATEMENT EXECUTE
+PROCEDURE undo_t_trace();
+insert into public.t values (1,'test',now());
+insert into public.t values (2,'test',now());
+select * from public.t;
+select new_rec from public.undo_t;
+alter table public.t add column c3 int;
+insert into public.t values (3,'test',now(),1);
+select * from public.t;
+select new_rec from public.undo_t;
+insert into public.t values (4,'test',now(),1);
+select new_rec from public.undo_t;
+alter table t drop column c2;
+\set VERBOSITY verbose
+insert into public.t values (5,now(),1);

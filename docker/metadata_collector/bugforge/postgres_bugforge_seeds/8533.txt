@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS yyy;
+CREATE TABLE yyy (aaa jsonb);
+INSERT INTO yyy (aaa) VALUES ('{"bbb": {"ccc": [1, 2, 3]}}');
+INSERT INTO yyy (aaa) VALUES ('{"bbb": {"ccc": {"ddd": ["eee", "fff"]}}}');
+INSERT INTO yyy (aaa) VALUES ('{"bbb": {"ccc": {"ddd": ["xxx", "yyy"]}}}');
+CREATE OR REPLACE FUNCTION json_isarray(obj jsonb) RETURNS bool AS $$ BEGIN PERFORM jsonb_array_elements(obj); RETURN true; EXCEPTION WHEN invalid_parameter_value THEN RETURN false; END; $$ LANGUAGE plpgsql IMMUTABLE;
+SELECT aaa->'bbb'->'ccc'->'ddd'->>1, aaa->'bbb'->'ccc' FROM (SELECT aaa FROM yyy WHERE NOT json_isarray(aaa->'bbb'->'ccc')) _(aaa) WHERE (aaa->'bbb'->'ccc'->'ddd'->>1) = 'eee';
+SELECT aaa->'bbb'->'ccc'->'ddd'->>1, aaa->'bbb'->'ccc' FROM (SELECT aaa FROM yyy WHERE NOT json_isarray(aaa->'bbb'->'ccc') OFFSET 0) _(aaa) WHERE (aaa->'bbb'->'ccc'->'ddd'->>1) = 'eee';
+EXPLAIN SELECT aaa->'bbb'->'ccc'->'ddd'->>1, aaa->'bbb'->'ccc' FROM (SELECT aaa FROM yyy WHERE NOT json_isarray(aaa->'bbb'->'ccc')) _(aaa) WHERE (aaa->'bbb'->'ccc'->'ddd'->>1) = 'eee';
+EXPLAIN SELECT aaa->'bbb'->'ccc'->'ddd'->>1, aaa->'bbb'->'ccc' FROM (SELECT aaa FROM yyy WHERE NOT json_isarray(aaa->'bbb'->'ccc') OFFSET 0) _(aaa) WHERE (aaa->'bbb'->'ccc'->'ddd'->>1) = 'eee';

@@ -1,0 +1,8 @@
+CREATE USER u5cuus46hhtdfs;
+CREATE EXTENSION postgres_fdw;
+CREATE SERVER redshift_dw FOREIGN DATA WRAPPER postgres_fdw OPTIONS (dbname 'reporting', host 'example.com', port '5439', sslmode 'require');
+ALTER SERVER redshift_dw OWNER TO u5cuus46hhtdfs;
+CREATE USER MAPPING FOR u5cuus46hhtdfs SERVER redshift_dw OPTIONS (password '', "user" 'user');
+CREATE TABLE daily_stats_v (campaign_id INT, targeting_group_id INT, creative_id INT, date DATE, impressions INT, clicks INT, media_cost NUMERIC, spend NUMERIC, serving_fees NUMERIC);
+CREATE MATERIALIZED VIEW daily_stats_mv AS SELECT daily_stats_v.campaign_id, daily_stats_v.targeting_group_id, daily_stats_v.creative_id, daily_stats_v.date, daily_stats_v.impressions, daily_stats_v.clicks, daily_stats_v.media_cost, daily_stats_v.spend, daily_stats_v.serving_fees FROM daily_stats_v WITH NO DATA;
+ALTER TABLE public.daily_stats_mv OWNER TO u5cuus46hhtdfs;

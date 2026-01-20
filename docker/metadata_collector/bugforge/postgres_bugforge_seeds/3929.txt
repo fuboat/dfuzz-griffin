@@ -1,0 +1,10 @@
+CREATE SEQUENCE id;
+CREATE TABLE doc (doc_id INT4 DEFAULT nextval('id') PRIMARY KEY, name TEXT, curr_rev_id INT4);
+CREATE TABLE rev (doc_id INT4 REFERENCES doc, rev_id INT4 DEFAULT nextval('id') PRIMARY KEY, revision TEXT);
+CREATE RULE upd_doc AS ON INSERT TO rev DO ALSO UPDATE doc SET curr_rev_id = NEW.rev_id WHERE doc_id = NEW.doc_id;
+INSERT INTO doc VALUES(1, 'Book on PostgreSQL', NULL);
+INSERT INTO rev (doc_id, revision) VALUES (1, 'Revision 1');
+INSERT INTO rev (doc_id, revision) VALUES (1, 'Revision 2');
+SELECT * FROM doc NATURAL JOIN rev WHERE curr_rev_id = rev_id;
+SELECT * FROM doc NATURAL JOIN rev;
+CREATE OR REPLACE RULE upd_doc AS ON INSERT TO rev DO ALSO UPDATE doc SET curr_rev_id = currval('id')WHERE doc_id = NEW.doc_id;

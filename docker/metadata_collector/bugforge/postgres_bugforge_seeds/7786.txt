@@ -1,0 +1,8 @@
+DROP VIEW IF EXISTS testv CASCADE;
+DROP FUNCTION IF EXISTS compute_val(text);
+DROP TABLE IF EXISTS tt CASCADE;
+CREATE TABLE tt (field1 text, intfield integer);
+INSERT INTO tt VALUES ('a', 1), ('b', 2), ('c', 3);
+CREATE OR REPLACE FUNCTION compute_val(p_field1 text) RETURNS integer AS $$ BEGIN RAISE NOTICE 'compute_val called for field1: %', p_field1; RETURN LENGTH(p_field1); END; $$ LANGUAGE plpgsql;
+CREATE VIEW testv AS SELECT tt.field1, tt.intfield, compute_val(tt.field1) AS compute1 FROM tt;
+SELECT field1, intfield FROM testv;

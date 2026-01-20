@@ -1,0 +1,5 @@
+SELECT relname AS "tablename",
+pg_size_pretty(pg_total_relation_size(relid)) AS "total_usage",
+pg_size_pretty(pg_total_relation_size(relid) - pg_relation_size(relid)) AS "external_table_usage" FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC;
+SELECT pg_database.datname,
+pg_size_pretty(pg_database_size(pg_database.datname)) AS size FROM pg_database;

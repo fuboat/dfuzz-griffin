@@ -1,0 +1,5 @@
+CREATE TEMP TABLE testing (col_a integer, col_b integer);
+CREATE TEMP SEQUENCE seq;
+INSERT INTO testing (col_a, col_b) VALUES (NEXTVAL('seq'), CURRVAL('seq'));
+INSERT INTO testing (col_b, col_a) VALUES (NEXTVAL('seq'), CURRVAL('seq'));
+SELECT * FROM testing;

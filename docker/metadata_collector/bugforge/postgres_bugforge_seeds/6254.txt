@@ -1,0 +1,11 @@
+CREATE TABLE mytable (
+    col1 text,
+    col2 text
+);
+
+INSERT INTO mytable (col1, col2) VALUES
+('This is "col1" data', 'This is "col2" data with "more" quotes'),
+('Another row', 'Simple text'),
+('Value with a single quote''', 'Value with a double quote "" and another one');
+
+COPY (SELECT col1, col2 FROM mytable) TO STDOUT WITH (FORMAT CSV, FORCE_QUOTE *);

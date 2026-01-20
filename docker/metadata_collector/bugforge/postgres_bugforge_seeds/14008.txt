@@ -1,0 +1,8 @@
+drop table if exists t;
+drop table if exists t2;
+create table T (pk bigint, fk bigint);
+insert into T select generate_series as PK, floor(random()*(567890-10)+10) as FK from generate_series(551475,551475+1000000);
+create table T2 as select * from T order by 1 desc;
+select count(1), stddev(PK), stddev(FK), covar_pop(pk, fk) from T UNION ALL select count(1), stddev(PK), stddev(FK), covar_pop(pk, fk) from T2;
+select pk, fk from T except select pk, fk from T2;
+select pk, fk from T2 except select pk, fk from T;

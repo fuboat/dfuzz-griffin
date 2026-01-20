@@ -1,0 +1,14 @@
+CREATE OR REPLACE FUNCTION public.function() RETURNS integer
+LANGUAGE plpgsql
+AS $function$
+BEGIN
+    RETURN 1;
+END;
+$function$;
+
+CREATE TABLE R (id int);
+INSERT INTO R (id) VALUES (1);
+
+BEGIN;
+DECLARE t CURSOR WITH HOLD FOR SELECT public.function() AS x FROM R;
+COMMIT;

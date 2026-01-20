@@ -1,0 +1,3 @@
+create table foobar2 (x text);
+insert into foobar2 values('cats, birds, rats');
+select * from foobar2 where to_tsvector(x) @@ to_tsquery('bird');

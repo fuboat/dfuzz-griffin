@@ -1,0 +1,40 @@
+DROP TABLE IF EXISTS audiences;
+DROP TABLE IF EXISTS dsp_users;
+DROP TABLE IF EXISTS dsp_accounts;
+
+CREATE TABLE dsp_users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL
+);
+
+CREATE TABLE dsp_accounts (
+    id SERIAL PRIMARY KEY,
+    account_name VARCHAR(100) UNIQUE NOT NULL
+);
+
+CREATE TABLE audiences (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    created_by INT NOT NULL,
+    account_id INT NOT NULL,
+    FOREIGN KEY (created_by) REFERENCES dsp_users(id),
+    FOREIGN KEY (account_id) REFERENCES dsp_accounts(id)
+);
+
+INSERT INTO dsp_users (username) VALUES
+('user1'),
+('user2');
+
+INSERT INTO dsp_accounts (account_name) VALUES
+('accountA'),
+('accountB');
+
+INSERT INTO audiences (name, created_by, account_id) VALUES
+('Test Audience 1', 1, 1),
+('Another Audience', 1, 1),
+('Test Audience 2 for Account B', 2, 2),
+('Test Audience 3', 1, 2),
+('Regular Audience', 2, 1);
+
+SELECT audiences.* FROM audiences INNER JOIN dsp_users ON dsp_users.id = audiences.created_by INNER JOIN dsp_accounts ON dsp_accounts.id = audiences.account_id WHERE audiences.name like '%Test%';
+SELECT a.* FROM audiences a WHERE EXISTS (SELECT 1 FROM audiences a, dsp_users du, dsp_accounts da WHERE a.created_by = du.id AND a.account_id = da.id);

@@ -1,0 +1,4 @@
+CREATE TABLE foo ();
+CREATE TYPE bar AS (x foo);
+CREATE VIEW baz AS SELECT ROW(ROW())::bar FROM foo;
+SELECT ROW(ROW())::bar AS "row" FROM foo;

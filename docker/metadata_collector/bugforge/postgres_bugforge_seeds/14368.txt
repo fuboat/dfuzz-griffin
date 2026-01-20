@@ -1,0 +1,6 @@
+SELECT quote_literal(current_setting('conf.param', true));
+DO $$ BEGIN PERFORM set_config('conf.param', 'value', FALSE); RAISE NOTICE 'conf.param = %', current_setting('conf.param'); RAISE EXCEPTION 'ERROR'; END $$;
+SELECT quote_literal(current_setting('conf.param'));
+SELECT set_config('conf.param', 'value', FALSE);
+DO $$ BEGIN PERFORM set_config('conf.param', 'another_value', FALSE); RAISE NOTICE 'conf.param = %', current_setting('conf.param'); RAISE EXCEPTION 'ERROR'; END $$;
+SELECT quote_literal(current_setting('conf.param'));

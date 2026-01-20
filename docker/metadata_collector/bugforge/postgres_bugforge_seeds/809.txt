@@ -1,0 +1,12 @@
+create table t1(id serial,name text);
+insert into t1(name) values('fred');
+insert into t1(name) select name || id from t1;
+create table t2(id serial,name text);
+insert into t2(name) values('barney');
+insert into t2(name) select name || id from t2;
+create index idx_t1_id on t1(id);
+create index idx_t2_id on t2(id);
+create view tv as select id,name from t1 union select id,name from t2;
+analyze;
+explain select * from t1 where id=1;
+explain select * from tv where id=1;

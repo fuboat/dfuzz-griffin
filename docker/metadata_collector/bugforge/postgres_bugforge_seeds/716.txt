@@ -1,0 +1,7 @@
+CREATE TABLE testtab (a smallint);
+CREATE UNIQUE INDEX uhu2idx ON testtab (a);
+INSERT INTO testtab SELECT generate_series(1, 10000)::smallint AS a;
+ANALYZE testtab;
+EXPLAIN SELECT * FROM testtab WHERE a IN ( 12::smallint );
+EXPLAIN SELECT * FROM testtab WHERE a IN ( SELECT 12::smallint );
+DROP TABLE testtab;

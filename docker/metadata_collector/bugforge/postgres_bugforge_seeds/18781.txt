@@ -1,0 +1,30 @@
+CREATE TABLE book (
+    book_name VARCHAR(255)
+);
+
+INSERT INTO book (book_name) VALUES
+('The Great Gatsby'),
+('1984'),
+('To Kill a Mockingbird'),
+('The Great Gatsby'),
+('Pride and Prejudice'),
+('1984'),
+('The Catcher in the Rye'),
+('The Catcher in the Rye'),
+('Moby Dick'),
+('War and Peace'),
+('War and Peace'),
+('War and Peace'),
+('The Odyssey'),
+('The Odyssey'),
+('Don Quixote'),
+('Don Quixote'),
+('Don Quixote'),
+('Don Quixote'),
+('Hamlet'),
+('Hamlet'),
+('Hamlet'),
+('Hamlet'),
+('Hamlet');
+
+with tmp1 as (SELECT book_name FROM book GROUP BY book_name) select count(*) from tmp1;

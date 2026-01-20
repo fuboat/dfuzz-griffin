@@ -1,0 +1,6 @@
+SET statement_timeout = '0';
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE large_data (id serial PRIMARY KEY, value vector(128));
+INSERT INTO large_data (value) SELECT (SELECT array_agg(random())::vector(128) FROM generate_series(1, 128)) FROM generate_series(1, 10000000);
+SET maintenance_work_mem='5 GB';
+CREATE INDEX idx_large_data_value ON large_data USING hnsw (value vector_l2_ops);

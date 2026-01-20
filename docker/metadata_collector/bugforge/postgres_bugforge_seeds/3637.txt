@@ -1,0 +1,1 @@
+SELECT nspname FROM pg_class INNER JOIN pg_namespace n ON n.oid = relnamespace WHERE nspname = ANY(current_schemas(TRUE)) AND relkind IN ('r', 'v', 'S') AND relname = 'Target_Table' ORDER BY strpos('/'||array_to_string(current_schemas(TRUE),'/')||'/', '/'||nspname||'/') LIMIT 1;

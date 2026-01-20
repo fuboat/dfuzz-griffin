@@ -1,0 +1,36 @@
+DROP SCHEMA IF EXISTS trainings CASCADE;
+CREATE SCHEMA trainings;
+CREATE TABLE trainings.activity_events (
+    training_id INT,
+    block INT,
+    activity TEXT,
+    event TEXT,
+    trial_time_stimuli_start TIMESTAMP
+);
+CREATE TABLE trainings.training_blocks (
+    training_id INT,
+    block INT,
+    activity TEXT
+);
+INSERT INTO trainings.training_blocks (training_id, block, activity) VALUES
+(709, 1, 'activity_A'),
+(709, 20, 'activity_B'),
+(709, 21, 'activity_C'),
+(709, 22, 'activity_D'),
+(709, 23, 'activity_E'),
+(891, 1, 'activity_X'),
+(891, 20, 'activity_Y'),
+(891, 21, 'activity_Z'),
+(891, 22, 'activity_W');
+INSERT INTO trainings.activity_events (training_id, block, activity, event, trial_time_stimuli_start) VALUES
+(709, 1, 'activity_A', 'trial', '2023-01-01 10:00:00'),
+(709, 20, 'activity_B', 'trial', '2023-01-01 10:01:00'),
+(709, 21, 'activity_C', 'trial', NULL),
+(709, 22, 'activity_D', 'trial', '2023-01-01 10:02:00'),
+(709, 22, 'activity_D', 'other', '2023-01-01 10:03:00'),
+(891, 1, 'activity_X', 'trial', '2023-01-01 10:04:00'),
+(891, 20, 'activity_Y', 'trial', '2023-01-01 10:05:00'),
+(891, 21, 'activity_Z', 'trial', NULL),
+(891, 22, 'activity_W', 'trial', '2023-01-01 10:06:00');
+with ae_trainings as (select * from trainings.activity_events where training_id in (709, 891)) select tb.training_id, tb.block, count(ae.trial_time_stimuli_start is not null) suspicions_column_result from trainings.training_blocks tb left join ae_trainings ae on ae.training_id = tb.training_id and ae.block = tb.block and ae.activity = tb.activity and ae.event = 'trial' where tb.training_id in (709, 891) and tb.block < 22 group by tb.training_id, tb.block order by tb.training_id, tb.block desc limit 10;
+with ae_trainings as (select * from trainings.activity_events where training_id in (709, 891)) select tb.training_id, tb.block, count(ae.trial_time_stimuli_start is not null) suspicions_column_result from trainings.training_blocks tb left join ae_trainings ae on ae.training_id = tb.training_id and ae.block = tb.block and ae.activity = tb.activity and ae.event = 'trial' where tb.training_id in (709, 891) and tb.block < 23 group by tb.training_id, tb.block order by tb.training_id, tb.block desc limit 10;

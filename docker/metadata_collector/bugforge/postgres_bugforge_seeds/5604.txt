@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS child_2 CASCADE;
+DROP TABLE IF EXISTS child_1 CASCADE;
+DROP TABLE IF EXISTS parent CASCADE;
+CREATE TABLE parent (i int, j int);
+CREATE TABLE child_1 (k int) INHERITS (parent);
+CREATE TABLE child_2 (
+    j integer NOT NULL,
+    k integer
+) INHERITS (parent);
+ALTER TABLE parent DROP COLUMN j;
+SELECT attname, attnotnull FROM pg_attribute WHERE attrelid = 'child_2'::regclass AND attname = 'j';

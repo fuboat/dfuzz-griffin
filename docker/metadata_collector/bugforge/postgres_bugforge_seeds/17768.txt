@@ -1,0 +1,36 @@
+CREATE SCHEMA IF NOT EXISTS sqithsch16;
+
+CREATE TABLE public.rtest_t4 (
+    b INT
+);
+
+CREATE TABLE public.mic_inputs (
+    id INT
+);
+
+CREATE TABLE sqithsch16.chr (
+    id INT
+);
+
+CREATE TABLE public.num_result (
+    id INT
+);
+
+CREATE TABLE public.lseg_tbl (
+    s INT
+);
+
+CREATE TABLE public.tab_core_types (
+    lseg INT
+);
+
+CREATE OR REPLACE FUNCTION public.constant_refcursor() RETURNS refcursor AS $$
+DECLARE
+    my_cursor refcursor;
+BEGIN
+    OPEN my_cursor FOR SELECT 1;
+    RETURN my_cursor;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT public.constant_refcursor() AS c0 FROM public.rtest_t4 AS ref_0, LATERAL (SELECT pg_catalog.nummultirange() AS c0 FROM public.mic_inputs AS sample_0 TABLESAMPLE SYSTEM (3.1) INNER JOIN pg_catalog.pg_subscription_rel AS sample_1 TABLESAMPLE BERNOULLI (8.3) ON (ref_0.b IS NULL) INNER JOIN sqithsch16.chr AS sample_2 TABLESAMPLE BERNOULLI (5.2) RIGHT JOIN public.num_result AS ref_1 ON ((SELECT s FROM public.lseg_tbl LIMIT 1 OFFSET 2) <> (SELECT lseg FROM public.tab_core_types LIMIT 1 OFFSET 1)) ON (TRUE) WHERE FALSE) AS subq_0 WHERE FALSE;

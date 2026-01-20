@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS a;
+CREATE TABLE a AS SELECT '1'::oidvector;
+COPY a TO '/tmp/test' WITH BINARY;
+COPY a FROM '/tmp/test' WITH BINARY;
+DROP TABLE a;

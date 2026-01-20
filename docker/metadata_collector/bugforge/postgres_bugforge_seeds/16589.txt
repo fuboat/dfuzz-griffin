@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS "items";
+CREATE TABLE "items" ("id" integer NOT NULL, "item_id" integer NOT NULL);
+ALTER TABLE "items" ADD UNIQUE ("item_id", "id"), ADD FOREIGN KEY ("id", "item_id") REFERENCES "items"("item_id", "id");
+DROP TABLE IF EXISTS "items";
+CREATE TABLE "items" ("id" integer NOT NULL, "item_id" integer NOT NULL);
+ALTER TABLE "items" ADD UNIQUE ("item_id", "id");
+ALTER TABLE "items" ADD FOREIGN KEY ("id", "item_id") REFERENCES "items"("item_id", "id");

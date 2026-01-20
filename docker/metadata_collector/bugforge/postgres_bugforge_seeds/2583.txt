@@ -1,0 +1,5 @@
+CREATE TABLE foo ( id serial );
+CREATE USER testuser WITH PASSWORD 'password';
+GRANT ALL ON TABLE foo TO testuser;
+GRANT ALL ON SEQUENCE foo_id_seq TO testuser;
+ALTER TABLE foo RENAME TO bar;

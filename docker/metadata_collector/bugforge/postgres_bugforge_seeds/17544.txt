@@ -1,0 +1,9 @@
+CREATE TABLE groups(group_id INT PRIMARY KEY NOT NULL, priority INT);
+CREATE TABLE tasks(task_id INT PRIMARY KEY NOT NULL, group_id INT NOT NULL REFERENCES groups(group_id), finished BOOLEAN NOT NULL);
+CREATE INDEX groups_priority_index ON groups(priority, group_id);
+CREATE INDEX tasks_group_id_index ON tasks(group_id);
+DO $$ BEGIN FOR i IN 0 .. 99 LOOP INSERT INTO groups(group_id, priority) VALUES(i, FLOOR(RANDOM() * 2000000000)::INT); FOR j in 0 .. 99 LOOP INSERT INTO tasks(task_id, group_id, finished) VALUES (100 * i + j, i, RANDOM() * 100 < 99); END LOOP; END LOOP; END; $$;
+EXPLAIN (ANALYZE, TIMING) SELECT group_id, BOOL_AND(finished) FROM groups INNER JOIN tasks USING(group_id) GROUP BY group_id, priority ORDER BY priority ASC LIMIT 10;
+EXPLAIN (ANALYZE, TIMING) SELECT group_id, BOOL_AND(finished) FROM tasks INNER JOIN groups USING(group_id) GROUP BY group_id, priority ORDER BY priority ASC LIMIT 10;
+EXPLAIN (ANALYZE, TIMING) SELECT groups.group_id, BOOL_AND(finished) FROM tasks INNER JOIN groups ON tasks.group_id = groups.group_id GROUP BY groups.group_id, priority ORDER BY priority ASC LIMIT 10;
+EXPLAIN (ANALYZE, TIMING) SELECT tasks.group_id, BOOL_AND(finished) FROM tasks INNER JOIN groups ON tasks.group_id = groups.group_id GROUP BY tasks.group_id, priority ORDER BY priority ASC LIMIT 10;

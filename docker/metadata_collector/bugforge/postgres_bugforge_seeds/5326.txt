@@ -1,0 +1,19 @@
+create table parent (k int primary key, d varchar(10));
+create table child (k int primary key, f int, d varchar(10),
+constraint child_fk1 foreign key (f) references parent (k));
+insert into parent values (1, 'a');
+insert into parent values (2, 'b');
+insert into child values (11, 1, 'aa');
+insert into child values (12, 2, 'bb');
+begin;
+update parent set d = 'a2' where k = 1;
+begin;
+update child set d = 'aa2' where k = 11;
+update child set d = 'aa3' where k = 11;
+begin;
+update parent set d = 'a2' where k = 1;
+begin;
+update parent set d = 'b2' where k = 2;
+update parent set d = 'a3' where k = 1;
+update child set d = 'bb2' where k = 12;
+update child set d = 'bb3' where k = 12;

@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS messwerte;
+
+CREATE TABLE messwerte (
+    pknr INT,
+    isproducing BOOLEAN,
+    timestamp TIMESTAMP
+);
+
+INSERT INTO messwerte (pknr, isproducing, timestamp) VALUES
+(28315178, TRUE, '2023-01-01 10:00:00'),
+(28315178, FALSE, '2023-01-01 10:05:00'),
+(12345678, TRUE, '2023-01-01 10:10:00'),
+(28315178, TRUE, '2023-01-01 09:55:00'),
+(28315178, TRUE, '2023-01-01 10:01:00'),
+(28315178, TRUE, '2023-01-01 10:02:00');
+
+select * from messwerte where pknr = 28315178 and isproducing = 't' order by timestamp desc limit 1;

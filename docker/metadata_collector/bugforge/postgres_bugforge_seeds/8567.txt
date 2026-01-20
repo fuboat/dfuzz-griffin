@@ -1,0 +1,4 @@
+create table aa (a int);
+insert into aa values (generate_series(1,5));
+with del1 as (delete from aa where a = 1 or a = 3 returning a) select * from del1;
+select * from aa;

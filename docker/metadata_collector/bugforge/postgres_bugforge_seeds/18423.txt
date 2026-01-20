@@ -1,0 +1,8 @@
+CREATE TABLE "user" (id SERIAL PRIMARY KEY, org_id INT, disabled BOOLEAN);
+CREATE INDEX user_org_disabled_idx ON "user" (org_id, disabled);
+INSERT INTO "user" (org_id, disabled) SELECT (random() * 100000)::int, (random() > 0.5) FROM generate_series(1, 2000000);
+INSERT INTO "user" (org_id, disabled) SELECT 123456, false FROM generate_series(1, 200);
+INSERT INTO "user" (org_id, disabled) SELECT 123456, true FROM generate_series(1, 50);
+ANALYZE "user";
+explain analyze SELECT * FROM "user" WHERE org_id = 123456 AND disabled = false ORDER BY id LIMIT 1;
+EXPLAIN analyze SELECT * FROM "user" WHERE org_id = 123456 and disabled = false order by "user".id + 0 limit 1;

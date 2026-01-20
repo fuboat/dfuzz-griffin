@@ -1,0 +1,18 @@
+CREATE EXTENSION IF NOT EXISTS oracle_fdw;
+
+CREATE SERVER IF NOT EXISTS oracle_server
+    FOREIGN DATA WRAPPER oracle_fdw
+    OPTIONS (dbserver '//localhost:1521/ORCL'); -- Replace with your Oracle TNS alias or connection string
+
+CREATE USER MAPPING FOR CURRENT_USER
+    SERVER oracle_server
+    OPTIONS (user 'oracle_user', password 'oracle_password'); -- Replace with valid Oracle credentials
+
+CREATE FOREIGN TABLE IF NOT EXISTS UDO_CH_interndimension (
+    id INT, -- Placeholder column, replace with actual column from Oracle table
+    name TEXT -- Placeholder column, replace with actual column from Oracle table
+)
+SERVER oracle_server
+OPTIONS (schema 'ORACLE_SCHEMA', table 'UDO_CH_INTERNDIMENSION'); -- Replace with actual Oracle schema and table name
+
+select * from UDO_CH_interndimension;

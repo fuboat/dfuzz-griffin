@@ -1,0 +1,19 @@
+CREATE TABLE foo (
+id INTEGER NOT NULL,
+dummy_col_foo TEXT,
+PRIMARY KEY (id)
+);
+CREATE TABLE bar (
+otherdata VARCHAR(30) NOT NULL,
+dummy_col_bar TEXT
+) INHERITS (foo);
+CREATE TABLE problematic_table (
+id SERIAL NOT NULL,
+dummy_col_prob TEXT,
+other_id INTEGER NOT NULL,
+PRIMARY KEY (id),
+FOREIGN KEY (other_id) REFERENCES foo(id)
+);
+INSERT INTO foo(id, dummy_col_foo) VALUES (5, 'data_for_fk_validation');
+INSERT INTO bar(id,otherdata) VALUES (6,'TEST');
+INSERT INTO problematic_table(id,other_id) VALUES (1,5);

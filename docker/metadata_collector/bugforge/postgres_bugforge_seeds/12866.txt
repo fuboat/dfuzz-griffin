@@ -1,0 +1,6 @@
+CREATE EXTENSION IF NOT EXISTS intarray;
+DROP TABLE IF EXISTS test1;
+create table test1 as select array_agg(id) as _array from generate_series(100000,1, -1) as g(id);
+analyze verbose test1;
+EXPLAIN ANALYZE SELECT 1 FROM test1 WHERE ARRAY[16997] OPERATOR(pg_catalog.<@) _array;
+EXPLAIN ANALYZE SELECT 1 FROM test1 WHERE ARRAY[16997] OPERATOR(public.<@) _array;

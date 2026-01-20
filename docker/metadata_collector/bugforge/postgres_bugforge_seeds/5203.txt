@@ -1,0 +1,14 @@
+BEGIN;
+CREATE TABLE footable (name char);
+CREATE TABLE bartable (foo char);
+INSERT INTO footable (name) VALUES('a'), ('b');
+CREATE OR REPLACE RULE foorule AS ON UPDATE TO footable DO INSERT INTO bartable (foo) SELECT * FROM (SELECT 'a' UNION SELECT 'b') AS x;
+UPDATE footable SET name = name;
+SELECT * FROM bartable;
+DELETE FROM bartable;
+CREATE OR REPLACE RULE foorule AS ON UPDATE TO footable DO INSERT INTO bartable (foo) SELECT * FROM (SELECT 'a' UNION SELECT 'b') AS x WHERE old.name = old.name;
+UPDATE footable SET name = name;
+SELECT * FROM bartable;
+DROP TABLE footable;
+DROP TABLE bartable;
+ROLLBACK;

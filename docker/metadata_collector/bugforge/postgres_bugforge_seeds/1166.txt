@@ -1,0 +1,13 @@
+CREATE TABLE categories
+(
+id               INT8 NOT NULL
+,   user_id          INT8 NOT NULL
+,   name             VARCHAR(30) NOT NULL
+,   name_lc          VARCHAR(30) NOT NULL
+--
+,   CONSTRAINT pk_categories PRIMARY KEY (id)
+,   CONSTRAINT ck_cate_name_lc CHECK ( name_lc = LOWER(name) )
+,   CONSTRAINT uk_cate_uid_name_lc UNIQUE ( user_id, name_lc )
+);
+alter table categories drop constraint  ck_cate_name_lc;
+SELECT * FROM pg_catalog.pg_class WHERE relname = 'pg_relcheck';

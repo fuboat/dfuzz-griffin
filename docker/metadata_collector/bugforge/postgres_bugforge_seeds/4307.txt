@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS event_log;
+DROP SEQUENCE IF EXISTS public.event_log_id_seq;
+CREATE SEQUENCE public.event_log_id_seq;
+CREATE TABLE event_log (id bigint NOT NULL DEFAULT nextval(('public.event_log_id_seq'::text)::regclass), user_id integer, date_time timestamp(0) without time zone, ip_address character varying(15) NOT NULL, action_type character varying(500) NOT NULL, severity integer NOT NULL, parameters text, web_address character varying(160), server character(1), CONSTRAINT event_log_pkey PRIMARY KEY (id)) WITH (OIDS=FALSE);
+INSERT INTO public.event_log (date_time, ip_address, action_type, severity, parameters, web_address, server, user_id, id) VALUES ('2008-07-15 12:28:50.000000', '123.123.123.123', 'WebServices.SomeService:LogError', 70000, 'error text', 'http://123.123.123.123/WebServices/SomeService.asmx', '4', 75, 156112);
+INSERT INTO public.event_log (date_time, ip_address, action_type, severity, parameters, web_address, server, user_id, id) VALUES ('2008-07-15 12:28:51.000000', '123.123.123.123', 'WebServices.SomeService:LogError', 70000, 'another error text', 'http://123.123.123.123/WebServices/SomeService.asmx', '4', 75, 156113);

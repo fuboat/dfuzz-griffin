@@ -1,0 +1,17 @@
+CREATE SEQUENCE IF NOT EXISTS lytartist_nartistnr_seq;
+
+CREATE TABLE IF NOT EXISTS lytartist (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    nartistnr INTEGER NOT NULL DEFAULT nextval('lytartist_nartistnr_seq')
+);
+
+INSERT INTO lytartist (name) VALUES ('Artist Alpha');
+INSERT INTO lytartist (name) VALUES ('Artist Beta');
+INSERT INTO lytartist (name) VALUES ('Artist Gamma');
+
+SET enable_indexscan = false;
+SET enable_bitmapscan = false;
+SET constraint_exclusion = false;
+EXPLAIN SELECT ctid, * FROM lytartist WHERE nartistnr IS NULL;
+SELECT ctid, * FROM lytartist WHERE nartistnr IS NULL;

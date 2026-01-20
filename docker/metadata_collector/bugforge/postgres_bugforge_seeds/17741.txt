@@ -1,0 +1,13 @@
+create extension pg_surgery;
+create table t1(a int);
+
+BEGIN;
+insert into t1 values (1);
+update t1 set a = 2;
+select pg_surgery.heap_force_kill('t1'::regclass, ARRAY['(0, 1)']::tid[]);
+select ctid from t1;
+update t1 set a = 3;
+select ctid from t1;
+COMMIT;
+
+vacuum freeze t1;

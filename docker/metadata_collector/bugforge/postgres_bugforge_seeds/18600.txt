@@ -1,0 +1,29 @@
+CREATE SCHEMA femsa;
+CREATE SEQUENCE femsa.activities_bit_int4_id_seq;
+CREATE TABLE femsa.activities_bit_int4 (
+    id int4 NOT NULL DEFAULT nextval('femsa.activities_bit_int4_id_seq'::regclass),
+    created_ts timestamptz DEFAULT now(),
+    member_id varchar(40) DEFAULT md5(random()::text),
+    bit_reference varchar(32) DEFAULT md5(random()::text),
+    header jsonb DEFAULT '{}'::jsonb,
+    payment_details jsonb DEFAULT '{}'::jsonb,
+    PRIMARY KEY (id)
+);
+CREATE SEQUENCE femsa.activities_bit_int8_id_seq;
+CREATE TABLE femsa.activities_bit_int8 (
+    id int8 NOT NULL DEFAULT nextval('femsa.activities_bit_int8_id_seq'::regclass),
+    created_ts timestamptz DEFAULT now(),
+    member_id varchar(40) DEFAULT md5(random()::text),
+    bit_reference varchar(32) DEFAULT md5(random()::text),
+    header jsonb DEFAULT '{}'::jsonb,
+    payment_details jsonb DEFAULT '{}'::jsonb,
+    PRIMARY KEY (id)
+);
+INSERT INTO femsa.activities_bit_int4 (created_ts)
+SELECT generate_series('2023-01-01'::timestamp, '2023-12-31'::timestamp, '1 minute'::interval);
+INSERT INTO femsa.activities_bit_int8 (created_ts)
+SELECT generate_series('2023-01-01'::timestamp, '2023-12-31'::timestamp, '1 minute'::interval);
+ANALYZE femsa.activities_bit_int4;
+ANALYZE femsa.activities_bit_int8;
+SELECT COUNT(*) FROM femsa.activities_bit_int4 WHERE id > 0;
+SELECT COUNT(*) FROM femsa.activities_bit_int8 WHERE id > 0;

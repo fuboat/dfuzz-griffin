@@ -1,0 +1,10 @@
+CREATE TABLE t(p BOOL, q BOOL);
+INSERT INTO t DEFAULT VALUES;
+SELECT pg_advisory_lock(1);
+SELECT pg_advisory_lock_shared(1);
+SELECT pg_advisory_unlock_shared(1);
+WITH lock_t AS (SELECT ctid FROM t FOR UPDATE) UPDATE t SET p = TRUE FROM lock_t l WHERE t.ctid = l.ctid RETURNING p, q, t.ctid;
+SELECT pg_advisory_lock_shared(1);
+SELECT pg_advisory_unlock_shared(1);
+WITH lock_t AS (SELECT ctid FROM t FOR UPDATE) UPDATE t SET q = TRUE FROM lock_t l WHERE t.ctid = l.ctid RETURNING p, q, t.ctid;
+SELECT pg_advisory_unlock(1);

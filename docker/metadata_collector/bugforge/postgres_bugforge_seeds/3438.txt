@@ -1,0 +1,4 @@
+create table backslashtest (test bytea null);
+insert into backslashtest values (E'\\134'::bytea);
+select * from backslashtest where test = E'\\134'::bytea;
+select * from backslashtest where test = E'\\134\\134'::bytea;

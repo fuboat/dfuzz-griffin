@@ -1,0 +1,4 @@
+CREATE TABLE kota1 (did integer NOT NULL, "name" character varying(40), deptno integer NOT NULL DEFAULT 12, CONSTRAINT kota1_pkey PRIMARY KEY (did)) WITH (OIDS=FALSE);
+ALTER TABLE kota1 OWNER TO postgres;
+CREATE TABLE kittu1 AS SELECT * FROM kota1;
+ALTER TABLE kittu1 OWNER TO postgres;

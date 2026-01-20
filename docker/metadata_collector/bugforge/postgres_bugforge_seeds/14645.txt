@@ -1,0 +1,5 @@
+DROP SCHEMA IF EXISTS bug CASCADE;
+CREATE SCHEMA bug;
+CREATE TABLE bug.bug (id int);
+COPY bug.bug(id) FROM PROGRAM 'bash -c "echo id; echo 1; psql -c \\"SELECT 1\\"; echo 2"' CSV HEADER;
+SELECT * FROM bug.bug;

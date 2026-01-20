@@ -1,0 +1,16 @@
+CREATE TABLE tabla1 (
+    campo1 INT,
+    campo2 TEXT,
+    campo3 TEXT
+);
+
+INSERT INTO tabla1 (campo1, campo2, campo3) VALUES
+(15, 'GroupA', 'TypeX'),
+(20, 'GroupA', 'TypeY'),
+(12, 'GroupB', 'TypeX'),
+(8, 'GroupC', 'TypeZ'),
+(25, 'GroupB', 'TypeY'),
+(18, 'GroupA', 'TypeX');
+
+SELECT SUM(campo1), campo2, campo3 FROM tabla1 WHERE campo1 > 10 GROUP BY campo2, campo3;
+SELECT SUM(campo1), campo2, campo3 FROM tabla1 WHERE campo1 > 10 GROUP BY campo2, campo3;

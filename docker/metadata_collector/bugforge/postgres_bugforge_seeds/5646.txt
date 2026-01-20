@@ -1,0 +1,10 @@
+CREATE TABLE ad_role (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255),
+    description TEXT
+);
+
+INSERT INTO ad_role (name, description) VALUES
+('Administrator', 'This is a very long description for the administrator role. It needs to be long enough to potentially trigger TOAST storage. We are adding more text here to ensure that the data size exceeds the typical in-line storage limit for PostgreSQL tuples. This helps in demonstrating scenarios where TOAST tables would be utilized for storing oversized attributes. The goal is to have a value that is large enough to be stored out-of-line, making it relevant to the TOAST corruption bug description.');
+
+SELECT * FROM ad_role;

@@ -1,0 +1,5 @@
+WITH hello AS (SELECT 'hello' AS name), bye AS (SELECT 'bye' AS name) SELECT * FROM hello;
+WITH hello AS (SELECT 'hello' AS name), bye AS (SELECT 'bye' AS name) SELECT * FROM hello UNION ALL SELECT * FROM bye;
+WITH hello AS (SELECT 'hello'::text AS name), bye AS (SELECT 'bye'::text AS name) SELECT * FROM hello UNION ALL SELECT * FROM bye;
+SELECT v FROM (SELECT 'hello' UNION ALL SELECT 'bye') x(v);
+SELECT version();

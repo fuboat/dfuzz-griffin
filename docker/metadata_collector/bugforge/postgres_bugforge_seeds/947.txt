@@ -1,0 +1,13 @@
+CREATE FUNCTION "time"(timestamp with time zone) RETURNS time AS $$
+BEGIN
+    RETURN $1::time;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT "time"(now());
+SELECT now()::time;
+SELECT CAST(now() AS time);
+SELECT "time"(now());
+SELECT current_time;
+
+DROP FUNCTION "time"(timestamp with time zone);

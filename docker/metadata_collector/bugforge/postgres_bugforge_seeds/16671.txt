@@ -1,0 +1,13 @@
+CREATE TABLE public.table1 (id serial, idplus1 integer GENERATED ALWAYS AS (id + 1) STORED);
+CREATE VIEW public.view1 AS SELECT * FROM public.table1;
+INSERT INTO public.table1 (id, idplus1) VALUES (DEFAULT, DEFAULT);
+INSERT INTO public.view1 (id, idplus1) VALUES (DEFAULT, DEFAULT);
+INSERT INTO public.table1 (id, idplus1) VALUES (DEFAULT, DEFAULT);
+INSERT INTO public.view1 (id, idplus1) VALUES (DEFAULT, DEFAULT);
+INSERT INTO public.table1 (id, idplus1) VALUES (DEFAULT, DEFAULT);
+INSERT INTO public.view1 (id, idplus1) VALUES (DEFAULT, DEFAULT);
+UPDATE view1 SET id = 3000 WHERE id = 3;
+UPDATE view1 SET id = 4000 WHERE id = 4;
+UPDATE table1 SET id = 5000 WHERE id = 5;
+UPDATE table1 SET id = 6000 WHERE id = 6;
+select * from table1;

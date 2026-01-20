@@ -1,0 +1,9 @@
+CREATE ROLE test_owner_role;
+DROP SCHEMA IF EXISTS myschema CASCADE;
+CREATE SCHEMA myschema;
+GRANT USAGE ON SCHEMA myschema TO test_owner_role;
+CREATE TABLE myschema.pktable (id int NOT NULL PRIMARY KEY);
+ALTER TABLE myschema.pktable OWNER TO test_owner_role;
+CREATE TABLE myschema.fktable (customer_id int REFERENCES myschema.pktable(id));
+INSERT INTO myschema.pktable VALUES (1);
+DELETE FROM myschema.pktable;

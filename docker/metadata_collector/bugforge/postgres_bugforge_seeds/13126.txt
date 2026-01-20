@@ -1,0 +1,13 @@
+CREATE TYPE enum1 AS ENUM ('foo', 'bar');
+CREATE TYPE enum2 AS ENUM ('foo', 'bar', 'baz');
+CREATE TABLE t (x enum1 NOT NULL);
+ALTER TABLE t ADD CONSTRAINT t_pk PRIMARY KEY (x);
+COMMENT ON CONSTRAINT t_pk ON t IS 'the primary key of table "t"';
+SELECT c.oid FROM pg_constraint c WHERE c.conname = 't_pk';
+SELECT d.description FROM pg_description d, pg_constraint c WHERE d.classoid = 'pg_constraint'::regclass AND c.conname = 't_pk' AND d.objoid = c.oid;
+ALTER TABLE t ALTER COLUMN x SET DATA TYPE enum2 USING x::text::enum2;
+SELECT c.oid FROM pg_constraint c WHERE c.conname = 't_pk';
+SELECT d.description FROM pg_description d, pg_constraint c WHERE d.classoid = 'pg_constraint'::regclass AND c.conname = 't_pk' AND d.objoid = c.oid;
+DROP TABLE t;
+DROP TYPE enum1;
+DROP TYPE enum2;

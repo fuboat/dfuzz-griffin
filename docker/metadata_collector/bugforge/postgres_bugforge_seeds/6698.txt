@@ -1,0 +1,5 @@
+SELECT *
+FROM generate_series(1,10000000) i
+WHERE 100 <= (SELECT COUNT(*)
+FROM unnest(array(select j from
+generate_series(i,i+10) j)));

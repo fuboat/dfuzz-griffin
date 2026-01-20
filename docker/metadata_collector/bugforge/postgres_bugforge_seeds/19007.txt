@@ -1,0 +1,4 @@
+create table example (id int, value float not null, flag bool not null);
+insert into example select generate_series(1, 100_000) id, random() value, true flag;
+create index new_idx on example using btree (value) where flag is not null;
+explain analyze select * from example where value < 0.1 and flag is not null;

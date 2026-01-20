@@ -1,0 +1,21 @@
+CREATE TABLE t1 (A text, B text);
+INSERT INTO t1 (A, B) VALUES ('initial_A', 'initial_B');
+
+CREATE OR REPLACE FUNCTION update_b_trigger_func()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.B := 'dummy value';
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_t1_update_b
+BEFORE UPDATE ON t1
+FOR EACH ROW
+EXECUTE FUNCTION update_b_trigger_func();
+
+UPDATE t1 SET A='1';
+SELECT A, B FROM t1;
+
+UPDATE t1 SET A='1', B='a';
+SELECT A, B FROM t1;

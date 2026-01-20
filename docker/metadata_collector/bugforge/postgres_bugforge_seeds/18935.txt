@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS t0(c0 int4range ) USING heap;
+CREATE TABLE IF NOT EXISTS t1(c0 int4range );
+INSERT INTO t1 (c0) VALUES ('(-636011872,-140169948)'::int4range);
+INSERT INTO t0 (c0) VALUES ('(-1197946773,486777807]'::int4range);
+INSERT INTO t0 (c0) VALUES ('[-1334162272,-816861513)'::int4range);
+INSERT INTO t1 (c0) VALUES ('(-706134374,122024865]'::int4range), ('[-2014698905,-1917474869)'::int4range), ('(-1507582223,1418370134)'::int4range);
+INSERT INTO t1 (c0) VALUES ('[-1204115279,1676545065]'::int4range);
+ANALYZE t0, t1;
+explain analyze SELECT t0.c0 FROM t0 INNER JOIN t1 ON ((t1.c0)=(((t1.c0)-(((((t1.c0)*('(-795716537,-245904803]'::int4range)))-(range_merge(t1.c0, t0.c0))))))) GROUP BY t0.c0;
+set enable_sort=false;
+explain analyze SELECT t0.c0 FROM t0 INNER JOIN t1 ON ((t1.c0)=(((t1.c0)-(((((t1.c0)*('(-795716537,-245904803]'::int4range)))-(range_merge(t1.c0, t0.c0))))))) GROUP BY t0.c0;

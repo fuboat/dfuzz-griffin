@@ -1,0 +1,7 @@
+create table at_partitioned (a int, b text) partition by range (a);
+create table at_part_1 partition of at_partitioned for values from (0) to (1000);
+create table at_part_2 partition of at_partitioned for values from (1000) to (2000);
+create index on at_partitioned (b);
+alter table at_partitioned alter column b type numeric using b::numeric;
+alter table at_partitioned alter column b type numeric using b::numeric;
+drop table at_partitioned cascade;

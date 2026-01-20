@@ -1,0 +1,6 @@
+CREATE TABLE person_info (memo text);
+INSERT INTO person_info (memo) VALUES (E'\\xA1');
+set datestyle to 'ISO';
+select version(), case when pg_encoding_to_char(1) = 'SQL_ASCII' then 'UNKNOWN' else getdatabaseencoding() end;
+set client_encoding = 'BIG5';
+select memo from person_info;

@@ -1,0 +1,24 @@
+BEGIN;
+CREATE ROLE "USER";
+create table t1 (a integer);
+INSERT INTO t1 VALUES (1);
+CREATE view v1 as select * from t1;
+ALTER TABLE v1 OWNER TO "USER";
+REVOKE ALL ON t1 FROM "USER";
+
+DO $$
+BEGIN
+    -- Attempt to select from the view, expecting a permission denied error
+    EXECUTE 'SELECT * FROM v1';
+EXCEPTION
+    WHEN insufficient_privilege THEN
+        RAISE NOTICE 'Caught expected error: Permission denied for table t1. This demonstrates the 8.2.4+ behavior where the view owner must have privileges on the underlying table.';
+    WHEN OTHERS THEN
+        RAISE NOTICE 'Caught unexpected error: %', SQLERRM;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP VIEW v1;
+DROP TABLE t1;
+DROP ROLE "USER";
+ROLLBACK;

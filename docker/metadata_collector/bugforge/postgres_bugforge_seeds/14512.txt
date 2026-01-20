@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS t;
+select 1 where 'a' like '\\\';
+select 1 where '\' like '\\\';
+create table t (a varchar);
+insert into t values ('b');
+select * from t where t.a like '\\\';
+insert into t values ('\');
+select * from t where t.a like '\\\';

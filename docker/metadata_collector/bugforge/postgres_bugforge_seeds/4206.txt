@@ -1,0 +1,3 @@
+select xpath('//text()',xmlparse(document '<?xml version="1.0"?><elem1><elem2>one</elem2><elem2>two</elem2><elem2>three</elem2><elem3 att="2"/></elem1>'));
+select xpath('boolean(/elem1)',xmlparse(document '<?xml version="1.0"?><elem1><elem2>one</elem2><elem2>two</elem2><elem2>three</elem2><elem3 att="2"/></elem1>'));
+select xpath('/elem1/..',xmlparse(document '<?xml version="1.0"?><elem1><elem2>one</elem2><elem2>two</elem2><elem2>three</elem2><elem3 att="2"/></elem1>'));

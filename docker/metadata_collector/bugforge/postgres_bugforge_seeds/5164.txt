@@ -1,0 +1,5 @@
+set client_encoding = 'utf8';
+DROP TABLE IF EXISTS "acte1";
+CREATE TEMP TABLE "acte1" AS SELECT * FROM "Oficiale"."acte" WHERE id > 57500 AND id < 57600;
+COPY "acte1" TO '/home/bogdanm/eugen.copy';
+copy "Oficiale"."acte" from '/home/bogdanm/eugen.copy';

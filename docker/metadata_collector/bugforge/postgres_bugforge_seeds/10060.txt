@@ -1,0 +1,24 @@
+CREATE TABLE rota_data (
+    num INT,
+    seq_road TEXT
+);
+
+CREATE TABLE ruas (
+    id INT,
+    logradouro TEXT
+);
+
+INSERT INTO rota_data (num, seq_road) VALUES
+(1, '101,102,103'),
+(2, '201,202');
+
+INSERT INTO ruas (id, logradouro) VALUES
+(101, 'Rua A'),
+(102, 'Rua B'),
+(103, 'Rua C'),
+(201, 'Rua D'),
+(202, 'Rua E');
+
+select t.unnest, r.id from (select unnest((string_to_array(seq_road,',')::int[])) from rota_data d where d.num = 1) as t, ruas r where r.id = t.unnest;
+select t.unnest, r.id, r.logradouro from (select unnest((string_to_array(seq_road,',')::int[])) from rota_data d where d.num = 1) as t, ruas r where r.id = t.unnest;
+select t.unnest, r.id, r.logradouro from (select unnest(string_to_array(string_agg(seq_road,','),',')::int[]) from rota_data d where d.num = 1) as t, ruas r, ruas w where r.id = w.id AND w.id = t.unnest;

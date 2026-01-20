@@ -1,0 +1,22 @@
+CREATE TABLE largebeast_base (id INT PRIMARY KEY, data_col1 TEXT, data_col2 TEXT, data_col3 TEXT);
+INSERT INTO largebeast_base SELECT generate_series(1, 1000), md5(random()::text), md5(random()::text), md5(random()::text);
+CREATE VIEW vw_largebeast AS SELECT id, data_col1, data_col2, data_col3 FROM largebeast_base;
+DO $$
+DECLARE
+    i INT;
+    query TEXT;
+    stmt_name TEXT;
+BEGIN
+    FOR i IN 1..200 LOOP -- Simulate the '200 entries' mentioned in the report
+        stmt_name := 'dynamic_stmt_' || i;
+        -- This simulates a client sending distinct SQL strings for each 'id'
+        -- and the server or driver implicitly preparing each one.
+        query := 'PREPARE ' || quote_ident(stmt_name) || ' AS SELECT * FROM vw_largebeast WHERE id = ' || i || ';';
+        EXECUTE query;
+        -- Execute the prepared statement to ensure plan generation/caching is fully triggered
+        EXECUTE 'EXECUTE ' || quote_ident(stmt_name) || ';';
+    END LOOP;
+END;
+$$;
+DROP VIEW vw_largebeast;
+DROP TABLE largebeast_base;

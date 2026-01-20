@@ -1,0 +1,1 @@
+WITH q_data AS (SELECT '1' AS testa, 1 AS testb UNION SELECT '2' AS testa, 2 AS testb UNION SELECT '3' AS testa, 3 AS testb UNION SELECT '4' AS testa, 4 AS testb) SELECT array_agg(q) || array_agg(q) FROM q_data q;

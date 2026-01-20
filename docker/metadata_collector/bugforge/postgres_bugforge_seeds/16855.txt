@@ -1,0 +1,8 @@
+show enable_partition_pruning;
+CREATE OR REPLACE FUNCTION partition_custom_bigint_hash(value BIGINT, seed BIGINT) RETURNS BIGINT AS $$ SELECT value; $$ LANGUAGE SQL IMMUTABLE PARALLEL SAFE;
+CREATE OPERATOR CLASS partition_custom_bigint_hash_op FOR TYPE int8 USING hash AS OPERATOR 1 =, FUNCTION 2 partition_custom_bigint_hash(BIGINT, BIGINT);
+create table sample(part_id bigint) partition by hash(part_id partition_custom_bigint_hash_op);
+create table sample_part_1 partition of sample for values with (modulus 3, remainder 0);
+create table sample_part_2 partition of sample for values with (modulus 3, remainder 1);
+create table sample_part_3 partition of sample for values with (modulus 3, remainder 2);
+explain select * from sample where part_id = 1;

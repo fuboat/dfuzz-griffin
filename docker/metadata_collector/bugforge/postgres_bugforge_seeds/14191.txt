@@ -1,0 +1,61 @@
+SET statement_timeout = 0;
+DROP TABLE IF EXISTS test;
+create table test(id int, info text);
+CREATE OR REPLACE FUNCTION public.f_bulk_insert1(i_k integer[], i_v text[]) RETURNS void LANGUAGE plpgsql STRICT AS $function$
+declare
+    i_length int := array_length(i_k,1);
+    s timestamp;
+    e timestamp;
+begin
+    s := clock_timestamp();
+    raise notice 'start: %', s;
+    insert into test select i_k[i], i_v[i] from generate_series(1, i_length) t(i);
+    e := clock_timestamp();
+    raise notice 'end: %, %', e, e-s;
+end;
+$function$;
+SELECT '--- FIRST LARGE CALL (EXPECTED TO HANG/RUN FOREVER) ---';
+select f_bulk_insert1(k,v) from (
+    select array_agg(k) as k, array_agg(v) as v
+    from (
+        select k, md5(random()::text) v from generate_series(1,100000) t(k)
+    ) t
+) t;
+SELECT '--- WARM-UP CALLS (5 TIMES WITH SMALL DATA) ---';
+select f_bulk_insert1(k,v) from (
+    select array_agg(k) as k, array_agg(v) as v
+    from (
+        select k, md5(random()::text) v from generate_series(1,100) t(k)
+    ) t
+) t;
+select f_bulk_insert1(k,v) from (
+    select array_agg(k) as k, array_agg(v) as v
+    from (
+        select k, md5(random()::text) v from generate_series(1,100) t(k)
+    ) t
+) t;
+select f_bulk_insert1(k,v) from (
+    select array_agg(k) as k, array_agg(v) as v
+    from (
+        select k, md5(random()::text) v from generate_series(1,100) t(k)
+    ) t
+) t;
+select f_bulk_insert1(k,v) from (
+    select array_agg(k) as k, array_agg(v) as v
+    from (
+        select k, md5(random()::text) v from generate_series(1,100) t(k)
+    ) t
+) t;
+select f_bulk_insert1(k,v) from (
+    select array_agg(k) as k, array_agg(v) as v
+    from (
+        select k, md5(random()::text) v from generate_series(1,100) t(k)
+    ) t
+) t;
+SELECT '--- SECOND LARGE CALL (EXPECTED TO SUCCEED AFTER WARM-UP) ---';
+select f_bulk_insert1(k,v) from (
+    select array_agg(k) as k, array_agg(v) as v
+    from (
+        select k, md5(random()::text) v from generate_series(1,1000000) t(k)
+    ) t
+) t;

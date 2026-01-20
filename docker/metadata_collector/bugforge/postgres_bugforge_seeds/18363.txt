@@ -1,0 +1,7 @@
+CREATE TABLE t(i INT PRIMARY KEY);
+CREATE FUNCTION f(i int) RETURNS int IMMUTABLE LANGUAGE SQL AS $$
+    SELECT oid FROM pg_class WHERE relname = 'my_index_name' LIMIT 1;
+$$;
+CREATE INDEX my_index_name ON t(f(i));
+INSERT INTO t VALUES (1);
+REINDEX INDEX my_index_name;

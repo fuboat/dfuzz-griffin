@@ -1,0 +1,15 @@
+CREATE OR REPLACE FUNCTION f_squash_descr(p_descr text) RETURNS text LANGUAGE plpgsql IMMUTABLE AS $$ BEGIN RETURN LOWER(p_descr); END; $$;
+
+CREATE TABLE net32_product_def (
+    id serial PRIMARY KEY,
+    descr text
+);
+
+INSERT INTO net32_product_def (descr) VALUES
+('Product A Description'),
+('Another Product Description'),
+('Yet Another Product');
+
+CREATE UNIQUE INDEX net32_product_def_text_idx ON net32_product_def (f_squash_descr(descr));
+
+SELECT * FROM net32_product_def ORDER BY (f_squash_descr(descr::text));

@@ -1,0 +1,27 @@
+CREATE EXTENSION plperl;
+CREATE TEMP TABLE event_problem (a int);
+CREATE OR REPLACE FUNCTION event_problem() RETURNS TRIGGER LANGUAGE plperl AS $$
+my $event = $_TD->{event};
+elog(INFO, "Top event    : $event");
+my $newname = $_TD->{new}{a};
+elog(INFO, "Top newname  : $newname");
+&subber($event);
+sub subber {
+  my $arg = shift;
+  elog(INFO, join " | " => caller(0));
+  elog(INFO, join " | " => caller(1));
+  elog(INFO, "Sub info     : $info");
+  elog(INFO, "Sub global   : $event");
+  elog(INFO, "Sub direct   : $_TD->{event}");
+  my $newname = $_TD->{new}{a};
+  elog(INFO, "Sub newname  : $newname");
+}
+elog(INFO, "Bottom event : $event");
+return;
+$$;
+CREATE TRIGGER event_problem BEFORE INSERT ON event_problem FOR EACH ROW EXECUTE FUNCTION event_problem();
+CREATE TRIGGER event_problem2 BEFORE UPDATE ON event_problem FOR EACH ROW EXECUTE FUNCTION event_problem();
+INSERT INTO event_problem(a) VALUES (22);
+UPDATE event_problem SET a = 33;
+INSERT INTO event_problem(a) VALUES (44);
+UPDATE event_problem SET a = 55;

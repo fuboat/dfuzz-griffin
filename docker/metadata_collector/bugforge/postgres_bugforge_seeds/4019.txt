@@ -1,0 +1,13 @@
+create schema test;
+create domain test.isin as character(12);
+create table test.z_base (id test.isin primary key);
+create table test.z_ul (id test.isin references test.z_base(id) on update cascade on delete cascade);
+insert into test.z_base values ('a111');
+insert into test.z_base values ('a222');
+insert into test.z_base values ('x333');
+insert into test.z_ul values ('a111');
+insert into test.z_ul values ('a222');
+insert into test.z_ul values ('x333');
+select * from test.z_base join test.z_ul using (id) where z_base.id = 'a222';
+delete from test.z_base where id = 'a222';
+select * from test.z_ul;

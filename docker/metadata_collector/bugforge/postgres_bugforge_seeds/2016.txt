@@ -1,0 +1,1 @@
+SELECT p.conname AS constraint_name FROM pg_constraint p JOIN pg_class ON p.conrelid = pg_class.oid WHERE p.contype = 'p' AND pg_class.relname = 'mytablename';

@@ -1,0 +1,9 @@
+create table tmp(k int);
+insert into tmp values(1);
+create table tmp2(k2 int);
+insert into tmp2 values(2);
+select count(*) from tmp;
+delete from tmp where k in (select k from tmp2);
+select count(*) from tmp;
+insert into tmp values(1);
+delete from tmp where k in (select tmp2.k2 from tmp2);

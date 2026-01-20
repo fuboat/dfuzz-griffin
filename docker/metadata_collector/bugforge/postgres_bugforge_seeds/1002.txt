@@ -1,0 +1,54 @@
+create table groups(
+gid int4 primary key,
+short_name varchar(32)
+);
+create table perms(
+gid integer not null references groups(gid)
+on update cascade on delete cascade,
+usename name not null,
+primary key (gid, usename),
+sel boolean not null,
+ins boolean not null,
+up boolean not null,
+del boolean not null
+);
+create table base(
+id integer primary key,
+gid integer references groups(gid)
+on update cascade on delete set null,
+obj_name varchar(128) not null
+);
+create table child_1(
+primary key(id),
+foreign key(gid) references groups(gid)
+on update cascade on delete set null,
+child1_stuff text
+) inherits (base);
+create table child_2(
+primary key(id),
+foreign key(gid) references groups(gid)
+on update cascade on delete set null,
+child2_stuff text
+) inherits (child_1);
+insert into groups
+values (1,'users');
+insert into perms
+values (1,'postgres',true,true,true,true);
+insert into base
+values (1,1,'Base Object');
+insert into child_1
+values (2,1,'Child 1 Object','Stuff');
+insert into child_2
+values (3,1,'Child 2 Object','Stuff','Stuff');
+create view base_up as select base.* from perms,base where
+perms.gid = base.gid and
+perms.usename = session_user and
+perms.up = true;
+create rule R_base_up as on update to base_up
+do instead update base set
+gid = new.gid,
+obj_name = new.obj_name
+where old.id = id;
+grant select,update on base_up to public;
+update base_up set obj_name = 'new name' where id = 3;
+update base_up set obj_name = 'new name' where id = 2;

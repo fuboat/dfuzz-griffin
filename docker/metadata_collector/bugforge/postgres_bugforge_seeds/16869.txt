@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS foo;
+CREATE TABLE foo (id serial NOT NULL PRIMARY KEY, name varchar(100) NOT NULL, data real NOT NULL);
+INSERT INTO foo (name, data) SELECT md5(random()::text), random() FROM generate_series(1, 100000);
+CREATE INDEX foo_idx ON foo ("data");
+SELECT id, name, data FROM foo GROUP BY id ORDER BY data LIMIT 10;
+SELECT name, data FROM foo GROUP BY name, data ORDER BY data LIMIT 10;
+SELECT COALESCE(id) as foo_id, name, data FROM foo GROUP BY foo_id, name, data ORDER BY data LIMIT 10;

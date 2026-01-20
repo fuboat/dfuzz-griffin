@@ -1,0 +1,27 @@
+CREATE OR REPLACE FUNCTION intercept_ddl() RETURNS event_trigger AS $BODY$
+declare
+  _qry text;
+BEGIN
+  SELECT current_query() into _qry;
+  RAISE NOTICE 'DDLtype=''%'' XID=% DDL=%', tg_tag,cast(TXID_CURRENT()as varchar(16)), _qry;
+END;
+$BODY$ LANGUAGE plpgsql;
+
+CREATE EVENT TRIGGER intercept_ddl ON ddl_command_end EXECUTE PROCEDURE intercept_ddl();
+
+-- The following statements are part of the PoC to demonstrate the trigger.
+-- They might fail if the schema 'attu' or table 'T_DUMMY' does not exist,
+-- but that's expected for the PoC's purpose of showing the trigger firing
+-- even on a no-op DROP.
+-- To ensure the 'DROP TABLE' has a chance to be a no-op, we first ensure it doesn't exist.
+-- For a more robust test, one might create the table first, then drop it, then drop it again.
+
+-- Ensure the table does not exist initially for the "no-op" test case
+DROP TABLE IF EXISTS attu.T_DUMMY;
+
+-- Attempt to select from a potentially non-existent table (this might error, but is part of the original PoC flow)
+-- SELECT * FROM attu.T_DUMMY;
+
+-- This is the core statement for the PoC: dropping a table that might not exist.
+-- The event trigger should still fire for this command.
+DROP TABLE IF EXISTS attu.T_DUMMY;

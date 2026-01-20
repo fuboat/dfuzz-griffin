@@ -1,0 +1,13 @@
+CREATE FUNCTION koi8r_to_utf8(integer, integer, cstring, internal, integer) RETURNS internal AS $$
+BEGIN
+    -- This is a dummy function created to satisfy the ALTER FUNCTION statement.
+    -- The actual internal encoding conversion function is not directly alterable via SQL.
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+ALTER FUNCTION koi8r_to_utf8(integer, integer, cstring, internal, integer) SET work_mem = default;
+SET client_encoding = 'koi8';
+SELECT 1;
+
+DROP FUNCTION koi8r_to_utf8(integer, integer, cstring, internal, integer);

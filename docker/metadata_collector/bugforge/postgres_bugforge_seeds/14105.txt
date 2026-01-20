@@ -1,0 +1,2 @@
+create table a as (select 1 as id);
+select * from ((a as a1 full join (select 1 as id) as tt on (a1.id = tt.id)) right join (select 1 as id) as tt2 on (coalesce(tt.id) = tt2.id));

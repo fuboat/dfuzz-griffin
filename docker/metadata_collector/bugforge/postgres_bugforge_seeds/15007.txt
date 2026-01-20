@@ -1,0 +1,21 @@
+CREATE TABLE t1 (t1_id INT, t1_val TEXT);
+CREATE TABLE t2 (t2_id INT, t2_val TEXT);
+CREATE TABLE t3 (t1_id INT, t2_id INT);
+INSERT INTO t1 VALUES (1, 'hello'), (2, 'hi'), (3, 'hey'), (4, 'howdy'), (5, 'hola'), (6, 'hum'), (7, 'hush'), (8, 'hiss'), (9, 'hop'), (10, 'hurray'), (11, 'hugs'), (12, 'heaven'), (13, 'happy'), (14, 'honest'), (15, 'honor');
+INSERT INTO t2 VALUES (101, 'helen'), (102, 'henry'), (103, 'heidi'), (104, 'herb'), (105, 'heath'), (106, 'heather'), (107, 'hector'), (108, 'hedwig'), (109, 'helix'), (110, 'hercules');
+INSERT INTO t3 VALUES (1, 101), (2, 102), (3, 103), (4, 104), (5, 105), (6, 101), (7, 102), (8, 103), (9, 104), (10, 105), (1, 106), (2, 107), (3, 108), (4, 109), (5, 110), (1, 102), (2, 101), (3, 104), (4, 103), (5, 106);
+SET enable_material = off;
+SET enable_sort = off;
+SET enable_hashjoin = off;
+SET join_collapse_limit = 1;
+EXPLAIN ANALYZE SELECT * FROM
+(t3 JOIN t2 USING (t2_id)) JOIN
+(SELECT * FROM t1
+WHERE t1_id IS NOT NULL AND
+t1_id < 100 AND
+t1_val LIKE 'h%' AND
+random() <= 0.5
+LIMIT 5
+) AS t1
+ON t3.t1_id = t1.t1_id
+WHERE t2.t2_val LIKE 'he%';

@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS parent_tbl CASCADE;
+CREATE TABLE parent_tbl(f1 int, f2 int, f3 int);
+CREATE TABLE child1_tbl() INHERITS(parent_tbl);
+CREATE TABLE child2_tbl() INHERITS(parent_tbl);
+CREATE TABLE child3_tbl() INHERITS(parent_tbl);
+ALTER TABLE child2_tbl NO INHERIT parent_tbl;
+ALTER TABLE child2_tbl INHERIT parent_tbl;
+ALTER TABLE parent_tbl DROP COLUMN f2;

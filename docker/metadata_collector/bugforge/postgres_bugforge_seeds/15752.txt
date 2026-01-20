@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS test_part(id serial, description text) PARTITION BY hash(id);
+CREATE TABLE IF NOT EXISTS test_p0 PARTITION OF test_part FOR VALUES WITH (MODULUS 2, REMAINDER 0);
+CREATE TABLE IF NOT EXISTS test_p1 PARTITION OF test_part FOR VALUES WITH (MODULUS 2, REMAINDER 1);
+CREATE OR REPLACE FUNCTION trigger_test() RETURNS trigger AS $$
+BEGIN
+RAISE NOTICE 'TG_NARGS: %', TG_NARGS;
+RAISE NOTICE 'TG_ARGV: %', TG_ARGV::text;
+RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+CREATE TRIGGER test_with_part_trigger AFTER UPDATE ON test_part FOR EACH ROW EXECUTE FUNCTION trigger_test('sample params', 1, 2, 3);
+INSERT INTO test_part(description) SELECT 'table with partition';
+UPDATE test_part SET description = 'table with partition';

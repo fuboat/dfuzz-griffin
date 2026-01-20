@@ -1,0 +1,35 @@
+DROP FUNCTION IF EXISTS sp_test(varchar(32)[]);
+DROP DOMAIN IF EXISTS t_my_dom CASCADE;
+
+CREATE DOMAIN t_my_dom AS varchar(32);
+
+CREATE FUNCTION sp_test(
+p_data varchar(32)[]
+) RETURNS void
+AS $$
+BEGIN
+RETURN;
+END;
+$$LANGUAGE plpgsql;
+
+DROP FUNCTION IF EXISTS sp_test(varchar(32)[]);
+DROP TABLE IF EXISTS test;
+DROP DOMAIN IF EXISTS t_my_dom CASCADE;
+
+CREATE DOMAIN t_my_dom AS varchar(32);
+CREATE TABLE test(
+value t_my_dom
+);
+
+CREATE FUNCTION sp_test(
+p_data varchar(32)[]
+) RETURNS void
+AS $$
+BEGIN
+RETURN;
+END;
+$$LANGUAGE plpgsql;
+
+DROP FUNCTION IF EXISTS sp_test(varchar(32)[]);
+DROP TABLE IF EXISTS test;
+DROP DOMAIN IF EXISTS t_my_dom CASCADE;

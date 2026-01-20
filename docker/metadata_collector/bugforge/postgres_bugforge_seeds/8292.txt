@@ -1,0 +1,26 @@
+CREATE OR REPLACE FUNCTION fu_ingresaralquiler()
+RETURNS integer AS
+$BODY$
+DECLARE
+lalquilercodigo integer;
+BEGIN
+INSERT INTO alquiler(vigencia)
+VALUES (true::boolean);
+lalquilercodigo = CURRVAL('alquiler_codigo_seq');
+return lalquilercodigo;
+END;
+$BODY$
+LANGUAGE 'plpgsql';
+CREATE OR REPLACE FUNCTION fu_insertardetallealquiler( pnumero integer,
+pnombres character varying, papellidos character varying, pcodigohabitacion
+integer)
+RETURNS void AS
+$BODY$
+BEGIN
+insert into detallealquiler( numero, nombres, apellidos, codigohabitacion)
+values((select codigo from alquiler order by codigo desc limit
+1)::integer,pcodigoalquiler::integer, pnumero::integer, pnombres,
+papellidos, pcodigohabitacion::integer);
+END;
+$BODY$
+LANGUAGE plpgsql;

@@ -1,0 +1,13 @@
+create table sample (c1 int, c2 text, c3 text);
+BEGIN;
+insert into sample select generate_series(1, 10, 1), repeat('a', 1000), repeat('a', 1000000);
+COMMIT;
+checkpoint;
+select ctid, c1 from sample;
+BEGIN;
+delete from sample where c1 > 5;
+select ctid, c1 from sample;
+COMMIT;
+vacuum sample;
+select ctid, c1 from sample;
+select c3 from sample;

@@ -1,0 +1,11 @@
+CREATE SCHEMA IF NOT EXISTS cnu;
+CREATE TABLE temp_table (id INT, customer_id INT);
+CREATE TABLE cnu.customers (id INT, value INT);
+INSERT INTO temp_table SELECT generate_series(1, 10000), generate_series(1, 10000);
+INSERT INTO cnu.customers (id, value) SELECT s.val, CASE WHEN s.val % 2 = 0 THEN s.val ELSE 0 END FROM generate_series(1, 10000) AS s(val);
+CREATE INDEX customers__bad ON cnu.customers (id) WHERE (value > 0);
+ANALYZE temp_table;
+ANALYZE cnu.customers;
+EXPLAIN SELECT l.id FROM temp_table l WHERE NOT EXISTS (SELECT 1 FROM cnu.customers cx WHERE cx.id = l.customer_id AND (cx.value > 0));
+EXPLAIN DELETE FROM temp_table l WHERE EXISTS(SELECT 1 FROM cnu.customers cx WHERE cx.id = l.customer_id AND (cx.value > 0));
+EXPLAIN WITH the_right_records AS (SELECT l.id FROM temp_table l WHERE NOT EXISTS (SELECT 1 FROM cnu.customers cx WHERE cx.id = l.customer_id AND (cx.value > 0))) DELETE FROM temp_table t WHERE NOT EXISTS (SELECT 1 FROM the_right_records x WHERE x.id = t.id);

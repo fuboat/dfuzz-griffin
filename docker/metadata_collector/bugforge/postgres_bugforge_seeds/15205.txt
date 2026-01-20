@@ -1,0 +1,45 @@
+CREATE TABLE pedidos (
+    pedido numeric(12) NOT NULL,
+    comercio int8 NOT NULL,
+    id_pedido_comercio varchar(64) NOT NULL,
+    estado_transaccion int2 NOT NULL,
+    descripcion text NULL,
+    hash varchar(64) NOT NULL,
+    fecha_maxima_pago timestamp NOT NULL,
+    datos jsonb NOT NULL,
+    forma_pago int2 NOT NULL,
+    documento varchar(30) NULL,
+    tipo_documento int2 NULL,
+    monto numeric(12,2) NOT NULL,
+    divisa int2 NOT NULL,
+    fecha_creacion timestamp NOT NULL DEFAULT now(),
+    tipo_venta int2 NOT NULL,
+    porcentaje_comision numeric(5,2) NOT NULL,
+    monto_comision numeric(12,2) NOT NULL DEFAULT 0,
+    ranking_generado bool NULL DEFAULT false,
+    entorno int2 NOT NULL,
+    tipo_pedido int4 NOT NULL DEFAULT 1,
+    origen text NULL,
+    aviso_comercio bool NULL DEFAULT false,
+    fecha_aviso timestamp NULL,
+    CONSTRAINT pk_pedidos PRIMARY KEY (pedido)
+);
+
+CREATE OR REPLACE FUNCTION fn_pedidos_respuestas_log2(
+    _hash_pedido character varying,
+    _codigo_respuesta varchar
+)
+RETURNS void
+LANGUAGE sql
+SECURITY DEFINER
+AS $function$
+update pedidos set fecha_aviso = now(), aviso_comercio = true
+where hash = $1 and aviso_comercio = false and $2='200'::Varchar;
+$function$;
+
+ALTER TABLE pedidos DROP COLUMN monto_comision;
+
+SELECT fn_pedidos_respuestas_log2(
+    'b8fd48d09c8141224f1461a4390a7fafcc6396cc189f8217210f6bb548d7dd23'::character varying,
+    '200'::character varying(10)
+);

@@ -1,0 +1,14 @@
+SELECT 92::numeric(15,4) * 0.2::float4;
+CREATE DOMAIN currency AS numeric(15,4);
+CREATE TABLE test (id serial, amt currency);
+CREATE FUNCTION f_test(currency) RETURNS currency AS $$
+DECLARE n currency;
+BEGIN n := $1 * 0.2::float4;
+INSERT INTO test (amt) VALUES (n);
+RETURN n;
+END $$ LANGUAGE PLPGSQL;
+SELECT f_test(92);
+SELECT id, amt, amt::currency as amt_still_bad,
+amt::numeric(15,4) as amt_casted_as_base,
+amt::float::currency as amt_casted_back_n_forth
+FROM test;

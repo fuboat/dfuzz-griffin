@@ -1,0 +1,12 @@
+BEGIN;
+CREATE table pokus (id INT4, sval VARCHAR(100), sortsval VARCHAR(100), PRIMARY KEY(id));
+CREATE FUNCTION tpokus() RETURNS TRIGGER AS $$
+BEGIN
+    NEW.sortsval := translate(NEW.sval,'abc','ABC');
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+CREATE TRIGGER trigger_pokus BEFORE INSERT OR UPDATE ON pokus FOR EACH ROW EXECUTE PROCEDURE tpokus();
+INSERT INTO pokus (id,sval) values (1,'aha');
+SELECT id, sval, sortsval FROM pokus WHERE id = 1;
+ROLLBACK;

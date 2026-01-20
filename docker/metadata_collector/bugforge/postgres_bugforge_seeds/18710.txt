@@ -1,0 +1,3 @@
+CREATE VIEW view_a AS WITH RECURSIVE outermost(x) AS (SELECT 1 UNION (WITH innermost1 AS (SELECT 2) SELECT * FROM outermost UNION SELECT * FROM innermost1)) SELECT * FROM outermost ORDER BY 1;
+SELECT pg_get_viewdef((SELECT oid FROM pg_class WHERE relname = 'view_a')::oid);
+DROP VIEW view_a;

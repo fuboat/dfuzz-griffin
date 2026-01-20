@@ -1,0 +1,16 @@
+DROP SCHEMA IF EXISTS booking CASCADE;
+CREATE SCHEMA booking;
+CREATE TABLE public.customer (id serial PRIMARY KEY, name varchar(255), zip varchar(10));
+CREATE TABLE public.enum_value (id serial PRIMARY KEY, value varchar(255));
+CREATE SEQUENCE booking.booking_seq;
+CREATE TABLE booking.booking (id integer PRIMARY KEY DEFAULT nextval('booking.booking_seq'::regclass), customer_id integer NOT NULL REFERENCES public.customer(id), type integer NOT NULL REFERENCES public.enum_value(id), fromtime timestamp with time zone NOT NULL, totime timestamp with time zone NOT NULL, contact character varying(255), comment character varying(2000), driver character varying(255), last_updated timestamp with time zone NOT NULL, sms_last_sent timestamp with time zone, location character varying(255), sms_sent boolean NOT NULL, deleted boolean NOT NULL, regular boolean NOT NULL, express_booking_id integer);
+INSERT INTO public.customer (name, zip) VALUES ('Customer A', '4000');
+INSERT INTO public.customer (name, zip) VALUES ('Customer B', '6000');
+INSERT INTO public.enum_value (value) VALUES ('Type1');
+INSERT INTO booking.booking (customer_id, type, fromtime, totime, last_updated, sms_sent, deleted, regular) VALUES (1, 1, '2006-10-10 01:00:00+00', '2006-10-10 02:00:00+00', NOW(), FALSE, FALSE, FALSE);
+INSERT INTO booking.booking (customer_id, type, fromtime, totime, last_updated, sms_sent, deleted, regular) VALUES (2, 1, '2006-10-10 01:00:00+00', '2006-10-10 02:00:00+00', NOW(), FALSE, FALSE, FALSE);
+SELECT version();
+SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+BEGIN;
+PREPARE my_complex_query AS select distinct id, customer_id, express_booking_id, type, fromtime, totime, contact, comment, driver, sms_sent, regular, deleted, last_updated, sms_last_sent, location from ( select public.customer.name, booking.booking.id as id, customer_id, express_booking_id, type, fromtime, totime, contact, comment, driver, sms_sent, regular, deleted, last_updated, sms_last_sent, location from booking.booking, public.customer WHERE booking.booking.customer_id = public.customer.id AND fromtime >= $1 AND totime <= $2 AND customer.zip < '5000' UNION select public.customer.name, booking.booking.id as id, customer_id, express_booking_id, type, fromtime, totime, contact, comment, driver, sms_sent, regular, deleted, last_updated, sms_last_sent, location from booking.booking, public.customer WHERE booking.booking.customer_id = public.customer.id AND fromtime >= $3 AND totime <= $4 AND customer.zip >= '5000' ) as subselect;
+EXECUTE my_complex_query ('2006-10-10 00:00:00.0', '2006-10-10 23:59:59.0', '2006-10-10 00:00:00.0', '2006-10-10 23:59:59.0');

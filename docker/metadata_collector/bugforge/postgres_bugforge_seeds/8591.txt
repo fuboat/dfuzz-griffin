@@ -1,0 +1,11 @@
+create table sources (id int PRIMARY KEY, company varchar) with (oids = false);
+create table camps (id int PRIMARY KEY, name varchar) with (oids = false);
+create table oses (id int PRIMARY KEY, name varchar) with (oids = false);
+create table countries (id int PRIMARY KEY, name varchar) with (oids = false);
+create table advs (id int PRIMARY KEY, name varchar) with (oids = false);
+create table acts (id int PRIMARY KEY, name varchar, source_id int REFERENCES sources(id), camp_id int REFERENCES camps(id), os_id int REFERENCES oses(id), country_id int REFERENCES countries(id)) with (oids = false);
+CREATE TABLE ag (id bigserial not null PRIMARY KEY, created timestamp without time zone, adv_id integer REFERENCES advs(id), act_id integer REFERENCES acts(id), source_id integer REFERENCES sources(id), evs integer not null default 0) WITH ( OIDS = FALSE );
+CREATE INDEX ix_ag_action ON ag USING btree (act_id);
+CREATE UNIQUE INDEX ix_ag_unq ON ag USING btree (created, (COALESCE(act_id, (-1000))), (COALESCE(adv_id, (-1000))), (COALESCE(source_id, (-1000))));
+select ag.*, act.* from ag left join acts act on act.id = ag.act_id left join camps camp on camp.id = act.camp_id left join advs adv on adv.id = ag.adv_id left join sources src on src.id = coalesce(ag.source_id, act.source_id) where ((ag.act_id in (2566,2567,1928,2093,2320,2450,2451,2452,1965,2353,2226,2365,2370,2373,2145,2255,2387,2388,2261,2262,2392,2319,1885,2014,2272,1936,1894,1895,1896,1897,1898,2540,1903,1904,2171,1918)) and (ag.created <= '2013-10-16 23:59:59.999'::timestamp without time zone) and (ag.created >= '2013-10-16'::timestamp without time zone)) and (coalesce(ag.source_id, act.source_id) = 74) limit 1000;
+select ag.*, act.* from ag left join acts act on act.id = ag.act_id left join camps camp on camp.id = act.camp_id left join advs adv on adv.id = ag.adv_id left join sources src on src.id = coalesce(ag.source_id, act.source_id) where ((ag.act_id in (2566,2567,1928,2093,2320,2450,2451,2452,1965,2353,2226,2365,2370,2373,2145,2255,2387,2388,2261,2262,2392,2319,1885,2014,2272,1936,1894,1895,1896,1897,1898,2540,1903,1904,2171,1918)) and (ag.created <= '2013-10-16 23:59:59.999'::timestamp without time zone) and (ag.created >= '2013-10-16'::timestamp without time zone)) and (coalesce(ag.source_id, act.source_id, -1000) = 74) limit 1000;

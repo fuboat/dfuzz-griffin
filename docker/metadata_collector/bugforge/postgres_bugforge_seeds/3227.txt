@@ -1,0 +1,7 @@
+CREATE TABLE table1 (id1 SERIAL PRIMARY KEY, data TEXT);
+CREATE TABLE table2 (col1 INT);
+CREATE TABLE table3 (id SERIAL PRIMARY KEY, col0 TEXT, fk_id1 INT REFERENCES table1(id1));
+BEGIN;
+INSERT INTO table1 (data) VALUES ('test_initial_data');
+SELECT table1.*, sub.col1 FROM table1 LEFT JOIN (SELECT col1 FROM table2) AS sub ON true;
+INSERT INTO table3 (col0, fk_id1) VALUES ('test_dependent_data', (SELECT id1 FROM table1 WHERE data = 'test_initial_data' LIMIT 1));

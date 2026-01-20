@@ -1,0 +1,13 @@
+SET statement_timeout = 0;
+
+DROP TABLE IF EXISTS attachment_contents;
+
+CREATE TABLE attachment_contents (
+    attachment_id INTEGER PRIMARY KEY,
+    content BYTEA
+);
+
+INSERT INTO attachment_contents (attachment_id, content)
+VALUES (3293, repeat('a', 943718400)::bytea);
+
+SELECT content FROM attachment_contents WHERE attachment_id = 3293;

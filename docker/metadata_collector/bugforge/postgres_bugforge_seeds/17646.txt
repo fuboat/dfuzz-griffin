@@ -1,0 +1,4 @@
+create table t (id integer);
+create view v1 as select * from t;
+create or replace rule "update_v1_rule" as on UPDATE to v1 do instead select * from t;
+select * from v1;

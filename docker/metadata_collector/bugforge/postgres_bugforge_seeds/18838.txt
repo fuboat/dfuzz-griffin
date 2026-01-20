@@ -1,0 +1,27 @@
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_replication_slots WHERE slot_name = 'hello2') THEN
+    PERFORM pg_drop_replication_slot('hello2');
+  END IF;
+END $$;
+DROP TABLE IF EXISTS binary_data;
+
+CREATE TABLE binary_data (
+    id serial PRIMARY KEY,
+    data bytea
+);
+
+SET bytea_output = 'escape';
+SHOW bytea_output;
+
+SELECT pg_create_logical_replication_slot('hello2', 'test_decoding');
+
+SELECT * FROM binary_data;
+INSERT INTO binary_data (data) VALUES (decode('DEADBEEF', 'hex'));
+INSERT INTO binary_data (data) VALUES (decode('48656C6C6F20576F726C64', 'hex'));
+SELECT * FROM binary_data;
+
+SELECT * FROM pg_logical_slot_peek_changes('hello2', NULL, NULL, 'format-version', '2');
+
+SELECT pg_drop_replication_slot('hello2');
+DROP TABLE binary_data;

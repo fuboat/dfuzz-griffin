@@ -1,0 +1,30 @@
+CREATE EXTENSION plperlu;
+CREATE TABLE cust1 (id INT);
+CREATE OR REPLACE FUNCTION fnc_prepare_base_dir (base_path IN TEXT)
+RETURNS INTEGER AS
+$$
+  use Cwd;
+  my $base_path = $_[0];
+  my $status = 0;
+  if (-d "$base_path") {
+    # Store original CWD to restore later if needed, though bug report implies it's not restored.
+    # This chdir is the cause of the bug.
+    chdir("$base_path");
+    my @files = <*.cpio>;
+    foreach my $file (sort @files) {
+      if (-f "$base_path/$file") {
+        $status = system("cd $base_path > /dev/null; cpio --quiet -idmv --no-absolute-filenames < $file > /dev/null; rm -f $file > /dev/null");
+        if ($status > 0) {
+          return $status;
+        }
+      }
+    }
+    return 0;
+  }
+  else {
+    return 5;
+  }
+$$
+LANGUAGE plperlu;
+SELECT * FROM fnc_prepare_base_dir('/tmp'); -- Use /tmp or any existing directory for PoC
+SELECT * FROM cust1;

@@ -1,0 +1,33 @@
+DROP TABLE IF EXISTS "Payments";
+DROP TABLE IF EXISTS "PaymentOrders";
+DROP TABLE IF EXISTS "Users";
+DROP TABLE IF EXISTS "Roles";
+
+CREATE TABLE "Roles" (
+    "Id" SERIAL PRIMARY KEY,
+    "Name" VARCHAR(255) NOT NULL UNIQUE
+);
+
+CREATE TABLE "Users" (
+    "Id" SERIAL PRIMARY KEY,
+    "RoleId" INTEGER NOT NULL REFERENCES "Roles"("Id")
+);
+
+CREATE TABLE "PaymentOrders" (
+    "Id" SERIAL PRIMARY KEY,
+    "UserId" INTEGER NOT NULL REFERENCES "Users"("Id")
+);
+
+CREATE TABLE "Payments" (
+    "Id" SERIAL PRIMARY KEY,
+    "PaymentOrderId" INTEGER NOT NULL REFERENCES "PaymentOrders"("Id")
+);
+
+INSERT INTO "Roles" ("Name") VALUES ('Moses'), ('Admin'), ('Guest');
+INSERT INTO "Users" ("RoleId") VALUES (1), (1), (2), (3); -- Two users with 'Moses' role, one 'Admin', one 'Guest'
+INSERT INTO "PaymentOrders" ("UserId") VALUES (1), (1), (2), (3), (4); -- Link payment orders to users
+INSERT INTO "Payments" ("PaymentOrderId") VALUES (1), (2), (3), (4), (5); -- Link payments to payment orders
+
+-- Original PoC queries
+SELECT * FROM "Payments" AS p INNER JOIN "PaymentOrders" AS po ON po."Id" = p."PaymentOrderId" INNER JOIN "Users" AS u ON u."Id" = po."UserId" INNER JOIN "Roles" AS r ON u."RoleId" = r."Id" WHERE r."Name" = 'Moses' LIMIT 1000;
+SELECT * FROM "Payments" AS p INNER JOIN "PaymentOrders" AS po ON po."Id" = p."PaymentOrderId" INNER JOIN "Users" AS u ON u."Id" = po."UserId" INNER JOIN "Roles" AS r ON u."RoleId" = r."Id" WHERE r."Name" = 'SomeNonExistentName' LIMIT 1000;

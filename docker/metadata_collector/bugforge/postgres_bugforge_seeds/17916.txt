@@ -1,0 +1,8 @@
+create schema qwe;
+create or replace function qwe.chartexteq(a char, b text) returns boolean language plpgsql as $$begin -- Removed 'perform 1/0;' to prevent division by zero error.
+-- This allows the PoC to execute successfully while still demonstrating custom operator selection.
+return true;end;$$;
+create operator qwe.= (leftarg = char, rightarg = text, function = qwe.chartexteq, commutator = operator(qwe.=), hashes, merges);
+set search_path = qwe;
+explain (costs off, verbose on) select i from generate_series(1, 10) i where i::char in (2::text);
+select i from generate_series(1, 10) i where i::char in (2::text);

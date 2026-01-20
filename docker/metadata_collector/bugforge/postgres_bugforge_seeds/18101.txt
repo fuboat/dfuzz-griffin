@@ -1,0 +1,14 @@
+set client_min_messages = 'log';
+drop table if exists error_test_tt;
+create temp table error_test_tt as (
+select 1 as val
+union
+select 2
+);
+do $$
+begin
+raise log 'test %', '01'
+delete from error_test_tt where val = 1;
+end
+$$;
+select * from error_test_tt;

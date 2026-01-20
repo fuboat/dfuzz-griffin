@@ -1,0 +1,18 @@
+CREATE TABLE my_table (
+my_column text
+);
+CREATE OR REPLACE FUNCTION func1(tab my_table)
+RETURNS int AS $$
+SELECT CASE tab.my_column
+WHEN 'foobar' THEN 1
+END
+$$ LANGUAGE sql IMMUTABLE;
+CREATE OR REPLACE FUNCTION func2(
+tab my_table
+)
+RETURNS TABLE(ret1 int) AS $$
+SELECT func1(tab)
+$$ LANGUAGE sql IMMUTABLE;
+SELECT 1
+FROM my_table,
+func2(my_table);

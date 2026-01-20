@@ -1,0 +1,7 @@
+CREATE TYPE measurement_qualifier AS ENUM ('a', 'b', 'c');
+CREATE TYPE measval_accum AS (f1 int);
+CREATE DOMAIN real_value AS double precision NOT NULL;
+CREATE DOMAIN significant_digits AS integer DEFAULT 2 NOT NULL;
+CREATE TYPE measurement_result AS (value real_value, sig_figs significant_digits, std_dev double precision, undetected measurement_qualifier, estimated measurement_qualifier, rejected measurement_qualifier, greater_than measurement_qualifier);
+CREATE OR REPLACE FUNCTION avg_mv_fact(currstate measval_accum, factor float) RETURNS measurement_result AS $$ DECLARE res measurement_result; BEGIN res.value := 1.0; res.sig_figs := 1; res.std_dev := 0.1; res.undetected := 'a'; res.estimated := 'a'; res.rejected := 'a'; res.greater_than := 'a'; RETURN res; END; $$ LANGUAGE plpgsql IMMUTABLE;
+CREATE OR REPLACE FUNCTION avg_mv_half(currstate measval_accum) RETURNS measurement_result AS $$ DECLARE rv measurement_result; BEGIN rv := avg_mv_fact( currstate, 0.5 ); RETURN rv; END; $$ LANGUAGE plpgsql IMMUTABLE;

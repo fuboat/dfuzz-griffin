@@ -1,0 +1,15 @@
+DROP TABLE IF EXISTS "axes_accessattempt";
+
+CREATE TABLE "axes_accessattempt" (
+    "id" SERIAL PRIMARY KEY,
+    "ip_address" INET,
+    "access_time" TIMESTAMP DEFAULT NOW()
+);
+
+INSERT INTO "axes_accessattempt" ("ip_address") VALUES
+('192.168.121.1'),
+('10.0.0.5'),
+('192.168.121.10/24'),
+('172.16.0.1');
+
+SELECT * FROM "axes_accessattempt" WHERE HOST("axes_accessattempt"."ip_address") = '192.168.121.1';

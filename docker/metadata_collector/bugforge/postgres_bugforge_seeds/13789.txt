@@ -1,0 +1,8 @@
+CREATE TABLE start (id integer, start_date date);
+CREATE OR REPLACE VIEW my_view AS
+(
+SELECT s.id AS start_id
+FROM start s
+GROUP BY s.id
+ORDER BY MAX(s.start_date) DESC
+);

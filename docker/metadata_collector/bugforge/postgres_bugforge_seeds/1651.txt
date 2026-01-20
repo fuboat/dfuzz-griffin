@@ -1,0 +1,4 @@
+CREATE TABLE testthis(id INT PRIMARY KEY, somedate DATE);
+INSERT INTO testthis(id, somedate) SELECT 1 as id, '2005-02-02' as somedate;
+INSERT INTO testthis(id, somedate) SELECT 2 as id, '2005-02-02'::Date as somedate GROUP BY id, somedate;
+INSERT INTO testthis(id, somedate) SELECT 2 as id, '2005-02-02'::Date as somedate GROUP BY id, somedate;

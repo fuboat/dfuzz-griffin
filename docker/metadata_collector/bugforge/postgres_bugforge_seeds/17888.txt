@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS test__int;
+CREATE EXTENSION intarray;
+CREATE TABLE test__int(a int[]);
+CREATE INDEX test_idx on test__int using gist (a gist__intbig_ops);
+INSERT INTO test__int SELECT array(SELECT x FROM generate_series(1, 1001) x) FROM generate_series(1, 10);

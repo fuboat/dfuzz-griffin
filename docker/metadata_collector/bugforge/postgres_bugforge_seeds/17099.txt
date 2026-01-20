@@ -1,0 +1,7 @@
+DO $$
+DECLARE
+_res jsonb;
+BEGIN
+EXECUTE ($sql$select to_jsonb(('{"name":"ewrewfsf"}'::jsonb)->>'name')$sql$) into _res;
+raise notice '%',_res;
+END$$;

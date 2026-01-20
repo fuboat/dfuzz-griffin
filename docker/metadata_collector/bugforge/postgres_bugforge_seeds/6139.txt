@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS test_xy;
+CREATE TABLE test_xy (x int, y text);
+INSERT INTO test_xy (x, y) SELECT generate_series(1, 100), 'data ' || generate_series(1, 100);
+select count(*) from test_xy;
+select * from test_xy order by x LIMIT 9223372036854775807 OFFSET 6;
+select * from test_xy order by x LIMIT 9223372036854775806 OFFSET 6;
+select * from test_xy order by x LIMIT 9223 OFFSET 6;
+select * from test_xy order by x LIMIT (pow(2, 63::numeric) - 1)::bigint;

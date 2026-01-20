@@ -1,0 +1,9 @@
+CREATE EXTENSION postgres_fdw;
+CREATE SERVER loopback FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'localhost', port '5432', dbname 'postgres');
+CREATE USER MAPPING FOR CURRENT_USER SERVER loopback;
+CREATE TABLE public.t1 (c1 int NOT NULL);
+CREATE FOREIGN TABLE ft1 (c1 int NOT NULL) SERVER loopback OPTIONS (schema_name 'public', table_name 't1');
+INSERT INTO public.t1 SELECT id FROM generate_series(1, 100) id;
+DELETE FROM public.t1;
+ANALYZE ft1;
+EXPLAIN SELECT t1.c1, t2.c1 FROM ft1 t1 JOIN ft1 t2 ON (t1.c1 = t2.c1) ORDER BY t1.c1, t2.c1;

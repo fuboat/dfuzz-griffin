@@ -1,0 +1,16 @@
+DROP TABLE IF EXISTS my_table;
+CREATE TABLE my_table (id SERIAL PRIMARY KEY, value TEXT);
+BEGIN;
+INSERT INTO my_table (value) VALUES ('a'), ('b'), ('c'), ('d'), ('e');
+SELECT 'Initial n_tup_del for DELETE scenario:', n_tup_del FROM pg_stat_user_tables WHERE relname = 'my_table';
+DELETE FROM my_table WHERE id IN (1, 2);
+SELECT 'n_tup_del after DELETE:', n_tup_del FROM pg_stat_user_tables WHERE relname = 'my_table';
+COMMIT;
+VACUUM my_table;
+SELECT 'n_tup_del after VACUUM (DELETE scenario):', n_tup_del FROM pg_stat_user_tables WHERE relname = 'my_table';
+DROP TABLE my_table;
+CREATE TABLE my_table (id SERIAL PRIMARY KEY, value TEXT);
+INSERT INTO my_table (value) VALUES ('a'), ('b'), ('c'), ('d'), ('e');
+SELECT 'Initial n_tup_del for TRUNCATE scenario:', n_tup_del FROM pg_stat_user_tables WHERE relname = 'my_table';
+TRUNCATE my_table;
+SELECT 'n_tup_del after TRUNCATE:', n_tup_del FROM pg_stat_user_tables WHERE relname = 'my_table';

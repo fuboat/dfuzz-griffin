@@ -1,0 +1,3 @@
+drop table if exists product_codes;
+create temporary table product_codes as select * from ( values ('abcdefg'::character varying(20)), ('012345678901234567ABCDEFGHIJKLMN') ) csv_data (product_code);
+select * from product_codes;

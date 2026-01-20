@@ -1,0 +1,13 @@
+CREATE TABLE django_content_type (
+    id SERIAL PRIMARY KEY,
+    app_label VARCHAR(100) NOT NULL,
+    model VARCHAR(100) NOT NULL,
+    UNIQUE (app_label, model)
+);
+
+INSERT INTO django_content_type (app_label, model) VALUES ('auth', 'user');
+INSERT INTO django_content_type (app_label, model) VALUES ('auth', 'group');
+INSERT INTO django_content_type (app_label, model) VALUES ('admin', 'logentry');
+INSERT INTO django_content_type (app_label, model) VALUES ('contenttypes', 'contenttype');
+
+SELECT "django_content_type"."id", "django_content_type"."app_label", "django_content_type"."model" FROM "django_content_type" WHERE "django_content_type"."app_label" = 'auth';

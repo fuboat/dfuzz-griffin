@@ -1,0 +1,32 @@
+BEGIN;
+CREATE TABLE public.temp_data_type
+(
+data_type_name text NOT NULL,
+data_type_storage_type text NOT NULL DEFAULT ''::text
+);
+INSERT INTO public.temp_data_type
+VALUES
+('INTEGER','int'),
+('LOOKUP_TABLE','string');
+CREATE OR REPLACE FUNCTION public.temp_item_attribute_create(p_datatype text, p_values text[])
+RETURNS integer
+LANGUAGE 'plpgsql'
+VOLATILE
+AS $BODY$
+DECLARE
+value_int integer;
+i integer;
+BEGIN
+i:=1;
+IF p_datatype::TEXT IN (SELECT data_type_name FROM temp_data_type WHERE data_type_storage_type = 'int') THEN
+    value_int := p_values[i]::INTEGER;
+ELSE
+    value_int := NULL;
+END IF;
+RETURN value_int;
+END;
+$BODY$;
+ALTER FUNCTION public.temp_item_attribute_create(text,text[])
+OWNER TO postgres;
+SELECT temp_item_attribute_create('LOOKUP_TABLE','{SHELL}');
+--ROLLBACK;

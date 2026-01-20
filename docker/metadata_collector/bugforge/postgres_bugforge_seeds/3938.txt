@@ -1,0 +1,5 @@
+CREATE TABLE test (id integer, str1 character varying(5), str2 character);
+CREATE INDEX test_index1 ON test (str1, str2);
+INSERT INTO test (id, str1, str2) VALUES (1, 'a', '1');
+INSERT INTO test (id, str1, str2) VALUES (2, 'b', '2');
+SELECT * FROM test WHERE (str1, str2, id) > ('a', '1', 0);

@@ -1,0 +1,13 @@
+SET statement_timeout = 0;
+select version();
+create table prof as select i as id, i::text col1, (i*2)::text col2 , (i*3)::text col3, i*2 col4, md5((i % 5999)::text) as hash, (i % 6000)::text as hint, (i*4)::text col6, i*5 col7, i*6 col8 from generate_series(1,36000000) i;
+create table tree as select 'fixed16charstrng'::text as changeme, md5((i % 200000)::text) as hash from generate_series(1,400000) i;
+create index tree_hash_idx on tree(hash);
+explain analyze update tree set changeme = 'changed' where hash in (select hash from prof where hint = '2500');
+update tree set changeme = 'changed' where hash in (select hash from prof where hint = '2500');
+update tree set changeme = 'changed' where hash in (select hash from prof where hint = '2501');
+update tree set changeme = 'changed' where hash in (select hash from prof where hint = '2502');
+update tree set changeme = 'changed' where hash in (select hash from prof where hint = '2503');
+update tree set changeme = 'changed' where hash in (select hash from prof where hint = '2504');
+update tree set changeme = 'changed' where hash in (select hash from prof where hint = '2505');
+update tree set changeme = 'changed' where hash in (select hash from prof where hint = '2506');

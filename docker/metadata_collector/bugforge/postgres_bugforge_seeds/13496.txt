@@ -1,0 +1,6 @@
+CREATE SCHEMA IF NOT EXISTS website;
+CREATE TABLE IF NOT EXISTS website.search_terms (
+    id TEXT PRIMARY KEY,
+    term TEXT
+);
+INSERT INTO "website"."search_terms" SELECT 'someID', 'someSearchTerm' WHERE NOT EXISTS ( SELECT 1 FROM "website"."search_terms" WHERE (("id" = 'someID') OR ("term" = 'someSearchTerm')) LIMIT 1 OFFSET 0 );

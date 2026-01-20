@@ -1,0 +1,19 @@
+create extension dblink;
+create table test_table
+(
+username text primary key
+);
+INSERT INTO test_table VALUES ('test_user');
+CREATE OR REPLACE FUNCTION test_assignment(primary_key_attnums int2vector)
+RETURNS text AS
+$BODY$
+DECLARE
+results text;
+BEGIN
+results := dblink_build_sql_delete('test_table', primary_key_attnums, 1, ARRAY['test_user']::text[]);
+return results;
+END;
+$BODY$
+LANGUAGE plpgsql VOLATILE
+COST 100;
+SELECT test_assignment('1'::int2vector);

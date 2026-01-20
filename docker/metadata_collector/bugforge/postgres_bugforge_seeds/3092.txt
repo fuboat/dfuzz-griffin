@@ -1,0 +1,27 @@
+DROP TABLE IF EXISTS T055;
+DROP TABLE IF EXISTS T051;
+CREATE TABLE T055 (
+    MESOPRIM character varying(34),
+    MESOYEAR integer,
+    MESOCOMP character varying(4),
+    C002 character varying(20),
+    C004 character varying(20)
+);
+CREATE TABLE T051 (
+    MESOPRIM character varying(34),
+    MESOYEAR integer,
+    MESOCOMP character varying(4),
+    C001 character varying(20),
+    C052 character varying(50)
+);
+INSERT INTO T055 (MESOPRIM, MESOYEAR, MESOCOMP, C002, C004) VALUES
+('prim_t055_1', 1278, '1ZAP', 'c002_val_1', '2'),
+('prim_t055_2', 1278, '1ZAP', 'c002_val_2', 'abc');
+INSERT INTO T051 (MESOPRIM, MESOYEAR, MESOCOMP, C001, C052) VALUES
+('prim_t051_1', 1278, '1ZAP', 'c002_val_1', 'frankfurt_data'),
+('prim_t051_2', 1278, '1ZAP', 'c001_val_2', 'other_data');
+SELECT T055.MESOPRIM,T051.MESOPRIM FROM T055 T055,T051 T051
+WHERE T055.MESOYEAR = 1278 AND T055.MESOCOMP = '1ZAP'
+AND T051.MESOYEAR = 1278 AND T051.MESOCOMP = '1ZAP'
+AND ( T055.C002 = T051.C001 AND T055.C004 IN ('2','3')
+AND lower(t051.c052) LIKE '%frankfurt%' )ORDER BY T055.C002;

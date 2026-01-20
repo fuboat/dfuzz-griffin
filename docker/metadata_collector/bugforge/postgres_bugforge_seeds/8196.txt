@@ -1,0 +1,10 @@
+CREATE TABLE A (id INT PRIMARY KEY, val TEXT);
+CREATE TABLE B (id INT PRIMARY KEY, fk_a INT, some_column TEXT);
+INSERT INTO A SELECT generate_series(1, 200000), 'data_a';
+INSERT INTO B SELECT generate_series(1, 10000), generate_series(1, 10000), 'data_b';
+ANALYZE A;
+ANALYZE B;
+-- The slow query (as reported by the user, takes > 5 min)
+SELECT count(*) FROM A LEFT JOIN B ON A.id = B.fk_a WHERE B.some_column IS NULL;
+-- The fast query (as reported by the user, takes ~2 seconds)
+SELECT count(*) FROM A LEFT JOIN B ON A.id = B.fk_a WHERE B.some_column IS NULL OR B.some_column = 'non_existent_value';

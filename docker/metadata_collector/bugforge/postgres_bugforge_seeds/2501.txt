@@ -1,0 +1,5 @@
+CREATE TABLE products (id INT, ClientID INT, "ProductID" INT, is_multiqty INT, is_active INT);
+INSERT INTO products (id, ClientID, "ProductID", is_multiqty, is_active) VALUES (1, 12345, 1000001, 1, 1), (2, 12345, 1000002, 0, 1);
+CREATE TABLE productoptions (id INT, "ProductID" INT, Sku TEXT, Description TEXT, OptionID INT, minpayments INT, maxpayments INT, maxqty INT, is_active INT);
+INSERT INTO productoptions (id, "ProductID", Sku, Description, OptionID, minpayments, maxpayments, maxqty, is_active) VALUES (1, 1000001, 'somedesc1', '1', 1, 1, 0, 1, 1), (1, 1000002, 'CX7535', 'somedesc2', 1, 1, 3, 0, 1);
+SELECT * FROM products JOIN productoptions ON products."ProductID" = productoptions."ProductID";

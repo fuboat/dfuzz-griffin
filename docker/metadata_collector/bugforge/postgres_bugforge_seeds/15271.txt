@@ -1,0 +1,15 @@
+DROP EXTENSION IF EXISTS pg_trgm;
+DROP USER IF EXISTS test;
+
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE USER test WITH PASSWORD 'test';
+
+ALTER DATABASE test SET pg_trgm.similarity_threshold = 0.42;
+SELECT pg_trgm.show_trgm_limit();
+ALTER DATABASE test SET pg_trgm.similarity_threshold = 0.42;
+ALTER DATABASE test SET work_mem = '200MB';
+ALTER DATABASE test SET pg_trgm.similarity_threshold = 0.42;
+SELECT pg_trgm.show_trgm_limit();
+
+ALTER DATABASE test SET pg_trgm.similarity_threshold = 0.42;
+SELECT pg_trgm.show_trgm_limit();

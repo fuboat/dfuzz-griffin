@@ -1,0 +1,9 @@
+CREATE TABLE "tmp" (
+id   bigint generated always as identity,
+date timestamptz not null,
+foo  int         not null,
+PRIMARY KEY ("id", "date")
+)
+PARTITION BY RANGE ("date");
+CREATE TABLE "tmp_2020" PARTITION OF "tmp" FOR VALUES FROM ('2020-01-01') TO ('2021-01-01');
+INSERT INTO "tmp" ("date", "foo") VALUES ('2020-06-15 10:00:00'::timestamptz, 1) RETURNING id;

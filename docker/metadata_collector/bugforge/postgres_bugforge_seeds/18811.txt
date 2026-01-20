@@ -1,0 +1,31 @@
+CREATE SCHEMA data;
+CREATE SEQUENCE data.slice_trigger_st_id_seq;
+CREATE SEQUENCE data.slice_trigger_st_event_id_seq;
+CREATE TABLE data.slice_trigger (
+    st_id bigint NOT NULL DEFAULT nextval('data.slice_trigger_st_id_seq'::regclass),
+    st_site text NOT NULL,
+    st_event_type text NOT NULL,
+    st_data_type text,
+    st_storing_state text,
+    st_event_id bigint DEFAULT nextval('data.slice_trigger_st_event_id_seq'::regclass),
+    st_unit_identifier text NOT NULL,
+    st_reservation_identifier text,
+    st_occurred_at timestamp with time zone NOT NULL DEFAULT clock_timestamp(),
+    st_event_json text,
+    st_process text,
+    PRIMARY KEY (st_id, st_site, st_unit_identifier)
+) PARTITION BY HASH (st_site, st_unit_identifier);
+CREATE TABLE data.slice_trigger_13 PARTITION OF data.slice_trigger
+FOR VALUES WITH (MODULUS 1, REMAINDER 0);
+INSERT INTO data.slice_trigger_13 (st_site, st_event_type, st_unit_identifier) VALUES ('site1', 'typeA', 'unit1');
+INSERT INTO data.slice_trigger_13 (st_site, st_event_type, st_unit_identifier) VALUES ('site2', 'typeB', 'unit2');
+DELETE FROM data.slice_trigger WHERE data.slice_trigger.st_id IN (1);
+WITH first_select AS (
+    SELECT * FROM data.slice_trigger_13 ORDER BY st_occurred_at LIMIT 10
+), windowed_select AS (
+    SELECT
+        rank() OVER (PARTITION BY st_unit_identifier, st_reservation_identifier ORDER BY st_occurred_at, st_id) AS row_rank,
+        *
+    FROM first_select
+)
+SELECT * FROM windowed_select WHERE row_rank = 1;

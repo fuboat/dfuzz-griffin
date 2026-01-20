@@ -1,0 +1,6 @@
+CREATE TABLE foo ( x INT, y INT, z INT );
+CREATE TABLE bar ( a INT, b INT, c INT );
+CREATE TABLE snafu (s, u, t) AS SELECT x, y, z FROM foo UNION SELECT a, b, c FROM bar;
+CREATE TABLE spam (s, u, t) AS SELECT x, y, z FROM foo;
+SELECT * FROM snafu;
+SELECT * FROM spam;

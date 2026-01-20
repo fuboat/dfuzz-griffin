@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS myAddress;
+CREATE TABLE myAddress (id SERIAL NOT NULL, companyname CHARACTER VARYING(50), street CHARACTER VARYING(50) NOT NULL, zip CHARACTER VARYING(50) NOT NULL, city CHARACTER VARYING(50) NOT NULL, country CHARACTER VARYING(50));
+INSERT INTO myAddress VALUES (DEFAULT, 'Company 2', 'Street a', '1001', 'Austria');
+INSERT INTO myAddress VALUES (DEFAULT, 'Company 1', 'Street ä', '1002', 'Switzerland');
+INSERT INTO myAddress VALUES (DEFAULT, 'Company 3', 'Street A', '1003', 'Italy');
+INSERT INTO myAddress VALUES (DEFAULT, 'Company 4', 'Street Ä', '1004', 'France');
+SELECT a.companyname AS a_companyname, a.street, a.zip, a.city, a.country FROM myAddress a ORDER BY a.companyname COLLATE "C" DESC, a.street COLLATE "C" ASC, a.zip COLLATE "C" ASC, a.city COLLATE "C" ASC, a.country COLLATE "C" ASC;

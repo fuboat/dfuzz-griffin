@@ -1,0 +1,31 @@
+BEGIN;
+CREATE OR REPLACE FUNCTION public.setting_bug_true()
+RETURNS VOID LANGUAGE plpgsql AS
+$$
+BEGIN
+PERFORM pg_catalog.set_config('search_path', 'pg_catalog', true);
+END;
+$$
+SET search_path = public;
+CREATE OR REPLACE FUNCTION public.setting_bug_false()
+RETURNS VOID LANGUAGE plpgsql AS
+$$
+BEGIN
+PERFORM pg_catalog.set_config('search_path', 'pg_catalog', false);
+END;
+$$
+SET search_path = public;
+SET search_path = public;
+SHOW search_path;
+SELECT public.setting_bug_true();
+SHOW search_path;
+SET search_path = public;
+SHOW search_path;
+SELECT public.setting_bug_false();
+SHOW search_path;
+ALTER FUNCTION public.setting_bug_true() SET search_path = DEFAULT;
+SET search_path = public;
+SHOW search_path;
+SELECT public.setting_bug_true();
+SHOW search_path;
+ROLLBACK;

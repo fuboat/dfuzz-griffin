@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (a int primary key deferrable);
+INSERT INTO test values (1),(2);
+UPDATE test set a = a+1;
+
+DROP TABLE IF EXISTS test;
+CREATE TABLE test (a int PRIMARY KEY DEFERRABLE INITIALLY DEFERRED);
+INSERT INTO test values (1),(2);
+UPDATE test set a = a+1;

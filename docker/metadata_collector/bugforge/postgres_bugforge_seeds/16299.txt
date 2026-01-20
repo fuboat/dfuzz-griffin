@@ -1,0 +1,22 @@
+CREATE ROLE usr_replication REPLICATION PASSWORD 'test' LOGIN;
+CREATE DATABASE publisher;
+\c publisher
+CREATE SCHEMA test;
+GRANT USAGE ON SCHEMA test TO usr_replication;
+CREATE TABLE test.pub_table (id SERIAL, val1 text);
+GRANT ALL ON TABLE test.pub_table TO usr_replication;
+CREATE PUBLICATION pub FOR TABLE test.pub_table;
+SELECT pg_create_logical_replication_slot('pub_rslot_1', 'pgoutput');
+CREATE DATABASE subscriber;
+\c subscriber
+CREATE SCHEMA test;
+GRANT USAGE ON SCHEMA test TO usr_replication;
+CREATE TABLE test.pub_table (id SERIAL, val1 text);
+GRANT ALL ON TABLE test.pub_table TO usr_replication;
+CREATE SUBSCRIPTION sub CONNECTION 'dbname=publisher user=usr_replication password=test' PUBLICATION pub WITH ( create_slot = FALSE, slot_name = 'pub_rslot_1' );
+ALTER SUBSCRIPTION sub DISABLE;
+\c template1
+CREATE DATABASE subscriber_from_template TEMPLATE subscriber;
+\c subscriber_from_template
+SELECT * FROM pg_subscription WHERE subdbid = (SELECT oid FROM pg_database WHERE datname = current_database());
+SELECT * FROM pg_subscription_rel;

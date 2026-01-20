@@ -1,0 +1,5 @@
+CREATE OR REPLACE FUNCTION f_multiparam ( i1 integer, i2 varchar, INOUT o1 varchar ) AS $$ BEGIN o1 := 'i2 was ' || i2; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION f_showoutparameter () RETURNS varchar AS $$ DECLARE outparameter varchar; returnvalue varchar; BEGIN returnvalue = f_multiparam(1, 'hello', outparameter); RETURN 'outparameter=' || outparameter; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION f_showreturnvalue () RETURNS varchar AS $$ DECLARE outparameter varchar; returnvalue varchar; BEGIN returnvalue = f_multiparam(1, 'hello', outparameter); RETURN 'returnvalue=' || returnvalue; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE FUNCTION f_showperformoutparameter () RETURNS varchar AS $$ DECLARE outparameter varchar; BEGIN PERFORM f_multiparam(1, 'hello', outparameter); RETURN 'outparameter=' || outparameter; END; $$ LANGUAGE plpgsql;
+select f_showoutparameter(), f_showreturnvalue(), f_showperformoutparameter();

@@ -1,0 +1,24 @@
+DROP SCHEMA IF EXISTS tables CASCADE;
+CREATE SCHEMA tables;
+CREATE TABLE tables.cart (
+    id SERIAL PRIMARY KEY,
+    user_id integer NOT NULL,
+    track_id integer NOT NULL,
+    price numeric(12,2) DEFAULT 0.0,
+    size integer DEFAULT 0,
+    expire_date timestamp with time zone DEFAULT (now() + '1 day'::interval),
+    "timestamp" timestamp with time zone DEFAULT now(),
+    ordered integer NOT NULL DEFAULT 0,
+    album_id integer
+);
+CREATE TABLE tables.download (
+    id SERIAL PRIMARY KEY,
+    cart_id integer NOT NULL,
+    http_info character varying,
+    size integer DEFAULT 0,
+    "timestamp" timestamp with time zone DEFAULT now()
+);
+INSERT INTO tables.cart (user_id, track_id) VALUES (1, 101), (1, 102), (2, 201);
+INSERT INTO tables.download (cart_id) VALUES (1), (2), (10);
+SELECT count(1) FROM tables.download WHERE cart_id IN (SELECT id FROM tables.cart WHERE user_id=1);
+SELECT id FROM tables.cart WHERE user_id=1;

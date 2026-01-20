@@ -1,0 +1,31 @@
+drop table if exists child;
+drop table if exists master;
+create table master(id_m integer, name character varying(100), constraint pk_master_id_m primary key(id_m));
+create table child(id_c integer, id_m integer, name character varying(100), constraint pk_child_id_c primary key(id_c), constraint fk_child_id_m foreign key(id_m) references master(id_m) on delete cascade);
+CREATE OR REPLACE FUNCTION trgfn_child()
+RETURNS trigger AS
+$BODY$
+DECLARE
+tmpID_C integer;
+tmpID_M integer;
+BEGIN
+RETURN NEW;
+END;
+$BODY$
+LANGUAGE plpgsql VOLATILE
+COST 100;
+CREATE TRIGGER tr_child
+BEFORE INSERT OR UPDATE OR DELETE
+ON child
+FOR EACH ROW
+EXECUTE PROCEDURE trgfn_child();
+insert into master values (1, 'test 1');
+insert into master values (2, 'test 2');
+insert into child values (1, 1, 'child 1-1');
+insert into child values (2, 1, 'child 1-2');
+insert into child values (3, 2, 'child 2-1');
+insert into child values (4, 2, 'child 2-2');
+delete from master where id_m = 2;
+select * from master where id_m = 2;
+select * from child where id_m = 2;
+alter table child validate constraint fk_child_id_m;

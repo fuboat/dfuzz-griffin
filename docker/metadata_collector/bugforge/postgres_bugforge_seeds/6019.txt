@@ -1,0 +1,23 @@
+BEGIN;
+DROP TABLE IF EXISTS tst CASCADE;
+CREATE TABLE tst (id serial NOT NULL PRIMARY KEY);
+CREATE TABLE tst_1 (CONSTRAINT tst_1_id_check CHECK (id >= 0 AND id < 3)) INHERITS (tst);
+CREATE OR REPLACE FUNCTION tst_gt_inner(arg tst.id%TYPE) RETURNS BOOLEAN AS $$
+SELECT EXISTS (SELECT 1 FROM tst WHERE id > $1)
+$$ LANGUAGE SQL STABLE;
+CREATE OR REPLACE FUNCTION tst_gt_outer(arg tst.id%TYPE) RETURNS VOID AS $$
+DECLARE
+b BOOLEAN;
+v VARCHAR;
+BEGIN
+SELECT INTO v relname || ',' || relkind::text || ',' || oid FROM pg_class WHERE relname = 'tst_1';
+raise notice '%', v;
+b := tst_gt_inner(arg);
+END;
+$$ LANGUAGE PLPGSQL VOLATILE;
+INSERT INTO tst_1 VALUES (1);
+SELECT tst_gt_outer(3);
+DROP TABLE tst_1;
+SELECT tst_gt_inner(3);
+SELECT tst_gt_outer(3);
+COMMIT;

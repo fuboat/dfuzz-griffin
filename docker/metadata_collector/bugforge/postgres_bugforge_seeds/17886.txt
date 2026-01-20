@@ -1,0 +1,36 @@
+CREATE TABLE IF NOT EXISTS public.test
+(
+id bigserial,
+user_id bigint,
+type text NOT NULL,
+status text NOT NULL,
+details jsonb,
+created_timestamp timestamp with time zone NOT NULL DEFAULT 'now()',
+modified_timestamp timestamp with time zone NOT NULL DEFAULT 'now()',
+shard_id integer NOT NULL DEFAULT '1',
+demo boolean NOT NULL,
+CONSTRAINT test_pkey PRIMARY KEY (id, created_timestamp)
+) PARTITION BY RANGE (created_timestamp);
+CREATE TABLE public.test_def PARTITION OF public.test
+DEFAULT;
+CREATE OR REPLACE FUNCTION
+public.update_last_modified_timestamp()
+RETURNS trigger
+LANGUAGE 'plpgsql'
+COST 100
+VOLATILE NOT LEAKPROOF
+AS $BODY$
+BEGIN
+IF NEW != OLD
+THEN
+NEW.modified_timestamp := CURRENT_TIMESTAMP;
+END IF;
+RETURN NEW;
+END;
+$BODY$;
+CREATE TRIGGER trigger_test
+BEFORE UPDATE
+ON public.test
+FOR EACH ROW
+EXECUTE FUNCTION public.update_last_modified_timestamp();
+alter table public.test DISABLE TRIGGER USER;

@@ -1,0 +1,22 @@
+DROP schema if exists issue4 cascade;
+CREATE schema issue4;
+CREATE FUNCTION issue4.identity_internal(t anyelement) RETURNS SETOF anyelement AS $$
+BEGIN
+RETURN QUERY EXECUTE format('SELECT * FROM %s', pg_typeof(t));
+END $$ LANGUAGE plpgsql;
+CREATE FUNCTION issue4.identity(t anyelement) RETURNS SETOF anyelement AS $$
+BEGIN
+RETURN QUERY EXECUTE format('SELECT * FROM %s', pg_typeof(t));
+END $$ LANGUAGE plpgsql;
+CREATE TABLE issue4.test_table(id SERIAL PRIMARY KEY, vec real[]);
+INSERT INTO issue4.test_table(vec) VALUES ('{1,2,3}'), ('{4,5,6}'), ('{7,8,9}');
+SELECT * FROM issue4.identity(CAST(NULL as "issue4"."test_table"));
+ALTER TABLE issue4.test_table ADD COLUMN vec23 real[];
+SELECT * FROM issue4.identity(CAST(NULL as "issue4"."test_table"));
+ALTER TABLE issue4.test_table ADD COLUMN vec2 real[];
+UPDATE issue4.test_table SET vec2 = vec;
+SELECT * FROM issue4.identity(CAST(NULL as "issue4"."test_table"));
+CREATE SCHEMA issue4_dummy;
+DROP SCHEMA issue4_dummy;
+SELECT * FROM issue4.identity(CAST(NULL as "issue4"."test_table"));
+DROP SCHEMA issue4 CASCADE;

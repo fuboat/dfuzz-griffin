@@ -1,0 +1,10 @@
+CREATE TABLE activities (id INT PRIMARY KEY, activity_name VARCHAR(50));
+CREATE TABLE users (id INT, username VARCHAR(50), activity_id INT, FOREIGN KEY (activity_id) REFERENCES activities(id)) PARTITION BY RANGE (id);
+CREATE TABLE users_0 PARTITION OF users FOR VALUES FROM (0) TO (100);
+CREATE TABLE users_1 PARTITION OF users FOR VALUES FROM (100) TO (200);
+CREATE TABLE users_2 PARTITION OF users FOR VALUES FROM (200) TO (300);
+CREATE TABLE users_3 PARTITION OF users FOR VALUES FROM (300) TO (MAXVALUE);
+ALTER TABLE users DISABLE TRIGGER ALL;
+ALTER TABLE ONLY users DISABLE TRIGGER ALL;
+SELECT tgname AS trigger_name FROM pg_trigger WHERE tgrelid = 'users'::regclass ORDER BY trigger_name;
+SELECT tgname AS trigger_name FROM pg_trigger WHERE tgrelid = 'users_0'::regclass ORDER BY trigger_name;

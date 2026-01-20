@@ -1,0 +1,30 @@
+DROP SUBSCRIPTION IF EXISTS sub_x2e__art;
+DROP PUBLICATION IF EXISTS pub_x2e__art;
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_replication_slots WHERE slot_name = 'slot_x2e__art') THEN
+        PERFORM pg_drop_replication_slot('slot_x2e__art');
+    END IF;
+END
+$$;
+DROP TABLE IF EXISTS auftg;
+DROP TABLE IF EXISTS art;
+CREATE TABLE art (ak_nr VARCHAR(40) PRIMARY KEY);
+CREATE TABLE auftg (ag_nr VARCHAR(40), ag_aknr VARCHAR(40) NOT NULL REFERENCES art(ak_nr) ON UPDATE CASCADE ON DELETE RESTRICT);
+ALTER TABLE art ADD COLUMN IF NOT EXISTS ak_replicate bool NOT null DEFAULT false;
+DROP INDEX IF EXISTS pub_idx__art;
+CREATE UNIQUE INDEX pub_idx__art on art(ak_nr, ak_replicate);
+ALTER TABLE art REPLICA IDENTITY USING INDEX pub_idx__art;
+CREATE PUBLICATION pub_x2e__art FOR TABLE art WHERE (ak_replicate IS true);
+SELECT pg_create_logical_replication_slot('slot_x2e__art', 'pgoutput');
+CREATE SUBSCRIPTION sub_x2e__art CONNECTION 'host=127.0.0.1 port=5435 dbname=REP-X2E user=repuser password=pass' PUBLICATION pub_x2e__art WITH (create_slot = false, enabled = false, slot_name = 'slot_x2e__art');
+ALTER SUBSCRIPTION sub_x2e__art ENABLE;
+ALTER SUBSCRIPTION sub_x2e__art REFRESH PUBLICATION;
+INSERT INTO art(ak_nr, ak_replicate) VALUES('TEST_ARTIKEL_001', true);
+SELECT ak_nr, ak_replicate FROM art WHERE ak_nr ilike 'test_artikel%';
+INSERT INTO auftg(ag_nr, ag_aknr) VALUES ('AG_001', 'TEST_ARTIKEL_001');
+SELECT ag_nr, ag_aknr FROM auftg WHERE ag_aknr ilike 'test_artikel%';
+DELETE FROM art WHERE ak_nr ilike 'test_artikel%';
+UPDATE art SET ak_replicate = false WHERE ak_nr = 'TEST_ARTIKEL_001';
+SELECT ak_nr, ak_replicate FROM art WHERE ak_nr ilike 'test_artikel%';
+SELECT ag_nr, ag_aknr FROM auftg WHERE ag_aknr ilike 'test_artikel%';

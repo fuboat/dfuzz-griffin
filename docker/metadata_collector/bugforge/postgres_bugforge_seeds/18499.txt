@@ -1,0 +1,11 @@
+BEGIN;
+CREATE TABLE t(i int, p point);
+CREATE INDEX spgist_point_idx ON t USING spgist(p);
+INSERT INTO t (i, p)
+SELECT g, point(g*10+1, g*10+1) FROM generate_series(1, 100000) g;
+SELECT pg_sleep(1);
+INSERT INTO t (i, p)
+SELECT g, point(g*10+1, g*10+1) FROM generate_series(1, 100000) g;
+SELECT pg_sleep(1);
+COMMIT;
+REINDEX INDEX CONCURRENTLY spgist_point_idx;

@@ -1,0 +1,3 @@
+create table products(barcode char(13) NOT NULL check (barcode NOT similar to '%[^0-9]%'));
+select '22' NOT similar to '%[^0-9]%';
+select '22'::char(13) NOT similar to '%[^0-9]%';

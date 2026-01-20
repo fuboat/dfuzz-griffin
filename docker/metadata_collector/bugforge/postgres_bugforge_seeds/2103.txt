@@ -1,0 +1,17 @@
+CREATE TABLE oidtest( name text ) WITH OIDS;
+INSERT INTO oidtest ( name ) VALUES( 'name1' );
+COPY oidtest (name) WITH OIDS FROM stdin;
+54513        copyname
+\.
+INSERT INTO oidtest ( name ) VALUES( 'name2' );
+SELECT oid,name from oidtest;
+CREATE TABLE oidtestpk (name text, PRIMARY KEY (oid) ) WITH OIDS;
+CREATE TABLE oidtestpk_another (name text, PRIMARY KEY (oid) ) WITH OIDS;
+INSERT INTO oidtestpk(name) VALUES ('name0');
+COPY oidtestpk(name) WITH OIDS FROM stdin;
+54564        copyname64
+\.
+INSERT INTO oidtestpk_another(name) VALUES ('name63');
+INSERT INTO oidtestpk_another(name) VALUES ('name64');
+SELECT oid,name FROM oidtestpk where oid=54564;
+SELECT oid,name FROM oidtestpk_another where oid=54564;
