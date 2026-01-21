@@ -29,6 +29,7 @@ extern "C" size_t afl_custom_post_process(void *data, unsigned char *buf,
 
     // 将输入缓冲区转换为字符串
     std::string input_sql(reinterpret_cast<const char*>(buf), buf_size);
+    std::replace(input_sql.begin(), input_sql.end(), '\0', ';');
     
     try {
         // 使用 SQLConverter 将 SQL 转换为单 select 语句
