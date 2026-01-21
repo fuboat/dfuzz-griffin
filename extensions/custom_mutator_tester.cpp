@@ -75,11 +75,17 @@ int main(int argc, char ** argv) {
   };
 
   for (int i = 0; i < n; ++ i) {
+    size_t output_size;
 
-    size_t output_size = afl_custom_fuzz(mutator,
-					 (uint8_t*) input_testcase.data(),
-					 input_testcase.size(),
-					 &out_buf, NULL, 0, 0);
+    if (afl_custom_fuzz) {
+      output_size = afl_custom_fuzz(mutator,
+            (uint8_t*) input_testcase.data(),
+            input_testcase.size(),
+            &out_buf, NULL, 0, 0);
+    } else {
+      output_size = input_testcase.size();
+      out_buf = (uint8_t*) input_testcase.data();
+    }
 
     if (output_size > 1) {
       // 如果存在 post_process 函数，对变异后的结果进行后处理

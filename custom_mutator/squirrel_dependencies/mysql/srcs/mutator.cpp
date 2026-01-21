@@ -642,6 +642,8 @@ unsigned int Mutator::calc_node(IR *root) {
   return res + 1;
 }
 
+#define SQUIRREL_DISABLE_VALIDATE       getenv("SQUIRREL_DISABLE_VALIDATE")
+
 bool Mutator::fix(IR *root) {
   map<IR **, IR *> m_save;
   bool res = true;
@@ -649,10 +651,12 @@ bool Mutator::fix(IR *root) {
   auto stmts = split_to_stmt(root, m_save, split_stmt_types_);
 
   //// modified by fuboat:
-  // if (stmts.size() > 8) {
-  //   connect_back(m_save);
-  //   return false;
-  // }
+  if (!SQUIRREL_DISABLE_VALIDATE) {
+    if (stmts.size() > 8) {
+      connect_back(m_save);
+      return false;
+    }
+  }
 
   clear_scope_library(true);
   for (auto &stmt : stmts) {
@@ -664,25 +668,31 @@ bool Mutator::fix(IR *root) {
 
     int stmt_num = substmts.size();
     if (stmt_num > 4) {
-      // connect_back(m_save);
-      // connect_back(m_substmt_save);
-      // return false;
+      if (!SQUIRREL_DISABLE_VALIDATE) {
+        connect_back(m_save);
+        connect_back(m_substmt_save);
+        return false;
+      }
     } else {
       for (auto &substmt : substmts) {
         clear_scope_library(false);
         int tmp_node_num = calc_node(substmt);
         if ((stmt_num == 1 && tmp_node_num > 150) || tmp_node_num > 120) {
-            // connect_back(m_save);
-            // connect_back(m_substmt_save);
-            // return false;
+          if (!SQUIRREL_DISABLE_VALIDATE) {
+              connect_back(m_save);
+              connect_back(m_substmt_save);
+              return false;
+            }
         } else {
             res = fix_one(substmt, scope_library_) && res;
         }
 
         if (res == false) {
-            // connect_back(m_save);
-            // connect_back(m_substmt_save);
-            // return false;
+          if (!SQUIRREL_DISABLE_VALIDATE) {
+            connect_back(m_save);
+            connect_back(m_substmt_save);
+            return false;
+          }
         }
       }
     }
