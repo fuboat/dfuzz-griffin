@@ -52,10 +52,13 @@ RUN cp /root/bin_aflpp/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld
 
 WORKDIR /root/
 
+RUN apt -y install libre2-dev
+
+COPY --from=griffin_base_ex     /usr/lib/x86_64-linux-gnu/ /usr/lib/x86_64-linux-gnu/
+COPY --from=griffin_base_ex     /workspace      /workspace
+
 COPY configs                    /workspace/configs
 COPY libraries                  /workspace/libraries
 COPY scripts                    /workspace/scripts
-
-COPY --from=griffin_base_ex     /workspace      /workspace
 
 ENV GRIFFIN_CONTAINER=1

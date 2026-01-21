@@ -110,4 +110,6 @@ COPY bld_griffin_dynamic    /workspace/bld_griffin_dynamic
 
 RUN chmod -R 777    /workspace/
 
+RUN apt -y install libre2-dev
+
 ENV GRIFFIN_CONTAINER=1

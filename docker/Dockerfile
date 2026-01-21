@@ -4,8 +4,9 @@
 
 FROM griffin_base AS griffin_build_base
 
-RUN apt update
+RUN apt update 
 RUN apt -y install libyaml-cpp-dev
+RUN apt -y install libre2-dev
 
 RUN cp /usr/include/postgresql/* /usr/include/ -r
 
