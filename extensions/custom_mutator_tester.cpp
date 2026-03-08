@@ -1,23 +1,26 @@
 #include <dlfcn.h>
-#include <iostream>
+#include <cstdlib>
 #include <fstream>
+#include <iostream>
+#include <algorithm>
 #include <string>
 #include "../include/utils.hh"
 
 using namespace std;
 
 #define ENV_FLAGS          "SQLSIM_TEST_MUTATOR"
+#define ENV_SKIP_DEINIT    "SQLSIM_SKIP_DEINIT"
 
-typedef void *(*afl_custom_init_t)(void *);
+typedef void *(*afl_custom_init_t)(void *, unsigned int);
 typedef size_t (*afl_custom_fuzz_t)(void *data, uint8_t *buf, size_t buf_size,
 				    uint8_t **out_buf, uint8_t *add_buf,
 				    size_t add_buf_size, // add_buf can be NULL
 				    size_t max_size);
 typedef size_t (*afl_custom_post_process_t)(void *data, unsigned char *buf,
                                            size_t buf_size, unsigned char **out_buf);
-// typedef unsigned int (*afl_custom_fuzz_count_t)(void *data,
-// 						const unsigned char *buf,
-// 						size_t buf_size);
+typedef unsigned int (*afl_custom_fuzz_count_t)(void *data,
+						const unsigned char *buf,
+						size_t buf_size);
 typedef void (*afl_custom_deinit_t)(void * data);
 
 int main(int argc, char ** argv) {
@@ -54,6 +57,7 @@ int main(int argc, char ** argv) {
   afl_custom_init_t afl_custom_init = (afl_custom_init_t) dlsym(handle, "afl_custom_init");
   afl_custom_fuzz_t afl_custom_fuzz = (afl_custom_fuzz_t) dlsym(handle, "afl_custom_fuzz");
   afl_custom_post_process_t afl_custom_post_process = (afl_custom_post_process_t) dlsym(handle, "afl_custom_post_process");
+  afl_custom_fuzz_count_t afl_custom_fuzz_count = (afl_custom_fuzz_count_t) dlsym(handle, "afl_custom_fuzz_count");
   afl_custom_deinit_t afl_custom_deinit = (afl_custom_deinit_t) dlsym(handle, "afl_custom_deinit");
 
   // 检查 post_process 函数是否可用
@@ -63,10 +67,27 @@ int main(int argc, char ** argv) {
     cout << "No afl_custom_post_process function found, using original mutation results." << endl;
   }
 
+  if (afl_custom_fuzz_count) {
+    cout << "Found afl_custom_fuzz_count function, using it to determine the number of generated outputs." << endl;
+  } else {
+    cout << "No afl_custom_fuzz_count function found, using requested count directly." << endl;
+  }
+
   string input_testcase = getfilecontent(input_filename);
  
   uint8_t * out_buf;
-  void * mutator = afl_custom_init(NULL);
+  void * mutator = afl_custom_init(NULL, 0);
+
+  unsigned int fuzz_count = n;
+  if (afl_custom_fuzz_count) {
+    fuzz_count = afl_custom_fuzz_count(mutator,
+                                       (const unsigned char*) input_testcase.data(),
+                                       input_testcase.size());
+  }
+  unsigned int run_count = std::min<unsigned int>(n, fuzz_count);
+  cout << "Requested count: " << n << endl;
+  cout << "Mutator fuzz_count: " << fuzz_count << endl;
+  cout << "Executing count: " << run_count << endl;
 
   auto intToString = [](int value) {
       char buffer[32]; // Ensure that the buffer is large enough to hold the formatted string.
@@ -74,7 +95,7 @@ int main(int argc, char ** argv) {
       return std::string(buffer);
   };
 
-  for (int i = 0; i < n; ++ i) {
+  for (unsigned int i = 0; i < run_count; ++ i) {
     size_t output_size;
 
     if (afl_custom_fuzz) {
@@ -115,7 +136,12 @@ int main(int argc, char ** argv) {
   }
 
   if (afl_custom_deinit) {
-    afl_custom_deinit(mutator);
+    if (getenv(ENV_SKIP_DEINIT)) {
+      cout << "Skipping afl_custom_deinit because " << ENV_SKIP_DEINIT
+           << " is set." << endl;
+    } else {
+      afl_custom_deinit(mutator);
+    }
   }
   
   return 0;
