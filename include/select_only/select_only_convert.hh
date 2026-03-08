@@ -87,6 +87,13 @@ public:
    */
   static string mapTypeForMySQL(const string &type);
 
+  /**
+   * @brief Maps data types to PostgreSQL-compatible types for CAST operations
+   * @param type Original data type
+   * @return PostgreSQL-compatible type
+   */
+  static string mapTypeForPostgreSQL(const string &type);
+
 private:
   /**
    * @brief Extracts base data type from column definition, removing constraints
@@ -541,7 +548,7 @@ private:
 public:
   /**
    * @brief Constructor initializes the converter with specified dialect
-   * @param sqlDialect SQL dialect (e.g., "mysql", "standard")
+   * @param sqlDialect SQL dialect (e.g., "mysql", "postgresql", "standard")
    */
   SQLConverter(const string &sqlDialect);
 

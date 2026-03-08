@@ -1,6 +1,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <exception>
 #include <string>
 #include <memory>
 #include <stdint.h>
@@ -8,24 +9,46 @@
 // 包含 SQL 转换相关的头文件
 #include "../include/select_only/select_only_convert.hh"
 
+#define ENV_SINGLE_SELECT_DIALECT "SQLSIM_SINGLE_SELECT_DIALECT"
+
 // 全局变量存储 SQLConverter 实例
 static std::unique_ptr<SQLConverter> g_converter = nullptr;
 
-extern "C" void *afl_custom_init(void *afl) {
-    // 初始化 SQLConverter，使用标准 SQL 方言
+namespace {
+
+SQLConverter *ensure_converter() {
     if (!g_converter) {
-        g_converter = std::make_unique<SQLConverter>("standard");
+        const char *dialect_env = getenv(ENV_SINGLE_SELECT_DIALECT);
+        const std::string dialect = dialect_env ? dialect_env : "standard";
+
+        try {
+            g_converter = std::make_unique<SQLConverter>(dialect);
+        } catch (const std::exception &e) {
+            fprintf(stderr,
+                    "Invalid %s=%s: %s\n",
+                    ENV_SINGLE_SELECT_DIALECT,
+                    dialect_env ? dialect_env : "<unset>",
+                    e.what());
+            abort();
+        }
     }
+
+    return g_converter.get();
+}
+
+} // namespace
+
+extern "C" void *afl_custom_init(void *afl) {
+    // 初始化 SQLConverter，使用环境变量指定的 SQL 方言。
+    ensure_converter();
     return nullptr;
 }
 
 extern "C" size_t afl_custom_post_process(void *data, unsigned char *buf,
                                           size_t buf_size,
                                           unsigned char **out_buf) {
-    // 确保转换器已初始化
-    if (!g_converter) {
-        g_converter = std::make_unique<SQLConverter>("standard");
-    }
+    // 确保转换器已初始化。
+    SQLConverter *converter = ensure_converter();
 
     // 将输入缓冲区转换为字符串
     std::string input_sql(reinterpret_cast<const char*>(buf), buf_size);
@@ -33,7 +56,7 @@ extern "C" size_t afl_custom_post_process(void *data, unsigned char *buf,
     
     try {
         // 使用 SQLConverter 将 SQL 转换为单 select 语句
-        std::string converted_sql = g_converter->processSQLSequence(input_sql, "", false);
+        std::string converted_sql = converter->processSQLSequence(input_sql, "", false);
         
         if (converted_sql.empty()) {
             // 如果转换失败或结果为空，返回原始输入
