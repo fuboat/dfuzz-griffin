@@ -2,6 +2,7 @@
 
 tempseedsdir="$(mktemp -d)"
 image=""
+image_override=""
 
 
 dbms=""
@@ -11,6 +12,7 @@ container=""
 docker_params=""
 fuzz_dir_volume_path=""
 fuzz_instance_name=""
+assume_yes=""
 
 
 abexit() {
@@ -19,19 +21,22 @@ abexit() {
 }
 
 usage() {
-    echo "Usage: $(basename "$0") --dbms mysql|postgres|... --rndname x --input dir1 [--input dir2 ...] [--docker_params '...'] [--cmin]"
+    echo "Usage: $(basename "$0") --dbms mysql|postgres|... --rndname x [--image tag] --input dir1 [--input dir2 ...] [--docker_params '...'] [--cmin] [--yes]"
 }
 
 # SCRIPT_DIR=$(dirname -- "$(readlink -f -- "$0")")
 
-options=$(getopt -o "" --long docker_params:,dbms:,rndname:,input:,cmin -- "$@")
+options=$(getopt -o "" --long docker_params:,dbms:,image:,rndname:,input:,cmin,yes -- "$@")
 eval set -- "$options"
 
 while true; do
     case "$1" in
     --dbms)
         dbms="$2"
-        image="griffin_$dbms"
+        shift 2
+        ;;
+    --image)
+        image_override="$2"
         shift 2
         ;;
     --docker_params)
@@ -40,7 +45,6 @@ while true; do
         ;;
     --rndname)
         rndname="$2"
-        container="$image"_"$rndname"
         shift 2
         ;;
     --input)
@@ -49,6 +53,10 @@ while true; do
         ;;
     --cmin)
         cmin=1
+        shift 1
+        ;;
+    --yes)
+        assume_yes=1
         shift 1
         ;;
     --)
@@ -69,6 +77,15 @@ then
     abexit
 fi
 
+if [[ -n "$image_override" ]]
+then
+    image="$image_override"
+else
+    image="griffin_$dbms"
+fi
+
+container="$image"_"$rndname"
+
 echo "rndname   =    $rndname"
 echo "seeds     =    $(ls "$tempseedsdir")"
 echo "tmpdir    =    $tempseedsdir"
@@ -82,8 +99,12 @@ then
 else
     echo "DISABLED cmin mode."
 fi
-echo "Press any key to continue."
-read -r
+
+if [[ -z "$assume_yes" ]]
+then
+    echo "Press any key to continue."
+    read -r
+fi
 
 eval "docker run --privileged -itd -m 70G --cpus=10 --shm-size=5G $docker_params --name $container $image" || { echo "container $container already exists! Stopped."; abexit; }
 docker exec "$container" rm -rf /workspace/seeds

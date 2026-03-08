@@ -1,0 +1,464 @@
+#!/bin/bash
+
+set -euo pipefail
+
+SCRIPT_DIR=$(dirname -- "$(readlink -f -- "$0")")
+REPO_ROOT=$(readlink -f -- "$SCRIPT_DIR/..")
+RUNNER="$REPO_ROOT/docker/common/host_scripts/fuzz_dbms_with_specific_seeds.sh"
+
+SUPPORTED_DBMS=(
+    clickhouse
+    dameng
+    duckdb
+    firebird
+    greatsql
+    griddb
+    mariadb
+    mariadbAsan
+    mariadbAsan-11.4.1
+    monetdb
+    mysql
+    mysql-5.7
+    mysqlAsan
+    oceanbase
+    postgres
+    sqlite
+    virtuoso
+)
+
+declare -A DB_IMAGES=(
+    [clickhouse]="griffin_clickhouse"
+    [dameng]="griffin_dameng"
+    [duckdb]="griffin_duckdb"
+    [firebird]="griffin_firebird"
+    [greatsql]="griffin_greatsql"
+    [griddb]="griffin_griddb"
+    [mariadb]="griffin_mariadb"
+    [mariadbAsan]="griffin_mariadb_asan"
+    [mariadbAsan-11.4.1]="griffin_mariadb_asan"
+    [monetdb]="griffin_monetdb"
+    [mysql]="griffin_mysql"
+    [mysql-5.7]="griffin_mysql57"
+    [mysqlAsan]="griffin_mysql_asan"
+    [oceanbase]="griffin_oceanbase"
+    [postgres]="griffin_postgres"
+    [sqlite]="griffin_sqlite"
+    [virtuoso]="griffin_virtuoso"
+)
+
+declare -A DB_BUILD_FILES=(
+    [clickhouse]="docker/clickhouse/build.sh"
+    [dameng]="docker/dameng/build.sh"
+    [duckdb]="docker/duckdb/build.sh"
+    [firebird]="docker/firebird/build.sh"
+    [greatsql]="docker/greatsql/build.sh"
+    [griddb]="docker/griddb/build.sh"
+    [mariadb]="docker/mariadb/build.sh"
+    [mariadbAsan]="docker/mariadbAsan/build.sh"
+    [mariadbAsan-11.4.1]="docker/mariadbAsan-11.4.1/build.sh"
+    [monetdb]="docker/monetdb/build.sh"
+    [mysql]="docker/mysql/build.sh"
+    [mysql-5.7]="docker/mysql-5.7/build.sh"
+    [mysqlAsan]="docker/mysqlAsan/build.sh"
+    [oceanbase]="docker/oceanbase/build.sh"
+    [postgres]="docker/postgres/build.sh"
+    [sqlite]="docker/sqlite/build.sh"
+    [virtuoso]="docker/virtuoso/build.sh"
+)
+
+declare -A DB_ODBC_FILES=(
+    [clickhouse]="docker/clickhouse/configs/odbc.ini"
+    [dameng]="docker/dameng/configs/odbc.ini"
+    [duckdb]="docker/duckdb/configs/odbc.ini"
+    [firebird]="docker/firebird/configs/odbc.ini"
+    [greatsql]="docker/greatsql/configs/odbc.ini"
+    [griddb]="docker/griddb/configs/odbc.ini"
+    [mariadb]="docker/mariadb/configs/odbc.ini"
+    [mariadbAsan]="docker/mariadbAsan/configs/odbc.ini"
+    [mariadbAsan-11.4.1]="docker/mariadbAsan-11.4.1/configs/odbc.ini"
+    [monetdb]="docker/monetdb/configs/odbc.ini"
+    [mysql]="docker/mysql/configs/odbc.ini"
+    [mysql-5.7]="docker/mysql-5.7/configs/odbc.ini"
+    [mysqlAsan]="docker/mysqlAsan/configs/odbc.ini"
+    [oceanbase]="docker/oceanbase/configs/odbc.ini"
+    [postgres]="docker/postgres/configs/odbc.ini"
+    [sqlite]="docker/sqlite/configs/odbc.ini"
+    [virtuoso]="docker/virtuoso/configs/odbc.ini"
+)
+
+MUTATOR_ALIAS_ORDER=(
+    griffin
+    single-select
+    sqlsim-trimmer
+    wait-for-shmid
+    print-shmid
+    squirrel-mysql
+    squirrel-sqlite
+    squirrel-postgres
+)
+
+declare -A MUTATOR_ALIASES=(
+    [griffin]="/workspace/bld_griffin/custom_mutator/libmerge_odbc_ver_dynamic.so"
+    [single-select]="/workspace/bld_griffin/custom_mutator/libsingle_select_converter.so"
+    [sqlsim-trimmer]="/workspace/bld_griffin/custom_mutator/libsqlsim_trimmer.so"
+    [wait-for-shmid]="/workspace/bld_griffin/custom_mutator/libwait_for_shmid.so"
+    [print-shmid]="/workspace/bld_griffin/custom_mutator/libprint_shmid.so"
+    [squirrel-mysql]="/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so"
+    [squirrel-sqlite]="/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_sqlite.so"
+    [squirrel-postgres]="/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_postgres.so"
+)
+
+fail() {
+    echo "Error: $*" >&2
+    exit 1
+}
+
+join_by() {
+    local delimiter="$1"
+    shift
+    local result=""
+    local item
+
+    for item in "$@"; do
+        if [[ -z "$result" ]]; then
+            result="$item"
+        else
+            result+="${delimiter}${item}"
+        fi
+    done
+
+    printf '%s' "$result"
+}
+
+print_command() {
+    printf '%q ' "$@"
+    echo
+}
+
+read_dsn_sections() {
+    sed -n 's/^\[\(.*\)\]$/\1/p' "$1"
+}
+
+validate_supported_dbms() {
+    local dbms_name="$1"
+
+    if [[ -z "${DB_IMAGES[$dbms_name]+x}" ]]; then
+        fail "Unsupported --dbms '$dbms_name'. Available: $(join_by ', ' "${SUPPORTED_DBMS[@]}")"
+    fi
+}
+
+resolve_mutator() {
+    local spec="$1"
+
+    if [[ -n "${MUTATOR_ALIASES[$spec]+x}" ]]; then
+        RESOLVED_MUTATOR_PATH="${MUTATOR_ALIASES[$spec]}"
+        return 0
+    fi
+
+    [[ "$spec" == /* ]] || fail "Custom mutator paths must be absolute container paths: $spec"
+    [[ "$spec" == *.so ]] || fail "Custom mutator paths must point to a .so file: $spec"
+    [[ "$spec" != *"'"* ]] || fail "Custom mutator paths may not contain single quotes: $spec"
+
+    RESOLVED_MUTATOR_PATH="$spec"
+}
+
+print_dbms_list() {
+    local dbms_name
+
+    for dbms_name in "${SUPPORTED_DBMS[@]}"; do
+        printf '%s\t%s\n' "$dbms_name" "${DB_IMAGES[$dbms_name]}"
+    done
+}
+
+print_mutator_list() {
+    local alias_name
+
+    for alias_name in "${MUTATOR_ALIAS_ORDER[@]}"; do
+        printf '%s\t%s\n' "$alias_name" "${MUTATOR_ALIASES[$alias_name]}"
+    done
+}
+
+print_dsn_list() {
+    local dbms_name="$1"
+    local odbc_file=""
+
+    validate_supported_dbms "$dbms_name"
+    odbc_file="$REPO_ROOT/${DB_ODBC_FILES[$dbms_name]}"
+    [[ -f "$odbc_file" ]] || fail "Expected ODBC config not found: $odbc_file"
+
+    read_dsn_sections "$odbc_file"
+}
+
+usage() {
+    cat <<EOF
+Usage: $(basename "$0") --dbms NAME --seed-dir DIR [options]
+
+Options:
+  --dbms NAME           Target DBMS. Use --list-dbms to inspect supported values.
+  --seed-dir DIR        Seed directory on the host. Can be passed multiple times.
+  --mutator VALUE       Alias or absolute container path to a .so. Can be passed multiple times.
+  --dsn-target NAME     DSN section from docker/<db>/configs/odbc.ini. Default: dsnForFuzzer.
+  --run-name NAME       Suffix used in the container name. Default: <dbms>-<utc timestamp>.
+  --cmin                Run the existing cmin flow before fuzzing.
+  --env KEY=VALUE       Extra environment variable to pass into docker run. Repeatable.
+  --yes                 Skip the confirmation prompt.
+  --dry-run             Validate everything and print the delegated runner command.
+  --list-dbms           Print supported DBMS values and exit.
+  --list-mutators       Print built-in mutator aliases and exit.
+  --list-dsns DBMS      Print DSN sections for the selected DBMS and exit.
+  -h, --help            Show this help message.
+
+Examples:
+  $(basename "$0") --dbms postgres --seed-dir docker/metadata_collector/input-set_with_zero/postgres
+  $(basename "$0") --dbms mysql --seed-dir /tmp/seeds --mutator squirrel-sqlite --env SQUIRREL_DISABLE_MERGE=1 --yes
+  $(basename "$0") --dbms postgres --seed-dir /tmp/seeds --mutator griffin --mutator single-select --yes
+EOF
+}
+
+dbms=""
+dsn_target="dsnForFuzzer"
+run_name=""
+assume_yes=0
+dry_run=0
+cmin=0
+list_dbms_only=0
+list_mutators_only=0
+list_dsns_dbms=""
+
+declare -a seed_dirs=()
+declare -a mutator_specs=()
+declare -a extra_env_assignments=()
+
+options=$(getopt -o h --long help,list-dbms,list-mutators,list-dsns:,dbms:,seed-dir:,mutator:,dsn-target:,run-name:,cmin,env:,yes,dry-run -- "$@") || exit 1
+eval set -- "$options"
+
+while true; do
+    case "$1" in
+    --dbms)
+        dbms="$2"
+        shift 2
+        ;;
+    --seed-dir)
+        seed_dirs+=("$2")
+        shift 2
+        ;;
+    --mutator)
+        mutator_specs+=("$2")
+        shift 2
+        ;;
+    --dsn-target)
+        dsn_target="$2"
+        shift 2
+        ;;
+    --run-name)
+        run_name="$2"
+        shift 2
+        ;;
+    --cmin)
+        cmin=1
+        shift 1
+        ;;
+    --env)
+        extra_env_assignments+=("$2")
+        shift 2
+        ;;
+    --yes)
+        assume_yes=1
+        shift 1
+        ;;
+    --dry-run)
+        dry_run=1
+        shift 1
+        ;;
+    --list-dbms)
+        list_dbms_only=1
+        shift 1
+        ;;
+    --list-mutators)
+        list_mutators_only=1
+        shift 1
+        ;;
+    --list-dsns)
+        list_dsns_dbms="$2"
+        shift 2
+        ;;
+    -h|--help)
+        usage
+        exit 0
+        ;;
+    --)
+        shift
+        break
+        ;;
+    *)
+        fail "Unknown option: $1"
+        ;;
+    esac
+done
+
+if [[ $list_dbms_only -eq 1 ]]; then
+    print_dbms_list
+fi
+
+if [[ $list_mutators_only -eq 1 ]]; then
+    print_mutator_list
+fi
+
+if [[ -n "$list_dsns_dbms" ]]; then
+    print_dsn_list "$list_dsns_dbms"
+fi
+
+if [[ $list_dbms_only -eq 1 || $list_mutators_only -eq 1 || -n "$list_dsns_dbms" ]]; then
+    exit 0
+fi
+
+[[ -n "$dbms" ]] || fail "--dbms is required."
+validate_supported_dbms "$dbms"
+[[ ${#seed_dirs[@]} -gt 0 ]] || fail "At least one --seed-dir is required."
+[[ -f "$RUNNER" ]] || fail "Expected runner script not found: $RUNNER"
+
+build_file="$REPO_ROOT/${DB_BUILD_FILES[$dbms]}"
+odbc_file="$REPO_ROOT/${DB_ODBC_FILES[$dbms]}"
+image="${DB_IMAGES[$dbms]}"
+
+[[ -f "$build_file" ]] || fail "Expected build script not found: $build_file"
+[[ -f "$odbc_file" ]] || fail "Expected ODBC config not found: $odbc_file"
+
+mapfile -t dsn_sections < <(read_dsn_sections "$odbc_file")
+[[ ${#dsn_sections[@]} -gt 0 ]] || fail "No DSN sections found in $odbc_file"
+
+if ! printf '%s\n' "${dsn_sections[@]}" | grep -Fxq -- "$dsn_target"; then
+    fail "Unknown --dsn-target '$dsn_target' for $dbms. Available: $(join_by ', ' "${dsn_sections[@]}")"
+fi
+
+if [[ -z "$run_name" ]]; then
+    run_name="${dbms}-$(date -u +%Y%m%d-%H%M%S)"
+fi
+
+if [[ ! "$run_name" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]]; then
+    fail "Invalid --run-name '$run_name'. Use only letters, digits, '.', '_' and '-'."
+fi
+
+container_name="${image}_${run_name}"
+
+declare -a abs_seed_dirs=()
+has_seed_file=0
+for seed_dir in "${seed_dirs[@]}"; do
+    [[ -d "$seed_dir" ]] || fail "Seed directory does not exist: $seed_dir"
+    [[ -r "$seed_dir" ]] || fail "Seed directory is not readable: $seed_dir"
+
+    abs_seed_dir=$(readlink -f -- "$seed_dir")
+    abs_seed_dirs+=("$abs_seed_dir")
+
+    if find "$abs_seed_dir" -type f -print -quit | grep -q .; then
+        has_seed_file=1
+    fi
+done
+
+[[ $has_seed_file -eq 1 ]] || fail "Seed directories do not contain any files."
+
+if [[ ${#mutator_specs[@]} -eq 0 ]]; then
+    mutator_specs=(griffin)
+fi
+
+declare -A seen_env_keys=()
+for assignment in "${extra_env_assignments[@]}"; do
+    [[ "$assignment" == *=* ]] || fail "Invalid --env '$assignment'. Expected KEY=VALUE."
+
+    env_key="${assignment%%=*}"
+    if [[ ! "$env_key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]]; then
+        fail "Invalid environment variable name in --env '$assignment'."
+    fi
+
+    if [[ "$env_key" == "AFL_CUSTOM_MUTATOR_LIBRARY" || "$env_key" == "SQLSIM_FUZZ_DSN_TARGET" ]]; then
+        fail "Do not pass $env_key through --env. Use --mutator or --dsn-target instead."
+    fi
+
+    if [[ -n "${seen_env_keys[$env_key]+x}" ]]; then
+        fail "Duplicate --env key '$env_key'."
+    fi
+
+    seen_env_keys[$env_key]=1
+done
+
+declare -a resolved_mutator_paths=()
+declare -a resolved_mutator_labels=()
+for mutator_spec in "${mutator_specs[@]}"; do
+    resolve_mutator "$mutator_spec"
+    resolved_mutator_paths+=("$RESOLVED_MUTATOR_PATH")
+
+    if [[ -n "${MUTATOR_ALIASES[$mutator_spec]+x}" ]]; then
+        resolved_mutator_labels+=("$mutator_spec => $RESOLVED_MUTATOR_PATH")
+    else
+        resolved_mutator_labels+=("$RESOLVED_MUTATOR_PATH")
+    fi
+done
+
+command -v docker >/dev/null 2>&1 || fail "docker command not found in PATH."
+docker info >/dev/null 2>&1 || fail "Cannot connect to the Docker daemon."
+docker image inspect "$image" >/dev/null 2>&1 || fail "Docker image '$image' not found. Build it with: bash $build_file"
+
+if docker ps -a --format '{{.Names}}' | grep -Fxq -- "$container_name"; then
+    fail "Container '$container_name' already exists."
+fi
+
+for mutator_path in "${resolved_mutator_paths[@]}"; do
+    if ! docker run --rm --entrypoint /bin/sh "$image" -c "test -f '$mutator_path'" >/dev/null 2>&1; then
+        fail "Mutator library not found inside image '$image': $mutator_path"
+    fi
+done
+
+mutator_library=$(join_by ';' "${resolved_mutator_paths[@]}")
+
+docker_env_tokens=(-e "AFL_CUSTOM_MUTATOR_LIBRARY=$mutator_library" -e "SQLSIM_FUZZ_DSN_TARGET=$dsn_target")
+for assignment in "${extra_env_assignments[@]}"; do
+    docker_env_tokens+=(-e "$assignment")
+done
+
+printf -v docker_params '%q ' "${docker_env_tokens[@]}"
+docker_params="${docker_params% }"
+
+runner_cmd=(bash "$RUNNER" --dbms "$dbms" --image "$image" --rndname "$run_name" --docker_params "$docker_params" --yes)
+for seed_dir in "${abs_seed_dirs[@]}"; do
+    runner_cmd+=(--input "$seed_dir")
+done
+if [[ $cmin -eq 1 ]]; then
+    runner_cmd+=(--cmin)
+fi
+
+echo "DBMS: $dbms"
+echo "Image: $image"
+echo "Build script: $build_file"
+echo "Run name: $run_name"
+echo "Container name: $container_name"
+echo "Seed directories:"
+for seed_dir in "${abs_seed_dirs[@]}"; do
+    echo "  $seed_dir"
+done
+echo "Mutators:"
+for mutator_label in "${resolved_mutator_labels[@]}"; do
+    echo "  $mutator_label"
+done
+echo "DSN target: $dsn_target"
+echo "CMIN: $([[ $cmin -eq 1 ]] && echo yes || echo no)"
+echo "Extra env:"
+if [[ ${#extra_env_assignments[@]} -eq 0 ]]; then
+    echo "  (none)"
+else
+    for assignment in "${extra_env_assignments[@]}"; do
+        echo "  $assignment"
+    done
+fi
+echo "Runner command:"
+print_command "${runner_cmd[@]}"
+
+if [[ $dry_run -eq 1 ]]; then
+    exit 0
+fi
+
+if [[ $assume_yes -eq 0 ]]; then
+    echo "Press Enter to continue or Ctrl-C to cancel."
+    read -r
+fi
+
+"${runner_cmd[@]}"
