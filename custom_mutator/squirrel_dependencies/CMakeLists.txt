@@ -1,7 +1,13 @@
-set(SQLITE 1)
+set(SQLITE ON)
+set(MYSQL ON)
+set(POSTGRESQL ON)
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/squirrel_original/squirrel
     DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/squirrel_original/squirrel/)
 add_subdirectory(./squirrel_original/squirrel)
+
+unset(SQLITE)
+unset(MYSQL)
+unset(POSTGRESQL)
 
 function(add_squirrel_implementation dbms)
     set(POSSIBLE_CPP_FILES 
