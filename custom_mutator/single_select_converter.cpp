@@ -1,4 +1,5 @@
 #include <cstdio>
+#include <cctype>
 #include <cstdlib>
 #include <cstring>
 #include <exception>
@@ -36,6 +37,46 @@ SQLConverter *ensure_converter() {
     return g_converter.get();
 }
 
+std::string normalizeInputForConverter(const unsigned char *buf, size_t buf_size) {
+    std::string input_sql(reinterpret_cast<const char *>(buf), buf_size);
+    std::replace(input_sql.begin(), input_sql.end(), '\0', '\n');
+    return input_sql;
+}
+
+void trimTrailingWhitespace(std::string &sql) {
+    while (!sql.empty() &&
+           isspace(static_cast<unsigned char>(sql.back()))) {
+        sql.pop_back();
+    }
+}
+
+std::string serializeCasesForAFL(const std::vector<std::string> &cases) {
+    std::string serialized;
+
+    auto append_case = [&serialized](std::string piece) {
+        trimTrailingWhitespace(piece);
+        if (piece.empty()) {
+            return;
+        }
+        if (piece.back() != ';') {
+            piece.push_back(';');
+        }
+        serialized += piece;
+        serialized.push_back('\0');
+        serialized.push_back('\n');
+    };
+
+    for (const auto &sql_case : cases) {
+        append_case(sql_case);
+    }
+
+    if (serialized.empty()) {
+        append_case("SELECT 1");
+    }
+
+    return serialized;
+}
+
 } // namespace
 
 extern "C" void *afl_custom_init(void *afl) {
@@ -50,19 +91,12 @@ extern "C" size_t afl_custom_post_process(void *data, unsigned char *buf,
     // 确保转换器已初始化。
     SQLConverter *converter = ensure_converter();
 
-    // 将输入缓冲区转换为字符串
-    std::string input_sql(reinterpret_cast<const char*>(buf), buf_size);
-    std::replace(input_sql.begin(), input_sql.end(), '\0', ';');
+    std::string input_sql = normalizeInputForConverter(buf, buf_size);
     
     try {
-        // 使用 SQLConverter 将 SQL 转换为单 select 语句
-        std::string converted_sql = converter->processSQLSequence(input_sql, "", false);
-        
-        if (converted_sql.empty()) {
-            // 如果转换失败或结果为空，返回原始输入
-            *out_buf = buf;
-            return buf_size;
-        }
+        std::vector<std::string> converted_cases =
+            converter->processSQLSequenceToCases(input_sql);
+        std::string converted_sql = serializeCasesForAFL(converted_cases);
         
         // 分配新的缓冲区来存储转换后的 SQL
         size_t new_size = converted_sql.length();
