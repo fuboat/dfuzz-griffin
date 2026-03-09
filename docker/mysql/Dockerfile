@@ -102,10 +102,14 @@ RUN apt -y install python3-pip
 RUN pip3 install sqlglot
 
 COPY --from=lego_mysql_aflpp    /root/bin_aflpp    /root/bin_aflpp
+COPY --from=lego_mysql_aflpp    /root/bld_aflpp    /root/bld_aflpp
 
-RUN cp -r /root/bin_original/usr/local/mysql        /usr/local/mysql
+WORKDIR /root/bld_aflpp
+RUN make install -j20
+
+# RUN cp -r /root/bin_original/usr/local/mysql        /usr/local/mysql
 # RUN cp    /root/bin_aflpp_asan/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld
-RUN cp    /root/bin_aflpp/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld
+# RUN cp    /root/bin_aflpp/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld
 
 WORKDIR /root/
 
