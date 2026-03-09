@@ -10,6 +10,8 @@ using namespace std;
 
 #define ENV_FLAGS          "SQLSIM_TEST_MUTATOR"
 #define ENV_SKIP_DEINIT    "SQLSIM_SKIP_DEINIT"
+#define ENV_QUEUE_FILE     "SQLSIM_TEST_QUEUE_ENTRY_FILE"
+#define ENV_REPEAT_FUZZ_COUNT "SQLSIM_REPEAT_FUZZ_COUNT"
 
 typedef void *(*afl_custom_init_t)(void *, unsigned int);
 typedef size_t (*afl_custom_fuzz_t)(void *data, uint8_t *buf, size_t buf_size,
@@ -21,6 +23,9 @@ typedef size_t (*afl_custom_post_process_t)(void *data, unsigned char *buf,
 typedef unsigned int (*afl_custom_fuzz_count_t)(void *data,
 						const unsigned char *buf,
 						size_t buf_size);
+typedef uint8_t (*afl_custom_queue_new_entry_t)(void *data,
+						const unsigned char *filename_new_queue,
+						const unsigned char *filename_orig_queue);
 typedef void (*afl_custom_deinit_t)(void * data);
 
 int main(int argc, char ** argv) {
@@ -58,6 +63,7 @@ int main(int argc, char ** argv) {
   afl_custom_fuzz_t afl_custom_fuzz = (afl_custom_fuzz_t) dlsym(handle, "afl_custom_fuzz");
   afl_custom_post_process_t afl_custom_post_process = (afl_custom_post_process_t) dlsym(handle, "afl_custom_post_process");
   afl_custom_fuzz_count_t afl_custom_fuzz_count = (afl_custom_fuzz_count_t) dlsym(handle, "afl_custom_fuzz_count");
+  afl_custom_queue_new_entry_t afl_custom_queue_new_entry = (afl_custom_queue_new_entry_t) dlsym(handle, "afl_custom_queue_new_entry");
   afl_custom_deinit_t afl_custom_deinit = (afl_custom_deinit_t) dlsym(handle, "afl_custom_deinit");
 
   // 检查 post_process 函数是否可用
@@ -73,19 +79,53 @@ int main(int argc, char ** argv) {
     cout << "No afl_custom_fuzz_count function found, using requested count directly." << endl;
   }
 
+  if (afl_custom_queue_new_entry) {
+    cout << "Found afl_custom_queue_new_entry function, can optionally simulate queue ingestion." << endl;
+  } else {
+    cout << "No afl_custom_queue_new_entry function found." << endl;
+  }
+
   string input_testcase = getfilecontent(input_filename);
+
+  unsigned int repeat_fuzz_count = 1;
+  if (char *repeat_env = getenv(ENV_REPEAT_FUZZ_COUNT)) {
+    if (repeat_env[0] != '\0') {
+      repeat_fuzz_count = std::max(1, stoi(string(repeat_env)));
+    }
+  }
  
   uint8_t * out_buf;
   void * mutator = afl_custom_init(NULL, 0);
 
+  char *queue_file = getenv(ENV_QUEUE_FILE);
+  if (queue_file && queue_file[0] != '\0') {
+    if (!afl_custom_queue_new_entry) {
+      cerr << "queue entry file was provided via " << ENV_QUEUE_FILE <<
+        ", but the mutator does not export afl_custom_queue_new_entry." << endl;
+      return 1;
+    }
+    ifstream queue_input(queue_file);
+    if (!queue_input) {
+      cerr << "queue entry file is not readable: " << queue_file << endl;
+      return 1;
+    }
+    cout << "Simulating afl_custom_queue_new_entry with file: " << queue_file << endl;
+    afl_custom_queue_new_entry(mutator,
+                               (const unsigned char*) queue_file,
+                               (const unsigned char*) queue_file);
+  }
+
   unsigned int fuzz_count = n;
   if (afl_custom_fuzz_count) {
-    fuzz_count = afl_custom_fuzz_count(mutator,
-                                       (const unsigned char*) input_testcase.data(),
-                                       input_testcase.size());
+    for (unsigned int i = 0; i < repeat_fuzz_count; ++i) {
+      fuzz_count = afl_custom_fuzz_count(mutator,
+                                         (const unsigned char*) input_testcase.data(),
+                                         input_testcase.size());
+    }
   }
   unsigned int run_count = std::min<unsigned int>(n, fuzz_count);
   cout << "Requested count: " << n << endl;
+  cout << "Repeated fuzz_count calls: " << repeat_fuzz_count << endl;
   cout << "Mutator fuzz_count: " << fuzz_count << endl;
   cout << "Executing count: " << run_count << endl;
 
