@@ -20,6 +20,7 @@ RUN apt -y install g++
 RUN apt -y install wget
 RUN apt -y install lsb-release software-properties-common
 RUN apt -y install cmake
+RUN apt -y install pkg-config
 RUN apt -y install libsqlite3-dev
 RUN apt -y install autoconf
 RUN apt -y install autoconf-archive
@@ -28,6 +29,7 @@ RUN apt -y install emacs
 RUN apt -y install unixodbc
 RUN apt -y install unixodbc-dev
 RUN apt -y install libpq-dev
+RUN apt -y install postgresql-server-dev-all
 RUN cp /usr/include/postgresql/* /usr/include/ -r
 RUN apt -y install logrotate
 RUN apt -y install libssl-dev
