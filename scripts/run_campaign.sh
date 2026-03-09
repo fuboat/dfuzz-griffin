@@ -92,6 +92,9 @@ MUTATOR_ALIAS_ORDER=(
     sqlsim-trimmer
     wait-for-shmid
     print-shmid
+    official-squirrel-mysql
+    official-squirrel-sqlite
+    official-squirrel-postgres
     squirrel-mysql
     squirrel-sqlite
     squirrel-postgres
@@ -103,6 +106,9 @@ declare -A MUTATOR_ALIASES=(
     [sqlsim-trimmer]="/workspace/bld_griffin/custom_mutator/libsqlsim_trimmer.so"
     [wait-for-shmid]="/workspace/bld_griffin/custom_mutator/libwait_for_shmid.so"
     [print-shmid]="/workspace/bld_griffin/custom_mutator/libprint_shmid.so"
+    [official-squirrel-mysql]="/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/squirrel_original/squirrel/libmysql_mutator.so"
+    [official-squirrel-sqlite]="/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/squirrel_original/squirrel/libsqlite_mutator.so"
+    [official-squirrel-postgres]="/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/squirrel_original/squirrel/libpostgresql_mutator.so"
     [squirrel-mysql]="/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_mysql.so"
     [squirrel-sqlite]="/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_sqlite.so"
     [squirrel-postgres]="/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/libsquirrel_postgres.so"
@@ -160,6 +166,57 @@ resolve_mutator() {
     [[ "$spec" != *"'"* ]] || fail "Custom mutator paths may not contain single quotes: $spec"
 
     RESOLVED_MUTATOR_PATH="$spec"
+}
+
+detect_official_squirrel_db() {
+    local path="$1"
+    local basename_path
+
+    [[ "$path" == *"/squirrel_original/squirrel/"* ]] || return 1
+    basename_path=$(basename "$path")
+
+    case "$basename_path" in
+    libmysql_mutator.so)
+        OFFICIAL_SQUIRREL_DB="mysql"
+        ;;
+    libpostgresql_mutator.so)
+        OFFICIAL_SQUIRREL_DB="postgresql"
+        ;;
+    libsqlite_mutator.so)
+        OFFICIAL_SQUIRREL_DB="sqlite"
+        ;;
+    *)
+        return 1
+        ;;
+    esac
+
+    OFFICIAL_SQUIRREL_MUTATOR_DIR=$(dirname "$path")
+}
+
+validate_official_squirrel_support() {
+    local image_name="$1"
+    local db_name="$2"
+    local mutator_dir="$3"
+    local test_cmd=""
+
+    case "$db_name" in
+    mysql)
+        test_cmd="test -d '$mutator_dir/squirrel/data/fuzz_root/mysql_init_lib' && test -f '$mutator_dir/squirrel/data/fuzz_root/global_data_lib_mysql'"
+        ;;
+    postgresql)
+        test_cmd="test -d '$mutator_dir/squirrel/data/fuzz_root/pqsql_init_lib' && test -f '$mutator_dir/squirrel/data/fuzz_root/global_data_lib_pqsql'"
+        ;;
+    sqlite)
+        test_cmd="test -d '$mutator_dir/squirrel/data/fuzz_root/init_lib' && test -f '$mutator_dir/squirrel/data/fuzz_root/pragma'"
+        ;;
+    *)
+        fail "Unsupported official Squirrel database '$db_name'"
+        ;;
+    esac
+
+    if ! docker run --rm --entrypoint /bin/sh "$image_name" -c "$test_cmd" >/dev/null 2>&1; then
+        fail "Official Squirrel support files not found inside image '$image_name' for '$db_name' under: $mutator_dir/squirrel/data/fuzz_root"
+    fi
 }
 
 print_dbms_list() {
@@ -320,9 +377,11 @@ validate_supported_dbms "$dbms"
 build_file="$REPO_ROOT/${DB_BUILD_FILES[$dbms]}"
 odbc_file="$REPO_ROOT/${DB_ODBC_FILES[$dbms]}"
 image="${DB_IMAGES[$dbms]}"
+container_run_fuzz_script="$REPO_ROOT/docker/common/scripts/run_fuzz.sh"
 
 [[ -f "$build_file" ]] || fail "Expected build script not found: $build_file"
 [[ -f "$odbc_file" ]] || fail "Expected ODBC config not found: $odbc_file"
+[[ -f "$container_run_fuzz_script" ]] || fail "Expected run_fuzz.sh not found: $container_run_fuzz_script"
 
 mapfile -t dsn_sections < <(read_dsn_sections "$odbc_file")
 [[ ${#dsn_sections[@]} -gt 0 ]] || fail "No DSN sections found in $odbc_file"
@@ -383,6 +442,8 @@ done
 
 declare -a resolved_mutator_paths=()
 declare -a resolved_mutator_labels=()
+official_squirrel_db=""
+official_squirrel_mutator_dir=""
 for mutator_spec in "${mutator_specs[@]}"; do
     resolve_mutator "$mutator_spec"
     resolved_mutator_paths+=("$RESOLVED_MUTATOR_PATH")
@@ -391,6 +452,14 @@ for mutator_spec in "${mutator_specs[@]}"; do
         resolved_mutator_labels+=("$mutator_spec => $RESOLVED_MUTATOR_PATH")
     else
         resolved_mutator_labels+=("$RESOLVED_MUTATOR_PATH")
+    fi
+
+    if detect_official_squirrel_db "$RESOLVED_MUTATOR_PATH"; then
+        if [[ -n "$official_squirrel_db" && "$official_squirrel_db" != "$OFFICIAL_SQUIRREL_DB" ]]; then
+            fail "Cannot mix multiple official raw Squirrel databases in one run: $official_squirrel_db and $OFFICIAL_SQUIRREL_DB"
+        fi
+        official_squirrel_db="$OFFICIAL_SQUIRREL_DB"
+        official_squirrel_mutator_dir="$OFFICIAL_SQUIRREL_MUTATOR_DIR"
     fi
 done
 
@@ -408,9 +477,23 @@ for mutator_path in "${resolved_mutator_paths[@]}"; do
     fi
 done
 
+if [[ -n "$official_squirrel_db" ]]; then
+    validate_official_squirrel_support "$image" "$official_squirrel_db" "$official_squirrel_mutator_dir"
+fi
+
 mutator_library=$(join_by ';' "${resolved_mutator_paths[@]}")
 
 docker_env_tokens=(-e "AFL_CUSTOM_MUTATOR_LIBRARY=$mutator_library" -e "SQLSIM_FUZZ_DSN_TARGET=$dsn_target")
+if [[ -n "$official_squirrel_db" ]]; then
+    docker_env_tokens+=(
+        -e "SQLSIM_OFFICIAL_SQUIRREL_DB=$official_squirrel_db"
+        -e "SQLSIM_OFFICIAL_SQUIRREL_MUTATOR_DIR=$official_squirrel_mutator_dir"
+        -v "$container_run_fuzz_script:/workspace/scripts/run_fuzz.sh:ro"
+    )
+    if [[ "$official_squirrel_db" == "sqlite" ]]; then
+        docker_env_tokens+=(-e "SQLSIM_RUN_FUZZ_CWD=$official_squirrel_mutator_dir/squirrel/data/fuzz_root/init_lib")
+    fi
+fi
 for assignment in "${extra_env_assignments[@]}"; do
     docker_env_tokens+=(-e "$assignment")
 done
@@ -441,6 +524,13 @@ for mutator_label in "${resolved_mutator_labels[@]}"; do
 done
 echo "DSN target: $dsn_target"
 echo "CMIN: $([[ $cmin -eq 1 ]] && echo yes || echo no)"
+if [[ -n "$official_squirrel_db" ]]; then
+    echo "Official raw Squirrel: enabled ($official_squirrel_db)"
+    echo "Official raw Squirrel mutator dir: $official_squirrel_mutator_dir"
+    echo "Mounted run_fuzz override: $container_run_fuzz_script"
+else
+    echo "Official raw Squirrel: disabled"
+fi
 echo "Extra env:"
 if [[ ${#extra_env_assignments[@]} -eq 0 ]]; then
     echo "  (none)"
