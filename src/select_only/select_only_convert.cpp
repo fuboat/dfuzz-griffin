@@ -3,7 +3,7 @@
  * @brief Implementation of SQL-to-SQL converter
  */
 
-#include "select_only_convert.hh"
+#include "select_only/select_only_convert.hh"
 
 namespace {
 
@@ -42,15 +42,185 @@ string normalizeDialectName(const string &sqlDialect) {
                          "' (expected: standard, mysql, postgresql)");
 }
 
+bool isIdentifierChar(char ch) {
+  return isalnum(static_cast<unsigned char>(ch)) || ch == '_';
+}
+
+bool containsIdentifierToken(const string &text, const string &token) {
+  if (token.empty()) {
+    return false;
+  }
+
+  size_t pos = text.find(token);
+  while (pos != string::npos) {
+    const bool left_ok = pos == 0 || !isIdentifierChar(text[pos - 1]);
+    const size_t end = pos + token.size();
+    const bool right_ok = end >= text.size() || !isIdentifierChar(text[end]);
+    if (left_ok && right_ok) {
+      return true;
+    }
+    pos = text.find(token, pos + 1);
+  }
+
+  return false;
+}
+
+bool isConstraintStarter(const string &token) {
+  // Table-level constraints appear in the same comma-separated list as column
+  // definitions. We only need a cheap lexical filter here: normalize the
+  // leading identifier and treat tokens such as "FULLTEXT(" or "INDEX(" as
+  // non-column starters so CREATE TABLE snapshots do not invent fake columns.
+  string normalized;
+  normalized.reserve(token.size());
+  for (char ch : token) {
+    if (isalnum(static_cast<unsigned char>(ch)) || ch == '_') {
+      normalized.push_back(static_cast<char>(toupper(static_cast<unsigned char>(ch))));
+      continue;
+    }
+    break;
+  }
+
+  static const unordered_set<string> starters = {
+      "PRIMARY",       "KEY",       "UNIQUE",       "NOT",
+      "NULL",          "DEFAULT",   "AUTO_INCREMENT", "IDENTITY",
+      "GENERATED",     "ALWAYS",    "STORED",       "VIRTUAL",
+      "CHECK",         "REFERENCES","FOREIGN",      "CONSTRAINT",
+      "INDEX",         "COLLATE",   "ASC",          "DESC",
+      "COMMENT",       "SRID",      "VISIBLE",      "INVISIBLE",
+      "COLUMN_FORMAT", "STORAGE",   "ENGINE",       "ON",
+      "UPDATE",        "FULLTEXT",  "SPATIAL",      "PARTITION",
+      "WITH",          "COMPRESSION","EXCLUDE",     "USING",
+      "TABLESPACE",    "DEFERRABLE","INITIALLY"
+  };
+  return starters.count(normalized) > 0;
+}
+
+vector<string> splitTuplesTopLevel(const string &values) {
+  // INSERT ... VALUES payloads can contain nested function calls such as
+  // GeometryCollection(...), so regexes that stop at the first ')' truncate
+  // tuples. Keep this as a single linear scan so mutation throughput stays
+  // high on large corpora.
+  vector<string> tuples;
+  size_t i = 0;
+
+  while (i < values.size()) {
+    while (i < values.size() && isspace(static_cast<unsigned char>(values[i]))) {
+      ++i;
+    }
+    if (i >= values.size()) {
+      break;
+    }
+    if (values[i] != '(') {
+      break;
+    }
+
+    ++i; // skip '('
+    size_t tuple_start = i;
+    int paren = 1;
+    bool in_sq = false;
+    bool in_dq = false;
+
+    while (i < values.size() && paren > 0) {
+      const char c = values[i];
+      const char next = (i + 1 < values.size()) ? values[i + 1] : '\0';
+
+      if (c == '\'' && !in_dq) {
+        if (in_sq && next == '\'') {
+          i += 2;
+          continue;
+        }
+        in_sq = !in_sq;
+        ++i;
+        continue;
+      }
+      if (c == '"' && !in_sq) {
+        in_dq = !in_dq;
+        ++i;
+        continue;
+      }
+      if (!in_sq && !in_dq) {
+        if (c == '(') {
+          ++paren;
+        } else if (c == ')') {
+          --paren;
+          if (paren == 0) {
+            tuples.push_back(StringUtils::trim(
+                values.substr(tuple_start, i - tuple_start)));
+            ++i; // consume ')'
+            break;
+          }
+        }
+      }
+      ++i;
+    }
+
+    while (i < values.size() && isspace(static_cast<unsigned char>(values[i]))) {
+      ++i;
+    }
+    if (i < values.size() && values[i] == ',') {
+      ++i;
+    }
+  }
+
+  return tuples;
+}
+
+size_t findMatchingParen(const string &text, size_t openPos) {
+  if (openPos >= text.size() || text[openPos] != '(') {
+    return string::npos;
+  }
+
+  int depth = 0;
+  bool inSQ = false;
+  bool inDQ = false;
+
+  for (size_t i = openPos; i < text.size(); ++i) {
+    const char c = text[i];
+    const char next = (i + 1 < text.size()) ? text[i + 1] : '\0';
+
+    if (c == '\'' && !inDQ) {
+      if (inSQ && next == '\'') {
+        ++i;
+        continue;
+      }
+      inSQ = !inSQ;
+      continue;
+    }
+    if (c == '"' && !inSQ) {
+      inDQ = !inDQ;
+      continue;
+    }
+
+    if (inSQ || inDQ) {
+      continue;
+    }
+
+    if (c == '(') {
+      ++depth;
+      continue;
+    }
+    if (c == ')') {
+      --depth;
+      if (depth == 0) {
+        return i;
+      }
+    }
+  }
+
+  return string::npos;
+}
+
 } // namespace
 
 // Static member initializations
 const RE2 SQLRewriter::fromJoinPattern(R"((?i)(\bFROM|\bJOIN)\s+([A-Za-z_][A-Za-z0-9_]*)(\b))");
 
 const RE2 CreateTableHandler::createTablePattern(
-    R"((?i)^CREATE\s+(?:TEMPORARY\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*\(([\s\S]*)\)\s*$)");
+    R"((?i)^((?:CREATE\s+(?:TEMPORARY\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?)([A-Za-z_][A-Za-z0-9_]*)\s*)\()");
 const RE2 CreateTableHandler::columnPattern(
     R"((?i)^\s*([A-Za-z_][A-Za-z0-9_]*)\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s+([A-Za-z_][A-Za-z0-9_]*))?(?:\s+([A-Za-z_][A-Za-z0-9_]*))?\s*)");
+static const RE2 likeClausePattern(
+    R"((?i)^LIKE\s+([A-Za-z_][A-Za-z0-9_]*)\b[\s\S]*$)");
 
 const RE2 InsertHandler::insertWithColsPattern(
     R"((?i)^INSERT\s+INTO\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*([^)]+)\s*\)\s*VALUES\s*([\s\S]+)$)");
@@ -272,14 +442,27 @@ string TypeMapper::mapTypeForMySQL(const string &type) {
   }
 
   // Date/time types
-  if (upperType == "DATE" || upperType == "DATETIME" || upperType == "TIME" ||
-      upperType == "TIMESTAMP") {
+  if (upperType == "DATE" || upperType == "DATETIME" || upperType == "TIME") {
     return upperType;
+  }
+  if (upperType == "TIMESTAMP") {
+    return "DATETIME";
   }
 
   // Binary types
-  if (upperType == "BINARY" || upperType == "VARBINARY" || upperType == "BLOB") {
+  if (upperType == "BINARY" || upperType == "VARBINARY" ||
+      upperType == "BLOB" || upperType == "GEOMETRY") {
     return "BINARY";
+  }
+
+  // MySQL accepts concrete spatial subtypes as CAST targets, but not the
+  // abstract GEOMETRY supertype. Keep the specific ones so UNION ALL can infer
+  // a real spatial result type for snapshot rows.
+  if (upperType == "POINT" || upperType == "LINESTRING" ||
+      upperType == "POLYGON" || upperType == "MULTIPOINT" ||
+      upperType == "MULTILINESTRING" || upperType == "MULTIPOLYGON" ||
+      upperType == "GEOMETRYCOLLECTION" || upperType == "GEOMCOLLECTION") {
+    return upperType;
   }
 
   // Numeric types
@@ -295,6 +478,21 @@ string TypeMapper::mapTypeForMySQL(const string &type) {
 
   // Default to CHAR for unknown types
   return "CHAR";
+}
+
+string TypeMapper::buildNullExpressionForMySQL(const string &type) {
+  string baseType = extractBaseType(type);
+  string upperType = baseType;
+  transform(upperType.begin(), upperType.end(), upperType.begin(), ::toupper);
+
+  if (upperType == "GEOMETRY") {
+    // GEOMETRY itself is not a legal CAST target in MySQL. An empty geometry
+    // collection is stable, cheap to construct, and unions cleanly with later
+    // concrete geometry values (POINT, MULTIPOINT, GEOMETRYCOLLECTION, ...).
+    return "ST_GeomFromText('GEOMETRYCOLLECTION EMPTY')";
+  }
+
+  return "CAST(NULL AS " + mapTypeForMySQL(type) + ")";
 }
 
 string TypeMapper::mapTypeForPostgreSQL(const string &type) {
@@ -403,8 +601,23 @@ CTEManager::CTEManager() : queryIndex(0) {}
 void CTEManager::reset() {
   tableStates.clear();
   ctes.clear();
+  cteIndexByName.clear();
+  targetRoots.clear();
   queryIndex = 0;
   lastSelectCTE.clear();
+}
+
+vector<string> CTEManager::inferDependencies(const string &sql) const {
+  vector<string> deps;
+  deps.reserve(ctes.size());
+
+  for (const auto &existing : ctes) {
+    if (containsIdentifierToken(sql, existing.name)) {
+      deps.push_back(existing.name);
+    }
+  }
+
+  return deps;
 }
 
 string CTEManager::getLatestCTE(const string &tableName) {
@@ -421,21 +634,37 @@ string CTEManager::bumpVersion(const string &tableName) {
   return tableName + "_" + to_string(ts.ver);
 }
 
-void CTEManager::addCTE(const CTE &cte) { 
-  ctes.push_back(cte); 
+void CTEManager::addCTE(const CTE &cte) {
+  CTE enriched = cte;
+  enriched.deps = inferDependencies(cte.sql);
+  cteIndexByName[enriched.name] = ctes.size();
+  ctes.push_back(std::move(enriched));
 }
 
-void CTEManager::emitSelectCTE(const string &sqlBody) {
+string CTEManager::emitSelectCTE(const string &sqlBody) {
   string body = sqlBody;
   if (!body.empty() && body.back() == ';')
     body.pop_back();
   string queryName = "Q" + to_string(++queryIndex);
   ctes.push_back({queryName, queryName + " AS (" + body + ")"});
+  ctes.back().deps = inferDependencies(ctes.back().sql);
+  cteIndexByName[queryName] = ctes.size() - 1;
   lastSelectCTE = queryName;
+  return queryName;
 }
 
 const vector<CTE> &CTEManager::getCTEs() const { 
   return ctes; 
+}
+
+void CTEManager::addTargetRoot(const string &cteName) {
+  if (!cteName.empty()) {
+    targetRoots.push_back(cteName);
+  }
+}
+
+const vector<string> &CTEManager::getTargetRoots() const {
+  return targetRoots;
 }
 
 const string &CTEManager::getLastSelectCTE() const { 
@@ -444,6 +673,45 @@ const string &CTEManager::getLastSelectCTE() const {
 
 const map<string, TableState> &CTEManager::getTableStates() const { 
   return tableStates; 
+}
+
+bool CTEManager::hasCTE(const string &cteName) const {
+  return cteIndexByName.find(cteName) != cteIndexByName.end();
+}
+
+vector<const CTE *> CTEManager::getCTESliceForTarget(const string &rootCte) const {
+  auto it = cteIndexByName.find(rootCte);
+  if (it == cteIndexByName.end()) {
+    return {};
+  }
+
+  unordered_set<string> needed;
+  function<void(const string &)> dfs = [&](const string &name) {
+    if (!needed.insert(name).second) {
+      return;
+    }
+
+    auto dep_it = cteIndexByName.find(name);
+    if (dep_it == cteIndexByName.end()) {
+      return;
+    }
+
+    for (const auto &dep : ctes[dep_it->second].deps) {
+      dfs(dep);
+    }
+  };
+
+  dfs(rootCte);
+
+  vector<const CTE *> ordered;
+  ordered.reserve(needed.size());
+  for (const auto &cte : ctes) {
+    if (needed.count(cte.name)) {
+      ordered.push_back(&cte);
+    }
+  }
+
+  return ordered;
 }
 
 // SQLRewriter implementation
@@ -554,112 +822,168 @@ CreateTableHandler::CreateTableHandler(CTEManager &manager, SQLRewriter &sqlRewr
     : StatementHandler(manager, sqlRewriter, sqlDialect, schemas) {}
 
 bool CreateTableHandler::parseColumnDefinition(const string &def, string &name, string &type) {
-  // Simple but effective parsing: find first word as name, second word as base type
-  istringstream iss(StringUtils::trim(def));
-  vector<string> parts;
-  string part;
-  
-  while (iss >> part) {
-    parts.push_back(part);
-  }
-  
-  if (parts.size() < 2) {
+  const string trimmed = StringUtils::trim(def);
+  if (trimmed.empty()) {
     return false;
   }
-  
-  name = parts[0];
-  
-  // Start with base type
-  type = parts[1];
-  
-  // Add size/precision if present (e.g., VARCHAR(50))
-  if (parts.size() > 2 && parts[2].find('(') != string::npos) {
-    type += " " + parts[2];
-    // Look for closing parenthesis and any additional parts
-    for (size_t i = 3; i < parts.size(); ++i) {
-      if (parts[i].find(')') != string::npos) {
-        type += " " + parts[i];
-        break;
-      }
-      type += " " + parts[i];
-    }
-  } else {
-    // Add additional type modifiers (e.g., UNSIGNED, ZEROFILL)
-    for (size_t i = 2; i < parts.size(); ++i) {
-      string upperPart = parts[i];
-      transform(upperPart.begin(), upperPart.end(), upperPart.begin(), ::toupper);
-      
-      // Stop at first constraint keyword
-      if (upperPart == "PRIMARY" || upperPart == "KEY" || upperPart == "UNIQUE" ||
-          upperPart == "NOT" || upperPart == "NULL" || upperPart == "DEFAULT" ||
-          upperPart == "AUTO_INCREMENT" || upperPart == "IDENTITY" ||
-          upperPart == "GENERATED" || upperPart == "ALWAYS" || upperPart == "STORED" ||
-          upperPart == "VIRTUAL" || upperPart == "CHECK" || upperPart == "REFERENCES" ||
-          upperPart == "FOREIGN" || upperPart == "CONSTRAINT" || upperPart == "INDEX" ||
-          upperPart == "COLLATE" || upperPart == "ASC" || upperPart == "DESC") {
-        break;
-      }
-      
-      type += " " + parts[i];
-    }
+
+  size_t pos = 0;
+  while (pos < trimmed.size() &&
+         isspace(static_cast<unsigned char>(trimmed[pos]))) {
+    ++pos;
   }
-  
+  if (pos >= trimmed.size()) {
+    return false;
+  }
+
+  size_t name_end = pos;
+  while (name_end < trimmed.size() &&
+         !isspace(static_cast<unsigned char>(trimmed[name_end]))) {
+    ++name_end;
+  }
+
+  name = trimmed.substr(pos, name_end - pos);
+  string upper_name = name;
+  transform(upper_name.begin(), upper_name.end(), upper_name.begin(), ::toupper);
+  if (isConstraintStarter(upper_name)) {
+    return false;
+  }
+
+  pos = name_end;
+  while (pos < trimmed.size() &&
+         isspace(static_cast<unsigned char>(trimmed[pos]))) {
+    ++pos;
+  }
+  if (pos >= trimmed.size()) {
+    return false;
+  }
+
+  vector<string> type_parts;
+  while (pos < trimmed.size()) {
+    while (pos < trimmed.size() &&
+           isspace(static_cast<unsigned char>(trimmed[pos]))) {
+      ++pos;
+    }
+    if (pos >= trimmed.size()) {
+      break;
+    }
+
+    size_t token_start = pos;
+    int paren = 0;
+    bool in_sq = false;
+    bool in_dq = false;
+    while (pos < trimmed.size()) {
+      const char c = trimmed[pos];
+      const char next = (pos + 1 < trimmed.size()) ? trimmed[pos + 1] : '\0';
+      if (c == '\'' && !in_dq) {
+        if (in_sq && next == '\'') {
+          pos += 2;
+          continue;
+        }
+        in_sq = !in_sq;
+        ++pos;
+        continue;
+      }
+      if (c == '"' && !in_sq) {
+        in_dq = !in_dq;
+        ++pos;
+        continue;
+      }
+      if (!in_sq && !in_dq) {
+        if (c == '(') {
+          ++paren;
+        } else if (c == ')' && paren > 0) {
+          --paren;
+        } else if (isspace(static_cast<unsigned char>(c)) && paren == 0) {
+          break;
+        }
+      }
+      ++pos;
+    }
+
+    string token = trimmed.substr(token_start, pos - token_start);
+    string upper_token = token;
+    transform(upper_token.begin(), upper_token.end(), upper_token.begin(),
+              ::toupper);
+
+    // Stop before column-level constraints so type_parts captures just the
+    // minimal type expression (for example "INT UNSIGNED" or "DECIMAL(10,2)")
+    // and never absorbs trailing PRIMARY KEY / REFERENCES / FULLTEXT clauses.
+    if (!type_parts.empty() && isConstraintStarter(upper_token)) {
+      break;
+    }
+    type_parts.push_back(token);
+  }
+
+  if (type_parts.empty()) {
+    return false;
+  }
+
+  type.clear();
+  for (size_t i = 0; i < type_parts.size(); ++i) {
+    if (i > 0) {
+      type += " ";
+    }
+    type += type_parts[i];
+  }
+
   return true;
 }
 
 bool CreateTableHandler::handle(const string &statement) {
-  string tableName, columnDefs;
-  
-  if (!RE2::FullMatch(statement, createTablePattern, &tableName, &columnDefs))
+  string createPrefix, tableName;
+
+  if (!RE2::PartialMatch(statement, createTablePattern, &createPrefix, &tableName))
     return false;
 
+  const size_t openPos = createPrefix.size();
+  const size_t closePos = findMatchingParen(statement, openPos);
+  if (closePos == string::npos || closePos <= openPos + 1) {
+    return false;
+  }
+
+  const string columnDefs = statement.substr(openPos + 1, closePos - openPos - 1);
+
   vector<string> defs = StringUtils::splitCommaTopLevel(columnDefs);
-  vector<string> castItems, colNames;
+  vector<string> castItems, colNames, likeTables;
 
   // Parse each column definition
   for (auto &def : defs) {
+    const string trimmedDef = StringUtils::trim(def);
+    string likeTable;
+    if (dialect == "postgresql" &&
+        RE2::FullMatch(trimmedDef, likeClausePattern, &likeTable)) {
+      likeTables.push_back(likeTable);
+      auto schemaIt = schemaCols.find(likeTable);
+      if (schemaIt != schemaCols.end()) {
+        colNames.insert(colNames.end(), schemaIt->second.begin(),
+                        schemaIt->second.end());
+      } else {
+        cerr << "[warn] LIKE references unknown table schema " << likeTable
+             << "\n";
+      }
+      continue;
+    }
+
     string name = "c", type = "TEXT";
     
     // Improved column parsing that separates name, type, and constraints
     if (parseColumnDefinition(def, name, type)) {
       colNames.push_back(name);
       
-      // Adjust data type based on dialect
-      string finalType = type;
+      // Snapshot rows need a typed empty expression for each column. Most types
+      // can use CAST(NULL AS ...), but a few dialect-specific families such as
+      // MySQL GEOMETRY need a dedicated constructor expression instead.
+      string nullExpr;
       if (dialect == "mysql") {
-        finalType = TypeMapper::mapTypeForMySQL(type);
+        nullExpr = TypeMapper::buildNullExpressionForMySQL(type);
       } else if (dialect == "postgresql") {
-        finalType = TypeMapper::mapTypeForPostgreSQL(type);
+        nullExpr = "CAST(NULL AS " + TypeMapper::mapTypeForPostgreSQL(type) + ")";
+      } else {
+        nullExpr = "CAST(NULL AS " + type + ")";
       }
-      
-      castItems.push_back("CAST(NULL AS " + finalType + ") " + name);
-    } else {
-      // Fallback: simple whitespace splitting
-      istringstream iss(StringUtils::trim(def));
-      vector<string> parts;
-      string part;
-      while (iss >> part) {
-        parts.push_back(part);
-      }
-      if (parts.size() >= 2) {
-        name = parts[0];
-        type = parts[1];
-        for (size_t i = 2; i < parts.size() && i < 4; ++i) {
-          type += " " + parts[i];
-        }
-        
-        colNames.push_back(name);
-        
-        // Adjust data type based on dialect
-        string finalType = type;
-        if (dialect == "mysql") {
-          finalType = TypeMapper::mapTypeForMySQL(type);
-        } else if (dialect == "postgresql") {
-          finalType = TypeMapper::mapTypeForPostgreSQL(type);
-        }
-        
-        castItems.push_back("CAST(NULL AS " + finalType + ") " + name);
-      }
+
+      castItems.push_back(nullExpr + " " + name);
     }
   }
 
@@ -668,17 +992,42 @@ bool CreateTableHandler::handle(const string &statement) {
 
   // Create empty table CTE
   string cteName = cteManager.bumpVersion(tableName);
-  string colsCast;
-  for (size_t i = 0; i < castItems.size(); ++i) {
-    if (i)
-      colsCast += ", ";
-    colsCast += castItems[i];
-  }
-  if (colsCast.empty())
-    colsCast = "1";
+  vector<string> selectItems;
+  string fromClause;
 
-  string body = cteName + " AS (SELECT " + colsCast + " WHERE 1=0)";
+  for (size_t i = 0; i < likeTables.size(); ++i) {
+    const string latest = cteManager.getLatestCTE(likeTables[i]);
+    if (latest.empty()) {
+      continue;
+    }
+
+    const string alias = "like_src" + to_string(i);
+    if (!fromClause.empty()) {
+      fromClause += " CROSS JOIN ";
+    }
+    fromClause += latest + " " + alias;
+    selectItems.push_back(alias + ".*");
+  }
+
+  selectItems.insert(selectItems.end(), castItems.begin(), castItems.end());
+
+  string body = cteName + " AS (SELECT ";
+  if (selectItems.empty()) {
+    body += "1";
+  } else {
+    for (size_t i = 0; i < selectItems.size(); ++i) {
+      if (i > 0) {
+        body += ", ";
+      }
+      body += selectItems[i];
+    }
+  }
+  if (!fromClause.empty()) {
+    body += " FROM " + fromClause;
+  }
+  body += " WHERE 1=0)";
   cteManager.addCTE({cteName, body});
+  cteManager.addTargetRoot(cteName);
 
   return true;
 }
@@ -730,10 +1079,10 @@ bool InsertHandler::handleInsertWithColumns(const string &statement) {
   vector<string> allCols = schemaCols[tableName];
 
   // Parse VALUES tuples
+  vector<string> rawTuples = splitTuplesTopLevel(values);
   vector<string> tuples;
-  re2::StringPiece input(values);
-  string tuple;
-  while (RE2::FindAndConsume(&input, tuplePattern, &tuple)) {
+  tuples.reserve(rawTuples.size());
+  for (const auto &tuple : rawTuples) {
     vector<string> vals = StringUtils::splitCommaTopLevel(tuple);
     for (auto &val : vals)
       val = StringUtils::trim(val);
@@ -776,6 +1125,7 @@ bool InsertHandler::handleInsertWithColumns(const string &statement) {
     body += " UNION ALL SELECT " + tu;
   body += ")";
   cteManager.addCTE({next, body});
+  cteManager.addTargetRoot(next);
 
   return true;
 }
@@ -794,12 +1144,7 @@ bool InsertHandler::handleInsertValues(const string &statement) {
   }
 
   // Parse VALUES tuples
-  vector<string> tuples;
-  re2::StringPiece input(values);
-  string tuple;
-  while (RE2::FindAndConsume(&input, tuplePattern, &tuple)) {
-    tuples.push_back(StringUtils::trim(tuple));
-  }
+  vector<string> tuples = splitTuplesTopLevel(values);
 
   string next = cteManager.bumpVersion(tableName);
   string body = next + " AS (SELECT * FROM " + prev;
@@ -807,6 +1152,7 @@ bool InsertHandler::handleInsertValues(const string &statement) {
     body += " UNION ALL SELECT " + tu;
   body += ")";
   cteManager.addCTE({next, body});
+  cteManager.addTargetRoot(next);
 
   return true;
 }
@@ -841,6 +1187,7 @@ bool InsertHandler::handleInsertDefault(const string &statement) {
   string body = next + " AS (SELECT * FROM " + prev + " UNION ALL SELECT " +
                 nullValues + ")";
   cteManager.addCTE({next, body});
+  cteManager.addTargetRoot(next);
 
   return true;
 }
@@ -891,6 +1238,7 @@ bool InsertHandler::handleInsertSelectWithColumns(const string &tableName,
   string body =
       next + " AS (SELECT * FROM " + prev + " UNION ALL " + expandedSel + ")";
   cteManager.addCTE({next, body});
+  cteManager.addTargetRoot(next);
 
   return true;
 }
@@ -909,6 +1257,7 @@ bool InsertHandler::handleInsertSelectNoColumns(const string &tableName,
   string body =
       next + " AS (SELECT * FROM " + prev + " UNION ALL " + sel + ")";
   cteManager.addCTE({next, body});
+  cteManager.addTargetRoot(next);
 
   return true;
 }
@@ -1014,6 +1363,7 @@ bool DeleteHandler::handle(const string &statement) {
   string body = next + " AS (SELECT * FROM " + prev + " WHERE (" + predicate +
                 ") IS NOT TRUE)";
   cteManager.addCTE({next, body});
+  cteManager.addTargetRoot(next);
 
   return true;
 }
@@ -1123,6 +1473,7 @@ bool UpdateHandler::handleUpdate(const string &tableName, const string &aliasNam
 
   string body = next + " AS (SELECT " + colsJoined + " FROM " + prev + ")";
   cteManager.addCTE({next, body});
+  cteManager.addTargetRoot(next);
 
   return true;
 }
@@ -1143,6 +1494,7 @@ bool CreateTableAsSelectHandler::handle(const string &statement) {
   string cteName = cteManager.bumpVersion(tableName);
   string body = cteName + " AS (" + selectStmt + ")";
   cteManager.addCTE({cteName, body});
+  cteManager.addTargetRoot(cteName);
 
   return true;
 }
@@ -1163,6 +1515,7 @@ bool DropTableHandler::handle(const string &statement) {
   string cteName = cteManager.bumpVersion(tableName);
   string body = cteName + " AS (SELECT 1 WHERE 1=0)";
   cteManager.addCTE({cteName, body});
+  cteManager.addTargetRoot(cteName);
 
   return true;
 }
@@ -1183,6 +1536,7 @@ bool CreateViewHandler::handle(const string &statement) {
   string cteName = cteManager.bumpVersion(viewName);
   string body = cteName + " AS (" + selectStmt + ")";
   cteManager.addCTE({cteName, body});
+  cteManager.addTargetRoot(cteName);
 
   return true;
 }
@@ -1214,7 +1568,8 @@ void SelectHandler::emitSelectCTE(const string &sqlBody) {
     body.pop_back();
   body = rewriter.rewriteFromJoinToSnapshot(body);
   body = rewriter.fixDuplicateColumnNames(body);
-  cteManager.emitSelectCTE(body);
+  string root = cteManager.emitSelectCTE(body);
+  cteManager.addTargetRoot(root);
 }
 
 // IgnoreDDLHandler implementation
@@ -1237,6 +1592,11 @@ SQLConverter::SQLConverter(const string &sqlDialect)
 
 string SQLConverter::processSQLSequence(const string &input, const string &filename,
                                         bool warningOnly) {
+  auto cases = processSQLSequenceToCases(input);
+  return formatCasesAsText(cases, filename, warningOnly);
+}
+
+vector<string> SQLConverter::processSQLSequenceToCases(const string &input) {
   // Create fresh instances for each processing session
   CTEManager cteManager;
   SQLRewriter rewriter(cteManager);
@@ -1272,7 +1632,12 @@ string SQLConverter::processSQLSequence(const string &input, const string &filen
     }
   }
 
-  return generateFinalQuery(cteManager, filename, warningOnly);
+  vector<string> cases;
+  for (const auto &root : cteManager.getTargetRoots()) {
+    cases.push_back(generateQueryForTarget(cteManager, root));
+  }
+
+  return cases;
 }
 
 void SQLConverter::initializeHandlers(vector<unique_ptr<StatementHandler>> &handlers,
@@ -1299,21 +1664,11 @@ void SQLConverter::initializeHandlers(vector<unique_ptr<StatementHandler>> &hand
                                                    dialect, schemaCols));
 }
 
-string SQLConverter::generateFinalQuery(const CTEManager &cteManager,
-                                        const string &filename, bool warningOnly) {
+string SQLConverter::generateQueryForTarget(const CTEManager &cteManager,
+                                            const string &rootCte) const {
   stringstream result;
+  const auto ctes = cteManager.getCTESliceForTarget(rootCte);
 
-  // If only outputting warnings, return empty (warnings already sent to cerr)
-  if (warningOnly) {
-    return "";
-  }
-
-  // Add filename comment if provided
-  if (!filename.empty()) {
-    result << "-- File: " << filename << "\n";
-  }
-
-  const auto &ctes = cteManager.getCTEs();
   if (ctes.empty()) {
     result << "SELECT 1;\n";
     return result.str();
@@ -1322,27 +1677,36 @@ string SQLConverter::generateFinalQuery(const CTEManager &cteManager,
   // Generate WITH clause with all CTEs
   result << "WITH\n";
   for (size_t i = 0; i < ctes.size(); ++i) {
-    result << "  " << ctes[i].sql << (i + 1 < ctes.size() ? ",\n" : "\n");
+    result << "  " << ctes[i]->sql << (i + 1 < ctes.size() ? ",\n" : "\n");
+  }
+  result << "SELECT * FROM " << rootCte << ";\n";
+
+  return result.str();
+}
+
+string SQLConverter::formatCasesAsText(const vector<string> &cases,
+                                       const string &filename,
+                                       bool warningOnly) const {
+  stringstream result;
+
+  if (warningOnly) {
+    return "";
   }
 
-  // Add final SELECT statement
-  const string &lastSelectCTE = cteManager.getLastSelectCTE();
-  if (!lastSelectCTE.empty()) {
-    result << "SELECT * FROM " << lastSelectCTE << ";\n";
-  } else {
-    // Find any available table to select from
-    string pickTable;
-    for (auto &kv : cteManager.getTableStates()) {
-      if (kv.second.ver >= 0) {
-        pickTable = kv.first + "_" + to_string(kv.second.ver);
-        break;
-      }
+  if (!filename.empty()) {
+    result << "-- File: " << filename << "\n";
+  }
+
+  if (cases.empty()) {
+    result << "SELECT 1;\n";
+    return result.str();
+  }
+
+  for (size_t i = 0; i < cases.size(); ++i) {
+    if (i > 0) {
+      result << "\n-- ========================================\n\n";
     }
-    if (pickTable.empty()) {
-      result << "SELECT 1;\n";
-    } else {
-      result << "SELECT * FROM " << pickTable << ";\n";
-    }
+    result << cases[i];
   }
 
   return result.str();

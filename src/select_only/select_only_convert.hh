@@ -58,7 +58,7 @@ public:
 class CommentRemover {
 public:
   /**
-   * @brief Removes SQL comments (-- and /* *\/) while correctly handling string
+   * @brief Removes SQL comments (-- and |* *|) while correctly handling string
    * literals
    * @param sql Input SQL string
    * @return SQL string with comments removed
@@ -93,6 +93,13 @@ public:
   static string mapTypeForMySQL(const string &type);
 
   /**
+   * @brief Builds a stable MySQL expression for an empty value of the given type
+   * @param type Original data type
+   * @return SQL expression that type-checks in MySQL
+   */
+  static string buildNullExpressionForMySQL(const string &type);
+
+  /**
    * @brief Maps data types to PostgreSQL-compatible types for CAST operations
    * @param type Original data type
    * @return PostgreSQL-compatible type
@@ -122,6 +129,7 @@ struct TableState {
 struct CTE {
   string name;
   string sql;
+  vector<string> deps;
 };
 
 /**
@@ -131,8 +139,12 @@ class CTEManager {
 private:
   map<string, TableState> tableStates; ///< Track table states and versions
   vector<CTE> ctes;                    ///< List of generated CTEs
+  unordered_map<string, size_t> cteIndexByName; ///< Index of generated CTEs
+  vector<string> targetRoots;          ///< Root CTE for each emitted testcase
   int queryIndex;                      ///< Counter for query numbering
   string lastSelectCTE;                ///< Name of last SELECT CTE generated
+
+  vector<string> inferDependencies(const string &sql) const;
 
 public:
   /**
@@ -168,14 +180,27 @@ public:
   /**
    * @brief Generates a SELECT CTE with automatic naming
    * @param sqlBody SQL body for the SELECT statement
+   * @return Generated CTE name
    */
-  void emitSelectCTE(const string &sqlBody);
+  string emitSelectCTE(const string &sqlBody);
+
+  /**
+   * @brief Marks a CTE as the root of an output testcase
+   * @param cteName Root CTE name
+   */
+  void addTargetRoot(const string &cteName);
 
   /**
    * @brief Gets all CTEs
    * @return Vector of all CTEs
    */
   const vector<CTE> &getCTEs() const;
+
+  /**
+   * @brief Gets all testcase root CTEs
+   * @return Vector of root CTE names
+   */
+  const vector<string> &getTargetRoots() const;
 
   /**
    * @brief Gets the last SELECT CTE name
@@ -188,6 +213,20 @@ public:
    * @return Map of table states
    */
   const map<string, TableState> &getTableStates() const;
+
+  /**
+   * @brief Returns whether a named CTE exists
+   * @param cteName CTE name
+   * @return true if the CTE exists
+   */
+  bool hasCTE(const string &cteName) const;
+
+  /**
+   * @brief Returns the ordered dependency slice needed for a target root
+   * @param rootCte Root CTE name
+   * @return Ordered list of CTE pointers required to build the testcase
+   */
+  vector<const CTE *> getCTESliceForTarget(const string &rootCte) const;
 };
 
 /**
@@ -558,12 +597,20 @@ public:
   SQLConverter(const string &sqlDialect);
 
   /**
+   * @brief Processes a sequence of SQL statements and returns one testcase per
+   * handled statement root
+   * @param input Raw SQL input containing multiple statements
+   * @return Vector of complete single-select SQL testcases
+   */
+  vector<string> processSQLSequenceToCases(const string &input);
+
+  /**
    * @brief Processes a sequence of SQL statements and converts to CTE-based
-   * query
+   * queries rendered as readable text
    * @param input Raw SQL input containing multiple statements
    * @param filename Optional filename for output comments
    * @param warningOnly If true, only output warnings (no SQL)
-   * @return Converted SQL query using CTEs
+   * @return Converted SQL queries using CTEs
    */
   string processSQLSequence(const string &input, const string &filename = "",
                             bool warningOnly = false);
@@ -581,14 +628,23 @@ private:
                           map<string, vector<string>> &schemaCols);
 
   /**
-   * @brief Generates the final CTE-based query from processed statements
+   * @brief Generates a single testcase from a target root
    * @param cteManager CTE manager with accumulated CTEs
-   * @param filename Optional filename for comment
-   * @param warningOnly If true, return empty string (warnings already output)
+   * @param rootCte Root CTE name for the testcase
    * @return Final SQL query string
    */
-  string generateFinalQuery(const CTEManager &cteManager,
-                            const string &filename, bool warningOnly);
+  string generateQueryForTarget(const CTEManager &cteManager,
+                                const string &rootCte) const;
+
+  /**
+   * @brief Formats generated testcases for CLI-style text output
+   * @param cases Generated SQL testcases
+   * @param filename Optional filename for comment
+   * @param warningOnly If true, return empty string (warnings already output)
+   * @return Human-readable SQL text output
+   */
+  string formatCasesAsText(const vector<string> &cases, const string &filename,
+                           bool warningOnly) const;
 };
 
 #endif // SELECT_ONLY_CONVERT_HH
