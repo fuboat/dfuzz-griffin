@@ -3,6 +3,7 @@
 #include <fstream>
 #include <iostream>
 #include <algorithm>
+#include <limits>
 #include <string>
 #include "../include/utils.hh"
 
@@ -12,6 +13,7 @@ using namespace std;
 #define ENV_SKIP_DEINIT    "SQLSIM_SKIP_DEINIT"
 #define ENV_QUEUE_FILE     "SQLSIM_TEST_QUEUE_ENTRY_FILE"
 #define ENV_REPEAT_FUZZ_COUNT "SQLSIM_REPEAT_FUZZ_COUNT"
+#define ENV_MUTATOR_SEED   "SQLSIM_TEST_MUTATOR_SEED"
 
 typedef void *(*afl_custom_init_t)(void *, unsigned int);
 typedef size_t (*afl_custom_fuzz_t)(void *data, uint8_t *buf, size_t buf_size,
@@ -93,9 +95,21 @@ int main(int argc, char ** argv) {
       repeat_fuzz_count = std::max(1, stoi(string(repeat_env)));
     }
   }
+
+  unsigned int mutator_seed = 0;
+  if (char *seed_env = getenv(ENV_MUTATOR_SEED)) {
+    if (seed_env[0] != '\0') {
+      unsigned long parsed_seed = stoul(string(seed_env));
+      if (parsed_seed > std::numeric_limits<unsigned int>::max()) {
+        cerr << ENV_MUTATOR_SEED << " must fit in an unsigned int." << endl;
+        return 1;
+      }
+      mutator_seed = static_cast<unsigned int>(parsed_seed);
+    }
+  }
  
   uint8_t * out_buf;
-  void * mutator = afl_custom_init(NULL, 0);
+  void * mutator = afl_custom_init(NULL, mutator_seed);
 
   char *queue_file = getenv(ENV_QUEUE_FILE);
   if (queue_file && queue_file[0] != '\0') {
@@ -125,6 +139,7 @@ int main(int argc, char ** argv) {
   }
   unsigned int run_count = std::min<unsigned int>(n, fuzz_count);
   cout << "Requested count: " << n << endl;
+  cout << "Mutator seed: " << mutator_seed << endl;
   cout << "Repeated fuzz_count calls: " << repeat_fuzz_count << endl;
   cout << "Mutator fuzz_count: " << fuzz_count << endl;
   cout << "Executing count: " << run_count << endl;

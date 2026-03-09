@@ -4,7 +4,7 @@ set -euo pipefail
 usage() {
   cat <<'EOF'
 Usage:
-  run_custom_mutator_tester.sh --mutator PATH --input PATH --output-dir DIR [--count N] [--tester PATH] [--build-dir DIR]
+  run_custom_mutator_tester.sh --mutator PATH --input PATH --output-dir DIR [--count N] [--seed N] [--tester PATH] [--build-dir DIR]
 
 Required:
   --mutator PATH      Path to a compiled custom mutator .so
@@ -13,6 +13,7 @@ Required:
 
 Optional:
   --count N           Number of mutation attempts to run (default: 20)
+  --seed N            Seed passed to afl_custom_init (default: 0)
   --tester PATH       Explicit path to custom_mutator_tester
   --build-dir DIR     Build directory to search first for extensions/custom_mutator_tester
   -h, --help          Show this help
@@ -47,6 +48,7 @@ output_dir=""
 tester=""
 build_dir=""
 count=20
+seed=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -64,6 +66,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --count)
       count="${2:-}"
+      shift 2
+      ;;
+    --seed)
+      seed="${2:-}"
       shift 2
       ;;
     --tester)
@@ -93,6 +99,11 @@ fi
 
 if ! [[ "$count" =~ ^[0-9]+$ ]] || [[ "$count" -lt 1 ]]; then
   echo "--count must be a positive integer" >&2
+  exit 1
+fi
+
+if ! [[ "$seed" =~ ^[0-9]+$ ]]; then
+  echo "--seed must be a non-negative integer" >&2
   exit 1
 fi
 
@@ -266,6 +277,7 @@ echo "Mutator: $mutator"
 echo "Input:   $input_file"
 echo "Output:  $output_dir"
 echo "Count:   $count"
+echo "Seed:    $seed"
 
 if [[ "$official_squirrel_enabled" -eq 1 ]]; then
   echo "Official Squirrel compatibility: enabled ($official_squirrel_db)"
@@ -281,6 +293,7 @@ fi
 
 declare -a runner_env=()
 runner_env+=("SQLSIM_TEST_MUTATOR=$mutator")
+runner_env+=("SQLSIM_TEST_MUTATOR_SEED=$seed")
 if [[ -n "${SQUIRREL_CONFIG:-}" ]]; then
   runner_env+=("SQUIRREL_CONFIG=$SQUIRREL_CONFIG")
 fi
