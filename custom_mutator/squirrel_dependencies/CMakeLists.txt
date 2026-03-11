@@ -1,9 +1,27 @@
 set(SQLITE ON)
 set(MYSQL ON)
 set(POSTGRESQL ON)
+# This repo vendors the Squirrel tree together with the required
+# `squirrel/AFLplusplus` and `squirrel/third_party/abseil-cpp` contents.
+# For Griffin builds and local mutator analysis, use that vendored tree as-is;
+# do not recursively initialize nested submodules under those dependencies.
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/squirrel_original/squirrel
     DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/squirrel_original/squirrel/)
 add_subdirectory(./squirrel_original/squirrel)
+
+set(OFFICIAL_SQUIRREL_JEMALLOC_OVERRIDE
+    ${CMAKE_CURRENT_SOURCE_DIR}/jemalloc_override.cc)
+
+function(enable_official_squirrel_jemalloc target_name)
+    if(TARGET ${target_name})
+        target_sources(${target_name} PRIVATE ${OFFICIAL_SQUIRREL_JEMALLOC_OVERRIDE})
+        target_link_libraries(${target_name} jemalloc_custom)
+    endif()
+endfunction()
+
+enable_official_squirrel_jemalloc(mysql_mutator)
+enable_official_squirrel_jemalloc(postgresql_mutator)
+enable_official_squirrel_jemalloc(sqlite_mutator)
 
 unset(SQLITE)
 unset(MYSQL)
