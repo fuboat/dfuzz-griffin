@@ -155,6 +155,22 @@ validate_supported_dbms() {
     fi
 }
 
+resolve_single_select_dialect_for_dbms() {
+    local dbms_name="$1"
+
+    case "$dbms_name" in
+    mysql|mysql-5.7|mysqlAsan|mariadb|mariadbAsan|mariadbAsan-11.4.1|greatsql)
+        printf '%s' "mysql"
+        ;;
+    postgres)
+        printf '%s' "postgresql"
+        ;;
+    *)
+        printf '%s' "standard"
+        ;;
+    esac
+}
+
 resolve_mutator() {
     local spec="$1"
 
@@ -287,6 +303,7 @@ list_dsns_dbms=""
 declare -a seed_dirs=()
 declare -a mutator_specs=()
 declare -a extra_env_assignments=()
+declare -a auto_env_assignments=()
 
 options=$(getopt -o h --long help,list-dbms,list-mutators,list-dsns:,dbms:,seed-dir:,mutator:,dsn-target:,run-name:,cmin,env:,yes,dry-run -- "$@") || exit 1
 eval set -- "$options"
@@ -446,6 +463,7 @@ declare -a resolved_mutator_paths=()
 declare -a resolved_mutator_labels=()
 official_squirrel_db=""
 official_squirrel_mutator_dir=""
+uses_single_select_projection_trimmer=0
 for mutator_spec in "${mutator_specs[@]}"; do
     resolve_mutator "$mutator_spec"
     resolved_mutator_paths+=("$RESOLVED_MUTATOR_PATH")
@@ -454,6 +472,10 @@ for mutator_spec in "${mutator_specs[@]}"; do
         resolved_mutator_labels+=("$mutator_spec => $RESOLVED_MUTATOR_PATH")
     else
         resolved_mutator_labels+=("$RESOLVED_MUTATOR_PATH")
+    fi
+
+    if [[ "$(basename -- "$RESOLVED_MUTATOR_PATH")" == "libsingle_select_projection_trimmer.so" ]]; then
+        uses_single_select_projection_trimmer=1
     fi
 
     if detect_official_squirrel_db "$RESOLVED_MUTATOR_PATH"; then
@@ -486,6 +508,24 @@ fi
 mutator_library=$(join_by ';' "${resolved_mutator_paths[@]}")
 
 docker_env_tokens=(-e "AFL_CUSTOM_MUTATOR_LIBRARY=$mutator_library" -e "SQLSIM_FUZZ_DSN_TARGET=$dsn_target")
+if [[ $uses_single_select_projection_trimmer -eq 1 ]]; then
+    trim_dialect=$(resolve_single_select_dialect_for_dbms "$dbms")
+    if [[ -z "${seen_env_keys[SQLSIM_TRIM_DSN_NAME]+x}" ]]; then
+        auto_env_assignments+=("SQLSIM_TRIM_DSN_NAME=$dsn_target")
+    fi
+    if [[ -z "${seen_env_keys[SQLSIM_TRIM_AFL_SHM_SIZE]+x}" ]]; then
+        auto_env_assignments+=("SQLSIM_TRIM_AFL_SHM_SIZE=8388608")
+    fi
+    if [[ -z "${seen_env_keys[SQLSIM_TRIM_SKIP_INIT_FILE]+x}" ]]; then
+        auto_env_assignments+=("SQLSIM_TRIM_SKIP_INIT_FILE=1")
+    fi
+    if [[ -z "${seen_env_keys[SQLSIM_SINGLE_SELECT_DIALECT]+x}" ]]; then
+        auto_env_assignments+=("SQLSIM_SINGLE_SELECT_DIALECT=$trim_dialect")
+    fi
+fi
+for assignment in "${auto_env_assignments[@]}"; do
+    docker_env_tokens+=(-e "$assignment")
+done
 if [[ -n "$official_squirrel_db" ]]; then
     docker_env_tokens+=(
         -e "SQLSIM_OFFICIAL_SQUIRREL_DB=$official_squirrel_db"
@@ -538,6 +578,14 @@ if [[ ${#extra_env_assignments[@]} -eq 0 ]]; then
     echo "  (none)"
 else
     for assignment in "${extra_env_assignments[@]}"; do
+        echo "  $assignment"
+    done
+fi
+echo "Auto env:"
+if [[ ${#auto_env_assignments[@]} -eq 0 ]]; then
+    echo "  (none)"
+else
+    for assignment in "${auto_env_assignments[@]}"; do
         echo "  $assignment"
     done
 fi
