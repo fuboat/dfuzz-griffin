@@ -275,7 +275,8 @@ Options:
   --dsn-target NAME     DSN section from docker/<db>/configs/odbc.ini. Default: dsnForFuzzer.
   --run-name NAME       Suffix used in the container name. Default: <dbms>-<utc timestamp>.
   --cmin                Run the existing cmin flow before fuzzing.
-  --env KEY=VALUE       Extra environment variable to pass into docker run. Repeatable.
+  -e, --env KEY=VALUE   Extra environment variable to pass into docker run. Repeatable.
+  -v, --volume SPEC     Extra read-only bind mount in HOST_PATH:CONTAINER_PATH:ro format. Repeatable.
   --yes                 Skip the confirmation prompt.
   --dry-run             Validate everything and print the delegated runner command.
   --list-dbms           Print supported DBMS values and exit.
@@ -303,9 +304,10 @@ list_dsns_dbms=""
 declare -a seed_dirs=()
 declare -a mutator_specs=()
 declare -a extra_env_assignments=()
+declare -a extra_volume_specs=()
 declare -a auto_env_assignments=()
 
-options=$(getopt -o h --long help,list-dbms,list-mutators,list-dsns:,dbms:,seed-dir:,mutator:,dsn-target:,run-name:,cmin,env:,yes,dry-run -- "$@") || exit 1
+options=$(getopt -o he:v: --long help,list-dbms,list-mutators,list-dsns:,dbms:,seed-dir:,mutator:,dsn-target:,run-name:,cmin,env:,volume:,yes,dry-run -- "$@") || exit 1
 eval set -- "$options"
 
 while true; do
@@ -334,8 +336,12 @@ while true; do
         cmin=1
         shift 1
         ;;
-    --env)
+    -e|--env)
         extra_env_assignments+=("$2")
+        shift 2
+        ;;
+    -v|--volume)
+        extra_volume_specs+=("$2")
         shift 2
         ;;
     --yes)
@@ -459,6 +465,33 @@ for assignment in "${extra_env_assignments[@]}"; do
     seen_env_keys[$env_key]=1
 done
 
+declare -a resolved_volume_specs=()
+for volume_spec in "${extra_volume_specs[@]}"; do
+    IFS=':' read -r host_path container_path mount_mode extra_part <<< "$volume_spec"
+    if [[ -z "$host_path" || -z "$container_path" || -z "$mount_mode" || -n "$extra_part" ]]; then
+        fail "Invalid --volume '$volume_spec'. Expected HOST_PATH:CONTAINER_PATH:ro."
+    fi
+
+    if [[ "$mount_mode" != "ro" ]]; then
+        fail "Only read-only --volume mounts are allowed. Use :ro in '$volume_spec'."
+    fi
+
+    if [[ "$container_path" != /* ]]; then
+        fail "Container path in --volume must be absolute: $volume_spec"
+    fi
+
+    if [[ ! -e "$host_path" ]]; then
+        fail "Host path in --volume does not exist: $host_path"
+    fi
+
+    if [[ ! -r "$host_path" ]]; then
+        fail "Host path in --volume is not readable: $host_path"
+    fi
+
+    abs_host_path=$(readlink -f -- "$host_path")
+    resolved_volume_specs+=("$abs_host_path:$container_path:ro")
+done
+
 declare -a resolved_mutator_paths=()
 declare -a resolved_mutator_labels=()
 official_squirrel_db=""
@@ -536,6 +569,9 @@ if [[ -n "$official_squirrel_db" ]]; then
         docker_env_tokens+=(-e "SQLSIM_RUN_FUZZ_CWD=$official_squirrel_mutator_dir/squirrel/data/fuzz_root/init_lib")
     fi
 fi
+for volume_spec in "${resolved_volume_specs[@]}"; do
+    docker_env_tokens+=(-v "$volume_spec")
+done
 for assignment in "${extra_env_assignments[@]}"; do
     docker_env_tokens+=(-e "$assignment")
 done
@@ -572,6 +608,14 @@ if [[ -n "$official_squirrel_db" ]]; then
     echo "Mounted run_fuzz override: $container_run_fuzz_script"
 else
     echo "Official raw Squirrel: disabled"
+fi
+echo "Extra read-only mounts:"
+if [[ ${#resolved_volume_specs[@]} -eq 0 ]]; then
+    echo "  (none)"
+else
+    for volume_spec in "${resolved_volume_specs[@]}"; do
+        echo "  $volume_spec"
+    done
 fi
 echo "Extra env:"
 if [[ ${#extra_env_assignments[@]} -eq 0 ]]; then
