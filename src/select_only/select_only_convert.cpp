@@ -46,6 +46,92 @@ bool isIdentifierChar(char ch) {
   return isalnum(static_cast<unsigned char>(ch)) || ch == '_';
 }
 
+bool isIdentifierStartChar(char ch) {
+  return isalpha(static_cast<unsigned char>(ch)) || ch == '_';
+}
+
+bool isAllDigits(const string &value, size_t start = 0) {
+  if (start >= value.size()) {
+    return false;
+  }
+
+  for (size_t i = start; i < value.size(); ++i) {
+    if (!isdigit(static_cast<unsigned char>(value[i]))) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+string normalizeIdentifierForStructureCompare(const string &token) {
+  if (token.size() > 1 && token[0] == 'Q' && isAllDigits(token, 1)) {
+    return "Q";
+  }
+
+  size_t underscore = token.rfind('_');
+  if (underscore != string::npos && underscore > 0 &&
+      isAllDigits(token, underscore + 1)) {
+    return token.substr(0, underscore);
+  }
+
+  size_t trim_pos = token.size();
+  while (trim_pos > 0 && isdigit(static_cast<unsigned char>(token[trim_pos - 1]))) {
+    --trim_pos;
+  }
+  if (trim_pos > 0 && trim_pos < token.size()) {
+    return token.substr(0, trim_pos);
+  }
+
+  return token;
+}
+
+string normalizeSqlForStructureCompare(const string &sql) {
+  string normalized;
+  normalized.reserve(sql.size());
+
+  size_t i = 0;
+  while (i < sql.size()) {
+    char ch = sql[i];
+
+    if (ch == '\'' || ch == '"' || ch == '`') {
+      char quote = ch;
+      normalized.push_back(ch);
+      ++i;
+      while (i < sql.size()) {
+        char inner = sql[i];
+        normalized.push_back(inner);
+        ++i;
+        if (inner != quote) {
+          continue;
+        }
+        if (i < sql.size() && sql[i] == quote) {
+          normalized.push_back(sql[i]);
+          ++i;
+          continue;
+        }
+        break;
+      }
+      continue;
+    }
+
+    if (isIdentifierStartChar(ch)) {
+      size_t begin = i;
+      ++i;
+      while (i < sql.size() && isIdentifierChar(sql[i])) {
+        ++i;
+      }
+      normalized += normalizeIdentifierForStructureCompare(sql.substr(begin, i - begin));
+      continue;
+    }
+
+    normalized.push_back(ch);
+    ++i;
+  }
+
+  return collapseWhitespace(normalized);
+}
+
 bool containsIdentifierToken(const string &text, const string &token) {
   if (token.empty()) {
     return false;
@@ -1596,7 +1682,8 @@ string SQLConverter::processSQLSequence(const string &input, const string &filen
   return formatCasesAsText(cases, filename, warningOnly);
 }
 
-vector<string> SQLConverter::processSQLSequenceToCases(const string &input) {
+vector<string> SQLConverter::processSQLSequenceToCases(const string &input,
+                                                    bool structureCompareMode) {
   // Create fresh instances for each processing session
   CTEManager cteManager;
   SQLRewriter rewriter(cteManager);
@@ -1635,6 +1722,12 @@ vector<string> SQLConverter::processSQLSequenceToCases(const string &input) {
   vector<string> cases;
   for (const auto &root : cteManager.getTargetRoots()) {
     cases.push_back(generateQueryForTarget(cteManager, root));
+  }
+
+  if (structureCompareMode) {
+    for (auto &sql_case : cases) {
+      sql_case = normalizeSqlForStructureCompare(sql_case);
+    }
   }
 
   return cases;

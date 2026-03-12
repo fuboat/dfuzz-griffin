@@ -1,5 +1,4 @@
 #include <boost/algorithm/string.hpp>
-#include <boost/python.hpp>
 
 #include <algorithm>
 #include <cassert>
@@ -31,9 +30,6 @@
 #define ENV_TRIM_AFL_SHM_SIZE "SQLSIM_TRIM_AFL_SHM_SIZE"
 #define ENV_TRIM_SKIP_INIT_FILE "SQLSIM_TRIM_SKIP_INIT_FILE"
 #define ENV_SINGLE_SELECT_DIALECT "SQLSIM_SINGLE_SELECT_DIALECT"
-#define ENV_SQLGLOT_DIALECT "SQLSIM_SQLGLOT_DIALECT"
-#define ENV_PY_SCRIPT_PATH "SQLSIM_PY_SCRIPT_PATH"
-#define ENV_PY_MODULE_NAME "SQLSIM_PY_MODULE_NAME"
 #define ENV_DSN_ARGS "SQLSIM_DSN_ARGS"
 #define ENV_TRIM_DEBUG_LOG "SQLSIM_TRIM_DEBUG_LOG"
 #define ENV_TRIM_SKIP_COVERAGE_DEBUG "SQLSIM_TRIM_SKIP_COVERAGE_DEBUG"
@@ -51,8 +47,6 @@ void trim_debug_log(const std::string &message) {
     ofs << message << std::endl;
 }
 
-
-namespace py = boost::python;
 
 namespace {
 
@@ -265,52 +259,6 @@ void persist_trim_snapshot(const std::string &filename_new_queue,
     }
 }
 
-class PythonProjectedCaseCanonicalizer {
-public:
-    PythonProjectedCaseCanonicalizer(std::string dialect_name,
-                                     std::string path_to_py_dir,
-                                     std::string module_name)
-        : m_dialect_name(std::move(dialect_name)) {
-        Py_Initialize();
-
-        try {
-            auto sys = py::import("sys");
-            py::list sys_path = py::extract<py::list>(sys.attr("path"));
-            sys_path.append(path_to_py_dir);
-
-            auto module = py::import(module_name.c_str());
-            m_canonicalize_cases_func = module.attr("canonicalize_cases");
-        } catch (boost::python::error_already_set) {
-            PyErr_Print();
-            m_is_in_error_state = true;
-        }
-    }
-
-    std::optional<std::string> canonicalize_cases(const std::vector<std::string> &cases) {
-        if (m_is_in_error_state) {
-            return std::nullopt;
-        }
-
-        try {
-            py::list case_list;
-            for (const auto &sql_case : cases) {
-                case_list.append(sql_case);
-            }
-            auto result = m_canonicalize_cases_func(case_list, m_dialect_name);
-            return py::extract<std::string>(result);
-        } catch (boost::python::error_already_set) {
-            PyErr_Print();
-            m_is_in_error_state = true;
-            return std::nullopt;
-        }
-    }
-
-private:
-    std::string m_dialect_name;
-    bool m_is_in_error_state = false;
-    py::object m_canonicalize_cases_func;
-};
-
 class ProjectedCaseSqlExecutor {
 public:
     explicit ProjectedCaseSqlExecutor(std::string dsn_name)
@@ -503,9 +451,6 @@ public:
         : m_dsn_name(require_env(ENV_TRIM_DSN_NAME)),
           m_map_size(atoi(require_env(ENV_TRIM_AFL_SHM_SIZE))),
           m_converter(getenv(ENV_SINGLE_SELECT_DIALECT) ? getenv(ENV_SINGLE_SELECT_DIALECT) : "standard"),
-          m_canonicalizer(require_env(ENV_SQLGLOT_DIALECT),
-                          require_env(ENV_PY_SCRIPT_PATH),
-                          require_env(ENV_PY_MODULE_NAME)),
           m_executor(m_dsn_name) {}
 
     TrimResult trim(const std::string &testcase, const std::string &filename) {
@@ -563,9 +508,11 @@ private:
         m_bitmap_cache.clear();
     }
 
-    std::vector<std::string> project_raw_cases(const std::string &raw_testcase) {
+    std::vector<std::string> project_raw_cases(const std::string &raw_testcase,
+                                            bool structure_compare_mode = false) {
         try {
-            return m_converter.processSQLSequenceToCases(normalize_input_for_converter(raw_testcase));
+            return m_converter.processSQLSequenceToCases(normalize_input_for_converter(raw_testcase),
+                                                 structure_compare_mode);
         } catch (const std::exception &e) {
             fprintf(stderr, "[single_select_projection_trimmer] projection failed: %s\n", e.what());
             return {};
@@ -592,19 +539,7 @@ private:
             return false;
         }
 
-        if (std::equal(old_cases.begin(), old_cases.end(), new_cases.begin())) {
-            return true;
-        }
-
-        std::vector<std::string> new_prefix(new_cases.begin(), new_cases.begin() + old_cases.size());
-        auto old_signature = m_canonicalizer.canonicalize_cases(old_cases);
-        auto new_signature = m_canonicalizer.canonicalize_cases(new_prefix);
-
-        if (!old_signature.has_value() || !new_signature.has_value()) {
-            return false;
-        }
-
-        return *old_signature == *new_signature;
+        return std::equal(old_cases.begin(), old_cases.end(), new_cases.begin());
     }
 
     SanitizedProjection sanitize_raw_testcase(const std::string &raw_testcase) {
@@ -616,6 +551,7 @@ private:
         std::vector<std::string> raw_statements = split_raw_statements(raw_testcase);
         std::vector<std::string> kept_statements;
         std::vector<std::string> kept_cases;
+        std::vector<std::string> kept_compare_cases;
         trim_debug_log("sanitize.begin raw_stmt_count=" + std::to_string(raw_statements.size()) +
                        " raw_size=" + std::to_string(raw_testcase.size()));
 
@@ -624,6 +560,8 @@ private:
             candidate_statements.push_back(stmt);
             std::string candidate_raw = join_statements(candidate_statements);
             auto candidate_cases = project_raw_cases(candidate_raw);
+            // Prefix comparison uses structure-only normalization from the converter.
+            auto candidate_compare_cases = project_raw_cases(candidate_raw, true);
 
             if (candidate_cases.size() <= kept_cases.size()) {
                 trim_debug_log("sanitize.drop reason=no_new_projected_cases stmt=" + stmt);
@@ -634,7 +572,7 @@ private:
                 continue;
             }
 
-            if (!projected_prefix_matches(kept_cases, candidate_cases)) {
+            if (!projected_prefix_matches(kept_compare_cases, candidate_compare_cases)) {
                 trim_debug_log("sanitize.drop reason=projected_prefix_drift stmt=" + stmt);
                 // The trimmer assumes that appending raw statements only grows
                 // the projected testcase by appending new roots. If a raw
@@ -660,6 +598,7 @@ private:
                 trim_debug_log("sanitize.keep projected_tail_count=" + std::to_string(candidate_cases.size() - kept_cases.size()) + " stmt=" + stmt);
                 kept_statements.swap(candidate_statements);
                 kept_cases.swap(candidate_cases);
+                kept_compare_cases.swap(candidate_compare_cases);
             }
         }
 
@@ -789,7 +728,6 @@ private:
     std::string m_dsn_name;
     int m_map_size;
     SQLConverter m_converter;
-    PythonProjectedCaseCanonicalizer m_canonicalizer;
     ProjectedCaseSqlExecutor m_executor;
     std::unique_ptr<CoverageRunner> m_coverage_runner;
     std::unordered_map<std::string, SanitizedProjection> m_sanitize_cache;

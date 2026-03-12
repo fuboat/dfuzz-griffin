@@ -602,7 +602,8 @@ public:
    * @param input Raw SQL input containing multiple statements
    * @return Vector of complete single-select SQL testcases
    */
-  vector<string> processSQLSequenceToCases(const string &input);
+  vector<string> processSQLSequenceToCases(const string &input,
+                                           bool structureCompareMode = false);
 
   /**
    * @brief Processes a sequence of SQL statements and converts to CTE-based
