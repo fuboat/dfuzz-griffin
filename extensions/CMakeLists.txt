@@ -5,6 +5,7 @@ endfunction()
 
 add_extension(test_persistent_storage)
 add_extension(custom_mutator_tester)
+add_extension(custom_mutator_hook_replayer)
 add_extension(poc_trimmer)
 add_extension(controller_on_shm)
 add_extension(count_zero_byte)

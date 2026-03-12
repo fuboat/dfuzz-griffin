@@ -90,6 +90,7 @@ MUTATOR_ALIAS_ORDER=(
     griffin
     single-select
     sqlsim-trimmer
+    single-select-projection-trimmer
     wait-for-shmid
     print-shmid
     official-squirrel-mysql
@@ -104,6 +105,7 @@ declare -A MUTATOR_ALIASES=(
     [griffin]="/workspace/bld_griffin/custom_mutator/libmerge_odbc_ver_dynamic.so"
     [single-select]="/workspace/bld_griffin/custom_mutator/libsingle_select_converter.so"
     [sqlsim-trimmer]="/workspace/bld_griffin/custom_mutator/libsqlsim_trimmer.so"
+    [single-select-projection-trimmer]="/workspace/bld_griffin/custom_mutator/libsingle_select_projection_trimmer.so"
     [wait-for-shmid]="/workspace/bld_griffin/custom_mutator/libwait_for_shmid.so"
     [print-shmid]="/workspace/bld_griffin/custom_mutator/libprint_shmid.so"
     [official-squirrel-mysql]="/workspace/bld_griffin_dynamic/custom_mutator/squirrel_dependencies/squirrel_original/squirrel/libmysql_mutator.so"
