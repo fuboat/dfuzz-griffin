@@ -81,8 +81,7 @@ std::string serializeCasesForAFL(const std::vector<std::string> &cases) {
 
 extern "C" void *afl_custom_init(void *afl) {
     // 初始化 SQLConverter，使用环境变量指定的 SQL 方言。
-    ensure_converter();
-    return nullptr;
+    return ensure_converter();
 }
 
 extern "C" size_t afl_custom_post_process(void *data, unsigned char *buf,

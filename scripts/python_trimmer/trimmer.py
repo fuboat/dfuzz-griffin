@@ -1,11 +1,12 @@
 import copy
+import json
 import random
 
 import sqlglot
 
 from abc import ABC, abstractmethod
 
-from sqlglot import Expression
+from sqlglot import Expression, exp
 
 
 class TrimmerInterface(ABC):
@@ -114,6 +115,77 @@ class SqlglotTrimmer(TrimmerInterface):
 trimmer = None
 
 
+class _ProjectionCanonicalizer:
+    """
+    Normalize only the identifiers that are expected to drift when the
+    single-select converter regenerates CTEs and aliases.
+
+    Function names, type names, literals, operators, and keywords are left
+    untouched on purpose. The trimmer wants to treat those as semantic signal,
+    not as cosmetic naming noise.
+    """
+
+    def __init__(self) -> None:
+        self.relation_names: dict[str, str] = {}
+        self.column_names: dict[str, str] = {}
+
+    @staticmethod
+    def _to_identifier(name: str) -> exp.Identifier:
+        return exp.to_identifier(name)
+
+    @staticmethod
+    def _normalized_name(name: str | None, mapping: dict[str, str], prefix: str) -> str | None:
+        if not name:
+            return None
+        if name not in mapping:
+            mapping[name] = f"{prefix}{len(mapping)}"
+        return mapping[name]
+
+    def _normalize_relation(self, name: str | None) -> str | None:
+        return self._normalized_name(name, self.relation_names, "rel")
+
+    def _normalize_column(self, name: str | None) -> str | None:
+        return self._normalized_name(name, self.column_names, "col")
+
+    def canonicalize(self, sql: str, dialect_name: str) -> str:
+        tree = sqlglot.parse_one(sql, read=dialect_name)
+
+        for node in tree.walk(bfs=False):
+            if isinstance(node, exp.TableAlias):
+                new_name = self._normalize_relation(node.name)
+                if new_name is not None:
+                    node.set("this", self._to_identifier(new_name))
+                continue
+
+            if isinstance(node, exp.Table):
+                if isinstance(node.this, exp.Identifier):
+                    new_name = self._normalize_relation(node.name)
+                    if new_name is not None:
+                        node.set("this", self._to_identifier(new_name))
+                continue
+
+            if isinstance(node, exp.Column):
+                if isinstance(node.args.get("table"), exp.Identifier):
+                    new_table = self._normalize_relation(node.table)
+                    if new_table is not None:
+                        node.set("table", self._to_identifier(new_table))
+
+                if isinstance(node.this, exp.Identifier):
+                    new_name = self._normalize_column(node.name)
+                    if new_name is not None:
+                        node.set("this", self._to_identifier(new_name))
+                continue
+
+            if isinstance(node, exp.Alias):
+                alias = node.args.get("alias")
+                if isinstance(alias, exp.Identifier):
+                    new_name = self._normalize_column(alias.name)
+                    if new_name is not None:
+                        node.set("alias", self._to_identifier(new_name))
+
+        return tree.sql(dialect=dialect_name)
+
+
 def init(case_str_to_trim: str, dialect_name: str) -> None:
     global trimmer
     trimmer = SqlglotTrimmer(case_str_to_trim, dialect_name)
@@ -134,6 +206,14 @@ def trim_succeed() -> None:
 
 def trim_fail() -> None:
     trimmer.trim_fail()
+
+
+def canonicalize_cases(case_list: list[str], dialect_name: str) -> str:
+    normalized = []
+    for case in case_list:
+        canonicalizer = _ProjectionCanonicalizer()
+        normalized.append(canonicalizer.canonicalize(case, dialect_name))
+    return json.dumps(normalized, ensure_ascii=False, separators=(",", ":"))
 
 
 if __name__ == "__main__":
