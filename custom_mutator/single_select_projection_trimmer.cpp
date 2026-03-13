@@ -1,5 +1,3 @@
-#include <boost/algorithm/string.hpp>
-
 #include <algorithm>
 #include <cassert>
 #include <cctype>
@@ -21,8 +19,6 @@
 #include "select_only/select_only_convert.hh"
 #include "uni_clientsProcessor.hh"
 #include "utils.hh"
-#include "utils_ini_v2.hh"
-#include "utils_odbc.hh"
 #include "utils_shmid.hh"
 
 #define ENV_TRIM_DSN_NAME "SQLSIM_TRIM_DSN_NAME"
@@ -30,10 +26,10 @@
 #define ENV_TRIM_AFL_SHM_SIZE "SQLSIM_TRIM_AFL_SHM_SIZE"
 #define ENV_TRIM_SKIP_INIT_FILE "SQLSIM_TRIM_SKIP_INIT_FILE"
 #define ENV_SINGLE_SELECT_DIALECT "SQLSIM_SINGLE_SELECT_DIALECT"
-#define ENV_DSN_ARGS "SQLSIM_DSN_ARGS"
 #define ENV_TRIM_DEBUG_LOG "SQLSIM_TRIM_DEBUG_LOG"
 #define ENV_TRIM_SKIP_COVERAGE_DEBUG "SQLSIM_TRIM_SKIP_COVERAGE_DEBUG"
 #define ENV_TRIM_DEBUG_SNAPSHOT_DIR "SQLSIM_TRIM_DEBUG_SNAPSHOT_DIR"
+#define ENV_DSN_NAME "SQLSIM_DSN_NAME"
 
 void trim_debug_log(const std::string &message) {
     const char *path = getenv(ENV_TRIM_DEBUG_LOG);
@@ -56,9 +52,9 @@ const useconds_t kConnectivityRetrySleepUs = 100000;
 
 enum class ProjectionCaseStatus {
     Success,
-    SqlError,
     ResetFailed,
     ClientCrash,
+    Timeout,
 };
 
 enum class CoverageTrimStatus {
@@ -102,30 +98,6 @@ const char *require_env(const char *name) {
         abort();
     }
     return value;
-}
-
-std::vector<std::string> split_env_args() {
-    std::vector<std::string> args;
-    const char *raw = getenv(ENV_DSN_ARGS);
-    if (raw == nullptr || *raw == '\0') {
-        return args;
-    }
-    boost::split(args, raw, boost::is_any_of(" "), boost::token_compress_on);
-    args.erase(std::remove_if(args.begin(), args.end(),
-                              [](const std::string &item) { return item.empty(); }),
-               args.end());
-    return args;
-}
-
-UtilsConfigMap::ConfigMap load_dsn_config(const std::string &dsn_name) {
-    auto ini_parser = UtilsIni_v2::IniParser(getfilecontent(ODBC_INI_PATH));
-    auto dsn_args = split_env_args();
-
-    for (int i = 1; i <= static_cast<int>(dsn_args.size()); ++i) {
-        ini_parser.replace_substr_in_values("$" + std::to_string(i), dsn_args[i - 1]);
-    }
-
-    return ini_parser.get_sub_map_by_prefix(dsn_name + ".");
 }
 
 void trim_trailing_whitespace(std::string &sql) {
@@ -262,115 +234,35 @@ void persist_trim_snapshot(const std::string &filename_new_queue,
 class ProjectedCaseSqlExecutor {
 public:
     explicit ProjectedCaseSqlExecutor(std::string dsn_name)
-        : m_config_map(load_dsn_config(dsn_name)) {}
+        : m_dsn_name(std::move(dsn_name)) {
+        setenv(ENV_DSN_NAME, m_dsn_name.c_str(), 1);
+        m_processor.m_run_case_mode = UniClientsProcessor::RunCaseMode::NoMetadata;
+    }
 
     ProjectionExecutionResult execute_case(const std::string &projected_case) {
-        if (!ensure_connection()) {
-            return {ProjectionCaseStatus::ResetFailed, "failed to initialize SQL executor"};
+        // Keep the mutator-side executor and the coverage runner on the same
+        // UniClientsProcessor path so they share reset/recovery semantics.
+        setenv(ENV_DSN_NAME, m_dsn_name.c_str(), 1);
+        auto status = m_processor.run_testcase(projected_case);
+        switch (status) {
+            case UniClientsProcessor::CaseStatus::SUCCESS:
+                return {ProjectionCaseStatus::Success, ""};
+            case UniClientsProcessor::CaseStatus::RESET_FAILED:
+                return {ProjectionCaseStatus::ResetFailed,
+                        "failed to reset database before executing projected case"};
+            case UniClientsProcessor::CaseStatus::CLIENT_CRASH:
+                return {ProjectionCaseStatus::ClientCrash,
+                        "projected case execution caused client crash"};
+            case UniClientsProcessor::CaseStatus::TIMEOUT:
+                return {ProjectionCaseStatus::Timeout,
+                        "projected case execution timed out"};
         }
-
-        try {
-            if (auto errmsg = reset_with_reconnect("before executing projected case"); errmsg) {
-                return {ProjectionCaseStatus::ResetFailed, *errmsg};
-            }
-
-            std::vector<std::string> stmts;
-            split_statements_smart(projected_case, stmts);
-
-            for (const auto &stmt : stmts) {
-                std::string errmsg;
-                std::vector<std::string> result;
-                m_shell.exe_with_result(stmt, errmsg, result, true);
-                if (!errmsg.empty()) {
-                    return {ProjectionCaseStatus::SqlError, errmsg};
-                }
-            }
-
-            if (auto errmsg = reset_with_reconnect("after executing projected case"); errmsg) {
-                return {ProjectionCaseStatus::ResetFailed, *errmsg};
-            }
-        } catch (const std::exception &e) {
-            m_connected = false;
-            return {ProjectionCaseStatus::ClientCrash, e.what()};
-        } catch (...) {
-            m_connected = false;
-            return {ProjectionCaseStatus::ClientCrash, "unknown exception while executing projected case"};
-        }
-
-        return {ProjectionCaseStatus::Success, ""};
+        return {ProjectionCaseStatus::ClientCrash, "unknown projected case status"};
     }
 
 private:
-    std::optional<std::string> reset_with_reconnect(const char *phase) {
-        if (m_shell.reset_db_with_success_check()) {
-            return std::nullopt;
-        }
-
-        auto first_error = diagnose_select_1_failure();
-        trim_debug_log(std::string("projected_sql_executor.reset_failed phase=") +
-                       phase + " first_error=" + first_error +
-                       " -> reconnect_once");
-
-        // The fuzzer-side driver may recreate the DBMS instance underneath us.
-        // Drop the stale ODBC client and build a fresh one before giving up.
-        m_connected = false;
-        m_shell = UtilsODBC::ShellManager();
-        if (!ensure_connection()) {
-            return std::string("failed to reset database ") + phase +
-                   "; first_error=" + first_error +
-                   "; reconnect_failed=failed to initialize SQL executor";
-        }
-
-        if (m_shell.reset_db_with_success_check()) {
-            return std::nullopt;
-        }
-
-        auto second_error = diagnose_select_1_failure();
-        return std::string("failed to reset database ") + phase +
-               "; first_error=" + first_error +
-               "; second_error=" + second_error;
-    }
-
-    std::string diagnose_select_1_failure() {
-        try {
-            std::string errmsg;
-            std::vector<std::string> result;
-            m_shell.exe_with_result("SELECT 1", errmsg, result, true);
-            if (!errmsg.empty()) {
-                return "SELECT 1 errmsg=" + errmsg;
-            }
-            return "SELECT 1 unexpectedly succeeded during diagnosis";
-        } catch (const std::exception &e) {
-            return std::string("diagnostic SELECT 1 exception=") + e.what();
-        } catch (...) {
-            return "diagnostic SELECT 1 exception=unknown";
-        }
-    }
-
-    bool ensure_connection() {
-        if (m_connected) {
-            return true;
-        }
-
-        try {
-            UtilsODBC::init_shell_manager(m_config_map, m_shell, false);
-            m_connected = true;
-            return true;
-        } catch (const std::exception &e) {
-            fprintf(stderr, "[single_select_projection_trimmer] failed to initialize shell manager: %s\n",
-                    e.what());
-            m_connected = false;
-            return false;
-        } catch (...) {
-            fprintf(stderr, "[single_select_projection_trimmer] failed to initialize shell manager: unknown exception\n");
-            m_connected = false;
-            return false;
-        }
-    }
-
-    UtilsConfigMap::ConfigMap m_config_map;
-    UtilsODBC::ShellManager m_shell;
-    bool m_connected = false;
+    std::string m_dsn_name;
+    UniClientsProcessor m_processor;
 };
 
 class CoverageRunner {
