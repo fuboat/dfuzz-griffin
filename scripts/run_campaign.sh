@@ -496,7 +496,15 @@ declare -a resolved_mutator_paths=()
 declare -a resolved_mutator_labels=()
 official_squirrel_db=""
 official_squirrel_mutator_dir=""
+single_select_dialect_value=""
 uses_single_select_projection_trimmer=0
+uses_single_select_mode=0
+declare -A seen_env_values=()
+for assignment in "${extra_env_assignments[@]}"; do
+    env_key="${assignment%%=*}"
+    env_value="${assignment#*=}"
+    seen_env_values[$env_key]="$env_value"
+done
 for mutator_spec in "${mutator_specs[@]}"; do
     resolve_mutator "$mutator_spec"
     resolved_mutator_paths+=("$RESOLVED_MUTATOR_PATH")
@@ -510,6 +518,10 @@ for mutator_spec in "${mutator_specs[@]}"; do
     if [[ "$(basename -- "$RESOLVED_MUTATOR_PATH")" == "libsingle_select_projection_trimmer.so" ]]; then
         uses_single_select_projection_trimmer=1
     fi
+    if [[ "$(basename -- "$RESOLVED_MUTATOR_PATH")" == "libsingle_select_projection_trimmer.so" ||
+          "$(basename -- "$RESOLVED_MUTATOR_PATH")" == "libsingle_select_converter.so" ]]; then
+        uses_single_select_mode=1
+    fi
 
     if detect_official_squirrel_db "$RESOLVED_MUTATOR_PATH"; then
         if [[ -n "$official_squirrel_db" && "$official_squirrel_db" != "$OFFICIAL_SQUIRREL_DB" ]]; then
@@ -519,6 +531,16 @@ for mutator_spec in "${mutator_specs[@]}"; do
         official_squirrel_mutator_dir="$OFFICIAL_SQUIRREL_MUTATOR_DIR"
     fi
 done
+
+if [[ $uses_single_select_mode -eq 1 ]]; then
+    if [[ -z "${seen_env_keys[SQLSIM_SINGLE_SELECT_DIALECT]+x}" ]]; then
+        fail "single-select mode requires -e SQLSIM_SINGLE_SELECT_DIALECT=<mysql|postgresql|standard>"
+    fi
+    single_select_dialect_value="${seen_env_values[SQLSIM_SINGLE_SELECT_DIALECT]}"
+    if [[ -z "$single_select_dialect_value" ]]; then
+        fail "SQLSIM_SINGLE_SELECT_DIALECT must not be empty when single-select mode is enabled."
+    fi
+fi
 
 command -v docker >/dev/null 2>&1 || fail "docker command not found in PATH."
 docker info >/dev/null 2>&1 || fail "Cannot connect to the Docker daemon."
@@ -542,7 +564,10 @@ mutator_library=$(join_by ';' "${resolved_mutator_paths[@]}")
 
 docker_env_tokens=(-e "AFL_CUSTOM_MUTATOR_LIBRARY=$mutator_library" -e "SQLSIM_FUZZ_DSN_TARGET=$dsn_target")
 if [[ $uses_single_select_projection_trimmer -eq 1 ]]; then
-    trim_dialect=$(resolve_single_select_dialect_for_dbms "$dbms")
+    trim_dialect="$single_select_dialect_value"
+    if [[ -z "$trim_dialect" ]]; then
+        trim_dialect=$(resolve_single_select_dialect_for_dbms "$dbms")
+    fi
     if [[ -z "${seen_env_keys[SQLSIM_TRIM_DSN_NAME]+x}" ]]; then
         auto_env_assignments+=("SQLSIM_TRIM_DSN_NAME=$dsn_target")
     fi
@@ -552,8 +577,14 @@ if [[ $uses_single_select_projection_trimmer -eq 1 ]]; then
     if [[ -z "${seen_env_keys[SQLSIM_TRIM_SKIP_INIT_FILE]+x}" ]]; then
         auto_env_assignments+=("SQLSIM_TRIM_SKIP_INIT_FILE=1")
     fi
-    if [[ -z "${seen_env_keys[SQLSIM_SINGLE_SELECT_DIALECT]+x}" ]]; then
-        auto_env_assignments+=("SQLSIM_SINGLE_SELECT_DIALECT=$trim_dialect")
+    if [[ -z "${seen_env_keys[SQLSIM_SQLGLOT_DIALECT]+x}" ]]; then
+        auto_env_assignments+=("SQLSIM_SQLGLOT_DIALECT=$trim_dialect")
+    fi
+    if [[ -z "${seen_env_keys[SQLSIM_PY_SCRIPT_PATH]+x}" ]]; then
+        auto_env_assignments+=("SQLSIM_PY_SCRIPT_PATH=/workspace/scripts/python_trimmer/trimmer.py")
+    fi
+    if [[ -z "${seen_env_keys[SQLSIM_PY_MODULE_NAME]+x}" ]]; then
+        auto_env_assignments+=("SQLSIM_PY_MODULE_NAME=trimmer")
     fi
 fi
 for assignment in "${auto_env_assignments[@]}"; do
