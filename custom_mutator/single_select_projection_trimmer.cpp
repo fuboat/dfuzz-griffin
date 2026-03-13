@@ -212,7 +212,7 @@ void persist_trim_snapshot(const std::string &filename_new_queue,
                            const char *filename_orig_queue,
                            bool is_init_file,
                            const TrimResult &trim_result,
-                           bool wrote_zero_byte_sentinel) {
+                           bool trimmed_to_empty) {
     const char *dir = getenv(ENV_TRIM_DEBUG_SNAPSHOT_DIR);
     if (dir == nullptr || *dir == '\0') {
         return;
@@ -240,13 +240,13 @@ void persist_trim_snapshot(const std::string &filename_new_queue,
         meta << "trimmed_projected_case_count=" << trim_result.trimmed_projected_case_count << "\n";
         meta << "coverage_trim_status="
              << coverage_trim_status_to_string(trim_result.coverage_trim_status) << "\n";
-        meta << "wrote_zero_byte_sentinel=" << (wrote_zero_byte_sentinel ? 1 : 0) << "\n";
+        meta << "trimmed_to_empty=" << (trimmed_to_empty ? 1 : 0) << "\n";
 
         trim_debug_log("snapshot.saved key=" + key +
                        " before_size=" + std::to_string(trim_result.original_testcase.size()) +
                        " sanitized_size=" + std::to_string(trim_result.sanitized_testcase.size()) +
                        " after_size=" + std::to_string(trim_result.trimmed_testcase.size()) +
-                       " sentinel=" + std::to_string(wrote_zero_byte_sentinel ? 1 : 0));
+                       " trimmed_to_empty=" + std::to_string(trimmed_to_empty ? 1 : 0));
     } catch (const std::exception &e) {
         fprintf(stderr,
                 "[single_select_projection_trimmer] failed to write trim snapshot for %s: %s\n",
@@ -752,12 +752,15 @@ extern "C" uint8_t afl_custom_queue_new_entry(SingleSelectProjectionTrimmer *dat
     std::string testcase = getfilecontent(filename);
     auto trim_result = data->trim(testcase, filename);
     std::string content_to_write = trim_result.trimmed_testcase;
-    bool wrote_zero_byte_sentinel = false;
-
-    if (content_to_write.empty()) {
-        content_to_write = std::string(1, 0);
-        wrote_zero_byte_sentinel = true;
-        trim_debug_log("queue_new_entry.empty_trimmed_testcase -> write_zero_byte_sentinel file=" + filename);
+    bool trimmed_to_empty = content_to_write.empty();
+    if (trimmed_to_empty) {
+        trim_debug_log("queue_new_entry.empty_trimmed_testcase -> keep_original file=" + filename);
+        persist_trim_snapshot(filename,
+                              reinterpret_cast<const char *>(filename_orig_queue),
+                              is_init_file,
+                              trim_result,
+                              true);
+        return 0;
     }
 
     bool changed = content_to_write != testcase;
@@ -766,7 +769,7 @@ extern "C" uint8_t afl_custom_queue_new_entry(SingleSelectProjectionTrimmer *dat
                               reinterpret_cast<const char *>(filename_orig_queue),
                               is_init_file,
                               trim_result,
-                              wrote_zero_byte_sentinel);
+                              false);
         unlink(filename.c_str());
         std::ofstream(filename, std::ios::binary) << content_to_write;
     }
