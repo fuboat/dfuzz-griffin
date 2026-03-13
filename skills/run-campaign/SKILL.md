@@ -53,6 +53,7 @@ bash scripts/run_campaign.sh \
   --mutator single-select \
   --mutator single-select-projection-trimmer \
   --dsn-target dsnForFuzzerSelectOnly \
+  -e SQLSIM_SINGLE_SELECT_DIALECT=mysql \
   -e SQUIRREL_DISABLE_MERGE=1 \
   -v /tmp/sql-artifacts:/workspace/tmp/sql-artifacts:ro \
   --yes
@@ -65,10 +66,11 @@ bash scripts/run_campaign.sh \
 - Built-in mutator aliases include `griffin`, `single-select`, `sqlsim-trimmer`, `single-select-projection-trimmer`, `wait-for-shmid`, `print-shmid`, `official-squirrel-mysql`, `official-squirrel-sqlite`, `official-squirrel-postgres`, `squirrel-mysql`, `squirrel-sqlite`, and `squirrel-postgres`.
 - `-e/--env` cannot override `AFL_CUSTOM_MUTATOR_LIBRARY` or `SQLSIM_FUZZ_DSN_TARGET`; the script manages those.
 - `-v/--volume` only accepts read-only mounts in `HOST_PATH:CONTAINER_PATH:ro` format, and the host path must exist and be readable.
+- If mutator chain includes `single-select` or `single-select-projection-trimmer`, you must pass `-e SQLSIM_SINGLE_SELECT_DIALECT=<mysql|postgresql|standard>`. The script exits with an error if missing.
 - When mutator chain includes `single-select-projection-trimmer`, the script auto-injects defaults unless explicitly set via `-e/--env`:
 - `SQLSIM_TRIM_DSN_NAME=<--dsn-target>`
 - `SQLSIM_TRIM_AFL_SHM_SIZE=8388608`
 - `SQLSIM_TRIM_SKIP_INIT_FILE=1`
-- `SQLSIM_SINGLE_SELECT_DIALECT` inferred from `--dbms` (`mysql` family => `mysql`, `postgres` => `postgresql`, others => `standard`).
+- `SQLSIM_SQLGLOT_DIALECT` defaults to the value of `SQLSIM_SINGLE_SELECT_DIALECT` unless explicitly set.
 - Custom mutators must be absolute container paths ending in `.so`.
 - Use this skill for campaign orchestration. Use specialized skills for mutator output inspection or single-select execution validation.
