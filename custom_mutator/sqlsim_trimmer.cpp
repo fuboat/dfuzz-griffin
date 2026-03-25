@@ -8,12 +8,12 @@
 #include "utils_trim/trimmer_braket_replace.hh"
 #include "utils_trim/trimmer_ensembler.hh"
 #include "utils_trim/trimmer_python.hh"
+#include "utils_shmid.hh"
 
 #include <cassert>
 
 #define SQLSIM_TRIM_DSN_NAME getenv("SQLSIM_TRIM_DSN_NAME")
 #define SQLSIM_TRIM_AFL_SHM_ID getenv("SQLSIM_TRIM_AFL_SHM_ID")
-#define SQLSIM_TRIM_AFL_SHM_SIZE getenv("SQLSIM_TRIM_AFL_SHM_SIZE")
 
 #define SQLSIM_TRIM_SKIP_INIT_FILE getenv("SQLSIM_TRIM_SKIP_INIT_FILE")
 
@@ -23,7 +23,6 @@
 
 auto env_SQLSIM_TRIM_DSN_NAME = SQLSIM_TRIM_DSN_NAME;
 auto env_SQLSIM_TRIM_AFL_SHM_ID = SQLSIM_TRIM_AFL_SHM_ID;
-auto env_SQLSIM_TRIM_AFL_SHM_SIZE = SQLSIM_TRIM_AFL_SHM_SIZE;
 
 auto env_SQLSIM_TRIM_SKIP_INIT_FILE = SQLSIM_TRIM_SKIP_INIT_FILE;
 
@@ -47,14 +46,13 @@ struct SqlsimTrimmer {
     std::string dsn_name;
 
     SqlsimTrimmer() {
-        assert(env_SQLSIM_TRIM_AFL_SHM_SIZE != nullptr);
         assert(env_SQLSIM_TRIM_DSN_NAME != nullptr);
 
         assert(env_SQLSIM_SQLGLOT_DIALECT != nullptr);
         assert(env_SQLSIM_PY_SCRIPT_PATH != nullptr);
         assert(env_SQLSIM_PY_MODULE_NAME != nullptr);
 
-        map_size = atoi(env_SQLSIM_TRIM_AFL_SHM_SIZE);
+        map_size = 0;
         dsn_name = env_SQLSIM_TRIM_DSN_NAME;
 
         auto dialect = env_SQLSIM_SQLGLOT_DIALECT;
@@ -81,6 +79,7 @@ struct SqlsimTrimmer {
         int shmid = detect_shmid();
 
         if (!afl_trimmer) {
+            map_size = static_cast<int>(UtilsShmid::get_size_by_shmid(shmid));
             afl_trimmer = std::make_shared<AFLppTrimmerOneOne>(tr_ensemble.get(), dsn_name, shmid, map_size);
         }
         return afl_trimmer->trim_next_one(testcase, filename);

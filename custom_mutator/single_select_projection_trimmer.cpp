@@ -23,7 +23,6 @@
 
 #define ENV_TRIM_DSN_NAME "SQLSIM_TRIM_DSN_NAME"
 #define ENV_TRIM_AFL_SHM_ID "SQLSIM_TRIM_AFL_SHM_ID"
-#define ENV_TRIM_AFL_SHM_SIZE "SQLSIM_TRIM_AFL_SHM_SIZE"
 #define ENV_TRIM_SKIP_INIT_FILE "SQLSIM_TRIM_SKIP_INIT_FILE"
 #define ENV_SINGLE_SELECT_DIALECT "SQLSIM_SINGLE_SELECT_DIALECT"
 #define ENV_TRIM_DEBUG_LOG "SQLSIM_TRIM_DEBUG_LOG"
@@ -127,7 +126,7 @@ std::string normalize_input_for_converter(const std::string &raw) {
 }
 
 std::string serialize_cases_for_afl(const std::vector<std::string> &cases) {
-    std::string serialized;
+  std::string serialized;
 
     auto append_case = [&serialized](std::string piece) {
         trim_trailing_whitespace(piece);
@@ -142,15 +141,11 @@ std::string serialize_cases_for_afl(const std::vector<std::string> &cases) {
         serialized.push_back('\n');
     };
 
-    for (const auto &sql_case : cases) {
-        append_case(sql_case);
-    }
+  for (const auto &sql_case : cases) {
+    append_case(sql_case);
+  }
 
-    if (serialized.empty()) {
-        append_case("SELECT 1");
-    }
-
-    return serialized;
+  return serialized;
 }
 
 std::string make_snapshot_key(const std::string &filename) {
@@ -341,9 +336,13 @@ class SingleSelectProjectionTrimmer {
 public:
     SingleSelectProjectionTrimmer()
         : m_dsn_name(require_env(ENV_TRIM_DSN_NAME)),
-          m_map_size(atoi(require_env(ENV_TRIM_AFL_SHM_SIZE))),
+          m_map_size(0),
           m_converter(getenv(ENV_SINGLE_SELECT_DIALECT) ? getenv(ENV_SINGLE_SELECT_DIALECT) : "standard"),
-          m_executor(m_dsn_name) {}
+          m_executor(m_dsn_name) {
+        if (getenv("SQLSIM_TRIM_AFL_SHM_SIZE") != nullptr) {
+            trim_debug_log("trim.warning SQLSIM_TRIM_AFL_SHM_SIZE is deprecated and ignored");
+        }
+    }
 
     TrimResult trim(const std::string &testcase, const std::string &filename) {
         clear_caches();
@@ -516,6 +515,9 @@ private:
             return nullptr;
         }
 
+        m_map_size = static_cast<int>(UtilsShmid::get_size_by_shmid(*shmid));
+        trim_debug_log("trim.coverage_runner shmid=" + std::to_string(*shmid) +
+                       " actual_map_size=" + std::to_string(m_map_size));
         m_coverage_runner = std::make_unique<CoverageRunner>(m_dsn_name, *shmid, m_map_size);
         return m_coverage_runner.get();
     }

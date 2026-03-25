@@ -571,9 +571,6 @@ if [[ $uses_single_select_projection_trimmer -eq 1 ]]; then
     if [[ -z "${seen_env_keys[SQLSIM_TRIM_DSN_NAME]+x}" ]]; then
         auto_env_assignments+=("SQLSIM_TRIM_DSN_NAME=$dsn_target")
     fi
-    if [[ -z "${seen_env_keys[SQLSIM_TRIM_AFL_SHM_SIZE]+x}" ]]; then
-        auto_env_assignments+=("SQLSIM_TRIM_AFL_SHM_SIZE=8388608")
-    fi
     if [[ -z "${seen_env_keys[SQLSIM_TRIM_SKIP_INIT_FILE]+x}" ]]; then
         auto_env_assignments+=("SQLSIM_TRIM_SKIP_INIT_FILE=1")
     fi

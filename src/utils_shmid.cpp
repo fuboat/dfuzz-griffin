@@ -19,6 +19,15 @@ void *get_ptr_by_shmid(int shmid) {
     return shmat(shmid, NULL, 0);
 }
 
+size_t get_size_by_shmid(int shmid) {
+    struct shmid_ds ds;
+    if (shmctl(shmid, IPC_STAT, &ds) < 0) {
+        throw std::runtime_error(std::string(__FILE__) + ":" + std::to_string(__LINE__) +
+                                 " shmctl IPC_STAT failed.");
+    }
+    return ds.shm_segsz;
+}
+
 int close_shm_by_id(int shmid) {
     return shmctl(shmid, IPC_RMID, NULL);
 }
