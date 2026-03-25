@@ -124,6 +124,14 @@ struct TableState {
 };
 
 /**
+ * @brief Represents one table column known to the converter
+ */
+struct TableColumn {
+  string name;
+  optional<string> type;
+};
+
+/**
  * @brief Represents a Common Table Expression
  */
 struct CTE {
@@ -143,6 +151,8 @@ private:
   vector<string> targetRoots;          ///< Root CTE for each emitted testcase
   int queryIndex;                      ///< Counter for query numbering
   string lastSelectCTE;                ///< Name of last SELECT CTE generated
+  bool has_error = false;              ///< Fatal conversion error flag
+  string error_message;                ///< First fatal conversion error
 
   vector<string> inferDependencies(const string &sql) const;
 
@@ -222,6 +232,22 @@ public:
   bool hasCTE(const string &cteName) const;
 
   /**
+   * @brief Records a fatal conversion error. First error wins.
+   * @param message Error message
+   */
+  void setError(const string &message);
+
+  /**
+   * @brief Returns whether conversion has failed fatally
+   */
+  bool hasError() const;
+
+  /**
+   * @brief Returns the first fatal conversion error message
+   */
+  const string &getErrorMessage() const;
+
+  /**
    * @brief Returns the ordered dependency slice needed for a target root
    * @param rootCte Root CTE name
    * @return Ordered list of CTE pointers required to build the testcase
@@ -267,8 +293,13 @@ protected:
   CTEManager &cteManager;
   SQLRewriter &rewriter;
   const string &dialect;
-  map<string, vector<string>>
+  map<string, vector<TableColumn>>
       &schemaCols; ///< Column definitions for each table
+
+  bool reject(const string &message) {
+    cteManager.setError(message);
+    return true;
+  }
 
 public:
   /**
@@ -280,7 +311,7 @@ public:
    */
   StatementHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                    const string &sqlDialect,
-                   map<string, vector<string>> &schemas);
+                   map<string, vector<TableColumn>> &schemas);
 
   /**
    * @brief Virtual destructor
@@ -318,7 +349,7 @@ public:
    */
   CreateTableHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                      const string &sqlDialect,
-                     map<string, vector<string>> &schemas);
+                     map<string, vector<TableColumn>> &schemas);
 
   /**
    * @brief Handles CREATE TABLE statements
@@ -345,7 +376,7 @@ public:
    * @brief Constructor
    */
   InsertHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
-                const string &sqlDialect, map<string, vector<string>> &schemas);
+                const string &sqlDialect, map<string, vector<TableColumn>> &schemas);
 
   /**
    * @brief Handles various forms of INSERT statements
@@ -410,7 +441,7 @@ public:
    * @brief Constructor
    */
   DeleteHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
-                const string &sqlDialect, map<string, vector<string>> &schemas);
+                const string &sqlDialect, map<string, vector<TableColumn>> &schemas);
 
   /**
    * @brief Handles DELETE FROM table WHERE predicate statements
@@ -436,7 +467,7 @@ public:
    * @brief Constructor
    */
   UpdateHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
-                const string &sqlDialect, map<string, vector<string>> &schemas);
+                const string &sqlDialect, map<string, vector<TableColumn>> &schemas);
 
   /**
    * @brief Handles UPDATE statements with optional WHERE clause and table alias
@@ -471,7 +502,7 @@ public:
    */
   CreateTableAsSelectHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                              const string &sqlDialect,
-                             map<string, vector<string>> &schemas);
+                             map<string, vector<TableColumn>> &schemas);
 
   /**
    * @brief Handles CREATE [TEMPORARY] TABLE [IF NOT EXISTS] AS SELECT
@@ -495,7 +526,7 @@ public:
    */
   DropTableHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                    const string &sqlDialect,
-                   map<string, vector<string>> &schemas);
+                   map<string, vector<TableColumn>> &schemas);
 
   /**
    * @brief Handles DROP TABLE [IF EXISTS] statements
@@ -518,7 +549,7 @@ public:
    */
   CreateViewHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                     const string &sqlDialect,
-                    map<string, vector<string>> &schemas);
+                    map<string, vector<TableColumn>> &schemas);
 
   /**
    * @brief Handles CREATE [OR REPLACE] [TEMPORARY] VIEW statements
@@ -541,7 +572,7 @@ public:
    * @brief Constructor
    */
   SelectHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
-                const string &sqlDialect, map<string, vector<string>> &schemas);
+                const string &sqlDialect, map<string, vector<TableColumn>> &schemas);
 
   /**
    * @brief Handles WITH and SELECT statements
@@ -571,7 +602,7 @@ public:
    */
   IgnoreDDLHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                    const string &sqlDialect,
-                   map<string, vector<string>> &schemas);
+                   map<string, vector<TableColumn>> &schemas);
 
   /**
    * @brief Handles DDL statements that should be ignored (CREATE INDEX, ALTER
@@ -626,7 +657,7 @@ private:
    */
   void initializeHandlers(vector<unique_ptr<StatementHandler>> &handlers,
                           CTEManager &cteManager, SQLRewriter &rewriter,
-                          map<string, vector<string>> &schemaCols);
+                          map<string, vector<TableColumn>> &schemaCols);
 
   /**
    * @brief Generates a single testcase from a target root

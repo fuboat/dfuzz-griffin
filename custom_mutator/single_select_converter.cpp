@@ -51,7 +51,7 @@ void trimTrailingWhitespace(std::string &sql) {
 }
 
 std::string serializeCasesForAFL(const std::vector<std::string> &cases) {
-    std::string serialized;
+  std::string serialized;
 
     auto append_case = [&serialized](std::string piece) {
         trimTrailingWhitespace(piece);
@@ -66,15 +66,11 @@ std::string serializeCasesForAFL(const std::vector<std::string> &cases) {
         serialized.push_back('\n');
     };
 
-    for (const auto &sql_case : cases) {
-        append_case(sql_case);
-    }
+  for (const auto &sql_case : cases) {
+    append_case(sql_case);
+  }
 
-    if (serialized.empty()) {
-        append_case("SELECT 1");
-    }
-
-    return serialized;
+  return serialized;
 }
 
 } // namespace
@@ -96,6 +92,13 @@ extern "C" size_t afl_custom_post_process(void *data, unsigned char *buf,
         std::vector<std::string> converted_cases =
             converter->processSQLSequenceToCases(input_sql);
         std::string converted_sql = serializeCasesForAFL(converted_cases);
+
+        if (converted_sql.empty()) {
+            fprintf(stderr,
+                    "[single_select_converter] no projected cases remained after skipping fatal statements; keeping original input\n");
+            *out_buf = buf;
+            return buf_size;
+        }
         
         // 分配新的缓冲区来存储转换后的 SQL
         size_t new_size = converted_sql.length();

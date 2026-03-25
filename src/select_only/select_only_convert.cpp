@@ -181,6 +181,21 @@ bool isConstraintStarter(const string &token) {
   return starters.count(normalized) > 0;
 }
 
+vector<string> getColumnNames(const vector<TableColumn> &columns) {
+  vector<string> names;
+  names.reserve(columns.size());
+  for (const auto &column : columns) {
+    names.push_back(column.name);
+  }
+  return names;
+}
+
+bool containsColumnName(const vector<TableColumn> &columns, const string &name) {
+  return any_of(columns.begin(), columns.end(), [&](const TableColumn &column) {
+    return column.name == name;
+  });
+}
+
 vector<string> splitTuplesTopLevel(const string &values) {
   // INSERT ... VALUES payloads can contain nested function calls such as
   // GeometryCollection(...), so regexes that stop at the first ')' truncate
@@ -691,6 +706,8 @@ void CTEManager::reset() {
   targetRoots.clear();
   queryIndex = 0;
   lastSelectCTE.clear();
+  has_error = false;
+  error_message.clear();
 }
 
 vector<string> CTEManager::inferDependencies(const string &sql) const {
@@ -726,6 +743,18 @@ void CTEManager::addCTE(const CTE &cte) {
   cteIndexByName[enriched.name] = ctes.size();
   ctes.push_back(std::move(enriched));
 }
+
+void CTEManager::setError(const string &message) {
+  if (has_error) {
+    return;
+  }
+  has_error = true;
+  error_message = message;
+}
+
+bool CTEManager::hasError() const { return has_error; }
+
+const string &CTEManager::getErrorMessage() const { return error_message; }
 
 string CTEManager::emitSelectCTE(const string &sqlBody) {
   string body = sqlBody;
@@ -815,8 +844,11 @@ string SQLRewriter::rewriteFromJoinToSnapshot(string sql) {
     out.append(sql, last_end, match_start - last_end);
     
     string snapshot = cteManager.getLatestCTE(string(tableName));
-    if (snapshot.empty())
-      snapshot = string(tableName);
+    if (snapshot.empty()) {
+      cteManager.setError("SELECT references table before CREATE: " +
+                          string(tableName));
+      return sql;
+    }
     out += string(keyword) + " " + snapshot;
     
     last_end = sql.length() - input.length();
@@ -897,14 +929,14 @@ string SQLRewriter::fixDuplicateColumnNames(const string &selectBody) {
 // StatementHandler implementation
 StatementHandler::StatementHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                                    const string &sqlDialect,
-                                   map<string, vector<string>> &schemas)
+                                   map<string, vector<TableColumn>> &schemas)
     : cteManager(manager), rewriter(sqlRewriter), dialect(sqlDialect),
       schemaCols(schemas) {}
 
 // CreateTableHandler implementation
 CreateTableHandler::CreateTableHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                                        const string &sqlDialect,
-                                       map<string, vector<string>> &schemas)
+                                       map<string, vector<TableColumn>> &schemas)
     : StatementHandler(manager, sqlRewriter, sqlDialect, schemas) {}
 
 bool CreateTableHandler::parseColumnDefinition(const string &def, string &name, string &type) {
@@ -939,9 +971,6 @@ bool CreateTableHandler::parseColumnDefinition(const string &def, string &name, 
   while (pos < trimmed.size() &&
          isspace(static_cast<unsigned char>(trimmed[pos]))) {
     ++pos;
-  }
-  if (pos >= trimmed.size()) {
-    return false;
   }
 
   vector<string> type_parts;
@@ -1001,10 +1030,6 @@ bool CreateTableHandler::parseColumnDefinition(const string &def, string &name, 
     type_parts.push_back(token);
   }
 
-  if (type_parts.empty()) {
-    return false;
-  }
-
   type.clear();
   for (size_t i = 0; i < type_parts.size(); ++i) {
     if (i > 0) {
@@ -1031,7 +1056,8 @@ bool CreateTableHandler::handle(const string &statement) {
   const string columnDefs = statement.substr(openPos + 1, closePos - openPos - 1);
 
   vector<string> defs = StringUtils::splitCommaTopLevel(columnDefs);
-  vector<string> castItems, colNames, likeTables;
+  vector<string> selectItems, likeTables;
+  vector<TableColumn> columns;
 
   // Parse each column definition
   for (auto &def : defs) {
@@ -1042,11 +1068,11 @@ bool CreateTableHandler::handle(const string &statement) {
       likeTables.push_back(likeTable);
       auto schemaIt = schemaCols.find(likeTable);
       if (schemaIt != schemaCols.end()) {
-        colNames.insert(colNames.end(), schemaIt->second.begin(),
-                        schemaIt->second.end());
+        columns.insert(columns.end(), schemaIt->second.begin(),
+                       schemaIt->second.end());
       } else {
-        cerr << "[warn] LIKE references unknown table schema " << likeTable
-             << "\n";
+        return reject("CREATE TABLE ... LIKE references unknown table schema " +
+                      likeTable);
       }
       continue;
     }
@@ -1055,13 +1081,15 @@ bool CreateTableHandler::handle(const string &statement) {
     
     // Improved column parsing that separates name, type, and constraints
     if (parseColumnDefinition(def, name, type)) {
-      colNames.push_back(name);
+      columns.push_back({name, type.empty() ? nullopt : optional<string>(type)});
       
       // Snapshot rows need a typed empty expression for each column. Most types
       // can use CAST(NULL AS ...), but a few dialect-specific families such as
       // MySQL GEOMETRY need a dedicated constructor expression instead.
       string nullExpr;
-      if (dialect == "mysql") {
+      if (type.empty()) {
+        nullExpr = "NULL";
+      } else if (dialect == "mysql") {
         nullExpr = TypeMapper::buildNullExpressionForMySQL(type);
       } else if (dialect == "postgresql") {
         nullExpr = "CAST(NULL AS " + TypeMapper::mapTypeForPostgreSQL(type) + ")";
@@ -1069,16 +1097,15 @@ bool CreateTableHandler::handle(const string &statement) {
         nullExpr = "CAST(NULL AS " + type + ")";
       }
 
-      castItems.push_back(nullExpr + " " + name);
+      selectItems.push_back(nullExpr + " AS " + name);
     }
   }
 
   // Store column schema for this table
-  schemaCols[tableName] = colNames;
+  schemaCols[tableName] = columns;
 
   // Create empty table CTE
   string cteName = cteManager.bumpVersion(tableName);
-  vector<string> selectItems;
   string fromClause;
 
   for (size_t i = 0; i < likeTables.size(); ++i) {
@@ -1094,9 +1121,6 @@ bool CreateTableHandler::handle(const string &statement) {
     fromClause += latest + " " + alias;
     selectItems.push_back(alias + ".*");
   }
-
-  selectItems.insert(selectItems.end(), castItems.begin(), castItems.end());
-
   string body = cteName + " AS (SELECT ";
   if (selectItems.empty()) {
     body += "1";
@@ -1120,7 +1144,7 @@ bool CreateTableHandler::handle(const string &statement) {
 
 // InsertHandler implementation
 InsertHandler::InsertHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
-                            const string &sqlDialect, map<string, vector<string>> &schemas)
+                            const string &sqlDialect, map<string, vector<TableColumn>> &schemas)
     : StatementHandler(manager, sqlRewriter, sqlDialect, schemas) {}
 
 bool InsertHandler::handle(const string &statement) {
@@ -1151,9 +1175,7 @@ bool InsertHandler::handleInsertWithColumns(const string &statement) {
 
   string prev = cteManager.getLatestCTE(tableName);
   if (prev.empty()) {
-    cerr << "[warn] INSERT before CREATE on table " << tableName << "\n";
-    prev = cteManager.bumpVersion(tableName);
-    cteManager.addCTE({prev, prev + " AS (SELECT 1 WHERE 1=0)"});
+    return reject("INSERT before CREATE on table " + tableName);
   }
 
   // Parse specified column names
@@ -1162,7 +1184,22 @@ bool InsertHandler::handleInsertWithColumns(const string &statement) {
     col = StringUtils::trim(col);
 
   // Get complete column definition for table
-  vector<string> allCols = schemaCols[tableName];
+  const vector<TableColumn> &allCols = schemaCols[tableName];
+  unordered_set<string> seenCols;
+  for (const auto &col : specifiedCols) {
+    if (col.empty()) {
+      return reject("INSERT column list contains an empty column reference on table " +
+                    tableName);
+    }
+    if (!seenCols.insert(col).second) {
+      return reject("INSERT column list contains duplicate column " + col +
+                    " on table " + tableName);
+    }
+    if (!containsColumnName(allCols, col)) {
+      return reject("INSERT references unknown column " + col + " on table " +
+                    tableName);
+    }
+  }
 
   // Parse VALUES tuples
   vector<string> rawTuples = splitTuplesTopLevel(values);
@@ -1172,6 +1209,10 @@ bool InsertHandler::handleInsertWithColumns(const string &statement) {
     vector<string> vals = StringUtils::splitCommaTopLevel(tuple);
     for (auto &val : vals)
       val = StringUtils::trim(val);
+    if (vals.size() != specifiedCols.size()) {
+      return reject("INSERT value count does not match column count on table " +
+                    tableName);
+    }
 
     // Build complete SELECT, filling missing columns with NULL
     string fullSelect;
@@ -1180,8 +1221,8 @@ bool InsertHandler::handleInsertWithColumns(const string &statement) {
       fullSelect = tuple;
     } else {
       vector<string> fullValues;
-      for (const string &col : allCols) {
-        auto it = find(specifiedCols.begin(), specifiedCols.end(), col);
+      for (const auto &col : allCols) {
+        auto it = find(specifiedCols.begin(), specifiedCols.end(), col.name);
         if (it != specifiedCols.end()) {
           // Found corresponding column, get its value
           int idx = it - specifiedCols.begin();
@@ -1224,9 +1265,7 @@ bool InsertHandler::handleInsertValues(const string &statement) {
 
   string prev = cteManager.getLatestCTE(tableName);
   if (prev.empty()) {
-    cerr << "[warn] INSERT before CREATE on table " << tableName << "\n";
-    prev = cteManager.bumpVersion(tableName);
-    cteManager.addCTE({prev, prev + " AS (SELECT 1 WHERE 1=0)"});
+    return reject("INSERT before CREATE on table " + tableName);
   }
 
   // Parse VALUES tuples
@@ -1251,13 +1290,11 @@ bool InsertHandler::handleInsertDefault(const string &statement) {
 
   string prev = cteManager.getLatestCTE(tableName);
   if (prev.empty()) {
-    cerr << "[warn] INSERT before CREATE on table " << tableName << "\n";
-    prev = cteManager.bumpVersion(tableName);
-    cteManager.addCTE({prev, prev + " AS (SELECT 1 WHERE 1=0)"});
+    return reject("INSERT before CREATE on table " + tableName);
   }
 
   // Insert row with default values (NULL)
-  vector<string> allCols = schemaCols[tableName];
+  const vector<TableColumn> &allCols = schemaCols[tableName];
   string nullValues;
   if (allCols.empty()) {
     nullValues = "NULL";
@@ -1297,9 +1334,7 @@ bool InsertHandler::handleInsertSelectWithColumns(const string &tableName,
                                                  const string &selectStmt) {
   string prev = cteManager.getLatestCTE(tableName);
   if (prev.empty()) {
-    cerr << "[warn] INSERT before CREATE on table " << tableName << "\n";
-    prev = cteManager.bumpVersion(tableName);
-    cteManager.addCTE({prev, prev + " AS (SELECT 1 WHERE 1=0)"});
+    return reject("INSERT before CREATE on table " + tableName);
   }
 
   // Parse specified column names
@@ -1308,7 +1343,7 @@ bool InsertHandler::handleInsertSelectWithColumns(const string &tableName,
     col = StringUtils::trim(col);
 
   // Get complete column definition
-  vector<string> allCols = schemaCols[tableName];
+  vector<string> allCols = getColumnNames(schemaCols[tableName]);
 
   string expandedSel;
   if (allCols.empty()) {
@@ -1333,9 +1368,7 @@ bool InsertHandler::handleInsertSelectNoColumns(const string &tableName,
                                                const string &selectStmt) {
   string prev = cteManager.getLatestCTE(tableName);
   if (prev.empty()) {
-    cerr << "[warn] INSERT before CREATE on table " << tableName << "\n";
-    prev = cteManager.bumpVersion(tableName);
-    cteManager.addCTE({prev, prev + " AS (SELECT 1 WHERE 1=0)"});
+    return reject("INSERT before CREATE on table " + tableName);
   }
 
   string sel = rewriter.rewriteFromJoinToSnapshot(selectStmt);
@@ -1428,7 +1461,7 @@ string InsertHandler::expandSelectForColumns(const string &selectStmt,
 
 // DeleteHandler implementation
 DeleteHandler::DeleteHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
-                            const string &sqlDialect, map<string, vector<string>> &schemas)
+                            const string &sqlDialect, map<string, vector<TableColumn>> &schemas)
     : StatementHandler(manager, sqlRewriter, sqlDialect, schemas) {}
 
 bool DeleteHandler::handle(const string &statement) {
@@ -1439,9 +1472,7 @@ bool DeleteHandler::handle(const string &statement) {
 
   string prev = cteManager.getLatestCTE(tableName);
   if (prev.empty()) {
-    cerr << "[warn] DELETE before CREATE on table " << tableName << "\n";
-    prev = cteManager.bumpVersion(tableName);
-    cteManager.addCTE({prev, prev + " AS (SELECT 1 WHERE 1=0)"});
+    return reject("DELETE before CREATE on table " + tableName);
   }
 
   string next = cteManager.bumpVersion(tableName);
@@ -1456,7 +1487,7 @@ bool DeleteHandler::handle(const string &statement) {
 
 // UpdateHandler implementation
 UpdateHandler::UpdateHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
-                            const string &sqlDialect, map<string, vector<string>> &schemas)
+                            const string &sqlDialect, map<string, vector<TableColumn>> &schemas)
     : StatementHandler(manager, sqlRewriter, sqlDialect, schemas) {}
 
 bool UpdateHandler::handle(const string &statement) {
@@ -1483,9 +1514,7 @@ bool UpdateHandler::handleUpdate(const string &tableName, const string &aliasNam
                                 const string &setClause, const string &whereClause) {
   string prev = cteManager.getLatestCTE(tableName);
   if (prev.empty()) {
-    cerr << "[warn] UPDATE before CREATE on table " << tableName << "\n";
-    prev = cteManager.bumpVersion(tableName);
-    cteManager.addCTE({prev, prev + " AS (SELECT 1 WHERE 1=0)"});
+    return reject("UPDATE before CREATE on table " + tableName);
   }
 
   // Parse SET assignments
@@ -1512,7 +1541,7 @@ bool UpdateHandler::handleUpdate(const string &tableName, const string &aliasNam
   // Build SELECT with CASE expressions for updates
   string next = cteManager.bumpVersion(tableName);
   vector<string> selectCols;
-  vector<string> baseCols = schemaCols[tableName];
+  vector<string> baseCols = getColumnNames(schemaCols[tableName]);
 
   if (baseCols.empty()) {
     // No schema info, just handle specified columns
@@ -1567,7 +1596,7 @@ bool UpdateHandler::handleUpdate(const string &tableName, const string &aliasNam
 // CreateTableAsSelectHandler implementation
 CreateTableAsSelectHandler::CreateTableAsSelectHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                                                        const string &sqlDialect,
-                                                       map<string, vector<string>> &schemas)
+                                                       map<string, vector<TableColumn>> &schemas)
     : StatementHandler(manager, sqlRewriter, sqlDialect, schemas) {}
 
 bool CreateTableAsSelectHandler::handle(const string &statement) {
@@ -1588,14 +1617,23 @@ bool CreateTableAsSelectHandler::handle(const string &statement) {
 // DropTableHandler implementation
 DropTableHandler::DropTableHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                                    const string &sqlDialect,
-                                   map<string, vector<string>> &schemas)
+                                   map<string, vector<TableColumn>> &schemas)
     : StatementHandler(manager, sqlRewriter, sqlDialect, schemas) {}
 
 bool DropTableHandler::handle(const string &statement) {
   string tableName;
+  static const RE2 ifExistsPattern(R"((?i)\bIF\s+EXISTS\b)");
 
   if (!RE2::FullMatch(statement, dropTablePattern, &tableName))
     return false;
+
+  const string prev = cteManager.getLatestCTE(tableName);
+  if (prev.empty()) {
+    if (RE2::PartialMatch(statement, ifExistsPattern)) {
+      return true;
+    }
+    return reject("DROP TABLE before CREATE on table " + tableName);
+  }
 
   // In CTE environment, DROP TABLE resets table to empty
   string cteName = cteManager.bumpVersion(tableName);
@@ -1609,7 +1647,7 @@ bool DropTableHandler::handle(const string &statement) {
 // CreateViewHandler implementation
 CreateViewHandler::CreateViewHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                                      const string &sqlDialect,
-                                     map<string, vector<string>> &schemas)
+                                     map<string, vector<TableColumn>> &schemas)
     : StatementHandler(manager, sqlRewriter, sqlDialect, schemas) {}
 
 bool CreateViewHandler::handle(const string &statement) {
@@ -1629,7 +1667,7 @@ bool CreateViewHandler::handle(const string &statement) {
 
 // SelectHandler implementation
 SelectHandler::SelectHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
-                            const string &sqlDialect, map<string, vector<string>> &schemas)
+                            const string &sqlDialect, map<string, vector<TableColumn>> &schemas)
     : StatementHandler(manager, sqlRewriter, sqlDialect, schemas) {}
 
 bool SelectHandler::handle(const string &statement) {
@@ -1661,7 +1699,7 @@ void SelectHandler::emitSelectCTE(const string &sqlBody) {
 // IgnoreDDLHandler implementation
 IgnoreDDLHandler::IgnoreDDLHandler(CTEManager &manager, SQLRewriter &sqlRewriter,
                                    const string &sqlDialect,
-                                   map<string, vector<string>> &schemas)
+                                   map<string, vector<TableColumn>> &schemas)
     : StatementHandler(manager, sqlRewriter, sqlDialect, schemas) {}
 
 bool IgnoreDDLHandler::handle(const string &statement) {
@@ -1686,12 +1724,7 @@ vector<string> SQLConverter::processSQLSequenceToCases(const string &input,
                                                     bool structureCompareMode) {
   // Create fresh instances for each processing session
   CTEManager cteManager;
-  SQLRewriter rewriter(cteManager);
-  map<string, vector<string>> schemaCols;
-
-  // Initialize handlers
-  vector<unique_ptr<StatementHandler>> handlers;
-  initializeHandlers(handlers, cteManager, rewriter, schemaCols);
+  map<string, vector<TableColumn>> schemaCols;
 
   // Clean input by removing comments
   string cleanedInput = CommentRemover::removeComments(input);
@@ -1705,8 +1738,14 @@ vector<string> SQLConverter::processSQLSequenceToCases(const string &input,
     if (trimmedStmt.empty())
       continue;
 
+    CTEManager stmtManager = cteManager;
+    map<string, vector<TableColumn>> stmtSchemaCols = schemaCols;
+    SQLRewriter stmtRewriter(stmtManager);
+    vector<unique_ptr<StatementHandler>> stmtHandlers;
+    initializeHandlers(stmtHandlers, stmtManager, stmtRewriter, stmtSchemaCols);
+
     bool handled = false;
-    for (auto &handler : handlers) {
+    for (auto &handler : stmtHandlers) {
       if (handler->handle(trimmedStmt)) {
         handled = true;
         break;
@@ -1714,14 +1753,25 @@ vector<string> SQLConverter::processSQLSequenceToCases(const string &input,
     }
 
     if (!handled) {
-      cerr << "[warn] Unrecognized or unsupported statement: " << trimmedStmt
-           << "\n";
+      stmtManager.setError("Unrecognized or unsupported statement: " + trimmedStmt);
     }
+
+    if (stmtManager.hasError()) {
+      cerr << "[error] " << stmtManager.getErrorMessage()
+           << " (skip current statement)\n";
+      continue;
+    }
+
+    cteManager = std::move(stmtManager);
+    schemaCols = std::move(stmtSchemaCols);
   }
 
   vector<string> cases;
   for (const auto &root : cteManager.getTargetRoots()) {
-    cases.push_back(generateQueryForTarget(cteManager, root));
+    string sql_case = generateQueryForTarget(cteManager, root);
+    if (!sql_case.empty()) {
+      cases.push_back(std::move(sql_case));
+    }
   }
 
   if (structureCompareMode) {
@@ -1735,7 +1785,7 @@ vector<string> SQLConverter::processSQLSequenceToCases(const string &input,
 
 void SQLConverter::initializeHandlers(vector<unique_ptr<StatementHandler>> &handlers,
                                       CTEManager &cteManager, SQLRewriter &rewriter,
-                                      map<string, vector<string>> &schemaCols) {
+                                      map<string, vector<TableColumn>> &schemaCols) {
   // Order matters: more specific handlers should come first
   handlers.push_back(make_unique<CreateTableHandler>(cteManager, rewriter,
                                                      dialect, schemaCols));
@@ -1763,8 +1813,7 @@ string SQLConverter::generateQueryForTarget(const CTEManager &cteManager,
   const auto ctes = cteManager.getCTESliceForTarget(rootCte);
 
   if (ctes.empty()) {
-    result << "SELECT 1;\n";
-    return result.str();
+    return "";
   }
 
   // Generate WITH clause with all CTEs
@@ -1791,8 +1840,7 @@ string SQLConverter::formatCasesAsText(const vector<string> &cases,
   }
 
   if (cases.empty()) {
-    result << "SELECT 1;\n";
-    return result.str();
+    return "";
   }
 
   for (size_t i = 0; i < cases.size(); ++i) {
