@@ -3,10 +3,21 @@
 SCRIPT_DIR=$(dirname -- "$( readlink -f -- "$0"; )")
 cd "$SCRIPT_DIR"/ || exit 1
 
-if [[ ! -f ./binaries/clickhouse_original || ! -f binaries/clickhouse_aflpp ]]
-then
-    DOCKER_BUILDKIT=1 docker build $GRIFFIN_DOCKER_PARAMS --target=griffin_clickhouse_base -t griffin_clickhouse_base_build_binary -f ./build_binary.Dockerfile ./
-    DOCKER_BUILDKIT=1 docker build $GRIFFIN_DOCKER_PARAMS --target=griffin_clickhouse      -t griffin_clickhouse_build_binary      -f ./build_binary.Dockerfile ./
-fi
+: "${GRIFFIN_CLICKHOUSE_VERSION:=v26.2.4.23-stable}"
+: "${GRIFFIN_CLICKHOUSE_AFLPP_VERSION:=v4.35c}"
+: "${GRIFFIN_CLICKHOUSE_LLVM_VERSION:=21}"
+: "${GRIFFIN_CLICKHOUSE_CMAKE_VERSION:=3.31.10}"
+: "${GRIFFIN_CLICKHOUSE_BUILD_JOBS:=60}"
+: "${GRIFFIN_CLICKHOUSE_LINK_JOBS:=2}"
 
-DOCKER_BUILDKIT=1 docker build $GRIFFIN_DOCKER_PARAMS --target=griffin_clickhouse      -t griffin_clickhouse      -f ./Dockerfile ./
+DOCKER_BUILDKIT=1 docker build $GRIFFIN_DOCKER_PARAMS \
+    --build-arg CLICKHOUSE_VERSION="$GRIFFIN_CLICKHOUSE_VERSION" \
+    --build-arg AFLPP_VERSION="$GRIFFIN_CLICKHOUSE_AFLPP_VERSION" \
+    --build-arg LLVM_VERSION="$GRIFFIN_CLICKHOUSE_LLVM_VERSION" \
+    --build-arg CMAKE_VERSION="$GRIFFIN_CLICKHOUSE_CMAKE_VERSION" \
+    --build-arg BUILD_JOBS="$GRIFFIN_CLICKHOUSE_BUILD_JOBS" \
+    --build-arg LINK_JOBS="$GRIFFIN_CLICKHOUSE_LINK_JOBS" \
+    --target=griffin_clickhouse \
+    -t griffin_clickhouse \
+    -f ./Dockerfile \
+    ./
