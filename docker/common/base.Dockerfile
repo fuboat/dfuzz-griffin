@@ -55,6 +55,7 @@ RUN apt -y install vim
 RUN apt -y install libyaml-cpp-dev
 RUN apt -y install libjemalloc-dev
 RUN apt -y install python3-dev
+RUN apt -y install libre2-dev
 RUN add-apt-repository ppa:mhier/libboost-latest
 RUN apt update
 RUN apt -y install libboost1.81-all-dev
@@ -111,7 +112,5 @@ COPY bld_griffin            /workspace/bld_griffin
 COPY bld_griffin_dynamic    /workspace/bld_griffin_dynamic
 
 RUN chmod -R 777    /workspace/
-
-RUN apt -y install libre2-dev
 
 ENV GRIFFIN_CONTAINER=1

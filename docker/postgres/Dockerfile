@@ -71,7 +71,7 @@ RUN cp /root/bin_original_asan                                /root/bin_aflpp_as
 RUN cp /root/bin_aflpp_asan_full/usr/local/pgsql/bin/postgres /root/bin_aflpp_asan/usr/local/pgsql/bin/postgres
 RUN ln -s /usr/local/pgsql/lib/libpq.so /usr/local/lib/libpq.so
 
-RUN useradd postgres
+RUN id -u postgres >/dev/null 2>&1 || useradd postgres
 
 RUN mkdir /home/postgres
 RUN chown postgres /home/postgres
