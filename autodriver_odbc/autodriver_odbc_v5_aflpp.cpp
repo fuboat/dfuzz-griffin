@@ -2,6 +2,7 @@
 #include <iterator>
 #include <boost/program_options.hpp>
 #include <exception>
+#include <fstream>
 #include <string>
 
 struct AutodriverConfig {
@@ -97,7 +98,6 @@ auto env_SQLSIM_BITMAP_ONEZERO_ONLY =   getenv("SQLSIM_BITMAP_ONEZERO_ONLY");
 #include <boost/algorithm/string/replace.hpp>
 #include <boost/format.hpp>
 #include <cassert>
-#include <chrono>
 #include <condition_variable>
 #include <future>
 #include <iostream>
@@ -547,6 +547,10 @@ int main(int argc, char **argv, char **envp) {
         if (is_success && exe_result == "success") {
             continue;
         } else {
+            // The branches below are AFL++-facing control paths. The driver uses
+            // abort()/exit(88) to filter meaningless seeds and keep them away
+            // from the AFL backend crash signal. They do not mean the DB
+            // backend itself has crashed.
             if (is_success && exe_result == "crash") {
                 process->kill();
                 // save_log();
@@ -563,6 +567,8 @@ int main(int argc, char **argv, char **envp) {
                     }
                 }
                 if (is_success && exe_result == "reset_failed") {
+                    // Driver-side invalid seed: discard coverage and return the
+                    // AFL++ crash-exit code without implying a backend crash.
                     // ++*(get_afl_area_ptr() + (rand() % get_afl_map_size()));
                     __AFL_COVERAGE_DISCARD();
                     exit(88);
@@ -574,6 +580,8 @@ int main(int argc, char **argv, char **envp) {
                 }
                 // TODO
                 if (!is_success && reason == "timeout") {
+                    // Same as above: classify the seed on the driver side,
+                    // instead of treating it as a real DB backend crash.
                     __AFL_COVERAGE_DISCARD();
                     exit(88);
                 }

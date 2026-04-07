@@ -1,5 +1,3 @@
-# syntax = docker/dockerfile:1.2
-
 # This docker file is to compile monetdb with afl++
 
 FROM griffin_base AS monetdb_src

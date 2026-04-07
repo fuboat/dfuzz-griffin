@@ -31,7 +31,7 @@ WORKDIR /root/bld_original
 RUN CC=clang-12 \
     CXX=clang++-12 \
     cmake ../mysql-server -DDOWNLOAD_BOOST=1 -DWITH_BOOST=../boost
-RUN make install DESTDIR=/root/bin_original -j20
+RUN make install DESTDIR=/root/bin_original -j60
 RUN make install
 
 ##########################
@@ -86,7 +86,7 @@ RUN CC=/MY_CC.sh CXX=/MY_CXX.sh \
 RUN make GenDigestServerSource -j10
 RUN { echo '#!/bin/bash'; echo '/root/AFLplusplus/afl-clang-fast++ "$@"'; } > /MY_CXX.sh
 RUN { echo '#!/bin/bash'; echo '/root/AFLplusplus/afl-clang-fast   "$@"'; } > /MY_CC.sh
-RUN make install DESTDIR=/root/bin_aflpp -j20
+RUN make install DESTDIR=/root/bin_aflpp -j60
 
 FROM lego_mysql_baby AS griffin_mysql
 
@@ -105,7 +105,7 @@ COPY --from=lego_mysql_aflpp    /root/bin_aflpp    /root/bin_aflpp
 COPY --from=lego_mysql_aflpp    /root/bld_aflpp    /root/bld_aflpp
 
 WORKDIR /root/bld_aflpp
-RUN make install -j20
+RUN make install -j60
 
 # RUN cp -r /root/bin_original/usr/local/mysql        /usr/local/mysql
 # RUN cp    /root/bin_aflpp_asan/usr/local/mysql/bin/mysqld /usr/local/mysql/bin/mysqld

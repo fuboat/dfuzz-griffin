@@ -13,7 +13,7 @@ fi
 
 if [ -z "$exe_dir" ]
 then
-    exe_dir=/root/bin_original/usr/local/bin/
+    exe_dir=/root/bin_aflpp/usr/local/bin/
 fi
 
 data_dir=/workspace/fuzzing/monetdb_data/data_"$port_to_use"
@@ -47,7 +47,7 @@ LD_PRELOAD="$(echo "$lib_dir"/* "$lib_dir"/monetdb5/* | tr ' ' ':')" \
 
 echo -e "user=monetdb\npassword=monetdb" > /root/.monetdb
 
-while ! LD_LIBRARY_PATH=/root/bin_original/usr/local/lib/ /root/bin_original/usr/local/bin/mclient -p "$port_to_use" < /dev/null
+while ! LD_LIBRARY_PATH="$lib_dir":"$lib_dir"/monetdb5 "$exe_dir"/mclient -p "$port_to_use" < /dev/null
 do
     echo "try odbc connect..."
     sleep 1

@@ -1488,10 +1488,14 @@ void my_system(const char * command) {
 
   if (pid == 0) {
 
+    // Intentionally close inherited file descriptors aggressively before
+    // exec'ing the shell. This isolates reset/helper subprocesses from the
+    // parent's runtime state; do not relax this to preserve flock or other
+    // inherited FDs.
     bool is_debug = !!getenv("SQLSIM_DEBUG");
     for (int i = 0; i < 4096; ++ i)
       if ((i == STDOUT_FILENO || i == STDERR_FILENO) && is_debug) {
-        // 
+        //
       } else {
         close(i);
       }

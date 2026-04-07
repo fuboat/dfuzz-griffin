@@ -1,5 +1,3 @@
-# syntax = docker/dockerfile:1.6
-
 ARG CLICKHOUSE_VERSION=v26.2.4.23-stable
 ARG AFLPP_VERSION=v4.35c
 ARG LLVM_VERSION=21

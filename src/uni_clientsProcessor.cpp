@@ -6,6 +6,7 @@
 
 #include <arpa/inet.h>
 #include <ctype.h>
+#include <dlfcn.h>
 #include <fcntl.h>
 #include <netdb.h>
 #include <netinet/in.h>
@@ -388,6 +389,32 @@ std::string UniClientsProcessor::subprocessController_loop_func(std::string test
 
 std::string UniClientsProcessor::subsubprocessController_init_func() {
     LOG_(1) << "[INFO] Subprocess init. " << endl;
+
+    if (const char *odbcini = getenv("ODBCINI")) {
+        LOG_(1) << "[INFO] ODBCINI=" << odbcini << endl;
+    } else {
+        LOG_(1) << "[INFO] ODBCINI=(null)" << endl;
+    }
+
+    if (const char *ld_library_path = getenv("LD_LIBRARY_PATH")) {
+        LOG_(1) << "[INFO] LD_LIBRARY_PATH=" << ld_library_path << endl;
+    } else {
+        LOG_(1) << "[INFO] LD_LIBRARY_PATH=(null)" << endl;
+    }
+
+    auto driver_path_it = odbc_config_map.find("Driver");
+    if (driver_path_it != odbc_config_map.end()) {
+        const auto &driver_path = driver_path_it->second;
+        LOG_(1) << "[INFO] DriverPath=" << driver_path
+                << " access(R_OK)=" << (access(driver_path.c_str(), R_OK) == 0) << endl;
+        void *driver_probe = dlopen(driver_path.c_str(), RTLD_NOW);
+        if (driver_probe != nullptr) {
+            LOG_(1) << "[INFO] DriverProbe=dlopen_ok" << endl;
+            dlclose(driver_probe);
+        } else {
+            LOG_(1) << "[INFO] DriverProbe=dlopen_fail err=" << dlerror() << endl;
+        }
+    }
 
     if (reset_level > 0) {
         auto reset_script = odbc_config_map[ODBC_KEY_RESET_SCRIPT(reset_level)];
