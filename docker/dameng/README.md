@@ -26,10 +26,6 @@
 
 另外，`/workspace/seeds` 目录为针对达梦数据库生成的初始种子。如果需要新增、删除初始种子，可以在该目录操作。
 
-## （补充）源码
-
-源码在目录 `/workspace/source` 位置。修改源码后如果需要重新编译，在 `/workspace/bld_griffin` 和 `/workspace/bld_griffin_dynamic` 下重新执行 make 指令。
-
 ## 执行模糊测试
 
 1. 进入容器：`docker exec -it dameng01 bash` 。下面的内容如无特殊说明，均为容器内执行的命令
