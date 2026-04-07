@@ -22,6 +22,7 @@ SUPPORTED_DBMS=(
     mysqlAsan
     oceanbase
     postgres
+    starrocks
     sqlite
     virtuoso
 )
@@ -42,6 +43,7 @@ declare -A DB_IMAGES=(
     [mysqlAsan]="griffin_mysql_asan"
     [oceanbase]="griffin_oceanbase"
     [postgres]="griffin_postgres"
+    [starrocks]="griffin_starrocks"
     [sqlite]="griffin_sqlite"
     [virtuoso]="griffin_virtuoso"
 )
@@ -62,6 +64,7 @@ declare -A DB_BUILD_FILES=(
     [mysqlAsan]="docker/mysqlAsan/build.sh"
     [oceanbase]="docker/oceanbase/build.sh"
     [postgres]="docker/postgres/build.sh"
+    [starrocks]="docker/starrocks/build.sh"
     [sqlite]="docker/sqlite/build.sh"
     [virtuoso]="docker/virtuoso/build.sh"
 )
@@ -82,6 +85,7 @@ declare -A DB_ODBC_FILES=(
     [mysqlAsan]="docker/mysqlAsan/configs/odbc.ini"
     [oceanbase]="docker/oceanbase/configs/odbc.ini"
     [postgres]="docker/postgres/configs/odbc.ini"
+    [starrocks]="docker/starrocks/configs/odbc.ini"
     [sqlite]="docker/sqlite/configs/odbc.ini"
     [virtuoso]="docker/virtuoso/configs/odbc.ini"
 )
@@ -159,7 +163,7 @@ resolve_single_select_dialect_for_dbms() {
     local dbms_name="$1"
 
     case "$dbms_name" in
-    mysql|mysql-5.7|mysqlAsan|mariadb|mariadbAsan|mariadbAsan-11.4.1|greatsql)
+    mysql|mysql-5.7|mysqlAsan|mariadb|mariadbAsan|mariadbAsan-11.4.1|greatsql|starrocks)
         printf '%s' "mysql"
         ;;
     postgres)
@@ -597,6 +601,32 @@ if [[ -n "$official_squirrel_db" ]]; then
         docker_env_tokens+=(-e "SQLSIM_RUN_FUZZ_CWD=$official_squirrel_mutator_dir/squirrel/data/fuzz_root/init_lib")
     fi
 fi
+needs_virtuoso_single_select_mount=0
+if [[ "$dbms" == "virtuoso" && $uses_single_select_mode -eq 1 ]]; then
+    needs_virtuoso_single_select_mount=1
+fi
+
+if [[ $needs_virtuoso_single_select_mount -eq 1 ]]; then
+    virtuoso_single_select_root="$REPO_ROOT/bld_virtuoso_single_select"
+    converter_path="$virtuoso_single_select_root/custom_mutator/libsingle_select_converter.so"
+    projection_trimmer_path="$virtuoso_single_select_root/custom_mutator/libsingle_select_projection_trimmer.so"
+    libsqlsim_path="$virtuoso_single_select_root/libsqlsim.so"
+    autodriver_path="$virtuoso_single_select_root/autodriver_odbc_v5_aflpp"
+
+    [[ -f "$converter_path" ]] || fail "Virtuoso single-select mutator not built: $converter_path"
+    [[ -f "$projection_trimmer_path" ]] || fail "Virtuoso single-select trimmer not built: $projection_trimmer_path"
+    [[ -f "$libsqlsim_path" ]] || fail "Virtuoso single-select SQL library missing: $libsqlsim_path"
+    [[ -x "$autodriver_path" ]] || fail "Virtuoso single-select autotriver missing: $autodriver_path"
+
+    docker_env_tokens+=(
+        -v "$converter_path:/workspace/bld_griffin/custom_mutator/libsingle_select_converter.so:ro"
+        -v "$projection_trimmer_path:/workspace/bld_griffin/custom_mutator/libsingle_select_projection_trimmer.so:ro"
+        -v "$libsqlsim_path:/workspace/bld_griffin/libsqlsim.so:ro"
+        -v "$libsqlsim_path:/workspace/bld_griffin_dynamic/libsqlsim.so:ro"
+        -v "$autodriver_path:/workspace/bld_griffin/autodriver_odbc_v5_aflpp:ro"
+    )
+fi
+
 for volume_spec in "${resolved_volume_specs[@]}"; do
     docker_env_tokens+=(-v "$volume_spec")
 done

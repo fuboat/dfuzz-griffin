@@ -1,10 +1,6 @@
 #!/bin/bash
 
-[[ -n $GRIFFIN_CONTAINER ]] || { echo "the script should run in griffin docker container."; exit 1; }
+set -euo pipefail
 
-tmux new-session -t logrotate -d
-tmux send-keys -t logrotate "/workspace/scripts/logrotate_runner.sh" C-m
-tmux new-session -t fuzz -d
-tmux send-keys -t fuzz "/workspace/scripts/run_fuzz.sh" C-m
-tmux new-session -t afl_stats_log -d
-tmux send-keys -t afl_stats_log "/workspace/scripts/logging_fuzzer_stats.sh" C-m
+export GRIFFIN_CONTAINER="${GRIFFIN_CONTAINER:-1}"
+exec bash /workspace/scripts/start_all_common.sh "$@"

@@ -1,4 +1,3 @@
-# syntax = docker/dockerfile:1.2
 FROM ubuntu:jammy-20250730 AS ubuntu_with_git
 
 ENV DEBIAN_FRONTEND=noninteractive
